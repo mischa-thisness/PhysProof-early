@@ -247,6 +247,57 @@ theorem cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_der
   · unfold torque stiffness quadraticForce
     ring
 
+/-- **Session 995 derived witness (Richardson two-excursion secant extrapolation):**
+    Because the finite-motion secant gradient of `quadraticForce F0 g q z` has a bias linear
+    in the excursion `x` (`secantGradient = g - q * b * x / 2`), the Richardson combination
+    `2 * secantGradient ... x - secantGradient ... (2 * x)` eliminates the curvature bias
+    `q` for any single-sign excursion pair `(x, 2 * x)` and recovers the exact local derivative
+    `deriv (quadraticForce F0 g q z) z = g`. At `(F0, g, q, z, k, b) = (0, 1, 2, 0, 4, 1)`
+    with `x = 1/10`, the doubled-excursion secant `secantGradient ... (1/5) = 4/5 ∈ [3/4, 9/10]`
+    combines with `secantGradient ... (1/10) = 9/10` to recover `g = 1`. -/
+theorem cas_fin_s995_richardson_secant_extrapolation_matches_derived
+    (F0 g q z k b x : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    2 * secantGradient (quadraticForce F0 g q z) k b z x -
+      secantGradient (quadraticForce F0 g q z) k b z (2 * x) =
+      deriv (quadraticForce F0 g q z) z ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 5) = 4 / 5 ∧
+    2 * secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) -
+      secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 5) = 1 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 5) ∈
+      Set.Icc (3 / 4 : ℝ) (9 / 10) := by
+  have hd : deriv (quadraticForce F0 g q z) z = g := by
+    simpa using (quadratic_force_derivative F0 g q z z).deriv
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs2 := quadratic_secant F0 g q z k b (2 * x) hb (mul_ne_zero two_ne_zero hx)
+  refine ⟨?_, by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  rw [hd, hs1, hs2]
+  ring
+
+/-- **Session 995 derived witness (quadratic force remainder scaling and secant stiffness shift):**
+    Doubling the gap displacement `h ↦ 2 * h` quadruples the quadratic Taylor force remainder
+    `forceRemainder (quadraticForce F0 g q z) z (2 * h) = 4 * forceRemainder ... h`, while
+    evaluating the effective stiffness `stiffness k b` at the finite-motion secant gradient
+    shifts the true tangent stiffness `stiffness k b g` by `q * b^3 * x / 2`. At the
+    canonical parameters `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 1/10)`, the secant
+    stiffness equals `31/10 ∈ [3, 16/5]`. -/
+theorem cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
+    (F0 g q z k b x h : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    forceRemainder (quadraticForce F0 g q z) z (2 * h) =
+      4 * forceRemainder (quadraticForce F0 g q z) z h ∧
+    stiffness k b (secantGradient (quadraticForce F0 g q z) k b z x) -
+      stiffness k b g = q * b ^ 3 * x / 2 ∧
+    stiffness 4 1 (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10)) = 31 / 10 ∧
+    stiffness 4 1 (secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10)) ∈
+      Set.Icc (3 : ℝ) (16 / 5) := by
+  have hs := quadratic_secant F0 g q z k b x hb hx
+  refine ⟨?_, ?_,
+    by norm_num [stiffness, secantGradient, torque, quadraticForce],
+    by norm_num [stiffness, secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  · rw [quadratic_remainder, quadratic_remainder]; ring
+  · rw [hs]; unfold stiffness; ring
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
@@ -256,6 +307,8 @@ theorem cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_der
 #check cas_fin_w1_negative_excursion_enclosure_matches_derived
 #check cas_fin_s991_secant_difference_recovers_curvature_matches_derived
 #check cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
+#check cas_fin_s995_richardson_secant_extrapolation_matches_derived
+#check cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -272,5 +325,7 @@ assert_pure_kernel cas_fin_w1_torque_and_force_remainder_sharpness_matches_deriv
 assert_pure_kernel cas_fin_w1_negative_excursion_enclosure_matches_derived
 assert_pure_kernel cas_fin_s991_secant_difference_recovers_curvature_matches_derived
 assert_pure_kernel cas_fin_s991_lever_scaling_and_symmetric_torque_cancellation_matches_derived
+assert_pure_kernel cas_fin_s995_richardson_secant_extrapolation_matches_derived
+assert_pure_kernel cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

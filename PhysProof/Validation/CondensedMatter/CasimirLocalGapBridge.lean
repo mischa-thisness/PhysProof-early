@@ -228,6 +228,54 @@ theorem cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived :
   refine ⟨hbud, herr, ⟨by linarith [hbounds.1], by linarith [hbounds.2]⟩, ?_⟩
   norm_num [budget]
 
+/-- **Session 995 derived witness (inverse-cube dyadic scaling laws and force remainder):**
+    Under dyadic gap dilation `d ↦ 2 * d` (`0 < d`), the attractive inverse-cube Casimir model
+    `inverseCube γ d = -γ / d^3`, its force gradient `deriv (inverseCube γ)`, its second
+    derivative `deriv (deriv (inverseCube γ))`, and its local curvature `inverseCubeCurvature γ`
+    scale by exact factors of `1/8`, `1/16`, `1/32`, and `1/32` respectively. At the canonical
+    slab near-wall endpoint `d = 2 - 1/5 = 9/5` (`h = -1/5`), the exact first-order Taylor
+    force remainder has magnitude
+    `|forceRemainder (inverseCube 1) 2 (-1/5)| = 523/58320 ∈ [8/1000, 9/1000]`. -/
+theorem cas_loc_s995_inverse_cube_scale_laws_and_force_remainder_matches_derived :
+    (∀ γ d : ℝ, 0 < d →
+      inverseCube γ (2 * d) = inverseCube γ d / 8 ∧
+      deriv (inverseCube γ) (2 * d) = deriv (inverseCube γ) d / 16 ∧
+      deriv (deriv (inverseCube γ)) (2 * d) = deriv (deriv (inverseCube γ)) d / 32 ∧
+      inverseCubeCurvature γ (2 * d) = inverseCubeCurvature γ d / 32) ∧
+    |forceRemainder (inverseCube 1) 2 (-1 / 5)| = 523 / 58320 ∧
+    |forceRemainder (inverseCube 1) 2 (-1 / 5)| ∈ Set.Icc (8 / 1000 : ℝ) (9 / 1000) := by
+  have hd2 := (inverseCube_derivative 1 2 (by norm_num)).deriv
+  refine ⟨?_, by norm_num [forceRemainder, hd2, inverseCube],
+    by norm_num [forceRemainder, hd2, inverseCube, Set.mem_Icc]⟩
+  intro γ d hd
+  have hne : d ≠ 0 := ne_of_gt hd
+  have h2pos : 0 < 2 * d := by positivity
+  have h2ne : 2 * d ≠ 0 := ne_of_gt h2pos
+  rw [(inverseCube_derivative γ d hne).deriv,
+      (inverseCube_derivative γ (2 * d) h2ne).deriv,
+      inverseCube_second γ d hd,
+      inverseCube_second γ (2 * d) h2pos]
+  unfold inverseCube inverseCubeCurvature
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
+/-- **Session 995 derived witness (sharp-slab barrier criterion and net confinement margin):**
+    Replacing the coarse curvature upper bound `M = 1` with the exact local slab maximum
+    `M_sharp = inverseCubeCurvature 1 (2 - 1/5) = 12500/19683` preserves the full
+    `BarrierCriterion 1 3 M_sharp 1 (1/5) (1/10) (1/10)`, yields a barrier budget
+    `budget M_sharp 1 (1/5) = 50/59049`, and produces a strictly positive net energy
+    confinement margin of `25619/656100 ∈ [39/1000, 40/1000]`. -/
+theorem cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived :
+    BarrierCriterion 1 3 (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 5) (1 / 10) (1 / 10) ∧
+    budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 5) = 50 / 59049 ∧
+    (3 * (1 / 5 : ℝ) ^ 2 / 2 - budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 5)) -
+      ((1 : ℝ) * (1 / 10) ^ 2 / 2 + 3 * (1 / 10) ^ 2 / 2 +
+        budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 10)) = 25619 / 656100 ∧
+    ((3 * (1 / 5 : ℝ) ^ 2 / 2 - budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 5)) -
+      ((1 : ℝ) * (1 / 10) ^ 2 / 2 + 3 * (1 / 10) ^ 2 / 2 +
+        budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 10))) ∈
+      Set.Icc (39 / 1000 : ℝ) (40 / 1000) := by
+  norm_num [BarrierCriterion, budget, inverseCubeCurvature, Set.mem_Icc]
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
@@ -238,6 +286,8 @@ theorem cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived :
 #check cas_loc_w1_barrier_endpoint_enclosure_matches_derived
 #check cas_loc_s991_inverse_cube_euler_homogeneity_and_slab_ratio_matches_derived
 #check cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived
+#check cas_loc_s995_inverse_cube_scale_laws_and_force_remainder_matches_derived
+#check cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
@@ -250,5 +300,7 @@ assert_pure_kernel cas_loc_w1_inverse_cube_derivatives_and_curvature_matches_der
 assert_pure_kernel cas_loc_w1_barrier_endpoint_enclosure_matches_derived
 assert_pure_kernel cas_loc_s991_inverse_cube_euler_homogeneity_and_slab_ratio_matches_derived
 assert_pure_kernel cas_loc_s991_sharp_slab_budget_and_potential_enclosure_matches_derived
+assert_pure_kernel cas_loc_s995_inverse_cube_scale_laws_and_force_remainder_matches_derived
+assert_pure_kernel cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived
 
 end PhysProof.CasimirLocalGapBridge

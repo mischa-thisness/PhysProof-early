@@ -264,6 +264,56 @@ theorem cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_deri
   · intro h
     linarith [h.2]
 
+/-- Session 995 Wave 17: Eliminating the cubic anharmonicity between
+    `30 · potential(syntheticForce)` and `potential(strongForce)` recovers `29` times the shared
+    harmonic potential `(3/2) x²`, while their difference is `(29/3) x³`, evaluating at
+    `x = 1/10` to `29/3000 ∈ [9/1000, 1/100]`. -/
+theorem cas_pot_s995_strong_vs_synthetic_potential_interpolation_matches_derived :
+    (∀ x : ℝ,
+      30 * potential 4 1 1 syntheticForce x - potential 4 1 1 strongForce x =
+        29 * (3 * x ^ 2 / 2) ∧
+      potential 4 1 1 strongForce x - potential 4 1 1 syntheticForce x =
+        (29 / 3 : ℝ) * x ^ 3) ∧
+    potential 4 1 1 strongForce (1 / 10) = 1 / 40 ∧
+    potential 4 1 1 strongForce (1 / 10) - potential 4 1 1 syntheticForce (1 / 10) =
+      29 / 3000 ∧
+    potential 4 1 1 strongForce (1 / 10) - potential 4 1 1 syntheticForce (1 / 10) ∈
+      Set.Icc (9 / 1000 : ℝ) (1 / 100) := by
+  refine ⟨?_, by norm_num [strong_potential],
+    by norm_num [strong_potential, synthetic_potential],
+    by norm_num [strong_potential, synthetic_potential, Set.mem_Icc]⟩
+  intro x
+  rw [synthetic_potential x, strong_potential x]
+  exact ⟨by ring, by ring⟩
+
+/-- Session 995 Wave 17: At the displaced initial state `(x₀, v₀) = (1/10, 1/10)` with effective
+    stiffness `3`, lever `1`, and barrier amplitude `1/5`, `BarrierCriterion 1 3 C 1 (1/5) (1/10) (1/10)`
+    holds if and only if `C < 80 / 3`, and at `C = 2` the ratio of the certified lower barrier bound
+    `43/750` to the certified initial energy bound `61/3000` equals `172 / 61 ∈ [14/5, 3]`. -/
+theorem cas_pot_s995_displaced_critical_curvature_threshold_matches_derived :
+    (∀ C : ℝ, BarrierCriterion 1 3 C 1 (1 / 5) (1 / 10) (1 / 10) ↔ C < 80 / 3) ∧
+    (3 * (1 / 5 : ℝ) ^ 2 / 2 - budget 2 1 (1 / 5)) /
+      ((1 : ℝ) * (1 / 10) ^ 2 / 2 + 3 * (1 / 10) ^ 2 / 2 + budget 2 1 (1 / 10)) =
+      172 / 61 ∧
+    (3 * (1 / 5 : ℝ) ^ 2 / 2 - budget 2 1 (1 / 5)) /
+      ((1 : ℝ) * (1 / 10) ^ 2 / 2 + 3 * (1 / 10) ^ 2 / 2 + budget 2 1 (1 / 10)) ∈
+      Set.Icc (14 / 5 : ℝ) 3 ∧
+    (2 : ℝ) ∈ Set.Icc (0 : ℝ) (80 / 3) ∧
+    (60 : ℝ) ∉ Set.Icc (0 : ℝ) (80 / 3) := by
+  refine ⟨?_, by norm_num [budget], by norm_num [budget, Set.mem_Icc],
+    by norm_num [Set.mem_Icc], by norm_num [Set.mem_Icc]⟩
+  intro C
+  simp only [BarrierCriterion, budget]
+  constructor
+  · intro h
+    have h2 := h.2
+    norm_num at h2
+    linarith
+  · intro hC
+    refine ⟨by norm_num, ?_⟩
+    norm_num
+    linarith
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
@@ -274,6 +324,8 @@ theorem cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_deri
 #check cas_pot_w1_budget_scaling_and_margin_matches_derived
 #check cas_pot_s991_barrier_asymmetry_and_harmonic_recovery_matches_derived
 #check cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived
+#check cas_pot_s995_strong_vs_synthetic_potential_interpolation_matches_derived
+#check cas_pot_s995_displaced_critical_curvature_threshold_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -289,5 +341,7 @@ assert_pure_kernel cas_pot_w1_strong_force_cubic_sharpness_matches_derived
 assert_pure_kernel cas_pot_w1_budget_scaling_and_margin_matches_derived
 assert_pure_kernel cas_pot_s991_barrier_asymmetry_and_harmonic_recovery_matches_derived
 assert_pure_kernel cas_pot_s991_critical_curvature_threshold_and_strong_energy_matches_derived
+assert_pure_kernel cas_pot_s995_strong_vs_synthetic_potential_interpolation_matches_derived
+assert_pure_kernel cas_pot_s995_displaced_critical_curvature_threshold_matches_derived
 
 end PhysProof.CasimirPotentialBridge

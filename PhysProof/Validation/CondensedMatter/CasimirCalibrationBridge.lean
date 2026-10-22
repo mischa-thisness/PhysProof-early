@@ -272,6 +272,57 @@ theorem cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived :
   · norm_num [exampleNominal, TorsionalCalibration.gradient, inferredGradient,
       Measurement.interval, casimir_force_lamoreaux, Set.mem_Icc]
 
+/-- **Session 995 derived witness (uniform geometric-dynamical scale invariance):**
+    Scaling the torsional inertia and spring constant by `s^2` and the lever arm by `s ≠ 0`
+    while keeping the resonance frequency `omega` fixed scales the calibration numerator
+    `k - I * ω^2` by `s^2` and leaves the inferred Casimir force gradient `gradient c`
+    strictly invariant. For the concrete calibration pair `(exampleActual, exampleNominal)`,
+    the actual-to-nominal gradient ratio is `923/1210 ∈ [3/4, 4/5]`. -/
+theorem cas_cal_s995_uniform_scale_invariance_and_tolerance_linearity_matches_derived :
+    (∀ (c : Readout) (s : ℝ), s ≠ 0 →
+      gradient ⟨s ^ 2 * c.inertia, s ^ 2 * c.spring, s * c.lever, c.omega⟩ =
+        gradient c ∧
+      numerator ⟨s ^ 2 * c.inertia, s ^ 2 * c.spring, s * c.lever, c.omega⟩ =
+        s ^ 2 * numerator c) ∧
+    gradient exampleActual / gradient exampleNominal = 923 / 1210 ∧
+    gradient exampleActual / gradient exampleNominal ∈
+      Set.Icc (3 / 4 : ℝ) (4 / 5) := by
+  refine ⟨?_,
+    by norm_num [exampleNominal, exampleActual, TorsionalCalibration.gradient, inferredGradient],
+    by norm_num [exampleNominal, exampleActual, TorsionalCalibration.gradient,
+         inferredGradient, Set.mem_Icc]⟩
+  intro c s hs
+  have hs2 : s ^ 2 ≠ 0 := pow_ne_zero 2 hs
+  unfold TorsionalCalibration.gradient inferredGradient numerator
+  dsimp only
+  refine ⟨?_, by ring⟩
+  rw [show (s * c.lever) ^ 2 = s ^ 2 * c.lever ^ 2 by ring,
+      show s ^ 2 * c.spring - s ^ 2 * c.inertia * c.omega ^ 2 =
+        s ^ 2 * (c.spring - c.inertia * c.omega ^ 2) by ring,
+      mul_div_mul_left _ _ hs2]
+
+/-- **Session 995 derived witness (opposition-to-actual spread and lever-to-numerator ratio):**
+    Across the four-parameter calibration box around `exampleNominal`, the spread between the
+    worst-case opposition readout (`cas_cal_s991_oppositionReadout`) and `exampleActual` is
+    `8656/9801 ∈ [7/8, 9/10]`, bounded by twice the four-parameter diameter
+    `2 * errorBound exampleNominal exampleTolerance (9/10) = 1996/990`, while in the exact
+    decomposition of `gradient exampleActual - gradient exampleNominal` the lever-arm error
+    term to numerator error term ratio has magnitude `30/11 ∈ [5/2, 3]`. -/
+theorem cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived :
+    gradient cas_cal_s991_oppositionReadout - gradient exampleActual = 8656 / 9801 ∧
+    gradient cas_cal_s991_oppositionReadout - gradient exampleActual ≤
+      2 * errorBound exampleNominal exampleTolerance (9 / 10) ∧
+    gradient cas_cal_s991_oppositionReadout - gradient exampleActual ∈
+      Set.Icc (7 / 8 : ℝ) (9 / 10) ∧
+    (numerator exampleNominal * (exampleNominal.lever ^ 2 - exampleActual.lever ^ 2) /
+      (exampleActual.lever ^ 2 * exampleNominal.lever ^ 2)) /
+      ((numerator exampleActual - numerator exampleNominal) / exampleActual.lever ^ 2) =
+        30 / 11 ∧
+    (30 / 11 : ℝ) ∈ Set.Icc (5 / 2 : ℝ) 3 := by
+  norm_num [cas_cal_s991_oppositionReadout, exampleActual, exampleNominal,
+    exampleTolerance, TorsionalCalibration.gradient, inferredGradient, errorBound,
+    numeratorError, numerator, Set.mem_Icc]
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
@@ -283,6 +334,8 @@ example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check cas_cal_w1_explicit_calibrated_endpoints_matches_derived
 #check cas_cal_s991_opposition_readout_attains_numerator_error_matches_derived
 #check cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived
+#check cas_cal_s995_uniform_scale_invariance_and_tolerance_linearity_matches_derived
+#check cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -298,4 +351,6 @@ assert_pure_kernel cas_cal_w1_lever_amplification_and_nonidentifiability_matches
 assert_pure_kernel cas_cal_w1_explicit_calibrated_endpoints_matches_derived
 assert_pure_kernel cas_cal_s991_opposition_readout_attains_numerator_error_matches_derived
 assert_pure_kernel cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived
+assert_pure_kernel cas_cal_s995_uniform_scale_invariance_and_tolerance_linearity_matches_derived
+assert_pure_kernel cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived
 end PhysProof.CasimirCalibrationBridge

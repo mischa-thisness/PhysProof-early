@@ -1042,6 +1042,76 @@ theorem cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_deri
       (by simp [fanCosine_at_3]; norm_num)
       (by simp [fanCosine_at_3]; norm_num)
 
+/-- **Derived thermal-voltage linearity, room-to-body voltage increment, and per-spike Landauer energy ratio.**
+    Proves that `thermalVoltage` is strictly linear in temperature (`thermalVoltage (T₁ + T₂) = thermalVoltage T₁ + thermalVoltage T₂`),
+    so the physiological shift from 290 K to 310 K equals `thermalVoltage 20 ∈ [1.72 mV, 1.73 mV]`,
+    and that at a 10 Hz mean firing rate the metabolic energy per spike (`P / (10 N) = 1 / 43050000000` J)
+    exceeds the 310 K Landauer bit-erasure floor (`landauer_energy_310K_J.value`) by a factor in
+    `[7.829 × 10⁹, 7.830 × 10⁹]`, alongside interval consistency of `brain_power_W` and `landauer_energy_310K_J`. -/
+theorem cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived :
+    (∀ T₁ T₂ : ℚ,
+      thermalVoltage (T₁ + T₂) = thermalVoltage T₁ + thermalVoltage T₂ ∧
+      thermalVoltage (T₁ - T₂) = thermalVoltage T₁ - thermalVoltage T₂) ∧
+    thermalVoltage 310 - thermalVoltage 290 = thermalVoltage 20 ∧
+    thermalVoltage 20 ∈ Set.Icc (172 / 100000 : ℚ) (173 / 100000) ∧
+    cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value / 10 =
+      1 / 43050000000 ∧
+    (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value / 10) /
+      landauer_energy_310K_J.value ∈ Set.Icc (7829000000 : ℚ) 7830000000 ∧
+    brain_power_W.consistentWith (Set.Icc (18 : ℝ) 22) ∧
+    landauer_energy_310K_J.consistentWith
+      (Set.Icc (2966 / 1000 / 1000000000000000000000 : ℝ)
+               (2968 / 1000 / 1000000000000000000000 : ℝ)) := by
+  refine ⟨?_, by norm_num [thermalVoltage],
+          by simp only [thermalVoltage, Set.mem_Icc]; constructor <;> norm_num,
+          by norm_num [cog_arch_w12_power_per_neuron_W, brain_power_W, brain_neuron_count],
+          by simp only [cog_arch_w12_power_per_neuron_W, brain_power_W, brain_neuron_count,
+               landauer_energy_310K_J, Set.mem_Icc]; constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro T₁ T₂
+    unfold thermalVoltage
+    constructor <;> ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_power_W]; norm_num)
+      (by simp [brain_power_W]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [landauer_energy_310K_J]; norm_num)
+      (by simp [landauer_energy_310K_J]; norm_num)
+
+/-- **Derived HDM unit-fan latency step and HCP four-session participant-run expansion.**
+    Proves that for every latency scale factor `F`, the Holographic Declarative Memory retrieval
+    time increment between fan 3 and fan 2 is identically `F`, while across the 4 task-session
+    runs (`2` tasks × `2` sessions) of the HCP S1200 design (`4 × 206 = 824` participant-runs)
+    the sample-size ratio `206 / 25` lies in `[8, 9]`, alongside interval consistency of
+    `hcp_participants` and `prior_study_participants_per_task`. -/
+theorem cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived :
+    (∀ F : ℝ,
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((3 : ℕ) : ℝ))) -
+        retrievalTime F (activationOfCosine (1 / Real.sqrt ((2 : ℕ) : ℝ))) = F ∧
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((3 : ℕ) : ℝ))) =
+        2 * retrievalTime F (activationOfCosine (1 / Real.sqrt ((2 : ℕ) : ℝ)))) ∧
+    4 * hcp_participants.value = 824 ∧
+    hcp_participants.value / prior_study_participants_per_task.value = 206 / 25 ∧
+    hcp_participants.value / prior_study_participants_per_task.value ∈
+      Set.Icc (8 : ℚ) 9 ∧
+    hcp_participants.consistentWith (Set.Icc (206 : ℝ) 206) ∧
+    prior_study_participants_per_task.consistentWith (Set.Icc (20 : ℝ) 30) := by
+  refine ⟨?_, by norm_num [hcp_participants],
+          by norm_num [hcp_participants, prior_study_participants_per_task],
+          by simp only [hcp_participants, prior_study_participants_per_task, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro F
+    rw [hdm_retrievalTime_linear_in_fan F (f := 3) (by norm_num),
+        hdm_retrievalTime_linear_in_fan F (f := 2) (by norm_num)]
+    constructor <;> ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [hcp_participants])
+      (by simp [hcp_participants])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [prior_study_participants_per_task]; norm_num)
+      (by simp [prior_study_participants_per_task]; norm_num)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -1055,6 +1125,8 @@ theorem cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_deri
 #check (cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived)
 #check (cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived)
 #check (cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived)
+#check (cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived)
+#check (cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -1084,6 +1156,8 @@ assert_pure_kernel cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
 assert_pure_kernel cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
 assert_pure_kernel cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived
 assert_pure_kernel cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
+assert_pure_kernel cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived
+assert_pure_kernel cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived
 
 end PhysProof
 
@@ -1106,6 +1180,8 @@ assert_no_sorry cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
 assert_no_sorry cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
 assert_no_sorry cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived
 assert_no_sorry cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
+assert_no_sorry cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived
+assert_no_sorry cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
@@ -1118,6 +1194,8 @@ assert_pure_kernel cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived
 assert_pure_kernel cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived
 assert_pure_kernel cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived
 assert_pure_kernel cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived
+assert_pure_kernel cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived
+assert_pure_kernel cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived
 end PhysProof
 -- ============================================================
 
