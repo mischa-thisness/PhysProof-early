@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-10-22T04:10:38.593406+00:00",
+  "source_commit": "0756a92cbfbdbd965023e6c17d6b539cf8765c4b",
+  "input_count": 887,
+  "command": "env session-unset LAKE_NO_EMIT=1 LAKE_ARTIFACT_CACHE=false LAKE_NO_CACHE=true LEAN_NUM_THREADS=4 taskset -c 0-7 nice -n 10 bash scripts/lake-build.sh",
+  "private_snapshot": "/home/mischa/.codex/worktrees/axiom-six-constructions-validation/PhysProof/META/axiom-six-constructions-validation-2026-10-21/eleven/scratch/source"
+}
