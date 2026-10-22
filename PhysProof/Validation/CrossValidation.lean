@@ -530,4 +530,89 @@ example :
     z_boson_mass_pdg.disjointFrom higgs_mass_combined :=
   xval_w7_electroweak_boson_hierarchy_matches_derived.2.2.2.1.2.1
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Common triple intersection `[2.28, 2.46]` of the 2015 loophole-free Bell experiments matches derived singlet CHSH saturation and squared Tsirelson ceiling.**
+    Proves that every `S ∈ [2.28, 2.46]` simultaneously belongs to the 1σ intervals of
+    `hensen2015`, `giustina2015`, and `shalm2015`, strictly exceeds the classical LHV bound
+    `2 < S`, and satisfies `S² < ‖chshOp‖² = 8`, conjoined with exact singlet CHSH saturation
+    `bell_w5_singletOptimalCHSH = ‖chshOp‖` and Aspect 1982 interval disjointness. -/
+theorem xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived :
+    bell_w5_singletOptimalCHSH = ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ∧
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 ∧
+    (∀ S ∈ Set.Icc (228 / 100 : ℝ) (246 / 100),
+      S ∈ hensen2015.interval ∧
+      S ∈ giustina2015.interval ∧
+      S ∈ shalm2015.interval ∧
+      2 < S ∧
+      S ^ 2 < ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2) ∧
+    (hensen2015.disjointFrom aspect1982 ∧
+     giustina2015.disjointFrom aspect1982 ∧
+     shalm2015.disjointFrom aspect1982) := by
+  have hsq : ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 :=
+    bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived.2.2.1
+  refine ⟨bell_w6_singlet_exact_tsirelson_and_bells_nogo_matches_derived.2.1,
+          hsq, ?_, aspect_disjoint_from_2015_tests⟩
+  intro S hS
+  rw [Set.mem_Icc] at hS
+  refine ⟨?_, ?_, ?_, by linarith [hS.1], ?_⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [hensen2015]
+    push_cast
+    constructor <;> linarith [hS.1, hS.2]
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [giustina2015]
+    push_cast
+    constructor <;> linarith [hS.1, hS.2]
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [shalm2015]
+    push_cast
+    constructor <;> linarith [hS.1, hS.2]
+  · rw [hsq]
+    nlinarith [hS.1, hS.2]
+
+/-- **Standard Model inverse gauge coupling disjointness at `M_Z` and CMS–CDF II W-mass tension match derived `SU(2)/SU(3)` beta hierarchy and electroweak couplings.**
+    Proves complete pairwise 1σ interval disjointness among the three Standard Model inverse
+    gauge couplings at `M_Z` (`alpha3_inv_mz`, `alpha2_inv_mz`, `alpha1_inv_mz`), connects
+    it to the derived `SU(2) < SU(3)` beta-function scaling, the Sirlin custodial identity
+    `ρ^{on-shell} = 1`, the derived tree-level `SU(2)_L` and `U(1)_Y` couplings (`g₂²` and `g'²`),
+    and the 1σ disjointness between the CMS 2024 and CDF II 2022 W-mass measurements. -/
+theorem xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived :
+    Constructive.betaCoefficient_SUN 2 < Constructive.betaCoefficient_SUN 3 ∧
+    wboson_w5_custodialRho w_boson_mass_cms.value z_boson_mass_pdg.value
+      sin_sq_thetaW_onshell = 1 ∧
+    wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value ∈
+      Set.Icc (425 / 1000 : ℝ) (427 / 1000) ∧
+    wboson_s988_u1HyperchargeCouplingSq w_boson_mass_cms.value
+      z_boson_mass_pdg.value higgs_vev.value ∈
+      Set.Icc (1225 / 10000 : ℝ) (1227 / 10000) ∧
+    (alpha3_inv_mz.disjointFrom alpha2_inv_mz ∧
+     alpha2_inv_mz.disjointFrom alpha1_inv_mz ∧
+     alpha3_inv_mz.disjointFrom alpha1_inv_mz) ∧
+    w_boson_mass_cms.disjointFrom w_boson_mass_cdf ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨af_w7_ew_gut_inverse_couplings_matches_derived.2.1,
+          wboson_w5_custodial_rho_and_running_weinberg_matches_derived.1,
+          wboson_w5_su2_gauge_coupling_and_vev_matches_derived.1,
+          wboson_s988_u1_hypercharge_and_tan_theta_matches_derived.2.2.2.1,
+          ⟨?_, ?_, ?_⟩,
+          cdf_w_mass_as_measurement_disjoint,
+          alpha1InvMZTest_consistent,
+          alpha2InvMZTest_consistent,
+          alpha3InvMZTest_consistent,
+          weakMixingAngleTest_consistent⟩
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [alpha3_inv_mz, alpha2_inv_mz]; norm_num)
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [alpha2_inv_mz, alpha1_inv_mz]; norm_num)
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [alpha3_inv_mz, alpha1_inv_mz]; norm_num)
+
+#check xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
+#check xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
+assert_pure_kernel xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
+assert_pure_kernel xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
+
 end PhysProof

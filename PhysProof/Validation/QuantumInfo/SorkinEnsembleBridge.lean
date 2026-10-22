@@ -147,4 +147,81 @@ assert_pure_kernel sorkin_calibrated_budget_matches_derived
 assert_pure_kernel sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived
 assert_pure_kernel sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived
 
+/-- Constant cycle scale `d > 0` makes `ratioOfMeans` and `meanOfRatios` coincide, while
+under general positive cycle scales the discrepancy equals `scaleCovariance / scaleMean`;
+for `twoCycles`, `scaleCovariance = -3/8` cancels `meanOfRatios = 1/24` (which lies outside
+both `sorkin_kappa_sinha2010.interval` and `SorkinSinhaTest.theoreticalBound`) to recover `0`. -/
+theorem sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
+    {ι : Type*} [Fintype ι] (e : Ensemble ι) (d : ℝ) (hd : 0 < d) :
+    ((∀ i, (e.cycle i).pairScale = d) → e.ratioOfMeans = e.meanOfRatios) ∧
+    ((∀ i, 0 < (e.cycle i).pairScale) →
+      e.ratioOfMeans = e.meanOfRatios + e.scaleCovariance / e.scaleMean) ∧
+    twoCycles.meanOfRatios + twoCycles.scaleCovariance / twoCycles.scaleMean =
+      twoCycles.ratioOfMeans ∧
+    twoCycles.scaleCovariance = -(3 / 8) ∧
+    twoCycles.meanOfRatios ∉ sorkin_kappa_sinha2010.interval ∧
+    twoCycles.meanOfRatios ∉
+      TestablePrediction.theoreticalBound (alpha := SorkinSinhaTest) := by
+  refine ⟨e.constant_scale d hd,
+          e.ratioOfMeans_eq_mean_add_covariance,
+          ?_,
+          averaging_order_counterexample.2.2.2.2,
+          ?_, ?_⟩
+  · rw [averaging_order_counterexample.2.2.2.1,
+        averaging_order_counterexample.2.2.2.2,
+        averaging_order_counterexample.2.1,
+        averaging_order_counterexample.2.2.1]
+    norm_num
+  · rw [averaging_order_counterexample.2.2.2.1]
+    norm_num [Measurement.interval, sorkin_kappa_sinha2010]
+  · change twoCycles.meanOfRatios ∉ Set.Icc (-(1 : ℝ) / 40) (1 / 40)
+    rw [averaging_order_counterexample.2.2.2.1, Set.mem_Icc]
+    norm_num
+
+/-- Opposite-phase Born cycles preserve positive averaged pairwise scale `oppositePhases.scaleMean = 2`
+and `oppositePhases.ratioOfMeans = 0` inside both Kauten 2017 and Sinha 2010 intervals (whereas
+averaging raw readouts first collapses `averagedReadings.pairScale = 0`), and any ensemble within
+the Kauten `3.1 × 10⁻⁵` error budget lies inside both Kauten 2017 and Sinha 2010 intervals and
+their `TestablePrediction` bounds. -/
+theorem sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
+    {ι : Type*} [Fintype ι]
+    (e : Ensemble ι) (a b c : ι → ℂ) (g background eta : ι → ℝ)
+    (herror : ∀ i, ErrorBounds ((ideal (a i) (b i) (c i)).affine (g i) (background i))
+      (e.cycle i) (eta i)) (hscale : 0 < e.scaleMean)
+    (hbudget : 8 * e.average eta / e.scaleMean ≤ 31 / 10 ^ 6) :
+    oppositePhases.scaleMean = 2 ∧
+    oppositePhases.averagedReadings.pairScale = 0 ∧
+    oppositePhases.ratioOfMeans = 0 ∧
+    oppositePhases.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧
+    oppositePhases.ratioOfMeans ∈ sorkin_kappa_sinha2010.interval ∧
+    e.ratioOfMeans ∈ sorkin_kappa_kauten2017.interval ∧
+    e.ratioOfMeans ∈ TestablePrediction.theoreticalBound (alpha := SorkinKautenTest) ∧
+    e.ratioOfMeans ∈ sorkin_kappa_sinha2010.interval ∧
+    e.ratioOfMeans ∈ TestablePrediction.theoreticalBound (alpha := SorkinSinhaTest) := by
+  have hkauten := sorkin_ensemble_calibrated_in_kauten_interval e a b c g background eta
+    herror hscale hbudget
+  have hsinha : e.ratioOfMeans ∈ sorkin_kappa_sinha2010.interval := by
+    have hb := e.calibrated_ratio_bound a b c g background eta herror hscale
+    have hi := abs_le.mp (le_trans hb hbudget)
+    simp only [Measurement.interval, Set.mem_Icc, sorkin_kappa_sinha2010]
+    push_cast
+    constructor <;> linarith [hi.1, hi.2]
+  refine ⟨normalization_order_counterexample.1,
+          normalization_order_counterexample.2.1,
+          normalization_order_counterexample.2.2,
+          ?_, ?_,
+          hkauten,
+          sorkinKautenTest_consistent hkauten,
+          hsinha,
+          sorkinSinhaTest_consistent hsinha⟩
+  · rw [normalization_order_counterexample.2.2]
+    exact sorkin_measurements_both_contain_derived_zero.1
+  · rw [normalization_order_counterexample.2.2]
+    exact sorkin_measurements_both_contain_derived_zero.2
+
+#check sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
+#check sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
+assert_pure_kernel sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
+assert_pure_kernel sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
+
 end PhysProof

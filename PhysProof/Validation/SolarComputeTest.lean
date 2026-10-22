@@ -599,4 +599,105 @@ assert_pure_kernel solar_compute_bekenstein_and_surpass_matches_derived
 assert_pure_kernel solar_w5_surpass_power_and_cold_sink_matches_derived
 assert_pure_kernel solar_w5_bekenstein_and_stock_flow_matches_derived
 
+/-- **Derived `M_☉ c² / L_☉` stock-flow horizon `[4.6 × 10²⁰, 4.7 × 10²⁰]` s, photosphere-to-CMB sink ratio `[2117, 2119]`, and `10¹⁹` power-interval separation lock.**
+    Connects `solar_luminosity_measurement` (`sunRadiatedPower.watts`) to the rest-energy stock
+    integration horizon `restEnergy_is_radiated_over_1e20_seconds`, locks the cold-to-photospheric
+    Landauer rate ratio `[2000, 2200]` (`sink_rate_ratio_bracket`) to the exact temperature quotient
+    `T_eff / T_CMB ∈ [2117, 2119]`, and proves a `10¹⁹` separation across the full 1σ intervals of
+    `energy_to_surpass_biosphere_measurement` and `solar_luminosity_measurement`. -/
+theorem solar_s989_stock_flow_horizon_and_sink_ratio_matches_derived :
+    ((InformationThermodynamics.sunRadiatedPower.overHorizon
+        (46 * 10 ^ 19) (by norm_num)).joules ≤
+      InformationThermodynamics.sunRestEnergyStock.joules ∧
+     InformationThermodynamics.sunRestEnergyStock.joules ≤
+      (InformationThermodynamics.sunRadiatedPower.overHorizon
+        (47 * 10 ^ 19) (by norm_num)).joules) ∧
+    (2000 * sun_landauer_rate_measurement.value ≤
+      InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s ∧
+     InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s ≤
+      2200 * sun_landauer_rate_measurement.value) ∧
+    InformationThermodynamics.solarTeff_K /
+      InformationThermodynamics.sinkTemperature_CMB.hi ∈ Set.Icc (2117 : ℚ) 2119 ∧
+    InformationThermodynamics.solarTeff_K /
+      InformationThermodynamics.sinkTemperature_CMB.lo ∈ Set.Icc (2117 : ℚ) 2119 ∧
+    solar_luminosity_measurement.value =
+      InformationThermodynamics.sunRadiatedPower.watts ∧
+    (∀ P ∈ energy_to_surpass_biosphere_measurement.interval,
+      ∀ L ∈ solar_luminosity_measurement.interval,
+        (10 : ℝ) ^ 19 * P < L) := by
+  refine ⟨InformationThermodynamics.restEnergy_is_radiated_over_1e20_seconds,
+          by rw [sun_ceiling_locked_to_foundation]
+             exact InformationThermodynamics.sink_rate_ratio_bracket,
+          ?_, ?_,
+          by norm_num [solar_luminosity_measurement,
+                       InformationThermodynamics.sunRadiatedPower,
+                       InformationThermodynamics.solarLuminosity_W],
+          ?_⟩
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.solarTeff_K,
+               InformationThermodynamics.sinkTemperature_CMB]
+    constructor <;> norm_num
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.solarTeff_K,
+               InformationThermodynamics.sinkTemperature_CMB]
+    constructor <;> norm_num
+  · intro P hP L hL
+    rw [Measurement.interval, Set.mem_Icc] at hP hL
+    simp only [energy_to_surpass_biosphere_measurement] at hP
+    simp only [solar_luminosity_measurement] at hL
+    push_cast at hP hL
+    linarith [hP.2, hL.1]
+
+/-- **Derived transcendental `Real.log 2` Landauer luminosity and surpass-power enclosures with 1σ interval `10¹⁹` margin.**
+    Lifts the rational `ln 2` brackets (`Awareness.ln2_lb_lt_log_two`, `Awareness.log_two_lt_ln2_ub`)
+    to prove that the exact real Landauer luminosity product `R_☉ · k_B · T_eff · Real.log 2`
+    lies strictly in `(0.99 · L_☉, L_☉)` and the exact real biosphere surpass power
+    `N_bio · k_B · T_eff · Real.log 2` lies inside `energy_to_surpass_biosphere_measurement.interval`,
+    while every point of `biosphere_neuronal_rate_measurement.interval` scaled by `10¹⁹` sits
+    strictly below every point of `sun_landauer_rate_measurement.interval`. -/
+theorem solar_s989_real_log2_landauer_and_interval_margin_matches_derived :
+    ((99 / 100 : ℝ) * (solar_luminosity_measurement.value : ℝ) <
+      (sun_landauer_rate_measurement.value : ℝ) * (Awareness.kB_J_per_K : ℝ) *
+        (InformationThermodynamics.solarTeff_K : ℝ) * Real.log 2 ∧
+     (sun_landauer_rate_measurement.value : ℝ) * (Awareness.kB_J_per_K : ℝ) *
+        (InformationThermodynamics.solarTeff_K : ℝ) * Real.log 2 <
+      (solar_luminosity_measurement.value : ℝ)) ∧
+    (biosphere_neuronal_rate_measurement.value : ℝ) * (Awareness.kB_J_per_K : ℝ) *
+      (InformationThermodynamics.solarTeff_K : ℝ) * Real.log 2 ∈
+      energy_to_surpass_biosphere_measurement.interval ∧
+    (∀ r_bio ∈ biosphere_neuronal_rate_measurement.interval,
+      ∀ r_sun ∈ sun_landauer_rate_measurement.interval,
+        (10 : ℝ) ^ 19 * r_bio < r_sun) ∧
+    TestablePrediction.isConsistent (alpha := Biosphere_Below_Sun_Compute_Ceiling) ∧
+    ¬ biosphere_neuronal_rate_measurement.consistentWith
+        (Set.Ici ((69 : ℝ) * 10 ^ 44)) := by
+  have hlb : (6931471803 / 10 ^ 10 : ℝ) < Real.log 2 := by
+    simpa [Awareness.ln2_lb] using Awareness.ln2_lb_lt_log_two
+  have hub : Real.log 2 < (6931471808 / 10 ^ 10 : ℝ) := by
+    simpa [Awareness.ln2_ub] using Awareness.log_two_lt_ln2_ub
+  refine ⟨?_, ?_, ?_,
+          biosphere_consistent_below_sun_ceiling,
+          biosphere_below_sun_compute_ceiling_falsified⟩
+  · simp only [solar_luminosity_measurement, sun_landauer_rate_measurement,
+               Awareness.kB_J_per_K, InformationThermodynamics.solarTeff_K]
+    push_cast
+    constructor <;> linarith
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement, Awareness.kB_J_per_K,
+               InformationThermodynamics.solarTeff_K,
+               energy_to_surpass_biosphere_measurement]
+    push_cast
+    constructor <;> linarith
+  · intro r_bio hbio r_sun hsun
+    rw [Measurement.interval, Set.mem_Icc] at hbio hsun
+    simp only [biosphere_neuronal_rate_measurement] at hbio
+    simp only [sun_landauer_rate_measurement] at hsun
+    push_cast at hbio hsun
+    linarith [hbio.2, hsun.1]
+
+#check solar_s989_stock_flow_horizon_and_sink_ratio_matches_derived
+#check solar_s989_real_log2_landauer_and_interval_margin_matches_derived
+assert_pure_kernel solar_s989_stock_flow_horizon_and_sink_ratio_matches_derived
+assert_pure_kernel solar_s989_real_log2_landauer_and_interval_margin_matches_derived
+
 end PhysProof
