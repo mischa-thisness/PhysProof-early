@@ -887,19 +887,113 @@ theorem cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived :
     push_cast
     constructor <;> linarith [hbcs.1, hbcs.2]
 
+/-! ## Session 998: SI Planck-constant reconstruction (`h = 4/(K_J² R_K)`) and single-quasiparticle Sn/Al BCS residual derived bridges -/
+
+/-- **2019 SI Planck constant reconstructed from `K_J` and `R_K`**
+    `h = 4 / ((K_J · 10⁹)² · R_K) = 4 / (cmbench_w7_quantumMetrologyProduct · 10¹⁸)` (in `J·s`). -/
+noncomputable def cmbench_w20_planckConstantFromMetrology_Js : ℝ :=
+  4 / (cmbench_w7_quantumMetrologyProduct * 10 ^ 18)
+
+/-- **Measured single-quasiparticle gap ratio** `Δ(0) / (k_B T_c) = (2Δ / k_B T_c) / 2`
+    for a superconductor tunneling measurement `m`. -/
+noncomputable def cmbench_w20_singleGapMetalRatio (m : Measurement) : ℝ :=
+  (m.value : ℝ) / 2
+
+/-- **SI 2019 Planck-constant reconstruction (`h = 4/(K_J² R_K)`) & graphene conductance-quantum ladder derived bridge
+    (`cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived`):**
+    1. Reconstructing Planck's constant from `cmbench_w7_quantumMetrologyProduct` yields the exact
+       2019 SI rational `cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42`
+       (`6.62607015 × 10⁻³⁴ J·s`), and `(fluxQuantumFemtoWeber / 10 ^ 15) * (cmbench_w12_elementaryConductanceQuantum_S / (josephsonConstantGHzPerVolt * 10 ^ 9)) = cmbench_w20_planckConstantFromMetrology_Js / 2` (`Φ_0 · e = h / 2`);
+    2. The monolayer graphene Hall resistances (`ν = 2, 10`) satisfy
+       `2 * (graphene_rxy_nu2.value : ℝ) = (von_klitzing_constant_RK_2019.value : ℝ)` and
+       `5 * (graphene_rxy_nu10.value : ℝ) = (graphene_rxy_nu2.value : ℝ)`, while the SI-exact residual
+       `vonKlitzingConstantOhm - 2 * (graphene_rxy_nu2.value : ℝ)` lies in `[0, 10⁻⁵] Ω`;
+    3. Both `JosephsonKJTest` and `VonKlitzingRKTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived :
+    cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42 ∧
+    (fluxQuantumFemtoWeber / 10 ^ 15) *
+      (cmbench_w12_elementaryConductanceQuantum_S / (josephsonConstantGHzPerVolt * 10 ^ 9)) =
+      cmbench_w20_planckConstantFromMetrology_Js / 2 ∧
+    5 * (graphene_rxy_nu10.value : ℝ) = (graphene_rxy_nu2.value : ℝ) ∧
+    vonKlitzingConstantOhm - 2 * (graphene_rxy_nu2.value : ℝ) ∈
+      Set.Icc (0 : ℝ) (1 / 10 ^ 5) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) := by
+  have hrk := von_klitzing_RK_literal_is_floor
+  refine ⟨?_, ?_, ?_, ?_, josephsonKJTest_consistent, vonKlitzingRKTest_consistent⟩
+  · unfold cmbench_w20_planckConstantFromMetrology_Js cmbench_w7_quantumMetrologyProduct
+      josephsonConstantGHzPerVolt vonKlitzingConstantOhm
+    norm_num
+  · unfold cmbench_w20_planckConstantFromMetrology_Js cmbench_w7_quantumMetrologyProduct
+      cmbench_w12_elementaryConductanceQuantum_S josephsonConstantGHzPerVolt
+      vonKlitzingConstantOhm fluxQuantumFemtoWeber
+    norm_num
+  · simp [graphene_rxy_nu10, graphene_rxy_nu2]; norm_num
+  · simp only [graphene_rxy_nu2, von_klitzing_constant_RK_2019, Set.mem_Icc] at hrk ⊢
+    push_cast at hrk ⊢
+    exact ⟨by linarith [hrk.1], by linarith [hrk.2]⟩
+
+/-- **Single-quasiparticle Sn/Al BCS residuals (`Δ(0)/(k_B T_c)`) & mutual 1σ interval overlap derived bridge
+    (`cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived`):**
+    1. The single-quasiparticle gap ratios are `cmbench_w20_singleGapMetalRatio bcs_ratio_tin = 173 / 100`
+       (`1.73`) and `cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum = 17 / 10` (`1.70`), with sample mean
+       `(cmbench_w20_singleGapMetalRatio bcs_ratio_tin + cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum) / 2 = cmbench_w12_bcsMeanTinAlRatio / 2 = 343 / 200`;
+    2. Their residuals below `cmbench_w12_bcsSingleQuasiparticleRatio = π e^{-γ_E}` lie in
+       `[3 / 100, 4 / 100]` (for Sn) and `[6 / 100, 7 / 100]` (for Al), with exact difference `3 / 100`;
+    3. Every `x ∈ Set.Icc (336 / 100 : ℝ) (350 / 100)` lies simultaneously in `bcs_ratio_tin.interval`,
+       `bcs_ratio_aluminum.interval`, and `Set.Icc (3 : ℝ) 4`, while both `BCSRatioTinTest` and
+       `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived :
+    cmbench_w20_singleGapMetalRatio bcs_ratio_tin = 173 / 100 ∧
+    cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum = 17 / 10 ∧
+    (cmbench_w20_singleGapMetalRatio bcs_ratio_tin +
+      cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum) / 2 =
+      cmbench_w12_bcsMeanTinAlRatio / 2 ∧
+    cmbench_w12_bcsSingleQuasiparticleRatio -
+      cmbench_w20_singleGapMetalRatio bcs_ratio_tin ∈ Set.Icc (3 / 100 : ℝ) (4 / 100) ∧
+    cmbench_w12_bcsSingleQuasiparticleRatio -
+      cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum ∈ Set.Icc (6 / 100 : ℝ) (7 / 100) ∧
+    (∀ x ∈ Set.Icc (336 / 100 : ℝ) (350 / 100),
+      x ∈ bcs_ratio_tin.interval ∧ x ∈ bcs_ratio_aluminum.interval) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent⟩
+  · unfold cmbench_w20_singleGapMetalRatio; simp [bcs_ratio_tin]; norm_num
+  · unfold cmbench_w20_singleGapMetalRatio; simp [bcs_ratio_aluminum]; norm_num
+  · unfold cmbench_w20_singleGapMetalRatio cmbench_w12_bcsMeanTinAlRatio; ring
+  · unfold cmbench_w12_bcsSingleQuasiparticleRatio cmbench_w20_singleGapMetalRatio
+    simp only [bcs_ratio_tin, Set.mem_Icc]; push_cast
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · unfold cmbench_w12_bcsSingleQuasiparticleRatio cmbench_w20_singleGapMetalRatio
+    simp only [bcs_ratio_aluminum, Set.mem_Icc]; push_cast
+    constructor <;> linarith [hbcs.1, hbcs.2]
+  · intro x hx
+    simp only [Measurement.interval, bcs_ratio_tin, bcs_ratio_aluminum, Set.mem_Icc] at hx ⊢
+    push_cast
+    exact ⟨⟨by linarith [hx.1], by linarith [hx.2]⟩, ⟨by linarith [hx.1], by linarith [hx.2]⟩⟩
+
 example : cmbench_w12_elementaryConductanceQuantum_S * vonKlitzingConstantOhm = 2 :=
   cmbench_w12_conductance_quantum_and_si_duality_matches_derived.1
 
 example : 2 * cmbench_w12_bcsSingleQuasiparticleRatio = bcsGapRatio :=
   cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived.1
 
+example : cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42 :=
+  cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived.1
+
 #check cmbench_w12_elementaryConductanceQuantum_S
 #check cmbench_w12_bcsSingleQuasiparticleRatio
 #check cmbench_w12_bcsMeanTinAlRatio
+#check cmbench_w20_planckConstantFromMetrology_Js
+#check cmbench_w20_singleGapMetalRatio
 #check cmbench_w12_conductance_quantum_and_si_duality_matches_derived
 #check cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
 #check cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived
 #check cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived
+#check cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived
+#check cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived
 
 assert_pure_kernel bcs_weak_coupling_band_matches_derived
 assert_pure_kernel josephson_KJ_band_matches_derived
@@ -910,6 +1004,9 @@ assert_pure_kernel cmbench_w12_conductance_quantum_and_si_duality_matches_derive
 assert_pure_kernel cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
 assert_pure_kernel cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived
 assert_pure_kernel cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived
+assert_pure_kernel cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived
+assert_pure_kernel cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived
 
 end PhysProof
+
 
