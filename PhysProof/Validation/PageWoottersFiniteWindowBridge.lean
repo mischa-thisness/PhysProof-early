@@ -160,6 +160,56 @@ theorem pw_win_s987_single_period_exact_and_short_complement_matches_derived
   · linarith [short_window_masses.1, short_window_masses.2.1, hsum]
   · linarith [short_window_masses.2.1, short_window_masses.2.2]
 
+/-- Derived short-window H-branch conditional probability, binary conditional normalization, and second-clock-branch joint probabilities. -/
+theorem pw_win_s991_short_window_complement_conditional_and_second_branch_matches_derived :
+    windowConditional 0 (Real.pi / 4) 0 0 0 = Real.pi / (4 * Real.pi + 8) ∧
+    windowConditional 0 (Real.pi / 4) 0 0 0 + windowConditional 0 (Real.pi / 4) 0 0 1 = 1 ∧
+    windowJoint 0 (Real.pi / 4) 0 (1, 0) = 3 / 16 - 1 / (2 * Real.pi) ∧
+    windowJoint 0 (Real.pi / 4) 0 (1, 1) = 1 / 16 := by
+  have hpi : (Real.pi : ℝ) ≠ 0 := ne_of_gt Real.pi_pos
+  have hden : (4 * Real.pi + 8 : ℝ) ≠ 0 := by linarith [Real.pi_pos]
+  have hhh : windowJoint 0 (Real.pi / 4) 0 (0, 0) = 1 / 16 :=
+    (pw_win_s987_single_period_exact_and_short_complement_matches_derived 0 0 0 0).2.1
+  have hcond0 : windowConditional 0 (Real.pi / 4) 0 0 0 = Real.pi / (4 * Real.pi + 8) := by
+    unfold windowConditional
+    rw [hhh, short_window_masses.2.1]
+    field_simp
+    ring
+  have h10 : windowJoint 0 (Real.pi / 4) 0 (1, 0) = 3 / 16 - 1 / (2 * Real.pi) := by
+    have hL : Real.pi / 4 ≠ 0 := by positivity
+    rw [windowJoint_formula _ _ _ _ _ hL]
+    norm_num [center, clockSign, systemSign, short_cos_two, short_cos_four]
+    ring
+  have hsum1 : windowClock 0 (Real.pi / 4) 0 1 =
+      windowJoint 0 (Real.pi / 4) 0 (1, 0) + windowJoint 0 (Real.pi / 4) 0 (1, 1) := by
+    unfold windowClock
+    exact Fin.sum_univ_two _
+  refine ⟨hcond0, ?_, h10, ?_⟩
+  · rw [hcond0, short_window_control.2.2.1]
+    field_simp
+    ring
+  · linarith [short_window_masses.2.2, h10, hsum1]
+
+/-- Derived length-64 tightened conditional and joint window error bounds, clock marginal lower bound, and 3-period exact average recovery. -/
+theorem pw_win_s991_length64_tightened_bounds_and_three_periods_matches_derived
+    (a δ : ℝ) (b j : Fin 2) :
+    63 / 256 ≤ windowClock a 64 δ b ∧
+    |windowConditional a 64 δ b j - conditional δ b j| ≤ 17 / 504 ∧
+    |windowJoint a 64 δ (b, j) - averagedJoint δ (b, j)| ≤ 9 / 2048 ∧
+    windowJoint a (6 * Real.pi) δ (b, j) = averagedJoint δ (b, j) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h := (windowClock_lower a 64 δ b (by norm_num)).2
+    norm_num at h
+    exact h
+  · have h := windowConditional_error a 64 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowJoint_error a 64 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · simpa only [Nat.cast_ofNat, show (3 : ℝ) * (2 * Real.pi) = 6 * Real.pi by ring] using
+      full_periods_exact a δ 3 (by norm_num) b j
+
 #check length32_certificate
 #check short_window_control
 #check pw_finite_window_length32_matches_derived
@@ -168,6 +218,8 @@ theorem pw_win_s987_single_period_exact_and_short_complement_matches_derived
 #check pw_win_w6_short_window_masses_matches_derived
 #check pw_win_s987_length32_raw_joint_and_clock_error_matches_derived
 #check pw_win_s987_single_period_exact_and_short_complement_matches_derived
+#check pw_win_s991_short_window_complement_conditional_and_second_branch_matches_derived
+#check pw_win_s991_length64_tightened_bounds_and_three_periods_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
@@ -178,5 +230,7 @@ assert_pure_kernel pw_win_w6_short_window_departure_matches_derived
 assert_pure_kernel pw_win_w6_short_window_masses_matches_derived
 assert_pure_kernel pw_win_s987_length32_raw_joint_and_clock_error_matches_derived
 assert_pure_kernel pw_win_s987_single_period_exact_and_short_complement_matches_derived
+assert_pure_kernel pw_win_s991_short_window_complement_conditional_and_second_branch_matches_derived
+assert_pure_kernel pw_win_s991_length64_tightened_bounds_and_three_periods_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge
