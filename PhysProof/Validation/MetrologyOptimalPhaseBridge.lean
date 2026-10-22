@@ -164,6 +164,67 @@ theorem met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived 
   · rw [hv, hunit.2]
     norm_num
 
+/-- Derived rational enclosure of the excess-noise root scale at stored visibility and exact shifted-optimum benchmark at (η = 50/77, V = 4/5). -/
+theorem met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived :
+    (13657 / 20000 : ℝ) ≤ rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) ∧
+    rootScale (excessA (3/4) (41/50)) (excessB (3/4) (41/50)) ≤ 13757 / 20000 ∧
+    optimalSine (50/77) (4/5) = -1 / 3 ∧
+    informationPerPhoton 4 (50/77) (4/5) (optimalPhase 4 (50/77) (4/5)) = 160 / 121 ∧
+    informationPerPhoton 4 (50/77) (4/5) 0 <
+      informationPerPhoton 4 (50/77) (4/5) (optimalPhase 4 (50/77) (4/5)) := by
+  set a : ℝ := excessA (3/4) (41/50)
+  set b : ℝ := excessB (3/4) (41/50)
+  set r : ℝ := Real.sqrt (a^2 - b^2)
+  have ha : a = 7457 / 10000 := by norm_num [a, excessA]
+  have hb : b = 41 / 100 := by norm_num [b, excessB]
+  have hr_lo : (62 / 100 : ℝ) ≤ r := by
+    rw [show (62 / 100 : ℝ) = Real.sqrt ((62 / 100 : ℝ)^2) by
+      symm; exact Real.sqrt_sq (by norm_num)]
+    apply Real.sqrt_le_sqrt
+    rw [ha, hb]
+    norm_num
+  have hr_hi : r ≤ 63 / 100 := by
+    rw [show (63 / 100 : ℝ) = Real.sqrt ((63 / 100 : ℝ)^2) by
+      symm; exact Real.sqrt_sq (by norm_num)]
+    apply Real.sqrt_le_sqrt
+    rw [ha, hb]
+    norm_num
+  refine ⟨?_, ?_, shifted_optimum_control.1, shifted_optimum_control.2.1, shifted_optimum_control.2.2⟩
+  · change (13657 / 20000 : ℝ) ≤ (a + r) / 2
+    linarith
+  · change (a + r) / 2 ≤ 13757 / 20000
+    linarith
+
+/-- Derived tight rational enclosure of the optimal sine bias at stored visibility and joint Nagata visibility/sensitivity benchmark consistency. -/
+theorem met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived :
+    -(4100 / 13657 : ℝ) ≤ optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ) ∧
+    optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ) ≤ -(4100 / 13757 : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hv : (nagata_four_photon_visibility.value : ℝ) = 41 / 50 := by
+    norm_num [nagata_four_photon_visibility]
+  have hroot := met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived
+  set a : ℝ := excessA (3/4) (41/50)
+  set b : ℝ := excessB (3/4) (41/50)
+  set r : ℝ := Real.sqrt (a^2 - b^2)
+  have hb : b = 41 / 100 := by norm_num [b, excessB]
+  have hden_lo : (13657 / 10000 : ℝ) ≤ a + r := by
+    have h1 : (13657 / 20000 : ℝ) ≤ (a + r) / 2 := hroot.1
+    linarith
+  have hden_hi : a + r ≤ 13757 / 10000 := by
+    have h2 : (a + r) / 2 ≤ 13757 / 20000 := hroot.2.1
+    linarith
+  have hden_pos : 0 < a + r := by linarith
+  refine ⟨?_, ?_, nagataVisibilityTest_consistent, nagataSensitivityTest_consistent⟩
+  · rw [hv]
+    change -(4100 / 13657 : ℝ) ≤ -b / (a + r)
+    rw [hb, neg_div, neg_le_neg_iff, div_le_iff₀ hden_pos]
+    linarith
+  · rw [hv]
+    change -b / (a + r) ≤ -(4100 / 13757 : ℝ)
+    rw [hb, neg_div, neg_le_neg_iff, le_div_iff₀ hden_pos]
+    linarith
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
@@ -171,6 +232,8 @@ theorem met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived 
 #check met_opt_w6_strict_quadrature_improvement_matches_derived
 #check met_opt_s987_excess_coefficients_and_negative_bias_matches_derived
 #check met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived
+#check met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived
+#check met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -181,4 +244,6 @@ assert_pure_kernel met_opt_w6_central_information_bounds_matches_derived
 assert_pure_kernel met_opt_w6_strict_quadrature_improvement_matches_derived
 assert_pure_kernel met_opt_s987_excess_coefficients_and_negative_bias_matches_derived
 assert_pure_kernel met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived
+assert_pure_kernel met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived
+assert_pure_kernel met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge

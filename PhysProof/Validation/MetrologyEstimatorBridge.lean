@@ -199,6 +199,45 @@ theorem met_est_s987_alias_sum_identity_and_data_law_matches_derived
   · rw [aliased_probability]
     linarith [hlb, hgap]
 
+/-- Derived 10-trial calibrated central MSE, correlated repetition error, 10x variance reduction ratio, and inverse central Fisher information identity. -/
+theorem met_est_s991_ten_trial_mse_and_information_identity_matches_derived :
+    meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 1625 / 40344 ∧
+    correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 8125 / 20172 ∧
+    meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
+      (1 / 10 : ℝ) * correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 ∧
+    information (detectorProbability 0) (observedSlope 4 (3/4) (41/50) (1/2) 0 0) = 20172 / 8125 := by
+  have hc10 : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 1625 / 40344 := by
+    rw [central_error 10 (by norm_num)]
+    norm_num
+  have hcorr10 : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 8125 / 20172 :=
+    correlated_error 10 (by norm_num)
+  refine ⟨hc10, hcorr10, ?_, ?_⟩
+  · rw [hc10, hcorr10]
+    norm_num
+  · rw [information_eq (detectorProbability 0) (observedSlope 4 (3/4) (41/50) (1/2) 0 0)
+        (ne_of_gt (probability_regular 0).1) (by linarith [(probability_regular 0).2]),
+      central_calibration.1, central_calibration.2]
+    norm_num
+
+/-- Derived exact single-trial MSE decomposition at quadrature peak π/8, fringe endpoint probabilities, and strict interior regularity of detectorProbability. -/
+theorem met_est_s991_quadrature_peak_mse_and_regular_bounds_matches_derived :
+    detectorProbability (Real.pi / 8) = 273 / 800 ∧
+    detectorProbability (-Real.pi / 8) = 27 / 800 ∧
+    meanSquareError (detectorProbability (Real.pi / 8)) 1 (calibratedEstimator 1) (Real.pi / 8) =
+      (273 / 800 : ℝ) * (527 / 800) / (123 / 200 : ℝ) ^ 2 + (1 / 4 - Real.pi / 8) ^ 2 ∧
+    (∀ phi : ℝ, 0 < detectorProbability phi ∧ detectorProbability phi < 1) := by
+  have hp_pos : detectorProbability (Real.pi / 8) = 273 / 800 := by
+    dsimp [detectorProbability, observedProbability, clickProbability, responseGain, eventProbability]
+    rw [show 4 * (Real.pi / 8) = Real.pi / 2 by ring, Real.sin_pi_div_two]
+    norm_num
+  have hp_neg : detectorProbability (-Real.pi / 8) = 27 / 800 := by
+    dsimp [detectorProbability, observedProbability, clickProbability, responseGain, eventProbability]
+    rw [show 4 * (-Real.pi / 8) = -(Real.pi / 2) by ring, Real.sin_neg, Real.sin_pi_div_two]
+    norm_num
+  refine ⟨hp_pos, hp_neg, ?_, probability_regular⟩
+  rw [exact_error 1 (by norm_num) (Real.pi / 8), hp_pos]
+  norm_num
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -213,6 +252,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check met_est_w6_correlated_vs_alias_mse_matches_derived
 #check met_est_s987_calibration_parameters_and_local_unbiasedness_matches_derived
 #check met_est_s987_alias_sum_identity_and_data_law_matches_derived
+#check met_est_s991_ten_trial_mse_and_information_identity_matches_derived
+#check met_est_s991_quadrature_peak_mse_and_regular_bounds_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -232,4 +273,6 @@ assert_pure_kernel met_est_w6_exact_phase_mse_matches_derived
 assert_pure_kernel met_est_w6_correlated_vs_alias_mse_matches_derived
 assert_pure_kernel met_est_s987_calibration_parameters_and_local_unbiasedness_matches_derived
 assert_pure_kernel met_est_s987_alias_sum_identity_and_data_law_matches_derived
+assert_pure_kernel met_est_s991_ten_trial_mse_and_information_identity_matches_derived
+assert_pure_kernel met_est_s991_quadrature_peak_mse_and_regular_bounds_matches_derived
 end PhysProof.MetrologyEstimatorBridge
