@@ -350,6 +350,56 @@ theorem hdirac_w6_relativistic_bohr_excess_matches_derived {x : ℝ} (hx : coupl
   refine ⟨by linarith [h1.1], by linarith [h2.1], by linarith [h3.1], by linarith [h4.1],
     by norm_num, by linarith [hr.1], by linarith [hr.2]⟩
 
+/-- **Derived `2S–6P` centroid fine-structure decomposition and individual `2S–6P_{1/2}`, `2S–6P_{3/2}` transition enclosures.**
+    Proves that the `1:2` weighted centroid `transition26 x` decomposes algebraically into
+    `(scaledBinding x 1 1 - scaledBinding x 4 2) - hdirac_w6_fineStructure6P x / 3` and
+    `(scaledBinding x 1 1 - scaledBinding x 5 1) + 2 * hdirac_w6_fineStructure6P x / 3`,
+    and encloses the individual `2S–6P_{1/2}` and `2S–6P_{3/2}` scaled transitions in
+    width-`10⁻¹²` rational intervals across `couplingBox x`. -/
+theorem hdirac_w14_centroid_fine_structure_decomposition_matches_derived {x : ℝ}
+    (hx : couplingBox x) :
+    transition26 x =
+      (scaledBinding x 1 1 - scaledBinding x 4 2) - hdirac_w6_fineStructure6P x / 3 ∧
+    transition26 x =
+      (scaledBinding x 1 1 - scaledBinding x 5 1) + 2 * hdirac_w6_fineStructure6P x / 3 ∧
+    scaledBinding x 1 1 - scaledBinding x 5 1 ∈
+      Set.Icc (111113083439 / 10 ^ 12 : ℝ) (111113083440 / 10 ^ 12) ∧
+    scaledBinding x 1 1 - scaledBinding x 4 2 ∈
+      Set.Icc (111113145074 / 10 ^ 12 : ℝ) (111113145075 / 10 ^ 12) := by
+  have h2 := twoS_binding_bounds hx
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  refine ⟨by unfold transition26 hdirac_w6_fineStructure6P; ring,
+    by unfold transition26 hdirac_w6_fineStructure6P; ring,
+    ⟨by linarith [h2.1, h3.2], by linarith [h2.2, h3.1]⟩,
+    ⟨by linarith [h2.1, h4.2], by linarith [h2.2, h4.1]⟩⟩
+
+/-- **Derived Ritz `1S → 2S → 6P` cascade identity, `(1 + transitionRatio x) * transition12 x` reconstruction, and relativistic `4 B(2S) − B(1S)` excess.**
+    Proves that `transition12 x + transition26 x` eliminates the intermediate `2S` state to give
+    `scaledBinding x 0 1 - (scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3`, equals
+    `(1 + transitionRatio x) * transition12 x`, lies in `[486117700936 / 10 ^ 12, 486117700938 / 10 ^ 12]`,
+    and that the Dirac `1S–2S` scaling excess `4 * scaledBinding x 1 1 - scaledBinding x 0 1`
+    lies in `[1664159 / 10 ^ 12, 1664161 / 10 ^ 12]` across `couplingBox x`. -/
+theorem hdirac_w14_ritz_cascade_and_scaling_excess_matches_derived {x : ℝ}
+    (hx : couplingBox x) :
+    transition12 x + transition26 x =
+      scaledBinding x 0 1 - (scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 ∧
+    (1 + transitionRatio x) * transition12 x = transition12 x + transition26 x ∧
+    transition12 x + transition26 x ∈
+      Set.Icc (486117700936 / 10 ^ 12 : ℝ) (486117700938 / 10 ^ 12) ∧
+    4 * scaledBinding x 1 1 - scaledBinding x 0 1 ∈
+      Set.Icc (1664159 / 10 ^ 12 : ℝ) (1664161 / 10 ^ 12) := by
+  have h1 := oneS_binding_bounds hx
+  have h2 := twoS_binding_bounds hx
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  have hp : transition12 x ≠ 0 := ne_of_gt (transition12_pos hx)
+  refine ⟨by unfold transition12 transition26; ring,
+    by unfold transitionRatio; field_simp [hp],
+    ⟨by unfold transition12 transition26; linarith [h1.1, h3.2, h4.2],
+     by unfold transition12 transition26; linarith [h1.2, h3.1, h4.1]⟩,
+    ⟨by linarith [h1.2, h2.1], by linarith [h1.1, h2.2]⟩⟩
+
 #check transitionRatio_bounds
 #check centroid_scale_cancels
 #check radial_transition12_matches_derived
@@ -359,6 +409,8 @@ theorem hdirac_w6_relativistic_bohr_excess_matches_derived {x : ℝ} (hx : coupl
 #check hdirac_w6_constructed_levels_ratio_matches_derived
 #check hdirac_w6_radial_transition26_enclosure_matches_derived
 #check hdirac_w6_relativistic_bohr_excess_matches_derived
+#check hdirac_w14_centroid_fine_structure_decomposition_matches_derived
+#check hdirac_w14_ritz_cascade_and_scaling_excess_matches_derived
 example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
   apply alpha_envelope_in_couplingBox <;> norm_num
 
@@ -371,4 +423,7 @@ assert_pure_kernel hdirac_w6_fine_structure_6p_matches_derived
 assert_pure_kernel hdirac_w6_constructed_levels_ratio_matches_derived
 assert_pure_kernel hdirac_w6_radial_transition26_enclosure_matches_derived
 assert_pure_kernel hdirac_w6_relativistic_bohr_excess_matches_derived
+assert_pure_kernel hdirac_w14_centroid_fine_structure_decomposition_matches_derived
+assert_pure_kernel hdirac_w14_ritz_cascade_and_scaling_excess_matches_derived
 end PhysProof.CoulombDirac
+

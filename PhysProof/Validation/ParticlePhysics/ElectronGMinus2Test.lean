@@ -736,6 +736,79 @@ theorem eg2_quadrature_tension_window_and_falsification_matches_derived :
   · simp only [electron_ae_measured, electron_ae_qed]
     push_cast; norm_num
 
+/-- **Derived gyromagnetic difference linearity `g(a) - g(b) = 2(a - b)`, 5-loop vs Fan 2023 `g`-shift `204 × 10⁻¹⁴`, and `10⁻¹²` `g`-factor enclosures.**
+    Proves that `eg2_electronGFactor a - eg2_electronGFactor b = 2 * (a - b)`, that the
+    5-loop QED vs Fan 2023 gyromagnetic discrepancy is `204 / 10 ^ 14`, and that
+    `g_meas` and `g_qed` lie in adjacent bilateral rational intervals of width `10⁻¹²`
+    alongside `ElectronGMinus2Test` consistency. -/
+theorem eg2_w14_gyromagnetic_factor_window_and_shift_matches_derived :
+    (∀ a b : ℝ, eg2_electronGFactor a - eg2_electronGFactor b = 2 * (a - b)) ∧
+    eg2_electronGFactor electron_ae_qed.value -
+      eg2_electronGFactor electron_ae_measured.value = 204 / 10 ^ 14 ∧
+    eg2_electronGFactor electron_ae_measured.value ∈
+      Set.Icc (2002319304361 / 10 ^ 12 : ℝ) (2002319304362 / 10 ^ 12) ∧
+    eg2_electronGFactor electron_ae_qed.value ∈
+      Set.Icc (2002319304363 / 10 ^ 12 : ℝ) (2002319304364 / 10 ^ 12) ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) := by
+  refine ⟨fun a b => by unfold eg2_electronGFactor; ring,
+    by unfold eg2_electronGFactor; simp [electron_ae_qed, electron_ae_measured]; norm_num,
+    by unfold eg2_electronGFactor; rw [Set.mem_Icc]; simp [electron_ae_measured]; norm_num,
+    by unfold eg2_electronGFactor; rw [Set.mem_Icc]; simp [electron_ae_qed]; norm_num,
+    electronGMinus2Test_consistent⟩
+
+/-- **Derived pure 3-loop Laporta–Remiddi increment `[147 × 10⁻¹⁰, 149 × 10⁻¹⁰]`, CODATA `α⁻¹` shift `93 × 10⁻⁹`, and 1σ span lock.**
+    Proves the algebraic isolation of the 3-loop QED term `C₃ (α/π)³` from `eg2_w6_threeLoopSum`,
+    brackets that increment in `[147 / 10 ^ 10, 149 / 10 ^ 10]`, and links the exact
+    CODATA 2022 vs 2018 inverse fine-structure shift `93 / 10 ^ 9` and combined 1σ
+    uncertainty span `36 / 10 ^ 14` to the `electron_ae_qed` consistency witness. -/
+theorem eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived :
+    eg2_w6_threeLoopSum -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 ∧
+    eg2_w6_threeLoopSum -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (147 / 10 ^ 10 : ℝ) (149 / 10 ^ 10) ∧
+    (alpha_inverse_codata2022.value : ℝ) - alpha_inverse_codata2018.value = 93 / 10 ^ 9 ∧
+    (electron_ae_measured.uncertainty : ℝ) + electron_ae_qed.uncertainty = 36 / 10 ^ 14 ∧
+    electron_ae_qed.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000)) := by
+  have hinc : eg2_w6_threeLoopSum -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 := by
+    unfold eg2_w6_threeLoopSum; ring
+  have hα : alphaCODATA2022 = 10 ^ 9 / 137035999177 := by
+    unfold alphaCODATA2022
+    simp only [alpha_inverse_codata2022]
+    push_cast
+    norm_num
+  have hπpos : (0 : ℝ) < Real.pi := Real.pi_pos
+  have hπ3pos : (0 : ℝ) < Real.pi ^ 3 := by positivity
+  have h3_lo : (147 / 10 ^ 10 : ℝ) ≤
+      (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 := by
+    rw [div_pow, ← mul_div_assoc, le_div_iff₀ hπ3pos, hα]
+    simp only [eg2_w6_qedThreeLoopCoeff]
+    push_cast
+    have hπu := Real.pi_lt_d6
+    have hπ_nonneg : (0 : ℝ) ≤ Real.pi := Real.pi_pos.le
+    have hπ3_bound := pow_le_pow_left₀ hπ_nonneg hπu.le 3
+    linarith
+  have h3_hi : (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 ≤
+      149 / 10 ^ 10 := by
+    rw [div_pow, ← mul_div_assoc, div_le_iff₀ hπ3pos, hα]
+    simp only [eg2_w6_qedThreeLoopCoeff]
+    push_cast
+    have hπl := Real.pi_gt_d6
+    have hπ3_bound := pow_le_pow_left₀ (by norm_num) hπl.le 3
+    linarith
+  refine ⟨hinc, ?_,
+    by simp [alpha_inverse_codata2022, alpha_inverse_codata2018]; norm_num,
+    by simp [electron_ae_measured, electron_ae_qed]; norm_num,
+    electron_ae_qed_in_bound⟩
+  rw [hinc, Set.mem_Icc]
+  exact ⟨h3_lo, h3_hi⟩
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -753,6 +826,8 @@ theorem eg2_quadrature_tension_window_and_falsification_matches_derived :
 #check eg2_electronGFactor
 #check eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived
 #check eg2_quadrature_tension_window_and_falsification_matches_derived
+#check eg2_w14_gyromagnetic_factor_window_and_shift_matches_derived
+#check eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
@@ -760,5 +835,8 @@ assert_pure_kernel eg2_w6_three_loop_qed_matches_derived
 assert_pure_kernel eg2_w6_alpha_shift_tension_matches_derived
 assert_pure_kernel eg2_dirac_gyromagnetic_and_loop_hierarchy_matches_derived
 assert_pure_kernel eg2_quadrature_tension_window_and_falsification_matches_derived
+assert_pure_kernel eg2_w14_gyromagnetic_factor_window_and_shift_matches_derived
+assert_pure_kernel eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived
 
 end PhysProof
+

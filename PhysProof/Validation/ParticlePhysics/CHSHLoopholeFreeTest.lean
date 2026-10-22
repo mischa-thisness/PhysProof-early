@@ -784,15 +784,74 @@ theorem chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived :
         chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1]
     norm_num
 
+/-- Loophole-free CHSH pull `(S - 2) / σ` in standard deviations above the classical LHV ceiling `2`. -/
+noncomputable def chsh_lf_w14_lhvPull (m : Measurement) : ℝ :=
+  ((m.value : ℝ) - 2) / m.uncertainty
+
+/-- **Derived visibility-deficit identity `1 - V²(S) = (8 - S²)/8`, central visibility brackets, and four-platform consistency.**
+    Proves the algebraic complement relation `1 - chsh_lf_w5_visibilitySq s = (8 - s ^ 2) / 8`,
+    brackets the central squared visibility fraction `S² / 8` for all four loophole-free
+    experiments (`[73/100, 74/100]`, `[70/100, 71/100]`, `[69/100, 70/100]`, `[53/100, 54/100]`),
+    and certifies `TestablePrediction.isConsistent` across all four platforms. -/
+theorem chsh_lf_w14_visibility_headroom_and_central_window_matches_derived :
+    (∀ s : ℝ, 1 - chsh_lf_w5_visibilitySq s = (8 - s ^ 2) / 8) ∧
+    chsh_lf_w5_visibilitySq hensen_chsh.value ∈ Set.Icc (73 / 100 : ℝ) (74 / 100) ∧
+    chsh_lf_w5_visibilitySq shalm_chsh.value ∈ Set.Icc (70 / 100 : ℝ) (71 / 100) ∧
+    chsh_lf_w5_visibilitySq giustina_chsh.value ∈ Set.Icc (69 / 100 : ℝ) (70 / 100) ∧
+    chsh_lf_w5_visibilitySq storz_chsh.value ∈ Set.Icc (53 / 100 : ℝ) (54 / 100) ∧
+    TestablePrediction.isConsistent (alpha := HensenCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) := by
+  refine ⟨fun s => by unfold chsh_lf_w5_visibilitySq; ring,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [hensen_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [shalm_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [giustina_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [storz_chsh]; norm_num,
+    hensenCHSHTest_consistent,
+    shalmCHSHTest_consistent,
+    giustinaCHSHTest_consistent,
+    storzCHSHTest_consistent⟩
+
+/-- **Derived loophole-free LHV significance pulls (`21/10`, `18/5`, `37/9`, `747/33`), strict pull hierarchy, and PR-box/LHV refutations.**
+    Proves the exact rational LHV violation significance `(S - 2)/σ` for all four
+    loophole-free experiments, establishes their strict ascending order
+    `pull(Hensen) < pull(Giustina) < pull(Shalm) < pull(Storz)`, and bundles the
+    refutation of the Popescu–Rohrlich `[4, 4]` box and `[0, 2]` LHV bound. -/
+theorem chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived :
+    chsh_lf_w14_lhvPull hensen_chsh = 21 / 10 ∧
+    chsh_lf_w14_lhvPull giustina_chsh = 18 / 5 ∧
+    chsh_lf_w14_lhvPull shalm_chsh = 37 / 9 ∧
+    chsh_lf_w14_lhvPull storz_chsh = 747 / 33 ∧
+    chsh_lf_w14_lhvPull hensen_chsh < chsh_lf_w14_lhvPull giustina_chsh ∧
+    chsh_lf_w14_lhvPull giustina_chsh < chsh_lf_w14_lhvPull shalm_chsh ∧
+    chsh_lf_w14_lhvPull shalm_chsh < chsh_lf_w14_lhvPull storz_chsh ∧
+    ¬ hensen_chsh.consistentWith (Set.Icc 4 4) ∧
+    ¬ storz_chsh.consistentWith (Set.Icc 0 2) := by
+  refine ⟨by unfold chsh_lf_w14_lhvPull; simp [hensen_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [giustina_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [shalm_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [storz_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [hensen_chsh, giustina_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [giustina_chsh, shalm_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [shalm_chsh, storz_chsh]; norm_num,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [hensen_chsh] at hv,
+    storz_falsifies_lhv⟩
+
 #check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 #check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
 #check chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
 #check chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived
+#check chsh_lf_w14_visibility_headroom_and_central_window_matches_derived
+#check chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived
 example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
   chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
 assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 assert_pure_kernel chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
 assert_pure_kernel chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
 assert_pure_kernel chsh_lf_w6_platform_hierarchy_and_tsirelson_headroom_matches_derived
+assert_pure_kernel chsh_lf_w14_visibility_headroom_and_central_window_matches_derived
+assert_pure_kernel chsh_lf_w14_lhv_pull_hierarchy_and_pr_box_gap_matches_derived
 
 end PhysProof
+
