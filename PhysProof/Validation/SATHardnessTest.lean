@@ -1012,6 +1012,80 @@ theorem sat_hardness_threshold_bracket_and_propagations_matches_derived :
      (by norm_num [sat3_median_decisions_n60_a60])
      (by norm_num [sat3_median_decisions_n60_a60])⟩
 
+/-- **With-replacement clause/formula combinatorics, 1/8 falsification law, and α = 3.0 cell match derived counts.**
+    (1) for every `n : ℕ` and assignment `σ : Fin n → Bool`, `Fintype.card (Clause3 n) = (2 * n) ^ 3`
+    (`card_Clause3`), `(Finset.univ.filter (fun c : Clause3 n => satisfies σ c = false)).card = n ^ 3`
+    (`falsified_card`), and `(Finset.univ.filter (fun c : Clause3 n => satisfies σ c = true)).card = 7 * n ^ 3`
+    (`satisfied_card`), with `Fintype.card (Clause3 60) = 1728000`;
+    (2) for every `n m : ℕ` and `σ : Fin n → Bool`, `Fintype.card (Formula n m) = ((2 * n) ^ 3) ^ m`
+    (`card_formula`), `(Finset.univ.filter (fun F : Formula n m => F.Sat σ)).card = (7 * n ^ 3) ^ m`
+    (`sat_by_card`), and `(satisfiable n m).card ≤ 2 ^ n * (7 * n ^ 3) ^ m` (`satisfiable_card_le`);
+    (3) at `(n, α) = (60, 3.0)`, `sat3_sat_count_n60_a30.value / 200 = 1`, and
+    `sat3_sat_count_n60_a30` and `sat3_sat_fraction_n60_a426` satisfy tight bilateral `.consistentWith`
+    checks. -/
+theorem sat_hardness_clause_and_formula_combinatorics_matches_derived :
+    (∀ (n : ℕ) (σ : Fin n → Bool),
+      Fintype.card (Clause3 n) = (2 * n) ^ 3 ∧
+      (Finset.univ.filter (fun c : Clause3 n => satisfies σ c = false)).card = n ^ 3 ∧
+      (Finset.univ.filter (fun c : Clause3 n => satisfies σ c = true)).card = 7 * n ^ 3) ∧
+    Fintype.card (Clause3 60) = 1728000 ∧
+    (∀ (n m : ℕ) (σ : Fin n → Bool),
+      Fintype.card (Formula n m) = ((2 * n) ^ 3) ^ m ∧
+      (Finset.univ.filter (fun F : Formula n m => F.Sat σ)).card = (7 * n ^ 3) ^ m ∧
+      (satisfiable n m).card ≤ 2 ^ n * (7 * n ^ 3) ^ m) ∧
+    sat3_sat_count_n60_a30.value / 200 = 1 ∧
+    sat3_sat_count_n60_a30.consistentWith (Set.Icc (200 : ℝ) 200) ∧
+    sat3_sat_fraction_n60_a426.consistentWith (Set.Icc (399 / 1000 : ℝ) (541 / 1000)) :=
+  ⟨fun n σ => ⟨card_Clause3 n, falsified_card σ, satisfied_card σ⟩,
+   by rw [card_Clause3]; norm_num,
+   fun n m σ => ⟨card_formula n m, sat_by_card σ, satisfiable_card_le n m⟩,
+   by norm_num [sat3_sat_count_n60_a30],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_sat_count_n60_a30]) (by norm_num [sat3_sat_count_n60_a30]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_sat_fraction_n60_a426]) (by norm_num [sat3_sat_fraction_n60_a426])⟩
+
+/-- **Unit-propagation-to-verify ratio bracket, SAT-vs-UNSAT cost asymmetry, and crossover intervals match derived bounds.**
+    (1) at `(n, m) = (60, 256)` (`α = 4.26`), the median unit-propagation interval `[774, 1174]`
+    strictly exceeds one verifier sweep `sat3_verifyCost 256 = 768`, with propagation-to-verify
+    ratio bracketed in `(1, 2)` and literal-visit search exceeding `100 * sat3_verifyCost 256`
+    (`sat3_search_exceeds_verify_100x`);
+    (2) the UNSAT side at `α = 6.0` is strictly harder than the SAT side at `α = 3.0` on both
+    decisions (`sat3_unsat_side_harder`) and literal visits
+    (`sat3_median_visits_n60_a30.disjointFrom sat3_median_visits_n60_a60`);
+    (3) the three finite-size crossover records `sat3_alpha_half_n20`, `sat3_alpha_half_n60`,
+    and `sat3_alpha_half_n100` and `sat3_median_propagations_n60_a426` satisfy tight bilateral
+    `.consistentWith` checks. -/
+theorem sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived :
+    ((1 : ℚ) <
+      (sat3_median_propagations_n60_a426.value -
+        sat3_median_propagations_n60_a426.uncertainty) / sat3_verifyCost 256 ∧
+     (sat3_median_propagations_n60_a426.value +
+        sat3_median_propagations_n60_a426.uncertainty) / sat3_verifyCost 256 < 2) ∧
+    100 * (sat3_verifyCost 256 : ℚ) <
+      sat3_median_visits_n60_a426.value - sat3_median_visits_n60_a426.uncertainty ∧
+    sat3_median_decisions_n60_a30.disjointFrom sat3_median_decisions_n60_a60 ∧
+    sat3_median_visits_n60_a30.disjointFrom sat3_median_visits_n60_a60 ∧
+    sat3_median_propagations_n60_a426.consistentWith (Set.Icc (774 : ℝ) 1174) ∧
+    sat3_alpha_half_n20.consistentWith (Set.Icc (24749 / 5500 : ℝ) (25651 / 5500)) ∧
+    sat3_alpha_half_n60.consistentWith (Set.Icc (8399 / 2000 : ℝ) (8551 / 2000)) ∧
+    sat3_alpha_half_n100.consistentWith (Set.Icc (8399 / 2000 : ℝ) (8611 / 2000)) :=
+  ⟨⟨by norm_num [sat3_median_propagations_n60_a426, sat3_verifyCost],
+    by norm_num [sat3_median_propagations_n60_a426, sat3_verifyCost]⟩,
+   sat3_search_exceeds_verify_100x,
+   sat3_unsat_side_harder,
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [sat3_median_visits_n60_a30, sat3_median_visits_n60_a60]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_propagations_n60_a426])
+     (by norm_num [sat3_median_propagations_n60_a426]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_alpha_half_n20]) (by norm_num [sat3_alpha_half_n20]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_alpha_half_n60]) (by norm_num [sat3_alpha_half_n60]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_alpha_half_n100]) (by norm_num [sat3_alpha_half_n100])⟩
+
 #check sat_hardness_first_moment_bound_matches_derived
 #check sat_hardness_verify_cost_asymmetry_matches_derived
 #check sat_hardness_phase_transition_profile_matches_derived
@@ -1019,6 +1093,8 @@ theorem sat_hardness_threshold_bracket_and_propagations_matches_derived :
 #check sat_hardness_unsat_descent_and_crossover_matches_derived
 #check sat_hardness_alpha60_first_moment_and_counts_matches_derived
 #check sat_hardness_threshold_bracket_and_propagations_matches_derived
+#check sat_hardness_clause_and_formula_combinatorics_matches_derived
+#check sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
 
 end PhysProof
 
@@ -1053,6 +1129,8 @@ assert_no_sorry sat_hardness_popper_cell_markov_matches_derived
 assert_no_sorry sat_hardness_unsat_descent_and_crossover_matches_derived
 assert_no_sorry sat_hardness_alpha60_first_moment_and_counts_matches_derived
 assert_no_sorry sat_hardness_threshold_bracket_and_propagations_matches_derived
+assert_no_sorry sat_hardness_clause_and_formula_combinatorics_matches_derived
+assert_no_sorry sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -1081,5 +1159,7 @@ assert_pure_kernel sat_hardness_popper_cell_markov_matches_derived
 assert_pure_kernel sat_hardness_unsat_descent_and_crossover_matches_derived
 assert_pure_kernel sat_hardness_alpha60_first_moment_and_counts_matches_derived
 assert_pure_kernel sat_hardness_threshold_bracket_and_propagations_matches_derived
+assert_pure_kernel sat_hardness_clause_and_formula_combinatorics_matches_derived
+assert_pure_kernel sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
 end PhysProof
 -- ============================================================
