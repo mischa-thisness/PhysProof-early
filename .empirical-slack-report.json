@@ -1,9 +1,9 @@
 {
-  "generated": "2026-10-22T09:37:33.094605+00:00",
+  "generated": "2026-10-22T10:32:03.693925+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
-      "DISCRIMINATING": 173,
+      "DISCRIMINATING": 175,
       "WEAK": 98,
       "NON_DISCRIMINATING": 22,
       "UNFALSIFIABLE_BY_WIDTH": 2,
@@ -12,8 +12,8 @@
       "NEGATED_CLAIM": 105,
       "HYPOTHESIS_POSITION": 39
     },
-    "median_approach_margin_decades": 0.6767,
-    "scored_claims": 295,
+    "median_approach_margin_decades": 0.669,
+    "scored_claims": 297,
     "most_discriminating_top10": [
       {
         "name": "HolevoQubitTest",
@@ -435,7 +435,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "2967/1000000000000000000000000",
       "measurement_uncertainty": "1/1000000000000000000000000",
@@ -470,6 +470,11 @@
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 973,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived",
+          "line": 1062,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -483,7 +488,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "206",
       "measurement_uncertainty": "0",
@@ -512,7 +517,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived",
+          "line": 1097,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
@@ -524,7 +536,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "25",
       "measurement_uncertainty": "5",
@@ -553,7 +565,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived",
+          "line": 1098,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
@@ -702,7 +721,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "20",
       "measurement_uncertainty": "2",
@@ -736,6 +755,11 @@
         {
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 970,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived",
+          "line": 1061,
           "site_kind": "consistentWith"
         }
       ]
@@ -7674,7 +7698,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "2967/1000000000000000000000000",
       "measurement_uncertainty": "1/1000000000000000000000000",
@@ -7709,6 +7733,11 @@
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 973,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived",
+          "line": 1062,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -7722,7 +7751,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "206",
       "measurement_uncertainty": "0",
@@ -7751,7 +7780,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived",
+          "line": 1097,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
@@ -7763,7 +7799,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "25",
       "measurement_uncertainty": "5",
@@ -7792,7 +7828,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_s995_hcp_session_task_trials_and_hdm_latency_difference_matches_derived",
+          "line": 1098,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
@@ -7941,7 +7984,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "20",
       "measurement_uncertainty": "2",
@@ -7975,6 +8018,11 @@
         {
           "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
           "line": 970,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived",
+          "line": 1061,
           "site_kind": "consistentWith"
         }
       ]
@@ -8711,6 +8759,82 @@
       "binding_side": "hi",
       "approach_margin": 4.2551,
       "klass": "WEAK"
+    },
+    {
+      "name": "cas_qhe_s995_casimir_areal_work_and_lamoreaux_decca_ratio_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "line": 775,
+      "site_kind": "consistentWith",
+      "measurement": "casimir_force_decca",
+      "bound_raw": "Set.Icc (99 / 100 : \u211d) (101 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "measurement_value": "1",
+      "measurement_uncertainty": "1/200",
+      "measurement_interval": [
+        "199/200",
+        "201/200"
+      ],
+      "bound": [
+        "99/100",
+        "101/100"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/50",
+      "measurement_width": "1/100",
+      "dist_to_lo": "1/200",
+      "dist_to_hi": "1/200",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.301,
+      "approach_margin_raw": -0.301,
+      "binding_side": "lo",
+      "approach_margin": -0.301,
+      "klass": "DISCRIMINATING"
+    },
+    {
+      "name": "cas_res_s995_inferred_gradient_stiffness_reconstruction_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
+      "line": 275,
+      "site_kind": "consistentWith",
+      "measurement": "casimir_force_decca",
+      "bound_raw": "Set.Icc (99 / 100 : \u211d) (101 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "measurement_value": "1",
+      "measurement_uncertainty": "1/200",
+      "measurement_interval": [
+        "199/200",
+        "201/200"
+      ],
+      "bound": [
+        "99/100",
+        "101/100"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/50",
+      "measurement_width": "1/100",
+      "dist_to_lo": "1/200",
+      "dist_to_hi": "1/200",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.301,
+      "approach_margin_raw": -0.301,
+      "binding_side": "lo",
+      "approach_margin": -0.301,
+      "klass": "DISCRIMINATING"
     },
     {
       "name": "JosephsonKJTest",
@@ -13842,7 +13966,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "621/1250",
       "measurement_uncertainty": "1/10000",
@@ -13879,6 +14003,11 @@
           "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
           "line": 680,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
+          "line": 730,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -13892,7 +14021,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "6993/10000",
       "measurement_uncertainty": "1/10000",
@@ -13929,6 +14058,16 @@
           "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
           "line": 682,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
+          "line": 731,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
+          "line": 766,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -13942,7 +14081,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "1431/5000",
       "measurement_uncertainty": "1/10000",
@@ -13976,6 +14115,16 @@
           "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
           "line": 631,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
+          "line": 732,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
+          "line": 765,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -13989,7 +14138,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "477/625",
       "measurement_uncertainty": "1/10000",
@@ -14026,6 +14175,11 @@
           "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
           "line": 681,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
+          "line": 733,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -14039,7 +14193,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "5463/5000",
       "measurement_uncertainty": "1/10000",
@@ -14076,6 +14230,16 @@
           "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
           "line": 683,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
+          "line": 734,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
+          "line": 768,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -14089,7 +14253,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "1863/5000",
       "measurement_uncertainty": "1/10000",
@@ -14122,6 +14286,16 @@
         {
           "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
           "line": 634,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_misallocation_to_signal_odds_and_logistic_inversion_matches_derived",
+          "line": 735,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived",
+          "line": 767,
           "site_kind": "consistentWith"
         }
       ]
@@ -33847,10 +34021,10 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 683,
-    "claims_parsed": 573,
+    "claims_total": 685,
+    "claims_parsed": 575,
     "claims_unparsed": 110,
-    "coverage_pct": 83.89,
+    "coverage_pct": 83.94,
     "findings_count": 106,
     "suppressed_count": 6,
     "containment_violation_count": 0,

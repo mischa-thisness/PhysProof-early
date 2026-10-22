@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T09:37:28.207980+00:00",
+  "generated": "2026-10-22T10:31:58.183612+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -611,6 +611,33 @@
       "statement_preview": "cog_arch_w12_energy_per_cycle_J brain_power_W.value cognitive_cycle_s.value / landauer_energy_310K_J.value \u2208 Set.Icc (3370 / 10 * 10 ^ 18 : \u211a) (3371 / 10 * 10 ^ 18)"
     },
     {
+      "decl": "cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1051,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "power"
+      ],
+      "statement_preview": "cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value / 10 = 1 / 43050000000"
+    },
+    {
+      "decl": "cog_arch_s995_thermal_voltage_linearity_and_spike_energy_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1051,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power], landauer_energy_310K_J [energy]",
+      "tags": [
+        "dimensionless",
+        "energy",
+        "power"
+      ],
+      "statement_preview": "(cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value / 10) / landauer_energy_310K_J.value \u2208 Set.Icc (7829000000 : \u211a) 7830000000"
+    },
+    {
       "decl": "bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
       "line": 725,
@@ -804,6 +831,58 @@
         "time_"
       ],
       "statement_preview": "(ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty = 51 / 2517 \u2227 ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty \u2208 Set.Icc (20 / 1000 : "
+    },
+    {
+      "decl": "gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 754,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_delta_f_220 [dimensionless], gw250114_f_220 [frequency] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "((gw250114_f_220.value : \u211d) / (1 + gw250114_delta_f_220.value) = 4195 / 17 \u2227 ((4195 / 17 : \u211d) \u2208 Set.Icc (2467 / 10 : \u211d) (2468 / 10)) \u2227 ((gw250114_f_220.value : \u211d) / (1 + gw250114_delta_f_220.value)) \u2208"
+    },
+    {
+      "decl": "gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 754,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_delta_tau_220 [dimensionless], gw250114_tau_220 [time_] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "time_"
+      ],
+      "statement_preview": "((gw250114_tau_220.value : \u211d) / (1 + gw250114_delta_tau_220.value) = 409 / 99000 \u2227 ((409 / 99000 : \u211d) \u2208 Set.Icc (413 / 100000 : \u211d) (414 / 100000)) \u2227 ((gw250114_tau_220.value : \u211d) / (1 + gw250114_delta"
+    },
+    {
+      "decl": "gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 787,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_s995_dampingToFreqRatio (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) = 1000000 / 1029453"
+    },
+    {
+      "decl": "gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 787,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_s995_dampingToFreqRatio (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) \u2208 Set.Icc (971 / 1000 : \u211d) (972 / 1000)"
     },
     {
       "decl": "proton_mass_chain_exact_gap",
@@ -1990,15 +2069,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 19506,
+    "statements_scanned": 19570,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 175,
+    "findings_total": 181,
     "by_severity": {
-      "medium": 55,
-      "high": 45,
+      "medium": 58,
+      "high": 48,
       "informational": 75
     },
-    "gating_findings": 45
+    "gating_findings": 48
   }
 }
