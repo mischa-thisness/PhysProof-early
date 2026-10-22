@@ -653,9 +653,86 @@ theorem mermin_ghz_pan_gap_and_ratio_matches_derived :
 
 #check mermin_ghz_stabilizer_decomp_matches_derived
 #check mermin_ghz_pan_gap_and_ratio_matches_derived
+
+/-- **Derived joint-measurability commutation algebra, involutions, and three-node consistency.**
+    (1) the four three-qubit Mermin observables `XYY, YXY, YYX, XXX` pairwise commute and
+    square to `1`;
+    (2) the operator norm is sandwiched at the ideal quantum benchmark value:
+    `‖merminOp‖ ≤ (mermin_ghz_qm_ideal.value : ℝ) ∧ (mermin_ghz_qm_ideal.value : ℝ) ≤ ‖merminOp‖`;
+    (3) all three `TestablePrediction` instances (`MerminGHZTest`, `MerminGHZQMIdealTest`,
+    `MerminGHZLHVCeilingTest`) satisfy `TestablePrediction.isConsistent`. -/
+theorem mermin_ghz_commuting_involutions_and_bounds_matches_derived :
+    Commute Quantum.MerminGHZ.XYY Quantum.MerminGHZ.YXY ∧
+    Commute Quantum.MerminGHZ.XYY Quantum.MerminGHZ.YYX ∧
+    Commute Quantum.MerminGHZ.YXY Quantum.MerminGHZ.YYX ∧
+    Commute Quantum.MerminGHZ.XYY Quantum.MerminGHZ.XXX ∧
+    Commute Quantum.MerminGHZ.YXY Quantum.MerminGHZ.XXX ∧
+    Commute Quantum.MerminGHZ.YYX Quantum.MerminGHZ.XXX ∧
+    Quantum.MerminGHZ.XYY * Quantum.MerminGHZ.XYY = 1 ∧
+    Quantum.MerminGHZ.YXY * Quantum.MerminGHZ.YXY = 1 ∧
+    Quantum.MerminGHZ.YYX * Quantum.MerminGHZ.YYX = 1 ∧
+    Quantum.MerminGHZ.XXX * Quantum.MerminGHZ.XXX = 1 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ≤ (mermin_ghz_qm_ideal.value : ℝ) ∧
+    (mermin_ghz_qm_ideal.value : ℝ) ≤ ‖Quantum.MerminGHZ.merminOp‖ ∧
+    TestablePrediction.isConsistent (alpha := MerminGHZTest) ∧
+    TestablePrediction.isConsistent (alpha := MerminGHZQMIdealTest) ∧
+    TestablePrediction.isConsistent (alpha := MerminGHZLHVCeilingTest) := by
+  have hval : (mermin_ghz_qm_ideal.value : ℝ) = 4 := by
+    norm_num [mermin_ghz_qm_ideal]
+  refine ⟨Quantum.MerminGHZ.XYY_YXY_commute,
+    Quantum.MerminGHZ.XYY_YYX_commute,
+    Quantum.MerminGHZ.YXY_YYX_commute,
+    Quantum.MerminGHZ.XYY_XXX_commute,
+    Quantum.MerminGHZ.YXY_XXX_commute,
+    Quantum.MerminGHZ.YYX_XXX_commute,
+    Quantum.MerminGHZ.XYY_sq,
+    Quantum.MerminGHZ.YXY_sq,
+    Quantum.MerminGHZ.YYX_sq,
+    Quantum.MerminGHZ.XXX_sq, ?_, ?_,
+    merminGHZTest_consistent,
+    merminGHZQMIdealTest_consistent,
+    merminGHZLHVCeilingTest_consistent⟩
+  · rw [hval]; exact Quantum.MerminGHZ.norm_merminOp_le_four
+  · rw [hval]; exact Quantum.MerminGHZ.four_le_norm_merminOp
+
+/-- **Derived two-sided deterministic LHV bound and Pan 1σ margins from both walls.**
+    (1) for every deterministic ±1 assignment `x₁, x₂, x₃, y₁, y₂, y₃ ∈ {1, -1}`,
+    `|x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃| ≤ (mermin_ghz_lhv_ceiling.value : ℝ)`;
+    (2) the Pan et al. 2000 1σ lower edge exceeds `(mermin_ghz_lhv_ceiling.value : ℝ)` by
+    `74 / 100`, while the 1σ upper edge has headroom `108 / 100` below `‖merminOp‖`;
+    (3) `mermin_ghz_pan_2000` is disjoint from `mermin_ghz_lhv_ceiling`. -/
+theorem mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived :
+    (∀ x₁ x₂ x₃ y₁ y₂ y₃ : ℝ,
+      (x₁ = 1 ∨ x₁ = -1) → (x₂ = 1 ∨ x₂ = -1) → (x₃ = 1 ∨ x₃ = -1) →
+      (y₁ = 1 ∨ y₁ = -1) → (y₂ = 1 ∨ y₂ = -1) → (y₃ = 1 ∨ y₃ = -1) →
+      |x₁ * y₂ * y₃ + y₁ * x₂ * y₃ + y₁ * y₂ * x₃ - x₁ * x₂ * x₃| ≤
+        (mermin_ghz_lhv_ceiling.value : ℝ)) ∧
+    (mermin_ghz_pan_2000.value : ℝ) - mermin_ghz_pan_2000.uncertainty -
+      (mermin_ghz_lhv_ceiling.value : ℝ) = 74 / 100 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ -
+      ((mermin_ghz_pan_2000.value : ℝ) + mermin_ghz_pan_2000.uncertainty) = 108 / 100 ∧
+    mermin_ghz_pan_2000.disjointFrom mermin_ghz_lhv_ceiling := by
+  refine ⟨?_, by norm_num [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling], ?_,
+    mermin_pan_disjoint_lhv⟩
+  · intro x₁ x₂ x₃ y₁ y₂ y₃ h1 h2 h3 h4 h5 h6
+    have hval : (mermin_ghz_lhv_ceiling.value : ℝ) = 2 := by
+      norm_num [mermin_ghz_lhv_ceiling]
+    rw [hval]
+    exact abs_le.mpr
+      ⟨Quantum.MerminGHZ.mermin_lhv_neg_two_le x₁ x₂ x₃ y₁ y₂ y₃ h1 h2 h3 h4 h5 h6,
+        Quantum.MerminGHZ.mermin_lhv_le_two x₁ x₂ x₃ y₁ y₂ y₃ h1 h2 h3 h4 h5 h6⟩
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    norm_num [mermin_ghz_pan_2000]
+
+#check mermin_ghz_commuting_involutions_and_bounds_matches_derived
+#check mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
 assert_no_sorry mermin_ghz_stabilizer_decomp_matches_derived
 assert_no_sorry mermin_ghz_pan_gap_and_ratio_matches_derived
+assert_no_sorry mermin_ghz_commuting_involutions_and_bounds_matches_derived
+assert_no_sorry mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
 assert_pure_kernel mermin_ghz_stabilizer_decomp_matches_derived
 assert_pure_kernel mermin_ghz_pan_gap_and_ratio_matches_derived
+assert_pure_kernel mermin_ghz_commuting_involutions_and_bounds_matches_derived
+assert_pure_kernel mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
 
 end PhysProof

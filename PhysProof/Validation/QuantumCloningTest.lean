@@ -1067,11 +1067,94 @@ theorem cloning_cptp_six_state_and_experiments_matches_derived :
 
 #check phase_covariant_sciarrino_matches_derived
 #check cloning_cptp_six_state_and_experiments_matches_derived
+
+/-- **Derived Bužek-Hillery shrinking-factor marginals, CPTP polynomial, and Lamas-Linares headroom.**
+    (1) for every unit qubit input `(α, β)` (`Complex.normSq α + Complex.normSq β = 1`),
+    `cloneA α β = (2 / 3 : ℂ) • inputProjector α β + (1 / 6 : ℂ) • 1`,
+    `cloneB α β = cloneA α β`, `(cloneA α β).trace = 1`, and `(cloneA α β).IsHermitian`
+    (`cloneA_eq`, `cloneA_eq_cloneB`, `cloneA_trace`, `cloneA_isHermitian`);
+    (2) for every `P : QMatrix`, the CPTP channel `bhChannel` has single-clone fidelity
+    polynomial `fidelityA bhChannel P = ((2 / 3 : ℂ) * (P * P).trace + (1 / 6 : ℂ) * P.trace ^ 2).re`
+    and `fidelityB bhChannel P = fidelityA bhChannel P`;
+    (3) the Lamas-Linares 2002 1σ upper edge has exact headroom `1 / 75` below
+    `((wernerUniversalFidelity 2 : ℚ) : ℝ) = 5 / 6`, and `LamasLinaresCloningTest` is consistent. -/
+theorem cloning_shrinking_marginal_and_isometry_matches_derived :
+    (∀ α β : ℂ, Complex.normSq α + Complex.normSq β = 1 →
+      Quantum.BuzekHillery.cloneA α β =
+        (2 / 3 : ℂ) • Quantum.BuzekHillery.inputProjector α β + (1 / 6 : ℂ) • 1 ∧
+      Quantum.BuzekHillery.cloneB α β = Quantum.BuzekHillery.cloneA α β ∧
+      (Quantum.BuzekHillery.cloneA α β).trace = 1 ∧
+      (Quantum.BuzekHillery.cloneA α β).IsHermitian) ∧
+    (∀ P : Quantum.UniversalCloning.QMatrix,
+      Quantum.UniversalCloning.fidelityA Quantum.UniversalCloning.bhChannel P =
+        ((2 / 3 : ℂ) * (P * P).trace + (1 / 6 : ℂ) * P.trace ^ 2).re ∧
+      Quantum.UniversalCloning.fidelityB Quantum.UniversalCloning.bhChannel P =
+        Quantum.UniversalCloning.fidelityA Quantum.UniversalCloning.bhChannel P) ∧
+    (lamas_linares_photon_cloning_fidelity.value : ℝ) +
+      lamas_linares_photon_cloning_fidelity.uncertainty + 1 / 75 =
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := LamasLinaresCloningTest) := by
+  refine ⟨?_, ?_, ?_, lamasLinaresCloningTest_consistent⟩
+  · intro α β h
+    exact ⟨Quantum.BuzekHillery.cloneA_eq h,
+      (Quantum.BuzekHillery.cloneA_eq_cloneB α β).symm,
+      Quantum.BuzekHillery.cloneA_trace h,
+      Quantum.BuzekHillery.cloneA_isHermitian α β⟩
+  · intro P
+    refine ⟨Quantum.UniversalCloning.bhChannel_fidelityA_formula P, ?_⟩
+    rw [Quantum.UniversalCloning.bhChannel_fidelityA_formula,
+      Quantum.UniversalCloning.bhChannel_fidelityB_formula]
+  · rw [wernerUniversalFidelity_two]
+    norm_num [lamas_linares_photon_cloning_fidelity]
+
+open scoped ComplexOrder in
+/-- **Derived Choi dual SDP certificate, tensor no-cloning, and supra-BH channel exclusion.**
+    (1) the Choi dual slack `(5 / 12 : ℂ) • 1 - scoreOperator` is positive semidefinite
+    (`score_le`) and `sixStateFidelity C = (C.choi * scoreOperator).trace.re` (`sixStateFidelity_eq_choi`);
+    (2) no `ℂ`-linear map `L : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 × Fin 2 → ℂ)` clones all qubit vectors
+    (`no_perfect_cloning_tensor`);
+    (3) no CPTP channel `C : Channel` can guarantee the Cummins 2002 1σ upper edge
+    `(cummins_nmr_cloning_fidelity.value : ℝ) + cummins_nmr_cloning_fidelity.uncertainty = 8433 / 10000`
+    on both clones across all pure inputs (`supra_derived_universal_cloner_impossible`), while
+    both `CumminsNMRCloningTest` and `BuzekHilleryCeilingTest` are consistent. -/
+theorem cloning_choi_dual_certificate_and_no_cloning_matches_derived :
+    ((5 / 12 : ℂ) • (1 : Matrix Quantum.UniversalCloning.ChoiIndex
+        Quantum.UniversalCloning.ChoiIndex ℂ) -
+      Quantum.UniversalCloning.scoreOperator).PosSemidef ∧
+    (∀ C : Quantum.UniversalCloning.Channel,
+      Quantum.UniversalCloning.sixStateFidelity C =
+        (C.choi * Quantum.UniversalCloning.scoreOperator).trace.re) ∧
+    (¬ ∃ L : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 × Fin 2 → ℂ),
+      ∀ ψ : Fin 2 → ℂ, L ψ = Quantum.MerminGHZ.vKron ψ ψ) ∧
+    (∀ C : Quantum.UniversalCloning.Channel,
+      ¬ (∀ P : Quantum.UniversalCloning.QMatrix,
+        Quantum.UniversalCloning.IsPureInput P →
+        (cummins_nmr_cloning_fidelity.value : ℝ) +
+          cummins_nmr_cloning_fidelity.uncertainty ≤
+          Quantum.UniversalCloning.fidelityA C P ∧
+        (cummins_nmr_cloning_fidelity.value : ℝ) +
+          cummins_nmr_cloning_fidelity.uncertainty ≤
+          Quantum.UniversalCloning.fidelityB C P)) ∧
+    TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest) := by
+  refine ⟨Quantum.UniversalCloning.score_le,
+    Quantum.UniversalCloning.sixStateFidelity_eq_choi,
+    no_perfect_cloning_tensor, ?_,
+    cumminsNMRCloningTest_consistent,
+    buzekHilleryCeilingTest_consistent⟩
+  intro C
+  apply supra_derived_universal_cloner_impossible C
+  norm_num [cummins_nmr_cloning_fidelity]
+
+#check cloning_shrinking_marginal_and_isometry_matches_derived
+#check cloning_choi_dual_certificate_and_no_cloning_matches_derived
 assert_pure_kernel universal_cloning_ceiling_from_channels
 assert_pure_kernel buzek_hillery_optimality_matches_derived
 assert_pure_kernel lamas_linares_below_derived_cloning_ceiling
 assert_pure_kernel supra_derived_universal_cloner_impossible
 assert_pure_kernel phase_covariant_sciarrino_matches_derived
 assert_pure_kernel cloning_cptp_six_state_and_experiments_matches_derived
+assert_pure_kernel cloning_shrinking_marginal_and_isometry_matches_derived
+assert_pure_kernel cloning_choi_dual_certificate_and_no_cloning_matches_derived
 
 end PhysProof
