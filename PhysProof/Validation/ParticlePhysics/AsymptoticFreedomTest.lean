@@ -859,4 +859,69 @@ theorem af_s994_electroweak_to_strong_inverse_ratios_and_reciprocals_matches_der
 #check af_s994_electroweak_to_strong_inverse_ratios_and_reciprocals_matches_derived
 assert_pure_kernel af_s994_electroweak_to_strong_inverse_ratios_and_reciprocals_matches_derived
 
+/-- **Additive increment law for `β₀(SU(N))`, `SU(4)/SU(3)` Casimir ratio (`4/3`), and three-scale QCD running attenuation ratios (`157/59`, `295/219`, `785/219`) match asymptotic freedom.**
+    Proves that `Constructive.betaCoefficient_SUN (M + N) - Constructive.betaCoefficient_SUN M = Constructive.betaCoefficient_SUN N`
+    for all `M, N : ℕ`, that `Constructive.betaCoefficient_SUN 4 / Constructive.betaCoefficient_SUN 3 = 4 / 3`,
+    and pins the exact ratios `α_s(m_τ) / α_s(M_Z) = 157 / 59`, `α_s(M_Z) / α_s(1 TeV) = 295 / 219`,
+    and `α_s(m_τ) / α_s(1 TeV) = 785 / 219` alongside all three QCD running consistency witnesses. -/
+theorem af_s998_sun_beta_difference_and_three_point_running_ratios_matches_derived :
+    (∀ M N : ℕ,
+      Constructive.betaCoefficient_SUN (M + N) - Constructive.betaCoefficient_SUN M =
+        Constructive.betaCoefficient_SUN N) ∧
+    Constructive.betaCoefficient_SUN 4 / Constructive.betaCoefficient_SUN 3 = 4 / 3 ∧
+    alpha_s_tau.value / alpha_s_mz.value = 157 / 59 ∧
+    alpha_s_mz.value / alpha_s_1tev.value = 295 / 219 ∧
+    alpha_s_tau.value / alpha_s_1tev.value = 785 / 219 ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [alpha_s_tau, alpha_s_mz],
+          by norm_num [alpha_s_mz, alpha_s_1tev],
+          by norm_num [alpha_s_tau, alpha_s_1tev],
+          asymptoticFreedomTest_consistent,
+          alphaSTauTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  · intro M N
+    unfold Constructive.betaCoefficient_SUN
+    push_cast
+    ring
+  · unfold Constructive.betaCoefficient_SUN
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    push_cast
+    field_simp
+
+#check af_s998_sun_beta_difference_and_three_point_running_ratios_matches_derived
+assert_pure_kernel af_s998_sun_beta_difference_and_three_point_running_ratios_matches_derived
+
+/-- **Total inverse gauge coupling sum (`38818 / 400 = 97.045`) and hypercharge-to-weak vs weak-to-strong inverse-gap ratio (`5886 / 4219`) at `M_Z` match Standard Model hierarchy.**
+    Proves that `α₁⁻¹(M_Z) + α₂⁻¹(M_Z) + α₃⁻¹(M_Z) = 38818 / 400` with combined 1σ uncertainty sum
+    `21 / 200`, and that the ratio of consecutive inverse-coupling gaps
+    `(α₁⁻¹(M_Z) - α₂⁻¹(M_Z)) / (α₂⁻¹(M_Z) - α₃⁻¹(M_Z))` equals `5886 / 4219` (`∈ (1.39, 1.40)`),
+    conjoined with the three `M_Z` inverse-coupling consistency proofs. -/
+theorem af_s998_electroweak_strong_inverse_sum_and_gap_ratios_matches_derived :
+    alpha1_inv_mz.value + alpha2_inv_mz.value + alpha3_inv_mz.value = 38818 / 400 ∧
+    alpha1_inv_mz.uncertainty + alpha2_inv_mz.uncertainty + alpha3_inv_mz.uncertainty = 21 / 200 ∧
+    (alpha1_inv_mz.value - alpha2_inv_mz.value) /
+      (alpha2_inv_mz.value - alpha3_inv_mz.value) = 5886 / 4219 ∧
+    (139 / 100 : ℚ) <
+      (alpha1_inv_mz.value - alpha2_inv_mz.value) /
+        (alpha2_inv_mz.value - alpha3_inv_mz.value) ∧
+    (alpha1_inv_mz.value - alpha2_inv_mz.value) /
+      (alpha2_inv_mz.value - alpha3_inv_mz.value) < 140 / 100 ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨by norm_num [alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha2_inv_mz, alpha3_inv_mz],
+          alpha1InvMZTest_consistent,
+          alpha2InvMZTest_consistent,
+          alpha3InvMZTest_consistent⟩
+
+#check af_s998_electroweak_strong_inverse_sum_and_gap_ratios_matches_derived
+assert_pure_kernel af_s998_electroweak_strong_inverse_sum_and_gap_ratios_matches_derived
+
 end PhysProof

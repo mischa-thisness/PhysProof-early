@@ -444,6 +444,68 @@ theorem empirical_discharge_midpoint_claim_and_falsifier_window_exclusion_matche
     rcases not_or.mp h with ⟨h1, h2⟩
     exact hnq (c.derivation q (le_of_not_gt h1) (le_of_not_gt h2))
 
+/-- **Quartile interior points `(3 lo + hi)/4` and `(lo + 3 hi)/4`, minimum `2σ` window span, and `k = 2.1` vs `2.2` threshold on `demoCertificate` match derived discharge laws.**
+    Proves that for any `EmpiricalDischarge claim`, the quartile interior points
+    `(3 * c.lo + c.hi) / 4` and `(c.lo + 3 * c.hi) / 4` lie strictly inside `(c.lo, c.hi)`
+    and satisfy `claim`, that `2 * c.datum.uncertainty ≤ c.hi - c.lo`, and that on
+    `demoMeasurement` (`2.42 ± 0.20`) inside `[2, 3]` the `2.1σ` band fits (`[2.00, 2.84] ⊆ [2, 3]`)
+    whereas the `2.2σ` band overflows (`2.42 - 0.44 = 1.98 < 2`). -/
+theorem empirical_discharge_s998_three_fourth_convex_claim_and_window_span_matches_derived :
+    (∀ (claim : ℚ → Prop) (c : EmpiricalDischarge claim),
+      c.lo < (3 * c.lo + c.hi) / 4 ∧
+      (c.lo + 3 * c.hi) / 4 < c.hi ∧
+      claim ((3 * c.lo + c.hi) / 4) ∧
+      claim ((c.lo + 3 * c.hi) / 4)) ∧
+    (∀ (claim : ℚ → Prop) (c : EmpiricalDischarge claim),
+      2 * c.datum.uncertainty ≤ c.hi - c.lo) ∧
+    demoMeasurement.withinBandQ (21 / 10) demoCertificate.lo demoCertificate.hi ∧
+    ¬ demoMeasurement.withinBandQ (22 / 10) demoCertificate.lo demoCertificate.hi ∧
+    (2 : ℚ) ≤ demoMeasurement.value := by
+  refine ⟨?_, ?_,
+          by unfold demoMeasurement demoCertificate Measurement.withinBandQ; norm_num,
+          by unfold demoMeasurement demoCertificate Measurement.withinBandQ; norm_num,
+          demoCertificate.discharge⟩
+  · intro claim c
+    have hband := c.evidence
+    unfold Measurement.withinBandQ at hband
+    have hpos := c.resolved
+    refine ⟨by linarith [hband.1, hband.2, hpos],
+            by linarith [hband.1, hband.2, hpos],
+            c.derivation _ (by linarith [hband.1, hband.2, hpos])
+              (by linarith [hband.1, hband.2, hpos]),
+            c.derivation _ (by linarith [hband.1, hband.2, hpos])
+              (by linarith [hband.1, hband.2, hpos])⟩
+  · intro claim c
+    have hband := c.evidence
+    unfold Measurement.withinBandQ at hband
+    linarith [hband.1, hband.2]
+
+/-- **Outward window-dilation invariance of `withinBandQ`, slack-excess upper bound, and `demoCertificate` excess width (`3/5`) match derived bounds.**
+    Proves that `m.withinBandQ k lo hi` is preserved under outward window dilation
+    `[lo - δ₁, hi + δ₂]` for `0 ≤ δ₁, δ₂`, that `(c.hi - c.lo) - 2 * c.datum.uncertainty ≤
+    (c.slackFactor - 1) * (2 * c.datum.uncertainty)`, and that on `demoCertificate` the excess window
+    width over `2σ` is `3 / 5` (`0.60`) while `(slackFactor - 1) * (2 * σ) = 4 / 5` (`0.80`). -/
+theorem empirical_discharge_s998_band_shift_invariance_and_demo_slack_margin_matches_derived :
+    (∀ (m : Measurement) (k lo hi δ₁ δ₂ : ℚ),
+      0 ≤ δ₁ → 0 ≤ δ₂ → m.withinBandQ k lo hi →
+      m.withinBandQ k (lo - δ₁) (hi + δ₂)) ∧
+    (∀ (claim : ℚ → Prop) (c : EmpiricalDischarge claim),
+      (c.hi - c.lo) - 2 * c.datum.uncertainty ≤
+        (c.slackFactor - 1) * (2 * c.datum.uncertainty)) ∧
+    (demoCertificate.hi - demoCertificate.lo) - 2 * demoMeasurement.uncertainty = 3 / 5 ∧
+    (demoCertificate.slackFactor - 1) * (2 * demoMeasurement.uncertainty) = 4 / 5 ∧
+    (2 : ℚ) ≤ demoMeasurement.value := by
+  refine ⟨?_, ?_,
+          by unfold demoCertificate demoMeasurement; norm_num,
+          by unfold demoCertificate demoMeasurement; norm_num,
+          demoCertificate.discharge⟩
+  · intro m k lo hi δ₁ δ₂ hδ₁ hδ₂ h
+    unfold Measurement.withinBandQ at h ⊢
+    exact ⟨by linarith [h.1], by linarith [h.2]⟩
+  · intro claim c
+    have hdisc := c.discriminating
+    linarith
+
 #check @empirical_discharge_window_consistency_matches_derived
 #check @empirical_discharge_k_sigma_monotonicity_matches_derived
 #check @empirical_discharge_demo_certificate_matches_derived
@@ -453,6 +515,8 @@ theorem empirical_discharge_midpoint_claim_and_falsifier_window_exclusion_matche
 #check @empirical_discharge_convex_claim_and_antidegeneracy_matches_derived
 #check @empirical_discharge_symmetric_margin_and_demo_slacks_matches_derived
 #check @empirical_discharge_midpoint_claim_and_falsifier_window_exclusion_matches_derived
+#check @empirical_discharge_s998_three_fourth_convex_claim_and_window_span_matches_derived
+#check @empirical_discharge_s998_band_shift_invariance_and_demo_slack_margin_matches_derived
 
 end PhysProof
 
@@ -473,6 +537,8 @@ assert_no_sorry empirical_discharge_slack_lower_bound_and_2sigma_demo_matches_de
 assert_no_sorry empirical_discharge_convex_claim_and_antidegeneracy_matches_derived
 assert_no_sorry empirical_discharge_symmetric_margin_and_demo_slacks_matches_derived
 assert_no_sorry empirical_discharge_midpoint_claim_and_falsifier_window_exclusion_matches_derived
+assert_no_sorry empirical_discharge_s998_three_fourth_convex_claim_and_window_span_matches_derived
+assert_no_sorry empirical_discharge_s998_band_shift_invariance_and_demo_slack_margin_matches_derived
 assert_pure_kernel Measurement.withinBandQ_one_iff
 assert_pure_kernel Measurement.consistentWith_of_withinBandQ_enclosure
 assert_pure_kernel EmpiricalDischarge.discharge
@@ -486,5 +552,7 @@ assert_pure_kernel empirical_discharge_slack_lower_bound_and_2sigma_demo_matches
 assert_pure_kernel empirical_discharge_convex_claim_and_antidegeneracy_matches_derived
 assert_pure_kernel empirical_discharge_symmetric_margin_and_demo_slacks_matches_derived
 assert_pure_kernel empirical_discharge_midpoint_claim_and_falsifier_window_exclusion_matches_derived
+assert_pure_kernel empirical_discharge_s998_three_fourth_convex_claim_and_window_span_matches_derived
+assert_pure_kernel empirical_discharge_s998_band_shift_invariance_and_demo_slack_margin_matches_derived
 end PhysProof
 -- ============================================================

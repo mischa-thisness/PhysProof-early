@@ -650,4 +650,54 @@ theorem higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived :
 assert_no_sorry higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived
 assert_pure_kernel higgs_s994_trilinear_self_coupling_and_fermi_ratio_matches_derived
 
+/-- **Trilinear-to-quartic Higgs self-coupling ratio (`λ₃ / λ = v`), mass-VEV product (`6167811 / 200 GeV²`), and `2 m_H - v` near-degeneracy (`4.28 GeV`) match electroweak parameters.**
+    Proves that `(m_H ^ 2 / (2 * v)) / (m_H ^ 2 / (2 * v ^ 2)) = v` for `m_H ≠ 0` and `v ≠ 0`,
+    pins `higgs_mass_combined.value * higgs_vev.value = 6167811 / 200`,
+    `2 * higgs_mass_combined.value - higgs_vev.value = 107 / 25`, and
+    `higgs_mass_combined.uncertainty / higgs_vev.uncertainty = 17` alongside both Higgs consistency proofs. -/
+theorem higgs_s998_quartic_to_trilinear_ratio_and_mass_vev_product_matches_derived :
+    (∀ m_H v : ℝ, m_H ≠ 0 → v ≠ 0 →
+      (m_H ^ 2 / (2 * v)) / (m_H ^ 2 / (2 * v ^ 2)) = v) ∧
+    higgs_mass_combined.value * higgs_vev.value = 6167811 / 200 ∧
+    2 * higgs_mass_combined.value - higgs_vev.value = 107 / 25 ∧
+    higgs_mass_combined.uncertainty / higgs_vev.uncertainty = 17 ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_,
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by norm_num [higgs_mass_combined, higgs_vev],
+          higgsMassTest_consistent,
+          higgsVEVTest_consistent⟩
+  intro m_H v hm hv
+  field_simp [hm, hv]
+
+#check @higgs_s998_quartic_to_trilinear_ratio_and_mass_vev_product_matches_derived
+assert_no_sorry higgs_s998_quartic_to_trilinear_ratio_and_mass_vev_product_matches_derived
+assert_pure_kernel higgs_s998_quartic_to_trilinear_ratio_and_mass_vev_product_matches_derived
+
+/-- **Tachyonic mass-squared ratio (`(m_H² / 2) / v² = λ`) and exact 1σ interior window slacks for `higgs_mass_combined` and `higgs_vev` match derived electroweak bands.**
+    Proves that `(m_H ^ 2 / 2) / v ^ 2 = m_H ^ 2 / (2 * v ^ 2)` for all `m_H, v : ℝ`,
+    and pins the 1σ interior margins of `higgs_mass_combined` inside `[125, 126]` (`2 / 25 GeV` lower,
+    `29 / 50 GeV` upper) and of `higgs_vev` inside `[246, 247]` (`21 / 100 GeV` lower, `77 / 100 GeV` upper)
+    alongside `higgs_vev_matches_derived`. -/
+theorem higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches_derived :
+    (∀ m_H v : ℝ, (m_H ^ 2 / 2) / v ^ 2 = m_H ^ 2 / (2 * v ^ 2)) ∧
+    (higgs_mass_combined.value - higgs_mass_combined.uncertainty) - 125 = 2 / 25 ∧
+    126 - (higgs_mass_combined.value + higgs_mass_combined.uncertainty) = 29 / 50 ∧
+    (higgs_vev.value - higgs_vev.uncertainty) - 246 = 21 / 100 ∧
+    247 - (higgs_vev.value + higgs_vev.uncertainty) = 77 / 100 ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc 246 247 ∧
+      higgsVev_derived ∈ Set.Icc 246 247) := by
+  refine ⟨fun m_H v => by ring,
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_vev],
+          by norm_num [higgs_vev],
+          higgs_vev_matches_derived⟩
+
+#check @higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches_derived
+assert_no_sorry higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches_derived
+assert_pure_kernel higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches_derived
+
 end PhysProof
