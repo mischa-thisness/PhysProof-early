@@ -385,6 +385,84 @@ assert_pure_kernel qsl_dat_s989_legacyRoundedFloorJouleSeconds
 assert_pure_kernel qsl_dat_s989_energy_time_reciprocity_and_unit_joule_rate_matches_derived
 assert_pure_kernel qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived
 
+/-- **Derived inverse-energy duration scaling, four-step Planck-quantum identity, and `1` J minimum duration enclosure (pure kernel).**
+    Proves that at unit energy `E = 1` J the Margolus-Levitin minimum orthogonalization
+    duration equals the action floor (`qsl_dat_s989_minDurationSeconds 1 = piHbarHalfJouleSeconds`),
+    four orthogonal steps at `1` J span one full Planck quantum
+    (`4 * qsl_dat_s989_minDurationSeconds 1 = qsl_dat_w7_planckConstantJouleSeconds`),
+    scaling the energy by any `k ≠ 0` scales the minimum duration by `1 / k` and the
+    maximum rate by `k`, and the unit-joule minimum duration lies strictly inside
+    `[1.656517537 × 10⁻³⁴, 1.656517538 × 10⁻³⁴]` s. -/
+theorem qsl_dat_s993_min_duration_scaling_and_unit_energy_enclosure_matches_derived :
+    qsl_dat_s989_minDurationSeconds 1 = piHbarHalfJouleSeconds ∧
+    4 * qsl_dat_s989_minDurationSeconds 1 = qsl_dat_w7_planckConstantJouleSeconds ∧
+    (∀ E k : ℝ, k ≠ 0 →
+      qsl_dat_s989_minDurationSeconds (k * E) = qsl_dat_s989_minDurationSeconds E / k ∧
+      qsl_dat_s989_maxOpsPerSecond (k * E) = k * qsl_dat_s989_maxOpsPerSecond E) ∧
+    qsl_dat_s989_minDurationSeconds 1 ∈
+      Set.Icc ((1656517537 / 10 ^ 9) * (10 : ℝ) ^ (-34 : ℤ))
+        ((1656517538 / 10 ^ 9) * (10 : ℝ) ^ (-34 : ℤ)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨by unfold qsl_dat_s989_minDurationSeconds; ring, ?_, ?_, ?_⟩
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq]
+    ring
+  · intro E k _
+    unfold qsl_dat_s989_minDurationSeconds qsl_dat_s989_maxOpsPerSecond
+    constructor <;> ring
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    constructor <;> norm_num
+
+/-- **Derived relative rounding excess (`6597 / 132521403 ≈ 4.978 × 10⁻⁵`) and strict-interior `[h/4, 1.6566 × 10⁻³⁴)` false-rejection guard (pure kernel).**
+    Proves that the relative upward rounding error
+    `(qsl_dat_s989_legacyRoundedFloorJouleSeconds - piHbarHalfJouleSeconds) / piHbarHalfJouleSeconds`
+    equals `6597 / 132521403` and lies in `[4.978 × 10⁻⁵, 4.979 × 10⁻⁵]`, and that EVERY
+    measurement `m` whose lower `1σ` edge lies in the half-open rounding gap
+    `Set.Ico piHbarHalfJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds` is consistent
+    with the exact `h / 4` floor while failing consistency with the pre-s919 rounded constant. -/
+theorem qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived
+    (m : Measurement) :
+    (qsl_dat_s989_legacyRoundedFloorJouleSeconds - piHbarHalfJouleSeconds) /
+      piHbarHalfJouleSeconds = 6597 / 132521403 ∧
+    (qsl_dat_s989_legacyRoundedFloorJouleSeconds - piHbarHalfJouleSeconds) /
+      piHbarHalfJouleSeconds ∈ Set.Icc (4978 / 10 ^ 8 : ℝ) (4979 / 10 ^ 8 : ℝ) ∧
+    ((m.value : ℝ) - m.uncertainty ∈
+      Set.Ico piHbarHalfJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds →
+      m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ∧
+      ¬ m.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨?_, ?_, ?_⟩
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · intro hmem_ico
+    rw [Set.mem_Ico] at hmem_ico
+    refine ⟨?_, ?_⟩
+    · intro x hx
+      rw [Measurement.interval, Set.mem_Icc] at hx
+      rw [Set.mem_Ici]
+      linarith [hx.1, hmem_ico.1]
+    · intro hlegacy
+      have hmem : (m.value : ℝ) - m.uncertainty ∈ m.interval := by
+        rw [Measurement.interval, Set.mem_Icc]
+        have hu : (0 : ℝ) ≤ m.uncertainty := by exact_mod_cast m.uncertainty_nonneg
+        exact ⟨le_refl _, by linarith⟩
+      have hge := hlegacy hmem
+      rw [Set.mem_Ici] at hge
+      linarith [hmem_ico.2]
+
+#check qsl_dat_s993_min_duration_scaling_and_unit_energy_enclosure_matches_derived
+#check qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived
+assert_pure_kernel qsl_dat_s993_min_duration_scaling_and_unit_energy_enclosure_matches_derived
+assert_pure_kernel qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived
+
 end PhysProof
 
 -- Positive axiom pins: this chain MUST carry both project axioms, or it is not
