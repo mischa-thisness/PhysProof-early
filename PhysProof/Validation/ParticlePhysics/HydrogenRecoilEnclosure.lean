@@ -446,6 +446,52 @@ theorem hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived (x rho : �
   · dsimp [transition12, transition26]
     linarith [h1.2, h3.1, h4.1]
 
+/-- On `couplingBox x` and `massRatioBox rho`, locks the `1:2` weighted-average
+    decomposition of `transition26 x rho` into the individual `2S–6P_{1/2}` and
+    `2S–6P_{3/2}` finite-mass transitions, locks the doublet transition difference
+    `binding x rho 5 1 - binding x rho 4 2`, and encloses `transition26 x rho` in
+    `[111113124753233816 / 10 ^ 18, 333339374259938467 / (3 * 10 ^ 18)]`. -/
+theorem hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    transition26 x rho =
+      ((binding x rho 1 1 - binding x rho 5 1) +
+        2 * (binding x rho 1 1 - binding x rho 4 2)) / 3 ∧
+    (binding x rho 1 1 - binding x rho 4 2) -
+      (binding x rho 1 1 - binding x rho 5 1) =
+      binding x rho 5 1 - binding x rho 4 2 ∧
+    (111113124753233816 / 1000000000000000000 : ℝ) ≤ transition26 x rho ∧
+    transition26 x rho ≤ (333339374259938467 / 3000000000000000000 : ℝ) := by
+  have h2 := twoS_binding_bounds hx hr
+  have h3 := sixP1_binding_bounds hx hr
+  have h4 := sixP3_binding_bounds hx hr
+  refine ⟨by unfold transition26; ring, by ring, ?_, ?_⟩
+  · dsimp [transition26]; linarith [h2.1, h3.2, h4.2]
+  · dsimp [transition26]; linarith [h2.2, h3.1, h4.1]
+
+/-- On `couplingBox x` and `massRatioBox rho`, locks the ratio-complement identity
+    `(1 - transitionRatio x rho) * transition12 x rho = transition12 x rho - transition26 x rho`
+    and encloses `transition12 x rho - transition26 x rho` in
+    `[791674365145870475 / (3 * 10 ^ 18), 791674365148702479 / (3 * 10 ^ 18)]`. -/
+theorem hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    (1 - transitionRatio x rho) * transition12 x rho =
+      transition12 x rho - transition26 x rho ∧
+    transition12 x rho - transition26 x rho =
+      binding x rho 0 1 - 2 * binding x rho 1 1 +
+        (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 ∧
+    (791674365145870475 / 3000000000000000000 : ℝ) ≤
+      transition12 x rho - transition26 x rho ∧
+    transition12 x rho - transition26 x rho ≤
+      (791674365148702479 / 3000000000000000000 : ℝ) := by
+  have ht12 := hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived x rho hx hr
+  have ht26 := hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived x rho hx hr
+  have hr_pos : 0 < rho := by linarith [hr.1]
+  have h12_ne : transition12 x rho ≠ 0 := ne_of_gt (transition12_pos hx hr_pos)
+  refine ⟨by unfold transitionRatio; field_simp [h12_ne],
+    by unfold transition12 transition26; ring,
+    by linarith [ht12.1, ht26.2.2.2],
+    by linarith [ht12.2.1, ht26.2.2.1]⟩
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
@@ -456,6 +502,8 @@ theorem hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived (x rho : �
 #check hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived
 #check hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived
 #check hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived
+#check hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived
+#check hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
@@ -468,4 +516,6 @@ assert_pure_kernel hrecoil_enc_w9_displayed_transition26_bounds_matches_derived
 assert_pure_kernel hrecoil_enc_w9_transition12_and_6p_splitting_matches_derived
 assert_pure_kernel hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived
 assert_pure_kernel hrecoil_enc_w14_1s_6p_transition_and_ritz_sum_matches_derived
+assert_pure_kernel hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived
+assert_pure_kernel hrecoil_enc_w18_transition_difference_and_ratio_complement_matches_derived
 end PhysProof.CoulombFiniteMass

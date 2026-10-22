@@ -813,6 +813,65 @@ theorem mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived :
   · simp only [muon_amu_sm]; norm_num
   · simp only [muon_amu_fnal, muon_amu_sm]; norm_num
 
+/-- **Derived 2-loop muon QED window `[116552810 × 10⁻¹¹, 116554810 × 10⁻¹¹]` and
+    muon gyromagnetic factor shift `498 × 10⁻¹¹`.**
+    Proves `eg2_electronGFactor muon_amu_fnal.value - eg2_electronGFactor muon_amu_sm.value = 2 * (muon_amu_fnal.value - muon_amu_sm.value) = 498 / 10 ^ 11`,
+    encloses `mg2_w6_muonTwoLoopSum` in `[116552810 / 10 ^ 11, 116554810 / 10 ^ 11]`,
+    encloses `g_μ^FNAL` and `g_μ^SM` in width-`10⁻¹⁰` rational intervals, and conjoins
+    `MuonGMinus2Test` consistency. -/
+theorem mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived :
+    eg2_electronGFactor muon_amu_fnal.value -
+      eg2_electronGFactor muon_amu_sm.value =
+      2 * ((muon_amu_fnal.value : ℝ) - muon_amu_sm.value) ∧
+    eg2_electronGFactor muon_amu_fnal.value -
+      eg2_electronGFactor muon_amu_sm.value = 498 / 10 ^ 11 ∧
+    mg2_w6_muonTwoLoopSum ∈
+      Set.Icc (116552810 / 10 ^ 11 : ℝ) (116554810 / 10 ^ 11) ∧
+    eg2_electronGFactor muon_amu_fnal.value ∈
+      Set.Icc (20023318411 / 10 ^ 10 : ℝ) (20023318412 / 10 ^ 10) ∧
+    eg2_electronGFactor muon_amu_sm.value ∈
+      Set.Icc (20023318362 / 10 ^ 10 : ℝ) (20023318363 / 10 ^ 10) ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  have h14 := mg2_w14_net_two_loop_shift_and_post_two_loop_residual_matches_derived
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 100000000000 := by
+    simp [muon_amu_sm]
+  refine ⟨by unfold eg2_electronGFactor; ring,
+    by unfold eg2_electronGFactor; simp [muon_amu_fnal, muon_amu_sm]; norm_num,
+    ?_,
+    by unfold eg2_electronGFactor; rw [Set.mem_Icc]; simp [muon_amu_fnal]; norm_num,
+    by unfold eg2_electronGFactor; rw [Set.mem_Icc]; simp [muon_amu_sm]; norm_num,
+    muonGMinus2Test_consistent⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hsm, h14.2.2.2.2.2.1, h14.2.2.2.2.2.2.1]
+
+/-- **Derived 2-loop reference cancellation in `a_μ^FNAL - a_μ^SM`, FNAL post-Schwinger
+    window `[442059 × 10⁻¹¹, 452059 × 10⁻¹¹]`, and 3σ separation gap.**
+    Proves that subtracting the 2-loop muon QED sum `mg2_w6_muonTwoLoopSum` from both
+    `muon_amu_fnal.value` and `muon_amu_sm.value` preserves their exact discrepancy,
+    encloses the FNAL post-Schwinger shift `muon_amu_fnal.value - α/(2π)` in
+    `[442059 / 10 ^ 11, 452059 / 10 ^ 11]`, proves that the 3σ bands of `muon_amu_sm`
+    and `muon_amu_fnal` remain separated by `54 × 10⁻¹¹`, and conjoins `muon_gminus2_tension`. -/
+theorem mg2_w18_fnal_sm_discrepancy_identity_and_post_schwinger_fnal_matches_derived :
+    ((muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum) -
+      ((muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum) =
+      (muon_amu_fnal.value : ℝ) - muon_amu_sm.value ∧
+    (muon_amu_fnal.value : ℝ) - alphaCODATA2022 / (2 * Real.pi) ∈
+      Set.Icc (442059 / 10 ^ 11 : ℝ) (452059 / 10 ^ 11) ∧
+    ((muon_amu_fnal.value : ℝ) - 3 * muon_amu_fnal.uncertainty) -
+      ((muon_amu_sm.value : ℝ) + 3 * muon_amu_sm.uncertainty) = 54 / 10 ^ 11 ∧
+    muon_amu_sm.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)) ∧
+    muon_amu_sm.disjointFrom muon_amu_fnal := by
+  have h1 := schwinger_term_in_band
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 100000000000 := by
+    simp [muon_amu_fnal]
+  refine ⟨by ring, ?_,
+    by simp [muon_amu_fnal, muon_amu_sm]; norm_num,
+    muon_amu_sm_consistent_with_qed_band,
+    muon_gminus2_tension⟩
+  rw [Set.mem_Icc, hfnal]
+  constructor <;> linarith [h1.1, h1.2]
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
 #check mg2_w6_muonMassDepTwoLoopCoeff
@@ -823,6 +882,8 @@ theorem mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived :
 #check mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived
 #check mg2_w14_net_two_loop_shift_and_post_two_loop_residual_matches_derived
 #check mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived
+#check mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived
+#check mg2_w18_fnal_sm_discrepancy_identity_and_post_schwinger_fnal_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
@@ -832,5 +893,7 @@ assert_pure_kernel mg2_w9_net_two_loop_coeff_and_muon_electron_splitting_matches
 assert_pure_kernel mg2_w9_sm_discrepancy_and_schwinger_gap_matches_derived
 assert_pure_kernel mg2_w14_net_two_loop_shift_and_post_two_loop_residual_matches_derived
 assert_pure_kernel mg2_w14_fnal_sm_relative_precision_and_five_sigma_matches_derived
+assert_pure_kernel mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived
+assert_pure_kernel mg2_w18_fnal_sm_discrepancy_identity_and_post_schwinger_fnal_matches_derived
 
 end PhysProof

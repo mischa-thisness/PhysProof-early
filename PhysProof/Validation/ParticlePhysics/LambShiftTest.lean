@@ -828,6 +828,53 @@ theorem lamb_w14_experiment_theory_overlap_sliver_matches_derived :
   · simp only [Measurement.interval, lamb_shift_qed_prediction, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- **Derived `2S` self-energy overshoot `[6.5, 9]` MHz above `lamb_w6_twoTerm2S2P_MHz`
+    and tight `[1054, 1061.5]` MHz two-term Lamb shift enclosure.**
+    Proves `lambShiftSelfEnergy2S_MHz - lamb_w6_twoTerm2S2P_MHz = -lambShiftUehling2S_MHz + lambShift2P12_MHz - lamb_w6_bbfShift2S_MHz`,
+    brackets this net screening-minus-relativistic excess in `[13 / 2, 9]` MHz,
+    encloses `lamb_w6_twoTerm2S2P_MHz` in `[1054, 2123 / 2]` MHz, and conjoins
+    `LambShiftTest` consistency. -/
+theorem lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived :
+    lambShiftSelfEnergy2S_MHz - lamb_w6_twoTerm2S2P_MHz =
+      -lambShiftUehling2S_MHz + lambShift2P12_MHz - lamb_w6_bbfShift2S_MHz ∧
+    lambShiftSelfEnergy2S_MHz - lamb_w6_twoTerm2S2P_MHz ∈
+      Set.Icc (13 / 2 : ℝ) 9 ∧
+    lamb_w6_twoTerm2S2P_MHz ∈ Set.Icc (1054 : ℝ) (2123 / 2) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftTest) := by
+  have h14 := lamb_w14_four_piece_two_term_decomposition_matches_derived
+  have hscr := Set.mem_Icc.mp h14.2.2.1
+  have h2S := lambShiftLeadingOrder_band
+  have h9 := Set.mem_Icc.mp lamb_w9_three_stage_radiative_ladder_matches_derived.2.2.2.1
+  refine ⟨by linarith [h14.1], ?_, ?_, lambShiftTest_consistent⟩
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hscr.1, hscr.2]
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [h2S.1, h2S.2, h9.1, h9.2]
+
+/-- **Derived `(1σ, √2 σ)` quadrature tension bracket and ppm relative uncertainties
+    of Lundeen–Pipkin (`8.5` ppm) and QED theory (`3.8` ppm).**
+    Proves that the squared difference `(L_exp - L_QED)² = 144 × 10⁻⁶` MHz² lies strictly
+    between `1 × (σ_exp² + σ_QED²) = 97 × 10⁻⁶` MHz² and `2 × (σ_exp² + σ_QED²) = 194 × 10⁻⁶` MHz²,
+    brackets `σ_exp / L_exp` in `[85 / 10 ^ 7, 86 / 10 ^ 7]` and `σ_QED / L_QED` in
+    `[37 / 10 ^ 7, 38 / 10 ^ 7]`, and conjoins `¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction`. -/
+theorem lamb_w18_quadrature_tension_and_ppm_precision_matches_derived :
+    (lamb_shift_2s_2p.uncertainty : ℝ) ^ 2 +
+      (lamb_shift_qed_prediction.uncertainty : ℝ) ^ 2 <
+      ((lamb_shift_2s_2p.value : ℝ) - lamb_shift_qed_prediction.value) ^ 2 ∧
+    ((lamb_shift_2s_2p.value : ℝ) - lamb_shift_qed_prediction.value) ^ 2 <
+      2 * ((lamb_shift_2s_2p.uncertainty : ℝ) ^ 2 +
+        (lamb_shift_qed_prediction.uncertainty : ℝ) ^ 2) ∧
+    (lamb_shift_2s_2p.uncertainty : ℝ) / lamb_shift_2s_2p.value ∈
+      Set.Icc (85 / 10 ^ 7 : ℝ) (86 / 10 ^ 7) ∧
+    (lamb_shift_qed_prediction.uncertainty : ℝ) / lamb_shift_qed_prediction.value ∈
+      Set.Icc (37 / 10 ^ 7 : ℝ) (38 / 10 ^ 7) ∧
+    ¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction := by
+  refine ⟨?_, ?_, ?_, ?_, lamb_shift_consistent_with_qed⟩
+  · simp only [lamb_shift_2s_2p, lamb_shift_qed_prediction]; norm_num
+  · simp only [lamb_shift_2s_2p, lamb_shift_qed_prediction]; norm_num
+  · rw [Set.mem_Icc]; simp only [lamb_shift_2s_2p]; norm_num
+  · rw [Set.mem_Icc]; simp only [lamb_shift_qed_prediction]; norm_num
+
 #check lamb_shift_one_loop_window_matches_derived
 #check lamb_shift_uehling_decomposition_matches_derived
 #check lamb_w6_bbfShift2S_MHz
@@ -838,6 +885,8 @@ theorem lamb_w14_experiment_theory_overlap_sliver_matches_derived :
 #check lamb_w9_three_stage_radiative_ladder_matches_derived
 #check lamb_w14_four_piece_two_term_decomposition_matches_derived
 #check lamb_w14_experiment_theory_overlap_sliver_matches_derived
+#check lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived
+#check lamb_w18_quadrature_tension_and_ppm_precision_matches_derived
 
 assert_pure_kernel lamb_shift_one_loop_window_matches_derived
 assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
@@ -847,5 +896,7 @@ assert_pure_kernel lamb_w9_uehling_to_2p12_ratio_and_net_screening_matches_deriv
 assert_pure_kernel lamb_w9_three_stage_radiative_ladder_matches_derived
 assert_pure_kernel lamb_w14_four_piece_two_term_decomposition_matches_derived
 assert_pure_kernel lamb_w14_experiment_theory_overlap_sliver_matches_derived
+assert_pure_kernel lamb_w18_self_energy_screening_excess_and_two_term_window_matches_derived
+assert_pure_kernel lamb_w18_quadrature_tension_and_ppm_precision_matches_derived
 
 end PhysProof
