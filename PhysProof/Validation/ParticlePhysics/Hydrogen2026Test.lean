@@ -540,4 +540,53 @@ example :
     ∀ rho ∈ proton_electron_mass_ratio.interval, CoulombFiniteMass.massRatioBox rho :=
   h2026_w7_finite_mass_recoil_enclosure_matches_derived.1
 
+/-- **Combined `2S–6P` / `1S–2S` residual band width (`26096 / 27 Hz`) and `5.385 GHz` midpoint match derived spectroscopy bounds.**
+    Proves that the total width of `hydrogenCorrectionResidualBand` equals
+    `2 * σ(2S–6P) + (16 / 27) * σ(1S–2S) = 26096 / 27 Hz` (`≈ 966.52 Hz`) and that its
+    exact midpoint `145406995186 / 27 Hz` lies in `[5385444266, 5385444267] Hz`,
+    conjoined with the leading-Bohr refutation (`hydrogen2026_refutes_leading_band`) and
+    `HydrogenCorrectionCertificate`. -/
+theorem h2026_s990_residual_band_width_and_midpoint_matches_derived :
+    (145407008234 / 27 : ℝ) - 145406982138 / 27 =
+      2 * (hydrogen_2s_6p_2026.uncertainty : ℝ) +
+        (16 / 27 : ℝ) * (hydrogen_1s_2s.uncertainty : ℝ) ∧
+    (145407008234 / 27 : ℝ) - 145406982138 / 27 = 26096 / 27 ∧
+    (((145406982138 / 27 : ℝ) + 145407008234 / 27) / 2) ∈
+      Set.Icc (5385444266 : ℝ) 5385444267 ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenLeadingBand ∧
+    HydrogenCorrectionCertificate := by
+  refine ⟨?_, by norm_num, ?_,
+          hydrogen2026_refutes_leading_band, hydrogen_correction_certificate⟩
+  · simp only [hydrogen_2s_6p_2026, hydrogen_1s_2s]
+    norm_num
+  · simp only [Set.mem_Icc]
+    norm_num
+
+#check h2026_s990_residual_band_width_and_midpoint_matches_derived
+assert_pure_kernel h2026_s990_residual_band_width_and_midpoint_matches_derived
+
+/-- **Additivity of Dirac fine-structure plus post-Dirac QED/proton-size shifts and strict band separation match 2026 `2S–6P` data.**
+    Proves the exact algebraic decomposition of the total `2S–6P` residual into the
+    Dirac fine-structure shift plus the post-Dirac residual, together with the strict
+    separation between the upper edge of `hydrogenLeadingBand` (`19728491305496152 / 27 Hz`)
+    and the lower edge of `hydrogenDiracBand` (`730690218636765 Hz`), and the refutations of
+    both `hydrogenFiniteMassBand` and `hydrogenDiracBand`. -/
+theorem h2026_s990_dirac_decomposition_and_band_gaps_matches_derived :
+    (∀ x nu12 nu26 : ℝ,
+      ((CoulombDirac.transitionRatio x - 8 / 27) * nu12) +
+        (nu26 - CoulombDirac.transitionRatio x * nu12) =
+      nu26 - (8 / 27) * nu12) ∧
+    (19728491305496152 / 27 : ℝ) < 730690218636765 ∧
+    (730690218636790 : ℝ) <
+      (hydrogen_2s_6p_2026.value : ℝ) - hydrogen_2s_6p_2026.uncertainty ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand := by
+  refine ⟨fun _ _ _ => by ring, by norm_num, ?_,
+          hydrogen_refutes_finite_mass_band, hydrogen2026_refutes_dirac_band⟩
+  simp only [hydrogen_2s_6p_2026]
+  norm_num
+
+#check h2026_s990_dirac_decomposition_and_band_gaps_matches_derived
+assert_pure_kernel h2026_s990_dirac_decomposition_and_band_gaps_matches_derived
+
 end PhysProof

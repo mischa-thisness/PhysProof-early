@@ -843,4 +843,61 @@ example :
     rydbergEnergy_derived_eV < fc_w7_rydbergEnergy_2018_eV :=
   fc_w7_codata_epoch_rydberg_shift_matches_derived.1.2.1
 
+/-- **Proton charge radius and Newtonian gravitational constant 1σ slacks and precision hierarchy match CODATA bounds.**
+    Proves the exact 1σ interior slacks of `proton_charge_radius` inside `[0.82, 0.88] fm`
+    and `gravitational_constant_scaled` inside `[6.67, 6.68] × 10⁻¹¹ m³ kg⁻¹ s⁻²`,
+    together with the relative-uncertainty ordering
+    `gravitational_constant_scaled.uncertainty / gravitational_constant_scaled.value <
+     proton_charge_radius.uncertainty / proton_charge_radius.value` and both CODATA
+    consistency certificates. -/
+theorem fc_s990_proton_radius_and_gravity_precision_matches_derived :
+    (proton_charge_radius.value - proton_charge_radius.uncertainty) - 82 / 100 =
+      2011 / 100000 ∧
+    88 / 100 - (proton_charge_radius.value + proton_charge_radius.uncertainty) =
+      3861 / 100000 ∧
+    (gravitational_constant_scaled.value - gravitational_constant_scaled.uncertainty) -
+      667 / 100 = 415 / 100000 ∧
+    gravitational_constant_scaled.uncertainty / gravitational_constant_scaled.value <
+      proton_charge_radius.uncertainty / proton_charge_radius.value ∧
+    proton_charge_radius.consistentWith (Set.Icc (82 / 100) (88 / 100)) ∧
+    gravitational_constant_scaled.consistentWith (Set.Icc (667 / 100) (668 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, proton_charge_radius_consistent, gravitational_constant_consistent⟩
+  · norm_num [proton_charge_radius]
+  · norm_num [proton_charge_radius]
+  · norm_num [gravitational_constant_scaled]
+  · norm_num [gravitational_constant_scaled, proton_charge_radius]
+
+#check @fc_s990_proton_radius_and_gravity_precision_matches_derived
+assert_pure_kernel fc_s990_proton_radius_and_gravity_precision_matches_derived
+
+/-- **Bohr Rydberg-times-`α⁻²` rest-energy invariance and CODATA 2018→2022 1σ inter-band gap match spectroscopy bounds.**
+    Proves that the product `Ry · (α⁻¹)²` equals `(electron_mass_mev.value * 10⁶) / 2` identically
+    across both CODATA-2022 (`rydbergEnergy_derived_eV`) and CODATA-2018 (`fc_w7_rydbergEnergy_2018_eV`)
+    fine-structure determinations, conjoined with the exact `51 × 10⁻⁹` gap between the
+    2022 1σ lower edge and the 2018 1σ upper edge (`93 × 10⁻⁹` central shift minus `42 × 10⁻⁹`
+    combined 1σ half-widths) and `alpha_inverse_2022_consistent`. -/
+theorem fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived :
+    rydbergEnergy_derived_eV * alpha_inverse_codata2022.value ^ 2 =
+      fc_w7_rydbergEnergy_2018_eV * alpha_inverse_codata2018.value ^ 2 ∧
+    rydbergEnergy_derived_eV * alpha_inverse_codata2022.value ^ 2 =
+      (electron_mass_mev.value * 1000000) / 2 ∧
+    (alpha_inverse_codata2022.value - alpha_inverse_codata2022.uncertainty) -
+      (alpha_inverse_codata2018.value + alpha_inverse_codata2018.uncertainty) =
+      51 / 1000000000 ∧
+    alpha_inverse_codata2022.value - alpha_inverse_codata2018.value =
+      93 / 1000000000 ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, alpha_inverse_2022_consistent⟩
+  · unfold rydbergEnergy_derived_eV fc_w7_rydbergEnergy_2018_eV
+    simp only [alpha_inverse_codata2022, alpha_inverse_codata2018, electron_mass_mev]
+    norm_num
+  · unfold rydbergEnergy_derived_eV
+    simp only [alpha_inverse_codata2022, electron_mass_mev]
+    norm_num
+  · norm_num [alpha_inverse_codata2022, alpha_inverse_codata2018]
+  · norm_num [alpha_inverse_codata2022, alpha_inverse_codata2018]
+
+#check @fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived
+assert_pure_kernel fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived
+
 end PhysProof
