@@ -1,0 +1,52 @@
+Merge made by the 'ort' strategy.
+ .../build01.json                                   |  14 +
+ .../build01.log.gz                                 | Bin 0 -> 114641 bytes
+ .../build02.json                                   |  14 +
+ .../build02.log.gz                                 | Bin 0 -> 114391 bytes
+ .../build03.json                                   |  14 +
+ .../build03.log.gz                                 | Bin 0 -> 115091 bytes
+ .../build04.json                                   |  14 +
+ .../build04.log.gz                                 | Bin 0 -> 114265 bytes
+ .../design.md                                      |   9 +
+ .../detect-axiom-discharge.json                    |   6 +
+ .../detect-axiom-discharge.stderr                  |   0
+ .../detect-conditional-form.json                   |  16 ++
+ .../detect-conditional-form.stderr                 |   0
+ .../detect-degenerate-witness.json                 |  22 ++
+ .../detect-degenerate-witness.stderr               |   0
+ .../detect-exfalso-vacuous.json                    |   6 +
+ .../detect-exfalso-vacuous.stderr                  |   0
+ .../detect-unused-hypothesis.json                  |  11 +
+ .../detect-unused-hypothesis.stderr                |   0
+ .../handoff.md                                     |   9 +
+ .../logs.json                                      |  22 ++
+ .../run-build.py                                   |  18 ++
+ .../scan-scope/FockIsometricIntertwiner.lean.txt   | 296 +++++++++++++++++++++
+ .../validation.json                                |  26 ++
+ .../QFT/FreeField/FockIsometricIntertwiner.lean    | 296 +++++++++++++++++++++
+ 25 files changed, 793 insertions(+)
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build01.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build01.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build02.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build02.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build03.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build03.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build04.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/build04.log.gz
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/design.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-axiom-discharge.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-axiom-discharge.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-conditional-form.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-conditional-form.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-degenerate-witness.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-degenerate-witness.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-exfalso-vacuous.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-exfalso-vacuous.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-unused-hypothesis.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/detect-unused-hypothesis.stderr
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/handoff.md
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/logs.json
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/run-build.py
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/scan-scope/FockIsometricIntertwiner.lean.txt
+ create mode 100644 META/fock-isometric-intertwiner-2026-10-21/validation.json
+ create mode 100644 PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean
