@@ -415,6 +415,58 @@ theorem covib_birge_sponer_inversion_matches_derived :
     simp [co_vibrational_spacing_ratio]
     norm_num
 
+/-- **Three-point Birge–Sponer collinearity, second-overtone `v = 0 → 3` redshift, and `ΔG(5/2)/ΔG(1/2)` ratio match derived formulas.**
+    Proves that any three consecutive Dunham intervals satisfy the arithmetic-mean relation
+    `ΔG(v + 1/2) + ΔG(v + 5/2) = 2 ΔG(v + 3/2)` and the three-quantum second-overtone redshift
+    `3 ΔG(1/2) - (ΔG(1/2) + ΔG(3/2) + ΔG(5/2)) = 6 ω_e x_e`; at the Huber–Herzberg ¹²C¹⁶O
+    constants, `ΔG(5/2) = 2090.08372 cm⁻¹`, the three-quantum transition equals `6349.98102 cm⁻¹`,
+    and `ΔG(5/2) / ΔG(1/2) = 2 * co_vibrational_spacing_ratio.value - 1`. -/
+theorem covib_w15_second_overtone_and_three_point_linearity_matches_derived :
+    (∀ (ω_e ω_e_x_e : ℝ) (v : ℕ),
+      covib_dunhamInterval ω_e ω_e_x_e v + covib_dunhamInterval ω_e ω_e_x_e (v + 2) =
+        2 * covib_dunhamInterval ω_e ω_e_x_e (v + 1)) ∧
+    (∀ ω_e ω_e_x_e : ℝ,
+      3 * covib_dunhamInterval ω_e ω_e_x_e 0 -
+        (covib_dunhamInterval ω_e ω_e_x_e 0 +
+         covib_dunhamInterval ω_e ω_e_x_e 1 +
+         covib_dunhamInterval ω_e ω_e_x_e 2) = 6 * ω_e_x_e) ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 2 = 209008372 / 100000 ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 +
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1 +
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 2 = 634998102 / 100000 ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 2 /
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 =
+        2 * (co_vibrational_spacing_ratio.value : ℝ) - 1 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro ω_e ω_e_x_e v; unfold covib_dunhamInterval; push_cast; ring
+  · intro ω_e ω_e_x_e; unfold covib_dunhamInterval; push_cast; ring
+  · unfold covib_dunhamInterval; norm_num
+  · unfold covib_dunhamInterval; norm_num
+  · unfold covib_dunhamInterval
+    simp [co_vibrational_spacing_ratio]
+    norm_num
+
+/-- **Multi-quantum harmonic and Dunham ladder differences and `[0.985, 0.99]` interior band margins match derived bounds.**
+    Proves that `k`-step harmonic transitions scale as `HO_level ω (n + k) - HO_level ω n = k ω`
+    while `k`-step Dunham interval crowding scales as `ΔG(v + 1/2) - ΔG(v + k + 1/2) = 2 k ω_e x_e`,
+    brackets the lower and upper margins of `co_vibrational_spacing_ratio` inside `[0.985, 0.99]`
+    within `(0.0025, 0.0027)` and `(0.0023, 0.0025)`, and confirms anharmonic band consistency. -/
+theorem covib_w15_anharmonic_band_margins_and_multi_step_ladder_matches_derived :
+    (∀ (ω : ℝ) (n k : ℕ), HO_level ω (n + k) - HO_level ω n = (k : ℝ) * ω) ∧
+    (∀ (ω_e ω_e_x_e : ℝ) (v k : ℕ),
+      covib_dunhamInterval ω_e ω_e_x_e v - covib_dunhamInterval ω_e ω_e_x_e (v + k) =
+        2 * (k : ℝ) * ω_e_x_e) ∧
+    (co_vibrational_spacing_ratio.value - 985 / 1000 : ℚ) ∈
+      Set.Ioo (25 / 10000 : ℚ) (27 / 10000) ∧
+    (99 / 100 - co_vibrational_spacing_ratio.value : ℚ) ∈
+      Set.Ioo (23 / 10000 : ℚ) (25 / 10000) ∧
+    co_vibrational_spacing_ratio.consistentWith (Set.Icc (985 / 1000 : ℝ) (99 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, co_spacing_ratio_within_anharmonic_band⟩
+  · intro ω n k; unfold HO_level; push_cast; ring
+  · intro ω_e ω_e_x_e v k; unfold covib_dunhamInterval; push_cast; ring
+  · rw [Set.mem_Ioo]; simp [co_vibrational_spacing_ratio]; norm_num
+  · rw [Set.mem_Ioo]; simp [co_vibrational_spacing_ratio]; norm_num
+
 #check covib_dunhamInterval
 #check covib_dunham_ratio_matches_derived
 #check covib_anharmonic_deficit_matches_derived
@@ -422,6 +474,8 @@ theorem covib_birge_sponer_inversion_matches_derived :
 #check covib_harmonic_ladder_and_miss_margin_matches_derived
 #check covib_overtone_sum_and_redshift_matches_derived
 #check covib_birge_sponer_inversion_matches_derived
+#check covib_w15_second_overtone_and_three_point_linearity_matches_derived
+#check covib_w15_anharmonic_band_margins_and_multi_step_ladder_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -440,6 +494,8 @@ assert_pure_kernel covib_second_difference_and_intervals_matches_derived
 assert_pure_kernel covib_harmonic_ladder_and_miss_margin_matches_derived
 assert_pure_kernel covib_overtone_sum_and_redshift_matches_derived
 assert_pure_kernel covib_birge_sponer_inversion_matches_derived
+assert_pure_kernel covib_w15_second_overtone_and_three_point_linearity_matches_derived
+assert_pure_kernel covib_w15_anharmonic_band_margins_and_multi_step_ladder_matches_derived
 
 end PhysProof
 

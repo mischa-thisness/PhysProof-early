@@ -950,6 +950,97 @@ theorem gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived :
     · rw [div_le_iff₀ hpi_pos]
       linarith [hphi.2, hpi_lo]
 
+/-- **Two-step Dirac plateau telescoping (`ν = 2 → 10`) & filling-factor product invariant derived bridge
+    (`gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived`):**
+    1. For every Landau index `N : ℕ`, the two-step drop telescopes as
+       `gqhe_w12_plateauStepDrop N + gqhe_w12_plateauStepDrop (N + 1) = graphene_qhe_diracHallResistance N - graphene_qhe_diracHallResistance (N + 2)`,
+       and the filling-factor product satisfies
+       `gqhe_w7_diracFillingFactor N * graphene_qhe_diracHallResistance N = graphene_qhe_rk_ohm`;
+    2. For `N = 0` (`ν = 2 → 10`), `gqhe_w12_plateauStepDrop 0 + gqhe_w12_plateauStepDrop 1 = 2 * graphene_qhe_rk_ohm / 5 ∈ [10325.12, 10325.13] Ω`;
+    3. The measured plateau difference `(graphene_rxy_nu2.value : ℝ) - (graphene_rxy_nu10.value : ℝ)`
+       equals `4 * (graphene_rxy_nu10.value : ℝ)` and matches `gqhe_w12_plateauStepDrop 0 + gqhe_w12_plateauStepDrop 1`
+       within `1 / 1000 Ω`, while `GrapheneRxyNu2Test`, `GrapheneRxyNu6Test`, and `GrapheneRxyNu10Test`
+       are all consistent. -/
+theorem gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w12_plateauStepDrop N + gqhe_w12_plateauStepDrop (N + 1) =
+        graphene_qhe_diracHallResistance N - graphene_qhe_diracHallResistance (N + 2)) ∧
+    (∀ N : ℕ,
+      gqhe_w7_diracFillingFactor N * graphene_qhe_diracHallResistance N =
+        graphene_qhe_rk_ohm) ∧
+    gqhe_w12_plateauStepDrop 0 + gqhe_w12_plateauStepDrop 1 =
+      2 * graphene_qhe_rk_ohm / 5 ∧
+    gqhe_w12_plateauStepDrop 0 + gqhe_w12_plateauStepDrop 1 ∈
+      Set.Icc (1032512 / 100 : ℝ) (1032513 / 100) ∧
+    (graphene_rxy_nu2.value : ℝ) - (graphene_rxy_nu10.value : ℝ) =
+      4 * (graphene_rxy_nu10.value : ℝ) ∧
+    |((graphene_rxy_nu2.value : ℝ) - (graphene_rxy_nu10.value : ℝ)) -
+      (gqhe_w12_plateauStepDrop 0 + gqhe_w12_plateauStepDrop 1)| ≤ 1 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent⟩
+  · intro N
+    unfold gqhe_w12_plateauStepDrop
+    ring
+  · intro N
+    unfold gqhe_w7_diracFillingFactor graphene_qhe_diracHallResistance
+    have hpos : (4 * (N : ℝ) + 2) ≠ 0 := by positivity
+    exact mul_div_cancel₀ _ hpos
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance
+    norm_num
+    ring
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [graphene_rxy_nu2, graphene_rxy_nu10]
+    norm_num
+  · unfold gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    simp only [graphene_rxy_nu2, graphene_rxy_nu10]
+    push_cast
+    rw [abs_le]
+    constructor <;> norm_num
+
+/-- **Monolayer–bilayer Hall conductance interleaving & `2π` Berry-phase exclusion derived bridge
+    (`gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived`):**
+    1. For every Landau index `N : ℕ`, the inverse bilayer plateau resistance
+       `1 / gqhe_w7_bilayerHallResistance N` is the arithmetic mean of the adjacent monolayer
+       Dirac Hall conductances:
+       `gqhe_w7_diracHallConductance N + gqhe_w7_diracHallConductance (N + 1) = 2 * (1 / gqhe_w7_bilayerHallResistance N)`;
+    2. For every phase `phi : ℝ`, `gqhe_w12_berryPhaseNormalized phi = 2 * gqhe_w7_sdhPhaseOffset phi`;
+    3. At `phi = 2 * Real.pi` (massive bilayer `2π` Berry phase),
+       `gqhe_w12_berryPhaseNormalized (2 * Real.pi) = 2`, `gqhe_w7_sdhPhaseOffset (2 * Real.pi) = 1`,
+       and `2 * Real.pi ∉ graphene_berry_phase.interval`, paired with `GrapheneBerryPhaseTest` consistency. -/
+theorem gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w7_diracHallConductance N + gqhe_w7_diracHallConductance (N + 1) =
+        2 * (1 / gqhe_w7_bilayerHallResistance N)) ∧
+    (∀ phi : ℝ, gqhe_w12_berryPhaseNormalized phi = 2 * gqhe_w7_sdhPhaseOffset phi) ∧
+    gqhe_w12_berryPhaseNormalized (2 * Real.pi) = 2 ∧
+    gqhe_w7_sdhPhaseOffset (2 * Real.pi) = 1 ∧
+    2 * Real.pi ∉ graphene_berry_phase.interval ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  have hpi_lo := Real.pi_gt_d4
+  refine ⟨?_, ?_, ?_, ?_, ?_, graphene_berry_phase_consistent⟩
+  · intro N
+    unfold gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor gqhe_w7_bilayerHallResistance
+    rw [one_div_div]
+    push_cast
+    ring
+  · intro phi
+    unfold gqhe_w12_berryPhaseNormalized gqhe_w7_sdhPhaseOffset
+    ring
+  · unfold gqhe_w12_berryPhaseNormalized
+    exact mul_div_cancel_right₀ 2 hpi_ne
+  · unfold gqhe_w7_sdhPhaseOffset
+    exact div_self (mul_ne_zero two_ne_zero hpi_ne)
+  · simp only [Measurement.interval, graphene_berry_phase, Set.mem_Icc]
+    push_cast
+    rintro ⟨_, hhi⟩
+    linarith [hpi_lo]
+
 example : gqhe_w12_plateauStepDrop 0 = 5 * gqhe_w12_plateauStepDrop 1 :=
   gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived.2.1
 
@@ -960,6 +1051,8 @@ example : gqhe_w12_berryPhaseNormalized Real.pi = 1 :=
 #check gqhe_w12_berryPhaseNormalized
 #check gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived
 #check gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
+#check gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived
+#check gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived
 
 assert_pure_kernel graphene_berry_phase_matches_derived
 assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
@@ -968,6 +1061,8 @@ assert_pure_kernel gqhe_w7_hall_conductance_spacing_matches_derived
 assert_pure_kernel gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived
 assert_pure_kernel gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived
 assert_pure_kernel gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
+assert_pure_kernel gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived
+assert_pure_kernel gqhe_w15_bilayer_harmonic_interleaving_and_sdh_duality_matches_derived
 
 end PhysProof
 
