@@ -610,9 +610,83 @@ theorem xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived :
   · exact Measurement.disjointFrom_of_upper_lt_lower _ _
       (by simp [alpha3_inv_mz, alpha1_inv_mz]; norm_num)
 
+/-- **Electroweak W–Z–H mass splittings and difference-of-squares Weinberg identity match derived on-shell mixing and boson hierarchy.**
+    Proves the exact algebraic factorization `1 - (m_W / m_Z)² = (m_Z - m_W)(m_Z + m_W) / m_Z²`
+    connecting the W–Z mass splitting to the Sirlin on-shell weak mixing angle
+    `sin_sq_thetaW_onshell ∈ [0.22337, 0.22339]`, brackets the empirical cross-file mass gaps
+    `m_Z - m_W ∈ [10.82, 10.83]` GeV and `m_H - m_Z ∈ [34.06, 34.07]` GeV, and confirms
+    complete pairwise `W`–`Z`–`H` 1σ interval disjointness and test consistency. -/
+theorem xval_s991_electroweak_mass_ratios_and_gaps_matches_derived :
+    (∀ mW mZ : ℝ, mZ ≠ 0 →
+      1 - (mW / mZ) ^ 2 = (mZ - mW) * (mZ + mW) / mZ ^ 2) ∧
+    ((z_boson_mass_pdg.value : ℝ) - w_boson_mass_cms.value) ∈
+      Set.Icc (1082 / 100 : ℝ) (1083 / 100) ∧
+    ((higgs_mass_combined.value : ℝ) - z_boson_mass_pdg.value) ∈
+      Set.Icc (3406 / 100 : ℝ) (3407 / 100) ∧
+    sin_sq_thetaW_onshell ∈ Set.Icc (22337 / 100000 : ℝ) (22339 / 100000) ∧
+    (w_boson_mass_cms.disjointFrom z_boson_mass_pdg ∧
+     z_boson_mass_pdg.disjointFrom higgs_mass_combined ∧
+     w_boson_mass_cms.disjointFrom higgs_mass_combined) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [z_boson_mass_pdg, w_boson_mass_cms],
+          by rw [Set.mem_Icc]; norm_num [higgs_mass_combined, z_boson_mass_pdg],
+          sin_sq_thetaW_onshell_in_band,
+          xval_w7_electroweak_boson_hierarchy_matches_derived.2.2.2.1,
+          wBosonMassTest_consistent,
+          zBosonMassTest_consistent,
+          higgsMassTest_consistent⟩
+  intro mW mZ hmZ
+  field_simp [hmZ]
+  ring
+
+/-- **Morningstar–Peardon excited-to-ground glueball mass ratios and explicit `2++`/`0-+` overlap witness match derived `SU(3)` beta hierarchy.**
+    Proves that the lattice QCD glueball central mass ratios relative to the `0++` mass gap
+    satisfy `m(2++) / m(0++) = 239 / 171 ∈ [1.39, 1.40]` and `m(0-+) / m(0++) = 256 / 171 ∈ [1.49, 1.50]`,
+    exhibits the concrete `2.48` GeV witness in the joint `2++ ∩ 0-+` 1σ overlap while `0++`
+    is disjoint from both, and connects this non-perturbative spectrum to the derived
+    `0 < β₀(SU(2)) < β₀(SU(3))` asymptotic-freedom hierarchy and 3-scale `α_s` resolution. -/
+theorem xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived :
+    (0 : ℝ) < Constructive.betaCoefficient_SUN 3 ∧
+    Constructive.betaCoefficient_SUN 2 < Constructive.betaCoefficient_SUN 3 ∧
+    (glueball_2pp.value : ℝ) / glueball_0pp.value = 239 / 171 ∧
+    (239 / 171 : ℝ) ∈ Set.Icc (139 / 100 : ℝ) (7 / 5) ∧
+    (glueball_0mp.value : ℝ) / glueball_0pp.value = 256 / 171 ∧
+    (256 / 171 : ℝ) ∈ Set.Icc (149 / 100 : ℝ) (3 / 2) ∧
+    ((248 / 100 : ℝ) ∈ glueball_2pp.interval ∧
+     (248 / 100 : ℝ) ∈ glueball_0mp.interval) ∧
+    (glueball_0pp.disjointFrom glueball_2pp ∧
+     glueball_0pp.disjointFrom glueball_0mp) ∧
+    (alpha_s_1tev.disjointFrom alpha_s_mz ∧
+     alpha_s_mz.disjointFrom alpha_s_tau ∧
+     alpha_s_1tev.disjointFrom alpha_s_tau) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) := by
+  refine ⟨asymptotic_freedom_matches_derived.2,
+          af_w7_ew_gut_inverse_couplings_matches_derived.2.1,
+          by norm_num [glueball_2pp, glueball_0pp],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [glueball_0mp, glueball_0pp],
+          by rw [Set.mem_Icc]; norm_num,
+          ⟨?_, ?_⟩,
+          ⟨glueball_0pp_2pp_disjoint, glueball_0pp_0mp_disjoint⟩,
+          alpha_s_running_fully_resolved,
+          glueballMassGapTest_consistent,
+          asymptoticFreedomTest_consistent⟩
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [glueball_2pp]; norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp [glueball_0mp]; norm_num
+
 #check xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 #check xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
+#check xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
+#check xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived
 assert_pure_kernel xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 assert_pure_kernel xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
+assert_pure_kernel xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
+assert_pure_kernel xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived
 
 end PhysProof

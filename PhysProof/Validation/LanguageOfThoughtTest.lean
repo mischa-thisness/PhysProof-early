@@ -690,6 +690,55 @@ theorem lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived :
       lot_aphasia_SA_matrix_problems, lot_aphasia_GS_matrix_problems,
       matrixTScoreGS, matrixTScoreSA, matrixTScoreNorm, matrixTScoreSD]
 
+/-- **BOLD condition-minus-intercept contrast recovery and exact sentence/reasoning ratio enclosures match derived fMRI dissociation.**
+    Proves the algebraic contrast-recovery identity `lot_w4_conditionAbsoluteBOLD intercept effect - intercept = effect`,
+    establishes the exact rational contrast ratios `langNetSentencesEffect / langNetInductionEffect = 15518 / 2601 ∈ [5.96, 5.97]`
+    and `langNetSentencesEffect / langNetMatrixEffect = 15518 / 1533 ∈ [10.12, 10.13]`,
+    and confirms `AphasicInductionExperiment` consistency. -/
+theorem lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived :
+    (∀ intercept effect : ℚ,
+      lot_w4_conditionAbsoluteBOLD intercept effect - intercept = effect) ∧
+    langNetSentencesEffect / langNetInductionEffect = 15518 / 2601 ∧
+    (langNetSentencesEffect / langNetInductionEffect) ∈
+      Set.Icc (596 / 100 : ℚ) (597 / 100) ∧
+    langNetSentencesEffect / langNetMatrixEffect = 15518 / 1533 ∧
+    (langNetSentencesEffect / langNetMatrixEffect) ∈
+      Set.Icc (1012 / 100 : ℚ) (1013 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨?_,
+          by norm_num [langNetSentencesEffect, langNetInductionEffect],
+          by rw [Set.mem_Icc]; norm_num [langNetSentencesEffect, langNetInductionEffect],
+          by norm_num [langNetSentencesEffect, langNetMatrixEffect],
+          by rw [Set.mem_Icc]; norm_num [langNetSentencesEffect, langNetMatrixEffect],
+          aphasic_induction_consistent⟩
+  intro intercept effect
+  unfold lot_w4_conditionAbsoluteBOLD
+  ring
+
+/-- **Study 2 pooled aphasic item accuracies (`58/65` induction, `17/20` matrix) and mean WASI-II z-score (`41/20`) match derived reasoning sparing.**
+    Proves that pooling severe global/agrammatic aphasic patients SA and GS across all
+    administered trials yields `58 / 65 ∈ [89%, 90%]` on rule induction (`19 + 39` of `25 + 40`)
+    and `17 / 20 = 85%` on matrix reasoning (`25 + 26` of `30 + 30`), with a mean age-normed
+    WASI-II matrix T-score offset of `+2.05 SD` (`41 / 20`), alongside `AphasicInductionExperiment` consistency. -/
+theorem lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived :
+    lot_w4_itemAccuracy
+      (lot_aphasia_SA_induction_problems.value + lot_aphasia_GS_induction_problems.value)
+      (25 + 40) = 58 / 65 ∧
+    (58 / 65 : ℚ) ∈ Set.Icc (89 / 100 : ℚ) (90 / 100) ∧
+    lot_w4_itemAccuracy
+      (lot_aphasia_SA_matrix_problems.value + lot_aphasia_GS_matrix_problems.value)
+      (30 + 30) = 17 / 20 ∧
+    (lot_w5_tScore_z matrixTScoreSA + lot_w5_tScore_z matrixTScoreGS) / 2 = 41 / 20 ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by norm_num [lot_w4_itemAccuracy, lot_aphasia_SA_induction_problems,
+                       lot_aphasia_GS_induction_problems],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_SA_matrix_problems,
+                       lot_aphasia_GS_matrix_problems],
+          by norm_num [lot_w5_tScore_z, matrixTScoreSA, matrixTScoreGS,
+                       matrixTScoreNorm, matrixTScoreSD],
+          aphasic_induction_consistent⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -703,6 +752,8 @@ theorem lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived :
 #check (lot_w5_cohort_census_and_normed_scores_matches_derived)
 #check (lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived)
 #check (lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived)
+#check (lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived)
+#check (lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -728,6 +779,8 @@ assert_pure_kernel lot_w5_alphabet_relativity_and_falsifier_matches_derived
 assert_pure_kernel lot_w5_cohort_census_and_normed_scores_matches_derived
 assert_pure_kernel lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived
 assert_pure_kernel lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
+assert_pure_kernel lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
+assert_pure_kernel lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
 
 end PhysProof
 
@@ -750,6 +803,8 @@ assert_no_sorry lot_w5_alphabet_relativity_and_falsifier_matches_derived
 assert_no_sorry lot_w5_cohort_census_and_normed_scores_matches_derived
 assert_no_sorry lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived
 assert_no_sorry lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
+assert_no_sorry lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
+assert_no_sorry lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -763,6 +818,8 @@ assert_pure_kernel lot_w5_alphabet_relativity_and_falsifier_matches_derived
 assert_pure_kernel lot_w5_cohort_census_and_normed_scores_matches_derived
 assert_pure_kernel lot_w4_bold_condition_levels_and_deduction_bounds_matches_derived
 assert_pure_kernel lot_w4_aphasia_exact_accuracies_and_tscore_ordering_matches_derived
+assert_pure_kernel lot_s991_contrast_recovery_and_ratio_enclosure_matches_derived
+assert_pure_kernel lot_s991_aphasia_pooled_accuracy_and_zscore_mean_matches_derived
 end PhysProof
 -- ============================================================
 
