@@ -1036,4 +1036,103 @@ theorem mm_hi_s988_interval_disjointness_and_dim8_ceiling_matches_derived :
 assert_pure_kernel mm_hi_s988_step_factor_chain_and_abundance_ratios_matches_derived
 assert_pure_kernel mm_hi_s988_interval_disjointness_and_dim8_ceiling_matches_derived
 
+/-! ## Wave 14 (s992): Multi-step Meyer telescoping & asymptotic 1/4 step-factor excess -/
+
+/-- **Derived multi-step Meyer recurrence telescoping and sub-5% relative-uncertainty lock.**
+    Proves that the two- and three-step products of `mm_w5_stepFactor` telescope to
+    `f(6)/f(4) = 1/14`, `f(7)/f(5) = 7/99`, `f(8)/f(6) = 10/143`, and
+    `f(7)/f(4) = 5/264`, evaluates the exact relative uncertainties
+    `σ_5 / f(5) = 14 / 625 < 1 / 20`, `σ_6 / f(6) = 21 / 500 < 1 / 20`, and
+    `σ_7 / f(7) = 99 / 6250 < 1 / 20`, and bundles `MMRatioDim5Test`,
+    `MMRatioDim6Test`, and `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived :
+    mm_w5_stepFactor 4 * mm_w5_stepFactor 5 = 1 / 14 ∧
+    mm_w5_stepFactor 5 * mm_w5_stepFactor 6 = 7 / 99 ∧
+    mm_w5_stepFactor 6 * mm_w5_stepFactor 7 = 10 / 143 ∧
+    mm_w5_stepFactor 4 * mm_w5_stepFactor 5 * mm_w5_stepFactor 6 = 5 / 264 ∧
+    mmRatio 6 / mmRatio 4 = mm_w5_stepFactor 4 * mm_w5_stepFactor 5 ∧
+    mmRatio 7 / mmRatio 5 = mm_w5_stepFactor 5 * mm_w5_stepFactor 6 ∧
+    mmRatio 8 / mmRatio 6 = mm_w5_stepFactor 6 * mm_w5_stepFactor 7 ∧
+    mm_ratio_dim5.uncertainty / mm_ratio_dim5.value = 14 / 625 ∧
+    mm_ratio_dim6.uncertainty / mm_ratio_dim6.value = 21 / 500 ∧
+    mm_ratio_dim7.uncertainty / mm_ratio_dim7.value = 99 / 6250 ∧
+    mm_ratio_dim5.uncertainty / mm_ratio_dim5.value < 1 / 20 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio_six, mmRatio_four, mm_w5_stepFactor],
+          by norm_num [mmRatio_seven, mmRatio_five, mm_w5_stepFactor],
+          by norm_num [mmRatio_eight, mmRatio_six, mm_w5_stepFactor],
+          by norm_num [mm_ratio_dim5],
+          by norm_num [mm_ratio_dim6],
+          by norm_num [mm_ratio_dim7],
+          by norm_num [mm_ratio_dim5],
+          mmRatioDim5Test_consistent, mmRatioDim6Test_consistent,
+          mmRatioDim7Test_consistent⟩
+
+/-- **Derived Meyer step-factor excess over the asymptotic `1/4` limit and reciprocal growth lock.**
+    Proves the algebraic identity `4 d (2d − 1) (mm_w5_stepFactor d − 1/4) = d − 2`
+    showing how the dimension-stepping multiplier approaches `1/4` from above for `d ≥ 3`
+    (`mm_w5_stepFactor 4 − 1/4 = 1/56`, `mm_w5_stepFactor 5 − 1/4 = 1/60`,
+    `mm_w5_stepFactor 6 − 1/4 = 1/66`, `mm_w5_stepFactor 7 − 1/4 = 5/364`),
+    evaluates the exact reciprocal ordering fractions `1/f(5) = 224`, `1/f(6) = 840`,
+    `1/f(7) = 3168`, `1/f(8) = 12012`, and encloses `mm_w5_stepFactor 7 = 24 / 91`
+    in `[0.263, 0.264]`, alongside `MMRatioDim5Test`, `MMRatioDim6Test`, and
+    `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s992_asymptotic_fourfold_suppression_and_inverse_growth_matches_derived :
+    (∀ d : ℕ, 1 ≤ d →
+      4 * (d : ℚ) * (2 * (d : ℚ) - 1) * (mm_w5_stepFactor d - 1 / 4) = (d : ℚ) - 2) ∧
+    mm_w5_stepFactor 4 - 1 / 4 = 1 / 56 ∧
+    mm_w5_stepFactor 5 - 1 / 4 = 1 / 60 ∧
+    mm_w5_stepFactor 6 - 1 / 4 = 1 / 66 ∧
+    mm_w5_stepFactor 7 - 1 / 4 = 5 / 364 ∧
+    1 / mmRatio 5 = 224 ∧
+    1 / mmRatio 6 = 840 ∧
+    1 / mmRatio 7 = 3168 ∧
+    1 / mmRatio 8 = 12012 ∧
+    ((mm_w5_stepFactor 7 : ℚ) : ℝ) ∈ Set.Icc (263 / 1000 : ℝ) (264 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio_five],
+          by norm_num [mmRatio_six],
+          by norm_num [mmRatio_seven],
+          by norm_num [mmRatio_eight],
+          ?_, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent,
+          mmRatioDim7Test_consistent⟩
+  · intro d hd
+    unfold mm_w5_stepFactor
+    have hd_ge : (1 : ℚ) ≤ (d : ℚ) := by exact_mod_cast hd
+    have hd_ne : (d : ℚ) ≠ 0 := by linarith
+    have h2d_ne : 2 * (d : ℚ) - 1 ≠ 0 := by linarith
+    have hden : 2 * (d : ℚ) * (2 * (d : ℚ) - 1) ≠ 0 :=
+      mul_ne_zero (mul_ne_zero (by norm_num) hd_ne) h2d_ne
+    calc 4 * (d : ℚ) * (2 * (d : ℚ) - 1) *
+          (((d : ℚ) + 1) * ((d : ℚ) - 1) / (2 * (d : ℚ) * (2 * (d : ℚ) - 1)) - 1 / 4)
+      _ = 2 * ((2 * (d : ℚ) * (2 * (d : ℚ) - 1)) *
+          (((d : ℚ) + 1) * ((d : ℚ) - 1) / (2 * (d : ℚ) * (2 * (d : ℚ) - 1)))) -
+          (d : ℚ) * (2 * (d : ℚ) - 1) := by ring
+      _ = 2 * (((d : ℚ) + 1) * ((d : ℚ) - 1)) - (d : ℚ) * (2 * (d : ℚ) - 1) := by
+          rw [mul_div_cancel₀ _ hden]
+      _ = (d : ℚ) - 2 := by ring
+  · rw [Set.mem_Icc]
+    simp only [mm_w5_stepFactor]
+    push_cast
+    constructor <;> norm_num
+
+#check mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived
+#check mm_hi_s992_asymptotic_fourfold_suppression_and_inverse_growth_matches_derived
+assert_pure_kernel mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived
+assert_pure_kernel mm_hi_s992_asymptotic_fourfold_suppression_and_inverse_growth_matches_derived
+
 end PhysProof
+

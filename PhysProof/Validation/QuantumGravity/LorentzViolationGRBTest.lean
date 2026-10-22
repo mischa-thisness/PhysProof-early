@@ -809,6 +809,113 @@ theorem lv_grb_s988_ten_planck_lhaaso_scale_comparison_matches_derived :
 assert_pure_kernel lv_grb_s988_differential_channel_lag_matches_derived
 assert_pure_kernel lv_grb_s988_ten_planck_lhaaso_scale_comparison_matches_derived
 
+/-! ## Wave 14 (s992): Three-channel LIV delay cocycle & 1σ lower-edge worst-case time lag -/
+
+/-- **Derived three-channel LIV differential arrival-delay cocycle and Carpet-2/KM2A leverage lock.**
+    Proves that `lv_grb_s988_differentialTimeDelay` satisfies the exact three-energy
+    cocycle identity `Δt(E₃, E₂) + Δt(E₂, E₁) = Δt(E₃, E₁)` and antisymmetry
+    `Δt(E₁, E₂) = −Δt(E₂, E₁)`, shows that the ratio of Carpet-2 (`251` TeV) to
+    LHAASO KM2A (`13` TeV) velocity deficits at `eqg_lower_bound_linear.value` equals
+    the exact photon-energy ratio `251 / 13 ∈ [19.30, 19.31]`, and bundles
+    `GRBPhotonEnergyTest` and `GRBPhotonEnergyHighTest` consistency. -/
+theorem lv_grb_s992_differential_delay_cocycle_and_energy_ratio_matches_derived :
+    (∀ E₁ E₂ E₃ E_QG L_over_c : ℝ,
+      lv_grb_s988_differentialTimeDelay E₃ E₂ E_QG L_over_c +
+        lv_grb_s988_differentialTimeDelay E₂ E₁ E_QG L_over_c =
+      lv_grb_s988_differentialTimeDelay E₃ E₁ E_QG L_over_c) ∧
+    (∀ E₁ E₂ E_QG L_over_c : ℝ,
+      lv_grb_s988_differentialTimeDelay E₁ E₂ E_QG L_over_c =
+        -lv_grb_s988_differentialTimeDelay E₂ E₁ E_QG L_over_c) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy_high.value : ℝ)
+        (eqg_lower_bound_linear.value : ℝ) /
+      lv_grb_w5_highEnergyVelocityDeficit
+        (grb221009a_photon_energy.value : ℝ)
+        (eqg_lower_bound_linear.value : ℝ) =
+      (grb221009a_photon_energy_high.value : ℝ) /
+        (grb221009a_photon_energy.value : ℝ) ∧
+    (grb221009a_photon_energy_high.value : ℝ) /
+      (grb221009a_photon_energy.value : ℝ) ∈ Set.Icc (1930 / 100 : ℝ) (1931 / 100) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) := by
+  refine ⟨?_, ?_, ?_, ?_, grbPhotonEnergyTest_consistent, grbPhotonEnergyHighTest_consistent⟩
+  · intro E₁ E₂ E₃ E_QG L_over_c
+    unfold lv_grb_s988_differentialTimeDelay
+    ring
+  · intro E₁ E₂ E_QG L_over_c
+    unfold lv_grb_s988_differentialTimeDelay
+    ring
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, grb221009a_photon_energy, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    simp only [grb221009a_photon_energy_high, grb221009a_photon_energy]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived 1σ upper photon-energy edge velocity deficits and reference baseline time-lag lock.**
+    Evaluates the KM2A (`13 + 2 = 15` TeV) and Carpet-2 (`251 + 10 = 261` TeV) 1σ
+    upper-edge velocity deficits at `eqg_lower_bound_linear.value = 12` (`× 10¹⁸` GeV),
+    proves that at reference baseline `L / c = 2.4 × 10¹³` s (`24 * 10 ^ 12` s) the Carpet-2
+    arrival delay equals `251 / 500 = 0.502` s (strictly inside
+    `grb221009a_time_lag_bound.interval = [-1, 1]` s) and the differential Carpet-2
+    minus KM2A delay equals `119 / 250 = 0.476` s (`∈ [0.47, 0.48]` s), alongside
+    `EQGLowerBoundTest` and `GRBTimeLagBoundTest` consistency. -/
+theorem lv_grb_s992_eqg_lower_edge_worst_case_lag_matches_derived :
+    lv_grb_w5_highEnergyVelocityDeficit
+        ((grb221009a_photon_energy.value : ℝ) + grb221009a_photon_energy.uncertainty)
+        (eqg_lower_bound_linear.value : ℝ) =
+      5 / (4 * 10 ^ 15) ∧
+    lv_grb_w5_highEnergyVelocityDeficit
+        ((grb221009a_photon_energy_high.value : ℝ) + grb221009a_photon_energy_high.uncertainty)
+        (eqg_lower_bound_linear.value : ℝ) =
+      87 / (4 * 10 ^ 15) ∧
+    livTimeDelay ((grb221009a_photon_energy_high.value : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) = 251 / 500 ∧
+    livTimeDelay ((grb221009a_photon_energy_high.value : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ grb221009a_time_lag_bound.interval ∧
+    lv_grb_s988_differentialTimeDelay
+        ((grb221009a_photon_energy_high.value : ℝ) * 10 ^ 3)
+        ((grb221009a_photon_energy.value : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ Set.Icc (47 / 100 : ℝ) (48 / 100) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, eqgLowerBoundTest_consistent, grbTimeLagBoundTest_consistent⟩
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · unfold lv_grb_w5_highEnergyVelocityDeficit
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear, grb221009a_time_lag_bound]
+    constructor <;> push_cast <;> norm_num
+  · rw [Set.mem_Icc]
+    unfold lv_grb_s988_differentialTimeDelay livTimeDelay
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, grb221009a_photon_energy, eqg_lower_bound_linear]
+    constructor <;> push_cast <;> norm_num
+
+#check lv_grb_s992_differential_delay_cocycle_and_energy_ratio_matches_derived
+#check lv_grb_s992_eqg_lower_edge_worst_case_lag_matches_derived
+assert_pure_kernel lv_grb_s992_differential_delay_cocycle_and_energy_ratio_matches_derived
+assert_pure_kernel lv_grb_s992_eqg_lower_edge_worst_case_lag_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry livDispersion_le_one

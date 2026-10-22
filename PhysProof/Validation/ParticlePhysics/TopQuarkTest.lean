@@ -683,4 +683,74 @@ example :
       Set.Icc (189 / 100 : ℝ) (191 / 100) :=
   top_w7_top_to_higgs_mass_ratio_matches_derived.2.1
 
+/-! ## Wave 14 (s992): CMS-only Yukawa + stat/syst quadrature & t → Wb phase-space suppression -/
+
+/-- **Derived CMS-only top Yukawa coupling and LHC stat/syst quadrature lock.**
+    Proves the algebraic tree-level Yukawa identity `2 (m_t / v)² = 2 m_t² / v²`,
+    verifies that the joint ATLAS+CMS (`top_mass_cms`) and CMS-only (`top_mass_atlas`)
+    7+8 TeV combinations produce identical central Yukawa squared values inside
+    `[0.981, 0.983]`, connects the PRL 132, 261902 statistical and systematic
+    quadrature sums (`0.14² + 0.30² = 0.1096` vs `0.33² = 0.1089` for joint, and
+    `0.25² + 0.41² = 0.2306` vs `0.48² = 0.2304` for ATLAS-only) to the recorded
+    uncertainties, and bundles `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived :
+    (∀ m_t v : ℝ, 2 * (m_t / v) ^ 2 = 2 * m_t ^ 2 / v ^ 2) ∧
+    2 * ((top_mass_cms.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 =
+      2 * ((top_mass_atlas.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 ∧
+    2 * ((top_mass_cms.value : ℝ) / (higgs_vev.value : ℝ)) ^ 2 ∈
+      Set.Icc (981 / 1000 : ℝ) (983 / 1000) ∧
+    (14 / 100 : ℝ) ^ 2 + (30 / 100 : ℝ) ^ 2 - (top_mass_cms.uncertainty : ℝ) ^ 2 =
+      7 / 10000 ∧
+    (25 / 100 : ℝ) ^ 2 + (41 / 100 : ℝ) ^ 2 -
+      (top_mass_atlas_7_8_tev.uncertainty : ℝ) ^ 2 = 2 / 10000 ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨fun m_t v => by ring, ?_, ?_, ?_, ?_,
+    topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+  · simp only [top_mass_cms, top_mass_atlas]
+  · simp only [top_mass_cms, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [top_mass_cms]
+    norm_num
+  · simp only [top_mass_atlas_7_8_tev]
+    norm_num
+
+/-- **Derived `t → W b` on-shell kinematic phase-space factor and top/W mass ratio lock.**
+    Proves the exact polynomial factorization of the tree-level `t → W⁺ b` kinematic
+    phase-space suppression factor `(1 - r)² (1 + 2r) = 1 - 3r² + 2r³` where
+    `r = m_W² / m_t²`, encloses `r = ((805 / 10) / top_mass_world.value)²` at the
+    committed `top_heavier_than_w` W-mass threshold `80.5` GeV in `[0.217, 0.218]`,
+    encloses the phase-space suppression factor `(1 - r)² (1 + 2r)` in `[0.878, 0.879]`,
+    encloses the linear mass ratio `m_t / 80.5` in `[2.14, 2.15]`, and bundles
+    `top_heavier_than_w`, `TopQuarkMassTest`, and `HiggsMassTest` consistency. -/
+theorem top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived :
+    (∀ r : ℝ, (1 - r) ^ 2 * (1 + 2 * r) = 1 - 3 * r ^ 2 + 2 * r ^ 3) ∧
+    let r_tw : ℝ := ((805 / 10 : ℝ) / (top_mass_world.value : ℝ)) ^ 2
+    r_tw ∈ Set.Icc (217 / 1000 : ℝ) (218 / 1000) ∧
+    (1 - r_tw) ^ 2 * (1 + 2 * r_tw) ∈ Set.Icc (878 / 1000 : ℝ) (879 / 1000) ∧
+    (top_mass_world.value : ℝ) / (805 / 10 : ℝ) ∈
+      Set.Icc (214 / 100 : ℝ) (215 / 100) ∧
+    (805 / 10 : ℝ) < (top_mass_world.value : ℝ) - top_mass_world.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨fun r => by ring, ?_⟩
+  intro r_tw
+  refine ⟨?_, ?_, ?_, top_heavier_than_w, topQuarkMassTest_consistent, higgsMassTest_consistent⟩
+  · dsimp [r_tw]
+    simp only [top_mass_world, Set.mem_Icc]
+    constructor <;> norm_num
+  · dsimp [r_tw]
+    simp only [top_mass_world, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [top_mass_world, Set.mem_Icc]
+    constructor <;> norm_num
+
+#check @top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
+#check @top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
+assert_no_sorry top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
+assert_no_sorry top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
+assert_pure_kernel top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
+assert_pure_kernel top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
+
 end PhysProof
+
