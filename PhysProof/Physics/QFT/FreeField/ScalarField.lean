@@ -270,6 +270,7 @@ import PhysProof.Util.AssertNotAxiom
 import PhysProof.Linter
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
+import PhysProof.Analysis.Distribution.GraphRestrictionDensity
 
 namespace PhysProof
 
@@ -2474,6 +2475,202 @@ assert_no_sorry freeScalarField
 -- These identifier-based pins fail if either retired theorem becomes an axiom again.
 assert_not_axiom freeScalarField uses freeScalarField_poincareRep_one_axiom
 assert_not_axiom freeScalarField uses freeScalarField_momentum_selfAdjoint_axiom
+/-! ### Density of real test-function mass-shell restrictions
+
+The span is taken over ℂ: the spacetime test functions are real-valued,
+while the one-particle Hilbert space is complex. Compact smooth wave packets
+extend across the mass-shell graph, and Fourier inversion together with real
+and imaginary parts expresses each such packet as two real-test restrictions.
+No axiom of the free-field constructor enters this argument.
+-/
+
+open scoped ContDiff
+
+/-- Separate the energy coordinate from the three spatial coordinates. -/
+noncomputable def massShellCoordinates :
+    EuclideanSpace ℝ (Fin 4) ≃L[ℝ] ℝ × EuclideanSpace ℝ (Fin 3) :=
+  LinearEquiv.toContinuousLinearEquiv
+    { toFun := fun x => (x 0, WithLp.toLp 2 (fun i : Fin 3 => x i.succ))
+      invFun := fun z => WithLp.toLp 2 (Fin.cons z.1 (WithLp.ofLp z.2))
+      left_inv := by
+        intro x
+        ext i
+        refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+      right_inv := by intro z; rfl
+      map_add' := by intros; rfl
+      map_smul' := by intros; rfl }
+
+@[simp] theorem massShellCoordinates_embed (m : ℝ) (hm : 0 < m)
+    (p : EuclideanSpace ℝ (Fin 3)) :
+    massShellCoordinates (massShellEmbed m hm p) = (onShellEnergy m hm p, p) := by
+  rfl
+
+/-- Extend a compact smooth spatial wave packet to a Schwartz function of all
+    four momentum coordinates, with exactly the prescribed mass-shell values. -/
+theorem exists_schwartz_massShell_extension (m : ℝ) (hm : 0 < m)
+    (g : EuclideanSpace ℝ (Fin 3) → ℂ) (hg : HasCompactSupport g)
+    (hgs : ContDiff ℝ ∞ g) :
+    ∃ F : SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℂ,
+      ∀ p, F (massShellEmbed m hm p) = g p := by
+  obtain ⟨F, hF⟩ := GraphRestrictionDensity.exists_schwartz_extension
+    (onShellEnergy m hm) (onShellEnergy_contDiff m hm).continuous g hg hgs
+  refine ⟨SchwartzMap.compCLMOfContinuousLinearEquiv ℂ massShellCoordinates F, ?_⟩
+  intro p
+  change F (massShellCoordinates (massShellEmbed m hm p)) = g p
+  rw [massShellCoordinates_embed]
+  exact hF p
+
+/-- A compact smooth complex wave packet is the complex linear combination of
+    the restrictions of two real-valued Schwartz spacetime test functions. -/
+theorem exists_real_massShellRestrictionFn_decomposition (m : ℝ) (hm : 0 < m)
+    (g : EuclideanSpace ℝ (Fin 3) → ℂ) (hg : HasCompactSupport g)
+    (hgs : ContDiff ℝ ∞ g) :
+    ∃ f₁ f₂ : SchwartzSpace4, ∀ p,
+      massShellRestrictionFn m hm f₁ p + Complex.I * massShellRestrictionFn m hm f₂ p = g p := by
+  obtain ⟨F, hF⟩ := exists_schwartz_massShell_extension m hm g hg hgs
+  let f := FourierTransform.fourier F
+  let f₁ : SchwartzSpace4 := SchwartzMap.postcompCLM Complex.reCLM f
+  let f₂ : SchwartzSpace4 := SchwartzMap.postcompCLM Complex.imCLM f
+  have hdecomp : f = toComplexSchwartz f₁ + Complex.I • toComplexSchwartz f₂ := by
+    change f = f₁.postcompCLM Complex.ofRealCLM + Complex.I • f₂.postcompCLM Complex.ofRealCLM
+    ext x
+    simp only [SchwartzMap.add_apply, SchwartzMap.postcompCLM_apply,
+      Complex.ofRealCLM_apply, SchwartzMap.smul_apply, smul_eq_mul]
+    rw [mul_comm]
+    exact (Complex.re_add_im (f x)).symm
+  have hInv : FourierTransform.fourierInv (toComplexSchwartz f₁) +
+      Complex.I • FourierTransform.fourierInv (toComplexSchwartz f₂) = F := by
+    rw [← FourierTransform.fourierInv_smul, ← FourierTransform.fourierInv_add, ← hdecomp]
+    exact FourierTransform.fourierInv_fourier_eq F
+  refine ⟨f₁, f₂, fun p => ?_⟩
+  have h := congr_fun (congr_arg SchwartzMap.toFun hInv) (massShellEmbed m hm p)
+  change massShellRestrictionFn m hm f₁ p +
+    Complex.I * massShellRestrictionFn m hm f₂ p = F (massShellEmbed m hm p) at h
+  exact h.trans (hF p)
+
+/-- The bounded positive mass-shell density makes every compact spatial set
+    finite in mass-shell measure. -/
+noncomputable instance massShellMeasure_isFiniteMeasureOnCompacts (m : ℝ) (hm : 0 < m) :
+    MeasureTheory.IsFiniteMeasureOnCompacts (massShellMeasure m hm) := by
+  letI := MeasureTheory.IsFiniteMeasureOnCompacts.smul
+    (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3)))
+    (c := ENNReal.ofReal (1 / (2 * m))) ENNReal.ofReal_ne_top
+  constructor
+  intro K hK
+  exact lt_of_le_of_lt (massShellMeasure_le_smul_volume m hm K) hK.measure_lt_top
+
+/-- Every one-particle vector represented by a compact smooth function already
+    lies in the algebraic complex span of real test-function restrictions. -/
+theorem mem_span_massShellRestriction_of_compact_smooth (m : ℝ) (hm : 0 < m)
+    (ψ : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
+    (g : EuclideanSpace ℝ (Fin 3) → ℂ)
+    (hψ : ⇑ψ =ᵐ[massShellMeasure m hm] g)
+    (hg : HasCompactSupport g) (hgs : ContDiff ℝ ∞ g) :
+    ψ ∈ Submodule.span ℂ (Set.range (massShellRestriction m hm)) := by
+  obtain ⟨f₁, f₂, hf⟩ := exists_real_massShellRestrictionFn_decomposition m hm g hg hgs
+  let u₁ : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm) := massShellRestriction m hm f₁
+  let u₂ : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm) := massShellRestriction m hm f₂
+  have heq : ψ = massShellRestriction m hm f₁ + Complex.I • massShellRestriction m hm f₂ := by
+    change ψ = u₁ + Complex.I • u₂
+    apply MeasureTheory.Lp.ext
+    filter_upwards [hψ, MeasureTheory.Lp.coeFn_add u₁ (Complex.I • u₂),
+      MeasureTheory.Lp.coeFn_smul Complex.I u₂,
+      (massShellRestrictionFn_memLp m hm f₁).coeFn_toLp,
+      (massShellRestrictionFn_memLp m hm f₂).coeFn_toLp] with p hψp hadd hsmul h₁ h₂
+    change u₁ p = massShellRestrictionFn m hm f₁ p at h₁
+    change u₂ p = massShellRestrictionFn m hm f₂ p at h₂
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hadd hsmul
+    calc
+      ψ p = g p := hψp
+      _ = massShellRestrictionFn m hm f₁ p + Complex.I *
+        massShellRestrictionFn m hm f₂ p := (hf p).symm
+      _ = u₁ p + Complex.I * u₂ p := by rw [h₁, h₂]
+      _ = u₁ p + (Complex.I • u₂) p := by rw [hsmul]
+      _ = (u₁ + Complex.I • u₂) p := hadd.symm
+  rw [heq]
+  let S : Submodule ℂ (OneParticleSpace m hm) :=
+    Submodule.span ℂ (Set.range (massShellRestriction m hm))
+  have h₁ : massShellRestriction m hm f₁ ∈ S := Submodule.subset_span ⟨f₁, rfl⟩
+  have h₂ : massShellRestriction m hm f₂ ∈ S := Submodule.subset_span ⟨f₂, rfl⟩
+  exact S.add_mem h₁ (S.smul_mem Complex.I h₂)
+
+/-- The complex span of the mass-shell restrictions of real Schwartz test
+    functions is dense in the actual one-particle Hilbert space. -/
+theorem massShellRestriction_dense_span (m : ℝ) (hm : 0 < m) :
+    (Submodule.span ℂ (Set.range (massShellRestriction m hm))).topologicalClosure = ⊤ := by
+  apply Submodule.dense_iff_topologicalClosure_eq_top.mp
+  have hd := MeasureTheory.Lp.dense_hasCompactSupport_contDiff
+    (μ := massShellMeasure m hm) (F := ℂ) (p := 2) (by norm_num)
+  apply hd.mono
+  intro ψ hψ
+  obtain ⟨g, hψg, hg, hgs⟩ := hψ
+  exact mem_span_massShellRestriction_of_compact_smooth m hm ψ g hψg hg hgs
+
+/-- Continuous complex-linear operators on the one-particle space are determined
+    by their values on restrictions of real spacetime test functions. -/
+theorem massShellRestriction_ext (m : ℝ) (hm : 0 < m)
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {T S : OneParticleSpace m hm →L[ℂ] E}
+    (h : ∀ f : SchwartzSpace4, T (massShellRestriction m hm f) =
+      S (massShellRestriction m hm f)) : T = S := by
+  apply ContinuousLinearMap.ext_on
+    (Submodule.dense_iff_topologicalClosure_eq_top.mpr (massShellRestriction_dense_span m hm))
+  rintro _ ⟨f, rfl⟩
+  exact h f
+
+private def massShellControlBump : ContDiffBump (0 : EuclideanSpace ℝ (Fin 3)) :=
+  ⟨1, 2, by norm_num, by norm_num⟩
+
+/-- A concrete imaginary packet at mass one is reconstructed by real tests;
+    its rest value is `I` and it vanishes outside the radius-two spatial ball. -/
+theorem massShellRestriction_imaginary_packet_control :
+    ∃ f₁ f₂ : SchwartzSpace4,
+      (∀ p, massShellRestrictionFn 1 (by norm_num) f₁ p +
+        Complex.I * massShellRestrictionFn 1 (by norm_num) f₂ p =
+          Complex.I * (massShellControlBump p : ℂ)) ∧
+      (massShellRestrictionFn 1 (by norm_num) f₁ 0 +
+        Complex.I * massShellRestrictionFn 1 (by norm_num) f₂ 0 = Complex.I) ∧
+      (∀ p, 2 ≤ ‖p‖ → massShellRestrictionFn 1 (by norm_num) f₁ p +
+        Complex.I * massShellRestrictionFn 1 (by norm_num) f₂ p = 0) := by
+  let g : EuclideanSpace ℝ (Fin 3) → ℂ := fun p =>
+    Complex.I * (massShellControlBump p : ℂ)
+  have hg : HasCompactSupport g := massShellControlBump.hasCompactSupport.comp_left
+    (g := fun y : ℝ => Complex.I * (y : ℂ)) (by simp)
+  have hgs : ContDiff ℝ ∞ g :=
+    contDiff_const.mul (Complex.ofRealCLM.contDiff.comp massShellControlBump.contDiff)
+  obtain ⟨f₁, f₂, hf⟩ := exists_real_massShellRestrictionFn_decomposition 1 (by norm_num) g hg hgs
+  refine ⟨f₁, f₂, hf, ?_, ?_⟩
+  · have hb : massShellControlBump 0 = 1 :=
+      massShellControlBump.one_of_mem_closedBall (by
+        simp [massShellControlBump, Metric.mem_closedBall])
+    simpa [g, hb] using hf 0
+  · intro p hp
+    have hb : massShellControlBump p = 0 := massShellControlBump.zero_of_le_dist (by
+      simpa [massShellControlBump, dist_zero_right] using hp)
+    simpa [g, hb] using hf p
+
+/-- At positive mass, agreement with the identity on every real test packet
+    forces equality with the identity on the whole one-particle space. -/
+example (T : OneParticleSpace 1 (by norm_num) →L[ℂ] OneParticleSpace 1 (by norm_num))
+    (h : ∀ f, T (massShellRestriction 1 (by norm_num) f) =
+      massShellRestriction 1 (by norm_num) f) : T = ContinuousLinearMap.id ℂ _ :=
+  massShellRestriction_ext 1 (by norm_num) h
+
+assert_pure_kernel massShellRestriction_imaginary_packet_control
+
+#print axioms massShellRestriction_dense_span
+assert_pure_kernel massShellMeasure_isFiniteMeasureOnCompacts
+assert_pure_kernel mem_span_massShellRestriction_of_compact_smooth
+assert_pure_kernel massShellRestriction_dense_span
+assert_pure_kernel massShellRestriction_ext
+
+#check massShellCoordinates
+#check exists_schwartz_massShell_extension
+#check exists_real_massShellRestrictionFn_decomposition
+assert_pure_kernel massShellCoordinates_embed
+assert_pure_kernel exists_schwartz_massShell_extension
+assert_pure_kernel exists_real_massShellRestrictionFn_decomposition
+
 end PhysProof
 -- ============================================================
 
