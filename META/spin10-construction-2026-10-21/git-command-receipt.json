@@ -1,0 +1,23 @@
+{
+  "commands": [
+    {
+      "name": "source-commit.log",
+      "archive": "source-commit.log.gz",
+      "sha256": "a07a8806d767be1d55054063bf4bfc628e03276b20c46cc8bacf249b873af17f"
+    },
+    {
+      "name": "source-push.log",
+      "archive": "source-push.log.gz",
+      "sha256": "6c942e0b23c98402ca13e71865c8e6fe58bb2db79b13d7317bc6eb8d8e2ee602"
+    },
+    {
+      "name": "evidence-commit.log",
+      "archive": "evidence-commit.log.gz",
+      "sha256": "d6022a736739b4fd7507643d275c247db709b037b7bee460b898e54f5cf18678"
+    }
+  ],
+  "normal_hooks": true,
+  "signing": true,
+  "source_commit": "0fb2e9f045cafd8f376ead4d08163b053c5218d9",
+  "note": "The metadata archive commit follows; its own hook log remains local."
+}
