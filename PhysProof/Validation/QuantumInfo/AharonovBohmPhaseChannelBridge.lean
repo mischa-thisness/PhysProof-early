@@ -346,12 +346,72 @@ theorem ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived :
   · rw [classicalControl_matrix (0, 0) (0, 1)]
     norm_num
 
+/-- Derived reduced record density matrix entries (`16/25` and `9/25` on the diagonal with
+vanishing off-diagonal `0`, summing to `aharonov_bohm_phase_ratio.value = 1`) and recombiner
+port collision probability `(16/25)^2 + (9/25)^2 = 337/625`, alongside `AharonovBohmTest`
+consistency. -/
+theorem ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived :
+    coherentControl.traceLeft.M.mat 0 0 = 16 / 25 ∧
+    coherentControl.traceLeft.M.mat 1 1 = 9 / 25 ∧
+    coherentControl.traceLeft.M.mat 0 1 = 0 ∧
+    coherentControl.traceLeft.M.mat 0 0 + coherentControl.traceLeft.M.mat 1 1 =
+      ((aharonov_bohm_phase_ratio.value : ℝ) : ℂ) ∧
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) ^ 2 +
+      (portReadout.measure coherentControl.traceRight 1 : ℝ) ^ 2 = 337 / 625 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have h00 : coherentControl.traceLeft.M.mat 0 0 = 16 / 25 := by
+    change coherentControl.M.mat.traceLeft 0 0 = 16 / 25
+    simp only [Matrix.traceLeft, Matrix.of_apply, Fin.sum_univ_two, coherentControl_matrix]
+    norm_num [controlAmplitude]
+  have h11 : coherentControl.traceLeft.M.mat 1 1 = 9 / 25 := by
+    change coherentControl.M.mat.traceLeft 1 1 = 9 / 25
+    simp only [Matrix.traceLeft, Matrix.of_apply, Fin.sum_univ_two, coherentControl_matrix]
+    norm_num [controlAmplitude]
+  have h01 : coherentControl.traceLeft.M.mat 0 1 = 0 := by
+    change coherentControl.M.mat.traceLeft 0 1 = 0
+    simp only [Matrix.traceLeft, Matrix.of_apply, Fin.sum_univ_two, coherentControl_matrix]
+    norm_num [controlAmplitude]
+  refine ⟨h00, h11, h01, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [h00, h11, aharonov_bohm_phase_ratio_value]
+    norm_num
+  · rw [control_port_probability 0, control_port_probability 1]
+    norm_num
+
+/-- Derived partial-coherence fringe envelope (`9/25 ≤ born (recordA partialLaw) (recordB partialLaw) α β ≤ 16/25`
+for all phases `α, β`), exact Michelson visibility ratio
+`(I_max - I_min) / (I_max + I_min) = 7/25 = contrast`, and interval membership of
+`aharonov_bohm_phase_ratio.value`. -/
+theorem ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived :
+    (∀ α β : ℝ,
+      9 / 25 ≤ born (recordA partialLaw) (recordB partialLaw) α β ∧
+      born (recordA partialLaw) (recordB partialLaw) α β ≤ 16 / 25) ∧
+    (born (recordA partialLaw) (recordB partialLaw) 0 0 -
+      born (recordA partialLaw) (recordB partialLaw) Real.pi 0) /
+    (born (recordA partialLaw) (recordB partialLaw) 0 0 +
+      born (recordA partialLaw) (recordB partialLaw) Real.pi 0) =
+      contrast (recordA partialLaw) (recordB partialLaw) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  refine ⟨?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · intro α β
+    rw [partial_fringe α β]
+    have hcos_lo := Real.neg_one_le_cos (β - α)
+    have hcos_hi := Real.cos_le_one (β - α)
+    exact ⟨by linarith, by linarith⟩
+  · rw [ ← port_amplitude_agreement,
+         ← ab_chan_w6_both_ports_dilation_agreement_matches_derived.2.1,
+         control_port_probability 0, control_port_probability 1, partial_contrast]
+    norm_num
+
 #check ab_port_imbalance_contrast_matches_derived
 #check ab_joint_correlation_excess_matches_derived
 #check ab_chan_w6_both_ports_dilation_agreement_matches_derived
 #check ab_chan_w6_joint_parity_contrast_matches_derived
 #check ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived
 #check ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived
+#check ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived
+#check ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived
 
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
@@ -374,6 +434,8 @@ assert_pure_kernel ab_chan_w6_both_ports_dilation_agreement_matches_derived
 assert_pure_kernel ab_chan_w6_joint_parity_contrast_matches_derived
 assert_pure_kernel ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived
 assert_pure_kernel ab_chan_w3_joint_odds_ratio_and_offdiagonal_erasure_matches_derived
+assert_pure_kernel ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived
+assert_pure_kernel ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived
 
 #check coherentControl
 #check classicalControl

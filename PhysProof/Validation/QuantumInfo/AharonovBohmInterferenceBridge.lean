@@ -183,6 +183,60 @@ theorem ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
   · rw [orientation_ambiguity, one_fluxon_half_fringe e ℏ 0 he hℏ]
     simp
 
+/-- Derived half-fluxon (`(1/2) · Φ₀(2e) = Φ₀(4e)`) quarter-turn phase shift `(e/ℏ)Φ = π/2`
+gives midpoint probability `1/2` at zero bias (matching the orthogonal-record control
+`recordedProbability`), attains unit bright-port probability `aharonov_bohm_phase_ratio.value = 1`
+at quadrature bias `θ = π/2`, and certifies `AharonovBohmTest` consistency. -/
+theorem ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived
+    (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ ((1 / 2) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 2 ∧
+    fluxProbability e ℏ ((1 / 2) * fluxQuantumNatural (2 * e) ℏ) 0 =
+      recordedProbability ((e / ℏ) * ((1 / 2) * fluxQuantumNatural (2 * e) ℏ)) 0 ∧
+    fluxProbability e ℏ ((1 / 2) * fluxQuantumNatural (2 * e) ℏ) (Real.pi / 2) =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hhalf : (e / ℏ) * ((1 / 2) * fluxQuantumNatural (2 * e) ℏ) = Real.pi / 2 := by
+    unfold fluxQuantumNatural
+    field_simp
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [flux_prediction, hhalf]
+    simp [Real.cos_pi_div_two]
+  · rw [recorded_flux_control, flux_prediction, hhalf]
+    simp [Real.cos_pi_div_two]
+  · rw [flux_prediction, hhalf, sub_self, Real.cos_zero, aharonov_bohm_phase_ratio_value]
+    norm_num
+
+/-- Derived universal `[0, 1]` port-probability envelope (`aharonov_bohm_phase_ratio.value = 1`
+ceiling), higher-fluxon port evaluations at `3 · Φ₀(2e)` (dark null `0`) and `4 · Φ₀(2e)`
+(bright peak `1`), and interval membership of `aharonov_bohm_phase_ratio.value`. -/
+theorem ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    0 ≤ fluxProbability e ℏ Φ θ ∧
+    fluxProbability e ℏ Φ θ ≤ (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxProbability e ℏ (3 * fluxQuantumNatural (2 * e) ℏ) 0 = 0 ∧
+    fluxProbability e ℏ (4 * fluxQuantumNatural (2 * e) ℏ) 0 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  have hb := probability_bounds ((e / ℏ) * Φ) θ
+  have h3 : (e / ℏ) * (3 * fluxQuantumNatural (2 * e) ℏ) = Real.pi + 2 * Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  have h4 : (e / ℏ) * (4 * fluxQuantumNatural (2 * e) ℏ) = 2 * Real.pi + 2 * Real.pi := by
+    unfold fluxQuantumNatural
+    field_simp
+    ring
+  refine ⟨hb.1, ?_, ?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · rw [aharonov_bohm_phase_ratio_value]
+    exact hb.2
+  · rw [flux_prediction, sub_zero, h3, Real.cos_add_two_pi, Real.cos_pi]
+    norm_num
+  · rw [flux_prediction, sub_zero, h4, Real.cos_add_two_pi, Real.cos_two_pi,
+        aharonov_bohm_phase_ratio_value]
+    norm_num
+
 #check transport_to_flux
 #check one_fluxon_half_fringe
 #check ab_one_fluxon_null_matches_derived
@@ -191,6 +245,8 @@ theorem ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
 #check ab_int_w6_charge_factor_and_which_path_erasure_matches_derived
 #check ab_int_w3_diamond_loop_and_complementary_port_matches_derived
 #check ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
+#check ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived
+#check ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
 example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
 
 assert_pure_kernel flux_prediction
@@ -208,5 +264,7 @@ assert_pure_kernel ab_int_w6_gauge_invariant_fluxon_transport_matches_derived
 assert_pure_kernel ab_int_w6_charge_factor_and_which_path_erasure_matches_derived
 assert_pure_kernel ab_int_w3_diamond_loop_and_complementary_port_matches_derived
 assert_pure_kernel ab_int_w3_two_fluxon_periodicity_and_orientation_matches_derived
+assert_pure_kernel ab_int_s992_half_fluxon_quadrature_and_common_bias_matches_derived
+assert_pure_kernel ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived
 
 end PhysProof.AharonovBohmInterferenceBridge
