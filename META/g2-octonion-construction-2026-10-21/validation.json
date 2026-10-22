@@ -1,0 +1,62 @@
+{
+  "recorded_utc": "2026-10-22T02:53:55.127771+00:00",
+  "task": "g2-octonion-construction-2026-10-21",
+  "base": "85c4d81a79765e098c7f06a4ebec0b32e4982553",
+  "source_commit": "5ddf0a547b57c5a72b6274bce59ac9e22058f6c5",
+  "source_sha256": {
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "9e40f45c08d609ad0408c862a07b668626a7d6365b984b45d6e270df5dd9eb74",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51"
+  },
+  "axiom_delta": {
+    "before": 124,
+    "after": 121,
+    "removed": [
+      "G\u2082",
+      "instGroupG\u2082",
+      "instTopologicalSpaceG\u2082"
+    ],
+    "added": [],
+    "surviving_axiom_types_unchanged": true
+  },
+  "classification": "three data axioms replaced by concrete constructions; compact-simple G2 property remains assumed",
+  "validation": {
+    "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT=Codex PHYSPROOF_INVESTIGATION_ID=g2-octonion-construction-2026-10-21 LEAN_NUM_THREADS=4 LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SOConnectivity",
+    "exit_code": 0,
+    "jobs": 8291,
+    "strict_guards_in_new_module": 9,
+    "strict_guards_on_G2_exports": 6,
+    "log": "build-05.log.gz",
+    "log_uncompressed_sha256": "149e5ac6dd4c0df1158ac91a2ba66ef4cbd39bc33a307eb56138212b85c5a0e9",
+    "full_build": "pending combined validation; no full-build claim here",
+    "warnings": "existing SOConnectivity/dependency warnings retained; new reducibility warnings fixed in final source"
+  },
+  "scans": "all four scoped scans zero findings",
+  "logs": {
+    "initial": {
+      "sha256": "737704e0214c223ca8811f3682e44a9a47aaa4b3484fc15f10eb371d58b0f2ed",
+      "bytes": 5491
+    },
+    "02": {
+      "sha256": "74b18bf5747d9ffc78e327330f8c27f85b23d3858115a5861cafa2527e696b84",
+      "bytes": 5648
+    },
+    "03": {
+      "sha256": "a5caf00f2df19f073e68ca3461e18e1ec5066cdcd9c5d66a775459c5d9af91a6",
+      "bytes": 10006
+    },
+    "04": {
+      "sha256": "37847992576084f43b3c82ebfac28e9ac95b111d78ff63fb853c65b8d33b73fa",
+      "bytes": 277773
+    },
+    "05": {
+      "sha256": "149e5ac6dd4c0df1158ac91a2ba66ef4cbd39bc33a307eb56138212b85c5a0e9",
+      "bytes": 277005
+    }
+  },
+  "normal_hooks": {
+    "passed": true,
+    "bypassed": false,
+    "signature": "G",
+    "advisory": "derived sorry catalogue refresh remains integrator-owned"
+  }
+}
