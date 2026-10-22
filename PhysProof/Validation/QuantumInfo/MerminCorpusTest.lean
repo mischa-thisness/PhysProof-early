@@ -529,10 +529,78 @@ theorem mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived :
     exact Measurement.consistentWith_Icc _ _ _
       (by norm_num [hamel2014_mermin]) (by norm_num [hamel2014_mermin])
 
+open Matrix in
+open scoped Kronecker in
+/-- **Derived Bell-singlet eigenvalue, pairwise Bell orthogonality, and exact σ-significance of Erven/Hamel
+    (`mermin_corpus_sigma_significance_and_bell_singlet_matches_derived`):**
+    (1) `(σZ ⊗ₖ σZ) *ᵥ singletState = (-1 : ℂ) • singletState` (`ZZ_mulVec_singlet`) and the four
+    Bell basis vectors are pairwise orthogonal (`bell_basis_pairwise_orthogonal`);
+    (2) relative to the derived finite-mixture ceiling `merminAllPlus.correlation = 2`, the Erven 2014
+    violation significance is `((erven2014_mermin.value : ℝ) - merminAllPlus.correlation) / erven2014_mermin.uncertainty = 77 / 8 ∈ (9, 10)`
+    and the Hamel 2014 violation significance is `((hamel2014_mermin.value : ℝ) - merminAllPlus.correlation) / hamel2014_mermin.uncertainty = 52 / 5 ∈ (10, 11)`;
+    (3) both `Erven2014MerminTest` and `Hamel2014MerminTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem mermin_corpus_sigma_significance_and_bell_singlet_matches_derived :
+    (Quantum.Pauli.σZ ⊗ₖ Quantum.Pauli.σZ) *ᵥ
+      Quantum.MerminGHZ.singletState = (-1 : ℂ) • Quantum.MerminGHZ.singletState ∧
+    ((star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPsiPlus = 0 ∧
+     (star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPhiMinus = 0 ∧
+     (star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.singletState = 0 ∧
+     (star Quantum.MerminGHZ.bellPsiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPhiMinus = 0 ∧
+     (star Quantum.MerminGHZ.bellPsiPlus) ⬝ᵥ Quantum.MerminGHZ.singletState = 0 ∧
+     (star Quantum.MerminGHZ.bellPhiMinus) ⬝ᵥ Quantum.MerminGHZ.singletState = 0) ∧
+    ((erven2014_mermin.value : ℝ) - merminAllPlus.correlation) /
+      erven2014_mermin.uncertainty = 77 / 8 ∧
+    ((hamel2014_mermin.value : ℝ) - merminAllPlus.correlation) /
+      hamel2014_mermin.uncertainty = 52 / 5 ∧
+    TestablePrediction.isConsistent (alpha := Erven2014MerminTest) ∧
+    TestablePrediction.isConsistent (alpha := Hamel2014MerminTest) := by
+  have hplus : merminAllPlus.correlation = 2 := by
+    norm_num [FiniteMerminModel.correlation, merminAllPlus]
+  refine ⟨Quantum.MerminGHZ.ZZ_mulVec_singlet,
+    Quantum.MerminGHZ.bell_basis_pairwise_orthogonal,
+    by rw [hplus]; norm_num [erven2014_mermin],
+    by rw [hplus]; norm_num [hamel2014_mermin],
+    erven2014MerminTest_consistent,
+    hamel2014MerminTest_consistent⟩
+
+/-- **Derived squared Mermin operator-norm ratio (`16 = 4 × 4`) and corpus squared-endpoint separation
+    (`mermin_corpus_squared_window_and_normalized_excess_matches_derived`):**
+    (1) `‖merminOp‖ ^ 2 = 4 * merminAllPlus.correlation ^ 2` (`16 = 4 * 4`) and
+    `‖merminOp‖ ^ 2 - merminAllPlus.correlation ^ 2 = 12`;
+    (2) for every `d ∈ merminExpansionCorpus`, the squared 1σ lower edge strictly exceeds
+    `merminAllPlus.correlation ^ 2 = 4` and the squared 1σ upper edge lies strictly below
+    `‖merminOp‖ ^ 2 = 16`;
+    (3) both `erven2014_mermin` and `hamel2014_mermin` satisfy tight bilateral `.consistentWith`
+    bounds on `Set.Icc (269 / 100 : ℝ) (285 / 100)` and `Set.Icc (294 / 100 : ℝ) (314 / 100)`. -/
+theorem mermin_corpus_squared_window_and_normalized_excess_matches_derived :
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 2 = 4 * merminAllPlus.correlation ^ 2 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 2 - merminAllPlus.correlation ^ 2 = 12 ∧
+    (∀ d ∈ merminExpansionCorpus,
+      merminAllPlus.correlation ^ 2 < ((d.value : ℝ) - d.uncertainty) ^ 2 ∧
+      ((d.value : ℝ) + d.uncertainty) ^ 2 < ‖Quantum.MerminGHZ.merminOp‖ ^ 2) ∧
+    erven2014_mermin.consistentWith (Set.Icc (269 / 100 : ℝ) (285 / 100)) ∧
+    hamel2014_mermin.consistentWith (Set.Icc (294 / 100 : ℝ) (314 / 100)) := by
+  have hplus : merminAllPlus.correlation = 2 := by
+    norm_num [FiniteMerminModel.correlation, merminAllPlus]
+  refine ⟨by rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]; norm_num,
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]; norm_num,
+    ?_,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [erven2014_mermin]) (by norm_num [erven2014_mermin]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hamel2014_mermin]) (by norm_num [hamel2014_mermin])⟩
+  intro d hd
+  rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]
+  simp only [merminExpansionCorpus, List.mem_cons, List.not_mem_nil, or_false] at hd
+  rcases hd with rfl | rfl <;>
+    constructor <;> norm_num [erven2014_mermin, hamel2014_mermin]
+
 #check mermin_corpus_joint_measurability_and_involution_matches_derived
 #check mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 #check mermin_corpus_hermitian_observables_and_visibility_matches_derived
 #check mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived
+#check mermin_corpus_sigma_significance_and_bell_singlet_matches_derived
+#check mermin_corpus_squared_window_and_normalized_excess_matches_derived
 assert_no_sorry mermin_corpus_ghz_eigenvalue_matches_derived
 assert_no_sorry mermin_corpus_classical_ceiling_matches_derived
 assert_no_sorry mermin_corpus_four_observable_product_matches_derived
@@ -541,6 +609,8 @@ assert_no_sorry mermin_corpus_joint_measurability_and_involution_matches_derived
 assert_no_sorry mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 assert_no_sorry mermin_corpus_hermitian_observables_and_visibility_matches_derived
 assert_no_sorry mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived
+assert_no_sorry mermin_corpus_sigma_significance_and_bell_singlet_matches_derived
+assert_no_sorry mermin_corpus_squared_window_and_normalized_excess_matches_derived
 assert_pure_kernel mermin_corpus_ghz_eigenvalue_matches_derived
 assert_pure_kernel mermin_corpus_classical_ceiling_matches_derived
 assert_pure_kernel mermin_corpus_four_observable_product_matches_derived
@@ -549,5 +619,7 @@ assert_pure_kernel mermin_corpus_joint_measurability_and_involution_matches_deri
 assert_pure_kernel mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 assert_pure_kernel mermin_corpus_hermitian_observables_and_visibility_matches_derived
 assert_pure_kernel mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived
+assert_pure_kernel mermin_corpus_sigma_significance_and_bell_singlet_matches_derived
+assert_pure_kernel mermin_corpus_squared_window_and_normalized_excess_matches_derived
 
 end PhysProof
