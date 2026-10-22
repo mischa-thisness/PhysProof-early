@@ -923,11 +923,100 @@ theorem pta_s987_symmetric_mass_ratio_chirp_matches_derived :
 #check pta_s987_mercury_per_orbit_decomposition_matches_derived
 #check pta_s987_symmetric_mass_ratio_chirp_matches_derived
 
+/-- Mercury's orbital semi-latus rectum `p = a (1 - e²)` in meters. -/
+noncomputable def pta_s991_mercurySemiLatusRectum_m : ℚ :=
+  mercurySemiMajorAxis_m * (1 - mercuryEccentricity ^ 2)
+
+/-- Solar gravitational radius `r_g = G M_⊙ / c²` in meters. -/
+noncomputable def pta_s991_solarGravitationalRadius_m : ℚ :=
+  sunGravParam_m3_s2 / speedOfLight_m_s ^ 2
+
+/-- Reduced mass `μ = m₁ m₂ / (m₁ + m₂)` of a two-body system. -/
+noncomputable def pta_s991_reducedMass (m1 m2 : ℝ) : ℝ :=
+  m1 * m2 / (m1 + m2)
+
+/-- **Derived Mercury semi-latus rectum and solar gravitational-radius 1PN ratio lock.**
+    Decomposes `pta_s987_mercuryGRPerOrbit_arcsec` into `3888000 · (r_g / p)` where
+    `r_g = G M_⊙ / c² ∈ (1476.62, 1476.63)` m and `p = a (1 - e²) ∈ (5.5460 × 10¹⁰, 5.5461 × 10¹⁰)` m,
+    and certifies `MercuryPerihelionTest` consistency. -/
+theorem pta_s991_mercury_semi_latus_rectum_and_schwarzschild_ratio_matches_derived :
+    pta_s987_mercuryGRPerOrbit_arcsec =
+      3888000 * (pta_s991_solarGravitationalRadius_m / pta_s991_mercurySemiLatusRectum_m) ∧
+    (147662 / 100 : ℚ) < pta_s991_solarGravitationalRadius_m ∧
+    pta_s991_solarGravitationalRadius_m < 147663 / 100 ∧
+    (55460 * 10 ^ 6 : ℚ) < pta_s991_mercurySemiLatusRectum_m ∧
+    pta_s991_mercurySemiLatusRectum_m < 55461 * 10 ^ 6 ∧
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, mercuryPerihelionTest_consistent⟩
+  · unfold pta_s987_mercuryGRPerOrbit_arcsec pta_s991_solarGravitationalRadius_m
+      pta_s991_mercurySemiLatusRectum_m sunGravParam_m3_s2 speedOfLight_m_s
+      mercurySemiMajorAxis_m mercuryEccentricity
+    norm_num
+  · unfold pta_s991_solarGravitationalRadius_m sunGravParam_m3_s2 speedOfLight_m_s
+    norm_num
+  · unfold pta_s991_solarGravitationalRadius_m sunGravParam_m3_s2 speedOfLight_m_s
+    norm_num
+  · unfold pta_s991_mercurySemiLatusRectum_m mercurySemiMajorAxis_m mercuryEccentricity
+    norm_num
+  · unfold pta_s991_mercurySemiLatusRectum_m mercurySemiMajorAxis_m mercuryEccentricity
+    norm_num
+
+/-- **Derived reduced-mass chirp factorization `Mc⁵ = μ³ M²` and NANOGrav squared-strain band lock.**
+    Proves that for all positive binary component masses `m₁, m₂ > 0`, `μ = η (m₁ + m₂)` and
+    `(m₁ m₂)³ / (m₁ + m₂) = μ³ (m₁ + m₂)²`, that an equal-mass binary neutron star with
+    `m ∈ [1.361, 1.368] M☉` has reduced mass `μ = m / 2 ∈ [0.6805, 0.684] M☉`, and that across
+    `nanograv_15yr_amplitude.interval` the squared GWB strain `A²` lies in
+    `[(1.7 × 10⁻¹⁵)², (3.1 × 10⁻¹⁵)²]`, with `GW170817ChirpMassTest` and `NANOGravGWBTest`
+    consistent. -/
+theorem pta_s991_chirp_mass_reduced_mass_decomposition_and_nanograv_strain_matches_derived :
+    (∀ m1 m2 : ℝ, 0 < m1 → 0 < m2 →
+      pta_s991_reducedMass m1 m2 = pta_s987_symmetricMassRatio m1 m2 * (m1 + m2) ∧
+      (m1 * m2) ^ 3 / (m1 + m2) =
+        (pta_s991_reducedMass m1 m2) ^ 3 * (m1 + m2) ^ 2) ∧
+    (∀ m : ℝ, 1361 / 1000 ≤ m → m ≤ 1368 / 1000 →
+      pta_s991_reducedMass m m = m / 2 ∧
+      pta_s991_reducedMass m m ∈ Set.Icc (1361 / 2000 : ℝ) (1368 / 2000)) ∧
+    (∀ A ∈ nanograv_15yr_amplitude.interval,
+      A ^ 2 ∈ Set.Icc ((17 / 10 ^ 16 : ℝ) ^ 2) ((31 / 10 ^ 16 : ℝ) ^ 2)) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NANOGravGWBTest) := by
+  refine ⟨?_, ?_, ?_, gw170817ChirpMassTest_consistent, nanoGravGWBTest_consistent⟩
+  · intro m1 m2 hm1 hm2
+    have hsum : m1 + m2 ≠ 0 := by linarith
+    unfold pta_s991_reducedMass pta_s987_symmetricMassRatio
+    constructor <;> field_simp
+  · intro m hmlo hmhi
+    have h2m : m + m ≠ 0 := by linarith
+    have hred : pta_s991_reducedMass m m = m / 2 := by
+      unfold pta_s991_reducedMass
+      field_simp [h2m]
+      ring
+    refine ⟨hred, ?_⟩
+    rw [hred, Set.mem_Icc]
+    constructor <;> linarith
+  · intro A hA
+    rw [Measurement.interval, Set.mem_Icc] at hA
+    simp only [nanograv_15yr_amplitude] at hA
+    have hA_lo : (17 / 10 ^ 16 : ℝ) ≤ A := by linarith [hA.1]
+    have hA_hi : A ≤ 31 / 10 ^ 16 := by linarith [hA.2]
+    rw [Set.mem_Icc]
+    exact ⟨pow_le_pow_left₀ (by norm_num) hA_lo 2,
+      pow_le_pow_left₀ (by linarith [hA_lo]) hA_hi 2⟩
+
+#check pta_s991_mercurySemiLatusRectum_m
+#check pta_s991_solarGravitationalRadius_m
+#check pta_s991_reducedMass
+#check pta_s991_mercury_semi_latus_rectum_and_schwarzschild_ratio_matches_derived
+#check pta_s991_chirp_mass_reduced_mass_decomposition_and_nanograv_strain_matches_derived
+
 assert_pure_kernel mercury_gr_precession_matches_derived
 assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
 assert_pure_kernel pta_w6_mercury_ppn_factor_matches_derived
 assert_pure_kernel pta_w6_equal_mass_bns_and_gwb_matches_derived
 assert_pure_kernel pta_s987_mercury_per_orbit_decomposition_matches_derived
 assert_pure_kernel pta_s987_symmetric_mass_ratio_chirp_matches_derived
+assert_pure_kernel pta_s991_mercury_semi_latus_rectum_and_schwarzschild_ratio_matches_derived
+assert_pure_kernel pta_s991_chirp_mass_reduced_mass_decomposition_and_nanograv_strain_matches_derived
 
 end PhysProof
+
