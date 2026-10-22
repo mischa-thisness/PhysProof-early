@@ -1,0 +1,42 @@
+{
+  "task": "scripts-audit-2026-10-22",
+  "agent": "Gemini 4 Argon (scripts-audit worker)",
+  "branch": "gemini/scripts-audit-2026-10-22",
+  "base_commit": "be2d9cfa24a196e2d026b1d6c5255254e6e49b05",
+  "files_changed": 59,
+  "excluded_paths_untouched": [
+    "scripts/check-doc-freshness.py",
+    "scripts/check-doc-staleness.py",
+    "scripts/end-session.sh",
+    "scripts/sync-briefing-doc.py",
+    "scripts/update-doc-state.py"
+  ],
+  "validation": {
+    "syntax_check": {
+      "python_ast_parse": "PASS",
+      "bash_n": "PASS"
+    },
+    "test_suites": {
+      "test-honesty-detectors.py": "PASS (10/10 detectors)",
+      "audit-the-audits.py --self-test": "PASS (10 assertions, 49 checks)",
+      "detect-phantom-params.py --self-test": "PASS (6 fixtures)",
+      "detect-conclusion-defeq-axiom.py --self-test": "PASS (6 positives, 3 negative controls)",
+      "detect-allsets-quantification.py --self-test": "PASS (5/5 fixtures)",
+      "detect-unrealized-clause.py --self-test": "PASS",
+      "test_atlas_compression.py": "PASS (8 tests, 0.104s)",
+      "test-session-governance.py": "PASS (20 tests, 0.817s)",
+      "test-session-lifecycle.py": "PASS (42 tests, 4.036s)"
+    },
+    "benchmarks": {
+      "check-orphans.py": {
+        "before_seconds": 84.23,
+        "after_seconds": 0.70,
+        "speedup_factor": 120.3
+      },
+      "audit-scripts.py --json-only": {
+        "after_seconds": 3.73,
+        "subprocesses_eliminated": 628
+      }
+    }
+  }
+}

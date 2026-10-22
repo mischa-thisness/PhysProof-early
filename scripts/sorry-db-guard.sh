@@ -96,27 +96,24 @@ PYEOF
 
 OLD_HASH=$( [ -f .sorry-db ] && normalized_hash .sorry-db || echo "absent" )
 
-# Snapshot so the guard can never mutate the working DB (diagnosis-only).
-SNAP=".sorry-db.guard-snapshot"
-[ -f .sorry-db ] && cp .sorry-db "$SNAP" 2>/dev/null || true
-restore_snapshot() {
-    if [ -f "$SNAP" ]; then
-        mv -f "$SNAP" .sorry-db 2>/dev/null || true
-    fi
+# Write diagnostic scan to a temporary file so the guard NEVER mutates the
+# live working-tree .sorry-db (even transiently).
+SNAP=$(mktemp "${PROJECT_DIR}/.sorry-db.guard.XXXXXX")
+cleanup_snapshot() {
+    rm -f "$SNAP" 2>/dev/null || true
 }
-trap restore_snapshot EXIT
+trap cleanup_snapshot EXIT
 
-# Quiet sorry-scan: redirect stdout, keep stderr for genuine errors.
-if ! bash "$SCRIPT_DIR/sorry-scan.sh" >/dev/null 2>&1; then
+# Quiet sorry-scan into $SNAP reading baseline from .sorry-db
+if ! SORRY_DB_IN=".sorry-db" SORRY_DB_OUT="$SNAP" bash "$SCRIPT_DIR/sorry-scan.sh" >/dev/null 2>&1; then
     # Scanner failure is its own problem; don't block the commit on it.
     echo "  sorry-db-guard: sorry-scan failed; not blocking (run \`bash scripts/sorry-scan.sh\` manually to diagnose)."
     exit 0
 fi
 
-NEW_HASH=$( [ -f .sorry-db ] && normalized_hash .sorry-db || echo "absent" )
+NEW_HASH=$( [ -f "$SNAP" ] && normalized_hash "$SNAP" || echo "absent" )
 
-# Restore the original DB now (trap also covers early exits above).
-restore_snapshot
+cleanup_snapshot
 trap - EXIT
 
 if [ "$OLD_HASH" = "$NEW_HASH" ]; then

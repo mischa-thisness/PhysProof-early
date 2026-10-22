@@ -137,7 +137,7 @@ _guard_timeout() {
     fi
     "$@" &
     local pid=$!
-    ( sleep "$secs"; kill "$pid" 2>/dev/null ) &
+    ( trap 'kill $sleep_pid 2>/dev/null || true; exit 0' TERM INT; sleep "$secs" & sleep_pid=$!; wait "$sleep_pid" && kill "$pid" 2>/dev/null ) &
     local watcher=$!
     local rc=0
     wait "$pid" || rc=$?
@@ -1927,7 +1927,7 @@ for path in files:
         entry['svg_mobile'] = svg_mobile
     entries.append(entry)
 
-entries.sort(key=lambda e: e['session_id'])
+entries.sort(key=lambda e: (int(re.match(r'\d+', str(e['session_id'])).group()) if re.match(r'\d+', str(e['session_id'])) else -1, str(e['session_id'])))
 
 # Push in chunks to avoid 2MB request limit (102 sessions + SVGs > 2MB).
 # QW-4 (s469): parallelize chunk POSTs via ThreadPoolExecutor. Each chunk is

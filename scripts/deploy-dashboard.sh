@@ -720,32 +720,36 @@ echo "-> Syncing papers..."
 PAPERS_DB="$PROJECT_DIR/.papers-db"
 if [ -f "$PAPERS_DB" ]; then
     PAPER_COUNT=0
-    while IFS= read -r paper_path; do
-        # Extract HTML content for this file and write to temp file.
-        # Paths go in as argv — never interpolated into the -c source (a
-        # quote in a .papers-db key would break the script or execute
-        # arbitrary Python; same remediation as push-inverter.sh, audit
-        # 2026-06-10). `|| true`: an unreadable/corrupt db must degrade to
-        # the empty-file skip below, not kill the deploy under set -e.
-        paper_tmp=$(mktemp /tmp/paper-sync-XXXXXX)
-        python3 -c "
-import json, sys
-db = json.load(open(sys.argv[1]))
-html = db.get('files',{}).get(sys.argv[2],{}).get('paper','')
-sys.stdout.write(html)
-" "$PAPERS_DB" "$paper_path" > "$paper_tmp" 2>/dev/null || true
-        if [ -s "$paper_tmp" ]; then
-            kv_put "paper:${paper_path}" "$paper_tmp"
-            PAPER_COUNT=$((PAPER_COUNT + 1))
-        fi
-        rm -f "$paper_tmp"
-    done < <(python3 -c "
-import json, sys
-db = json.load(open(sys.argv[1]))
-for f in sorted(db.get('files',{})):
-    if db['files'][f].get('paper'):
-        print(f)
-" "$PAPERS_DB" 2>/dev/null)
+    PAPER_SYNC_DIR=$(mktemp -d /tmp/paper-sync-dir-XXXXXX)
+    python3 -c "
+import json, os, sys
+db_path, out_dir = sys.argv[1], sys.argv[2]
+try:
+    db = json.load(open(db_path))
+except Exception:
+    sys.exit(0)
+manifest = []
+for idx, f in enumerate(sorted(db.get('files', {}))):
+    html = (db['files'][f] or {}).get('paper', '')
+    if html:
+        fn = f'paper_{idx}.html'
+        with open(os.path.join(out_dir, fn), 'w', encoding='utf-8') as fh:
+            fh.write(html)
+        manifest.append(f'{fn}\t{f}')
+with open(os.path.join(out_dir, 'manifest.tsv'), 'w', encoding='utf-8') as mf:
+    mf.write('\n'.join(manifest) + ('\n' if manifest else ''))
+" "$PAPERS_DB" "$PAPER_SYNC_DIR" 2>/dev/null || true
+    if [ -f "$PAPER_SYNC_DIR/manifest.tsv" ]; then
+        while IFS=$'\t' read -r paper_fn paper_path; do
+            [ -n "$paper_fn" ] || continue
+            paper_tmp="$PAPER_SYNC_DIR/$paper_fn"
+            if [ -s "$paper_tmp" ]; then
+                kv_put "paper:${paper_path}" "$paper_tmp"
+                PAPER_COUNT=$((PAPER_COUNT + 1))
+            fi
+        done < "$PAPER_SYNC_DIR/manifest.tsv"
+    fi
+    rm -rf "$PAPER_SYNC_DIR"
     echo "   $PAPER_COUNT papers synced"
 else
     echo "   (no .papers-db found)"

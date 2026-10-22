@@ -44,12 +44,14 @@ STOP_WORDS = set(
 
 def session_files(journal_dir: Path, last: int) -> List[Path]:
     files = sorted(journal_dir.glob("session-*.md"))
-    # filter to strictly numeric session IDs only
+    # filter to strictly numeric legacy (< 916) session IDs only
     numeric = []
     for f in files:
         m = re.match(r"session-(\d+)\.md$", f.name)
         if m:
-            numeric.append((int(m.group(1)), f))
+            snum = int(m.group(1))
+            if snum < 916:
+                numeric.append((snum, f))
     numeric.sort(key=lambda x: x[0])
     return [f for _, f in numeric[-last:]]
 

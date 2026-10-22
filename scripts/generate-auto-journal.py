@@ -376,7 +376,6 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
     changes = diff_sorry_db('.session-start-sorry-db', '.sorry-db')
     events = extract_session_events('JOURNAL/activity.log', session_num=session_num)
     git = get_git_context()
-    next_targets = get_next_targets()
 
     stats = changes['stats']
     proved = changes['proved']
@@ -404,6 +403,7 @@ def generate_journal(session_num, dry_run=False, allow_empty=False):
                 return
             print(f'Unreviewed draft written to {output_path}; no authored capsule or success inferred')
         return
+    next_targets = get_next_targets()
     sections = []
     sections.append(f'# Session {session_id} — {date_str}\n')
 

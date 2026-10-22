@@ -104,7 +104,7 @@ def extract_proved_this_session(session_num: int | None = None):
     except ImportError:
         return _legacy_extract_proved()
 
-    proved: list[str] = []
+    by_session: dict[int, list[str]] = {}
     for e in iter_events(include_archive=True, event_types={"proved"}):
         sid = e.get("session_id")
         if sid is None or not isinstance(sid, int) or sid < 0 or sid >= 10000:
@@ -113,8 +113,11 @@ def extract_proved_this_session(session_num: int | None = None):
             continue
         target = e.get("target", "")
         if target:
-            proved.append(target)
-    return proved
+            by_session.setdefault(sid, []).append(target)
+    if not by_session:
+        return []
+    target_sid = session_num if session_num is not None else max(by_session)
+    return by_session.get(target_sid, [])
 
 
 def _legacy_extract_proved():
@@ -160,7 +163,7 @@ def compute_difficulty_accuracy():
     for s in db.get('sorrys', []):
         if s.get('status') != 'done':
             continue
-        history = s.get('attempt_history', [])
+        history = s.get('attempt_history') or []
         if not history:
             continue
 

@@ -512,6 +512,11 @@ def main():
     for f in findings:
         sev[f.get('severity', 'unknown')] += 1
 
+    # Gate verdict: critical/high findings fail report + --json modes.
+    # --summary stays informational (session lifecycle scripts treat its
+    # non-zero exit as "the check itself crashed").
+    gate_fail = (sev.get('critical', 0) + sev.get('high', 0)) > 0
+
     # Persist findings BEFORE the snapshot overwrite, so a drift report
     # survives the baseline refresh instead of being visible exactly once
     # in terminal scrollback (it used to self-erase its own evidence).
@@ -524,16 +529,14 @@ def main():
             'findings': findings,
         }, indent=2)
 
-    # Save current snapshot for next session
-    write_json(REGISTRY_FILE, {
-        'generated': __import__('datetime').datetime.now().isoformat(),
-        'signatures': current_sigs,
-    }, indent=2)
-
-    # Gate verdict: critical/high findings fail report + --json modes.
-    # --summary stays informational (session lifecycle scripts treat its
-    # non-zero exit as "the check itself crashed").
-    gate_fail = (sev.get('critical', 0) + sev.get('high', 0)) > 0
+    # Save current snapshot for next session only when the gate passes;
+    # overwriting the baseline on a critical/high finding would cause the
+    # very next invocation to see 0 findings against the weakened signature.
+    if not gate_fail:
+        write_json(REGISTRY_FILE, {
+            'generated': __import__('datetime').datetime.now().isoformat(),
+            'signatures': current_sigs,
+        }, indent=2)
 
     if args.json:
         json.dump({

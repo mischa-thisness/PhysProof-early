@@ -284,7 +284,7 @@ STOP_RE = re.compile(
     r"^[ \t]*" + ATTRS
     + r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local)[ \t]+)*"
     r"(?:theorem|lemma|def|abbrev|axiom|instance|class|structure|inductive"
-    r"|opaque|example|namespace|end\b|open\\s(?![^\\n]*\\bin\\b)|section\b|attribute\b|variable\b"
+    r"|opaque|example|namespace|end\b|open\s(?![^\n]*\bin\b)|section\b|attribute\b|variable\b"
     r"|assert_no_sorry|assert_not_vacuous|#check|#eval|#print|#guard)"
 )
 

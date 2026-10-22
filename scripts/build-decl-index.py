@@ -69,6 +69,7 @@ DECL_RE = re.compile(
 
 # `instance : Foo Bar := ...` is anonymous; only named instances are indexed.
 NAMESPACE_RE = re.compile(r"^namespace\s+([A-Za-z_][A-Za-z0-9_.']*)")
+SECTION_RE = re.compile(r"^section\b(?:\s+([A-Za-z_][A-Za-z0-9_.']*))?")
 END_RE = re.compile(r"^end\b\s*([A-Za-z_][A-Za-z0-9_.']*)?")
 
 # Honest-count detector reports: (filename, findings key, mark code, label).
@@ -89,15 +90,16 @@ def strip_comments_for_scan(line: str) -> str:
     return line if i < 0 else line[:i]
 
 
-def scan_file(path: str, rel: str):
+def scan_file(path: str, rel: str, text: str | None = None):
     """Return an ordered list of (line, kindCode, shortName, namespacePrefix)."""
     out = []
-    ns_stack = []
+    scope_stack = []
     in_block_comment = 0
-    try:
-        text = open(path, encoding="utf-8").read()
-    except (OSError, UnicodeDecodeError):
-        return out
+    if text is None:
+        try:
+            text = open(path, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            return out
     for lineno, raw in enumerate(text.split("\n"), 1):
         line = raw
 
@@ -119,10 +121,14 @@ def scan_file(path: str, rel: str):
 
         ns = NAMESPACE_RE.match(stripped)
         if ns:
-            ns_stack.append(ns.group(1))
+            scope_stack.append(("namespace", ns.group(1)))
             continue
-        if END_RE.match(stripped) and ns_stack:
-            ns_stack.pop()
+        sec = SECTION_RE.match(stripped)
+        if sec:
+            scope_stack.append(("section", sec.group(1) or ""))
+            continue
+        if END_RE.match(stripped) and scope_stack:
+            scope_stack.pop()
             continue
 
         m = DECL_RE.match(stripped)
@@ -132,14 +138,15 @@ def scan_file(path: str, rel: str):
         # `example` has no name to reference; skip.
         if kind == "example":
             continue
-        out.append([lineno, KIND_CODE[kind], name, ".".join(ns_stack)])
+        ns_prefix = ".".join(val for skind, val in scope_stack if skind == "namespace")
+        out.append([lineno, KIND_CODE[kind], name, ns_prefix])
     return out
 
 
 IMPORT_RE = re.compile(r"^import\s+(PhysProof(?:\.[A-Za-z0-9_']+)*)\s*$")
 
 
-def scan_imports(path: str):
+def scan_imports(path: str, text: str | None = None):
     """PhysProof modules a file imports, as repo-relative .lean paths.
 
     Every module in this library opens with a `/- @dashboard ... -/` metadata
@@ -149,37 +156,39 @@ def scan_imports(path: str):
     out = []
     depth = 0
     try:
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                s = line.strip()
-                if depth:
-                    depth += s.count("/-") - s.count("-/")
-                    if depth < 0:
-                        depth = 0
-                    continue
-                if not s or s.startswith("--"):
-                    continue
-                opens, closes = s.count("/-"), s.count("-/")
-                if opens > closes:
-                    depth = opens - closes
-                    continue
-                if opens:
-                    continue  # single-line block comment
-                m = IMPORT_RE.match(s)
-                if m:
-                    out.append(m.group(1).replace(".", "/") + ".lean")
-                    continue
-                if s.startswith("import "):
-                    continue  # Mathlib and friends
-                # Imports must precede every other declaration in Lean 4, so the
-                # first real line ends the header.
-                break
+        lines = text.splitlines() if text is not None else open(path, encoding="utf-8")
+        for line in lines:
+            s = line.strip()
+            if depth:
+                depth += s.count("/-") - s.count("-/")
+                if depth < 0:
+                    depth = 0
+                continue
+            if not s or s.startswith("--"):
+                continue
+            opens, closes = s.count("/-"), s.count("-/")
+            if opens > closes:
+                depth = opens - closes
+                continue
+            if opens:
+                continue  # single-line block comment
+            m = IMPORT_RE.match(s)
+            if m:
+                out.append(m.group(1).replace(".", "/") + ".lean")
+                continue
+            if s.startswith("import "):
+                continue  # Mathlib and friends
+            # Imports must precede every other declaration in Lean 4, so the
+            # first real line ends the header.
+            break
+        if hasattr(lines, "close"):
+            lines.close()
     except (OSError, UnicodeDecodeError):
         pass
     return out
 
 
-def build_import_graph(files, file_ids):
+def build_import_graph(files, file_ids, file_texts=None):
     """(imports, importedBy) as fileIdx -> [fileIdx].
 
     The viewer already linkified forward imports by rewriting the source text;
@@ -191,7 +200,8 @@ def build_import_graph(files, file_ids):
     for rel in files:
         idx = file_ids[rel]
         deps = []
-        for dep in scan_imports(os.path.join(PROJECT_ROOT, rel)):
+        txt = (file_texts or {}).get(rel)
+        for dep in scan_imports(os.path.join(PROJECT_ROOT, rel), text=txt):
             j = file_ids.get(dep)
             if j is None or j == idx:
                 continue
@@ -306,13 +316,20 @@ def main():
     files = []
     outlines = []
     file_ids = {}
+    file_texts = {}
     # Namespace prefixes are highly repetitive across 8k declarations, so they
     # live in a shared table and each decl carries an index. Storing the full
     # qualified name inline instead costs ~300 KB raw / 30 KB gzipped.
     ns_table = {}
     for rel in lean_files:
+        full_p = os.path.join(PROJECT_ROOT, rel)
+        try:
+            txt = open(full_p, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            txt = ""
+        file_texts[rel] = txt
         decls = []
-        for lineno, kind, name, ns in scan_file(os.path.join(PROJECT_ROOT, rel), rel):
+        for lineno, kind, name, ns in scan_file(full_p, rel, text=txt):
             if ns:
                 if ns not in ns_table:
                     ns_table[ns] = len(ns_table)
@@ -323,7 +340,7 @@ def main():
         files.append(rel)
         outlines.append(decls)
 
-    imports, imported_by = build_import_graph(files, file_ids)
+    imports, imported_by = build_import_graph(files, file_ids, file_texts=file_texts)
 
     payload = {
         "generated": datetime.now(timezone.utc).isoformat(),
@@ -338,8 +355,10 @@ def main():
     }
 
     blob = json.dumps(payload, separators=(",", ":"))
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
+    tmp_path = OUT_PATH + ".tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
         f.write(blob)
+    os.replace(tmp_path, OUT_PATH)
 
     total_decls = sum(len(o) for o in outlines)
     gz = len(gzip.compress(blob.encode()))

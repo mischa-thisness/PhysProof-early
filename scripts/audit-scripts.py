@@ -59,42 +59,43 @@ def enumerate_scripts() -> list[Path]:
     return sorted(out)
 
 
-def grep_repo(pattern: str, exclude: set[Path] | None = None) -> list[tuple[Path, int, str]] | None:
-    """Return list of (file, lineno, line) hits for pattern, excluding given files.
+_EXCLUDE_DIRS = {
+    ".git", ".lake", "node_modules", "__pycache__", ".wrangler", ".worktrees",
+}
+_INCLUDE_SUFFIXES = {".py", ".sh", ".js", ".toml"}
+_REPO_LINES_CACHE: list[tuple[Path, str, list[str]]] | None = None
 
-    Returns None (NOT []) when grep failed or timed out — zero hits from a
-    failed grep must not classify a live script as ORPHAN (removal candidate).
-    """
+
+def _get_repo_files() -> list[tuple[Path, str, list[str]]]:
+    global _REPO_LINES_CACHE
+    if _REPO_LINES_CACHE is not None:
+        return _REPO_LINES_CACHE
+    files: list[tuple[Path, str, list[str]]] = []
+    for root, dirs, fnames in os.walk(PROJECT_ROOT):
+        dirs[:] = [d for d in dirs if d not in _EXCLUDE_DIRS]
+        root_p = Path(root)
+        for fn in fnames:
+            p = root_p / fn
+            if p.suffix in _INCLUDE_SUFFIXES or fn == "Makefile":
+                try:
+                    text = p.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                files.append((p, text, text.splitlines()))
+    _REPO_LINES_CACHE = files
+    return files
+
+
+def grep_repo(pattern: str, exclude: set[Path] | None = None) -> list[tuple[Path, int, str]] | None:
+    """Return list of (file, lineno, line) hits for pattern, excluding given files."""
     exclude = exclude or set()
-    try:
-        result = subprocess.run(
-            [
-                "grep", "-rn", "-F", pattern,
-                "--include=*.py", "--include=*.sh", "--include=*.js",
-                "--include=Makefile", "--include=*.toml",
-                "--exclude-dir=.git", "--exclude-dir=.lake",
-                "--exclude-dir=node_modules", "--exclude-dir=__pycache__",
-                "--exclude-dir=.wrangler",
-                str(PROJECT_ROOT),
-            ],
-            capture_output=True, text=True, timeout=60,
-        )
-        # grep: 0 = matches, 1 = no matches, ≥2 = error
-        if result.returncode not in (0, 1):
-            return None
-    except Exception:
-        return None
     hits = []
-    for line in result.stdout.splitlines():
-        # Format: path:lineno:content
-        m = re.match(r"^([^:]+):(\d+):(.*)$", line)
-        if not m:
+    for path, text, lines in _get_repo_files():
+        if path in exclude or pattern not in text:
             continue
-        path_str, lineno_str, content = m.groups()
-        path = Path(path_str)
-        if path in exclude:
-            continue
-        hits.append((path, int(lineno_str), content.strip()))
+        for idx, line in enumerate(lines, 1):
+            if pattern in line:
+                hits.append((path, idx, line.strip()))
     return hits
 
 
@@ -107,37 +108,25 @@ def classify(script: Path) -> tuple[str, list[str]]:
     # Search for exact script filename (e.g., "foo.py")
     hits_name = grep_repo(name, exclude={script})
     if hits_name is None:
-        # grep failed/timed out — do NOT mislabel as ORPHAN on zero evidence.
         return "UNKNOWN", ["grep failed or timed out — classification unreliable; re-run the audit"]
     # Search for Python-module-import form (e.g., "from foo" or "import foo")
     hits_import = []
     if script.suffix == ".py":
         py_stem = stem.replace("-", "_")
-        # Only match "import <stem>" as a WORD — grep -w can do word boundary in ERE
-        try:
-            result = subprocess.run(
-                ["grep", "-rn", "-E", rf"\bimport {re.escape(py_stem)}\b|\bfrom {re.escape(py_stem)} import",
-                 "--include=*.py",
-                 "--exclude-dir=.git", "--exclude-dir=.lake",
-                 "--exclude-dir=node_modules", "--exclude-dir=__pycache__",
-                 str(PROJECT_ROOT)],
-                capture_output=True, text=True, timeout=30,
-            )
-            if result.returncode not in (0, 1):
-                return "UNKNOWN", ["import grep failed — classification unreliable; re-run the audit"]
-            for line in result.stdout.splitlines():
-                m = re.match(r"^([^:]+):(\d+):(.*)$", line)
-                if m:
-                    hits_import.append((Path(m.group(1)), int(m.group(2)), m.group(3).strip()))
-        except Exception:
-            return "UNKNOWN", ["import grep failed or timed out — classification unreliable; re-run the audit"]
+        import_re = re.compile(rf"\bimport {re.escape(py_stem)}\b|\bfrom {re.escape(py_stem)} import")
+        for path, text, lines in _get_repo_files():
+            if path.suffix != ".py" or py_stem not in text:
+                continue
+            for idx, line in enumerate(lines, 1):
+                if import_re.search(line):
+                    hits_import.append((path, idx, line.strip()))
 
     all_hits = hits_name + hits_import
 
     # Filter: a hit is only a caller if it's NOT within this script and NOT in JOURNAL/ or Papers/
     real_hits = [
         h for h in all_hits
-        if h[0].resolve() != script.resolve()
+        if h[0] != script
         and "JOURNAL/" not in str(h[0])
         and "Papers/" not in str(h[0])
         and ".planning/" not in str(h[0])  # .planning holds historical references
@@ -147,7 +136,7 @@ def classify(script: Path) -> tuple[str, list[str]]:
     # Categorize by where the callers live
     in_makefile = any(h[0].name == "Makefile" for h in real_hits)
     in_lifecycle = any(h[0].name in LIFECYCLE_SCRIPTS for h in real_hits)
-    in_hooks = any(".claude/hooks" in str(h[0]) for h in real_hits)
+    in_hooks = any(".claude/hooks" in str(h[0]) or ".githooks" in str(h[0]) for h in real_hits)
     in_scripts = any(
         h[0].parent == SCRIPTS_DIR and h[0].name != script.name
         for h in real_hits
@@ -172,7 +161,7 @@ def classify(script: Path) -> tuple[str, list[str]]:
         return "CLI_ONLY", evidence
     # Has __main__ / argparse — probably intentional CLI
     try:
-        body = script.read_text()
+        body = script.read_text(encoding="utf-8", errors="ignore")
         if 'argparse' in body or "__main__" in body or script.suffix == ".sh":
             return "POSSIBLY_ORPHAN", evidence  # CLI-only but not in allowlist
     except Exception:
@@ -262,8 +251,9 @@ def main() -> int:
     # Write JSON
     json_path = PROJECT_ROOT / args.json_path
     json_path.parent.mkdir(parents=True, exist_ok=True)
-    with json_path.open("w") as f:
-        json.dump({"scripts": rows}, f, indent=2)
+    sys.path.insert(0, str(SCRIPTS_DIR))
+    from _atomic_json import write_json
+    write_json(json_path, {"scripts": rows}, indent=2)
 
     if args.json_only:
         print(f"Wrote JSON to {json_path.relative_to(PROJECT_ROOT)}")
