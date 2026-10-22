@@ -752,6 +752,132 @@ theorem proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derive
       (by norm_num [physproof_canonicalized_results])
       (by norm_num [physproof_canonicalized_results])
 
+/-- Midpoint per-submission compute cost `(min_c + max_c) / 2` across the First Proof
+    second-batch cost range. -/
+def proof_econ_w19_batchMidpointCost (min_c max_c : ℚ) : ℚ :=
+  (min_c + max_c) / 2
+
+/-- **Derived Amdahl speedup ceiling `682 / 13`, upper canonicalization saturation at `13`,
+    and additive digestion-plus-canonicalization capacity.**
+    Proves from `ProofEconomy.Net.speedup_le_amdahl` that accelerating a two-stage chain with
+    initial bottleneck `13` (`physproof_published_papers`) and downstream cap `682`
+    (`physproof_verified_declarations`) yields a speedup at most `682 / 13`, proves that
+    `(ProofEconomy.taoChain 682 682 682 13 canon).capacity = 13` for all `canon ≥ 13`, proves
+    `(ProofEconomy.taoNet 682 682 682 13 canon dig).capacity = canon + dig` whenever
+    `0 ≤ canon ≤ 13`, `0 ≤ dig`, and `canon + dig ≤ 682`, and conjoins interval consistency of
+    `physproof_verified_declarations`, `physproof_published_papers`,
+    `physproof_external_referee_reports`, and `physproof_canonicalized_results`. -/
+theorem proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived :
+    (∀ a' : ProofEconomy.Net,
+      (ProofEconomy.Net.series a'
+        (.stage "verified" (physproof_verified_declarations.value : ℝ))).capacity /
+      (ProofEconomy.Net.series
+        (.stage "published" (physproof_published_papers.value : ℝ))
+        (.stage "verified" (physproof_verified_declarations.value : ℝ))).capacity ≤
+        (physproof_verified_declarations.value : ℝ) /
+          (physproof_published_papers.value : ℝ)) ∧
+    (∀ canon : ℝ, 13 ≤ canon →
+      (ProofEconomy.taoChain 682 682 682 13 canon).capacity = 13) ∧
+    (∀ canon dig : ℝ, 0 ≤ canon → canon ≤ 13 → 0 ≤ dig → canon + dig ≤ 682 →
+      (ProofEconomy.taoNet 682 682 682 13 canon dig).capacity = canon + dig) ∧
+    physproof_verified_declarations.consistentWith (Set.Icc (682 : ℝ) 682) ∧
+    physproof_published_papers.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    physproof_external_referee_reports.consistentWith (Set.Icc (0 : ℝ) 0) ∧
+    physproof_canonicalized_results.consistentWith (Set.Icc (0 : ℝ) 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro a'
+    exact ProofEconomy.Net.speedup_le_amdahl
+      (a := .stage "published" (physproof_published_papers.value : ℝ))
+      (b := .stage "verified" (physproof_verified_declarations.value : ℝ))
+      a'
+      (by simp [ProofEconomy.Net.capacity, physproof_published_papers])
+      (by norm_num [ProofEconomy.Net.capacity, physproof_published_papers,
+            physproof_verified_declarations])
+  · intro canon hge
+    simp only [ProofEconomy.taoChain_capacity]
+    have h1 : min (13 : ℝ) canon = 13 := min_eq_left hge
+    have h2 : min (682 : ℝ) 13 = 13 := by norm_num
+    rw [h1, h2, h2, h2]
+  · intro canon dig _hc0 hcle13 _hd0 hsum
+    simp only [ProofEconomy.taoNet_capacity]
+    have hmin682 : min (682 : ℝ) 682 = 682 := by norm_num
+    have h1 : min (13 : ℝ) canon = canon := min_eq_right hcle13
+    have h2 : min (682 : ℝ) canon = canon := min_eq_right (by linarith)
+    have h3 : min (682 : ℝ) (canon + dig) = canon + dig := min_eq_right hsum
+    rw [hmin682, h1, h2, h3]
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_verified_declarations])
+      (by norm_num [physproof_verified_declarations])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_published_papers])
+      (by norm_num [physproof_published_papers])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_external_referee_reports])
+      (by norm_num [physproof_external_referee_reports])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_canonicalized_results])
+      (by norm_num [physproof_canonicalized_results])
+
+/-- **Derived exact 1-step and 2-step queue backlogs and First Proof batch midpoint cost
+    and passing odds ratio.**
+    Evaluates the exact discrete queue values `backlog 682 13 1 = 669`, `backlog 682 13 2 = 1338`,
+    `backlog 13 0 1 = 13`, and `backlog 13 0 2 = 26` on PhysProof's measured stage profile,
+    proves that the First Proof cost range midpoint is `959 / 2 = 479.5` USD (`∈ [479, 480]`)
+    and the passing-to-unsolved problem odds ratio is `7 / 3 ∈ [2.33, 2.34]`, and conjoins
+    `firstProof_passing_problems`, `firstProof_min_cost_usd`, and `firstProof_max_cost_usd`
+    consistency alongside `TestablePrediction.isConsistent (alpha := Fin 1)`. -/
+theorem proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived :
+    (ProofEconomy.backlog
+       (physproof_verified_declarations.value : ℝ)
+       (physproof_published_papers.value : ℝ) 1 = 669 ∧
+     ProofEconomy.backlog
+       (physproof_verified_declarations.value : ℝ)
+       (physproof_published_papers.value : ℝ) 2 = 1338 ∧
+     ProofEconomy.backlog
+       (physproof_published_papers.value : ℝ)
+       (physproof_external_referee_reports.value : ℝ) 1 = 13 ∧
+     ProofEconomy.backlog
+       (physproof_published_papers.value : ℝ)
+       (physproof_external_referee_reports.value : ℝ) 2 = 26) ∧
+    (proof_econ_w19_batchMidpointCost
+       firstProof_min_cost_usd.value firstProof_max_cost_usd.value = 959 / 2 ∧
+     proof_econ_w19_batchMidpointCost
+       firstProof_min_cost_usd.value firstProof_max_cost_usd.value ∈
+       Set.Icc (479 : ℚ) 480 ∧
+     firstProof_passing_problems.value / (10 - firstProof_passing_problems.value) = 7 / 3 ∧
+     firstProof_passing_problems.value / (10 - firstProof_passing_problems.value) ∈
+       Set.Icc (233 / 100 : ℚ) (234 / 100)) ∧
+    firstProof_passing_problems.consistentWith (Set.Icc (7 : ℝ) 7) ∧
+    firstProof_min_cost_usd.consistentWith (Set.Icc (8 : ℝ) 8) ∧
+    firstProof_max_cost_usd.consistentWith (Set.Icc (951 : ℝ) 951) ∧
+    TestablePrediction.isConsistent (alpha := Fin 1) := by
+  refine ⟨⟨by simp [ProofEconomy.backlog, physproof_verified_declarations,
+                 physproof_published_papers]; norm_num,
+           by simp [ProofEconomy.backlog, physproof_verified_declarations,
+                 physproof_published_papers]; norm_num,
+           by simp [ProofEconomy.backlog, physproof_published_papers,
+                 physproof_external_referee_reports],
+           by simp [ProofEconomy.backlog, physproof_published_papers,
+                 physproof_external_referee_reports]; norm_num⟩,
+          ⟨by norm_num [proof_econ_w19_batchMidpointCost,
+                 firstProof_min_cost_usd, firstProof_max_cost_usd],
+           by simp only [proof_econ_w19_batchMidpointCost,
+                 firstProof_min_cost_usd, firstProof_max_cost_usd, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [firstProof_passing_problems],
+           by simp only [firstProof_passing_problems, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ?_, ?_, ?_, proof_econ_first_proof_batch_matches_derived.2.2⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_passing_problems])
+      (by norm_num [firstProof_passing_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_min_cost_usd])
+      (by norm_num [firstProof_min_cost_usd])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_max_cost_usd])
+      (by norm_num [firstProof_max_cost_usd])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
@@ -765,6 +891,9 @@ theorem proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derive
 #check (proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived)
 #check (proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived)
 #check (proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived)
+#check (proof_econ_w19_batchMidpointCost)
+#check (proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived)
+#check (proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -785,6 +914,8 @@ assert_pure_kernel proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
 assert_pure_kernel proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
 assert_pure_kernel proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived
 assert_pure_kernel proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
+assert_pure_kernel proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived
+assert_pure_kernel proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
 
 end PhysProof
 
@@ -805,6 +936,8 @@ assert_no_sorry proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
 assert_no_sorry proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
 assert_no_sorry proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived
 assert_no_sorry proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
+assert_no_sorry proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived
+assert_no_sorry proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
@@ -817,6 +950,8 @@ assert_pure_kernel proof_econ_w4_bottleneck_migration_and_amdahl_matches_derived
 assert_pure_kernel proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived
 assert_pure_kernel proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived
 assert_pure_kernel proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived
+assert_pure_kernel proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_matches_derived
+assert_pure_kernel proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
 end PhysProof
 -- ============================================================
 
