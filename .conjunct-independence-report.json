@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T12:27:55.885844+00:00",
+  "generated": "2026-10-22T13:38:53.216668+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -10743,9 +10743,15 @@
         {
           "conjunct": 0,
           "head": "Quantum.ClassicalTeleportation.sixStateFidelity",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 1,
+          "siblings_total": 2,
+          "witness": {
+            "name": "tele_val_channel_infidelity_ratio_and_shifted_rejection_matches_derived",
+            "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+            "line": 658,
+            "instance": "Quantum.ClassicalTeleportation.pauliChannel"
+          }
         },
         {
           "conjunct": 1,
@@ -10763,17 +10769,23 @@
         {
           "conjunct": 2,
           "head": "Quantum.ClassicalTeleportation.sixStateFidelity",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 1,
+          "siblings_total": 2,
+          "witness": {
+            "name": "tele_val_channel_infidelity_ratio_and_shifted_rejection_matches_derived",
+            "file": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+            "line": 658,
+            "instance": "Quantum.ClassicalTeleportation.pauliChannel"
+          }
         }
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 1,
+        "any_negation": 3,
         "searchable_conjuncts": 3,
         "not_applicable": 0,
-        "verdict": "independence NOT established \u2014 1/3 conjuncts have a bare negation witness, none with the siblings established alongside"
+        "verdict": "independence NOT established \u2014 3/3 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak"
@@ -13092,6 +13104,38 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "consistency_w20_two_thirds_weighted_blend_matches_derived",
+      "file": "PhysProof/Validation/Consistency.lean",
+      "line": 485,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "m\u2081.consistentWith",
+        null,
+        null,
+        null
+      ],
+      "proof_components": 4,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 (m\u2081 m\u2082 : Measurement) (lo\u2081 hi\u2081 lo\u2082 hi\u2082 : \u211d), m\u2081.consistentWith (Set.Icc lo\u2081 hi\u2081) \u2192 m\u2082.consistentWith (Set.Icc lo\u2082 hi\u2082",
+          "text_j": "((Measurement.scaleValue (2 / 3) testMeasurement).addValues (Measurement.scaleValue (1 / 3) precisionMeasurement)).consi",
+          "evidence": [
+            {
+              "kind": "head-occurs-in-sibling",
+              "detail": "head predicate `consistentWith` of conjunct 1 occurs as a token inside conjunct 4"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "bhshad_w7_bardeen_impact_and_m87_scale_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
       "line": 795,
@@ -13520,6 +13564,134 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "bhshad_w20_extremal_kerr_spin_corridor_and_bardeen_ratio_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 1196,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "theta_g",
+        "bhshad_w20_kerrSpinDiameterWindow",
+        "bhshad_w20_kerrSpinDiameterWindow",
+        "bhshad_w16_inferredBardeenCoeff",
+        "bhshad_w7_bardeenCriticalImpact",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 d_obs theta_g : \u211d, theta_g \u2260 0 \u2192 bhshad_w20_squaredBardeenCoeff (bhshad_w7_kerrRingPrediction theta_g) theta_g = 27 \u2227",
+          "text_j": "bhshad_w20_kerrSpinDiameterWindow (m87_theta_g : \u211d) \u2286 TestablePrediction.theoreticalBound (alpha := EHTM872019Test)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bhshad_w20_kerrSpinDiameterWindow` (conjunct 2) is defined in this file and its body mentions `theta_g` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 d_obs theta_g : \u211d, theta_g \u2260 0 \u2192 bhshad_w20_squaredBardeenCoeff (bhshad_w7_kerrRingPrediction theta_g) theta_g = 27 \u2227",
+          "text_j": "bhshad_w20_kerrSpinDiameterWindow (sgra_theta_g : \u211d) \u2286 TestablePrediction.theoreticalBound (alpha := EHTSgrA2022Test)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bhshad_w20_kerrSpinDiameterWindow` (conjunct 3) is defined in this file and its body mentions `theta_g` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 d_obs theta_g : \u211d, theta_g \u2260 0 \u2192 bhshad_w20_squaredBardeenCoeff (bhshad_w7_kerrRingPrediction theta_g) theta_g = 27 \u2227",
+          "text_j": "(\u2200 d \u2208 eht_m87_2019_ring_diameter_uas.interval, bhshad_w16_inferredBardeenCoeff d (m87_theta_g : \u211d) \u2208 Set.Icc (195 / 38 ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bhshad_w16_inferredBardeenCoeff` (conjunct 4) is defined in this file and its body mentions `theta_g` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "line": 1260,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "bhshad_w12_squaredShadowDiameter_uas2",
+        "bhshad_w12_squaredShadowDiameter_uas2",
+        "bhshad_w12_squaredShadowDiameter_uas2",
+        "theta_g",
+        "Real.sqrt",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "eht_m87_2019_ring_diameter_uas.consistentWith"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 theta_1 theta_2 : \u211d, bhshad_w12_squaredShadowDiameter_uas2 theta_2 - bhshad_w12_squaredShadowDiameter_uas2 theta_1 = ",
+          "text_j": "(\u2200 theta_g : \u211d, theta_g \u2260 0 \u2192 bhshad_w16_shadowExcessOverHorizon theta_g / bhshad_w12_unlensedHorizonDiameter theta_g = ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bhshad_w12_squaredShadowDiameter_uas2` (conjunct 1) is defined in this file and its body mentions `theta_g` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : \u211d) - bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : \u211d) = 510",
+          "text_j": "(\u2200 theta_g : \u211d, theta_g \u2260 0 \u2192 bhshad_w16_shadowExcessOverHorizon theta_g / bhshad_w12_unlensedHorizonDiameter theta_g = ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bhshad_w12_squaredShadowDiameter_uas2` (conjunct 2) is defined in this file and its body mentions `theta_g` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : \u211d) + bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : \u211d) = 175",
+          "text_j": "(\u2200 theta_g : \u211d, theta_g \u2260 0 \u2192 bhshad_w16_shadowExcessOverHorizon theta_g / bhshad_w12_unlensedHorizonDiameter theta_g = ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bhshad_w12_squaredShadowDiameter_uas2` (conjunct 3) is defined in this file and its body mentions `theta_g` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "bh_val_combined_kerr_scaling_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
       "line": 527,
@@ -13786,6 +13958,58 @@
             {
               "kind": "definitional-overlap",
               "detail": "`gw_w12_gw250114AreaRatio` (conjunct 3) is defined in this file and its body mentions `A_init` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 1284,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 10,
+      "top_level_arity": 10,
+      "conjunct_heads": [
+        "A_init",
+        "gw_w20_initialToFinalAreaFraction",
+        null,
+        "gw_w20_initialToFinalAreaFraction",
+        null,
+        "N",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 10,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 A_init A_final : \u211d, A_init \u2260 0 \u2192 A_final \u2260 0 \u2192 gw_w20_initialToFinalAreaFraction A_init A_final * gw_w12_gw250114Area",
+          "text_j": "gw_w20_initialToFinalAreaFraction (gw250114_initial_total_area.value : \u211d) (gw250114_final_area.value : \u211d) = 3 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gw_w20_initialToFinalAreaFraction` (conjunct 2) is defined in this file and its body mentions `A_init` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 A_init A_final : \u211d, A_init \u2260 0 \u2192 A_final \u2260 0 \u2192 gw_w20_initialToFinalAreaFraction A_init A_final * gw_w12_gw250114Area",
+          "text_j": "(\u2200 Ai \u2208 gw250114_initial_total_area.interval, \u2200 Af \u2208 gw250114_final_area.interval, gw_w20_initialToFinalAreaFraction Ai ",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gw_w20_initialToFinalAreaFraction` (conjunct 4) is defined in this file and its body mentions `A_init` (conjunct 1)"
             }
           ],
           "pair_strength": "weak",
@@ -14299,6 +14523,111 @@
             {
               "kind": "definitional-overlap",
               "detail": "`infobench_w16_qkdHeadroom` (conjunct 6) is defined in this file and its body mentions `infobench_shorPreskillKeyRate` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 916,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "infobench_shorPreskillKeyRate",
+        "infobench_w16_qkdHeadroom",
+        "infobench_binaryEntropyBits",
+        "infobench_binaryEntropyBits",
+        "infobench_shorPreskillKeyRate",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 e\u2081 e\u2082 : \u211d, infobench_shorPreskillKeyRate e\u2081 - infobench_shorPreskillKeyRate e\u2082 = 2 * (infobench_binaryEntropyBits e\u2082 ",
+          "text_j": "(\u2200 r\u2081 r\u2082 e : \u211d, infobench_w16_qkdHeadroom r\u2081 e - infobench_w16_qkdHeadroom r\u2082 e = r\u2082 - r\u2081)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_w16_qkdHeadroom` (conjunct 2) is defined in this file and its body mentions `infobench_shorPreskillKeyRate` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 e\u2081 e\u2082 : \u211d, infobench_shorPreskillKeyRate e\u2081 - infobench_shorPreskillKeyRate e\u2082 = 2 * (infobench_binaryEntropyBits e\u2082 ",
+          "text_j": "infobench_binaryEntropyBits (1 / 8) = 3 - (7 / 8 : \u211d) * Real.logb 2 7",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 1) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 e\u2081 e\u2082 : \u211d, infobench_shorPreskillKeyRate e\u2081 - infobench_shorPreskillKeyRate e\u2082 = 2 * (infobench_binaryEntropyBits e\u2082 ",
+          "text_j": "infobench_binaryEntropyBits (1 / 8) \u2208 Set.Icc (25 / 48 : \u211d) (11 / 20)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 1) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 4,
+          "text_i": "(\u2200 r\u2081 r\u2082 e : \u211d, infobench_w16_qkdHeadroom r\u2081 e - infobench_w16_qkdHeadroom r\u2082 e = r\u2082 - r\u2081)",
+          "text_j": "infobench_shorPreskillKeyRate (1 / 8) \u2208 Set.Icc (-1 / 10 : \u211d) (-1 / 24)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_w16_qkdHeadroom` (conjunct 2) is defined in this file and its body mentions `infobench_shorPreskillKeyRate` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "infobench_binaryEntropyBits (1 / 8) = 3 - (7 / 8 : \u211d) * Real.logb 2 7",
+          "text_j": "infobench_shorPreskillKeyRate (1 / 8) \u2208 Set.Icc (-1 / 10 : \u211d) (-1 / 24)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 5) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "infobench_binaryEntropyBits (1 / 8) \u2208 Set.Icc (25 / 48 : \u211d) (11 / 20)",
+          "text_j": "infobench_shorPreskillKeyRate (1 / 8) \u2208 Set.Icc (-1 / 10 : \u211d) (-1 / 24)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 5) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 4)"
             }
           ],
           "pair_strength": "weak",
@@ -19139,15 +19468,15 @@
   ],
   "stats": {
     "files_scanned": 872,
-    "declarations_scanned": 24678,
+    "declarations_scanned": 24780,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1706,
-    "theorem_conjunctions_flagged": 127,
+    "theorem_conjunctions_seen": 1788,
+    "theorem_conjunctions_flagged": 132,
     "instance_duplicate_components": 57,
-    "total_findings": 195
+    "total_findings": 200
   }
 }

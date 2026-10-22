@@ -476,6 +476,65 @@ theorem consistency_w16_three_quarter_weighted_blend_matches_derived :
       (by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
       (by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
 
+/-- **Asymmetric `(2/3, 1/3)` convex combination propagation matches derived blend endpoints.**
+    For any measurements `m₁, m₂` consistent with `[lo₁, hi₁]` and `[lo₂, hi₂]`,
+    the `(2/3, 1/3)` blend `(Measurement.scaleValue (2/3) m₁).addValues (Measurement.scaleValue (1/3) m₂)`
+    is consistent with `[(2 * lo₁ + lo₂) / 3, (2 * hi₁ + hi₂) / 3]`; concretely, on
+    `testMeasurement` and `precisionMeasurement` the blend has derived value `107/50`,
+    uncertainty `11/15`, and is consistent with `[211/150, 431/150]`. -/
+theorem consistency_w20_two_thirds_weighted_blend_matches_derived :
+    (∀ (m₁ m₂ : Measurement) (lo₁ hi₁ lo₂ hi₂ : ℝ),
+      m₁.consistentWith (Set.Icc lo₁ hi₁) →
+      m₂.consistentWith (Set.Icc lo₂ hi₂) →
+      ((Measurement.scaleValue (2 / 3) m₁).addValues
+        (Measurement.scaleValue (1 / 3) m₂)).consistentWith
+        (Set.Icc ((2 * lo₁ + lo₂) / 3) ((2 * hi₁ + hi₂) / 3))) ∧
+    ((Measurement.scaleValue (2 / 3) testMeasurement).addValues
+      (Measurement.scaleValue (1 / 3) precisionMeasurement)).value = 107 / 50 ∧
+    ((Measurement.scaleValue (2 / 3) testMeasurement).addValues
+      (Measurement.scaleValue (1 / 3) precisionMeasurement)).uncertainty = 11 / 15 ∧
+    ((Measurement.scaleValue (2 / 3) testMeasurement).addValues
+      (Measurement.scaleValue (1 / 3) precisionMeasurement)).consistentWith
+      (Set.Icc (211 / 150 : ℝ) (431 / 150)) := by
+  refine ⟨?_,
+          by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num,
+          ?_⟩
+  · intro m₁ m₂ lo₁ hi₁ lo₂ hi₂ h₁ h₂
+    rw [Measurement.consistentWith_Icc_iff] at h₁ h₂ ⊢
+    simp only [Measurement.scaleValue, Measurement.addValues]
+    have habs2 : |(2 / 3 : ℚ)| = 2 / 3 := by norm_num
+    have habs1 : |(1 / 3 : ℚ)| = 1 / 3 := by norm_num
+    rw [habs2, habs1]
+    push_cast
+    exact ⟨by linarith [h₁.1, h₂.1], by linarith [h₁.2, h₂.2]⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
+      (by simp [Measurement.scaleValue, Measurement.addValues, testMeasurement, precisionMeasurement]; norm_num)
+
+/-- **Linear combination `(2 * testMeasurement - 3 * precisionMeasurement)` interval and disjointness.**
+    Evaluating `(Measurement.scaleValue 2 testMeasurement).subValues (Measurement.scaleValue 3 precisionMeasurement)`
+    yields derived value `-163/50`, uncertainty `13/5`, and exact 1σ interval `[-293/50, -33/50]`,
+    which is strictly disjoint from `precisionMeasurement` (`[111/50, 131/50]`). -/
+theorem consistency_w20_double_minus_triple_disjoint_matches_derived :
+    ((Measurement.scaleValue 2 testMeasurement).subValues
+      (Measurement.scaleValue 3 precisionMeasurement)).value = -163 / 50 ∧
+    ((Measurement.scaleValue 2 testMeasurement).subValues
+      (Measurement.scaleValue 3 precisionMeasurement)).uncertainty = 13 / 5 ∧
+    ((Measurement.scaleValue 2 testMeasurement).subValues
+      (Measurement.scaleValue 3 precisionMeasurement)).consistentWith
+      (Set.Icc (-293 / 50 : ℝ) (-33 / 50)) ∧
+    ((Measurement.scaleValue 2 testMeasurement).subValues
+      (Measurement.scaleValue 3 precisionMeasurement)).disjointFrom precisionMeasurement := by
+  refine ⟨by simp [Measurement.scaleValue, Measurement.subValues, testMeasurement, precisionMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, Measurement.subValues, testMeasurement, precisionMeasurement]; norm_num,
+          ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.scaleValue, Measurement.subValues, testMeasurement, precisionMeasurement]; norm_num)
+      (by simp [Measurement.scaleValue, Measurement.subValues, testMeasurement, precisionMeasurement]; norm_num)
+  · exact Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by simp [Measurement.scaleValue, Measurement.subValues, testMeasurement, precisionMeasurement]; norm_num)
+
 #check @consistency_additive_propagation_matches_derived
 #check @consistency_disjoint_gap_matches_derived
 #check @consistency_precision_enclosure_matches_derived
@@ -485,6 +544,8 @@ theorem consistency_w16_three_quarter_weighted_blend_matches_derived :
 #check @consistency_convex_average_enclosure_matches_derived
 #check @consistency_w16_difference_disjoint_and_interval_span_matches_derived
 #check @consistency_w16_three_quarter_weighted_blend_matches_derived
+#check @consistency_w20_two_thirds_weighted_blend_matches_derived
+#check @consistency_w20_double_minus_triple_disjoint_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -505,5 +566,7 @@ assert_pure_kernel consistency_reflection_and_neg_disjoint_matches_derived
 assert_pure_kernel consistency_convex_average_enclosure_matches_derived
 assert_pure_kernel consistency_w16_difference_disjoint_and_interval_span_matches_derived
 assert_pure_kernel consistency_w16_three_quarter_weighted_blend_matches_derived
+assert_pure_kernel consistency_w20_two_thirds_weighted_blend_matches_derived
+assert_pure_kernel consistency_w20_double_minus_triple_disjoint_matches_derived
 
 end PhysProof
