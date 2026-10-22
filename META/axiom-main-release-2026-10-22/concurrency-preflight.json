@@ -1,0 +1,592 @@
+{
+  "recorded_utc": "2026-10-22T14:31:16.292714+00:00",
+  "origin_main": "9b38a1e28566e038d7394585c08c3ae291a97945",
+  "active_claims": [
+    {
+      "task": "axiom-fock-cyclicity-2026-10-21",
+      "owner": "Codex Fock cyclicity worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-fock-cyclicity/PhysProof",
+      "head": "550614612582d00b1581af2b438aff08ae0389d2",
+      "scopes": [
+        "META/axiom-fock-cyclicity-2026-10-21",
+        "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean",
+        "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "axiom-main-release-2026-10-22",
+      "owner": "Codex user-authorized axiom release integrator",
+      "state": "active",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-main-release/PhysProof",
+      "head": null,
+      "scopes": [
+        "META/axiom-main-release-2026-10-22",
+        "PhysProof/Axioms/MathLibDebt.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "axiom-mass-shell-density-2026-10-21",
+      "owner": "Codex mass-shell density worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-mass-shell-density/PhysProof",
+      "head": "04ee68380760702d084dc54af3e495610920aa31",
+      "scopes": [
+        "META/axiom-mass-shell-density-2026-10-21",
+        "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean",
+        "PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "axiom-six-constructions-validation-2026-10-21",
+      "owner": "Codex axiom construction validation worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-six-constructions-validation/PhysProof",
+      "head": "d3a62227389de210f5c00c44d37038fc2cdaa925",
+      "scopes": [
+        "META/axiom-six-constructions-validation-2026-10-21"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "cyclic-covariance-2026-10-21",
+      "owner": "codex:cyclic-covariance",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/cyclic-covariance/PhysProof",
+      "head": "9a20f9a200f440eb926530a84eb60ed46d7fd9d6",
+      "scopes": [
+        "META/cyclic-covariance-2026-10-21",
+        "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "fock-implementer-rigidity-2026-10-21",
+      "owner": "Codex Fock implementer rigidity worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/fock-implementer-rigidity/PhysProof",
+      "head": "c772b8d75580d7b93690b6ed0ed65d884ae1a44c",
+      "scopes": [
+        "META/fock-implementer-rigidity-2026-10-21",
+        "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "fock-isometric-intertwiner-2026-10-21",
+      "owner": "Codex Fock isometric intertwiner worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/fock-isometric-intertwiner/PhysProof",
+      "head": "93e2ea0a2b73d85174f12f3d8038e297c269c3f0",
+      "scopes": [
+        "META/fock-isometric-intertwiner-2026-10-21",
+        "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "fock-second-quantization-2026-10-22",
+      "owner": "Codex Fock second quantization worker",
+      "state": "active",
+      "worktree": "/home/mischa/.codex/worktrees/fock-second-quantization/PhysProof",
+      "head": null,
+      "scopes": [
+        "META/fock-second-quantization-2026-10-22",
+        "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "fock-strong-continuity-2026-10-21",
+      "owner": "Codex Fock strong continuity worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/fock-strong-continuity/PhysProof",
+      "head": "0812dd708c389a6b8f809bacdb54f3d99308cda8",
+      "scopes": [
+        "META/fock-strong-continuity-2026-10-21",
+        "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "fock-weak-mixing-2026-10-21",
+      "owner": "Codex Fock weak mixing worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/fock-weak-mixing/PhysProof",
+      "head": "a07bbbaf14d8318c4d9dfb9841e20041c2efdc16",
+      "scopes": [
+        "META/fock-weak-mixing-2026-10-21",
+        "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "g2-octonion-construction-2026-10-21",
+      "owner": "Codex",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/axiom-g2-octonion-construction/PhysProof",
+      "head": "50221a2ea463864374834e935a0ad860bc3536c5",
+      "scopes": [
+        "META/g2-octonion-construction-2026-10-21",
+        "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+        "PhysProof/Algebra/LieGroup/SOConnectivity.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "lean-435-kernels-assessment-2026-10-21",
+      "owner": "claude:affectionate-mestorf-67e2ea",
+      "state": "submitted",
+      "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea",
+      "head": "2001e64923e9a7ea3a56fa989ec456f1b6fff3b3",
+      "scopes": [
+        "META/claude-project/lean-4.35-verified-kernels-2026-10-21",
+        "META/claude-project/lean-4.35-verified-kernels-assessment-2026-10-21.md"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "mass-shell-lorentz-2026-10-22",
+      "owner": "codex",
+      "state": "active",
+      "worktree": "/home/mischa/.codex/worktrees/mass-shell-lorentz/PhysProof",
+      "head": null,
+      "scopes": [
+        "META/mass-shell-lorentz-2026-10-22",
+        "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "phase-multiplication-l2-2026-10-21",
+      "owner": "Codex phase multiplication L2 worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/phase-multiplication-l2/PhysProof",
+      "head": "c89168a632911e08070069631e71ebd00031a5a4",
+      "scopes": [
+        "META/phase-multiplication-l2-2026-10-21",
+        "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "poincare-fourier-action-2026-10-22",
+      "owner": "Codex Poincare Fourier action worker",
+      "state": "active",
+      "worktree": "/home/mischa/.codex/worktrees/poincare-fourier-action/PhysProof",
+      "head": null,
+      "scopes": [
+        "META/poincare-fourier-action-2026-10-22",
+        "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "poincare-test-function-action-2026-10-21",
+      "owner": "Codex Poincare action worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/poincare-action-law/PhysProof",
+      "head": "bd0939c63d628c055e59ac91c8a812f82d866640",
+      "scopes": [
+        "META/poincare-test-function-action-2026-10-21",
+        "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "s983-val-cognition-vericoding",
+      "owner": "gemini-s983-w4",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/VericodingTest.lean,PhysProof/Validation/CognitiveArchitectureTest.lean,PhysProof/Validation/TheoPhysEvalGeminiTest.lean,PhysProof/Validation/ProofEconomyTest.lean,PhysProof/Validation/LanguageOfThoughtTest.lean,PhysProof/Validation/CollectiveComputationTest.lean,PhysProof/Validation/ExpositionChannelTest.lean,PhysProof/Validation/Math2Test.lean"
+      ],
+      "session_id": "983",
+      "expired": null
+    },
+    {
+      "task": "s983-val-cosmo-qg",
+      "owner": "gemini-s983-w2",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean,PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean,PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean,PhysProof/Validation/CosmologyGravity/CMBTest.lean,PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean,PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean,PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean,PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
+      ],
+      "session_id": "983",
+      "expired": null
+    },
+    {
+      "task": "s983-val-qg-cm-qi",
+      "owner": "gemini-s983-w3",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean,PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean,PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean,PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean,PhysProof/Validation/CondensedMatter/CasimirQHETest.lean,PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean,PhysProof/Validation/LandauerTest.lean,PhysProof/Validation/SolarComputeTest.lean"
+      ],
+      "session_id": "983",
+      "expired": null
+    },
+    {
+      "task": "s983-val-sm-hadron-bell",
+      "owner": "gemini-s983-w1",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/ParticleZooTest.lean,PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean,PhysProof/Validation/ParticlePhysics/WBosonTest.lean,PhysProof/Validation/ParticlePhysics/QCDTest.lean,PhysProof/Validation/ParticlePhysics/GlueballTest.lean,PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean,PhysProof/Validation/ParticlePhysics/BellTest.lean,PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
+      ],
+      "session_id": "983",
+      "expired": null
+    },
+    {
+      "task": "s990-val-cm-cosmo",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CondensedMatter/FQHELaughlinTest.lean,PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean,PhysProof/Validation/CondensedMatter/JosephsonTest.lean,PhysProof/Validation/CondensedMatter/ShotNoiseCrossoverBridge.lean,PhysProof/Validation/CondensedMatter/ShotNoiseFanoTest.lean,PhysProof/Validation/CondensedMatter/ThermalNoiseBridge.lean,PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean,PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean"
+      ],
+      "session_id": "990",
+      "expired": null
+    },
+    {
+      "task": "s990-val-flagships-w12",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumSpeedLimitTest.lean,PhysProof/Validation/MutationTest.lean,PhysProof/Validation/VericodingTest.lean,PhysProof/Validation/ParticleZooTest.lean,PhysProof/Validation/CognitiveArchitectureTest.lean,PhysProof/Validation/GW250114RingdownTest.lean,PhysProof/Validation/ProofEconomyTest.lean,PhysProof/Validation/ExpositionChannelTest.lean"
+      ],
+      "session_id": "990",
+      "expired": null
+    },
+    {
+      "task": "s990-val-pp-cosmo-info",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CosmologyGravity/SNIaTest.lean,PhysProof/Validation/ParticlePhysics/AlphaCrossCheckTest.lean,PhysProof/Validation/ParticlePhysics/ElectroweakTest.lean,PhysProof/Validation/ParticlePhysics/GUTTest.lean,PhysProof/Validation/ParticlePhysics/HiggsBosonTest.lean,PhysProof/Validation/ParticlePhysics/ProtonRadiusTest.lean,PhysProof/Validation/ParticlePhysics/RunningCouplingTest.lean,PhysProof/Validation/LandauerLadderTest.lean"
+      ],
+      "session_id": "990",
+      "expired": null
+    },
+    {
+      "task": "s990-val-qg-info-pw-w12",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/UltimateLaptopTest.lean,PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean,PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean,PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean,PhysProof/Validation/AwarenessTest.lean,PhysProof/Validation/InformationEngineTest.lean,PhysProof/Validation/InformationTheoryBenchmarksTest.lean,PhysProof/Validation/PageWoottersTimeEmergenceTest.lean"
+      ],
+      "session_id": "990",
+      "expired": null
+    },
+    {
+      "task": "s991-val-casimir-cm-w13",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CollectiveComputationTest.lean,PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean,PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean,PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean,PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean,PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean,PhysProof/Validation/CondensedMatter/CasimirQHETest.lean,PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean"
+      ],
+      "session_id": "991",
+      "expired": null
+    },
+    {
+      "task": "s991-val-cm-cosmo-w13",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean,PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean,PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean,PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean,PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean,PhysProof/Validation/CosmologyGravity/CMBTest.lean,PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean,PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean"
+      ],
+      "session_id": "991",
+      "expired": null
+    },
+    {
+      "task": "s991-val-cosmo-digital-w13",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean,PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean,PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean,PhysProof/Validation/CrossValidation.lean,PhysProof/Validation/DigitalTest.lean,PhysProof/Validation/LandauerTest.lean,PhysProof/Validation/LanguageOfThoughtTest.lean,PhysProof/Validation/Math2Test.lean"
+      ],
+      "session_id": "991",
+      "expired": null
+    },
+    {
+      "task": "s991-val-metrology-pw-w13",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/MetrologyConfidenceBridge.lean,PhysProof/Validation/MetrologyDetectionBridge.lean,PhysProof/Validation/MetrologyEstimatorBridge.lean,PhysProof/Validation/MetrologyOptimalPhaseBridge.lean,PhysProof/Validation/MetrologySensitivityBridge.lean,PhysProof/Validation/PageWoottersClockPOVMBridge.lean,PhysProof/Validation/PageWoottersConditioningBridge.lean,PhysProof/Validation/PageWoottersFiniteWindowBridge.lean"
+      ],
+      "session_id": "991",
+      "expired": null
+    },
+    {
+      "task": "s992-val-pp-qed-w14",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/PageWoottersTwoTimeBridge.lean,PhysProof/Validation/ParticlePhysics/BellTest.lean,PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean,PhysProof/Validation/ParticlePhysics/CPViolationTest.lean,PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean,PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean,PhysProof/Validation/ParticlePhysics/GlueballTest.lean,PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean"
+      ],
+      "session_id": "992",
+      "expired": null
+    },
+    {
+      "task": "s992-val-pp-sm-w14",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean,PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean,PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean,PhysProof/Validation/ParticlePhysics/LambShiftTest.lean,PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean,PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean,PhysProof/Validation/ParticlePhysics/QCDTest.lean,PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean"
+      ],
+      "session_id": "992",
+      "expired": null
+    },
+    {
+      "task": "s992-val-qg-qi-w14",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean,PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean,PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean,PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean,PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean,PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean,PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean,PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean"
+      ],
+      "session_id": "992",
+      "expired": null
+    },
+    {
+      "task": "s992-val-qg-w14",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean,PhysProof/Validation/ParticlePhysics/WBosonTest.lean,PhysProof/Validation/QuantumGravity/BekensteinTest.lean,PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean,PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean,PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean,PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean,PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean"
+      ],
+      "session_id": "992",
+      "expired": null
+    },
+    {
+      "task": "s993-val-qd-sdc-w15",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean,PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean,PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean,PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean,PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean,PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean,PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean,PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean"
+      ],
+      "session_id": "993",
+      "expired": null
+    },
+    {
+      "task": "s993-val-qi-qd-w15",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean,PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean,PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean,PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean,PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean,PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean,PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean,PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean"
+      ],
+      "session_id": "993",
+      "expired": null
+    },
+    {
+      "task": "s993-val-theophyseval-w15",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean,PhysProof/Validation/SolarComputeTest.lean,PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean,PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean,PhysProof/Validation/TheoPhysEvalClaude/Quivers.lean,PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean,PhysProof/Validation/TheoPhysEvalClaude/ThreeHole.lean,PhysProof/Validation/TheoPhysEvalClaudeTest.lean"
+      ],
+      "session_id": "993",
+      "expired": null
+    },
+    {
+      "task": "s993-val-tpe-cm-w15",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/TheoPhysEvalGPT6Test.lean,PhysProof/Validation/TheoPhysEvalGeminiTest.lean,PhysProof/Validation/MutationTest.lean,PhysProof/Validation/AwarenessTest.lean,PhysProof/Validation/COVibrationTest.lean,PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean,PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean,PhysProof/Validation/CondensedMatter/JosephsonTest.lean"
+      ],
+      "session_id": "993",
+      "expired": null
+    },
+    {
+      "task": "s994-val-cosmo-cm-w16",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean,PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean,PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean,PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean,PhysProof/Validation/CondensedMatter/SuperconductorTest.lean,PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean,PhysProof/Validation/InformationEngineTest.lean,PhysProof/Validation/InformationTheoryBenchmarksTest.lean"
+      ],
+      "session_id": "994",
+      "expired": null
+    },
+    {
+      "task": "s994-val-mermin-qsl-w16",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean,PhysProof/Validation/QuantumInfo/MerminGHZTest.lean,PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean,PhysProof/Validation/QuantumInfo/TeleportationTest.lean,PhysProof/Validation/QuantumCloningTest.lean,PhysProof/Validation/QuantumSpeedLimitTest.lean,PhysProof/Validation/SATHardnessTest.lean"
+      ],
+      "session_id": "994",
+      "expired": null
+    },
+    {
+      "task": "s994-val-pp-fc-w16",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/EmpiricalDischarge.lean,PhysProof/Validation/HeisenbergMetrologyTest.lean,PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean,PhysProof/Validation/ParticlePhysics/GUTTest.lean,PhysProof/Validation/ParticlePhysics/HiggsTest.lean,PhysProof/Validation/FundamentalConstantsTest.lean,PhysProof/Validation/ParticlePhysics/SpectralTest.lean,PhysProof/Validation/ParticlePhysics/CPTTest.lean,PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean"
+      ],
+      "session_id": "994",
+      "expired": null
+    },
+    {
+      "task": "s994-val-qg-qi-w16",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean,PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean,PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean,PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean,PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean,PhysProof/Validation/QuantumInfo/CHSHPrediction.lean,PhysProof/Validation/QuantumInfo/HOMDipTest.lean"
+      ],
+      "session_id": "994",
+      "expired": null
+    },
+    {
+      "task": "s999-val-casimir-w21",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CognitiveArchitectureTest.lean,PhysProof/Validation/CondensedMatter/CasimirQHETest.lean,PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean,PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean,PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean,PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean,PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean,PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean"
+      ],
+      "session_id": "999",
+      "expired": null
+    },
+    {
+      "task": "s999-val-cm-cosmo-w21",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CollectiveComputationTest.lean,PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean,PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean,PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean,PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean,PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean,PhysProof/Validation/CosmologyGravity/CMBTest.lean,PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean"
+      ],
+      "session_id": "999",
+      "expired": null
+    },
+    {
+      "task": "s999-val-gr-digital-w21",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean,PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean,PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean,PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean,PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean,PhysProof/Validation/CrossValidation.lean,PhysProof/Validation/DigitalTest.lean,PhysProof/Validation/ExpositionChannelTest.lean"
+      ],
+      "session_id": "999",
+      "expired": null
+    },
+    {
+      "task": "s999-val-metrology-w21",
+      "owner": "Gemini 4 Argon",
+      "state": "active",
+      "worktree": "/home/mischa/projects/PhysProof",
+      "head": null,
+      "scopes": [
+        "PhysProof/Validation/LandauerTest.lean,PhysProof/Validation/LanguageOfThoughtTest.lean,PhysProof/Validation/Math2Test.lean,PhysProof/Validation/MetrologySensitivityBridge.lean,PhysProof/Validation/MetrologyOptimalPhaseBridge.lean,PhysProof/Validation/MetrologyDetectionBridge.lean,PhysProof/Validation/MetrologyEstimatorBridge.lean,PhysProof/Validation/MetrologyConfidenceBridge.lean"
+      ],
+      "session_id": "999",
+      "expired": null
+    },
+    {
+      "task": "spin10-construction-2026-10-21",
+      "owner": "Codex spin10 construction worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/spin10-construction/PhysProof",
+      "head": "58dac9a047fbc44a216fd9e02b7276596499ffbf",
+      "scopes": [
+        "META/spin10-construction-2026-10-21",
+        "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+        "PhysProof/Physics/GUT/Spin10Model.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "unitary-borel-conjugation-2026-10-21",
+      "owner": "codex:unitary-borel-conjugation",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/unitary-borel-conjugation/PhysProof",
+      "head": "ce519c00a59fbf7ecfe894ac61c51c2cafff35c2",
+      "scopes": [
+        "META/unitary-borel-conjugation-2026-10-21",
+        "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    },
+    {
+      "task": "weighted-phase-weak-mixing-2026-10-21",
+      "owner": "Codex weighted phase weak mixing worker",
+      "state": "submitted",
+      "worktree": "/home/mischa/.codex/worktrees/weighted-phase-weak-mixing/PhysProof",
+      "head": "00ffa31e8cff0927ff6f2bb0b625f9b57547a5a1",
+      "scopes": [
+        "META/weighted-phase-weak-mixing-2026-10-21",
+        "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean"
+      ],
+      "session_id": null,
+      "expired": null
+    }
+  ]
+}

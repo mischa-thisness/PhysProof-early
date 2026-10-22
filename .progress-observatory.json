@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-22T14:41:20.681865+00:00",
-  "source_revision": "9b38a1e28566e038d7394585c08c3ae291a97945",
+  "generated_at": "2026-10-22T14:59:50.733894+00:00",
+  "source_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
   "session_activity": {
     "status": "available",
     "items": [
@@ -654,7 +654,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 1655,
+          "line": 2316,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -682,7 +682,7 @@
         "annotation_status": "stale",
         "status": "assumptions_remaining",
         "kernel_pure": false,
-        "assumption_count": 12,
+        "assumption_count": 6,
         "assumptions": [
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
@@ -690,17 +690,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_covariance_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1426,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1075,
+              "line": 1536,
               "kind": "axiom"
             }
           },
@@ -710,7 +700,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1185,
+              "line": 2028,
               "kind": "axiom"
             }
           },
@@ -720,7 +710,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1441,
+              "line": 2101,
               "kind": "axiom"
             }
           },
@@ -730,37 +720,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1002,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1257,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1006,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1013,
+              "line": 1317,
               "kind": "axiom"
             }
           },
@@ -770,17 +730,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1192,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_translations_generated_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1108,
+              "line": 2035,
               "kind": "axiom"
             }
           },
@@ -790,17 +740,7 @@
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1060,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1068,
+              "line": 1321,
               "kind": "axiom"
             }
           }
@@ -1499,7 +1439,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "9b38a1e28566e038d7394585c08c3ae291a97945",
+      "to_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1511,7 +1451,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "9b38a1e28566e038d7394585c08c3ae291a97945",
+          "to_revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1669,19 +1609,17 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "9b38a1e28566e038d7394585c08c3ae291a97945",
+      "revision": "0d0d90c396735cfceb803ca0476eeda15c69cb77",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
-      "lean_source_unchanged": false,
-      "fingerprint": "aa54091da26d561e3cc2bb7d3c8ed312d16793485d027110a9f1a047fb0b5750"
+      "lean_source_unchanged": true,
+      "fingerprint": "2a4e98e8a035cf9f11482e03f006c7432859442f200b2310045c0198d1b3622f"
     },
     "replay": {
-      "status": "stale",
+      "status": "unavailable",
       "revision": null,
-      "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current dd8aeff54baa).",
-      "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "dd8aeff54baa05247b2ecd3cbd1b87788d3fc04a9776fc6fdbebcfb41e668d20"
+      "recorded_at": null,
+      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
     },
     "publication": {
       "status": "stale",
@@ -1697,7 +1635,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-22T14:35:37.766775+00:00",
+      "recorded_at": "2026-10-22T14:54:48.334523+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1707,20 +1645,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 873,
+      "modules_measured": 886,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 12728
+      "excluded_unresolved_consumers": 12920
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 582,
+    "review_lag_commits": 645,
     "fingerprints": {
-      "lean_sources": "aa54091da26d561e3cc2bb7d3c8ed312d16793485d027110a9f1a047fb0b5750",
-      "census": "a5b48bbe59cde8aaf7ed0f8c397a30cdf29a6e95ef2fe0888aab99c95d2ef589",
+      "lean_sources": "2a4e98e8a035cf9f11482e03f006c7432859442f200b2310045c0198d1b3622f",
+      "census": "ba3fc7fe182eab41206b6297e4ceda2d6a1e47ef99b928485c694ea9c47f7f43",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }
