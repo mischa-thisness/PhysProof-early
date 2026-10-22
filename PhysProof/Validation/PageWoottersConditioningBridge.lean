@@ -165,6 +165,33 @@ theorem pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived (
   · rw [ideal_contrast_matches_preserved_ceiling]
     exact moreva_dual_observer_long_chain_via_qm_ceiling.1
 
+/-- Derived quadrature (π/4) conditional H/V equipartition for the singlet state and zero-clock-mass control for productHH at π/2. -/
+theorem pw_cond_s991_quadrature_equipartition_and_zero_clock_control_matches_derived :
+    conditionalProb singlet (clockKet (Real.pi / 4)) 0 = 1 / 2 ∧
+    conditionalProb singlet (clockKet (Real.pi / 4)) 1 = 1 / 2 ∧
+    clockMass productHH (clockKet (Real.pi / 2)) = 0 ∧
+    (∑ j, conditionalProb productHH (clockKet (Real.pi / 2)) j) = 0 ∧
+    mass productHH = 1 := by
+  refine ⟨?_, ?_, zero_clock_control.1, zero_clock_control.2, product_normalized⟩
+  · rw [singlet_prob_H, Real.sin_pi_div_four, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  · rw [singlet_prob_V, Real.cos_pi_div_four, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+
+/-- Derived static conditional probabilities for productHH at θ = 0, V-branch forgotten-clock zero contrast, and Moreva dual-observer consistency. -/
+theorem pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived :
+    conditionalProb productHH (clockKet 0) 0 = 1 ∧
+    conditionalProb productHH (clockKet 0) 1 = 0 ∧
+    readoutContrast (fun θ => forgottenClockProb singlet θ 1) = 0 ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  have hprod := product_no_conditional_evolution 0 (by rw [Real.cos_zero]; norm_num)
+  refine ⟨hprod.2.1, hprod.2.2, ?_,
+    moreva2014ExternalVisibilityTest_consistent,
+    moreva2014InternalStationarityTest_consistent⟩
+  rw [readoutContrast, forgotten_clock_flat (Real.pi / 2) 1, forgotten_clock_flat 0 1]
+  norm_num
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
@@ -176,6 +203,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check pw_cond_w6_coarse_clock_normalization_matches_derived
 #check pw_cond_s987_vertical_branch_contrast_and_complementarity_matches_derived
 #check pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived
+#check pw_cond_s991_quadrature_equipartition_and_zero_clock_control_matches_derived
+#check pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -189,6 +218,8 @@ assert_pure_kernel pw_cond_w6_fringe_extrema_and_stationarity_matches_derived
 assert_pure_kernel pw_cond_w6_coarse_clock_normalization_matches_derived
 assert_pure_kernel pw_cond_s987_vertical_branch_contrast_and_complementarity_matches_derived
 assert_pure_kernel pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived
+assert_pure_kernel pw_cond_s991_quadrature_equipartition_and_zero_clock_control_matches_derived
+assert_pure_kernel pw_cond_s991_product_no_evolution_and_moreva_consistency_matches_derived
 
 end
 

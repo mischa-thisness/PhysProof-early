@@ -168,6 +168,54 @@ theorem pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
         (by simpa [symmetric_cosine] using hcos),
       symmetric_cosine]
 
+/-- Derived quadrature (π/4) conditional probability and H/V joint probabilities (1/4 and 1/4) under sixthTurn, plus θ = 0 joint probabilities (1/8 and 3/8). -/
+theorem pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived :
+    conditional sixthTurn (Real.pi / 4) false 0
+      (stateDensity singlet singlet_normalized) = 1 / 2 ∧
+    ((jointPOVM sixthTurn (Real.pi / 4)).measure
+      (stateDensity singlet singlet_normalized) (false, 0) : ℝ) = 1 / 4 ∧
+    ((jointPOVM sixthTurn (Real.pi / 4)).measure
+      (stateDensity singlet singlet_normalized) (false, 1) : ℝ) = 1 / 4 ∧
+    ((jointPOVM sixthTurn 0).measure
+      (stateDensity singlet singlet_normalized) (false, 0) : ℝ) = 1 / 8 ∧
+    ((jointPOVM sixthTurn 0).measure
+      (stateDensity singlet singlet_normalized) (false, 1) : ℝ) = 3 / 8 := by
+  have hcond : conditional sixthTurn (Real.pi / 4) false 0
+      (stateDensity singlet singlet_normalized) = 1 / 2 := by
+    rw [sixthTurn_conditional_H, Real.sin_pi_div_four, div_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  have h0 : conditional sixthTurn 0 false 0
+      (stateDensity singlet singlet_normalized) = 1 / 4 :=
+    (pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived 0 false).1
+  refine ⟨hcond, ?_, ?_, ?_, ?_⟩
+  · rw [singlet_joint_H sixthTurn (Real.pi / 4), hcond]
+    norm_num
+  · rw [singlet_joint_V sixthTurn (Real.pi / 4), singlet_joint_H sixthTurn (Real.pi / 4), hcond]
+    norm_num
+  · rw [singlet_joint_H sixthTurn 0, h0]
+    norm_num
+  · rw [singlet_joint_V sixthTurn 0, singlet_joint_H sixthTurn 0, h0]
+    norm_num
+
+/-- Derived separable productEigen uniform joint distribution across all angles and noisy-state sharp joint readout probabilities at 0 and π/2. -/
+theorem pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived :
+    (∀ θ : ℝ, ∀ bj : Bool × Fin 2,
+      ((jointPOVM sixthTurn θ).measure
+        (stateDensity productEigen productEigen_normalized) bj : ℝ) = 1 / 4) ∧
+    ((jointPOVM sharp 0).measure noisyState (false, 0) : ℝ) = 1 / 8 ∧
+    ((jointPOVM sharp (Real.pi / 2)).measure noisyState (false, 0) : ℝ) = 3 / 8 ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) := by
+  have hpi2 : conditional sixthTurn (Real.pi / 2) false 0
+      (stateDensity singlet singlet_normalized) = 3 / 4 :=
+    (pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived 0 false).2.1
+  refine ⟨fun θ bj => productEigen_joint_flat sixthTurn θ bj, ?_, ?_,
+    moreva2014ExternalVisibilityTest_consistent⟩
+  · rw [← clock_state_noise_identical 0 (false, 0)]
+    exact pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived.2.2.2.1
+  · rw [← clock_state_noise_identical (Real.pi / 2) (false, 0),
+      singlet_joint_H sixthTurn (Real.pi / 2), hpi2]
+    norm_num
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
 #check pw_povm_moment_contrast_matches_derived
@@ -176,6 +224,8 @@ theorem pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
 #check pw_povm_w6_noise_nonidentification_matches_derived
 #check pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived
 #check pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
+#check pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived
+#check pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -189,6 +239,8 @@ assert_pure_kernel pw_povm_w6_attained_extrema_matches_derived
 assert_pure_kernel pw_povm_w6_noise_nonidentification_matches_derived
 assert_pure_kernel pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived
 assert_pure_kernel pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived
+assert_pure_kernel pw_povm_s991_joint_affine_and_quadrature_probabilities_matches_derived
+assert_pure_kernel pw_povm_s991_product_eigen_flat_and_noisy_joint_matches_derived
 
 end
 

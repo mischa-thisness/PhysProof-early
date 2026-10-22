@@ -126,6 +126,39 @@ theorem met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived :
   · rw [independent_all_photons_registration]
     norm_num
 
+/-- Derived lossless registration channel identity, dark-only channel null sensitivity, and noisy control Fisher information. -/
+theorem met_det_s991_perfect_vs_dark_and_noisy_channel_matches_derived :
+    (∀ phi : ℝ, observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 1 0 phi =
+      informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) phi) ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 1 0 0 = 5043 / 3125 ∧
+    observedProbability 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 0 (1/4) 0 = 1 / 4 ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 0 (1/4) 0 = 0 ∧
+    observedProbability 4 1 1 (1/2) (1/4) 0 = 7 / 16 ∧
+    observedInformationPerPhoton 4 1 1 (1/2) (1/4) 0 = 4 / 7 := by
+  have hperf : ∀ phi : ℝ,
+      observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 1 0 phi =
+        informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) phi :=
+    fun phi => perfect_registration_control 4 (3/4) (nagata_four_photon_visibility.value : ℝ) phi
+  refine ⟨hperf, ?_,
+    by simp [observedProbability, clickProbability, responseGain],
+    by simp [observedInformationPerPhoton, observedSlope, responseGain, information, score],
+    populated_noisy_control.1, populated_noisy_control.2⟩
+  rw [hperf 0, recorded_visibility_model_quadrature]
+
+/-- Derived three-outcome herald probability decomposition at quadrature, channel variance gap under 50% loss, and Nagata visibility consistency. -/
+theorem met_det_s991_herald_outcomes_and_variance_gap_matches_derived :
+    heraldWeight (3/8) (1/2) none = 1 / 2 ∧
+    heraldWeight (3/8) (1/2) (some true) = 3 / 16 ∧
+    heraldWeight (3/8) (1/2) (some false) = 5 / 16 ∧
+    clickProbability (3/8) (1/2) 0 * (1 - clickProbability (3/8) (1/2) 0) -
+      (responseGain (1/2) 0) ^ 2 * (3/8) * (1 - 3/8) = 3 / 32 ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨by norm_num [heraldWeight, bitWeight],
+    by norm_num [heraldWeight, bitWeight],
+    by norm_num [heraldWeight, bitWeight],
+    by norm_num [clickProbability, responseGain],
+    nagataVisibilityTest_consistent⟩
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
@@ -133,6 +166,8 @@ theorem met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived :
 #check met_det_w6_herald_half_registration_matches_derived
 #check met_det_s987_quadrature_loss_channel_exact_matches_derived
 #check met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived
+#check met_det_s991_perfect_vs_dark_and_noisy_channel_matches_derived
+#check met_det_s991_herald_outcomes_and_variance_gap_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -144,4 +179,6 @@ assert_pure_kernel met_det_w6_ideal_vs_loss_contrast_matches_derived
 assert_pure_kernel met_det_w6_herald_half_registration_matches_derived
 assert_pure_kernel met_det_s987_quadrature_loss_channel_exact_matches_derived
 assert_pure_kernel met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived
+assert_pure_kernel met_det_s991_perfect_vs_dark_and_noisy_channel_matches_derived
+assert_pure_kernel met_det_s991_herald_outcomes_and_variance_gap_matches_derived
 end PhysProof.MetrologyDetectionBridge
