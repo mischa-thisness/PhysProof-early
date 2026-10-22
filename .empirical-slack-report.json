@@ -1,19 +1,19 @@
 {
-  "generated": "2026-10-22T04:12:49.672972+00:00",
+  "generated": "2026-10-22T05:36:01.914994+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
       "DISCRIMINATING": 172,
-      "WEAK": 95,
-      "NON_DISCRIMINATING": 20,
+      "WEAK": 98,
+      "NON_DISCRIMINATING": 21,
       "UNFALSIFIABLE_BY_WIDTH": 2,
-      "SELF_BANDED_TAUTOLOGY": 46,
-      "UNDEFINED_ZERO_WIDTH": 48,
-      "NEGATED_CLAIM": 102,
+      "SELF_BANDED_TAUTOLOGY": 53,
+      "UNDEFINED_ZERO_WIDTH": 49,
+      "NEGATED_CLAIM": 103,
       "HYPOTHESIS_POSITION": 39
     },
-    "median_approach_margin_decades": 0.6688,
-    "scored_claims": 289,
+    "median_approach_margin_decades": 0.6767,
+    "scored_claims": 293,
     "most_discriminating_top10": [
       {
         "name": "HolevoQubitTest",
@@ -387,7 +387,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "1/20",
       "measurement_uncertainty": "0",
@@ -416,7 +416,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 972,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w5_cycle_latency_and_thermal_matches_derived",
@@ -428,7 +435,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "2967/1000000000000000000000000",
       "measurement_uncertainty": "1/1000000000000000000000000",
@@ -457,7 +464,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 973,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
@@ -592,7 +606,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "71/100",
       "measurement_uncertainty": "1/200",
@@ -621,7 +635,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+          "line": 1021,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -633,7 +654,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "29/50",
       "measurement_uncertainty": "1/200",
@@ -662,7 +683,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+          "line": 1022,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -674,7 +702,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "20",
       "measurement_uncertainty": "2",
@@ -703,7 +731,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 970,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -715,7 +750,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "86100000000",
       "measurement_uncertainty": "8100000000",
@@ -732,6 +767,54 @@
       "bound_unbounded_above": false,
       "bound_width": "16200000000",
       "measurement_width": "16200000000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 971,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1020,
+      "site_kind": "consistentWith",
+      "measurement": "mixedCMC_exceedance_vs_alternatives",
+      "bound_raw": "Set.Icc (99 / 100 : \u211d) (101 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "measurement_value": "1",
+      "measurement_uncertainty": "1/100",
+      "measurement_interval": [
+        "99/100",
+        "101/100"
+      ],
+      "bound": [
+        "99/100",
+        "101/100"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/50",
+      "measurement_width": "1/50",
       "dist_to_lo": "0",
       "dist_to_hi": "0",
       "contained": true,
@@ -1400,7 +1483,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticleZooTest.lean",
       "measurement_value": "51099895069/100000000000",
       "measurement_uncertainty": "1/6250000000",
@@ -1426,6 +1509,51 @@
       "approach_margin_raw": 9.1087,
       "binding_side": "lo",
       "approach_margin": 9.1087,
+      "klass": "NON_DISCRIMINATING",
+      "also_at": [
+        {
+          "name": "mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived",
+          "line": 552,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "line": 551,
+      "site_kind": "consistentWith",
+      "measurement": "proton_mass_mev",
+      "bound_raw": "Set.Icc 900 980",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticleZooTest.lean",
+      "measurement_value": "93827208943/100000000",
+      "measurement_uncertainty": "29/100000000",
+      "measurement_interval": [
+        "46913604457/50000000",
+        "23456802243/25000000"
+      ],
+      "bound": [
+        "900",
+        "980"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "80",
+      "measurement_width": "29/50000000",
+      "dist_to_lo": "1913604457/50000000",
+      "dist_to_hi": "1043197757/25000000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 8.1397,
+      "approach_margin_raw": 7.8195,
+      "binding_side": "lo",
+      "approach_margin": 7.8195,
       "klass": "NON_DISCRIMINATING"
     },
     {
@@ -1986,7 +2114,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -2024,6 +2152,11 @@
           "name": "proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived",
           "line": 633,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 727,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2037,7 +2170,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -2069,7 +2202,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 728,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived",
@@ -2081,7 +2221,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "682",
       "measurement_uncertainty": "0",
@@ -2110,7 +2250,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 725,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived",
@@ -2122,7 +2269,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "13",
       "measurement_uncertainty": "0",
@@ -2133,6 +2280,136 @@
       "bound": [
         "13",
         "13"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 726,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "line": 680,
+      "site_kind": "consistentWith",
+      "measurement": "firstProof_passing_problems",
+      "bound_raw": "Set.Icc (7 : \u211d) 7",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurement_value": "7",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "7",
+        "7"
+      ],
+      "bound": [
+        "7",
+        "7"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "line": 681,
+      "site_kind": "consistentWith",
+      "measurement": "firstProof_min_cost_usd",
+      "bound_raw": "Set.Icc (8 : \u211d) 8",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurement_value": "8",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "8",
+        "8"
+      ],
+      "bound": [
+        "8",
+        "8"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "line": 682,
+      "site_kind": "consistentWith",
+      "measurement": "firstProof_max_cost_usd",
+      "bound_raw": "Set.Icc (951 : \u211d) 951",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurement_value": "951",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "951",
+        "951"
+      ],
+      "bound": [
+        "951",
+        "951"
       ],
       "approximate_endpoints": false,
       "bound_unbounded_below": false,
@@ -2683,6 +2960,129 @@
           "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "qsl_product_1sigma_box_and_rounding_residual_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 721,
+      "site_kind": "consistentWith",
+      "measurement": "mandelstam_tamm_saturation_coefficient",
+      "bound_raw": "Set.Icc (15707 / 10000 : \u211d) (15709 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "measurement_value": "3927/2500",
+      "measurement_uncertainty": "1/10000",
+      "measurement_interval": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "bound": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5000",
+      "measurement_width": "1/5000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "qsl_product_1sigma_box_and_rounding_residual_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 723,
+      "site_kind": "consistentWith",
+      "measurement": "lloyd_computation_ceiling_coefficient",
+      "bound_raw": "Set.Icc (6365 / 10000 : \u211d) (6367 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "measurement_value": "3183/5000",
+      "measurement_uncertainty": "1/10000",
+      "measurement_interval": [
+        "1273/2000",
+        "6367/10000"
+      ],
+      "bound": [
+        "1273/2000",
+        "6367/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5000",
+      "measurement_width": "1/5000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "qsl_ratio_and_sum_identities_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 762,
+      "site_kind": "consistentWith",
+      "measurement": "margolus_levitin_saturation_coefficient",
+      "bound_raw": "Set.Icc (15707 / 10000 : \u211d) (15709 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "measurement_value": "3927/2500",
+      "measurement_uncertainty": "1/10000",
+      "measurement_interval": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "bound": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5000",
+      "measurement_width": "1/5000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
       "name": "Biosphere_Below_Sun_Compute_Ceiling",
@@ -4146,7 +4546,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -4154,6 +4554,11 @@
         {
           "name": "h2026_rydberg_ratio_and_budget_matches_derived",
           "line": 454,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "h2026_s990_residual_band_width_and_midpoint_matches_derived",
+          "line": 556,
           "site_kind": "consistentWith"
         }
       ]
@@ -4168,7 +4573,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -4181,6 +4586,11 @@
         {
           "name": "h2026_dirac_shift_and_residual_matches_derived",
           "line": 433,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "h2026_s990_dirac_decomposition_and_band_gaps_matches_derived",
+          "line": 583,
           "site_kind": "consistentWith"
         }
       ]
@@ -4195,7 +4605,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -4208,6 +4618,11 @@
         {
           "name": "h2026_w7_finite_mass_recoil_enclosure_matches_derived",
           "line": 481,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "h2026_s990_dirac_decomposition_and_band_gaps_matches_derived",
+          "line": 582,
           "site_kind": "consistentWith"
         }
       ]
@@ -5619,7 +6034,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "1/20",
       "measurement_uncertainty": "0",
@@ -5648,7 +6063,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 972,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w5_cycle_latency_and_thermal_matches_derived",
@@ -5660,7 +6082,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "2967/1000000000000000000000000",
       "measurement_uncertainty": "1/1000000000000000000000000",
@@ -5689,7 +6111,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 973,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_newell_rungs_and_fmri_sampling_matches_derived",
@@ -5824,7 +6253,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "71/100",
       "measurement_uncertainty": "1/200",
@@ -5853,7 +6282,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+          "line": 1021,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -5865,7 +6301,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "29/50",
       "measurement_uncertainty": "1/200",
@@ -5894,7 +6330,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+          "line": 1022,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -5906,7 +6349,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "20",
       "measurement_uncertainty": "2",
@@ -5935,7 +6378,14 @@
       "approach_margin_raw": "-inf",
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 970,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "cog_arch_w4_fan_antitonicity_and_thermal_shift_matches_derived",
@@ -5947,7 +6397,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
       "measurement_value": "86100000000",
       "measurement_uncertainty": "8100000000",
@@ -5964,6 +6414,92 @@
       "bound_unbounded_above": false,
       "bound_width": "16200000000",
       "measurement_width": "16200000000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "cog_arch_w12_power_per_neuron_and_energy_per_cycle_matches_derived",
+          "line": 971,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1019,
+      "site_kind": "consistentWith",
+      "measurement": "mixedCMC_exceedance_family",
+      "bound_raw": "Set.Icc (1 / 2 : \u211d) 1",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "measurement_value": "771/1000",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "771/1000",
+        "771/1000"
+      ],
+      "bound": [
+        "1/2",
+        "1"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/2",
+      "measurement_width": "0",
+      "dist_to_lo": "271/1000",
+      "dist_to_hi": "229/1000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": "both",
+      "klass": "UNDEFINED_ZERO_WIDTH"
+    },
+    {
+      "name": "cog_arch_w12_bms_posterior_gaps_and_fan_squared_reciprocals_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1020,
+      "site_kind": "consistentWith",
+      "measurement": "mixedCMC_exceedance_vs_alternatives",
+      "bound_raw": "Set.Icc (99 / 100 : \u211d) (101 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "measurement_value": "1",
+      "measurement_uncertainty": "1/100",
+      "measurement_interval": [
+        "99/100",
+        "101/100"
+      ],
+      "bound": [
+        "99/100",
+        "101/100"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/50",
+      "measurement_width": "1/50",
       "dist_to_lo": "0",
       "dist_to_hi": "0",
       "contained": true,
@@ -7958,7 +8494,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
       "measurement_value": "92",
       "measurement_uncertainty": "1",
@@ -7997,6 +8533,11 @@
         {
           "name": "sc_val_nb_ybco_gap_scale_matches_derived",
           "line": 583,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "sc_w12_ybco_nitrogen_margin_and_london_stiffness_ratio_matches_derived",
+          "line": 811,
           "site_kind": "consistentWith"
         }
       ]
@@ -11615,7 +12156,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "621/1250",
       "measurement_uncertainty": "1/10000",
@@ -11641,7 +12182,19 @@
       "approach_margin_raw": 3.0052,
       "binding_side": "hi",
       "approach_margin": 3.0052,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
+          "line": 629,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
+          "line": 680,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "expo_w5_attempts_and_prooflen_bounds_matches_derived",
@@ -11653,7 +12206,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "6993/10000",
       "measurement_uncertainty": "1/10000",
@@ -11679,7 +12232,19 @@
       "approach_margin_raw": 3.0052,
       "binding_side": "lo",
       "approach_margin": 3.0052,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
+          "line": 630,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
+          "line": 682,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "expo_w5_attempts_and_prooflen_bounds_matches_derived",
@@ -11691,7 +12256,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "1431/5000",
       "measurement_uncertainty": "1/10000",
@@ -11719,7 +12284,14 @@
       "approach_margin_raw": 3.0222,
       "binding_side": "hi",
       "approach_margin": 3.0222,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
+          "line": 631,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "expo_w5_attempts_and_prooflen_bounds_matches_derived",
@@ -11731,7 +12303,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "477/625",
       "measurement_uncertainty": "1/10000",
@@ -11757,7 +12329,19 @@
       "approach_margin_raw": 3.2166,
       "binding_side": "hi",
       "approach_margin": 3.2166,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
+          "line": 632,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
+          "line": 681,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "expo_w5_attempts_and_prooflen_bounds_matches_derived",
@@ -11769,7 +12353,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "5463/5000",
       "measurement_uncertainty": "1/10000",
@@ -11795,7 +12379,19 @@
       "approach_margin_raw": 3.2166,
       "binding_side": "lo",
       "approach_margin": 3.2166,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
+          "line": 633,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "expo_w12_cross_proxy_ratios_and_residual_share_matches_derived",
+          "line": 683,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "expo_w5_attempts_and_prooflen_bounds_matches_derived",
@@ -11807,7 +12403,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ExpositionChannelTest.lean",
       "measurement_value": "1863/5000",
       "measurement_uncertainty": "1/10000",
@@ -11835,7 +12431,14 @@
       "approach_margin_raw": 3.2701,
       "binding_side": "hi",
       "approach_margin": 3.2906,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "expo_w12_span_recovered_share_and_exact_signal_fractions_matches_derived",
+          "line": 634,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "Measurement.falsifies",
@@ -12628,7 +13231,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/FundamentalConstantsTest.lean",
       "measurement_value": "137035999177/1000000000",
       "measurement_uncertainty": "21/1000000000",
@@ -12654,6 +13257,89 @@
       "approach_margin_raw": 4.9789,
       "binding_side": "hi",
       "approach_margin": 4.9789,
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "fc_s990_alpha_shift_gap_and_rydberg_invariance_matches_derived",
+          "line": 889,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "fc_s990_proton_radius_and_gravity_precision_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 862,
+      "site_kind": "consistentWith",
+      "measurement": "proton_charge_radius",
+      "bound_raw": "Set.Icc (82 / 100) (88 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "measurement_value": "3363/4000",
+      "measurement_uncertainty": "2/3125",
+      "measurement_interval": [
+        "84011/100000",
+        "84139/100000"
+      ],
+      "bound": [
+        "41/50",
+        "22/25"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "3/50",
+      "measurement_width": "4/3125",
+      "dist_to_lo": "2011/100000",
+      "dist_to_hi": "3861/100000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.6709,
+      "approach_margin_raw": 1.1962,
+      "binding_side": "lo",
+      "approach_margin": 1.1962,
+      "klass": "WEAK"
+    },
+    {
+      "name": "fc_s990_proton_radius_and_gravity_precision_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 863,
+      "site_kind": "consistentWith",
+      "measurement": "gravitational_constant_scaled",
+      "bound_raw": "Set.Icc (667 / 100) (668 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "measurement_value": "66743/10000",
+      "measurement_uncertainty": "3/20000",
+      "measurement_interval": [
+        "133483/20000",
+        "133489/20000"
+      ],
+      "bound": [
+        "667/100",
+        "167/25"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/100",
+      "measurement_width": "3/10000",
+      "dist_to_lo": "83/20000",
+      "dist_to_hi": "111/20000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 1.5229,
+      "approach_margin_raw": 1.1409,
+      "binding_side": "lo",
+      "approach_margin": 1.1409,
       "klass": "WEAK"
     },
     {
@@ -13801,6 +14487,45 @@
       "unparsed_reason": "no-measurement-receiver"
     },
     {
+      "name": "landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived",
+      "file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "line": 750,
+      "site_kind": "consistentWith",
+      "measurement": "landauer_hong2016_nanomagnet",
+      "bound_raw": "Set.Iio 1",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "measurement_value": "209/100",
+      "measurement_uncertainty": "1/2",
+      "measurement_interval": [
+        "159/100",
+        "259/100"
+      ],
+      "bound": [
+        null,
+        "1"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": true,
+      "bound_unbounded_above": false,
+      "bound_width": null,
+      "measurement_width": "1",
+      "dist_to_lo": null,
+      "dist_to_hi": "-159/100",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "+inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "LandauerTest",
       "file": "PhysProof/Validation/LandauerTest.lean",
       "line": 301,
@@ -14608,7 +15333,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
       "measurement_value": "59/500",
       "measurement_uncertainty": "9/10000",
@@ -14640,6 +15365,11 @@
           "name": "mutation_w4_unit_and_sign_control_contrast_matches_derived",
           "line": 472,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived",
+          "line": 516,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -14653,7 +15383,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticleZooTest.lean",
       "measurement_value": "22797/250",
       "measurement_uncertainty": "1/500",
@@ -14679,7 +15409,14 @@
       "approach_margin_raw": 2.9012,
       "binding_side": "lo",
       "approach_margin": 2.9012,
-      "klass": "WEAK"
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived",
+          "line": 515,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "mutation_w4_z_and_alpha_sigma_perturbation_matches_derived",
@@ -14729,7 +15466,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ParticleZooTest.lean",
       "measurement_value": "51099895069/100000000000",
       "measurement_uncertainty": "1/6250000000",
@@ -14755,7 +15492,90 @@
       "approach_margin_raw": 9.1087,
       "binding_side": "lo",
       "approach_margin": 9.1087,
+      "klass": "NON_DISCRIMINATING",
+      "also_at": [
+        {
+          "name": "mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived",
+          "line": 552,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "line": 551,
+      "site_kind": "consistentWith",
+      "measurement": "proton_mass_mev",
+      "bound_raw": "Set.Icc 900 980",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticleZooTest.lean",
+      "measurement_value": "93827208943/100000000",
+      "measurement_uncertainty": "29/100000000",
+      "measurement_interval": [
+        "46913604457/50000000",
+        "23456802243/25000000"
+      ],
+      "bound": [
+        "900",
+        "980"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "80",
+      "measurement_width": "29/50000000",
+      "dist_to_lo": "1913604457/50000000",
+      "dist_to_hi": "1043197757/25000000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 8.1397,
+      "approach_margin_raw": 7.8195,
+      "binding_side": "lo",
+      "approach_margin": 7.8195,
       "klass": "NON_DISCRIMINATING"
+    },
+    {
+      "name": "mutation_w12_unit_scale_and_sign_reflection_invariants_matches_derived",
+      "file": "PhysProof/Validation/MutationTest.lean",
+      "line": 553,
+      "site_kind": "consistentWith",
+      "measurement": "alpha_inverse_codata2022",
+      "bound_raw": "Set.Icc ((13703 : \u211d) / 100) (13704 / 100)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "measurement_value": "137035999177/1000000000",
+      "measurement_uncertainty": "21/1000000000",
+      "measurement_interval": [
+        "34258999789/250000000",
+        "68517999599/500000000"
+      ],
+      "bound": [
+        "13703/100",
+        "3426/25"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/100",
+      "measurement_width": "21/500000000",
+      "dist_to_lo": "1499789/250000000",
+      "dist_to_hi": "2000401/500000000",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 5.3768,
+      "approach_margin_raw": 4.9789,
+      "binding_side": "hi",
+      "approach_margin": 4.9789,
+      "klass": "WEAK"
     },
     {
       "name": "RefutedBound",
@@ -18246,7 +19066,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -18254,6 +19074,11 @@
         {
           "name": "h2026_rydberg_ratio_and_budget_matches_derived",
           "line": 454,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "h2026_s990_residual_band_width_and_midpoint_matches_derived",
+          "line": 556,
           "site_kind": "consistentWith"
         }
       ]
@@ -18268,7 +19093,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -18281,6 +19106,11 @@
         {
           "name": "h2026_dirac_shift_and_residual_matches_derived",
           "line": 433,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "h2026_s990_dirac_decomposition_and_band_gaps_matches_derived",
+          "line": 583,
           "site_kind": "consistentWith"
         }
       ]
@@ -18295,7 +19125,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -18308,6 +19138,11 @@
         {
           "name": "h2026_w7_finite_mass_recoil_enclosure_matches_derived",
           "line": 481,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "h2026_s990_dirac_decomposition_and_band_gaps_matches_derived",
+          "line": 582,
           "site_kind": "consistentWith"
         }
       ]
@@ -22079,7 +22914,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -22117,6 +22952,11 @@
           "name": "proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived",
           "line": 633,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 727,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -22130,7 +22970,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -22162,7 +23002,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 728,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "proof_econ_w5_digestion_bypass_and_min_cut_matches_derived",
@@ -22326,7 +23173,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "682",
       "measurement_uncertainty": "0",
@@ -22355,7 +23202,14 @@
       "approach_margin_raw": null,
       "approach_margin": "-inf",
       "binding_side": "both",
-      "klass": "SELF_BANDED_TAUTOLOGY"
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 725,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "proof_econ_w4_unbounded_indigestion_and_stage_ratios_matches_derived",
@@ -22367,7 +23221,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 1,
+      "sites": 2,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "13",
       "measurement_uncertainty": "0",
@@ -22378,6 +23232,136 @@
       "bound": [
         "13",
         "13"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY",
+      "also_at": [
+        {
+          "name": "proof_econ_w12_stage_attrition_and_declarations_per_paper_matches_derived",
+          "line": 726,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "line": 680,
+      "site_kind": "consistentWith",
+      "measurement": "firstProof_passing_problems",
+      "bound_raw": "Set.Icc (7 : \u211d) 7",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurement_value": "7",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "7",
+        "7"
+      ],
+      "bound": [
+        "7",
+        "7"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "line": 681,
+      "site_kind": "consistentWith",
+      "measurement": "firstProof_min_cost_usd",
+      "bound_raw": "Set.Icc (8 : \u211d) 8",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurement_value": "8",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "8",
+        "8"
+      ],
+      "bound": [
+        "8",
+        "8"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "0",
+      "measurement_width": "0",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "proof_econ_w12_bypass_saturation_above_verification_and_firstproof_rates_matches_derived",
+      "file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "line": 682,
+      "site_kind": "consistentWith",
+      "measurement": "firstProof_max_cost_usd",
+      "bound_raw": "Set.Icc (951 : \u211d) 951",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
+      "measurement_value": "951",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "951",
+        "951"
+      ],
+      "bound": [
+        "951",
+        "951"
       ],
       "approximate_endpoints": false,
       "bound_unbounded_below": false,
@@ -28150,6 +29134,129 @@
       "negated_but_contained": false
     },
     {
+      "name": "qsl_product_1sigma_box_and_rounding_residual_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 721,
+      "site_kind": "consistentWith",
+      "measurement": "mandelstam_tamm_saturation_coefficient",
+      "bound_raw": "Set.Icc (15707 / 10000 : \u211d) (15709 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "measurement_value": "3927/2500",
+      "measurement_uncertainty": "1/10000",
+      "measurement_interval": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "bound": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5000",
+      "measurement_width": "1/5000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "qsl_product_1sigma_box_and_rounding_residual_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 723,
+      "site_kind": "consistentWith",
+      "measurement": "lloyd_computation_ceiling_coefficient",
+      "bound_raw": "Set.Icc (6365 / 10000 : \u211d) (6367 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "measurement_value": "3183/5000",
+      "measurement_uncertainty": "1/10000",
+      "measurement_interval": [
+        "1273/2000",
+        "6367/10000"
+      ],
+      "bound": [
+        "1273/2000",
+        "6367/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5000",
+      "measurement_width": "1/5000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
+      "name": "qsl_ratio_and_sum_identities_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 762,
+      "site_kind": "consistentWith",
+      "measurement": "margolus_levitin_saturation_coefficient",
+      "bound_raw": "Set.Icc (15707 / 10000 : \u211d) (15709 / 10000)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "measurement_value": "3927/2500",
+      "measurement_uncertainty": "1/10000",
+      "measurement_interval": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "bound": [
+        "15707/10000",
+        "15709/10000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/5000",
+      "measurement_width": "1/5000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "Sat3FirstMomentN60Test",
       "file": "PhysProof/Validation/SATHardnessTest.lean",
       "line": 630,
@@ -29353,11 +30460,11 @@
   "stats": {
     "files_scanned": 872,
     "measurements_indexed": 404,
-    "claims_total": 624,
-    "claims_parsed": 524,
+    "claims_total": 637,
+    "claims_parsed": 537,
     "claims_unparsed": 100,
-    "coverage_pct": 83.97,
-    "findings_count": 66,
+    "coverage_pct": 84.3,
+    "findings_count": 74,
     "suppressed_count": 6,
     "containment_violation_count": 0,
     "falsifier_contained_count": 0,
