@@ -821,6 +821,88 @@ theorem hom_s994_equal_superposition_polarization_and_era_gap_matches_derived :
 #check hom_s994_equal_superposition_polarization_and_era_gap_matches_derived
 assert_pure_kernel hom_s994_equal_superposition_polarization_and_era_gap_matches_derived
 
+/-- **Unitary coincidence-sum polynomial identity and `4:1` (`t² = 4/5, r² = 1/5`) sub-classical visibility
+    (`hom_s998_four_fifths_splitting_and_coincidence_ratio_matches_derived`):**
+    1. For every beam splitter `(t, r)`, `(t ^ 2 + r ^ 2) ^ 2 - homDistinguishableProb t r = 2 * t ^ 2 * r ^ 2`
+       and `homDistinguishableProb t r + homCoincidenceProb t r = 2 * (t ^ 4 + r ^ 4 - t ^ 2 * r ^ 2)`;
+    2. At an `80:20` splitting ratio (`t ^ 2 = 4 / 5`, `r ^ 2 = 1 / 5`), `homDistinguishableProb t r = 17 / 25`,
+       `homCoincidenceProb t r = 9 / 25`, and `homVisibility t r = 8 / 17 < (hom_classical_ceiling.value : ℝ)`,
+       showing that `4:1` splitting drops below the `1 / 2` Fearn–Loudon threshold;
+    3. Both `hom_dip_hom_1987` and `hom_dip_on_chip_modern` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem hom_s998_four_fifths_splitting_and_coincidence_ratio_matches_derived :
+    (∀ t r : ℝ,
+      (t ^ 2 + r ^ 2) ^ 2 - homDistinguishableProb t r = 2 * t ^ 2 * r ^ 2 ∧
+      homDistinguishableProb t r + homCoincidenceProb t r =
+        2 * (t ^ 4 + r ^ 4 - t ^ 2 * r ^ 2)) ∧
+    (∀ t r : ℝ, t ^ 2 = 4 / 5 → r ^ 2 = 1 / 5 →
+      homDistinguishableProb t r = 17 / 25 ∧
+      homCoincidenceProb t r = 9 / 25 ∧
+      homVisibility t r = 8 / 17 ∧
+      homVisibility t r < (hom_classical_ceiling.value : ℝ)) ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    hom_dip_on_chip_modern.consistentWith (Set.Icc (98 / 100 : ℝ) (100 / 100)) := by
+  refine ⟨fun t r => by unfold homDistinguishableProb homCoincidenceProb; constructor <;> ring,
+    ?_, hom_1987_within_observation_window, hom_modern_near_unity⟩
+  intro t r ht hr
+  have hd : homDistinguishableProb t r = 17 / 25 := by
+    unfold homDistinguishableProb
+    calc t ^ 4 + r ^ 4 = (t ^ 2) ^ 2 + (r ^ 2) ^ 2 := by ring
+      _ = (4 / 5) ^ 2 + (1 / 5) ^ 2 := by rw [ht, hr]
+      _ = 17 / 25 := by norm_num
+  have hc : homCoincidenceProb t r = 9 / 25 := by
+    unfold homCoincidenceProb
+    have hdiff : r ^ 2 - t ^ 2 = -3 / 5 := by linarith
+    rw [hdiff]
+    norm_num
+  have hV : homVisibility t r = 8 / 17 := by
+    unfold homVisibility
+    rw [hc, hd]
+    norm_num
+  refine ⟨hd, hc, hV, ?_⟩
+  rw [hV]
+  simp [hom_classical_ceiling]
+  norm_num
+
+#check hom_s998_four_fifths_splitting_and_coincidence_ratio_matches_derived
+assert_pure_kernel hom_s998_four_fifths_splitting_and_coincidence_ratio_matches_derived
+
+/-- **Polarization-overlap realizations of the 1987 (`0.83`) and modern (`0.99`) central visibilities
+    (`hom_s998_polarization_match_1987_and_modern_central_matches_derived`):**
+    1. Whenever `Complex.normSq a = 83 / 100` and `Complex.normSq b = 17 / 100`, the derived two-mode
+       polarization visibility equals `(hom_dip_hom_1987.value : ℝ)` and belongs to `hom_dip_hom_1987.interval`;
+    2. Whenever `Complex.normSq a = 99 / 100` and `Complex.normSq b = 1 / 100`, the derived two-mode
+       polarization visibility equals `(hom_dip_on_chip_modern.value : ℝ)` and belongs to `hom_dip_on_chip_modern.interval`;
+    3. The central-value gain across eras is `(hom_dip_on_chip_modern.value : ℝ) - (hom_dip_hom_1987.value : ℝ) = 4 / 25`,
+       and `hom_classical_ceiling.consistentWith (Set.Icc (0 : ℝ) (1 / 2))`. -/
+theorem hom_s998_polarization_match_1987_and_modern_central_matches_derived :
+    (∀ a b : ℂ, Complex.normSq a = 83 / 100 → Complex.normSq b = 17 / 100 →
+      1 - polarizedCoincidence
+          (evolvePolarized balancedAmplitude balancedAmplitude
+            (polarizedInput balancedAmplitude a b)) /
+        homDistinguishableProb balancedAmplitude balancedAmplitude =
+        (hom_dip_hom_1987.value : ℝ)) ∧
+    (∀ a b : ℂ, Complex.normSq a = 99 / 100 → Complex.normSq b = 1 / 100 →
+      1 - polarizedCoincidence
+          (evolvePolarized balancedAmplitude balancedAmplitude
+            (polarizedInput balancedAmplitude a b)) /
+        homDistinguishableProb balancedAmplitude balancedAmplitude =
+        (hom_dip_on_chip_modern.value : ℝ)) ∧
+    (hom_dip_on_chip_modern.value : ℝ) - (hom_dip_hom_1987.value : ℝ) = 4 / 25 ∧
+    hom_classical_ceiling.consistentWith (Set.Icc (0 : ℝ) (1 / 2)) := by
+  refine ⟨?_, ?_, by norm_num [hom_dip_on_chip_modern, hom_dip_hom_1987],
+    homClassicalCeilingTest_consistent⟩
+  · intro a b ha hb
+    have hnorm : Complex.normSq a + Complex.normSq b = 1 := by linarith
+    rw [hom_polarization_visibility_matches_derived a b hnorm, ha]
+    norm_num [hom_dip_hom_1987]
+  · intro a b ha hb
+    have hnorm : Complex.normSq a + Complex.normSq b = 1 := by linarith
+    rw [hom_polarization_visibility_matches_derived a b hnorm, ha]
+    norm_num [hom_dip_on_chip_modern]
+
+#check hom_s998_polarization_match_1987_and_modern_central_matches_derived
+assert_pure_kernel hom_s998_polarization_match_1987_and_modern_central_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived
