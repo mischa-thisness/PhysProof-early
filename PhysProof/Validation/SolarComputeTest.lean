@@ -700,4 +700,88 @@ theorem solar_s989_real_log2_landauer_and_interval_margin_matches_derived :
 assert_pure_kernel solar_s989_stock_flow_horizon_and_sink_ratio_matches_derived
 assert_pure_kernel solar_s989_real_log2_landauer_and_interval_margin_matches_derived
 
+/-- **Derived `theSun` `ComputeSubstrate` structure lock and `31`-OOM Lloyd-to-cold-sink rate separation.**
+    Verifies that the canonical `InformationThermodynamics.theSun` substrate record locks its
+    mass, radius, and effective temperature to the IAU 2015 constants and its Landauer and
+    Bekenstein ceilings to `sun_landauer_rate_measurement.value` and
+    `sun_bekenstein_capacity_measurement.value` (with strict positivity
+    `theSun_ceilings_positive`), while the hypothetical rest-energy Lloyd ceiling
+    `sunLloydRestEnergyCeiling_ops_per_s` equals `72 × 10³⁰` times the cold-sink Landauer rate
+    `sunLandauerRate_coldSink_ops_per_s` and exceeds it by more than `31` orders of magnitude. -/
+theorem solar_s993_theSun_substrate_fields_and_lloyd_cold_sink_margin_matches_derived :
+    InformationThermodynamics.theSun.mass_kg = InformationThermodynamics.solarMass_kg ∧
+    InformationThermodynamics.theSun.radius_m = InformationThermodynamics.solarRadius_m ∧
+    InformationThermodynamics.theSun.teff_K = InformationThermodynamics.solarTeff_K ∧
+    InformationThermodynamics.theSun.landauer_rate_ops_per_s =
+      sun_landauer_rate_measurement.value ∧
+    InformationThermodynamics.theSun.bekenstein_capacity_bits =
+      sun_bekenstein_capacity_measurement.value ∧
+    (0 < InformationThermodynamics.theSun.landauer_rate_ops_per_s ∧
+     0 < InformationThermodynamics.theSun.bekenstein_capacity_bits) ∧
+    72 * 10 ^ 30 * InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s =
+      InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s ∧
+    10 ^ 31 * InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s <
+      InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s := by
+  refine ⟨rfl, rfl, rfl,
+          by norm_num [InformationThermodynamics.theSun,
+                       InformationThermodynamics.sunLandauerRate_ops_per_s,
+                       sun_landauer_rate_measurement],
+          by norm_num [InformationThermodynamics.theSun,
+                       InformationThermodynamics.sunBekensteinCapacity_bits,
+                       sun_bekenstein_capacity_measurement],
+          InformationThermodynamics.theSun_ceilings_positive,
+          by norm_num [InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s,
+                       InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s],
+          by norm_num [InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s,
+                       InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s]⟩
+
+/-- **Derived photospheric Landauer energy per bit operation (`≈ 5.5238 × 10⁻²⁰` J/op) and surpass-to-luminosity fraction (`∈ [1.4 × 10⁻²⁰, 1.5 × 10⁻²⁰]`).**
+    Proves that the photospheric Landauer energy per operation `k_B · T_eff · ln 2` bracketed by
+    `Awareness.ln2_lb` and `Awareness.ln2_ub` lies strictly inside
+    `[5.523 × 10⁻²⁰, 5.524 × 10⁻²⁰]` J/op, that multiplying by `biosphere_neuronal_rate_measurement.value`
+    (`10²⁶` ops/s) places both rational surpass-power bounds inside `[5.523 × 10⁶, 5.524 × 10⁶]` W
+    and inside `energy_to_surpass_biosphere_measurement.interval`, and that the nominal
+    surpass-to-luminosity ratio `P_surpass / L_☉` equals `11 / (7655 × 10¹⁷) ∈ [1.4 × 10⁻²⁰, 1.5 × 10⁻²⁰]`. -/
+theorem solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches_derived :
+    Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb ∈
+      Set.Icc (5523 / 10 ^ 23 : ℚ) (5524 / 10 ^ 23 : ℚ) ∧
+    Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_ub ∈
+      Set.Icc (5523 / 10 ^ 23 : ℚ) (5524 / 10 ^ 23 : ℚ) ∧
+    (((biosphere_neuronal_rate_measurement.value *
+        (Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb) : ℚ) : ℝ) ∈
+      energy_to_surpass_biosphere_measurement.interval ∧
+     ((biosphere_neuronal_rate_measurement.value *
+        (Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_ub) : ℚ) : ℝ) ∈
+      energy_to_surpass_biosphere_measurement.interval) ∧
+    energy_to_surpass_biosphere_measurement.value / solar_luminosity_measurement.value =
+      11 / (7655 * 10 ^ 17) ∧
+    energy_to_surpass_biosphere_measurement.value / solar_luminosity_measurement.value ∈
+      Set.Icc (14 / 10 ^ 21 : ℚ) (15 / 10 ^ 21 : ℚ) := by
+  refine ⟨?_, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
+  · rw [Set.mem_Icc]
+    simp only [Awareness.kB_J_per_K, InformationThermodynamics.solarTeff_K, Awareness.ln2_lb]
+    constructor <;> norm_num
+  · rw [Set.mem_Icc]
+    simp only [Awareness.kB_J_per_K, InformationThermodynamics.solarTeff_K, Awareness.ln2_ub]
+    constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement, Awareness.kB_J_per_K,
+               InformationThermodynamics.solarTeff_K, Awareness.ln2_lb,
+               energy_to_surpass_biosphere_measurement]
+    constructor <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement, Awareness.kB_J_per_K,
+               InformationThermodynamics.solarTeff_K, Awareness.ln2_ub,
+               energy_to_surpass_biosphere_measurement]
+    constructor <;> norm_num
+  · norm_num [energy_to_surpass_biosphere_measurement, solar_luminosity_measurement]
+  · rw [Set.mem_Icc]
+    simp only [energy_to_surpass_biosphere_measurement, solar_luminosity_measurement]
+    constructor <;> norm_num
+
+#check solar_s993_theSun_substrate_fields_and_lloyd_cold_sink_margin_matches_derived
+#check solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches_derived
+assert_pure_kernel solar_s993_theSun_substrate_fields_and_lloyd_cold_sink_margin_matches_derived
+assert_pure_kernel solar_s993_landauer_power_per_op_and_surpass_luminosity_fraction_matches_derived
+
 end PhysProof
