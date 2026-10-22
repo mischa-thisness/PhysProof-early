@@ -323,6 +323,61 @@ theorem cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_
     exampleTolerance, TorsionalCalibration.gradient, inferredGradient, errorBound,
     numeratorError, numerator, Set.mem_Icc]
 
+/-- **Session 999 derived witness (inertial-frequency counter-scaling invariance and ratio):**
+    Scaling the torsional inertia by `s^2` and resonance frequency by `1/s` (`s ≠ 0`) while
+    keeping the bare spring and lever arm fixed leaves both `numerator` and `gradient` strictly
+    invariant, while `gradient cas_cal_s991_oppositionReadout / gradient exampleNominal`
+    equals `2569 / 2430 ∈ [1, 11/10]`, alongside `casimir_matches_qft`. -/
+theorem cas_cal_s999_inertial_frequency_scale_invariance_matches_derived :
+    (∀ (c : Readout) (s : ℝ), s ≠ 0 →
+      numerator ⟨s ^ 2 * c.inertia, c.spring, c.lever, c.omega / s⟩ = numerator c ∧
+      gradient ⟨s ^ 2 * c.inertia, c.spring, c.lever, c.omega / s⟩ = gradient c) ∧
+    gradient cas_cal_s991_oppositionReadout / gradient exampleNominal = 2569 / 2430 ∧
+    gradient cas_cal_s991_oppositionReadout / gradient exampleNominal ∈
+      Set.Icc (1 : ℝ) (11 / 10) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_,
+    by norm_num [cas_cal_s991_oppositionReadout, exampleNominal,
+         TorsionalCalibration.gradient, inferredGradient],
+    by norm_num [cas_cal_s991_oppositionReadout, exampleNominal,
+         TorsionalCalibration.gradient, inferredGradient, Set.mem_Icc],
+    casimir_matches_qft⟩
+  intro c s hs
+  have hs2 : s ^ 2 ≠ 0 := pow_ne_zero 2 hs
+  unfold TorsionalCalibration.gradient inferredGradient numerator
+  dsimp only
+  have hprod : s ^ 2 * c.inertia * (c.omega / s) ^ 2 = c.inertia * c.omega ^ 2 := by
+    field_simp [hs, hs2]
+  rw [hprod]
+  exact ⟨rfl, rfl⟩
+
+/-- **Session 999 derived witness (spring-shift linearity and opposition-actual midpoint):**
+    Varying only the bare spring constant `k₁ ↦ k₂` at fixed `(I, b, ω)` shifts the calibration
+    numerator by `k₁ - k₂` and the inferred gradient by `(k₁ - k₂) / b^2`. Across the concrete
+    pair `(exampleActual, cas_cal_s991_oppositionReadout)`, the numerator difference equals
+    `1/5 = 2 * exampleTolerance.spring` and the midpoint gradient equals
+    `267569 / 98010 ∈ [27/10, 28/10]`. -/
+theorem cas_cal_s999_spring_shift_linearity_and_midpoint_gradient_matches_derived :
+    (∀ I k₁ k₂ b w : ℝ,
+      numerator ⟨I, k₁, b, w⟩ - numerator ⟨I, k₂, b, w⟩ = k₁ - k₂ ∧
+      gradient ⟨I, k₁, b, w⟩ - gradient ⟨I, k₂, b, w⟩ = (k₁ - k₂) / b ^ 2) ∧
+    numerator exampleActual - numerator cas_cal_s991_oppositionReadout =
+      2 * exampleTolerance.spring ∧
+    (gradient cas_cal_s991_oppositionReadout + gradient exampleActual) / 2 =
+      267569 / 98010 ∧
+    (gradient cas_cal_s991_oppositionReadout + gradient exampleActual) / 2 ∈
+      Set.Icc (27 / 10 : ℝ) (28 / 10) := by
+  refine ⟨?_,
+    by norm_num [exampleActual, cas_cal_s991_oppositionReadout, exampleTolerance, numerator],
+    by norm_num [cas_cal_s991_oppositionReadout, exampleActual,
+         TorsionalCalibration.gradient, inferredGradient],
+    by norm_num [cas_cal_s991_oppositionReadout, exampleActual,
+         TorsionalCalibration.gradient, inferredGradient, Set.mem_Icc]⟩
+  intro I k₁ k₂ b w
+  unfold numerator TorsionalCalibration.gradient inferredGradient
+  dsimp only
+  exact ⟨by ring, by ring⟩
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
@@ -336,6 +391,8 @@ example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived
 #check cas_cal_s995_uniform_scale_invariance_and_tolerance_linearity_matches_derived
 #check cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived
+#check cas_cal_s999_inertial_frequency_scale_invariance_matches_derived
+#check cas_cal_s999_spring_shift_linearity_and_midpoint_gradient_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -353,4 +410,6 @@ assert_pure_kernel cas_cal_s991_opposition_readout_attains_numerator_error_match
 assert_pure_kernel cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived
 assert_pure_kernel cas_cal_s995_uniform_scale_invariance_and_tolerance_linearity_matches_derived
 assert_pure_kernel cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived
+assert_pure_kernel cas_cal_s999_inertial_frequency_scale_invariance_matches_derived
+assert_pure_kernel cas_cal_s999_spring_shift_linearity_and_midpoint_gradient_matches_derived
 end PhysProof.CasimirCalibrationBridge

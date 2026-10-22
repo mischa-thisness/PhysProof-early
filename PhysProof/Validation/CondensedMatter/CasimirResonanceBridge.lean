@@ -309,6 +309,52 @@ theorem cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived :
   field_simp [hsub]
   ring
 
+/-- **Session 999 derived witness (stiffness-perturbation partition of unity and pull-in limit):**
+    For every nonzero bare spring `k ≠ 0`, the normalized effective stiffness `stiffness k b g / k`
+    and dimensionless Casimir softening `perturbation k b g = b^2 * g / k` sum to `1`, with
+    `stiffness k b (k / b^2) = 0` at the pull-in gradient `k / b^2` (`b ≠ 0`) and
+    `perturbation 4 1 3 = 3/4 ∈ [7/10, 4/5]`, alongside `casimir_matches_qft`. -/
+theorem cas_res_s999_perturbation_stiffness_partition_and_pull_in_matches_derived :
+    (∀ k b g : ℝ, k ≠ 0 →
+      stiffness k b g / k + perturbation k b g = 1 ∧
+      stiffness k b g = k * (1 - perturbation k b g)) ∧
+    (∀ k b : ℝ, b ≠ 0 → stiffness k b (k / b ^ 2) = 0) ∧
+    perturbation 4 1 3 = 3 / 4 ∧
+    perturbation 4 1 3 ∈ Set.Icc (7 / 10 : ℝ) (4 / 5) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, ?_, by norm_num [perturbation],
+    by norm_num [perturbation, Set.mem_Icc], casimir_matches_qft⟩
+  · intro k b g hk
+    unfold stiffness perturbation
+    refine ⟨by field_simp [hk]; ring, by field_simp [hk]⟩
+  · intro k b hb
+    unfold stiffness
+    have hb2 : b ^ 2 ≠ 0 := pow_ne_zero 2 hb
+    field_simp [hb2]
+    ring
+
+/-- **Session 999 derived witness (symmetric frequency-bracket gradient average and quadratic defect):**
+    Across a symmetric resonance frequency bracket `w ± δ`, the midpoint of `inferredGradient`
+    shifts below `inferredGradient I k b w` by `-(I / b^2) * δ^2` while the full bracket span is
+    `-4 * (I / b^2) * w * δ`. At `(I, k, b, w, δ) = (1, 4, 1, 1, 1/10)`, the bracket midpoint
+    is `299/100` with normalized ratio `(299/100) / 3 = 299/300 ∈ [99/100, 101/100]`. -/
+theorem cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_derived :
+    (∀ I k b w δ : ℝ,
+      (inferredGradient I k b (w + δ) + inferredGradient I k b (w - δ)) / 2 -
+        inferredGradient I k b w = -(I / b ^ 2) * δ ^ 2 ∧
+      inferredGradient I k b (w + δ) - inferredGradient I k b (w - δ) =
+        -4 * (I / b ^ 2) * w * δ) ∧
+    (inferredGradient 1 4 1 (1 + 1 / 10) + inferredGradient 1 4 1 (1 - 1 / 10)) / 2 =
+      299 / 100 ∧
+    ((inferredGradient 1 4 1 (1 + 1 / 10) + inferredGradient 1 4 1 (1 - 1 / 10)) / 2) / 3 ∈
+      Set.Icc (99 / 100 : ℝ) (101 / 100) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, by norm_num [inferredGradient],
+    by norm_num [inferredGradient, Set.mem_Icc], casimir_matches_qft⟩
+  intro I k b w δ
+  unfold inferredGradient
+  exact ⟨by ring, by ring⟩
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
@@ -322,6 +368,8 @@ theorem cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived :
 #check cas_res_s991_small_perturbation_tight_enclosure_matches_derived
 #check cas_res_s995_inferred_gradient_stiffness_reconstruction_matches_derived
 #check cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived
+#check cas_res_s999_perturbation_stiffness_partition_and_pull_in_matches_derived
+#check cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
@@ -336,5 +384,7 @@ assert_pure_kernel cas_res_s991_opposite_frequency_error_asymmetry_matches_deriv
 assert_pure_kernel cas_res_s991_small_perturbation_tight_enclosure_matches_derived
 assert_pure_kernel cas_res_s995_inferred_gradient_stiffness_reconstruction_matches_derived
 assert_pure_kernel cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived
+assert_pure_kernel cas_res_s999_perturbation_stiffness_partition_and_pull_in_matches_derived
+assert_pure_kernel cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_derived
 
 end PhysProof.CasimirResonanceBridge

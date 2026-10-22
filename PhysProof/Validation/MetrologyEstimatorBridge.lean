@@ -283,6 +283,57 @@ theorem met_est_s995_trough_mse_and_reference_information_duality_matches_derive
         met_est_s991_quadrature_peak_mse_and_regular_bounds_matches_derived.2.1]
     ring
 
+/-- Derived half-peak (`±π/24`) detector click probabilities (`423/1600`, `177/1600`), exact n-trial estimator expectations (`+1/8` at `π/24`, `-1/8` at `-π/24`), and single-trial variance-plus-bias MSE decomposition at `π/24`. -/
+theorem met_est_s999_half_peak_estimator_expectation_and_single_trial_mse_matches_derived :
+    detectorProbability (Real.pi / 24) = 423 / 1600 ∧
+    detectorProbability (-Real.pi / 24) = 177 / 1600 ∧
+    (∀ (n : ℕ), 0 < n →
+      average (detectorProbability (Real.pi / 24)) n (calibratedEstimator n) = 1 / 8 ∧
+      average (detectorProbability (-Real.pi / 24)) n (calibratedEstimator n) = -1 / 8) ∧
+    meanSquareError (detectorProbability (Real.pi / 24)) 1 (calibratedEstimator 1) (Real.pi / 24) =
+      (423 / 1600 : ℝ) * (1177 / 1600) / (123 / 200 : ℝ) ^ 2 + (1 / 8 - Real.pi / 24) ^ 2 := by
+  have hp_pos : detectorProbability (Real.pi / 24) = 423 / 1600 := by
+    dsimp [detectorProbability, observedProbability, clickProbability, responseGain, eventProbability]
+    rw [show 4 * (Real.pi / 24) = Real.pi / 6 by ring, Real.sin_pi_div_six]
+    norm_num
+  have hp_neg : detectorProbability (-Real.pi / 24) = 177 / 1600 := by
+    dsimp [detectorProbability, observedProbability, clickProbability, responseGain, eventProbability]
+    rw [show 4 * (-Real.pi / 24) = -(Real.pi / 6) by ring, Real.sin_neg, Real.sin_pi_div_six]
+    norm_num
+  have hmean := met_est_s995_sample_mean_bias_and_hundred_trial_mse_matches_derived.1
+  refine ⟨hp_pos, hp_neg, ?_, ?_⟩
+  · intro n hn
+    refine ⟨?_, ?_⟩
+    · rw [hmean n hn (Real.pi / 24), hp_pos]; norm_num
+    · rw [hmean n hn (-Real.pi / 24), hp_neg]; norm_num
+  · rw [exact_error 1 (by norm_num) (Real.pi / 24), hp_pos]
+    ring
+
+/-- Derived 500-trial central MSE (`65/80688 ∈ [0.0008, 0.0009]`), exact `calibratedEstimator` outputs on all-no-click (`-25/82`) and all-click (`325/246`) sample sequences for all `n > 0`, and Nagata sensitivity consistency. -/
+theorem met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived :
+    meanSquareError (detectorProbability 0) 500 (calibratedEstimator 500) 0 = 65 / 80688 ∧
+    (65 / 80688 : ℝ) ∈ Set.Icc (8 / 10000 : ℝ) (9 / 10000) ∧
+    (∀ (n : ℕ), 0 < n →
+      calibratedEstimator n (constantSample n false) = -25 / 82 ∧
+      calibratedEstimator n (constantSample n true) = 325 / 246) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, by rw [Set.mem_Icc]; norm_num, ?_, nagataSensitivityTest_consistent⟩
+  · rw [central_error 500 (by norm_num)]
+    norm_num
+  · intro n hn
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    refine ⟨?_, ?_⟩
+    · unfold calibratedEstimator linearEstimator
+      rw [central_calibration.1, central_calibration.2, count_constant]
+      simp only [ Bool.false_eq_true, ↓reduceIte]
+      field_simp
+      ring
+    · unfold calibratedEstimator linearEstimator
+      rw [central_calibration.1, central_calibration.2, count_constant]
+      simp only [↓reduceIte]
+      field_simp
+      ring
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -301,6 +352,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check met_est_s991_quadrature_peak_mse_and_regular_bounds_matches_derived
 #check met_est_s995_sample_mean_bias_and_hundred_trial_mse_matches_derived
 #check met_est_s995_trough_mse_and_reference_information_duality_matches_derived
+#check met_est_s999_half_peak_estimator_expectation_and_single_trial_mse_matches_derived
+#check met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -324,4 +377,6 @@ assert_pure_kernel met_est_s991_ten_trial_mse_and_information_identity_matches_d
 assert_pure_kernel met_est_s991_quadrature_peak_mse_and_regular_bounds_matches_derived
 assert_pure_kernel met_est_s995_sample_mean_bias_and_hundred_trial_mse_matches_derived
 assert_pure_kernel met_est_s995_trough_mse_and_reference_information_duality_matches_derived
+assert_pure_kernel met_est_s999_half_peak_estimator_expectation_and_single_trial_mse_matches_derived
+assert_pure_kernel met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived
 end PhysProof.MetrologyEstimatorBridge
