@@ -185,6 +185,76 @@ theorem cas_res_w1_affine_offset_invariance_matches_derived (x : ℝ) :
   · norm_num [affineForce, Measurement.interval, casimir_force_decca]
   · norm_num [affineForce, Measurement.interval, casimir_force_decca]
 
+/-- Session 991 Wave 13: Symmetric positive and negative resonance frequency readout
+    errors `±δ` around `ω = frequency I (stiffness k b g)` have midpoint
+    `g - (I / b²) δ²` (isolating the quadratic systematic downward bias) and
+    antisymmetric spread `4 (I / b²) ω δ` (isolating the linear readout sensitivity),
+    evaluating at `(I, k, b, g, δ) = (1, 4, 1, 3, -1/10)` to `[279/100, 319/100] ⊆ [279/100, 321/100]`. -/
+theorem cas_res_s991_opposite_frequency_error_asymmetry_matches_derived :
+    (∀ I k b g δ : ℝ, 0 < I → b ≠ 0 → 0 ≤ stiffness k b g →
+      let w := frequency I (stiffness k b g)
+      (inferredGradient I k b (w + δ) + inferredGradient I k b (w - δ)) / 2 =
+        g - (I / b ^ 2) * δ ^ 2 ∧
+      inferredGradient I k b (w - δ) - inferredGradient I k b (w + δ) =
+        4 * (I / b ^ 2) * w * δ) ∧
+    inferredGradient 1 4 1 (frequency 1 (stiffness 4 1 3) + (-1 / 10)) = (319 / 100 : ℝ) ∧
+    inferredGradient 1 4 1 (frequency 1 (stiffness 4 1 3) - (-1 / 10)) = (279 / 100 : ℝ) ∧
+    inferredGradient 1 4 1 (frequency 1 (stiffness 4 1 3) + (-1 / 10)) ∈
+      Set.Icc (279 / 100 : ℝ) (321 / 100) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro I k b g δ hI hb hK
+    dsimp only
+    have hg := gradient_recovered I k b g hI hb hK
+    constructor
+    · calc
+        (inferredGradient I k b (frequency I (stiffness k b g) + δ) +
+          inferredGradient I k b (frequency I (stiffness k b g) - δ)) / 2
+            = inferredGradient I k b (frequency I (stiffness k b g)) -
+              (I / b ^ 2) * δ ^ 2 := by
+          unfold inferredGradient
+          ring
+        _ = g - (I / b ^ 2) * δ ^ 2 := by rw [hg]
+    · unfold inferredGradient
+      ring
+  · have h1 : frequency 1 (stiffness 4 1 3) = 1 := by
+      norm_num [frequency, stiffness]
+    rw [h1, inferredGradient]
+    norm_num
+  · have h1 : frequency 1 (stiffness 4 1 3) = 1 := by
+      norm_num [frequency, stiffness]
+    rw [h1, inferredGradient]
+    norm_num
+  · have h1 : frequency 1 (stiffness 4 1 3) = 1 := by
+      norm_num [frequency, stiffness]
+    rw [h1, inferredGradient]
+    constructor <;> norm_num
+
+/-- Session 991 Wave 13: In the small-perturbation regime `(I, k, b, g) = (1, 100, 1, 19)`
+    where `perturbation 100 1 19 = 19/100 ≤ 1/2`, the exact shifted resonance frequency
+    `frequency 1 (stiffness 100 1 19) = 9` is enclosed by `first_order_readout_error`
+    within `[17739/2000, 72039/8000]`, recovers `inferredGradient 1 100 1 9 = 19`, and its
+    normalized frequency ratio `9 / 9 = 1` lies in `casimir_force_decca.interval`. -/
+theorem cas_res_s991_small_perturbation_tight_enclosure_matches_derived :
+    perturbation 100 1 19 = (19 / 100 : ℝ) ∧
+    frequency 1 (stiffness 100 1 19) = 9 ∧
+    inferredGradient 1 100 1 (frequency 1 (stiffness 100 1 19)) = 19 ∧
+    frequency 1 (stiffness 100 1 19) ∈ Set.Icc (17739 / 2000 : ℝ) (72039 / 8000) ∧
+    frequency 1 (stiffness 100 1 19) / 9 ∈ casimir_force_decca.interval := by
+  have hp : perturbation 100 1 19 = (19 / 100 : ℝ) := by norm_num [perturbation]
+  have hf : frequency 1 (stiffness 100 1 19) = 9 := by norm_num [frequency, stiffness]
+  refine ⟨hp, hf, ?_, ?_, ?_⟩
+  · rw [hf]
+    norm_num [inferredGradient]
+  · have herr := casimir_first_order_shift_matches_derived 1 100 1 19
+      (by norm_num) (by norm_num) (by norm_num [stiffness])
+      (by norm_num [perturbation]) (by norm_num [perturbation])
+    have hf0 : frequency 1 100 = 10 := by norm_num [frequency]
+    rw [hf0, hp] at herr
+    exact ⟨by linarith [herr.1], by linarith [herr.2]⟩
+  · rw [hf]
+    exact ⟨by norm_num [Measurement.interval, casimir_force_decca],
+           by norm_num [Measurement.interval, casimir_force_decca]⟩
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
@@ -194,6 +264,8 @@ theorem cas_res_w1_affine_offset_invariance_matches_derived (x : ℝ) :
 #check cas_res_w6_perturbation_recovery_matches_derived
 #check cas_res_w1_exact_remainder_and_large_shift_matches_derived
 #check cas_res_w1_affine_offset_invariance_matches_derived
+#check cas_res_s991_opposite_frequency_error_asymmetry_matches_derived
+#check cas_res_s991_small_perturbation_tight_enclosure_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
@@ -204,5 +276,7 @@ assert_pure_kernel cas_res_w6_gradient_enclosure_interval_matches_derived
 assert_pure_kernel cas_res_w6_perturbation_recovery_matches_derived
 assert_pure_kernel cas_res_w1_exact_remainder_and_large_shift_matches_derived
 assert_pure_kernel cas_res_w1_affine_offset_invariance_matches_derived
+assert_pure_kernel cas_res_s991_opposite_frequency_error_asymmetry_matches_derived
+assert_pure_kernel cas_res_s991_small_perturbation_tight_enclosure_matches_derived
 
 end PhysProof.CasimirResonanceBridge

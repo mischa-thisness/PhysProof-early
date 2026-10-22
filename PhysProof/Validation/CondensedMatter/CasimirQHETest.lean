@@ -704,6 +704,60 @@ theorem cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
     simp only [Measurement.interval, casimir_force_lamoreaux]
     exact Set.Icc_subset_Icc (by norm_num) (by norm_num)
 
+/-- Session 991 Wave 13: The QFT Casimir pressure `casimirPressureQFT ℏ c d` and areal
+    energy `cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d` satisfy exact separation invariants
+    `d₁⁴ P(d₁) = d₂⁴ P(d₂)` and `d₁³ E(d₁) = d₂³ E(d₂)` for all nonzero separations,
+    a `10×` separation dilation reduces the pressure by `10⁴ = 10000`, and every pair of
+    measured force ratios `(r_d, r_l)` in the Decca (2007) and Lamoreaux (1997) 1σ
+    intervals satisfies `r_l - r_d ∈ [-9/200, 13/200]`. -/
+theorem cas_qhe_s991_casimir_force_gradient_virial_and_decca_enclosure_matches_derived :
+    (∀ ℏ c d₁ d₂ : ℝ, d₁ ≠ 0 → d₂ ≠ 0 →
+      d₁ ^ 4 * casimirPressureQFT ℏ c d₁ = d₂ ^ 4 * casimirPressureQFT ℏ c d₂ ∧
+      d₁ ^ 3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d₁ =
+        d₂ ^ 3 * cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d₂) ∧
+    (∀ ℏ c d : ℝ,
+      casimirPressureQFT ℏ c (10 * d) = casimirPressureQFT ℏ c d / 10000) ∧
+    (∀ r_d ∈ casimir_force_decca.interval, ∀ r_l ∈ casimir_force_lamoreaux.interval,
+      r_l - r_d ∈ Set.Icc (-9 / 200 : ℝ) (13 / 200)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ℏ c d₁ d₂ hd₁ hd₂
+    simp only [casimirPressureQFT, cas_qhe_w5_casimirEnergyPerAreaQFT]
+    constructor <;> field_simp
+  · intro ℏ c d
+    simp only [casimirPressureQFT]
+    ring
+  · intro r_d hrd r_l hrl
+    simp only [Measurement.interval, Set.mem_Icc,
+      casimir_force_decca, casimir_force_lamoreaux] at hrd hrl ⊢
+    constructor <;> linarith
+
+/-- Session 991 Wave 13: Quantum Hall conductances `(qheHallResistance h e ν)⁻¹` are
+    strictly additive across parallel channels `(R_H(ν₁))⁻¹ + (R_H(ν₂))⁻¹ = (R_H(ν₁ + ν₂))⁻¹`
+    with inverse plateau resistance ratio `R_H(ν₁) / R_H(ν₂) = ν₂ / ν₁`, and every
+    fine-structure inverse `a_inv ∈ qhe_alpha_inverse.interval` yields fine-structure
+    constant `1 / a_inv ∈ [72973525 / 10¹⁰, 72973526 / 10¹⁰]`. -/
+theorem cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived :
+    (∀ (h e : ℝ) (ν₁ ν₂ : ℕ), h ≠ 0 → e ≠ 0 → ν₁ ≠ 0 → ν₂ ≠ 0 →
+      (qheHallResistance h e ν₁)⁻¹ + (qheHallResistance h e ν₂)⁻¹ =
+        (qheHallResistance h e (ν₁ + ν₂))⁻¹ ∧
+      qheHallResistance h e ν₁ / qheHallResistance h e ν₂ = (ν₂ : ℝ) / (ν₁ : ℝ)) ∧
+    (∀ a_inv ∈ qhe_alpha_inverse.interval,
+      1 / a_inv ∈ Set.Icc (72973525 / 10000000000 : ℝ) (72973526 / 10000000000)) := by
+  refine ⟨?_, ?_⟩
+  · intro h e ν₁ ν₂ hh he hν₁ hν₂
+    have hν₁R : (ν₁ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν₁
+    have hν₂R : (ν₂ : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν₂
+    simp only [qheHallResistance, Nat.cast_add]
+    constructor <;> field_simp
+  · intro a_inv ha
+    simp only [Measurement.interval, Set.mem_Icc, qhe_alpha_inverse] at ha ⊢
+    have ha_pos : 0 < a_inv := by linarith [ha.1]
+    constructor
+    · rw [div_le_div_iff₀ (by norm_num) ha_pos]
+      linarith [ha.2]
+    · rw [div_le_div_iff₀ ha_pos (by norm_num)]
+      linarith [ha.1]
+
 #check cas_qhe_w5_alphaInverseFromQHE
 #check cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
 #check cas_qhe_w5_casimirEnergyPerAreaQFT
@@ -711,6 +765,8 @@ theorem cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
 #check cas_qhe_w5_casimir_energy_pressure_matches_derived
 #check cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived
 #check cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
+#check cas_qhe_s991_casimir_force_gradient_virial_and_decca_enclosure_matches_derived
+#check cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived
 example : qhe_alpha_inverse.value = alpha_inverse_codata2018.value :=
   cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived.2.1
 
@@ -720,5 +776,7 @@ assert_pure_kernel cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived
 assert_pure_kernel cas_qhe_w5_casimir_energy_pressure_matches_derived
 assert_pure_kernel cas_qhe_w1_hall_conductance_plateau_hierarchy_matches_derived
 assert_pure_kernel cas_qhe_w1_casimir_decca_lamoreaux_refinement_matches_derived
+assert_pure_kernel cas_qhe_s991_casimir_force_gradient_virial_and_decca_enclosure_matches_derived
+assert_pure_kernel cas_qhe_s991_qhe_parallel_conductance_and_alpha_interval_matches_derived
 
 end PhysProof
