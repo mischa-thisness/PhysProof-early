@@ -945,13 +945,61 @@ theorem glm_scaling_chain_and_disjoint_ratios_matches_derived :
   rw [h1, h2]
   exact nagata_visibility_exact_threshold_matches_derived.1
 
+/-- **GLM squared phase-variance ratio law `1/N` matches derived N=2, 3, 4 values and N=3 benchmark square.**
+    Proves that `(glmHeisenbergSqlRatio N) ^ 2 = 1 / N` for every `N : ℕ`, that
+    `glmHeisenbergSqlRatio 4 ^ 2 = (heisenberg_to_sql_ratio_n4.value : ℝ) ^ 2 = 1/4`,
+    `glmHeisenbergSqlRatio 3 ^ 2 = 1/3`, `glmHeisenbergSqlRatio 2 ^ 2 = 1/2`, and that
+    the squared `N = 3` benchmark value `(0.5774)²` matches `1/3` within `6 × 10⁻⁵`. -/
+theorem glm_variance_ratio_law_matches_derived :
+    (∀ N : ℕ, glmHeisenbergSqlRatio N ^ 2 = 1 / (N : ℝ)) ∧
+    glmHeisenbergSqlRatio 4 ^ 2 = (heisenberg_to_sql_ratio_n4.value : ℝ) ^ 2 ∧
+    glmHeisenbergSqlRatio 3 ^ 2 = 1 / 3 ∧
+    glmHeisenbergSqlRatio 2 ^ 2 = 1 / 2 ∧
+    |(heisenberg_to_sql_ratio_n3.value : ℝ) ^ 2 - glmHeisenbergSqlRatio 3 ^ 2| < 6 / 100000 := by
+  have hsq : ∀ N : ℕ, glmHeisenbergSqlRatio N ^ 2 = 1 / (N : ℝ) := by
+    intro N
+    unfold glmHeisenbergSqlRatio
+    rw [div_pow, one_pow, Real.sq_sqrt (Nat.cast_nonneg N)]
+  refine ⟨hsq, ?_, by rw [hsq]; norm_num, by rw [hsq]; norm_num, ?_⟩
+  · rw [heisenberg_to_sql_ratio_n4_matches_derived]
+  · rw [hsq 3, heisenberg_to_sql_ratio_n3_value, abs_lt]
+    constructor <;> norm_num
+
+/-- **Nagata empirical discharge 1-sigma corners, slack ratio, and GLM N=2 threshold match derived bounds.**
+    Connects `nagataSubSQLDischarge` via `empirical_discharge_window_consistency_matches_derived`
+    to certify `beatsSubSQLThresholdN4` at the central value `0.82` and both 1σ endpoints
+    `0.76` and `0.88`, pins the exact slack ratio `(hi - lo) / (2 * uncertainty) = 29/12`,
+    and proves `glmHeisenbergSqlRatio 2 < 0.82 - 0.06`. -/
+theorem nagata_discharge_corners_and_slack_matches_derived :
+    beatsSubSQLThresholdN4 nagata_four_photon_visibility.value ∧
+    beatsSubSQLThresholdN4
+      (nagata_four_photon_visibility.value - nagata_four_photon_visibility.uncertainty) ∧
+    beatsSubSQLThresholdN4
+      (nagata_four_photon_visibility.value + nagata_four_photon_visibility.uncertainty) ∧
+    (nagataSubSQLDischarge.hi - nagataSubSQLDischarge.lo) /
+      (2 * nagata_four_photon_visibility.uncertainty) = 29 / 12 ∧
+    glmHeisenbergSqlRatio 2 <
+      (nagata_four_photon_visibility.value : ℝ) - nagata_four_photon_visibility.uncertainty := by
+  have h := empirical_discharge_window_consistency_matches_derived nagataSubSQLDischarge
+  refine ⟨h.2.1, h.2.2.1, h.2.2.2.1,
+          by unfold nagataSubSQLDischarge nagata_four_photon_visibility; norm_num,
+          ?_⟩
+  have hlo := h.2.2.1.1
+  simp only [glmHeisenbergSqlRatio, Nat.cast_ofNat]
+  push_cast at hlo
+  exact hlo
+
 #check nagata_sensitivity_glm_ceiling_matches_derived
 #check glm_scaling_chain_and_disjoint_ratios_matches_derived
+#check glm_variance_ratio_law_matches_derived
+#check nagata_discharge_corners_and_slack_matches_derived
 
 assert_pure_kernel heisenberg_to_sql_ratio_n4_matches_derived
 assert_pure_kernel heisenberg_to_sql_ratio_n3_matches_derived
 assert_pure_kernel nagata_visibility_exact_threshold_matches_derived
 assert_pure_kernel nagata_sensitivity_glm_ceiling_matches_derived
 assert_pure_kernel glm_scaling_chain_and_disjoint_ratios_matches_derived
+assert_pure_kernel glm_variance_ratio_law_matches_derived
+assert_pure_kernel nagata_discharge_corners_and_slack_matches_derived
 
 end PhysProof

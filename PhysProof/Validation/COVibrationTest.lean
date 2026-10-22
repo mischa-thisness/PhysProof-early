@@ -364,11 +364,64 @@ theorem covib_harmonic_ladder_and_miss_margin_matches_derived :
   · norm_num [co_vibrational_spacing_ratio]
   · norm_num [co_vibrational_spacing_ratio]
 
+/-- **Two-quantum first-overtone transition sum and anharmonic redshift match derived formulas.**
+    Proves that the harmonic two-quantum transition satisfies
+    `HO_level ω 2 - HO_level ω 0 = 2 * (HO_level ω 1 - HO_level ω 0)`, whereas the Dunham
+    two-quantum overtone `ΔG(1/2) + ΔG(3/2)` is redshifted below `2 * ΔG(1/2)` by `2 ω_e x_e`;
+    at the Huber–Herzberg ¹²C¹⁶O constants, `ΔG(1/2) + ΔG(3/2) = 4259.8973 cm⁻¹` and its
+    ratio to `2 * ΔG(1/2)` equals `(1 + co_vibrational_spacing_ratio.value) / 2`. -/
+theorem covib_overtone_sum_and_redshift_matches_derived :
+    (∀ ω : ℝ, HO_level ω 2 - HO_level ω 0 = 2 * (HO_level ω 1 - HO_level ω 0)) ∧
+    (∀ ω_e ω_e_x_e : ℝ,
+      2 * covib_dunhamInterval ω_e ω_e_x_e 0 -
+        (covib_dunhamInterval ω_e ω_e_x_e 0 + covib_dunhamInterval ω_e ω_e_x_e 1) =
+          2 * ω_e_x_e) ∧
+    covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 +
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1 =
+        42598973 / 10000 ∧
+    (covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 +
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1) /
+      (2 * covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0) =
+        (1 + (co_vibrational_spacing_ratio.value : ℝ)) / 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro ω; unfold HO_level; ring
+  · intro ω_e ω_e_x_e; unfold covib_dunhamInterval; push_cast; ring
+  · unfold covib_dunhamInterval; norm_num
+  · unfold covib_dunhamInterval
+    simp [co_vibrational_spacing_ratio]
+    norm_num
+
+/-- **Birge–Sponer spectroscopic parameter inversion and tight CO ratio bracket match derived constants.**
+    Proves the exact linear Birge–Sponer inversion identities
+    `2 ΔG(1/2) - ΔG(3/2) = ω_e` and `(ΔG(1/2) - ΔG(3/2)) / 2 = ω_e x_e` reconstructing
+    the equilibrium harmonic frequency and anharmonicity from the first two intervals,
+    verifies recovery of `ω_e = 2169.81358 cm⁻¹` for ¹²C¹⁶O, and brackets
+    `co_vibrational_spacing_ratio.value` inside `(0.9875, 0.9877) ⊆ [0.985, 0.99]`. -/
+theorem covib_birge_sponer_inversion_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ,
+      2 * covib_dunhamInterval ω_e ω_e_x_e 0 - covib_dunhamInterval ω_e ω_e_x_e 1 = ω_e ∧
+      (covib_dunhamInterval ω_e ω_e_x_e 0 - covib_dunhamInterval ω_e ω_e_x_e 1) / 2 = ω_e_x_e) ∧
+    2 * covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 0 -
+      covib_dunhamInterval (216981358 / 100000) (1328831 / 100000) 1 = 216981358 / 100000 ∧
+    (co_vibrational_spacing_ratio.value : ℝ) ∈ Set.Ioo (9875 / 10000 : ℝ) (9877 / 10000) ∧
+    Set.Icc (9875 / 10000 : ℝ) (9877 / 10000) ⊆ Set.Icc (985 / 1000 : ℝ) (99 / 100) := by
+  refine ⟨?_, ?_, ?_, Set.Icc_subset_Icc (by norm_num) (by norm_num)⟩
+  · intro ω_e ω_e_x_e
+    unfold covib_dunhamInterval
+    push_cast
+    exact ⟨by ring, by ring⟩
+  · unfold covib_dunhamInterval; norm_num
+  · rw [Set.mem_Ioo]
+    simp [co_vibrational_spacing_ratio]
+    norm_num
+
 #check covib_dunhamInterval
 #check covib_dunham_ratio_matches_derived
 #check covib_anharmonic_deficit_matches_derived
 #check covib_second_difference_and_intervals_matches_derived
 #check covib_harmonic_ladder_and_miss_margin_matches_derived
+#check covib_overtone_sum_and_redshift_matches_derived
+#check covib_birge_sponer_inversion_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -385,6 +438,8 @@ assert_pure_kernel covib_dunham_ratio_matches_derived
 assert_pure_kernel covib_anharmonic_deficit_matches_derived
 assert_pure_kernel covib_second_difference_and_intervals_matches_derived
 assert_pure_kernel covib_harmonic_ladder_and_miss_margin_matches_derived
+assert_pure_kernel covib_overtone_sum_and_redshift_matches_derived
+assert_pure_kernel covib_birge_sponer_inversion_matches_derived
 
 end PhysProof
 
