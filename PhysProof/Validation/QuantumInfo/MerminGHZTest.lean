@@ -801,21 +801,101 @@ theorem mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived :
       (by norm_num [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling])
       (by norm_num [mermin_ghz_pan_2000, mermin_ghz_qm_ideal])
 
+/-- **Derived squared Mermin-to-CHSH operator-norm doubling (`16 = 2 × 8`) and Pan squared-margin bounds
+    (`mermin_ghz_squared_ceiling_and_chsh_sq_gap_matches_derived`):**
+    (1) `‖merminOp‖ ^ 2 = 2 * ‖chshOp‖ ^ 2` (`16 = 2 * 8`) and
+    `‖merminOp‖ ^ 2 - (mermin_ghz_lhv_ceiling.value : ℝ) ^ 2 = 12`;
+    (2) the Pan et al. 2000 1σ lower edge squared exceeds `(mermin_ghz_lhv_ceiling.value : ℝ) ^ 2 = 4`
+    by `8769 / 2500`, while the 1σ upper edge squared has headroom `18684 / 2500 = 4671 / 625` below
+    `‖merminOp‖ ^ 2 = 16`;
+    (3) `mermin_ghz_pan_2000`, `mermin_ghz_qm_ideal`, and `mermin_ghz_lhv_ceiling` satisfy tight
+    bilateral `.consistentWith` witnesses. -/
+theorem mermin_ghz_squared_ceiling_and_chsh_sq_gap_matches_derived :
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 2 = 2 * ‖Quantum.PauliCHSH.chshOp‖ ^ 2 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 2 - (mermin_ghz_lhv_ceiling.value : ℝ) ^ 2 = 12 ∧
+    ((mermin_ghz_pan_2000.value : ℝ) - mermin_ghz_pan_2000.uncertainty) ^ 2 -
+      (mermin_ghz_lhv_ceiling.value : ℝ) ^ 2 = 8769 / 2500 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 2 -
+      ((mermin_ghz_pan_2000.value : ℝ) + mermin_ghz_pan_2000.uncertainty) ^ 2 = 4671 / 625 ∧
+    mermin_ghz_pan_2000.consistentWith (Set.Icc (274 / 100 : ℝ) (292 / 100)) ∧
+    mermin_ghz_qm_ideal.consistentWith (Set.Icc (4 : ℝ) 4) ∧
+    mermin_ghz_lhv_ceiling.consistentWith (Set.Icc (2 : ℝ) 2) := by
+  have hchsh_sq : ‖Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 := by
+    rw [Quantum.PauliCHSH.chsh_pauli_norm]
+    have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    nlinarith [h2]
+  refine ⟨by rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hchsh_sq]; norm_num,
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_lhv_ceiling],
+    by norm_num [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling],
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_pan_2000],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [mermin_ghz_pan_2000]) (by norm_num [mermin_ghz_pan_2000]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [mermin_ghz_qm_ideal]) (by norm_num [mermin_ghz_qm_ideal]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [mermin_ghz_lhv_ceiling]) (by norm_num [mermin_ghz_lhv_ceiling])⟩
+
+/-- **Derived GHZ eigenvalue uniqueness iff, normalized 1σ visibility endpoints, and ceiling disjointness
+    (`mermin_ghz_normalized_visibility_window_and_unique_eigenvalue_matches_derived`):**
+    (1) `ghzState ≠ 0` (`ghzState_ne_zero`) and for every `c : ℂ`,
+    `merminOp *ᵥ ghzState = c • ghzState ↔ c = (mermin_ghz_qm_ideal.value : ℂ)`;
+    (2) the Pan et al. 2000 1σ visibility endpoints normalized by `‖merminOp‖` equal `137 / 200`
+    and `73 / 100`, strictly above the classical threshold `(mermin_ghz_lhv_ceiling.value : ℝ) / ‖merminOp‖ = 1 / 2`
+    by `37 / 200` and below `1` by `27 / 100`;
+    (3) `mermin_ghz_lhv_ceiling.disjointFrom mermin_ghz_qm_ideal` and `mermin_ghz_pan_2000` is consistent
+    with `Set.Icc (mermin_ghz_lhv_ceiling.value : ℝ) ‖merminOp‖`. -/
+theorem mermin_ghz_normalized_visibility_window_and_unique_eigenvalue_matches_derived :
+    Quantum.MerminGHZ.ghzState ≠ 0 ∧
+    (∀ c : ℂ,
+      Quantum.MerminGHZ.merminOp *ᵥ Quantum.MerminGHZ.ghzState =
+        c • Quantum.MerminGHZ.ghzState ↔ c = (mermin_ghz_qm_ideal.value : ℂ)) ∧
+    ((mermin_ghz_pan_2000.value : ℝ) - mermin_ghz_pan_2000.uncertainty) /
+      ‖Quantum.MerminGHZ.merminOp‖ = 137 / 200 ∧
+    ((mermin_ghz_pan_2000.value : ℝ) + mermin_ghz_pan_2000.uncertainty) /
+      ‖Quantum.MerminGHZ.merminOp‖ = 73 / 100 ∧
+    mermin_ghz_lhv_ceiling.disjointFrom mermin_ghz_qm_ideal ∧
+    mermin_ghz_pan_2000.consistentWith
+      (Set.Icc (mermin_ghz_lhv_ceiling.value : ℝ) ‖Quantum.MerminGHZ.merminOp‖) := by
+  refine ⟨ghzState_ne_zero, ?_,
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_pan_2000],
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num [mermin_ghz_pan_2000],
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [mermin_ghz_lhv_ceiling, mermin_ghz_qm_ideal]),
+    ?_⟩
+  · intro c
+    constructor
+    · intro hc
+      have h4 := mermin_ghz_eigenvalue_unique c hc
+      rw [h4]
+      norm_num [mermin_ghz_qm_ideal]
+    · rintro rfl
+      exact mermin_quantum_value_matches_derived
+  · rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+    exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [mermin_ghz_pan_2000, mermin_ghz_lhv_ceiling])
+      (by norm_num [mermin_ghz_pan_2000])
+
 #check mermin_ghz_commuting_involutions_and_bounds_matches_derived
 #check mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
 #check mermin_ghz_hermitian_observables_and_visibility_matches_derived
 #check mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived
+#check mermin_ghz_squared_ceiling_and_chsh_sq_gap_matches_derived
+#check mermin_ghz_normalized_visibility_window_and_unique_eigenvalue_matches_derived
 assert_no_sorry mermin_ghz_stabilizer_decomp_matches_derived
 assert_no_sorry mermin_ghz_pan_gap_and_ratio_matches_derived
 assert_no_sorry mermin_ghz_commuting_involutions_and_bounds_matches_derived
 assert_no_sorry mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
 assert_no_sorry mermin_ghz_hermitian_observables_and_visibility_matches_derived
 assert_no_sorry mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived
+assert_no_sorry mermin_ghz_squared_ceiling_and_chsh_sq_gap_matches_derived
+assert_no_sorry mermin_ghz_normalized_visibility_window_and_unique_eigenvalue_matches_derived
 assert_pure_kernel mermin_ghz_stabilizer_decomp_matches_derived
 assert_pure_kernel mermin_ghz_pan_gap_and_ratio_matches_derived
 assert_pure_kernel mermin_ghz_commuting_involutions_and_bounds_matches_derived
 assert_pure_kernel mermin_ghz_two_sided_lhv_and_pan_headroom_matches_derived
 assert_pure_kernel mermin_ghz_hermitian_observables_and_visibility_matches_derived
 assert_pure_kernel mermin_ghz_all_vs_nothing_and_bell_singlet_matches_derived
+assert_pure_kernel mermin_ghz_squared_ceiling_and_chsh_sq_gap_matches_derived
+assert_pure_kernel mermin_ghz_normalized_visibility_window_and_unique_eigenvalue_matches_derived
 
 end PhysProof

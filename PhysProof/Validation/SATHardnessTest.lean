@@ -1086,6 +1086,91 @@ theorem sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derive
    Measurement.consistentWith_Icc _ _ _
      (by norm_num [sat3_alpha_half_n100]) (by norm_num [sat3_alpha_half_n100])⟩
 
+/-- **Linearity of verifier cost `sat3_verifyCost`, sweep increments, and visits-per-decision ratio at `α = 4.26`
+    (`sat_hardness_visits_per_decision_and_verify_linearity_matches_derived`):**
+    (1) for every `m₁ m₂ k : ℕ`, `sat3_verifyCost (m₁ + m₂) = sat3_verifyCost m₁ + sat3_verifyCost m₂`
+    and `sat3_verifyCost (k * m₁) = k * sat3_verifyCost m₁`, with `n = 60` sweep increments
+    `228, 222, 90, 180`;
+    (2) at `(n, α) = (60, 4.26)`, the median literal-visits-per-decision ratio is
+    `sat3_median_visits_n60_a426.value / sat3_median_decisions_n60_a426.value = 206344 / 55 ∈ Set.Icc (3751 : ℚ) 3752`,
+    and the median propagation-per-decision ratio is `974 / 55 ∈ Set.Icc (17 : ℚ) 18`;
+    (3) `sat3_median_decisions_n60_a426`, `sat3_median_visits_n60_a426`, and
+    `sat3_median_propagations_n60_a426` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem sat_hardness_visits_per_decision_and_verify_linearity_matches_derived :
+    (∀ m₁ m₂ k : ℕ,
+      sat3_verifyCost (m₁ + m₂) = sat3_verifyCost m₁ + sat3_verifyCost m₂ ∧
+      sat3_verifyCost (k * m₁) = k * sat3_verifyCost m₁) ∧
+    (sat3_verifyCost 256 - sat3_verifyCost 180 = 228 ∧
+     sat3_verifyCost 330 - sat3_verifyCost 256 = 222 ∧
+     sat3_verifyCost 360 - sat3_verifyCost 330 = 90 ∧
+     sat3_verifyCost 420 - sat3_verifyCost 360 = 180) ∧
+    sat3_median_visits_n60_a426.value / sat3_median_decisions_n60_a426.value = 206344 / 55 ∧
+    (sat3_median_visits_n60_a426.value / sat3_median_decisions_n60_a426.value) ∈
+      Set.Icc (3751 : ℚ) 3752 ∧
+    sat3_median_propagations_n60_a426.value / sat3_median_decisions_n60_a426.value = 974 / 55 ∧
+    (sat3_median_propagations_n60_a426.value / sat3_median_decisions_n60_a426.value) ∈
+      Set.Icc (17 : ℚ) 18 ∧
+    sat3_median_decisions_n60_a426.consistentWith (Set.Icc (45 : ℝ) 65) ∧
+    sat3_median_visits_n60_a426.consistentWith (Set.Icc (165344 : ℝ) 247344) ∧
+    sat3_median_propagations_n60_a426.consistentWith (Set.Icc (774 : ℝ) 1174) :=
+  ⟨fun m₁ m₂ k => by unfold sat3_verifyCost; constructor <;> ring,
+   ⟨rfl, rfl, rfl, rfl⟩,
+   by norm_num [sat3_median_visits_n60_a426, sat3_median_decisions_n60_a426],
+   by norm_num [Set.mem_Icc, sat3_median_visits_n60_a426, sat3_median_decisions_n60_a426],
+   by norm_num [sat3_median_propagations_n60_a426, sat3_median_decisions_n60_a426],
+   by norm_num [Set.mem_Icc, sat3_median_propagations_n60_a426, sat3_median_decisions_n60_a426],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a426])
+     (by norm_num [sat3_median_decisions_n60_a426]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_visits_n60_a426])
+     (by norm_num [sat3_median_visits_n60_a426]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_propagations_n60_a426])
+     (by norm_num [sat3_median_propagations_n60_a426])⟩
+
+/-- **Markov falsifier scaling, `α = 5.5` rule-of-three headroom, and UNSAT decision inter-band gaps
+    (`sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived`):**
+    (1) for every `k ≥ 1`, `sat3_expected_sat_count_n60_a70 / k < 1 / 1000` (`sat3_markov_falsifier`),
+    and at `α = 5.5` (`m = 330`), `200 * satProb 60 330 < 1681 / 100` with rule-of-three headroom
+    `(85 / 1000 : ℚ) - (sat3_sat_fraction_n60_a55.value + sat3_sat_fraction_n60_a55.uncertainty) = 7 / 100`;
+    (2) the consecutive inter-band gaps along the `n = 60` UNSAT decision descent (`4.26 → 5.5 → 6.0 → 7.0`)
+    equal `2`, `2`, and `6`;
+    (3) `sat3_median_decisions_n60_a55`, `sat3_median_decisions_n60_a70`, and `sat3_sat_fraction_n60_a55`
+    satisfy tight bilateral `.consistentWith` checks. -/
+theorem sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived :
+    (∀ k : ℕ, 1 ≤ k → sat3_expected_sat_count_n60_a70 / k < 1 / 1000) ∧
+    200 * satProb 60 330 < 1681 / 100 ∧
+    (85 / 1000 : ℚ) - (sat3_sat_fraction_n60_a55.value + sat3_sat_fraction_n60_a55.uncertainty) =
+      7 / 100 ∧
+    ((sat3_median_decisions_n60_a426.value - sat3_median_decisions_n60_a426.uncertainty) -
+      (sat3_median_decisions_n60_a55.value + sat3_median_decisions_n60_a55.uncertainty) = 2 ∧
+     (sat3_median_decisions_n60_a55.value - sat3_median_decisions_n60_a55.uncertainty) -
+      (sat3_median_decisions_n60_a60.value + sat3_median_decisions_n60_a60.uncertainty) = 2 ∧
+     (sat3_median_decisions_n60_a60.value - sat3_median_decisions_n60_a60.uncertainty) -
+      (sat3_median_decisions_n60_a70.value + sat3_median_decisions_n60_a70.uncertainty) = 6) ∧
+    sat3_median_decisions_n60_a55.consistentWith (Set.Icc (35 : ℝ) 43) ∧
+    sat3_median_decisions_n60_a70.consistentWith (Set.Icc (19 : ℝ) 21) ∧
+    sat3_sat_fraction_n60_a55.consistentWith (Set.Icc (0 : ℝ) (15 / 1000)) := by
+  have hle330 : satProb 60 330 ≤ (2 : ℚ) ^ 60 * (7 / 8 : ℚ) ^ 330 :=
+    satProb_le 60 330 (by norm_num)
+  have hlt330 : 200 * satProb 60 330 < 1681 / 100 :=
+    lt_of_le_of_lt (by linarith [hle330]) sat3_expected_count_n60_a55_lt
+  refine ⟨sat3_markov_falsifier, hlt330,
+    by norm_num [sat3_sat_fraction_n60_a55],
+    ⟨by norm_num [sat3_median_decisions_n60_a426, sat3_median_decisions_n60_a55],
+     by norm_num [sat3_median_decisions_n60_a55, sat3_median_decisions_n60_a60],
+     by norm_num [sat3_median_decisions_n60_a60, sat3_median_decisions_n60_a70]⟩,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sat3_median_decisions_n60_a55])
+      (by norm_num [sat3_median_decisions_n60_a55]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sat3_median_decisions_n60_a70])
+      (by norm_num [sat3_median_decisions_n60_a70]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sat3_sat_fraction_n60_a55])
+      (by norm_num [sat3_sat_fraction_n60_a55])⟩
+
 #check sat_hardness_first_moment_bound_matches_derived
 #check sat_hardness_verify_cost_asymmetry_matches_derived
 #check sat_hardness_phase_transition_profile_matches_derived
@@ -1095,6 +1180,8 @@ theorem sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derive
 #check sat_hardness_threshold_bracket_and_propagations_matches_derived
 #check sat_hardness_clause_and_formula_combinatorics_matches_derived
 #check sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
+#check sat_hardness_visits_per_decision_and_verify_linearity_matches_derived
+#check sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
 
 end PhysProof
 
@@ -1131,6 +1218,8 @@ assert_no_sorry sat_hardness_alpha60_first_moment_and_counts_matches_derived
 assert_no_sorry sat_hardness_threshold_bracket_and_propagations_matches_derived
 assert_no_sorry sat_hardness_clause_and_formula_combinatorics_matches_derived
 assert_no_sorry sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
+assert_no_sorry sat_hardness_visits_per_decision_and_verify_linearity_matches_derived
+assert_no_sorry sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -1161,5 +1250,7 @@ assert_pure_kernel sat_hardness_alpha60_first_moment_and_counts_matches_derived
 assert_pure_kernel sat_hardness_threshold_bracket_and_propagations_matches_derived
 assert_pure_kernel sat_hardness_clause_and_formula_combinatorics_matches_derived
 assert_pure_kernel sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
+assert_pure_kernel sat_hardness_visits_per_decision_and_verify_linearity_matches_derived
+assert_pure_kernel sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
 end PhysProof
 -- ============================================================
