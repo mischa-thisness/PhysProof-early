@@ -721,6 +721,95 @@ theorem gdisp_s992_steinhauer_harmonic_mean_and_reciprocal_duality_matches_deriv
 assert_pure_kernel gdisp_s992_two_frequency_dispersion_difference_matches_derived
 assert_pure_kernel gdisp_s992_steinhauer_harmonic_mean_and_reciprocal_duality_matches_derived
 
+/-! ## Wave 19 (s997): Scale invariance, octave defect quadrupling & Steinhauer 1σ window -/
+
+/-- **Derived scale invariance of `gravitonDispersion` and octave velocity-defect quadrupling lock.**
+    Proves that `gravitonDispersion (λ E) (λ m_g) = gravitonDispersion E m_g` for every `λ ≠ 0`,
+    that halving the graviton energy quadruples `gdisp_w6_velocityDefect` (`defect(E/2, m_g) = 4 · defect(E, m_g)`),
+    and that at the GWTC-3 1σ upper mass edge `1.3` (`× 10⁻²²` eV) the octave dispersion step
+    between `E = 100` and `E = 50` equals `507 / 2000000 ∈ [2.53 × 10⁻⁴, 2.54 × 10⁻⁴]`,
+    alongside `GravitonMassTest` and `AnalogHawkingTest` consistency. -/
+theorem gdisp_s997_scale_invariance_and_octave_defect_quadrupling_matches_derived :
+    (∀ E m_g lam : ℝ, lam ≠ 0 →
+      gravitonDispersion (lam * E) (lam * m_g) = gravitonDispersion E m_g) ∧
+    (∀ E m_g : ℝ,
+      gdisp_w6_velocityDefect (E / 2) m_g = 4 * gdisp_w6_velocityDefect E m_g) ∧
+    gravitonDispersion 100
+        ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty) -
+      gravitonDispersion 50
+        ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty) =
+      507 / 2000000 ∧
+    (gravitonDispersion 100
+        ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty) -
+      gravitonDispersion 50
+        ((graviton_mass_upper_limit.value : ℝ) + graviton_mass_upper_limit.uncertainty)) ∈
+      Set.Icc (253 / 10 ^ 6 : ℝ) (254 / 10 ^ 6) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) := by
+  refine ⟨?_, ?_, ?_, ?_, gravitonMassTest_consistent, analogHawkingTest_consistent⟩
+  · intro E m_g lam hlam
+    unfold gravitonDispersion
+    have hlam2 : lam ^ 2 ≠ 0 := pow_ne_zero 2 hlam
+    have hdiv : (lam * m_g) ^ 2 / (2 * (lam * E) ^ 2) = m_g ^ 2 / (2 * E ^ 2) := by
+      calc (lam * m_g) ^ 2 / (2 * (lam * E) ^ 2)
+        _ = (lam ^ 2 * m_g ^ 2) / (lam ^ 2 * (2 * E ^ 2)) := by ring
+        _ = m_g ^ 2 / (2 * E ^ 2) := mul_div_mul_left (m_g ^ 2) (2 * E ^ 2) hlam2
+    rw [hdiv]
+  · intro E m_g
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    ring
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit]
+    push_cast
+    norm_num
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Steinhauer Bogoliubov prediction spread (`63/200`) and 1σ measured temperature enclosure.**
+    Proves the two-prediction difference identity
+    `analogHawkingRatio T_meas T₁ − analogHawkingRatio T_meas T₂ = T_meas (T₂ − T₁) / (T₁ T₂)`
+    for `T₁, T₂ ≠ 0`, evaluates the spread across the Steinhauer (2019) `[0.25, 0.32]` nK
+    Bogoliubov prediction endpoints at `T_meas = 0.36` nK to `63 / 200 ∈ [0.31, 0.32]`, and
+    proves that for every `T_meas ∈ [0.29, 0.43]` nK (`0.36 ± 0.07` nK),
+    `analogHawkingRatio T_meas 0.32` lies in `bec_analog_hawking_agreement_ratio.interval`
+    (`[0.6, 1.4]`), alongside `AnalogHawkingTest` and `GravitonMassTest` consistency. -/
+theorem gdisp_s997_analog_hawking_prediction_spread_and_uncertainty_window_matches_derived :
+    (∀ T_meas T₁ T₂ : ℝ, T₁ ≠ 0 → T₂ ≠ 0 →
+      analogHawkingRatio T_meas T₁ - analogHawkingRatio T_meas T₂ =
+        T_meas * (T₂ - T₁) / (T₁ * T₂)) ∧
+    analogHawkingRatio (36 / 100) (25 / 100) -
+      analogHawkingRatio (36 / 100) (32 / 100) = 63 / 200 ∧
+    (analogHawkingRatio (36 / 100) (25 / 100) -
+      analogHawkingRatio (36 / 100) (32 / 100)) ∈
+      Set.Icc (31 / 100 : ℝ) (32 / 100) ∧
+    (∀ T_meas ∈ Set.Icc (29 / 100 : ℝ) (43 / 100),
+      analogHawkingRatio T_meas (32 / 100) ∈
+        bec_analog_hawking_agreement_ratio.interval) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨?_, by unfold analogHawkingRatio; norm_num, ?_, ?_,
+    analogHawkingTest_consistent, gravitonMassTest_consistent⟩
+  · intro T_meas T₁ T₂ hT₁ hT₂
+    unfold analogHawkingRatio
+    rw [div_sub_div _ _ hT₁ hT₂]
+    ring
+  · unfold analogHawkingRatio
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · intro T_meas hT
+    rw [Set.mem_Icc] at hT
+    unfold analogHawkingRatio
+    rw [Measurement.interval, Set.mem_Icc]
+    simp only [bec_analog_hawking_agreement_ratio]
+    push_cast
+    constructor <;> linarith [hT.1, hT.2]
+
+#check gdisp_s997_scale_invariance_and_octave_defect_quadrupling_matches_derived
+#check gdisp_s997_analog_hawking_prediction_spread_and_uncertainty_window_matches_derived
+assert_pure_kernel gdisp_s997_scale_invariance_and_octave_defect_quadrupling_matches_derived
+assert_pure_kernel gdisp_s997_analog_hawking_prediction_spread_and_uncertainty_window_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry gravitonDispersion_le_one

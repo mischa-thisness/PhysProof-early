@@ -792,5 +792,115 @@ theorem bek_s992_hawking_entropy_difference_and_sub_schwarzschild_deficit_matche
 assert_pure_kernel bek_s992_schwarzschild_surface_gravity_and_compaction_matches_derived
 assert_pure_kernel bek_s992_hawking_entropy_difference_and_sub_schwarzschild_deficit_matches_derived
 
+/-! ## Wave 19 (s997): Hawking area-theorem merger excess & Smarr surface-gravity–area lock -/
+
+/-- **Derived Hawking area-theorem merger entropy excess and EHT dual-mass coalescence ratio lock.**
+    Proves that for any two Schwarzschild masses `M₁, M₂ : ℝ`, the post-merger entropy
+    `S_BH(M₁ + M₂)` exceeds `S_BH(M₁) + S_BH(M₂)` by `8π M₁ M₂` (and the horizon area
+    exceeds the sum of areas by `32π M₁ M₂`), evaluates the dimensionless merger entropy
+    excess ratio `(S_BH(M_sgr + M_m87) − (S_BH(M_sgr) + S_BH(M_m87))) / (S_BH(M_sgr) + S_BH(M_m87))`
+    at the EHT central masses to `21580 / 23789 ∈ [0.907, 0.908]`, and bundles
+    `SgrABekensteinTest` and `M87BekensteinTest` consistency. -/
+theorem bek_s997_irreducible_mass_quadrature_and_merger_excess_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      bekensteinHawkingEntropy (M₁ + M₂) -
+        (bekensteinHawkingEntropy M₁ + bekensteinHawkingEntropy M₂) =
+        8 * Real.pi * M₁ * M₂) ∧
+    (∀ M₁ M₂ : ℝ,
+      schwarzschildHorizonArea (M₁ + M₂) -
+        (schwarzschildHorizonArea M₁ + schwarzschildHorizonArea M₂) =
+        32 * Real.pi * M₁ * M₂) ∧
+    (bekensteinHawkingEntropy ((sgrA_mass.value : ℝ) + (m87_mass.value : ℝ)) -
+      (bekensteinHawkingEntropy (sgrA_mass.value : ℝ) +
+        bekensteinHawkingEntropy (m87_mass.value : ℝ))) /
+      (bekensteinHawkingEntropy (sgrA_mass.value : ℝ) +
+        bekensteinHawkingEntropy (m87_mass.value : ℝ)) = 21580 / 23789 ∧
+    (2 * (sgrA_mass.value : ℝ) * (m87_mass.value : ℝ)) /
+      ((sgrA_mass.value : ℝ) ^ 2 + (m87_mass.value : ℝ) ^ 2) ∈
+      Set.Icc (907 / 1000 : ℝ) (908 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M₁ M₂
+    unfold bekensteinHawkingEntropy
+    ring
+  · intro M₁ M₂
+    unfold schwarzschildHorizonArea schwarzschildRadius
+    ring
+  · unfold bekensteinHawkingEntropy
+    have h4pi : 4 * Real.pi ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
+    have h :
+        (4 * Real.pi * ((sgrA_mass.value : ℝ) + (m87_mass.value : ℝ)) ^ 2 -
+          (4 * Real.pi * (sgrA_mass.value : ℝ) ^ 2 +
+            4 * Real.pi * (m87_mass.value : ℝ) ^ 2)) /
+        (4 * Real.pi * (sgrA_mass.value : ℝ) ^ 2 +
+          4 * Real.pi * (m87_mass.value : ℝ) ^ 2) =
+        (2 * (sgrA_mass.value : ℝ) * (m87_mass.value : ℝ)) /
+          ((sgrA_mass.value : ℝ) ^ 2 + (m87_mass.value : ℝ) ^ 2) := by
+      calc (4 * Real.pi * ((sgrA_mass.value : ℝ) + (m87_mass.value : ℝ)) ^ 2 -
+            (4 * Real.pi * (sgrA_mass.value : ℝ) ^ 2 +
+              4 * Real.pi * (m87_mass.value : ℝ) ^ 2)) /
+          (4 * Real.pi * (sgrA_mass.value : ℝ) ^ 2 +
+            4 * Real.pi * (m87_mass.value : ℝ) ^ 2)
+        _ = ((4 * Real.pi) * (2 * (sgrA_mass.value : ℝ) * (m87_mass.value : ℝ))) /
+            ((4 * Real.pi) * ((sgrA_mass.value : ℝ) ^ 2 + (m87_mass.value : ℝ) ^ 2)) := by ring
+        _ = (2 * (sgrA_mass.value : ℝ) * (m87_mass.value : ℝ)) /
+            ((sgrA_mass.value : ℝ) ^ 2 + (m87_mass.value : ℝ) ^ 2) :=
+          mul_div_mul_left _ _ h4pi
+    rw [h]
+    simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · simp only [sgrA_mass, m87_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Hawking–Unruh–Smarr surface-gravity–temperature law and EHT 1σ horizon-radius enclosure.**
+    Proves the exact Hawking–Unruh relation `2π T_H(M) = κ(M)` for every `M : ℝ`,
+    the Smarr horizon-area product `κ(M) · A(M) = 4π M` for every `M ≠ 0`, and proves
+    that across the full 1σ intervals `m ∈ sgrA_mass.interval` and `m ∈ m87_mass.interval`
+    the Schwarzschild radius `R_s(m) = 2 m` lies inside `[8.04, 8.56]` and `[11.6, 14.4]`
+    respectively, alongside `SgrABekensteinTest` and `M87BekensteinTest` consistency. -/
+theorem bek_s997_smarr_temperature_surface_gravity_and_interval_ratio_matches_derived :
+    (∀ M : ℝ, 2 * Real.pi * bek_s988_hawkingTemperature M = bek_s992_surfaceGravity M) ∧
+    (∀ M : ℝ, M ≠ 0 → bek_s992_surfaceGravity M * schwarzschildHorizonArea M = 4 * Real.pi * M) ∧
+    (∀ m ∈ sgrA_mass.interval,
+      schwarzschildRadius m ∈ Set.Icc (804 / 100 : ℝ) (856 / 100)) ∧
+    (∀ m ∈ m87_mass.interval,
+      schwarzschildRadius m ∈ Set.Icc (116 / 10 : ℝ) (144 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    unfold bek_s988_hawkingTemperature bek_s992_surfaceGravity
+    calc 2 * Real.pi * (1 / (8 * Real.pi * M))
+      _ = Real.pi * 1 / (Real.pi * (4 * M)) := by ring
+      _ = 1 / (4 * M) := mul_div_mul_left 1 (4 * M) hpi
+  · intro M hM
+    unfold bek_s992_surfaceGravity schwarzschildHorizonArea schwarzschildRadius
+    calc 1 / (4 * M) * (4 * Real.pi * (2 * M) ^ 2)
+      _ = M * (4 * Real.pi * M) / M := by ring
+      _ = 4 * Real.pi * M := mul_div_cancel_left₀ (4 * Real.pi * M) hM
+  · intro m hm
+    rw [Measurement.interval, Set.mem_Icc] at hm
+    simp only [sgrA_mass] at hm
+    unfold schwarzschildRadius
+    rw [Set.mem_Icc]
+    push_cast at hm
+    constructor <;> linarith [hm.1, hm.2]
+  · intro m hm
+    rw [Measurement.interval, Set.mem_Icc] at hm
+    simp only [m87_mass] at hm
+    unfold schwarzschildRadius
+    rw [Set.mem_Icc]
+    push_cast at hm
+    constructor <;> linarith [hm.1, hm.2]
+
+#check bek_s997_irreducible_mass_quadrature_and_merger_excess_matches_derived
+#check bek_s997_smarr_temperature_surface_gravity_and_interval_ratio_matches_derived
+assert_pure_kernel bek_s997_irreducible_mass_quadrature_and_merger_excess_matches_derived
+assert_pure_kernel bek_s997_smarr_temperature_surface_gravity_and_interval_ratio_matches_derived
+
 end PhysProof
+
 
