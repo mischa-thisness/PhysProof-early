@@ -1,0 +1,141 @@
+{
+  "verified_utc": "2026-10-22T15:25:07.379530+00:00",
+  "source_sha256": "233e55e76e39123748a9c910134b5aa727250f1efed538a2a38cf1298216ff86",
+  "build": "build04-result.json",
+  "all892_current_inputs_match": true,
+  "input_scope": {
+    "root_lean": 1,
+    "nested_lean": 888,
+    "configs": [
+      "lakefile.toml",
+      "lake-manifest.json",
+      "lean-toolchain"
+    ]
+  },
+  "strict_guards_in_source": 83,
+  "new_strict_guards": 20,
+  "closure_reports": {
+    "freeScalarField": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_spectralCondition_axiom"
+    ],
+    "freeScalarField_isWightman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_spectralCondition_axiom"
+    ],
+    "freeScalarField_massGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_spectralCondition_axiom"
+    ],
+    "freeScalarField_twoPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "freeScalarField_jointSpectralMeasure_axiom",
+      "freeScalarField_locality_axiom",
+      "freeScalarField_spectralCondition_axiom"
+    ],
+    "freeScalarField_fieldMap_map_add_yields_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_separable_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_fieldMap_map_smul_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_poincareRep_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_vacuum_invariant_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_covariance_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_poincareRep_unitary_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_poincareRep_mul_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_poincareRep_domain_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_poincareRep_one_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_vacuum_unique_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_translationGroup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_momentum_selfAdjoint_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_energyMomentumOp_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "freeScalarField_translations_generated_axiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "no_new_long_lines": true,
+  "inherited_scalar_warnings": [
+    "This line exceeds the 100 character limit, please shorten it!",
+    "`push_neg` has been deprecated. Prefer using `push Not` instead.",
+    "'simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+    "'simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+    "This line exceeds the 100 character limit, please shorten it!",
+    "This line exceeds the 100 character limit, please shorten it!",
+    "This line exceeds the 100 character limit, please shorten it!",
+    "This line exceeds the 100 character limit, please shorten it!",
+    "This line exceeds the 100 character limit, please shorten it!",
+    "This line exceeds the 100 character limit, please shorten it!",
+    "This line exceeds the 100 character limit, please shorten it!"
+  ],
+  "earlier_receipt_scope": "build01-03 used891 inputs (all nested Lean and3 configs), correctly omitting root. build04 adds root PhysProof.lean explicitly without source changes; build03 performed the actual final source compilation and build04 replays matching artifacts."
+}

@@ -1,0 +1,36 @@
+{
+  "generated": "2026-10-22T14:46:01.715764+00:00",
+  "findings": [
+    {
+      "name": "energy_contDiff",
+      "file": "META/mass-shell-lorentz-2026-10-22/scan-scope/MassShellLorentz.lean",
+      "line": 43,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   exact ((contDiff_norm_sq \u211d).add contDiff_const).sqrt (fun p => by positivity)"
+    },
+    {
+      "name": "energy_pos",
+      "file": "META/mass-shell-lorentz-2026-10-22/scan-scope/MassShellLorentz.lean",
+      "line": 33,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold energy   positivity"
+    }
+  ],
+  "stats": {
+    "total_findings": 2,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 2,
+    "high_confidence_3plus": 0
+  }
+}
