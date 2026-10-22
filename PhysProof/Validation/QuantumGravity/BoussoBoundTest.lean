@@ -906,6 +906,77 @@ theorem bousso_smbh_non_bh_complement_and_dS_gap_matches_derived :
 #check bousso_hawking_merger_superadditivity_and_scaling_matches_derived
 #check bousso_smbh_non_bh_complement_and_dS_gap_matches_derived
 
+/-- **Wave 15 Schwarzschild horizon area–entropy factor-of-4 identity, Sgr A* Schwarzschild radius,
+    and Egan–Lineweaver 1σ interval lock (`bousso_w15_horizon_area_entropy_ratio_and_bekenstein_matches_derived`):**
+    1. For every mass `M : ℝ`, `schwarzschildHorizonArea M = 4 * bekensteinHawkingEntropy M` and
+       `schwarzschildHorizonArea M = 16 * Real.pi * M ^ 2`;
+    2. For every nonzero mass `M ≠ 0`, the entropy-to-area ratio
+       `bekensteinHawkingEntropy M / schwarzschildHorizonArea M` equals
+       `(schwarzschild_bousso_saturation_ratio.value : ℝ) / 4`;
+    3. Evaluating `schwarzschildRadius` at the EHT Sgr A* mass `sgrA_mass.value` (`415 / 100` in
+       `10⁶ M_sun` units) gives `83 / 10`, and `universe_entropy_egan_lineweaver_log10` is
+       consistent with `Set.Icc (10419 / 100) (10479 / 100)` and `UniverseEntropyEganLineweaverTest`. -/
+theorem bousso_w15_horizon_area_entropy_ratio_and_bekenstein_matches_derived :
+    (∀ M : ℝ, schwarzschildHorizonArea M = 4 * bekensteinHawkingEntropy M) ∧
+    (∀ M : ℝ, schwarzschildHorizonArea M = 16 * Real.pi * M ^ 2) ∧
+    (∀ M : ℝ, M ≠ 0 →
+      bekensteinHawkingEntropy M / schwarzschildHorizonArea M =
+        (schwarzschild_bousso_saturation_ratio.value : ℝ) / 4) ∧
+    schwarzschildRadius (sgrA_mass.value : ℝ) = 83 / 10 ∧
+    universe_entropy_egan_lineweaver_log10.consistentWith
+      (Set.Icc (10419 / 100 : ℝ) (10479 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, universeEntropyEganLineweaverTest_consistent⟩
+  · intro M
+    unfold schwarzschildHorizonArea schwarzschildRadius bekensteinHawkingEntropy
+    ring
+  · intro M
+    unfold schwarzschildHorizonArea schwarzschildRadius
+    ring
+  · intro M hM
+    have hsat := schwarzschild_bousso_saturation_ratio_matches_derived M hM
+    rw [hsat]
+    ring
+  · unfold schwarzschildRadius
+    simp [sgrA_mass]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [universe_entropy_egan_lineweaver_log10]
+    norm_num
+
+/-- **Wave 15 de Sitter horizon area (`4 · S_dS = 12π / Λ`) bracket and 1σ worst-corner log₁₀ margin
+    derived bridge (`bousso_w15_dS_horizon_area_and_worst_corner_margin_matches_derived`):**
+    1. In Planck units (`G = 1`), the Gibbons–Hawking de Sitter horizon area `4 * dS_entropy 1 measuredLambdaPlanck`
+       equals `12 * Real.pi / measuredLambdaPlanck` and lies inside `[4 * 10^122, 4 * 10^123]`;
+    2. The exact 1σ worst-corner log₁₀ separation between the cosmic-horizon Bousso lower edge and
+       the Egan–Lineweaver observable-universe upper edge equals `1752 / 100` (`17.52` decades);
+    3. `cosmic_horizon_bousso_bound_log10` is consistent with `Set.Icc (12231 / 100) (12251 / 100)`
+       and `CosmicHorizonBoussoBoundTest`. -/
+theorem bousso_w15_dS_horizon_area_and_worst_corner_margin_matches_derived :
+    4 * dS_entropy 1 measuredLambdaPlanck = 12 * Real.pi / measuredLambdaPlanck ∧
+    (4 * (10 : ℝ) ^ 122 ≤ 4 * dS_entropy 1 measuredLambdaPlanck ∧
+      4 * dS_entropy 1 measuredLambdaPlanck ≤ 4 * (10 : ℝ) ^ 123) ∧
+    ((cosmic_horizon_bousso_bound_log10.value : ℝ) -
+        (cosmic_horizon_bousso_bound_log10.uncertainty : ℝ)) -
+      ((universe_entropy_egan_lineweaver_log10.value : ℝ) +
+        (universe_entropy_egan_lineweaver_log10.uncertainty : ℝ)) = 1752 / 100 ∧
+    cosmic_horizon_bousso_bound_log10.consistentWith
+      (Set.Icc (12231 / 100 : ℝ) (12251 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  have hdS := dS_entropy_measured_bracket_tight
+  refine ⟨?_, ?_, ?_, ?_, cosmicHorizonBoussoBoundTest_consistent⟩
+  · unfold dS_entropy
+    ring
+  · exact ⟨by linarith [hdS.1], by linarith [hdS.2]⟩
+  · simp [cosmic_horizon_bousso_bound_log10, universe_entropy_egan_lineweaver_log10]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [cosmic_horizon_bousso_bound_log10]
+    norm_num
+
+#check bousso_w15_horizon_area_entropy_ratio_and_bekenstein_matches_derived
+#check bousso_w15_dS_horizon_area_and_worst_corner_margin_matches_derived
+
 assert_pure_kernel schwarzschild_bousso_saturation_ratio_matches_derived
 assert_pure_kernel cosmic_horizon_bousso_bound_log10_matches_derived
 assert_pure_kernel cosmic_horizon_bousso_bound_log10_matches_derived_tight
@@ -913,6 +984,8 @@ assert_pure_kernel bousso_bekenstein_astro_smbh_saturation_matches_derived
 assert_pure_kernel bousso_universe_entropy_headroom_matches_derived
 assert_pure_kernel bousso_hawking_merger_superadditivity_and_scaling_matches_derived
 assert_pure_kernel bousso_smbh_non_bh_complement_and_dS_gap_matches_derived
+assert_pure_kernel bousso_w15_horizon_area_entropy_ratio_and_bekenstein_matches_derived
+assert_pure_kernel bousso_w15_dS_horizon_area_and_worst_corner_margin_matches_derived
 
 end PhysProof
 
