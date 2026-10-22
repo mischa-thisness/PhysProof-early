@@ -629,12 +629,75 @@ theorem bd_2d_polynomial_generating_identity_matches_derived :
     simp [Measurement.interval, bd_2d_coeff_c2]
     norm_num
 
+/-- **4-element causal chain (`S = 6`) & 4-element causal diamond (`S = 24`) 2D Benincasa–Dowker action derived bridge
+    (`bd_2d_w20_four_element_chain_and_diamond_action_matches_derived`):**
+    1. A 4-element causal chain (`7` layer-0 pairs, `2` layer-1 pairs, `1` layer-2 pair) has 2D BD action
+       `7 * bdCoefficient 2 0 + 2 * bdCoefficient 2 1 + 1 * bdCoefficient 2 2 = 6 = (bd_2d_chain_action.value : ℝ)`,
+       matching the 2-element chain action and lying in `bd_2d_chain_action.interval`;
+    2. A 4-element causal diamond (`8` layer-0 pairs, `0` layer-1 pairs, `1` layer-2 pair) has 2D BD action
+       `8 * bdCoefficient 2 0 + 0 * bdCoefficient 2 1 + 1 * bdCoefficient 2 2 = 24 = 4 * (bd_2d_chain_action.value : ℝ)`;
+    3. Both `BD2DChainActionTest` and `BD2DCoeffC2Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bd_2d_w20_four_element_chain_and_diamond_action_matches_derived :
+    7 * bdCoefficient 2 0 + 2 * bdCoefficient 2 1 + 1 * bdCoefficient 2 2 =
+      (bd_2d_chain_action.value : ℝ) ∧
+    7 * bdCoefficient 2 0 + 2 * bdCoefficient 2 1 + 1 * bdCoefficient 2 2 ∈
+      bd_2d_chain_action.interval ∧
+    8 * bdCoefficient 2 0 + 0 * bdCoefficient 2 1 + 1 * bdCoefficient 2 2 =
+      4 * (bd_2d_chain_action.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_, bd2DChainActionTest_consistent, bd2DCoeffC2Test_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+
+/-- **General `(m+4)`-chain 2D BD linear action law, shifted quadratic form, and 1σ alternating-sum envelope
+    (`bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived`):**
+    1. For every `m : ℝ`, the `(m + 4)`-element chain layer counts `(2m + 7, m + 2, m + 1)` satisfy
+       `(2 * m + 7) * bdCoefficient 2 0 + (m + 2) * bdCoefficient 2 1 + (m + 1) * bdCoefficient 2 2 = 4 * m + (bd_2d_chain_action.value : ℝ)`;
+    2. Under the affine shift `x = (1 - y) / 2`, the 2D BD layer polynomial simplifies to the pure quadratic
+       `bdCoefficient 2 0 * y ^ 2` for all `y : ℝ`;
+    3. Across `c₀ ∈ bd_2d_coeff_c0.interval`, `c₁ ∈ bd_2d_coeff_c1.interval`, `c₂ ∈ bd_2d_coeff_c2.interval`,
+       the alternating sum `c₀ - c₁ + c₂` lies in `Set.Icc (17997 / 1000 : ℝ) (18003 / 1000)`,
+       paired with `BD2DCoeffC0Test`, `BD2DCoeffC1Test`, and `BD2DCoeffC2Test` consistency. -/
+theorem bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived :
+    (∀ m : ℝ,
+      (2 * m + 7) * bdCoefficient 2 0 + (m + 2) * bdCoefficient 2 1 +
+        (m + 1) * bdCoefficient 2 2 =
+        4 * m + (bd_2d_chain_action.value : ℝ)) ∧
+    (∀ y : ℝ,
+      bdCoefficient 2 0 + bdCoefficient 2 1 * ((1 - y) / 2) +
+        bdCoefficient 2 2 * ((1 - y) / 2) ^ 2 =
+        bdCoefficient 2 0 * y ^ 2) ∧
+    (∀ c₀ ∈ bd_2d_coeff_c0.interval,
+      ∀ c₁ ∈ bd_2d_coeff_c1.interval,
+      ∀ c₂ ∈ bd_2d_coeff_c2.interval,
+        c₀ - c₁ + c₂ ∈ Set.Icc (17997 / 1000 : ℝ) (18003 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_,
+    bd2DCoeffC0Test_consistent, bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent⟩
+  · intro m
+    simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]
+    ring
+  · intro y
+    simp [bdCoefficient, bdCoefficient2d]
+    ring
+  · intro c₀ hc₀ c₁ hc₁ c₂ hc₂
+    simp only [Measurement.interval, bd_2d_coeff_c0, bd_2d_coeff_c1, bd_2d_coeff_c2,
+      Set.mem_Icc] at hc₀ hc₁ hc₂ ⊢
+    push_cast at hc₀ hc₁ hc₂
+    constructor <;> linarith [hc₀.1, hc₀.2, hc₁.1, hc₁.2, hc₂.1, hc₂.2]
+
 #check bd_2d_layer_moment_and_truncation_matches_derived
 #check bd_2d_chain_per_pair_scaling_matches_derived
 #check bd_2d_second_layer_moment_and_ratio_matches_derived
 #check bd_2d_n_pair_empty_interval_scaling_matches_derived
 #check bd_2d_three_element_chain_action_matches_derived
 #check bd_2d_polynomial_generating_identity_matches_derived
+#check bd_2d_w20_four_element_chain_and_diamond_action_matches_derived
+#check bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -654,6 +717,8 @@ assert_pure_kernel bd_2d_second_layer_moment_and_ratio_matches_derived
 assert_pure_kernel bd_2d_n_pair_empty_interval_scaling_matches_derived
 assert_pure_kernel bd_2d_three_element_chain_action_matches_derived
 assert_pure_kernel bd_2d_polynomial_generating_identity_matches_derived
+assert_pure_kernel bd_2d_w20_four_element_chain_and_diamond_action_matches_derived
+assert_pure_kernel bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
 
 end PhysProof
 

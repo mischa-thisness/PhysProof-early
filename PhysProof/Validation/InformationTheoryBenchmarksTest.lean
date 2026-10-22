@@ -902,6 +902,109 @@ theorem infobench_w16_qkd_headroom_and_quarter_qber_entropy_matches_derived :
     push_cast at hr
     constructor <;> linarith [hr.1, hr.2]
 
+/-- **Shor–Preskill key-rate difference law & `e = 1/8` (`12.5%`) above-threshold QBER bracket derived bridge
+    (`infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived`):**
+    1. For all `e₁ e₂ r₁ r₂ e : ℝ`,
+       `infobench_shorPreskillKeyRate e₁ - infobench_shorPreskillKeyRate e₂ = 2 * (infobench_binaryEntropyBits e₂ - infobench_binaryEntropyBits e₁)`
+       and `infobench_w16_qkdHeadroom r₁ e - infobench_w16_qkdHeadroom r₂ e = r₂ - r₁`;
+    2. At `p = 1 / 8` (`12.5%` QBER, just above the `11.0%` Shor–Preskill threshold),
+       `infobench_binaryEntropyBits (1 / 8) = 3 - (7 / 8) * Real.logb 2 7`;
+    3. Via `2¹⁴ = 16384 < 16807 = 7⁵` and `7⁶ = 117649 < 131072 = 2¹⁷` (`14 / 5 < log₂ 7 < 17 / 6`),
+       `infobench_binaryEntropyBits (1 / 8) ∈ Set.Icc (25 / 48 : ℝ) (11 / 20)` (`[0.5208, 0.550]` bits)
+       and `infobench_shorPreskillKeyRate (1 / 8) ∈ Set.Icc (-1 / 10 : ℝ) (-1 / 24)` (`< 0`);
+    4. Both `MiciusQKDTest` and `HolevoQubitTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived :
+    (∀ e₁ e₂ : ℝ,
+      infobench_shorPreskillKeyRate e₁ - infobench_shorPreskillKeyRate e₂ =
+        2 * (infobench_binaryEntropyBits e₂ - infobench_binaryEntropyBits e₁)) ∧
+    (∀ r₁ r₂ e : ℝ,
+      infobench_w16_qkdHeadroom r₁ e - infobench_w16_qkdHeadroom r₂ e = r₂ - r₁) ∧
+    infobench_binaryEntropyBits (1 / 8) = 3 - (7 / 8 : ℝ) * Real.logb 2 7 ∧
+    infobench_binaryEntropyBits (1 / 8) ∈ Set.Icc (25 / 48 : ℝ) (11 / 20) ∧
+    infobench_shorPreskillKeyRate (1 / 8) ∈ Set.Icc (-1 / 10 : ℝ) (-1 / 24) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  have hlog2_one := holevo_qubit_ceiling_eq_log2_dim
+  have hlog_eighth : Real.logb 2 (1 / 8 : ℝ) = -3 := by
+    rw [show (1 / 8 : ℝ) = ((2 : ℝ) ^ (3 : ℕ))⁻¹ by norm_num,
+        Real.logb_inv, Real.logb_pow, hlog2_one]
+    norm_num
+  have hlog_7_8 : Real.logb 2 (1 - 1 / 8 : ℝ) = Real.logb 2 7 - 3 := by
+    rw [show (1 - 1 / 8 : ℝ) = (7 : ℝ) / (2 : ℝ) ^ (3 : ℕ) by norm_num,
+        Real.logb_div (by norm_num) (by norm_num), Real.logb_pow, hlog2_one]
+    ring
+  have hH_eighth : infobench_binaryEntropyBits (1 / 8) = 3 - (7 / 8 : ℝ) * Real.logb 2 7 := by
+    unfold infobench_binaryEntropyBits
+    rw [hlog_eighth, hlog_7_8]
+    ring
+  have hlog7_lo : (14 / 5 : ℝ) < Real.logb 2 7 := by
+    have hpow14 : Real.logb 2 ((2 : ℝ) ^ (14 : ℕ)) = 14 := by
+      rw [Real.logb_pow, hlog2_one]; norm_num
+    have hpow5 : Real.logb 2 ((7 : ℝ) ^ (5 : ℕ)) = 5 * Real.logb 2 7 := by
+      rw [Real.logb_pow]; norm_num
+    have hlt : Real.logb 2 ((2 : ℝ) ^ (14 : ℕ)) < Real.logb 2 ((7 : ℝ) ^ (5 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    linarith
+  have hlog7_hi : Real.logb 2 7 < 17 / 6 := by
+    have hpow17 : Real.logb 2 ((2 : ℝ) ^ (17 : ℕ)) = 17 := by
+      rw [Real.logb_pow, hlog2_one]; norm_num
+    have hpow6 : Real.logb 2 ((7 : ℝ) ^ (6 : ℕ)) = 6 * Real.logb 2 7 := by
+      rw [Real.logb_pow]; norm_num
+    have hlt : Real.logb 2 ((7 : ℝ) ^ (6 : ℕ)) < Real.logb 2 ((2 : ℝ) ^ (17 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    linarith
+  refine ⟨?_, ?_, hH_eighth, ?_, ?_, miciusQKDTest_consistent, holevoQubitTest_consistent⟩
+  · intro e₁ e₂; unfold infobench_shorPreskillKeyRate; ring
+  · intro r₁ r₂ e; unfold infobench_w16_qkdHeadroom; ring
+  · rw [hH_eighth, Set.mem_Icc]
+    constructor <;> linarith [hlog7_lo, hlog7_hi]
+  · unfold infobench_shorPreskillKeyRate
+    rw [hH_eighth, Set.mem_Icc]
+    constructor <;> linarith [hlog7_lo, hlog7_hi]
+
+/-- **Shannon–Hartley bandwidth additivity & V.92 53 kbps / 56 kbps excess-rate envelope derived bridge
+    (`infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived`):**
+    1. For all `B₁ B₂ snr : ℝ`, `infobench_shannonCapacity (B₁ + B₂) snr = infobench_shannonCapacity B₁ snr + infobench_shannonCapacity B₂ snr`,
+       and at `snr = 1`, `infobench_shannonCapacity B 1 = B * (holevo_qubit_bound.value : ℝ)`;
+    2. At the PSTN `3000 Hz`, `S/N = 10⁵` benchmark, the V.92 `53 kbps` rate excess
+       `53000 - infobench_shannonCapacity 3000 (10 ^ 5)` lies in `Set.Icc (2000 : ℝ) 5000`,
+       and the `56 kbps` analog line-rate ratio `56000 / infobench_shannonCapacity 3000 (10 ^ 5)`
+       lies in `Set.Icc (56 / 51 : ℝ) (7 / 6)`;
+    3. Across `v ∈ shannon_hartley_v92.interval` (`[0.96, 1.16]`), the implied PSTN rate
+       `v * infobench_shannonCapacity 3000 (10 ^ 5)` lies in `Set.Icc (46080 : ℝ) 59160`;
+    4. Both `ShannonHartleyV92Test` and `HolevoQubitTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived :
+    (∀ B₁ B₂ snr : ℝ,
+      infobench_shannonCapacity (B₁ + B₂) snr =
+        infobench_shannonCapacity B₁ snr + infobench_shannonCapacity B₂ snr) ∧
+    (∀ B : ℝ, infobench_shannonCapacity B 1 = B * (holevo_qubit_bound.value : ℝ)) ∧
+    (53000 : ℝ) - infobench_shannonCapacity 3000 (10 ^ 5) ∈ Set.Icc (2000 : ℝ) 5000 ∧
+    (56000 : ℝ) / infobench_shannonCapacity 3000 (10 ^ 5) ∈ Set.Icc (56 / 51 : ℝ) (7 / 6) ∧
+    (∀ v ∈ shannon_hartley_v92.interval,
+      v * infobench_shannonCapacity 3000 (10 ^ 5) ∈ Set.Icc (46080 : ℝ) 59160) ∧
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  have henv := infobench_shannon_capacity_envelope_matches_derived
+  have hC := henv.1
+  simp only [Set.mem_Ioo] at hC
+  have hC_pos : (0 : ℝ) < infobench_shannonCapacity 3000 (10 ^ 5) := by linarith
+  refine ⟨?_, ?_, ?_, ?_, ?_, shannonHartleyV92Test_consistent, holevoQubitTest_consistent⟩
+  · intro B₁ B₂ snr; unfold infobench_shannonCapacity; ring
+  · intro B
+    unfold infobench_shannonCapacity
+    rw [show (1 + 1 : ℝ) = 2 by norm_num, holevo_qubit_ceiling_eq_log2_dim,
+        holevo_qubit_bound_value]
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hC.1, hC.2]
+  · rw [Set.mem_Icc]
+    constructor
+    · rw [div_le_div_iff₀ (by norm_num) hC_pos]; linarith [hC.2]
+    · rw [div_le_div_iff₀ hC_pos (by norm_num)]; linarith [hC.1]
+  · intro v hv
+    simp only [Measurement.interval, shannon_hartley_v92, Set.mem_Icc] at hv ⊢
+    push_cast at hv
+    constructor <;> nlinarith [hv.1, hv.2, hC.1, hC.2]
+
 #check infobench_shannonCapacity
 #check infobench_binaryEntropyBits
 #check infobench_shorPreskillKeyRate
@@ -915,6 +1018,8 @@ theorem infobench_w16_qkd_headroom_and_quarter_qber_entropy_matches_derived :
 #check infobench_shannon_bandwidth_scaling_and_v92_margin_matches_derived
 #check infobench_w16_spectral_efficiency_factoring_and_pstn_band_matches_derived
 #check infobench_w16_qkd_headroom_and_quarter_qber_entropy_matches_derived
+#check infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived
+#check infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -935,6 +1040,8 @@ assert_pure_kernel infobench_binary_entropy_symmetry_and_quarter_qber_matches_de
 assert_pure_kernel infobench_shannon_bandwidth_scaling_and_v92_margin_matches_derived
 assert_pure_kernel infobench_w16_spectral_efficiency_factoring_and_pstn_band_matches_derived
 assert_pure_kernel infobench_w16_qkd_headroom_and_quarter_qber_entropy_matches_derived
+assert_pure_kernel infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived
+assert_pure_kernel infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived
 
 end PhysProof
 

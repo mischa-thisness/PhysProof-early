@@ -784,18 +784,99 @@ theorem cqft_val_bakry_emery_difference_and_kp_scale_margin_matches_derived :
     rw [hlog8, Set.mem_Icc]
     constructor <;> linarith [hl, hu]
 
+/-- **2D Yang–Mills SU(N) rank-step recurrence, Kotecký–Preiss multiplicative margin additivity, and `kpMargin 4 16` bracket match derived formulas.**
+    Proves `massGap_2D_SUN g (N + 1) - massGap_2D_SUN g N = g ^ 2 / 2` and
+    `killingFormCoefficient_SUN (N + 1) - killingFormCoefficient_SUN N = 2` for all `g : ℝ`, `N : ℕ`,
+    pins `massGap_2D_SUN 1 5 = 5 / 2` and `massGap_2D_SUN 1 6 = 3`,
+    proves `kpMargin (α₁ + α₂) (C₁ * C₂) = kpMargin α₁ C₁ + kpMargin α₂ C₂` for `0 < C₁, C₂`,
+    and brackets `kpMargin 4 16 = 4 - 4 ln 2 ∈ [1227 / 1000, 1228 / 1000]`. -/
+theorem cqft_val_w20_haar_fourth_moment_step_and_kp_scale_additivity_matches_derived :
+    (∀ (g : ℝ) (N : ℕ),
+      massGap_2D_SUN g (N + 1) - massGap_2D_SUN g N = g ^ 2 / 2 ∧
+      killingFormCoefficient_SUN (N + 1) - killingFormCoefficient_SUN N = 2) ∧
+    massGap_2D_SUN 1 5 = 5 / 2 ∧
+    massGap_2D_SUN 1 6 = 3 ∧
+    (∀ α₁ α₂ C₁ C₂ : ℝ, 0 < C₁ → 0 < C₂ →
+      kpMargin (α₁ + α₂) (C₁ * C₂) = kpMargin α₁ C₁ + kpMargin α₂ C₂) ∧
+    kpMargin 4 16 ∈ Set.Icc (1227 / 1000 : ℝ) (1228 / 1000) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hlog16 : Real.log (16 : ℝ) = 4 * Real.log 2 := by
+    rw [show (16 : ℝ) = (2 : ℝ) ^ (4 : ℕ) by norm_num, Real.log_pow]
+    push_cast; ring
+  refine ⟨?_,
+    by unfold massGap_2D_SUN; norm_num,
+    by unfold massGap_2D_SUN; norm_num,
+    ?_, ?_⟩
+  · intro g N
+    unfold massGap_2D_SUN killingFormCoefficient_SUN
+    push_cast
+    constructor <;> ring
+  · intro α₁ α₂ C₁ C₂ hC₁ hC₂
+    unfold kpMargin
+    rw [Real.log_mul (ne_of_gt hC₁) (ne_of_gt hC₂)]
+    ring
+  · unfold kpMargin
+    rw [hlog16, Set.mem_Icc]
+    constructor <;> linarith [hl, hu]
+
+/-- **SU(2) Casimir second finite difference, SU(6) beta-coefficient bracket and Lie invariants, and `kpMargin (5/2) 4` bracket match derived formulas.**
+    Proves `quadraticCasimir_SU2 (j + 2) - 2 * quadraticCasimir_SU2 (j + 1) + quadraticCasimir_SU2 j = 2`
+    and `quadraticCasimir_SU2 (j + 2) - quadraticCasimir_SU2 j = 4 * (j : ℝ) + 6` for all `j : ℕ`,
+    proves `betaCoefficient_SUN 6 = 3 * betaCoefficient_SUN 2` with `betaCoefficient_SUN 6 ∈ [13929 / 100000, 13935 / 100000]`,
+    evaluates `bakryEmeryCurvature_SUN 6 = 3 / 2`, `killingFormCoefficient_SUN 6 = 12`, and `quadraticCasimir_SU2 5 = 30`,
+    and brackets `kpMargin (5 / 2) 4 ∈ [1113 / 1000, 1114 / 1000]`. -/
+theorem cqft_val_w20_casimir_second_difference_and_sun_invariant_ratios_matches_derived :
+    (∀ j : ℕ,
+      quadraticCasimir_SU2 (j + 2) - 2 * quadraticCasimir_SU2 (j + 1) + quadraticCasimir_SU2 j = 2 ∧
+      quadraticCasimir_SU2 (j + 2) - quadraticCasimir_SU2 j = 4 * (j : ℝ) + 6) ∧
+    betaCoefficient_SUN 6 = 3 * betaCoefficient_SUN 2 ∧
+    betaCoefficient_SUN 6 ∈ Set.Icc (13929 / 100000 : ℝ) (13935 / 100000) ∧
+    bakryEmeryCurvature_SUN 6 = 3 / 2 ∧
+    killingFormCoefficient_SUN 6 = 12 ∧
+    quadraticCasimir_SU2 5 = 30 ∧
+    kpMargin (5 / 2) 4 ∈ Set.Icc (1113 / 1000 : ℝ) (1114 / 1000) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hlog4 : Real.log (4 : ℝ) = 2 * Real.log 2 := by
+    rw [show (4 : ℝ) = (2 : ℝ) ^ (2 : ℕ) by norm_num, Real.log_pow]
+    push_cast; ring
+  have h62 : betaCoefficient_SUN 6 = 3 * betaCoefficient_SUN 2 := by
+    unfold betaCoefficient_SUN
+    push_cast
+    ring
+  refine ⟨?_, h62, ?_,
+    by unfold bakryEmeryCurvature_SUN; norm_num,
+    by unfold killingFormCoefficient_SUN; norm_num,
+    by unfold quadraticCasimir_SU2; norm_num,
+    ?_⟩
+  · intro j
+    unfold quadraticCasimir_SU2
+    push_cast
+    constructor <;> ring
+  · rw [Set.mem_Icc]
+    exact ⟨by linarith [betaCoefficient_SU2_in_band.1, h62],
+           by linarith [betaCoefficient_SU2_in_band.2, h62]⟩
+  · unfold kpMargin
+    rw [hlog4, Set.mem_Icc]
+    constructor <;> linarith [hl, hu]
+
 #check @cqft_val_beta_su3_and_ratio_matches_derived
 #check @cqft_val_casimir_haar_and_kp_matches_derived
 #check @cqft_val_mass_gap_coupling_scaling_matches_derived
 #check @cqft_val_gut_su5_and_balaban_3d_4d_matches_derived
 #check @cqft_val_su4_beta_curvature_and_casimir_spectrum_matches_derived
 #check @cqft_val_bakry_emery_difference_and_kp_scale_margin_matches_derived
+#check @cqft_val_w20_haar_fourth_moment_step_and_kp_scale_additivity_matches_derived
+#check @cqft_val_w20_casimir_second_difference_and_sun_invariant_ratios_matches_derived
 assert_pure_kernel cqft_val_beta_su3_and_ratio_matches_derived
 assert_pure_kernel cqft_val_casimir_haar_and_kp_matches_derived
 assert_pure_kernel cqft_val_mass_gap_coupling_scaling_matches_derived
 assert_pure_kernel cqft_val_gut_su5_and_balaban_3d_4d_matches_derived
 assert_pure_kernel cqft_val_su4_beta_curvature_and_casimir_spectrum_matches_derived
 assert_pure_kernel cqft_val_bakry_emery_difference_and_kp_scale_margin_matches_derived
+assert_pure_kernel cqft_val_w20_haar_fourth_moment_step_and_kp_scale_additivity_matches_derived
+assert_pure_kernel cqft_val_w20_casimir_second_difference_and_sun_invariant_ratios_matches_derived
 
 example : 0 < kpMargin 2 4 :=
   cqft_val_curvature_and_rg_scaling_matches_derived.2.2.2
