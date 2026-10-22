@@ -814,4 +814,70 @@ theorem spec_s990_naive_vs_reduced_mass_residual_ratio_matches_derived :
 #check spec_s990_naive_vs_reduced_mass_residual_ratio_matches_derived
 assert_pure_kernel spec_s990_naive_vs_reduced_mass_residual_ratio_matches_derived
 
+/-- **Three-step Ritz-Rydberg cascade (`1→2→3→4`) and `1S–4S` / `2S–4S` ratios (`5/4` and `1/4`) match Bohr spectroscopy.**
+    Proves that for any Rydberg scale `R`, the Lyman-alpha (`1→2`), Balmer-alpha (`2→3`),
+    and Paschen-alpha (`3→4`) transitions sum to the `1→4` transition (`3/4 + 5/36 + 7/144 = 15/16`),
+    and that `rydbergTransition R 1 4 = (5 / 4) * rydbergTransition R 1 2` while
+    `rydbergTransition R 2 4 = (1 / 4) * rydbergTransition R 1 2`, conjoined with
+    `TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)`. -/
+theorem spec_s994_lyman_balmer_paschen_cascade_and_ratios_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 1 2 (by norm_num) (by norm_num) +
+        rydbergTransition R 2 3 (by norm_num) (by norm_num) +
+        rydbergTransition R 3 4 (by norm_num) (by norm_num) =
+      rydbergTransition R 1 4 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 1 4 (by norm_num) (by norm_num) =
+        (5 / 4 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 2 4 (by norm_num) (by norm_num) =
+        (1 / 4 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_, ?_, hydrogen1S2STest_consistent⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+
+#check spec_s994_lyman_balmer_paschen_cascade_and_ratios_matches_derived
+assert_pure_kernel spec_s994_lyman_balmer_paschen_cascade_and_ratios_matches_derived
+
+/-- **Nuclear-recoil shift decomposition (`≈ 1.343 THz`) and `2.0 × 10⁹`-sigma QED resolution match 1S–2S data.**
+    Proves the exact decomposition `(rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) -
+    (hydrogen_1s_2s.value - reducedMassPrediction_1s_2s) = rydbergPrediction_1s_2s - hydrogen_1s_2s.value`,
+    brackets the pure nuclear-recoil shift `rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s`
+    in `(1343 GHz, 1344 GHz)`, and brackets the post-recoil QED residual in
+    `(2.0 × 10⁹ * σ, 2.1 × 10⁹ * σ)` (`σ = 11 Hz`) alongside `hydrogen1S2STest_consistent`. -/
+theorem spec_s994_recoil_shift_decomposition_and_sub_10hz_precision_matches_derived :
+    (rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) -
+      (hydrogen_1s_2s.value - reducedMassPrediction_1s_2s) =
+      rydbergPrediction_1s_2s - hydrogen_1s_2s.value ∧
+    (1343 * 10 ^ 9 : ℚ) < rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s ∧
+    rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s < 1344 * 10 ^ 9 ∧
+    20 * 10 ^ 8 * hydrogen_1s_2s.uncertainty <
+      hydrogen_1s_2s.value - reducedMassPrediction_1s_2s ∧
+    hydrogen_1s_2s.value - reducedMassPrediction_1s_2s <
+      21 * 10 ^ 8 * hydrogen_1s_2s.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨by ring, ?_, ?_, ?_, ?_, hydrogen1S2STest_consistent⟩
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, proton_electron_mass_ratio]
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, proton_electron_mass_ratio]
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, hydrogen_1s_2s, proton_electron_mass_ratio]
+  · unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+    norm_num [rydbergFrequency, hydrogen_1s_2s, proton_electron_mass_ratio]
+
+#check spec_s994_recoil_shift_decomposition_and_sub_10hz_precision_matches_derived
+assert_pure_kernel spec_s994_recoil_shift_decomposition_and_sub_10hz_precision_matches_derived
+
 end PhysProof

@@ -589,4 +589,62 @@ theorem h2026_s990_dirac_decomposition_and_band_gaps_matches_derived :
 #check h2026_s990_dirac_decomposition_and_band_gaps_matches_derived
 assert_pure_kernel h2026_s990_dirac_decomposition_and_band_gaps_matches_derived
 
+/-- **Post-Dirac QED + proton-size shift (`29.974 MHz`) and `> 99.4%` Dirac fine-structure share of the post-Bohr `2S–6P` residual match 2026 spectroscopy.**
+    Proves that the gap from the upper edge of `hydrogenDiracBand` (`730690218636790 Hz`) to
+    `hydrogen_2s_6p_2026.value` equals `29974000 Hz` (`29.974 MHz`), that the Dirac shift from
+    the upper edge of `hydrogenLeadingBand` (`19728491305496152 / 27 Hz`) to the lower edge of
+    `hydrogenDiracBand` (`730690218636765 Hz`) equals `144597696503 / 27 Hz` (`∈ (5.355470240 GHz, 5.355470241 GHz)`),
+    and that this Dirac shift accounts for more than `994 / 1000` of the central post-Bohr
+    residual `145406995186 / 27 Hz`, conjoined with `hydrogen2026_refutes_dirac_band` and
+    `HydrogenCorrectionCertificate`. -/
+theorem h2026_s994_post_dirac_residual_and_dirac_shift_ratio_matches_derived :
+    (hydrogen_2s_6p_2026.value : ℝ) - 730690218636790 = 29974000 ∧
+    (730690218636765 : ℝ) - 19728491305496152 / 27 = 144597696503 / 27 ∧
+    (5355470240 : ℝ) < (730690218636765 : ℝ) - 19728491305496152 / 27 ∧
+    (730690218636765 : ℝ) - 19728491305496152 / 27 < 5355470241 ∧
+    (994 / 1000 : ℝ) < (144597696503 / 27 : ℝ) / (145406995186 / 27) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand ∧
+    HydrogenCorrectionCertificate := by
+  refine ⟨by norm_num [hydrogen_2s_6p_2026],
+          by norm_num,
+          by norm_num,
+          by norm_num,
+          by norm_num,
+          hydrogen2026_refutes_dirac_band,
+          hydrogen_correction_certificate⟩
+
+#check h2026_s994_post_dirac_residual_and_dirac_shift_ratio_matches_derived
+assert_pure_kernel h2026_s994_post_dirac_residual_and_dirac_shift_ratio_matches_derived
+
+/-- **Exact `8/27` Bohr cancellation, central `145406995186 / 27 Hz` post-Bohr excess, and Dirac-to-leading band-width ratio (`135 / 32`) match 2026 `2S–6P` data.**
+    Proves that `rydbergTransition R 2 6 - (8 / 27) * rydbergTransition R 1 2 = 0` for any
+    Rydberg scale `R`, pins the exact central post-Bohr excess
+    `(hydrogen_2s_6p_2026.value : ℝ) - (8 / 27) * hydrogen_1s_2s.value = 145406995186 / 27`,
+    pins the ratio of the `hydrogenDiracBand` width (`25 Hz`) to the `hydrogenLeadingBand` width
+    (`160 / 27 Hz`) at `135 / 32`, and proves that the relative uncertainty of `hydrogen_2s_6p_2026`
+    exceeds `147` times that of `hydrogen_1s_2s`. -/
+theorem h2026_s994_balmer_2s_6p_to_1s_2s_exact_deviation_and_width_ratio_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 2 6 (by norm_num) (by norm_num) -
+        (8 / 27 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num) = 0) ∧
+    (hydrogen_2s_6p_2026.value : ℝ) - (8 / 27) * (hydrogen_1s_2s.value : ℝ) =
+      145406995186 / 27 ∧
+    ((730690218636790 : ℝ) - 730690218636765) /
+      ((19728491305496152 / 27 : ℝ) - 19728491305495992 / 27) = 135 / 32 ∧
+    147 * (hydrogen_1s_2s.uncertainty / hydrogen_1s_2s.value) <
+      hydrogen_2s_6p_2026.uncertainty / hydrogen_2s_6p_2026.value ∧
+    HydrogenCorrectionCertificate := by
+  refine ⟨?_,
+          by norm_num [hydrogen_2s_6p_2026, hydrogen_1s_2s],
+          by norm_num,
+          by norm_num [hydrogen_2s_6p_2026, hydrogen_1s_2s],
+          hydrogen_correction_certificate⟩
+  intro R
+  unfold rydbergTransition
+  norm_num
+  ring
+
+#check h2026_s994_balmer_2s_6p_to_1s_2s_exact_deviation_and_width_ratio_matches_derived
+assert_pure_kernel h2026_s994_balmer_2s_6p_to_1s_2s_exact_deviation_and_width_ratio_matches_derived
+
 end PhysProof
