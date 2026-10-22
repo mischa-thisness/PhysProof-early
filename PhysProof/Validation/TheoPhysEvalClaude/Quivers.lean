@@ -369,12 +369,43 @@ theorem quiv_s989_first_step_ranks_and_involution_matches_derived :
         (exch 12 p7gAdjA, p7gRanksA)) := by
   decide
 
+/-- Across all three Seiberg-duality benchmark pairs (§7f, §7e, §7g), the total bifundamental
+arrow multiplicities `(adj.map List.sum).sum` transform from `(59, 1777, 136)` on the A-theories
+to `(75, 200, 81)` on the B-theories and match the total arrow counts of the fully mutated
+quivers `adjOf (mutateSeq n (exch n adjA, ranksA) seq).1`. -/
+theorem quiv_s993_total_arrow_counts_and_duality_conservation_matches_derived :
+    ((p7fAdjA.map List.sum).sum = 59 ∧ (p7fAdjB.map List.sum).sum = 75 ∧
+      ((adjOf (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) p7fSeq).1).map List.sum).sum = 75) ∧
+    ((p7eAdjA.map List.sum).sum = 1777 ∧ (p7eAdjB.map List.sum).sum = 200 ∧
+      ((adjOf (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) p7eSeq).1).map List.sum).sum = 200) ∧
+    ((p7gAdjA.map List.sum).sum = 136 ∧ (p7gAdjB.map List.sum).sum = 81 ∧
+      ((adjOf (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) p7gSeq).1).map List.sum).sum = 81) := by
+  rw [p7f_dual, p7e_dual, p7g_dual]
+  decide
+
+/-- After the first two Seiberg mutations of each duality sequence (`[2, 5]` for §7f, `[9, 8]`
+for §7e, `[7, 8]` for §7g), the updated gauge ranks at the second mutated node evaluate to `1`,
+`3`, and `5`, and every intermediate two-step quiver remains anomaly-free. -/
+theorem quiv_s993_second_step_ranks_and_anomaly_invariance_matches_derived :
+    ((mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) (p7fSeq.take 2)).2.getD 5 0 = 1 ∧
+      anomalyFree 14 (adjOf (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) (p7fSeq.take 2)).1)
+        (mutateSeq 14 (exch 14 p7fAdjA, p7fRanksA) (p7fSeq.take 2)).2 = true) ∧
+    ((mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) (p7eSeq.take 2)).2.getD 8 0 = 3 ∧
+      anomalyFree 13 (adjOf (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) (p7eSeq.take 2)).1)
+        (mutateSeq 13 (exch 13 p7eAdjA, p7eRanksA) (p7eSeq.take 2)).2 = true) ∧
+    ((mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) (p7gSeq.take 2)).2.getD 8 0 = 5 ∧
+      anomalyFree 12 (adjOf (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) (p7gSeq.take 2)).1)
+        (mutateSeq 12 (exch 12 p7gAdjA, p7gRanksA) (p7gSeq.take 2)).2 = true) := by
+  decide
+
 #check @quivers_mutated_ranks_matches_derived
 #check @quivers_duality_summary_matches_derived
 #check @quiv_w7_mutated_adjacency_matches_derived
 #check @quiv_w7_anomaly_preserved_after_mutation_matches_derived
 #check @quiv_s989_rank_sums_and_total_steps_matches_derived
 #check @quiv_s989_first_step_ranks_and_involution_matches_derived
+#check @quiv_s993_total_arrow_counts_and_duality_conservation_matches_derived
+#check @quiv_s993_second_step_ranks_and_anomaly_invariance_matches_derived
 
 example : p7fSeq.length + p7eSeq.length + p7gSeq.length = 40 := rfl
 
@@ -401,6 +432,8 @@ assert_no_sorry quiv_w7_mutated_adjacency_matches_derived
 assert_no_sorry quiv_w7_anomaly_preserved_after_mutation_matches_derived
 assert_no_sorry quiv_s989_rank_sums_and_total_steps_matches_derived
 assert_no_sorry quiv_s989_first_step_ranks_and_involution_matches_derived
+assert_no_sorry quiv_s993_total_arrow_counts_and_duality_conservation_matches_derived
+assert_no_sorry quiv_s993_second_step_ranks_and_anomaly_invariance_matches_derived
 assert_pure_kernel anomaly_free_7f
 assert_pure_kernel p7fPerm_isPerm
 assert_pure_kernel p7f_dual
@@ -422,5 +455,7 @@ assert_pure_kernel quiv_w7_mutated_adjacency_matches_derived
 assert_pure_kernel quiv_w7_anomaly_preserved_after_mutation_matches_derived
 assert_pure_kernel quiv_s989_rank_sums_and_total_steps_matches_derived
 assert_pure_kernel quiv_s989_first_step_ranks_and_involution_matches_derived
+assert_pure_kernel quiv_s993_total_arrow_counts_and_duality_conservation_matches_derived
+assert_pure_kernel quiv_s993_second_step_ranks_and_anomaly_invariance_matches_derived
 
 end PhysProof.Validation.TheoPhysEvalClaude.Quivers
