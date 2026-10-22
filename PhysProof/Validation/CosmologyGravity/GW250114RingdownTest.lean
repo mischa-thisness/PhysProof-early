@@ -735,6 +735,77 @@ theorem gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived :
     gw250114IMRMassTest_consistent,
     gw250114IMRSpinTest_consistent⟩
 
+/-- Reconstructed ringdown observable `obs = kerr * (1 + δ)` from Kerr baseline `kerr`
+    and fractional deviation `δ`. -/
+noncomputable def ringdown_s995_reconstructedObservable (kerr δ : ℝ) : ℝ :=
+  kerr * (1 + δ)
+
+/-- Dimensionless ratio `γ / f = (1 / τ) / f` of QNM damping rate to oscillation frequency. -/
+noncomputable def ringdown_s995_dampingToFreqRatio (f tau : ℝ) : ℝ :=
+  ringdown_w4_dampingRate tau / f
+
+/-- **Derived Kerr baseline inversion and GW250114 `1σ` interval enclosure.**
+    Proves that `ringdown_s995_reconstructedObservable kerr (kerrFractionalDeviation obs kerr) = obs`
+    for all `kerr ≠ 0`, and that the reconstructed Kerr GR baseline frequency
+    `f_220 / (1 + δf_220) = 4195 / 17` Hz (`≈ 246.76` Hz) and damping time
+    `τ_220 / (1 + δτ_220) = 409 / 99000` s (`≈ 4.131` ms) both lie inside their respective
+    measured `1σ` intervals `gw250114_f_220.interval` and `gw250114_tau_220.interval`,
+    with `GW250114F220Test` and `GW250114Tau220Test` consistent. -/
+theorem gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived :
+    (∀ obs kerr : ℝ, kerr ≠ 0 →
+      ringdown_s995_reconstructedObservable kerr (kerrFractionalDeviation obs kerr) = obs) ∧
+    ((gw250114_f_220.value : ℝ) / (1 + gw250114_delta_f_220.value) = 4195 / 17 ∧
+     ((4195 / 17 : ℝ) ∈ Set.Icc (2467 / 10 : ℝ) (2468 / 10)) ∧
+     ((gw250114_f_220.value : ℝ) / (1 + gw250114_delta_f_220.value)) ∈
+       gw250114_f_220.interval) ∧
+    ((gw250114_tau_220.value : ℝ) / (1 + gw250114_delta_tau_220.value) = 409 / 99000 ∧
+     ((409 / 99000 : ℝ) ∈ Set.Icc (413 / 100000 : ℝ) (414 / 100000)) ∧
+     ((gw250114_tau_220.value : ℝ) / (1 + gw250114_delta_tau_220.value)) ∈
+       gw250114_tau_220.interval) ∧
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) := by
+  refine ⟨?_,
+          ⟨by norm_num [gw250114_f_220, gw250114_delta_f_220],
+           by rw [Set.mem_Icc]; norm_num,
+           by rw [Measurement.interval, Set.mem_Icc]; norm_num [gw250114_f_220, gw250114_delta_f_220]⟩,
+          ⟨by norm_num [gw250114_tau_220, gw250114_delta_tau_220],
+           by rw [Set.mem_Icc]; norm_num,
+           by rw [Measurement.interval, Set.mem_Icc]; norm_num [gw250114_tau_220, gw250114_delta_tau_220]⟩,
+          gw250114F220Test_consistent,
+          gw250114Tau220Test_consistent⟩
+  intro obs kerr hkerr
+  unfold ringdown_s995_reconstructedObservable kerrFractionalDeviation
+  field_simp [hkerr]
+  ring
+
+/-- **Derived QNM damping-to-frequency ratio reciprocity and GW250114 central bracket.**
+    Proves that for any non-vanishing frequency `f` and damping time `τ`,
+    `ringdown_s995_dampingToFreqRatio f τ = ringdown_w4_wavePeriod f / τ` and
+    `ringdown_w5_qnmCycles f τ * ringdown_s995_dampingToFreqRatio f τ = 1`, evaluates the
+    GW250114 central ratio `γ_220 / f_220 = 1000000 / 1029453 ∈ [0.971, 0.972]`, and
+    certifies `GW250114DeltaF220Test` and `GW250114DeltaTau220Test` consistency. -/
+theorem gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived :
+    (∀ f tau : ℝ, f ≠ 0 → tau ≠ 0 →
+      ringdown_s995_dampingToFreqRatio f tau = ringdown_w4_wavePeriod f / tau ∧
+      ringdown_w5_qnmCycles f tau * ringdown_s995_dampingToFreqRatio f tau = 1) ∧
+    ringdown_s995_dampingToFreqRatio (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) =
+      1000000 / 1029453 ∧
+    ringdown_s995_dampingToFreqRatio (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) ∈
+      Set.Icc (971 / 1000 : ℝ) (972 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) := by
+  refine ⟨?_,
+          by norm_num [ringdown_s995_dampingToFreqRatio, ringdown_w4_dampingRate,
+                       gw250114_f_220, gw250114_tau_220],
+          by rw [Set.mem_Icc]; norm_num [ringdown_s995_dampingToFreqRatio, ringdown_w4_dampingRate,
+                                         gw250114_f_220, gw250114_tau_220],
+          gw250114DeltaF220Test_consistent,
+          gw250114DeltaTau220Test_consistent⟩
+  intro f tau hf htau
+  unfold ringdown_s995_dampingToFreqRatio ringdown_w4_dampingRate
+    ringdown_w4_wavePeriod ringdown_w5_qnmCycles
+  constructor <;> (field_simp [hf, htau]; try ring)
+
 example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
   (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
 
@@ -747,6 +818,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check ringdown_w12_qualityFactor
 #check ringdown_w12_relativeUncertainty
 #check ringdown_w12_nullPull
+#check ringdown_s995_reconstructedObservable
+#check ringdown_s995_dampingToFreqRatio
 #check gw250114_kerr_221_null_matches_derived
 #check gw250114_kerr_tau220_null_matches_derived
 #check gw250114_imr_mass_spin_consistency_matches_derived
@@ -755,6 +828,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived
 #check gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived
 #check gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived
+#check gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived
+#check gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
@@ -765,6 +840,8 @@ assert_pure_kernel gw250114_qnm_220_period_and_damping_rate_matches_derived
 assert_pure_kernel gw250114_overtone_precision_hierarchy_and_null_boundary_matches_derived
 assert_pure_kernel gw250114_qnm_220_quality_factor_and_fractional_precision_matches_derived
 assert_pure_kernel gw250114_five_parameter_pull_and_imr_antisymmetry_matches_derived
+assert_pure_kernel gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_matches_derived
+assert_pure_kernel gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
 
 end PhysProof
 
