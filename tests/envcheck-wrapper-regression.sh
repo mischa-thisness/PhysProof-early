@@ -10,6 +10,10 @@ mkdir -p "$CASE_DIR/bin" "$CASE_DIR/scripts" \
     "$CASE_DIR/.lake/build/lib/lean" "$CASE_DIR/.lake/packages"
 cp "$REPO/scripts/envcheck.sh" "$CASE_DIR/scripts/envcheck.sh"
 cp "$REPO/scripts/lean4checker-revision" "$CASE_DIR/scripts/lean4checker-revision"
+# Force the legacy fallback without letting a real elan probe the fake
+# toolchain (which can attempt network access). Bundled mode has its own suite.
+printf '#!/usr/bin/env bash\nexit 1\n' > "$CASE_DIR/bin/elan"
+chmod +x "$CASE_DIR/bin/elan"
 export FIXTURE_CHECKER_REV=$(cat "$CASE_DIR/scripts/lean4checker-revision")
 cat > "$CASE_DIR/bin/git" <<'FAKEGIT'
 #!/usr/bin/env bash
@@ -174,7 +178,7 @@ grep -q TIMEOUT report
 
 # A real async cache miss must launch on a PATH with no setsid. Keep the
 # wrapper and process boundary real; only the expensive lake replay is fake.
-for command in bash cat sed flock python3 rm date grep head sleep nohup stat cut; do
+for command in bash cat sed flock python3 rm date grep head sleep nohup stat cut dirname; do
     ln -s "$(command -v "$command")" "$CASE_DIR/bin/$command"
 done
 export PATH="$CASE_DIR/bin"
