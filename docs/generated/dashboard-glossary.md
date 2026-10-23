@@ -9,7 +9,7 @@ Generated from `dashboard/src/data/glossary-entries.json`. Source reviews and br
 <p><strong>Example.</strong> For example, closing one tracked obligation updates its record; adding an untracked helper theorem does not add a closure.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/23f55276473459cb8f6e254bb9e7b3355ff48bdf/item/scripts/classify-proof-kind.py" rel="noopener" target="_blank">Authoritative source: scripts/classify-proof-kind.py</a></p><p>Related: <a href="#sorry-db">obligation ledger</a> · <a href="#honest-count">honest count</a> · <a href="#proof-kind">proof kinds</a> · <a href="#effort-protocol">effort protocol</a>.</p>
 
-Source reviewed 2026-10-08 at revision 23f552764734
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## honest-count framework {#honest-count}
 
@@ -18,7 +18,7 @@ Source reviewed 2026-10-08 at revision 23f552764734
 <p><strong>Example.</strong> A theorem that assumes its own conclusion is classified as specified, even when Lean accepts its proof term.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/23f55276473459cb8f6e254bb9e7b3355ff48bdf/item/scripts/classify-proof-kind.py" rel="noopener" target="_blank">Authoritative source: scripts/classify-proof-kind.py</a></p><p>Related: <a href="#sorry-db">obligation ledger</a> · <a href="#honest-count">honest count</a> · <a href="#proof-kind">proof kinds</a> · <a href="#effort-protocol">effort protocol</a>.</p>
 
-Source reviewed 2026-10-08 at revision 23f552764734
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## proof indigestion {#proof-indigestion}
 
@@ -107,7 +107,7 @@ Source review needs renewal · source changed: PhysProof/Validation/VericodingTe
 <p><strong>Example.</strong> A valid reduction that takes the desired conclusion as a premise is specified; a substantive proof can be genuine. Warrant-empty, inhabitation-only and sorry-transitive records are excluded from the headline.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/23f55276473459cb8f6e254bb9e7b3355ff48bdf/item/scripts/classify-proof-kind.py" rel="noopener" target="_blank">Authoritative source: scripts/classify-proof-kind.py</a></p><p>Related: <a href="#sorry-db">obligation ledger</a> · <a href="#honest-count">honest count</a> · <a href="#proof-kind">proof kinds</a> · <a href="#effort-protocol">effort protocol</a>.</p>
 
-Source reviewed 2026-10-08 at revision 23f552764734
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## sorry-transitive {#sorry-transitive}
 
@@ -117,7 +117,7 @@ Source reviewed 2026-10-08 at revision 23f552764734
 <p>Source: <code>docs/REPRODUCIBILITY.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The definition correctly distinguishes indirect sorry dependence from tokens in the consumer and distinguishes source inspection from replay.
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## conditional form {#conditional-form}
 
@@ -125,7 +125,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The definition correctly 
 <p>For example, from P and an available a one can prove ∃ x, P. This does not establish P. A flagged conditional lemma can be useful when its role is disclosed; the detector is a review aid rather than a complete semantic test.</p>
 <p>An inventory of supplied ingredients is useful, but it does not produce those ingredients. This analogy concerns the claim being made, not the validity of conditional reasoning.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The existential example and the empty-witness-type qualification are sound. Added the detector’s heuristic scope.
+Source review needs renewal · source changed: scripts/detect-conditional-form.py
 
 ## effort protocol {#effort-protocol}
 
@@ -143,7 +143,7 @@ Source reviewed 2026-10-08 at revision 23f552764734
 <p>Silent means unaccounted for in this bookkeeping, not undiscoverable or necessarily an invalid Lean theorem. Inspect the detector, source and disclosure before deciding the finding’s significance.</p>
 <p>Think of a test report whose issue has not yet reached the issue tracker: the first job is to reconcile and review the record.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed the analogy equating every detector flag with an established defect.
+Source review needs renewal · source changed: scripts/classify-proof-kind.py; source changed: scripts/register-axiom-discharged.py
 
 ## witness depth {#witness-depth}
 
@@ -1792,7 +1792,7 @@ Source review needs renewal · source changed: PhysProof/Physics/QFT/Axioms/Wigh
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py; source changed: PhysProof/Analysis/UnboundedOperator/Spectrum.lean
 
 ## OS reconstruction {#os-reconstruction}
 
@@ -2224,7 +2224,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p class="entry-references"><a href="https://arxiv.org/abs/2301.10063" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean
 
 ## Gaussian measure / generating functional {#gaussian-measure}
 
@@ -2982,7 +2982,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/ReversibleC
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## connected components / connectivity {#connectivity}
 
@@ -2992,7 +2992,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## Curry–Howard correspondence {#curry-howard}
 
@@ -3012,7 +3012,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Undirected simple union is explicit; combinatorial D−A, component zero multiplicity and second eigenvalue are separate from first positive eigenvalue.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## density matrix {#density-matrix}
 
@@ -3022,7 +3022,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Undirected simple union i
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; source changed: scripts/compute-universe-metrics.py
 
 ## von Neumann entropy {#vn-entropy}
 
@@ -3032,7 +3032,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarw
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; source changed: scripts/compute-universe-metrics.py
 
 ## quantum Darwinism {#quantum-darwinism}
 
@@ -3042,7 +3042,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarw
 <p>Source: <code>PhysProof/Foundations/QuantumDarwinism/Redundancy.lean</code></p>
 
 
-Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean; source changed: scripts/compute-universe-metrics.py
 
 ## objectivity bound {#objectivity-bound}
 
@@ -3058,7 +3058,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Made the bound about the 
 <p>A large reciprocal fraction suggests many small potential information-bearing fragments under suitable assumptions; the definition alone does not construct that many disjoint independent records. Empty qualifying sets and zero fractions require explicit nondegeneracy hypotheses in meaningful bounds.</p>
 <p>The dashboard separately uses a historical “redundancy” field for distinct recorded direct dependents of a graph node. That count measures graph reuse, not quantum information or independent confirmations.</p>
 
-Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean; source changed: scripts/compute-universe-metrics.py
 
 ## Cheeger inequality {#cheeger}
 
@@ -3066,7 +3066,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarw
 <p>This relates bottlenecks to spectral connectivity. The dashboard computes a combinatorial Laplacian instead, so its eigenvalue cannot be inserted into this formula without changing the normalization and constants.</p>
 <p>The inequality is about a specified graph. It does not grade proof quality or imply that every cut vertex produces a tiny eigenvalue.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Specified normalization and conductance convention; do not substitute the dashboard’s unnormalized λ2 into these constants.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## DAG (dependency graph) {#dependency-dag}
 
@@ -3074,7 +3074,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Specified normalization a
 <p>PhysProof’s curated module relationships, compiler reference edges and proof-term axiom closures are distinct evidence. The Atlas condenses strongly connected components when calculating depth.</p>
 <p>A drawn or curated edge is not by itself evidence that the kernel used that declaration; the provenance of the graph determines what its paths mean.</p>
 
-Source review needs renewal · source changed: scripts/build-proof-atlas.py
+Source review needs renewal · source changed: scripts/build-proof-atlas.py; source changed: scripts/compute-universe-metrics.py
 
 ## algebraic connectivity (Fiedler value) {#algebraic-connectivity}
 
@@ -3084,7 +3084,7 @@ Source review needs renewal · source changed: scripts/build-proof-atlas.py
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · λ2 counts zeros with multiplicity on the symmetrized graph; no cut-vertex inference is used.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## graph energy $E(G)$ {#graph-energy}
 
@@ -3093,7 +3093,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · λ2 counts zeros with mul
 <p>It aggregates the adjacency spectrum into one graph statistic. It is different from the Laplacian’s second eigenvalue and is not a physical energy measurement or a Lean theorem about the project.</p>
 <p>Intuition: one number summarizes the magnitudes in a spectrum. It does not by itself identify a bottleneck, prove robustness or measure scientific importance.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed misleading drum-loudness and literal physical-energy interpretation; retained the exact implemented statistic.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## articulation point / cut vertex {#articulation-point}
 
@@ -3103,7 +3103,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed misleading drum-l
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Vertex omission is tested by exact component counting, separately from floating-point spectral data.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## cross-entropy / KL divergence {#cross-entropy-kl}
 
@@ -3122,7 +3122,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Restored positivity assum
 <p>Source: <code>scripts/contagion-priority.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Estimate sums recorded blocked targets and reported contagion descendants; it does not check all residual proof obligations.
+Source review needs renewal · source changed: scripts/contagion-priority.py
 
 ## burndown {#burndown}
 
@@ -3141,7 +3141,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed guaranteed one-po
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md
+Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md; source changed: scripts/classify-proof-kind.py
 
 ## frontier / context (graph lenses) {#frontier-lens}
 
@@ -3331,7 +3331,7 @@ Source review needs renewal · source changed: dashboard/src/atlas/main.js
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## node temperature (T) — node metric {#node-temperature}
 
@@ -3341,7 +3341,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## spectral centrality (ε) — node metric {#spectral-centrality}
 
@@ -3350,7 +3350,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>It is not eigenvector, Katz or Fiedler-vector centrality. High degree identifies a hub by this measure, but does not establish that removing it disconnects the graph; articulation points are tested separately.</p>
 <p>Intuition: an airport with many routes is busy on the map. Whether it is the only bridge between regions is a different question.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed the unsupported inference that a high-degree node is probably a cut vertex.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## Shannon entropy (H) — token metric {#shannon-entropy-tokens}
 
@@ -3360,7 +3360,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed the unsupported i
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## Kolmogorov density (B/decl) — library metric {#kolmogorov-density}
 
@@ -3370,7 +3370,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>scripts/compute-universe-metrics.py</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: scripts/compute-universe-metrics.py
 
 ## PDG {#pdg}
 
@@ -3525,7 +3525,7 @@ Source review needs renewal · source changed: PhysProof/Axioms/MathLibDebt.lean
 <p>Source: <code>scripts/detect-axiom-discharge.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Definition and warning accurately distinguish conditional validity from proving an admitted assumption.
+Source review needs renewal · source changed: scripts/detect-axiom-discharge.py
 
 ## exfalso (vacuous close) {#exfalso}
 
@@ -3535,7 +3535,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Definition and warning ac
 <p>Source: <code>scripts/detect-exfalso-vacuous.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly treats exfalso as valid constructive reasoning and limits the audit concern to impossible substantive premises.
+Source review needs renewal · source changed: scripts/detect-exfalso-vacuous.py
 
 ## supersession {#supersession}
 
@@ -3602,7 +3602,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The reporting-convention 
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md
+Source review needs renewal · source changed: docs/DASHBOARD-GUIDE.md; source changed: scripts/compute-universe-metrics.py
 
 ## live feed / emission events {#live-feed}
 
@@ -3621,7 +3621,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Added current attribution
 <p>Source: <code>docs/REPRODUCIBILITY.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separates source graph estimates from loaded-environment closure evidence.
+Source review needs renewal · source changed: scripts/axiom-contagion.py
 
 ## integrity audit {#integrity}
 
@@ -3689,7 +3689,7 @@ Source reviewed 2026-10-13 at revision 359e06189ca4 · The generated snapshot ag
 <p>The temporal helper identifies the latest recorded session end from a dated <code>session_end</code> event or an explicit epoch on a session-end log record. Without valid evidence, the end time remains unknown. A reset countdown is not a measure of remaining intellectual work or authorization to stop.</p>
 <p>It is a clock and a bookmark, not a reliable measurement of progress.</p>
 
-Source review needs renewal · source changed: DIRECTIVES.md
+Source review needs renewal · source changed: scripts/temporal-check.sh; source changed: DIRECTIVES.md
 
 ## meta-review loop {#meta-review}
 
@@ -3734,7 +3734,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Narrowed absence findings
 <p>It is a plan to be revised as evidence changes, not proof that a selected statement is true or a license to reserve a session independently of the integrator.</p>
 <p>Like naming a destination before setting out, it helps explain a change of route without treating the original route as guaranteed.</p>
 
-Source review needs renewal · source changed: docs/COORDINATION.md
+Source review needs renewal · source changed: scripts/compose-briefing.py; source changed: docs/COORDINATION.md
 
 ## priority ranking {#priority-ranking}
 
@@ -3743,7 +3743,7 @@ Source review needs renewal · source changed: docs/COORDINATION.md
 <p>The numbers are planning weights, not probabilities of success or theorem truth. A high-ranked target still needs statement verification and a concrete proof plan.</p>
 <p>A work queue can prioritize repairing a foundation used by many other tasks, while remaining uncertain how hard the repair will be.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed certainty that ranking selects mathematically ready targets.
+Source review needs renewal · source changed: scripts/contagion-priority.py
 
 ## statement triage {#statement-triage}
 
@@ -3753,7 +3753,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed certainty that ra
 <p>Source: <code>scripts/validate-statements.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly treats regex patterns and VALID labels as advisory rather than theorem truth.
+Source review needs renewal · source changed: scripts/validate-statements.py
 
 ## triage verdict {#triage-verdict}
 
@@ -3763,7 +3763,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly treat
 <p>Source: <code>scripts/validate-statements.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Verdicts describe configured static evidence; the entry does not turn labels into kernel truth claims.
+Source review needs renewal · source changed: scripts/validate-statements.py
 
 ## tainted node {#tainted-node}
 
@@ -3875,7 +3875,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source review needs renewal · source changed: Makefile
+Source review needs renewal · source changed: scripts/proof-obligations.py; source changed: Makefile
 
 ## Lean 4 (proof assistant) {#lean4}
 
@@ -4748,7 +4748,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>A declaration depending on sorryAx remains conditional on that admitted axiom even when compilation succeeds. #print axioms is a dependency inspection; PhysProof’s ledger and scanners are separate tools whose coverage and freshness must be checked.</p>
 <p>A typed placeholder reserves the shape of an unfinished part. It is not the completed part, and a project log is not created by Lean’s kernel itself.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed automatic-ledger and unconditional logging guarantees.
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## term mode vs tactic mode ( by ) {#term-tactic-mode}
 
@@ -4980,7 +4980,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Checked component-wise ex
 <p>Source: <code>scripts/detect-exfalso-vacuous.py</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: scripts/detect-exfalso-vacuous.py
 
 ## change / convert / congr {#tactic-convert}
 
@@ -5609,7 +5609,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The declaration datatype 
 <p>Source: <code>scripts/classify-proof-kind.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly identifies intended-claim mismatch without condemning meaningful existence proofs.
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## Warrant-empty proof {#warrant-empty}
 
@@ -5619,7 +5619,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Source: <code>scripts/classify-proof-kind.py</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · The definition accurately separates refuted warrant from unproved but unrefuted premises. Evidence depends on the registry and census.
+Source review needs renewal · source changed: scripts/classify-proof-kind.py
 
 ## Source inspection {#source-inspection}
 
