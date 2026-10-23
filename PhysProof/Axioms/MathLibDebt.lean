@@ -2078,5 +2078,8 @@ theorem margolus_levitin_bare_positivity_yields_false
 assert_no_sorry margolus_levitin_bare_positivity_yields_false
 assert_not_axiom margolus_levitin_bare_positivity_yields_false uses
   margolus_levitin_action_lower_bound_axiom
+-- Since the 2026-10-22 retirement `margolus_levitin_action_lower_bound_axiom` is a theorem, so the
+-- `assert_not_axiom` pin above can no longer fail; the strict guard below carries the property now.
+assert_pure_kernel margolus_levitin_bare_positivity_yields_false
 
 end PhysProof.Axioms

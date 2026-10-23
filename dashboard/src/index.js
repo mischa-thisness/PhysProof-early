@@ -94,7 +94,7 @@ const securityHeaders = {
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
 };
 
 function withSecurityHeaders(headers) {
@@ -113,6 +113,16 @@ function withFramableSecurityHeaders(headers) {
     "X-Frame-Options": "SAMEORIGIN",
     "Content-Security-Policy": csp,
   };
+}
+
+// Argon-only variant: the PhysProof-Argon 3D client instantiates WebAssembly,
+// which script-src must allow explicitly. No other document on the site runs
+// WebAssembly, so the directive is added only to the Argon shell response
+// (integrator fix-forward on physproof-argon-3d-2026-10-22).
+function withArgonSecurityHeaders(headers) {
+  const csp = securityHeaders["Content-Security-Policy"]
+    .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'");
+  return { ...headers, ...securityHeaders, "Content-Security-Policy": csp };
 }
 
 // Standalone pages — the 13 papers, 4 essays and the glossary — carry 1118
@@ -237,7 +247,7 @@ export default {
       const isArgonHost = url.hostname.toLowerCase().startsWith('physproof-argon.');
       if (path === '/argon' || path === '/argon/' || (isArgonHost && (path === '/' || path === '/index.html') && !url.searchParams.has('classic'))) {
         const html = getArgonShellHtml();
-        const headers = withSecurityHeaders({
+        const headers = withArgonSecurityHeaders({
           'Content-Type': 'text/html; charset=utf-8',
           'Cache-Control': 'public, max-age=60, must-revalidate',
         });
