@@ -1,0 +1,31 @@
+{
+  "reviewer": "axiom_triage_analysis",
+  "reported_utc": "2026-10-23T03:42:45.519779+00:00",
+  "passed": true,
+  "source_commit": "22e5cc7b7167fd519bdba949706117501324ff13",
+  "read_only": true,
+  "build_jobs": 9217,
+  "source_inputs_exact_git_and_actual_metadata": 903,
+  "lean_inputs_with_fresh_ileans": 900,
+  "artifacts_rehashed": 7200,
+  "artifact_bytes": 4624550793,
+  "mismatches": 0,
+  "genuine_prior_metadata_sources": 772,
+  "validation_inputs_preserved": 142,
+  "changed_proof_source_hashes_reviewed": 14,
+  "original_target_types_exact": true,
+  "scalar_constructor_exact": true,
+  "remaining_scalar_axioms": [
+    "freeScalarField_locality_axiom"
+  ],
+  "project_axioms": 107,
+  "gap_argument_review": "Actual nonzero one-particle state yields above-gap projection; nonzero vacuum control excludes identity projection. Gap monotonicity and spectral-measure uniqueness transfer to actual Hamiltonian without spectral premises. Raw gap closure standard logical axioms; full-field theorem additionally retains exactly locality.",
+  "evidence_sha256": {
+    "full-build02.log": "1309c98e0460552ea899a72b3278e5a743b9cfa1b70874b69f67a95db8fd35e0",
+    "full-build02-result.json": "dae942ad2e500d7cff17bec4953c2d0de2af49a245dde8bfbfc383013037e007",
+    "full-build02-inputs.json": "c4d8caa303ba9be61ed4214ee09e80e8c8aadd2d48e653cfccede26853fb6aa3",
+    "build-lineage02.json": "ea93c8597394e74fe83a2086605929a29a2882707974afed8f131a00e58ec6c1",
+    "verified-predecessor-metadata.json": "0ac6c45c23440844684f619b3d08940a18c6e880e616e099ebdaf55c20fe007e",
+    "validation-source-preservation.json": "1fb212a5680d08cd6d4f712d3b672ee4429e7979584c14d8acab72d1b6e73be5"
+  }
+}
