@@ -1,0 +1,9 @@
+Command: node scalar-spectral-browser-check.cjs --self-test
+Exit: 1
+Expected exactly one def sample
+0 !== 1
+
+The multiline declaration fixture exposed a locator boundary bug: after splitting
+the source into lines, the bare declaration name at end of line did not satisfy
+the lookahead. The locator was corrected to admit end of line. No browser,
+network, release data, Lean build or deployment was involved.
