@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T14:18:17.580142+00:00",
+  "generated": "2026-10-23T21:26:11.413929+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -940,6 +940,81 @@
         "tomita_graph"
       ],
       "total_fields": 9
+    },
+    {
+      "name": "Witness",
+      "file": "PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean",
+      "line": 57,
+      "kind": "prop-def",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "binders_stripped": 1,
+      "conjunct_heads": [
+        "IsProbabilityMeasure",
+        null,
+        "Integrable",
+        null,
+        "amplitude"
+      ],
+      "conjuncts": [
+        "IsProbabilityMeasure \u03bc",
+        "(\u2200\u1d50 \u03b5 \u2202\u03bc, 0 \u2264 \u03b5)",
+        "Integrable (fun \u03b5 : \u211d => \u03b5) \u03bc",
+        "(\u222b \u03b5, \u03b5 \u2202\u03bc) = E",
+        "amplitude \u03bc hbar \u03c4 = 0"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "IsProbabilityMeasure",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "Integrable",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "not_integrable_fsq",
+            "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+            "line": 1515,
+            "instance": "fsq"
+          }
+        },
+        {
+          "conjunct": 3,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "amplitude",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 1,
+        "searchable_conjuncts": 3,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 1/3 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
     },
     {
       "name": "LogSobInequality",
@@ -17552,6 +17627,40 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "cp_viol_w34_15sigma_j_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+      "line": 960,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "cp_viol_w6_wolfensteinJMax",
+        null,
+        null,
+        null,
+        "cp_viol_w14_reducedJarlskog",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 4,
+          "text_i": "cp_viol_w6_wolfensteinJMax = (ckm_vud.value : \u211d) * (ckm_vus.value : \u211d) ^ 5 * cp_viol_w14_wolfensteinA ^ 2",
+          "text_j": "cp_viol_w14_reducedJarlskog ^ 2 \u2208 Set.Icc (64 / 10000 : \u211d) (65 / 10000)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`cp_viol_w14_reducedJarlskog` (conjunct 5) is defined in this file and its body mentions `cp_viol_w6_wolfensteinJMax` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "charge_unitarity_w6_beta_decay_charge_conservation_matches_derived",
       "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
       "line": 833,
@@ -26294,16 +26403,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 899,
-    "declarations_scanned": 26443,
-    "predicates_with_arity_ge_3": 151,
+    "files_scanned": 902,
+    "declarations_scanned": 26600,
+    "predicates_with_arity_ge_3": 152,
     "arity_earned": 2,
     "arity_partially_earned": 0,
-    "arity_unaudited": 135,
+    "arity_unaudited": 136,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 2670,
-    "theorem_conjunctions_flagged": 223,
+    "theorem_conjunctions_seen": 2732,
+    "theorem_conjunctions_flagged": 224,
     "instance_duplicate_components": 58,
-    "total_findings": 292
+    "total_findings": 293
   }
 }
