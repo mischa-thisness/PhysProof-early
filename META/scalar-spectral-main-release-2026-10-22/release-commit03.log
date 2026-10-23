@@ -1,0 +1,102 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+10:23PM INF 0 commits scanned.
+10:23PM INF scanned ~30893454 bytes (30.89 MB) in 1m42s
+10:23PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,742,331 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+Recorded resolution for '.axiom-closure-census.json'.
+Recorded resolution for '.axiom-dependency-matrix.json'.
+Recorded resolution for '.axiom-discharge-report.json'.
+Recorded resolution for '.axiom-stratification.json'.
+Recorded resolution for '.conclusion-defeq-report.json'.
+Recorded resolution for '.conditional-form-report.json'.
+Recorded resolution for '.conjunct-independence-report.json'.
+Recorded resolution for '.construction-tautology-report.json'.
+Recorded resolution for '.dimensional-consistency-report.json'.
+Recorded resolution for '.effort-summary.json'.
+Recorded resolution for '.emission-analytics.json'.
+Recorded resolution for '.empirical-slack-report.json'.
+Recorded resolution for '.exfalso-vacuous-report.json'.
+Recorded resolution for '.honesty-self-test.json'.
+Recorded resolution for '.kernel-trust-report.json'.
+Recorded resolution for '.measurement-hygiene-report.json'.
+Recorded resolution for '.module-import-graph.json'.
+Recorded resolution for '.orphan-premise-report.json'.
+Recorded resolution for '.phantom-enforcement-report.json'.
+Recorded resolution for '.progress-observatory.json'.
+Recorded resolution for '.proof-kind-history.jsonl'.
+Recorded resolution for '.proof-kind-summary.json'.
+Recorded resolution for '.references-db'.
+Recorded resolution for '.rigor-suite.json'.
+Recorded resolution for '.session-continuity.json'.
+Recorded resolution for '.signature-drift.json'.
+Recorded resolution for '.signature-registry'.
+Recorded resolution for '.sorry-db'.
+Recorded resolution for '.trust-weighted.json'.
+Recorded resolution for '.unfalsifiable-prediction-report.json'.
+Recorded resolution for '.validation-axiom-evidence.json'.
+Recorded resolution for 'ROADMAP.md'.
+Recorded resolution for 'dashboard/src/data/unified-validation.json'.
+Recorded resolution for 'data/experiment-benchmark.json'.
+[codex/scalar-spectral-main-release-2026-10-22 33ce26419] Verify scalar spectral retirements with Gemini Wave 24 and refresh dashboard evidence
+ 75 files changed, 151375 insertions(+), 1534 deletions(-)
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/atlas-roundtrip03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/atlas03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/atlas-constructedEnergy_hasGap.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/atlas-constructedEnergy_hasGap_mass.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/atlas-freeScalarField.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/atlas-freeScalarField_jointSpectralMeasure_axiom.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/atlas-freeScalarField_massGap_unconditional.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/atlas-freeScalarField_spectralCondition_axiom.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/axiom-ledger.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/build-receipt.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/dashboard.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/scalar-spectral-browser-check.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/source-constructedEnergy_hasGap.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/source-constructedEnergy_hasGap_mass.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/source-freeScalarField.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/source-freeScalarField_jointSpectralMeasure_axiom.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/source-freeScalarField_massGap_unconditional.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/browser-local03/source-freeScalarField_spectralCondition_axiom.png
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/build-lineage03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/combined-build03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/coordination-prepublish03.txt
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/frontend03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/full-build03-inputs.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/full-build03-result.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/full-build03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/header-refresh03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/independent-review03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/js-validation03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/narrative03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/payload03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/preview03.log
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/refresh-independent-review03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/reviewed-submissions.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/runtime-counter-observation03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/seats-prepublish03.txt
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/surface-receipt03.json
+ create mode 100644 META/scalar-spectral-main-release-2026-10-22/wave24-independent-review.json
