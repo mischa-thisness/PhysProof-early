@@ -1,0 +1,11 @@
+# Joint Borel rectangle support
+
+This is a mathematical support submission, not an axiom retirement. The new module constructs unordered finite products of genuinely commuting Borel projections and proves their orthogonal-projection, intersection, slab, coordinate strong-countable-additivity and scalar marginal-domination laws. It does not claim a joint PVM on arbitrary Borel subsets of the product space.
+
+The nontrivial control uses a two-state superposition and two copies of one observable: each selected marginal has mass one, while the mixed rectangle has mass zero. This proves that scalar marginals cannot simply be multiplied to construct a joint measure.
+
+Base: fetched origin/main 17f197c73417a9710c358e8d4728b5e81f939bfa. Exact claim: the new JointBorelRectangles.lean file and this META directory. Worker is an unassigned investigation; no session reservation, lifecycle, canonical report, deployment or public emission. Build uses a private copy-on-write cache seeded from the completed axiom-main-release worktree, LEAN_NUM_THREADS=2 and LAKE_NO_EMIT=1. Historical cached compiler trace paths are replay text, not writes to those old checkouts.
+
+Validation: build07 passes 2725 jobs, all 15 assert_pure_kernel checks, and the printed coordinate countable-additivity closure is exactly propext, Classical.choice, Quot.sound. The wrapper receipt reports 893 input files unchanged during the build. No warnings in the owned source. All six earlier failures are preserved; they were elaboration/tactic repairs, not weakened mathematics. Four scoped honesty scans report zero findings across 27 theorems. The scan source copy has the same hash as the submitted source. Independent whole-file review is recorded separately.
+
+Remaining work: extend rectangles to all Borel product sets, or use an explicit measurable-map indicator PVM on ambient product L2 and restrict it to the symmetric-sector realization after proving the range reduces those projections. Physics owns the symmetric L2 realization. The latter route is now prioritized; it requires a real phase/spectral bridge, not merely scalar marginal data. Neither route changes the legacy all-sets spectralPVM axiom or assumes independence.
