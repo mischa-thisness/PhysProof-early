@@ -1,0 +1,45 @@
+{
+  "conditional-form": {
+    "exit_code": 0,
+    "stdout_sha256": "43ba4986e5baa38f7927f100c6a5673fc8cebfeba4e01e4f215c0de3afc5560c",
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/joint-borel-rectangles/PhysProof/META/joint-borel-rectangles-2026-10-22/scratch/scoped",
+      "--json"
+    ]
+  },
+  "axiom-discharge": {
+    "exit_code": 0,
+    "stdout_sha256": "94981f09fa64423131738a9bd162215df29dcb825a30cab64c666ff4cdeb7381",
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/joint-borel-rectangles/PhysProof/META/joint-borel-rectangles-2026-10-22/scratch/scoped",
+      "--json"
+    ]
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "stdout_sha256": "7aed48fe6a5a39f665d96409ec300ec903d2f926327ef3ec8c9ba82770c31f8c",
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/joint-borel-rectangles/PhysProof/META/joint-borel-rectangles-2026-10-22/scratch/scoped",
+      "--json"
+    ]
+  },
+  "conclusion-defeq-axiom": {
+    "exit_code": 0,
+    "stdout_sha256": "90ebe2464155b271d43818ffeb77dce64cd7fd7bea8d7983888f9d2b5c7d6880",
+    "command": [
+      "python3",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/joint-borel-rectangles/PhysProof/META/joint-borel-rectangles-2026-10-22/scratch/scoped"
+    ]
+  }
+}
