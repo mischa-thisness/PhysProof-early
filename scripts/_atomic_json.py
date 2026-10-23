@@ -23,7 +23,7 @@ import os
 import tempfile
 
 
-def write_json(path, data, *, indent=2, sort_keys=False, trailing_newline=False) -> None:
+def write_json(path, data, *, indent=2, sort_keys=False, trailing_newline=False, **json_kwargs) -> None:
     """Atomically serialize `data` as JSON to `path` (tmp + os.replace).
 
     The temp file is created in the SAME directory as the target so the
@@ -37,7 +37,7 @@ def write_json(path, data, *, indent=2, sort_keys=False, trailing_newline=False)
     )
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            json.dump(data, fh, indent=indent, sort_keys=sort_keys)
+            json.dump(data, fh, indent=indent, sort_keys=sort_keys, **json_kwargs)
             if trailing_newline:
                 fh.write("\n")
         os.replace(tmp, path)
