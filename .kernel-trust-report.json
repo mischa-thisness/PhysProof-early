@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T16:32:58.748359+00:00",
+  "generated": "2026-10-23T03:38:57.845775+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1656,9 +1656,13 @@
     "PhysProof.Analysis.Polynomial.RationalComplexRootBounds": "kernel-pure",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay": "kernel-pure",
     "PhysProof.Analysis.SpectralGap.MeasureLogSobolev": "kernel-pure",
+    "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance": "kernel-pure",
+    "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BoundedTransformLift": "kernel-pure",
+    "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus": "kernel-pure",
+    "PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.PVMBridge": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.SpectralUniqueness": "kernel-pure",
@@ -1671,6 +1675,7 @@
     "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification": "kernel-pure",
@@ -1697,6 +1702,7 @@
     "PhysProof.Analysis.UnboundedOperator.DyadicFiltration": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.HilleYosida": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.MassGapToyModel": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.OffDiagOperator": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegration": "kernel-pure",
@@ -2165,10 +2171,15 @@
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.MassShellSpectrum": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization": "kernel-pure",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": "kernel-pure",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D": "kernel-pure",
     "PhysProof.Physics.Quantum.AharonovBohmInterference": "kernel-pure",
@@ -2442,9 +2453,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 888,
-    "modules": 888,
-    "import_edges": 1979,
+    "files_scanned": 899,
+    "modules": 899,
+    "import_edges": 2011,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2463,14 +2474,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 805,
+      "kernel-pure": 816,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 90.7,
+      "kernel-pure": 90.8,
       "compiler-trusted-direct": 0.7,
-      "compiler-trusted-transitive": 8.7
+      "compiler-trusted-transitive": 8.6
     },
     "headline_anchors": 19,
     "headline_direct": 0,

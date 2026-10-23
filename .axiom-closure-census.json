@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-22T21:49:22.773927+00:00",
- "lean_max_mtime": 1792705244.9620438,
- "scanned": 40524,
- "pure": 40015,
- "impure_count": 509,
+ "generated": "2026-10-23T03:38:06.493038+00:00",
+ "lean_max_mtime": 1792726395.0434494,
+ "scanned": 40903,
+ "pure": 40395,
+ "impure_count": 508,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -1508,9 +1508,7 @@
   "PhysProof.OS_reconstruction_unconditional": {
    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": {
@@ -2317,49 +2315,43 @@
   "PhysProof.freeScalarField": {
    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.freeScalarField_isWightman": {
    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.freeScalarField_isWightman.match_1_1": {
    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.freeScalarField_massGap": {
    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+   ]
+  },
+  "PhysProof.freeScalarField_massGap_unconditional": {
+   "module": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+   "axioms": [
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.freeScalarField_twoPoint": {
    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.free_scalar_has_mass_gap": {
    "module": "PhysProof.Targets.YangMillsMassGap",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.fundamentalRepSU": {
@@ -2578,9 +2570,7 @@
   "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional": {
    "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
    "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
    ]
   },
   "PhysProof.inclPS_Spin10": {
@@ -3455,23 +3445,10 @@
     "_private.PhysProof.Physics.GUT.Spin10Model.0.PhysProof.baez_huerta_commutative_axiom"
    ]
   },
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": {
-   "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom"
-   ]
-  },
   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": {
    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
    "axioms": [
     "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
-   ]
-  },
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": {
-   "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
-   "axioms": [
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
    ]
   }
  },
@@ -4155,17 +4132,17 @@
    "PhysProof.unary_bitmap_agree",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail"
   ],
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom": [
+  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": [
    "PhysProof.OS_reconstruction_unconditional",
    "PhysProof.freeScalarField",
    "PhysProof.freeScalarField_isWightman",
    "PhysProof.freeScalarField_isWightman.match_1_1",
    "PhysProof.freeScalarField_massGap",
+   "PhysProof.freeScalarField_massGap_unconditional",
    "PhysProof.freeScalarField_twoPoint",
    "PhysProof.free_scalar_has_mass_gap",
    "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
-   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
+   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
   ],
   "PhysProof.Metatheory.IsDefEq": [
    "PhysProof.Metatheory.HasType",
@@ -4177,28 +4154,6 @@
    "PhysProof.Metatheory.self_verification_chain",
    "PhysProof.Metatheory.typeCheck_sound",
    "PhysProof.verified_digital_physics_bootstrap"
-  ],
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": [
-   "PhysProof.OS_reconstruction_unconditional",
-   "PhysProof.freeScalarField",
-   "PhysProof.freeScalarField_isWightman",
-   "PhysProof.freeScalarField_isWightman.match_1_1",
-   "PhysProof.freeScalarField_massGap",
-   "PhysProof.freeScalarField_twoPoint",
-   "PhysProof.free_scalar_has_mass_gap",
-   "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
-   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
-  ],
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom": [
-   "PhysProof.OS_reconstruction_unconditional",
-   "PhysProof.freeScalarField",
-   "PhysProof.freeScalarField_isWightman",
-   "PhysProof.freeScalarField_isWightman.match_1_1",
-   "PhysProof.freeScalarField_massGap",
-   "PhysProof.freeScalarField_twoPoint",
-   "PhysProof.free_scalar_has_mass_gap",
-   "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
-   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom"
   ],
   "PhysProof.Spin10.instCompactSimpleLieGroup": [
    "PhysProof.Spin10.instCompactSimpleLieGroup",
@@ -4946,7 +4901,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.Measure.Cylindrical": {
-   "pure": 1,
+   "pure": 22,
    "impure": 0
   },
   "PhysProof.Analysis.Measure.CylindricalBasic": {
@@ -5101,6 +5056,14 @@
    "pure": 26,
    "impure": 0
   },
+  "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance": {
+   "pure": 23,
+   "impure": 0
+  },
+  "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression": {
+   "pure": 35,
+   "impure": 0
+  },
   "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure": {
    "pure": 56,
    "impure": 0
@@ -5111,6 +5074,14 @@
   },
   "PhysProof.Analysis.SpectralTheory.BoundedTransformLift": {
    "pure": 75,
+   "impure": 0
+  },
+  "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM": {
+   "pure": 17,
    "impure": 0
   },
   "PhysProof.Analysis.SpectralTheory.PVMBridge": {
@@ -5159,6 +5130,10 @@
   },
   "PhysProof.Analysis.UnboundedOperator.BorelPVM": {
    "pure": 91,
+   "impure": 0
+  },
+  "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace": {
+   "pure": 13,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport": {
@@ -5265,6 +5240,10 @@
    "pure": 23,
    "impure": 0
   },
+  "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2": {
+   "pure": 38,
+   "impure": 0
+  },
   "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum": {
    "pure": 9,
    "impure": 0
@@ -5327,6 +5306,10 @@
   },
   "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum": {
    "pure": 11,
+   "impure": 0
+  },
+  "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation": {
+   "pure": 37,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation": {
@@ -6726,7 +6709,7 @@
    "impure": 51
   },
   "PhysProof.Physics.QFT.Axioms.MinkowskiCausal": {
-   "pure": 28,
+   "pure": 27,
    "impure": 0
   },
   "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse": {
@@ -7082,7 +7065,7 @@
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity": {
-   "pure": 38,
+   "pure": 37,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner": {
@@ -7090,11 +7073,11 @@
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockSecondQuantization": {
-   "pure": 36,
+   "pure": 37,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockSpace": {
-   "pure": 464,
+   "pure": 465,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.FockStrongContinuity": {
@@ -7109,6 +7092,10 @@
    "pure": 53,
    "impure": 0
   },
+  "PhysProof.Physics.QFT.FreeField.MassShellSpectrum": {
+   "pure": 34,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": {
    "pure": 11,
    "impure": 0
@@ -7118,11 +7105,27 @@
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.ScalarField": {
-   "pure": 176,
-   "impure": 8
+   "pure": 181,
+   "impure": 6
   },
   "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect": {
    "pure": 61,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction": {
+   "pure": 20,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction": {
+   "pure": 3,
+   "impure": 1
+  },
+  "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization": {
+   "pure": 45,
    "impure": 0
   },
   "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": {
@@ -7614,11 +7617,11 @@
    "impure": 0
   },
   "PhysProof.Validation.CognitiveArchitectureTest": {
-   "pure": 66,
+   "pure": 68,
    "impure": 0
   },
   "PhysProof.Validation.CollectiveComputationTest": {
-   "pure": 53,
+   "pure": 57,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge": {
@@ -7626,15 +7629,15 @@
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CasimirEnergyBridge": {
-   "pure": 20,
+   "pure": 22,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge": {
-   "pure": 19,
+   "pure": 21,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge": {
-   "pure": 18,
+   "pure": 20,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CasimirPotentialBridge": {
@@ -7654,11 +7657,11 @@
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest": {
-   "pure": 97,
+   "pure": 101,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest": {
-   "pure": 62,
+   "pure": 64,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.GrapheneQHETest": {
@@ -7666,7 +7669,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge": {
-   "pure": 19,
+   "pure": 21,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.JosephsonTest": {
@@ -7686,7 +7689,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest": {
-   "pure": 74,
+   "pure": 78,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest": {
@@ -7702,7 +7705,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest": {
-   "pure": 71,
+   "pure": 75,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest": {
@@ -7714,7 +7717,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.GW250114RingdownTest": {
-   "pure": 105,
+   "pure": 112,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest": {
@@ -7726,11 +7729,11 @@
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest": {
-   "pure": 34,
+   "pure": 38,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.PrecisionGRTest": {
-   "pure": 77,
+   "pure": 79,
    "impure": 0
   },
   "PhysProof.Validation.CrossValidation": {
@@ -7738,7 +7741,7 @@
    "impure": 0
   },
   "PhysProof.Validation.DigitalTest": {
-   "pure": 44,
+   "pure": 48,
    "impure": 0
   },
   "PhysProof.Validation.EmpiricalDischarge": {
@@ -7746,7 +7749,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ExpositionChannelTest": {
-   "pure": 45,
+   "pure": 51,
    "impure": 0
   },
   "PhysProof.Validation.Falsifiability": {
@@ -7822,11 +7825,11 @@
    "impure": 0
   },
   "PhysProof.Validation.PageWoottersConditioningBridge": {
-   "pure": 18,
+   "pure": 20,
    "impure": 0
   },
   "PhysProof.Validation.PageWoottersFiniteWindowBridge": {
-   "pure": 16,
+   "pure": 18,
    "impure": 0
   },
   "PhysProof.Validation.PageWoottersTimeEmergenceTest": {
@@ -7842,7 +7845,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.BellTest": {
-   "pure": 72,
+   "pure": 74,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest": {
@@ -7854,7 +7857,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.CPViolationTest": {
-   "pure": 53,
+   "pure": 55,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest": {
@@ -7874,7 +7877,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.GlueballTest": {
-   "pure": 63,
+   "pure": 65,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.HiggsTest": {
@@ -7886,7 +7889,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure": {
-   "pure": 31,
+   "pure": 33,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest": {
@@ -7906,7 +7909,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.LambShiftTest": {
-   "pure": 52,
+   "pure": 54,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test": {
@@ -7914,7 +7917,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.NeutrinoTest": {
-   "pure": 59,
+   "pure": 61,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.QCDTest": {
@@ -7986,7 +7989,7 @@
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest": {
-   "pure": 71,
+   "pure": 73,
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.SpinNetworkTest": {
@@ -8006,7 +8009,7 @@
    "impure": 0
   },
   "PhysProof.Validation.QuantumInfo.AharonovBohmTest": {
-   "pure": 27,
+   "pure": 29,
    "impure": 0
   },
   "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge": {
@@ -8206,5 +8209,5 @@
    "impure": 2
   }
  },
- "olean_max_mtime": 1792705320.5235417
+ "olean_max_mtime": 1792726520.8755684
 }
