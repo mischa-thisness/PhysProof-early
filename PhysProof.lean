@@ -405,6 +405,7 @@ import PhysProof.Physics.CondensedMatter.TorsionalLocalPotential
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.FreeField.ScalarField
+import PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction
 import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 
 -- Physics: QFT Axiomatic Frameworks
@@ -1362,6 +1363,8 @@ assert_pure_kernel PhysProof.cameron_martin_withDensity
 -- Free-scalar Fock-space separability: retired by proof in s959
 -- (`claude-lp-separable-2026-10-16` + `claude-lp-separable-stage2-2026-10-16`).
 assert_axiom_retired "PhysProof.freeScalarField_separable_axiom"
+assert_axiom_retired "PhysProof.freeScalarField_jointSpectralMeasure_axiom"
+assert_axiom_retired "PhysProof.freeScalarField_spectralCondition_axiom"
 assert_pure_kernel PhysProof.OneParticleSpace.separableSpace
 
 -- ============================================================
