@@ -93,3 +93,16 @@ sector starts beyond a positive floor; a real one-particle state proves the uppe
 side is occupied. Confidence 95/100: this describes the spectral projection
 statement, but does not claim the floor is attained or identify every spectral
 value.
+
+## Independent final review
+
+Physics reviewed the complete proof at signed source commit
+`15048f103c6929b56da15fc12fee4655500a2f1d`. Its independent rehash of all 903
+build inputs and all eight compiled facets matched bytes and actual metadata.
+The exact closure, genuine spectral witness, witness-independence transport and
+unchanged ScalarField source all passed review. See `independent-review.json`.
+No reviewer source edits or duplicate build were performed.
+
+Normal hooks and signing passed. The source commit's hook emitted the standard
+worker catalogue-drift warning; it did not modify `.sorry-db`. Canonical report
+regeneration remains the integrator's responsibility.
