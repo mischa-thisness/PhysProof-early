@@ -7,8 +7,11 @@ The axiom cannot be removed within the narrow earlier approval while preserving
 all public declarations: its surviving public constructor `spectralPVM` still
 requires the all-sets witness. The attached patch proposes deleting that obsolete
 constructor and its sole historical refutation consumer, while preserving the
-stronger universally quantified refutation verbatim. **The patch is unapplied,
-not compiled, and not authorized for integration. No Lean source was changed.**
+stronger universally quantified refutation verbatim. **The three module changes
+are applied in this isolated review worktree for validation. They are not
+authorized for canonical integration. The three-module compiler check passes.** The
+fourth change, a whole-root guard in integrator-owned `PhysProof.lean`, remains
+unapplied in the candidate patch.
 
 ## Exact decision requested
 
@@ -19,7 +22,7 @@ public `constructSpectralPVM_domain_scalarMeasure_axiom_yields_false`;
 retain the unchanged stronger theorem
 `domain_secondMoment_characterisation_yields_false`; update the audit controls
 and add whole-root `assert_axiom_retired` protection. Compilation and review
-remain required after approval. This is removal of superseded declarations,
+are being prepared before this integration decision. This is removal of superseded declarations,
 not proof of the old all-sets assertion and not a Borel restatement under old names.
 
 The public deletions are explicit. Preserving their existing names with arbitrary
@@ -81,18 +84,26 @@ this task. The candidate tombstone preserves the distinction and its references.
 
 ## Verification and remaining implementation work
 
-Verified now: patch applicability with `git apply --check`; module files unchanged;
-universal refutation statement/proof byte preservation; source consumer inventory;
-proposal status and exact decision wording. No Lean build was run for this
-proposal-only task, and no axiom retirement is claimed.
+The initial report-only revision is `edcce67fae757ef78886f42f86a5d5f7b292d0ca`.
+It preserves the original unapplied patch and its validation receipt. Following
+coordinator review, a successor task claimed the three module paths and this
+evidence directory, polished their narrative, and applied the proposed source
+changes only in the isolated review worktree. The shared registry reserves
+`PhysProof.lean` for the integrator, so that file remains unchanged locally.
 
-After a specific approval: apply the candidate, finish refreshing present-tense
-module narrative text that refers to the former chain, run targeted wrapper
-builds for the three changed modules, run a full wrapper build at integration,
-check the whole-root retired-axiom guard and pure-kernel successor guards, and
-regenerate the integrator-owned axiom census and other derived stores. The patch
-already preserves historical tombstone explanations. The draft may need minor
-adjustment against a newer main revision.
+`proposal-validation.json` records the current applied source hashes, the
+preserved universal-refutation hash, and compiler status. `validation.json`
+remains the historical report-only receipt. Source consumer inventory, exact
+proposal status, and byte preservation have been checked. No old all-sets
+theorem is claimed proved. The targeted wrapper build passes with 2927 jobs; its relevant output is
+committed in `proposal-build-summary.txt`, while the complete local log is
+bound by hash in the receipt. The universal refutation and the Borel
+successors print only `propext`, `Classical.choice`, and `Quot.sound`. A fresh
+903-file source scan finds no remaining code references to the removed
+names. No full/root build was run under the coordinator resource limit. The integrator
+must apply and check the whole-root retired-axiom guard, then regenerate the
+canonical axiom census and other derived stores after an explicit public API
+deletion decision. The candidate may need adjustment against newer main.
 
 In plain language: the replacement bridge is already built, but an old signpost
 still points through a condemned support. This proposal removes the old signpost
