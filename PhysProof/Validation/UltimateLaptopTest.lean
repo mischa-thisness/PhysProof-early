@@ -981,5 +981,90 @@ theorem ult_laptop_s1005_hardware_interval_sum_and_lloyd_lower_edge_margin_match
 assert_pure_kernel ult_laptop_s1005_margolus_levitin_convex_mass_and_milligram_ceiling_matches_derived
 assert_pure_kernel ult_laptop_s1005_hardware_interval_sum_and_lloyd_lower_edge_margin_matches_derived
 
-end PhysProof
+/-! ## Wave 31 (s1009): Joint mass–light-speed scaling / 1-µg ceiling & 1σ hardware corner speedup bounds -/
 
+/-- **Wave 31: Joint `(m, c)` power-law scaling of `ult_laptop_margolusLevitinRate` and 1-microgram (`10⁻⁹` kg) ceiling
+    (`ult_laptop_s1009_ug_rate_matches_derived`):**
+    1. Scaling mass by `α` and speed of light by `β` scales `ult_laptop_margolusLevitinRate` by `α · β²`;
+    2. For a 1-microgram (`10⁻⁹` kg) substrate, the SI-2019 derived ceiling `lloydCeilingDerived / 10 ^ 9`
+       lies in `Set.Icc (54255 * 10 ^ 37 : ℝ) (54256 * 10 ^ 37)` ops/s, the printed ceiling equals
+       `54258 * 10 ^ 37` ops/s, and its ratio to `apple_m4_max_2025_ops_per_second.value` equals
+       `(18086 / 5) * 10 ^ 25`;
+    3. Both `Lloyd_Ceiling_PrintedBand` and `Apple_M4_Max_BelowLloydCeiling` satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_s1009_ug_rate_matches_derived :
+    (∀ α β m c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate (α * m) (β * c) h π_val =
+        (α * β ^ 2) * ult_laptop_margolusLevitinRate m c h π_val) ∧
+    (lloydCeilingDerived : ℝ) / 10 ^ 9 ∈
+      Set.Icc (54255 * 10 ^ 37 : ℝ) (54256 * 10 ^ 37) ∧
+    lloyd_2000_ultimate_ceiling_ops_per_second.value / 10 ^ 9 = 54258 * 10 ^ 37 ∧
+    (lloyd_2000_ultimate_ceiling_ops_per_second.value / 10 ^ 9) /
+      apple_m4_max_2025_ops_per_second.value = (18086 / 5) * 10 ^ 25 ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    lloyd_printed_value_consistent_with_own_band,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩
+  · intro α β m c h π_val
+    unfold ult_laptop_margolusLevitinRate
+    ring
+  · simp only [Set.mem_Icc]
+    unfold lloydCeilingDerived
+    push_cast
+    constructor <;> norm_num
+  · simp [lloyd_2000_ultimate_ceiling_ops_per_second]
+    norm_num
+  · simp [lloyd_2000_ultimate_ceiling_ops_per_second, apple_m4_max_2025_ops_per_second]
+    norm_num
+
+/-- **Wave 31: 1σ corner speedup ratios (`2500×` to `10000×`) between the 2003 and 2025 hardware anchors
+    (`ult_laptop_s1009_corners_matches_derived`):**
+    1. The 1σ lower-to-upper speedup corner `(v₂₀₂₅ − σ₂₀₂₅) / (v₂₀₀₃ + σ₂₀₀₃)` equals `2500`, the
+       upper-to-lower speedup corner `(v₂₀₂₅ + σ₂₀₂₅) / (v₂₀₀₃ − σ₂₀₀₃)` equals `10000`, and both
+       same-sign 1σ edge ratios equal `5000`;
+    2. Across all `r₂₀₀₃ ∈ commodity_laptop_2003_ops_per_second.interval` (`[2 × 10⁹, 4 × 10⁹]`)
+       and `r₂₀₂₅ ∈ apple_m4_max_2025_ops_per_second.interval` (`[10 × 10¹², 20 × 10¹²]`),
+       `2500 * r₂₀₀₃ ≤ r₂₀₂₅ ∧ r₂₀₂₅ ≤ 10000 * r₂₀₀₃`;
+    3. All three trajectory anchors satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_s1009_corners_matches_derived :
+    (apple_m4_max_2025_ops_per_second.value -
+      apple_m4_max_2025_ops_per_second.uncertainty) /
+      (commodity_laptop_2003_ops_per_second.value +
+        commodity_laptop_2003_ops_per_second.uncertainty) = 2500 ∧
+    (apple_m4_max_2025_ops_per_second.value +
+      apple_m4_max_2025_ops_per_second.uncertainty) /
+      (commodity_laptop_2003_ops_per_second.value -
+        commodity_laptop_2003_ops_per_second.uncertainty) = 10000 ∧
+    (apple_m4_max_2025_ops_per_second.value -
+      apple_m4_max_2025_ops_per_second.uncertainty) /
+      (commodity_laptop_2003_ops_per_second.value -
+        commodity_laptop_2003_ops_per_second.uncertainty) = 5000 ∧
+    (∀ r₂₀₀₃ ∈ commodity_laptop_2003_ops_per_second.interval,
+      ∀ r₂₀₂₅ ∈ apple_m4_max_2025_ops_per_second.interval,
+        2500 * r₂₀₀₃ ≤ r₂₀₂₅ ∧ r₂₀₂₅ ≤ 10000 * r₂₀₀₃) ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    commodity_2003_consistent_with_lloyd_ceiling,
+    apple_m4_max_consistent_with_lloyd_ceiling,
+    lloyd_printed_value_consistent_with_own_band⟩
+  · simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second]
+    norm_num
+  · simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second]
+    norm_num
+  · simp [apple_m4_max_2025_ops_per_second, commodity_laptop_2003_ops_per_second]
+    norm_num
+  · intro r₂₀₀₃ hr03 r₂₀₂₅ hr25
+    rw [Measurement.interval, Set.mem_Icc] at hr03 hr25
+    simp only [commodity_laptop_2003_ops_per_second] at hr03
+    simp only [apple_m4_max_2025_ops_per_second] at hr25
+    push_cast at hr03 hr25
+    exact ⟨by linarith [hr03.2, hr25.1], by linarith [hr03.1, hr25.2]⟩
+
+#check ult_laptop_s1009_ug_rate_matches_derived
+#check ult_laptop_s1009_corners_matches_derived
+assert_pure_kernel ult_laptop_s1009_ug_rate_matches_derived
+assert_pure_kernel ult_laptop_s1009_corners_matches_derived
+
+end PhysProof

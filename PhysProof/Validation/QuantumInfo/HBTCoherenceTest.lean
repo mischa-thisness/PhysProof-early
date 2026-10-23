@@ -1035,6 +1035,55 @@ theorem hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived
     rw [hf7, Set.mem_Icc]
     exact ⟨by linarith [hb.2], by linarith [hb.1]⟩
 
+/-- Wave 31 derived three-step Fock increment identity
+`g2Fock (N + 3) - g2Fock N = 3 / (N * (N + 3))` for every `N ≥ 1`, evaluated at `N = 8`
+(`g2Fock 8 = 7/8`) and anchored to `beveratos_2002_nv_g2_zero` (`[5/100, 9/100]`) and
+`Beveratos2002NVTest`. -/
+theorem hbt_w31_fock_eight_and_step3_matches_derived
+    (N : ℕ) (hN : 1 ≤ N) :
+    g2Fock (N + 3) - g2Fock N = 3 / ((N : ℝ) * ((N : ℝ) + 3)) ∧
+    g2Fock 8 = 7 / 8 ∧
+    g2ofDist (fun n => if n = 8 then (1 : ℝ) else 0) = 7 / 8 ∧
+    beveratos_2002_nv_g2_zero.consistentWith (Set.Icc (5 / 100 : ℝ) (9 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := Beveratos2002NVTest) := by
+  have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hN3pos : (0 : ℝ) < (N : ℝ) + 3 := by linarith
+  have hNne : (N : ℝ) ≠ 0 := ne_of_gt hNpos
+  have hN3ne : (N : ℝ) + 3 ≠ 0 := ne_of_gt hN3pos
+  have hf8 : g2Fock 8 = 7 / 8 := by
+    rw [g2_fock_n_eq 8 (by omega)]
+    norm_num
+  refine ⟨?_, hf8, ?_, ?_, beveratos2002NVTest_consistent⟩
+  · rw [g2_fock_n_eq (N + 3) (by omega), g2_fock_n_eq N hN]
+    push_cast
+    field_simp [hNne, hN3ne]
+    ring
+  · rw [g2ofDist_fock_eq_g2Fock 8, hf8]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [beveratos_2002_nv_g2_zero]
+
+/-- Wave 31 derived squared Fock sub-Poissonian deficit identity
+`(1 - g2Fock N)^2 = 1 - g2Fock (N * N)` for every `N ≥ 1`, together with the exact
+`[157/200, 33/40]` eight-photon separation envelope across `beveratos_2002_nv_g2_zero.interval`
+and thermal/coherent benchmark consistency. -/
+theorem hbt_w31_fock_sq_and_eight_gap_matches_derived
+    (N : ℕ) (hN : 1 ≤ N) :
+    (1 - g2Fock N) ^ 2 = 1 - g2Fock (N * N) ∧
+    (∀ b ∈ beveratos_2002_nv_g2_zero.interval,
+      g2Fock 8 - b ∈ Set.Icc (157 / 200 : ℝ) (33 / 40)) ∧
+    hbt_thermal_g2_zero.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    hbt_coherent_g2_zero.consistentWith (Set.Icc (1 : ℝ) 1) := by
+  have hf8 : g2Fock 8 = 7 / 8 :=
+    (hbt_w31_fock_eight_and_step3_matches_derived 1 le_rfl).2.1
+  refine ⟨?_, ?_, hbtThermalTest_consistent, hbtCoherentTest_consistent⟩
+  · rw [sq, (hbt_w27_fock_product_deficit_and_seven_photon_matches_derived N N hN hN).1]
+  · intro b hb
+    rw [Measurement.interval, Set.mem_Icc] at hb
+    simp only [beveratos_2002_nv_g2_zero] at hb
+    push_cast at hb
+    rw [hf8, Set.mem_Icc]
+    exact ⟨by linarith [hb.2], by linarith [hb.1]⟩
+
 #check g2Fock
 #check g2ofDist_fock_eq_g2Fock
 #check g2_fock_n_eq
@@ -1053,6 +1102,8 @@ theorem hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived
 #check hbt_w23_fock_product_identity_and_beveratos_six_photon_margin_matches_derived
 #check hbt_w27_fock_product_deficit_and_seven_photon_matches_derived
 #check hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived
+#check hbt_w31_fock_eight_and_step3_matches_derived
+#check hbt_w31_fock_sq_and_eight_gap_matches_derived
 
 assert_pure_kernel g2ofDist_fock_eq_g2Fock
 assert_pure_kernel g2_fock_n_eq
@@ -1071,5 +1122,7 @@ assert_pure_kernel hbt_w23_fock_harmonic_midpoint_and_six_photon_matches_derived
 assert_pure_kernel hbt_w23_fock_product_identity_and_beveratos_six_photon_margin_matches_derived
 assert_pure_kernel hbt_w27_fock_product_deficit_and_seven_photon_matches_derived
 assert_pure_kernel hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived
+assert_pure_kernel hbt_w31_fock_eight_and_step3_matches_derived
+assert_pure_kernel hbt_w31_fock_sq_and_eight_gap_matches_derived
 
 end PhysProof

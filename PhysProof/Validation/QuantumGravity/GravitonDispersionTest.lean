@@ -979,6 +979,98 @@ theorem gdisp_s1005_analog_hawking_convex_combination_and_mass_interval_matches_
 assert_pure_kernel gdisp_s1005_mass_doubling_defect_quadrupling_and_fivefold_energy_matches_derived
 assert_pure_kernel gdisp_s1005_analog_hawking_convex_combination_and_mass_interval_matches_derived
 
+/-! ## Wave 31 (s1009): Quadratic mass parallelogram / fourfold-energy drop & Bogoliubov chain rule -/
+
+/-- **Derived graviton velocity-defect mass parallelogram law and fourfold-energy (`15/16`) drop lock.**
+    Proves that `gdisp_w6_velocityDefect` satisfies the quadratic parallelogram identity
+    `defect(E, m₁ + m₂) + defect(E, m₁ − m₂) = 2 (defect(E, m₁) + defect(E, m₂))` and that a
+    fourfold energy increase reduces `gdisp_w6_velocityDefect` by `15 / 16` of its initial value,
+    evaluates `gdisp_w6_velocityDefect 4 m_g = 169 / 12800` and
+    `gravitonDispersion 4 m_g = 12631 / 12800 ∈ [0.986, 0.987]` at
+    `graviton_mass_upper_limit.value = 65 / 100`, and bundles `GravitonMassTest` and
+    `AnalogHawkingTest` consistency. -/
+theorem gdisp_s1009_mass_polar_and_4e_matches_derived :
+    (∀ E m₁ m₂ : ℝ,
+      gdisp_w6_velocityDefect E (m₁ + m₂) + gdisp_w6_velocityDefect E (m₁ - m₂) =
+        2 * (gdisp_w6_velocityDefect E m₁ + gdisp_w6_velocityDefect E m₂)) ∧
+    (∀ E m_g : ℝ,
+      gdisp_w6_velocityDefect E m_g - gdisp_w6_velocityDefect (4 * E) m_g =
+        (15 / 16) * gdisp_w6_velocityDefect E m_g) ∧
+    gdisp_w6_velocityDefect 4 (graviton_mass_upper_limit.value : ℝ) = 169 / 12800 ∧
+    gravitonDispersion 4 (graviton_mass_upper_limit.value : ℝ) = 12631 / 12800 ∧
+    gravitonDispersion 4 (graviton_mass_upper_limit.value : ℝ) ∈
+      Set.Icc (986 / 1000 : ℝ) (987 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, gravitonMassTest_consistent, analogHawkingTest_consistent⟩
+  · intro E m₁ m₂
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    ring
+  · intro E m_g
+    unfold gdisp_w6_velocityDefect gravitonDispersion
+    ring
+  · unfold gdisp_w6_velocityDefect gravitonDispersion
+    simp only [graviton_mass_upper_limit]
+    push_cast
+    norm_num
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit]
+    push_cast
+    norm_num
+  · unfold gravitonDispersion
+    simp only [graviton_mass_upper_limit, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived `analogHawkingRatio` multiplicative chain rule, Steinhauer endpoint ratio (`32/25`), and interval scaling.**
+    Proves the multiplicative chain identity
+    `analogHawkingRatio T₁ T₂ * analogHawkingRatio T₂ T₃ = analogHawkingRatio T₁ T₃` for `T₂ ≠ 0`
+    and temperature-difference linearity `ratio(T₂ − T₁, T_pred) = ratio(T₂, T_pred) − ratio(T₁, T_pred)`,
+    evaluates the ratio of the Steinhauer (2019) agreement ratios at `0.25` nK and `0.32` nK to
+    `32 / 25 ∈ [1.27, 1.29]` inside `bec_analog_hawking_agreement_ratio.interval`, and proves that
+    across `r ∈ bec_analog_hawking_agreement_ratio.interval` (`[0.6, 1.4]`) the scaled temperature
+    `0.32 · r` lies in `[0.192, 0.448]` nK, alongside `AnalogHawkingTest` and `GravitonMassTest`
+    consistency. -/
+theorem gdisp_s1009_hawking_chain_matches_derived :
+    (∀ T₁ T₂ T₃ : ℝ, T₂ ≠ 0 →
+      analogHawkingRatio T₁ T₂ * analogHawkingRatio T₂ T₃ =
+        analogHawkingRatio T₁ T₃) ∧
+    (∀ T₁ T₂ T_pred : ℝ,
+      analogHawkingRatio (T₂ - T₁) T_pred =
+        analogHawkingRatio T₂ T_pred - analogHawkingRatio T₁ T_pred) ∧
+    analogHawkingRatio (36 / 100) (25 / 100) /
+      analogHawkingRatio (36 / 100) (32 / 100) = 32 / 25 ∧
+    analogHawkingRatio (36 / 100) (25 / 100) /
+      analogHawkingRatio (36 / 100) (32 / 100) ∈
+      Set.Icc (127 / 100 : ℝ) (129 / 100) ∧
+    (∀ r ∈ bec_analog_hawking_agreement_ratio.interval,
+      (32 / 100 : ℝ) * r ∈ Set.Icc (192 / 1000 : ℝ) (448 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) := by
+  refine ⟨?_, ?_, by unfold analogHawkingRatio; norm_num, ?_, ?_,
+    analogHawkingTest_consistent, gravitonMassTest_consistent⟩
+  · intro T₁ T₂ T₃ hT₂
+    unfold analogHawkingRatio
+    calc (T₁ / T₂) * (T₂ / T₃)
+      _ = (T₂ * T₁) / (T₂ * T₃) := by ring
+      _ = T₁ / T₃ := mul_div_mul_left T₁ T₃ hT₂
+  · intro T₁ T₂ T_pred
+    unfold analogHawkingRatio
+    ring
+  · unfold analogHawkingRatio
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [bec_analog_hawking_agreement_ratio] at hr
+    rw [Set.mem_Icc]
+    push_cast at hr
+    constructor <;> linarith [hr.1, hr.2]
+
+#check gdisp_s1009_mass_polar_and_4e_matches_derived
+#check gdisp_s1009_hawking_chain_matches_derived
+assert_pure_kernel gdisp_s1009_mass_polar_and_4e_matches_derived
+assert_pure_kernel gdisp_s1009_hawking_chain_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry gravitonDispersion_le_one

@@ -402,6 +402,104 @@ theorem pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_der
   · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- **Derived binary Gini impurity `1 - (p² + (1-p)²) = 2 p (1-p)`, branch-exchange variance
+    symmetry, and two-phase vs phase-averaged Bernoulli variance gap.**
+    Proves the exact Gini-variance identity `1 - pw_two_w27_collisionPurity p (1 - p) = 2 * pw_two_w23_bernoulliVariance p`
+    and squared-bias decomposition `4 * pw_two_w23_bernoulliVariance p + (2 * p - 1) ^ 2 = 1`,
+    proves branch-exchange symmetry `pw_two_w23_bernoulliVariance (conditional δ 0 1) = pw_two_w23_bernoulliVariance (conditional δ 1 1)`,
+    evaluates the Bernoulli variances of `twoPhaseConditional` (`51/400 ∈ [0.127, 0.128]`) and
+    `averageConditionals` (`15/64 ∈ [0.234, 0.235]`), and brackets their difference
+    `171/1600 ∈ [0.106, 0.107]`. -/
+theorem pw_two_w31_gini_impurity_matches_derived :
+    (∀ p : ℝ,
+      1 - pw_two_w27_collisionPurity p (1 - p) = 2 * pw_two_w23_bernoulliVariance p ∧
+      4 * pw_two_w23_bernoulliVariance p + (2 * p - 1) ^ 2 = 1) ∧
+    (∀ δ : ℝ,
+      pw_two_w23_bernoulliVariance (conditional δ 0 1) =
+        pw_two_w23_bernoulliVariance (conditional δ 1 1)) ∧
+    pw_two_w23_bernoulliVariance twoPhaseConditional = 51 / 400 ∧
+    pw_two_w23_bernoulliVariance twoPhaseConditional ∈
+      Set.Icc (127 / 1000 : ℝ) (128 / 1000) ∧
+    pw_two_w23_bernoulliVariance averageConditionals = 15 / 64 ∧
+    pw_two_w23_bernoulliVariance averageConditionals ∈
+      Set.Icc (234 / 1000 : ℝ) (235 / 1000) ∧
+    pw_two_w23_bernoulliVariance averageConditionals -
+      pw_two_w23_bernoulliVariance twoPhaseConditional = 171 / 1600 ∧
+    pw_two_w23_bernoulliVariance averageConditionals -
+      pw_two_w23_bernoulliVariance twoPhaseConditional ∈
+      Set.Icc (106 / 1000 : ℝ) (107 / 1000) := by
+  refine ⟨fun p => ⟨by unfold pw_two_w27_collisionPurity pw_two_w23_bernoulliVariance; ring,
+                    by unfold pw_two_w23_bernoulliVariance; ring⟩,
+          ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro δ
+    have hcomp := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).2.2.2
+    have h11 : conditional δ 1 1 = 1 - conditional δ 0 1 := by linarith [hcomp]
+    rw [h11]
+    unfold pw_two_w23_bernoulliVariance
+    ring
+  · rw [averaging_order_control.2.2.1]
+    unfold pw_two_w23_bernoulliVariance
+    norm_num
+  · rw [averaging_order_control.2.2.1, Set.mem_Icc]
+    unfold pw_two_w23_bernoulliVariance
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.2]
+    unfold pw_two_w23_bernoulliVariance
+    norm_num
+  · rw [averaging_order_control.2.2.2, Set.mem_Icc]
+    unfold pw_two_w23_bernoulliVariance
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    unfold pw_two_w23_bernoulliVariance
+    norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2, Set.mem_Icc]
+    unfold pw_two_w23_bernoulliVariance
+    constructor <;> norm_num
+
+/-- **Derived Bayesian posterior-weight shift linearity, complementary branch averaging, and
+    conditioning-order visibility contrast `9 / 59`.**
+    Proves that `pw_two_w27_weightedBranchAverage w₁ p₀ p₁ - pw_two_w27_weightedBranchAverage w₂ p₀ p₁ = (w₁ - w₂)(p₀ - p₁)`
+    and `1 - pw_two_w27_weightedBranchAverage w₀ p₀ p₁ = pw_two_w27_weightedBranchAverage w₀ (1 - p₀) (1 - p₁)`,
+    verifies the complementary VV branch expectations `1 - twoPhaseConditional = 3/20` and
+    `1 - averageConditionals = 3/8`, and evaluates the conditioning-order contrast
+    `pw_two_w14_fringeVisibility twoPhaseConditional averageConditionals = 9 / 59 ∈ [0.152, 0.153]`
+    together with the branch polarization contrasts `7 / 10` and `1 / 4`. -/
+theorem pw_two_w31_bayes_convex_gap_matches_derived :
+    (∀ w1 w2 p0 p1 : ℝ,
+      pw_two_w27_weightedBranchAverage w1 p0 p1 -
+        pw_two_w27_weightedBranchAverage w2 p0 p1 = (w1 - w2) * (p0 - p1)) ∧
+    (∀ w0 p0 p1 : ℝ,
+      1 - pw_two_w27_weightedBranchAverage w0 p0 p1 =
+        pw_two_w27_weightedBranchAverage w0 (1 - p0) (1 - p1)) ∧
+    pw_two_w27_weightedBranchAverage (4 / 5) 0 (3 / 4) = 1 - twoPhaseConditional ∧
+    pw_two_w27_weightedBranchAverage (1 / 2) 0 (3 / 4) = 1 - averageConditionals ∧
+    pw_two_w14_fringeVisibility twoPhaseConditional averageConditionals = 9 / 59 ∧
+    pw_two_w14_fringeVisibility twoPhaseConditional averageConditionals ∈
+      Set.Icc (152 / 1000 : ℝ) (153 / 1000) ∧
+    pw_two_w14_fringeVisibility twoPhaseConditional (1 - twoPhaseConditional) = 7 / 10 ∧
+    pw_two_w14_fringeVisibility averageConditionals (1 - averageConditionals) = 1 / 4 := by
+  refine ⟨fun w1 w2 p0 p1 => by unfold pw_two_w27_weightedBranchAverage; ring,
+          fun w0 p0 p1 => by unfold pw_two_w27_weightedBranchAverage; ring,
+          ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [averaging_order_control.2.2.1]
+    unfold pw_two_w27_weightedBranchAverage
+    norm_num
+  · rw [averaging_order_control.2.2.2]
+    unfold pw_two_w27_weightedBranchAverage
+    norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    unfold pw_two_w14_fringeVisibility
+    norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2, Set.mem_Icc]
+    unfold pw_two_w14_fringeVisibility
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.1]
+    unfold pw_two_w14_fringeVisibility
+    norm_num
+  · rw [averaging_order_control.2.2.2]
+    unfold pw_two_w14_fringeVisibility
+    norm_num
+
 #check pw_two_time_envelope_matches_derived
 #check pw_two_time_extrema_matches_derived
 #check pw_two_w6_positive_selection_and_distribution_matches_derived
@@ -419,6 +517,8 @@ theorem pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_der
 #check pw_two_w27_weightedBranchAverage
 #check pw_two_w27_collision_purity_and_variance_duality_matches_derived
 #check pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_derived
+#check pw_two_w31_gini_impurity_matches_derived
+#check pw_two_w31_bayes_convex_gap_matches_derived
 
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
@@ -437,6 +537,8 @@ assert_pure_kernel pw_two_w23_bernoulli_variance_and_four_outcome_partition_matc
 assert_pure_kernel pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived
 assert_pure_kernel pw_two_w27_collision_purity_and_variance_duality_matches_derived
 assert_pure_kernel pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_derived
+assert_pure_kernel pw_two_w31_gini_impurity_matches_derived
+assert_pure_kernel pw_two_w31_bayes_convex_gap_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge

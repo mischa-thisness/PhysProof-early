@@ -1274,6 +1274,125 @@ theorem lv_grb_s1005_eqg_upper_edge_suppression_and_combined_energy_interval_mat
 assert_pure_kernel lv_grb_s1005_convex_energy_interpolation_and_quarter_span_lag_matches_derived
 assert_pure_kernel lv_grb_s1005_eqg_upper_edge_suppression_and_combined_energy_interval_matches_derived
 
+/-! ## Wave 31 (s1009): Fivefold-`E_QG` (`60 × 10¹⁸` GeV) lag suppression & interquartile photon-energy lag -/
+
+/-- **Derived fivefold-`E_QG` (`60 × 10¹⁸` GeV) arrival-delay fifth-scaling (`251/2500` s) lock.**
+    Proves that scaling the quantum-gravity energy scale by `5` (`E_QG → 5 E_QG`) scales both
+    `livTimeDelay` and `lv_grb_s988_differentialTimeDelay` by `1 / 5`, evaluates the Carpet-2
+    (`251` TeV) arrival delay at `5 * eqg_lower_bound_linear.value = 60` (`× 10¹⁸` GeV) and
+    reference baseline `24 × 10¹²` s to `251 / 2500 = 0.1004 ∈ [0.100, 0.101]` s (strictly inside
+    `grb221009a_time_lag_bound.interval = [-1, 1]` s), and bundles `EQGLowerBoundTest` and
+    `GRBTimeLagBoundTest` consistency. -/
+theorem lv_grb_s1009_five_eqg_scaling_matches_derived :
+    (∀ E E_QG L_over_c : ℝ,
+      livTimeDelay E (5 * E_QG) L_over_c = (1 / 5) * livTimeDelay E E_QG L_over_c) ∧
+    (∀ E₂ E₁ E_QG L_over_c : ℝ,
+      lv_grb_s988_differentialTimeDelay E₂ E₁ (5 * E_QG) L_over_c =
+        (1 / 5) * lv_grb_s988_differentialTimeDelay E₂ E₁ E_QG L_over_c) ∧
+    livTimeDelay
+        ((grb221009a_photon_energy_high.value : ℝ) * 10 ^ 3)
+        (5 * (eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) = 251 / 2500 ∧
+    livTimeDelay
+        ((grb221009a_photon_energy_high.value : ℝ) * 10 ^ 3)
+        (5 * (eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ Set.Icc (100 / 1000 : ℝ) (101 / 1000) ∧
+    livTimeDelay
+        ((grb221009a_photon_energy_high.value : ℝ) * 10 ^ 3)
+        (5 * (eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ grb221009a_time_lag_bound.interval ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, eqgLowerBoundTest_consistent, grbTimeLagBoundTest_consistent⟩
+  · intro E E_QG L_over_c
+    unfold livTimeDelay livDispersion
+    ring
+  · intro E₂ E₁ E_QG L_over_c
+    unfold lv_grb_s988_differentialTimeDelay livTimeDelay livDispersion
+    ring
+  · unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear]
+    constructor <;> push_cast <;> norm_num
+  · rw [Measurement.interval, Set.mem_Icc]
+    unfold livTimeDelay
+    rw [livDispersion_deviation]
+    simp only [grb221009a_photon_energy_high, eqg_lower_bound_linear, grb221009a_time_lag_bound]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived differential-delay affine convexity and KM2A–Carpet-2 interquartile (`119` TeV) lag lock.**
+    Proves that `lv_grb_s988_differentialTimeDelay` preserves affine combinations `w E₁ + (1 − w) E₂`
+    in the upper photon energy, evaluates the KM2A–Carpet-2 first-quartile (`145 / 2` TeV) and
+    third-quartile (`383 / 2` TeV) energies and their interquartile differential arrival delay
+    `119 / 500 = 0.238 ∈ [0.237, 0.239]` s at `eqg_lower_bound_linear.value = 12` (`× 10¹⁸` GeV)
+    and reference baseline `24 × 10¹²` s, and proves that across all
+    `E₁ ∈ grb221009a_photon_energy.interval` and `E₂ ∈ grb221009a_photon_energy_high.interval`
+    the half-span `(E₂ − E₁) / 2` lies in `[113, 125]` TeV, alongside `GRBPhotonEnergyTest` and
+    `GRBPhotonEnergyHighTest` consistency. -/
+theorem lv_grb_s1009_quartile_energy_matches_derived :
+    (∀ w E₁ E₂ E₀ E_QG L_over_c : ℝ,
+      lv_grb_s988_differentialTimeDelay (w * E₁ + (1 - w) * E₂) E₀ E_QG L_over_c =
+        w * lv_grb_s988_differentialTimeDelay E₁ E₀ E_QG L_over_c +
+          (1 - w) * lv_grb_s988_differentialTimeDelay E₂ E₀ E_QG L_over_c) ∧
+    (3 * (grb221009a_photon_energy.value : ℝ) +
+      (grb221009a_photon_energy_high.value : ℝ)) / 4 = 145 / 2 ∧
+    ((grb221009a_photon_energy.value : ℝ) +
+      3 * (grb221009a_photon_energy_high.value : ℝ)) / 4 = 383 / 2 ∧
+    lv_grb_s988_differentialTimeDelay
+        ((383 / 2 : ℝ) * 10 ^ 3)
+        ((145 / 2 : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) = 119 / 500 ∧
+    lv_grb_s988_differentialTimeDelay
+        ((383 / 2 : ℝ) * 10 ^ 3)
+        ((145 / 2 : ℝ) * 10 ^ 3)
+        ((eqg_lower_bound_linear.value : ℝ) * 10 ^ 18)
+        (24 * 10 ^ 12) ∈ Set.Icc (237 / 1000 : ℝ) (239 / 1000) ∧
+    (∀ E₁ ∈ grb221009a_photon_energy.interval,
+      ∀ E₂ ∈ grb221009a_photon_energy_high.interval,
+        (E₂ - E₁) / 2 ∈ Set.Icc (113 : ℝ) 125) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    grbPhotonEnergyTest_consistent, grbPhotonEnergyHighTest_consistent⟩
+  · intro w E₁ E₂ E₀ E_QG L_over_c
+    unfold lv_grb_s988_differentialTimeDelay livTimeDelay livDispersion
+    ring
+  · simp only [grb221009a_photon_energy, grb221009a_photon_energy_high]
+    push_cast
+    norm_num
+  · simp only [grb221009a_photon_energy, grb221009a_photon_energy_high]
+    push_cast
+    norm_num
+  · unfold lv_grb_s988_differentialTimeDelay livTimeDelay
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp only [eqg_lower_bound_linear]
+    push_cast
+    norm_num
+  · rw [Set.mem_Icc]
+    unfold lv_grb_s988_differentialTimeDelay livTimeDelay
+    rw [livDispersion_deviation, livDispersion_deviation]
+    simp only [eqg_lower_bound_linear]
+    constructor <;> push_cast <;> norm_num
+  · intro E₁ hE₁ E₂ hE₂
+    rw [Measurement.interval, Set.mem_Icc] at hE₁ hE₂
+    simp only [grb221009a_photon_energy] at hE₁
+    simp only [grb221009a_photon_energy_high] at hE₂
+    rw [Set.mem_Icc]
+    push_cast at hE₁ hE₂
+    constructor <;> linarith [hE₁.1, hE₁.2, hE₂.1, hE₂.2]
+
+#check lv_grb_s1009_five_eqg_scaling_matches_derived
+#check lv_grb_s1009_quartile_energy_matches_derived
+assert_pure_kernel lv_grb_s1009_five_eqg_scaling_matches_derived
+assert_pure_kernel lv_grb_s1009_quartile_energy_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry livDispersion_le_one

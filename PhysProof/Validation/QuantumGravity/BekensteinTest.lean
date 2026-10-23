@@ -1078,6 +1078,101 @@ theorem bek_s1005_surface_gravity_harmonic_mean_and_mass_difference_interval_mat
 assert_pure_kernel bek_s1005_parallelogram_entropy_identity_and_eht_midpoint_matches_derived
 assert_pure_kernel bek_s1005_surface_gravity_harmonic_mean_and_mass_difference_interval_matches_derived
 
+/-! ## Wave 31 (s1009): Entropy/area polarization identities & Hawking-temperature difference / weighted span -/
+
+/-- **Derived Bekenstein–Hawking entropy/area polarization identities and EHT radius-product lock.**
+    Proves that for any two Schwarzschild masses `M₁, M₂ : ℝ`, the polarization difference
+    `S_BH(M₁ + M₂) − S_BH(M₁ − M₂)` equals `4 · S_Bek(R_s(M₁), M₂)` (`= 16π M₁ M₂`) and
+    `A(M₁ + M₂) − A(M₁ − M₂)` equals `16π R_s(M₁) R_s(M₂)`, evaluates the EHT central
+    Schwarzschild-radius product `R_s(M_sgr) · R_s(M_m87) = 1079 / 10` and squared contrast
+    `((M_m87 − M_sgr) / (M_m87 + M_sgr))² = 2209 / 45369 ∈ [0.048, 0.049]`, and bundles
+    `SgrABekensteinTest` and `M87BekensteinTest` consistency. -/
+theorem bek_s1009_entropy_polar_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      bekensteinHawkingEntropy (M₁ + M₂) - bekensteinHawkingEntropy (M₁ - M₂) =
+        4 * bekensteinBound (schwarzschildRadius M₁) M₂) ∧
+    (∀ M₁ M₂ : ℝ,
+      schwarzschildHorizonArea (M₁ + M₂) - schwarzschildHorizonArea (M₁ - M₂) =
+        16 * Real.pi * schwarzschildRadius M₁ * schwarzschildRadius M₂) ∧
+    schwarzschildRadius (sgrA_mass.value : ℝ) *
+      schwarzschildRadius (m87_mass.value : ℝ) = 1079 / 10 ∧
+    ((m87_mass.value : ℝ) - (sgrA_mass.value : ℝ)) ^ 2 /
+      ((m87_mass.value : ℝ) + (sgrA_mass.value : ℝ)) ^ 2 = 2209 / 45369 ∧
+    ((m87_mass.value : ℝ) - (sgrA_mass.value : ℝ)) ^ 2 /
+      ((m87_mass.value : ℝ) + (sgrA_mass.value : ℝ)) ^ 2 ∈
+      Set.Icc (48 / 1000 : ℝ) (49 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M₁ M₂
+    unfold bekensteinHawkingEntropy bekensteinBound schwarzschildRadius
+    ring
+  · intro M₁ M₂
+    unfold schwarzschildHorizonArea schwarzschildRadius
+    ring
+  · unfold schwarzschildRadius
+    simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · simp only [sgrA_mass, m87_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Hawking-temperature difference relation, surface-gravity ratio (`130/83`), and weighted 1σ span.**
+    Proves that `2π (T_H(M₁) − T_H(M₂)) = κ(M₁) − κ(M₂)` for all `M₁, M₂ : ℝ` and that
+    `bekensteinBound R` is additive in energy, evaluates the EHT central surface-gravity ratio
+    `κ(M_sgr) / κ(M_m87) = 130 / 83 ∈ [1.56, 1.57]`, and proves that across all
+    `m₁ ∈ sgrA_mass.interval` and `m₂ ∈ m87_mass.interval` the weighted horizon combination
+    `2 R_s(m₁) + R_s(m₂)` lies in `[27.68, 31.52]`, alongside `SgrABekensteinTest` and
+    `M87BekensteinTest` consistency. -/
+theorem bek_s1009_temp_diff_and_span_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      2 * Real.pi * (bek_s988_hawkingTemperature M₁ - bek_s988_hawkingTemperature M₂) =
+        bek_s992_surfaceGravity M₁ - bek_s992_surfaceGravity M₂) ∧
+    (∀ R E₁ E₂ : ℝ,
+      bekensteinBound R (E₁ + E₂) = bekensteinBound R E₁ + bekensteinBound R E₂) ∧
+    bek_s992_surfaceGravity (sgrA_mass.value : ℝ) /
+      bek_s992_surfaceGravity (m87_mass.value : ℝ) = 130 / 83 ∧
+    bek_s992_surfaceGravity (sgrA_mass.value : ℝ) /
+      bek_s992_surfaceGravity (m87_mass.value : ℝ) ∈
+      Set.Icc (156 / 100 : ℝ) (157 / 100) ∧
+    (∀ m₁ ∈ sgrA_mass.interval, ∀ m₂ ∈ m87_mass.interval,
+      2 * schwarzschildRadius m₁ + schwarzschildRadius m₂ ∈
+        Set.Icc (2768 / 100 : ℝ) (3152 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  have hsmarr := bek_s997_smarr_temperature_surface_gravity_and_interval_ratio_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M₁ M₂
+    calc 2 * Real.pi * (bek_s988_hawkingTemperature M₁ - bek_s988_hawkingTemperature M₂)
+      _ = 2 * Real.pi * bek_s988_hawkingTemperature M₁ -
+          2 * Real.pi * bek_s988_hawkingTemperature M₂ := by ring
+      _ = bek_s992_surfaceGravity M₁ - bek_s992_surfaceGravity M₂ := by
+          rw [hsmarr M₁, hsmarr M₂]
+  · intro R E₁ E₂
+    unfold bekensteinBound
+    ring
+  · unfold bek_s992_surfaceGravity
+    simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · unfold bek_s992_surfaceGravity
+    simp only [sgrA_mass, m87_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · intro m₁ hm₁ m₂ hm₂
+    rw [Measurement.interval, Set.mem_Icc] at hm₁ hm₂
+    simp only [sgrA_mass] at hm₁
+    simp only [m87_mass] at hm₂
+    unfold schwarzschildRadius
+    rw [Set.mem_Icc]
+    push_cast at hm₁ hm₂
+    constructor <;> linarith [hm₁.1, hm₁.2, hm₂.1, hm₂.2]
+
+#check bek_s1009_entropy_polar_matches_derived
+#check bek_s1009_temp_diff_and_span_matches_derived
+assert_pure_kernel bek_s1009_entropy_polar_matches_derived
+assert_pure_kernel bek_s1009_temp_diff_and_span_matches_derived
+
 end PhysProof
-
-

@@ -867,6 +867,56 @@ theorem qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived :
     simp [magic_state_input_fidelity]
     norm_num
 
+/-- Wave 31 derived Grover two-step amplification ratio
+`qalgo_groverSuccessProb2 s / s = (5 - 20 s + 16 s^2)^2` for `s ≠ 0` and 6-qubit (`N = 64`,
+`s = 1/64`) success probabilities `P₁(1/64) = 2209/16384` and `P₂(1/64) = 1442401/4194304`,
+anchored to `grover_3qubit_iterations` and `GroverThreeQubitTest`. -/
+theorem qalgo_w31_grover_six_qubit_matches_derived :
+    (∀ s : ℝ, s ≠ 0 → qalgo_groverSuccessProb2 s / s = (5 - 20 * s + 16 * s ^ 2) ^ 2) ∧
+    qalgo_groverSuccessProb1 (1 / 64) = 2209 / 16384 ∧
+    qalgo_groverSuccessProb2 (1 / 64) = 1442401 / 4194304 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  refine ⟨?_, ?_, ?_, ?_, groverThreeQubitTest_consistent⟩
+  · intro s hs
+    unfold qalgo_groverSuccessProb2
+    exact mul_div_cancel_left₀ ((5 - 20 * s + 16 * s ^ 2) ^ 2) hs
+  · norm_num [qalgo_groverSuccessProb1]
+  · norm_num [qalgo_groverSuccessProb2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [grover_3qubit_iterations]
+
+/-- Wave 31 derived Bravyi–Kitaev 15-to-1 cubic difference factorization
+`qalgo_bk15to1OutputError a - qalgo_bk15to1OutputError b = 35 * (a - b) * (a^2 + a*b + b^2)` for
+all `a b : ℝ`, together with the exact `[81/200, 89/200]` Fisher exponent band `η / 2` across
+`heisenberg_phase_scaling.interval` and 1σ consistency of `heisenberg_phase_scaling` and
+`magic_state_input_fidelity`. -/
+theorem qalgo_w31_bk_diff_heisenberg_matches_derived :
+    (∀ a b : ℝ,
+      qalgo_bk15to1OutputError a - qalgo_bk15to1OutputError b =
+        35 * (a - b) * (a ^ 2 + a * b + b ^ 2)) ∧
+    (∀ η ∈ heisenberg_phase_scaling.interval,
+      qalgo_fisherScalingExponent η ∈ Set.Icc (81 / 200 : ℝ) (89 / 200)) ∧
+    heisenberg_phase_scaling.consistentWith (Set.Icc (81 / 100 : ℝ) (89 / 100)) ∧
+    magic_state_input_fidelity.consistentWith (Set.Icc (94 / 100 : ℝ) (96 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro a b
+    unfold qalgo_bk15to1OutputError
+    ring
+  · intro η hη
+    rw [Measurement.interval, Set.mem_Icc] at hη
+    simp only [heisenberg_phase_scaling] at hη
+    push_cast at hη
+    unfold qalgo_fisherScalingExponent
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hη.1], by linarith [hη.2]⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [heisenberg_phase_scaling]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [magic_state_input_fidelity]
+    norm_num
+
 /-! ## Type checks -/
 
 #check grover_3qubit_iterations
@@ -900,6 +950,8 @@ theorem qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived :
 #check qalgo_w23_bk_cubic_scaling_and_threshold_clearance_band_matches_derived
 #check qalgo_w27_grover_complement_factorization_and_five_qubit_matches_derived
 #check qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived
+#check qalgo_w31_grover_six_qubit_matches_derived
+#check qalgo_w31_bk_diff_heisenberg_matches_derived
 #print axioms qalgo_grover_bound_matches_derived
 #print axioms qalgo_heisenberg_scaling_matches_derived
 #print axioms qalgo_magic_state_distillation_matches_derived
@@ -928,5 +980,7 @@ assert_pure_kernel qalgo_w23_grover_chebyshev_difference_factorization_and_three
 assert_pure_kernel qalgo_w23_bk_cubic_scaling_and_threshold_clearance_band_matches_derived
 assert_pure_kernel qalgo_w27_grover_complement_factorization_and_five_qubit_matches_derived
 assert_pure_kernel qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived
+assert_pure_kernel qalgo_w31_grover_six_qubit_matches_derived
+assert_pure_kernel qalgo_w31_bk_diff_heisenberg_matches_derived
 
 end PhysProof

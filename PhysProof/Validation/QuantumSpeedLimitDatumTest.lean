@@ -768,6 +768,102 @@ theorem qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matche
 assert_pure_kernel qsl_dat_s1005_decade_energy_duration_drop_and_ops_convexity_matches_derived
 assert_pure_kernel qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived
 
+/-! ## Wave 31 (s1009): Fivefold energy duration drop (`4/5`) & one-eighth / seven-eighths gap witnesses -/
+
+/-- **Derived `1 → 5` J fivefold energy duration drop (`4/5`) and `qsl_dat_s989_maxOpsPerSecond` difference linearity.**
+    Proves that `qsl_dat_s989_maxOpsPerSecond (E₂ − E₁) = maxOps(E₂) − maxOps(E₁)` for all `E₁, E₂ : ℝ`,
+    proves that a fivefold energy increase reduces `qsl_dat_s989_minDurationSeconds` by `4 / 5` of its
+    initial value (`minDuration(E) − minDuration(5 E) = (4 / 5) · minDuration(E)`), evaluates the
+    `1 → 5` J duration drop `minDuration(1) − minDuration(5) = 132521403 / 10⁴²` s inside
+    `[1.3252140 × 10⁻³⁴, 1.3252141 × 10⁻³⁴]` s, and shows that `5 · minDuration(5)` lies in
+    `Set.Ici piHbarHalfJouleSeconds`. -/
+theorem qsl_dat_s1009_fivefold_drop_matches_derived :
+    (∀ E₁ E₂ : ℝ,
+      qsl_dat_s989_maxOpsPerSecond E₂ - qsl_dat_s989_maxOpsPerSecond E₁ =
+        qsl_dat_s989_maxOpsPerSecond (E₂ - E₁)) ∧
+    (∀ E : ℝ,
+      qsl_dat_s989_minDurationSeconds E - qsl_dat_s989_minDurationSeconds (5 * E) =
+        (4 / 5) * qsl_dat_s989_minDurationSeconds E) ∧
+    qsl_dat_s989_minDurationSeconds 1 - qsl_dat_s989_minDurationSeconds 5 =
+      132521403 / 10 ^ 42 ∧
+    (qsl_dat_s989_minDurationSeconds 1 - qsl_dat_s989_minDurationSeconds 5) ∈
+      Set.Icc (13252140 / 10 ^ 41 : ℝ) (13252141 / 10 ^ 41 : ℝ) ∧
+    (5 * qsl_dat_s989_minDurationSeconds 5) ∈ Set.Ici piHbarHalfJouleSeconds := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro E₁ E₂
+    unfold qsl_dat_s989_maxOpsPerSecond
+    ring
+  · intro E
+    unfold qsl_dat_s989_minDurationSeconds
+    ring
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    constructor <;> norm_num
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [Set.mem_Ici, heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+
+/-- **Derived `7/8 − 1/8` inter-octile action-gap span (`19791 / (32 × 10⁴¹)`) and one-eighth datum witness.**
+    Evaluates the inter-octile action-gap span between `(piHbarHalf + 7 · legacy) / 8` and
+    `(7 · piHbarHalf + legacy) / 8` to `19791 / (32 × 10⁴¹)` J·s inside
+    `[6.18 × 10⁻³⁹, 6.19 × 10⁻³⁹]` J·s, and proves that any zero-uncertainty measurement at the
+    one-eighth-gap datum `(7 · piHbarHalf + legacy) / 8` is `.consistentWith (Set.Ici piHbarHalfJouleSeconds)`
+    while failing `.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)`. -/
+theorem qsl_dat_s1009_eighth_witness_matches_derived :
+    (piHbarHalfJouleSeconds + 7 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 8 -
+      (7 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 8 =
+      19791 / (32 * 10 ^ 41) ∧
+    ((piHbarHalfJouleSeconds + 7 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 8 -
+      (7 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 8) ∈
+      Set.Icc (618 / 10 ^ 41 : ℝ) (619 / 10 ^ 41 : ℝ) ∧
+    (∀ m : Measurement,
+      (m.value : ℝ) =
+        (7 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 8 →
+      m.uncertainty = 0 →
+      m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ∧
+        ¬ m.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨?_, ?_, ?_⟩
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · intro m hval hunc
+    refine ⟨?_, ?_⟩
+    · intro x hx
+      rw [Measurement.interval, Set.mem_Icc] at hx
+      rw [hunc] at hx
+      push_cast at hx
+      have hx_eq : x = (m.value : ℝ) := by linarith [hx.1, hx.2]
+      rw [Set.mem_Ici, hx_eq, hval, heq]
+      unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+      norm_num
+    · intro hcons
+      have hmem : (m.value : ℝ) ∈ m.interval := by
+        rw [Measurement.interval, Set.mem_Icc, hunc]
+        push_cast
+        exact ⟨by linarith, by linarith⟩
+      have hge := hcons hmem
+      rw [Set.mem_Ici, hval, heq] at hge
+      unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds at hge
+      norm_num at hge
+
+#check qsl_dat_s1009_fivefold_drop_matches_derived
+#check qsl_dat_s1009_eighth_witness_matches_derived
+assert_pure_kernel qsl_dat_s1009_fivefold_drop_matches_derived
+assert_pure_kernel qsl_dat_s1009_eighth_witness_matches_derived
+
 end PhysProof
 
 -- Positive axiom pins: this chain MUST carry both project axioms, or it is not
