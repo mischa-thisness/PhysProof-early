@@ -1,0 +1,58 @@
+namespace Controls
+
+/-- A genuinely continuous, correlated four-coordinate map. -/
+def diagonalMap (x : ℝ) : Fin 4 → ℝ := fun _ => x
+
+theorem diagonalMap_measurable : Measurable diagonalMap := by
+  unfold diagonalMap
+  fun_prop
+
+/-- A normalized nonzero packet in L² of infinite Lebesgue measure. -/
+def packet : Lp ℂ 2 (volume : Measure ℝ) :=
+  indicatorConstLp 2 measurableSet_Ico (by simp) (1 : ℂ)
+
+@[simp] theorem norm_packet : ‖packet‖ = 1 := by
+  rw [packet, norm_indicatorConstLp (by norm_num) (by norm_num)]
+  norm_num
+
+private def band : Set (Fin 4 → ℝ) := (fun p => p 0) ⁻¹' Ico 0 1
+private theorem band_measurable : MeasurableSet band :=
+  measurableSet_Ico.preimage (measurable_pi_apply 0)
+
+theorem interval_packet_kept :
+    ((borelPVM4 diagonalMap diagonalMap_measurable).proj band band_measurable).toClm
+      packet = packet := by
+  apply Lp.ext
+  filter_upwards [borelPVM4_coeFn diagonalMap diagonalMap_measurable band band_measurable packet,
+    indicatorConstLp_coeFn (p := 2) (hs := measurableSet_Ico)
+      (hμs := by simp : (volume : Measure ℝ) (Ico (0 : ℝ) 1) ≠ ∞) (c := (1 : ℂ))]
+    with x hx hp
+  change _ = packet x
+  rw [hx]
+  by_cases hm : x ∈ Ico (0 : ℝ) 1
+  · simp [band, diagonalMap, hm]
+  · change (diagonalMap ⁻¹' band).indicator packet x = packet x
+    have hn : packet x = 0 := by simpa [packet, hm] using hp
+    simp [band, diagonalMap, hm, hn]
+
+theorem interval_projection_nonzero :
+    (borelPVM4 (μ := volume) diagonalMap diagonalMap_measurable).proj band band_measurable ≠
+      OrthogonalProjection.zero := by
+  intro h
+  have he := congrArg (fun P : OrthogonalProjection (Lp ℂ 2 (volume : Measure ℝ)) =>
+    P.toClm packet) h
+  rw [interval_packet_kept] at he
+  have hn := congrArg norm he
+  simpa [OrthogonalProjection.zero] using hn
+
+/-- A nonempty spectral singleton has zero projection in this continuous model. -/
+theorem singleton_zero :
+    (borelPVM4 (μ := volume) diagonalMap diagonalMap_measurable).proj {0}
+      (MeasurableSet.singleton 0) = OrthogonalProjection.zero := by
+  apply borelPVM4_proj_eq_zero_of_ae
+  filter_upwards [Measure.ae_ne (volume : Measure ℝ) 0] with x hx
+  intro he
+  have h0 := congrFun (Set.mem_singleton_iff.mp he) 0
+  exact hx h0
+
+end Controls
