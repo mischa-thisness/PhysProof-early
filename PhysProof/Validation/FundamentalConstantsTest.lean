@@ -1116,4 +1116,63 @@ theorem fc_s1002_codata_window_slack_hierarchy_and_weinberg_tangent_bounds_match
 #check @fc_s1002_codata_window_slack_hierarchy_and_weinberg_tangent_bounds_matches_derived
 assert_pure_kernel fc_s1002_codata_window_slack_hierarchy_and_weinberg_tangent_bounds_matches_derived
 
+/-- **Bohr Balmer-alpha (`2→3`) transition energy (`(5/36) E_R ≈ 1.889680 eV`) and CODATA 2018→2022 `α⁻¹` shift (`93 × 10⁻⁹ = (31/7) σ`) match CODATA constants.**
+    Proves that `(5 / 36) * rydbergEnergy_derived_eV = 5 * electron_mass_mev.value * 10 ^ 6 / (72 * alpha_inverse_codata2022.value ^ 2)`
+    and brackets it in `(1.889679, 1.889680) eV`, and pins `alpha_inverse_codata2022.value - alpha_inverse_codata2018.value = 93 / 10 ^ 9`
+    with single-epoch uncertainty ratio `31 / 7` alongside `rydberg_consistent`, `alpha_inverse_2022_consistent`, and `electron_mass_consistent`. -/
+theorem fc_s1006_bohr_balmer_alpha_energy_and_codata_alpha_inv_shift_matches_derived :
+    (5 / 36 : ℚ) * rydbergEnergy_derived_eV =
+      5 * electron_mass_mev.value * 10 ^ 6 / (72 * alpha_inverse_codata2022.value ^ 2) ∧
+    (1889679 / 10 ^ 6 : ℚ) < (5 / 36 : ℚ) * rydbergEnergy_derived_eV ∧
+    (5 / 36 : ℚ) * rydbergEnergy_derived_eV < 1889680 / 10 ^ 6 ∧
+    alpha_inverse_codata2022.value - alpha_inverse_codata2018.value = 93 / 10 ^ 9 ∧
+    (alpha_inverse_codata2022.value - alpha_inverse_codata2018.value) /
+      alpha_inverse_codata2022.uncertainty = 31 / 7 ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) := by
+  refine ⟨by unfold rydbergEnergy_derived_eV; ring,
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by norm_num [alpha_inverse_codata2022, alpha_inverse_codata2018],
+          by norm_num [alpha_inverse_codata2022, alpha_inverse_codata2018],
+          rydberg_consistent,
+          alpha_inverse_2022_consistent,
+          electron_mass_consistent⟩
+
+#check @fc_s1006_bohr_balmer_alpha_energy_and_codata_alpha_inv_shift_matches_derived
+assert_pure_kernel fc_s1006_bohr_balmer_alpha_energy_and_codata_alpha_inv_shift_matches_derived
+
+/-- **CODATA 2022 `m_p / m_e` and `R_∞` 1σ interior window slacks inside `[1836, 1837]` and `[10973731, 10973732]` match precision metrology bounds.**
+    Pins the lower and upper 1σ interior slacks of `proton_electron_mass_ratio` inside `[1836, 1837]`
+    (`152673394 / 10⁹` and `847326542 / 10⁹`) and of `rydberg_constant` inside `[10973731, 10973732]`
+    (`568145 / 10⁶` and `431831 / 10⁶`, summing to `999976 / 10⁶`) alongside `mass_ratio_consistent`
+    and `rydberg_consistent`. -/
+theorem fc_s1006_proton_electron_mass_ratio_slacks_and_rydberg_window_margins_matches_derived :
+    (proton_electron_mass_ratio.value - proton_electron_mass_ratio.uncertainty) - 1836 =
+      152673394 / 10 ^ 9 ∧
+    1837 - (proton_electron_mass_ratio.value + proton_electron_mass_ratio.uncertainty) =
+      847326542 / 10 ^ 9 ∧
+    (rydberg_constant.value - rydberg_constant.uncertainty) - 10973731 =
+      568145 / 10 ^ 6 ∧
+    10973732 - (rydberg_constant.value + rydberg_constant.uncertainty) =
+      431831 / 10 ^ 6 ∧
+    ((rydberg_constant.value - rydberg_constant.uncertainty) - 10973731) +
+      (10973732 - (rydberg_constant.value + rydberg_constant.uncertainty)) =
+      999976 / 10 ^ 6 ∧
+    proton_electron_mass_ratio.consistentWith (Set.Icc 1836 1837) ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) := by
+  refine ⟨by norm_num [proton_electron_mass_ratio],
+          by norm_num [proton_electron_mass_ratio],
+          by norm_num [rydberg_constant],
+          by norm_num [rydberg_constant],
+          by norm_num [rydberg_constant],
+          mass_ratio_consistent,
+          rydberg_consistent⟩
+
+#check @fc_s1006_proton_electron_mass_ratio_slacks_and_rydberg_window_margins_matches_derived
+assert_pure_kernel fc_s1006_proton_electron_mass_ratio_slacks_and_rydberg_window_margins_matches_derived
+
 end PhysProof

@@ -765,4 +765,69 @@ theorem higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum
 assert_no_sorry higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum_matches_derived
 assert_pure_kernel higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum_matches_derived
 
+/-- **Trilinear-to-quartic Higgs self-coupling ratio (`λ₃ / λ = v`), product `λ₃² / λ = m_H² / 2`, and individual 1σ interior window slacks (`2/25`, `29/50`, `21/100`, `77/100` GeV) match electroweak parameters.**
+    Proves that `(m_H ^ 2 / (2 * v)) / (m_H ^ 2 / (2 * v ^ 2)) = v` and
+    `(m_H ^ 2 / (2 * v)) ^ 2 / (m_H ^ 2 / (2 * v ^ 2)) = m_H ^ 2 / 2` for `m_H ≠ 0` and `v ≠ 0`,
+    and pins the individual lower and upper 1σ interior slacks of `higgs_mass_combined` (`2 / 25` and `29 / 50`)
+    and `higgs_vev` (`21 / 100` and `77 / 100`) alongside both Higgs consistency proofs. -/
+theorem higgs_s1006_quartic_to_trilinear_ratio_and_vev_mass_corner_slacks_matches_derived :
+    (∀ m_H v : ℝ, m_H ≠ 0 → v ≠ 0 →
+      (m_H ^ 2 / (2 * v)) / (m_H ^ 2 / (2 * v ^ 2)) = v) ∧
+    (∀ m_H v : ℝ, m_H ≠ 0 → v ≠ 0 →
+      (m_H ^ 2 / (2 * v)) ^ 2 / (m_H ^ 2 / (2 * v ^ 2)) = m_H ^ 2 / 2) ∧
+    (higgs_mass_combined.value - higgs_mass_combined.uncertainty) - 125 = 2 / 25 ∧
+    126 - (higgs_mass_combined.value + higgs_mass_combined.uncertainty) = 29 / 50 ∧
+    (higgs_vev.value - higgs_vev.uncertainty) - 246 = 21 / 100 ∧
+    247 - (higgs_vev.value + higgs_vev.uncertainty) = 77 / 100 ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_vev],
+          by norm_num [higgs_vev],
+          higgsMassTest_consistent,
+          higgsVEVTest_consistent⟩
+  · intro m_H v hm hv
+    field_simp [hm, hv]
+  · intro m_H v hm hv
+    field_simp [hm, hv]
+
+#check @higgs_s1006_quartic_to_trilinear_ratio_and_vev_mass_corner_slacks_matches_derived
+assert_no_sorry higgs_s1006_quartic_to_trilinear_ratio_and_vev_mass_corner_slacks_matches_derived
+assert_pure_kernel higgs_s1006_quartic_to_trilinear_ratio_and_vev_mass_corner_slacks_matches_derived
+
+/-- **Normalized VEV–Higgs squared-mass complement (`(v² - m_H²) / v² = 1 - 2λ`) and relative uncertainty ratio (`418574 / 12525 ∈ (33, 34)`) match electroweak precision.**
+    Proves that `(v ^ 2 - m_H ^ 2) / v ^ 2 = 1 - 2 * (m_H ^ 2 / (2 * v ^ 2))` and
+    `(v ^ 2 + m_H ^ 2) / v ^ 2 = 1 + 2 * (m_H ^ 2 / (2 * v ^ 2))` for `v ≠ 0`, and pins the
+    relative uncertainty ratio `(σ(m_H) / m_H) / (σ(v) / v) = 418574 / 12525 ∈ (33, 34)`
+    alongside `higgs_vev_matches_derived`. -/
+theorem higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_ratio_matches_derived :
+    (∀ m_H v : ℝ, v ≠ 0 →
+      (v ^ 2 - m_H ^ 2) / v ^ 2 = 1 - 2 * (m_H ^ 2 / (2 * v ^ 2))) ∧
+    (∀ m_H v : ℝ, v ≠ 0 →
+      (v ^ 2 + m_H ^ 2) / v ^ 2 = 1 + 2 * (m_H ^ 2 / (2 * v ^ 2))) ∧
+    (higgs_mass_combined.uncertainty / higgs_mass_combined.value) /
+      (higgs_vev.uncertainty / higgs_vev.value) = 418574 / 12525 ∧
+    (33 : ℚ) <
+      (higgs_mass_combined.uncertainty / higgs_mass_combined.value) /
+        (higgs_vev.uncertainty / higgs_vev.value) ∧
+    (higgs_mass_combined.uncertainty / higgs_mass_combined.value) /
+      (higgs_vev.uncertainty / higgs_vev.value) < 34 ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc 246 247 ∧
+      higgsVev_derived ∈ Set.Icc 246 247) := by
+  refine ⟨?_, ?_,
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by norm_num [higgs_mass_combined, higgs_vev],
+          higgs_vev_matches_derived⟩
+  · intro m_H v hv
+    field_simp [hv]
+  · intro m_H v hv
+    field_simp [hv]
+
+#check @higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_ratio_matches_derived
+assert_no_sorry higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_ratio_matches_derived
+assert_pure_kernel higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_ratio_matches_derived
+
 end PhysProof

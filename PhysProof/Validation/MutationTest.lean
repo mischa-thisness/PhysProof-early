@@ -743,6 +743,57 @@ theorem mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_ma
   unfold mutation_w4_sigma_offset
   ring
 
+/-- **Reference-independent pull-difference cancellation (`(m₁ - m₂) / σ`), margin-midpoint identity (`(hi - lo)/2 - σ`), and canonical proton/electron margin sums match derived bounds.**
+    Proves that `mutation_w4_sigma_offset m₁ v σ - mutation_w4_sigma_offset m₂ v σ = (m₁ - m₂) / σ`,
+    that `(mutation_w12_band_lower_margin lo v σ + mutation_w12_band_upper_margin hi v σ) / 2 = (hi - lo) / 2 - σ`,
+    and pins the total two-sided margin sums for canonical `proton_mass_mev` inside `[900, 980]` and
+    `electron_mass_mev` inside `[1/10, 1]` alongside positive canonical consistency. -/
+theorem mutation_s1006_pull_difference_cancellation_and_proton_electron_margin_sums_matches_derived :
+    (∀ m₁ m₂ v σ : ℚ,
+      mutation_w4_sigma_offset m₁ v σ - mutation_w4_sigma_offset m₂ v σ = (m₁ - m₂) / σ) ∧
+    (∀ lo hi v σ : ℚ,
+      (mutation_w12_band_lower_margin lo v σ + mutation_w12_band_upper_margin hi v σ) / 2 =
+        (hi - lo) / 2 - σ) ∧
+    mutation_w12_band_lower_margin 900 proton_mass_mev.value proton_mass_mev.uncertainty +
+      mutation_w12_band_upper_margin 980 proton_mass_mev.value proton_mass_mev.uncertainty =
+      80 - 2 * proton_mass_mev.uncertainty ∧
+    mutation_w12_band_lower_margin (1 / 10) electron_mass_mev.value electron_mass_mev.uncertainty +
+      mutation_w12_band_upper_margin 1 electron_mass_mev.value electron_mass_mev.uncertainty =
+      9 / 10 - 2 * electron_mass_mev.uncertainty ∧
+    proton_mass_mev.consistentWith (Set.Icc 900 980) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) := by
+  refine ⟨fun m₁ m₂ v σ => by unfold mutation_w4_sigma_offset; ring,
+          fun lo hi v σ => by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          proton_mass_consistent,
+          electron_mass_consistent⟩
+
+/-- **Asymmetric band-edge shift law (`δ₁ + δ₂`) and canonical `M_Z` and `α_s(M_Z)` lower/upper interior margin products (`606933 / 50000` and `441 / 10⁸`) match derived bounds.**
+    Proves that shifting `lo ↦ lo + δ₁` and `hi ↦ hi + δ₂` shifts `upper_margin - lower_margin` by `δ₁ + δ₂`,
+    and evaluates the exact lower/upper 1σ margins and their products for `z_boson_mass` inside `[88, 95]`
+    (`(1593 / 500) * (381 / 100) = 606933 / 50000`) and `alpha_s_mz` inside `[0.115, 0.121]`
+    (`(21 / 10000) ^ 2 = 441 / 10 ^ 8`) alongside positive canonical consistency. -/
+theorem mutation_s1006_asymmetric_band_shift_and_z_alpha_s_margin_products_matches_derived :
+    (∀ lo hi v σ δ₁ δ₂ : ℚ,
+      (mutation_w12_band_upper_margin (hi + δ₂) v σ -
+        mutation_w12_band_lower_margin (lo + δ₁) v σ) -
+      (mutation_w12_band_upper_margin hi v σ -
+        mutation_w12_band_lower_margin lo v σ) = δ₁ + δ₂) ∧
+    mutation_w12_band_lower_margin 88 z_boson_mass.value z_boson_mass.uncertainty *
+      mutation_w12_band_upper_margin 95 z_boson_mass.value z_boson_mass.uncertainty =
+      606933 / 50000 ∧
+    mutation_w12_band_lower_margin (115 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty *
+      mutation_w12_band_upper_margin (121 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty =
+      441 / 10 ^ 8 ∧
+    z_boson_mass.consistentWith (Set.Icc 88 95) ∧
+    alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) := by
+  refine ⟨fun lo hi v σ δ₁ δ₂ => by unfold mutation_w12_band_upper_margin mutation_w12_band_lower_margin; ring,
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; norm_num [z_boson_mass],
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; norm_num [alpha_s_mz],
+          z_boson_mass_consistent,
+          alpha_s_tighter_band_repair_certificate.1⟩
+
 #check mutation_w4_sigma_offset
 #check mutation_w12_band_upper_margin
 #check mutation_w12_band_lower_margin
@@ -759,6 +810,8 @@ theorem mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_ma
 #check mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived
 #check mutation_s1002_pull_weighted_convex_combination_and_z_alpha_s_margin_ratios_matches_derived
 #check mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_matches_derived
+#check mutation_s1006_pull_difference_cancellation_and_proton_electron_margin_sums_matches_derived
+#check mutation_s1006_asymmetric_band_shift_and_z_alpha_s_margin_products_matches_derived
 
 assert_pure_kernel mutation_z_and_alpha_rejection_matches_derived
 assert_pure_kernel mutation_unit_and_sign_rejection_matches_derived
@@ -773,6 +826,8 @@ assert_pure_kernel mutation_s998_margin_difference_symmetry_and_canonical_z_alph
 assert_pure_kernel mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived
 assert_pure_kernel mutation_s1002_pull_weighted_convex_combination_and_z_alpha_s_margin_ratios_matches_derived
 assert_pure_kernel mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_matches_derived
+assert_pure_kernel mutation_s1006_pull_difference_cancellation_and_proton_electron_margin_sums_matches_derived
+assert_pure_kernel mutation_s1006_asymmetric_band_shift_and_z_alpha_s_margin_products_matches_derived
 
 end PhysProof
 

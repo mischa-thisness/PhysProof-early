@@ -1235,6 +1235,91 @@ example : josephsonConstantGHzPerVolt ∈ josephson_cgpm_1988.interval :=
 example : jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt :=
   jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived.2.1
 
+/-! ## Session 1006: Shapiro harmonic step-index inversion (`V / (f Φ_0) = n`), CGPM-90 fractional shift in parts per billion (`∈ [-107, -106] ppb`), and Deaver–Fairbank / Shapiro relative uncertainty derived bridges -/
+
+/-- **Inferred Shapiro harmonic step index from step voltage `V_uV` (in `μV`) and microwave frequency `f_GHz` (in `GHz`)**
+    `n(V, f) = V / (f Φ_0)`. -/
+noncomputable def jos_w28_shapiroStepNumberFromVoltage (V_uV f_GHz : ℝ) : ℝ :=
+  V_uV / (f_GHz * fluxQuantumFemtoWeber)
+
+/-- **Fractional shift of the SI-2019 exact `K_J` relative to the 1990 conventional Josephson constant `K_{J-90}` (in parts per billion, `ppb`)**
+    `10⁹ · (K_J - K_{J-90}) / K_J ≈ -106.22 ppb ∈ [-107, -106]`. -/
+noncomputable def jos_w28_cgpm90FractionalBias_ppb : ℝ :=
+  jos_w12_cgpmVsSi2019Offset_GHzPerV / josephsonConstantGHzPerVolt * 10 ^ 9
+
+/-- **Shapiro harmonic step-index inversion (`n(V_n, f) = n`), `1e` double-step signature (`2`), and mV-to-V array scaling derived bridge
+    (`jos_w28_shapiro_harmonic_inversion_and_array_scaling_matches_derived`):**
+    1. For every `n : ℕ` and `f_GHz ≠ 0`,
+       `jos_w28_shapiroStepNumberFromVoltage (jos_w7_shapiroHarmonicMicroVolt n f_GHz) f_GHz = (n : ℝ)`
+       and `jos_w28_shapiroStepNumberFromVoltage jos_w12_singleElectronShapiroStep_uV 10 = 2`;
+    2. At the measured `10 GHz` Shapiro step `20.7 μV`,
+       `jos_w28_shapiroStepNumberFromVoltage 20.7 10 ∈ Set.Icc (1001 / 1000 : ℝ) (1002 / 1000)`;
+    3. For every `N_junc, n : ℕ` and `f_GHz : ℝ`,
+       `1000 * jos_w24_seriesArrayVoltage_V N_junc n f_GHz = jos_w20_seriesArrayShapiroVoltage_mV N_junc n f_GHz`;
+    4. Both `ShapiroStep10GHzTest` and `FluxQuantumDeaverFairbankTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w28_shapiro_harmonic_inversion_and_array_scaling_matches_derived :
+    (∀ (n : ℕ) (f_GHz : ℝ), f_GHz ≠ 0 →
+      jos_w28_shapiroStepNumberFromVoltage (jos_w7_shapiroHarmonicMicroVolt n f_GHz) f_GHz = (n : ℝ)) ∧
+    jos_w28_shapiroStepNumberFromVoltage jos_w12_singleElectronShapiroStep_uV 10 = 2 ∧
+    jos_w28_shapiroStepNumberFromVoltage (shapiro_step_10ghz.value : ℝ) 10 ∈
+      Set.Icc (1001 / 1000 : ℝ) (1002 / 1000) ∧
+    (∀ (N_junc n : ℕ) (f_GHz : ℝ),
+      1000 * jos_w24_seriesArrayVoltage_V N_junc n f_GHz =
+        jos_w20_seriesArrayShapiroVoltage_mV N_junc n f_GHz) ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  have hphi_ne : fluxQuantumFemtoWeber ≠ 0 := by
+    unfold fluxQuantumFemtoWeber; norm_num
+  refine ⟨?_, ?_, ?_, ?_, shapiroStep10GHzTest_consistent, fluxQuantumDeaverFairbankTest_consistent⟩
+  · intro n f_GHz hf
+    rw [jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived.1 n f_GHz]
+    unfold jos_w28_shapiroStepNumberFromVoltage jos_w7_quantizedFluxFemtoWeber
+    push_cast
+    field_simp [hf, hphi_ne]
+  · unfold jos_w28_shapiroStepNumberFromVoltage jos_w12_singleElectronShapiroStep_uV
+      shapiroStepMicroVolt fluxQuantumFemtoWeber
+    norm_num
+  · unfold jos_w28_shapiroStepNumberFromVoltage fluxQuantumFemtoWeber
+    simp only [shapiro_step_10ghz, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · intro N_junc n f_GHz
+    unfold jos_w24_seriesArrayVoltage_V
+    ring
+
+/-- **CGPM-90 fractional bias (`∈ [-107, -106] ppb`) & Deaver–Fairbank / Shapiro relative uncertainties derived bridge
+    (`jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches_derived`):**
+    1. `jos_w28_cgpm90FractionalBias_ppb ∈ Set.Icc (-107 : ℝ) (-106)` and
+       `jos_w28_cgpm90FractionalBias_ppb * josephsonConstantGHzPerVolt = jos_w12_cgpmVsSi2019Offset_GHzPerV * 10 ^ 9`;
+    2. The relative 1σ uncertainties of the Deaver–Fairbank flux quantum and 10 GHz Shapiro step are
+       `(flux_quantum_deaver_fairbank.uncertainty : ℝ) / flux_quantum_deaver_fairbank.value = 1 / 69` and
+       `(shapiro_step_10ghz.uncertainty : ℝ) / shapiro_step_10ghz.value = 5 / 207`, while their central
+       values satisfy `(shapiro_step_10ghz.value : ℝ) / flux_quantum_deaver_fairbank.value = 10`;
+    3. Both `JosephsonCgpmTest` and `JosephsonSi2019Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches_derived :
+    jos_w28_cgpm90FractionalBias_ppb ∈ Set.Icc (-107 : ℝ) (-106) ∧
+    jos_w28_cgpm90FractionalBias_ppb * josephsonConstantGHzPerVolt =
+      jos_w12_cgpmVsSi2019Offset_GHzPerV * 10 ^ 9 ∧
+    (flux_quantum_deaver_fairbank.uncertainty : ℝ) /
+      (flux_quantum_deaver_fairbank.value : ℝ) = 1 / 69 ∧
+    (shapiro_step_10ghz.uncertainty : ℝ) / (shapiro_step_10ghz.value : ℝ) = 5 / 207 ∧
+    (shapiro_step_10ghz.value : ℝ) / (flux_quantum_deaver_fairbank.value : ℝ) = 10 ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) := by
+  have hkj_ne : josephsonConstantGHzPerVolt ≠ 0 := by
+    unfold josephsonConstantGHzPerVolt; norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, josephsonCgpmTest_consistent, josephsonSi2019Test_consistent⟩
+  · unfold jos_w28_cgpm90FractionalBias_ppb jos_w12_cgpmVsSi2019Offset_GHzPerV
+      josephsonConstantGHzPerVolt
+    simp only [josephson_cgpm_1988, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold jos_w28_cgpm90FractionalBias_ppb
+    field_simp [hkj_ne]
+  · simp only [flux_quantum_deaver_fairbank]; norm_num
+  · simp only [shapiro_step_10ghz]; norm_num
+  · simp only [shapiro_step_10ghz, flux_quantum_deaver_fairbank]; norm_num
+
 #check jos_w12_acFrequencyFromVoltage_GHz
 #check jos_w12_singleElectronShapiroStep_uV
 #check jos_w12_cgpmVsSi2019Offset_GHzPerV
@@ -1242,6 +1327,8 @@ example : jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt 
 #check jos_w20_singleElectronFluxQuantum_fWb
 #check jos_w24_seriesArrayVoltage_V
 #check jos_w24_squidPhaseTurns
+#check jos_w28_shapiroStepNumberFromVoltage
+#check jos_w28_cgpm90FractionalBias_ppb
 #check jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
 #check jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
 #check jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived
@@ -1250,6 +1337,8 @@ example : jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt 
 #check jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived
 #check jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_matches_derived
 #check jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived
+#check jos_w28_shapiro_harmonic_inversion_and_array_scaling_matches_derived
+#check jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches_derived
 
 assert_pure_kernel josephson_constant_matches_derived
 assert_pure_kernel flux_quantum_matches_derived
@@ -1264,6 +1353,8 @@ assert_pure_kernel jos_w20_shapiro_array_voltage_standard_and_flux_residual_matc
 assert_pure_kernel jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived
 assert_pure_kernel jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_matches_derived
 assert_pure_kernel jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived
+assert_pure_kernel jos_w28_shapiro_harmonic_inversion_and_array_scaling_matches_derived
+assert_pure_kernel jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches_derived
 
 end PhysProof
 

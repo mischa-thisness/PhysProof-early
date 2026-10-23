@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "s1006-session-capsule",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity lead integrator)",
+  "session_id": "1006",
+  "investigation_id": "s1006-validation-derivations-wave28",
+  "investigation_ids": [
+    "s1006-validation-derivations-wave28",
+    "s1006-val-pp-fc-w28",
+    "s1006-val-cm-cosmo-w28",
+    "s1006-val-info-qg-w28",
+    "s1006-val-qi-qsl-w28"
+  ],
+  "title": "Experimental Validation Derivations Wave 28: +86 pure-kernel *_matches_derived theorems across all 43 derived=13 modules (reaching 1,975 total across 138/142 files; 138/138 = 100.0% at 14+, 43/138 = 31.2% at 15) and 365/365 reviewed benchmark rows across 91 trails",
+  "outcome": "Pre-compiled Consistency and Falsifiability (13 -> 15, +4 theorems) in the canonical checkout and dispatched and merged 4 import-disjoint parallel subagent worktrees onto main adding 86 new sorry-free pure-kernel *_matches_derived theorems across all 43 derived=13 validation modules, raising each from 13 to 15 and lifting total derived theorems from 1,889 to 1,975 across 138/142 files (138/138 = 100.0% at 14+, 95/138 = 68.8% at 14, and 43/138 = 31.2% at 15): (1) Base + Worker 1 (s1006-val-pp-fc-w28, a80d46a54b70) added 28 *_matches_derived theorems across Consistency, Falsifiability, EmpiricalDischarge, HeisenbergMetrologyTest, AsymptoticFreedomTest, GUTTest, HiggsTest, TopQuarkTest, FundamentalConstantsTest, MutationTest, SpectralTest, CPTTest, Hydrogen2026Test, and HydrogenLikeLadderTest (all raised from 13 to 15); (2) Worker 2 (s1006-val-cm-cosmo-w28, c699a6f7d100) added 20 *_matches_derived theorems across AwarenessTest, COVibrationTest, GrapheneQHETest, CondensedMatterBenchmarksTest, JosephsonTest, SuperconductorTest, BlackHoleTest, BlackHoleShadowTest, GravitationalWaveTest, and GW250114MassesTest (all raised from 13 to 15); (3) Worker 3 (s1006-val-info-qg-w28, c3d577beed81) added 20 *_matches_derived theorems across InformationEngineTest, InformationTheoryBenchmarksTest, LandauerLadderTest, PageWoottersTimeEmergenceTest, ConstructiveQFTTest, QuantumCloningTest, BenincasaDowkerTest, BoussoBoundTest, ImmirziBarberoTest, and AntibunchingSourceTest (all raised from 13 to 15); and (4) Worker 4 (s1006-val-qi-qsl-w28, 6b90a72813b8) added 18 *_matches_derived theorems across CHSHCorpusTest, CHSHPrediction, HOMDipTest, MerminCorpusTest, MerminGHZTest, SorkinThreeSlitTest, TeleportationTest, QuantumSpeedLimitTest, and SATHardnessTest (all raised from 13 to 15). Updated renderDerivedModal() waffle depth scale (13 / 14 / 15+) and Waves 1–28 prose in dashboard/src/html/client-app.js and refreshed all SHA-256 receipts across data/validation-trails.json and data/validation-evidence-reviews.json, maintaining 365/365 (100.0%) reviewed benchmark rows across 91 trails with 0 stale.",
+  "changes": [
+    "Pre-compiled Consistency.lean and Falsifiability.lean (+4 pure-kernel *_matches_derived theorems, 13 -> 15) and merged Worker 1 (a80d46a54b70): +24 pure-kernel *_matches_derived theorems across 12 Particle Physics, Fundamental Constants, and Spectral modules (all raised from 13 to 15).",
+    "Merged Worker 2 (c699a6f7d100): +20 pure-kernel *_matches_derived theorems across 10 Awareness, COVibration, Condensed Matter, BlackHole, and GravitationalWave modules (all raised from 13 to 15).",
+    "Merged Worker 3 (c3d577beed81): +20 pure-kernel *_matches_derived theorems across 10 Information Theory, Page–Wootters, ConstructiveQFT, QuantumCloning, QuantumGravity, and AntibunchingSource modules (all raised from 13 to 15).",
+    "Merged Worker 4 (6b90a72813b8): +18 pure-kernel *_matches_derived theorems across 9 CHSH, HOM, Mermin, Sorkin, Teleportation, QSL, and SATHardness modules (all raised from 13 to 15).",
+    "Updated renderDerivedModal() waffle depth scale (13 / 14 / 15+) and Waves 1–28 (100% at 14+) prose in dashboard/src/html/client-app.js and refreshed all SHA-256 receipts in data/validation-trails.json (365/365 reviewed benchmark rows across 91 trails, 0 stale) and data/validation-evidence-reviews.json (10/10 source-audited rows)."
+  ],
+  "uncertainty": "1,975 pure-kernel *_matches_derived theorems now span 138/142 validation modules (95 modules at 14 and 43 at 15; 100.0% at 14+); 91 trails in data/validation-trails.json cover 365 of 365 benchmark rows (100.0%, 0 stale).",
+  "next_decision": "Continue Wave 29 in Session 1007: raise the first cohort of derived=14 validation modules to derived=16 to cross 2,000+ total pure-kernel *_matches_derived theorems across 138/142 files while maintaining 365/365 reviewed trail coverage.",
+  "evidence": [
+    {
+      "label": "Session 1006 journal",
+      "path": "JOURNAL/session-1006.md"
+    },
+    {
+      "label": "Reviewed validation trails registry",
+      "path": "data/validation-trails.json"
+    }
+  ],
+  "recorded_at": "2026-10-23T08:56:00.000000Z"
+}

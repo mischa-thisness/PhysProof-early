@@ -1020,6 +1020,108 @@ theorem pw_time_w24_pi_fourth_diagonal_contrast_and_moreva_ratio_envelope_matche
     · rw [le_div_iff₀ hf_pos]; linarith [hv.1, hf.2]
     · rw [div_le_iff₀ hf_pos]; linarith [hv.2, hf.1]
 
+/-- **Derived `π/6` Page–Wootters clock readings (`(2±√3)/4`), product invariant (`1/16`), and Moreva 2014 joint visibility–fidelity product envelope
+    (`pw_time_w28_pi_sixth_evolution_and_complement_product_matches_derived`):**
+    1. At clock displacements `θ_R = θ_C + π/6` and `θ_R = θ_C + π/6 + π`,
+       `pw_time_malusProb (θ_C + Real.pi / 6) θ_C = (2 + Real.sqrt 3) / 4`,
+       `pw_time_malusProb (θ_C + Real.pi / 6 + Real.pi) θ_C = (2 - Real.sqrt 3) / 4`,
+       and their product equals `1 / 16`;
+    2. Across `v ∈ moreva_2014_external_visibility.interval` (`[0.75, 0.95]`) and
+       `f ∈ moreva_2014_internal_stationarity_fidelity.interval` (`[0.90, 1.00]`),
+       the joint product `v * f` lies in `Set.Icc (27 / 40 : ℝ) (19 / 20)`;
+    3. Both `Moreva2014ExternalVisibilityTest` and `Moreva2014InternalStationarityTest` satisfy
+       `TestablePrediction.isConsistent`. -/
+theorem pw_time_w28_pi_sixth_evolution_and_complement_product_matches_derived :
+    (∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 6) θ_C = (2 + Real.sqrt 3) / 4 ∧
+      pw_time_malusProb (θ_C + Real.pi / 6 + Real.pi) θ_C = (2 - Real.sqrt 3) / 4 ∧
+      pw_time_malusProb (θ_C + Real.pi / 6) θ_C *
+        pw_time_malusProb (θ_C + Real.pi / 6 + Real.pi) θ_C = 1 / 16) ∧
+    (∀ v ∈ moreva_2014_external_visibility.interval,
+      ∀ f ∈ moreva_2014_internal_stationarity_fidelity.interval,
+        v * f ∈ Set.Icc (27 / 40 : ℝ) (19 / 20)) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  have h1 : ∀ θ_C : ℝ, pw_time_malusProb (θ_C + Real.pi / 6) θ_C = (2 + Real.sqrt 3) / 4 := by
+    intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [add_sub_cancel_left, Real.cos_pi_div_six]
+    ring
+  have h2 : ∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 6 + Real.pi) θ_C = (2 - Real.sqrt 3) / 4 := by
+    intro θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_C + Real.pi / 6 + Real.pi - θ_C = Real.pi / 6 + Real.pi by ring,
+        Real.cos_add_pi, Real.cos_pi_div_six]
+    ring
+  refine ⟨?_, ?_,
+    moreva2014ExternalVisibilityTest_consistent,
+    moreva2014InternalStationarityTest_consistent⟩
+  · intro θ_C
+    refine ⟨h1 θ_C, h2 θ_C, ?_⟩
+    rw [h1 θ_C, h2 θ_C]
+    have hsq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+    linear_combination -(1 / 16 : ℝ) * hsq
+  · intro v hv f hf
+    simp only [Measurement.interval, moreva_2014_external_visibility,
+      moreva_2014_internal_stationarity_fidelity, Set.mem_Icc] at hv hf ⊢
+    push_cast at hv hf
+    constructor <;> nlinarith [hv.1, hv.2, hf.1, hf.2]
+
+/-- **Derived orthogonal clock-reading product law (`(1/4) sin²(θ_R - θ_C)`), quadrature maximum (`1/4`), and Moreva 2014 stationarity deficit envelope
+    (`pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_matches_derived`):**
+    1. For all `θ_R θ_C : ℝ`,
+       `pw_time_malusProb θ_R θ_C * pw_time_malusProb (θ_R + Real.pi) θ_C = (1 / 4 : ℝ) * Real.sin (θ_R - θ_C) ^ 2`,
+       and at quadrature `θ_R = θ_C + π/2` this product equals `1 / 4`;
+    2. Across `f ∈ moreva_2014_internal_stationarity_fidelity.interval` (`[0.90, 1.00]`),
+       the stationarity deficit `(page_wootters_qm_ceiling.value : ℝ) - f` lies in `Set.Icc (0 : ℝ) (1 / 10)`,
+       and across `v ∈ moreva_2014_external_visibility.interval` (`[0.75, 0.95]`),
+       `((page_wootters_qm_ceiling.value : ℝ) - v) - ((page_wootters_qm_ceiling.value : ℝ) - f) ∈ Set.Icc (-1 / 20 : ℝ) (1 / 4)`;
+    3. `Moreva2014ExternalVisibilityTest`, `Moreva2014InternalStationarityTest`, and `PageWoottersQMCeilingTest`
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_matches_derived :
+    (∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C * pw_time_malusProb (θ_R + Real.pi) θ_C =
+        (1 / 4 : ℝ) * Real.sin (θ_R - θ_C) ^ 2) ∧
+    (∀ θ_C : ℝ,
+      pw_time_malusProb (θ_C + Real.pi / 2) θ_C *
+        pw_time_malusProb (θ_C + Real.pi / 2 + Real.pi) θ_C = 1 / 4) ∧
+    (∀ f ∈ moreva_2014_internal_stationarity_fidelity.interval,
+      (page_wootters_qm_ceiling.value : ℝ) - f ∈ Set.Icc (0 : ℝ) (1 / 10)) ∧
+    (∀ v ∈ moreva_2014_external_visibility.interval,
+      ∀ f ∈ moreva_2014_internal_stationarity_fidelity.interval,
+        ((page_wootters_qm_ceiling.value : ℝ) - v) -
+          ((page_wootters_qm_ceiling.value : ℝ) - f) ∈ Set.Icc (-1 / 20 : ℝ) (1 / 4)) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  have hprod : ∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C * pw_time_malusProb (θ_R + Real.pi) θ_C =
+        (1 / 4 : ℝ) * Real.sin (θ_R - θ_C) ^ 2 := by
+    intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_R + Real.pi - θ_C = (θ_R - θ_C) + Real.pi by ring, Real.cos_add_pi]
+    have hsc := Real.sin_sq_add_cos_sq (θ_R - θ_C)
+    linear_combination -(1 / 4 : ℝ) * hsc
+  refine ⟨hprod, ?_, ?_, ?_,
+    moreva2014ExternalVisibilityTest_consistent,
+    moreva2014InternalStationarityTest_consistent,
+    pageWoottersQMCeilingTest_consistent⟩
+  · intro θ_C
+    rw [hprod (θ_C + Real.pi / 2) θ_C, add_sub_cancel_left, Real.sin_pi_div_two]
+    norm_num
+  · intro f hf
+    simp only [Measurement.interval, moreva_2014_internal_stationarity_fidelity,
+      page_wootters_qm_ceiling, Set.mem_Icc] at hf ⊢
+    push_cast at hf ⊢
+    constructor <;> linarith [hf.1, hf.2]
+  · intro v hv f hf
+    simp only [Measurement.interval, moreva_2014_external_visibility,
+      moreva_2014_internal_stationarity_fidelity, page_wootters_qm_ceiling,
+      Set.mem_Icc] at hv hf ⊢
+    push_cast at hv hf ⊢
+    constructor <;> linarith [hv.1, hv.2, hf.1, hf.2]
+
 #check pw_time_malusProb
 #check pw_time_malus_visibility_matches_derived
 #check pw_time_internal_stationarity_matches_derived
@@ -1033,6 +1135,8 @@ theorem pw_time_w24_pi_fourth_diagonal_contrast_and_moreva_ratio_envelope_matche
 #check pw_time_w20_four_phase_tomography_average_and_overlap_bounds_matches_derived
 #check pw_time_w24_quadrature_variance_and_four_phase_second_moment_matches_derived
 #check pw_time_w24_pi_fourth_diagonal_contrast_and_moreva_ratio_envelope_matches_derived
+#check pw_time_w28_pi_sixth_evolution_and_complement_product_matches_derived
+#check pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_matches_derived
 assert_pure_kernel page_wootters_ceiling_matches_derived
 assert_pure_kernel pw_time_malus_visibility_matches_derived
 assert_pure_kernel pw_time_internal_stationarity_matches_derived
@@ -1046,5 +1150,7 @@ assert_pure_kernel pw_time_w20_two_pi_thirds_evolution_and_contrast_matches_deri
 assert_pure_kernel pw_time_w20_four_phase_tomography_average_and_overlap_bounds_matches_derived
 assert_pure_kernel pw_time_w24_quadrature_variance_and_four_phase_second_moment_matches_derived
 assert_pure_kernel pw_time_w24_pi_fourth_diagonal_contrast_and_moreva_ratio_envelope_matches_derived
+assert_pure_kernel pw_time_w28_pi_sixth_evolution_and_complement_product_matches_derived
+assert_pure_kernel pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_matches_derived
 
 end PhysProof

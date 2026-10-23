@@ -595,11 +595,80 @@ theorem covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
   · unfold covib_w20_dunhamTerm; norm_num
   · unfold covib_w24_birgeSponerCutoffQuantumNumber; rw [Set.mem_Icc]; constructor <;> norm_num
 
+/-! ## Session 1006: General `v`-th overtone excitation law (`v ω_e - v(v+1) ω_e x_e`), fourth overtone (`10450.4186 cm⁻¹`), and `v = 2 → 3` vs. `v = 1 → 2` hot-band compression ratio derived bridges -/
+
+/-- **General `v = 0 → v` vibrational excitation wavenumber**
+    `ΔG_{0→v} = G(v) - G(0)` (in `cm⁻¹`) above the zero-point level `G(0)`. -/
+noncomputable def covib_w28_overtoneEnergy (ω_e ω_e_x_e : ℝ) (v : ℕ) : ℝ :=
+  covib_w20_dunhamTerm ω_e ω_e_x_e v - covib_w20_dunhamTerm ω_e ω_e_x_e 0
+
+/-- **Second-to-first hot-band vibrational spacing ratio**
+    `ΔG_{5/2} / ΔG_{3/2} = (ω_e - 6 ω_e x_e) / (ω_e - 4 ω_e x_e)`. -/
+noncomputable def covib_w28_hotBandRatio (ω_e ω_e_x_e : ℝ) : ℝ :=
+  covib_dunhamInterval ω_e ω_e_x_e 2 / covib_dunhamInterval ω_e ω_e_x_e 1
+
+/-- **General `v`-th vibrational excitation law (`v ω_e - v(v+1) ω_e x_e`) and ¹²C¹⁶O fourth overtone (`v = 0 → 5`, `10450.4186 cm⁻¹`) match derived formulas.**
+    Proves the closed-form Dunham excitation identity for arbitrary `v : ℕ`, evaluates the ¹²C¹⁶O
+    `v = 0 → 5` fourth overtone wavenumber `52252093 / 5000 cm⁻¹ ∈ [10450, 10451] cm⁻¹`, and confirms
+    consistency with the anharmonic band. -/
+theorem covib_w28_overtone_excitation_formula_and_fourth_overtone_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ, ∀ v : ℕ,
+      covib_w28_overtoneEnergy ω_e ω_e_x_e v =
+        (v : ℝ) * ω_e - (v : ℝ) * ((v : ℝ) + 1) * ω_e_x_e) ∧
+    (∀ ω_e ω_e_x_e : ℝ,
+      covib_w28_overtoneEnergy ω_e ω_e_x_e 1 = covib_dunhamInterval ω_e ω_e_x_e 0 ∧
+      covib_w28_overtoneEnergy ω_e ω_e_x_e 5 = 5 * ω_e - 30 * ω_e_x_e) ∧
+    covib_w28_overtoneEnergy (216981358 / 100000) (1328831 / 100000) 5 =
+      52252093 / 5000 ∧
+    covib_w28_overtoneEnergy (216981358 / 100000) (1328831 / 100000) 5 ∈
+      Set.Icc (10450 : ℝ) 10451 ∧
+    co_vibrational_spacing_ratio.consistentWith (Set.Icc (985 / 1000 : ℝ) (99 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, co_spacing_ratio_within_anharmonic_band⟩
+  · intro ω_e ω_e_x_e v
+    unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm
+    push_cast
+    ring
+  · intro ω_e ω_e_x_e
+    unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm covib_dunhamInterval
+    push_cast
+    exact ⟨by ring, by ring⟩
+  · unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm; norm_num
+  · unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm
+    rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Second-to-first hot-band spacing ratio (`104504186 / 105833017`) and Birge–Sponer dissociation–cutoff identity match derived formulas.**
+    Proves `4 D_e = ω_e (2 v_max + 2)`, evaluates the ¹²C¹⁶O `ΔG_{5/2} / ΔG_{3/2}` hot-band ratio
+    `104504186 / 105833017 ∈ [0.985, 0.99]`, shows strict progressive anharmonic compression
+    `ΔG_{5/2} / ΔG_{3/2} < ΔG_{3/2} / ΔG_{1/2}`, and confirms refutation of the harmonic band. -/
+theorem covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ, ω_e_x_e ≠ 0 →
+      4 * covib_w20_birgeSponerDissociation_cm1 ω_e ω_e_x_e =
+        ω_e * (2 * covib_w24_birgeSponerCutoffQuantumNumber ω_e ω_e_x_e + 2)) ∧
+    covib_w28_hotBandRatio (216981358 / 100000) (1328831 / 100000) =
+      104504186 / 105833017 ∧
+    covib_w28_hotBandRatio (216981358 / 100000) (1328831 / 100000) ∈
+      Set.Icc (985 / 1000 : ℝ) (99 / 100) ∧
+    covib_w28_hotBandRatio (216981358 / 100000) (1328831 / 100000) <
+      (co_vibrational_spacing_ratio.value : ℝ) ∧
+    ¬ co_vibrational_spacing_ratio.consistentWith (Set.Icc (999 / 1000 : ℝ) (1001 / 1000)) := by
+  refine ⟨?_, ?_, ?_, ?_, co_spacing_ratio_not_consistent_with_harmonic⟩
+  · intro ω_e ω_e_x_e hne
+    unfold covib_w20_birgeSponerDissociation_cm1 covib_w24_birgeSponerCutoffQuantumNumber
+    field_simp [hne]
+    ring
+  · unfold covib_w28_hotBandRatio covib_dunhamInterval; norm_num
+  · unfold covib_w28_hotBandRatio covib_dunhamInterval
+    rw [Set.mem_Icc]; constructor <;> norm_num
+  · unfold covib_w28_hotBandRatio covib_dunhamInterval
+    simp [co_vibrational_spacing_ratio]; norm_num
+
 #check covib_dunhamInterval
 #check covib_w20_dunhamTerm
 #check covib_w20_birgeSponerDissociation_cm1
 #check covib_w24_anharmonicityParameter
 #check covib_w24_birgeSponerCutoffQuantumNumber
+#check covib_w28_overtoneEnergy
+#check covib_w28_hotBandRatio
 #check covib_dunham_ratio_matches_derived
 #check covib_anharmonic_deficit_matches_derived
 #check covib_second_difference_and_intervals_matches_derived
@@ -612,6 +681,8 @@ theorem covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
 #check covib_w20_birge_sponer_dissociation_scale_and_overtone_ratio_matches_derived
 #check covib_w24_dunham_term_second_difference_and_zpe_fraction_matches_derived
 #check covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
+#check covib_w28_overtone_excitation_formula_and_fourth_overtone_matches_derived
+#check covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -636,6 +707,8 @@ assert_pure_kernel covib_w20_dunham_term_energy_and_zpe_matches_derived
 assert_pure_kernel covib_w20_birge_sponer_dissociation_scale_and_overtone_ratio_matches_derived
 assert_pure_kernel covib_w24_dunham_term_second_difference_and_zpe_fraction_matches_derived
 assert_pure_kernel covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
+assert_pure_kernel covib_w28_overtone_excitation_formula_and_fourth_overtone_matches_derived
+assert_pure_kernel covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matches_derived
 
 end PhysProof
 

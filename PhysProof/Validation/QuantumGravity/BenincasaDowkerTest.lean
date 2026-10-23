@@ -757,6 +757,71 @@ theorem bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived 
   · simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
   · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
 
+/-- **2D Benincasa–Dowker 6-element causal chain action (`4 = 2 C_0^{(2)}`) and quartic layer moment (`120 = 15 C_2^{(2)}`) derived bridge
+    (`bd_2d_w28_six_element_chain_and_quartic_layer_moment_matches_derived`):**
+    1. For the 6-element causal chain (`N₀ = 6`, `N₁ = 5` links, `N₂ = 4` size-1 intervals, `N₃ = 3`),
+       `6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 = 2 * (bd_2d_coeff_c0.value : ℝ)`
+       and equals `bd2dEmptyIntervalAction 2`, with `bdCoefficient 2 3 = 0` leaving the 4-layer sum invariant;
+    2. The fourth-order layer moment `∑_{k=0}^2 k⁴ C_k^{(2)} = 0⁴·2 + 1⁴·(-8) + 2⁴·8 = 120`
+       equals `20 * (bd_2d_chain_action.value : ℝ)` and `15 * (bd_2d_coeff_c2.value : ℝ)`;
+    3. `6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 ∈ TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest)`,
+       paired with `BD2DChainActionTest`, `BD2DCoeffC0Test`, and `BD2DCoeffC2Test` consistency. -/
+theorem bd_2d_w28_six_element_chain_and_quartic_layer_moment_matches_derived :
+    6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 =
+      2 * (bd_2d_coeff_c0.value : ℝ) ∧
+    6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 =
+      bd2dEmptyIntervalAction 2 ∧
+    6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 +
+      3 * bdCoefficient 2 3 = 2 * (bd_2d_coeff_c0.value : ℝ) ∧
+    (0 : ℝ) ^ 4 * bdCoefficient 2 0 + (1 : ℝ) ^ 4 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 4 * bdCoefficient 2 2 = 20 * (bd_2d_chain_action.value : ℝ) ∧
+    (0 : ℝ) ^ 4 * bdCoefficient 2 0 + (1 : ℝ) ^ 4 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 4 * bdCoefficient 2 2 = 15 * (bd_2d_coeff_c2.value : ℝ) ∧
+    6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    bd2DChainActionTest_consistent, bd2DCoeffC0Test_consistent, bd2DCoeffC2Test_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c0]; norm_num
+  · unfold bd2dEmptyIntervalAction
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c0]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · change 6 * bdCoefficient 2 0 + 5 * bdCoefficient 2 1 + 4 * bdCoefficient 2 2 ∈
+      Set.Icc (0 : ℝ) 20
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+
+/-- **2D Benincasa–Dowker antichain linearity and two-layer bipartite poset actions (`-36`, `-60`) derived bridge
+    (`bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_derived`):**
+    1. For all `M N : ℝ`, `bd2dEmptyIntervalAction (M + N) = bd2dEmptyIntervalAction M + bd2dEmptyIntervalAction N`
+       and `bd2dEmptyIntervalAction (M * N) = M * bd2dEmptyIntervalAction N`;
+    2. For the 6-element crown poset (`N₀ = 6`, `N₁ = 6` links, `N₂ = 0`),
+       `6 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2 = -6 * (bd_2d_chain_action.value : ℝ)`,
+       and for the complete bipartite poset `K_{3,3}` (`N₀ = 6`, `N₁ = 9` links, `N₂ = 0`),
+       `6 * bdCoefficient 2 0 + 9 * bdCoefficient 2 1 = -10 * (bd_2d_chain_action.value : ℝ)`;
+    3. `BD2DCoeffC0Test`, `BD2DCoeffC1Test`, and `BD2DChainActionTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_derived :
+    (∀ M N : ℝ,
+      bd2dEmptyIntervalAction (M + N) = bd2dEmptyIntervalAction M + bd2dEmptyIntervalAction N ∧
+      bd2dEmptyIntervalAction (M * N) = M * bd2dEmptyIntervalAction N) ∧
+    6 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 0 * bdCoefficient 2 2 =
+      -6 * (bd_2d_chain_action.value : ℝ) ∧
+    6 * bdCoefficient 2 0 + 9 * bdCoefficient 2 1 =
+      -10 * (bd_2d_chain_action.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) := by
+  refine ⟨?_, ?_, ?_,
+    bd2DCoeffC0Test_consistent, bd2DCoeffC1Test_consistent, bd2DChainActionTest_consistent⟩
+  · intro M N
+    unfold bd2dEmptyIntervalAction
+    exact ⟨by ring, by ring⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+
 #check bd_2d_layer_moment_and_truncation_matches_derived
 #check bd_2d_chain_per_pair_scaling_matches_derived
 #check bd_2d_second_layer_moment_and_ratio_matches_derived
@@ -767,6 +832,8 @@ theorem bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived 
 #check bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
 #check bd_2d_w24_five_element_chain_and_antichain_equivalence_matches_derived
 #check bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived
+#check bd_2d_w28_six_element_chain_and_quartic_layer_moment_matches_derived
+#check bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -790,5 +857,7 @@ assert_pure_kernel bd_2d_w20_four_element_chain_and_diamond_action_matches_deriv
 assert_pure_kernel bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
 assert_pure_kernel bd_2d_w24_five_element_chain_and_antichain_equivalence_matches_derived
 assert_pure_kernel bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived
+assert_pure_kernel bd_2d_w28_six_element_chain_and_quartic_layer_moment_matches_derived
+assert_pure_kernel bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_derived
 
 end PhysProof

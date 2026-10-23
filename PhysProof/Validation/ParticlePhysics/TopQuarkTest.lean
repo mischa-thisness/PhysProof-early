@@ -915,6 +915,65 @@ theorem top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matche
   · simp only [top_mass_world, higgs_mass_combined, Set.mem_Icc]
     constructor <;> push_cast <;> norm_num
 
+/-- **Tree-level W-helicity product identity (`F_0(r) F_L(r) = 2 r / (1 + 2 r)²`), quadratic unit-sum identity (`A_{0L}(r)² + 4 F_0(r) F_L(r) = 1`), and PDG/CMS 1σ window slacks inside `[170, 175]` GeV match top-quark data.**
+    Proves that `F_0(r) * F_L(r) = 2 * r / (1 + 2 * r) ^ 2` and
+    `A_{0L}(r) ^ 2 + 4 * F_0(r) * F_L(r) = 1` for `1 + 2 * r ≠ 0`, and pins the lower and upper
+    1σ interior window slacks inside `[170, 175]` GeV for `top_mass_world` (`57 / 25` and `107 / 50`)
+    and `top_mass_cms` (`219 / 100` and `43 / 20`) alongside `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived :
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 →
+      top_w19_longitudinalHelicityFraction r * top_w19_leftHandedHelicityFraction r =
+        2 * r / (1 + 2 * r) ^ 2) ∧
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 →
+      top_w23_helicityAsymmetry r ^ 2 +
+        4 * top_w19_longitudinalHelicityFraction r * top_w19_leftHandedHelicityFraction r = 1) ∧
+    (top_mass_world.value - top_mass_world.uncertainty) - 170 = 57 / 25 ∧
+    175 - (top_mass_world.value + top_mass_world.uncertainty) = 107 / 50 ∧
+    (top_mass_cms.value - top_mass_cms.uncertainty) - 170 = 219 / 100 ∧
+    175 - (top_mass_cms.value + top_mass_cms.uncertainty) = 43 / 20 ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [top_mass_world],
+          by norm_num [top_mass_world],
+          by norm_num [top_mass_cms],
+          by norm_num [top_mass_cms],
+          topQuarkMassTest_consistent,
+          higgsMassTest_consistent⟩
+  · intro r hr
+    unfold top_w19_longitudinalHelicityFraction top_w19_leftHandedHelicityFraction
+    field_simp [hr]
+  · intro r hr
+    unfold top_w23_helicityAsymmetry top_w19_longitudinalHelicityFraction
+      top_w19_leftHandedHelicityFraction
+    field_simp [hr]
+    ring
+
+/-- **ATLAS Run-1 vs Run-2 central mass shift (`19 / 100 GeV`) and uncertainty reduction (`3 / 50 GeV`), world-to-CMS shift (`1 / 20 GeV`), and electroweak VEV–top splitting (`73.65 GeV` and `418.79 GeV`) match top-quark measurements.**
+    Evaluates `top_mass_atlas_7_8_tev.value - top_mass_atlas.value = 19 / 100`,
+    `top_mass_atlas_7_8_tev.uncertainty - top_mass_atlas.uncertainty = 3 / 50`, and
+    `top_mass_world.value - top_mass_cms.value = 1 / 20`, and pins the VEV–top linear difference
+    `higgs_vev.value - top_mass_world.value = 1473 / 20`, sum `41879 / 100`, and difference-of-squares
+    identity alongside `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived :
+    top_mass_atlas_7_8_tev.value - top_mass_atlas.value = 19 / 100 ∧
+    top_mass_atlas_7_8_tev.uncertainty - top_mass_atlas.uncertainty = 3 / 50 ∧
+    top_mass_world.value - top_mass_cms.value = 1 / 20 ∧
+    higgs_vev.value - top_mass_world.value = 1473 / 20 ∧
+    higgs_vev.value + top_mass_world.value = 41879 / 100 ∧
+    higgs_vev.value ^ 2 - top_mass_world.value ^ 2 =
+      (higgs_vev.value - top_mass_world.value) * (higgs_vev.value + top_mass_world.value) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨by norm_num [top_mass_atlas_7_8_tev, top_mass_atlas],
+          by norm_num [top_mass_atlas_7_8_tev, top_mass_atlas],
+          by norm_num [top_mass_world, top_mass_cms],
+          by norm_num [higgs_vev, top_mass_world],
+          by norm_num [higgs_vev, top_mass_world],
+          by ring,
+          topQuarkMassTest_consistent,
+          higgsMassTest_consistent⟩
+
 #check @top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 #check @top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 #check @top_w19_longitudinalHelicityFraction
@@ -926,18 +985,24 @@ theorem top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matche
 #check @top_w23_oneLoopTopYukawaBetaCoeff
 #check @top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived
 #check @top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
+#check @top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived
+#check @top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived
 assert_no_sorry top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_no_sorry top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 assert_no_sorry top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
 assert_no_sorry top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
 assert_no_sorry top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived
 assert_no_sorry top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
+assert_no_sorry top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived
+assert_no_sorry top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived
 assert_pure_kernel top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_pure_kernel top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 assert_pure_kernel top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
 assert_pure_kernel top_w19_veltman_quadratic_divergence_balance_and_lhc_precision_gain_matches_derived
 assert_pure_kernel top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_derived
 assert_pure_kernel top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
+assert_pure_kernel top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived
+assert_pure_kernel top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived
 
 end PhysProof
 

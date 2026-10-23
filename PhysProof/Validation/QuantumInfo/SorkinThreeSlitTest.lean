@@ -705,6 +705,86 @@ theorem sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived :
   norm_num [sorkin_kappa_sinha2010]
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
+/-- **Derived eight-error calibration `κ = 1 / 6`, `0.1%` quadratic Kauten exclusion significance (`> 192σ`), and upper-edge gap
+    (`sorkin_three_quadratic_exclusion_significance_and_eight_error_kappa_matches_derived`):**
+    (1) the sharp eight-error reading table `m = ⟨19/10, 31/10, 31/10, 31/10, 59/10, 59/10, 59/10, 111/10⟩`
+    satisfies `m.residual = 4 / 5`, `m.pairScale = 24 / 5`, and `m.kappa = 1 / 6`;
+    (2) for `q = (ideal 1 1 1).quadratic 1 (1 / 1000)` (`q.kappa = 6 / 1007`), the Kauten et al. 2017
+    exclusion significance `q.kappa / sorkin_kappa_kauten2017.uncertainty = 6000000 / 31217 ∈ Set.Icc (192 : ℝ) 193`,
+    and `q.kappa - ((sorkin_kappa_kauten2017.value : ℝ) + sorkin_kappa_kauten2017.uncertainty) = 5968783 / 1007000000`;
+    (3) both `sorkin_kappa_kauten2017` and `sorkin_kappa_sinha2010` satisfy tight bilateral
+    `.consistentWith` bounds on their 1σ intervals. -/
+theorem sorkin_three_quadratic_exclusion_significance_and_eight_error_kappa_matches_derived :
+    (let m : Quantum.SorkinDetectorResponse.Readings :=
+       ⟨19 / 10, 31 / 10, 31 / 10, 31 / 10, 59 / 10, 59 / 10, 59 / 10, 111 / 10⟩
+     m.residual = 4 / 5 ∧ m.pairScale = 24 / 5 ∧ m.kappa = 1 / 6) ∧
+    (let q := (Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)
+     q.kappa / sorkin_kappa_kauten2017.uncertainty = 6000000 / 31217 ∧
+     (q.kappa / sorkin_kappa_kauten2017.uncertainty) ∈ Set.Icc (192 : ℝ) 193 ∧
+     q.kappa - ((sorkin_kappa_kauten2017.value : ℝ) + sorkin_kappa_kauten2017.uncertainty) =
+       5968783 / 1007000000) ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-(31 : ℝ) / 10 ^ 6) (31 / 10 ^ 6)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(55 : ℝ) / 10 ^ 4) (183 / 10 ^ 4)) := by
+  have hatt := Quantum.SorkinDetectorResponse.error_bound_attained
+  have hq := Quantum.SorkinDetectorResponse.quadratic_counterexample.2
+  refine ⟨?_, ?_,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sorkin_kappa_kauten2017]) (by norm_num [sorkin_kappa_kauten2017]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sorkin_kappa_sinha2010]) (by norm_num [sorkin_kappa_sinha2010])⟩
+  · dsimp only
+    have hres : (⟨19 / 10, 31 / 10, 31 / 10, 31 / 10, 59 / 10, 59 / 10, 59 / 10, 111 / 10⟩ :
+        Quantum.SorkinDetectorResponse.Readings).residual = 4 / 5 := by linarith [hatt.2.1]
+    have hps : (⟨19 / 10, 31 / 10, 31 / 10, 31 / 10, 59 / 10, 59 / 10, 59 / 10, 111 / 10⟩ :
+        Quantum.SorkinDetectorResponse.Readings).pairScale = 24 / 5 := hatt.2.2
+    refine ⟨hres, hps, ?_⟩
+    unfold Quantum.SorkinDetectorResponse.Readings.kappa
+    rw [hres, hps]
+    norm_num
+  · dsimp only
+    rw [hq]
+    refine ⟨by norm_num [sorkin_kappa_kauten2017],
+      by rw [Set.mem_Icc]; constructor <;> norm_num [sorkin_kappa_kauten2017],
+      by norm_num [sorkin_kappa_kauten2017]⟩
+
+/-- **Derived two-stage affine detector composition, dark-offset recovery, and Sinha vs. Kauten headroom asymmetry
+    (`sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived`):**
+    (1) for every `r : Readings` and `g₁ d₁ g₂ d₂ : ℝ`, two-stage affine calibration satisfies
+    `((r.affine g₁ d₁).affine g₂ d₂).residual = (r.affine (g₂ * g₁) (g₂ * d₁ + d₂)).residual`,
+    `((r.affine g₁ d₁).affine g₂ d₂).abc = (r.affine (g₂ * g₁) (g₂ * d₁ + d₂)).abc`, and
+    `(r.affine g₁ d₁).closed - (r.affine g₁ 0).closed = d₁`;
+    (2) for Sinha et al. 2010, the difference between lower-edge headroom (`39 / 2000`) and upper-edge
+    headroom (`67 / 10 ^ 4`) inside `[-1/40, 1/40]` equals `2 * sorkin_kappa_sinha2010.value = 8 / 625`,
+    while for Kauten et al. 2017 (`value = 0`) the lower-edge and upper-edge headrooms inside
+    `[-1/10^4, 1/10^4]` are equal (`69 / 10 ^ 6`);
+    (3) both `SorkinKautenTest` and `SorkinSinhaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived :
+    (∀ (r : Quantum.SorkinDetectorResponse.Readings) (g₁ d₁ g₂ d₂ : ℝ),
+      ((r.affine g₁ d₁).affine g₂ d₂).residual =
+        (r.affine (g₂ * g₁) (g₂ * d₁ + d₂)).residual ∧
+      ((r.affine g₁ d₁).affine g₂ d₂).abc =
+        (r.affine (g₂ * g₁) (g₂ * d₁ + d₂)).abc ∧
+      (r.affine g₁ d₁).closed - (r.affine g₁ 0).closed = d₁) ∧
+    (((sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_sinha2010.uncertainty) - (-(1 : ℝ) / 40)) -
+      (1 / 40 - ((sorkin_kappa_sinha2010.value : ℝ) + sorkin_kappa_sinha2010.uncertainty)) =
+      2 * sorkin_kappa_sinha2010.value ∧
+    2 * (sorkin_kappa_sinha2010.value : ℝ) = 8 / 625 ∧
+    (((sorkin_kappa_kauten2017.value : ℝ) - sorkin_kappa_kauten2017.uncertainty) -
+      (-(1 : ℝ) / 10 ^ 4)) -
+      (1 / 10 ^ 4 - ((sorkin_kappa_kauten2017.value : ℝ) + sorkin_kappa_kauten2017.uncertainty)) = 0 ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) :=
+  ⟨fun r g₁ d₁ g₂ d₂ => by
+      dsimp [Quantum.SorkinDetectorResponse.Readings.affine,
+        Quantum.SorkinDetectorResponse.Readings.map,
+        Quantum.SorkinDetectorResponse.Readings.residual]
+      refine ⟨by ring, by ring, by ring⟩,
+   by norm_num [sorkin_kappa_sinha2010],
+   by norm_num [sorkin_kappa_sinha2010],
+   by norm_num [sorkin_kappa_kauten2017],
+   sorkinKautenTest_consistent,
+   sorkinSinhaTest_consistent⟩
+
 #check sorkin_three_background_and_shutter_controls_matches_derived
 #check sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived
 #check sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived
@@ -713,6 +793,8 @@ theorem sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived :
 #check sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived
 #check sorkin_three_residual_pair_decomposition_and_lower_headroom_matches_derived
 #check sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived
+#check sorkin_three_quadratic_exclusion_significance_and_eight_error_kappa_matches_derived
+#check sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived
 
 end PhysProof
 
@@ -730,3 +812,5 @@ assert_pure_kernel PhysProof.sorkin_three_quadratic_within_sinha_but_excluded_by
 assert_pure_kernel PhysProof.sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_residual_pair_decomposition_and_lower_headroom_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_quadratic_exclusion_significance_and_eight_error_kappa_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived

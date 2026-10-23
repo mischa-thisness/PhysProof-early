@@ -918,6 +918,70 @@ theorem gut_s1002_weinberg_tangent_squared_ratio_and_pdg_window_slacks_matches_d
 #check gut_s1002_weinberg_tangent_squared_ratio_and_pdg_window_slacks_matches_derived
 assert_pure_kernel gut_s1002_weinberg_tangent_squared_ratio_and_pdg_window_slacks_matches_derived
 
+/-- **Reciprocal `(α_GUT / c)` quadratic and `(m_p / c)` fifth-power scaling of `protonLifetime_from_gut` and Super-K `10³⁴ yr` GUT-floor margins (`140 / 41` ratio) match proton decay bounds.**
+    Proves that `protonLifetime_from_gut M_X (α_GUT / c) m_p = c ^ 2 * protonLifetime_from_gut M_X α_GUT m_p`
+    and `protonLifetime_from_gut M_X α_GUT (m_p / c) = c ^ 5 * protonLifetime_from_gut M_X α_GUT m_p`
+    for `c ≠ 0`, and pins `proton_lifetime_limit.value - 10 ^ 34 = 14 * 10 ^ 33`,
+    `10 ^ 34 - proton_lifetime_nuK_limit.value = 41 * 10 ^ 32`, and their ratio `140 / 41`
+    alongside `ProtonStabilityTest` consistency. -/
+theorem gut_s1006_reciprocal_coupling_proton_scaling_and_superk_floor_excess_matches_derived :
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut M_X (α_GUT / c) m_p =
+        c ^ 2 * protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut M_X α_GUT (m_p / c) =
+        c ^ 5 * protonLifetime_from_gut M_X α_GUT m_p) ∧
+    proton_lifetime_limit.value - 10 ^ 34 = 14 * 10 ^ 33 ∧
+    10 ^ 34 - proton_lifetime_nuK_limit.value = 41 * 10 ^ 32 ∧
+    (proton_lifetime_limit.value - 10 ^ 34) /
+      (10 ^ 34 - proton_lifetime_nuK_limit.value) = 140 / 41 ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [proton_lifetime_limit],
+          by norm_num [proton_lifetime_nuK_limit],
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          protonStabilityTest_consistent⟩
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+
+#check gut_s1006_reciprocal_coupling_proton_scaling_and_superk_floor_excess_matches_derived
+assert_pure_kernel gut_s1006_reciprocal_coupling_proton_scaling_and_superk_floor_excess_matches_derived
+
+/-- **Weinberg cotangent-squared identity (`cot²θ_W = (5/3)(α₁⁻¹/α₂⁻¹)`), `5 / 3` GUT value, `M_Z` ratio (`76879 / 23121`), and SM–MSSM one-loop beta shifts (`5/2`, `25/6`, `4`) match electroweak running.**
+    Proves that `(1 - weinbergAngle_running α1_inv α2_inv) / weinbergAngle_running α1_inv α2_inv = (5 / 3) * (α1_inv / α2_inv)`
+    when `5 * α1_inv + 3 * α2_inv ≠ 0` and `α2_inv ≠ 0`, evaluates `(1 - weinbergAngle_GUT) / weinbergAngle_GUT = 5 / 3`
+    and `(1 - weak_mixing_angle_pdg.value) / weak_mixing_angle_pdg.value = 76879 / 23121`, and pins the
+    exact SM minus MSSM beta-coefficient shifts `b₁^SM - b₁^MSSM = 5 / 2`, `b₂^SM - b₂^MSSM = 25 / 6`,
+    and `b₃^SM - b₃^MSSM = 4` alongside `WeakMixingAngleTest` consistency. -/
+theorem gut_s1006_sm_mssm_beta_shifts_and_weinberg_cotangent_ratio_matches_derived :
+    (∀ α1_inv α2_inv : ℝ, 5 * α1_inv + 3 * α2_inv ≠ 0 → α2_inv ≠ 0 →
+      (1 - weinbergAngle_running α1_inv α2_inv) / weinbergAngle_running α1_inv α2_inv =
+        (5 / 3) * (α1_inv / α2_inv)) ∧
+    (1 - weinbergAngle_GUT) / weinbergAngle_GUT = 5 / 3 ∧
+    (1 - weak_mixing_angle_pdg.value) / weak_mixing_angle_pdg.value = 76879 / 23121 ∧
+    betaCoeff_SM.b1 - betaCoeff_MSSM.b1 = 5 / 2 ∧
+    betaCoeff_SM.b2 - betaCoeff_MSSM.b2 = 25 / 6 ∧
+    betaCoeff_SM.b3 - betaCoeff_MSSM.b3 = 4 ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_,
+          by norm_num [weinbergAngle_GUT],
+          by norm_num [weak_mixing_angle_pdg],
+          by norm_num [betaCoeff_MSSM, betaCoeff_SM],
+          by norm_num [betaCoeff_MSSM, betaCoeff_SM],
+          by norm_num [betaCoeff_MSSM, betaCoeff_SM],
+          weakMixingAngleTest_consistent⟩
+  intro α1_inv α2_inv hsum hα2
+  unfold weinbergAngle_running
+  field_simp [hsum, hα2]
+  ring
+
+#check gut_s1006_sm_mssm_beta_shifts_and_weinberg_cotangent_ratio_matches_derived
+assert_pure_kernel gut_s1006_sm_mssm_beta_shifts_and_weinberg_cotangent_ratio_matches_derived
+
 end PhysProof
 
 -- ============================================================

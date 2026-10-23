@@ -925,6 +925,108 @@ theorem landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_m
 
 #check landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
 
+/-- **Two-bath Landauer floor difference (`n k_B (T₁ - T₂) ln 2`), 300 K minus 1 K SI floor difference (`[2.860, 2.863] × 10⁻²¹ J`), and pairwise 1σ step envelopes match derived bounds.**
+    1. For all `n T₁ T₂ : ℝ`,
+       `n * (Awareness.kB_J_per_K : ℝ) * T₁ * Real.log 2 - n * (Awareness.kB_J_per_K : ℝ) * T₂ * Real.log 2 = n * (Awareness.kB_J_per_K : ℝ) * (T₁ - T₂) * Real.log 2`,
+       and the room-minus-cryogenic single-bit floor difference
+       `(Awareness.kB_J_per_K : ℝ) * (300 - 1) * (10 : ℝ) ^ (21 : ℕ) * Real.log 2` lies in `Set.Icc (2860 / 1000 : ℝ) (2863 / 1000)`;
+    2. Across `h ∈ landauer_hong2016_nanomagnet.interval` (`[1.59, 2.59]`) and
+       `g ∈ landauer_gaudenzi2018_fe8.interval` (`[0.89, 1.59]`),
+       `h - g ∈ Set.Icc (0 : ℝ) (17 / 10)`, and across `j ∈ landauer_jun2014_asymptotic.interval` (`[0.981, 1.067]`),
+       `g - j ∈ Set.Icc (-177 / 1000 : ℝ) (609 / 1000)`;
+    3. All three ladder predictions satisfy `TestablePrediction.isConsistent`. -/
+theorem landauer_ladder_w28_two_bath_temperature_difference_and_pairwise_step_envelopes_matches_derived :
+    (∀ n T₁ T₂ : ℝ,
+      n * (Awareness.kB_J_per_K : ℝ) * T₁ * Real.log 2 -
+        n * (Awareness.kB_J_per_K : ℝ) * T₂ * Real.log 2 =
+        n * (Awareness.kB_J_per_K : ℝ) * (T₁ - T₂) * Real.log 2) ∧
+    (Awareness.kB_J_per_K : ℝ) * (300 - 1) * (10 : ℝ) ^ (21 : ℕ) * Real.log 2 ∈
+      Set.Icc (2860 / 1000 : ℝ) (2863 / 1000) ∧
+    (∀ h ∈ landauer_hong2016_nanomagnet.interval,
+      ∀ g ∈ landauer_gaudenzi2018_fe8.interval,
+        h - g ∈ Set.Icc (0 : ℝ) (17 / 10)) ∧
+    (∀ g ∈ landauer_gaudenzi2018_fe8.interval,
+      ∀ j ∈ landauer_jun2014_asymptotic.interval,
+        g - j ∈ Set.Icc (-177 / 1000 : ℝ) (609 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  refine ⟨?_, ?_, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · intro n T₁ T₂; ring
+  · simp only [Awareness.kB_J_per_K, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hl, hu]
+  · intro h hh g hg
+    simp only [Measurement.interval, landauer_hong2016_nanomagnet, landauer_gaudenzi2018_fe8,
+      Set.mem_Icc] at hh hg ⊢
+    push_cast at hh hg
+    constructor <;> linarith [hh.1, hh.2, hg.1, hg.2]
+  · intro g hg j hj
+    simp only [Measurement.interval, landauer_gaudenzi2018_fe8, landauer_jun2014_asymptotic,
+      Set.mem_Icc] at hg hj ⊢
+    push_cast at hg hj
+    constructor <;> linarith [hg.1, hg.2, hj.1, hj.2]
+
+#check landauer_ladder_w28_two_bath_temperature_difference_and_pairwise_step_envelopes_matches_derived
+
+/-- **Isothermal Landauer heat-ratio invariance, central rung ratio hierarchy (`310/256 < 209/124`), and Hong-to-Jun 1σ ratio envelope (`[1.49, 2.65]`) match derived bounds.**
+    1. For any heat ratios `q₁ q₂ : ℝ` and bath temperature `0 < T`,
+       `(q₁ * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) / (q₂ * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) = q₁ / q₂`;
+    2. The central rung ratios equal `(landauer_gaudenzi2018_fe8.value : ℝ) / (landauer_jun2014_asymptotic.value : ℝ) = 310 / 256`
+       and `(landauer_hong2016_nanomagnet.value : ℝ) / (landauer_gaudenzi2018_fe8.value : ℝ) = 209 / 124`,
+       with `1 < 310 / 256` and `310 / 256 < 209 / 124`;
+    3. Across `h ∈ landauer_hong2016_nanomagnet.interval` (`[1.59, 2.59]`) and
+       `j ∈ landauer_jun2014_asymptotic.interval` (`[0.981, 1.067]`),
+       `h / j ∈ Set.Icc (149 / 100 : ℝ) (265 / 100)`, with all three ladder predictions consistent. -/
+theorem landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived :
+    (∀ q₁ q₂ T : ℝ, 0 < T →
+      (q₁ * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) /
+        (q₂ * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) = q₁ / q₂) ∧
+    (landauer_gaudenzi2018_fe8.value : ℝ) / (landauer_jun2014_asymptotic.value : ℝ) = 310 / 256 ∧
+    (landauer_hong2016_nanomagnet.value : ℝ) / (landauer_gaudenzi2018_fe8.value : ℝ) = 209 / 124 ∧
+    ((1 : ℝ) < (landauer_gaudenzi2018_fe8.value : ℝ) / (landauer_jun2014_asymptotic.value : ℝ) ∧
+     (landauer_gaudenzi2018_fe8.value : ℝ) / (landauer_jun2014_asymptotic.value : ℝ) <
+       (landauer_hong2016_nanomagnet.value : ℝ) / (landauer_gaudenzi2018_fe8.value : ℝ)) ∧
+    (∀ h ∈ landauer_hong2016_nanomagnet.interval,
+      ∀ j ∈ landauer_jun2014_asymptotic.interval,
+        h / j ∈ Set.Icc (149 / 100 : ℝ) (265 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · intro q₁ q₂ T hT
+    have hkB : (Awareness.kB_J_per_K : ℝ) ≠ 0 := by norm_num [Awareness.kB_J_per_K]
+    have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+    have hTne : T ≠ 0 := ne_of_gt hT
+    have hc : (Awareness.kB_J_per_K : ℝ) * T * Real.log 2 ≠ 0 :=
+      mul_ne_zero (mul_ne_zero hkB hTne) hlog
+    rw [show q₁ * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2 =
+          q₁ * ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2) by ring,
+        show q₂ * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2 =
+          q₂ * ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2) by ring,
+        mul_div_mul_right q₁ q₂ hc]
+  · norm_num [landauer_gaudenzi2018_fe8, landauer_jun2014_asymptotic]
+  · norm_num [landauer_hong2016_nanomagnet, landauer_gaudenzi2018_fe8]
+  · norm_num [landauer_gaudenzi2018_fe8, landauer_jun2014_asymptotic, landauer_hong2016_nanomagnet]
+  · intro h hh j hj
+    simp only [Measurement.interval, landauer_hong2016_nanomagnet, landauer_jun2014_asymptotic,
+      Set.mem_Icc] at hh hj ⊢
+    push_cast at hh hj
+    have hj_pos : (0 : ℝ) < j := by linarith [hj.1]
+    constructor
+    · rw [le_div_iff₀ hj_pos]; linarith [hh.1, hj.2]
+    · rw [div_le_iff₀ hj_pos]; linarith [hh.2, hj.1]
+
+#check landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived
+
 /-! ## Guards
 
 Every theorem is sorry-free and rests on nothing but `propext`, `Classical.choice` and
@@ -961,6 +1063,8 @@ assert_no_sorry landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_der
 assert_no_sorry landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
 assert_no_sorry landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_excess_envelope_matches_derived
 assert_no_sorry landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
+assert_no_sorry landauer_ladder_w28_two_bath_temperature_difference_and_pairwise_step_envelopes_matches_derived
+assert_no_sorry landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived
 
 assert_pure_kernel landauer_ladder_floor_matches_derived
 assert_pure_kernel landauerAccounted_ratio_clears_floor
@@ -989,5 +1093,7 @@ assert_pure_kernel landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_
 assert_pure_kernel landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
 assert_pure_kernel landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_excess_envelope_matches_derived
 assert_pure_kernel landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
+assert_pure_kernel landauer_ladder_w28_two_bath_temperature_difference_and_pairwise_step_envelopes_matches_derived
+assert_pure_kernel landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived
 
 end PhysProof

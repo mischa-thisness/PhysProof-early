@@ -1253,6 +1253,80 @@ theorem sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_d
    by simp only [Measurement.interval, Set.mem_Icc, sat3_alpha_half_n60, sat3_alpha_half_n100]; norm_num,
    sat3FirstMomentN60Test_consistent⟩
 
+/-- **Easy–hard–easy 1σ inter-band gaps and peak-to-wing ratios on decisions and literal visits
+    (`sat_hardness_easy_hard_easy_decision_visit_gaps_and_ratios_matches_derived`):**
+    (1) across `α ∈ {3.0, 4.26, 6.0}` at `n = 60`, the 1σ inter-band decision gaps equal `33` (`45 - 12`)
+    on the rising branch and `12` (`45 - 33`) on the falling branch, with peak-to-wing central-value
+    ratios `sat3_median_decisions_n60_a426.value / sat3_median_decisions_n60_a30.value = 5` and
+    `sat3_median_decisions_n60_a426.value / sat3_median_decisions_n60_a60.value = 11 / 6`;
+    (2) on literal evaluations (`visits`), the 1σ inter-band gaps equal `275295 / 2` (`α = 3.0 → 4.26`)
+    and `27109 / 2` (`α = 4.26 → 6.0`);
+    (3) `sat3_median_decisions_n60_a30`, `sat3_median_decisions_n60_a426`, and
+    `sat3_median_decisions_n60_a60` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem sat_hardness_easy_hard_easy_decision_visit_gaps_and_ratios_matches_derived :
+    (sat3_median_decisions_n60_a426.value - sat3_median_decisions_n60_a426.uncertainty) -
+      (sat3_median_decisions_n60_a30.value + sat3_median_decisions_n60_a30.uncertainty) = 33 ∧
+    (sat3_median_decisions_n60_a426.value - sat3_median_decisions_n60_a426.uncertainty) -
+      (sat3_median_decisions_n60_a60.value + sat3_median_decisions_n60_a60.uncertainty) = 12 ∧
+    sat3_median_decisions_n60_a426.value / sat3_median_decisions_n60_a30.value = 5 ∧
+    sat3_median_decisions_n60_a426.value / sat3_median_decisions_n60_a60.value = 11 / 6 ∧
+    (sat3_median_visits_n60_a426.value - sat3_median_visits_n60_a426.uncertainty) -
+      (sat3_median_visits_n60_a30.value + sat3_median_visits_n60_a30.uncertainty) = 275295 / 2 ∧
+    (sat3_median_visits_n60_a426.value - sat3_median_visits_n60_a426.uncertainty) -
+      (sat3_median_visits_n60_a60.value + sat3_median_visits_n60_a60.uncertainty) = 27109 / 2 ∧
+    sat3_median_decisions_n60_a30.consistentWith (Set.Icc (10 : ℝ) 12) ∧
+    sat3_median_decisions_n60_a426.consistentWith (Set.Icc (45 : ℝ) 65) ∧
+    sat3_median_decisions_n60_a60.consistentWith (Set.Icc (27 : ℝ) 33) :=
+  ⟨by norm_num [sat3_median_decisions_n60_a426, sat3_median_decisions_n60_a30],
+   by norm_num [sat3_median_decisions_n60_a426, sat3_median_decisions_n60_a60],
+   by norm_num [sat3_median_decisions_n60_a426, sat3_median_decisions_n60_a30],
+   by norm_num [sat3_median_decisions_n60_a426, sat3_median_decisions_n60_a60],
+   by norm_num [sat3_median_visits_n60_a426, sat3_median_visits_n60_a30],
+   by norm_num [sat3_median_visits_n60_a426, sat3_median_visits_n60_a60],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a30]) (by norm_num [sat3_median_decisions_n60_a30]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a426]) (by norm_num [sat3_median_decisions_n60_a426]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a60]) (by norm_num [sat3_median_decisions_n60_a60])⟩
+
+/-- **Verifier-to-decision 1σ upper-edge excess across the `n = 60` sweep and `n = 20 → 60` crossover gap
+    (`sat_hardness_unsat_verify_excess_and_crossover_span_matches_derived`):**
+    (1) across `m ∈ {180, 256, 330, 360, 420}`, the verifier cost `sat3_verifyCost m = 3 * m` exceeds
+    the 1σ upper edge of the corresponding median-decision interval by `528`, `703`, `947`, `1047`,
+    and `1239` respectively;
+    (2) the 1σ inter-band separation between the finite-size crossovers `sat3_alpha_half_n20` and
+    `sat3_alpha_half_n60` equals `987 / 4400`;
+    (3) `sat3_median_decisions_n60_a55` and `sat3_median_decisions_n60_a70` satisfy tight bilateral
+    `.consistentWith` bounds and `Sat3FirstMomentN60Test` is consistent. -/
+theorem sat_hardness_unsat_verify_excess_and_crossover_span_matches_derived :
+    (sat3_verifyCost 180 : ℚ) -
+      (sat3_median_decisions_n60_a30.value + sat3_median_decisions_n60_a30.uncertainty) = 528 ∧
+    (sat3_verifyCost 256 : ℚ) -
+      (sat3_median_decisions_n60_a426.value + sat3_median_decisions_n60_a426.uncertainty) = 703 ∧
+    (sat3_verifyCost 330 : ℚ) -
+      (sat3_median_decisions_n60_a55.value + sat3_median_decisions_n60_a55.uncertainty) = 947 ∧
+    (sat3_verifyCost 360 : ℚ) -
+      (sat3_median_decisions_n60_a60.value + sat3_median_decisions_n60_a60.uncertainty) = 1047 ∧
+    (sat3_verifyCost 420 : ℚ) -
+      (sat3_median_decisions_n60_a70.value + sat3_median_decisions_n60_a70.uncertainty) = 1239 ∧
+    (sat3_alpha_half_n20.value - sat3_alpha_half_n20.uncertainty) -
+      (sat3_alpha_half_n60.value + sat3_alpha_half_n60.uncertainty) = 987 / 4400 ∧
+    sat3_median_decisions_n60_a55.consistentWith (Set.Icc (35 : ℝ) 43) ∧
+    sat3_median_decisions_n60_a70.consistentWith (Set.Icc (19 : ℝ) 21) ∧
+    TestablePrediction.isConsistent (alpha := Sat3FirstMomentN60Test) :=
+  ⟨by norm_num [sat3_verifyCost, sat3_median_decisions_n60_a30],
+   by norm_num [sat3_verifyCost, sat3_median_decisions_n60_a426],
+   by norm_num [sat3_verifyCost, sat3_median_decisions_n60_a55],
+   by norm_num [sat3_verifyCost, sat3_median_decisions_n60_a60],
+   by norm_num [sat3_verifyCost, sat3_median_decisions_n60_a70],
+   by norm_num [sat3_alpha_half_n20, sat3_alpha_half_n60],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a55]) (by norm_num [sat3_median_decisions_n60_a55]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_decisions_n60_a70]) (by norm_num [sat3_median_decisions_n60_a70]),
+   sat3FirstMomentN60Test_consistent⟩
+
 #check sat_hardness_first_moment_bound_matches_derived
 #check sat_hardness_verify_cost_asymmetry_matches_derived
 #check sat_hardness_phase_transition_profile_matches_derived
@@ -1266,6 +1340,8 @@ theorem sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_d
 #check sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
 #check sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived
 #check sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived
+#check sat_hardness_easy_hard_easy_decision_visit_gaps_and_ratios_matches_derived
+#check sat_hardness_unsat_verify_excess_and_crossover_span_matches_derived
 
 end PhysProof
 
@@ -1306,6 +1382,8 @@ assert_no_sorry sat_hardness_visits_per_decision_and_verify_linearity_matches_de
 assert_no_sorry sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
 assert_no_sorry sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived
 assert_no_sorry sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived
+assert_no_sorry sat_hardness_easy_hard_easy_decision_visit_gaps_and_ratios_matches_derived
+assert_no_sorry sat_hardness_unsat_verify_excess_and_crossover_span_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -1340,5 +1418,7 @@ assert_pure_kernel sat_hardness_visits_per_decision_and_verify_linearity_matches
 assert_pure_kernel sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
 assert_pure_kernel sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived
 assert_pure_kernel sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived
+assert_pure_kernel sat_hardness_easy_hard_easy_decision_visit_gaps_and_ratios_matches_derived
+assert_pure_kernel sat_hardness_unsat_verify_excess_and_crossover_span_matches_derived
 end PhysProof
 -- ============================================================
