@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T19:20:35.993033+00:00",
+  "generated": "2026-10-23T21:15:33.726621+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -64,6 +64,7 @@
     "PhysProof.Analysis.Hermitian.PositiveScaling",
     "PhysProof.Analysis.Hermitian.TensorDifference",
     "PhysProof.Analysis.HilbertSchmidt",
+    "PhysProof.Analysis.MargolusLevitinBound",
     "PhysProof.Analysis.Matrix.DeterminantDerivative",
     "PhysProof.Analysis.Matrix.KroneckerMulVec",
     "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
@@ -102,6 +103,7 @@
     "PhysProof.Analysis.ModularTheory.StrongLimits",
     "PhysProof.Analysis.ModularTheory.TomitaFundamental",
     "PhysProof.Analysis.ModularTheory.TomitaResolvent",
+    "PhysProof.Analysis.OrthogonalizingSpectralEvolution",
     "PhysProof.Analysis.PerronFrobenius",
     "PhysProof.Analysis.Polynomial.RationalComplexRootBounds",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay",
@@ -151,6 +153,7 @@
     "PhysProof.Analysis.UnboundedOperator.DyadicAveragedSampling",
     "PhysProof.Analysis.UnboundedOperator.DyadicFiltration",
     "PhysProof.Analysis.UnboundedOperator.HilleYosida",
+    "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
     "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
     "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2",
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
@@ -1348,6 +1351,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Analysis.MargolusLevitinBound",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.Matrix.DeterminantDerivative",
       "to": "PhysProof.Util.AssertPureKernel"
     },
@@ -1522,6 +1529,14 @@
     {
       "from": "PhysProof.Analysis.ModularTheory.TomitaResolvent",
       "to": "PhysProof.Analysis.ModularTheory.SpectralCalculus"
+    },
+    {
+      "from": "PhysProof.Analysis.OrthogonalizingSpectralEvolution",
+      "to": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
+    },
+    {
+      "from": "PhysProof.Analysis.OrthogonalizingSpectralEvolution",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.PerronFrobenius",
@@ -1916,6 +1931,22 @@
       "to": "PhysProof.Analysis.UnboundedOperator.Semigroup"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelPVM"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
+      "to": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
+      "to": "PhysProof.Analysis.UnboundedOperator.DiagonalEigenstatesOnHilbertBasis"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
       "to": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum"
     },
@@ -2174,6 +2205,14 @@
     {
       "from": "PhysProof.Axioms.MathLibDebt",
       "to": "PhysProof.Util.AssertNotAxiom"
+    },
+    {
+      "from": "PhysProof.Axioms.MathLibDebt",
+      "to": "PhysProof.Analysis.MargolusLevitinBound"
+    },
+    {
+      "from": "PhysProof.Axioms.MathLibDebt",
+      "to": "PhysProof.Analysis.OrthogonalizingSpectralEvolution"
     },
     {
       "from": "PhysProof.Bridge.QuantumInfoBridge",
@@ -8949,18 +8988,18 @@
     }
   ],
   "stats": {
-    "node_count": 899,
-    "edge_count": 2011,
-    "external_count": 499,
-    "total_bytes": 30037835,
-    "avg_bytes_per_module": 33412.5,
-    "root_count": 152,
+    "node_count": 902,
+    "edge_count": 2020,
+    "external_count": 500,
+    "total_bytes": 30061090,
+    "avg_bytes_per_module": 33327.2,
+    "root_count": 153,
     "leaf_count": 58,
-    "max_fan_in": 340,
+    "max_fan_in": 343,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 23,
-      "Analysis": 148,
+      "Analysis": 151,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -9024,15 +9063,15 @@
         15
       ],
       [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        12
+      ],
+      [
         "Mathlib.Analysis.InnerProductSpace.StarOrder",
         12
       ],
       [
         "Mathlib.MeasureTheory.Function.L2Space",
-        11
-      ],
-      [
-        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
         11
       ],
       [
@@ -9092,6 +9131,10 @@
         8
       ],
       [
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        7
+      ],
+      [
         "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
         7
       ],
@@ -9120,10 +9163,6 @@
         6
       ],
       [
-        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
-        6
-      ],
-      [
         "Mathlib.LinearAlgebra.Matrix.Kronecker",
         6
       ],
@@ -9143,7 +9182,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        340
+        343
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9320,6 +9359,7 @@
     "PhysProof.Analysis.UnboundedOperator.DyadicAveragedSampling",
     "PhysProof.Analysis.UnboundedOperator.DyadicFiltration",
     "PhysProof.Analysis.UnboundedOperator.HilleYosida",
+    "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
     "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
