@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T13:13:31.976644",
+  "generated": "2026-10-23T14:32:17.818055",
   "stats": {
     "total": 9,
     "open": 8,
@@ -11994,7 +11994,7 @@
     },
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
-      "line": 212,
+      "line": 119,
       "name": "theorem margolus_levitin_action_lower_bound",
       "kind": "theorem",
       "decl_name": "margolus_levitin_action_lower_bound",
@@ -12027,7 +12027,7 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "attempt_history": [],
-      "proof_kind": "axiom_discharged",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -43932,7 +43932,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 2,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -46738,7 +46738,7 @@
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "id": "margolus_levitin_foundations",
-      "label": "Margolus-Levitin Bound (Structural)",
+      "label": "Margolus-Levitin Bound (Spectral Construction)",
       "domain": "information_theory",
       "phase": 10,
       "difficulty": "easy",
@@ -46748,9 +46748,9 @@
       "blockedBy": [
         "mathlib_debt"
       ],
-      "desc": "Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 \u2248 \u03c0/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Also proves two positivity sanities, a threshold-magnitude fact placing `\u03c0\u00b7\u210f/2` above 1e-34 J\u00b7s, a rational-arithmetic check that the project's truncated \u03c0/2 and 2/\u03c0 coefficients are reciprocal to 4 decimals, and (since s919) that the constant is exactly h/4 = 1.6565175375e-34 J\u00b7s with a \u2264 h/4 rounding guard \u2014 it had been rounded up to 1.6566e-34, above the attained ML floor. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands. Its one empirically load-bearing use is the abstract falsifier chain in `Validation/QuantumSpeedLimitDatumTest.lean`.",
-      "relevance": "Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E\u00b7\u03c4)/\u210f` ratio) but does not state the *inequality* \u2014 that step requires a Hilbert-space-level statement bridging the abstract speed limit to the concrete numeric coefficient. This module is the bridge: it introduces an `OrthogonalizingEvolution` structure abstracting the necessary physical premise (some unitary evolution between orthogonal states) and proves the structural inequality `E\u00b7\u03c4 \u2265 \u03c0\u00b7\u210f/2` by discharging against the named principled axiom in `MathLibDebt.lean`. The dimensionless rearrangement `(E\u00b7\u03c4)/\u210f \u2265 \u03c0/2` is stated in prose only \u2014 it is NOT a theorem in this module, and the Validation coefficient is related to it here only through the rational reciprocal check. Fills the previously-implicit Foundations gap that prevented `UltimateLaptop.lean` from quoting ML at the structural level. Strengthens the `_unconditional` companion convention (s247) by providing a clean axiom-discharge path with an explicit Mathlib referent.",
-      "diffRationale": "One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + six derived theorems (threshold positivity, action-product positivity, action-product threshold, rational reciprocal check, and the s919 exact-h/4 equality with its \u2264 h/4 rounding guard). The structural inequality and the two action-product theorems consume the named axiom; threshold positivity, the reciprocal check and the two s919 h/4 guards rest on the kernel axioms only. No new axioms are introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.",
+      "desc": "Proves the exact energy-time bound E\u00b7\u03c4 \u2265 \u03c0\u210f/2 = h/4 from positive-energy spectral probability data. The arbitrary-spectrum L\u00b2 model has a strongly continuous unitary evolution, finite mean energy, and zero overlap at the orthogonalization time. Equal two-level states attain the bound. Strict kernel guards exclude project axioms and admissions.",
+      "relevance": "Supplies the structural quantum speed limit, its dimensionless form, and the reciprocal operation-rate bound. Experimental identification with the spectral model remains an explicit premise in QuantumSpeedLimitDatumTest.lean.",
+      "diffRationale": "The original action inequality and exact SI constant are preserved. The former opaque predicate is replaced by actual spectral data, and the former inequality axiom is proved by integrating the global Margolus-Levitin trigonometric estimate.",
       "ref": "Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8",
       "url": "https://arxiv.org/abs/quant-ph/9710043",
       "integrity": "100",
@@ -63691,7 +63691,7 @@
     {
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
       "id": "quantum_speed_limit_datum_test",
-      "label": "Margolus-Levitin Falsifier Chain \u2014 the axiom made refutable in form",
+      "label": "Margolus-Levitin Falsifier Chain \u2014 spectral realization test",
       "domain": "information_theory",
       "phase": 10,
       "difficulty": "easy",
@@ -63702,9 +63702,9 @@
         "falsifiability",
         "margolus_levitin_foundations"
       ],
-      "desc": "The empirical falsifier chain for the Margolus-Levitin action bound. Given any measurement whose interval is realized by actual orthogonalizing evolutions, the ML axiom predicts every value in it lies at or above pi*hbar/2; contrapositively, a measurement violating that floor refutes the realization premise. The datum stays universally quantified \u2014 no concrete action measurement in joule-seconds has been located, so the chain is stated in the one form that is falsifiable without being vacuous.",
-      "relevance": "The s888 atlas seat found zero axioms in the kernel closure of any datum-bearing validation theorem, and docs/AXIOM-LEDGER.md section 4 asked whether that is structural. This file answers the question for the one zero-coverage axiom that is a real inequality. It is load-bearing in exactly one place \u2014 the physical-premise predicate, the hypothesis that measured values arise from genuine orthogonalizing evolutions \u2014 because every statement about rational literals is provable by arithmetic alone. The chain therefore shows both what empirical grounding of an axiom would look like and why it is so rare. Domain information_theory gains a falsifier chain but no experiment row.",
-      "diffRationale": "Two theorems over an abstract Measurement plus positive axiom pins. The first discharges the ML wrapper under a realization hypothesis; the second is its modus tollens via Measurement.falsifies. No @experiment rows, no TestablePrediction instance, no concrete literals \u2014 deliberately, since no published quantum-speed-limit action datum quotes a scalar with an uncertainty in joule-seconds. Expected axiom closure is the kernel three plus two project axioms, asserted positively rather than with assert_pure_kernel.",
+      "desc": "The empirical implication for the proved Margolus-Levitin action bound. If every value in a measurement interval is realized by the constructed spectral unitary model, the entire interval lies at or above pi*hbar/2. A sub-floor value refutes that realization premise. Existing measurement statements and data remain unchanged.",
+      "relevance": "Separates the proved quantum speed limit from experimental identification with its model. The formal bound applies to nonnegative spectral probability measures with finite mean energy and vanishing overlap. Identifying a measured system with that model is still an explicit premise.",
+      "diffRationale": "The two original universally quantified implications are preserved. Strict kernel guards replace obsolete positive pins on the two retired project axioms. No measurement, interval, experimental claim, or theorem body changes.",
       "ref": "Margolus-Levitin Physica D 120 (1998); Ness et al., Sci. Adv. 7, eabj9119 (2021)",
       "url": "https://doi.org/10.1016/S0167-2789(98)00054-2",
       "integrity": "100",
