@@ -887,6 +887,82 @@ theorem pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived :
   unfold pgr_s987_gwFractionalSpeedBound pgr_s1003_gwLightTravelTime_s
   constructor <;> (field_simp [hD, hc]; try ring)
 
+/-- **Wave 29 (s1007): PPN Shapiro time-delay / light-deflection excess `(1 + γ) / 2 - 1 = (γ - 1) / 2`.** -/
+noncomputable def pgr_s1007_ppnShapiroExcess (γ : ℝ) : ℝ :=
+  pgr_s995_ppnDeflectionFactor γ - 1
+
+/-- **Wave 29 (s1007): GW arrival-time lag `bound · (D / c)` reconstructed from a fractional speed bound.** -/
+def pgr_s1007_gwArrivalLagFromBound_s (bound dist_m : ℚ) : ℚ :=
+  bound * pgr_s1003_gwLightTravelTime_s dist_m
+
+/-- **Derived PPN Shapiro excess `(γ - 1) / 2`, Nordtvedt–perihelion reconstruction, and Cassini band.**
+    Proves that `2 * pgr_s1007_ppnShapiroExcess γ = γ - 1`,
+    `3 * pgr_s1003_ppnPerihelionExcess γ β = 4 * pgr_s1007_ppnShapiroExcess γ - (β - 1)`, and
+    `4 * (β - 1) = pgr_w5_nordtvedtParameter γ β + 2 * pgr_s1007_ppnShapiroExcess γ`, evaluates the
+    Cassini central Shapiro excess `21 / 2000000 ∈ [10⁻⁵, 1.1 × 10⁻⁵]`, and bounds the Shapiro excess
+    across `ppn_gamma.interval` inside `[-10⁻⁶, 2.2 × 10⁻⁵]`. -/
+theorem pgr_s1007_ppn_shapiro_excess_and_nordtvedt_reconstruction_matches_derived :
+    (∀ γ β : ℝ,
+      2 * pgr_s1007_ppnShapiroExcess γ = γ - 1 ∧
+      3 * pgr_s1003_ppnPerihelionExcess γ β =
+        4 * pgr_s1007_ppnShapiroExcess γ - (β - 1) ∧
+      4 * (β - 1) =
+        pgr_w5_nordtvedtParameter γ β + 2 * pgr_s1007_ppnShapiroExcess γ) ∧
+    (pgr_s1007_ppnShapiroExcess (ppn_gamma.value : ℝ) = 21 / 2000000 ∧
+     (21 / 2000000 : ℝ) ∈ Set.Icc (10 / 1000000 : ℝ) (11 / 1000000)) ∧
+    (∀ γ ∈ ppn_gamma.interval,
+      pgr_s1007_ppnShapiroExcess γ ∈ Set.Icc (-1 / 1000000 : ℝ) (22 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [pgr_s1007_ppnShapiroExcess, pgr_s995_ppnDeflectionFactor, ppn_gamma],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ?_,
+          ppnGammaTest_consistent,
+          ppnBetaTest_consistent⟩
+  · intro γ β
+    unfold pgr_s1007_ppnShapiroExcess pgr_s995_ppnDeflectionFactor
+      pgr_s1003_ppnPerihelionExcess pgr_w5_perihelionFactor pgr_w5_nordtvedtParameter
+    refine ⟨by ring, by ring, by ring⟩
+  · intro γ hγ
+    rw [Measurement.interval, Set.mem_Icc] at hγ
+    simp only [ppn_gamma] at hγ
+    norm_num at hγ
+    rw [Set.mem_Icc]
+    unfold pgr_s1007_ppnShapiroExcess pgr_s995_ppnDeflectionFactor
+    constructor <;> linarith [hγ.1, hγ.2]
+
+/-- **Derived GW170817 arrival-lag inversion (`26` Mpc light-travel time) and Hulse–Taylor 1σ dynamic range.**
+    Proves that `pgr_s1007_gwArrivalLagFromBound_s` and `pgr_s987_gwFractionalSpeedBound` are mutual
+    inverses at any non-zero distance `D ≠ 0`, brackets the conservative `26` Mpc light-travel time
+    in `[2.67 × 10¹⁵, 2.68 × 10¹⁵] s`, and evaluates the Hulse–Taylor 1σ upper-to-lower ratio
+    `9999 / 9967 ∈ [1.003, 1.004]`. -/
+theorem pgr_s1007_gw_lag_inversion_and_hulse_taylor_dynamic_range_matches_derived :
+    (∀ Δt b D : ℚ, D ≠ 0 →
+      pgr_s1007_gwArrivalLagFromBound_s (pgr_s987_gwFractionalSpeedBound Δt D) D = Δt ∧
+      pgr_s987_gwFractionalSpeedBound (pgr_s1007_gwArrivalLagFromBound_s b D) D = b) ∧
+    (pgr_s1003_gwLightTravelTime_s (26 * 30857 * 10 ^ 18) ∈
+       Set.Icc (267 * 10 ^ 13 : ℚ) (268 * 10 ^ 13) ∧
+     pgr_s1003_gwLightTravelTime_s (26 * 30857 * 10 ^ 18) /
+       pgr_s1003_gwLightTravelTime_s (40 * 30857 * 10 ^ 18) = 13 / 20) ∧
+    ((hulse_taylor_ratio.value + hulse_taylor_ratio.uncertainty) /
+       (hulse_taylor_ratio.value - hulse_taylor_ratio.uncertainty) = 9999 / 9967 ∧
+     (9999 / 9967 : ℚ) ∈ Set.Icc (1003 / 1000 : ℚ) (1004 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) := by
+  refine ⟨?_,
+          ⟨by rw [Set.mem_Icc]; norm_num [pgr_s1003_gwLightTravelTime_s],
+           by norm_num [pgr_s1003_gwLightTravelTime_s]⟩,
+          ⟨by norm_num [hulse_taylor_ratio],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          hulseTaylorTest_consistent,
+          gwSpeedTest_consistent⟩
+  intro Δt b D hD
+  have hc : (299792458 : ℚ) ≠ 0 := by norm_num
+  unfold pgr_s1007_gwArrivalLagFromBound_s pgr_s987_gwFractionalSpeedBound
+    pgr_s1003_gwLightTravelTime_s
+  constructor <;> (field_simp [hD, hc]; try ring)
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
@@ -898,6 +974,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s995_ppnDeflectionFactor
 #check pgr_s1003_ppnPerihelionExcess
 #check pgr_s1003_gwLightTravelTime_s
+#check pgr_s1007_ppnShapiroExcess
+#check pgr_s1007_gwArrivalLagFromBound_s
 #check cassini_ppn_null_matches_derived
 #check cassini_shapiro_factor_matches_derived
 #check pgr_w5_nordtvedt_ppn_matches_derived
@@ -912,6 +990,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived
 #check pgr_s1003_ppn_perihelion_excess_and_joint_chi_sq_matches_derived
 #check pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived
+#check pgr_s1007_ppn_shapiro_excess_and_nordtvedt_reconstruction_matches_derived
+#check pgr_s1007_gw_lag_inversion_and_hulse_taylor_dynamic_range_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
@@ -927,5 +1007,7 @@ assert_pure_kernel pgr_s999_gamma_elimination_and_cassini_llr_pull_matches_deriv
 assert_pure_kernel pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived
 assert_pure_kernel pgr_s1003_ppn_perihelion_excess_and_joint_chi_sq_matches_derived
 assert_pure_kernel pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived
+assert_pure_kernel pgr_s1007_ppn_shapiro_excess_and_nordtvedt_reconstruction_matches_derived
+assert_pure_kernel pgr_s1007_gw_lag_inversion_and_hulse_taylor_dynamic_range_matches_derived
 
 end PhysProof

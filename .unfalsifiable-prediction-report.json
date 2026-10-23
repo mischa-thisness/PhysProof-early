@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T07:41:21.847039+00:00",
+  "generated": "2026-10-23T09:03:31.575071+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -361,7 +361,7 @@
       "decl": "(file) PhysProof/Validation/Consistency.lean",
       "file": "PhysProof/Validation/Consistency.lean",
       "line": 1,
-      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 15 named theorem(s) DO make the comparison (Measurement.consistentWith_Icc, Measurement.consistentWith_Icc_iff, Measurement.consistentWith_mono, \u2026) \u2014 what is missing is the refuting direction, not the test",
+      "detail": "file declares a Measurement and a Set.Icc-family bound but has no TestablePrediction instance and no falsify-shaped declaration \u2014 a 'test' file with no test in it; 17 named theorem(s) DO make the comparison (Measurement.consistentWith_Icc, Measurement.consistentWith_Icc_iff, Measurement.consistentWith_mono, \u2026) \u2014 what is missing is the refuting direction, not the test",
       "falsifying_outcome": "STATED ONE-SIDED. Named theorem(s) assert the datum lies inside the band, but no declaration exhibits a reading that would fall outside it, so the refuting number is never written down."
     },
     {
@@ -737,7 +737,7 @@
     "instances_found": 245,
     "instances_resolved": 245,
     "instances_numeric": 241,
-    "theorems_scanned": 18970,
+    "theorems_scanned": 19056,
     "stub_props": 52,
     "findings_count": 31,
     "informational_count": 30,

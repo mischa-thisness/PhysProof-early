@@ -1110,6 +1110,103 @@ theorem cmb_s1003_temperature_redshift_inversion_and_hubble_inverse_ratio_matche
 #check cmb_s1003_deceleration_matter_ratio_involution_and_omega_m_recovery_matches_derived
 #check cmb_s1003_temperature_redshift_inversion_and_hubble_inverse_ratio_matches_derived
 
+/-- Flat-ΛCDM dark-energy-to-matter density ratio `r_Lm(Ω_Λ) = Ω_Λ / (1 - Ω_Λ)`,
+    reciprocal to `cmb_w5_matterToDarkEnergyRatio`. -/
+noncomputable def cmb_s1007_darkToMatterRatio (ω : ℝ) : ℝ :=
+  ω / (1 - ω)
+
+/-- Direct FLRW scale-factor map `a(T₀, T_z) = T₀ / T_z` recovered from the present CMB
+    temperature `T₀` and epoch temperature `T_z`. -/
+noncomputable def cmb_s1007_scaleFactorFromTemperatures (T0 Tz : ℝ) : ℝ :=
+  T0 / Tz
+
+/-- **Derived flat-ΛCDM dark-to-matter ratio reciprocity, physical-density quotient `h²` cancellation, and Planck 1σ enclosure lock.**
+    Proves that `cmb_s1007_darkToMatterRatio ω * cmb_w5_matterToDarkEnergyRatio ω = 1`, that
+    `(Ω_Λ h²) / (Ω_m h²) = Ω_Λ / (1 - Ω_Λ)` for `H₀ ≠ 0`, that composing with
+    `cmb_s995_omegaLambdaFromDeceleration q₀` gives `(1 - 2 q₀) / (2 (1 + q₀))`, and brackets
+    `cmb_s1007_darkToMatterRatio ω ∈ [3387 / 1613, 173 / 77]` across `dark_energy_density.interval`,
+    with `DarkEnergyTest` consistent. -/
+theorem cmb_s1007_dark_to_matter_ratio_reciprocity_and_physical_density_quotient_matches_derived :
+    (∀ ω : ℝ, ω ≠ 0 → 1 - ω ≠ 0 →
+      cmb_s1007_darkToMatterRatio ω * cmb_w5_matterToDarkEnergyRatio ω = 1) ∧
+    (∀ ω H0 : ℝ, 1 - ω ≠ 0 → H0 ≠ 0 →
+      cmb_s987_physicalDarkEnergy ω H0 / cmb_s991_physicalMatterDensity ω H0 =
+        cmb_s1007_darkToMatterRatio ω) ∧
+    (∀ q0 : ℝ, 1 + q0 ≠ 0 →
+      cmb_s1007_darkToMatterRatio (cmb_s995_omegaLambdaFromDeceleration q0) =
+        (1 - 2 * q0) / (2 * (1 + q0))) ∧
+    (∀ ω ∈ dark_energy_density.interval,
+      cmb_s1007_darkToMatterRatio ω ∈ Set.Icc (3387 / 1613 : ℝ) (173 / 77)) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) := by
+  refine ⟨?_, ?_, ?_, ?_, darkEnergyTest_consistent⟩
+  · intro ω hω h1ω
+    unfold cmb_s1007_darkToMatterRatio cmb_w5_matterToDarkEnergyRatio
+    field_simp [hω, h1ω]
+  · intro ω H0 h1ω hH0
+    unfold cmb_s987_physicalDarkEnergy cmb_s991_physicalMatterDensity
+      flatLCDMMatterDensity cmb_w5_reducedHubble cmb_s1007_darkToMatterRatio
+    field_simp [h1ω, hH0]
+  · intro q0 hq0
+    unfold cmb_s1007_darkToMatterRatio cmb_s995_omegaLambdaFromDeceleration
+    have hsub : 1 - (1 - 2 * q0) / 3 = 2 * (1 + q0) / 3 := by ring
+    rw [hsub]
+    field_simp [hq0]
+  · intro ω hω
+    rw [Measurement.interval, Set.mem_Icc] at hω
+    simp only [dark_energy_density] at hω
+    unfold cmb_s1007_darkToMatterRatio
+    have hpos : (0 : ℝ) < 1 - ω := by linarith [hω.2]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hω.1]
+    · rw [div_le_iff₀ hpos]; linarith [hω.2]
+
+/-- **Derived FLRW temperature-to-scale-factor composition `a(z(T₀, T_z)) = T₀ / T_z` and reduced Hubble shift-and-sum enclosure lock.**
+    Proves that composing `cmb_s995_scaleFactorFromRedshift` with `cmb_s1003_redshiftFromTemperatures`
+    yields `cmb_s1007_scaleFactorFromTemperatures T0 Tz`, that composing with `cmbRedshiftTemperature`
+    recovers `cmb_s995_scaleFactorFromRedshift z`, and across `hubble_planck.interval` and
+    `hubble_shoes.interval` brackets both the reduced Hubble shift `h_s - h_p ∈ [0.0410, 0.0726]`
+    and the reduced Hubble sum `h_s + h_p ∈ [1.3882, 1.4198]`, with `CMBTemperatureTest`,
+    `HubblePlanckTest`, and `HubbleShoesTest` consistent. -/
+theorem cmb_s1007_temperature_scale_factor_composition_and_reduced_hubble_shift_matches_derived :
+    (∀ T0 Tz : ℝ, T0 ≠ 0 → Tz ≠ 0 →
+      cmb_s995_scaleFactorFromRedshift (cmb_s1003_redshiftFromTemperatures T0 Tz) =
+        cmb_s1007_scaleFactorFromTemperatures T0 Tz) ∧
+    (∀ T0 z : ℝ, T0 ≠ 0 → 1 + z ≠ 0 →
+      cmb_s1007_scaleFactorFromTemperatures T0 (cmbRedshiftTemperature T0 z) =
+        cmb_s995_scaleFactorFromRedshift z) ∧
+    (∀ H_p ∈ hubble_planck.interval, ∀ H_s ∈ hubble_shoes.interval,
+      cmb_w5_reducedHubble H_s - cmb_w5_reducedHubble H_p ∈
+        Set.Icc (410 / 10000 : ℝ) (726 / 10000) ∧
+      cmb_w5_reducedHubble H_s + cmb_w5_reducedHubble H_p ∈
+        Set.Icc (13882 / 10000 : ℝ) (14198 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) ∧
+    TestablePrediction.isConsistent (alpha := HubbleShoesTest) := by
+  refine ⟨?_, ?_, ?_,
+    cmbTemperatureTest_consistent, hubblePlanckTest_consistent, hubbleShoesTest_consistent⟩
+  · intro T0 Tz hT0 hTz
+    unfold cmb_s995_scaleFactorFromRedshift cmb_s1003_redshiftFromTemperatures
+      cmb_s1007_scaleFactorFromTemperatures
+    have hsum : 1 + (Tz / T0 - 1) = Tz / T0 := by ring
+    rw [hsum, one_div_div]
+  · intro T0 z hT0 hz
+    unfold cmb_s1007_scaleFactorFromTemperatures cmbRedshiftTemperature
+      cmb_s995_scaleFactorFromRedshift
+    field_simp [hT0, hz]
+  · intro H_p hp H_s hs
+    rw [Measurement.interval, Set.mem_Icc] at hp hs
+    simp only [hubble_planck] at hp
+    simp only [hubble_shoes] at hs
+    unfold cmb_w5_reducedHubble
+    refine ⟨⟨by linarith [hs.1, hp.2], by linarith [hs.2, hp.1]⟩,
+            ⟨by linarith [hs.1, hp.1], by linarith [hs.2, hp.2]⟩⟩
+
+#check cmb_s1007_darkToMatterRatio
+#check cmb_s1007_scaleFactorFromTemperatures
+#check cmb_s1007_dark_to_matter_ratio_reciprocity_and_physical_density_quotient_matches_derived
+#check cmb_s1007_temperature_scale_factor_composition_and_reduced_hubble_shift_matches_derived
+
 assert_pure_kernel cmb_flat_lcdm_deceleration_matches_derived
 assert_pure_kernel cmb_recombination_and_hubble_tension_matches_derived
 assert_pure_kernel cmb_w5_matter_dark_energy_ratio_matches_derived
@@ -1124,6 +1221,8 @@ assert_pure_kernel cmb_s999_matter_ratio_inversion_and_density_excess_matches_de
 assert_pure_kernel cmb_s999_scale_factor_redshift_roundtrip_and_hubble_ratio_matches_derived
 assert_pure_kernel cmb_s1003_deceleration_matter_ratio_involution_and_omega_m_recovery_matches_derived
 assert_pure_kernel cmb_s1003_temperature_redshift_inversion_and_hubble_inverse_ratio_matches_derived
+assert_pure_kernel cmb_s1007_dark_to_matter_ratio_reciprocity_and_physical_density_quotient_matches_derived
+assert_pure_kernel cmb_s1007_temperature_scale_factor_composition_and_reduced_hubble_shift_matches_derived
 
 end PhysProof
 

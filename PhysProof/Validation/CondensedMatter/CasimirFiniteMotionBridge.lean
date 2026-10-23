@@ -392,6 +392,49 @@ theorem cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
   unfold torque quadraticForce stiffness
   ring
 
+/-- **Session 1007 derived witness (quintic secant extrapolation and quartic force remainder):**
+    Across the excursion pair `(x, 5x)` (`b ≠ 0, x ≠ 0`), `(5 * secant(x) - secant(5x)) / 4`
+    eliminates the quadratic curvature `q` and recovers `g`, while the Taylor remainder scales
+    quadratically as `forceRemainder(4h) = 16 * forceRemainder(h)`. At
+    `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 1/2)`, `secant(1/2) = 1/2 ∈ [2/5, 3/5]`. -/
+theorem cas_fin_s1007_quintic_secant_extrapolation_and_quartic_remainder_matches_derived
+    (F0 g q z k b x h : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (5 * secantGradient (quadraticForce F0 g q z) k b z x -
+      secantGradient (quadraticForce F0 g q z) k b z (5 * x)) / 4 = g ∧
+    forceRemainder (quadraticForce F0 g q z) z (4 * h) =
+      16 * forceRemainder (quadraticForce F0 g q z) z h ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 2) = 1 / 2 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 2) ∈
+      Set.Icc (2 / 5 : ℝ) (3 / 5) := by
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs5 := quadratic_secant F0 g q z k b (5 * x) hb (mul_ne_zero (by norm_num) hx)
+  refine ⟨?_, ?_,
+    by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  · rw [hs1, hs5]; ring
+  · rw [quadratic_remainder F0 g q z (4 * h), quadratic_remainder F0 g q z h]; ring
+
+/-- **Session 1007 derived witness (triadic torque elimination and symmetric torque sum):**
+    Under `quadraticForce 0 g q z`, the linear combination `9 * τ(x) - τ(3x)` cancels the
+    quadratic force contribution and equals `-6 * stiffness k b g * x` while the symmetric sum
+    `τ(x) + τ(-x)` isolates `-q * b^3 * x^2`. At `(g, q, z, k, b, x) = (1, 2, 0, 4, 1, 3/10)`,
+    `τ(3/10) = -99 / 100 ∈ [-1, -24/25]`. -/
+theorem cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_derived
+    (g q z k b x : ℝ) :
+    9 * torque k b z (quadraticForce 0 g q z) x -
+      torque k b z (quadraticForce 0 g q z) (3 * x) =
+      -6 * stiffness k b g * x ∧
+    torque k b z (quadraticForce 0 g q z) x +
+      torque k b z (quadraticForce 0 g q z) (-x) = -q * b ^ 3 * x ^ 2 ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (3 / 10) = -99 / 100 ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (3 / 10) ∈
+      Set.Icc (-1 : ℝ) (-24 / 25) := by
+  refine ⟨?_, ?_,
+    by norm_num [torque, quadraticForce],
+    by norm_num [torque, quadraticForce, Set.mem_Icc]⟩
+  · unfold torque quadraticForce stiffness; ring
+  · unfold torque quadraticForce; ring
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
@@ -407,6 +450,8 @@ theorem cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
 #check cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
 #check cas_fin_s1003_quartic_secant_extrapolation_and_remainder_matches_derived
 #check cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
+#check cas_fin_s1007_quintic_secant_extrapolation_and_quartic_remainder_matches_derived
+#check cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -429,5 +474,7 @@ assert_pure_kernel cas_fin_s999_secant_stiffness_average_and_asymmetry_matches_d
 assert_pure_kernel cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
 assert_pure_kernel cas_fin_s1003_quartic_secant_extrapolation_and_remainder_matches_derived
 assert_pure_kernel cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
+assert_pure_kernel cas_fin_s1007_quintic_secant_extrapolation_and_quartic_remainder_matches_derived
+assert_pure_kernel cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

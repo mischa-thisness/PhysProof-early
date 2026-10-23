@@ -725,6 +725,78 @@ theorem cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived :
   rw [huv]
   constructor <;> (field_simp [hvu]; try ring)
 
+/-- **Wave 29 (s1007): Arithmetic mean of lower-arm and upper-arm neutron speeds `(v + u) / 2`.** -/
+noncomputable def cow_s1007_meanArmSpeed (v u : ℝ) : ℝ :=
+  (v + u) / 2
+
+/-- **Wave 29 (s1007): Ratio of gravitational energy fraction `(v² - u²)/v²` to fractional speed deficit `(v - u)/v`.** -/
+noncomputable def cow_s1007_energyToSpeedDeficitRatio (v u : ℝ) : ℝ :=
+  energyFraction v u / cow_s1003_fractionalSpeedDeficit v u
+
+/-- **Derived COW mean-arm-speed factorization of `speedCorrection` and thermal-neutron benchmark.**
+    Proves that `v / cow_s1007_meanArmSpeed v u = speedCorrection v u`, that
+    `(cow_s1007_meanArmSpeed v u - u) / cow_s1007_meanArmSpeed v u = cow_s1003_speedExchangeDifference v u / 2`,
+    and that `cow_s1007_meanArmSpeed v u / v = 1 - cow_s1003_fractionalSpeedDeficit v u / 2`, and
+    brackets the thermal-neutron (`v = 2001, u = 2000`) normalized mean speed `4001 / 4002 ∈ [0.9997, 0.9998]`. -/
+theorem cow_s1007_mean_arm_speed_factorization_and_thermal_benchmark_matches_derived :
+    (∀ v u : ℝ, v + u ≠ 0 →
+      v / cow_s1007_meanArmSpeed v u = speedCorrection v u ∧
+      (cow_s1007_meanArmSpeed v u - u) / cow_s1007_meanArmSpeed v u =
+        cow_s1003_speedExchangeDifference v u / 2) ∧
+    (∀ v u : ℝ, v ≠ 0 →
+      cow_s1007_meanArmSpeed v u / v =
+        1 - cow_s1003_fractionalSpeedDeficit v u / 2) ∧
+    (cow_s1007_meanArmSpeed 2001 2000 = 4001 / 2 ∧
+     cow_s1007_meanArmSpeed 2001 2000 / 2001 = 4001 / 4002 ∧
+     (4001 / 4002 : ℝ) ∈ Set.Icc (9997 / 10000 : ℝ) (9998 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [cow_s1007_meanArmSpeed],
+           by norm_num [cow_s1007_meanArmSpeed],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          cowNeutronPhaseTest_consistent⟩
+  · intro v u hvu
+    have huv : u + v = v + u := by ring
+    unfold cow_s1007_meanArmSpeed cow_s1003_speedExchangeDifference speedCorrection
+    rw [huv]
+    constructor <;> (field_simp [hvu]; try ring)
+  · intro v u hv
+    unfold cow_s1007_meanArmSpeed cow_s1003_fractionalSpeedDeficit
+    field_simp [hv]
+    ring
+
+/-- **Derived COW energy-to-speed deficit ratio `1 + u / v = 2 - (v - u) / v` and squared phase-deficit band.**
+    Proves that `cow_s1007_energyToSpeedDeficitRatio v u = 1 + cow_s999_upperToLowerSpeedRatio v u = 2 - cow_s1003_fractionalSpeedDeficit v u`
+    for `v ≠ 0, v - u ≠ 0`, evaluates the thermal-neutron benchmark ratio `4001 / 2001 ∈ [1.9995, 1.9996]`,
+    and bounds the squared COW phase deficit `(1 - q)² ∈ [4.9 × 10⁻⁵, 8.1 × 10⁻⁵]` across `cow_neutron_phase_ratio.interval`. -/
+theorem cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches_derived :
+    (∀ v u : ℝ, v ≠ 0 → v - u ≠ 0 →
+      cow_s1007_energyToSpeedDeficitRatio v u =
+        1 + cow_s999_upperToLowerSpeedRatio v u ∧
+      cow_s1007_energyToSpeedDeficitRatio v u =
+        2 - cow_s1003_fractionalSpeedDeficit v u) ∧
+    (cow_s1007_energyToSpeedDeficitRatio 2001 2000 = 4001 / 2001 ∧
+     (4001 / 2001 : ℝ) ∈ Set.Icc (19995 / 10000 : ℝ) (19996 / 10000)) ∧
+    (∀ q ∈ cow_neutron_phase_ratio.interval,
+      (1 - q) ^ 2 ∈ Set.Icc (49 / 1000000 : ℝ) (81 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [cow_s1007_energyToSpeedDeficitRatio, energyFraction,
+                        cow_s1003_fractionalSpeedDeficit],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ?_,
+          cowNeutronPhaseTest_consistent⟩
+  · intro v u hv hvu
+    have hdiff : v ^ 2 - u ^ 2 = (v - u) * (v + u) := by ring
+    unfold cow_s1007_energyToSpeedDeficitRatio energyFraction
+      cow_s1003_fractionalSpeedDeficit cow_s999_upperToLowerSpeedRatio
+    rw [hdiff]
+    constructor <;> (field_simp [hv, hvu]; try ring)
+  · intro q hq
+    rw [cow_neutron_phase_interval_exact, Set.mem_Icc] at hq
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith [hq.1, hq.2]
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
@@ -733,6 +805,8 @@ theorem cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived :
 #check cow_s999_upperToLowerSpeedRatio
 #check cow_s1003_fractionalSpeedDeficit
 #check cow_s1003_speedExchangeDifference
+#check cow_s1007_meanArmSpeed
+#check cow_s1007_energyToSpeedDeficitRatio
 #check cow_weak_ep_equal_speed_matches_derived
 #check cow_mass_ratio_envelope_matches_derived
 #check cow_w6_phase_model_offset_and_deficit_matches_derived
@@ -747,6 +821,8 @@ theorem cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived :
 #check cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived
 #check cow_s1003_fractional_speed_deficit_and_quadratic_energy_matches_derived
 #check cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived
+#check cow_s1007_mean_arm_speed_factorization_and_thermal_benchmark_matches_derived
+#check cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -771,5 +847,7 @@ assert_pure_kernel cow_s999_speed_correction_energy_fraction_inversion_and_bench
 assert_pure_kernel cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived
 assert_pure_kernel cow_s1003_fractional_speed_deficit_and_quadratic_energy_matches_derived
 assert_pure_kernel cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived
+assert_pure_kernel cow_s1007_mean_arm_speed_factorization_and_thermal_benchmark_matches_derived
+assert_pure_kernel cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches_derived
 
 end PhysProof

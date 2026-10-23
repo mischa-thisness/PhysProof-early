@@ -884,6 +884,47 @@ theorem lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived :
   unfold lot_w4_itemAccuracy
   exact mul_div_mul_left solved total hc
 
+/-- **T-score z-difference scaling of `lot_w5_tScore_z` and SA–GS matrix T-score gap (`5` points, `1/2` SD, ratio `68/73 ∈ [0.93, 0.94]`) match derived Language of Thought bounds.**
+    Proves the symbolic z-score difference identity
+    `lot_w5_tScore_z t₁ - lot_w5_tScore_z t₂ = (t₁ - t₂) / matrixTScoreSD`,
+    evaluates the exact T-score difference `73 - 68 = 5`, standardized difference `1/2` SD, and
+    ratio `68 / 73 ∈ [93/100, 94/100]` between aphasic patients SA and GS (Varley & Siegal 2000),
+    and confirms `AphasicInductionExperiment` consistency. -/
+theorem lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived :
+    (∀ t₁ t₂ : ℚ,
+      lot_w5_tScore_z t₁ - lot_w5_tScore_z t₂ = (t₁ - t₂) / matrixTScoreSD) ∧
+    matrixTScoreSA - matrixTScoreGS = 5 ∧
+    lot_w5_tScore_z matrixTScoreSA - lot_w5_tScore_z matrixTScoreGS = 1 / 2 ∧
+    matrixTScoreGS / matrixTScoreSA = 68 / 73 ∧
+    (68 / 73 : ℚ) ∈ Set.Icc (93 / 100 : ℚ) (94 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by intro t₁ t₂; unfold lot_w5_tScore_z matrixTScoreNorm matrixTScoreSD; ring,
+          by norm_num [matrixTScoreSA, matrixTScoreGS],
+          by norm_num [lot_w5_tScore_z, matrixTScoreSA, matrixTScoreGS,
+                       matrixTScoreNorm, matrixTScoreSD],
+          by norm_num [matrixTScoreSA, matrixTScoreGS],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+
+/-- **Shared-intercept cancellation in `lot_w4_conditionAbsoluteBOLD` and deductive condition absolute BOLD gap (`9809/5000 ∈ [1.96, 1.97]`) match derived Language of Thought bounds.**
+    Proves that `lot_w4_conditionAbsoluteBOLD i e₁ - lot_w4_conditionAbsoluteBOLD i e₂ = e₁ - e₂`
+    for any shared baseline intercept `i`, evaluates the exact absolute BOLD difference
+    `1.8917 - (-0.0701) = 9809 / 5000` (`1.9618` % signal change, enclosed in `[196/100, 197/100]`)
+    between syllogistic and matrix deductive reasoning in the language network (Monti et al. 2007),
+    and confirms `AphasicInductionExperiment` consistency. -/
+theorem lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived :
+    (∀ i e₁ e₂ : ℚ,
+      lot_w4_conditionAbsoluteBOLD i e₁ - lot_w4_conditionAbsoluteBOLD i e₂ = e₁ - e₂) ∧
+    lot_w4_conditionAbsoluteBOLD langNetSyllogisticIntercept langNetSyllogisticEffect -
+      lot_w4_conditionAbsoluteBOLD langNetMatrixIntercept langNetMatrixEffect = 9809 / 5000 ∧
+    (9809 / 5000 : ℚ) ∈ Set.Icc (196 / 100 : ℚ) (197 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by intro i e₁ e₂; unfold lot_w4_conditionAbsoluteBOLD; ring,
+          by norm_num [lot_w4_conditionAbsoluteBOLD, langNetSyllogisticIntercept,
+                       langNetSyllogisticEffect, langNetMatrixIntercept, langNetMatrixEffect],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -905,6 +946,8 @@ theorem lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived :
 #check (lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived)
 #check (lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived)
 #check (lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived)
+#check (lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived)
+#check (lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -938,6 +981,8 @@ assert_pure_kernel lot_s999_bold_contrast_difference_and_deduction_span_matches_
 assert_pure_kernel lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
 assert_pure_kernel lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived
 assert_pure_kernel lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
+assert_pure_kernel lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived
+assert_pure_kernel lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived
 
 end PhysProof
 
@@ -968,6 +1013,8 @@ assert_no_sorry lot_s999_bold_contrast_difference_and_deduction_span_matches_der
 assert_no_sorry lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
 assert_no_sorry lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived
 assert_no_sorry lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
+assert_no_sorry lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived
+assert_no_sorry lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -989,6 +1036,8 @@ assert_pure_kernel lot_s999_bold_contrast_difference_and_deduction_span_matches_
 assert_pure_kernel lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
 assert_pure_kernel lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived
 assert_pure_kernel lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
+assert_pure_kernel lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived
+assert_pure_kernel lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived
 end PhysProof
 -- ============================================================
 

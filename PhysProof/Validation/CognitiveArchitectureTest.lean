@@ -1253,6 +1253,76 @@ theorem cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_der
       (by simp [fanCosine_at_3]; norm_num)
       (by simp [fanCosine_at_3]; norm_num)
 
+/-- **Derived per-neuron power superposition and HCP-to-prior cohort amplification ratio.**
+    Proves from `cog_arch_w12_power_per_neuron_W` and `cog_arch_w12_energy_per_cycle_J` that
+    per-neuron metabolic power is additive in total power `P₁ + P₂` and satisfies the cycle-work
+    factorization `power_per_neuron(P, N) * energy_per_cycle(1, T) = P * T / N`, while the
+    HCP-to-prior per-task cohort ratio `hcp_participants.value / prior_study_participants_per_task.value`
+    equals `206 / 25 ∈ [8.2, 8.3]`, alongside interval consistency of
+    `prior_study_participants_per_task` and `brain_power_W`. -/
+theorem cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived :
+    (∀ P₁ P₂ N T : ℚ,
+      cog_arch_w12_power_per_neuron_W (P₁ + P₂) N =
+        cog_arch_w12_power_per_neuron_W P₁ N + cog_arch_w12_power_per_neuron_W P₂ N ∧
+      cog_arch_w12_power_per_neuron_W P₁ N * cog_arch_w12_energy_per_cycle_J 1 T =
+        P₁ * T / N) ∧
+    hcp_participants.value / prior_study_participants_per_task.value = 206 / 25 ∧
+    hcp_participants.value / prior_study_participants_per_task.value ∈
+      Set.Icc (82 / 10 : ℚ) (83 / 10) ∧
+    prior_study_participants_per_task.consistentWith (Set.Icc (20 : ℝ) 30) ∧
+    brain_power_W.consistentWith (Set.Icc (18 : ℝ) 22) := by
+  refine ⟨?_,
+          by norm_num [hcp_participants, prior_study_participants_per_task],
+          by simp only [hcp_participants, prior_study_participants_per_task, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro P₁ P₂ N T
+    unfold cog_arch_w12_power_per_neuron_W cog_arch_w12_energy_per_cycle_J
+    constructor <;> ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [prior_study_participants_per_task]; norm_num)
+      (by simp [prior_study_participants_per_task]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_power_W]; norm_num)
+      (by simp [brain_power_W]; norm_num)
+
+/-- **Derived HDM fan-5 retrieval latency progression and BMS expected posterior ratio.**
+    Proves from `hdm_retrievalTime_linear_in_fan` that HDM retrieval latency at fan `f = 5`
+    equals `4 * F` and that the latency span `RT(5) - RT(2)` is exactly `3 * (RT(3) - RT(2))`,
+    while the BMS expected posterior ratio
+    `mixedCMC_expected_vs_alternatives.value / mixedCMC_expected_family.value` equals
+    `310 / 197 ∈ [1.57, 1.58]`, alongside interval consistency of `fanCosine_at_2`
+    and `fanCosine_at_3`. -/
+theorem cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived :
+    (∀ F : ℝ,
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((5 : ℕ) : ℝ))) = 4 * F ∧
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((5 : ℕ) : ℝ))) -
+        retrievalTime F (activationOfCosine (1 / Real.sqrt ((2 : ℕ) : ℝ))) =
+        3 * (retrievalTime F (activationOfCosine (1 / Real.sqrt ((3 : ℕ) : ℝ))) -
+          retrievalTime F (activationOfCosine (1 / Real.sqrt ((2 : ℕ) : ℝ))))) ∧
+    mixedCMC_expected_vs_alternatives.value / mixedCMC_expected_family.value =
+      310 / 197 ∧
+    mixedCMC_expected_vs_alternatives.value / mixedCMC_expected_family.value ∈
+      Set.Icc (157 / 100 : ℚ) (158 / 100) ∧
+    fanCosine_at_2.consistentWith (Set.Icc (705 / 1000 : ℝ) (715 / 1000)) ∧
+    fanCosine_at_3.consistentWith (Set.Icc (575 / 1000 : ℝ) (585 / 1000)) := by
+  refine ⟨?_,
+          by norm_num [mixedCMC_expected_vs_alternatives, mixedCMC_expected_family],
+          by simp only [mixedCMC_expected_vs_alternatives, mixedCMC_expected_family, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro F
+    rw [hdm_retrievalTime_linear_in_fan F (f := 5) (by norm_num),
+        hdm_retrievalTime_linear_in_fan F (f := 3) (by norm_num),
+        hdm_retrievalTime_linear_in_fan F (f := 2) (by norm_num)]
+    constructor <;> ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_2]; norm_num)
+      (by simp [fanCosine_at_2]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_3]; norm_num)
+      (by simp [fanCosine_at_3]; norm_num)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -1272,6 +1342,8 @@ theorem cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_der
 #check (cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived)
 #check (cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches_derived)
 #check (cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived)
+#check (cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived)
+#check (cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -1307,6 +1379,8 @@ assert_pure_kernel cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_m
 assert_pure_kernel cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived
 assert_pure_kernel cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches_derived
 assert_pure_kernel cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived
+assert_pure_kernel cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived
+assert_pure_kernel cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived
 
 end PhysProof
 
@@ -1335,6 +1409,8 @@ assert_no_sorry cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_matc
 assert_no_sorry cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived
 assert_no_sorry cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches_derived
 assert_no_sorry cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived
+assert_no_sorry cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived
+assert_no_sorry cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
@@ -1353,6 +1429,8 @@ assert_pure_kernel cog_arch_s999_neuron_cycle_energy_and_thermal_voltage_scale_m
 assert_pure_kernel cog_arch_s999_bms_posterior_odds_and_hcp_tr_cycles_matches_derived
 assert_pure_kernel cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches_derived
 assert_pure_kernel cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived
+assert_pure_kernel cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived
+assert_pure_kernel cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived
 end PhysProof
 -- ============================================================
 

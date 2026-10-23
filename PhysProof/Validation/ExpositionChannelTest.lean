@@ -961,6 +961,88 @@ theorem expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_der
     expo_w12_span_recovered_share
   constructor <;> (field_simp [hof, hso, hsf]; try ring)
 
+/-- **Wave 29 (s1007): Ratio of observed KL divergence to the flat uniform-prior lower bound `obs / flat`.** -/
+def expo_s1007_observedToFlatRatio (obs flat : ℚ) : ℚ :=
+  obs / flat
+
+/-- **Wave 29 (s1007): Ratio of signal nats saved to residual observed KL divergence `(shuf - obs) / obs`.** -/
+def expo_s1007_signalToResidualNullRatio (obs shuf : ℚ) : ℚ :=
+  (shuf - obs) / obs
+
+/-- **Derived observed-to-flat KL ratio `1 + (obs - flat) / flat` and residual-null contraction.**
+    Proves that `expo_s1007_observedToFlatRatio obs flat = 1 + expo_s999_flatExcessRatio obs flat`
+    and `expo_s1007_observedToFlatRatio obs flat * expo_s995_flatToNullRatio flat shuf = expo_w12_residual_null_fraction obs shuf`
+    for `flat ≠ 0, shuf ≠ 0`, evaluates `expo_s1007_observedToFlatRatio` to `92 / 53 ∈ [1.735, 1.736]`
+    on `attempts` and `424 / 207 ∈ [2.048, 2.049]` on `prooflen`, and verifies interval consistency
+    for all six KL measurements. -/
+theorem expo_s1007_observed_to_flat_ratio_and_null_contraction_matches_derived :
+    (∀ obs shuf flat : ℚ, flat ≠ 0 → shuf ≠ 0 →
+      expo_s1007_observedToFlatRatio obs flat =
+        1 + expo_s999_flatExcessRatio obs flat ∧
+      expo_s1007_observedToFlatRatio obs flat *
+        expo_s995_flatToNullRatio flat shuf =
+        expo_w12_residual_null_fraction obs shuf) ∧
+    (expo_s1007_observedToFlatRatio expo_attempts_observed.value expo_attempts_flat.value =
+       92 / 53 ∧
+     (92 / 53 : ℚ) ∈ Set.Icc (1735 / 1000 : ℚ) (1736 / 1000)) ∧
+    (expo_s1007_observedToFlatRatio expo_prooflen_observed.value expo_prooflen_flat.value =
+       424 / 207 ∧
+     (424 / 207 : ℚ) ∈ Set.Icc (2048 / 1000 : ℚ) (2049 / 1000)) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨?_,
+          ⟨by norm_num [expo_s1007_observedToFlatRatio, expo_attempts_observed, expo_attempts_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [expo_s1007_observedToFlatRatio, expo_prooflen_observed, expo_prooflen_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          expo_w5_attempts_and_prooflen_bounds_matches_derived.2⟩
+  intro obs shuf flat hflat hshuf
+  unfold expo_s1007_observedToFlatRatio expo_s999_flatExcessRatio
+    expo_s995_flatToNullRatio expo_w12_residual_null_fraction
+  constructor <;> (field_simp [hflat, hshuf]; try ring)
+
+/-- **Derived signal-to-residual-null ratio `(shuf - obs) / obs` and signal-fraction factorization.**
+    Proves that `expo_s1007_signalToResidualNullRatio obs shuf * expo_w12_residual_null_fraction obs shuf = expo_w5_signal_fraction obs shuf`
+    and `(1 + expo_s1007_signalToResidualNullRatio obs shuf) * expo_w12_residual_null_fraction obs shuf = 1`
+    for `obs ≠ 0, shuf ≠ 0`, evaluates `expo_s1007_signalToResidualNullRatio` to `75 / 184 ∈ [0.407, 0.408]`
+    on `attempts` and `183 / 424 ∈ [0.431, 0.432]` on `prooflen`, and verifies interval consistency
+    for all six KL measurements. -/
+theorem expo_s1007_signal_to_residual_null_ratio_and_harmonics_matches_derived :
+    (∀ obs shuf : ℚ, obs ≠ 0 → shuf ≠ 0 →
+      expo_s1007_signalToResidualNullRatio obs shuf *
+        expo_w12_residual_null_fraction obs shuf =
+        expo_w5_signal_fraction obs shuf ∧
+      (1 + expo_s1007_signalToResidualNullRatio obs shuf) *
+        expo_w12_residual_null_fraction obs shuf = 1) ∧
+    (expo_s1007_signalToResidualNullRatio
+       expo_attempts_observed.value expo_attempts_shuffled.value = 75 / 184 ∧
+     (75 / 184 : ℚ) ∈ Set.Icc (407 / 1000 : ℚ) (408 / 1000)) ∧
+    (expo_s1007_signalToResidualNullRatio
+       expo_prooflen_observed.value expo_prooflen_shuffled.value = 183 / 424 ∧
+     (183 / 424 : ℚ) ∈ Set.Icc (431 / 1000 : ℚ) (432 / 1000)) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨?_,
+          ⟨by norm_num [expo_s1007_signalToResidualNullRatio,
+                        expo_attempts_observed, expo_attempts_shuffled],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [expo_s1007_signalToResidualNullRatio,
+                        expo_prooflen_observed, expo_prooflen_shuffled],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          expo_w5_attempts_and_prooflen_bounds_matches_derived.2⟩
+  intro obs shuf hobs hshuf
+  unfold expo_s1007_signalToResidualNullRatio expo_w12_residual_null_fraction
+    expo_w5_signal_fraction
+  constructor <;> (field_simp [hobs, hshuf]; try ring)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (docstrings_beat_chance)
@@ -970,6 +1052,8 @@ theorem expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_der
 #check (expo_s999_spanAsymmetry)
 #check (expo_s1003_shuffledToFlatRatio)
 #check (expo_s1003_signalToMisallocationRatio)
+#check (expo_s1007_observedToFlatRatio)
+#check (expo_s1007_signalToResidualNullRatio)
 #check (expo_chan_kl_ordering_matches_derived)
 #check (expo_chan_signal_recovery_matches_derived)
 #check (expo_w5_attempts_and_prooflen_bounds_matches_derived)
@@ -984,6 +1068,8 @@ theorem expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_der
 #check (expo_s999_span_asymmetry_and_midpoint_excess_matches_derived)
 #check (expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived)
 #check (expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived)
+#check (expo_s1007_observed_to_flat_ratio_and_null_contraction_matches_derived)
+#check (expo_s1007_signal_to_residual_null_ratio_and_harmonics_matches_derived)
 
 /-- Concrete instance: the prooflen corpus is more than forty times the size of
     the attempts corpus (7338 vs 161 declarations), so the agreement between
@@ -1016,6 +1102,8 @@ assert_pure_kernel expo_s999_residual_null_decomposition_and_flat_excess_ratio_m
 assert_pure_kernel expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
 assert_pure_kernel expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived
 assert_pure_kernel expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived
+assert_pure_kernel expo_s1007_observed_to_flat_ratio_and_null_contraction_matches_derived
+assert_pure_kernel expo_s1007_signal_to_residual_null_ratio_and_harmonics_matches_derived
 
 end PhysProof
 
@@ -1041,6 +1129,8 @@ assert_no_sorry expo_s999_residual_null_decomposition_and_flat_excess_ratio_matc
 assert_no_sorry expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
 assert_no_sorry expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived
 assert_no_sorry expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived
+assert_no_sorry expo_s1007_observed_to_flat_ratio_and_null_contraction_matches_derived
+assert_no_sorry expo_s1007_signal_to_residual_null_ratio_and_harmonics_matches_derived
 assert_pure_kernel docstrings_beat_chance
 assert_pure_kernel docstrings_worse_than_flat
 assert_pure_kernel signal_fraction_bracket
@@ -1059,5 +1149,7 @@ assert_pure_kernel expo_s999_residual_null_decomposition_and_flat_excess_ratio_m
 assert_pure_kernel expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
 assert_pure_kernel expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived
 assert_pure_kernel expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived
+assert_pure_kernel expo_s1007_observed_to_flat_ratio_and_null_contraction_matches_derived
+assert_pure_kernel expo_s1007_signal_to_residual_null_ratio_and_harmonics_matches_derived
 end PhysProof
 -- ============================================================

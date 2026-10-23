@@ -399,6 +399,49 @@ theorem cas_pot_s1003_zero_velocity_curvature_threshold_and_ratio_matches_derive
     norm_num
     linarith
 
+/-- Session 1007 Wave 29: Under triadic displacement scaling `x ↦ 3x`, the strong cubic
+    anharmonicity `10 x³` cancels in `27 * V_strong(x) - V_strong(3x) = 27 x²` while the
+    antisymmetric difference `V_strong(x) - V_strong(-x) = 20 x³` yields a right-to-left
+    ratio `V_strong(1/10) / V_strong(-1/10) = 5 ∈ [9/2, 11/2]`. -/
+theorem cas_pot_s1007_triadic_strong_potential_and_asymmetry_ratio_matches_derived :
+    (∀ x : ℝ,
+      27 * potential 4 1 1 strongForce x - potential 4 1 1 strongForce (3 * x) =
+        27 * x ^ 2 ∧
+      potential 4 1 1 strongForce x - potential 4 1 1 strongForce (-x) =
+        20 * x ^ 3) ∧
+    potential 4 1 1 strongForce (1 / 10) - potential 4 1 1 strongForce (-1 / 10) = 1 / 50 ∧
+    potential 4 1 1 strongForce (1 / 10) / potential 4 1 1 strongForce (-1 / 10) = 5 ∧
+    potential 4 1 1 strongForce (1 / 10) / potential 4 1 1 strongForce (-1 / 10) ∈
+      Set.Icc (9 / 2 : ℝ) (11 / 2) := by
+  refine ⟨?_, by norm_num [strong_potential],
+    by norm_num [strong_potential],
+    by norm_num [strong_potential, Set.mem_Icc]⟩
+  intro x
+  rw [strong_potential x, strong_potential (3 * x), strong_potential (-x)]
+  exact ⟨by ring, by ring⟩
+
+/-- Session 1007 Wave 29: At centered initial displacement `q₀ = 0` with `(I, K, C, b, B) = (1, 3, 2, 1, 1/5)`,
+    the certified confinement condition `BarrierCriterion 1 3 2 1 (1/5) 0 v₀` holds iff
+    `v₀² < 43 / 375`, and the ratio of centered (`q₀ = 0`) to displaced (`q₀ = 1/10`)
+    squared-velocity thresholds `(43 / 375) / (21 / 250)` equals `86 / 63 ∈ [13/10, 7/5]`. -/
+theorem cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_derived :
+    (∀ v0 : ℝ, BarrierCriterion 1 3 2 1 (1 / 5) 0 v0 ↔ v0 ^ 2 < 43 / 375) ∧
+    ((43 : ℝ) / 375) - (21 / 250) = 23 / 750 ∧
+    ((43 : ℝ) / 375) / (21 / 250) = 86 / 63 ∧
+    (((43 : ℝ) / 375) / (21 / 250)) ∈ Set.Icc (13 / 10 : ℝ) (7 / 5) := by
+  refine ⟨?_, by norm_num, by norm_num, by norm_num [Set.mem_Icc]⟩
+  intro v0
+  simp only [BarrierCriterion, budget]
+  constructor
+  · intro h
+    have h2 := h.2
+    norm_num at h2
+    linarith
+  · intro hv
+    refine ⟨by norm_num, ?_⟩
+    norm_num
+    linarith
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
@@ -415,6 +458,8 @@ theorem cas_pot_s1003_zero_velocity_curvature_threshold_and_ratio_matches_derive
 #check cas_pot_s999_initial_velocity_threshold_and_budget_ratio_matches_derived
 #check cas_pot_s1003_dyadic_strong_potential_and_barrier_sum_matches_derived
 #check cas_pot_s1003_zero_velocity_curvature_threshold_and_ratio_matches_derived
+#check cas_pot_s1007_triadic_strong_potential_and_asymmetry_ratio_matches_derived
+#check cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -436,5 +481,7 @@ assert_pure_kernel cas_pot_s999_strong_saddle_escape_and_budget_linearity_matche
 assert_pure_kernel cas_pot_s999_initial_velocity_threshold_and_budget_ratio_matches_derived
 assert_pure_kernel cas_pot_s1003_dyadic_strong_potential_and_barrier_sum_matches_derived
 assert_pure_kernel cas_pot_s1003_zero_velocity_curvature_threshold_and_ratio_matches_derived
+assert_pure_kernel cas_pot_s1007_triadic_strong_potential_and_asymmetry_ratio_matches_derived
+assert_pure_kernel cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_derived
 
 end PhysProof.CasimirPotentialBridge

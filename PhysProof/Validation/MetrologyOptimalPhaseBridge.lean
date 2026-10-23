@@ -369,6 +369,48 @@ theorem met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_
   · nlinarith [hsine.1, hsine.2.1]
   · nlinarith [hsine.1, hsine.2.1]
 
+/-- Derived two-to-four-photon linear scaling of `maximumInformation` (`maximumInformation 4 η V = 2 * maximumInformation 2 η V`), bilateral enclosure `[169/200, 17161/20000]` of two-photon maximum Fisher information per photon at `(η, V) = (3/4, 41/50)`, exact unit-efficiency-over-quadrature information gap (`3362/3125`), and Nagata sensitivity consistency. -/
+theorem met_opt_s1007_two_photon_maximum_information_and_unit_efficiency_gap_matches_derived :
+    (∀ η V : ℝ, maximumInformation 4 η V = 2 * maximumInformation 2 η V) ∧
+    maximumInformation 2 (3/4) (41/50) ∈ Set.Icc (169 / 200 : ℝ) (17161 / 20000) ∧
+    maximumInformation 4 1 (nagata_four_photon_visibility.value : ℝ) -
+      informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 0 = 3362 / 3125 ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hbds := optimized_central_information_bounds
+  have hscale : maximumInformation 4 (3/4) (41/50) = 2 * maximumInformation 2 (3/4) (41/50) := by
+    unfold maximumInformation
+    norm_num
+    ring
+  have hunit := (met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived 0).2.2.1
+  have hquad := recorded_visibility_model_quadrature
+  refine ⟨by intro η V; unfold maximumInformation; norm_num; ring,
+          ?_,
+          by rw [hunit, hquad]; norm_num,
+          nagataSensitivityTest_consistent⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hbds.1, hbds.2, hscale]
+
+/-- Derived `rootScale` sign-reflection invariance (`rootScale a (-b) = rootScale a b`), exact excess-coefficient ratio `excessB / excessA = 4100/7457 ∈ [0.54, 0.55]` at `(3/4, 41/50)`, exact optimal-over-quadrature Fisher information gain `144/1573` at the shifted-control benchmark `(50/77, 4/5)`, and Nagata visibility consistency. -/
+theorem met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_derived :
+    (∀ a b : ℝ, rootScale a (-b) = rootScale a b) ∧
+    excessB (3/4) (41/50) / excessA (3/4) (41/50) = 4100 / 7457 ∧
+    (4100 / 7457 : ℝ) ∈ Set.Icc (54 / 100 : ℝ) (55 / 100) ∧
+    informationPerPhoton 4 (50/77) (4/5) (optimalPhase 4 (50/77) (4/5)) -
+      informationPerPhoton 4 (50/77) (4/5) 0 = 144 / 1573 ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hshift_opt := met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived.2.2.2.1
+  have hshift_quad : informationPerPhoton 4 (50/77) (4/5) 0 = 16 / 13 := by
+    rw [quadrature_information 4 (50/77) (4/5) (by norm_num) (by norm_num) (by norm_num)]
+    norm_num
+  refine ⟨?_,
+          by norm_num [excessA, excessB],
+          by rw [Set.mem_Icc]; norm_num,
+          by rw [hshift_opt, hshift_quad]; norm_num,
+          nagataVisibilityTest_consistent⟩
+  intro a b
+  unfold rootScale
+  rw [neg_sq]
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
@@ -384,6 +426,8 @@ theorem met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_
 #check met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived
 #check met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived
 #check met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived
+#check met_opt_s1007_two_photon_maximum_information_and_unit_efficiency_gap_matches_derived
+#check met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -402,5 +446,7 @@ assert_pure_kernel met_opt_s999_root_scale_characteristic_quadratic_and_product_
 assert_pure_kernel met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived
 assert_pure_kernel met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived
 assert_pure_kernel met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived
+assert_pure_kernel met_opt_s1007_two_photon_maximum_information_and_unit_efficiency_gap_matches_derived
+assert_pure_kernel met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge
 

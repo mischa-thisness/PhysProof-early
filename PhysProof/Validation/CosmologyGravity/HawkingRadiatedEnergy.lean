@@ -577,6 +577,95 @@ theorem hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matche
     unfold hawk_rad_s1003_fractionalHeadroom
     constructor <;> linarith [hutil.1, hutil.2]
 
+/-- **Wave 29 (s1007): Ratio of unradiated Hawking energy headroom to actual radiated energy `(E_max - E_rad) / E_rad`.** -/
+noncomputable def hawk_rad_s1007_headroomToUtilizationRatio (E_rad m₁ m₂ : ℝ) : ℝ :=
+  (radiatedEnergyBound m₁ m₂ - E_rad) / E_rad
+
+/-- **Wave 29 (s1007): Radiative mass-loss fraction `(m₁ + m₂ - m_f) / (m₁ + m₂)`.** -/
+noncomputable def hawk_rad_s1007_radiativeMassFraction (m₁ m₂ m_f : ℝ) : ℝ :=
+  (m₁ + m₂ - m_f) / (m₁ + m₂)
+
+/-- **Derived Hawking headroom-to-utilization odds `(E_max - E_rad) / E_rad` and GW150914 safety multiple.**
+    Proves that `(hawk_rad_s1007_headroomToUtilizationRatio E_rad m₁ m₂ + 1) * E_rad = radiatedEnergyBound m₁ m₂`
+    for `E_rad ≠ 0` and that `headroomToUtilizationRatio * efficiencyUtilization = fractionalHeadroom`
+    for `E_rad ≠ 0, E_max ≠ 0`, and brackets the GW150914 central headroom-to-utilization multiple
+    in `[26 / 5, 79 / 15] ⊂ [5.19, 5.27]` alongside `HawkingRadiatedEnergyTest` consistency. -/
+theorem hawk_rad_s1007_headroom_to_utilization_ratio_and_safety_multiple_matches_derived :
+    (∀ E_rad m₁ m₂ : ℝ, E_rad ≠ 0 →
+      (hawk_rad_s1007_headroomToUtilizationRatio E_rad m₁ m₂ + 1) * E_rad =
+        radiatedEnergyBound m₁ m₂) ∧
+    (∀ E_rad m₁ m₂ : ℝ, E_rad ≠ 0 → radiatedEnergyBound m₁ m₂ ≠ 0 →
+      hawk_rad_s1007_headroomToUtilizationRatio E_rad m₁ m₂ *
+        hawk_rad_s999_efficiencyUtilization E_rad m₁ m₂ =
+        hawk_rad_s1003_fractionalHeadroom E_rad m₁ m₂) ∧
+    hawk_rad_s1007_headroomToUtilizationRatio
+      (gw150914_energy_radiated.value : ℝ)
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈
+      Set.Icc (26 / 5 : ℝ) (79 / 15) ∧
+    (26 / 5 : ℝ) > 519 / 100 ∧
+    (79 / 15 : ℝ) < 527 / 100 ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  have hbr := hawk_rad_w6_gw150914_central_bracket_matches_derived.1
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass] at hbr
+  push_cast at hbr
+  rw [Set.mem_Icc] at hbr
+  refine ⟨?_, ?_, ?_, by norm_num, by norm_num, hawkingRadiatedEnergyTest_consistent⟩
+  · intro E_rad m₁ m₂ hE
+    unfold hawk_rad_s1007_headroomToUtilizationRatio
+    field_simp [hE]
+    ring
+  · intro E_rad m₁ m₂ hE hb0
+    unfold hawk_rad_s1007_headroomToUtilizationRatio hawk_rad_s1003_fractionalHeadroom
+      hawk_rad_s999_efficiencyUtilization
+    field_simp [hE, hb0]
+  · rw [Set.mem_Icc]
+    unfold hawk_rad_s1007_headroomToUtilizationRatio
+    simp only [gw150914_energy_radiated, gw150914_primary_initial_mass,
+      gw150914_secondary_initial_mass]
+    push_cast
+    constructor <;> linarith [hbr.1, hbr.2]
+
+/-- **Derived radiative mass-loss fraction partition and GW150914 mass-budget closure.**
+    Proves `hawk_rad_s1007_radiativeMassFraction m₁ m₂ m_f + m_f / (m₁ + m₂) = 1` and
+    `(m₁ + m₂) * hawk_rad_s1007_radiativeMassFraction m₁ m₂ (hawk_rad_s987_minRemnantMass m₁ m₂) =
+      radiatedEnergyBound m₁ m₂` for `m₁ + m₂ ≠ 0`, evaluates the GW150914 central mass-loss
+    fraction `(36 + 29 - 62.2) / 65 = 14 / 325 ∈ [0.043, 0.044]` and direct radiated fraction
+    `3.0 / 65 = 3 / 65 ∈ [0.046, 0.047]`, and shows their discrepancy `1 / 325` lies well inside
+    the fractional radiated-energy uncertainty `0.5 / 65 = 1 / 130`. -/
+theorem hawk_rad_s1007_radiative_mass_fraction_and_budget_closure_matches_derived :
+    (∀ m₁ m₂ m_f : ℝ, m₁ + m₂ ≠ 0 →
+      hawk_rad_s1007_radiativeMassFraction m₁ m₂ m_f + m_f / (m₁ + m₂) = 1 ∧
+      (m₁ + m₂) *
+        hawk_rad_s1007_radiativeMassFraction m₁ m₂ (hawk_rad_s987_minRemnantMass m₁ m₂) =
+        radiatedEnergyBound m₁ m₂) ∧
+    (hawk_rad_s1007_radiativeMassFraction
+       (gw150914_primary_initial_mass.value : ℝ)
+       (gw150914_secondary_initial_mass.value : ℝ)
+       (gw150914_final_mass.value : ℝ) = 14 / 325 ∧
+     (14 / 325 : ℝ) ∈ Set.Icc (43 / 1000 : ℝ) (44 / 1000)) ∧
+    ((gw150914_energy_radiated.value : ℝ) /
+       ((gw150914_primary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.value) =
+       3 / 65 ∧
+     (3 / 65 : ℝ) ∈ Set.Icc (46 / 1000 : ℝ) (47 / 1000) ∧
+     (3 / 65 : ℝ) - 14 / 325 <
+       (gw150914_energy_radiated.uncertainty : ℝ) /
+         ((gw150914_primary_initial_mass.value : ℝ) + gw150914_secondary_initial_mass.value)) ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [hawk_rad_s1007_radiativeMassFraction, gw150914_primary_initial_mass,
+                        gw150914_secondary_initial_mass, gw150914_final_mass],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [gw150914_energy_radiated, gw150914_primary_initial_mass,
+                        gw150914_secondary_initial_mass],
+           by rw [Set.mem_Icc]; norm_num,
+           by norm_num [gw150914_energy_radiated, gw150914_primary_initial_mass,
+                        gw150914_secondary_initial_mass]⟩,
+          hawkingRadiatedEnergyTest_consistent⟩
+  intro m₁ m₂ m_f hsum
+  unfold hawk_rad_s1007_radiativeMassFraction hawk_rad_s987_minRemnantMass radiatedEnergyBound
+  constructor <;> (field_simp [hsum]; try ring)
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
@@ -584,6 +673,8 @@ theorem hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matche
 #check hawk_rad_s999_efficiencyUtilization
 #check hawk_rad_s1003_remnantMassExcess
 #check hawk_rad_s1003_fractionalHeadroom
+#check hawk_rad_s1007_headroomToUtilizationRatio
+#check hawk_rad_s1007_radiativeMassFraction
 #check hawking_equal_mass_efficiency_matches_derived
 #check hawking_gw150914_energy_bound_matches_derived
 #check hawk_rad_w6_gw150914_interval_robustness_matches_derived
@@ -598,6 +689,8 @@ theorem hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matche
 #check hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived
 #check hawk_rad_s1003_remnant_mass_excess_and_conjugate_area_matches_derived
 #check hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matches_derived
+#check hawk_rad_s1007_headroom_to_utilization_ratio_and_safety_multiple_matches_derived
+#check hawk_rad_s1007_radiative_mass_fraction_and_budget_closure_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -621,4 +714,6 @@ assert_pure_kernel hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_
 assert_pure_kernel hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived
 assert_pure_kernel hawk_rad_s1003_remnant_mass_excess_and_conjugate_area_matches_derived
 assert_pure_kernel hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matches_derived
+assert_pure_kernel hawk_rad_s1007_headroom_to_utilization_ratio_and_safety_multiple_matches_derived
+assert_pure_kernel hawk_rad_s1007_radiative_mass_fraction_and_budget_closure_matches_derived
 end PhysProof.Holography
