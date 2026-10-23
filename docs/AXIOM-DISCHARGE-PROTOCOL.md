@@ -107,16 +107,21 @@ Mathlib lemma with type signature. Preserve the axiom's stated strength.
 
 ### Tier 1 — Tractable physics infrastructure
 
-Level 4 "Placeholder" with named discharge paths (re-confirm each is still
-an open `axiom` before dispatch — `pathVelocity_const_coords` and
-`hermiteFunction_integral_g'_lower_bound_axiom` are already theorems):
+Level 4 "Placeholder" with named discharge paths (historical s397 snapshot —
+all three bullets below have since been resolved or retired: `pathVelocity_const_coords`
+and `hermiteFunction_integral_g'_lower_bound_axiom` are theorems;
+`cauchySeq_stepApprox_measurable_inner` was eliminated in s252; and
+`horizontalLift_ode_existence` / `horizontalLift_ode_uniqueness` were
+kernel-refuted and deleted in s840, with honest restatement tracked in
+`docs/STATEMENT-REPAIR-PROTOTYPES.md` §1.2; re-confirm any new Tier-1 candidate
+in `.axiom-stratification.json` before dispatch):
 
 - `horizontalLift_ode_existence`, `horizontalLift_ode_uniqueness`
-  (`Geometry/FiberBundle/Connection.lean`) — Picard-Lindelöf; Mathlib has
-  `ODE.exists_forall_deriv_within_eq`
+  (`Geometry/FiberBundle/Connection.lean`) — *(retired s840: kernel-refuted as
+  originally stated and deleted; routed to statement repair)*
 - `cauchySeq_stepApprox_measurable_inner`
-  (`Analysis/UnboundedOperator/PVMIntegration.lean`) — monotone-bounded →
-  Cauchy (Proof Pattern #1 in CLAUDE.md)
+  (`Analysis/UnboundedOperator/PVMIntegration.lean`) — *(retired s252:
+  monotone-bounded → Cauchy, Proof Pattern #1 in `CLAUDE.md`)*
 
 Same dispatch protocol as Tier 0. Parallel.
 

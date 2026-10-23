@@ -55,11 +55,14 @@ the same name, about 430 lines in section `NelsonRoute` of
 `AnalyticVector.lean`, by a different route from this plan — the
 deficiency argument on the closure, not the planned unitary-group
 construction.) Layer 7 (Differential geometry / principal bundles,
-~600 LOC for ODE existence + equivariant patching) is the route for
-`horizontalLift_ode_existence` (the charter files all three
+~600 LOC for ODE existence + equivariant patching) was the original charter
+route for `horizontalLift_ode_existence` (the charter filed all three
 `horizontalLift_ode_*` / `pathVelocity_const_coords` Picard-Lindelöf
-retirements under Layer 7, not Layer 4 — Layer 4 is the Gaussian-free-
-field measures). Each
+retirements under Layer 7, not Layer 4 — Layer 4 is the Gaussian-free-field
+measures; `pathVelocity_const_coords` was subsequently proved as a theorem,
+while `horizontalLift_ode_existence` and `horizontalLift_ode_uniqueness` were
+kernel-refuted as stated and deleted in s840, with honest restatement tracked
+in `docs/STATEMENT-REPAIR-PROTOTYPES.md` §1.2). Each
 axiom's retirement is a build-queue item, not a wait-for-upstream
 item.
 

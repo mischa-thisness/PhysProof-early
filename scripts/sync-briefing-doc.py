@@ -144,8 +144,8 @@ def _diff(current: dict, stored: Optional[dict]) -> List[str]:
 
 
 def refresh_doc_count(count: int) -> bool:
-    """Update the 'renders N `##` sections' claim in BRIEFING-SYSTEM.md.
-    Returns True if the doc was changed."""
+    """Update the 'renders N `##` sections' and 'toward the N `##` sections'
+    claims in BRIEFING-SYSTEM.md. Returns True if the doc was changed."""
     if not DOC.exists():
         return False
     text = DOC.read_text(encoding="utf-8")
@@ -153,6 +153,12 @@ def refresh_doc_count(count: int) -> bool:
         r"(renders\s+)\d+(\s+`##`\s+sections)",
         rf"\g<1>{count}\g<2>",
         text,
+        count=1,
+    )
+    new = re.sub(
+        r"(toward\s+the\s+)\d+(\s+`##`\s+sections)",
+        rf"\g<1>{count}\g<2>",
+        new,
         count=1,
     )
     if new != text:
@@ -186,11 +192,18 @@ def main() -> int:
                   "`python3 scripts/sync-briefing-doc.py --write`")
             return 1
         doc_text = DOC.read_text(encoding="utf-8") if DOC.is_file() else ""
-        doc_count = re.search(r"renders\s+(\d+)\s+`##`\s+sections", doc_text)
-        if not doc_count:
-            diff.append("  ~ documented section count missing")
-        elif int(doc_count.group(1)) != current["count"]:
-            diff.append(f"  ~ documented count {doc_count.group(1)} differs from code count {current['count']}")
+        for label, pat in (
+            ("renders", r"renders\s+(\d+)\s+`##`\s+sections"),
+            ("toward the", r"toward\s+the\s+(\d+)\s+`##`\s+sections"),
+        ):
+            doc_count = re.search(pat, doc_text)
+            if not doc_count:
+                diff.append(f"  ~ documented section count ({label}) missing")
+            elif int(doc_count.group(1)) != current["count"]:
+                diff.append(
+                    f"  ~ documented count ({label}) {doc_count.group(1)} "
+                    f"differs from code count {current['count']}"
+                )
         if diff:
             print(f"⚠ BRIEFING SECTION DRIFT — compose() has {current['count']} "
                   f"sections, manifest has {stored.get('count')}:")

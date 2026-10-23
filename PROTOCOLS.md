@@ -7,10 +7,10 @@
 
 ---
 
-## Honest-Count Framework (session 247; extended session 888)
+## Honest-Count Framework (session 247; extended sessions 888, 920+)
 
 Not every typechecking declaration counts as a "proof." The project tracks
-six structurally distinct kinds of "done" declarations, aggregated by
+<!-- AUTO-STATE:proof-kinds -->7<!-- /AUTO-STATE:proof-kinds --> structurally distinct kinds of "done" declarations, aggregated by
 `scripts/classify-proof-kind.py` into `.proof-kind-summary.json`:
 
 | Kind | Meaning | Detector |
@@ -21,9 +21,10 @@ six structurally distinct kinds of "done" declarations, aggregated by
 | **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`, or structured triviality | `detect-vacuous.py` + `detect-exfalso-vacuous.py` |
 | **warrant-empty** *(s888, D3a of `prop-2026-08-26-001`)* | Transitive axiom closure carries a currently-declared KERNEL-REFUTED axiom — the proof form may be genuine, the warrant is void | `.refuted-axioms.json` × `.axiom-closure-census.json` via `scripts/_warrant_lib.py` (instrument: `detect-warrant-empty.py`; refutation artifacts excluded) |
 | **inhabitation-only** *(s888, D3b / `prop-2026-08-20-002`)* | Constant witness AND the statement admits no failing input — closes by inhabiting the type, not by establishing the content | curated registry `.inhabitation-only.json` (s858 mode-b triage, Bucket C) |
+| **sorry-transitive** *(s920+)* | Declaration has no local `sorry` token but its kernel transitive closure (`collectAxioms` / `.kernel-sorry-db`) depends on `sorryAx` | `.kernel-sorry-db` via `scripts/classify-proof-kind.py` |
 
 The headline "done" = genuine + specified + axiom-discharged; vacuous,
-warrant-empty, inhabitation-only, and stale are held out. The s888 landing
+warrant-empty, inhabitation-only, sorry-transitive, and stale are held out. The s888 landing
 dropped the headline 677 → 657 (13 warrant-empty + 7 inhabitation-only) —
 the honest direction, as with the s837 684→682 correction.
 
@@ -73,7 +74,7 @@ When stuck on a sorry, classify it:
 
 | Type | Symptom | Response |
 |------|---------|----------|
-| **Architectural** | Entire pipeline blocked, needs infrastructure not proof | Build the infrastructure first (e.g., `stepApprox_convergence` blocking 6 downstream) |
+| **Architectural** | Entire pipeline blocked, needs infrastructure not proof | Build the infrastructure first (historically e.g. `stepApprox_convergence`, deleted in s906 after the s913 Borel spectral pipeline superseded it) |
 | **Circular** | Strategy assumes its conclusion | Restructure the theorem statement or decompose differently |
 | **Conditional-form** | Theorem takes conclusion as hypothesis (detected by `make conditional-form`) | Keep as reduction lemma; add `*_unconditional` honest companion with `sorry` |
 | **Axiom-discharged** | Body is `some_axiom args` where axiom IS the conclusion (detected by `make axiom-discharge`) | Keep the axiom for now; prefer shrinking to Mathlib-debt or eliminating entirely |
@@ -207,7 +208,7 @@ Five analysis tools exposing structural fraud the token-counter cannot see. All 
 | `make name-exists-lint` | Names and `.lean` paths the prose claims exist but which are absent from the implementation (the s738 *fabrication* axis — distinct from staleness; see `docs/AUDIT-PROTOCOL.md`). |
 | `make proof-kind` · `make honest` · `make honesty` | Classifier + markdown breakdown + aggregate of all five detectors. |
 
-**Dashboard integration:** Click the "proved" pill → opens proof-kind modal with five bucket cards (genuine / specified / axiom-discharged / vacuous / stuck), headline→honest delta, and silent findings.
+**Dashboard integration:** Click the "proved" pill → opens proof-kind modal with the <!-- AUTO-STATE:proof-kinds -->7<!-- /AUTO-STATE:proof-kinds --> proof-kind cards (genuine / specified / axiom-discharged / vacuous / warrant-empty / inhabitation-only / sorry-transitive), open/permanent sorrys, headline→honest delta, and silent findings.
 
 **`_unconditional` companion pattern:** Every capstone theorem flagged as conditional-form has an honest `*_unconditional` companion with `sorry` — see § Coding Standards.
 

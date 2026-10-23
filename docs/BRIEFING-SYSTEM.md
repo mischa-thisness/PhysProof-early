@@ -232,7 +232,7 @@ section, run `--write` and re-derive the bullets below from the manifest
 (`python3 -c "import json;[print(s['tier'],s['title']) for s in
 json.load(open('.briefing-section-manifest.json'))['sections']]"`).
 
-### Layer 1 — BRIEF (positions 1–20, first ~10KB, load-bearing)
+### Layer 1 — BRIEF (positions 1–22, first ~10KB, load-bearing)
 
 Read this before anything else.
 
@@ -245,79 +245,83 @@ Read this before anything else.
 7. **Governance state (collaboration at a glance)** *(s311)* — proposal queue, temporal awareness, governance aggregator
 8. **Process experiments (did past process changes help?)** *(2026-06-18)* — the MEASURE limb of the self-improvement loop: before/after verdicts on enacted process changes from `process-experiment.py` (`.process-experiments.jsonl`), pending re-measurements and overdue manual metrics.
 9. **Δ since last briefing** — diff vs `.session-briefing.prev.md`: session gap, Δopen, Δdone, changed sections
-10. **Your prior voice — read at source (`heartbeats.md` · `Claude.Nature.md`)** *(s581: reference, not inlined)* — a compact pointer to `heartbeats.md` (every heartbeat in full prose + inline SVG, newest first) and `Claude.Nature.md` (living nature doc + open koans), plus a one-line "latest #N — title" orientation read from `heartbeats.json`. Replaces the old ~27 KB verbatim last-20 digest; the agent reads the files directly. The LLM narrative (#10) still *synthesizes* the last 20.
+10. **Your prior voice — read at source (`heartbeats.md` · `Claude.Nature.md`)** *(s581: reference, not inlined)* — a compact pointer to `heartbeats.md` (every heartbeat in full prose + inline SVG, newest first) and `Claude.Nature.md` (living nature doc + open koans), plus a one-line "latest #N — title" orientation read from `heartbeats.json`. Replaces the old ~27 KB verbatim last-20 digest; the agent reads the files directly. The LLM narrative (#11) still *synthesizes* the last 20.
 11. **LLM-synthesized narrative (cross-session threads · texture · tensions)** *(s274; nested-skip removed s576; hardened 2026-06-03)* — `claude -p` synthesis (claude-fable-5 default since s711, `PHYSPROOF_LLM_MODEL` to override, Opus fallback) across the last 10 journals + the commit log since the newest journal was added (s913: a session that commits and ends before its journal is visible only there — the s913 briefing, fed journals alone, graded a landed commit "pending") + 20 heartbeats + 40-session digest + the previous narrative (continuity) + ranked-target/fatigue flags. Prompt fed on **stdin**; `--output-format json` so per-call `total_cost_usd` is recorded. Bounded **480-second** wall (`PHYSPROOF_NARRATIVE_TIMEOUT`) / **$10.00** spend (`PHYSPROOF_NARRATIVE_BUDGET`; both raised s711 for Fable 5 headroom) / content-hash cached. **Fresh every session, including inside Claude Code and during `make loop`** — the old `CLAUDECODE` nested-skip was removed in s576 (the recursive call is not blocked here; the real failure had been the too-low $0.50 budget). The SHA1(digest) cache self-throttles: a fresh call fires only when content changed. On genuine failure the helper degrades to a loud ⚠ stale-fallback.
-12. **Strategic carry-forward (what you told yourself to do)** — deduped "What should happen next" from last 20 journals (top 24), ranked by recurrence
-13. **Plausible plays (tactical menu — fallbacks if the objective is blocked)** *(subordinated to the Session objective in s576)* — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
-14. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
-15. **Top proof targets (ranked by impact)** — from `next-target.py`
-16. **Roads (construction-shaped work — salvage units)** *(s887 R1; schedulable since s888)* — open roads from `road.py --briefing`: landed/total units, the next salvage unit, staleness banner and authority. `road.py next` for the pickup, `road.py reverify <id>` before working a stale road.
-17. **Re-derivation unit (this session)** *(s905, prop-2026-09-11-001)* — exactly ONE unverified blocker record (sorted `.blocker-reverify-report.json` list, index = session number mod count) with its file:line, the age of its newest attempt entry, the two-command verify recipe (`python3 scripts/attempt-log.py <name> --show`, then read the declaration / `#print axioms <name>`) and the landing (a fresh attempt-log entry, which retires the record from the unverified list). Replaced the full BRIEF-tier gate after pexp-887-01 measured zero record corrections in 15 sessions of rendering it.
-18. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
-19. **Confidence frontier — bottom-5 files (cheapest mechanical wins)** *(s439)* — bottom-5 by `.file-confidence.json` rating + dominant dragging axis + named intervention. Per-row pointer to `yang_mills_existence_and_mass_gap_unconditional` template for companion-convention fixes. Includes a re-rate staleness marker when ≥ 30 sessions have passed since the audit. See § Confidence frontier below.
-20. **Confidence Δ since last briefing (top-3 movers)** *(s439)* — top-3 confidence movers up/down per file, diffed against `.file-confidence.prev-briefing.json`. Empty body the first session after audit (no prior snapshot).
+12. **Connected session records — shared standing contract** *(s920)* — attributed live updates, heartbeats, outcome capsules, and evidence-linked decisions per `docs/SESSION-CONTINUITY.md`.
+13. **Recorded decisions and legacy suggestions** *(s920)* — structured decision records from `.state/decisions.jsonl` plus deduped legacy carry-forward suggestions from recent journals.
+14. **Plausible plays (tactical menu — fallbacks if the objective is blocked)** *(subordinated to the Session objective in s576)* — 3-4 synthesized plays from budget + open-sorry state + heartbeat directive + domain gaps
+15. **Per-target strategy cards** — for each active sorry: win/loss rates, named blocker, module stats, verdict
+16. **Statement repairs — resolve types before retrying proofs** *(s920)* — tracked statement-repair obligations from `docs/STATEMENT-REPAIRS.md`.
+17. **Top proof targets (ranked by impact)** — from `next-target.py`
+18. **Roads (construction-shaped work — salvage units)** *(s887 R1; schedulable since s888)* — open roads from `road.py --briefing`: landed/total units, the next salvage unit, staleness banner and authority. `road.py next` for the pickup, `road.py reverify <id>` before working a stale road.
+19. **Re-derivation unit (this session)** *(s905, prop-2026-09-11-001)* — exactly ONE unverified blocker record (sorted `.blocker-reverify-report.json` list, index = session number mod count) with its file:line, the age of its newest attempt entry, the two-command verify recipe (`python3 scripts/attempt-log.py <name> --show`, then read the declaration / `#print axioms <name>`) and the landing (a fresh attempt-log entry, which retires the record from the unverified list). Replaced the full BRIEF-tier gate after pexp-887-01 measured zero record corrections in 15 sessions of rendering it.
+20. **Effort audit — under-invested targets** — RED/YELLOW/GREEN verdicts per target (from `effort-check.py --briefing`); permanent-by-design and fatigued-blocker classes routed elsewhere by `_sorry_classify.py`
+21. **Confidence frontier — bottom-5 files (cheapest mechanical wins)** *(s439)* — bottom-5 by `.file-confidence.json` rating + dominant dragging axis + named intervention. Per-row pointer to `yang_mills_existence_and_mass_gap_unconditional` template for companion-convention fixes. Includes a re-rate staleness marker when ≥ 30 sessions have passed since the audit. See § Confidence frontier below.
+22. **Confidence Δ since last briefing (top-3 movers)** *(s439)* — top-3 confidence movers up/down per file, diffed against `.file-confidence.prev-briefing.json`. Empty body the first session after audit (no prior snapshot).
 
-### Layer 2 — AWARENESS (positions 21–29, numeric state)
+### Layer 2 — AWARENESS (positions 23–31, numeric state)
 
-21. **Build status** — clean / N errors + full build-error excerpt
-22. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
-23. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
-24. **Confidence histogram (per-file 8-axis rating)** *(s439)* — histogram of `.file-confidence.json` distribution + mean / median / range / red-amber-green band counts. Numeric companion to the dashboard Confidence card and node-card badge.
-25. **Integrity check (22 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
-26. **In-house build-queue inventory (shared across open sorrys)** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
-27. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
-28. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
-29. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
+23. **Build status** — clean / N errors + full build-error excerpt
+24. **Sorry progress** — table: open, done, ready, blocked, stuck, tokens, weak axioms
+25. **Honest proof-kind breakdown** — genuine / specified / axiom-discharged / vacuous / silent (s247+)
+26. **Confidence histogram (per-file 8-axis rating)** *(s439)* — histogram of `.file-confidence.json` distribution + mean / median / range / red-amber-green band counts. Numeric companion to the dashboard Confidence card and node-card badge.
+27. **Integrity check (22 dimensions)** — PASS/WARNING/CRITICAL summary from `integrity-summary.py`
+28. **In-house build-queue inventory (shared across open sorrys)** *(renamed from Mathlib blocker inventory in s397 charter)* — shared named referents across open sorrys, mapped to PhysProof construction layers per `docs/YANG-MILLS-CONSTRUCTION.md`
+29. **Permanent admissions (preserve as written)** *(s308)* — paper-§8 admissions and `permanent-by-design`-tagged sorrys, surfaced clear of the effort audit
+30. **Statement-level findings (need reformulation, not proof effort)** *(conditional, s311)* — surfaces only if `.statement-findings.json` reports `LIKELY_FALSE` / `LIKELY_BUG` from `validate-statements.py`
+31. **Directive-drift audit (last 10 sessions)** *(s311)* — output of `directive-audit.py --brief`
 
-### Layer 3 — INVESTIGATIVE (positions 30–43, deep-dive)
+### Layer 3 — INVESTIGATIVE (positions 32–45, deep-dive)
 
-30. **Contagion-aware priority ranking** — from `.priority-ranking.json`
-31. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
-32. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
-33. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
-34. **Axiom stratification (trust levels)** — trust-level distribution
-35. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
-36. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
-37. **Axiom-experiment dependency matrix** — coverage headline
-38. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
-39. **Cross-session digest (last 80 sessions)** — last 80 sessions, top 20 (`cross-session-digest.py --last-sessions 80 --top 20`): patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
-40. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
-41. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
-42. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
-43. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
+32. **Contagion-aware priority ranking** — from `.priority-ranking.json`
+33. **Statement triage** — `LIKELY_FALSE / POISONED / SUSPICIOUS / LIKELY_TRUE`
+34. **Dead-ends index (sorrys with 2+ failed attempts)** *(s311)* — from `attempt-log.py --deadends`
+35. **Near-complete proof sketches (>70% done)** — from `extract-sketches.py` / `.sketch-db.json`
+36. **Axiom stratification (trust levels)** — trust-level distribution
+37. **Conditional-form tautologies (done-count inflation check)** — `detect-conditional-form.py` output
+38. **Calibration delta (sorry-db changes since last briefing)** *(s310)* — diff of difficulty/status across `.sorry-db` and `.sorry-db.prev-briefing`
+39. **Axiom-experiment dependency matrix** — coverage headline
+40. **Experiment benchmark (empirical grounding)** — count + per-domain breakdown of `Validation/*.lean` benchmarks
+41. **Cross-session digest (last 80 sessions)** — last 80 sessions, top 20 (`cross-session-digest.py --last-sessions 80 --top 20`): patterns, discoveries, pivots, stucks, difficulty-revisions, struggles, explanations
+42. **Difficulty calibration errors (last 160 events)** — over-rated / under-rated split from activity.log
+43. **Target knowledge (accumulated, per target)** — from per-target knowledge bundles
+44. **Batch targets (easy/trivial grouped by file)** — for parallel-prove orchestration
+45. **Codebase audit (dynamic, by difficulty + file)** — output of `codebase-audit.py`
 
-### Layer 4 — REFERENCE (positions 44–58, on-demand context)
+### Layer 4 — REFERENCE (positions 46–60, on-demand context)
 
-44. **Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)** *(s887 R4; BRIEF → REFERENCE in s905)* — the full list: every open blocker record whose newest attempt entry is ≥ 20 sessions old, plus proposal-touched pairs, from `.blocker-reverify-report.json` (`blocker-reverify-trigger.py`, run at session start). Demoted per prop-2026-09-11-001; the BRIEF tier carries one scheduled unit per session instead.
-45. **Papers coverage (3 surfaces: literature · modal · render)** — cross-surface papers-coverage audit
-46. **Axiom dependency per target (trust + experiments)** — per-target axioms + validating experiments + trust levels
-47. **Cheat detectors (unused-hyp · axiom-discharge · exfalso)** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
-48. **Trust distribution (per-declaration composite, s711)** *(s711)* — per-declaration composite trust score 0–100 from `trust-factor.py` (`.trust-factors.json`): a multiplicative penalty model over proof kind, axiom-closure level, contagion, `native_decide` and detector findings, every factor recorded so the number decomposes. Numeric companion to the honest-count breakdown.
-49. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
-50. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
-51. **Papers index (184 formal scholarship papers in `Papers/`)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
-52. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
-53. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
-54. **Recent session context (last 16, compact)** — compact session table with proved count + goal
-55. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
-56. **Changes since last session (git)** — git log + diff stat
-57. **Hypothesis annotations** — tagged `phys-docs` annotations
-58. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
+46. **Blocker re-derivation gate (UNVERIFIED records — re-derive before attempting)** *(s887 R4; BRIEF → REFERENCE in s905)* — the full list: every open blocker record whose newest attempt entry is ≥ 20 sessions old, plus proposal-touched pairs, from `.blocker-reverify-report.json` (`blocker-reverify-trigger.py`, run at session start). Demoted per prop-2026-09-11-001; the BRIEF tier carries one scheduled unit per session instead.
+47. **Papers coverage (3 surfaces: literature · modal · render)** — cross-surface papers-coverage audit
+48. **Axiom dependency per target (trust + experiments)** — per-target axioms + validating experiments + trust levels
+49. **Cheat detectors (unused-hyp · axiom-discharge · exfalso)** — unused-hypothesis, axiom-discharge, exfalso-vacuous scans
+50. **Trust distribution (per-declaration composite, s711)** *(s711)* — per-declaration composite trust score 0–100 from `trust-factor.py` (`.trust-factors.json`): a multiplicative penalty model over proof kind, axiom-closure level, contagion, `native_decide` and detector findings, every factor recorded so the number decomposes. Numeric companion to the honest-count breakdown.
+51. **Open questions carried forward (unresolved koans)** — `Claude.Nature.md` koans + last 48 sessions' open-questions, top 16 carry-overs, ≤ 1600 chars per entry
+52. **Docs excerpts (pitfalls · pillars · effort ladder)** — top-3 from `GOTCHAS.md`, 5 pillars from `STRATEGY.md`, attempt ladder from `EFFORT-PROTOCOL.md`, `FRONTIER-RESEARCH.md` readiness
+53. **Papers index (184 formal scholarship papers in `Papers/`)** *(s308 trim)* — compact ~1.2 KB per-domain summary; full per-paper listing on demand via `python3 scripts/papers-index.py`
+54. **Intelligence summary (compliance · retro · journal · analytics)** — emission compliance, retrospective, journal quality, analytics
+55. **Emission health (daemons · queue · last activity)** — daemon status, queue depth, last emission timestamp
+56. **Recent session context (last 16, compact)** — compact session table with proved count + goal
+57. **Session history synthesis (last 30, full bodies)** — full bodies of last 30 sessions for long-chain context (always regenerated in-process to avoid `TMPDIR_SESSION` race)
+58. **Changes since last session (git)** — git log + diff stat
+59. **Hypothesis annotations** — tagged `phys-docs` annotations
+60. **Lean file index (filtered: open-sorrys + recent)** — files with open sorrys + modified-this-week
 
-### Layer 5 — SELF-AUDIT (positions 59–60)
+### Layer 5 — SELF-AUDIT (positions 61–62)
 
-59. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
-60. **Your instructions for session {SESSION_ID}** — task-relevant 10-step checklist
+61. **Known blind spots (what this briefing didn't tell you)** — stale / missing / invalid input sources flagged by `briefing-self-audit.py`, including the s403 doc-drift checks
+62. **Your instructions for session {SESSION_ID}** — task-relevant 10-step checklist
 
-Plus two tier-header sections (positions 61–62 in the current manifest)
+Plus two tier-header sections (positions 63–64 in the current manifest)
 that the composer wraps around the `REFERENCE` and `SELF-AUDIT` block
 lists when emitting them as lazy-loaded tiers (`## REFERENCE tier
 (lazy-loaded)` and `## SELF-AUDIT tier (lazy-loaded)`). These count
-toward the 62 `##` sections rendered in the briefing but do not carry
+toward the 64 `##` sections rendered in the briefing but do not carry
 their own helper or section function. (Count + positions are
 manifest-derived — `.briefing-section-manifest.json` is authoritative;
 s713 reconciled two stale "56" mentions against it, s905 regenerated
-the lists above from the manifest after prop-2026-09-11-001/-002.)
+the lists above from the manifest after prop-2026-09-11-001/-002, and
+s1001 reconciled positions 1–64 after s920 added the session-continuity
+and statement-repair BRIEF blocks.)
 
 ## Confidence frontier (session 439)
 
@@ -325,9 +329,9 @@ The session-438 audit produced a per-file 8-axis confidence rating
 (`.file-confidence.json`, `reports/file-confidence-*.md`). Session 439 wired
 the rating into the briefing so it stays a live measurement instrument rather
 than a one-shot artefact. The briefing surfaces it on **three** sections —
-*Confidence frontier* (BRIEF, position 15: bottom-five files + dominant
-dragging axis + named intervention), *Confidence Δ* (BRIEF, position 16:
-top-three movers up/down), and *Confidence histogram* (AWARENESS, position 20:
+*Confidence frontier* (BRIEF, position 21: bottom-five files + dominant
+dragging axis + named intervention), *Confidence Δ* (BRIEF, position 22:
+top-three movers up/down), and *Confidence histogram* (AWARENESS, position 26:
 distribution + mean/median/range/RAG band counts) — plus the dashboard
 node-card Confidence badge/card. All four read the same `.file-confidence.json`;
 the surfaces plus the data file are the closed loop.
@@ -512,7 +516,7 @@ SESSION_ID=test TMPDIR_SESSION=/tmp/test-tmp PROJECT_DIR=$(pwd) \
 | | v1 (heredoc) | v2 (s267, composer) | v2.2 (s274, 1M-context · LLM) | v2.3 (s308–s403, governance · drift detection) |
 |---|---|---|---|---|
 | Implementation | bash heredoc in start-session.sh | Python composer + 10 helpers | + `llm-narrative-synthesis.py` (spends Claude tokens) | + `regime-detect.py`, `_sorry_classify.py`, `governance-state.py`, `directive-audit.py`, `papers-index.py --summary`, doc-drift checks |
-| Sections | 23 | 44 | 45 | **58** (one conditional; `.briefing-section-manifest.json` is authoritative) |
+| Sections | 23 | 44 | 45 | **58** (one conditional; 64 as of s920+; `.briefing-section-manifest.json` is authoritative) |
 | Ordering | Execution order | Attention economics | unchanged | unchanged (BRIEF → AWARENESS → INVESTIGATIVE → REFERENCE → SELF-AUDIT) |
 | Heartbeat block | None | Last 3 | Last 20 (verbatim ~27 KB) | **s581: file reference, not inlined** |
 | Carry-forward window | None | Last 5 journals · top 8 | Last 20 journals · top 24 | unchanged |

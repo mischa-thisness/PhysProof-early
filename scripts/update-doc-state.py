@@ -274,7 +274,19 @@ def render_dashboard_nodes() -> str:
 
 def render_heartbeats() -> str:
     n = _load_json("heartbeats.json").get("count")
-    return str(n) if n else "(heartbeat count unavailable)"
+    if n:
+        return str(n)
+    hb_md = PROJECT_DIR / "heartbeats.md"
+    if hb_md.exists():
+        try:
+            sys.path.insert(0, str(PROJECT_DIR / "scripts"))
+            from _heartbeat_re import HB_HEADER_RE  # noqa: PLC0415
+            count = len(HB_HEADER_RE.findall(hb_md.read_text(errors="replace")))
+            if count:
+                return str(count)
+        except Exception:
+            pass
+    return "(heartbeat count unavailable)"
 
 
 def render_lean_files() -> str:
@@ -372,25 +384,39 @@ def render_journals() -> str:
 
 
 def render_papers() -> str:
-    """Companion papers, counted from the dashboard's own nav array.
+    """Companion papers, counted from the dashboard's nav array + runtime pushes.
 
-    `PP_PAPERS` in client-app.js is the single source s851 made canonical —
-    every tier's More menu renders from it — so this count cannot drift from
-    what a reader can actually reach. Deliberately NOT `ls Papers/*/`: that
-    directory holds per-module renders and theorem-shorts alongside papers,
-    and the repo carried five different paper counts (7 / 11 / 12 / 13 / 17)
-    across its surfaces when this was written.
+    `PP_PAPERS` in client-app.js is initialized with the static companion list,
+    and `dashboard/src/html/papers.js` registers additional companion routes at
+    runtime via `PP_PAPERS.push(...)`. Unioning both by `href` matches the
+    exact runtime `PP_PAPERS` companion count a reader sees in the UI.
     """
-    path = PROJECT_DIR / "dashboard" / "src" / "html" / "client-app.js"
+    client_path = PROJECT_DIR / "dashboard" / "src" / "html" / "client-app.js"
+    papers_path = PROJECT_DIR / "dashboard" / "src" / "html" / "papers.js"
     try:
-        src = path.read_text(errors="replace")
+        src = client_path.read_text(errors="replace")
     except OSError:
         return "(paper count unavailable)"
     m = re.search(r"PP_PAPERS\s*=\s*\[(.*?)\n\s*\];", src, re.S)
     if not m:
         return "(paper count unavailable)"
-    n = len(re.findall(r"\{[^{}]*\}", m.group(1)))
+    hrefs = set(re.findall(r"""href\s*:\s*['"](/[^'"]+)['"]""", m.group(1)))
+    if papers_path.exists():
+        try:
+            psrc = papers_path.read_text(errors="replace")
+            for push_m in re.finditer(r"PP_PAPERS\.push\(\{(.*?)\}\)", psrc, re.S):
+                for h in re.findall(r"""['"]?href['"]?\s*:\s*['"](/[^'"]+)['"]""", push_m.group(1)):
+                    hrefs.add(h)
+        except OSError:
+            pass
+    n = len(hrefs)
     return str(n) if n else "(paper count unavailable)"
+
+
+def render_briefing_sections() -> str:
+    """Rendered `##` sections in the session briefing, from `.briefing-section-manifest.json`."""
+    n = _load_json(".briefing-section-manifest.json").get("count")
+    return str(n) if n else "(briefing section count unavailable)"
 
 
 def render_docs_mandated() -> str:
@@ -419,15 +445,19 @@ def render_glossary_entries() -> str:
     return str(n) if n else "(glossary count unavailable)"
 
 
-# The six structurally distinct kinds of "done" (PROTOCOLS.md § Honest-Count
+# The seven structurally distinct kinds of "done" (PROTOCOLS.md § Honest-Count
 # Framework). There is no single KINDS constant in classify-proof-kind.py —
 # the buckets are built inline — so this list is the doc-side mirror, and the
 # renderer VERIFIES it against the live summary rather than asserting a
 # literal. A kind added to the classifier without being added here reports
-# drift instead of silently publishing a stale 6.
+# drift instead of silently publishing a stale count.
 _PROOF_KIND_KEYS = (
     "genuine", "specified", "axiom_discharged",
     "vacuous", "warrant_empty", "inhabitation_only",
+    "sorry_transitive",
+)
+_LIFECYCLE_COUNT_KEYS = (
+    "stale", "stuck", "ready", "blocked", "open", "other",
 )
 
 
@@ -438,6 +468,9 @@ def render_proof_kinds() -> str:
     missing = [k for k in _PROOF_KIND_KEYS if k not in counts]
     if missing:
         return f"(proof-kind taxonomy drift: {', '.join(missing)} absent)"
+    unexpected = sorted(set(counts) - set(_PROOF_KIND_KEYS) - set(_LIFECYCLE_COUNT_KEYS))
+    if unexpected:
+        return f"(proof-kind taxonomy drift: {', '.join(unexpected)} unclassified)"
     return str(len(_PROOF_KIND_KEYS))
 
 
@@ -472,6 +505,7 @@ RENDERERS = {
     # plus docs-files, which QUICKSTART's "20 focused reference docs" needs.
     "journals": render_journals,
     "papers": render_papers,
+    "briefing-sections": render_briefing_sections,
     "docs-mandated": render_docs_mandated,
     "docs-files": render_docs_files,
     "glossary-entries": render_glossary_entries,
@@ -494,65 +528,110 @@ DEFAULT_TARGETS = [
 ]
 
 
-def process_file(path: Path, dry_run: bool) -> tuple[int, list[str]]:
-    """Return (number of markers updated, list of unknown keys)."""
+def _is_unavailable(val: str) -> bool:
+    s = val.strip()
+    return s == "?" or (s.startswith("(") and s.endswith(")") and (
+        "unavailable" in s or "drift" in s or "missing" in s
+    ))
+
+
+def process_file(
+    path: Path,
+    read_only: bool,
+) -> tuple[list[tuple[str, str, str]], list[str], list[tuple[str, str]], list[tuple[str, str]]]:
+    """Return (updates, unknown_keys, unavailable_markers, observed_key_values)."""
     text = path.read_text()
     unknown: list[str] = []
     updates: list[tuple[str, str, str]] = []
+    unavailable: list[tuple[str, str]] = []
+    observed: list[tuple[str, str]] = []
 
     def replace(m: re.Match) -> str:
         key = m.group(1)
         inner = m.group(2)
+        observed.append((key, inner.strip()))
         if key not in RENDERERS:
             unknown.append(key)
+            return m.group(0)
+        rendered = RENDERERS[key]()
+        if _is_unavailable(rendered):
+            unavailable.append((key, rendered))
             return m.group(0)
         # Inline markers (single-line inner content) stay inline so they
         # can sit mid-sentence; block markers keep their newline padding.
         if "\n" in inner:
-            new_inner = "\n" + RENDERERS[key]() + "\n"
+            new_inner = "\n" + rendered + "\n"
         else:
-            new_inner = RENDERERS[key]()
+            new_inner = rendered
         if new_inner != inner:
             updates.append((key, inner.strip(), new_inner.strip()))
         return f"<!-- AUTO-STATE:{key} -->{new_inner}<!-- /AUTO-STATE:{key} -->"
 
     new_text = MARKER_RE.sub(replace, text)
 
-    if updates and not dry_run:
+    if updates and not read_only:
         path.write_text(new_text)
 
-    return len(updates), unknown
+    return updates, unknown, unavailable, observed
 
 
 def main() -> int:
-    args = [a for a in sys.argv[1:] if a not in ("--dry-run", "-n")]
+    flags = {"--dry-run", "-n", "--check"}
+    args = [a for a in sys.argv[1:] if a not in flags]
+    check_mode = "--check" in sys.argv
     dry_run = "--dry-run" in sys.argv or "-n" in sys.argv
+    read_only = check_mode or dry_run
 
     if args:
         targets = [Path(a).resolve() for a in args]
+        explicit_targets = True
     else:
         targets = [PROJECT_DIR / n for n in DEFAULT_TARGETS]
         targets += sorted((PROJECT_DIR / "docs").glob("*.md"))
+        explicit_targets = False
 
     total_updates = 0
     all_unknown: list[tuple[Path, str]] = []
+    all_unavailable: list[tuple[Path, str, str]] = []
+    missing_targets: list[Path] = []
+    by_key_observed: dict[str, dict[str, list[str]]] = {}
+
     for t in targets:
         if not t.exists():
             print(f"skip: {t} does not exist", file=sys.stderr)
+            if explicit_targets or check_mode:
+                missing_targets.append(t)
             continue
-        updates, unknown = process_file(t, dry_run)
-        total_updates += updates
+        updates, unknown, unavailable, observed = process_file(t, read_only)
+        total_updates += len(updates)
         all_unknown.extend((t, k) for k in unknown)
-        rel = t.relative_to(PROJECT_DIR) if t.is_absolute() else t
+        all_unavailable.extend((t, k, r) for k, r in unavailable)
+        rel = str(t.relative_to(PROJECT_DIR)) if t.is_relative_to(PROJECT_DIR) else str(t)
+        for k, val in observed:
+            by_key_observed.setdefault(k, {}).setdefault(val, []).append(rel)
         if updates:
-            tag = "(dry-run) would update" if dry_run else "updated"
-            print(f"{tag} {updates} marker(s) in {rel}")
+            if check_mode:
+                for key, old_val, new_val in updates:
+                    print(f"stale AUTO-STATE:{key} in {rel}: {old_val!r} -> {new_val!r}")
+            else:
+                tag = "(dry-run) would update" if dry_run else "updated"
+                print(f"{tag} {len(updates)} marker(s) in {rel}")
+
+    if missing_targets:
+        return 2
+
+    if all_unavailable:
+        for path, key, reason in all_unavailable:
+            rel = path.relative_to(PROJECT_DIR) if path.is_relative_to(PROJECT_DIR) else path
+            print(f"unavailable AUTO-STATE:{key} in {rel}: {reason}", file=sys.stderr)
+        if check_mode:
+            return 2
 
     if all_unknown:
         print("", file=sys.stderr)
         print("Unknown AUTO-STATE keys:", file=sys.stderr)
         for path, key in all_unknown:
-            rel = path.relative_to(PROJECT_DIR)
+            rel = path.relative_to(PROJECT_DIR) if path.is_relative_to(PROJECT_DIR) else path
             print(f"  {rel}: {key}", file=sys.stderr)
         print(
             "\nAdd a renderer to scripts/update-doc-state.py RENDERERS map, "
@@ -561,13 +640,27 @@ def main() -> int:
         )
         return 1
 
-    if total_updates == 0:
+    cross_file_disagreements = {
+        k: vals for k, vals in by_key_observed.items() if len(vals) > 1
+    }
+    if check_mode and cross_file_disagreements:
+        for k, vals in sorted(cross_file_disagreements.items()):
+            summary = "; ".join(f"{v!r} in {', '.join(files)}" for v, files in vals.items())
+            print(f"cross-file AUTO-STATE:{k} disagreement: {summary}")
+
+    if total_updates == 0 and not (check_mode and cross_file_disagreements):
         print("No AUTO-STATE markers needed updating.")
-    else:
-        verb = "Would update" if dry_run else "Updated"
-        print(f"{verb} {total_updates} marker(s) total.")
+        return 0
+
+    if check_mode:
+        print(f"FAIL: {total_updates} stale AUTO-STATE marker(s) detected.")
+        return 1
+
+    verb = "Would update" if dry_run else "Updated"
+    print(f"{verb} {total_updates} marker(s) total.")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+

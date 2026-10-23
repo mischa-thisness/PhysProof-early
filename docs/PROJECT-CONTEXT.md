@@ -66,16 +66,17 @@ pregeometry (causal sets + Regge + tensor networks + LCQFT), grand
 unification (SU(5) → Spin(10)), Jacobson's derivation of the Einstein
 equations, and — since April 2026 — an auditable honest-count framework
 that distinguishes genuine proofs from conditional-form, axiom-discharged,
-vacuous, warrant-empty, or inhabitation-only "done" work (six buckets since
-s888, D3 of `prop-2026-08-26-001`).
+vacuous, warrant-empty, inhabitation-only, or sorry-transitive "done" work
+(<!-- AUTO-STATE:proof-kinds -->7<!-- /AUTO-STATE:proof-kinds --> buckets since s920+, extending the s888 D3 taxonomy of `prop-2026-08-26-001`).
 
-**Companion papers.** Sixteen of them, from *The In-Verse Elephant, Compiled*
-(s306) through *Math 2.0, Compiled* (V1.0, 2026-10-11), plus three October 2026
-papers of other kinds (the research synthesis *The Heritable Whole*, the research
-manuscript *Compassionate Intelligence* and the applications guide *From Proof to
-Prototype*) — full index in the `papers-index` skill (the three October papers
-so far only in its `.agents/skills/` copy); invoke it when the papers are in
-scope.
+**Companion papers.** <!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers --> companion papers and evaluation suites under `Papers/`,
+from *The In-Verse Elephant, Compiled* (s306) through *Math 2.0, Compiled* (V1.0,
+2026-10-11), the October 2026 research/applications papers (*The Heritable Whole*,
+*Compassionate Intelligence*, *From Proof to Prototype*, *Stochastic Superoptimization
+as Constructive Physics*, *The PhysProof Materials & Technology Translation Program*),
+and the TheoPhysEval benchmark reports — full index in [Papers/README.md](../Papers/README.md)
+and the `papers-index` skill (`.agents/skills/papers-index/SKILL.md` and
+`.claude/skills/papers-index/SKILL.md`); invoke it when the papers are in scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
 is intentional and documented. Honesty is the highest discipline — see **Core Principles**.

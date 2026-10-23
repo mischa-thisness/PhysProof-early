@@ -881,8 +881,10 @@ glossary-test:
 # Drift findings (rc=1) stay advisory; a BROKEN scan (rc=2: zero files
 # scanned) fails the target — `|| true` used to make this entry unfailable
 # even when the guard was green-because-blind (2026-08-06 audit).
+# AUTO-STATE marker parity (`update-doc-state.py --check`) is enforced directly.
 doc-freshness:
 	@python3 scripts/check-doc-freshness.py; rc=$$?; [ $$rc -ne 2 ] || exit $$rc
+	@python3 scripts/update-doc-state.py --check
 
 validate-statements:
 	@python3 scripts/validate-statements.py
