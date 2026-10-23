@@ -747,6 +747,77 @@ theorem digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_
     digital_s987_holographicShearVarianceSq
   constructor <;> (field_simp [hL, h2L, hc]; try ring)
 
+/-- **Wave 29 (s1007): Spacetime 4-volume Planck cell `c² t_P² ℓ_P²` in `m⁴`.** -/
+noncomputable def digital_s1007_spacetimePlanckCellSI : ℝ :=
+  (299792458 : ℝ) ^ 2 * digital_s987_planckTimeSqSI * digital_val_planckLengthSqSI
+
+/-- **Wave 29 (s1007): Bekenstein–Hawking areal entropy density `1 / (4 ℓ_P²)` in `nats / m²`.** -/
+noncomputable def digital_s1007_entropyPerUnitAreaSI : ℝ :=
+  1 / digital_s995_bekensteinNatAreaSI
+
+/-- **Derived spacetime Planck 4-cell identity `c² t_P² ℓ_P² = ℓ_P⁴` and Holometer bandwidth arm-scaling.**
+    Proves that `digital_s1007_spacetimePlanckCellSI = digital_s1003_planckVolumeFourDimSI`,
+    that `digital_s1003_holometerBandwidthHz L₁ / digital_s1003_holometerBandwidthHz L₂ = L₂ / L₁`
+    for `L₁ ≠ 0, L₂ ≠ 0`, and brackets the `20` m half-arm bandwidth `149896229 / 20 ∈ [7494811, 7494812] Hz`
+    alongside `PlanckLengthTest` and `HolographicNoiseTest` consistency. -/
+theorem digital_s1007_planck_frequency_squared_and_bandwidth_ratio_matches_derived :
+    digital_s1007_spacetimePlanckCellSI = digital_s1003_planckVolumeFourDimSI ∧
+    (∀ L₁ L₂ : ℝ, L₁ ≠ 0 → L₂ ≠ 0 →
+      digital_s1003_holometerBandwidthHz L₁ / digital_s1003_holometerBandwidthHz L₂ =
+        L₂ / L₁) ∧
+    (digital_s1003_holometerBandwidthHz 20 = 149896229 / 20 ∧
+     (149896229 / 20 : ℝ) ∈ Set.Icc (7494811 : ℝ) 7494812) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [digital_s1003_holometerBandwidthHz],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          planckLengthTest_consistent,
+          holometer_consistency⟩
+  · unfold digital_s1007_spacetimePlanckCellSI digital_s987_planckTimeSqSI
+      digital_s1003_planckVolumeFourDimSI
+    have hc : (299792458 : ℝ) ≠ 0 := by norm_num
+    field_simp [hc]
+  · intro L₁ L₂ hL1 hL2
+    have hc : (299792458 : ℝ) ≠ 0 := by norm_num
+    have h2L1 : 2 * L₁ ≠ 0 := mul_ne_zero two_ne_zero hL1
+    have h2L2 : 2 * L₂ ≠ 0 := mul_ne_zero two_ne_zero hL2
+    unfold digital_s1003_holometerBandwidthHz
+    field_simp [hL1, hL2, h2L1, h2L2, hc]
+
+/-- **Derived Bekenstein–Hawking areal entropy density `1 / (4 ℓ_P²)` and CODATA 1σ dynamic range.**
+    Proves area additivity of `digital_s999_bekensteinEntropyNats` and factorization via
+    `digital_s1007_entropyPerUnitAreaSI`, brackets `digital_s995_bekensteinNatAreaSI` inside
+    the 1σ CODATA band `[4 · (1616237 / 10⁴¹)², 4 · (1616273 / 10⁴¹)²]`, and evaluates the CODATA
+    Planck-length 1σ dynamic range excess `(1616255 + 18) / (1616255 - 18) - 1 = 36 / 1616237 ∈ [2.2 × 10⁻⁵, 2.3 × 10⁻⁵]`. -/
+theorem digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_derived :
+    (∀ A1 A2 : ℝ,
+      digital_s999_bekensteinEntropyNats (A1 + A2) =
+        digital_s999_bekensteinEntropyNats A1 + digital_s999_bekensteinEntropyNats A2 ∧
+      digital_s999_bekensteinEntropyNats A1 =
+        A1 * digital_s1007_entropyPerUnitAreaSI) ∧
+    digital_s995_bekensteinNatAreaSI ∈
+      Set.Icc (4 * (1616237 / 10 ^ 41 : ℝ) ^ 2) (4 * (1616273 / 10 ^ 41 : ℝ) ^ 2) ∧
+    (((planck_length_codata.value + planck_length_codata.uncertainty) /
+        (planck_length_codata.value - planck_length_codata.uncertainty) - 1 =
+        36 / 1616237) ∧
+     (36 / 1616237 : ℚ) ∈ Set.Icc (22 / 1000000 : ℚ) (23 / 1000000)) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) := by
+  have h1s := planck_length_1sigma_matches_derived
+  rw [Set.mem_Icc] at h1s
+  refine ⟨?_, ?_,
+          ⟨by norm_num [planck_length_codata],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          planckLengthTest_consistent,
+          holometer_consistency⟩
+  · intro A1 A2
+    unfold digital_s999_bekensteinEntropyNats digital_s1007_entropyPerUnitAreaSI
+    constructor <;> ring
+  · unfold digital_s995_bekensteinNatAreaSI digital_val_planckLengthSqSI
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h1s.1, h1s.2]
+
 #check digital_val_planckLengthSqSI
 #check digital_s987_planckTimeSqSI
 #check digital_s987_holographicShearVarianceSq
@@ -756,6 +827,8 @@ theorem digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_
 #check digital_s999_roundTripLightTimeSqSI
 #check digital_s1003_planckVolumeFourDimSI
 #check digital_s1003_holometerBandwidthHz
+#check digital_s1007_spacetimePlanckCellSI
+#check digital_s1007_entropyPerUnitAreaSI
 #check digital_val_planck_scale_rescaled_matches_derived
 #check digital_val_holometer_hogan_exclusion_matches_derived
 #check digital_s987_planck_time_squared_matches_derived
@@ -768,6 +841,8 @@ theorem digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_
 #check digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived
 #check digital_s1003_planck_four_volume_and_codata_variance_matches_derived
 #check digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived
+#check digital_s1007_planck_frequency_squared_and_bandwidth_ratio_matches_derived
+#check digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -793,5 +868,7 @@ assert_pure_kernel digital_s999_bekenstein_nat_entropy_from_area_and_codata_snr_
 assert_pure_kernel digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived
 assert_pure_kernel digital_s1003_planck_four_volume_and_codata_variance_matches_derived
 assert_pure_kernel digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived
+assert_pure_kernel digital_s1007_planck_frequency_squared_and_bandwidth_ratio_matches_derived
+assert_pure_kernel digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_derived
 
 end PhysProof

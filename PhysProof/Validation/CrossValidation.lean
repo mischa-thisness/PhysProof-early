@@ -892,9 +892,82 @@ theorem xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_deri
   · intro a_tau a_mz a_tev hmz htau
     field_simp [hmz, htau]
 
+/-- **Wave 29 (s1007): Tree-level squared tangent of the weak mixing angle `tan² θ_W = (m_Z² - m_W²) / m_W²`.** -/
+noncomputable def xval_s1007_treeTanWeinbergSq (mW mZ : ℝ) : ℝ :=
+  (mZ ^ 2 - mW ^ 2) / mW ^ 2
+
+/-- **Wave 29 (s1007): Fraction of `m_τ → 1 TeV` inverse-coupling evolution occurring in the `m_τ → M_Z` step.** -/
+noncomputable def xval_s1007_qcdInverseRunningShare (a_tau a_mz a_tev : ℝ) : ℝ :=
+  (a_mz⁻¹ - a_tau⁻¹) / (a_tev⁻¹ - a_tau⁻¹)
+
+/-- **Derived tree-level weak mixing tangent `tan² θ_W = g'² / g²` and secant identity `1 + tan² θ_W = (m_Z / m_W)²`.**
+    Proves that `xval_s1003_treeHyperchargeCouplingSq mW mZ v / (4 m_W² / v²) = xval_s1007_treeTanWeinbergSq mW mZ`
+    and `1 + xval_s1007_treeTanWeinbergSq mW mZ = (m_Z / m_W)²` for `m_W ≠ 0, v ≠ 0`, and brackets the
+    empirical CMS/PDG values `tan² θ_W ∈ [0.287, 0.288]` and `sec² θ_W = (m_Z / m_W)² ∈ [1.287, 1.288]`. -/
+theorem xval_s1007_electroweak_tan_weinberg_sq_and_secant_identity_matches_derived :
+    (∀ mW mZ v : ℝ, mW ≠ 0 → v ≠ 0 →
+      xval_s1003_treeHyperchargeCouplingSq mW mZ v / (4 * mW ^ 2 / v ^ 2) =
+        xval_s1007_treeTanWeinbergSq mW mZ ∧
+      1 + xval_s1007_treeTanWeinbergSq mW mZ = (mZ / mW) ^ 2) ∧
+    xval_s1007_treeTanWeinbergSq
+      (w_boson_mass_cms.value : ℝ) (z_boson_mass_pdg.value : ℝ) ∈
+      Set.Icc (287 / 1000 : ℝ) (288 / 1000) ∧
+    1 + xval_s1007_treeTanWeinbergSq
+      (w_boson_mass_cms.value : ℝ) (z_boson_mass_pdg.value : ℝ) ∈
+      Set.Icc (1287 / 1000 : ℝ) (1288 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [xval_s1007_treeTanWeinbergSq,
+               w_boson_mass_cms, z_boson_mass_pdg],
+          by rw [Set.mem_Icc]; norm_num [xval_s1007_treeTanWeinbergSq,
+               w_boson_mass_cms, z_boson_mass_pdg],
+          wBosonMassTest_consistent,
+          zBosonMassTest_consistent,
+          higgsMassTest_consistent⟩
+  intro mW mZ v hmW hv
+  unfold xval_s1003_treeHyperchargeCouplingSq xval_s1007_treeTanWeinbergSq
+  constructor <;> (field_simp [hmW, hv]; try ring)
+
+/-- **Derived 3-scale QCD inverse-coupling running partition and `m_τ → M_Z → 1 TeV` step shares.**
+    Proves that `xval_s1007_qcdInverseRunningShare a_tau a_mz a_tev + (a_tev⁻¹ - a_mz⁻¹) / (a_tev⁻¹ - a_tau⁻¹) = 1`
+    for `a_tev⁻¹ - a_tau⁻¹ ≠ 0`, and evaluates the empirical `m_τ → M_Z` share `10731 / 16697 ∈ [0.642, 0.643]`
+    (`≈ 64.3%`) and `M_Z → 1 TeV` share `5966 / 16697 ∈ [0.357, 0.358]` (`≈ 35.7%`). -/
+theorem xval_s1007_qcd_inverse_running_partition_and_step_shares_matches_derived :
+    (∀ a_tau a_mz a_tev : ℝ, a_tev⁻¹ - a_tau⁻¹ ≠ 0 →
+      xval_s1007_qcdInverseRunningShare a_tau a_mz a_tev +
+        (a_tev⁻¹ - a_mz⁻¹) / (a_tev⁻¹ - a_tau⁻¹) = 1) ∧
+    (xval_s1007_qcdInverseRunningShare
+       (alpha_s_tau.value : ℝ) (alpha_s_mz.value : ℝ) (alpha_s_1tev.value : ℝ) =
+       10731 / 16697 ∧
+     (10731 / 16697 : ℝ) ∈ Set.Icc (642 / 1000 : ℝ) (643 / 1000)) ∧
+    (((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_mz.value : ℝ)⁻¹) /
+       ((alpha_s_1tev.value : ℝ)⁻¹ - (alpha_s_tau.value : ℝ)⁻¹) =
+       5966 / 16697 ∧
+     (5966 / 16697 : ℝ) ∈ Set.Icc (357 / 1000 : ℝ) (358 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [xval_s1007_qcdInverseRunningShare,
+                        alpha_s_tau, alpha_s_mz, alpha_s_1tev],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [alpha_s_tau, alpha_s_mz, alpha_s_1tev],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          alphaSTauTest_consistent,
+          asymptoticFreedomTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  intro a_tau a_mz a_tev hspan
+  unfold xval_s1007_qcdInverseRunningShare
+  field_simp [hspan]
+  ring
+
 #check xval_s999_treeElectricChargeSq
 #check xval_s1003_treeHyperchargeCouplingSq
 #check xval_s1003_glueballLevelSplittingRatio
+#check xval_s1007_treeTanWeinbergSq
+#check xval_s1007_qcdInverseRunningShare
 #check xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 #check xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 #check xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
@@ -905,6 +978,8 @@ theorem xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_deri
 #check xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
 #check xval_s1003_electroweak_hypercharge_coupling_and_neutral_current_sum_matches_derived
 #check xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_derived
+#check xval_s1007_electroweak_tan_weinberg_sq_and_secant_identity_matches_derived
+#check xval_s1007_qcd_inverse_running_partition_and_step_shares_matches_derived
 assert_pure_kernel xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 assert_pure_kernel xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 assert_pure_kernel xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
@@ -915,5 +990,7 @@ assert_pure_kernel xval_s999_electroweak_electric_charge_and_weinberg_product_ma
 assert_pure_kernel xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
 assert_pure_kernel xval_s1003_electroweak_hypercharge_coupling_and_neutral_current_sum_matches_derived
 assert_pure_kernel xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_derived
+assert_pure_kernel xval_s1007_electroweak_tan_weinberg_sq_and_secant_identity_matches_derived
+assert_pure_kernel xval_s1007_qcd_inverse_running_partition_and_step_shares_matches_derived
 
 end PhysProof

@@ -372,6 +372,44 @@ theorem met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matche
     rw [hconst.1, hconst.2]
     norm_num
 
+/-- Derived inverse-trial-count harmonic conservation law (`n * MSE(n) = MSE(1)` for all `n > 0`), exact 50-trial central MSE (`325/40344 ∈ [0.008, 0.009]` rad²), and Nagata sensitivity consistency. -/
+theorem met_est_s1007_central_mse_harmonic_scaling_and_fifty_trial_enclosure_matches_derived :
+    (∀ (n : ℕ), 0 < n →
+      (n : ℝ) * meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 =
+        meanSquareError (detectorProbability 0) 1 (calibratedEstimator 1) 0) ∧
+    meanSquareError (detectorProbability 0) 50 (calibratedEstimator 50) 0 = 325 / 40344 ∧
+    (325 / 40344 : ℝ) ∈ Set.Icc (8 / 1000 : ℝ) (9 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro n hn
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    rw [central_error n hn, central_error 1 (by norm_num)]
+    field_simp
+    ring
+  · rw [central_error 50 (by norm_num)]
+    norm_num
+
+/-- Derived trial-count-independent alias-over-central MSE excess (`MSE(π/2) - MSE(0) = (π/2)^2` for all `n > 0`), constant-sample estimator midpoint (`125/246 ∈ [0.50, 0.51]` rad), and Nagata visibility consistency. -/
+theorem met_est_s1007_alias_excess_over_central_and_constant_sample_midpoint_matches_derived :
+    (∀ (n : ℕ), 0 < n →
+      meanSquareError (detectorProbability (Real.pi / 2)) n (calibratedEstimator n) (Real.pi / 2) -
+        meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 =
+        (Real.pi / 2) ^ 2) ∧
+    (∀ (n : ℕ), 0 < n →
+      (calibratedEstimator n (constantSample n true) +
+        calibratedEstimator n (constantSample n false)) / 2 = 125 / 246) ∧
+    (125 / 246 : ℝ) ∈ Set.Icc (50 / 100 : ℝ) (51 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataVisibilityTest_consistent⟩
+  · intro n hn
+    rw [alias_error n hn, central_error n hn]
+    ring
+  · intro n hn
+    have hconst :=
+      met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived.2.2.1 n hn
+    rw [hconst.1, hconst.2]
+    norm_num
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -394,6 +432,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived
 #check met_est_s1003_central_mse_excess_ratio_and_twenty_five_trial_enclosure_matches_derived
 #check met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived
+#check met_est_s1007_central_mse_harmonic_scaling_and_fifty_trial_enclosure_matches_derived
+#check met_est_s1007_alias_excess_over_central_and_constant_sample_midpoint_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -421,5 +461,7 @@ assert_pure_kernel met_est_s999_half_peak_estimator_expectation_and_single_trial
 assert_pure_kernel met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived
 assert_pure_kernel met_est_s1003_central_mse_excess_ratio_and_twenty_five_trial_enclosure_matches_derived
 assert_pure_kernel met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived
+assert_pure_kernel met_est_s1007_central_mse_harmonic_scaling_and_fifty_trial_enclosure_matches_derived
+assert_pure_kernel met_est_s1007_alias_excess_over_central_and_constant_sample_midpoint_matches_derived
 end PhysProof.MetrologyEstimatorBridge
 

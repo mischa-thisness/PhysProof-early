@@ -1228,6 +1228,84 @@ theorem pta_s1003_component_mass_sum_sq_and_nanograv_dynamic_range_matches_deriv
     unfold pta_s1003_componentMassSumSq
     constructor <;> nlinarith [hm.1, hm.2]
 
+/-- **Wave 29 (s1007): Mercury squared orbital semi-minor axis `b² = a²(1 - e²)` in `m²`.** -/
+def pta_s1007_mercurySemiMinorAxisSq_m2 : ℚ :=
+  mercurySemiMajorAxis_m ^ 2 * (1 - mercuryEccentricity ^ 2)
+
+/-- **Wave 29 (s1007): Sum of cubed binary component masses `m₁³ + m₂³`.** -/
+def pta_s1007_componentMassCubeSum (m1 m2 : ℝ) : ℝ :=
+  m1 ^ 3 + m2 ^ 3
+
+/-- **Derived Mercury squared semi-minor axis `b² = r_- r_+ = a p` and reciprocal apsidal sum.**
+    Proves that `pta_s1007_mercurySemiMinorAxisSq_m2` equals both the apsidal product
+    `r_- r_+` and `a p`, proves the general reciprocal apsidal identity
+    `1 / (a(1 - e)) + 1 / (a(1 + e)) = 2 / (a(1 - e²))`, brackets
+    `b² ∈ [3.211 × 10²¹, 3.212 × 10²¹] m²`, and bounds the Park et al. (2017) 1σ perihelion
+    dynamic range `214904 / 214895 ∈ [1, 10001 / 10000]`. -/
+theorem pta_s1007_mercury_semi_minor_axis_sq_and_reciprocal_apsides_matches_derived :
+    (∀ a e : ℝ, a ≠ 0 → 1 - e ≠ 0 → 1 + e ≠ 0 →
+      1 / (a * (1 - e)) + 1 / (a * (1 + e)) = 2 / (a * (1 - e ^ 2))) ∧
+    pta_s1007_mercurySemiMinorAxisSq_m2 =
+      pta_s995_mercuryPerihelion_m * pta_s995_mercuryAphelion_m ∧
+    pta_s1007_mercurySemiMinorAxisSq_m2 =
+      mercurySemiMajorAxis_m * pta_s991_mercurySemiLatusRectum_m ∧
+    1 / pta_s995_mercuryPerihelion_m + 1 / pta_s995_mercuryAphelion_m =
+      2 / pta_s991_mercurySemiLatusRectum_m ∧
+    pta_s1007_mercurySemiMinorAxisSq_m2 ∈
+      Set.Icc (3211 * 10 ^ 18 : ℚ) (3212 * 10 ^ 18) ∧
+    ((mercury_perihelion_residual.value + mercury_perihelion_residual.uncertainty) /
+       (mercury_perihelion_residual.value - mercury_perihelion_residual.uncertainty) =
+       214904 / 214895 ∧
+     (214904 / 214895 : ℚ) ∈ Set.Icc (1 : ℚ) (10001 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) := by
+  refine ⟨?_,
+          by unfold pta_s1007_mercurySemiMinorAxisSq_m2 pta_s995_mercuryPerihelion_m
+               pta_s995_mercuryAphelion_m; ring,
+          by unfold pta_s1007_mercurySemiMinorAxisSq_m2 pta_s991_mercurySemiLatusRectum_m; ring,
+          by unfold pta_s995_mercuryPerihelion_m pta_s995_mercuryAphelion_m
+               pta_s991_mercurySemiLatusRectum_m mercurySemiMajorAxis_m mercuryEccentricity; norm_num,
+          by rw [Set.mem_Icc]; unfold pta_s1007_mercurySemiMinorAxisSq_m2
+               mercurySemiMajorAxis_m mercuryEccentricity; norm_num,
+          ⟨by norm_num [mercury_perihelion_residual],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          mercuryPerihelionTest_consistent⟩
+  intro a e ha h1me h1pe
+  have h1e2 : 1 - e ^ 2 = (1 - e) * (1 + e) := by ring
+  rw [h1e2]
+  have ha1 : a * (1 - e) ≠ 0 := mul_ne_zero ha h1me
+  have ha2 : a * (1 + e) ≠ 0 := mul_ne_zero ha h1pe
+  have ha12 : a * ((1 - e) * (1 + e)) ≠ 0 := mul_ne_zero ha (mul_ne_zero h1me h1pe)
+  field_simp [ha, h1me, h1pe, ha1, ha2, ha12]
+  ring
+
+/-- **Derived cubic binary component-mass identity `(m₁³ + m₂³) / M³ = 1 - 3η = (1 + 3δ²) / 4` and BNS/PTA bounds.**
+    Proves that `(m₁³ + m₂³) / (m₁ + m₂)³ = 1 - 3η = (1 + 3δ²) / 4` for all `m₁ + m₂ ≠ 0`,
+    evaluates the GW170817 1σ chirp-mass dynamic range `(1.188 + 0.004) / (1.188 - 0.004) = 149 / 148 ∈ [1.006, 1.007]`,
+    and bounds the NANOGrav 15-yr GWB squared SNR `(24 / 7)² = 576 / 49 ∈ [11.75, 11.76]`. -/
+theorem pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      pta_s1007_componentMassCubeSum m1 m2 / (m1 + m2) ^ 3 =
+        1 - 3 * pta_s987_symmetricMassRatio m1 m2 ∧
+      pta_s1007_componentMassCubeSum m1 m2 / (m1 + m2) ^ 3 =
+        (1 + 3 * (pta_s995_massAsymmetry m1 m2) ^ 2) / 4) ∧
+    ((gw170817_chirp_mass.value + gw170817_chirp_mass.uncertainty) /
+       (gw170817_chirp_mass.value - gw170817_chirp_mass.uncertainty) = 149 / 148 ∧
+     (149 / 148 : ℚ) ∈ Set.Icc (1006 / 1000 : ℚ) (1007 / 1000)) ∧
+    ((nanograv_15yr_amplitude.value / nanograv_15yr_amplitude.uncertainty) ^ 2 = 576 / 49 ∧
+     (576 / 49 : ℚ) ∈ Set.Icc (1175 / 100 : ℚ) (1176 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NANOGravGWBTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [gw170817_chirp_mass],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [nanograv_15yr_amplitude],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          gw170817ChirpMassTest_consistent,
+          nanoGravGWBTest_consistent⟩
+  intro m1 m2 hsum
+  unfold pta_s1007_componentMassCubeSum pta_s987_symmetricMassRatio pta_s995_massAsymmetry
+  constructor <;> (field_simp [hsum]; ring)
+
 #check pta_s991_mercurySemiLatusRectum_m
 #check pta_s991_solarGravitationalRadius_m
 #check pta_s991_reducedMass
@@ -1246,6 +1324,10 @@ theorem pta_s1003_component_mass_sum_sq_and_nanograv_dynamic_range_matches_deriv
 #check pta_s1003_componentMassSumSq
 #check pta_s1003_mercury_harmonic_mean_and_apsidal_inversion_matches_derived
 #check pta_s1003_component_mass_sum_sq_and_nanograv_dynamic_range_matches_derived
+#check pta_s1007_mercurySemiMinorAxisSq_m2
+#check pta_s1007_componentMassCubeSum
+#check pta_s1007_mercury_semi_minor_axis_sq_and_reciprocal_apsides_matches_derived
+#check pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived
 
 assert_pure_kernel mercury_gr_precession_matches_derived
 assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
@@ -1261,5 +1343,7 @@ assert_pure_kernel pta_s999_mercury_linear_eccentricity_and_apsidal_ratio_matche
 assert_pure_kernel pta_s999_pn_mass_ratio_identities_and_bns_uncertainty_matches_derived
 assert_pure_kernel pta_s1003_mercury_harmonic_mean_and_apsidal_inversion_matches_derived
 assert_pure_kernel pta_s1003_component_mass_sum_sq_and_nanograv_dynamic_range_matches_derived
+assert_pure_kernel pta_s1007_mercury_semi_minor_axis_sq_and_reciprocal_apsides_matches_derived
+assert_pure_kernel pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived
 
 end PhysProof

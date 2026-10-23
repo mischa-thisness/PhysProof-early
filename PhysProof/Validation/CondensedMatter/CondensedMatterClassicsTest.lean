@@ -1523,6 +1523,125 @@ theorem cm_classics_s1003_pippard_clean_coherence_recovery_and_debye_bkt_ratio_m
 assert_pure_kernel cm_classics_s1003_qhe_conductance_step_invariance_and_fifth_plateau_matches_derived
 assert_pure_kernel cm_classics_s1003_pippard_clean_coherence_recovery_and_debye_bkt_ratio_matches_derived
 
+/-- Fractional resistance step `ΔR_xy(ν) / R_xy(ν) = (R_xy(ν) - R_xy(ν + 1)) / R_xy(ν)`
+    between adjacent integer quantum Hall plateaus. -/
+noncomputable def cm_classics_s1007_hallPlateauStepRatio (ν : ℕ) : ℝ :=
+  cm_classics_s999_hallPlateauStep ν / cm_classics_s989_hallPlateau ν
+
+/-- Dimensionless Pippard dirty-limit coherence attenuation factor `ξ_eff / ξ_0`
+    for clean BCS coherence length `ξ_0` and elastic mean free path `ℓ`. -/
+noncomputable def cm_classics_s1007_pippardAttenuationFactor (xi0 ell : ℝ) : ℝ :=
+  cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell / xi0
+
+/-- **Derived QHE fractional plateau step law `ΔR_xy(ν) / R_xy(ν) = 1 / (ν + 1)`, 5-step telescoping, and `ν = 8` bracket lock.**
+    Proves that for every nonzero filling factor `ν`, the fractional plateau step
+    `ΔR_xy(ν) / R_xy(ν)` equals `1 / (ν + 1)`, establishes the 5-step resistance telescoping sum
+    `∑_{k=1}^5 ΔR_xy(k) = 5 R_xy(6)`, brackets `R_xy(8) ∈ [3226.60, 3226.61] Ω` and
+    `G_xy(8) ∈ [3.09923 × 10⁻⁴, 3.09924 × 10⁻⁴] S`, and certifies `VonKlitzing1980Test`
+    consistency. -/
+theorem cm_classics_s1007_qhe_fractional_plateau_step_and_eighth_plateau_matches_derived :
+    (∀ ν : ℕ, ν ≠ 0 →
+      cm_classics_s1007_hallPlateauStepRatio ν = 1 / ((ν : ℝ) + 1)) ∧
+    cm_classics_s999_hallPlateauStep 1 + cm_classics_s999_hallPlateauStep 2 +
+      cm_classics_s999_hallPlateauStep 3 + cm_classics_s999_hallPlateauStep 4 +
+      cm_classics_s999_hallPlateauStep 5 = 5 * cm_classics_s989_hallPlateau 6 ∧
+    cm_classics_s989_hallPlateau 8 ∈
+      Set.Icc (322660 / 100 : ℝ) (322661 / 100) ∧
+    cm_classics_s991_hallConductance 8 ∈
+      Set.Icc (309923 / 10 ^ 9 : ℝ) (309924 / 10 ^ 9) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨?_, ?_, ?_, ?_, von_klitzing_1980_consistent⟩
+  · intro ν hν
+    have hνR : (ν : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν
+    have hν1R : (ν : ℝ) + 1 ≠ 0 := by
+      have hpos : (0 : ℝ) < (ν : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hν)
+      linarith
+    have hvk_ne : cm_classics_s989_vonKlitzingSI ≠ 0 := by
+      unfold cm_classics_s989_vonKlitzingSI
+      norm_num
+    unfold cm_classics_s1007_hallPlateauStepRatio cm_classics_s999_hallPlateauStep
+      cm_classics_s989_hallPlateau
+    push_cast
+    field_simp [hνR, hν1R, hvk_ne]
+    ring
+  · unfold cm_classics_s999_hallPlateauStep cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold cm_classics_s991_hallConductance cm_classics_s989_conductanceQuantumSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived Pippard dirty-limit attenuation complementarity, aluminum attenuation bracket, and 3D-to-2D superfluid transition ratio lock.**
+    Proves that `cm_classics_s1007_pippardAttenuationFactor xi0 ell = ell / (xi0 + ell)` and
+    `f_att(xi0, ell) + f_att(ell, xi0) = 1` for nonzero `xi0, ell` with `xi0 + ell ≠ 0`, brackets
+    the aluminum dirty-limit attenuation factor at `ℓ = 5000 nm` across `xi0 ∈ [2361, 2363] nm`
+    in `[5000 / 7363, 5000 / 7361]`, and brackets the 3D-⁴He-lambda-to-2D-BKT transition temperature
+    ratio `T_He / T_2d ∈ [362 / 205, 1089 / 565]`, with `AluminumCoherenceTest`, `Helium4LambdaTest`,
+    and `BKTUniversalJumpTest` consistent. -/
+theorem cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_ratio_matches_derived :
+    (∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 → xi0 + ell ≠ 0 →
+      cm_classics_s1007_pippardAttenuationFactor xi0 ell = ell / (xi0 + ell) ∧
+      cm_classics_s1007_pippardAttenuationFactor xi0 ell +
+        cm_classics_s1007_pippardAttenuationFactor ell xi0 = 1) ∧
+    (∀ xi0 ∈ Set.Icc (2361 : ℝ) 2363,
+      cm_classics_s1007_pippardAttenuationFactor xi0 5000 ∈
+        Set.Icc (5000 / 7363 : ℝ) (5000 / 7361)) ∧
+    (∀ T_He ∈ helium4_lambda_temperature.interval,
+      ∀ T_2d ∈ bkt_universal_jump_temperature.interval,
+        T_He / T_2d ∈ Set.Icc (362 / 205 : ℝ) (1089 / 565)) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := Helium4LambdaTest) ∧
+    TestablePrediction.isConsistent (alpha := BKTUniversalJumpTest) := by
+  have hatt_form : ∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 → xi0 + ell ≠ 0 →
+      cm_classics_s1007_pippardAttenuationFactor xi0 ell = ell / (xi0 + ell) := by
+    intro xi0 ell hxi hell hsum
+    have hp := cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derived.1
+      xi0 ell hxi hell hsum
+    unfold cm_classics_s1007_pippardAttenuationFactor
+    rw [hp]
+    field_simp [hxi, hsum]
+  refine ⟨?_, ?_, ?_,
+    aluminum_coherence_consistent, helium4_lambda_consistent, bkt_universal_jump_consistent⟩
+  · intro xi0 ell hxi hell hsum
+    have hsum' : ell + xi0 ≠ 0 := by intro h0; apply hsum; linarith
+    have h1 := hatt_form xi0 ell hxi hell hsum
+    have h2 := hatt_form ell xi0 hell hxi hsum'
+    refine ⟨h1, ?_⟩
+    rw [h1, h2]
+    field_simp [hsum, hsum']
+    ring
+  · intro xi0 hxi0
+    rw [Set.mem_Icc] at hxi0
+    have hxi_ne : xi0 ≠ 0 := by linarith [hxi0.1]
+    have hsum_pos : (0 : ℝ) < xi0 + 5000 := by linarith [hxi0.1]
+    have hsum_ne : xi0 + 5000 ≠ 0 := ne_of_gt hsum_pos
+    rw [hatt_form xi0 5000 hxi_ne (by norm_num) hsum_ne, Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hsum_pos]; linarith [hxi0.2]
+    · rw [div_le_iff₀ hsum_pos]; linarith [hxi0.1]
+  · intro T_He hHe T_2d h2d
+    rw [Measurement.interval, Set.mem_Icc] at hHe h2d
+    simp only [helium4_lambda_temperature] at hHe
+    simp only [bkt_universal_jump_temperature] at h2d
+    push_cast at hHe h2d
+    have h2d_pos : (0 : ℝ) < T_2d := by linarith [h2d.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ h2d_pos]; linarith [hHe.1, h2d.2]
+    · rw [div_le_iff₀ h2d_pos]; linarith [hHe.2, h2d.1]
+
+#check cm_classics_s1007_hallPlateauStepRatio
+#check cm_classics_s1007_pippardAttenuationFactor
+#check cm_classics_s1007_qhe_fractional_plateau_step_and_eighth_plateau_matches_derived
+#check cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_ratio_matches_derived
+assert_pure_kernel cm_classics_s1007_qhe_fractional_plateau_step_and_eighth_plateau_matches_derived
+assert_pure_kernel cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_ratio_matches_derived
+
 end PhysProof
 
 

@@ -274,6 +274,38 @@ theorem met_det_s1003_herald_score_zero_mean_and_coincidence_loss_complement_mat
   · rw [independent_all_photons_registration]
     norm_num
 
+/-- Derived registration-efficiency additivity of `heraldInformationPerPhoton`, exact 75%-registration heralded quadrature Fisher information (`15129/12500 ∈ [1.21, 1.22]`), and Nagata sensitivity consistency. -/
+theorem met_det_s1007_herald_efficiency_additivity_and_three_quarter_herald_info_matches_derived :
+    (∀ eff₁ eff₂ phi : ℝ,
+      heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (eff₁ + eff₂) phi =
+        heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) eff₁ phi +
+          heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) eff₂ phi) ∧
+    heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (3/4) 0 =
+      15129 / 12500 ∧
+    (15129 / 12500 : ℝ) ∈ Set.Icc (121 / 100 : ℝ) (122 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro eff₁ eff₂ phi
+    repeat rw [herald_information_per_incident_photon]
+    ring
+  · rw [herald_information_per_incident_photon, recorded_visibility_model_quadrature]
+    norm_num
+
+/-- Derived dark-count baseline subtraction identity (`clickProbability p eff dark - dark = responseGain eff dark * p`), exact quadrature Fisher information deficit (`80688/349375 ∈ [0.23, 0.24]`) caused by 10% dark counts at 50% registration efficiency, and Nagata visibility consistency. -/
+theorem met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_deficit_matches_derived :
+    (∀ p eff dark : ℝ, clickProbability p eff dark - dark = responseGain eff dark * p) ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 -
+      observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) (1/10) 0 =
+      80688 / 349375 ∧
+    (80688 / 349375 : ℝ) ∈ Set.Icc (23 / 100 : ℝ) (24 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hzero := met_det_s987_quadrature_loss_channel_exact_matches_derived.2.2
+  have hdark := met_det_s999_noisy_quadrature_dark_count_degradation_matches_derived.2.2.2.1
+  refine ⟨by intro p eff dark; unfold clickProbability responseGain; ring,
+          by rw [hzero, hdark]; norm_num,
+          by rw [Set.mem_Icc]; norm_num,
+          nagataVisibilityTest_consistent⟩
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
@@ -289,6 +321,8 @@ theorem met_det_s1003_herald_score_zero_mean_and_coincidence_loss_complement_mat
 #check met_det_s999_coincidence_efficiency_registration_and_herald_score_matches_derived
 #check met_det_s1003_herald_over_click_quadrature_gain_and_ratio_matches_derived
 #check met_det_s1003_herald_score_zero_mean_and_coincidence_loss_complement_matches_derived
+#check met_det_s1007_herald_efficiency_additivity_and_three_quarter_herald_info_matches_derived
+#check met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_deficit_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -308,5 +342,7 @@ assert_pure_kernel met_det_s999_noisy_quadrature_dark_count_degradation_matches_
 assert_pure_kernel met_det_s999_coincidence_efficiency_registration_and_herald_score_matches_derived
 assert_pure_kernel met_det_s1003_herald_over_click_quadrature_gain_and_ratio_matches_derived
 assert_pure_kernel met_det_s1003_herald_score_zero_mean_and_coincidence_loss_complement_matches_derived
+assert_pure_kernel met_det_s1007_herald_efficiency_additivity_and_three_quarter_herald_info_matches_derived
+assert_pure_kernel met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_deficit_matches_derived
 end PhysProof.MetrologyDetectionBridge
 

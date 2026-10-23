@@ -338,6 +338,47 @@ theorem met_conf_s1003_sample16_complement_frequency_and_thousand_trial_frequenc
     rw [central_calibration.1, hfreq_true] at hh
     norm_num at hh
 
+/-- Derived trial-count scaling identity for empirical-frequency MSE (`n * MSE(frequency n) = p * (1 - p)` for all `n > 0`), exact 2000-trial central empirical-frequency MSE (`39/512000 ∈ [76/1000000, 77/1000000]`), and Nagata sensitivity consistency. -/
+theorem met_conf_s1007_frequency_mse_scaling_and_two_thousand_trial_frequency_mse_matches_derived :
+    (∀ (p : ℝ) (n : ℕ), 0 < n →
+      (n : ℝ) * meanSquareError p n (frequency n) p = p * (1 - p)) ∧
+    meanSquareError (detectorProbability 0) 2000 (frequency 2000) (detectorProbability 0) =
+      39 / 512000 ∧
+    (39 / 512000 : ℝ) ∈ Set.Icc (76 / 1000000 : ℝ) (77 / 1000000) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro p n hn
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    rw [frequency_mse p n hn]
+    field_simp
+  · rw [frequency_mse (detectorProbability 0) 2000 (by norm_num), central_calibration.1]
+    norm_num
+
+/-- Derived half-peak fringe probability span on `[-π/24, π/24]` (`123/800 ∈ [0.15, 0.16]`, exactly half the full branch span `123/400`), 2500-trial 99% (`99/100`) Chebyshev confidence coverage across `phaseBranch`, and Nagata visibility consistency. -/
+theorem met_conf_s1007_half_peak_fringe_span_and_two_five_hundred_trial_coverage_matches_derived :
+    detectorProbability (Real.pi / 24) - detectorProbability (-Real.pi / 24) = 123 / 800 ∧
+    (detectorProbability (Real.pi / 24) - detectorProbability (-Real.pi / 24)) /
+      (detectorProbability (Real.pi / 8) - detectorProbability (-Real.pi / 8)) = 1 / 2 ∧
+    (123 / 800 : ℝ) ∈ Set.Icc (15 / 100 : ℝ) (16 / 100) ∧
+    (∀ truth ∈ phaseBranch,
+      (99 / 100 : ℝ) ≤ eventMass (detectorProbability truth) 2500
+        (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 2500 (1 / 10) (1 / 100) s)) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hpos24 := met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived.2.2.1
+  have hneg24 := met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_matches_derived.2.1
+  have hfull := met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived.2.2.2.2
+  refine ⟨by rw [hpos24, hneg24]; norm_num,
+          by rw [hpos24, hneg24, hfull]; norm_num,
+          by rw [Set.mem_Icc]; norm_num,
+          ?_,
+          nagataVisibilityTest_consistent⟩
+  intro truth htruth
+  have hcov := calibrated_coverage (detectorProbability truth) truth
+    (1 / 10) (1 / 100) detectorProbability phaseBranch 2500 (by norm_num)
+    (probability_regular truth).1.le (probability_regular truth).2.le
+    (by norm_num) htruth (by norm_num)
+  linarith
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -362,6 +403,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived
 #check met_conf_s1003_inverse_phase_odd_symmetry_and_two_thousand_trial_coverage_matches_derived
 #check met_conf_s1003_sample16_complement_frequency_and_thousand_trial_frequency_mse_matches_derived
+#check met_conf_s1007_frequency_mse_scaling_and_two_thousand_trial_frequency_mse_matches_derived
+#check met_conf_s1007_half_peak_fringe_span_and_two_five_hundred_trial_coverage_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -387,5 +430,7 @@ assert_pure_kernel met_conf_s999_negative_midpoint_branch_inversion_and_sample16
 assert_pure_kernel met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived
 assert_pure_kernel met_conf_s1003_inverse_phase_odd_symmetry_and_two_thousand_trial_coverage_matches_derived
 assert_pure_kernel met_conf_s1003_sample16_complement_frequency_and_thousand_trial_frequency_mse_matches_derived
+assert_pure_kernel met_conf_s1007_frequency_mse_scaling_and_two_thousand_trial_frequency_mse_matches_derived
+assert_pure_kernel met_conf_s1007_half_peak_fringe_span_and_two_five_hundred_trial_coverage_matches_derived
 end PhysProof.MetrologyConfidenceBridge
 

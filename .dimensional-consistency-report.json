@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T07:41:21.230129+00:00",
+  "generated": "2026-10-23T09:03:30.902216+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -1096,6 +1096,19 @@
         "energy"
       ],
       "statement_preview": "(3 / 4 : \u211a) * rydbergEnergy_derived_eV = 3 * electron_mass_mev.value * 10 ^ 6 / (8 * alpha_inverse_codata2022.value ^ 2)"
+    },
+    {
+      "decl": "fc_s1006_bohr_balmer_alpha_energy_and_codata_alpha_inv_shift_matches_derived",
+      "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "line": 1123,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: alpha_inverse_codata2022 [dimensionless], electron_mass_mev [energy] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "energy"
+      ],
+      "statement_preview": "(5 / 36 : \u211a) * rydbergEnergy_derived_eV = 5 * electron_mass_mev.value * 10 ^ 6 / (72 * alpha_inverse_codata2022.value ^ 2)"
     },
     {
       "decl": "mutation_w12_pull_hierarchy_and_band_margin_reversal_matches_derived",
@@ -2334,12 +2347,12 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 20775,
+    "statements_scanned": 20861,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 201,
+    "findings_total": 202,
     "by_severity": {
-      "medium": 66,
+      "medium": 67,
       "high": 60,
       "informational": 75
     },
