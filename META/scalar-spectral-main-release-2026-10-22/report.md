@@ -52,3 +52,20 @@ updates record progress while session assignment remains pending.
 Header, Atlas, browser, main landing and deployment evidence will be appended below
 when observed. A worker submission, this local full build, a main push, and a public
 readback are separate claims.
+
+## Intermediate publication blocker and supersession
+
+The normal Atlas producer on the initial integration failed its unchanged budget:
+792,554 bytes versus 786,432. The graph bytes were preserved. An independently
+reviewed optional libdeflate proposal compressed them losslessly to 762,841 bytes;
+its tests and local actual-data browser preview passed. This proposal was never
+applied to the reserved producer or deployed.
+
+During this investigation Gemini landed Wave 24 at
+`90088a7715d28f18fd94e1f7086405c0386547e7`, including its own lossless 7z candidate.
+That landed implementation produces 758,176 bytes for our initial exact graph,
+with independently verified byte-for-byte recovery. The libdeflate proposal is
+therefore superseded; its narrow-handoff question no longer blocks this route.
+The initial browser-proposal03 receipt applies only to the old checked source
+and local candidate transport. The combined Wave 24 source requires a new full
+build, regeneration and browser/public checks before publication.
