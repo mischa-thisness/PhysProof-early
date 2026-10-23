@@ -1,0 +1,27 @@
+{
+  "cwd": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/scripts/lake-build.sh",
+    "PhysProof.Foundations.Complexity.CookLevin.CNFSerialization",
+    "PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine",
+    "PhysProof.Foundations.Complexity.CookLevin.PaddingMachine",
+    "PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine",
+    "PhysProof.Foundations.Complexity.CookLevin.StackDSLOps",
+    "PhysProof.Foundations.Complexity.CookLevin.UnaryAdd",
+    "PhysProof.Foundations.Complexity.CookLevin.UnaryPadding",
+    "PhysProof.Foundations.Complexity.FiniteAlphabet",
+    "PhysProof.Foundations.Complexity.FiniteComposition",
+    "PhysProof.Foundations.Complexity.PolyTime",
+    "PhysProof.Foundations.Complexity.RandomSAT",
+    "PhysProof.Foundations.Computability.CounterUniversality.RecursiveEnumeration",
+    "PhysProof.Foundations.ComputableAnalysis.ComputableReal",
+    "PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational"
+  ],
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_BUILD_LOG": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-computation-port-2026-10-23/build06-all14.log"
+  }
+}
