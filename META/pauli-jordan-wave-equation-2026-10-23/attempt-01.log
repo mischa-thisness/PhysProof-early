@@ -1,0 +1,78 @@
+✖ [8344/8344] Building PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation (59s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:29:35: failed to synthesize instance of type class
+  RCLike ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:29:2: failed to synthesize instance of type class
+  AddCommGroup (EuclideanSpace ℕ (Fin 4))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:29:2: failed to synthesize instance of type class
+  LineDeriv (EuclideanSpace ℕ (Fin 4)) SchwartzSpace4 SchwartzSpace4
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:29:2: failed to synthesize instance of type class
+  LineDerivAdd (EuclideanSpace ℕ (Fin 4)) SchwartzSpace4 SchwartzSpace4
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:29:2: failed to synthesize instance of type class
+  LineDerivSMul ℝ (EuclideanSpace ℕ (Fin 4)) SchwartzSpace4 SchwartzSpace4
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:29:2: failed to synthesize instance of type class
+  ContinuousLineDeriv (EuclideanSpace ℕ (Fin 4)) SchwartzSpace4 SchwartzSpace4
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:31:0: Not a definitional equality: the left-hand side
+  ((coordinateDeriv μ) f) x
+is not definitionally equal to the right-hand side
+  (fderiv ℝ (⇑f) x) (EuclideanSpace.single μ 1)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:34:72: Type mismatch
+  rfl
+has type
+  ?m.24 = ?m.24
+but is expected to have type
+  ((coordinateDeriv μ) f) x = (fderiv ℝ (⇑f) x) (EuclideanSpace.single μ 1)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:45:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:62:8: (kernel) unknown constant 'PhysProof.PauliJordan.restriction_coordinateDeriv'
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:117:2: Type mismatch
+  integral_zero
+has type
+  ∀ (α : Type ?u.53108.60) (G : Type ?u.53108.59) [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G]
+    {m : MeasurableSpace α} {μ : Measure α}, ∫ (x : α), 0 ∂μ = 0
+but is expected to have type
+  ∫ (p : EuclideanSpace ℝ (Fin 3)), 0 p ∂massShellMeasure m hm = 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:127:0: PhysProof.PauliJordan.coordinateDeriv (μ : Fin 4) : SchwartzSpace4 →L[ℝ] SchwartzSpace4
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:128:0: PhysProof.PauliJordan.kleinGordon (m : ℝ) : SchwartzSpace4 →L[ℝ] SchwartzSpace4
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:129:0: PhysProof.PauliJordan.distribution_kleinGordon (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (distribution m hm) ((kleinGordon m) f) = 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:139:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coordinateDeriv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:140:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coordinateDeriv_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:143:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_coordinateDeriv_twice' depends on non-standard axiom(s) [sorryAx,
+ PhysProof.PauliJordan.restriction_coordinateDeriv_twice] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:145:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.kleinGordon' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:146:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_kleinGordon' depends on non-standard axiom(s) [sorryAx,
+ PhysProof.PauliJordan.restriction_coordinateDeriv_twice] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:147:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_kleinGordon' depends on non-standard axiom(s) [sorryAx,
+ PhysProof.PauliJordan.restriction_coordinateDeriv_twice] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:148:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_kleinGordon' depends on non-standard axiom(s) [sorryAx,
+ PhysProof.PauliJordan.restriction_coordinateDeriv_twice] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:150:0: 'PhysProof.PauliJordan.restriction_coordinateDeriv' does not depend on any axioms
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:151:0: 'PhysProof.PauliJordan.restriction_kleinGordon' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ restriction_coordinateDeriv_twice]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:152:0: 'PhysProof.PauliJordan.distribution_kleinGordon' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ restriction_coordinateDeriv_twice]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation
+error: build failed
