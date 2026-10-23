@@ -1,0 +1,89 @@
+open PhysProof.UnboundedOperator
+
+/-- The actual one-particle phase multiplier, bundled as a linear isometry. -/
+def phaseIsometry (ω : α → ℝ) (hω : Measurable ω) (t : ℝ) :
+    Lp ℂ 2 μ →ₗᵢ[ℂ] Lp ℂ 2 μ where
+  toLinearMap := (phaseL2 ω hω t).toLinearMap
+  norm_map' := phaseL2_norm ω hω t
+
+/-- The sum of one-particle frequencies on an n-particle configuration. -/
+def totalFrequency (n : ℕ) (ω : α → ℝ) (x : Fin n → α) : ℝ := ∑ i, ω (x i)
+
+theorem measurable_totalFrequency (n : ℕ) (ω : α → ℝ) (hω : Measurable ω) :
+    Measurable (totalFrequency n ω) := by
+  unfold totalFrequency
+  fun_prop
+
+theorem prod_phaseSymbol (n : ℕ) (ω : α → ℝ) (t : ℝ) (x : Fin n → α) :
+    (∏ i, phaseSymbol ω t (x i)) = phaseSymbol (totalFrequency n ω) t x := by
+  simp only [phaseSymbol, totalFrequency, Finset.mul_sum, Complex.ofReal_sum,
+    ← Complex.exp_sum]
+
+/-- Tensor products turn one-particle phase multiplication into multiplication
+    by the sum-frequency phase, with the actual L² representatives. -/
+theorem product_phase (n : ℕ) (ω : α → ℝ) (hω : Measurable ω) (t : ℝ)
+    (v : Fin n → Lp ℂ 2 μ) :
+    product μ n (fun i => phaseIsometry μ ω hω t (v i)) =
+      phaseL2 (totalFrequency n ω) (measurable_totalFrequency n ω hω) t
+        (product μ n v) := by
+  apply Lp.ext
+  have hc : ∀ᵐ x ∂Measure.pi (fun _ : Fin n => μ), ∀ i,
+      phaseIsometry μ ω hω t (v i) (x i) = phaseSymbol ω t (x i) * v i (x i) := by
+    rw [ae_all_iff]
+    intro i
+    exact (Measure.quasiMeasurePreserving_eval (fun _ : Fin n => μ) i).ae_eq_comp
+      (phaseL2_coeFn ω hω t (v i))
+  filter_upwards [product_ae μ n (fun i => phaseIsometry μ ω hω t (v i)),
+    product_ae μ n v,
+    phaseL2_coeFn (totalFrequency n ω) (measurable_totalFrequency n ω hω) t
+      (product μ n v), hc] with x hx hy hz hc
+  rw [hx, hz, hy]
+  simp_rw [hc]
+  rw [Finset.prod_mul_distrib, prod_phaseSymbol]
+
+theorem symmetricProduct_phase (n : ℕ) (ω : α → ℝ) (hω : Measurable ω) (t : ℝ)
+    (v : Fin n → Lp ℂ 2 μ) :
+    symmetricProduct μ n (fun i => phaseIsometry μ ω hω t (v i)) =
+      phaseL2 (totalFrequency n ω) (measurable_totalFrequency n ω hω) t
+        (symmetricProduct μ n v) := by
+  classical
+  simp only [symmetricProduct, symmetricSum, map_smul, map_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro σ _
+  exact product_phase μ n ω hω t (v ∘ σ)
+
+/-- On every completed bosonic sector, second-quantized phase evolution is
+    the actual multiplier by the sum of the one-particle frequencies. -/
+theorem realization_secondQuantizationSector_phase (n : ℕ) (ω : α → ℝ)
+    (hω : Measurable ω) (t : ℝ) (x : BosonNParticleSpace (Lp ℂ 2 μ) n) :
+    realization μ n
+      (BoseFockSpace.secondQuantizationSector (Lp ℂ 2 μ) (phaseIsometry μ ω hω t) n x) =
+      phaseL2 (totalFrequency n ω) (measurable_totalFrequency n ω hω) t
+        (realization μ n x) := by
+  have he : (realization μ n).comp
+      (BoseFockSpace.secondQuantizationSector (Lp ℂ 2 μ) (phaseIsometry μ ω hω t) n) =
+      (phaseL2 (totalFrequency n ω) (measurable_totalFrequency n ω hω) t).comp
+        (realization μ n) := by
+    apply BoseFockSpace.continuousLinearMap_ext_pureTensor
+    intro v
+    simp only [ContinuousLinearMap.comp_apply,
+      BoseFockSpace.secondQuantizationSector_pureTensor, realization_pureTensor]
+    exact symmetricProduct_phase μ n ω hω t v
+  exact DFunLike.congr_fun he x
+
+assert_pure_kernel product_phase
+assert_pure_kernel realization_secondQuantizationSector_phase
+
+/-- Every positive or negative phase preserves the closed realized sector.
+    This is the reducing-range input for restriction of ambient spectral data. -/
+theorem phase_mem_range_realization (n : ℕ) (ω : α → ℝ) (hω : Measurable ω)
+    (t : ℝ) {f : ProductL2 μ n} (hf : f ∈ Set.range (realization μ n)) :
+    phaseL2 (totalFrequency n ω) (measurable_totalFrequency n ω hω) t f ∈
+      Set.range (realization μ n) := by
+  rcases hf with ⟨x, rfl⟩
+  exact ⟨BoseFockSpace.secondQuantizationSector (Lp ℂ 2 μ)
+    (phaseIsometry μ ω hω t) n x,
+    realization_secondQuantizationSector_phase μ n ω hω t x⟩
+
+assert_pure_kernel phase_mem_range_realization

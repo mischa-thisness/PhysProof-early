@@ -1,0 +1,143 @@
+/-- The unnormalized permutation sum of product wavefunctions. -/
+def symmetricSum (n : ℕ) (v : Fin n → Lp ℂ 2 μ) : ProductL2 μ n :=
+  ∑ σ : Equiv.Perm (Fin n), product μ n (v ∘ σ)
+
+/-- Permutation sums reproduce the full Gram permanent with one factorial
+    factor. No orthogonality or independence assumption on the labels is used. -/
+theorem inner_symmetricSum (n : ℕ) (v w : Fin n → Lp ℂ 2 μ) :
+    inner ℂ (symmetricSum μ n v) (symmetricSum μ n w) =
+      (n.factorial : ℂ) *
+        ∑ σ : Equiv.Perm (Fin n), ∏ i, inner ℂ (v i) (w (σ i)) := by
+  classical
+  simp only [symmetricSum, sum_inner, inner_sum, inner_product, Function.comp_apply]
+  have hσ (σ : Equiv.Perm (Fin n)) :
+      (∑ τ : Equiv.Perm (Fin n), ∏ i, inner ℂ (v (σ i)) (w (τ i))) =
+        ∑ τ : Equiv.Perm (Fin n), ∏ i, inner ℂ (v i) (w (τ i)) := by
+    have hp (τ : Equiv.Perm (Fin n)) :
+        (∏ i, inner ℂ (v (σ i)) (w (τ i))) =
+          ∏ j, inner ℂ (v j) (w ((τ * σ⁻¹) j)) := by
+      apply Fintype.prod_equiv σ
+      intro i
+      simp
+    simp_rw [hp]
+    exact Equiv.sum_comp (Equiv.mulRight σ⁻¹)
+      (fun τ => ∏ i, inner ℂ (v i) (w (τ i)))
+  simp_rw [hσ]
+  simp [Fintype.card_perm, nsmul_eq_mul]
+
+/-- Normalization for the repository's full-permanent bosonic inner product. -/
+def normalization (n : ℕ) : ℂ := ((Real.sqrt (n.factorial : ℝ))⁻¹ : ℝ)
+
+theorem normalization_sq_mul_factorial (n : ℕ) :
+    star (normalization n) * normalization n * (n.factorial : ℂ) = 1 := by
+  have hn : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
+  have hp : 0 ≤ (n.factorial : ℝ) := by positivity
+  have hs : Real.sqrt (n.factorial : ℝ) ≠ 0 := (Real.sqrt_ne_zero hp).2 hn
+  have hr : (Real.sqrt (n.factorial : ℝ))⁻¹ *
+      (Real.sqrt (n.factorial : ℝ))⁻¹ * (n.factorial : ℝ) = 1 := by
+    field_simp
+    exact (Real.sq_sqrt hp).symm
+  simpa only [normalization, starRingEnd_apply, Complex.conj_ofReal,
+    ← Complex.ofReal_mul, ← Complex.ofReal_natCast] using congrArg Complex.ofReal hr
+
+/-- The normalized symmetric product wavefunction in actual product-measure L². -/
+def symmetricProduct (n : ℕ) (v : Fin n → Lp ℂ 2 μ) : ProductL2 μ n :=
+  normalization n • symmetricSum μ n v
+
+theorem inner_symmetricProduct (n : ℕ) (v w : Fin n → Lp ℂ 2 μ) :
+    inner ℂ (symmetricProduct μ n v) (symmetricProduct μ n w) =
+      inner ℂ (BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v)
+        (BoseFockSpace.pureTensor (Lp ℂ 2 μ) n w) := by
+  rw [BoseFockSpace.inner_pureTensor]
+  simp only [symmetricProduct, inner_smul_left, inner_smul_right, inner_symmetricSum]
+  rw [← mul_assoc, ← mul_assoc, normalization_sq_mul_factorial, one_mul]
+
+/-- Finite formal combinations of completed pure tensors. -/
+def tensorSource (n : ℕ) :
+    ((Fin n → Lp ℂ 2 μ) →₀ ℂ) →ₗ[ℂ] BosonNParticleSpace (Lp ℂ 2 μ) n :=
+  Finsupp.linearCombination ℂ (BoseFockSpace.pureTensor (Lp ℂ 2 μ) n)
+
+/-- The same finite combinations of normalized symmetric wavefunctions. -/
+def tensorTarget (n : ℕ) :
+    ((Fin n → Lp ℂ 2 μ) →₀ ℂ) →ₗ[ℂ] ProductL2 μ n :=
+  Finsupp.linearCombination ℂ (symmetricProduct μ n)
+
+theorem inner_tensorTarget (n : ℕ) (a b : (Fin n → Lp ℂ 2 μ) →₀ ℂ) :
+    inner ℂ (tensorTarget μ n a) (tensorTarget μ n b) =
+      inner ℂ (tensorSource μ n a) (tensorSource μ n b) := by
+  classical
+  simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply,
+    Finsupp.sum, inner_sum, sum_inner, inner_smul_left, inner_smul_right,
+    inner_symmetricProduct]
+
+theorem norm_tensorTarget (n : ℕ) (a : (Fin n → Lp ℂ 2 μ) →₀ ℂ) :
+    ‖tensorTarget μ n a‖ = ‖tensorSource μ n a‖ := by
+  rw [@norm_eq_sqrt_re_inner ℂ, @norm_eq_sqrt_re_inner ℂ, inner_tensorTarget]
+
+theorem denseRange_tensorSource (n : ℕ) : DenseRange (tensorSource μ n) := by
+  let W := (LinearMap.range (tensorSource μ n)).topologicalClosure
+  have hp (v : Fin n → Lp ℂ 2 μ) : BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v ∈ W := by
+    apply Submodule.le_topologicalClosure
+    exact ⟨Finsupp.single v 1, by simp [tensorSource]⟩
+  have ha (a : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n) :
+      (UniformSpace.Completion.toComplL a : BosonNParticleSpace (Lp ℂ 2 μ) n) ∈ W := by
+    let J : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n →L[ℂ]
+        BosonNParticleSpace (Lp ℂ 2 μ) n := UniformSpace.Completion.toComplL
+    have hsp : Submodule.span ℂ (Set.range (fun v : Fin n → Lp ℂ 2 μ =>
+        (SymmetricPower.tprod ℂ v : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n))) = ⊤ :=
+      SymmetricPower.span_tprod_eq_top ℂ (Fin n) (Lp ℂ 2 μ)
+    have hh : Submodule.span ℂ (Set.range (fun v : Fin n → Lp ℂ 2 μ =>
+        (SymmetricPower.tprod ℂ v : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n))) ≤
+        W.comap J.toLinearMap := by
+      apply Submodule.span_le.mpr
+      rintro x ⟨v, rfl⟩
+      exact hp v
+    rw [hsp] at hh
+    exact hh (Submodule.mem_top)
+  intro x
+  change x ∈ W
+  exact UniformSpace.Completion.induction_on x
+    (LinearMap.range (tensorSource μ n)).isClosed_topologicalClosure ha
+
+/-- The actual continuous extension from completed bosonic sectors to symmetric
+    product-measure wavefunctions. Its norm bound follows from Gram equality. -/
+def realization (n : ℕ) : BosonNParticleSpace (Lp ℂ 2 μ) n →L[ℂ] ProductL2 μ n :=
+  (tensorTarget μ n).extendOfNorm (tensorSource μ n)
+
+theorem realization_tensorSource (n : ℕ) (a : (Fin n → Lp ℂ 2 μ) →₀ ℂ) :
+    realization μ n (tensorSource μ n a) = tensorTarget μ n a := by
+  apply LinearMap.extendOfNorm_eq (denseRange_tensorSource μ n)
+  exact ⟨1, fun a => by simp only [one_mul, norm_tensorTarget, le_refl]⟩
+
+theorem realization_pureTensor (n : ℕ) (v : Fin n → Lp ℂ 2 μ) :
+    realization μ n (BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v) =
+      symmetricProduct μ n v := by
+  simpa only [tensorSource, tensorTarget, Finsupp.linearCombination_single, one_smul] using
+    realization_tensorSource μ n (Finsupp.single v 1)
+
+theorem realization_inner (n : ℕ) (x y : BosonNParticleSpace (Lp ℂ 2 μ) n) :
+    inner ℂ (realization μ n x) (realization μ n y) = inner ℂ x y := by
+  refine (denseRange_tensorSource μ n).induction_on₂
+    (isClosed_eq (by fun_prop) (by fun_prop)) ?_ x y
+  intro a b
+  rw [realization_tensorSource, realization_tensorSource, inner_tensorTarget]
+
+/-- The completed realization is an isometry, not only an algebraic embedding. -/
+theorem realization_isometry (n : ℕ) : Isometry (realization μ n) :=
+  ((realization μ n).toLinearMap.isometryOfInner (realization_inner μ n)).isometry
+
+assert_pure_kernel inner_symmetricProduct
+assert_pure_kernel realization_pureTensor
+assert_pure_kernel realization_isometry
+
+/-- The genuine completed sector is embedded by a complex linear isometry. -/
+def realizationLinearIsometry (n : ℕ) :
+    BosonNParticleSpace (Lp ℂ 2 μ) n →ₗᵢ[ℂ] ProductL2 μ n :=
+  (realization μ n).toLinearMap.isometryOfInner (realization_inner μ n)
+
+/-- The realized sector is a closed subspace of the ambient product L² space. -/
+theorem isClosed_range_realization (n : ℕ) :
+    IsClosed (Set.range (realization μ n)) :=
+  (realization_isometry μ n).isClosedEmbedding.isClosed_range
+
+assert_pure_kernel isClosed_range_realization

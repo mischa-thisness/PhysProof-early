@@ -1,0 +1,76 @@
+namespace Controls
+
+abbrev Two := EuclideanSpace ℂ (Fin 2)
+
+/-- A genuinely proper isometric embedding, not a disguised unitary equivalence. -/
+def axisEmbedding : ℂ →ₗᵢ[ℂ] Two where
+  toFun z := PiLp.single 2 0 z
+  map_add' x y := PiLp.single_add 2 0
+  map_smul' c x := by
+    ext i
+    simp [PiLp.single, Pi.single_smul]
+  norm_map' x := PiLp.norm_single 2 (fun _ : Fin 2 => ℂ) 0 x
+
+theorem axisEmbedding_not_surjective : ¬ Function.Surjective axisEmbedding := by
+  intro h
+  obtain ⟨z, hz⟩ := h (PiLp.single 2 1 (1 : ℂ))
+  have he := congrArg (fun v : Two => v 1) hz
+  norm_num [axisEmbedding] at he
+
+private theorem adjoint_axisEmbedding (v : Two) :
+    axisEmbedding.toContinuousLinearMap.adjoint v = v 0 := by
+  apply ext_inner_left ℂ
+  intro z
+  rw [ContinuousLinearMap.adjoint_inner_right]
+  simp [PiLp.inner_apply, Fin.sum_univ_two, axisEmbedding]
+
+def atomic : BorelPVM4 Two := (diracPVM4 (H := Two) (0 : Fin 4 → ℝ)).toBorelPVM4
+
+theorem atomic_range_invariant (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S) (x : ℂ) :
+    (atomic.proj S hS).toClm (axisEmbedding x) ∈ Set.range axisEmbedding := by
+  classical
+  change (if (0 : Fin 4 → ℝ) ∈ S then OrthogonalProjection.id else
+    OrthogonalProjection.zero).toClm (axisEmbedding x) ∈ Set.range axisEmbedding
+  split_ifs
+  · exact ⟨x, rfl⟩
+  · exact ⟨0, map_zero _⟩
+
+theorem compressed_keeps_one :
+    ((compress atomic axisEmbedding atomic_range_invariant).proj {0}
+      (MeasurableSet.singleton 0)).toClm 1 = 1 := by
+  apply axisEmbedding.injective
+  rw [compress_intertwine]
+  simp [atomic, ProjectionValuedMeasure4.toBorelPVM4, diracPVM4, OrthogonalProjection.id]
+
+private def diagonalVector : Two := WithLp.toLp 2 ![(1 : ℂ), 1]
+
+private theorem diagonalVector_norm_sq : ‖diagonalVector‖ ^ 2 = 2 := by
+  simp [diagonalVector, EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
+
+/-- An actual projection whose range is oblique to the chosen embedded axis. -/
+def diagonalProjection : OrthogonalProjection Two where
+  toClm := (ℂ ∙ diagonalVector).starProjection
+  idempotent := by
+    ext x
+    exact Submodule.starProjection_eq_self_iff.mpr
+      ((ℂ ∙ diagonalVector).starProjection_apply_mem x)
+  self_adjoint := (ℂ ∙ diagonalVector).inner_starProjection_left_eq_right
+
+theorem diagonal_compression (z : ℂ) :
+    compressCLM axisEmbedding diagonalProjection.toClm z = z / 2 := by
+  change axisEmbedding.toContinuousLinearMap.adjoint
+    ((ℂ ∙ diagonalVector).starProjection (axisEmbedding z)) = _
+  rw [Submodule.starProjection_singleton, diagonalVector_norm_sq, adjoint_axisEmbedding]
+  simp [diagonalVector, PiLp.inner_apply, Fin.sum_univ_two, axisEmbedding]
+
+/-- Dropping range invariance really can destroy projection idempotence. -/
+theorem noninvariant_compression_not_idempotent :
+    (compressCLM axisEmbedding diagonalProjection.toClm).comp
+      (compressCLM axisEmbedding diagonalProjection.toClm) ≠
+      compressCLM axisEmbedding diagonalProjection.toClm := by
+  intro h
+  have he := congrArg (fun A : ℂ →L[ℂ] ℂ => A 1) h
+  simp only [ContinuousLinearMap.comp_apply, diagonal_compression] at he
+  norm_num at he
+
+end Controls
