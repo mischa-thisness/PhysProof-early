@@ -79,3 +79,10 @@ publication are separate integrator work, not claimed by this worker submission.
 `git diff --check` reports only inherited whitespace in the raw compiler logs;
 the logs are preserved byte-for-byte for their recorded hashes. The authored Lean
 source and metadata scripts have no whitespace errors.
+
+Final compiler-bound independent review is appended in `final-independent-review.json`
+after signed source checkpoint `374992e2feff1a409bb5af9942194914027ae4a6`.
+The reviewer independently rehashed all 902 inputs with zero mismatches and verified
+the exact source, log, successful receipt and substantive controls. No Lean source
+changed in the final evidence-only continuation. Normal source hooks passed with
+only their disclosed catalogue-drift warning; `.sorry-db` was not modified.
