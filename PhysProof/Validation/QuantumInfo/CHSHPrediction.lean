@@ -427,12 +427,78 @@ theorem chsh_pred_ten_node_squared_window_and_extremal_span_matches_derived :
       hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh,
       ansmann2009_chsh, hensen2015, storz_chsh]
 
+/-- **Derived `9/5`-sigma universal containment and Delft NV-center critical-radius shift
+    (`chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_derived`):**
+    (1) at `k = 9 / 5 < 35 / 18`, every `m ∈ chshPredictionCorpus` satisfies
+    `chshScaledInterval m (9 / 5) ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖`;
+    (2) at `k = 9 / 5`, the limiting benchmark `hensen2016_chsh` has lower edge `1013 / 500`
+    (exceeding `2` by `13 / 500`) and `hensen2015` has lower edge `103 / 50` (exceeding `2` by `3 / 50`);
+    (3) the critical LHV-violation radii `((m.value : ℝ) - 2) / m.uncertainty` of the two Delft
+    NV-center benchmarks are `21 / 10` (`hensen2015`) and `35 / 18` (`hensen2016_chsh`), separated by
+    `7 / 45`, with tight bilateral `.consistentWith` witnesses on both. -/
+theorem chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_derived :
+    (∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m (9 / 5) ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ∧
+    (hensen2016_chsh.value : ℝ) - (9 / 5 : ℝ) * hensen2016_chsh.uncertainty = 1013 / 500 ∧
+    (hensen2015.value : ℝ) - (9 / 5 : ℝ) * hensen2015.uncertainty = 103 / 50 ∧
+    ((hensen2015.value : ℝ) - 2) / hensen2015.uncertainty -
+      ((hensen2016_chsh.value : ℝ) - 2) / hensen2016_chsh.uncertainty = 7 / 45 ∧
+    hensen2015.consistentWith (Set.Icc (222 / 100 : ℝ) (262 / 100)) ∧
+    hensen2016_chsh.consistentWith (Set.Icc (217 / 100 : ℝ) (253 / 100)) := by
+  refine ⟨?_,
+    by norm_num [hensen2016_chsh],
+    by norm_num [hensen2015],
+    by norm_num [hensen2015, hensen2016_chsh],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hensen2015]) (by norm_num [hensen2015]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hensen2016_chsh]) (by norm_num [hensen2016_chsh])⟩
+  rw [Quantum.PauliCHSH.chsh_pauli_norm,
+      chshPredictionCorpus_sharp_radius (9 / 5) (by norm_num)]
+  norm_num
+
+/-- **Derived scaled-endpoint product identity and Storz 2023 `249/11`-sigma critical threshold
+    (`chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived`):**
+    (1) for every `m : Measurement` and `k : ℝ`, the scaled interval endpoints satisfy
+    `((m.value : ℝ) - k * m.uncertainty) * ((m.value : ℝ) + k * m.uncertainty) = (m.value : ℝ) ^ 2 - k ^ 2 * (m.uncertainty : ℝ) ^ 2`;
+    (2) for the 30 m cryogenic superconducting link `storz_chsh`, the LHV violation significance is
+    `((storz_chsh.value : ℝ) - 2) / storz_chsh.uncertainty = 249 / 11`, so its scaled lower endpoint
+    at `k = 249 / 11` hits `2` while the full 10-experiment corpus fails universal containment at `k = 249 / 11`;
+    (3) `storz_chsh.disjointFrom bbt2018_eth_chsh` and both superconducting benchmarks satisfy tight
+    bilateral `.consistentWith` witnesses. -/
+theorem chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived :
+    (∀ (m : Measurement) (k : ℝ),
+      ((m.value : ℝ) - k * m.uncertainty) * ((m.value : ℝ) + k * m.uncertainty) =
+        (m.value : ℝ) ^ 2 - k ^ 2 * (m.uncertainty : ℝ) ^ 2) ∧
+    ((storz_chsh.value : ℝ) - 2) / storz_chsh.uncertainty = 249 / 11 ∧
+    (storz_chsh.value : ℝ) - (249 / 11 : ℝ) * storz_chsh.uncertainty = 2 ∧
+    ¬ (∀ m ∈ chshPredictionCorpus,
+        chshScaledInterval m (249 / 11) ⊆ Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) ∧
+    storz_chsh.disjointFrom bbt2018_eth_chsh ∧
+    storz_chsh.consistentWith (Set.Icc (20714 / 10000 : ℝ) (20780 / 10000)) ∧
+    bbt2018_eth_chsh.consistentWith (Set.Icc (23054 / 10000 : ℝ) (23078 / 10000)) := by
+  refine ⟨fun m k => by ring,
+    by norm_num [storz_chsh],
+    by norm_num [storz_chsh],
+    ?_,
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [storz_chsh, bbt2018_eth_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [storz_chsh]) (by norm_num [storz_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [bbt2018_eth_chsh]) (by norm_num [bbt2018_eth_chsh])⟩
+  rw [Quantum.PauliCHSH.chsh_pauli_norm,
+      chshPredictionCorpus_sharp_radius (249 / 11) (by norm_num)]
+  norm_num
+
 #check chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
 #check chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
 #check chsh_pred_three_halves_radius_and_nesting_matches_derived
 #check chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived
 #check chsh_pred_scaled_interval_width_and_two_thirds_radius_matches_derived
 #check chsh_pred_ten_node_squared_window_and_extremal_span_matches_derived
+#check chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_derived
+#check chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived
 
 assert_no_sorry chsh_pred_pauli_observables_matches_derived
 assert_no_sorry chsh_pred_sharp_radius_window_matches_derived
@@ -444,6 +510,8 @@ assert_no_sorry chsh_pred_three_halves_radius_and_nesting_matches_derived
 assert_no_sorry chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived
 assert_no_sorry chsh_pred_scaled_interval_width_and_two_thirds_radius_matches_derived
 assert_no_sorry chsh_pred_ten_node_squared_window_and_extremal_span_matches_derived
+assert_no_sorry chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_derived
+assert_no_sorry chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived
 assert_pure_kernel chsh_pred_pauli_observables_matches_derived
 assert_pure_kernel chsh_pred_sharp_radius_window_matches_derived
 assert_pure_kernel chsh_pred_loophole_free_endpoints_matches_derived
@@ -454,5 +522,7 @@ assert_pure_kernel chsh_pred_three_halves_radius_and_nesting_matches_derived
 assert_pure_kernel chsh_pred_storz_hensen2015_margin_and_pauli_norm_matches_derived
 assert_pure_kernel chsh_pred_scaled_interval_width_and_two_thirds_radius_matches_derived
 assert_pure_kernel chsh_pred_ten_node_squared_window_and_extremal_span_matches_derived
+assert_pure_kernel chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_derived
+assert_pure_kernel chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived
 
 end PhysProof

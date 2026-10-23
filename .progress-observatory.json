@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-23T03:42:22.151332+00:00",
-  "source_revision": "22e5cc7b7167fd519bdba949706117501324ff13",
+  "generated_at": "2026-10-22T22:21:28.283580+00:00",
+  "source_revision": "17f197c73417a9710c358e8d4728b5e81f939bfa",
   "session_activity": {
     "status": "available",
     "items": [
@@ -654,7 +654,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 2510,
+          "line": 2452,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -682,15 +682,35 @@
         "annotation_status": "stale",
         "status": "assumptions_remaining",
         "kernel_pure": false,
-        "assumption_count": 1,
+        "assumption_count": 3,
         "assumptions": [
+          {
+            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+            "category": "unclassified",
+            "reference": {
+              "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+              "line": 2148,
+              "kind": "axiom"
+            }
+          },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
             "category": "unclassified",
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 2282,
+              "line": 2221,
+              "kind": "axiom"
+            }
+          },
+          {
+            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
+            "category": "unclassified",
+            "reference": {
+              "name": "PhysProof.freeScalarField_spectralCondition_axiom",
+              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+              "line": 2155,
               "kind": "axiom"
             }
           }
@@ -1389,7 +1409,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "22e5cc7b7167fd519bdba949706117501324ff13",
+      "to_revision": "17f197c73417a9710c358e8d4728b5e81f939bfa",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1421,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "22e5cc7b7167fd519bdba949706117501324ff13",
+          "to_revision": "17f197c73417a9710c358e8d4728b5e81f939bfa",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,17 +1579,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "22e5cc7b7167fd519bdba949706117501324ff13",
+      "revision": "17f197c73417a9710c358e8d4728b5e81f939bfa",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "7b15f05557de63c1e4ce20a0fc72e9bbda69d8ff07d3d1bdcc00a3426218cc4a"
+      "fingerprint": "abe749997f13bb7ebf95b0661f8579699d3f10d141920d210a37494a2d178437"
     },
     "replay": {
-      "status": "unavailable",
+      "status": "stale",
       "revision": null,
-      "recorded_at": null,
-      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
+      "recorded_at": "2026-10-17T12:53:59Z",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 5d479f42fc25).",
+      "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
+      "current_fingerprint": "5d479f42fc25040384d05a596eb38242203430b2891037282c1b4a18f64e268b"
     },
     "publication": {
       "status": "stale",
@@ -1585,7 +1607,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-23T03:35:21.595912+00:00",
+      "recorded_at": "2026-10-22T21:42:01.109112+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1595,20 +1617,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 900,
+      "modules_measured": 889,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 13181
+      "excluded_unresolved_consumers": 13049
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 706,
+    "review_lag_commits": 672,
     "fingerprints": {
-      "lean_sources": "7b15f05557de63c1e4ce20a0fc72e9bbda69d8ff07d3d1bdcc00a3426218cc4a",
-      "census": "11f704f134f9a807ba6aa3fa726b2ccde4ab83fe573bcd2c258caec6dc988368",
+      "lean_sources": "abe749997f13bb7ebf95b0661f8579699d3f10d141920d210a37494a2d178437",
+      "census": "d7f1474c4e7d2e825cb4b49bb720c5c49630f9d17367f019fe4e22dfadcdd68e",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

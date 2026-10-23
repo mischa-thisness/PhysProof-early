@@ -578,6 +578,78 @@ theorem cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matc
   field_simp [hq, hqbar]
   ring
 
+/-- **Exact bridge from `cptQMRatioDeviation` to `cptFractionalMassDiff` (`2 δ_qm / (2 + δ_qm)`) and `4 × 10⁶` BASE-to-CPLEAR uncertainty hierarchy match CPT bounds.**
+    Proves that `cptFractionalMassDiff (-qm_pbar) qm_p = 2 * cptQMRatioDeviation qm_p qm_pbar / (2 + cptQMRatioDeviation qm_p qm_pbar)`
+    whenever `qm_p ≠ 0` and `qm_p - qm_pbar ≠ 0`, and pins `σ_BASE / σ_CPLEAR = 4 * 10 ^ 6` alongside all three
+    CPT consistency proofs (`BaseQMRatioTest`, `AlphaAntihydrogenTest`, and `KaonCPTMassTest`). -/
+theorem cpt_s1002_fractional_mass_from_qm_ratio_and_uncertainty_hierarchy_matches_derived :
+    (∀ (qm_p qm_pbar : ℝ), qm_p ≠ 0 → qm_p - qm_pbar ≠ 0 →
+      cptFractionalMassDiff (-qm_pbar) qm_p =
+        2 * cptQMRatioDeviation qm_p qm_pbar / (2 + cptQMRatioDeviation qm_p qm_pbar)) ∧
+    base_qm_ratio_deviation_2022.uncertainty / kaon_cpt_mass_deviation_1999.uncertainty =
+      4 * 10 ^ 6 ∧
+    (2 * base_qm_ratio_deviation_2022.uncertainty) /
+      (2 * kaon_cpt_mass_deviation_1999.uncertainty) = 4 * 10 ^ 6 ∧
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022, kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [base_qm_ratio_deviation_2022, kaon_cpt_mass_deviation_1999]; norm_num,
+          baseTest_consistent,
+          alphaTest_consistent,
+          kaonCPTTest_consistent⟩
+  intro qm_p qm_pbar hq hdiff
+  unfold cptFractionalMassDiff cptQMRatioDeviation
+  have hdiff' : -qm_pbar + qm_p ≠ 0 := by
+    intro h0
+    apply hdiff
+    linarith
+  have h2 : 2 + (-(qm_pbar / qm_p) - 1) = (qm_p - qm_pbar) / qm_p := by
+    field_simp [hq]
+    ring
+  rw [h2]
+  field_simp [hq, hdiff, hdiff']
+  ring
+
+/-- **Inverse bridge from `cptFractionalMassDiff` to `cptQMRatioDeviation`, ALPHA upper/lower window slack ratio (`13 / 11`), and BASE/CPLEAR 1σ endpoint asymmetry ratios (`19 / 13` and `7`) match CPT bounds.**
+    Proves that `cptQMRatioDeviation (-m_bar) m = 2 * cptFractionalMassDiff m m_bar / (2 - cptFractionalMassDiff m m_bar)`
+    for `m_bar ≠ 0` and `m + m_bar ≠ 0`, pins the ALPHA upper interior slack (`11700 Hz`) and upper-to-lower
+    slack ratio (`13 / 11`), and evaluates the 1σ endpoint magnitude ratios `19 / 13` (BASE) and `7` (CPLEAR). -/
+theorem cpt_s1002_alpha_upper_slack_and_null_interval_endpoint_ratios_matches_derived :
+    (∀ (m m_bar : ℝ), m_bar ≠ 0 → m + m_bar ≠ 0 →
+      cptQMRatioDeviation (-m_bar) m =
+        2 * cptFractionalMassDiff m m_bar / (2 - cptFractionalMassDiff m m_bar)) ∧
+    2466061103096500 -
+      (alpha_antihydrogen_1s2s_2018.value + alpha_antihydrogen_1s2s_2018.uncertainty) = 11700 ∧
+    (2466061103096500 -
+      (alpha_antihydrogen_1s2s_2018.value + alpha_antihydrogen_1s2s_2018.uncertainty)) /
+      ((alpha_antihydrogen_1s2s_2018.value - alpha_antihydrogen_1s2s_2018.uncertainty) -
+        2466061103064100) = 13 / 11 ∧
+    (base_qm_ratio_deviation_2022.value + base_qm_ratio_deviation_2022.uncertainty) /
+      (-(base_qm_ratio_deviation_2022.value - base_qm_ratio_deviation_2022.uncertainty)) = 19 / 13 ∧
+    (-(kaon_cpt_mass_deviation_1999.value - kaon_cpt_mass_deviation_1999.uncertainty)) /
+      (kaon_cpt_mass_deviation_1999.value + kaon_cpt_mass_deviation_1999.uncertainty) = 7 ∧
+    (0 : ℝ) ∈ base_qm_ratio_deviation_2022.interval ∧
+    (0 : ℝ) ∈ kaon_cpt_mass_deviation_1999.interval ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) := by
+  refine ⟨?_,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          base_deviation_includes_zero,
+          kaon_deviation_includes_zero,
+          alphaTest_consistent⟩
+  intro m m_bar hmbar hsum
+  unfold cptQMRatioDeviation cptFractionalMassDiff
+  have h2 : 2 - (m - m_bar) / ((m + m_bar) / 2) = 4 * m_bar / (m + m_bar) := by
+    field_simp [hsum]
+    ring
+  rw [h2]
+  field_simp [hmbar, hsum]
+  ring
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -601,6 +673,8 @@ theorem cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matc
 #check cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived
 #check cpt_s998_mass_ratio_from_fractional_diff_and_symmetric_band_widths_matches_derived
 #check cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matches_derived
+#check cpt_s1002_fractional_mass_from_qm_ratio_and_uncertainty_hierarchy_matches_derived
+#check cpt_s1002_alpha_upper_slack_and_null_interval_endpoint_ratios_matches_derived
 
 assert_pure_kernel base_cpt_null_matches_derived
 assert_pure_kernel kaon_cpt_null_matches_derived
@@ -613,5 +687,7 @@ assert_pure_kernel cpt_s994_mass_reconstruction_and_three_sector_slack_matches_d
 assert_pure_kernel cpt_s994_observable_composition_and_hierarchy_spanning_matches_derived
 assert_pure_kernel cpt_s998_mass_ratio_from_fractional_diff_and_symmetric_band_widths_matches_derived
 assert_pure_kernel cpt_s998_qm_ratio_inversion_identity_and_opposite_sign_null_offsets_matches_derived
+assert_pure_kernel cpt_s1002_fractional_mass_from_qm_ratio_and_uncertainty_hierarchy_matches_derived
+assert_pure_kernel cpt_s1002_alpha_upper_slack_and_null_interval_endpoint_ratios_matches_derived
 
 end PhysProof

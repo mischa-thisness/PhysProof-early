@@ -1037,4 +1037,83 @@ theorem fc_s998_weak_to_em_coupling_ratio_and_codata_disjoint_hierarchy_matches_
 #check @fc_s998_weak_to_em_coupling_ratio_and_codata_disjoint_hierarchy_matches_derived
 assert_pure_kernel fc_s998_weak_to_em_coupling_ratio_and_codata_disjoint_hierarchy_matches_derived
 
+/-- **Bohr `1S–2S` Lyman-alpha energy (`(3/4) E_R ≈ 10.204270 eV`) and reduced-mass hydrogen ionization energy (`≈ 13.598287 eV`, recoil shift `≈ 7.406 meV`) match CODATA 2022 constants.**
+    Proves `(3 / 4) * rydbergEnergy_derived_eV = 3 * electron_mass_mev.value * 10 ^ 6 / (8 * alpha_inverse_codata2022.value ^ 2)`
+    and brackets it in `(10.204269, 10.204270) eV`, brackets the reduced-mass hydrogen ground-state
+    binding energy in `(13.598287, 13.598288) eV`, and brackets the nuclear-recoil shift in
+    `(0.007405, 0.007406) eV` alongside `rydberg_consistent`, `proton_mass_consistent`, and `electron_mass_consistent`. -/
+theorem fc_s1002_bohr_lyman_alpha_energy_and_reduced_mass_hydrogen_binding_matches_derived :
+    (3 / 4 : ℚ) * rydbergEnergy_derived_eV =
+      3 * electron_mass_mev.value * 10 ^ 6 / (8 * alpha_inverse_codata2022.value ^ 2) ∧
+    (10204269 / 10 ^ 6 : ℚ) < (3 / 4 : ℚ) * rydbergEnergy_derived_eV ∧
+    (3 / 4 : ℚ) * rydbergEnergy_derived_eV < 10204270 / 10 ^ 6 ∧
+    (13598287 / 10 ^ 6 : ℚ) <
+      rydbergEnergy_derived_eV *
+        (proton_mass_mev.value / (proton_mass_mev.value + electron_mass_mev.value)) ∧
+    rydbergEnergy_derived_eV *
+      (proton_mass_mev.value / (proton_mass_mev.value + electron_mass_mev.value)) <
+      13598288 / 10 ^ 6 ∧
+    (7405 / 10 ^ 6 : ℚ) <
+      rydbergEnergy_derived_eV -
+        rydbergEnergy_derived_eV *
+          (proton_mass_mev.value / (proton_mass_mev.value + electron_mass_mev.value)) ∧
+    rydbergEnergy_derived_eV -
+      rydbergEnergy_derived_eV *
+        (proton_mass_mev.value / (proton_mass_mev.value + electron_mass_mev.value)) <
+      7406 / 10 ^ 6 ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) ∧
+    proton_mass_mev.consistentWith (Set.Icc 900 980) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) := by
+  refine ⟨by unfold rydbergEnergy_derived_eV; ring,
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev, proton_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev, proton_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev, proton_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev, proton_mass_mev],
+          rydberg_consistent,
+          proton_mass_consistent,
+          electron_mass_consistent⟩
+
+#check @fc_s1002_bohr_lyman_alpha_energy_and_reduced_mass_hydrogen_binding_matches_derived
+assert_pure_kernel fc_s1002_bohr_lyman_alpha_energy_and_reduced_mass_hydrogen_binding_matches_derived
+
+/-- **CODATA 2022 1σ interior window slacks for `sin²θ_W`, `G`, and `r_p` and tree-level `tan²θ_W = 23129 / 76871` match derived bounds.**
+    Pins the exact lower and upper 1σ interior slacks of `sin2_theta_w` inside `[0.22, 0.24]`
+    (`9 / 800` and `867 / 100000`), of `gravitational_constant_scaled` inside `[6.67, 6.68]`
+    (`83 / 20000` and `111 / 20000`), and of `proton_charge_radius` inside `[0.82, 0.88]`
+    (`2011 / 100000` and `3861 / 100000`), together with `sin2_theta_w.value / (1 - sin2_theta_w.value) = 23129 / 76871`. -/
+theorem fc_s1002_codata_window_slack_hierarchy_and_weinberg_tangent_bounds_matches_derived :
+    (sin2_theta_w.value - sin2_theta_w.uncertainty) - 22 / 100 = 9 / 800 ∧
+    24 / 100 - (sin2_theta_w.value + sin2_theta_w.uncertainty) = 867 / 100000 ∧
+    (gravitational_constant_scaled.value - gravitational_constant_scaled.uncertainty) - 667 / 100 =
+      83 / 20000 ∧
+    668 / 100 - (gravitational_constant_scaled.value + gravitational_constant_scaled.uncertainty) =
+      111 / 20000 ∧
+    (proton_charge_radius.value - proton_charge_radius.uncertainty) - 82 / 100 = 2011 / 100000 ∧
+    88 / 100 - (proton_charge_radius.value + proton_charge_radius.uncertainty) = 3861 / 100000 ∧
+    sin2_theta_w.value / (1 - sin2_theta_w.value) = 23129 / 76871 ∧
+    sin2_theta_w.consistentWith (Set.Icc (22 / 100) (24 / 100)) ∧
+    gravitational_constant_scaled.consistentWith (Set.Icc (667 / 100) (668 / 100)) ∧
+    proton_charge_radius.consistentWith (Set.Icc (82 / 100) (88 / 100)) := by
+  refine ⟨by norm_num [sin2_theta_w],
+          by norm_num [sin2_theta_w],
+          by norm_num [gravitational_constant_scaled],
+          by norm_num [gravitational_constant_scaled],
+          by norm_num [proton_charge_radius],
+          by norm_num [proton_charge_radius],
+          by norm_num [sin2_theta_w],
+          sin2_theta_w_consistent,
+          gravitational_constant_consistent,
+          proton_charge_radius_consistent⟩
+
+#check @fc_s1002_codata_window_slack_hierarchy_and_weinberg_tangent_bounds_matches_derived
+assert_pure_kernel fc_s1002_codata_window_slack_hierarchy_and_weinberg_tangent_bounds_matches_derived
+
 end PhysProof

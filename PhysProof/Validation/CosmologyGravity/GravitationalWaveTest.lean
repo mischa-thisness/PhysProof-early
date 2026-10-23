@@ -1324,6 +1324,117 @@ theorem gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_deriv
     push_cast at hN
     exact ⟨by linarith [hN.1], by linarith [hN.2]⟩
 
+/-! ## Session 1002: Post-Newtonian mass-asymmetry identity (`δ² + 4η = 1`), GW150914 remnant retention fraction (`311/325`), and GW250114 area-doubling deficit (`1/3`) derived bridges -/
+
+/-- **Post-Newtonian dimensionless binary mass-asymmetry parameter**
+    `δ(m₁, m₂) = (m₁ - m₂) / (m₁ + m₂)`. -/
+noncomputable def gw_w24_dimensionlessMassDifference (m1 m2 : ℝ) : ℝ :=
+  (m1 - m2) / (m1 + m2)
+
+/-- **Remnant mass-retention fraction**
+    `M_final / (m₁ + m₂) = 1 - ε_rad`. -/
+noncomputable def gw_w24_remnantMassRetentionFraction (m1 m2 m_final : ℝ) : ℝ :=
+  m_final / (m1 + m2)
+
+/-- **Horizon-area doubling deficit**
+    `2 - A_final / A_init = 1 - (A_final - A_init) / A_init`. -/
+noncomputable def gw_w24_areaDoublingDeficit (A_init A_final : ℝ) : ℝ :=
+  2 - gw_w12_gw250114AreaRatio A_init A_final
+
+/-- **Post-Newtonian `δ² + 4η = 1` identity, GW150914 mass asymmetry (`7/65`), and remnant mass-retention fraction (`311/325`) derived bridge
+    (`gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_derived`):**
+    1. For every binary with `m₁ + m₂ ≠ 0`,
+       `(gw_w24_dimensionlessMassDifference m1 m2) ^ 2 + 4 * gw_w16_symmetricMassRatio m1 m2 = 1`;
+    2. At the central GW150914 initial masses (`36 M_⊙, 29 M_⊙`),
+       `gw_w24_dimensionlessMassDifference 36 29 = 7 / 65` with square `49 / 4225`;
+    3. At `M_final = 62.2 M_⊙`, the remnant retention fraction is
+       `gw_w24_remnantMassRetentionFraction 36 29 62.2 = 311 / 325 ∈ [0.956, 0.957]`;
+    4. All four GW150914 `TestablePrediction` instances (`GW150914PrimaryMassTest`,
+       `GW150914SecondaryMassTest`, `GW150914FinalMassTest`, `GW150914EnergyRadiatedTest`)
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      (gw_w24_dimensionlessMassDifference m1 m2) ^ 2 +
+        4 * gw_w16_symmetricMassRatio m1 m2 = 1) ∧
+    gw_w24_dimensionlessMassDifference
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) = 7 / 65 ∧
+    (gw_w24_dimensionlessMassDifference
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)) ^ 2 = 49 / 4225 ∧
+    gw_w24_remnantMassRetentionFraction
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) = 311 / 325 ∧
+    gw_w24_remnantMassRetentionFraction
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) ∈ Set.Icc (956 / 1000 : ℝ) (957 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) := by
+  have hdelta : gw_w24_dimensionlessMassDifference
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) = 7 / 65 := by
+    unfold gw_w24_dimensionlessMassDifference
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass]; norm_num
+  have hret : gw_w24_remnantMassRetentionFraction
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) = 311 / 325 := by
+    unfold gw_w24_remnantMassRetentionFraction
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  refine ⟨?_, hdelta, by rw [hdelta]; norm_num, hret, ?_,
+    gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent,
+    gw150914FinalMassTest_consistent, gw150914EnergyRadiatedTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gw_w24_dimensionlessMassDifference gw_w16_symmetricMassRatio
+    field_simp [hne]
+    ring
+  · rw [hret, Set.mem_Icc]; constructor <;> norm_num
+
+/-- **GW250114 horizon-area doubling deficit (`2 - A_final/A_init = 1/3`) & LIGO BBH catalog relative uncertainty (`1/18`) derived bridge
+    (`gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived`):**
+    1. For every `A_init ≠ 0` and `A_final : ℝ`,
+       `gw_w24_areaDoublingDeficit A_init A_final + gw_w7_relativeAreaGrowth A_init A_final = 1`;
+    2. At the central GW250114 areas (`240000 km², 400000 km²`),
+       `gw_w24_areaDoublingDeficit 240000 400000 = 1 / 3`, and across
+       `Ai ∈ gw250114_initial_total_area.interval`, `Af ∈ gw250114_final_area.interval`,
+       `gw_w24_areaDoublingDeficit Ai Af ∈ Set.Icc (-1 / 27 : ℝ) (7 / 11)`;
+    3. The LIGO BBH catalog relative uncertainty is `(ligo_bbh_count.uncertainty : ℝ) / ligo_bbh_count.value = 1 / 18`;
+    4. `GW250114InitialAreaTest`, `GW250114FinalAreaTest`, `GravitySpeedTest`, and `LigoBBHCountTest`
+       all satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived :
+    (∀ A_init A_final : ℝ, A_init ≠ 0 →
+      gw_w24_areaDoublingDeficit A_init A_final +
+        gw_w7_relativeAreaGrowth A_init A_final = 1) ∧
+    gw_w24_areaDoublingDeficit
+      (gw250114_initial_total_area.value : ℝ) (gw250114_final_area.value : ℝ) = 1 / 3 ∧
+    (∀ Ai ∈ gw250114_initial_total_area.interval, ∀ Af ∈ gw250114_final_area.interval,
+      gw_w24_areaDoublingDeficit Ai Af ∈ Set.Icc (-1 / 27 : ℝ) (7 / 11)) ∧
+    (ligo_bbh_count.uncertainty : ℝ) / (ligo_bbh_count.value : ℝ) = 1 / 18 ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitySpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := LigoBBHCountTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent,
+    gravitySpeedTest_consistent, ligoBBHCountTest_consistent⟩
+  · intro A_init A_final hne
+    unfold gw_w24_areaDoublingDeficit gw_w12_gw250114AreaRatio gw_w7_relativeAreaGrowth
+    field_simp [hne]
+    ring
+  · unfold gw_w24_areaDoublingDeficit gw_w12_gw250114AreaRatio
+    simp [gw250114_initial_total_area, gw250114_final_area]; norm_num
+  · intro Ai hAi Af hAf
+    have hrat := gw_w12_gw250114_area_ratio_and_catalog_propagation_matches_derived.2.2.1 Ai hAi Af hAf
+    rw [Set.mem_Icc] at hrat ⊢
+    unfold gw_w24_areaDoublingDeficit
+    exact ⟨by linarith [hrat.2], by linarith [hrat.1]⟩
+  · simp [ligo_bbh_count]; norm_num
+
 example : gw_w16_symmetricMassRatio
     (gw150914_primary_initial_mass.value : ℝ)
     (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 4225 :=
@@ -1344,10 +1455,15 @@ example : gw_w20_binaryReducedMass
 #check gw_w20_binaryReducedMass
 #check gw_w20_chirpMassFifthPower
 #check gw_w20_initialToFinalAreaFraction
+#check gw_w24_dimensionlessMassDifference
+#check gw_w24_remnantMassRetentionFraction
+#check gw_w24_areaDoublingDeficit
 #check gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived
 #check gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
 #check gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived
 #check gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived
+#check gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_derived
+#check gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived
 
 assert_pure_kernel gw250114_area_growth_matches_derived
 assert_pure_kernel gw170817_lightlike_speed_matches_derived
@@ -1360,6 +1476,8 @@ assert_pure_kernel gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_
 assert_pure_kernel gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
 assert_pure_kernel gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived
 assert_pure_kernel gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived
+assert_pure_kernel gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_derived
+assert_pure_kernel gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived
 
 end PhysProof
 

@@ -622,12 +622,97 @@ theorem sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived :
   · intro g d hg
     exact (Quantum.SorkinDetectorResponse.affine_ideal_zero 1 1 1 g d hg (by linarith [hp6])).2
 
+/-- **Derived inclusion-exclusion pairwise sum identity (`residual + pairAB + pairAC + pairBC = abc - a - b - c + 2·closed`) and 1σ lower-edge headroom
+    (`sorkin_three_residual_pair_decomposition_and_lower_headroom_matches_derived`):**
+    (1) for every `r : Readings`, `r.residual + (r.pairAB + r.pairAC + r.pairBC) = r.abc - r.a - r.b - r.c + 2 * r.closed`,
+    and for `r = ideal 1 1 1`, `r.abc - r.a - r.b - r.c + 2 * r.closed = 6 = r.pairScale`;
+    (2) the 1σ lower-edge headroom above the registered lower bounds is
+    `((sorkin_kappa_kauten2017.value : ℝ) - sorkin_kappa_kauten2017.uncertainty) - (-(1 : ℝ) / 10 ^ 4) = 69 / 10 ^ 6`
+    for Kauten et al. 2017 and
+    `((sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_sinha2010.uncertainty) - (-(1 : ℝ) / 40) = 39 / 2000`
+    for Sinha et al. 2010;
+    (3) both `sorkin_kappa_kauten2017` and `sorkin_kappa_sinha2010` satisfy tight bilateral `.consistentWith`
+    witnesses on their 1σ intervals. -/
+theorem sorkin_three_residual_pair_decomposition_and_lower_headroom_matches_derived :
+    (∀ r : Quantum.SorkinDetectorResponse.Readings,
+      r.residual + (r.pairAB + r.pairAC + r.pairBC) =
+        r.abc - r.a - r.b - r.c + 2 * r.closed) ∧
+    (let r := Quantum.SorkinDetectorResponse.ideal 1 1 1
+     r.abc - r.a - r.b - r.c + 2 * r.closed = 6 ∧
+     r.abc - r.a - r.b - r.c + 2 * r.closed = r.pairScale) ∧
+    ((sorkin_kappa_kauten2017.value : ℝ) - sorkin_kappa_kauten2017.uncertainty) -
+      (-(1 : ℝ) / 10 ^ 4) = 69 / 10 ^ 6 ∧
+    ((sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_sinha2010.uncertainty) -
+      (-(1 : ℝ) / 40) = 39 / 2000 ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-(31 : ℝ) / 10 ^ 6) (31 / 10 ^ 6)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(55 : ℝ) / 10 ^ 4) (183 / 10 ^ 4)) := by
+  have hp6 : (Quantum.SorkinDetectorResponse.ideal 1 1 1).pairScale = 6 :=
+    sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived.2.1
+  refine ⟨fun r => by
+      dsimp [Quantum.SorkinDetectorResponse.Readings.residual,
+        Quantum.SorkinDetectorResponse.Readings.pairAB,
+        Quantum.SorkinDetectorResponse.Readings.pairAC,
+        Quantum.SorkinDetectorResponse.Readings.pairBC]
+      ring,
+    ?_,
+    by norm_num [sorkin_kappa_kauten2017],
+    by norm_num [sorkin_kappa_sinha2010],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sorkin_kappa_kauten2017]) (by norm_num [sorkin_kappa_kauten2017]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sorkin_kappa_sinha2010]) (by norm_num [sorkin_kappa_sinha2010])⟩
+  dsimp only
+  have hval : (Quantum.SorkinDetectorResponse.ideal 1 1 1).abc -
+      (Quantum.SorkinDetectorResponse.ideal 1 1 1).a -
+      (Quantum.SorkinDetectorResponse.ideal 1 1 1).b -
+      (Quantum.SorkinDetectorResponse.ideal 1 1 1).c +
+      2 * (Quantum.SorkinDetectorResponse.ideal 1 1 1).closed = 6 := by
+    norm_num [Quantum.SorkinDetectorResponse.ideal]
+  exact ⟨hval, by linarith [hval, hp6]⟩
+
+/-- **Derived affine pairwise-contrast covariance, Kauten-in-Sinha bound nesting, and central-value shift
+    (`sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived`):**
+    (1) for every `r : Readings` and `g d : ℝ`, background subtraction eliminates `d` from all three
+    pairwise contrasts (`(r.affine g d).pairAB = g * r.pairAB`, `(r.affine g d).pairAC = g * r.pairAC`,
+    `(r.affine g d).pairBC = g * r.pairBC`);
+    (2) the Kauten registered bound `Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4)` is strictly nested
+    inside `sorkin_kappa_sinha2010.interval` (`[-55/10^4, 183/10^4]`), and the central-value shift
+    between Sinha et al. 2010 and Kauten et al. 2017 is `(sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_kauten2017.value = 16 / 2500`;
+    (3) both `SorkinKautenTest` and `SorkinSinhaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived :
+    (∀ (r : Quantum.SorkinDetectorResponse.Readings) (g d : ℝ),
+      (r.affine g d).pairAB = g * r.pairAB ∧
+      (r.affine g d).pairAC = g * r.pairAC ∧
+      (r.affine g d).pairBC = g * r.pairBC) ∧
+    Set.Icc (-(1 : ℝ) / 10 ^ 4) (1 / 10 ^ 4) ⊆ sorkin_kappa_sinha2010.interval ∧
+    (sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_kauten2017.value = 16 / 2500 ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  refine ⟨fun r g d => by
+      dsimp [Quantum.SorkinDetectorResponse.Readings.affine,
+        Quantum.SorkinDetectorResponse.Readings.map,
+        Quantum.SorkinDetectorResponse.Readings.pairAB,
+        Quantum.SorkinDetectorResponse.Readings.pairAC,
+        Quantum.SorkinDetectorResponse.Readings.pairBC]
+      refine ⟨by ring, by ring, by ring⟩,
+    ?_,
+    by norm_num [sorkin_kappa_sinha2010, sorkin_kappa_kauten2017],
+    sorkinKautenTest_consistent,
+    sorkinSinhaTest_consistent⟩
+  intro x hx
+  rw [Set.mem_Icc] at hx
+  rw [Measurement.interval, Set.mem_Icc]
+  norm_num [sorkin_kappa_sinha2010]
+  exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
 #check sorkin_three_background_and_shutter_controls_matches_derived
 #check sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived
 #check sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived
 #check sorkin_three_quadratic_residual_and_headroom_matches_derived
 #check sorkin_three_quadratic_within_sinha_but_excluded_by_kauten_matches_derived
 #check sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived
+#check sorkin_three_residual_pair_decomposition_and_lower_headroom_matches_derived
+#check sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived
 
 end PhysProof
 
@@ -643,3 +728,5 @@ assert_pure_kernel PhysProof.sorkin_three_affine_pairscale_and_resolution_ratio_
 assert_pure_kernel PhysProof.sorkin_three_quadratic_residual_and_headroom_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_quadratic_within_sinha_but_excluded_by_kauten_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_pairscale_decomposition_and_bound_ratio_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_residual_pair_decomposition_and_lower_headroom_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived

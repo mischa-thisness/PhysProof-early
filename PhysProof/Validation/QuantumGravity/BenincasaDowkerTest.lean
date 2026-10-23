@@ -690,6 +690,73 @@ theorem bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
     push_cast at hc₀ hc₁ hc₂
     constructor <;> linarith [hc₀.1, hc₀.2, hc₁.1, hc₁.2, hc₂.1, hc₂.2]
 
+/-- **5-element causal chain (`S = 10`) vs 5-element antichain equivalence & empty-interval step derived bridge
+    (`bd_2d_w24_five_element_chain_and_antichain_equivalence_matches_derived`):**
+    1. For every `N : ℝ`, `bd2dEmptyIntervalAction N = N * (bd_2d_coeff_c0.value : ℝ)` and
+       `bd2dEmptyIntervalAction (N + 1) - bd2dEmptyIntervalAction N = (bd_2d_coeff_c0.value : ℝ)`;
+    2. A 5-element causal chain (`9` layer-0 pairs, `3` layer-1 pairs, `2` layer-2 pairs) has 2D BD action
+       `9 * bdCoefficient 2 0 + 3 * bdCoefficient 2 1 + 2 * bdCoefficient 2 2 = 10 = (bd_2d_chain_action.value : ℝ) + 2 * (bd_2d_coeff_c0.value : ℝ)`,
+       matching a 5-element antichain (`bd2dEmptyIntervalAction 5 = 10`) and lying inside
+       `TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest)` (`[0, 20]`);
+    3. `bd2dEmptyIntervalAction 3 ∈ bd_2d_chain_action.interval`, paired with
+       `BD2DChainActionTest` and `BD2DCoeffC0Test` consistency. -/
+theorem bd_2d_w24_five_element_chain_and_antichain_equivalence_matches_derived :
+    (∀ N : ℝ,
+      bd2dEmptyIntervalAction N = N * (bd_2d_coeff_c0.value : ℝ) ∧
+      bd2dEmptyIntervalAction (N + 1) - bd2dEmptyIntervalAction N = (bd_2d_coeff_c0.value : ℝ)) ∧
+    9 * bdCoefficient 2 0 + 3 * bdCoefficient 2 1 + 2 * bdCoefficient 2 2 =
+      (bd_2d_chain_action.value : ℝ) + 2 * (bd_2d_coeff_c0.value : ℝ) ∧
+    9 * bdCoefficient 2 0 + 3 * bdCoefficient 2 1 + 2 * bdCoefficient 2 2 =
+      bd2dEmptyIntervalAction 5 ∧
+    9 * bdCoefficient 2 0 + 3 * bdCoefficient 2 1 + 2 * bdCoefficient 2 2 ∈
+      TestablePrediction.theoreticalBound (alpha := BD2DChainActionTest) ∧
+    bd2dEmptyIntervalAction 3 ∈ bd_2d_chain_action.interval ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, bd2DChainActionTest_consistent, bd2DCoeffC0Test_consistent⟩
+  · intro N
+    unfold bd2dEmptyIntervalAction
+    simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c0]
+    ring
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action, bd_2d_coeff_c0]; norm_num
+  · unfold bd2dEmptyIntervalAction
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+  · change 9 * bdCoefficient 2 0 + 3 * bdCoefficient 2 1 + 2 * bdCoefficient 2 2 ∈
+      Set.Icc (0 : ℝ) 20
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+  · unfold bd2dEmptyIntervalAction
+    simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+
+/-- **2D Benincasa–Dowker cubic layer moment (`56 = 7 C_2`) and general two-parameter layer combination identity derived bridge
+    (`bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived`):**
+    1. For all `a b : ℝ`, `(a + 2 * b) * bdCoefficient 2 0 + (a + b) * bdCoefficient 2 1 + a * bdCoefficient 2 2 = 2 * a - 4 * b`;
+    2. The third-order layer moment `∑_{k=0}^2 k³ C_k^{(2)} = 0³·2 + 1³·(-8) + 2³·8 = 56`
+       equals `7 * (bd_2d_coeff_c2.value : ℝ)`, and dividing by `7` lands in `bd_2d_coeff_c2.interval`;
+    3. The binomial-weighted sum `bdCoefficient 2 0 + 2 * bdCoefficient 2 1 + bdCoefficient 2 2 = -6`
+       equals `-(bd_2d_chain_action.value : ℝ)`, paired with `BD2DCoeffC1Test`, `BD2DCoeffC2Test`,
+       and `BD2DChainActionTest` consistency. -/
+theorem bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived :
+    (∀ a b : ℝ,
+      (a + 2 * b) * bdCoefficient 2 0 + (a + b) * bdCoefficient 2 1 +
+        a * bdCoefficient 2 2 = 2 * a - 4 * b) ∧
+    (0 : ℝ) ^ 3 * bdCoefficient 2 0 + (1 : ℝ) ^ 3 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 3 * bdCoefficient 2 2 = 7 * (bd_2d_coeff_c2.value : ℝ) ∧
+    ((0 : ℝ) ^ 3 * bdCoefficient 2 0 + (1 : ℝ) ^ 3 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 3 * bdCoefficient 2 2) / 7 ∈ bd_2d_coeff_c2.interval ∧
+    bdCoefficient 2 0 + 2 * bdCoefficient 2 1 + bdCoefficient 2 2 =
+      -(bd_2d_chain_action.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent, bd2DChainActionTest_consistent⟩
+  · intro a b
+    simp [bdCoefficient, bdCoefficient2d]
+    ring
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+
 #check bd_2d_layer_moment_and_truncation_matches_derived
 #check bd_2d_chain_per_pair_scaling_matches_derived
 #check bd_2d_second_layer_moment_and_ratio_matches_derived
@@ -698,6 +765,8 @@ theorem bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
 #check bd_2d_polynomial_generating_identity_matches_derived
 #check bd_2d_w20_four_element_chain_and_diamond_action_matches_derived
 #check bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
+#check bd_2d_w24_five_element_chain_and_antichain_equivalence_matches_derived
+#check bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -719,6 +788,7 @@ assert_pure_kernel bd_2d_three_element_chain_action_matches_derived
 assert_pure_kernel bd_2d_polynomial_generating_identity_matches_derived
 assert_pure_kernel bd_2d_w20_four_element_chain_and_diamond_action_matches_derived
 assert_pure_kernel bd_2d_w20_general_chain_scaling_and_alternating_envelope_matches_derived
+assert_pure_kernel bd_2d_w24_five_element_chain_and_antichain_equivalence_matches_derived
+assert_pure_kernel bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived
 
 end PhysProof
-

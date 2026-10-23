@@ -684,6 +684,65 @@ theorem mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matc
     field_simp [hσ]
     ring
 
+/-- **Affine convex-combination law for `mutation_w4_sigma_offset`, outward band-dilation margin shifts, and canonical `M_Z` / `α_s(M_Z)` upper-to-lower margin ratios (`635 / 531` and `1`) match derived bounds.**
+    Proves that `mutation_w4_sigma_offset (t * m1 + (1 - t) * m2) v σ = t * mutation_w4_sigma_offset m1 v σ + (1 - t) * mutation_w4_sigma_offset m2 v σ`,
+    that outward edge shifts by `δ` add `δ` to both lower and upper margins, and that the upper-to-lower
+    margin ratio is `635 / 531` for `z_boson_mass` in `[88, 95]` and `1` for `alpha_s_mz` in `[0.115, 0.121]`
+    alongside canonical `z_boson_mass` and `alpha_s_mz` consistency. -/
+theorem mutation_s1002_pull_weighted_convex_combination_and_z_alpha_s_margin_ratios_matches_derived :
+    (∀ t m1 m2 v σ : ℚ,
+      mutation_w4_sigma_offset (t * m1 + (1 - t) * m2) v σ =
+        t * mutation_w4_sigma_offset m1 v σ + (1 - t) * mutation_w4_sigma_offset m2 v σ) ∧
+    (∀ lo hi v σ δ : ℚ,
+      mutation_w12_band_lower_margin (lo - δ) v σ =
+        mutation_w12_band_lower_margin lo v σ + δ ∧
+      mutation_w12_band_upper_margin (hi + δ) v σ =
+        mutation_w12_band_upper_margin hi v σ + δ) ∧
+    mutation_w12_band_upper_margin 95 z_boson_mass.value z_boson_mass.uncertainty /
+      mutation_w12_band_lower_margin 88 z_boson_mass.value z_boson_mass.uncertainty = 635 / 531 ∧
+    mutation_w12_band_upper_margin (121 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty /
+      mutation_w12_band_lower_margin (115 / 1000) alpha_s_mz.value alpha_s_mz.uncertainty = 1 ∧
+    z_boson_mass.consistentWith (Set.Icc 88 95) ∧
+    alpha_s_mz.consistentWith (Set.Icc (115 / 1000) (121 / 1000)) := by
+  refine ⟨fun t m1 m2 v σ => by unfold mutation_w4_sigma_offset; ring,
+          fun lo hi v σ δ => ⟨by unfold mutation_w12_band_lower_margin; ring,
+                             by unfold mutation_w12_band_upper_margin; ring⟩,
+          by unfold mutation_w12_band_upper_margin mutation_w12_band_lower_margin; norm_num [z_boson_mass],
+          by unfold mutation_w12_band_upper_margin mutation_w12_band_lower_margin; norm_num [alpha_s_mz],
+          z_boson_mass_consistent,
+          alpha_s_tighter_band_repair_certificate.1⟩
+
+/-- **Inverse uncertainty-rescaling law for `mutation_w4_sigma_offset`, two-uncertainty margin-sum difference (`2(σ₂ - σ₁)`), and canonical `α⁻¹` 1σ margin sum match derived bounds.**
+    Proves that `mutation_w4_sigma_offset m v (c * σ) = c⁻¹ * mutation_w4_sigma_offset m v σ` for `c ≠ 0`,
+    that changing uncertainty from `σ₁` to `σ₂` shifts the total two-sided margin sum by `2 * (σ₂ - σ₁)`,
+    and pins the `alpha_inverse_codata2022` margin sum inside `[137.03, 137.04]` alongside positive
+    canonical consistency of `proton_mass_mev`, `electron_mass_mev`, and `alpha_inverse_codata2022`. -/
+theorem mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_matches_derived :
+    (∀ c m v σ : ℚ, c ≠ 0 →
+      mutation_w4_sigma_offset m v (c * σ) = c⁻¹ * mutation_w4_sigma_offset m v σ) ∧
+    (∀ lo hi v σ₁ σ₂ : ℚ,
+      (mutation_w12_band_lower_margin lo v σ₁ + mutation_w12_band_upper_margin hi v σ₁) -
+        (mutation_w12_band_lower_margin lo v σ₂ + mutation_w12_band_upper_margin hi v σ₂) =
+        2 * (σ₂ - σ₁)) ∧
+    mutation_w12_band_lower_margin (13703 / 100) alpha_inverse_codata2022.value
+        alpha_inverse_codata2022.uncertainty +
+      mutation_w12_band_upper_margin (13704 / 100) alpha_inverse_codata2022.value
+        alpha_inverse_codata2022.uncertainty =
+      1 / 100 - 2 * alpha_inverse_codata2022.uncertainty ∧
+    proton_mass_mev.consistentWith (Set.Icc 900 980) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc ((13703 : ℝ) / 100) (13704 / 100)) := by
+  refine ⟨?_,
+          fun lo hi v σ₁ σ₂ => by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          by unfold mutation_w12_band_lower_margin mutation_w12_band_upper_margin; ring,
+          proton_mass_consistent,
+          electron_mass_consistent,
+          by rw [Measurement.consistentWith_Icc_iff]
+             refine ⟨?_, ?_⟩ <;> simp [alpha_inverse_codata2022] <;> norm_num⟩
+  intro c m v σ _
+  unfold mutation_w4_sigma_offset
+  ring
+
 #check mutation_w4_sigma_offset
 #check mutation_w12_band_upper_margin
 #check mutation_w12_band_lower_margin
@@ -698,6 +757,8 @@ theorem mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matc
 #check mutation_w15_relative_uncertainty_and_additive_pull_matches_derived
 #check mutation_s998_margin_difference_symmetry_and_canonical_z_alpha_s_slacks_matches_derived
 #check mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived
+#check mutation_s1002_pull_weighted_convex_combination_and_z_alpha_s_margin_ratios_matches_derived
+#check mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_matches_derived
 
 assert_pure_kernel mutation_z_and_alpha_rejection_matches_derived
 assert_pure_kernel mutation_unit_and_sign_rejection_matches_derived
@@ -710,6 +771,8 @@ assert_pure_kernel mutation_w15_band_width_decomposition_and_pull_skew_matches_d
 assert_pure_kernel mutation_w15_relative_uncertainty_and_additive_pull_matches_derived
 assert_pure_kernel mutation_s998_margin_difference_symmetry_and_canonical_z_alpha_s_slacks_matches_derived
 assert_pure_kernel mutation_s998_pull_midpoint_interpolation_and_baryon_lepton_margins_matches_derived
+assert_pure_kernel mutation_s1002_pull_weighted_convex_combination_and_z_alpha_s_margin_ratios_matches_derived
+assert_pure_kernel mutation_s1002_uncertainty_rescaling_law_and_codata_alpha_inv_margins_matches_derived
 
 end PhysProof
 

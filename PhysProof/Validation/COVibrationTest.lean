@@ -527,9 +527,79 @@ theorem covib_w20_birge_sponer_dissociation_scale_and_overtone_ratio_matches_der
   · unfold covib_w20_birgeSponerDissociation_cm1; rw [Set.mem_Icc]; constructor <;> norm_num
   · unfold covib_dunhamInterval; rw [Set.mem_Icc]; constructor <;> norm_num
 
+/-! ## Session 1002: Dunham term second difference (`-2 ω_e x_e`), dimensionless anharmonicity `x_e`, Birge–Sponer cutoff quantum number `v_max`, and `v = 0 → 4` third overtone derived bridges -/
+
+/-- **Dimensionless Morse/Dunham anharmonicity parameter**
+    `x_e = ω_e x_e / ω_e`. -/
+noncomputable def covib_w24_anharmonicityParameter (ω_e ω_e_x_e : ℝ) : ℝ :=
+  ω_e_x_e / ω_e
+
+/-- **Birge–Sponer linear dissociation cutoff vibrational quantum number**
+    `v_max = ω_e / (2 ω_e x_e) - 1`, at which the extrapolated vibrational spacing
+    `ω_e - 2 ω_e x_e (v_max + 1)` vanishes. -/
+noncomputable def covib_w24_birgeSponerCutoffQuantumNumber (ω_e ω_e_x_e : ℝ) : ℝ :=
+  ω_e / (2 * ω_e_x_e) - 1
+
+/-- **Dunham term second difference `-2 ω_e x_e`, zero-point anharmonic ratio `1 - x_e / 2`, and ¹²C¹⁶O `x_e` bracket match derived formulas.**
+    Proves that the second difference `G(v + 2) - 2 G(v + 1) + G(v)` of `covib_w20_dunhamTerm`
+    is identically `-2 ω_e x_e`, the ratio `G(0) / E_HO(0)` equals `1 - x_e / 2` for `ω_e ≠ 0`,
+    and for ¹²C¹⁶O `x_e = 1328831 / 216981358 ∈ [0.00612, 0.00613]`. -/
+theorem covib_w24_dunham_term_second_difference_and_zpe_fraction_matches_derived :
+    (∀ (ω_e ω_e_x_e : ℝ) (v : ℕ),
+      covib_w20_dunhamTerm ω_e ω_e_x_e (v + 2) -
+        2 * covib_w20_dunhamTerm ω_e ω_e_x_e (v + 1) +
+        covib_w20_dunhamTerm ω_e ω_e_x_e v = -2 * ω_e_x_e) ∧
+    (∀ ω_e ω_e_x_e : ℝ, ω_e ≠ 0 →
+      covib_w20_dunhamTerm ω_e ω_e_x_e 0 / HO_level ω_e 0 =
+        1 - covib_w24_anharmonicityParameter ω_e ω_e_x_e / 2) ∧
+    covib_w24_anharmonicityParameter (216981358 / 100000) (1328831 / 100000) =
+      1328831 / 216981358 ∧
+    covib_w24_anharmonicityParameter (216981358 / 100000) (1328831 / 100000) ∈
+      Set.Icc (612 / 100000 : ℝ) (613 / 100000) ∧
+    co_vibrational_spacing_ratio.consistentWith (Set.Icc (985 / 1000 : ℝ) (99 / 100)) := by
+  refine ⟨?_, ?_, ?_, ?_, co_spacing_ratio_within_anharmonic_band⟩
+  · intro ω_e ω_e_x_e v
+    unfold covib_w20_dunhamTerm
+    push_cast
+    ring
+  · intro ω_e ω_e_x_e hne
+    unfold covib_w20_dunhamTerm HO_level covib_w24_anharmonicityParameter
+    push_cast
+    field_simp [hne]
+    ring
+  · unfold covib_w24_anharmonicityParameter; norm_num
+  · unfold covib_w24_anharmonicityParameter; rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Birge–Sponer cutoff quantum number `v_max ≈ 80.64` and `v = 0 → 4` third overtone wavenumber (`8413.48812 cm⁻¹`) match derived formulas.**
+    Proves that `ω_e - 2 ω_e x_e (v_max + 1) = 0` for `ω_e_x_e ≠ 0`, `G(4) - G(0) = 4 ω_e - 20 ω_e x_e`,
+    evaluates the ¹²C¹⁶O third overtone `G(4) - G(0) = 210337203 / 25000 cm⁻¹`, brackets
+    `v_max ∈ [80, 81]`, and confirms refutation of the harmonic band. -/
+theorem covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ, ω_e_x_e ≠ 0 →
+      ω_e - 2 * ω_e_x_e * (covib_w24_birgeSponerCutoffQuantumNumber ω_e ω_e_x_e + 1) = 0) ∧
+    (∀ ω_e ω_e_x_e : ℝ,
+      covib_w20_dunhamTerm ω_e ω_e_x_e 4 - covib_w20_dunhamTerm ω_e ω_e_x_e 0 =
+        4 * ω_e - 20 * ω_e_x_e) ∧
+    covib_w20_dunhamTerm (216981358 / 100000) (1328831 / 100000) 4 -
+      covib_w20_dunhamTerm (216981358 / 100000) (1328831 / 100000) 0 =
+      210337203 / 25000 ∧
+    covib_w24_birgeSponerCutoffQuantumNumber (216981358 / 100000) (1328831 / 100000) ∈
+      Set.Icc (80 : ℝ) 81 ∧
+    ¬ co_vibrational_spacing_ratio.consistentWith (Set.Icc (999 / 1000 : ℝ) (1001 / 1000)) := by
+  refine ⟨?_, ?_, ?_, ?_, co_spacing_ratio_not_consistent_with_harmonic⟩
+  · intro ω_e ω_e_x_e hne
+    unfold covib_w24_birgeSponerCutoffQuantumNumber
+    field_simp [hne]
+    ring
+  · intro ω_e ω_e_x_e; unfold covib_w20_dunhamTerm; push_cast; ring
+  · unfold covib_w20_dunhamTerm; norm_num
+  · unfold covib_w24_birgeSponerCutoffQuantumNumber; rw [Set.mem_Icc]; constructor <;> norm_num
+
 #check covib_dunhamInterval
 #check covib_w20_dunhamTerm
 #check covib_w20_birgeSponerDissociation_cm1
+#check covib_w24_anharmonicityParameter
+#check covib_w24_birgeSponerCutoffQuantumNumber
 #check covib_dunham_ratio_matches_derived
 #check covib_anharmonic_deficit_matches_derived
 #check covib_second_difference_and_intervals_matches_derived
@@ -540,6 +610,8 @@ theorem covib_w20_birge_sponer_dissociation_scale_and_overtone_ratio_matches_der
 #check covib_w15_anharmonic_band_margins_and_multi_step_ladder_matches_derived
 #check covib_w20_dunham_term_energy_and_zpe_matches_derived
 #check covib_w20_birge_sponer_dissociation_scale_and_overtone_ratio_matches_derived
+#check covib_w24_dunham_term_second_difference_and_zpe_fraction_matches_derived
+#check covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -562,6 +634,8 @@ assert_pure_kernel covib_w15_second_overtone_and_three_point_linearity_matches_d
 assert_pure_kernel covib_w15_anharmonic_band_margins_and_multi_step_ladder_matches_derived
 assert_pure_kernel covib_w20_dunham_term_energy_and_zpe_matches_derived
 assert_pure_kernel covib_w20_birge_sponer_dissociation_scale_and_overtone_ratio_matches_derived
+assert_pure_kernel covib_w24_dunham_term_second_difference_and_zpe_fraction_matches_derived
+assert_pure_kernel covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
 
 end PhysProof
 
