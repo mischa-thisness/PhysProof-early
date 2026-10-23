@@ -1,0 +1,82 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:29PM INF 0 commits scanned.
+7:29PM INF scanned ~9563138 bytes (9.56 MB) in 16.4s
+7:29PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  fe4f6fd4 → 8461be36).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/orthogonalizing-spectral-evolution-2026-10-22 3560fd3f5] Record checked spectral-model evidence and clarify survival amplitude
+ 39 files changed, 51041 insertions(+), 1 deletion(-)
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/.gitignore
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build.py
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build01-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build01-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build01.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build02-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build02-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build02.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build03-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build03-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build03.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build04-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build04-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build04.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build05-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build05-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build05.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build06-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build06-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build06.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build07-inputs.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build07-result.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/build07.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/final-prose-correction.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/independent-review.md
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/peer-bound-review.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/plan.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/report.md
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-axiom-discharge.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-axiom-discharge.stderr
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-conditional-form.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-conditional-form.stderr
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-exfalso-vacuous.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-exfalso-vacuous.stderr
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-unused-hypothesis.json
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/scan-unused-hypothesis.stderr
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/source-commit.log
+ create mode 100644 META/orthogonalizing-spectral-evolution-2026-10-22/source-push.log
