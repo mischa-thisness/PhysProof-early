@@ -125,3 +125,34 @@ Canonical startup records were preserved in signed commit
 `b7c313373b84e69752ecddb8195e5ac49de3ec27`, then merged here. Source was unchanged
 by that records snapshot; the baseline full build and dashboard smoke receipts
 remain separate from the upcoming combined result.
+
+
+## Combined verification at the frozen source commit
+
+The full wrapper build passed at `6d540dc3eb83e7ab34ae3e81e5104ccf62ac022a`:
+9226 jobs, 634.98 seconds, source/config fingerprints unchanged. The final
+root lint reported zero errors in 29161 declarations plus 27171 generated
+ones across six linters. All root imports and the new retired-axiom guard
+were checked. This is a full local incremental build, not an independent
+kernel replay. [Source-bound receipt](combined-full-build.json).
+
+The normal dashboard bundle built successfully. Local dashboard smoke passed
+all hard assertions with one soft warning after supplying the isolated
+checkout's dependency cache and generated bundle. Both session SVGs passed
+strict twin/sketch smoke and were rendered for visual inspection. The four
+scoped honesty detectors found zero findings in all seven construction
+modules. [Smoke receipt](dashboard-smoke.json), [detectors](scoped-honesty.json).
+
+The independent Codex reviewer also checked both last leaves at their exact
+submitted SHAs, verified source hashes and the KG Fourier coefficient, and
+found no blocking issue. That review did not rerun compilation.
+
+The final code/prose-aware source inventory contains104 axioms across908
+modules, with exactly one approved deletion and no added axioms. The baseline
+105-row ledger remains the historical starting point; the new inventory and
+this follow-up record the delta. [Current inventory](current-axiom-inventory.json).
+
+Canonical landing and publication are subsequent steps, not implied by these
+checks. Atlas preflight found a pre-existing gzip budget failure; its retained
+old published binary differs from the failure-report input. Installed-tool
+compression experiments found no improvement, so no cap was weakened.

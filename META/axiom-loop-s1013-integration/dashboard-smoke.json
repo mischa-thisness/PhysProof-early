@@ -1,0 +1,16 @@
+{
+  "author": "Codex axiom loop integrator",
+  "at": "2026-10-23T23:48:34.199426+00:00",
+  "source_commit": "6d540dc3eb83e7ab34ae3e81e5104ccf62ac022a",
+  "bundle_command": "cd dashboard && npm run build",
+  "bundle_exit": 0,
+  "smoke_command": "node tests/dashboard-smoke.js",
+  "smoke_exit": 0,
+  "result": "All hard assertions passed; one soft D3 fallback warning. Atlas UI fallback and no page errors checked. This is local smoke, not live publication.",
+  "earlier_setup_failures": [
+    "First attempt: private checkout lacked puppeteer. Installed dependency directories copied by reflink from canonical lockfile-installed caches; no package changes.",
+    "Second attempt: Worker dist/index.js was absent. Normal npm build generated it; third smoke attempt passed."
+  ],
+  "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/integration-dashboard-smoke-built.log",
+  "log_sha256": "5cf23d69fce3096fdbb367667367276c7af0a8d77fe3c0d7201af42e8d92df01"
+}
