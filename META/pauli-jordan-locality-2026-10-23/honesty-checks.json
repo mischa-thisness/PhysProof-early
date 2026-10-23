@@ -1,0 +1,54 @@
+[
+  {
+    "detector": "conditional-form",
+    "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scan_scope": "PhysProof/Physics/QFT/FreeField",
+    "reported_scope": "PhysProof/Physics/QFT/FreeField/PauliJordan.lean",
+    "scan_stats": {
+      "total_theorems": 712,
+      "conditional_count": 0,
+      "tautological_count": 0,
+      "done_counted": 0,
+      "done_counted_undisclosed": 0,
+      "done_counted_allowlisted": 0
+    },
+    "conditional_form": [],
+    "tautological": [],
+    "undisclosed": [],
+    "allowlisted": []
+  },
+  {
+    "detector": "axiom-discharge",
+    "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scan_scope": "PhysProof/Physics/QFT/FreeField",
+    "reported_scope": "PhysProof/Physics/QFT/FreeField/PauliJordan.lean",
+    "scan_stats": null,
+    "findings": []
+  },
+  {
+    "detector": "exfalso-vacuous",
+    "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scan_scope": "PhysProof/Physics/QFT/FreeField",
+    "reported_scope": "PhysProof/Physics/QFT/FreeField/PauliJordan.lean",
+    "scan_stats": null,
+    "findings": []
+  },
+  {
+    "detector": "unused-hypothesis",
+    "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scan_scope": "PhysProof/Physics/QFT/FreeField",
+    "reported_scope": "PhysProof/Physics/QFT/FreeField/PauliJordan.lean",
+    "scan_stats": {
+      "total_findings": 6,
+      "findings_with_3plus": 0,
+      "high_confidence": 0,
+      "low_confidence": 6,
+      "high_confidence_3plus": 0
+    },
+    "findings": []
+  }
+]

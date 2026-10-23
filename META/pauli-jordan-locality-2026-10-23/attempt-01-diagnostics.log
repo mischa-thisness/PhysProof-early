@@ -1,0 +1,143 @@
+✖ [8343/8343] Building PhysProof.Physics.QFT.FreeField.PauliJordan (27s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:86:46: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  RCLike.im (∫ (x : EuclideanSpace ℝ (Fin 3)), massShellRestrictionFn m hm f x ∂massShellMeasure m hm)
+in the target expression
+  2 * (∫ (p : EuclideanSpace ℝ (Fin 3)), massShellRestrictionFn m hm f p ∂massShellMeasure m hm).im =
+    2 * ∫ (a : EuclideanSpace ℝ (Fin 3)), (massShellRestrictionFn m hm f a).im ∂massShellMeasure m hm
+
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+⊢ 2 * (∫ (p : EuclideanSpace ℝ (Fin 3)), massShellRestrictionFn m hm f p ∂massShellMeasure m hm).im =
+    2 * ∫ (a : EuclideanSpace ℝ (Fin 3)), (massShellRestrictionFn m hm f a).im ∂massShellMeasure m hm
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:123:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝓕⁻ (fun x ↦ ?f ((PoincareFourierAction.lorentzEuclidean Λ).symm (x - ?a))) ?p
+in the target expression
+  𝓕⁻ (fun x ↦ ↑(f ((PoincareFourierAction.lorentzEuclidean Λ).symm (x - 0)))) (massShellEmbed m hm p) =
+    𝓕⁻ (fun x ↦ ↑(f x)) (massShellEmbed m hm (MassShellLorentz.shellMap m (MassShellLorentz.transposeLorentz Λ) p))
+
+m : ℝ
+hm : 0 < m
+Λ : RestrictedLorentzGroup
+f : SchwartzSpace4
+p : Momentum
+hFourier : ∀ (q : SchwartzSpace4) (z : Position), (𝓕⁻ (toComplexSchwartz q)) z = 𝓕⁻ (fun x ↦ ↑(q x)) z
+hfun : (fun x ↦ ↑(((lorentzPullback Λ) f) x)) = fun x ↦ ↑(f ((PoincareFourierAction.lorentzEuclidean Λ).symm (x - 0)))
+⊢ 𝓕⁻ (fun x ↦ ↑(f ((PoincareFourierAction.lorentzEuclidean Λ).symm (x - 0)))) (massShellEmbed m hm p) =
+    𝓕⁻ (fun x ↦ ↑(f x)) (massShellEmbed m hm (MassShellLorentz.shellMap m (MassShellLorentz.transposeLorentz Λ) p))
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:189:2: Type mismatch
+  inverseFourier_neg_eq_conj f (massShellEmbed m hm p)
+has type
+  (𝓕⁻ (toComplexSchwartz f)) (-massShellEmbed m hm p) =
+    (starRingEnd ℂ) ((𝓕⁻ (toComplexSchwartz f)) (massShellEmbed m hm p))
+but is expected to have type
+  𝓕⁻ (⇑(toComplexSchwartz f)) ((LinearIsometryEquiv.neg ℝ) (massShellEmbed m hm p)) =
+    (starRingEnd ℂ) ((𝓕⁻ (toComplexSchwartz f)) (massShellEmbed m hm p))
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:233:74: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(∫ (x : ?m.71), ?m.76 x ∂?m.73)
+in the target expression
+  ∫ (t : Position),
+      ((ContinuousLinearMap.mul ℂ ℂ) ((toComplexSchwartz (reflect f)) t)) ((toComplexSchwartz g) (z - t)) =
+    ↑(∫ (x : EuclideanSpace ℝ (Fin 4)), f (-x) * g (z - x))
+
+f g : SchwartzSpace4
+z : Position
+⊢ ∫ (t : Position),
+      ((ContinuousLinearMap.mul ℂ ℂ) ((toComplexSchwartz (reflect f)) t)) ((toComplexSchwartz g) (z - t)) =
+    ↑(∫ (x : EuclideanSpace ℝ (Fin 4)), f (-x) * g (z - x))
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:266:43: unsolved goals
+m : ℝ
+hm : 0 < m
+f g : SchwartzSpace4
+p : Momentum
+⊢ (starRingEnd ℂ) (massShellRestrictionFn m hm f p) * massShellRestrictionFn m hm g p =
+    (starRingEnd ℂ) ((𝓕⁻ (toComplexSchwartz f)) (massShellEmbed m hm p)) *
+      (𝓕⁻ (toComplexSchwartz g)) (massShellEmbed m hm p)
+warning: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:279:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:285:2: unsolved goals
+case pos
+f g : SchwartzSpace4
+z : Position
+hz : (correlation f g) z ≠ 0
+h : ∀ (x : Position), f x ≠ 0 → g (z + x) = 0
+x : EuclideanSpace ℝ (Fin 4)
+hx : f (-x) = 0
+⊢ 0 = 0 x
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:286:2: unsolved goals
+case neg
+f g : SchwartzSpace4
+z : Position
+hz : (correlation f g) z ≠ 0
+h : ∀ (x : Position), f x ≠ 0 → g (z + x) = 0
+x : EuclideanSpace ℝ (Fin 4)
+hx : ¬f (-x) = 0
+⊢ 0 = 0 x
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:303:2: Type mismatch: After simplification, term
+  h
+ has type
+  minkowskiMetric.mulVec (-z.ofLp) ⬝ᵥ z.ofLp < 0
+but is expected to have type
+  0 < minkowskiMetric.mulVec z.ofLp ⬝ᵥ z.ofLp
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:315:18: Function expected at
+  massShellRestriction m hm f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:316:7: Function expected at
+  massShellRestriction m hm g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:329:5: Function expected at
+  massShellRestriction m hm f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:330:5: Function expected at
+  massShellRestriction m hm g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:362:0: PhysProof.PauliJordan.restrictionCLM (m : ℝ) (hm : 0 < m) : SchwartzSpace4 →L[ℝ] SchwartzMap Momentum ℂ
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:363:0: PhysProof.PauliJordan.distribution (m : ℝ) (hm : 0 < m) : SchwartzSpace4 →L[ℝ] ℝ
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:364:0: PhysProof.PauliJordan.distribution_correlation (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+  (distribution m hm) (correlation f g) = 2 * (inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)).im
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:365:0: PhysProof.PauliJordan.antisymmetric_inner_eq_integral (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+  inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g) -
+      inner ℂ (massShellRestriction m hm g) (massShellRestriction m hm f) =
+    ∫ (p : EuclideanSpace ℝ (Fin 3)),
+      (starRingEnd ℂ) (massShellRestrictionFn m hm f p) * massShellRestrictionFn m hm g p -
+        (starRingEnd ℂ) (massShellRestrictionFn m hm g p) * massShellRestrictionFn m hm f p ∂massShellMeasure m hm
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:385:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_eq_integral_im' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:386:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:387:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:388:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:390:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_reflect' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:391:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_reflect' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:395:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.complexCorrelation_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:396:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.toComplex_correlation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:398:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_correlation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:399:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.correlation_ne_zero_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:400:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.correlation_spacelike' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:401:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_correlation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:402:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_product_integrable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:403:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_inner_eq_integral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:404:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.antisymmetric_inner_eq_integral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordan
+error: build failed
