@@ -1,0 +1,13 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean	2026-10-19 08:42:57.949482309 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean	2026-10-19 09:56:45.551902801 -0600
+@@ -146,7 +146,9 @@
+     · change (flip bind zeroMachine.step)^[n + 1]
+         (some (initList zeroMachine ((natBits n).map id))) =
+           some (haltList zeroMachine ((List.replicate (2 * n) false).map id))
+-      simpa only [List.map_id] using (zeroCleanTrace n).iterate_eq
++      rw [List.map_id (α := zeroMachine.Γ zeroMachine.k₀) (natBits n),
++        List.map_id (α := zeroMachine.Γ zeroMachine.k₁) (List.replicate (α := Bool) (2 * n) false)]
++      exact (zeroCleanTrace n).iterate_eq
+     · simp [natBits]
+ 
+ example : Trace (TM2.step subtractProgram) 3

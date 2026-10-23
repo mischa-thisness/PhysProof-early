@@ -1,0 +1,23 @@
+--- PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean	2026-10-19 08:42:57.948204023 -0600
++++ .scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean	2026-10-21 16:25:04.532461898 -0600
+@@ -81,8 +81,8 @@
+   outputsFun bits := by
+     refine { steps := headerSteps bits, evals_in_steps := ?_, steps_le_m := ?_ }
+     · change (flip bind stripHeaderMachine.step)^[headerSteps bits]
+-        (some (initList stripHeaderMachine (bits.map id))) =
+-          some (haltList stripHeaderMachine ((stripHeader bits).map id))
++        (some (initList stripHeaderMachine (bits.map id : List Bool))) =
++          some (haltList stripHeaderMachine ((stripHeader bits).map id : List Bool))
+       simpa only [List.map_id] using (stripHeader_trace bits).iterate_eq
+     · simpa using headerSteps_le bits
+ 
+@@ -109,7 +109,8 @@
+     toTM2ComputableAux := c.toTM2ComputableAux
+     time := c.time
+     outputsFun := fun p => by
+-      simpa only [Function.comp_apply, stripHeader_pairBits] using c.outputsFun (pairBits p) }
++      simpa only [Function.comp_apply, stripHeader_pairBits, id_eq] using
++        c.outputsFun (pairBits p) }
+ 
+ 
+ /-- Original NP has a finite-alphabet framed verifier when its exact-length

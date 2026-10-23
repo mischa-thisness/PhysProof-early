@@ -1,0 +1,12 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean	2026-10-19 08:42:55.998474468 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean	2026-10-21 16:30:01.218947526 -0600
+@@ -159,7 +159,8 @@
+   induction n with
+   | zero => simp [count]
+   | succ n ih =>
+-    simp only [count, constantSample, ih, Nat.cast_add, Nat.cast_one]
++    rw [show constantSample (n+1) b = (b, constantSample n b) from rfl]
++    simp only [count, ih, Nat.cast_add, Nat.cast_one]
+     split_ifs <;> ring
+ 
+ def correlatedMSE (p : ℝ) (n : ℕ) (estimator : Sample n → ℝ) (truth : ℝ) : ℝ :=

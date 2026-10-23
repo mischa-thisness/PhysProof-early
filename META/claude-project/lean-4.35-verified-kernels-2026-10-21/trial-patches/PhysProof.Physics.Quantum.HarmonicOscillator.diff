@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/HarmonicOscillator.lean	2026-10-19 08:42:56.004474492 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/HarmonicOscillator.lean	2026-10-21 16:05:15.518338513 -0600
+@@ -240,7 +240,7 @@
+   have h1 : HasDerivAt (fun (y : ℝ) => (↑y : ℂ)) 1 x := by
+     have := Complex.ofRealCLM.hasDerivAt (x := x)
+     rwa [show Complex.ofRealCLM 1 = (1 : ℂ) from rfl] at this
+-  simpa [one_mul] using h1.mul hψ.hasDerivAt
++  simpa [one_mul] using h1.fun_mul hψ.hasDerivAt
+ 
+ /-- The position-momentum commutation relation: [x̂, p̂]ψ(x) = iψ(x).
+     This is the fundamental CCR in position representation. -/

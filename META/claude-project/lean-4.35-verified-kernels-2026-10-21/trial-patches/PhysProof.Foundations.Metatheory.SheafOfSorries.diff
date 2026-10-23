@@ -1,0 +1,20 @@
+--- PhysProof/Foundations/Metatheory/SheafOfSorries.lean	2026-10-19 08:42:58.137483065 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Metatheory/SheafOfSorries.lean	2026-10-19 09:49:03.551640548 -0600
+@@ -318,7 +318,7 @@
+     ?_, CechSet.TriangleWitness.h1Nontrivial_triangle⟩
+   unfold H1CechBlocked
+   refine iff_of_true CechSet.TriangleWitness.h1Nontrivial_triangle ?_
+-  exact ⟨"a", by decide,
++  exact ⟨"a", List.Mem.head _,
+     ("blocked_exhibit", ProofKind.specified), by simp, rfl⟩
+ 
+ /-- **Satisfiability of the Ĥ² correspondence — degenerate instance,
+@@ -373,7 +373,7 @@
+     CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron⟩
+   unfold H2CechCornucopia
+   refine iff_of_true CechSet.TetrahedronWitness.h2Nontrivial_tetrahedron ?_
+-  exact ⟨"a", by decide,
++  exact ⟨"a", List.Mem.head _,
+     ("cornucopia_exhibit", ProofKind.axiomDischarged), by simp, rfl⟩
+ 
+ -- ─────────────────────────────────────────────────────────────────

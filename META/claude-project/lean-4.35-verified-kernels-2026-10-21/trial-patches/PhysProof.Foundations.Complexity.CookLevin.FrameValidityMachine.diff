@@ -1,0 +1,118 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean	2026-10-19 08:42:57.948204023 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean	2026-10-19 09:29:55.793832666 -0600
+@@ -137,10 +137,8 @@
+       (haltList machine [accepted]) := by
+   induction bits with
+   | nil =>
+-    convert Trace.cons (clearInputEnd counter accepted)
+-      (clearCounterTrace counter accepted) using 1
+-    simp only [List.length_nil]
+-    omega
++    rw [List.length_nil, Nat.zero_add]
++    exact Trace.cons (clearInputEnd counter accepted) (clearCounterTrace counter accepted)
+   | cons b bits ih =>
+     simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       Trace.cons (clearInputCons b bits counter accepted) ih
+@@ -176,6 +174,7 @@
+   have header := headerTrace word.length (word ++ rest) []
+   simp only [List.append_nil] at header
+   have h := header.trans ((takeTrace word rest).trans (cleanupTrace rest [] true))
++  change Trace (TM2.step program) _ _ _
+   simpa [pairBits, natBits, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h
+ 
+ /-- A header with no terminating false bit is rejected. -/
+@@ -187,10 +186,11 @@
+     simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       Trace.cons (headerEmpty counter) (cleanupTrace [] counter false)
+   | succ n ih =>
+-    convert Trace.cons (headerTrue (List.replicate n true) counter)
+-      (ih (true :: counter)) using 1
+-    simp only [List.length_cons]
+-    omega
++    have e : 2 * (n + 1) + counter.length + 3 = 2 * n + (true :: counter).length + 3 + 1 := by
++      simp only [List.length_cons]
++      omega
++    rw [e]
++    exact Trace.cons (headerTrue (List.replicate n true) counter) (ih (true :: counter))
+ 
+ /-- Exhausting the input before its declared first-word length is rejected. -/
+ theorem shortTakeTrace (bits : List Bool) (extra : ℕ) :
+@@ -203,8 +203,15 @@
+       Trace.cons (takeMissing true (List.replicate extra true))
+         (cleanupTrace [] (List.replicate extra true) false)
+   | cons b bits ih =>
+-    simpa [List.replicate_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+-      Trace.cons (takeCons b true bits (List.replicate (bits.length + extra + 1) true)) ih
++    have e1 : (b :: bits).length + extra + 3 = bits.length + extra + 3 + 1 := by
++      simp only [List.length_cons]
++      omega
++    have e2 : List.replicate ((b :: bits).length + extra + 1) true =
++        true :: List.replicate (bits.length + extra + 1) true := by
++      rw [List.length_cons, show bits.length + 1 + extra + 1 = bits.length + extra + 1 + 1 by omega,
++        List.replicate_succ]
++    rw [e1, e2]
++    exact Trace.cons (takeCons b true bits (List.replicate (bits.length + extra + 1) true)) ih
+ 
+ /-- Short payloads, including false data bits, cannot pass the parser. -/
+ theorem shortTrace (n : ℕ) (bits : List Bool) (h : bits.length < n) :
+@@ -217,8 +224,9 @@
+   have take := shortTakeTrace bits (n - bits.length - 1)
+   rw [← hn] at take
+   have run := header.trans take
+-  convert run using 1
+-  omega
++  have e : 2 * n + 3 = n + 1 + (bits.length + (n - bits.length - 1) + 3) := by omega
++  rw [e]
++  exact run
+ 
+ theorem noHeader_eq (bits : List Bool) (h : readHeader bits = none) :
+     bits = List.replicate bits.length true := by
+@@ -240,9 +248,11 @@
+   cases he : readHeader bits with
+   | none =>
+     refine ⟨2 * bits.length + 3, le_rfl, ?_⟩
++    have ha : (unpairBits bits).isSome = false := by simp [unpairBits, he]
++    rw [ha]
+     have run := noHeaderTrace bits.length []
+-    simpa only [List.length_nil, Nat.add_zero, ← noHeader_eq bits he,
+-      ← initCfg, unpairBits, he, Option.bind_none, Option.isSome_none] using run
++    rw [List.length_nil, Nat.add_zero, ← noHeader_eq bits he, ← initCfg] at run
++    exact run
+   | some p =>
+     rcases p with ⟨n, rest⟩
+     have hs := CertificatePadding.readHeader_sound bits n rest he
+@@ -276,10 +286,11 @@
+     have trace := (Classical.choose_spec (allTrace bits)).2
+     refine { steps := steps, evals_in_steps := ?_, steps_le_m := ?_ }
+     · change (flip bind machine.step)^[steps]
+-        (some (initList machine (bits.map id))) =
+-          some (haltList machine ([(unpairBits bits).isSome].map id))
+-      simpa only [List.map_id] using trace.iterate_eq
+-    · simpa using bound
++        (some (initList machine (bits.map id : List Bool))) =
++          some (haltList machine ([(unpairBits bits).isSome].map id : List Bool))
++      rw [List.map_id, List.map_id]
++      exact trace.iterate_eq
++    · simpa [steps] using bound
+ 
+ theorem finiteAlphabet : FiniteAlphabet machine := by
+   intro k
+@@ -290,12 +301,14 @@
+     (haltList machine [false]) := shortTrace 2 [true] (by decide)
+ example : Trace machine.step 7 (initList machine [true, true])
+     (haltList machine [false]) := by
+-  rw [initCfg]
+-  exact noHeaderTrace 2 []
++  have h := noHeaderTrace 2 []
++  rw [← initCfg] at h
++  exact h
+ example : Trace machine.step 3 (initList machine [])
+     (haltList machine [false]) := by
+-  rw [initCfg]
+-  exact noHeaderTrace 0 []
++  have h := noHeaderTrace 0 []
++  rw [← initCfg] at h
++  exact h
+ example : Trace machine.step 7 (initList machine [true, false, false, true])
+     (haltList machine [true]) := validTrace [false] [true]
+ 

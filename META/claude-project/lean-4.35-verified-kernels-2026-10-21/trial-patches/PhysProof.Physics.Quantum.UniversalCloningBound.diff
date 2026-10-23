@@ -1,0 +1,48 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/UniversalCloningBound.lean	2026-10-19 08:42:56.010474516 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/UniversalCloningBound.lean	2026-10-21 16:14:12.134620265 -0600
+@@ -85,6 +85,7 @@
+     pauliInput s = (pauliWeight s : ℂ) •
+       vecMulVec (pauliVector s) (star (pauliVector s)) := by
+   ext i j
++  rw [Matrix.smul_apply, Matrix.vecMulVec_apply]
+   fin_cases s <;> fin_cases i <;> fin_cases j <;>
+     norm_num [pauliInput, pauliWeight, pauliVector, Matrix.vecMulVec_apply,
+       Matrix.smul_apply] <;> ring
+@@ -166,9 +167,11 @@
+     _ = ((MatrixMap.of_choi_matrix C.choi) P * O).trace := by
+       rw [CPTPMap.choi, MatrixMap.choi_map_inv]
+     _ = _ := by
+-      simp only [MatrixMap.of_choi_matrix, Matrix.trace, Matrix.diag,
++      have hof : ∀ X b₁ b₂, MatrixMap.of_choi_matrix C.choi X b₁ b₂ =
++          ∑ a₁, ∑ a₂, X a₁ a₂ * C.choi (b₁, a₁) (b₂, a₂) := fun _ _ _ => rfl
++      simp only [hof, Matrix.trace, Matrix.diag,
+         Matrix.mul_apply, Matrix.kronecker_apply, Matrix.transpose_apply,
+-        Fintype.sum_prod_type, Fin.sum_univ_two, LinearMap.coe_mk, AddHom.coe_mk]
++        Fintype.sum_prod_type, Fin.sum_univ_two]
+       ring
+ 
+ /-- The operational six-state score equals the Choi linear functional. -/
+@@ -251,7 +254,10 @@
+   change (((MatrixMap.of_choi_matrix bhChoi) P) *
+     (P ⊗ₖ (1 : QMatrix))).trace.re = _
+   congr 1
+-  norm_num [bhChoi, bhChoiVector, MatrixMap.of_choi_matrix,
++  have hof : ∀ X b₁ b₂, MatrixMap.of_choi_matrix bhChoi X b₁ b₂ =
++      ∑ a₁, ∑ a₂, X a₁ a₂ * bhChoi (b₁, a₁) (b₂, a₂) := fun _ _ _ => rfl
++  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, hof]
++  norm_num [bhChoi, bhChoiVector,
+     Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.kronecker_apply,
+     Fintype.sum_prod_type, Fin.sum_univ_two, LinearMap.coe_mk, AddHom.coe_mk,
+     Matrix.sum_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, map_ofNat]
+@@ -264,7 +270,10 @@
+   change (((MatrixMap.of_choi_matrix bhChoi) P) *
+     ((1 : QMatrix) ⊗ₖ P)).trace.re = _
+   congr 1
+-  norm_num [bhChoi, bhChoiVector, MatrixMap.of_choi_matrix,
++  have hof : ∀ X b₁ b₂, MatrixMap.of_choi_matrix bhChoi X b₁ b₂ =
++      ∑ a₁, ∑ a₂, X a₁ a₂ * bhChoi (b₁, a₁) (b₂, a₂) := fun _ _ _ => rfl
++  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, hof]
++  norm_num [bhChoi, bhChoiVector,
+     Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.kronecker_apply,
+     Fintype.sum_prod_type, Fin.sum_univ_two, LinearMap.coe_mk, AddHom.coe_mk,
+     Matrix.sum_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, map_ofNat]

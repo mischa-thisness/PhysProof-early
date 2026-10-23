@@ -1,0 +1,172 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean	2026-10-19 08:42:57.948204023 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean	2026-10-19 10:38:09.778845068 -0600
+@@ -212,9 +212,8 @@
+       (cfg 2 bits scratch output []) (haltList machine (true :: (scratch.reverse ++ output))) := by
+   induction bits with
+   | nil =>
+-    convert Trace.cons (discardEnd scratch output) (restoreTrace scratch output) using 1
+-    simp only [List.length_nil]
+-    omega
++    rw [List.length_nil, Nat.zero_add]
++    exact Trace.cons (discardEnd scratch output) (restoreTrace scratch output)
+   | cons b bits ih =>
+     simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       Trace.cons (discardCons b bits scratch output) ih
+@@ -231,9 +230,8 @@
+       (cfg 5 [] scratch [] counter) (haltList machine [false]) := by
+   induction counter with
+   | nil =>
+-    convert Trace.cons (rejectCounterEnd scratch) (rejectScratchTrace scratch) using 1
+-    simp only [List.length_nil]
+-    omega
++    rw [List.length_nil, Nat.zero_add]
++    exact Trace.cons (rejectCounterEnd scratch) (rejectScratchTrace scratch)
+   | cons b counter ih =>
+     simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       Trace.cons (rejectCounterCons b scratch counter) ih
+@@ -243,9 +241,8 @@
+       (cfg 4 bits scratch [] counter) (haltList machine [false]) := by
+   induction bits with
+   | nil =>
+-    convert Trace.cons (rejectInputEnd scratch counter) (rejectCounterTrace scratch counter) using 1
+-    simp only [List.length_nil]
+-    omega
++    rw [List.length_nil, Nat.zero_add]
++    exact Trace.cons (rejectInputEnd scratch counter) (rejectCounterTrace scratch counter)
+   | cons b bits ih =>
+     simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
+       Trace.cons (rejectInputCons b bits scratch counter) ih
+@@ -274,7 +271,7 @@
+   induction word generalizing scratch with
+   | nil => exact .cons (takeDone rest scratch output) (.refl _)
+   | cons b word ih =>
+-    simpa [List.reverse_cons, List.append_assoc] using
++    simpa [List.reverse_cons, List.append_assoc, List.replicate_succ] using
+       Trace.cons (takeCons b true (word ++ rest) scratch output _) (ih (b :: scratch))
+ 
+ theorem validTrace (word rest : List Bool) :
+@@ -287,7 +284,11 @@
+   simp only [List.append_nil] at take
+   have h := header.trans (take.trans (discardTrace rest word.reverse []))
+   simp only [List.length_reverse, List.reverse_reverse, List.append_nil] at h
+-  convert h using 1 <;> first | omega | simp only [pairBits, List.append_assoc]
++  have e : 3 * word.length + rest.length + 4 =
++      word.length + 1 + (word.length + 1 + (rest.length + word.length + 2)) := by omega
++  rw [e]
++  simp only [pairBits, List.append_assoc, outputBits]
++  exact h
+ 
+ theorem noHeaderTrace (n : ℕ) (counter : List Bool) :
+     Trace (TM2.step program) (2 * n + counter.length + 4)
+@@ -296,10 +297,11 @@
+   | zero =>
+     exact Trace.cons (headerEmpty [] counter) (rejectTrace [] [] counter)
+   | succ n ih =>
+-    convert Trace.cons (headerTrue (List.replicate n true) [] [] counter)
+-      (ih (true :: counter)) using 1
+-    simp only [List.length_cons]
+-    omega
++    have e : 2 * (n + 1) + counter.length + 4 = 2 * n + (true :: counter).length + 4 + 1 := by
++      simp only [List.length_cons]
++      omega
++    rw [e]
++    exact Trace.cons (headerTrue (List.replicate n true) [] [] counter) (ih (true :: counter))
+ 
+ theorem shortTakeTrace (bits scratch : List Bool) (extra : ℕ) :
+     Trace (TM2.step program) (2 * bits.length + extra + scratch.length + 4)
+@@ -316,10 +318,13 @@
+       rw [show (b :: bits).length + extra + 1 = (bits.length + extra + 1) + 1 by
+         simp only [List.length_cons]; omega, List.replicate_succ]
+     rw [hk]
+-    convert Trace.cons (takeCons b true bits scratch []
+-      (List.replicate (bits.length + extra + 1) true)) (ih (b :: scratch)) using 1
+-    simp only [List.length_cons]
+-    omega
++    have e : 2 * (b :: bits).length + extra + scratch.length + 4 =
++        2 * bits.length + extra + (b :: scratch).length + 4 + 1 := by
++      simp only [List.length_cons]
++      omega
++    rw [e]
++    exact Trace.cons (takeCons b true bits scratch []
++      (List.replicate (bits.length + extra + 1) true)) (ih (b :: scratch))
+ 
+ theorem shortTrace (n : ℕ) (bits : List Bool) (h : bits.length < n) :
+     Trace machine.step (2 * n + bits.length + 4) (initList machine (natBits n ++ bits))
+@@ -331,9 +336,11 @@
+   have take := shortTakeTrace bits [] (n - bits.length - 1)
+   rw [← hn] at take
+   have run := header.trans take
+-  convert run using 1
+-  simp only [List.length_nil]
+-  omega
++  simp only [List.length_nil, Nat.add_zero] at run
++  have e : 2 * n + bits.length + 4 = n + 1 + (2 * bits.length + (n - bits.length - 1) + 4) := by
++    omega
++  rw [e]
++  exact run
+ 
+ /-- The decoder implements its total Option-valued specification on every input. -/
+ theorem allTrace (bits : List Bool) :
+@@ -343,10 +350,13 @@
+   cases he : readHeader bits with
+   | none =>
+     refine ⟨2 * bits.length + 4, le_rfl, ?_⟩
++    have hd : CertificatePadding.decode bits = none := by
++      simp [CertificatePadding.decode, unpairBits, he]
++    rw [hd]
+     have run := noHeaderTrace bits.length []
+-    simpa only [List.length_nil, Nat.add_zero, ← FrameValidityMachine.noHeader_eq bits he,
+-      ← initCfg, CertificatePadding.decode, unpairBits, he, Option.bind_none,
+-      Option.map_none, outputBits] using run
++    rw [List.length_nil, Nat.add_zero, ← FrameValidityMachine.noHeader_eq bits he,
++      ← initCfg] at run
++    exact run
+   | some p =>
+     rcases p with ⟨n, rest⟩
+     have hs := CertificatePadding.readHeader_sound bits n rest he
+@@ -371,7 +381,9 @@
+       · have hd : CertificatePadding.decode bits = none := by
+           simp [CertificatePadding.decode, unpairBits, he, hn]
+         rw [hd]
+-        simpa only [← hs, outputBits] using shortTrace n rest (by omega)
++        have run := shortTrace n rest (by omega)
++        rw [← hs] at run
++        exact run
+ 
+ noncomputable def computableInPolyTime :
+     TM2ComputableInPolyTime id outputBits CertificatePadding.decode where
+@@ -385,10 +397,11 @@
+     have trace := (Classical.choose_spec (allTrace bits)).2
+     refine { steps := steps, evals_in_steps := ?_, steps_le_m := ?_ }
+     · change (flip bind machine.step)^[steps]
+-        (some (initList machine (bits.map id))) =
+-          some (haltList machine ((outputBits (CertificatePadding.decode bits)).map id))
+-      simpa only [List.map_id] using trace.iterate_eq
+-    · simpa using bound
++        (some (initList machine (bits.map id : List Bool))) =
++          some (haltList machine ((outputBits (CertificatePadding.decode bits)).map id : List Bool))
++      rw [List.map_id, List.map_id]
++      exact trace.iterate_eq
++    · simpa [steps] using bound
+ 
+ theorem finiteAlphabet : FiniteAlphabet machine := by
+   intro k
+@@ -423,12 +436,14 @@
+     (haltList machine [false]) := shortTrace 2 [true] (by decide)
+ example : Trace machine.step 8 (initList machine [true, true])
+     (haltList machine [false]) := by
+-  rw [initCfg]
+-  exact noHeaderTrace 2 []
++  have h := noHeaderTrace 2 []
++  rw [← initCfg] at h
++  exact h
+ example : Trace machine.step 4 (initList machine [])
+     (haltList machine [false]) := by
+-  rw [initCfg]
+-  exact noHeaderTrace 0 []
++  have h := noHeaderTrace 0 []
++  rw [← initCfg] at h
++  exact h
+ example : Trace machine.step 8 (initList machine [true, false, false, true])
+     (haltList machine [true, false]) := validTrace [false] [true]
+ example : Trace machine.step 4 (initList machine [false])

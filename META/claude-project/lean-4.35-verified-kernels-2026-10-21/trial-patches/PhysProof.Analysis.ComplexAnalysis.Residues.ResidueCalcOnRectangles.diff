@@ -1,0 +1,27 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean	2026-10-19 08:42:57.927482221 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean	2026-10-21 16:24:47.321115388 -0600
+@@ -640,7 +640,8 @@
+       hcont.norm.isBoundedUnder_le.isBigO_one ℂ
+     have hbig_ne : dslope g p =O[nhdsWithin p {p}ᶜ] (1 : ℂ → ℂ) :=
+       IsBigO.mono hbig inf_le_left
+-    simpa [slope] using hbig_ne.congr' (dslope_eventuallyEq_slope_nhdsNE (f := g) (a := p)) .rfl
++    simpa [slope_fun_def, smul_eq_mul, vsub_eq_sub] using
++      hbig_ne.congr' (dslope_eventuallyEq_slope_nhdsNE (f := g) (a := p)) .rfl
+   refine hdslope.congr' ?_ .rfl
+   filter_upwards [hg_eq, self_mem_nhdsWithin] with z hz hz_ne
+   simp [hz, hres, div_eq_mul_inv, sub_eq_add_neg]; ring
+@@ -748,10 +749,10 @@
+   have h_eq : {s : ℂ | f s = fNF s} ∈ Filter.codiscreteWithin R := by
+     simpa [Filter.EventuallyEq, Filter.Eventually, fNF] using
+       (toMeromorphicNFOn_eqOn_codiscrete (f := f) (U := R) f_mero)
+-  have hbot := HIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_left_im z w)
+-  have htop := HIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_right_im z w)
+-  have hright := VIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_right_re z w)
+-  have hleft := VIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_left_re z w)
++  have hbot := HIntegral_congr_codiscreteWithin h_eq (fun _ hx ↦ mapsTo_rectangle_left_im z w hx)
++  have htop := HIntegral_congr_codiscreteWithin h_eq (fun _ hx ↦ mapsTo_rectangle_right_im z w hx)
++  have hright := VIntegral_congr_codiscreteWithin h_eq (fun _ hx ↦ mapsTo_rectangle_right_re z w hx)
++  have hleft := VIntegral_congr_codiscreteWithin h_eq (fun _ hx ↦ mapsTo_rectangle_left_re z w hx)
+   unfold RectangleIntegral'; congr 1; unfold RectangleIntegral
+   rw [hbot, htop, hright, hleft]
+ 

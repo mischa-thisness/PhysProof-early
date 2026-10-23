@@ -1,0 +1,56 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean	2026-10-19 08:42:58.144483093 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean	2026-10-19 09:13:40.548398521 -0600
+@@ -135,6 +135,7 @@
+ 
+ import Mathlib.Analysis.ODE.PicardLindelof
+ import Mathlib.Analysis.ODE.Gronwall
++import Mathlib.Analysis.ODE.ExistUnique
+ import Mathlib.Analysis.Calculus.TangentCone.Real
+ import Mathlib.Analysis.Calculus.Deriv.Basic
+ import Mathlib.Analysis.Calculus.Deriv.Add
+@@ -506,7 +507,7 @@
+       intro t ht
+       have ht' : t ∈ Set.Icc (0 : ℝ) 1 := ⟨ht.1, ht.2.le⟩
+       have hd : HasDerivWithinAt (fun t => f t - g t) 0 (Set.Icc (0 : ℝ) 1) t := by
+-        simpa using (hf t ht').sub (hg t ht')
++        simpa using (hf t ht').fun_sub (hg t ht')
+       exact hd.derivWithin (uniqueDiffOn_Icc_zero_one t ht')
+   intro x hx
+   have hx0 := hconst x hx
+@@ -889,7 +890,7 @@
+ example : HasDerivWithinAt
+     (fun u : ℝ => if u ≤ (1/2 : ℝ) then u else u) (1 : ℝ)
+     (Set.Icc (0 : ℝ) 1) (1/2 : ℝ) := by
+-  simpa using hasDerivWithinAt_id ((1 : ℝ)/2) (Set.Icc (0:ℝ) 1)
++  simpa using (hasDerivAt_id' ((1 : ℝ)/2)).hasDerivWithinAt (s := Set.Icc (0:ℝ) 1)
+ 
+ /-- **Shifted FTC witness for the abelian lift.** For a continuous drift, the primitive
+     `u ↦ c + ∫ₛᵘ liftField` solves the abelian horizontal-lift ODE `ġ = liftField t` at
+@@ -1245,7 +1246,7 @@
+   · -- sup-norm bound: `‖A t x‖ ≤ M‖x‖ ≤ M(‖x₀‖ + a)` on the ball
+     intro t ht x hx
+     have hxb : ‖x‖ ≤ ‖x₀‖ + av := by
+-      have hd : dist x x₀ ≤ av := by simpa using hx
++      have hd : dist x x₀ ≤ av := hx
+       have h1 : ‖x - x₀‖ ≤ av := by rwa [dist_eq_norm] at hd
+       have h2 : ‖x‖ - ‖x₀‖ ≤ ‖x - x₀‖ := norm_sub_norm_le x x₀
+       linarith
+@@ -1502,8 +1503,7 @@
+     hcont₂ (hright g₂ hg₂) (fun t _ => Set.mem_univ _) h0
+   -- the state-Lipschitz constant of `x ↦ −(A t) x` is `‖A t‖₊`, weakened to `M`
+   have hlip : LipschitzWith ‖A t‖₊ (fun x : E => -(A t x)) := by
+-    have h := (-(A t)).lipschitz
+-    simpa [ContinuousLinearMap.neg_apply, nnnorm_neg] using h
++    exact (A t).lipschitz.neg
+   exact (hlip.weaken (by exact_mod_cast hA t ht)).lipschitzOnWith
+ 
+ /-- **Existence AND uniqueness of the chart-local linear horizontal lift on `[a,b]`.**
+@@ -1685,7 +1685,7 @@
+     rw [h10, hc]
+     linarith
+   · have h1 : HasDerivAt (fun u : ℝ => -(10 * u)) (-10) t := by
+-      simpa using ((hasDerivAt_id t).const_mul (10 : ℝ)).neg
++      simpa using ((hasDerivAt_id' t).const_mul (10 : ℝ)).fun_neg
+     have h2 := (h1.exp.const_mul g₀).hasDerivWithinAt (s := Set.Icc (0 : ℝ) 1)
+     convert h2 using 1
+     simp; ring

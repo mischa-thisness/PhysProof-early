@@ -1,0 +1,42 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/QFT/Axioms/PoincareGroup.lean	2026-10-19 08:42:55.967474344 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/QFT/Axioms/PoincareGroup.lean	2026-10-19 09:11:59.376731238 -0600
+@@ -658,7 +658,7 @@
+   · -- M is symmetric
+     ext i j
+     have hη := minkowskiMetric_symm
+-    simp only [hM_def, transpose_apply, sub_apply, mul_apply, Fin.sum_univ_four]
++    simp only [hM_def, transpose_apply, Matrix.sub_apply, mul_apply, Fin.sum_univ_four]
+     fin_cases i <;> fin_cases j <;> simp_all (config := { decide := true }) <;> ring
+   · -- x^T M x = 0 for all x
+     intro x
+@@ -707,7 +707,7 @@
+   have hdet : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
+     have := A.prop; rw [det_fin_two] at this; exact this
+   ext i j
+-  simp only [mul_apply, Fin.sum_univ_two, smul_apply, smul_eq_mul, sub_apply, one_apply]
++  simp only [mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul, Matrix.sub_apply, one_apply]
+   fin_cases i <;> fin_cases j <;> simp (config := { decide := true })
+   · linear_combination -hdet
+   · ring
+@@ -744,7 +744,7 @@
+     have expand : (A.val + 1) * (A.val + 1) = A.val * A.val + A.val + A.val + 1 := by
+       simp [Matrix.add_mul, Matrix.mul_add]; abel
+     rw [expand, hCH, add_smul]
+-    ext i j; simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, one_apply]; ring
++    ext i j; simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, one_apply]; ring
+   rw [hAI_sq, smul_smul, inv_mul_cancel₀ htr, one_smul]
+ 
+ /-- For a square B * B, det(Λ(B * B)) = det(Λ(B))² = 1. -/
+@@ -1090,10 +1090,10 @@
+ theorem jostPath_continuous : Continuous jostPath := by
+   unfold jostPath
+   refine Continuous.add ?_ ?_
+-  · refine Continuous.smul ?_ continuous_const
++  · refine Continuous.fun_smul ?_ continuous_const
+     refine Complex.continuous_ofReal.comp ?_
+     exact Real.continuous_cos.comp (continuous_id.mul continuous_const)
+-  · refine Continuous.smul ?_ continuous_const
++  · refine Continuous.fun_smul ?_ continuous_const
+     refine Complex.continuous_ofReal.comp ?_
+     exact Real.continuous_sin.comp (continuous_id.mul continuous_const)
+ 

@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/UnboundedOperator/Adjoint.lean	2026-10-19 08:42:57.933482245 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/UnboundedOperator/Adjoint.lean	2026-10-19 10:01:04.894086568 -0600
+@@ -528,7 +528,7 @@
+       -- T.toFun ⟨↑v, hmem⟩ = choose = T*.toFun v by hsa.2
+       rw [← hv]
+       have hmem' : (↑(⟨↑v, hmem⟩ : T.domain) : H) ∈ T.adjointDomain := by
+-        convert v.property using 1
++        exact v.property
+       exact Prod.ext rfl (hsa.2 ⟨↑v, hmem⟩ hmem').symm
+   rw [hset]
+   exact adjoint_isClosed T hclosable

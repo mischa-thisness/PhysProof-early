@@ -1,0 +1,42 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean	2026-10-19 08:42:57.926482217 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean	2026-10-19 09:40:25.205218470 -0600
+@@ -5,6 +5,7 @@
+ PhysProof changes: namespace/imports and compatibility with the local Mathlib pin.
+ Retained upstream notices are in NOTICE.md; see LICENSES/Apache-2.0.txt.
+ -/
++import Mathlib.Analysis.Analytic.Order
+ import Mathlib.Analysis.CStarAlgebra.Classes
+ import Mathlib.Analysis.Complex.CauchyIntegral
+ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+@@ -106,7 +107,11 @@
+                 rw [← pow_add, show j + j = 2 * j by omega, pow_mul]
+                 norm_num
+       rw [hsum]
+-      simpa [partialLogSum] using
++      have hfun : partialLogSum (m + 1) = -(logTaylor (m + 1 + 1) ∘ Neg.neg) := by
++        funext w
++        simp [partialLogSum]
++      rw [hfun]
++      simpa using
+         (((hasDerivAt_logTaylor (m + 1) (-z)).comp z (hasDerivAt_neg z)).neg)
+ 
+ lemma differentiable_partialLogSum (m : ℕ) :
+@@ -306,8 +311,7 @@
+ 
+ lemma differentiable_weierstrassFactor (m : ℕ) :
+     Differentiable ℂ (fun z : ℂ => weierstrassFactor m z) := by
+-  simpa [weierstrassFactor] using
+-    ((differentiable_const (c := (1 : ℂ))).sub differentiable_id).mul
++  exact ((differentiable_const (c := (1 : ℂ))).sub differentiable_id).mul
+       (differentiable_exp.comp (differentiable_partialLogSum m))
+ 
+ theorem analyticOrderAt_weierstrassFactor_div_self (m : ℕ) {a : ℂ} (ha : a ≠ 0) :
+@@ -477,7 +481,7 @@
+     have hdiv : z / a = 1 := by
+       exact (sub_eq_zero.mp hzero).symm
+     exact hz ((div_eq_one_iff_eq ha).1 hdiv)
+-  rw [hE, logDeriv_mul z hf (exp_ne_zero (z / a)) (by fun_prop) (by fun_prop)]
++  rw [hE, logDeriv_fun_mul z hf (exp_ne_zero (z / a)) (by fun_prop) (by fun_prop)]
+   have hleft : logDeriv (fun w : ℂ => 1 - w / a) z = 1 / (z - a) := by
+     rw [logDeriv_apply]
+     have hderiv : deriv (fun w : ℂ => 1 - w / a) z = -(1 / a) := by

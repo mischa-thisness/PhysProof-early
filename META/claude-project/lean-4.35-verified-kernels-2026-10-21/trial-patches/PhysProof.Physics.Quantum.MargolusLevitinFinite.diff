@@ -1,0 +1,26 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean	2026-10-19 08:42:56.006474500 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/MargolusLevitinFinite.lean	2026-10-19 09:38:00.131936591 -0600
+@@ -71,8 +71,10 @@
+   · let f : ℝ → ℝ := fun y => Real.cos y - 1 + 2 / Real.pi * (y + Real.sin y)
+     have hd (y : ℝ) : HasDerivAt f
+         (-Real.sin y + 2 / Real.pi * (1 + Real.cos y)) y := by
+-      simpa [f] using ((Real.hasDerivAt_cos y).sub_const 1).add
++      have h := ((Real.hasDerivAt_cos y).sub_const 1).add
+         (((hasDerivAt_id y).add (Real.hasDerivAt_sin y)).const_mul (2 / Real.pi))
++      convert h using 1
++      funext z; simp [f]
+     have hanti : AntitoneOn f (Icc (Real.pi / 2) Real.pi) := by
+       apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _)
+         (fun y _ => (hd y).continuousAt.continuousWithinAt)
+@@ -193,8 +195,9 @@
+     simpa using hr.ofReal_comp.mul_const Complex.I
+   have h := hphase.cexp.const_mul (ψ i)
+   convert h using 1
+-  simp only [evolve]
+-  ring
++  · simp only [evolve]
++  · simp only [evolve]
++    ring
+ 
+ /-- The spectral overlap is the actual Hilbert-space inner product. -/
+ theorem inner_evolve {ι : Type*} [Fintype ι]

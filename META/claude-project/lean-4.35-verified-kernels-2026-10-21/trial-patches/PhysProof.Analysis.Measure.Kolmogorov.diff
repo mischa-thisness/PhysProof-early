@@ -1,0 +1,29 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/Measure/Kolmogorov.lean	2026-10-19 08:42:57.930482233 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/Measure/Kolmogorov.lean	2026-10-19 09:44:36.998969665 -0600
+@@ -8,6 +8,7 @@
+ This file retains its Apache-2.0 provenance; it is not relicensed as CC0.
+ -/
+ 
++import Mathlib.Analysis.Real.Cardinality
+ import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
+ import Mathlib.MeasureTheory.Constructions.Polish.Basic
+ import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
+@@ -170,7 +171,8 @@
+     (A : Finset (I × ℕ)) : IsProbabilityMeasure (bitFamily e P A) :=
+   by
+     unfold bitFamily
+-    exact Measure.isProbabilityMeasure_map (measurable_extract e A).aemeasurable
++    exact (Measure.isProbabilityMeasure_map_iff (measurable_extract e A).aemeasurable).mpr
++      inferInstance
+ 
+ /-- Consistent coordinate marginals induce consistent binary marginals. -/
+ lemma bitFamily_projective (e : E ≃ᵐ (ℕ → Bool))
+@@ -313,7 +315,7 @@
+     ∃ μ : ProbabilityMeasure (I → E),
+       IsProjectiveLimit (α := fun _ : I => E) (μ : Measure (I → E)) P := by
+   obtain ⟨μ, hμ⟩ := exists_bit_limit e P hP
+-  refine ⟨μ.map (encodeEquiv e I).symm.measurable.aemeasurable, ?_⟩
++  refine ⟨μ.map (encodeEquiv e I).symm, ?_⟩
+   exact decoded_isProjectiveLimit e P hP (μ : Measure _) hμ
+ 
+ /-- Kolmogorov extension for real coordinates, without countability of the index set. -/

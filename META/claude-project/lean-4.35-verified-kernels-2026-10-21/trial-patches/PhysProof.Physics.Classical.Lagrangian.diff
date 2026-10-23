@@ -1,0 +1,20 @@
+--- PhysProof/Physics/Classical/Lagrangian.lean	2026-10-19 08:42:55.957474303 -0600
++++ .scratch/port-v435/src/PhysProof/Physics/Classical/Lagrangian.lean	2026-10-19 09:47:42.533573835 -0600
+@@ -420,7 +420,7 @@
+         ((fderiv ℝ Φ (qt, vt)).comp (ContinuousLinearMap.inl ℝ ℝ ℝ)) qt := by
+       have := HasFDerivAt.comp qt hL.differentiableAt.hasFDerivAt
+         (hasFDerivAt_prodMk_left (𝕜 := ℝ) qt vt)
+-      simpa only [Function.comp_def] using this
++      exact this
+     rw [show ((ηt, (0 : ℝ)) : ℝ × ℝ) = ContinuousLinearMap.inl ℝ ℝ ℝ ηt from by
+       simp [ContinuousLinearMap.inl_apply]]
+     rw [← ContinuousLinearMap.comp_apply, h1.fderiv.symm]; exact fderiv_eq_deriv_mul
+@@ -428,7 +428,7 @@
+         ((fderiv ℝ Φ (qt, vt)).comp (ContinuousLinearMap.inr ℝ ℝ ℝ)) vt := by
+       have := HasFDerivAt.comp vt hL.differentiableAt.hasFDerivAt
+         (hasFDerivAt_prodMk_right (𝕜 := ℝ) qt vt)
+-      simpa only [Function.comp_def] using this
++      exact this
+     rw [show (((0 : ℝ), v't) : ℝ × ℝ) = ContinuousLinearMap.inr ℝ ℝ ℝ v't from by
+       simp [ContinuousLinearMap.inr_apply]]
+     rw [← ContinuousLinearMap.comp_apply, h2.fderiv.symm]; exact fderiv_eq_deriv_mul

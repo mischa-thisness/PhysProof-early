@@ -1,0 +1,62 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean	2026-10-19 08:42:57.948204023 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean	2026-10-21 16:10:42.483073455 -0600
+@@ -102,7 +102,7 @@
+   have h := BitTransfer.fromTapes (0 : Fin 4) 1 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (3 : Fin 7) (some 4) code rfl
+     (cfg (some 3) word [] output header).stk ()
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -112,7 +112,7 @@
+   have h := BitTransfer.fromTapes (1 : Fin 4) 2 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (4 : Fin 7) (some 5) code rfl
+     (cfg (some 4) [] scratch output header).stk ()
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -122,7 +122,7 @@
+   have h := BitTransfer.fromTapes (3 : Fin 4) 1 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (5 : Fin 7) (some 6) code rfl
+     (cfg (some 5) [] [] output header).stk ()
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -132,7 +132,7 @@
+   have h := BitTransfer.fromTapes (1 : Fin 4) 2 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (6 : Fin 7) (none) code rfl
+     (cfg (some 6) [] scratch output []).stk ()
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -141,13 +141,13 @@
+     machine.initialCfg bits = cfg (some 0) bits [] [] [] := by
+   apply cfg_ext <;> try rfl
+   funext k
+-  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
++  fin_cases k <;> first | rfl | exact List.map_id bits
+ 
+ theorem finalCfg_eq (bits : List Bool) :
+     machine.finalCfg bits = cfg none [] [] bits [] := by
+   apply cfg_ext <;> try rfl
+   funext k
+-  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
++  fin_cases k <;> first | rfl | exact List.map_id bits
+ 
+ theorem duplicateTrace (word : List Bool) :
+     Trace machine.step (6 * word.length + 9)
+@@ -162,6 +162,7 @@
+   have h := Trace.cons (startStep word)
+     (h1.trans (h2.trans (h3.trans (h4.trans (h5.trans h6)))))
+   rw [initialCfg_eq, finalCfg_eq]
++  change Trace (TM2.step code) _ _ _
+   convert h using 1
+   · simp [natBits]; omega
+   · simp [pairBits, List.append_assoc]

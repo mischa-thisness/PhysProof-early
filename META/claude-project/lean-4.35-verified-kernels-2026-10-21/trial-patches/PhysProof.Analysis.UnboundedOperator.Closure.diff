@@ -1,0 +1,14 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/UnboundedOperator/Closure.lean	2026-10-19 08:42:57.936482257 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/UnboundedOperator/Closure.lean	2026-10-21 16:34:27.525391036 -0600
+@@ -175,9 +175,8 @@
+     have hxfd : (↑x : H) ∈ f.adjoint.domain := by rw [hdomeq]; exact x.property
+     have hfa := LinearPMap.adjoint_isFormalAdjoint hd ⟨↑x, hxfd⟩ ⟨v, hv⟩
+     have hval : f.adjoint ⟨↑x, hxfd⟩ = f.toFun x := by
+-      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property),
+-        LinearPMap.toFun_eq_coe]
+-      congr
++      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property)]
++      rfl
+     rw [← hspec]
+     show @inner ℂ H _ (↑x : H) (f.toFun ⟨v, hv⟩) = @inner ℂ H _ (f.toFun x) (↑v)
+     rw [LinearPMap.toFun_eq_coe, ← hfa, hval]

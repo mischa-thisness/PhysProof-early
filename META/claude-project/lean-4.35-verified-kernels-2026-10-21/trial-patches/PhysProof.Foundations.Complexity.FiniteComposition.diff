@@ -1,0 +1,18 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/FiniteComposition.lean	2026-10-19 08:42:57.950482313 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/FiniteComposition.lean	2026-10-19 09:51:54.579647174 -0600
+@@ -211,6 +211,7 @@
+         simp only [Function.update_self]
+         exact (List.map_id x).symm
+       · simp [Function.update_of_ne h, Function.update_of_ne (mt Sum.inl.inj h)]
++        rfl
+     · simp
+   label := Sum.inl
+   halted := some (phaseLabel M N false)
+@@ -241,6 +242,7 @@
+         exact (List.map_id x).symm
+       · simp [Function.update_of_ne h,
+           Function.update_of_ne (mt (fun e => Sum.inr.inj (Sum.inr.inj e)) h)]
++        rfl
+   label l := .inr (.inr l)
+   halted := none
+   stop := .halt

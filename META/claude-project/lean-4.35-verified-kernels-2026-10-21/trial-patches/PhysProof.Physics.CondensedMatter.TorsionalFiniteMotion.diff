@@ -1,0 +1,18 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean	2026-10-19 08:42:55.960474315 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean	2026-10-21 16:22:13.098283478 -0600
+@@ -137,6 +137,7 @@
+   have h := (((hasDerivAt_id s).sub_const z).const_mul g).const_add F0
+   have hq := ((((hasDerivAt_id s).sub_const z).pow 2).const_mul q).div_const 2
+   convert h.add hq using 1
++  · rfl
+   simp
+   ring
+ 
+@@ -146,6 +147,7 @@
+     funext (fun t => (quadratic_force_derivative F0 g q z t).deriv)
+   rw [he]
+   convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1
++  · rfl
+   simp
+ 
+ theorem quadratic_regularity (F0 g q z : ℝ) : ContDiff ℝ 2 (quadraticForce F0 g q z) := by

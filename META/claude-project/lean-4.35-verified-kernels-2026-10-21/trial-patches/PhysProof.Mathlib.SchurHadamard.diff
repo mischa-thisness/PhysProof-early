@@ -1,0 +1,157 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Mathlib/SchurHadamard.lean	2026-10-19 08:42:55.955474295 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Mathlib/SchurHadamard.lean	2026-10-19 09:39:07.839457427 -0600
+@@ -76,23 +76,24 @@
+ /-!
+ # Schur product theorem for the Hadamard product (backport of Mathlib PR #37297)
+ 
+-PhysProof is pinned to Mathlib `v4.30.0-rc1`, which does not yet contain
+-[Mathlib PR #37297](https://github.com/leanprover-community/mathlib4/pull/37297)
+-"Schur product theorem for Hadamard product" by TJHeeringa. This file mirrors
+-that PR verbatim so the result can be used inside PhysProof.
+-
+-## Main results
+-
+-* `Matrix.IsHermitian.hadamard` — the Hadamard product preserves Hermitian-ness.
+-* `Matrix.dotProduct_hadamard_mulVec_eq_kronecker` — rewrites a Hadamard
+-  sandwich as a Kronecker sandwich between "vectorized diagonals".
+-* `Matrix.star_dotProduct_hadamard_mulVec_eq_kronecker` — `star`-variant.
+-* `Matrix.PosSemidef.hadamard` — Schur product theorem (positive semidefinite).
+-* `Matrix.PosDef.hadamard` — Schur product theorem (positive definite).
+-
+-Once PhysProof moves to a Mathlib pin that includes PR #37297, this file
+-can be deleted and every downstream import swapped to
+-`Mathlib.Analysis.Matrix.Order`.
++Mathlib PR #37297 "Schur product theorem for Hadamard product" by TJHeeringa has
++landed upstream. From the Mathlib pin that contains it onwards, this file declares
++nothing: every name it used to backport is declared by Mathlib itself and reaches
++downstream modules through the imports above.
++
++## Where the backported names now live
++
++* `Matrix.map_diagonal_star` — `Mathlib.LinearAlgebra.Matrix.ConjTranspose`.
++* `Matrix.IsHermitian.hadamard` — `Mathlib.LinearAlgebra.Matrix.Hermitian`.
++* `Matrix.dotProduct_hadamard_mulVec_eq_kronecker` — `Mathlib.LinearAlgebra.Matrix.Vec`.
++  Upstream assumes `[NonUnitalSemiring R]`; the backport assumed only
++  `[NonUnitalNonAssocSemiring R]`.
++* `Matrix.star_dotProduct_hadamard_mulVec_eq_kronecker` — `Mathlib.LinearAlgebra.Matrix.Vec`.
++  Upstream assumes `[NonUnitalSemiring R] [StarAddMonoid R]`; the backport assumed
++  `[NonUnitalNonAssocSemiring R] [StarRing R]`.
++* `Finset.subtype_mem_eq_attach` — `Mathlib.Data.Finset.Image`.
++* `Matrix.PosSemidef.hadamard` — `Mathlib.Analysis.Matrix.Order`.
++* `Matrix.PosDef.hadamard` — `Mathlib.Analysis.Matrix.Order`.
+ 
+ ## References
+ 
+@@ -100,112 +101,3 @@
+   mit unendlich vielen Veränderlichen." *Journal für die Reine und Angewandte
+   Mathematik*, 1911(140), 1–28.
+ -/
+-
+-namespace Matrix
+-
+-open scoped Kronecker ComplexOrder
+-
+-variable {α R 𝕜 m n ι : Type*}
+-
+-/-! ### Diagonal · map star helper -/
+-
+-section MapDiagonalStar
+-variable [AddMonoid α] [StarAddMonoid α] [DecidableEq n]
+-
+-/-- `(diagonal d).map star = diagonal (star d)`, where `star` on the right is
+-    the pointwise `Pi.star`. A convenience lemma used in
+-    `star_dotProduct_hadamard_mulVec_eq_kronecker`. -/
+-theorem map_diagonal_star (d : n → α) :
+-    (diagonal d).map (star : α → α) = diagonal (star d) :=
+-  diagonal_map (star_zero _)
+-
+-end MapDiagonalStar
+-
+-/-! ### Hadamard preserves Hermitian -/
+-
+-/-- The Hadamard (entrywise) product of two Hermitian matrices is Hermitian. -/
+-theorem IsHermitian.hadamard [CommMonoid α] [StarMul α] {A B : Matrix n n α}
+-    (hA : A.IsHermitian) (hB : B.IsHermitian) : (A ⊙ B).IsHermitian := by
+-  rw [IsHermitian, conjTranspose_hadamard, hB.eq, hA.eq, hadamard_comm]
+-
+-/-! ### Kronecker reduction identities -/
+-
+-/-- A Hadamard sandwich expressed via a Kronecker sandwich between
+-    vectorized diagonal matrices. -/
+-theorem dotProduct_hadamard_mulVec_eq_kronecker
+-    [NonUnitalNonAssocSemiring R] [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]
+-    (x : m → R) (A B : Matrix m n R) (x' : n → R) :
+-    x ⬝ᵥ (A ⊙ B) *ᵥ x' =
+-      vec (diagonal x) ⬝ᵥ (A ⊗ₖ B) *ᵥ vec (diagonal x') := by
+-  simp [diagonal, mulVec, dotProduct, Fintype.sum_prod_type]
+-
+-/-- `star`-variant of `dotProduct_hadamard_mulVec_eq_kronecker`. -/
+-theorem star_dotProduct_hadamard_mulVec_eq_kronecker
+-    [NonUnitalNonAssocSemiring R] [StarRing R]
+-    [DecidableEq m] [DecidableEq n] [Fintype m] [Fintype n]
+-    (x : m → R) (A B : Matrix m n R) (x' : n → R) :
+-    star x ⬝ᵥ (A ⊙ B) *ᵥ x' =
+-      star (vec (diagonal x)) ⬝ᵥ (A ⊗ₖ B) *ᵥ vec (diagonal x') := by
+-  rw [dotProduct_hadamard_mulVec_eq_kronecker, ← map_diagonal_star, star_vec]
+-
+-end Matrix
+-
+-/-! ### Small Finset helper -/
+-
+-namespace Finset
+-variable {α : Type*}
+-
+-/-- Restricting a finset to its own membership predicate is defeq to its attach. -/
+-@[simp]
+-theorem subtype_mem_eq_attach (s : Finset α) [DecidablePred (· ∈ s)] :
+-    s.subtype (· ∈ s) = s.attach := by
+-  ext; simp
+-
+-end Finset
+-
+-/-! ### The Schur product theorem -/
+-
+-namespace Matrix
+-
+-open scoped Kronecker ComplexOrder
+-
+-variable {𝕜 ι : Type*} [RCLike 𝕜]
+-
+-/-- [**Schur product theorem**][schur1911] (positive semidefinite version): the Hadamard
+-    (entrywise) product of positive semidefinite matrices is positive semidefinite. -/
+-theorem PosSemidef.hadamard {A B : Matrix ι ι 𝕜}
+-    (hA : A.PosSemidef) (hB : B.PosSemidef) : (A ⊙ B).PosSemidef := by
+-  classical
+-  refine ⟨hA.isHermitian.hadamard hB.isHermitian, fun x ↦ ?_⟩
+-  have hAB : ((A ⊙ B).submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosSemidef := by
+-    have hAs := hA.submatrix ((↑) : x.support → ι)
+-    have hBs := hB.submatrix ((↑) : x.support → ι)
+-    rw [submatrix_hadamard, posSemidef_iff_dotProduct_mulVec]
+-    refine ⟨hAs.isHermitian.hadamard hBs.isHermitian, fun y ↦ ?_⟩
+-    rw [star_dotProduct_hadamard_mulVec_eq_kronecker]
+-    exact (hAs.kronecker hBs).dotProduct_mulVec_nonneg _
+-  simpa [Finsupp.sum, ← Finset.sum_attach x.support, ← Finset.subtype_mem_eq_attach,
+-    ← Finsupp.subtypeDomain_apply, ← Finsupp.support_subtypeDomain] using hAB.2 _
+-
+-/-- **Schur product theorem**: the Hadamard (entrywise) product of positive definite
+-    matrices is positive definite. -/
+-theorem PosDef.hadamard {A B : Matrix ι ι 𝕜}
+-    (hA : A.PosDef) (hB : B.PosDef) : (A ⊙ B).PosDef := by
+-  classical
+-  refine ⟨hA.isHermitian.hadamard hB.isHermitian, fun x hx ↦ ?_⟩
+-  have hAB : ((A ⊙ B).submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosDef := by
+-    have hAs : (A.submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosDef :=
+-      hA.submatrix Subtype.coe_injective
+-    have hBs : (B.submatrix ((↑) : x.support → ι) ((↑) : x.support → ι)).PosDef :=
+-      hB.submatrix Subtype.coe_injective
+-    rw [submatrix_hadamard, posDef_iff_dotProduct_mulVec]
+-    refine ⟨hAs.isHermitian.hadamard hBs.isHermitian, fun y hy ↦ ?_⟩
+-    rw [star_dotProduct_hadamard_mulVec_eq_kronecker]
+-    exact (hAs.kronecker hBs).dotProduct_mulVec_pos <| by simpa
+-  simp_rw [RCLike.star_def, hadamard_apply, Finsupp.sum,
+-    ← Finset.sum_attach x.support, ← Finset.subtype_mem_eq_attach,
+-    ← Finsupp.subtypeDomain_apply, ← Finsupp.support_subtypeDomain]
+-  refine hAB.2 ?_
+-  simpa [← Finsupp.support_nonempty_iff] using Finsupp.support_nonempty_iff.mpr hx
+-
+-end Matrix

@@ -1,0 +1,127 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean	2026-10-19 08:42:58.144483093 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean	2026-10-19 10:42:52.579481438 -0600
+@@ -337,7 +337,7 @@
+       (fun t _ => mem_univ _) (by simpa using h0)
+     · -- Lipschitz bound for the conjugation field
+       exact (lipschitzWith_conjugationField (A t)).lipschitzOnWith.weaken
+-        (mul_le_mul_left' (hC t ht) 2)
++        (mul_le_mul_right (hC t ht) 2)
+     · -- u' = -(A·u) + u·A from the product rule + anti-Hermiticity
+       have h := (hg' t ht).mul ((hg' t ht).star)
+       show HasDerivWithinAt (fun τ => g τ * star (g τ))
+@@ -376,9 +376,9 @@
+       HasDerivWithinAt g (-(A t * g t)) (Ici t) t)
+     (h0 : g 0 ∈ unitary 𝔸) :
+     ∀ t ∈ Icc (0 : ℝ) T, g t ∈ unitary 𝔸 := by
+-  obtain ⟨h0l, h0r⟩ := unitary.mem_iff.mp h0
++  obtain ⟨h0l, h0r⟩ := Unitary.mem_iff.mp h0
+   intro t ht
+-  exact unitary.mem_iff.mpr
++  exact Unitary.mem_iff.mpr
+     ⟨matrixLift_star_mul_conserved A T g hanti hg hg' h0l t ht,
+      matrixLift_mul_star_conserved A T g C hC hanti hg hg' h0r t ht⟩
+ 
+@@ -607,7 +607,7 @@
+ (the first half being that it is the SAME map for every point). -/
+ theorem mul_left_bijective_of_mem_unitary [StarRing 𝔸] (u : 𝔸) (hu : u ∈ unitary 𝔸) :
+     Function.Bijective (fun a : 𝔸 => u * a) := by
+-  obtain ⟨hl, hr⟩ := unitary.mem_iff.mp hu
++  obtain ⟨hl, hr⟩ := Unitary.mem_iff.mp hu
+   refine Function.bijective_iff_has_inverse.mpr ⟨fun b => star u * b, ?_, ?_⟩
+   · intro a
+     show star u * (u * a) = a
+@@ -835,7 +835,7 @@
+     ‖M i j‖₊ ≤ ‖M‖₊ := by
+   rw [Matrix.linfty_opNNNorm_def]
+   refine le_trans ?_ (Finset.le_sup (f := fun i => ∑ j, ‖M i j‖₊) (Finset.mem_univ i))
+-  exact Finset.single_le_sum (f := fun j => ‖M i j‖₊) (fun _ _ => zero_le _)
++  exact Finset.single_le_sum (f := fun j => ‖M i j‖₊) (fun _ _ => zero_le)
+     (Finset.mem_univ j)
+ 
+ /-- Entry extraction as a continuous `ℝ`-linear map, with operator norm at
+@@ -844,7 +844,8 @@
+ termwise. -/
+ noncomputable def entryL (i j : m) : Matrix m m ℂ →L[ℝ] ℂ :=
+   LinearMap.mkContinuous (Matrix.entryLinearMap ℝ ℂ i j) 1 (fun M => by
+-    simpa using (linftyOp_nnnorm_entry_le M i j : (‖M i j‖₊ : ℝ) ≤ (‖M‖₊ : ℝ)))
++    have h : ‖M i j‖ ≤ ‖M‖ := NNReal.coe_le_coe.mpr (linftyOp_nnnorm_entry_le M i j)
++    simpa using h)
+ 
+ @[simp] theorem entryL_apply (i j : m) (M : Matrix m m ℂ) : entryL i j M = M i j := rfl
+ 
+@@ -885,7 +886,9 @@
+   · -- the entrywise velocity, via the bridge
+     exact fun t ht i j => hasDerivWithinAt_entry (hg' t ht) i j
+   · -- the unitary half, at the matrix grade, from the s848 brick
+-    exact matrixLift_mem_unitary A T g C hC hanti hg hg' hu0
++    have hcs : Continuous (star : Matrix m m ℂ → Matrix m m ℂ) := continuous_star
++    exact @matrixLift_mem_unitary (Matrix m m ℂ) _ _ _ _ _ ⟨hcs⟩
++      A T g C hC hanti hg hg' hu0
+ 
+ /-- **The whole fibre orbit stays in the gauge group.** Combining the two
+ sections: transport is right multiplication by the fundamental solution
+@@ -957,7 +960,8 @@
+       (Icc_mem_nhdsGE_of_mem ht)
+   intro t ht
+   refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨?_, ?_⟩
+-  · exact matrixLift_mem_unitary A T g C
++  · have hcs : Continuous (star : Matrix m m ℂ → Matrix m m ℂ) := continuous_star
++    exact @matrixLift_mem_unitary (Matrix m m ℂ) _ _ _ _ _ ⟨hcs⟩ A T g C
+       (fun s hs => hC s (Ico_subset_Icc_self hs))
+       (fun s hs => hanti s (Ico_subset_Icc_self hs))
+       hcont hIci (hg0 ▸ hu0) t ht
+@@ -991,7 +995,8 @@
+   · intro t _; simp
+   · exact continuousOn_const
+   · intro t _
+-    simpa using hasDerivWithinAt_const t (Ici t) (1 : Matrix (Fin 2) (Fin 2) ℂ)
++    simp only [zero_mul, neg_zero]
++    exact hasDerivWithinAt_const t (Ici t) (1 : Matrix (Fin 2) (Fin 2) ℂ)
+   · exact Matrix.mem_specialUnitaryGroup_iff.mpr ⟨(unitary _).one_mem, by simp⟩
+ 
+ end SUBridge
+@@ -1052,7 +1057,7 @@
+   have haff : HasDerivWithinAt (fun σ : ℝ => T - σ) (-1) (Icc (0 : ℝ) T) s := by
+     simpa using (hasDerivWithinAt_id s (Icc (0 : ℝ) T)).const_sub T
+   have h := (hg (T - s) hmem).scomp s haff hmaps
+-  simpa [Function.comp, neg_mul] using h
++  simpa [Function.comp_def, neg_mul] using h
+ 
+ omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
+ /-- **Reversal is an involution.** Reflecting twice is the identity — the way
+@@ -1129,7 +1134,7 @@
+   refine matrixLift_reverse (fun _ => N) T (fun t => (1 : 𝔸) - t • N) ?_
+   intro t _
+   have h : HasDerivWithinAt (fun t : ℝ => (1 : 𝔸) - t • N) (-N) (Icc (0 : ℝ) T) t := by
+-    simpa using (hasDerivWithinAt_const t (Icc (0 : ℝ) T) (1 : 𝔸)).sub
++    simpa [Pi.sub_def] using (hasDerivWithinAt_const t (Icc (0 : ℝ) T) (1 : 𝔸)).sub
+       ((hasDerivWithinAt_id t (Icc (0 : ℝ) T)).smul_const N)
+   have heq : -(N * ((1 : 𝔸) - t • N)) = -N := by
+     rw [mul_sub, mul_one, mul_smul_comm, hN, smul_zero, sub_zero]
+@@ -1277,7 +1282,7 @@
+     have hcomp : HasDerivWithinAt (fun τ => g₂ (τ - T₁))
+         (-(A₂ (t - T₁) * g₂ (t - T₁))) (Ici t) t := by
+       have := (h₂ (t - T₁) hmem).scomp t hshift hmaps
+-      simpa [Function.comp] using this
++      simpa [Function.comp_def] using this
+     have hmul := hcomp.mul_const (g₁ T₁)
+     have hval : concatLift g₁ g₂ T₁ t = g₂ (t - T₁) * g₁ T₁ := hEq Set.self_mem_Ici
+     have hcoeff : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by
+@@ -1307,7 +1312,7 @@
+   refine matrixLift_concat (fun _ => N) (fun _ => 0) T₁ T₂ _ _ rfl ?_ ?_
+   · intro t _
+     have h : HasDerivWithinAt (fun t : ℝ => (1 : 𝔸) - t • N) (-N) (Ici t) t := by
+-      simpa using (hasDerivWithinAt_const t (Ici t) (1 : 𝔸)).sub
++      simpa [Pi.sub_def] using (hasDerivWithinAt_const t (Ici t) (1 : 𝔸)).sub
+         ((hasDerivWithinAt_id t (Ici t)).smul_const N)
+     have heq : -(N * ((1 : 𝔸) - t • N)) = -N := by
+       rw [mul_sub, mul_one, mul_smul_comm, hN, smul_zero, sub_zero]
+@@ -1445,7 +1450,7 @@
+       simpa using (hasDerivWithinAt_id t (Set.Icc T₁ (T₁ + T₂))).sub_const T₁
+     have hcomp : HasDerivWithinAt (fun u => g₂ (u - T₁))
+         (-(A₂ (t - T₁) * g₂ (t - T₁))) (Set.Icc T₁ (T₁ + T₂)) t := by
+-      simpa [Function.comp] using (h₂ (t - T₁) hmem).scomp t hshift hmaps
++      simpa [Function.comp_def] using (h₂ (t - T₁) hmem).scomp t hshift hmaps
+     have hmul := hcomp.mul_const (g₁ T₁)
+     have hc : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by
+       simp [concatCoeff, not_lt.mpr htlo]
