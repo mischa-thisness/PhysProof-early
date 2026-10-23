@@ -1,0 +1,33 @@
+{
+  "author": "Codex G2 nonabelian worker",
+  "session": 1013,
+  "base": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "scope": [
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean"
+  ],
+  "source_sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+  "status": "targeted wrapper build and inline pure-kernel guards passed",
+  "added_axioms": 0,
+  "existing_statements_changed": false,
+  "target": "PhysProof.Octonion.not_commutative",
+  "remaining_instance_fields": [
+    "compactness",
+    "connectedness",
+    "simplicity",
+    "noSmallSubgroups"
+  ],
+  "not_claimed": "No retirement of instCompactSimpleLieGroupG\u2082; independent nonabelian component only",
+  "validation_time_utc": "2026-10-23T23:18:30.102717+00:00",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+  "build_exit_code": 0,
+  "build_log": "META/octonion-automorphism-nonabelian-2026-10-23/build-02.log",
+  "build_log_sha256": "352b1b67cabaebacb6ce09fa0b00335bb56f40dae3ca9b6ec83855ba07504a01",
+  "jobs": 2326,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "full_build": "not run; reserved for integrator",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1"
+}
