@@ -100,3 +100,31 @@ axiom closures. It recorded no uncaught browser exceptions.
 The already reserved canonical runtime counter was observed and mirrored as 1003.
 This observation assigns no session to this investigation; no global lifecycle or
 fallback emission was run.
+
+## Landed and publicly verified release
+
+Signed publication commit `33ce2641900121984b8f8310242e1cb42b31fe96` was pushed
+without force to both origin/main and sourcehut/main. All 13 reviewed fixed worker
+submissions were marked integrated in the shared registry; their worktrees remain.
+Gemini's active canonical deployment exited at 04:28:44 UTC before this deployment
+started. No process was signaled and the canonical checkout was not edited.
+
+The normal deployment returned exit 0. It uploaded all 900 Lean files, the exact
+Atlas, paper views and current header data. Production smoke passed 16 checks,
+all 11 API probes passed, and the complete header freshness gate returned zero
+stale, fidelity, regression, inconclusive or instrument failures.
+
+Public actual-data browser check03 passed all 56 assertions: visible 107 axioms,
+source-bound full-build03 receipt, exact served Lean source, both retired declarations,
+working WebGL2 Atlas and all six target closures. Public Atlas hash is
+`49dcdf013e7b`, with 763,146 compressed bytes. The Cloudflare API returned the exact
+reviewed Worker (18,215,370 bytes; SHA256
+`80c4d3cf97492d16b65be3cd69311d115ccad6b6e1a93c747ba7316be32c1869`).
+The exact-publication-commit SourceHut receipt also matches byte for byte.
+
+`publication03.json`, `public-freshness03.json`, the public browser directory,
+`worker-readback03.json` and the independent review records preserve the evidence.
+Any subsequent receipt-only commit is a records descendant of the published
+revision; it is not another Lean build or deployment. The separate proposed
+Margolus-Levitin pair remains excluded from this 107 count pending coordination
+of its Gemini-owned validation-guard migration.
