@@ -1055,6 +1055,96 @@ example : 2 * cmbench_w12_bcsSingleQuasiparticleRatio = bcsGapRatio :=
 example : cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42 :=
   cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived.1
 
+/-! ## Session 1006: Dirac graphene `(4N+2) e²/h` conductance–resistance reciprocity and Sn/Al AM–GM squared-gap identity (`3.43² - 3.46·3.40 = 9/10000`) derived bridges -/
+
+/-- **Dirac graphene Hall conductance expressed in single-channel conductance quanta `e²/h`**
+    `G_{xy}(N) = (4N + 2) (e² / h) = (2N + 1) G_0` (in `S`). -/
+noncomputable def cmbench_w28_grapheneChannelConductance_S (N : ℕ) : ℝ :=
+  (4 * (N : ℝ) + 2) * cmbench_w24_singleChannelConductanceQuantum_S
+
+/-- **Product of the measured tin (`3.46`) and aluminum (`3.40`) BCS gap ratios**
+    `r_Sn · r_Al = 2941 / 250 = 11.764`. -/
+noncomputable def cmbench_w28_tinAlGeometricProduct : ℝ :=
+  (bcs_ratio_tin.value : ℝ) * (bcs_ratio_aluminum.value : ℝ)
+
+/-- **Dirac graphene `(4N+2) e²/h` channel conductance & `ν = 2, 6, 10` conductance-resistance scaling derived bridge
+    (`cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived`):**
+    1. For every `N : ℕ`, `cmbench_w28_grapheneChannelConductance_S N = (2 * (N : ℝ) + 1) * cmbench_w12_elementaryConductanceQuantum_S`
+       and `cmbench_w28_grapheneChannelConductance_S N * vonKlitzingConstantOhm = 4 * (N : ℝ) + 2`;
+    2. Evaluating at `N = 0, 1, 2` gives `1, 3, 5` times `cmbench_w12_elementaryConductanceQuantum_S`,
+       and the `ν = 10` to `ν = 2` conductance ratio equals the inverse measured resistance ratio:
+       `cmbench_w28_grapheneChannelConductance_S 2 / cmbench_w28_grapheneChannelConductance_S 0 = (graphene_rxy_nu2.value : ℝ) / (graphene_rxy_nu10.value : ℝ)`;
+    3. Both `JosephsonKJTest` and `VonKlitzingRKTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived :
+    (∀ N : ℕ,
+      cmbench_w28_grapheneChannelConductance_S N =
+        (2 * (N : ℝ) + 1) * cmbench_w12_elementaryConductanceQuantum_S ∧
+      cmbench_w28_grapheneChannelConductance_S N * vonKlitzingConstantOhm =
+        4 * (N : ℝ) + 2) ∧
+    cmbench_w28_grapheneChannelConductance_S 0 =
+      cmbench_w12_elementaryConductanceQuantum_S ∧
+    cmbench_w28_grapheneChannelConductance_S 2 =
+      5 * cmbench_w12_elementaryConductanceQuantum_S ∧
+    cmbench_w28_grapheneChannelConductance_S 2 /
+      cmbench_w28_grapheneChannelConductance_S 0 =
+      (graphene_rxy_nu2.value : ℝ) / (graphene_rxy_nu10.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) := by
+  have hrk : vonKlitzingConstantOhm ≠ 0 := by
+    unfold vonKlitzingConstantOhm; norm_num
+  refine ⟨?_, ?_, ?_, ?_, josephsonKJTest_consistent, vonKlitzingRKTest_consistent⟩
+  · intro N
+    unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w24_singleChannelConductanceQuantum_S
+      cmbench_w12_elementaryConductanceQuantum_S
+    refine ⟨by ring, ?_⟩
+    field_simp [hrk]
+  · unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w24_singleChannelConductanceQuantum_S
+      cmbench_w12_elementaryConductanceQuantum_S
+    push_cast
+    ring
+  · unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w24_singleChannelConductanceQuantum_S
+      cmbench_w12_elementaryConductanceQuantum_S
+    push_cast
+    ring
+  · unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w24_singleChannelConductanceQuantum_S vonKlitzingConstantOhm
+    simp only [graphene_rxy_nu2, graphene_rxy_nu10]
+    norm_num
+
+/-- **Sn/Al AM–GM squared-gap identity (`3.43² - 3.46·3.40 = 9/10000`) & BCS squared-gap excess (`∈ [0.62, 0.78]`) derived bridge
+    (`cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived`):**
+    1. `cmbench_w28_tinAlGeometricProduct = 2941 / 250` and
+       `cmbench_w12_bcsMeanTinAlRatio ^ 2 - cmbench_w28_tinAlGeometricProduct = 9 / 10000`;
+    2. The excess of the universal squared BCS gap ratio over `cmbench_w28_tinAlGeometricProduct`
+       satisfies `cmbench_w24_bcsSquaredGapRatio - cmbench_w28_tinAlGeometricProduct ∈ Set.Icc (62 / 100 : ℝ) (78 / 100)`;
+    3. The Sn–Al single-quasiparticle gap ratio difference is
+       `cmbench_w20_singleGapMetalRatio bcs_ratio_tin - cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum = 3 / 100`;
+    4. Both `BCSRatioTinTest` and `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived :
+    cmbench_w28_tinAlGeometricProduct = 2941 / 250 ∧
+    cmbench_w12_bcsMeanTinAlRatio ^ 2 - cmbench_w28_tinAlGeometricProduct = 9 / 10000 ∧
+    cmbench_w24_bcsSquaredGapRatio - cmbench_w28_tinAlGeometricProduct ∈
+      Set.Icc (62 / 100 : ℝ) (78 / 100) ∧
+    cmbench_w20_singleGapMetalRatio bcs_ratio_tin -
+      cmbench_w20_singleGapMetalRatio bcs_ratio_aluminum = 3 / 100 ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) := by
+  have hsq := cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived.2.1
+  rw [Set.mem_Icc] at hsq
+  have hprod : cmbench_w28_tinAlGeometricProduct = 2941 / 250 := by
+    unfold cmbench_w28_tinAlGeometricProduct
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
+  refine ⟨hprod, ?_, ?_, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent⟩
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    rw [hprod]; simp only [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
+  · rw [hprod, Set.mem_Icc]
+    exact ⟨by linarith [hsq.1], by linarith [hsq.2]⟩
+  · unfold cmbench_w20_singleGapMetalRatio
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
+
 #check cmbench_w12_elementaryConductanceQuantum_S
 #check cmbench_w12_bcsSingleQuasiparticleRatio
 #check cmbench_w12_bcsMeanTinAlRatio
@@ -1062,6 +1152,8 @@ example : cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42 :=
 #check cmbench_w20_singleGapMetalRatio
 #check cmbench_w24_singleChannelConductanceQuantum_S
 #check cmbench_w24_bcsSquaredGapRatio
+#check cmbench_w28_grapheneChannelConductance_S
+#check cmbench_w28_tinAlGeometricProduct
 #check cmbench_w12_conductance_quantum_and_si_duality_matches_derived
 #check cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
 #check cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived
@@ -1070,6 +1162,8 @@ example : cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42 :=
 #check cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived
 #check cmbench_w24_single_channel_conductance_and_metrology_flux_ratio_matches_derived
 #check cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived
+#check cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived
+#check cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived
 
 assert_pure_kernel bcs_weak_coupling_band_matches_derived
 assert_pure_kernel josephson_KJ_band_matches_derived
@@ -1084,6 +1178,8 @@ assert_pure_kernel cmbench_w20_planck_constant_reconstruction_and_klitzing_chann
 assert_pure_kernel cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived
 assert_pure_kernel cmbench_w24_single_channel_conductance_and_metrology_flux_ratio_matches_derived
 assert_pure_kernel cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived
+assert_pure_kernel cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived
+assert_pure_kernel cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived
 
 end PhysProof
 

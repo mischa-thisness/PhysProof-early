@@ -1268,6 +1268,118 @@ example : (gw250114_final_area.value : ℝ) - gw250114_derivedInitialArea_km2 �
 example : (gw250114_secondary_mass.value : ℝ) / (gw250114_primary_mass.value : ℝ) = 23 / 24 :=
   gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_matches_derived.2.2.2.1
 
+/-! ## Session 1006: GW250114 reduced mass (`3864/235 M_⊙`), component radius-to-area square law (`(R_1/R_2)² = A_1/A_2 = 576/529`), and normalized component area differential (`47/1105`) derived bridges -/
+
+/-- **Binary Newtonian reduced mass**
+    `μ(m₁, m₂) = m₁ m₂ / (m₁ + m₂)` (in `M_⊙`). -/
+noncomputable def gwmass_w28_binaryReducedMass (m1 m2 : ℝ) : ℝ :=
+  (m1 * m2) / (m1 + m2)
+
+/-- **Primary-to-secondary Schwarzschild horizon-radius ratio**
+    `R_s(m₁) / R_s(m₂) = m₁ / m₂`. -/
+noncomputable def gwmass_w28_componentRadiusRatio (m1 m2 : ℝ) : ℝ :=
+  gwmass_w7_componentSchwarzschildRadius_km m1 / gwmass_w7_componentSchwarzschildRadius_km m2
+
+/-- **GW250114 reduced mass (`μ = 3864/235 ∈ [16.44, 16.45] M_⊙`) & component radius-to-area square law (`(R₁/R₂)² = A₁/A₂`) derived bridge
+    (`gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived`):**
+    1. For every `(m₁, m₂)` with `m₁ + m₂ ≠ 0`,
+       `gwmass_w28_binaryReducedMass m1 m2 = (m1 + m2) * gwmass_w7_symmetricMassRatio m1 m2`;
+    2. For every `(m₁, m₂)` with `m₂ ≠ 0`, `gwmass_w28_componentRadiusRatio m1 m2 = m1 / m2` and
+       `(gwmass_w28_componentRadiusRatio m1 m2) ^ 2 = gwmass_w7_componentHorizonArea_km2 m1 / gwmass_w7_componentHorizonArea_km2 m2`;
+    3. At the central GW250114 masses (`33.6, 32.2 M_⊙`),
+       `gwmass_w28_binaryReducedMass 33.6 32.2 = 3864 / 235 ∈ Set.Icc (1644 / 100 : ℝ) (1645 / 100)`
+       and `gwmass_w28_componentRadiusRatio 33.6 32.2 = 24 / 23`;
+    4. Both `GW250114PrimaryMassTest` and `GW250114SecondaryMassTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      gwmass_w28_binaryReducedMass m1 m2 =
+        (m1 + m2) * gwmass_w7_symmetricMassRatio m1 m2) ∧
+    (∀ m1 m2 : ℝ, m2 ≠ 0 →
+      gwmass_w28_componentRadiusRatio m1 m2 = m1 / m2 ∧
+      (gwmass_w28_componentRadiusRatio m1 m2) ^ 2 =
+        gwmass_w7_componentHorizonArea_km2 m1 / gwmass_w7_componentHorizonArea_km2 m2) ∧
+    gwmass_w28_binaryReducedMass
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) = 3864 / 235 ∧
+    gwmass_w28_binaryReducedMass
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) ∈
+      Set.Icc (1644 / 100 : ℝ) (1645 / 100) ∧
+    gwmass_w28_componentRadiusRatio
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) = 24 / 23 ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) := by
+  have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  have hK_ne : (gw250114_gmSunOverC2_km : ℝ) ≠ 0 := by
+    rw [gw250114_gmSunOverC2_km_cast]; norm_num
+  have hred : gwmass_w28_binaryReducedMass
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) = 3864 / 235 := by
+    unfold gwmass_w28_binaryReducedMass
+    simp [gw250114_primary_mass, gw250114_secondary_mass]; norm_num
+  have hrrat : ∀ m1 m2 : ℝ, m2 ≠ 0 →
+      gwmass_w28_componentRadiusRatio m1 m2 = m1 / m2 ∧
+      (gwmass_w28_componentRadiusRatio m1 m2) ^ 2 =
+        gwmass_w7_componentHorizonArea_km2 m1 / gwmass_w7_componentHorizonArea_km2 m2 := by
+    intro m1 m2 hm2
+    unfold gwmass_w28_componentRadiusRatio gwmass_w7_componentSchwarzschildRadius_km
+      gwmass_w7_componentHorizonArea_km2 schwarzschildHorizonArea schwarzschildRadius
+    refine ⟨by field_simp [hm2, hK_ne], by field_simp [hm2, hK_ne, hpi_ne]⟩
+  refine ⟨?_, hrrat, hred, ?_, ?_,
+    gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gwmass_w28_binaryReducedMass gwmass_w7_symmetricMassRatio
+    field_simp [hne]
+  · rw [hred, Set.mem_Icc]; constructor <;> norm_num
+  · rw [(hrrat (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ)
+      (by simp [gw250114_secondary_mass])).1]
+    simp [gw250114_primary_mass, gw250114_secondary_mass]; norm_num
+
+/-- **Normalized component area differential (`ΔA₁₂ / A_merged,0 = δ`, `ΔA₁₂ / (A₁ + A₂) = 47/1105`) & relative mass uncertainties (`5/168`, `4/161`) derived bridge
+    (`gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived`):**
+    1. For every `(m₁, m₂)` with `m₁ + m₂ ≠ 0`,
+       `gwmass_w16_componentAreaDifference_km2 m1 m2 / gwmass_w12_mergedNoLossArea_km2 m1 m2 = gwmass_w24_massAsymmetry m1 m2`;
+    2. At the central GW250114 masses (`33.6, 32.2 M_⊙`), the component area differential normalized
+       by the initial area sum `A(m₁) + A(m₂)` equals `47 / 1105 ∈ Set.Icc (42 / 1000 : ℝ) (43 / 1000)`;
+    3. The relative 1σ mass uncertainties are `1 / 28` (primary) and `13 / 322` (secondary);
+    4. All four `TestablePrediction` instances (`GW250114PrimaryMassTest`, `GW250114SecondaryMassTest`,
+       `GW250114InitialAreaTest`, `GW250114FinalAreaTest`) satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      gwmass_w16_componentAreaDifference_km2 m1 m2 /
+        gwmass_w12_mergedNoLossArea_km2 m1 m2 =
+        gwmass_w24_massAsymmetry m1 m2) ∧
+    gwmass_w16_componentAreaDifference_km2
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) /
+      (gwmass_w7_componentHorizonArea_km2 (gw250114_primary_mass.value : ℝ) +
+        gwmass_w7_componentHorizonArea_km2 (gw250114_secondary_mass.value : ℝ)) =
+      47 / 1105 ∧
+    (47 / 1105 : ℝ) ∈ Set.Icc (42 / 1000 : ℝ) (43 / 1000) ∧
+    (gw250114_primary_mass.uncertainty : ℝ) / (gw250114_primary_mass.value : ℝ) = 1 / 28 ∧
+    (gw250114_secondary_mass.uncertainty : ℝ) / (gw250114_secondary_mass.value : ℝ) = 13 / 322 ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) := by
+  have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  have hK_ne : (gw250114_gmSunOverC2_km : ℝ) ≠ 0 := by
+    rw [gw250114_gmSunOverC2_km_cast]; norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent,
+    gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gwmass_w16_componentAreaDifference_km2 gwmass_w7_componentHorizonArea_km2
+      gwmass_w12_mergedNoLossArea_km2 gwmass_w24_massAsymmetry
+      schwarzschildHorizonArea schwarzschildRadius
+    field_simp [hne, hpi_ne, hK_ne]
+    ring
+  · unfold gwmass_w16_componentAreaDifference_km2 gwmass_w7_componentHorizonArea_km2
+      schwarzschildHorizonArea schwarzschildRadius
+    simp only [gw250114_primary_mass, gw250114_secondary_mass]
+    push_cast
+    field_simp [hpi_ne, hK_ne]
+    ring
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+  · simp only [gw250114_primary_mass]; norm_num
+  · simp only [gw250114_secondary_mass]; norm_num
+
 #check gwmass_w16_componentAreaDifference_km2
 #check gwmass_w16_radiativeAreaDeficit_km2
 #check gwmass_w20_chirpMassFifthPower
@@ -1275,12 +1387,16 @@ example : (gw250114_secondary_mass.value : ℝ) / (gw250114_primary_mass.value :
 #check gwmass_w20_centralAreaResidual_km2
 #check gwmass_w24_massAsymmetry
 #check gwmass_w24_kerrSpinAreaReduction_km2
+#check gwmass_w28_binaryReducedMass
+#check gwmass_w28_componentRadiusRatio
 #check gwmass_w16_component_area_difference_and_ratio_matches_derived
 #check gwmass_w16_radiative_area_deficit_and_entropy_gain_matches_derived
 #check gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_matches_derived
 #check gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived
 #check gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived
 #check gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
+#check gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived
+#check gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived
 
 assert_no_sorry gw250114_mass_box_area_matches_derived
 assert_no_sorry gw250114_mass_hawking_floor_matches_derived
@@ -1294,6 +1410,8 @@ assert_no_sorry gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_match
 assert_no_sorry gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived
 assert_no_sorry gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived
 assert_no_sorry gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
+assert_no_sorry gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived
+assert_no_sorry gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived
 
 assert_pure_kernel gw250114_area_sum_factored
 assert_pure_kernel gw250114_gmSunOverC2_km_cast
@@ -1320,6 +1438,8 @@ assert_pure_kernel gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_ma
 assert_pure_kernel gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived
 assert_pure_kernel gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived
 assert_pure_kernel gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
+assert_pure_kernel gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived
+assert_pure_kernel gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived
 
 end PhysProof
 

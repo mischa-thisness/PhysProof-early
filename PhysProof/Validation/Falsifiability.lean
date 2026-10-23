@@ -451,6 +451,50 @@ theorem falsifiability_w24_negative_third_scaled_toy_underflow_matches_derived :
          by simp [Measurement.scaleValue, toyMeasurement]; norm_num,
          href.1, href.2⟩
 
+/-- **One-fifth-scaled toy measurement consistency inside `[0, 1]` and refutation of `[0, 11/20]`.**
+    Scaling `toyMeasurement` (`3 ± 1/10`) by `1/5` yields `3/5 ± 1/50` (endpoints `29/50`
+    and `31/50`), which is consistent with `[0, 1]` with derived slack `19/50` below `1`,
+    while overflowing `[0, 11/20]` by `3/100` (`29/50 - 11/20 = 3/100`) and refuting `[0, 11/20]`. -/
+theorem falsifiability_w28_fifth_scaled_toy_margins_matches_derived :
+    (Measurement.scaleValue (1 / 5) toyMeasurement).value -
+      (Measurement.scaleValue (1 / 5) toyMeasurement).uncertainty = 29 / 50 ∧
+    1 - ((Measurement.scaleValue (1 / 5) toyMeasurement).value +
+      (Measurement.scaleValue (1 / 5) toyMeasurement).uncertainty) = 19 / 50 ∧
+    ((Measurement.scaleValue (1 / 5) toyMeasurement).value -
+      (Measurement.scaleValue (1 / 5) toyMeasurement).uncertainty) - 11 / 20 = 3 / 100 ∧
+    (Measurement.scaleValue (1 / 5) toyMeasurement).consistentWith (Set.Icc (0 : ℝ) 1) ∧
+    ¬ (Measurement.scaleValue (1 / 5) toyMeasurement).consistentWith (Set.Icc (0 : ℝ) (11 / 20)) := by
+  refine ⟨by simp [Measurement.scaleValue, toyMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, toyMeasurement]; norm_num,
+          by simp [Measurement.scaleValue, toyMeasurement]; norm_num,
+          ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [Measurement.scaleValue, toyMeasurement]; norm_num)
+      (by simp [Measurement.scaleValue, toyMeasurement]; norm_num)
+  · exact (falsifiability_upper_overflow_matches_derived
+      (Measurement.scaleValue (1 / 5) toyMeasurement) 0 (11 / 20)
+      (by simp [Measurement.scaleValue, toyMeasurement]; norm_num)).1
+
+/-- **Negative-quarter-scaled toy measurement underflows `[0, 2]` with derived margin `29/40`.**
+    Scaling `toyMeasurement` (`3 ± 1/10`) by `-1/4` yields `-3/4 ± 1/40` (endpoints `-31/40`
+    and `-29/40`); its upper endpoint `-29/40` falls below `0` by exact derived margin `29/40`,
+    refuting `[0, 2]` and falsifying every theory predicting `[0, 2]`. -/
+theorem falsifiability_w28_negative_quarter_scaled_toy_underflow_matches_derived :
+    0 - ((Measurement.scaleValue (-1 / 4) toyMeasurement).value +
+      (Measurement.scaleValue (-1 / 4) toyMeasurement).uncertainty) = 29 / 40 ∧
+    (Measurement.scaleValue (-1 / 4) toyMeasurement).value -
+      (Measurement.scaleValue (-1 / 4) toyMeasurement).uncertainty = -31 / 40 ∧
+    ¬ (Measurement.scaleValue (-1 / 4) toyMeasurement).consistentWith (Set.Icc (0 : ℝ) 2) ∧
+    (∀ (T : Prop),
+      (T → (Measurement.scaleValue (-1 / 4) toyMeasurement).consistentWith (Set.Icc (0 : ℝ) 2)) →
+      ¬ T) := by
+  have href := falsifiability_lower_underflow_matches_derived
+    (Measurement.scaleValue (-1 / 4) toyMeasurement) 0 2
+    (by simp [Measurement.scaleValue, toyMeasurement]; norm_num)
+  exact ⟨by simp [Measurement.scaleValue, toyMeasurement]; norm_num,
+         by simp [Measurement.scaleValue, toyMeasurement]; norm_num,
+         href.1, href.2⟩
+
 #check @falsifiability_upper_overflow_matches_derived
 #check @falsifiability_lower_underflow_matches_derived
 #check @falsifiability_toy_margin_matches_derived
@@ -464,6 +508,8 @@ theorem falsifiability_w24_negative_third_scaled_toy_underflow_matches_derived :
 #check @falsifiability_w20_negative_half_scaled_toy_underflow_matches_derived
 #check @falsifiability_w24_quarter_scaled_toy_margins_matches_derived
 #check @falsifiability_w24_negative_third_scaled_toy_underflow_matches_derived
+#check @falsifiability_w28_fifth_scaled_toy_margins_matches_derived
+#check @falsifiability_w28_negative_quarter_scaled_toy_underflow_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -488,5 +534,7 @@ assert_pure_kernel falsifiability_w20_third_scaled_toy_margins_matches_derived
 assert_pure_kernel falsifiability_w20_negative_half_scaled_toy_underflow_matches_derived
 assert_pure_kernel falsifiability_w24_quarter_scaled_toy_margins_matches_derived
 assert_pure_kernel falsifiability_w24_negative_third_scaled_toy_underflow_matches_derived
+assert_pure_kernel falsifiability_w28_fifth_scaled_toy_margins_matches_derived
+assert_pure_kernel falsifiability_w28_negative_quarter_scaled_toy_underflow_matches_derived
 
 end PhysProof

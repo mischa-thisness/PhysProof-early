@@ -1036,6 +1036,81 @@ theorem aware_val_w24_A2_relative_thermal_span_and_A4_odds_ratio_matches_derived
     exact ⟨by linarith [hT.1], by linarith [hT.2]⟩
   · rw [hodds, Set.mem_Icc]; norm_num
 
+/-! ## Session 1006: A3 taxonomy Simpson purity index (`13/25`), Gini–Simpson partition (`S + G = 1`), A2 thermal headroom-to-temperature ratio (`41/59`), and A4 odds-to-fraction inversion derived bridges -/
+
+/-- **Herfindahl–Hirschman / Simpson purity index of the 5-kind `ProofKind` taxonomy split**
+    `S = p² + (1 - p)² = (2/5)² + (3/5)² = 13 / 25`, satisfying `S + G = 1` with the
+    Gini impurity `G = 2p(1 - p) = 12 / 25`. -/
+noncomputable def aware_val_w28_taxonomySimpsonIndex : ℝ :=
+  aware_val_w24_taxonomyActiveFraction ^ 2 + (1 - aware_val_w24_taxonomyActiveFraction) ^ 2
+
+/-- **A2 Landauer thermal headroom-to-operating-temperature ratio**
+    `(500 - T_0) / T_0 = 205 / 295 = 41 / 59`. -/
+noncomputable def aware_val_w28_thermalHeadroomRatio : ℝ :=
+  ((500 : ℝ) - (awareness_A2_temperature.value : ℝ)) / (awareness_A2_temperature.value : ℝ)
+
+/-- **A3 taxonomy Simpson purity (`13/25`), Gini–Simpson partition (`S + G = 1`), and unpopulated-to-populated odds (`3/2`) derived bridge
+    (`aware_val_w28_A3_simpson_purity_and_gini_complement_matches_derived`):**
+    1. The Simpson purity index and Gini impurity sum to unity:
+       `aware_val_w28_taxonomySimpsonIndex + aware_val_w24_taxonomyGiniImpurity = 1`, with
+       `aware_val_w28_taxonomySimpsonIndex = 13 / 25 ∈ [0.51, 0.53]`;
+    2. The unpopulated-to-populated taxonomy odds ratio is
+       `(1 - aware_val_w24_taxonomyActiveFraction) / aware_val_w24_taxonomyActiveFraction = 3 / 2`;
+    3. The difference `(awareness_A3_classifier_buckets.value : ℝ) - (awareness_A1_witness_length.value : ℝ)`
+       equals `|Set.range Awareness.classifyProofKindClassifier.classify| = 2`;
+    4. Both `AwarenessA1Test` and `AwarenessA3Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem aware_val_w28_A3_simpson_purity_and_gini_complement_matches_derived :
+    aware_val_w28_taxonomySimpsonIndex + aware_val_w24_taxonomyGiniImpurity = 1 ∧
+    aware_val_w28_taxonomySimpsonIndex = 13 / 25 ∧
+    aware_val_w28_taxonomySimpsonIndex ∈ Set.Icc (51 / 100 : ℝ) (53 / 100) ∧
+    (1 - aware_val_w24_taxonomyActiveFraction) / aware_val_w24_taxonomyActiveFraction = 3 / 2 ∧
+    (awareness_A3_classifier_buckets.value : ℝ) - (awareness_A1_witness_length.value : ℝ) =
+      ((Set.range Awareness.classifyProofKindClassifier.classify).ncard : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA1Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) := by
+  have hfrac := aware_val_w24_A3_gini_impurity_and_A1_margin_matches_derived.1
+  have hpop := awareness_A3_matches_derived.1
+  have hsimp : aware_val_w28_taxonomySimpsonIndex = 13 / 25 := by
+    unfold aware_val_w28_taxonomySimpsonIndex
+    rw [hfrac]
+    norm_num
+  refine ⟨?_, hsimp, ?_, ?_, ?_, awarenessA1Test_consistent, awarenessA3Test_consistent⟩
+  · unfold aware_val_w28_taxonomySimpsonIndex aware_val_w24_taxonomyGiniImpurity
+    ring
+  · rw [hsimp, Set.mem_Icc]; norm_num
+  · rw [hfrac]; norm_num
+  · rw [hpop]; simp [awareness_A3_classifier_buckets, awareness_A1_witness_length]
+
+/-- **A2 thermal headroom ratio (`41/59`), `41σ` ceiling distance, and A4 odds-to-fraction inversion (`3/10`, `7/10`) derived bridge
+    (`aware_val_w28_A2_thermal_headroom_ratio_and_A4_budget_partition_matches_derived`):**
+    1. The A2 thermal headroom-to-temperature ratio is `aware_val_w28_thermalHeadroomRatio = 41 / 59 ∈ [0.694, 0.695]`,
+       and `aware_val_w28_thermalHeadroomRatio / aware_val_w24_relativeThermalUncertainty = 41` (`41σ` below the `500 K` ceiling);
+    2. Reconstructing the A4 budget fractions from the odds ratio `aware_val_w24_errorHeadroomToBudgetRatio = 7 / 3` gives
+       `1 / (1 + aware_val_w24_errorHeadroomToBudgetRatio) = (awareness_A4_error_budget.value : ℝ) / 10 = 3 / 10`
+       and `aware_val_w24_errorHeadroomToBudgetRatio / (1 + aware_val_w24_errorHeadroomToBudgetRatio) = 7 / 10`;
+    3. Both `AwarenessA2Test` and `AwarenessA4Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem aware_val_w28_A2_thermal_headroom_ratio_and_A4_budget_partition_matches_derived :
+    aware_val_w28_thermalHeadroomRatio = 41 / 59 ∧
+    aware_val_w28_thermalHeadroomRatio ∈ Set.Icc (694 / 1000 : ℝ) (695 / 1000) ∧
+    aware_val_w28_thermalHeadroomRatio / aware_val_w24_relativeThermalUncertainty = 41 ∧
+    1 / (1 + aware_val_w24_errorHeadroomToBudgetRatio) =
+      (awareness_A4_error_budget.value : ℝ) / 10 ∧
+    aware_val_w24_errorHeadroomToBudgetRatio /
+      (1 + aware_val_w24_errorHeadroomToBudgetRatio) = 7 / 10 ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) := by
+  have hhr : aware_val_w28_thermalHeadroomRatio = 41 / 59 := by
+    unfold aware_val_w28_thermalHeadroomRatio
+    simp [awareness_A2_temperature]
+    norm_num
+  have hrel := aware_val_w24_A2_relative_thermal_span_and_A4_odds_ratio_matches_derived.1
+  have hodds := aware_val_w24_A2_relative_thermal_span_and_A4_odds_ratio_matches_derived.2.2.2.1
+  refine ⟨hhr, ?_, ?_, ?_, ?_, awarenessA2Test_consistent, awarenessA4Test_consistent⟩
+  · rw [hhr, Set.mem_Icc]; norm_num
+  · rw [hhr, hrel]; norm_num
+  · rw [hodds]; simp [awareness_A4_error_budget]; norm_num
+  · rw [hodds]; norm_num
+
 #check aware_val_A1_closure_witness_matches_derived
 #check aware_val_A2_A4_capstone_matches_derived
 #check aware_val_A3_classifier_taxonomy_matches_derived
@@ -1048,6 +1123,8 @@ theorem aware_val_w24_A2_relative_thermal_span_and_A4_odds_ratio_matches_derived
 #check aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived
 #check aware_val_w24_A3_gini_impurity_and_A1_margin_matches_derived
 #check aware_val_w24_A2_relative_thermal_span_and_A4_odds_ratio_matches_derived
+#check aware_val_w28_A3_simpson_purity_and_gini_complement_matches_derived
+#check aware_val_w28_A2_thermal_headroom_ratio_and_A4_budget_partition_matches_derived
 assert_pure_kernel awareness_A3_matches_derived
 assert_pure_kernel aware_val_A1_closure_witness_matches_derived
 assert_pure_kernel aware_val_A2_A4_capstone_matches_derived
@@ -1061,6 +1138,8 @@ assert_pure_kernel aware_val_w20_A3_shannon_capacity_and_taxonomy_ratio_matches_
 assert_pure_kernel aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived
 assert_pure_kernel aware_val_w24_A3_gini_impurity_and_A1_margin_matches_derived
 assert_pure_kernel aware_val_w24_A2_relative_thermal_span_and_A4_odds_ratio_matches_derived
+assert_pure_kernel aware_val_w28_A3_simpson_purity_and_gini_complement_matches_derived
+assert_pure_kernel aware_val_w28_A2_thermal_headroom_ratio_and_A4_budget_partition_matches_derived
 
 end PhysProof
 

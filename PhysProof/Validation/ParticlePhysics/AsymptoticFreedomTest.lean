@@ -994,4 +994,72 @@ theorem af_s1002_inverse_coupling_window_slacks_and_su2_su3_ratio_matches_derive
 #check af_s1002_inverse_coupling_window_slacks_and_su2_su3_ratio_matches_derived
 assert_pure_kernel af_s1002_inverse_coupling_window_slacks_and_su2_su3_ratio_matches_derived
 
+/-- **Pure-gauge `SU(M + N)` beta-coefficient difference law, `SU(6) / SU(3)` doubling (`2`), and `α_s` endpoint-mean convexity excess (`207 / 2500`) match QCD running.**
+    Proves that `Constructive.betaCoefficient_SUN (M + N) - Constructive.betaCoefficient_SUN N = Constructive.betaCoefficient_SUN M`
+    for all `M, N : ℕ` and `Constructive.betaCoefficient_SUN 6 / Constructive.betaCoefficient_SUN 3 = 2`,
+    and pins the endpoint mean `(α_s(m_τ) + α_s(1 TeV)) / 2 = 251 / 1250`, its convexity excess
+    `(α_s(m_τ) + α_s(1 TeV)) / 2 - α_s(M_Z) = 207 / 2500` over `α_s(M_Z)`, and the total uncertainty sum
+    `49 / 2500` alongside all three QCD running consistency proofs. -/
+theorem af_s1006_sun_beta_difference_law_and_running_midpoint_excess_matches_derived :
+    (∀ M N : ℕ,
+      Constructive.betaCoefficient_SUN (M + N) - Constructive.betaCoefficient_SUN N =
+        Constructive.betaCoefficient_SUN M) ∧
+    Constructive.betaCoefficient_SUN 6 / Constructive.betaCoefficient_SUN 3 = 2 ∧
+    (alpha_s_tau.value + alpha_s_1tev.value) / 2 = 251 / 1250 ∧
+    (alpha_s_tau.value + alpha_s_1tev.value) / 2 - alpha_s_mz.value = 207 / 2500 ∧
+    alpha_s_tau.uncertainty + alpha_s_mz.uncertainty + alpha_s_1tev.uncertainty = 49 / 2500 ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [alpha_s_tau, alpha_s_1tev],
+          by norm_num [alpha_s_tau, alpha_s_mz, alpha_s_1tev],
+          by norm_num [alpha_s_tau, alpha_s_mz, alpha_s_1tev],
+          asymptoticFreedomTest_consistent,
+          alphaSTauTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  · intro M N
+    unfold Constructive.betaCoefficient_SUN
+    push_cast
+    ring
+  · unfold Constructive.betaCoefficient_SUN
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    push_cast
+    field_simp
+    ring
+
+#check af_s1006_sun_beta_difference_law_and_running_midpoint_excess_matches_derived
+assert_pure_kernel af_s1006_sun_beta_difference_law_and_running_midpoint_excess_matches_derived
+
+/-- **Total two-sided 1σ interior window slacks (`49 / 25`, `49 / 25`, `87 / 100`) and inverse-coupling difference-to-sum ratios (`2943 / 8857` and `4219 / 7609`) at `M_Z` match Standard Model hierarchy.**
+    Pins the total two-sided 1σ interior slacks of `alpha1_inv_mz` inside `[58, 60]` (`49 / 25`),
+    `alpha2_inv_mz` inside `[29, 31]` (`49 / 25`), and `alpha3_inv_mz` inside `[8, 9]` (`87 / 100`),
+    and proves `(α₁⁻¹ - α₂⁻¹) / (α₁⁻¹ + α₂⁻¹) = 2943 / 8857` and `(α₂⁻¹ - α₃⁻¹) / (α₂⁻¹ + α₃⁻¹) = 4219 / 7609`
+    alongside the three `M_Z` inverse-coupling consistency proofs. -/
+theorem af_s1006_inverse_coupling_corner_ratios_and_total_window_slack_matches_derived :
+    ((alpha1_inv_mz.value - alpha1_inv_mz.uncertainty) - 58) +
+      (60 - (alpha1_inv_mz.value + alpha1_inv_mz.uncertainty)) = 49 / 25 ∧
+    ((alpha2_inv_mz.value - alpha2_inv_mz.uncertainty) - 29) +
+      (31 - (alpha2_inv_mz.value + alpha2_inv_mz.uncertainty)) = 49 / 25 ∧
+    ((alpha3_inv_mz.value - alpha3_inv_mz.uncertainty) - 8) +
+      (9 - (alpha3_inv_mz.value + alpha3_inv_mz.uncertainty)) = 87 / 100 ∧
+    (alpha1_inv_mz.value - alpha2_inv_mz.value) /
+      (alpha1_inv_mz.value + alpha2_inv_mz.value) = 2943 / 8857 ∧
+    (alpha2_inv_mz.value - alpha3_inv_mz.value) /
+      (alpha2_inv_mz.value + alpha3_inv_mz.value) = 4219 / 7609 ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨by norm_num [alpha1_inv_mz],
+          by norm_num [alpha2_inv_mz],
+          by norm_num [alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha2_inv_mz],
+          by norm_num [alpha2_inv_mz, alpha3_inv_mz],
+          alpha1InvMZTest_consistent,
+          alpha2InvMZTest_consistent,
+          alpha3InvMZTest_consistent⟩
+
+#check af_s1006_inverse_coupling_corner_ratios_and_total_window_slack_matches_derived
+assert_pure_kernel af_s1006_inverse_coupling_corner_ratios_and_total_window_slack_matches_derived
+
 end PhysProof

@@ -1180,6 +1180,99 @@ theorem bousso_s1001_bekenstein_linear_energy_additivity_and_smbh_excess_matches
 assert_pure_kernel bousso_s1001_dS_entropy_scaling_and_log10_midpoint_matches_derived
 assert_pure_kernel bousso_s1001_bekenstein_linear_energy_additivity_and_smbh_excess_matches_derived
 
+/-! ## Wave 28 (s1006): Three-body Hawking merger superadditivity & de Sitter two-Λ mean / SMBH quadratic partition -/
+
+/-- **Wave 28 three-body Hawking black-hole merger superadditivity and 1σ cosmic log₁₀ headroom envelope
+    derived bridge (`bousso_s1006_bekenstein_difference_and_three_body_hawking_merger_matches_derived`):**
+    1. For any three black-hole masses `M₁ M₂ M₃ : ℝ`, the three-body Hawking merger entropy excess
+       `S_BH(M₁ + M₂ + M₃) - (S_BH(M₁) + S_BH(M₂) + S_BH(M₃))` equals `8 * Real.pi * (M₁ * M₂ + M₂ * M₃ + M₃ * M₁)`;
+    2. For an equal-mass triple merger (`M₁ = M₂ = M₃ = 1`), the final-to-initial entropy ratio
+       `S_BH(1 + 1 + 1) / (S_BH(1) + S_BH(1) + S_BH(1))` equals `3 * (schwarzschild_bousso_saturation_ratio.value : ℝ)`;
+    3. Across `x ∈ universe_entropy_egan_lineweaver_log10.interval` (`[104.19, 104.79]`) and
+       `y ∈ cosmic_horizon_bousso_bound_log10.interval` (`[122.31, 122.51]`),
+       `y - x ∈ Set.Icc (1752 / 100 : ℝ) (1832 / 100)`, paired with
+       `SchwarzschildBoussoSaturationTest`, `UniverseEntropyEganLineweaverTest`, and `CosmicHorizonBoussoBoundTest` consistency. -/
+theorem bousso_s1006_bekenstein_difference_and_three_body_hawking_merger_matches_derived :
+    (∀ M₁ M₂ M₃ : ℝ,
+      bekensteinHawkingEntropy (M₁ + M₂ + M₃) -
+        (bekensteinHawkingEntropy M₁ + bekensteinHawkingEntropy M₂ + bekensteinHawkingEntropy M₃) =
+        8 * Real.pi * (M₁ * M₂ + M₂ * M₃ + M₃ * M₁)) ∧
+    bekensteinHawkingEntropy (1 + 1 + 1) /
+      (bekensteinHawkingEntropy 1 + bekensteinHawkingEntropy 1 + bekensteinHawkingEntropy 1) =
+      3 * (schwarzschild_bousso_saturation_ratio.value : ℝ) ∧
+    (∀ x ∈ universe_entropy_egan_lineweaver_log10.interval,
+      ∀ y ∈ cosmic_horizon_bousso_bound_log10.interval,
+        y - x ∈ Set.Icc (1752 / 100 : ℝ) (1832 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  refine ⟨?_, ?_, ?_,
+    schwarzschildBoussoSaturationTest_consistent,
+    universeEntropyEganLineweaverTest_consistent,
+    cosmicHorizonBoussoBoundTest_consistent⟩
+  · intro M₁ M₂ M₃
+    unfold bekensteinHawkingEntropy
+    ring
+  · unfold bekensteinHawkingEntropy
+    rw [schwarzschild_bousso_saturation_ratio_value]
+    have hpi : (12 * Real.pi : ℝ) ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
+    calc 4 * Real.pi * (1 + 1 + 1 : ℝ) ^ 2 /
+          (4 * Real.pi * 1 ^ 2 + 4 * Real.pi * 1 ^ 2 + 4 * Real.pi * 1 ^ 2)
+        = 3 * (12 * Real.pi) / (12 * Real.pi) := by ring
+      _ = 3 * 1 := by rw [mul_div_assoc, div_self hpi]
+  · intro x hx y hy
+    simp only [Measurement.interval, universe_entropy_egan_lineweaver_log10,
+      cosmic_horizon_bousso_bound_log10, Set.mem_Icc] at hx hy ⊢
+    push_cast at hx hy
+    constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
+
+/-- **Wave 28 Gibbons–Hawking two-Λ arithmetic mean and SMBH quadratic partition (`f² - (1-f)² = 2f - 1`)
+    derived bridge (`bousso_s1006_dS_harmonic_mean_and_smbh_quadratic_partition_matches_derived`):**
+    1. For all `G Λ₁ Λ₂ : ℝ` with `G ≠ 0`, `Λ₁ ≠ 0`, `Λ₂ ≠ 0`,
+       `(dS_entropy G Λ₁ + dS_entropy G Λ₂) / 2 = 3 * Real.pi * (Λ₁ + Λ₂) / (2 * G * Λ₁ * Λ₂)`;
+    2. For all `f : ℝ`, `f ^ 2 - (1 - f) ^ 2 = 2 * f - 1`, and at `f = smbh_entropy_dominance_fraction.value` (`993 / 1000`),
+       `f ^ 2 - (1 - f) ^ 2 = 493 / 500` and `f ^ 2 + (1 - f) ^ 2 = 493049 / 500000`;
+    3. Across `f ∈ smbh_entropy_dominance_fraction.interval` (`[0.988, 0.998]`),
+       `f ^ 2 - (1 - f) ^ 2 ∈ Set.Icc (976 / 1000 : ℝ) (996 / 1000)`, paired with
+       `SmbhEntropyDominanceTest` and `CosmicHorizonBoussoBoundTest` consistency. -/
+theorem bousso_s1006_dS_harmonic_mean_and_smbh_quadratic_partition_matches_derived :
+    (∀ G Λ₁ Λ₂ : ℝ, G ≠ 0 → Λ₁ ≠ 0 → Λ₂ ≠ 0 →
+      (dS_entropy G Λ₁ + dS_entropy G Λ₂) / 2 =
+        3 * Real.pi * (Λ₁ + Λ₂) / (2 * G * Λ₁ * Λ₂)) ∧
+    (∀ f : ℝ, f ^ 2 - (1 - f) ^ 2 = 2 * f - 1) ∧
+    (smbh_entropy_dominance_fraction.value : ℝ) ^ 2 -
+      (1 - (smbh_entropy_dominance_fraction.value : ℝ)) ^ 2 = 493 / 500 ∧
+    (smbh_entropy_dominance_fraction.value : ℝ) ^ 2 +
+      (1 - (smbh_entropy_dominance_fraction.value : ℝ)) ^ 2 = 493049 / 500000 ∧
+    (∀ f ∈ smbh_entropy_dominance_fraction.interval,
+      f ^ 2 - (1 - f) ^ 2 ∈ Set.Icc (976 / 1000 : ℝ) (996 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  have hsq : ∀ f : ℝ, f ^ 2 - (1 - f) ^ 2 = 2 * f - 1 := fun f => by ring
+  refine ⟨?_, hsq, ?_, ?_, ?_,
+    smbhEntropyDominanceTest_consistent, cosmicHorizonBoussoBoundTest_consistent⟩
+  · intro G Λ₁ Λ₂ hG hΛ₁ hΛ₂
+    unfold dS_entropy
+    have hGΛ₁ : G * Λ₁ ≠ 0 := mul_ne_zero hG hΛ₁
+    have hGΛ₂ : G * Λ₂ ≠ 0 := mul_ne_zero hG hΛ₂
+    rw [div_add_div _ _ hGΛ₁ hGΛ₂, div_div]
+    calc (3 * Real.pi * (G * Λ₂) + G * Λ₁ * (3 * Real.pi)) / (G * Λ₁ * (G * Λ₂) * 2)
+      _ = G * (3 * Real.pi * (Λ₁ + Λ₂)) / (G * (2 * G * Λ₁ * Λ₂)) := by ring
+      _ = 3 * Real.pi * (Λ₁ + Λ₂) / (2 * G * Λ₁ * Λ₂) :=
+        mul_div_mul_left (3 * Real.pi * (Λ₁ + Λ₂)) (2 * G * Λ₁ * Λ₂) hG
+  · simp [smbh_entropy_dominance_fraction]; norm_num
+  · simp [smbh_entropy_dominance_fraction]; norm_num
+  · intro f hf
+    rw [hsq f]
+    simp only [Measurement.interval, smbh_entropy_dominance_fraction, Set.mem_Icc] at hf ⊢
+    push_cast at hf
+    constructor <;> linarith [hf.1, hf.2]
+
+#check bousso_s1006_bekenstein_difference_and_three_body_hawking_merger_matches_derived
+#check bousso_s1006_dS_harmonic_mean_and_smbh_quadratic_partition_matches_derived
+assert_pure_kernel bousso_s1006_bekenstein_difference_and_three_body_hawking_merger_matches_derived
+assert_pure_kernel bousso_s1006_dS_harmonic_mean_and_smbh_quadratic_partition_matches_derived
+
 end PhysProof
 
 

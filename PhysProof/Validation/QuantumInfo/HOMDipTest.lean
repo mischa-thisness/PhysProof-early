@@ -1007,6 +1007,91 @@ theorem hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_deri
 #check hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived
 assert_pure_kernel hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived
 
+/-- **Session 1006 — HOM distinguishable/coincidence midpoint-difference identities and `(3/5, 4/5)` beamsplitter visibility:**
+    (1) for every `t r : ℝ`, `(homDistinguishableProb t r + homCoincidenceProb t r) / 2 = t ^ 4 - t ^ 2 * r ^ 2 + r ^ 4`
+    and `(homDistinguishableProb t r - homCoincidenceProb t r) / 2 = t ^ 2 * r ^ 2`, so whenever
+    `homDistinguishableProb t r ≠ 0`, `homVisibility t r = 2 * t ^ 2 * r ^ 2 / (t ^ 4 + r ^ 4)`;
+    (2) at the normalized 3–4–5 beamsplitter `(t, r) = (3 / 5, 4 / 5)`, `homCoincidenceProb (3 / 5) (4 / 5) = 49 / 625`,
+    `homDistinguishableProb (3 / 5) (4 / 5) = 337 / 625`, and `homVisibility (3 / 5) (4 / 5) = 288 / 337 ∈ Set.Icc (85 / 100 : ℝ) (86 / 100)`;
+    (3) `hom_dip_hom_1987` and `hom_dip_on_chip_modern` satisfy tight bilateral `.consistentWith` bounds
+    and `HOMDip1987Test` is consistent. -/
+theorem hom_s1006_visibility_product_sum_identity_and_unbalanced_three_fifths_matches_derived :
+    (∀ t r : ℝ,
+      (homDistinguishableProb t r + homCoincidenceProb t r) / 2 =
+        t ^ 4 - t ^ 2 * r ^ 2 + r ^ 4 ∧
+      (homDistinguishableProb t r - homCoincidenceProb t r) / 2 = t ^ 2 * r ^ 2) ∧
+    (∀ t r : ℝ, homDistinguishableProb t r ≠ 0 →
+      homVisibility t r = 2 * t ^ 2 * r ^ 2 / (t ^ 4 + r ^ 4)) ∧
+    homCoincidenceProb (3 / 5) (4 / 5) = 49 / 625 ∧
+    homDistinguishableProb (3 / 5) (4 / 5) = 337 / 625 ∧
+    homVisibility (3 / 5) (4 / 5) = 288 / 337 ∧
+    homVisibility (3 / 5) (4 / 5) ∈ Set.Icc (85 / 100 : ℝ) (86 / 100) ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    hom_dip_on_chip_modern.consistentWith (Set.Icc (98 / 100 : ℝ) 1) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) := by
+  refine ⟨fun t r => by unfold homDistinguishableProb homCoincidenceProb; constructor <;> ring,
+    ?_,
+    by unfold homCoincidenceProb; norm_num,
+    by unfold homDistinguishableProb; norm_num,
+    by unfold homVisibility homCoincidenceProb homDistinguishableProb; norm_num,
+    by unfold homVisibility homCoincidenceProb homDistinguishableProb; rw [Set.mem_Icc]; constructor <;> norm_num,
+    hom_1987_within_observation_window,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hom_dip_on_chip_modern]) (by norm_num [hom_dip_on_chip_modern]),
+    homDipModernTest_consistent⟩
+  intro t r hne
+  unfold homVisibility homCoincidenceProb homDistinguishableProb at *
+  field_simp [hne]
+  ring
+
+#check hom_s1006_visibility_product_sum_identity_and_unbalanced_three_fifths_matches_derived
+assert_pure_kernel hom_s1006_visibility_product_sum_identity_and_unbalanced_three_fifths_matches_derived
+
+/-- **Session 1006 — Normalized quantum excess above the classical ceiling `1/2` and sigma significance:**
+    (1) inside the quantum visibility corridor `[1/2, 1]` above `hom_classical_ceiling.value = 1 / 2`,
+    the normalized excess fractions evaluate to `((hom_dip_hom_1987.value : ℝ) - hom_classical_ceiling.value) / (1 - hom_classical_ceiling.value) = 33 / 50`
+    and `((hom_dip_on_chip_modern.value : ℝ) - hom_classical_ceiling.value) / (1 - hom_classical_ceiling.value) = 49 / 50`,
+    with difference `8 / 25`;
+    (2) the classical-ceiling exclusion significances equal `33 / 5` (`6.6σ`) for 1987 and `49` (`49σ`)
+    for modern on-chip HOM, with 1σ lower-edge excesses `7 / 25` and `12 / 25`;
+    (3) `hom_classical_ceiling`, `hom_dip_hom_1987`, and `hom_dip_on_chip_modern` form a pairwise
+    disjoint ascending chain, `hom_dip_hom_1987` lies in `[78/100, 88/100]`, and both `TestablePrediction`
+    instances are consistent. -/
+theorem hom_s1006_normalized_classical_excess_and_sigma_significance_matches_derived :
+    ((hom_dip_hom_1987.value : ℝ) - hom_classical_ceiling.value) /
+      (1 - hom_classical_ceiling.value) = 33 / 50 ∧
+    ((hom_dip_on_chip_modern.value : ℝ) - hom_classical_ceiling.value) /
+      (1 - hom_classical_ceiling.value) = 49 / 50 ∧
+    ((hom_dip_hom_1987.value : ℝ) - hom_classical_ceiling.value) /
+      hom_dip_hom_1987.uncertainty = 33 / 5 ∧
+    ((hom_dip_on_chip_modern.value : ℝ) - hom_classical_ceiling.value) /
+      hom_dip_on_chip_modern.uncertainty = 49 ∧
+    ((hom_dip_hom_1987.value : ℝ) - hom_dip_hom_1987.uncertainty) -
+      hom_classical_ceiling.value = 7 / 25 ∧
+    ((hom_dip_on_chip_modern.value : ℝ) - hom_dip_on_chip_modern.uncertainty) -
+      hom_classical_ceiling.value = 12 / 25 ∧
+    hom_classical_ceiling.disjointFrom hom_dip_hom_1987 ∧
+    hom_dip_hom_1987.disjointFrom hom_dip_on_chip_modern ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) :=
+  ⟨by norm_num [hom_dip_hom_1987, hom_classical_ceiling],
+   by norm_num [hom_dip_on_chip_modern, hom_classical_ceiling],
+   by norm_num [hom_dip_hom_1987, hom_classical_ceiling],
+   by norm_num [hom_dip_on_chip_modern, hom_classical_ceiling],
+   by norm_num [hom_dip_hom_1987, hom_classical_ceiling],
+   by norm_num [hom_dip_on_chip_modern, hom_classical_ceiling],
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [hom_classical_ceiling, hom_dip_hom_1987]),
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [hom_dip_hom_1987, hom_dip_on_chip_modern]),
+   hom_1987_within_observation_window,
+   homDipModernTest_consistent,
+   homClassicalCeilingTest_consistent⟩
+
+#check hom_s1006_normalized_classical_excess_and_sigma_significance_matches_derived
+assert_pure_kernel hom_s1006_normalized_classical_excess_and_sigma_significance_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived

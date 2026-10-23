@@ -989,6 +989,60 @@ theorem ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint
       muoniumReducedMassFactor
     norm_num [rydbergFrequency, muon_mass_mev, electron_mass_mev, proton_electron_mass_ratio]
 
+/-- **Balmer-alpha Bohr step (`ν_Bohr(1S–3S) - ν_Bohr(1S–2S) = (5/36) R∞c = (10/27) ν_Ps`) and `1S–3S / Ps` Bohr ratio (`64 / 27`) match exotic-atom ladder.**
+    Proves that `hydrogen_1s_3s_bohr_Hz - rydbergPrediction_1s_2s = (5 / 36) * rydbergFrequency.value = (10 / 27) * positroniumPrediction_1s_2s`
+    and `hydrogen_1s_3s_bohr_Hz / positroniumPrediction_1s_2s = 64 / 27`, and pins the exact
+    `hydrogen_1s_3s_bohr_Hz - rydbergPrediction_1s_2s = 456922494479277 + 7 / 9` value alongside
+    `Hydrogen1S3SReducedMassTest` and `PositroniumBohrTest` consistency. -/
+theorem ladder_s1006_1s3s_bohr_excess_and_positronium_1s3s_scaling_matches_derived :
+    hydrogen_1s_3s_bohr_Hz - rydbergPrediction_1s_2s =
+      (5 / 36 : ℚ) * rydbergFrequency.value ∧
+    hydrogen_1s_3s_bohr_Hz - rydbergPrediction_1s_2s =
+      (10 / 27 : ℚ) * positroniumPrediction_1s_2s ∧
+    hydrogen_1s_3s_bohr_Hz / positroniumPrediction_1s_2s = 64 / 27 ∧
+    hydrogen_1s_3s_bohr_Hz - rydbergPrediction_1s_2s = 4112302450313500 / 9 ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S3SReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PositroniumBohrTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+          hydrogen1S3SReducedMassTest_consistent,
+          positroniumBohrTest_consistent⟩
+  · unfold hydrogen_1s_3s_bohr_Hz rydbergPrediction_1s_2s rydbergTransition
+    norm_num
+    ring
+  · unfold hydrogen_1s_3s_bohr_Hz rydbergPrediction_1s_2s positroniumPrediction_1s_2s
+      rydbergTransition
+    norm_num
+    ring
+  · unfold hydrogen_1s_3s_bohr_Hz positroniumPrediction_1s_2s rydbergTransition
+    norm_num [rydbergFrequency]
+  · unfold hydrogen_1s_3s_bohr_Hz rydbergPrediction_1s_2s rydbergTransition
+    norm_num [rydbergFrequency]
+
+/-- **`1S` Lamb-sandwich relative half-width (`1 / 13`), Berkeland 1995 total two-sided interior margin (`1208.908 MHz`), and measured muonium–positronium `1S–2S` frequency gap (`1221921724600000 Hz`) match hydrogen-like ladder.**
+    Proves that `(lamb1S_sandwich_hi_MHz - lamb1S_sandwich_lo_MHz) / (lamb1S_sandwich_hi_MHz + lamb1S_sandwich_lo_MHz) = 1 / 13`,
+    evaluates the total two-sided 1σ interior margin of `hydrogen_lamb_1s_berkeland1995` inside
+    `[7253.96, 8462.97] MHz` at `1208908 / 1000 MHz`, and pins
+    `muonium_1s_2s_meyer2000.value - positronium_1s_2s_fee1993.value = 1221921724600000`
+    alongside `MuoniumReducedMassTest`, `HydrogenLamb1STest`, and `HydrogenLadderRatioTest` consistency. -/
+theorem ladder_s1006_lamb_sandwich_corner_ratio_and_muonium_positronium_gap_matches_derived :
+    (lamb1S_sandwich_hi_MHz - lamb1S_sandwich_lo_MHz) /
+      (lamb1S_sandwich_hi_MHz + lamb1S_sandwich_lo_MHz) = 1 / 13 ∧
+    ((hydrogen_lamb_1s_berkeland1995.value - hydrogen_lamb_1s_berkeland1995.uncertainty) -
+      725396 / 100) +
+      (846297 / 100 -
+        (hydrogen_lamb_1s_berkeland1995.value + hydrogen_lamb_1s_berkeland1995.uncertainty)) =
+      1208908 / 1000 ∧
+    muonium_1s_2s_meyer2000.value - positronium_1s_2s_fee1993.value = 1221921724600000 ∧
+    TestablePrediction.isConsistent (alpha := MuoniumReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HydrogenLamb1STest) ∧
+    TestablePrediction.isConsistent (alpha := HydrogenLadderRatioTest) := by
+  refine ⟨by unfold lamb1S_sandwich_hi_MHz lamb1S_sandwich_lo_MHz eOverH_HzPerEV; norm_num,
+          by norm_num [hydrogen_lamb_1s_berkeland1995],
+          by norm_num [muonium_1s_2s_meyer2000, positronium_1s_2s_fee1993],
+          muoniumReducedMassTest_consistent,
+          hydrogenLamb1STest_consistent,
+          hydrogenLadderRatioTest_consistent⟩
+
 /-! ## Type checks and guards -/
 
 #check hydrogen_1s_3s_grinin2020
@@ -1025,13 +1079,15 @@ theorem ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint
 #check ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_derived
 #check ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived
 #check ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived
+#check ladder_s1006_1s3s_bohr_excess_and_positronium_1s3s_scaling_matches_derived
+#check ladder_s1006_lamb_sandwich_corner_ratio_and_muonium_positronium_gap_matches_derived
 
 /-- Concrete instantiation of the constants-free identity on the CODATA Rydberg frequency
     (Core Principle 6). -/
 example :
     rydbergTransition rydbergFrequency.value 1 3 (by norm_num) (by norm_num) /
       rydbergTransition rydbergFrequency.value 1 2 (by norm_num) (by norm_num) = 32 / 27 :=
-  ladder_ratio_1s3s_over_1s2s_matches_derived _ (by simp [rydbergFrequency])
+   ladder_ratio_1s3s_over_1s2s_matches_derived _ (by simp [rydbergFrequency])
 
 assert_no_sorry hydrogen_like_ladder_dimensions
 assert_no_sorry hydrogen_ladder_ratio_is_quotient
@@ -1075,6 +1131,8 @@ assert_no_sorry ladder_s998_positronium_to_hydrogen_bohr_ratios_and_muonium_reco
 assert_no_sorry ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_derived
 assert_no_sorry ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived
 assert_no_sorry ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived
+assert_no_sorry ladder_s1006_1s3s_bohr_excess_and_positronium_1s3s_scaling_matches_derived
+assert_no_sorry ladder_s1006_lamb_sandwich_corner_ratio_and_muonium_positronium_gap_matches_derived
 
 assert_pure_kernel hydrogen_like_ladder_dimensions
 assert_pure_kernel hydrogen_ladder_ratio_is_quotient
@@ -1118,5 +1176,7 @@ assert_pure_kernel ladder_s998_positronium_to_hydrogen_bohr_ratios_and_muonium_r
 assert_pure_kernel ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_derived
 assert_pure_kernel ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived
 assert_pure_kernel ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived
+assert_pure_kernel ladder_s1006_1s3s_bohr_excess_and_positronium_1s3s_scaling_matches_derived
+assert_pure_kernel ladder_s1006_lamb_sandwich_corner_ratio_and_muonium_positronium_gap_matches_derived
 
 end PhysProof

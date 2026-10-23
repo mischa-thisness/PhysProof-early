@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T06:12:20.633771+00:00",
+  "generated": "2026-10-23T07:41:21.230129+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -1319,6 +1319,19 @@
       "statement_preview": "grav_ent_s988_bmvPhaseMassSep (bmv_test_mass.value : \u211d) (bmv_superposition_separation.value : \u211d) = (bmvNewtonianPhase_derived : \u211d)"
     },
     {
+      "decl": "grav_ent_s1005_branch_sum_to_differential_ratio_and_joint_interval_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 1093,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: bmv_required_coherence_time [time_], bmv_test_mass [mass_]",
+      "tags": [
+        "mass_",
+        "time_"
+      ],
+      "statement_preview": "(\u2200 m \u2208 bmv_test_mass.interval, \u2200 \u03c4 \u2208 bmv_required_coherence_time.interval, m + \u03c4 \u2208 Set.Icc (2 : \u211d) 4 \u2227 2 * m + \u03c4 \u2208 Set.Icc (25 / 10 : \u211d) (55 / 10))"
+    },
+    {
       "decl": "liv_grb221009a_time_delay_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 581,
@@ -1410,6 +1423,32 @@
       "statement_preview": "livTimeDelay ((((grb221009a_photon_energy.value : \u211d) + (grb221009a_photon_energy_high.value : \u211d)) / 2) * 10 ^ 3) ((eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) \u2208 grb221009a_time_lag_bou"
     },
     {
+      "decl": "lv_grb_s1005_convex_energy_interpolation_and_quarter_span_lag_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 1159,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: eqg_lower_bound_linear [energy], grb221009a_photon_energy [energy], grb221009a_photon_energy_high [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "(livTimeDelay ((grb221009a_photon_energy.value : \u211d) * 10 ^ 3) ((eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) + livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) ((eqg_lo"
+    },
+    {
+      "decl": "lv_grb_s1005_eqg_upper_edge_suppression_and_combined_energy_interval_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 1225,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: eqg_lower_bound_linear [energy], grb221009a_photon_energy_high [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) (2 * (eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) \u2208 grb221009a_time_lag_bound.interval"
+    },
+    {
       "decl": "solar_w5_surpass_power_and_cold_sink_matches_derived",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
       "line": 493,
@@ -1473,6 +1512,45 @@
         "power"
       ],
       "statement_preview": "(((biosphere_neuronal_rate_measurement.value * (Awareness.kB_J_per_K * InformationThermodynamics.solarTeff_K * Awareness.ln2_lb) : \u211a) : \u211d) \u2208 energy_to_surpass_biosphere_measurement.interval \u2227 ((biosph"
+    },
+    {
+      "decl": "solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1033,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_info_measurement [dimensionless], biosphere_neuronal_rate_measurement [frequency] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "biosphere_info_measurement.value / biosphere_neuronal_rate_measurement.value = 10 ^ 12"
+    },
+    {
+      "decl": "solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1033,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_info_measurement [dimensionless], biosphere_neuronal_rate_measurement [frequency] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "(InformationThermodynamics.sunBekensteinCapacity_bits / InformationThermodynamics.sunLandauerRate_ops_per_s) / (biosphere_info_measurement.value / biosphere_neuronal_rate_measurement.value) = (12 / 23"
+    },
+    {
+      "decl": "solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1033,
+      "check": "inhomogeneous-comparison",
+      "severity": "medium",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_info_measurement [dimensionless], biosphere_neuronal_rate_measurement [frequency] (soft convention: a dimensionless factor scaling a dimensioned quantity is homogeneous \u2014 check instead whether the dimensionless-tagged operand really is dimensionless)",
+      "tags": [
+        "dimensionless",
+        "frequency"
+      ],
+      "statement_preview": "(\u2200 i_bio \u2208 biosphere_info_measurement.interval, i_bio / ((biosphere_neuronal_rate_measurement.value : \u211a) : \u211d) \u2208 Set.Icc (9 * 10 ^ 11 : \u211d) (11 * 10 ^ 11 : \u211d))"
     }
   ],
   "bound_findings": [
@@ -2256,15 +2334,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 20715,
+    "statements_scanned": 20775,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 195,
+    "findings_total": 201,
     "by_severity": {
-      "medium": 63,
-      "high": 57,
+      "medium": 66,
+      "high": 60,
       "informational": 75
     },
-    "gating_findings": 57
+    "gating_findings": 60
   }
 }

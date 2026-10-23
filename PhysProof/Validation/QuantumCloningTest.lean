@@ -1357,6 +1357,77 @@ theorem cloning_w24_adjacent_copy_step_and_experimental_infidelity_envelopes_mat
     exact ⟨⟨by linarith [hl.2], by linarith [hl.1]⟩,
            ⟨by linarith [hl.2], by linarith [hl.1]⟩⟩
 
+/-- **Derived `M → M+2` odd-copy step degradation identity, `F_pc(1→9) = F_univ(1→3) = 7/9` coincidence, and `1→9` cloning constants.**
+    (1) for every `M ≠ 0`, `wernerUniversalFidelity M - wernerUniversalFidelity (M + 2) = 2 / (3 * (M : ℚ) * ((M : ℚ) + 2))`,
+        `phaseCovariantFidelityOdd M - phaseCovariantFidelityOdd (M + 2) = 1 / (2 * (M : ℚ) * ((M : ℚ) + 2))`,
+        and `phaseCovariantFidelityOdd M - phaseCovariantFidelityOdd (M + 2) = (3 / 4 : ℚ) * (wernerUniversalFidelity M - wernerUniversalFidelity (M + 2))`;
+    (2) at `M = 9`, `phaseCovariantFidelityOdd 9 = 7 / 9`, `phaseCovariantFidelityOdd 9 = wernerUniversalFidelity 3`,
+        `wernerUniversalFidelity 9 = 19 / 27`, and `phaseCovariantFidelityOdd 9 - wernerUniversalFidelity 9 = 2 / 27`;
+    (3) both `SciarrinoPhaseCovariantTest` and `BuzekHilleryCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cloning_w28_odd_step_degradation_and_nine_copy_law_matches_derived :
+    (∀ M : ℕ, M ≠ 0 →
+      wernerUniversalFidelity M - wernerUniversalFidelity (M + 2) =
+        2 / (3 * (M : ℚ) * ((M : ℚ) + 2)) ∧
+      phaseCovariantFidelityOdd M - phaseCovariantFidelityOdd (M + 2) =
+        1 / (2 * (M : ℚ) * ((M : ℚ) + 2)) ∧
+      phaseCovariantFidelityOdd M - phaseCovariantFidelityOdd (M + 2) =
+        (3 / 4 : ℚ) * (wernerUniversalFidelity M - wernerUniversalFidelity (M + 2))) ∧
+    phaseCovariantFidelityOdd 9 = 7 / 9 ∧
+    phaseCovariantFidelityOdd 9 = wernerUniversalFidelity 3 ∧
+    wernerUniversalFidelity 9 = 19 / 27 ∧
+    phaseCovariantFidelityOdd 9 - wernerUniversalFidelity 9 = 2 / 27 ∧
+    TestablePrediction.isConsistent (alpha := SciarrinoPhaseCovariantTest) ∧
+    TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest) := by
+  refine ⟨?_,
+    by unfold phaseCovariantFidelityOdd; norm_num,
+    by unfold phaseCovariantFidelityOdd wernerUniversalFidelity; norm_num,
+    by unfold wernerUniversalFidelity; norm_num,
+    by unfold phaseCovariantFidelityOdd wernerUniversalFidelity; norm_num,
+    sciarrinoPhaseCovariantTest_consistent,
+    buzekHilleryCeilingTest_consistent⟩
+  intro M hM
+  have hMq : (M : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hM
+  have hM2 : (M : ℚ) + 2 ≠ 0 := by positivity
+  unfold wernerUniversalFidelity phaseCovariantFidelityOdd
+  push_cast
+  refine ⟨by field_simp; ring, by field_simp; ring, by field_simp; ring⟩
+
+/-- **Derived Cummins–Lamas-Linares 1σ separation (`[33/10000, 433/10000]`) and Sciarrino 1→3 phase-covariant infidelity envelope.**
+    (1) across `c ∈ cummins_nmr_cloning_fidelity.interval` (`[0.8233, 0.8433]`) and
+        `l ∈ lamas_linares_photon_cloning_fidelity.interval` (`[0.80, 0.82]`),
+        `c - l ∈ Set.Icc (33 / 10000 : ℝ) (433 / 10000)`;
+    (2) across `s ∈ sciarrino_1to3_phase_covariant_cloning.interval` (`[0.813, 0.853]`),
+        `1 - s ∈ Set.Icc (147 / 1000 : ℝ) (187 / 1000)` and
+        `(1 - s) / (1 - ((phaseCovariantFidelityOdd 3 : ℚ) : ℝ)) ∈ Set.Icc (441 / 500 : ℝ) (561 / 500)`;
+    (3) `LamasLinaresCloningTest`, `CumminsNMRCloningTest`, and `SciarrinoPhaseCovariantTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cloning_w28_cummins_lamas_linares_1sigma_separation_and_sciarrino_infidelity_matches_derived :
+    (∀ c ∈ cummins_nmr_cloning_fidelity.interval,
+      ∀ l ∈ lamas_linares_photon_cloning_fidelity.interval,
+        c - l ∈ Set.Icc (33 / 10000 : ℝ) (433 / 10000)) ∧
+    (∀ s ∈ sciarrino_1to3_phase_covariant_cloning.interval,
+      1 - s ∈ Set.Icc (147 / 1000 : ℝ) (187 / 1000) ∧
+      (1 - s) / (1 - ((phaseCovariantFidelityOdd 3 : ℚ) : ℝ)) ∈
+        Set.Icc (441 / 500 : ℝ) (561 / 500)) ∧
+    TestablePrediction.isConsistent (alpha := LamasLinaresCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := SciarrinoPhaseCovariantTest) := by
+  refine ⟨?_, ?_,
+    lamasLinaresCloningTest_consistent,
+    cumminsNMRCloningTest_consistent,
+    sciarrinoPhaseCovariantTest_consistent⟩
+  · intro c hc l hl
+    simp only [Measurement.interval, cummins_nmr_cloning_fidelity,
+      lamas_linares_photon_cloning_fidelity, Set.mem_Icc] at hc hl ⊢
+    push_cast at hc hl
+    constructor <;> linarith [hc.1, hc.2, hl.1, hl.2]
+  · intro s hs
+    rw [phaseCovariantFidelityOdd_three]
+    simp only [Measurement.interval, sciarrino_1to3_phase_covariant_cloning, Set.mem_Icc] at hs ⊢
+    push_cast at hs ⊢
+    rw [show (1 - (5 / 6 : ℝ)) = 1 / 6 by norm_num]
+    exact ⟨⟨by linarith [hs.2], by linarith [hs.1]⟩,
+           ⟨by linarith [hs.2], by linarith [hs.1]⟩⟩
+
 #check cloning_shrinking_marginal_and_isometry_matches_derived
 #check cloning_choi_dual_certificate_and_no_cloning_matches_derived
 #check cloning_isometry_norm_and_homogeneous_fidelity_matches_derived
@@ -1365,6 +1436,8 @@ theorem cloning_w24_adjacent_copy_step_and_experimental_infidelity_envelopes_mat
 #check cloning_w20_experimental_fidelity_ratios_and_cummins_bh_lock_matches_derived
 #check cloning_w24_universal_depolarizing_fraction_and_seven_copy_law_matches_derived
 #check cloning_w24_adjacent_copy_step_and_experimental_infidelity_envelopes_matches_derived
+#check cloning_w28_odd_step_degradation_and_nine_copy_law_matches_derived
+#check cloning_w28_cummins_lamas_linares_1sigma_separation_and_sciarrino_infidelity_matches_derived
 assert_pure_kernel universal_cloning_ceiling_from_channels
 assert_pure_kernel buzek_hillery_optimality_matches_derived
 assert_pure_kernel lamas_linares_below_derived_cloning_ceiling
@@ -1379,5 +1452,7 @@ assert_pure_kernel cloning_w20_werner_asymptotic_excess_and_phase_covariant_odd_
 assert_pure_kernel cloning_w20_experimental_fidelity_ratios_and_cummins_bh_lock_matches_derived
 assert_pure_kernel cloning_w24_universal_depolarizing_fraction_and_seven_copy_law_matches_derived
 assert_pure_kernel cloning_w24_adjacent_copy_step_and_experimental_infidelity_envelopes_matches_derived
+assert_pure_kernel cloning_w28_odd_step_degradation_and_nine_copy_law_matches_derived
+assert_pure_kernel cloning_w28_cummins_lamas_linares_1sigma_separation_and_sciarrino_infidelity_matches_derived
 
 end PhysProof

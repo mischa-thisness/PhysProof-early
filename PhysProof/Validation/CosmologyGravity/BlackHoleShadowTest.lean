@@ -1399,18 +1399,114 @@ example : bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) -
     bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) = 510867 / 400 :=
   bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_derived.2.1
 
+/-! ## Session 1006: Squared Bardeen impact-parameter residual (`(d/(2θ_g))² - 27`), Sgr A* exact rational squared coefficient (`1073296/42025`), and extremal-Kerr diameter decomposition (`9.6 θ_g = (12/5) · 4 θ_g`) derived bridges -/
+
+/-- **Exact rational residual of the squared inferred Bardeen coefficient relative to `27`**
+    `Δ(b²/M²)(d_obs, θ_g) = (d_obs / (2 θ_g))² - 27`. -/
+noncomputable def bhshad_w28_squaredBardeenResidual (d_uas theta_g : ℝ) : ℝ :=
+  bhshad_w20_squaredBardeenCoeff d_uas theta_g - 27
+
+/-- **Extremal-Kerr lower edge of the shadow-diameter spin corridor**
+    `d_Kerr,min(θ_g) = 9.6 θ_g` (in `μas`). -/
+noncomputable def bhshad_w28_extremalKerrShadowDiameter (theta_g : ℝ) : ℝ :=
+  (96 / 10 : ℝ) * theta_g
+
+/-- **Squared Bardeen residual identity (`4 θ_g² ((d/(2θ_g))² - 27) = d² - d_sh²`) & M87\*/Sgr A\* exact rational residuals derived bridge
+    (`bhshad_w28_squared_bardeen_residual_and_sgra_exact_rational_offset_matches_derived`):**
+    1. For every `d_obs : ℝ` and `theta_g ≠ 0`,
+       `4 * theta_g ^ 2 * bhshad_w28_squaredBardeenResidual d_obs theta_g = d_obs ^ 2 - bhshad_w12_squaredShadowDiameter_uas2 theta_g`;
+    2. At M87\* (`42 μas, 3.8 μas`), `bhshad_w28_squaredBardeenResidual 42 3.8 = 1278 / 361 ∈ [3.54, 3.55]`;
+    3. At Sgr A\* (`51.8 μas, 5.125 μas`), `bhshad_w20_squaredBardeenCoeff 51.8 5.125 = 1073296 / 42025`
+       and `bhshad_w28_squaredBardeenResidual 51.8 5.125 = -61379 / 42025 ∈ [-1.47, -1.46]`;
+    4. Both `EHTM872019Test` and `EHTSgrA2022Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w28_squared_bardeen_residual_and_sgra_exact_rational_offset_matches_derived :
+    (∀ d_obs theta_g : ℝ, theta_g ≠ 0 →
+      4 * theta_g ^ 2 * bhshad_w28_squaredBardeenResidual d_obs theta_g =
+        d_obs ^ 2 - bhshad_w12_squaredShadowDiameter_uas2 theta_g) ∧
+    bhshad_w28_squaredBardeenResidual
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) = 1278 / 361 ∧
+    bhshad_w28_squaredBardeenResidual
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) ∈
+      Set.Icc (354 / 100 : ℝ) (355 / 100) ∧
+    bhshad_w20_squaredBardeenCoeff
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ) = 1073296 / 42025 ∧
+    bhshad_w28_squaredBardeenResidual
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ) = -61379 / 42025 ∧
+    bhshad_w28_squaredBardeenResidual
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ) ∈
+      Set.Icc (-147 / 100 : ℝ) (-146 / 100) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have h108 := bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived.1
+  have hm87_res : bhshad_w28_squaredBardeenResidual
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) = 1278 / 361 := by
+    unfold bhshad_w28_squaredBardeenResidual bhshad_w20_squaredBardeenCoeff
+      bhshad_w16_inferredBardeenCoeff
+    simp [eht_m87_2019_ring_diameter_uas, m87_theta_g]; norm_num
+  have hsgra_res : bhshad_w28_squaredBardeenResidual
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ) = -61379 / 42025 := by
+    unfold bhshad_w28_squaredBardeenResidual bhshad_w20_squaredBardeenCoeff
+      bhshad_w16_inferredBardeenCoeff
+    simp [eht_sgr_a_2022_ring_diameter_uas, sgra_theta_g]; norm_num
+  refine ⟨?_, hm87_res, ?_, ?_, hsgra_res, ?_,
+    ehtM872019Test_consistent, ehtSgrA2022Test_consistent⟩
+  · intro d_obs theta_g hne
+    rw [h108 theta_g]
+    unfold bhshad_w28_squaredBardeenResidual bhshad_w20_squaredBardeenCoeff
+      bhshad_w16_inferredBardeenCoeff
+    field_simp [hne]
+    ring
+  · rw [hm87_res, Set.mem_Icc]; constructor <;> norm_num
+  · unfold bhshad_w20_squaredBardeenCoeff bhshad_w16_inferredBardeenCoeff
+    simp [eht_sgr_a_2022_ring_diameter_uas, sgra_theta_g]; norm_num
+  · rw [hsgra_res, Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Extremal-Kerr diameter decomposition (`9.6 θ_g + Δd_spin = 2√27 θ_g`, `9.6 θ_g = (12/5) d_+`) & Kerr-coefficient relative uncertainty (`5/5196`) derived bridge
+    (`bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncertainty_matches_derived`):**
+    1. For every `theta_g : ℝ`,
+       `bhshad_w28_extremalKerrShadowDiameter theta_g + bhshad_w24_kerrSpinDiameterWidth theta_g = bhshad_w7_kerrRingPrediction theta_g`
+       and `bhshad_w28_extremalKerrShadowDiameter theta_g = (12 / 5 : ℝ) * bhshad_w12_unlensedHorizonDiameter theta_g`;
+    2. At M87\* (`3.8 μas`) and Sgr A\* (`5.125 μas`), `bhshad_w28_extremalKerrShadowDiameter` equals
+       `912 / 25` (`36.48 μas`) and `246 / 5` (`49.2 μas`, inside `eht_sgr_a_2022_ring_diameter_uas`'s `[40, 60] μas` bound);
+    3. The relative 1σ uncertainty of `kerr_shadow_radius_coefficient` is `5 / 5196`;
+    4. `KerrShadowCoefficientTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncertainty_matches_derived :
+    (∀ theta_g : ℝ,
+      bhshad_w28_extremalKerrShadowDiameter theta_g +
+        bhshad_w24_kerrSpinDiameterWidth theta_g =
+        bhshad_w7_kerrRingPrediction theta_g ∧
+      bhshad_w28_extremalKerrShadowDiameter theta_g =
+        (12 / 5 : ℝ) * bhshad_w12_unlensedHorizonDiameter theta_g) ∧
+    bhshad_w28_extremalKerrShadowDiameter (m87_theta_g : ℝ) = 912 / 25 ∧
+    bhshad_w28_extremalKerrShadowDiameter (sgra_theta_g : ℝ) = 246 / 5 ∧
+    (kerr_shadow_radius_coefficient.uncertainty : ℝ) /
+      (kerr_shadow_radius_coefficient.value : ℝ) = 5 / 5196 ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) := by
+  refine ⟨?_, ?_, ?_, ?_, kerrShadowCoefficientTest_consistent⟩
+  · intro theta_g
+    unfold bhshad_w28_extremalKerrShadowDiameter bhshad_w24_kerrSpinDiameterWidth
+      bhshad_w12_unlensedHorizonDiameter
+    exact ⟨by ring, by ring⟩
+  · unfold bhshad_w28_extremalKerrShadowDiameter; simp [m87_theta_g]; norm_num
+  · unfold bhshad_w28_extremalKerrShadowDiameter; simp [sgra_theta_g]; norm_num
+  · simp [kerr_shadow_radius_coefficient]; norm_num
+
 #check bhshad_w16_inferredBardeenCoeff
 #check bhshad_w16_shadowExcessOverHorizon
 #check bhshad_w20_kerrSpinDiameterWindow
 #check bhshad_w20_squaredBardeenCoeff
 #check bhshad_w24_squaredUnlensedHorizon_uas2
 #check bhshad_w24_kerrSpinDiameterWidth
+#check bhshad_w28_squaredBardeenResidual
+#check bhshad_w28_extremalKerrShadowDiameter
 #check bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived
 #check bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived
 #check bhshad_w20_extremal_kerr_spin_corridor_and_bardeen_ratio_matches_derived
 #check bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_derived
 #check bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_matches_derived
 #check bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived
+#check bhshad_w28_squared_bardeen_residual_and_sgra_exact_rational_offset_matches_derived
+#check bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncertainty_matches_derived
 
 assert_pure_kernel kerr_shadow_coefficient_matches_derived
 assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
@@ -1425,6 +1521,8 @@ assert_pure_kernel bhshad_w20_extremal_kerr_spin_corridor_and_bardeen_ratio_matc
 assert_pure_kernel bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_derived
 assert_pure_kernel bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_matches_derived
 assert_pure_kernel bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived
+assert_pure_kernel bhshad_w28_squared_bardeen_residual_and_sgra_exact_rational_offset_matches_derived
+assert_pure_kernel bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncertainty_matches_derived
 
 end PhysProof
 

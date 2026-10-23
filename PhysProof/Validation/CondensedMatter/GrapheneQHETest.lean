@@ -1277,12 +1277,106 @@ example : gqhe_w12_berryPhaseNormalized Real.pi = 1 :=
 example : (graphene_qhe_diracHallResistance 0 * gqhe_w7_diracHallConductance 0) = 1 :=
   (gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_plateau_sum_matches_derived.1 0).1
 
+/-! ## Session 1006: Fractional plateau step-drop law (`2/(2N+3)`), adjacent resistance partition, universal `2e²/h` bilayer–monolayer conductance offset, and Berry-phase relative uncertainty derived bridges -/
+
+/-- **Fractional Hall-resistance step drop between adjacent Dirac plateaus `N` and `N + 1`**
+    `ΔR_{xy}(N) / R_{xy}(N) = (R_{xy}(N) - R_{xy}(N + 1)) / R_{xy}(N) = 2 / (2N + 3)`. -/
+noncomputable def gqhe_w28_relativePlateauStepDrop (N : ℕ) : ℝ :=
+  gqhe_w12_plateauStepDrop N / graphene_qhe_diracHallResistance N
+
+/-- **Universal Hall-conductance offset between bilayer and monolayer graphene at Landau index `N`**
+    `σ_{xy}^{BLG}(N) - σ_{xy}^{MLG}(N) = (4(N+1) - (4N+2)) / R_K = 2 / R_K`. -/
+noncomputable def gqhe_w28_bilayerConductanceExcess (N : ℕ) : ℝ :=
+  gqhe_w20_bilayerHallConductance N - gqhe_w7_diracHallConductance N
+
+/-- **Fractional plateau step-drop law (`2/(2N+3)`), adjacent resistance reciprocity (`(R_N/R_{N+1}) · (1 - ΔR/R_N) = 1`), and measured second difference derived bridge
+    (`gqhe_w28_relative_plateau_step_drop_and_adjacent_partition_matches_derived`):**
+    1. For every `N : ℕ`, `gqhe_w28_relativePlateauStepDrop N = 2 / (2 * (N : ℝ) + 3)` and
+       `gqhe_w24_adjacentResistanceRatio N * (1 - gqhe_w28_relativePlateauStepDrop N) = 1`;
+    2. Evaluating at `N = 0, 1, 2` gives `2 / 3`, `2 / 5`, and `2 / 7`;
+    3. The second difference of the measured `ν = 2, 6, 10` plateaus is
+       `((graphene_rxy_nu2.value : ℝ) - graphene_rxy_nu6.value) - (graphene_rxy_nu6.value - graphene_rxy_nu10.value) = 688342447 / 100000`;
+    4. All three Dirac plateau `TestablePrediction` instances (`GrapheneRxyNu2Test`, `GrapheneRxyNu6Test`,
+       `GrapheneRxyNu10Test`) satisfy `TestablePrediction.isConsistent`. -/
+theorem gqhe_w28_relative_plateau_step_drop_and_adjacent_partition_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w28_relativePlateauStepDrop N = 2 / (2 * (N : ℝ) + 3) ∧
+      gqhe_w24_adjacentResistanceRatio N * (1 - gqhe_w28_relativePlateauStepDrop N) = 1) ∧
+    gqhe_w28_relativePlateauStepDrop 0 = 2 / 3 ∧
+    gqhe_w28_relativePlateauStepDrop 1 = 2 / 5 ∧
+    gqhe_w28_relativePlateauStepDrop 2 = 2 / 7 ∧
+    ((graphene_rxy_nu2.value : ℝ) - (graphene_rxy_nu6.value : ℝ)) -
+      ((graphene_rxy_nu6.value : ℝ) - (graphene_rxy_nu10.value : ℝ)) =
+      688342447 / 100000 ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  have hrk_ne : (graphene_qhe_rk_ohm : ℝ) ≠ 0 := by
+    unfold graphene_qhe_rk_ohm; norm_num
+  have hdrop : ∀ N : ℕ,
+      gqhe_w28_relativePlateauStepDrop N = 2 / (2 * (N : ℝ) + 3) ∧
+      gqhe_w24_adjacentResistanceRatio N * (1 - gqhe_w28_relativePlateauStepDrop N) = 1 := by
+    intro N
+    have h1 : (4 * (N : ℝ) + 2) ≠ 0 := by positivity
+    have h2 : (4 * (N : ℝ) + 6) ≠ 0 := by positivity
+    have h3 : (2 * (N : ℝ) + 3) ≠ 0 := by positivity
+    have h4 : (2 * (N : ℝ) + 1) ≠ 0 := by positivity
+    have hdrop_eq : gqhe_w28_relativePlateauStepDrop N = 2 / (2 * (N : ℝ) + 3) := by
+      unfold gqhe_w28_relativePlateauStepDrop
+      rw [gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived.1 N]
+      unfold graphene_qhe_diracHallResistance
+      field_simp [hrk_ne, h1, h2, h3]
+      ring
+    refine ⟨hdrop_eq, ?_⟩
+    rw [(gqhe_w24_dirac_plateau_cross_ratios_and_conductance_sum_matches_derived.1 N).1, hdrop_eq]
+    field_simp [h3, h4]
+    ring
+  refine ⟨hdrop, by rw [(hdrop 0).1]; norm_num, by rw [(hdrop 1).1]; norm_num,
+    by rw [(hdrop 2).1]; norm_num, ?_,
+    graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent⟩
+  simp only [graphene_rxy_nu2, graphene_rxy_nu6, graphene_rxy_nu10]; norm_num
+
+/-- **Universal `2 / R_K` bilayer–monolayer Hall-conductance offset & Berry-phase relative uncertainty (`100 / 314159`) derived bridge
+    (`gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_matches_derived`):**
+    1. For every `N : ℕ`, the bilayer-minus-monolayer Hall conductance offset is the `N`-independent
+       constant `gqhe_w28_bilayerConductanceExcess N = 2 / (graphene_qhe_rk_ohm : ℝ)`, satisfying
+       `gqhe_w28_bilayerConductanceExcess N * graphene_qhe_diracHallResistance 0 = 1` and
+       `gqhe_w20_bilayerHallConductance N = gqhe_w7_diracHallConductance N + gqhe_w7_diracHallConductance 0`;
+    2. The relative 1σ uncertainty of the graphene Berry-phase measurement is
+       `(graphene_berry_phase.uncertainty : ℝ) / (graphene_berry_phase.value : ℝ) = 100 / 314159 ∈ [318 / 10^6, 319 / 10^6]`;
+    3. `GrapheneBerryPhaseTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w28_bilayerConductanceExcess N = 2 / (graphene_qhe_rk_ohm : ℝ) ∧
+      gqhe_w28_bilayerConductanceExcess N * graphene_qhe_diracHallResistance 0 = 1 ∧
+      gqhe_w20_bilayerHallConductance N =
+        gqhe_w7_diracHallConductance N + gqhe_w7_diracHallConductance 0) ∧
+    (graphene_berry_phase.uncertainty : ℝ) / (graphene_berry_phase.value : ℝ) = 100 / 314159 ∧
+    (100 / 314159 : ℝ) ∈ Set.Icc (318 / 10 ^ 6 : ℝ) (319 / 10 ^ 6) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  have hrk_ne : (graphene_qhe_rk_ohm : ℝ) ≠ 0 := by
+    unfold graphene_qhe_rk_ohm; norm_num
+  refine ⟨?_, ?_, ?_, graphene_berry_phase_consistent⟩
+  · intro N
+    unfold gqhe_w28_bilayerConductanceExcess gqhe_w20_bilayerHallConductance
+      gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+      graphene_qhe_diracHallResistance
+    push_cast
+    refine ⟨?_, ?_, ?_⟩
+    · field_simp [hrk_ne]; ring
+    · field_simp [hrk_ne]; ring
+    · field_simp [hrk_ne]; ring
+  · simp [graphene_berry_phase]; norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
 #check gqhe_w12_plateauStepDrop
 #check gqhe_w12_berryPhaseNormalized
 #check gqhe_w20_singleValleySpinConductance
 #check gqhe_w20_bilayerHallConductance
 #check gqhe_w24_adjacentResistanceRatio
 #check gqhe_w24_bilayerToDiracResistanceRatio
+#check gqhe_w28_relativePlateauStepDrop
+#check gqhe_w28_bilayerConductanceExcess
 #check gqhe_w12_plateau_step_drops_and_harmonic_linearity_matches_derived
 #check gqhe_w12_harmonic_sum_rule_and_berry_half_integer_matches_derived
 #check gqhe_w15_two_step_telescoping_and_filling_invariants_matches_derived
@@ -1291,6 +1385,8 @@ example : (graphene_qhe_diracHallResistance 0 * gqhe_w7_diracHallConductance 0) 
 #check gqhe_w20_bilayer_conductance_ladder_and_berry_phase_residual_matches_derived
 #check gqhe_w24_dirac_plateau_cross_ratios_and_conductance_sum_matches_derived
 #check gqhe_w24_bilayer_to_dirac_resistance_ratio_and_sdh_berry_sum_matches_derived
+#check gqhe_w28_relative_plateau_step_drop_and_adjacent_partition_matches_derived
+#check gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_matches_derived
 
 assert_pure_kernel graphene_berry_phase_matches_derived
 assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
@@ -1305,6 +1401,8 @@ assert_pure_kernel gqhe_w20_dirac_resistance_conductance_reciprocity_and_three_p
 assert_pure_kernel gqhe_w20_bilayer_conductance_ladder_and_berry_phase_residual_matches_derived
 assert_pure_kernel gqhe_w24_dirac_plateau_cross_ratios_and_conductance_sum_matches_derived
 assert_pure_kernel gqhe_w24_bilayer_to_dirac_resistance_ratio_and_sdh_berry_sum_matches_derived
+assert_pure_kernel gqhe_w28_relative_plateau_step_drop_and_adjacent_partition_matches_derived
+assert_pure_kernel gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_matches_derived
 
 end PhysProof
 

@@ -1149,6 +1149,85 @@ theorem chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived :
 
 #check chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Normalized squared excess in the `[4, 8]` Tsirelson corridor and photonic hierarchy
+    (`chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived`):**
+    (1) the normalized squared Tsirelson excess `(‖chshOp‖ ^ 2 - 2 ^ 2) / 2 ^ 2 = 1`, and for every
+    `m ∈ chshCorpus`, the normalized squared excess `((m.value : ℝ) ^ 2 - 4) / (‖chshOp‖ ^ 2 - 4)`
+    lies strictly in `Set.Ioo (0 : ℝ) 1`;
+    (2) the photonic Innsbruck (`weihs1998_chsh`) and Oxford DIQKD (`nadlinger2022_chsh`) normalized
+    squared excesses evaluate to `34529 / 40000` and `3166329 / 4000000`, with
+    `nadlinger2022_chsh.disjointFrom weihs1998_chsh`;
+    (3) `weihs1998_chsh` and `nadlinger2022_chsh` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived :
+    (‖Quantum.PauliCHSH.chshOp‖ ^ 2 - 2 ^ 2) / 2 ^ 2 = 1 ∧
+    (∀ m ∈ chshCorpus,
+      ((m.value : ℝ) ^ 2 - 4) / (‖Quantum.PauliCHSH.chshOp‖ ^ 2 - 4) ∈ Set.Ioo (0 : ℝ) 1) ∧
+    ((weihs1998_chsh.value : ℝ) ^ 2 - 4) / (‖Quantum.PauliCHSH.chshOp‖ ^ 2 - 4) = 34529 / 40000 ∧
+    ((nadlinger2022_chsh.value : ℝ) ^ 2 - 4) / (‖Quantum.PauliCHSH.chshOp‖ ^ 2 - 4) =
+      3166329 / 4000000 ∧
+    nadlinger2022_chsh.disjointFrom weihs1998_chsh ∧
+    weihs1998_chsh.consistentWith (Set.Icc (271 / 100 : ℝ) (275 / 100)) ∧
+    nadlinger2022_chsh.consistentWith (Set.Icc (2671 / 1000 : ℝ) (2683 / 1000)) := by
+  have hsq8 := chsh_corpus_pauli_sq_window_matches_derived.2.1
+  refine ⟨by rw [hsq8]; norm_num, ?_,
+    by rw [hsq8]; norm_num [weihs1998_chsh],
+    by rw [hsq8]; norm_num [nadlinger2022_chsh],
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [nadlinger2022_chsh, weihs1998_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [weihs1998_chsh]) (by norm_num [weihs1998_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [nadlinger2022_chsh]) (by norm_num [nadlinger2022_chsh])⟩
+  intro m hm
+  rw [hsq8, Set.mem_Ioo]
+  simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    (constructor <;> norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh,
+      hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh])
+
+#check chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived
+
+/-- **1σ interval width/midpoint identities, uncertainty dynamic range, and 5-node disjoint chain
+    (`chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived`):**
+    (1) for every `m : Measurement`, the 1σ interval width and midpoint satisfy
+    `((m.value : ℝ) + m.uncertainty) - ((m.value : ℝ) - m.uncertainty) = 2 * m.uncertainty` and
+    `(((m.value : ℝ) - m.uncertainty) + ((m.value : ℝ) + m.uncertainty)) / 2 = m.value`;
+    (2) the corpus uncertainty dynamic range between `hensen2016_chsh` (`0.18`) and `ansmann2009_chsh`
+    (`0.0003`) is `600`, and `(zhang2022_chsh.uncertainty : ℝ) / bbt2018_eth_chsh.uncertainty = 125 / 2`;
+    (3) the 5-node ascending chain `ansmann2009_chsh → rosenfeld2017_chsh → bbt2018_eth_chsh → zhang2022_chsh → weihs1998_chsh`
+    is pairwise disjoint, and `ansmann2009_chsh` and `rosenfeld2017_chsh` satisfy tight bilateral
+    `.consistentWith` checks. -/
+theorem chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived :
+    (∀ m : Measurement,
+      ((m.value : ℝ) + m.uncertainty) - ((m.value : ℝ) - m.uncertainty) = 2 * m.uncertainty ∧
+      (((m.value : ℝ) - m.uncertainty) + ((m.value : ℝ) + m.uncertainty)) / 2 = m.value) ∧
+    (hensen2016_chsh.uncertainty : ℝ) / ansmann2009_chsh.uncertainty = 600 ∧
+    (zhang2022_chsh.uncertainty : ℝ) / bbt2018_eth_chsh.uncertainty = 125 / 2 ∧
+    ansmann2009_chsh.disjointFrom rosenfeld2017_chsh ∧
+    rosenfeld2017_chsh.disjointFrom bbt2018_eth_chsh ∧
+    bbt2018_eth_chsh.disjointFrom zhang2022_chsh ∧
+    zhang2022_chsh.disjointFrom weihs1998_chsh ∧
+    ansmann2009_chsh.consistentWith (Set.Icc (20729 / 10000 : ℝ) (20735 / 10000)) ∧
+    rosenfeld2017_chsh.consistentWith (Set.Icc (2188 / 1000 : ℝ) (2254 / 1000)) :=
+  ⟨fun m => ⟨by ring, by ring⟩,
+   by norm_num [hensen2016_chsh, ansmann2009_chsh],
+   by norm_num [zhang2022_chsh, bbt2018_eth_chsh],
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [ansmann2009_chsh, rosenfeld2017_chsh]),
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [rosenfeld2017_chsh, bbt2018_eth_chsh]),
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [bbt2018_eth_chsh, zhang2022_chsh]),
+   Measurement.disjointFrom_of_upper_lt_lower _ _
+     (by norm_num [zhang2022_chsh, weihs1998_chsh]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [ansmann2009_chsh]) (by norm_num [ansmann2009_chsh]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [rosenfeld2017_chsh]) (by norm_num [rosenfeld2017_chsh])⟩
+
+#check chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -1200,6 +1279,8 @@ assert_no_sorry chsh_corpus_squared_lhv_gap_and_solid_state_disjointness_matches
 assert_no_sorry chsh_corpus_bell_eigenvalue_and_matter_ion_disjointness_matches_derived
 assert_no_sorry chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived
 assert_no_sorry chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
+assert_no_sorry chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived
+assert_no_sorry chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -1236,6 +1317,8 @@ assert_pure_kernel chsh_corpus_squared_lhv_gap_and_solid_state_disjointness_matc
 assert_pure_kernel chsh_corpus_bell_eigenvalue_and_matter_ion_disjointness_matches_derived
 assert_pure_kernel chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived
 assert_pure_kernel chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
+assert_pure_kernel chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived
+assert_pure_kernel chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof

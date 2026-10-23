@@ -1032,6 +1032,97 @@ theorem info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_
     push_cast at hc
     constructor <;> linarith [hl, hu, hc.1, hc.2]
 
+/-- **Dissipated-work difference law, Koski–Toyabe Szilard utilization excess (`[0.028, 0.029]`), and 1σ headroom difference envelope derived bridge
+    (`info_w28_dissipated_work_difference_and_koski_toyabe_utilization_gap_matches_derived`):**
+    1. For all `w₁ w₂ : ℝ`, `szilardHeadroom w₁ - szilardHeadroom w₂ = w₂ - w₁` and
+       `info_w16_dissipatedHeadroomFraction w₁ - info_w16_dissipatedHeadroomFraction w₂ = info_w16_szilardUtilizationFraction w₂ - info_w16_szilardUtilizationFraction w₁`;
+    2. The Koski-over-Toyabe central Szilard utilization gap
+       `info_w16_szilardUtilizationFraction (koski_set_demon_work_ratio.value : ℝ) - info_w16_szilardUtilizationFraction (toyabe_info_engine_work_ratio.value : ℝ)`
+       lies in `Set.Icc (28 / 1000 : ℝ) (29 / 1000)`;
+    3. Across `t ∈ toyabe_info_engine_work_ratio.interval` (`[0.24, 0.32]`) and
+       `k ∈ koski_set_demon_work_ratio.interval` (`[0.15, 0.45]`),
+       `szilardHeadroom t - szilardHeadroom k ∈ Set.Icc (-17 / 100 : ℝ) (21 / 100)`;
+    4. `ToyabeInfoEngineTest`, `KoskiSETDemonTest`, and `SzilardCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem info_w28_dissipated_work_difference_and_koski_toyabe_utilization_gap_matches_derived :
+    (∀ w₁ w₂ : ℝ,
+      szilardHeadroom w₁ - szilardHeadroom w₂ = w₂ - w₁ ∧
+      info_w16_dissipatedHeadroomFraction w₁ - info_w16_dissipatedHeadroomFraction w₂ =
+        info_w16_szilardUtilizationFraction w₂ - info_w16_szilardUtilizationFraction w₁) ∧
+    info_w16_szilardUtilizationFraction (koski_set_demon_work_ratio.value : ℝ) -
+      info_w16_szilardUtilizationFraction (toyabe_info_engine_work_ratio.value : ℝ) ∈
+      Set.Icc (28 / 1000 : ℝ) (29 / 1000) ∧
+    (∀ t ∈ toyabe_info_engine_work_ratio.interval,
+      ∀ k ∈ koski_set_demon_work_ratio.interval,
+        szilardHeadroom t - szilardHeadroom k ∈ Set.Icc (-17 / 100 : ℝ) (21 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) ∧
+    TestablePrediction.isConsistent (alpha := SzilardCeilingTest) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hpos : (0 : ℝ) < Real.log 2 := by linarith
+  refine ⟨?_, ?_, ?_,
+    toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent, szilardCeilingTest_consistent⟩
+  · intro w₁ w₂
+    unfold info_w16_dissipatedHeadroomFraction info_w16_szilardUtilizationFraction szilardHeadroom
+    exact ⟨by ring, by ring⟩
+  · unfold info_w16_szilardUtilizationFraction
+    rw [← sub_div, Set.mem_Icc]
+    simp only [koski_set_demon_work_ratio, toyabe_info_engine_work_ratio]
+    push_cast
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith
+    · rw [div_le_iff₀ hpos]; linarith
+  · intro t ht k hk
+    simp only [Measurement.interval, toyabe_info_engine_work_ratio, koski_set_demon_work_ratio,
+      szilardHeadroom, Set.mem_Icc] at ht hk ⊢
+    push_cast at ht hk
+    constructor <;> linarith [ht.1, ht.2, hk.1, hk.2]
+
+/-- **Convex headroom combination law, canonical binary engine Szilard utilization (`[0.393, 0.399]`), and Toyabe–Koski midpoint headroom envelope derived bridge
+    (`info_w28_canonical_utilization_bracket_and_weighted_headroom_matches_derived`):**
+    1. For all `a b w₁ w₂ : ℝ` with `a + b = 1`,
+       `szilardHeadroom (a * w₁ + b * w₂) = a * szilardHeadroom w₁ + b * szilardHeadroom w₂`;
+    2. The canonical binary feedback engine's Szilard utilization fraction
+       `info_w16_szilardUtilizationFraction (-meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy (fun _ => binaryEnergy) binaryFeedback)`
+       lies in `Set.Icc (393 / 1000 : ℝ) (399 / 1000)`;
+    3. Across `t ∈ toyabe_info_engine_work_ratio.interval` (`[0.24, 0.32]`) and
+       `k ∈ koski_set_demon_work_ratio.interval` (`[0.15, 0.45]`),
+       the midpoint headroom `szilardHeadroom ((t + k) / 2)` lies in `Set.Icc (308 / 1000 : ℝ) (499 / 1000)`;
+    4. `ToyabeInfoEngineTest`, `KoskiSETDemonTest`, and `SzilardCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem info_w28_canonical_utilization_bracket_and_weighted_headroom_matches_derived :
+    (∀ a b w₁ w₂ : ℝ, a + b = 1 →
+      szilardHeadroom (a * w₁ + b * w₂) = a * szilardHeadroom w₁ + b * szilardHeadroom w₂) ∧
+    info_w16_szilardUtilizationFraction
+      (-meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+        (fun _ => binaryEnergy) binaryFeedback) ∈
+      Set.Icc (393 / 1000 : ℝ) (399 / 1000) ∧
+    (∀ t ∈ toyabe_info_engine_work_ratio.interval,
+      ∀ k ∈ koski_set_demon_work_ratio.interval,
+        szilardHeadroom ((t + k) / 2) ∈ Set.Icc (308 / 1000 : ℝ) (499 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) ∧
+    TestablePrediction.isConsistent (alpha := SzilardCeilingTest) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hpos : (0 : ℝ) < Real.log 2 := by linarith
+  have hw_br := canonical_binary_engine_numerical_bracket_matches_derived.1
+  rw [Set.mem_Icc] at hw_br
+  refine ⟨?_, ?_, ?_,
+    toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent, szilardCeilingTest_consistent⟩
+  · intro a b w₁ w₂ hab
+    unfold szilardHeadroom
+    linear_combination -Real.log 2 * hab
+  · unfold info_w16_szilardUtilizationFraction
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hu, hw_br.1]
+    · rw [div_le_iff₀ hpos]; linarith [hl, hw_br.2]
+  · intro t ht k hk
+    simp only [Measurement.interval, toyabe_info_engine_work_ratio, koski_set_demon_work_ratio,
+      szilardHeadroom, Set.mem_Icc] at ht hk ⊢
+    push_cast at ht hk
+    constructor <;> linarith [hl, hu, ht.1, ht.2, hk.1, hk.2]
+
 #check canonical_binary_work_below_recorded_szilard_upper
 #check canonical_binary_extraction_in_information_engine_band
 #check canonical_binary_engine_witness_matches_derived
@@ -1046,6 +1137,8 @@ theorem info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_
 #check info_w20_canonical_dissipated_fraction_and_multi_cycle_headroom_matches_derived
 #check info_w24_dissipated_fraction_1sigma_envelopes_and_koski_toyabe_ratio_matches_derived
 #check info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived
+#check info_w28_dissipated_work_difference_and_koski_toyabe_utilization_gap_matches_derived
+#check info_w28_canonical_utilization_bracket_and_weighted_headroom_matches_derived
 
 assert_pure_kernel toyabe_fraction_of_ceiling_matches_derived
 assert_pure_kernel szilard_ceiling_matches_derived
@@ -1062,5 +1155,7 @@ assert_pure_kernel info_w20_utilization_linearity_and_toyabe_koski_midpoint_matc
 assert_pure_kernel info_w20_canonical_dissipated_fraction_and_multi_cycle_headroom_matches_derived
 assert_pure_kernel info_w24_dissipated_fraction_1sigma_envelopes_and_koski_toyabe_ratio_matches_derived
 assert_pure_kernel info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived
+assert_pure_kernel info_w28_dissipated_work_difference_and_koski_toyabe_utilization_gap_matches_derived
+assert_pure_kernel info_w28_canonical_utilization_bracket_and_weighted_headroom_matches_derived
 
 end PhysProof

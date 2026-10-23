@@ -1450,6 +1450,100 @@ example : gw_w20_binaryReducedMass
     (gw150914_secondary_initial_mass.value : ℝ) = 1044 / 65 :=
   gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived.2.1
 
+/-! ## Session 1006: GW150914 radiated-to-remnant mass ratio (`14/311`), GW250114 `10%` relative-uncertainty symmetry, and 1σ irreversible entropy-fraction bounds (`[4/15, 28/55]`) derived bridges -/
+
+/-- **Ratio of radiated gravitational-wave energy to remnant mass**
+    `E_rad / M_f = (m₁ + m₂ - M_f) / M_f = η_rad / η_rem`. -/
+noncomputable def gw_w28_radiatedToRemnantRatio (m1 m2 Mf : ℝ) : ℝ :=
+  gw_w7_mergerRadiatedEnergy m1 m2 Mf / Mf
+
+/-- **Relative 1σ uncertainty of a `Measurement` record**
+    `δx / x_0`. -/
+noncomputable def gw_w28_gw250114RelativeAreaUncertainty (m : Measurement) : ℝ :=
+  (m.uncertainty : ℝ) / (m.value : ℝ)
+
+/-- **GW150914 radiated-to-remnant mass ratio (`14/311 ∈ [0.045, 0.046]`) & component mass-ratio (`29/36`) derived bridge
+    (`gw_w28_gw150914_radiated_to_remnant_odds_and_mass_ratio_identities_matches_derived`):**
+    1. For every binary with `m₁ + m₂ ≠ 0` and `M_f ≠ 0`,
+       `gw_w28_radiatedToRemnantRatio m1 m2 Mf = gw_w12_radiatedMassEfficiency m1 m2 Mf / gw_w12_retainedMassFraction m1 m2 Mf`;
+    2. At the central GW150914 parameters (`36, 29, 62.2 M_⊙`),
+       `gw_w28_radiatedToRemnantRatio 36 29 62.2 = 14 / 311 ∈ Set.Icc (45 / 1000 : ℝ) (46 / 1000)`;
+    3. The GW150914 secondary-to-primary mass ratio is `29 / 36` and `(1 - 29 / 36) / (1 + 29 / 36) = gw_w24_dimensionlessMassDifference 36 29`;
+    4. All four GW150914 `TestablePrediction` instances (`GW150914PrimaryMassTest`,
+       `GW150914SecondaryMassTest`, `GW150914FinalMassTest`, `GW150914EnergyRadiatedTest`)
+       satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w28_gw150914_radiated_to_remnant_odds_and_mass_ratio_identities_matches_derived :
+    (∀ m1 m2 Mf : ℝ, m1 + m2 ≠ 0 → Mf ≠ 0 →
+      gw_w28_radiatedToRemnantRatio m1 m2 Mf =
+        gw_w12_radiatedMassEfficiency m1 m2 Mf /
+          gw_w12_retainedMassFraction m1 m2 Mf) ∧
+    gw_w28_radiatedToRemnantRatio
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) = 14 / 311 ∧
+    gw_w28_radiatedToRemnantRatio
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) ∈ Set.Icc (45 / 1000 : ℝ) (46 / 1000) ∧
+    (gw150914_secondary_initial_mass.value : ℝ) /
+      (gw150914_primary_initial_mass.value : ℝ) = 29 / 36 ∧
+    (1 - (29 / 36 : ℝ)) / (1 + (29 / 36 : ℝ)) =
+      gw_w24_dimensionlessMassDifference
+        (gw150914_primary_initial_mass.value : ℝ)
+        (gw150914_secondary_initial_mass.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) := by
+  have hodds : gw_w28_radiatedToRemnantRatio
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) = 14 / 311 := by
+    unfold gw_w28_radiatedToRemnantRatio gw_w7_mergerRadiatedEnergy
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  refine ⟨?_, hodds, ?_, ?_, ?_,
+    gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent,
+    gw150914FinalMassTest_consistent, gw150914EnergyRadiatedTest_consistent⟩
+  · intro m1 m2 Mf hsum hMf
+    unfold gw_w28_radiatedToRemnantRatio gw_w7_mergerRadiatedEnergy
+      gw_w12_radiatedMassEfficiency gw_w12_retainedMassFraction
+    field_simp [hsum, hMf]
+  · rw [hodds, Set.mem_Icc]; constructor <;> norm_num
+  · simp only [gw150914_secondary_initial_mass, gw150914_primary_initial_mass]; norm_num
+  · unfold gw_w24_dimensionlessMassDifference
+    simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass]; norm_num
+
+/-- **GW250114 `10%` relative-uncertainty symmetry & 1σ irreversible entropy-fraction bounds (`[4/15, 28/55]`) derived bridge
+    (`gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entropy_bounds_matches_derived`):**
+    1. Both `gw250114_initial_total_area` and `gw250114_final_area` have exact `1 / 10` (`10%`)
+       relative 1σ uncertainty (`gw_w28_gw250114RelativeAreaUncertainty`);
+    2. Across the 1σ area box `Ai ∈ gw250114_initial_total_area.interval` and `Af ∈ gw250114_final_area.interval`,
+       the irreversible Bekenstein–Hawking entropy production fraction `1 - gw_w20_initialToFinalAreaFraction Ai Af`
+       lies in `Set.Icc (4 / 15 : ℝ) (28 / 55)`;
+    3. `GW250114InitialAreaTest`, `GW250114FinalAreaTest`, `GravitySpeedTest`, and `LigoBBHCountTest`
+       all satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entropy_bounds_matches_derived :
+    gw_w28_gw250114RelativeAreaUncertainty gw250114_initial_total_area = 1 / 10 ∧
+    gw_w28_gw250114RelativeAreaUncertainty gw250114_final_area = 1 / 10 ∧
+    (∀ Ai ∈ gw250114_initial_total_area.interval, ∀ Af ∈ gw250114_final_area.interval,
+      1 - gw_w20_initialToFinalAreaFraction Ai Af ∈ Set.Icc (4 / 15 : ℝ) (28 / 55)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitySpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := LigoBBHCountTest) := by
+  refine ⟨?_, ?_, ?_,
+    gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent,
+    gravitySpeedTest_consistent, ligoBBHCountTest_consistent⟩
+  · unfold gw_w28_gw250114RelativeAreaUncertainty
+    simp only [gw250114_initial_total_area]; norm_num
+  · unfold gw_w28_gw250114RelativeAreaUncertainty
+    simp only [gw250114_final_area]; norm_num
+  · intro Ai hAi Af hAf
+    have hfrac := gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived.2.2.2.1 Ai hAi Af hAf
+    rw [Set.mem_Icc] at hfrac ⊢
+    exact ⟨by linarith [hfrac.2], by linarith [hfrac.1]⟩
+
 #check gw_w16_symmetricMassRatio
 #check gw_w16_effectiveRemnantMassRatio
 #check gw_w20_binaryReducedMass
@@ -1458,12 +1552,16 @@ example : gw_w20_binaryReducedMass
 #check gw_w24_dimensionlessMassDifference
 #check gw_w24_remnantMassRetentionFraction
 #check gw_w24_areaDoublingDeficit
+#check gw_w28_radiatedToRemnantRatio
+#check gw_w28_gw250114RelativeAreaUncertainty
 #check gw_w16_gw150914_symmetric_mass_ratio_and_squared_area_excess_matches_derived
 #check gw_w16_gw250114_irreducible_mass_ratio_and_area_gain_matches_derived
 #check gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_derived
 #check gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived
 #check gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_derived
 #check gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived
+#check gw_w28_gw150914_radiated_to_remnant_odds_and_mass_ratio_identities_matches_derived
+#check gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entropy_bounds_matches_derived
 
 assert_pure_kernel gw250114_area_growth_matches_derived
 assert_pure_kernel gw170817_lightlike_speed_matches_derived
@@ -1478,6 +1576,8 @@ assert_pure_kernel gw_w20_gw150914_chirp_mass_cubed_and_reduced_mass_matches_der
 assert_pure_kernel gw_w20_gw250114_bekenstein_entropy_gain_and_luminal_margin_matches_derived
 assert_pure_kernel gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_derived
 assert_pure_kernel gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived
+assert_pure_kernel gw_w28_gw150914_radiated_to_remnant_odds_and_mass_ratio_identities_matches_derived
+assert_pure_kernel gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entropy_bounds_matches_derived
 
 end PhysProof
 

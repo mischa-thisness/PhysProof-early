@@ -924,6 +924,68 @@ theorem immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived
     · rw [le_div_iff₀ hd_pos]; linarith [hd.2, hm.1]
     · rw [div_le_iff₀ hd_pos]; linarith [hd.1, hm.2]
 
+/-- **Dreyer + ABCK joint area-quantum sum (`4 ln 6`) & Dreyer–Meissner 1σ midpoint envelope derived bridge
+    (`immirzi_w28_puncture_area_sum_product_log_six_and_1sigma_midpoint_matches_derived`):**
+    1. The sum of one `j = 1` (Dreyer) area quantum and one `j = 1/2` (ABCK) area quantum equals `4 * Real.log 6`:
+       `8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma + 8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma = 4 * Real.log 6`;
+    2. The central midpoint `((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2` equals `36117 / 200000`,
+       and across `d ∈ immirzi_dreyer_2003.interval` and `m ∈ immirzi_meissner_2004.interval`,
+       `(d + m) / 2 ∈ Set.Icc (36097 / 200000 : ℝ) (36137 / 200000)`;
+    3. Both `ImmirziDreyer2003Test` and `ImmirziMeissner2004Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem immirzi_w28_puncture_area_sum_product_log_six_and_1sigma_midpoint_matches_derived :
+    8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma +
+      8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma =
+      4 * Real.log 6 ∧
+    ((immirzi_dreyer_2003.value : ℝ) + (immirzi_meissner_2004.value : ℝ)) / 2 =
+      36117 / 200000 ∧
+    (∀ d ∈ immirzi_dreyer_2003.interval,
+      ∀ m ∈ immirzi_meissner_2004.interval,
+        (d + m) / 2 ∈ Set.Icc (36097 / 200000 : ℝ) (36137 / 200000)) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have harea := immirzi_lqg_area_entropy_matching_matches_derived
+  refine ⟨?_, ?_, ?_, immirziDreyer2003Test_consistent, immirziMeissner2004Test_consistent⟩
+  · rw [harea.1, harea.2.1, show (6 : ℝ) = 3 * 2 by norm_num,
+        Real.log_mul (by norm_num) (by norm_num)]
+    ring
+  · simp [immirzi_dreyer_2003, immirzi_meissner_2004]; norm_num
+  · intro d hd m hm
+    simp only [Measurement.interval, immirzi_dreyer_2003, immirzi_meissner_2004,
+      Set.mem_Icc] at hd hm ⊢
+    push_cast at hd hm
+    constructor <;> linarith [hd.1, hd.2, hm.1, hm.2]
+
+/-- **Meissner 1σ gaps above exact ABCK / Dreyer Immirzi constants & Dreyer 1σ residual envelope derived bridge
+    (`immirzi_w28_meissner_to_abck_1sigma_gap_and_dreyer_residual_matches_derived`):**
+    1. Across `m ∈ immirzi_meissner_2004.interval` (`[0.23743, 0.23763]`),
+       `m - immirzi_val_abckGamma ∈ Set.Icc (10943 / 100000 : ℝ) (11063 / 100000)` and
+       `m - immirzi_val_dreyerGamma ∈ Set.Icc (11243 / 100000 : ℝ) (11463 / 100000)`;
+    2. Across `d ∈ immirzi_dreyer_2003.interval` (`[0.12354, 0.12374]`),
+       `d - immirzi_val_dreyerGamma ∈ Set.Icc (-146 / 100000 : ℝ) (74 / 100000)`;
+    3. Both `ImmirziDreyer2003Test` and `ImmirziMeissner2004Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem immirzi_w28_meissner_to_abck_1sigma_gap_and_dreyer_residual_matches_derived :
+    (∀ m ∈ immirzi_meissner_2004.interval,
+      m - immirzi_val_abckGamma ∈ Set.Icc (10943 / 100000 : ℝ) (11063 / 100000) ∧
+      m - immirzi_val_dreyerGamma ∈ Set.Icc (11243 / 100000 : ℝ) (11463 / 100000)) ∧
+    (∀ d ∈ immirzi_dreyer_2003.interval,
+      d - immirzi_val_dreyerGamma ∈ Set.Icc (-146 / 100000 : ℝ) (74 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have hhier := immirzi_dreyer_abck_meissner_hierarchy_matches_derived
+  have hD := hhier.1
+  have hA := hhier.2.1
+  simp only [Set.mem_Icc] at hD hA
+  refine ⟨?_, ?_, immirziDreyer2003Test_consistent, immirziMeissner2004Test_consistent⟩
+  · intro m hm
+    simp only [Measurement.interval, immirzi_meissner_2004, Set.mem_Icc] at hm ⊢
+    push_cast at hm
+    exact ⟨⟨by linarith [hm.1, hA.2], by linarith [hm.2, hA.1]⟩,
+           ⟨by linarith [hm.1, hD.2], by linarith [hm.2, hD.1]⟩⟩
+  · intro d hd
+    simp only [Measurement.interval, immirzi_dreyer_2003, Set.mem_Icc] at hd ⊢
+    push_cast at hd
+    constructor <;> linarith [hd.1, hd.2, hD.1, hD.2]
+
 #check immirzi_lqg_area_entropy_matching_matches_derived
 #check immirzi_dreyer_abck_meissner_hierarchy_matches_derived
 #check immirzi_dreyer_to_abck_exact_ratio_matches_derived
@@ -934,6 +996,8 @@ theorem immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived
 #check immirzi_w20_meissner_to_abck_ratio_and_1sigma_separation_matches_derived
 #check immirzi_w24_mixed_puncture_entropy_additivity_and_abck_to_dreyer_ratio_matches_derived
 #check immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived
+#check immirzi_w28_puncture_area_sum_product_log_six_and_1sigma_midpoint_matches_derived
+#check immirzi_w28_meissner_to_abck_1sigma_gap_and_dreyer_residual_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -957,5 +1021,7 @@ assert_pure_kernel immirzi_w20_n_puncture_area_entropy_scaling_and_sum_bracket_m
 assert_pure_kernel immirzi_w20_meissner_to_abck_ratio_and_1sigma_separation_matches_derived
 assert_pure_kernel immirzi_w24_mixed_puncture_entropy_additivity_and_abck_to_dreyer_ratio_matches_derived
 assert_pure_kernel immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived
+assert_pure_kernel immirzi_w28_puncture_area_sum_product_log_six_and_1sigma_midpoint_matches_derived
+assert_pure_kernel immirzi_w28_meissner_to_abck_1sigma_gap_and_dreyer_residual_matches_derived
 
 end PhysProof
