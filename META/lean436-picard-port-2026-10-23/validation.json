@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "base_commit": "a2d1b58e8c669000c7bcf9ee841db64d9f157cf4",
+  "scope": "Lean 4.36 compatibility for two existing modules; no theorem statement changes",
+  "build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+      "PhysProof.Validation.TheoPhysEvalGPT6Test"
+    ],
+    "exit_code": 0,
+    "jobs": 7063,
+    "log": "META/lean436-picard-port-2026-10-23/build02.log",
+    "log_sha256": "f75e932ca97a92a1cb24a2ef4d9d8101f851e231818ffe157725fe3b43d63800",
+    "toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "full_project_build": false
+  },
+  "sources": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "sha256": "0024faacbbfca814398628ab8b5c6dbf58a8b7472f22e164909d294606a450a2",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 45,
+      "assert_no_sorry_guards": 26,
+      "assert_pure_kernel_guards": 6
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "sha256": "8fd8961ccd606a7a10ced4e00b1192306b0e5ad790347fa54c6877086c46c882",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 83,
+      "assert_no_sorry_guards": 59,
+      "assert_pure_kernel_guards": 59
+    }
+  ],
+  "selected_kernel_test": {
+    "passed": true,
+    "commit_bound": false,
+    "theorems": [
+      "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer"
+    ],
+    "checkers": {
+      "Lean paranoid": true,
+      "lean4lean": true,
+      "nanoda": true,
+      "con-leche": true,
+      "con-ron": true,
+      "Lean default": true
+    },
+    "artifact": "META/lean436-picard-port-2026-10-23/selected-kernel-receipt.tar.gz",
+    "artifact_sha256": "40dee9a73d0ce0b1420f73333a43d4eff05210970dab1fae8afdde152a85a925",
+    "receipt_sha256": "adfdbbc50e1e379c375b2e08a57c6d8a230d006d8bed1ce6f4927ffec841c2ef",
+    "scope": "Preliminary working snapshot selected-closure receipt, not final canonical certification"
+  },
+  "remaining": "Integrate source changes with root-owned 4.36 pins; full build and final commit-bound certification remain integrator work."
+}
