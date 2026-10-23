@@ -1,0 +1,35 @@
+{
+  "author": "Codex G2 NSS worker",
+  "session": 1013,
+  "base": "ad8b978a85b191ea62114606be3d6a5e8becaf89",
+  "dependency_task": "octonion-automorphism-norm-2026-10-23",
+  "status": "targeted build and inline pure-kernel guards passed",
+  "source": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+  "source_sha256": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
+  "build_log": "META/octonion-automorphism-nss-2026-10-23/build-01.log",
+  "build_log_sha256": "dffd6dbd758affae4cc2f3145c48fcfee3ac2175b2856118fafc50284060cc0e",
+  "exit_code": 0,
+  "jobs": 2380,
+  "timestamp_utc": "2026-10-23T23:35:43.955547+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "checked_exports": [
+    "PhysProof.RealBanachAlgebra.exists_power_neighborhood",
+    "PhysProof.RealBanachAlgebra.noSmallSubgroups_of_faithful_hom",
+    "PhysProof.Octonion.noSmallSubgroups"
+  ],
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "added_axioms": 0,
+  "added_sorry": 0,
+  "existing_declarations_changed": false,
+  "new_root_import_required": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
+  "full_project_build": "not run; integrator gate required",
+  "remaining_G2_instance_obligations": [
+    "connectedness",
+    "simplicity"
+  ]
+}
