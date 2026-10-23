@@ -1,0 +1,55 @@
+{
+  "task": "measurable-map-pvm-2026-10-22",
+  "status": "checked support; not an axiom retirement",
+  "base_commit": "17f197c73417a9710c358e8d4728b5e81f939bfa",
+  "branch": "codex/measurable-map-pvm-2026-10-22",
+  "source": "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean",
+  "source_sha256": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+  "wrapper_receipt": "build11.json",
+  "wrapper_receipt_sha256": "7474f304e38701a3123613bcf9c4909dd2ecb9d4b98cc71eb948c37501bf26e8",
+  "build_log_sha256": "15ccc1c15457b585fad6c9f3ea2b0d29a7357506cbdd1838f874775d8f22291c",
+  "input_manifest_sha256": "c008b4197f0d3cd0d0a6a567909eaafaafbd14a91aff3e19154e9be0c199e85b",
+  "input_count": 893,
+  "changed_inputs": [],
+  "jobs": 2985,
+  "strict_kernel_guards": 17,
+  "headline": "PhysProof.MeasurableMapPVMOnL2.expOp_eq_phaseL2",
+  "headline_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_declarations_added": 0,
+  "sorry_admit_tokens": 0,
+  "artifacts": {
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.olean": {
+      "sha256": "aed94304cfad8318a9e1eaef53e610583fd3f841f6c602d85b02baa8bfb8ed50",
+      "mtime_ns": 1792722057633708547
+    },
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.ilean": {
+      "sha256": "170fc0c09dac0e37991db8673818bf1b84be9fdfdfe62af5b9cfc08715d0a490",
+      "mtime_ns": 1792722059234808601
+    },
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.trace": {
+      "sha256": "c10527ebb7c0ee0022d6840e1d9048def431845f6c6382f30ecccd04c105e151",
+      "mtime_ns": 1792722062060018853
+    }
+  },
+  "scans": {
+    "conditional-form.json": "9519d93f9125d1d152283dbcfa90abeb9b9047477239d0a9d775b49f9164bc02",
+    "axiom-discharge.json": "5289fd312b44e0c39a925060b3939d71e1f28fd1abe1978fa8817cb447b0186e",
+    "exfalso-vacuous.json": "096c8f5b322a4fc32132a55119a28368f7ad72345eecb673c1a912cde35279f0",
+    "conclusion-defeq.txt": "90ebe2464155b271d43818ffeb77dce64cd7fd7bea8d7983888f9d2b5c7d6880"
+  },
+  "observed_at_utc": "2026-10-23T02:22:43.087078+00:00",
+  "environment": {
+    "agent": "Codex measurable map PVM worker",
+    "investigation": "measurable-map-pvm-2026-10-22",
+    "assigned_session": null,
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cache_lineage": "Private reflink copy of completed joint-borel-rectangles .lake, itself seeded from completed axiom-main-release. No canonical cache writes.",
+  "independent_review": "independent-review.json",
+  "independent_review_sha256": "6233f83128d348ee94cb6104a7196db48657a9638be27740c0524e7307672695"
+}

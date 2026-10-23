@@ -1,0 +1,37 @@
+
+/-- The empty product has unit norm, including when the one-particle measure
+    is infinite or zero. This is the genuine vacuum sector. -/
+theorem vacuum_realization_inner :
+    inner ℂ
+      (realization μ 0 (BoseFockSpace.pureTensor (Lp ℂ 2 μ) 0 Fin.elim0))
+      (realization μ 0 (BoseFockSpace.pureTensor (Lp ℂ 2 μ) 0 Fin.elim0)) = 1 := by
+  rw [realization_inner, BoseFockSpace.inner_pureTensor]
+  simp [Fintype.card_perm]
+
+/-- A normalized label repeated twice has squared norm two in the repository's
+    full-permanent convention; the permutation average would give the wrong norm. -/
+theorem two_identical_particles_inner (f : Lp ℂ 2 μ) (hf : ‖f‖ = 1) :
+    inner ℂ (symmetricProduct μ 2 (fun _ => f))
+      (symmetricProduct μ 2 (fun _ => f)) = 2 := by
+  rw [inner_symmetricProduct, BoseFockSpace.inner_pureTensor]
+  simp [inner_self_eq_norm_sq_to_K, hf, Fintype.card_perm]
+
+/-- The repeated-label control has a concrete nonzero realization. -/
+theorem dirac_two_particle_control :
+    let μ₀ := Measure.dirac (0 : ℝ)
+    let f := Lp.const 2 μ₀ (1 : ℂ)
+    inner ℂ (symmetricProduct μ₀ 2 (fun _ => f))
+      (symmetricProduct μ₀ 2 (fun _ => f)) = 2 ∧
+      symmetricProduct μ₀ 2 (fun _ => f) ≠ 0 := by
+  dsimp only
+  have hn : ‖Lp.const 2 (Measure.dirac (0 : ℝ)) (1 : ℂ)‖ = 1 := by
+    simp [Lp.norm_const]
+  have hi := two_identical_particles_inner (Measure.dirac (0 : ℝ)) _ hn
+  refine ⟨hi, ?_⟩
+  intro hz
+  rw [hz, inner_zero_left] at hi
+  norm_num at hi
+
+assert_pure_kernel vacuum_realization_inner
+assert_pure_kernel two_identical_particles_inner
+assert_pure_kernel dirac_two_particle_control
