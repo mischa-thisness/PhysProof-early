@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-23T01:58:25.905556+00:00",
+  "claims": [
+    {
+      "task": "symmetric-l2-realization-2026-10-22",
+      "prior_expiry": 1792719710.8601837,
+      "renewed_expiry": 1792727901.7003815,
+      "state": "active"
+    },
+    {
+      "task": "symmetric-l2-gram-export-2026-10-22",
+      "prior_expiry": 1792719788.9563775,
+      "renewed_expiry": 1792727904.5620062,
+      "state": "active"
+    }
+  ],
+  "note": "Default 30-minute leases expired during the first long compiler run. Ownership remained reserved (expired claims block other writers); both original owner tokens renewed successfully. No release or takeover occurred. Build02 source was already fixed when this gap was noticed; future edits use the refreshed lease.",
+  "timing_clarification": "The two expiries were 01:41:50Z and 01:43:08Z; build01 finished at 01:42:33Z. Thus expiry overlapped the long first-build/correction cycle, rather than both leases expiring strictly during that first compiler run."
+}
