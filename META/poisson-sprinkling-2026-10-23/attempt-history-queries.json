@@ -1,0 +1,23 @@
+{
+  "note": "Read-only queries. Missing entries are not evidence of no prior work; source comments and proposal records supply additional history. No canonical history stores modified.",
+  "queries": [
+    {
+      "query": "sprinklingExpectedCount",
+      "exit_code": 0,
+      "stdout": "  theorem sprinklingExpectedCount: no recorded attempts\n",
+      "stderr": ""
+    },
+    {
+      "query": "cubitt_perez_wolf_encoding_halting",
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'cubitt_perez_wolf_encoding_halting'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    },
+    {
+      "query": "typeCheck_sound",
+      "exit_code": 1,
+      "stdout": "No sorry found matching 'typeCheck_sound'\n  (re-run `make scan` if this is a new mid-session sorry,\n   or pass --allow-orphan to append a stub entry to .sorry-db)\n",
+      "stderr": ""
+    }
+  ]
+}
