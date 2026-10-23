@@ -742,6 +742,93 @@ theorem qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_d
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityA]
 
+/-- Evaluates the exact one-plus-two-trial (`19701 / 10000`) and two-plus-three-trial
+(`1950399 / 1000000`) all-success sums of `highPowerDensity`, together with the one-plus-two-trial
+all-success sum `1197209 / 1000000` of the setting-B center ensemble density, paired with
+`qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_rep_w34_hi_pow_sum_matches_derived :
+    allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 1 +
+      allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 2 =
+      19701 / 10000 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 2 +
+      allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 3 =
+      1950399 / 1000000 ∧
+    allSuccess
+        ((targetPOVM targetB targetB_norm).measure
+          (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+            qd_den_w7_centerMem).toDensity) 1 +
+      allSuccess
+        ((targetPOVM targetB targetB_norm).measure
+          (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+            qd_den_w7_centerMem).toDensity) 2 =
+      1197209 / 1000000 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hp1 :
+      allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 1 =
+        99 / 100 := by
+    rw [allSuccess_eq]
+    change (acceptance targetB targetB_norm highPowerDensity) ^ 1 = _
+    rw [highPower_acceptance]
+    norm_num
+  have hp2 :
+      allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 2 =
+        9801 / 10000 := by
+    rw [allSuccess_eq]
+    change (acceptance targetB targetB_norm highPowerDensity) ^ 2 = _
+    rw [highPower_acceptance]
+    norm_num
+  have hp3 :
+      allSuccess ((targetPOVM targetB targetB_norm).measure highPowerDensity) 3 =
+        970299 / 1000000 := by
+    rw [allSuccess_eq]
+    change (acceptance targetB targetB_norm highPowerDensity) ^ 3 = _
+    rw [highPower_acceptance]
+    norm_num
+  have hc1 :=
+    qd_rep_w18_flipped_target_all_trials_zero_and_center_single_step_matches_derived.2.1
+  have hc2 :=
+    qd_rep_w18_flipped_target_all_trials_zero_and_center_single_step_matches_derived.2.2.1
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hp1, hp2]
+    norm_num
+  · rw [hp2, hp3]
+    norm_num
+  · rw [hc1, hc2]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Evaluates the exact one-plus-two-trial all-success sum `(35 + 9√5) / 32` of `boundaryDensity`,
+together with the one-trial (`(13 + √5) / 8`) and two-trial (`(47 + 5√5) / 32`) all-success sums of
+`boundaryDensity` with the ideal target density `targetB`, paired with
+`qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and
+`QDPhotonicObjectivityTestA`. -/
+theorem qd_rep_w34_bound_ideal_matches_derived :
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1 +
+      allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 =
+      (35 + 9 * Real.sqrt 5) / 32 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 1 +
+      allSuccess ((targetPOVM targetB targetB_norm).measure (density targetB targetB_norm)) 1 =
+      (13 + Real.sqrt 5) / 8 ∧
+    allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 2 +
+      allSuccess ((targetPOVM targetB targetB_norm).measure (density targetB targetB_norm)) 2 =
+      (47 + 5 * Real.sqrt 5) / 32 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hb1 := qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived.1
+  have hb2 := qd_rep_w22_boundary_one_and_two_trial_closed_form_and_decay_matches_derived.2.1
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [hb1, hb2]
+    ring
+  · rw [hb1, ideal_allSuccess 1]
+    ring
+  · rw [hb2, ideal_allSuccess 2]
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check represented_false_positive
 #check forty_trial_false_positive
 #check qd_forty_trial_interval_control_matches_derived
@@ -760,6 +847,8 @@ theorem qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_d
 #check qd_rep_w26_ideal_vs_center_one_and_two_trial_deficits_matches_derived
 #check qd_rep_w30_boundary_vs_center_one_and_two_trial_advantages_matches_derived
 #check qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_derived
+#check qd_rep_w34_hi_pow_sum_matches_derived
+#check qd_rep_w34_bound_ideal_matches_derived
 example :
     allSuccess ((targetPOVM targetB targetB_norm).measure heterogeneousEnsemble.toDensity) 40 <
       allSuccess ((targetPOVM targetB targetB_norm).measure boundaryDensity) 40 :=
@@ -793,4 +882,6 @@ assert_pure_kernel qd_rep_w26_high_power_vs_center_one_and_two_trial_advantages_
 assert_pure_kernel qd_rep_w26_ideal_vs_center_one_and_two_trial_deficits_matches_derived
 assert_pure_kernel qd_rep_w30_boundary_vs_center_one_and_two_trial_advantages_matches_derived
 assert_pure_kernel qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_derived
+assert_pure_kernel qd_rep_w34_hi_pow_sum_matches_derived
+assert_pure_kernel qd_rep_w34_bound_ideal_matches_derived
 end PhysProof.Validation.QDRepeatedWitnessBridge

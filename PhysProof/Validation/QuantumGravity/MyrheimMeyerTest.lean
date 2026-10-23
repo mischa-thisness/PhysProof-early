@@ -1235,5 +1235,71 @@ theorem mm_s1008_step_factor_differences_and_dim4_deviation_bounds_matches_deriv
 assert_pure_kernel mm_s1008_expected_two_chains_polarization_and_five_dim_scaling_matches_derived
 assert_pure_kernel mm_s1008_step_factor_differences_and_dim4_deviation_bounds_matches_derived
 
+/-- **Derived expected 2-chain centered second difference and `d = 6` normalization lock.**
+    Proves that for every dimension `d : ℕ` and sprinkling cardinality `n : ℚ`, the unit-step
+    centered second difference of `mm_w5_expectedTwoChains d` is identically `2 * mmRatio d` and
+    its symmetric first difference is `4 * mmRatio d * n`, and evaluates the exact benchmarks
+    `mm_w5_expectedTwoChains 6 840 = 840` and `mm_w5_expectedTwoChains 4 180 = 540`, alongside
+    `MMRatioDim2Test` and `MMRatioDim4Test` consistency. -/
+theorem mm_s1012_chain_diff_matches_derived :
+    (∀ (d : ℕ) (n : ℚ),
+      mm_w5_expectedTwoChains d (n + 1) - 2 * mm_w5_expectedTwoChains d n +
+        mm_w5_expectedTwoChains d (n - 1) = 2 * mmRatio d ∧
+      mm_w5_expectedTwoChains d (n + 1) - mm_w5_expectedTwoChains d (n - 1) =
+        4 * mmRatio d * n) ∧
+    mm_w5_expectedTwoChains 6 840 = 840 ∧
+    mm_w5_expectedTwoChains 4 180 = 540 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_expectedTwoChains, mmRatio, Nat.factorial],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_four],
+          mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+  intro d n
+  refine ⟨?_, ?_⟩
+  · unfold mm_w5_expectedTwoChains
+    ring
+  · unfold mm_w5_expectedTwoChains
+    ring
+
+/-- **Derived four-step cumulative step-factor sums and rescaled `d = 4` interval locks.**
+    Evaluates the cumulative step-factor sum `g(2) + g(3) + g(4) + g(5) = 883 / 840`, reciprocal
+    step-factor sum `1/g(2) + 1/g(3) + 1/g(4) + 1/g(5) = 457 / 30`, and `1 / mmRatio 6 = 840`,
+    and encloses `15 * v ∈ [2485/10000, 2515/10000]` on `mm_ratio_dim4.interval` and
+    `2 * d_val ∈ [7, 9]` on `mm_dim_inferred_from_ratio.interval`, alongside
+    `MMDimInferredTest` consistency. -/
+theorem mm_s1012_step_sum_matches_derived :
+    mm_w5_stepFactor 2 + mm_w5_stepFactor 3 + mm_w5_stepFactor 4 + mm_w5_stepFactor 5 =
+      883 / 840 ∧
+    1 / mm_w5_stepFactor 2 + 1 / mm_w5_stepFactor 3 + 1 / mm_w5_stepFactor 4 +
+      1 / mm_w5_stepFactor 5 = 457 / 30 ∧
+    1 / mmRatio 6 = 840 ∧
+    (∀ v ∈ mm_ratio_dim4.interval,
+      15 * v ∈ Set.Icc (2485 / 10000 : ℝ) (2515 / 10000)) ∧
+    (∀ d_val ∈ mm_dim_inferred_from_ratio.interval,
+      2 * d_val ∈ Set.Icc (7 : ℝ) 9) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio, Nat.factorial],
+          ?_, ?_, mmDimInferredTest_consistent⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim4] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+  · intro d_val hd
+    rw [Measurement.interval, Set.mem_Icc] at hd
+    rw [Set.mem_Icc]
+    simp only [mm_dim_inferred_from_ratio] at hd
+    push_cast at hd
+    exact ⟨by linarith [hd.1], by linarith [hd.2]⟩
+
+#check mm_s1012_chain_diff_matches_derived
+#check mm_s1012_step_sum_matches_derived
+assert_pure_kernel mm_s1012_chain_diff_matches_derived
+assert_pure_kernel mm_s1012_step_sum_matches_derived
+
 end PhysProof
 

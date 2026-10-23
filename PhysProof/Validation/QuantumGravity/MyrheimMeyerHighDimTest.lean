@@ -1405,6 +1405,75 @@ theorem mm_hi_s1008_normalized_dim7_enclosure_and_adjacent_step_differences_matc
 assert_pure_kernel mm_hi_s1008_expected_two_chains_high_dim_benchmarks_and_ratios_matches_derived
 assert_pure_kernel mm_hi_s1008_normalized_dim7_enclosure_and_adjacent_step_differences_matches_derived
 
+/-- **Derived `d = 9` Meyer ordering fraction, `d = 8 → 9` step factor, and 2-chain scaling lock.**
+    Evaluates `mmRatio 9 = 1 / 45760`, `1 / mmRatio 9 = 45760`, and `mm_w5_stepFactor 8 = 21 / 80`,
+    confirms the recurrence `mmRatio 9 = mmRatio 8 * mm_w5_stepFactor 8` and benchmark
+    `mm_w5_expectedTwoChains 9 45760 = 45760`, and proves the universal abundance scaling
+    `80 * ⟨C₂⟩₉(n) = 21 * ⟨C₂⟩₈(n)`, alongside `MMRatioDim5Test` and `MMRatioDim6Test`
+    consistency. -/
+theorem mm_hi_s1012_dim9_matches_derived :
+    mmRatio 9 = 1 / 45760 ∧
+    1 / mmRatio 9 = 45760 ∧
+    mm_w5_stepFactor 8 = 21 / 80 ∧
+    mmRatio 9 = mmRatio 8 * mm_w5_stepFactor 8 ∧
+    mm_w5_expectedTwoChains 9 45760 = 45760 ∧
+    (∀ n : ℚ,
+      80 * mm_w5_expectedTwoChains 9 n = 21 * mm_w5_expectedTwoChains 8 n) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) := by
+  refine ⟨by norm_num [mmRatio, Nat.factorial],
+          by norm_num [mmRatio, Nat.factorial],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mmRatio, Nat.factorial, mmRatio_eight, mm_w5_stepFactor],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio, Nat.factorial],
+          ?_, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent⟩
+  intro n
+  unfold mm_w5_expectedTwoChains
+  rw [mmRatio_eight, show mmRatio 9 = 1 / 45760 by norm_num [mmRatio, Nat.factorial]]
+  ring
+
+/-- **Derived high-dimensional reciprocal step-factor deficits below `4` and `d = 5, 6` deviation bounds.**
+    Evaluates the exact reciprocal step-factor deficits `4 - 1/g(5) = 1/4`, `4 - 1/g(6) = 8/35`,
+    `4 - 1/g(7) = 5/24`, and `4 - 1/g(8) = 4/21`, encloses `g(8) = 21/80 ∈ [262/1000, 263/1000]`,
+    and proves the centered `1σ` deviation bounds `|v - 1/224| ≤ 1/10000` on
+    `mm_ratio_dim5.interval` and `|v - 1/840| ≤ 1/20000` on `mm_ratio_dim6.interval`, alongside
+    `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s1012_step_sum_matches_derived :
+    4 - 1 / mm_w5_stepFactor 5 = 1 / 4 ∧
+    4 - 1 / mm_w5_stepFactor 6 = 8 / 35 ∧
+    4 - 1 / mm_w5_stepFactor 7 = 5 / 24 ∧
+    4 - 1 / mm_w5_stepFactor 8 = 4 / 21 ∧
+    ((mm_w5_stepFactor 8 : ℚ) : ℝ) ∈ Set.Icc (262 / 1000 : ℝ) (263 / 1000) ∧
+    (∀ v ∈ mm_ratio_dim5.interval, |v - 1 / 224| ≤ 1 / 10000) ∧
+    (∀ v ∈ mm_ratio_dim6.interval, |v - 1 / 840| ≤ 1 / 20000) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          ?_, ?_, ?_, mmRatioDim7Test_consistent⟩
+  · rw [Set.mem_Icc]
+    simp only [mm_w5_stepFactor]
+    push_cast
+    constructor <;> norm_num
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    simp only [mm_ratio_dim5] at hv
+    push_cast at hv
+    rw [abs_le]
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    simp only [mm_ratio_dim6] at hv
+    push_cast at hv
+    rw [abs_le]
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_hi_s1012_dim9_matches_derived
+#check mm_hi_s1012_step_sum_matches_derived
+assert_pure_kernel mm_hi_s1012_dim9_matches_derived
+assert_pure_kernel mm_hi_s1012_step_sum_matches_derived
+
 end PhysProof
 
 

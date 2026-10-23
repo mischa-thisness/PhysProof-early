@@ -625,5 +625,69 @@ theorem ab_test_s1008_quadratic_deviation_bound_and_shapiro_flux_ratio_matches_d
 assert_pure_kernel ab_test_s1008_fluxon_second_difference_and_symmetric_midpoint_matches_derived
 assert_pure_kernel ab_test_s1008_quadratic_deviation_bound_and_shapiro_flux_ratio_matches_derived
 
+/-- **Derived vanishing `n`-fluxon third finite difference and antisymmetric step difference.**
+    Proves that for every `n m : ℤ` and nonzero `e ℏ : ℝ`, the third finite difference of the
+    normalized `n`-fluxon AB phase vanishes identically and the antisymmetric difference between
+    `n + m` and `n - m` fluxons equals twice the `m`-fluxon phase scaled by
+    `aharonov_bohm_phase_ratio.value = 1`, alongside `AharonovBohmTest` consistency. -/
+theorem ab_s1012_fluxon_diff_matches_derived (n m : ℤ) (e ℏ : ℝ)
+    (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    ((e / ℏ) * (((n + 3 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi -
+      3 * (((e / ℏ) * (((n + 2 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) +
+      3 * (((e / ℏ) * (((n + 1 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) -
+      ((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi = 0 ∧
+    ((e / ℏ) * (((n + m : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi -
+      ((e / ℏ) * (((n - m : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi =
+      2 * (((e / ℏ) * ((m : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) *
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [ab_phase_n_fluxons (n + 3) e ℏ he hℏ, ab_phase_n_fluxons (n + 2) e ℏ he hℏ,
+      ab_phase_n_fluxons (n + 1) e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ]
+    push_cast
+    field_simp
+    ring
+  · rw [ab_phase_n_fluxons (n + m) e ℏ he hℏ, ab_phase_n_fluxons (n - m) e ℏ he hℏ,
+      ab_phase_n_fluxons m e ℏ he hℏ, aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+    ring
+
+/-- **Derived cubic Shapiro-to-fluxon ratio, sum/difference ratios, and rescaled 1σ enclosure.**
+    Evaluates `(shapiroStepMicroVolt / fluxQuantumFemtoWeber) ^ 3 = 1000 * aharonov_bohm_phase_ratio.value`,
+    `(shapiroStepMicroVolt + fluxQuantumFemtoWeber) / fluxQuantumFemtoWeber = 11 * aharonov_bohm_phase_ratio.value`,
+    and `(shapiroStepMicroVolt - fluxQuantumFemtoWeber) / fluxQuantumFemtoWeber = 9 * aharonov_bohm_phase_ratio.value`,
+    and encloses `10 * v ∈ [97/10, 103/10]` across `aharonov_bohm_phase_ratio.interval`, alongside
+    `AharonovBohmTest` consistency. -/
+theorem ab_s1012_shapiro_sum_matches_derived :
+    (shapiroStepMicroVolt / fluxQuantumFemtoWeber) ^ 3 =
+      1000 * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (shapiroStepMicroVolt + fluxQuantumFemtoWeber) / fluxQuantumFemtoWeber =
+      11 * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (shapiroStepMicroVolt - fluxQuantumFemtoWeber) / fluxQuantumFemtoWeber =
+      9 * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (∀ v ∈ aharonov_bohm_phase_ratio.interval,
+      10 * v ∈ Set.Icc (97 / 10 : ℝ) (103 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨by unfold shapiroStepMicroVolt fluxQuantumFemtoWeber;
+             rw [aharonov_bohm_phase_ratio_value]; norm_num,
+          by unfold shapiroStepMicroVolt fluxQuantumFemtoWeber;
+             rw [aharonov_bohm_phase_ratio_value]; norm_num,
+          by unfold shapiroStepMicroVolt fluxQuantumFemtoWeber;
+             rw [aharonov_bohm_phase_ratio_value]; norm_num,
+          ?_, aharonovBohmTest_consistent⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  rw [Set.mem_Icc]
+  simp only [aharonov_bohm_phase_ratio] at hv
+  push_cast at hv
+  exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check ab_s1012_fluxon_diff_matches_derived
+#check ab_s1012_shapiro_sum_matches_derived
+assert_pure_kernel ab_s1012_fluxon_diff_matches_derived
+assert_pure_kernel ab_s1012_shapiro_sum_matches_derived
+
 end PhysProof
 

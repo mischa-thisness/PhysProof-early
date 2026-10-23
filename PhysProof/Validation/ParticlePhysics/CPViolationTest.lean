@@ -932,6 +932,46 @@ theorem cp_viol_w30_jarlskog_20sigma_window_and_vub_lower_bound_matches_derived 
     by rw [Set.mem_Icc]; simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]; norm_num,
     jarlskogCPTest_consistent⟩
 
+/-- **Derived quartic difference factorization, exact first-row CKM squared difference `359493169 / 400000000 ∈ [898/1000, 899/1000]`, and `|V_cb| / |V_us| = 697 / 3750` ratio.**
+    Proves the quartic difference factorization `u⁴ - s⁴ = (u² - s²)(u² + s²)`, evaluates the exact
+    first-row squared difference `|V_ud|² - |V_us|² = 359493169 / 400000000 ∈ [898/1000, 899/1000]`
+    and off-diagonal step ratio `|V_cb| / |V_us| = 697 / 3750 ∈ [185/1000, 186/1000]`, and conjoins
+    `CKMUnitarityTest` consistency. -/
+theorem cp_viol_w34_vud4_diff_matches_derived :
+    (∀ u s : ℝ, u ^ 4 - s ^ 4 = (u ^ 2 - s ^ 2) * (u ^ 2 + s ^ 2)) ∧
+    (ckm_vud.value : ℝ) ^ 2 - (ckm_vus.value : ℝ) ^ 2 = 359493169 / 400000000 ∧
+    (ckm_vud.value : ℝ) ^ 2 - (ckm_vus.value : ℝ) ^ 2 ∈
+      Set.Icc (898 / 1000 : ℝ) (899 / 1000) ∧
+    (ckm_vcb.value : ℝ) / (ckm_vus.value : ℝ) = 697 / 3750 ∧
+    (ckm_vcb.value : ℝ) / (ckm_vus.value : ℝ) ∈
+      Set.Icc (185 / 1000 : ℝ) (186 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  refine ⟨fun u s => by ring,
+    by simp [ckm_vud, ckm_vus]; norm_num,
+    by rw [Set.mem_Icc]; simp [ckm_vud, ckm_vus]; norm_num,
+    by simp [ckm_vcb, ckm_vus]; norm_num,
+    by rw [Set.mem_Icc]; simp [ckm_vcb, ckm_vus]; norm_num,
+    ckmUnitarityTest_consistent⟩
+
+/-- **Derived Wolfenstein `J_max = |V_ud| |V_us|⁵ A²` factorization, 15σ Jarlskog CP-violation window `[83/10⁷, 533/10⁷]`, and squared reduced-Jarlskog bracket `[64/10000, 65/10000]`.**
+    Proves that `cp_viol_w6_wolfensteinJMax = (ckm_vud.value : ℝ) * (ckm_vus.value : ℝ) ^ 5 * cp_viol_w14_wolfensteinA ^ 2`,
+    evaluates the 15σ lower and upper edges of `jarlskog_invariant` (`83 / 10000000 > 0` and `533 / 10000000`),
+    and brackets `cp_viol_w14_reducedJarlskog ^ 2` in `[64 / 10000, 65 / 10000]` alongside `JarlskogCPTest` consistency. -/
+theorem cp_viol_w34_15sigma_j_matches_derived :
+    cp_viol_w6_wolfensteinJMax =
+      (ckm_vud.value : ℝ) * (ckm_vus.value : ℝ) ^ 5 * cp_viol_w14_wolfensteinA ^ 2 ∧
+    (jarlskog_invariant.value : ℝ) - 15 * jarlskog_invariant.uncertainty = 83 / 10000000 ∧
+    (jarlskog_invariant.value : ℝ) + 15 * jarlskog_invariant.uncertainty = 533 / 10000000 ∧
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) - 15 * jarlskog_invariant.uncertainty ∧
+    cp_viol_w14_reducedJarlskog ^ 2 ∈ Set.Icc (64 / 10000 : ℝ) (65 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  refine ⟨by unfold cp_viol_w6_wolfensteinJMax cp_viol_w14_wolfensteinA; simp [ckm_vud, ckm_vus, ckm_vcb]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by unfold cp_viol_w14_reducedJarlskog cp_viol_w6_wolfensteinJMax; rw [Set.mem_Icc]; simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]; norm_num,
+    jarlskogCPTest_consistent⟩
+
 #check cp_viol_vub_sq_unitarity_deficit_matches_derived
 #check cp_viol_cabibbo_power_scaling_matches_derived
 #check cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
@@ -949,6 +989,8 @@ theorem cp_viol_w30_jarlskog_20sigma_window_and_vub_lower_bound_matches_derived 
 #check cp_viol_w26_jarlskog_cabibbo_sixth_power_ratio_and_10sigma_clearance_matches_derived
 #check cp_viol_w30_wolfenstein_lambda4_scale_and_vcb_ratio_brackets_matches_derived
 #check cp_viol_w30_jarlskog_20sigma_window_and_vub_lower_bound_matches_derived
+#check cp_viol_w34_vud4_diff_matches_derived
+#check cp_viol_w34_15sigma_j_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -976,6 +1018,8 @@ assert_pure_kernel cp_viol_w26_ckm_diagonal_dominance_pulls_and_squared_contribu
 assert_pure_kernel cp_viol_w26_jarlskog_cabibbo_sixth_power_ratio_and_10sigma_clearance_matches_derived
 assert_pure_kernel cp_viol_w30_wolfenstein_lambda4_scale_and_vcb_ratio_brackets_matches_derived
 assert_pure_kernel cp_viol_w30_jarlskog_20sigma_window_and_vub_lower_bound_matches_derived
+assert_pure_kernel cp_viol_w34_vud4_diff_matches_derived
+assert_pure_kernel cp_viol_w34_15sigma_j_matches_derived
 
 end PhysProof
 

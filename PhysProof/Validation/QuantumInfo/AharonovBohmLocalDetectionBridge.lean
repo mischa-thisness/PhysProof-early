@@ -504,6 +504,51 @@ theorem ab_loc_s1008_recordZ_determinant_and_uniform_distance_matches_derived :
   · rw [coherent_power.1, aharonov_bohm_phase_ratio_value, classical_error.1, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Derived binary paired-parity cubic collision moment (`P_coh(0)³ + P_coh(1)³ = 2353/2500`),
+classical baseline (`P_cl(0)³ + P_cl(1)³ = 1/4`), their difference
+(`432/625 * aharonov_bohm_phase_ratio.value`), and `TestablePrediction.isConsistent` witness. -/
+theorem ab_loc_s1012_paired_matches_derived :
+    (pairedLaw coherentControl 0 : ℝ) ^ 3 + (pairedLaw coherentControl 1 : ℝ) ^ 3 =
+      2353 / 2500 ∧
+    (pairedLaw classicalControl 0 : ℝ) ^ 3 + (pairedLaw classicalControl 1 : ℝ) ^ 3 =
+      1 / 4 ∧
+    ((pairedLaw coherentControl 0 : ℝ) ^ 3 + (pairedLaw coherentControl 1 : ℝ) ^ 3) -
+      ((pairedLaw classicalControl 0 : ℝ) ^ 3 + (pairedLaw classicalControl 1 : ℝ) ^ 3) =
+      (432 / 625) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hw3 := ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [coherent_agreement, hw3.1]
+    norm_num
+  · rw [classical_agreement, hw3.2.1]
+    norm_num
+  · rw [coherent_agreement, hw3.1, classical_agreement, hw3.2.1,
+        aharonov_bohm_phase_ratio_value]
+    norm_num
+
+/-- Derived four-outcome Z-basis cubic probability sum (`∑ P_Z(i,j)³ = 193/2500`), four-outcome
+Z-basis harmonic mean (`144/625 * aharonov_bohm_phase_ratio.value`), and interval membership of
+`aharonov_bohm_phase_ratio.value`. -/
+theorem ab_loc_s1012_recZ_cub_matches_derived :
+    (recordZReadout.measure coherentControl (0, 0) : ℝ) ^ 3 +
+      (recordZReadout.measure coherentControl (0, 1) : ℝ) ^ 3 +
+      (recordZReadout.measure coherentControl (1, 0) : ℝ) ^ 3 +
+      (recordZReadout.measure coherentControl (1, 1) : ℝ) ^ 3 = 193 / 2500 ∧
+    4 / (1 / (recordZReadout.measure coherentControl (0, 0) : ℝ) +
+      1 / (recordZReadout.measure coherentControl (0, 1) : ℝ) +
+      1 / (recordZReadout.measure coherentControl (1, 0) : ℝ) +
+      1 / (recordZReadout.measure coherentControl (1, 1) : ℝ)) =
+      (144 / 625) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  have hz := ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived.1
+  refine ⟨?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · rw [hz (0, 0), hz (0, 1), hz (1, 0), hz (1, 1)]
+    norm_num
+  · rw [hz (0, 0), hz (0, 1), hz (1, 0), hz (1, 1), aharonov_bohm_phase_ratio_value]
+    norm_num
+
 #check ab_local_paired_agreement_gap_matches_derived
 #check ab_sequential_commutation_and_basis_erasure_matches_derived
 #check ab_loc_w6_five_copy_decision_bounds_matches_derived
@@ -520,6 +565,8 @@ theorem ab_loc_s1008_recordZ_determinant_and_uniform_distance_matches_derived :
 #check ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived
 #check ab_loc_s1008_paired_cross_inner_product_and_harmonic_mean_matches_derived
 #check ab_loc_s1008_recordZ_determinant_and_uniform_distance_matches_derived
+#check ab_loc_s1012_paired_matches_derived
+#check ab_loc_s1012_recZ_cub_matches_derived
 
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
@@ -550,6 +597,8 @@ assert_pure_kernel ab_loc_s1004_paired_bernoulli_variance_and_euclidean_distance
 assert_pure_kernel ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived
 assert_pure_kernel ab_loc_s1008_paired_cross_inner_product_and_harmonic_mean_matches_derived
 assert_pure_kernel ab_loc_s1008_recordZ_determinant_and_uniform_distance_matches_derived
+assert_pure_kernel ab_loc_s1012_paired_matches_derived
+assert_pure_kernel ab_loc_s1012_recZ_cub_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge
 

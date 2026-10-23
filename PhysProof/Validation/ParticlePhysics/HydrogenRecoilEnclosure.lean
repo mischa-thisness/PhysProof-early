@@ -661,6 +661,61 @@ theorem hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived
     by linarith [h12.2.1, h26.2],
     by linarith [h12.2.2, h26.1]⟩
 
+/-- On `couplingBox x` and `massRatioBox rho`, encloses the finite-mass `1S`, `2S`,
+    and `6P`-centroid binding excesses over their Schrödinger–Bohr limits `1/2`,
+    `1/8`, and `1/72` in explicit rational intervals, and proves the
+    `4 B(2S) - B(1S)` Bohr-excess decomposition. -/
+theorem hrecoil_w34_level_bohr_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    4 * binding x rho 1 1 - binding x rho 0 1 =
+      4 * (binding x rho 1 1 - 1 / 8) - (binding x rho 0 1 - 1 / 2) ∧
+    (6660217500209 / 1000000000000000000 : ℝ) ≤ binding x rho 0 1 - 1 / 2 ∧
+    binding x rho 0 1 - 1 / 2 ≤ (6660218287848 / 1000000000000000000 : ℝ) ∧
+    (2080415486539 / 1000000000000000000 : ℝ) ≤ binding x rho 1 1 - 1 / 8 ∧
+    binding x rho 1 1 - 1 / 8 ≤ (2080415563895 / 1000000000000000000 : ℝ) ∧
+    (600960259654 / 9000000000000000000 : ℝ) ≤
+      (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 - 1 / 72 ∧
+    (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 - 1 / 72 ≤
+      (600960274507 / 9000000000000000000 : ℝ) := by
+  have h1 := oneS_binding_bounds hx hr
+  have h2 := twoS_binding_bounds hx hr
+  have h6p := (hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived x rho hx hr).2.2.2
+  refine ⟨by ring,
+    by linarith [h1.1],
+    by linarith [h1.2],
+    by linarith [h2.1],
+    by linarith [h2.2],
+    by linarith [h6p.1],
+    by linarith [h6p.2]⟩
+
+/-- On `couplingBox x` and `massRatioBox rho`, proves the finite-mass scaling-excess
+    identities `4 B(2S) - B(1S) = 3 B(2S) - transition12 x rho` and
+    `9 B(6P) - B(2S) = 8 B(6P) - transition26 x rho`, and encloses both scaling
+    excesses in explicit 18-digit rational intervals. -/
+theorem hrecoil_w34_scale_gap_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    4 * binding x rho 1 1 - binding x rho 0 1 =
+      3 * binding x rho 1 1 - transition12 x rho ∧
+    9 * ((binding x rho 5 1 + 2 * binding x rho 4 2) / 3) - binding x rho 1 1 =
+      8 * ((binding x rho 5 1 + 2 * binding x rho 4 2) / 3) - transition26 x rho ∧
+    (1661443658308 / 1000000000000000000 : ℝ) ≤
+      4 * binding x rho 1 1 - binding x rho 0 1 ∧
+    4 * binding x rho 1 1 - binding x rho 0 1 ≤
+      (1661444755371 / 1000000000000000000 : ℝ) ∧
+    (-1479455304241 / 1000000000000000000 : ℝ) ≤
+      9 * ((binding x rho 5 1 + 2 * binding x rho 4 2) / 3) - binding x rho 1 1 ∧
+    9 * ((binding x rho 5 1 + 2 * binding x rho 4 2) / 3) - binding x rho 1 1 ≤
+      (-1479455212032 / 1000000000000000000 : ℝ) := by
+  have h1 := oneS_binding_bounds hx hr
+  have h2 := twoS_binding_bounds hx hr
+  have h6p := (hrecoil_enc_w14_reduced_mass_and_6p_centroid_binding_matches_derived x rho hx hr).2.2.2
+  refine ⟨by unfold transition12; ring,
+    by unfold transition26; ring,
+    by linarith [h1.2, h2.1],
+    by linarith [h1.1, h2.2],
+    by linarith [h2.2, h6p.1],
+    by linarith [h2.1, h6p.2]⟩
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
@@ -679,6 +734,8 @@ theorem hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived
 #check hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matches_derived
 #check hrecoil_enc_w30_2s_6p_bohr_excess_and_6p_centroid_decomposition_matches_derived
 #check hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived
+#check hrecoil_w34_level_bohr_matches_derived
+#check hrecoil_w34_scale_gap_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
@@ -699,5 +756,7 @@ assert_pure_kernel hrecoil_enc_w26_1s_6p3_transition_and_centroid_decomposition_
 assert_pure_kernel hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matches_derived
 assert_pure_kernel hrecoil_enc_w30_2s_6p_bohr_excess_and_6p_centroid_decomposition_matches_derived
 assert_pure_kernel hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived
+assert_pure_kernel hrecoil_w34_level_bohr_matches_derived
+assert_pure_kernel hrecoil_w34_scale_gap_matches_derived
 end PhysProof.CoulombFiniteMass
 

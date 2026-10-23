@@ -1060,6 +1060,73 @@ theorem mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separati
   rw [Set.mem_Icc]
   constructor <;> linarith [hmu.1, hmu.2, he.1, he.2]
 
+/-- **Derived FNAL and SM post-Schwinger gyromagnetic shifts `[884118 × 10⁻¹¹, 904118 × 10⁻¹¹]`
+    and `[883620 × 10⁻¹¹, 903620 × 10⁻¹¹]`.**
+    Proves `g(a_μ^FNAL) - g(α/(2π)) = 2 (a_μ^FNAL - α/(2π))` and
+    `g(a_μ^SM) - g(α/(2π)) = 2 (a_μ^SM - α/(2π))`, encloses both post-Schwinger
+    gyromagnetic gaps in explicit rational intervals, and conjoins `MuonGMinus2Test` consistency. -/
+theorem mg2_w34_1loop_g_gaps_matches_derived :
+    eg2_electronGFactor muon_amu_fnal.value -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) =
+      2 * ((muon_amu_fnal.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)) ∧
+    eg2_electronGFactor muon_amu_sm.value -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) =
+      2 * ((muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)) ∧
+    eg2_electronGFactor muon_amu_fnal.value -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) ∈
+      Set.Icc (884118 / 10 ^ 11 : ℝ) (904118 / 10 ^ 11) ∧
+    eg2_electronGFactor muon_amu_sm.value -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) ∈
+      Set.Icc (883620 / 10 ^ 11 : ℝ) (903620 / 10 ^ 11) ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  have h1 := schwinger_term_in_band
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 10 ^ 11 := by
+    simp [muon_amu_fnal]; norm_num
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 10 ^ 11 := by
+    simp [muon_amu_sm]; norm_num
+  refine ⟨by unfold eg2_electronGFactor; ring, by unfold eg2_electronGFactor; ring, ?_, ?_,
+    muonGMinus2Test_consistent⟩
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hfnal]
+    constructor <;> linarith [h1.1, h1.2]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hsm]
+    constructor <;> linarith [h1.1, h1.2]
+
+/-- **Derived FNAL/SM midpoint post-2-loop residual and gyromagnetic gap
+    `[74249 × 10⁻¹¹, 78249 × 10⁻¹¹]`.**
+    Proves that the FNAL/SM midpoint residual above `mg2_w6_muonTwoLoopSum` equals the
+    average of the FNAL and SM post-2-loop residuals, encloses that midpoint residual in
+    `[74249 / (2 * 10 ^ 11), 78249 / (2 * 10 ^ 11)]` and its gyromagnetic gap in
+    `[74249 / 10 ^ 11, 78249 / 10 ^ 11]`, and conjoins `muon_amu_sm_consistent_with_qed_band`. -/
+theorem mg2_w34_mid_2loop_gap_matches_derived :
+    (((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2) - mg2_w6_muonTwoLoopSum =
+      (((muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum) +
+        ((muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum)) / 2 ∧
+    eg2_electronGFactor (((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2) -
+      eg2_electronGFactor mg2_w6_muonTwoLoopSum =
+      2 * ((((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2) - mg2_w6_muonTwoLoopSum) ∧
+    (((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2) - mg2_w6_muonTwoLoopSum ∈
+      Set.Icc (74249 / (2 * 10 ^ 11) : ℝ) (78249 / (2 * 10 ^ 11)) ∧
+    eg2_electronGFactor (((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2) -
+      eg2_electronGFactor mg2_w6_muonTwoLoopSum ∈
+      Set.Icc (74249 / 10 ^ 11 : ℝ) (78249 / 10 ^ 11) ∧
+    muon_amu_sm.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)) := by
+  have h18 := Set.mem_Icc.mp
+    mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived.2.2.1
+  have hfnal : (muon_amu_fnal.value : ℝ) = 116592059 / 10 ^ 11 := by
+    simp [muon_amu_fnal]; norm_num
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 10 ^ 11 := by
+    simp [muon_amu_sm]; norm_num
+  refine ⟨by ring, by unfold eg2_electronGFactor; ring, ?_, ?_,
+    muon_amu_sm_consistent_with_qed_band⟩
+  · rw [Set.mem_Icc, hfnal, hsm]
+    constructor <;> linarith [h18.1, h18.2]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hfnal, hsm]
+    constructor <;> linarith [h18.1, h18.2]
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
 #check mg2_w6_muonMassDepTwoLoopCoeff
@@ -1078,6 +1145,8 @@ theorem mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separati
 #check mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived
 #check mg2_w30_two_loop_post_schwinger_gyromagnetic_shift_and_fnal_sm_midpoint_matches_derived
 #check mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separation_matches_derived
+#check mg2_w34_1loop_g_gaps_matches_derived
+#check mg2_w34_mid_2loop_gap_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
@@ -1095,6 +1164,8 @@ assert_pure_kernel mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matche
 assert_pure_kernel mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived
 assert_pure_kernel mg2_w30_two_loop_post_schwinger_gyromagnetic_shift_and_fnal_sm_midpoint_matches_derived
 assert_pure_kernel mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separation_matches_derived
+assert_pure_kernel mg2_w34_1loop_g_gaps_matches_derived
+assert_pure_kernel mg2_w34_mid_2loop_gap_matches_derived
 
 end PhysProof
 

@@ -416,6 +416,80 @@ theorem pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_der
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
+/-- **Derived `7π/6` (`1/4`, `3/4`) and `4π/3` (`3/4`, `1/4`) third-quadrant conditional probabilities via `π`-periodicity and Moreva visibility witness.**
+    Evaluates the exact conditional system probabilities on the third-quadrant clock settings
+    `θ = 7π/6 = π/6 + π` and `θ = 4π/3 = π/3 + π` via half-turn periodicity, and certifies that
+    `conditionalProb singlet (clockKet (4π/3)) 0 = 3/4` lies inside
+    `moreva_2014_external_visibility.interval` alongside `Moreva2014ExternalVisibilityTest` consistency. -/
+theorem pw_cond_w34_7pi6_prob_matches_derived :
+    conditionalProb singlet (clockKet (7 * Real.pi / 6)) 0 = 1 / 4 ∧
+    conditionalProb singlet (clockKet (7 * Real.pi / 6)) 1 = 3 / 4 ∧
+    conditionalProb singlet (clockKet (4 * Real.pi / 3)) 0 = 3 / 4 ∧
+    conditionalProb singlet (clockKet (4 * Real.pi / 3)) 1 = 1 / 4 ∧
+    conditionalProb singlet (clockKet (4 * Real.pi / 3)) 0 ∈
+      moreva_2014_external_visibility.interval ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) := by
+  have h22 := pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived
+  have h18 := pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+  have h76_0 : conditionalProb singlet (clockKet (7 * Real.pi / 6)) 0 = 1 / 4 := by
+    rw [show 7 * Real.pi / 6 = Real.pi / 6 + Real.pi by ring, h22.1, h18.1]
+  have h76_1 : conditionalProb singlet (clockKet (7 * Real.pi / 6)) 1 = 3 / 4 := by
+    rw [show 7 * Real.pi / 6 = Real.pi / 6 + Real.pi by ring, h22.2.1, h18.2.1]
+  have h43_0 : conditionalProb singlet (clockKet (4 * Real.pi / 3)) 0 = 3 / 4 := by
+    rw [show 4 * Real.pi / 3 = Real.pi / 3 + Real.pi by ring, h22.1, h18.2.2.1]
+  have h43_1 : conditionalProb singlet (clockKet (4 * Real.pi / 3)) 1 = 1 / 4 := by
+    rw [show 4 * Real.pi / 3 = Real.pi / 3 + Real.pi by ring, h22.2.1, h18.2.2.2.1]
+  refine ⟨h76_0, h76_1, h43_0, h43_1, ?_, moreva2014ExternalVisibilityTest_consistent⟩
+  rw [h43_0, ← h18.2.2.1]
+  exact h18.2.2.2.2
+
+/-- **Derived squared-probability difference identity `P(0|θ)² - P(1|θ)² = P(0|θ) - P(1|θ)`, exact `1/2` differences at `π/3` and `π/6`, and `7/8` Moreva visibility witness.**
+    Proves that `conditionalProb singlet (clockKet θ) 0 ^ 2 - conditionalProb singlet (clockKet θ) 1 ^ 2 = conditionalProb singlet (clockKet θ) 0 - conditionalProb singlet (clockKet θ) 1`
+    for all clock angles `θ : ℝ` by unit probability sum `P(0|θ) + P(1|θ) = 1`, evaluates the exact
+    `1/2` squared differences at `π/3` and `π/6`, and certifies that the combined purity expression
+    `P(0|π/3)² + P(0|π/6)² + P(0|π/6) = 7/8` lies inside `moreva_2014_external_visibility.interval`. -/
+theorem pw_cond_w34_quartic_matches_derived :
+    (∀ θ : ℝ,
+      conditionalProb singlet (clockKet θ) 0 ^ 2 -
+        conditionalProb singlet (clockKet θ) 1 ^ 2 =
+      conditionalProb singlet (clockKet θ) 0 -
+        conditionalProb singlet (clockKet θ) 1) ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 0 ^ 2 -
+      conditionalProb singlet (clockKet (Real.pi / 3)) 1 ^ 2 = 1 / 2 ∧
+    conditionalProb singlet (clockKet (Real.pi / 6)) 1 ^ 2 -
+      conditionalProb singlet (clockKet (Real.pi / 6)) 0 ^ 2 = 1 / 2 ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 0 ^ 2 +
+      conditionalProb singlet (clockKet (Real.pi / 6)) 0 ^ 2 +
+      conditionalProb singlet (clockKet (Real.pi / 6)) 0 = 7 / 8 ∧
+    conditionalProb singlet (clockKet (Real.pi / 3)) 0 ^ 2 +
+      conditionalProb singlet (clockKet (Real.pi / 6)) 0 ^ 2 +
+      conditionalProb singlet (clockKet (Real.pi / 6)) 0 ∈
+        moreva_2014_external_visibility.interval ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  have h18 := pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+  have hsum78 :
+      conditionalProb singlet (clockKet (Real.pi / 3)) 0 ^ 2 +
+        conditionalProb singlet (clockKet (Real.pi / 6)) 0 ^ 2 +
+        conditionalProb singlet (clockKet (Real.pi / 6)) 0 = 7 / 8 := by
+    rw [h18.2.2.1, h18.1]
+    norm_num
+  refine ⟨?_, ?_, ?_, hsum78, ?_, moreva2014InternalStationarityTest_consistent⟩
+  · intro θ
+    have hsum : conditionalProb singlet (clockKet θ) 0 +
+        conditionalProb singlet (clockKet θ) 1 = 1 := by
+      rw [singlet_prob_H, singlet_prob_V]
+      exact Real.sin_sq_add_cos_sq θ
+    nlinarith [hsum]
+  · rw [h18.2.2.1, h18.2.2.2.1]
+    norm_num
+  · rw [h18.2.1, h18.1]
+    norm_num
+  · rw [hsum78]
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    simp [moreva_2014_external_visibility]
+    norm_num
+
 #check ideal_contrast_matches_preserved_ceiling
 #check coarse_clock_zero_contrast
 #check pw_ideal_contrast_ceiling_matches_derived
@@ -434,6 +508,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived
 #check pw_cond_w30_five_sixth_turn_and_three_quarter_turn_conditional_matches_derived
 #check pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_derived
+#check pw_cond_w34_7pi6_prob_matches_derived
+#check pw_cond_w34_quartic_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -457,6 +533,8 @@ assert_pure_kernel pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_
 assert_pure_kernel pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived
 assert_pure_kernel pw_cond_w30_five_sixth_turn_and_three_quarter_turn_conditional_matches_derived
 assert_pure_kernel pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_derived
+assert_pure_kernel pw_cond_w34_7pi6_prob_matches_derived
+assert_pure_kernel pw_cond_w34_quartic_matches_derived
 
 end
 

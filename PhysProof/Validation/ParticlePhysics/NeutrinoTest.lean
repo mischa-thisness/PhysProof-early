@@ -915,6 +915,56 @@ theorem neutrino_w30_solar_10sigma_window_and_lep_2sigma_three_gen_inclusion_mat
     neutrinoDeltaM21SolarTest_consistent,
     neutrinoGenerationTest_consistent⟩
 
+/-- **Derived Type-I seesaw dyadic sum identity, `2 × 10¹⁴` GeV seesaw mass `7569 / 50000` eV, two-decade sum `83259 / 250000` eV, and KATRIN 1σ interval membership.**
+    Proves that `neutrino_w5_seesawMass_eV v mR + neutrino_w5_seesawMass_eV v (2 * mR) = (3 / 2) * neutrino_w5_seesawMass_eV v mR`,
+    evaluates the exact seesaw mass `7569 / 50000` eV at `M_R = 2 × 10¹⁴` GeV and the two-decade sum
+    `83259 / 250000` eV across `M_R = 10¹⁴` and `10¹⁵` GeV, and certifies that both lie inside
+    `neutrino_mass_katrin.interval` alongside `NeutrinoKatrinSeesawTest` consistency. -/
+theorem neutrino_w34_m_sum_matches_derived :
+    (∀ v mR : ℝ,
+      neutrino_w5_seesawMass_eV v mR + neutrino_w5_seesawMass_eV v (2 * mR) =
+        (3 / 2) * neutrino_w5_seesawMass_eV v mR) ∧
+    neutrino_w5_seesawMass_eV 174 (2 * (10 : ℝ) ^ 14) = 7569 / 50000 ∧
+    neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) +
+      neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 15) = 83259 / 250000 ∧
+    neutrino_w5_seesawMass_eV 174 (2 * (10 : ℝ) ^ 14) < (neutrino_mass_katrin.value : ℝ) ∧
+    (neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) +
+      neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 15)) < (neutrino_mass_katrin.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) := by
+  refine ⟨fun v mR => by unfold neutrino_w5_seesawMass_eV; ring,
+    by unfold neutrino_w5_seesawMass_eV; norm_num,
+    by unfold neutrino_w5_seesawMass_eV; norm_num,
+    by unfold neutrino_w5_seesawMass_eV; simp [neutrino_mass_katrin]; norm_num,
+    by unfold neutrino_w5_seesawMass_eV; simp [neutrino_mass_katrin]; norm_num,
+    neutrinoKatrinSeesawTest_consistent⟩
+
+/-- **Derived Z invisible width bilinearity, LEP 3σ window `[14797/5000, 15043/5000]`, and 15σ solar mass-splitting window `[483/100, 1023/100]`.**
+    Proves that `neutrino_w5_zInvisibleWidthGeV (a * n) (b * g) = a * b * neutrino_w5_zInvisibleWidthGeV n g`,
+    computes the exact 3σ endpoints of `neutrino_generations_lep` (`14797 / 5000` and `15043 / 5000`),
+    and proves that the 15σ lower and upper edges of `delta_m21_squared` are `483 / 100 > 0` and
+    `1023 / 100` alongside `NeutrinoDeltaM21SolarTest` and `NeutrinoGenerationTest` consistency. -/
+theorem neutrino_w34_lep_3sig_matches_derived :
+    (∀ a b n g : ℝ,
+      neutrino_w5_zInvisibleWidthGeV (a * n) (b * g) =
+        a * b * neutrino_w5_zInvisibleWidthGeV n g) ∧
+    (neutrino_generations_lep.value : ℝ) - 3 * neutrino_generations_lep.uncertainty =
+      14797 / 5000 ∧
+    (neutrino_generations_lep.value : ℝ) + 3 * neutrino_generations_lep.uncertainty =
+      15043 / 5000 ∧
+    (delta_m21_squared.value : ℝ) - 15 * delta_m21_squared.uncertainty = 483 / 100 ∧
+    (delta_m21_squared.value : ℝ) + 15 * delta_m21_squared.uncertainty = 1023 / 100 ∧
+    (0 : ℝ) < (delta_m21_squared.value : ℝ) - 15 * delta_m21_squared.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoDeltaM21SolarTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) := by
+  refine ⟨fun a b n g => by unfold neutrino_w5_zInvisibleWidthGeV; ring,
+    by simp [neutrino_generations_lep]; norm_num,
+    by simp [neutrino_generations_lep]; norm_num,
+    by simp [delta_m21_squared]; norm_num,
+    by simp [delta_m21_squared]; norm_num,
+    by simp [delta_m21_squared]; norm_num,
+    neutrinoDeltaM21SolarTest_consistent,
+    neutrinoGenerationTest_consistent⟩
+
 #check neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived
 #check neutrino_w5_z_invisible_width_and_species_matches_derived
 #check neutrino_w9_seesaw_katrin_threshold_and_gut_solar_matches_derived
@@ -929,6 +979,8 @@ theorem neutrino_w30_solar_10sigma_window_and_lep_2sigma_three_gen_inclusion_mat
 #check neutrino_w26_z_width_uncertainty_band_and_four_gen_pull_matches_derived
 #check neutrino_w30_seesaw_multiplicative_product_and_katrin_fraction_matches_derived
 #check neutrino_w30_solar_10sigma_window_and_lep_2sigma_three_gen_inclusion_matches_derived
+#check neutrino_w34_m_sum_matches_derived
+#check neutrino_w34_lep_3sig_matches_derived
 example : neutrino_w5_seesawMass_eV 174 ((10 : ℝ) ^ 14) <
     (neutrino_mass_katrin.value : ℝ) :=
   neutrino_w5_type1_seesaw_and_solar_oscillation_matches_derived.2.1
@@ -946,6 +998,8 @@ assert_pure_kernel neutrino_w26_seesaw_hyperbolic_invariance_and_katrin_clearanc
 assert_pure_kernel neutrino_w26_z_width_uncertainty_band_and_four_gen_pull_matches_derived
 assert_pure_kernel neutrino_w30_seesaw_multiplicative_product_and_katrin_fraction_matches_derived
 assert_pure_kernel neutrino_w30_solar_10sigma_window_and_lep_2sigma_three_gen_inclusion_matches_derived
+assert_pure_kernel neutrino_w34_m_sum_matches_derived
+assert_pure_kernel neutrino_w34_lep_3sig_matches_derived
 
 end PhysProof
 

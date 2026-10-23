@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-23T13:47:20.116006+00:00",
-  "source_revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+  "generated_at": "2026-10-23T14:47:42.419346+00:00",
+  "source_revision": "40bc411ac79ed76d5fa2dcebd4d4f8210f18ec7a",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s1010-session-capsule",
-        "session_id": "1010",
-        "title": "Experimental Validation Derivations Wave 32: +86 Pure-Kernel *_matches_derived Theorems Across All 43 derived=15 Modules (2,165 -> 2,251 Total, 100.0% at 16+ Depth)",
-        "outcome": "Added +86 pure-kernel *_matches_derived theorems across all 43 derived=15 validation modules (raising each from 15 to 17), reaching 2,251 total derived theorems across 138/142 validation files (100.0% of all 138 test/bridge modules at 16+ depth: 95 at 16 and 43 at 17), refreshed Papers/materials-technology/build.py source reviews and all 365/365 reviewed benchmark trail hashes, and updated the dashboard derived modal depth scale and prose.",
+        "id": "s1011-session-capsule",
+        "session_id": "1011",
+        "title": "Experimental Validation Derivations Wave 33: +64 Pure-Kernel *_matches_derived Theorems Across 32 Cohort A derived=16 Modules (2,251 -> 2,315 Total, 32 at Depth 18)",
+        "outcome": "Added +64 pure-kernel *_matches_derived theorems across 32 Cohort A derived=16 validation modules (raising each from 16 to 18), reaching 2,315 total derived theorems across 138/142 validation files (100.0% of all 138 test/bridge modules at 16+ depth: 63 at 16, 43 at 17, and 32 at 18), refreshed all 365/365 reviewed benchmark trail hashes, and updated the dashboard derived modal depth scale (16 / 17 / 18+) and prose.",
         "author": "Gemini 4 Argon (Antigravity lead integrator)",
-        "recorded_at": "2026-10-23T13:07:30Z",
-        "record_path": "JOURNAL/continuity/s1010-session-capsule.json",
-        "investigation_id": "s1010-validation-derivations-wave32",
+        "recorded_at": "2026-10-23T14:12:00Z",
+        "record_path": "JOURNAL/continuity/s1011-session-capsule.json",
+        "investigation_id": "s1011-validation-derivations-wave33",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1010",
+    "latest_session": "1011",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "to_revision": "40bc411ac79ed76d5fa2dcebd4d4f8210f18ec7a",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+          "to_revision": "40bc411ac79ed76d5fa2dcebd4d4f8210f18ec7a",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "revision": "40bc411ac79ed76d5fa2dcebd4d4f8210f18ec7a",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "d69efcf9f35edbb7a5452123f7553371345bf3c2e3c0d193835d3654217d0bc7"
+      "fingerprint": "830bd57869259ee2d4a6b3854a48724bd2a72983bb5c1af70967f2b2d1733779"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-17T12:53:59Z",
-      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current fc0d556e8666).",
+      "detail": "Environment replay: CLEAN (762 modules verified); replay verified artifacts since rebuilt (receipt fingerprint e257be988185, current 8d4fc3abc2f5).",
       "fingerprint": "e257be9881859f264100ed175c418ac21f88c0fe1dc02217361304da8f05a5b3",
-      "current_fingerprint": "fc0d556e8666c313ec563769a0a32f5bc4655abc59c8782d01a941289bbba51b"
+      "current_fingerprint": "8d4fc3abc2f598f1197d23bccf2b06c78f4760cf3724bafa89cbc21252ccff1e"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-23T13:09:52.319968+00:00",
+      "recorded_at": "2026-10-23T14:06:46.952921+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1601,16 +1601,16 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 13981
+      "excluded_unresolved_consumers": 14045
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 723,
+    "review_lag_commits": 725,
     "fingerprints": {
-      "lean_sources": "d69efcf9f35edbb7a5452123f7553371345bf3c2e3c0d193835d3654217d0bc7",
-      "census": "109c4da73596e6b5c0f348c8f0b4bc7afd6eeea9e1945ac3257caae286309ea2",
+      "lean_sources": "830bd57869259ee2d4a6b3854a48724bd2a72983bb5c1af70967f2b2d1733779",
+      "census": "9f021fafa812f06926aaad6fa158f4f5e2fa1e367442db7a3dabfe3617797b40",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

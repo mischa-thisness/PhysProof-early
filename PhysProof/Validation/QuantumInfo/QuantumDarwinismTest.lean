@@ -950,6 +950,78 @@ theorem qd_w30_fidelity_plus_coherence_intervals_and_unbalanced_sum_matches_deri
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityB]
 
+/-- Connects the normalized plateau-plus-ceiling sum
+`(I(S:E_{0}) + I(S:E)) / H(S) = 3` and redundancy-fraction product
+`R_{1/2} · f_{1/2} = 1` in `broadcastQubitSetup` to the two-sided combined biseparable-excess sum
+`556/1000 ≤ (a - ‖halfAmplitude‖^2) + (b - ‖halfAmplitude‖^2) ≤ 568/1000` across Settings A and B,
+paired with `qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and
+`QDPhotonicObjectivityTestA`. -/
+theorem qd_w34_plateau_ceiling_matches_derived :
+    (QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {0} +
+      QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup Finset.univ) /
+      QuantumDarwinism.broadcastQubitSetup.system_entropy = 3 ∧
+    (QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) : ℝ) *
+      QuantumDarwinism.minSufficientFraction QuantumDarwinism.broadcastQubitSetup (1 / 2) = 1 ∧
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      ∀ b ∈ qdPhotonicBranchingFidelityB.interval,
+        556 / 1000 ≤
+          (a - ‖GHZFidelityWitness.halfAmplitude‖ ^ 2) +
+            (b - ‖GHZFidelityWitness.halfAmplitude‖ ^ 2) ∧
+        (a - ‖GHZFidelityWitness.halfAmplitude‖ ^ 2) +
+          (b - ‖GHZFidelityWitness.halfAmplitude‖ ^ 2) ≤ 568 / 1000) ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [add_div, ghz_model_plateau_ratio_one, ghz_model_ceiling_ratio_two]
+    norm_num
+  · rw [QuantumDarwinism.broadcastQubit_redundancy,
+        QuantumDarwinism.broadcastQubit_minSufficientFraction]
+    norm_num
+  · intro a ha b hb
+    rw [Measurement.interval, Set.mem_Icc] at ha hb
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    simp only [qdPhotonicBranchingFidelityB] at hb
+    push_cast at ha hb
+    rw [GHZFidelityWitness.halfAmplitude_norm_sq]
+    constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
+/-- Quantifies the inter-setting pointer-coherence gap interval `9/1000 ≤ cB - cA ≤ 29/1000` and
+the cross-setting coherence-corrected fidelity gap interval
+`159/1000 ≤ (a - cA) - (b - cB) ≤ 191/1000` across Settings A and B, paired with
+`qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_w34_coherence_spans_matches_derived :
+    (∀ cA ∈ qdPhotonicPointerCoherenceA.interval,
+      ∀ cB ∈ qdPhotonicPointerCoherenceB.interval,
+        9 / 1000 ≤ cB - cA ∧ cB - cA ≤ 29 / 1000) ∧
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      ∀ b ∈ qdPhotonicBranchingFidelityB.interval,
+        ∀ cA ∈ qdPhotonicPointerCoherenceA.interval,
+          ∀ cB ∈ qdPhotonicPointerCoherenceB.interval,
+            159 / 1000 ≤ (a - cA) - (b - cB) ∧
+            (a - cA) - (b - cB) ≤ 191 / 1000) ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  refine ⟨?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · intro cA hcA cB hcB
+    rw [Measurement.interval, Set.mem_Icc] at hcA hcB
+    simp only [qdPhotonicPointerCoherenceA] at hcA
+    simp only [qdPhotonicPointerCoherenceB] at hcB
+    push_cast at hcA hcB
+    constructor <;> linarith [hcA.1, hcA.2, hcB.1, hcB.2]
+  · intro a ha b hb cA hcA cB hcB
+    rw [Measurement.interval, Set.mem_Icc] at ha hb hcA hcB
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    simp only [qdPhotonicBranchingFidelityB] at hb
+    simp only [qdPhotonicPointerCoherenceA] at hcA
+    simp only [qdPhotonicPointerCoherenceB] at hcB
+    push_cast at ha hb hcA hcB
+    constructor <;> linarith [ha.1, ha.2, hb.1, hb.2, hcA.1, hcA.2, hcB.1, hcB.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
 #check qd_w5_broadcast_redundancy_and_einselection_matches_derived
 #check qd_w5_branch_mixture_and_fidelity_separation_matches_derived
 #check qd_w4_objectivity_bound_and_strong_qd_witness_matches_derived
@@ -964,6 +1036,8 @@ theorem qd_w30_fidelity_plus_coherence_intervals_and_unbalanced_sum_matches_deri
 #check qd_w26_joint_headroom_sum_and_fidelity_coherence_difference_matches_derived
 #check qd_w30_singleton_plateau_mean_and_midpoint_biseparable_excess_matches_derived
 #check qd_w30_fidelity_plus_coherence_intervals_and_unbalanced_sum_matches_derived
+#check qd_w34_plateau_ceiling_matches_derived
+#check qd_w34_coherence_spans_matches_derived
 example :
     QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) = 2 :=
   qd_w5_broadcast_redundancy_and_einselection_matches_derived.1
@@ -984,6 +1058,8 @@ assert_pure_kernel qd_w26_second_fragment_discord_and_unbalanced_excess_matches_
 assert_pure_kernel qd_w26_joint_headroom_sum_and_fidelity_coherence_difference_matches_derived
 assert_pure_kernel qd_w30_singleton_plateau_mean_and_midpoint_biseparable_excess_matches_derived
 assert_pure_kernel qd_w30_fidelity_plus_coherence_intervals_and_unbalanced_sum_matches_derived
+assert_pure_kernel qd_w34_plateau_ceiling_matches_derived
+assert_pure_kernel qd_w34_coherence_spans_matches_derived
 
 end PhysProof
 

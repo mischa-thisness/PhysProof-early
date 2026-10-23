@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T13:22:49.731152+00:00",
+  "generated": "2026-10-23T14:18:21.960035+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -992,6 +992,45 @@
         "time_"
       ],
       "statement_preview": "(ringdown_s1007_freqToTauRatio (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) = 25170000 / 409 \u2227 (25170000 / 409 : \u211d) \u2208 Set.Icc (61540 : \u211d) 61541)"
+    },
+    {
+      "decl": "gw250114_s1011_qnm_ratios_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 1077,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "(ringdown_w5_qnmCycles (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) - 1 = 29453 / 1000000 \u2227 (29453 / 1000000 : \u211d) \u2208 Set.Icc (29 / 1000 : \u211d) (30 / 1000))"
+    },
+    {
+      "decl": "gw250114_s1011_qnm_ratios_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 1077,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "(1 - ringdown_s995_dampingToFreqRatio (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) = 29453 / 1029453 \u2227 (29453 / 1029453 : \u211d) \u2208 Set.Icc (28 / 1000 : \u211d) (29 / 1000))"
+    },
+    {
+      "decl": "gw250114_s1011_range_prod_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 1114,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "(ringdown_s1007_observableDynamicRange gw250114_f_220.value gw250114_f_220.uncertainty * ringdown_s1007_observableDynamicRange gw250114_tau_220.value gw250114_tau_220.uncertainty = 193028 / 150837 \u2227 ("
     },
     {
       "decl": "proton_mass_chain_exact_gap",
@@ -2425,15 +2464,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 21135,
+    "statements_scanned": 21199,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 208,
+    "findings_total": 211,
     "by_severity": {
       "medium": 68,
-      "high": 65,
+      "high": 68,
       "informational": 75
     },
-    "gating_findings": 65
+    "gating_findings": 68
   }
 }
