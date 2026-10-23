@@ -830,4 +830,61 @@ theorem higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_rat
 assert_no_sorry higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_ratio_matches_derived
 assert_pure_kernel higgs_s1006_mass_to_vev_squared_decomposition_and_relative_precision_ratio_matches_derived
 
+/-- **Reciprocal quartic identity (`(v / m_H)² = 1 / (2λ)`) and VEV-to-Higgs mass ratio (`24622 / 12525 ∈ (1.96, 1.97)`) match electroweak symmetry breaking.**
+    Proves that `(v / m_H) ^ 2 = 1 / (2 * (m_H ^ 2 / (2 * v ^ 2)))` for `m_H ≠ 0` and `v ≠ 0`,
+    and pins `higgs_vev.value / higgs_mass_combined.value = 24622 / 12525 ∈ (1.96, 1.97)` and
+    `higgs_mass_combined.value / higgs_vev.value = 12525 / 24622 ∈ (0.50, 0.51)` alongside
+    `HiggsMassTest` and `HiggsVEVTest` consistency. -/
+theorem higgs_s1010_vev_mass_ratio_matches_derived :
+    (∀ m_H v : ℝ, m_H ≠ 0 → v ≠ 0 →
+      (v / m_H) ^ 2 = 1 / (2 * (m_H ^ 2 / (2 * v ^ 2)))) ∧
+    higgs_vev.value / higgs_mass_combined.value = 24622 / 12525 ∧
+    (196 / 100 : ℚ) < higgs_vev.value / higgs_mass_combined.value ∧
+    higgs_vev.value / higgs_mass_combined.value < 197 / 100 ∧
+    higgs_mass_combined.value / higgs_vev.value = 12525 / 24622 ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_,
+          by norm_num [higgs_vev, higgs_mass_combined],
+          by norm_num [higgs_vev, higgs_mass_combined],
+          by norm_num [higgs_vev, higgs_mass_combined],
+          by norm_num [higgs_vev, higgs_mass_combined],
+          higgsMassTest_consistent,
+          higgsVEVTest_consistent⟩
+  intro m_H v hm hv
+  field_simp [hm, hv]
+
+#check @higgs_s1010_vev_mass_ratio_matches_derived
+assert_no_sorry higgs_s1010_vev_mass_ratio_matches_derived
+assert_pure_kernel higgs_s1010_vev_mass_ratio_matches_derived
+
+/-- **Factored VEV–Higgs difference-of-squares (`(v - m_H)(v + m_H) = v²(1 - 2λ)`) and 1σ corner ratios and product match electroweak precision.**
+    Proves that `(v - m_H) * (v + m_H) = v ^ 2 * (1 - 2 * (m_H ^ 2 / (2 * v ^ 2)))` for `v ≠ 0`,
+    and evaluates the 1σ corner ratio (`6271 / 6254`) and product (`19609417 / 1250`) of
+    `higgs_mass_combined` and the 1σ corner ratio (`24623 / 24621`) of `higgs_vev` alongside
+    `higgs_vev_matches_derived`. -/
+theorem higgs_s1010_corner_prod_matches_derived :
+    (∀ m_H v : ℝ, v ≠ 0 →
+      (v - m_H) * (v + m_H) = v ^ 2 * (1 - 2 * (m_H ^ 2 / (2 * v ^ 2)))) ∧
+    (higgs_mass_combined.value + higgs_mass_combined.uncertainty) /
+      (higgs_mass_combined.value - higgs_mass_combined.uncertainty) = 6271 / 6254 ∧
+    (higgs_mass_combined.value - higgs_mass_combined.uncertainty) *
+      (higgs_mass_combined.value + higgs_mass_combined.uncertainty) = 19609417 / 1250 ∧
+    (higgs_vev.value + higgs_vev.uncertainty) /
+      (higgs_vev.value - higgs_vev.uncertainty) = 24623 / 24621 ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc 246 247 ∧
+      higgsVev_derived ∈ Set.Icc 246 247) := by
+  refine ⟨?_,
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_vev],
+          higgs_vev_matches_derived⟩
+  intro m_H v hv
+  field_simp [hv]
+  ring
+
+#check @higgs_s1010_corner_prod_matches_derived
+assert_no_sorry higgs_s1010_corner_prod_matches_derived
+assert_pure_kernel higgs_s1010_corner_prod_matches_derived
+
 end PhysProof

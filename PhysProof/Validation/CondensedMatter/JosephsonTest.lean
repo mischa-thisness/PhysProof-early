@@ -1320,6 +1320,65 @@ theorem jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches
   · simp only [shapiro_step_10ghz]; norm_num
   · simp only [shapiro_step_10ghz, flux_quantum_deaver_fairbank]; norm_num
 
+/-! ## Session 1010: Shapiro step-difference index linearity (`n(V_{n2} - V_{n1}, f) = n_2 - n_1`) and CGPM-1988 vs. SI-2019 uncertainty compression (`200×`) derived bridges -/
+
+/-- **Shapiro step-difference index linearity (`n(V_{n₂} - V_{n₁}, f) = n₂ - n₁`) & Deaver–Fairbank winding residual (`∈ [0.0010, 0.0011]`) derived bridge
+    (`jos_w32_step_diff_inv_matches_derived`):**
+    1. For every harmonic pair `n₁, n₂ : ℕ` and frequency `f_GHz ≠ 0`,
+       `jos_w28_shapiroStepNumberFromVoltage (jos_w7_shapiroHarmonicMicroVolt n2 f_GHz - jos_w7_shapiroHarmonicMicroVolt n1 f_GHz) f_GHz = (n2 : ℝ) - (n1 : ℝ)`;
+    2. The fractional winding excess of the Deaver–Fairbank central flux (`2.07 fWb`) over one exact flux quantum is
+       `jos_w24_squidPhaseTurns (flux_quantum_deaver_fairbank.value : ℝ) - 1 ∈ Set.Icc (10 / 10000 : ℝ) (11 / 10000)`;
+    3. Both `FluxQuantumDeaverFairbankTest` and `ShapiroStep10GHzTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w32_step_diff_inv_matches_derived :
+    (∀ (n1 n2 : ℕ) (f_GHz : ℝ), f_GHz ≠ 0 →
+      jos_w28_shapiroStepNumberFromVoltage
+        (jos_w7_shapiroHarmonicMicroVolt n2 f_GHz -
+          jos_w7_shapiroHarmonicMicroVolt n1 f_GHz) f_GHz =
+        (n2 : ℝ) - (n1 : ℝ)) ∧
+    jos_w24_squidPhaseTurns (flux_quantum_deaver_fairbank.value : ℝ) - 1 ∈
+      Set.Icc (10 / 10000 : ℝ) (11 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) := by
+  have hphi_ne : fluxQuantumFemtoWeber ≠ 0 := by
+    unfold fluxQuantumFemtoWeber; norm_num
+  refine ⟨?_, ?_, fluxQuantumDeaverFairbankTest_consistent, shapiroStep10GHzTest_consistent⟩
+  · intro n1 n2 f_GHz hf
+    rw [jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived.1 n2 f_GHz,
+        jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived.1 n1 f_GHz]
+    unfold jos_w28_shapiroStepNumberFromVoltage jos_w7_quantizedFluxFemtoWeber
+    push_cast
+    field_simp [hf, hphi_ne]
+  · unfold jos_w24_squidPhaseTurns fluxQuantumFemtoWeber
+    simp only [flux_quantum_deaver_fairbank, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **CGPM-1988 to SI-2019 uncertainty compression (`200×`), central measurement shift (`-13/250 GHz/V`), and SI-uncertainty-normalized shift (`∈ [-51.6, -51.5]`) derived bridge
+    (`jos_w32_si2019_unc_ratio_matches_derived`):**
+    1. The ratio of the CGPM-1988 uncertainty (`0.2 GHz/V`) to the SI-2019 benchmark uncertainty (`0.001 GHz/V`) is `200`;
+    2. The central measurement shift `(josephson_si_2019.value : ℝ) - (josephson_cgpm_1988.value : ℝ)` equals `-13 / 250` (`-0.052 GHz/V`),
+       which is `-52` in units of `josephson_si_2019.uncertainty`;
+    3. In units of `josephson_si_2019.uncertainty`, the derived shift `jos_w12_cgpmVsSi2019Offset_GHzPerV / (josephson_si_2019.uncertainty : ℝ)`
+       lies in `Set.Icc (-516 / 10 : ℝ) (-515 / 10)`;
+    4. Both `JosephsonCgpmTest` and `JosephsonSi2019Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w32_si2019_unc_ratio_matches_derived :
+    (josephson_cgpm_1988.uncertainty : ℝ) / (josephson_si_2019.uncertainty : ℝ) = 200 ∧
+    (josephson_si_2019.value : ℝ) - (josephson_cgpm_1988.value : ℝ) = -13 / 250 ∧
+    ((josephson_si_2019.value : ℝ) - (josephson_cgpm_1988.value : ℝ)) /
+      (josephson_si_2019.uncertainty : ℝ) = -52 ∧
+    jos_w12_cgpmVsSi2019Offset_GHzPerV / (josephson_si_2019.uncertainty : ℝ) ∈
+      Set.Icc (-516 / 10 : ℝ) (-515 / 10) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) := by
+  refine ⟨?_, ?_, ?_, ?_, josephsonCgpmTest_consistent, josephsonSi2019Test_consistent⟩
+  · simp [josephson_cgpm_1988, josephson_si_2019]; norm_num
+  · simp [josephson_cgpm_1988, josephson_si_2019]; norm_num
+  · simp [josephson_cgpm_1988, josephson_si_2019]; norm_num
+  · unfold jos_w12_cgpmVsSi2019Offset_GHzPerV josephsonConstantGHzPerVolt
+    simp only [josephson_cgpm_1988, josephson_si_2019, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
 #check jos_w12_acFrequencyFromVoltage_GHz
 #check jos_w12_singleElectronShapiroStep_uV
 #check jos_w12_cgpmVsSi2019Offset_GHzPerV
@@ -1339,6 +1398,8 @@ theorem jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches
 #check jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived
 #check jos_w28_shapiro_harmonic_inversion_and_array_scaling_matches_derived
 #check jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches_derived
+#check jos_w32_step_diff_inv_matches_derived
+#check jos_w32_si2019_unc_ratio_matches_derived
 
 assert_pure_kernel josephson_constant_matches_derived
 assert_pure_kernel flux_quantum_matches_derived
@@ -1355,6 +1416,8 @@ assert_pure_kernel jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_m
 assert_pure_kernel jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived
 assert_pure_kernel jos_w28_shapiro_harmonic_inversion_and_array_scaling_matches_derived
 assert_pure_kernel jos_w28_cgpm90_ppb_bias_and_deaver_fairbank_relative_uncertainty_matches_derived
+assert_pure_kernel jos_w32_step_diff_inv_matches_derived
+assert_pure_kernel jos_w32_si2019_unc_ratio_matches_derived
 
 end PhysProof
 

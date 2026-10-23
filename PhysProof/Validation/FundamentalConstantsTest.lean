@@ -1175,4 +1175,62 @@ theorem fc_s1006_proton_electron_mass_ratio_slacks_and_rydberg_window_margins_ma
 #check @fc_s1006_proton_electron_mass_ratio_slacks_and_rydberg_window_margins_matches_derived
 assert_pure_kernel fc_s1006_proton_electron_mass_ratio_slacks_and_rydberg_window_margins_matches_derived
 
+/-- **Bohr Paschen-alpha (`3→4`) transition energy (`(7/144) E_R ≈ 0.661388 eV`) and CODATA 2018+2022 combined `α⁻¹` 1σ half-width sum (`42 × 10⁻⁹`) match CODATA constants.**
+    Proves that `(7 / 144) * rydbergEnergy_derived_eV = 7 * electron_mass_mev.value * 10 ^ 6 / (288 * alpha_inverse_codata2022.value ^ 2)`
+    and brackets it in `(0.661387, 0.661388) eV`, and pins `alpha_inverse_codata2018.uncertainty + alpha_inverse_codata2022.uncertainty = 21 / 500000000`
+    alongside `rydberg_consistent`, `alpha_inverse_2022_consistent`, and `electron_mass_consistent`. -/
+theorem fc_s1010_paschen_alpha_matches_derived :
+    (7 / 144 : ℚ) * rydbergEnergy_derived_eV =
+      7 * electron_mass_mev.value * 10 ^ 6 / (288 * alpha_inverse_codata2022.value ^ 2) ∧
+    (661387 / 10 ^ 6 : ℚ) < (7 / 144 : ℚ) * rydbergEnergy_derived_eV ∧
+    (7 / 144 : ℚ) * rydbergEnergy_derived_eV < 661388 / 10 ^ 6 ∧
+    alpha_inverse_codata2018.uncertainty + alpha_inverse_codata2022.uncertainty =
+      21 / 500000000 ∧
+    rydberg_constant.consistentWith (Set.Icc 10973731 10973732) ∧
+    alpha_inverse_codata2022.consistentWith (Set.Icc (13703 / 100) (13704 / 100)) ∧
+    electron_mass_mev.consistentWith (Set.Icc (1 / 10) 1) := by
+  refine ⟨by unfold rydbergEnergy_derived_eV; ring,
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by unfold rydbergEnergy_derived_eV;
+             norm_num [alpha_inverse_codata2022, electron_mass_mev],
+          by norm_num [alpha_inverse_codata2018, alpha_inverse_codata2022],
+          rydberg_consistent,
+          alpha_inverse_2022_consistent,
+          electron_mass_consistent⟩
+
+#check @fc_s1010_paschen_alpha_matches_derived
+assert_pure_kernel fc_s1010_paschen_alpha_matches_derived
+
+/-- **Total two-sided 1σ interior window slacks for `sin²θ_W` (`249 / 12500`), `G` (`97 / 10000`), and `r_p` (`367 / 6250`) and tree-level `cot²θ_W = 76871 / 23129` match CODATA 2022 bounds.**
+    Evaluates the total two-sided 1σ interior slacks of `sin2_theta_w` inside `[0.22, 0.24]`
+    (`249 / 12500`), `gravitational_constant_scaled` inside `[6.67, 6.68]` (`97 / 10000`), and
+    `proton_charge_radius` inside `[0.82, 0.88]` (`367 / 6250`), together with
+    `(1 - sin2_theta_w.value) / sin2_theta_w.value = 76871 / 23129` alongside all three CODATA consistency proofs. -/
+theorem fc_s1010_codata_slack_sums_matches_derived :
+    ((sin2_theta_w.value - sin2_theta_w.uncertainty) - 22 / 100) +
+      (24 / 100 - (sin2_theta_w.value + sin2_theta_w.uncertainty)) = 249 / 12500 ∧
+    ((gravitational_constant_scaled.value - gravitational_constant_scaled.uncertainty) -
+      667 / 100) +
+      (668 / 100 -
+        (gravitational_constant_scaled.value + gravitational_constant_scaled.uncertainty)) =
+      97 / 10000 ∧
+    ((proton_charge_radius.value - proton_charge_radius.uncertainty) - 82 / 100) +
+      (88 / 100 - (proton_charge_radius.value + proton_charge_radius.uncertainty)) =
+      367 / 6250 ∧
+    (1 - sin2_theta_w.value) / sin2_theta_w.value = 76871 / 23129 ∧
+    sin2_theta_w.consistentWith (Set.Icc (22 / 100) (24 / 100)) ∧
+    gravitational_constant_scaled.consistentWith (Set.Icc (667 / 100) (668 / 100)) ∧
+    proton_charge_radius.consistentWith (Set.Icc (82 / 100) (88 / 100)) := by
+  refine ⟨by norm_num [sin2_theta_w],
+          by norm_num [gravitational_constant_scaled],
+          by norm_num [proton_charge_radius],
+          by norm_num [sin2_theta_w],
+          sin2_theta_w_consistent,
+          gravitational_constant_consistent,
+          proton_charge_radius_consistent⟩
+
+#check @fc_s1010_codata_slack_sums_matches_derived
+assert_pure_kernel fc_s1010_codata_slack_sums_matches_derived
+
 end PhysProof

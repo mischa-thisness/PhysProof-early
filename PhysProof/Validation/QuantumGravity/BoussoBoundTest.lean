@@ -1273,6 +1273,87 @@ theorem bousso_s1006_dS_harmonic_mean_and_smbh_quadratic_partition_matches_deriv
 assert_pure_kernel bousso_s1006_bekenstein_difference_and_three_body_hawking_merger_matches_derived
 assert_pure_kernel bousso_s1006_dS_harmonic_mean_and_smbh_quadratic_partition_matches_derived
 
+/-! ## Wave 32 (s1010): Horizon area difference factoring & Bekenstein joint scaling -/
+
+/-- **Wave 32 Schwarzschild horizon area / entropy difference factoring and four-body Hawking merger ratio
+    (`bousso_w32_horizon_diff_matches_derived`):**
+    1. For any two black-hole masses `M₁ M₂ : ℝ`, `schwarzschildHorizonArea M₁ - schwarzschildHorizonArea M₂ = 16 * Real.pi * (M₁ - M₂) * (M₁ + M₂)`
+       and `bekensteinHawkingEntropy M₁ - bekensteinHawkingEntropy M₂ = 4 * Real.pi * (M₁ - M₂) * (M₁ + M₂)`;
+    2. For an equal-mass four-body merger (`M = 1 + 1 + 1 + 1`),
+       `bekensteinHawkingEntropy (1 + 1 + 1 + 1) / (4 * bekensteinHawkingEntropy 1) = 4 * (schwarzschild_bousso_saturation_ratio.value : ℝ)`;
+    3. Across `x ∈ universe_entropy_egan_lineweaver_log10.interval` and `y ∈ cosmic_horizon_bousso_bound_log10.interval`,
+       `x / 100 ∈ Set.Icc (10419 / 10000 : ℝ) (10479 / 10000)` and `y / 100 ∈ Set.Icc (12231 / 10000 : ℝ) (12251 / 10000)`,
+       paired with `SchwarzschildBoussoSaturationTest`, `UniverseEntropyEganLineweaverTest`, and `CosmicHorizonBoussoBoundTest` consistency. -/
+theorem bousso_w32_horizon_diff_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      schwarzschildHorizonArea M₁ - schwarzschildHorizonArea M₂ =
+        16 * Real.pi * (M₁ - M₂) * (M₁ + M₂) ∧
+      bekensteinHawkingEntropy M₁ - bekensteinHawkingEntropy M₂ =
+        4 * Real.pi * (M₁ - M₂) * (M₁ + M₂)) ∧
+    bekensteinHawkingEntropy (1 + 1 + 1 + 1) / (4 * bekensteinHawkingEntropy 1) =
+      4 * (schwarzschild_bousso_saturation_ratio.value : ℝ) ∧
+    (∀ x ∈ universe_entropy_egan_lineweaver_log10.interval,
+      x / 100 ∈ Set.Icc (10419 / 10000 : ℝ) (10479 / 10000)) ∧
+    (∀ y ∈ cosmic_horizon_bousso_bound_log10.interval,
+      y / 100 ∈ Set.Icc (12231 / 10000 : ℝ) (12251 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    schwarzschildBoussoSaturationTest_consistent,
+    universeEntropyEganLineweaverTest_consistent,
+    cosmicHorizonBoussoBoundTest_consistent⟩
+  · intro M₁ M₂
+    unfold schwarzschildHorizonArea schwarzschildRadius bekensteinHawkingEntropy
+    exact ⟨by ring, by ring⟩
+  · unfold bekensteinHawkingEntropy
+    rw [schwarzschild_bousso_saturation_ratio_value]
+    have hpi : (16 * Real.pi : ℝ) ≠ 0 := mul_ne_zero (by norm_num) Real.pi_ne_zero
+    calc 4 * Real.pi * (1 + 1 + 1 + 1 : ℝ) ^ 2 / (4 * (4 * Real.pi * 1 ^ 2))
+        = 4 * (16 * Real.pi) / (16 * Real.pi) := by ring
+      _ = 4 * 1 := by rw [mul_div_assoc, div_self hpi]
+  · intro x hx
+    simp only [Measurement.interval, universe_entropy_egan_lineweaver_log10, Set.mem_Icc] at hx ⊢
+    push_cast at hx
+    constructor <;> linarith [hx.1, hx.2]
+  · intro y hy
+    simp only [Measurement.interval, cosmic_horizon_bousso_bound_log10, Set.mem_Icc] at hy ⊢
+    push_cast at hy
+    constructor <;> linarith [hy.1, hy.2]
+
+/-- **Wave 32 Bekenstein joint radius–energy scaling, M87* Schwarzschild radius (`13`), and SMBH complement half-band
+    (`bousso_w32_radius_scale_matches_derived`):**
+    1. For all `a b R E : ℝ`, `bekensteinBound (a * R) (b * E) = a * b * bekensteinBound R E`,
+       and for all `M₁ M₂ : ℝ`, `schwarzschildRadius (M₁ + M₂) = schwarzschildRadius M₁ + schwarzschildRadius M₂`;
+    2. Evaluating `schwarzschildRadius` at the EHT M87* mass `m87_mass.value` (`65 / 10` in `10⁹ M_sun` units)
+       gives `13`, with `schwarzschildRadius (m87_mass.value : ℝ) / schwarzschildRadius (sgrA_mass.value : ℝ) = 130 / 83`;
+    3. Across `f ∈ smbh_entropy_dominance_fraction.interval` (`[0.988, 0.998]`),
+       `(1 - f) / 2 ∈ Set.Icc (1 / 1000 : ℝ) (6 / 1000)`, paired with
+       `SmbhEntropyDominanceTest` and `SchwarzschildBoussoSaturationTest` consistency. -/
+theorem bousso_w32_radius_scale_matches_derived :
+    (∀ a b R E : ℝ, bekensteinBound (a * R) (b * E) = a * b * bekensteinBound R E) ∧
+    (∀ M₁ M₂ : ℝ, schwarzschildRadius (M₁ + M₂) = schwarzschildRadius M₁ + schwarzschildRadius M₂) ∧
+    schwarzschildRadius (m87_mass.value : ℝ) = 13 ∧
+    schwarzschildRadius (m87_mass.value : ℝ) / schwarzschildRadius (sgrA_mass.value : ℝ) = 130 / 83 ∧
+    (∀ f ∈ smbh_entropy_dominance_fraction.interval,
+      (1 - f) / 2 ∈ Set.Icc (1 / 1000 : ℝ) (6 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) := by
+  refine ⟨fun a b R E => by unfold bekensteinBound; ring,
+    fun M₁ M₂ => by unfold schwarzschildRadius; ring,
+    by unfold schwarzschildRadius; simp [m87_mass]; norm_num,
+    by unfold schwarzschildRadius; simp [m87_mass, sgrA_mass]; norm_num,
+    ?_,
+    smbhEntropyDominanceTest_consistent,
+    schwarzschildBoussoSaturationTest_consistent⟩
+  intro f hf
+  simp only [Measurement.interval, smbh_entropy_dominance_fraction, Set.mem_Icc] at hf ⊢
+  push_cast at hf
+  constructor <;> linarith [hf.1, hf.2]
+
+#check bousso_w32_horizon_diff_matches_derived
+#check bousso_w32_radius_scale_matches_derived
+assert_pure_kernel bousso_w32_horizon_diff_matches_derived
+assert_pure_kernel bousso_w32_radius_scale_matches_derived
+
 end PhysProof
-
-

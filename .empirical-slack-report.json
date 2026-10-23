@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T10:59:38.101665+00:00",
+  "generated": "2026-10-23T12:08:36.633937+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -7,7 +7,7 @@
       "WEAK": 99,
       "NON_DISCRIMINATING": 23,
       "UNFALSIFIABLE_BY_WIDTH": 2,
-      "SELF_BANDED_TAUTOLOGY": 144,
+      "SELF_BANDED_TAUTOLOGY": 145,
       "UNDEFINED_ZERO_WIDTH": 50,
       "NEGATED_CLAIM": 120,
       "HYPOTHESIS_POSITION": 39
@@ -2345,7 +2345,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 6,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -2403,6 +2403,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1115,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1182,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2416,7 +2421,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -2469,6 +2474,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1116,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1183,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2482,7 +2492,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "682",
       "measurement_uncertainty": "0",
@@ -2532,6 +2542,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1113,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1180,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2545,7 +2560,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "13",
       "measurement_uncertainty": "0",
@@ -2595,6 +2610,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1114,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1181,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2608,7 +2628,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "7",
       "measurement_uncertainty": "0",
@@ -2653,6 +2673,11 @@
           "name": "proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived",
           "line": 1047,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_cost_drop_matches_derived",
+          "line": 1245,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2666,7 +2691,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "8",
       "measurement_uncertainty": "0",
@@ -2711,6 +2736,11 @@
           "name": "proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived",
           "line": 1048,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_cost_drop_matches_derived",
+          "line": 1246,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -2724,7 +2754,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "951",
       "measurement_uncertainty": "0",
@@ -2768,6 +2798,11 @@
         {
           "name": "proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived",
           "line": 1049,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_cost_drop_matches_derived",
+          "line": 1247,
           "site_kind": "consistentWith"
         }
       ]
@@ -3172,7 +3207,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
       "measurement_value": "7/2500",
       "measurement_uncertainty": "3/2500",
@@ -3221,6 +3256,16 @@
         {
           "name": "antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived",
           "line": 415,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "antib_bg_w31_six_fock_bg_matches_derived",
+          "line": 453,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "antib_bg_w31_five_rate_law_matches_derived",
+          "line": 484,
           "site_kind": "consistentWith"
         }
       ]
@@ -3870,7 +3915,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 8,
+      "sites": 10,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -3934,6 +3979,16 @@
         {
           "name": "dqb_w27_singlet_five_sixth_pi_and_opposite_axis_sum_matches_derived",
           "line": 388,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "dqb_w31_grover_amp_prob_gap_matches_derived",
+          "line": 414,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "dqb_w31_singlet_refl_pi_diff_matches_derived",
+          "line": 446,
           "site_kind": "consistentWith"
         }
       ]
@@ -4206,7 +4261,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "measurement_value": "7/100",
       "measurement_uncertainty": "1/50",
@@ -4251,6 +4306,11 @@
           "name": "hbt_w27_fock_product_deficit_and_seven_photon_matches_derived",
           "line": 990,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "hbt_w31_fock_eight_and_step3_matches_derived",
+          "line": 1047,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -4264,7 +4324,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -4309,6 +4369,11 @@
           "name": "hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived",
           "line": 1017,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "hbt_w31_fock_sq_and_eight_gap_matches_derived",
+          "line": 1074,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -4322,7 +4387,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "measurement_value": "1",
       "measurement_uncertainty": "0",
@@ -4366,6 +4431,11 @@
         {
           "name": "hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived",
           "line": 1018,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hbt_w31_fock_sq_and_eight_gap_matches_derived",
+          "line": 1075,
           "site_kind": "consistentWith"
         }
       ]
@@ -4562,7 +4632,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 7,
+      "sites": 9,
       "measurement_file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
       "measurement_value": "1",
       "measurement_uncertainty": "1/50",
@@ -4622,6 +4692,16 @@
           "name": "idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived",
           "line": 387,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "idcap_w31_seven_qubit_slack_matches_derived",
+          "line": 415,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "idcap_w31_qkd_holevo_bands_matches_derived",
+          "line": 439,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -4635,7 +4715,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
       "measurement_value": "3/25",
       "measurement_uncertainty": "3/100",
@@ -4679,6 +4759,11 @@
         {
           "name": "idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived",
           "line": 388,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "idcap_w31_qkd_holevo_bands_matches_derived",
+          "line": 440,
           "site_kind": "consistentWith"
         }
       ]
@@ -5873,7 +5958,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -5913,6 +5998,11 @@
           "name": "qalgo_w27_grover_complement_factorization_and_five_qubit_matches_derived",
           "line": 820,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qalgo_w31_grover_six_qubit_matches_derived",
+          "line": 878,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5926,7 +6016,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "17/20",
       "measurement_uncertainty": "1/25",
@@ -5966,6 +6056,11 @@
           "name": "qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived",
           "line": 842,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qalgo_w31_bk_diff_heisenberg_matches_derived",
+          "line": 900,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5979,7 +6074,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "19/20",
       "measurement_uncertainty": "1/100",
@@ -6018,6 +6113,11 @@
         {
           "name": "qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived",
           "line": 843,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qalgo_w31_bk_diff_heisenberg_matches_derived",
+          "line": 901,
           "site_kind": "consistentWith"
         }
       ]
@@ -6316,7 +6416,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "31/1000000",
@@ -6351,6 +6451,11 @@
           "name": "sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived",
           "line": 452,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sorkin_ens_w31_scale_spread_matches_derived",
+          "line": 479,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -6364,7 +6469,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
       "measurement_value": "4/625",
       "measurement_uncertainty": "119/10000",
@@ -6398,6 +6503,11 @@
         {
           "name": "sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived",
           "line": 453,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "sorkin_ens_w31_scale_spread_matches_derived",
+          "line": 480,
           "site_kind": "consistentWith"
         }
       ]
@@ -6624,7 +6734,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "163/100",
       "measurement_uncertainty": "3/500",
@@ -6664,6 +6774,11 @@
           "name": "sdc_w27_log2_nine_and_twentyfour_decompositions_and_barreiro_ratio_band_matches_derived",
           "line": 867,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_w31_log2_eighteen_gap_matches_derived",
+          "line": 919,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -6677,7 +6792,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "317/200",
       "measurement_uncertainty": "1/1000",
@@ -6717,6 +6832,11 @@
           "name": "sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogonality_matches_derived",
           "line": 895,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_w31_bell_matrix_sum_matches_derived",
+          "line": 949,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -6730,7 +6850,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -6770,6 +6890,11 @@
           "name": "sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogonality_matches_derived",
           "line": 896,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_w31_bell_matrix_sum_matches_derived",
+          "line": 950,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -6783,7 +6908,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
       "measurement_value": "333/200",
       "measurement_uncertainty": "9/500",
@@ -6822,6 +6947,11 @@
         {
           "name": "sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived",
           "line": 425,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_cap_w31_log2_sum_and_gap_matches_derived",
+          "line": 474,
           "site_kind": "consistentWith"
         }
       ]
@@ -8110,6 +8240,47 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "solar_s1009_surpass_power_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1156,
+      "site_kind": "consistentWith",
+      "measurement": "energy_to_surpass_biosphere_measurement",
+      "bound_raw": "Set.Icc (35 * 10 ^ 5 : \u211d) (75 * 10 ^ 5 : \u211d)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/SolarComputeTest.lean",
+      "measurement_value": "5500000",
+      "measurement_uncertainty": "2000000",
+      "measurement_interval": [
+        "3500000",
+        "7500000"
+      ],
+      "bound": [
+        "3500000",
+        "7500000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "4000000",
+      "measurement_width": "4000000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "gemini_eval_benchmark_partition_matches_derived",
       "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "line": 437,
@@ -8119,7 +8290,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "50",
       "measurement_uncertainty": "0",
@@ -8163,6 +8334,11 @@
         {
           "name": "gemini_eval_s1005_repo_vs_isolated_rate_deltas_and_radion_six_seven_matches_derived",
           "line": 815,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_cache_save_matches_derived",
+          "line": 902,
           "site_kind": "consistentWith"
         }
       ]
@@ -8235,7 +8411,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "61",
       "measurement_uncertainty": "0",
@@ -8280,6 +8456,11 @@
           "name": "gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived",
           "line": 846,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_cache_save_matches_derived",
+          "line": 903,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -8293,7 +8474,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "34",
       "measurement_uncertainty": "0",
@@ -8327,6 +8508,11 @@
         {
           "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
           "line": 710,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_radion_8_9_matches_derived",
+          "line": 874,
           "site_kind": "consistentWith"
         }
       ]
@@ -8457,7 +8643,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "27",
       "measurement_uncertainty": "0",
@@ -8492,6 +8678,11 @@
           "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
           "line": 711,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_radion_8_9_matches_derived",
+          "line": 875,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -8505,7 +8696,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "21",
       "measurement_uncertainty": "0",
@@ -8539,6 +8730,11 @@
         {
           "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
           "line": 712,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_cache_save_matches_derived",
+          "line": 901,
           "site_kind": "consistentWith"
         }
       ]
@@ -10926,7 +11122,7 @@
       "negated": false,
       "hypothesis": true,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "klass": null,
       "unparsed_reason": "measurement-not-resolved",
       "also_at": [
@@ -10938,6 +11134,11 @@
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
           "line": 735,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qsl_dat_s1009_eighth_witness_matches_derived",
+          "line": 831,
           "site_kind": "consistentWith"
         }
       ]
@@ -10994,13 +11195,18 @@
       "negated": false,
       "hypothesis": true,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "klass": null,
       "unparsed_reason": "measurement-not-resolved",
       "also_at": [
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
           "line": 736,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qsl_dat_s1009_eighth_witness_matches_derived",
+          "line": 832,
           "site_kind": "consistentWith"
         }
       ]
@@ -30543,7 +30749,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 6,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -30601,6 +30807,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1115,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1182,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -30614,7 +30825,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "0",
@@ -30666,6 +30877,11 @@
         {
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1116,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1183,
           "site_kind": "consistentWith"
         }
       ]
@@ -30832,7 +31048,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "682",
       "measurement_uncertainty": "0",
@@ -30882,6 +31098,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1113,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1180,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -30895,7 +31116,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "13",
       "measurement_uncertainty": "0",
@@ -30945,6 +31166,11 @@
           "name": "proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived",
           "line": 1114,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_drain_horizon_matches_derived",
+          "line": 1181,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -30958,7 +31184,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "7",
       "measurement_uncertainty": "0",
@@ -31003,6 +31229,11 @@
           "name": "proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived",
           "line": 1047,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_cost_drop_matches_derived",
+          "line": 1245,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -31016,7 +31247,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "8",
       "measurement_uncertainty": "0",
@@ -31061,6 +31292,11 @@
           "name": "proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived",
           "line": 1048,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_cost_drop_matches_derived",
+          "line": 1246,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -31074,7 +31310,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/ProofEconomyTest.lean",
       "measurement_value": "951",
       "measurement_uncertainty": "0",
@@ -31118,6 +31354,11 @@
         {
           "name": "proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived",
           "line": 1049,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "proof_econ_w31_cost_drop_matches_derived",
+          "line": 1247,
           "site_kind": "consistentWith"
         }
       ]
@@ -33415,7 +33656,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
       "measurement_value": "7/2500",
       "measurement_uncertainty": "3/2500",
@@ -33464,6 +33705,16 @@
         {
           "name": "antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived",
           "line": 415,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "antib_bg_w31_six_fock_bg_matches_derived",
+          "line": 453,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "antib_bg_w31_five_rate_law_matches_derived",
+          "line": 484,
           "site_kind": "consistentWith"
         }
       ]
@@ -35362,7 +35613,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 8,
+      "sites": 10,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -35426,6 +35677,16 @@
         {
           "name": "dqb_w27_singlet_five_sixth_pi_and_opposite_axis_sum_matches_derived",
           "line": 388,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "dqb_w31_grover_amp_prob_gap_matches_derived",
+          "line": 414,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "dqb_w31_singlet_refl_pi_diff_matches_derived",
+          "line": 446,
           "site_kind": "consistentWith"
         }
       ]
@@ -35838,7 +36099,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "measurement_value": "7/100",
       "measurement_uncertainty": "1/50",
@@ -35883,6 +36144,11 @@
           "name": "hbt_w27_fock_product_deficit_and_seven_photon_matches_derived",
           "line": 990,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "hbt_w31_fock_eight_and_step3_matches_derived",
+          "line": 1047,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -35896,7 +36162,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -35941,6 +36207,11 @@
           "name": "hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived",
           "line": 1017,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "hbt_w31_fock_sq_and_eight_gap_matches_derived",
+          "line": 1074,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -35954,7 +36225,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "measurement_value": "1",
       "measurement_uncertainty": "0",
@@ -35998,6 +36269,11 @@
         {
           "name": "hbt_w27_fock_two_step_increment_and_seven_photon_margin_matches_derived",
           "line": 1018,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hbt_w31_fock_sq_and_eight_gap_matches_derived",
+          "line": 1075,
           "site_kind": "consistentWith"
         }
       ]
@@ -36452,7 +36728,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 7,
+      "sites": 9,
       "measurement_file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
       "measurement_value": "1",
       "measurement_uncertainty": "1/50",
@@ -36512,6 +36788,16 @@
           "name": "idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived",
           "line": 387,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "idcap_w31_seven_qubit_slack_matches_derived",
+          "line": 415,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "idcap_w31_qkd_holevo_bands_matches_derived",
+          "line": 439,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -36525,7 +36811,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
       "measurement_value": "3/25",
       "measurement_uncertainty": "3/100",
@@ -36569,6 +36855,11 @@
         {
           "name": "idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived",
           "line": 388,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "idcap_w31_qkd_holevo_bands_matches_derived",
+          "line": 440,
           "site_kind": "consistentWith"
         }
       ]
@@ -38559,7 +38850,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -38599,6 +38890,11 @@
           "name": "qalgo_w27_grover_complement_factorization_and_five_qubit_matches_derived",
           "line": 820,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qalgo_w31_grover_six_qubit_matches_derived",
+          "line": 878,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38612,7 +38908,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "17/20",
       "measurement_uncertainty": "1/25",
@@ -38652,6 +38948,11 @@
           "name": "qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived",
           "line": 842,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qalgo_w31_bk_diff_heisenberg_matches_derived",
+          "line": 900,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38665,7 +38966,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
       "measurement_value": "19/20",
       "measurement_uncertainty": "1/100",
@@ -38704,6 +39005,11 @@
         {
           "name": "qalgo_w27_fisher_linear_additivity_and_bk_ratio_band_matches_derived",
           "line": 843,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qalgo_w31_bk_diff_heisenberg_matches_derived",
+          "line": 901,
           "site_kind": "consistentWith"
         }
       ]
@@ -39244,7 +39550,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
       "measurement_value": "0",
       "measurement_uncertainty": "31/1000000",
@@ -39279,6 +39585,11 @@
           "name": "sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived",
           "line": 452,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sorkin_ens_w31_scale_spread_matches_derived",
+          "line": 479,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -39292,7 +39603,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
       "measurement_value": "4/625",
       "measurement_uncertainty": "119/10000",
@@ -39326,6 +39637,11 @@
         {
           "name": "sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived",
           "line": 453,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "sorkin_ens_w31_scale_spread_matches_derived",
+          "line": 480,
           "site_kind": "consistentWith"
         }
       ]
@@ -39833,7 +40149,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "163/100",
       "measurement_uncertainty": "3/500",
@@ -39873,6 +40189,11 @@
           "name": "sdc_w27_log2_nine_and_twentyfour_decompositions_and_barreiro_ratio_band_matches_derived",
           "line": 867,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_w31_log2_eighteen_gap_matches_derived",
+          "line": 919,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -39886,7 +40207,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "317/200",
       "measurement_uncertainty": "1/1000",
@@ -39926,6 +40247,11 @@
           "name": "sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogonality_matches_derived",
           "line": 895,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_w31_bell_matrix_sum_matches_derived",
+          "line": 949,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -39939,7 +40265,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "2",
       "measurement_uncertainty": "0",
@@ -39978,6 +40304,11 @@
         {
           "name": "sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogonality_matches_derived",
           "line": 896,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_w31_bell_matrix_sum_matches_derived",
+          "line": 950,
           "site_kind": "consistentWith"
         }
       ]
@@ -40051,7 +40382,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
       "measurement_value": "333/200",
       "measurement_uncertainty": "9/500",
@@ -40090,6 +40421,11 @@
         {
           "name": "sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived",
           "line": 425,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "sdc_cap_w31_log2_sum_and_gap_matches_derived",
+          "line": 474,
           "site_kind": "consistentWith"
         }
       ]
@@ -40464,7 +40800,7 @@
       "negated": false,
       "hypothesis": true,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "klass": null,
       "unparsed_reason": "measurement-not-resolved",
       "also_at": [
@@ -40476,6 +40812,11 @@
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
           "line": 735,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qsl_dat_s1009_eighth_witness_matches_derived",
+          "line": 831,
           "site_kind": "consistentWith"
         }
       ]
@@ -40532,13 +40873,18 @@
       "negated": false,
       "hypothesis": true,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "klass": null,
       "unparsed_reason": "measurement-not-resolved",
       "also_at": [
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
           "line": 736,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qsl_dat_s1009_eighth_witness_matches_derived",
+          "line": 832,
           "site_kind": "consistentWith"
         }
       ]
@@ -42263,6 +42609,47 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "solar_s1009_surpass_power_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1156,
+      "site_kind": "consistentWith",
+      "measurement": "energy_to_surpass_biosphere_measurement",
+      "bound_raw": "Set.Icc (35 * 10 ^ 5 : \u211d) (75 * 10 ^ 5 : \u211d)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/SolarComputeTest.lean",
+      "measurement_value": "5500000",
+      "measurement_uncertainty": "2000000",
+      "measurement_interval": [
+        "3500000",
+        "7500000"
+      ],
+      "bound": [
+        "3500000",
+        "7500000"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "4000000",
+      "measurement_width": "4000000",
+      "dist_to_lo": "0",
+      "dist_to_hi": "0",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [
+        "lo",
+        "hi"
+      ],
+      "slack_decades": 0.0,
+      "approach_margin_raw": "-inf",
+      "approach_margin": "-inf",
+      "binding_side": "both",
+      "klass": "SELF_BANDED_TAUTOLOGY"
+    },
+    {
       "name": "ToyExperiment",
       "file": "PhysProof/Validation/TestablePrediction.lean",
       "line": 193,
@@ -42333,7 +42720,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "50",
       "measurement_uncertainty": "0",
@@ -42377,6 +42764,11 @@
         {
           "name": "gemini_eval_s1005_repo_vs_isolated_rate_deltas_and_radion_six_seven_matches_derived",
           "line": 815,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_cache_save_matches_derived",
+          "line": 902,
           "site_kind": "consistentWith"
         }
       ]
@@ -42449,7 +42841,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "61",
       "measurement_uncertainty": "0",
@@ -42494,6 +42886,11 @@
           "name": "gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived",
           "line": 846,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_cache_save_matches_derived",
+          "line": 903,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -42507,7 +42904,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "34",
       "measurement_uncertainty": "0",
@@ -42541,6 +42938,11 @@
         {
           "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
           "line": 710,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_radion_8_9_matches_derived",
+          "line": 874,
           "site_kind": "consistentWith"
         }
       ]
@@ -42671,7 +43073,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "27",
       "measurement_uncertainty": "0",
@@ -42706,6 +43108,11 @@
           "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
           "line": 711,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_radion_8_9_matches_derived",
+          "line": 875,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -42719,7 +43126,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 2,
+      "sites": 3,
       "measurement_file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
       "measurement_value": "21",
       "measurement_uncertainty": "0",
@@ -42753,6 +43160,11 @@
         {
           "name": "gemini_eval_s997_radion_difference_and_cost_homogeneity_matches_derived",
           "line": 712,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "gemini_eval_s1009_cache_save_matches_derived",
+          "line": 901,
           "site_kind": "consistentWith"
         }
       ]
@@ -43144,11 +43556,11 @@
   "stats": {
     "files_scanned": 899,
     "measurements_indexed": 404,
-    "claims_total": 780,
-    "claims_parsed": 653,
+    "claims_total": 781,
+    "claims_parsed": 654,
     "claims_unparsed": 127,
-    "coverage_pct": 83.72,
-    "findings_count": 167,
+    "coverage_pct": 83.74,
+    "findings_count": 168,
     "suppressed_count": 6,
     "containment_violation_count": 0,
     "falsifier_contained_count": 0,

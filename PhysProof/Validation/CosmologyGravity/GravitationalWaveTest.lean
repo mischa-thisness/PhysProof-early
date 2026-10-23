@@ -1544,6 +1544,71 @@ theorem gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entrop
     rw [Set.mem_Icc] at hfrac ⊢
     exact ⟨by linarith [hfrac.2], by linarith [hfrac.1]⟩
 
+/-! ## Session 1010: Radiated-to-remnant odds inversion (`1 + E_rad/M_f = 1/η_rem`) and GW150914 relative uncertainty budget (`5/36, 4/29, 37/622, 1/6`) derived bridges -/
+
+/-- **Radiated-to-remnant mass-odds inversion (`1 + E_rad/M_f = 1/η_rem = 325/311`) derived bridge
+    (`gw_w32_odds_inversion_matches_derived`):**
+    1. For every binary with `m₁ + m₂ ≠ 0` and `M_f ≠ 0`,
+       `1 + gw_w28_radiatedToRemnantRatio m1 m2 Mf = 1 / gw_w12_retainedMassFraction m1 m2 Mf`
+       and `gw_w28_radiatedToRemnantRatio m1 m2 Mf * gw_w12_retainedMassFraction m1 m2 Mf = gw_w12_radiatedMassEfficiency m1 m2 Mf`;
+    2. At the central GW150914 masses (`36, 29, 62.2 M_⊙`),
+       `1 + gw_w28_radiatedToRemnantRatio 36 29 62.2 = 325 / 311 ∈ Set.Icc (1045 / 1000 : ℝ) (1046 / 1000)`;
+    3. All four GW150914 `TestablePrediction` instances satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w32_odds_inversion_matches_derived :
+    (∀ m1 m2 Mf : ℝ, m1 + m2 ≠ 0 → Mf ≠ 0 →
+      1 + gw_w28_radiatedToRemnantRatio m1 m2 Mf =
+        1 / gw_w12_retainedMassFraction m1 m2 Mf ∧
+      gw_w28_radiatedToRemnantRatio m1 m2 Mf *
+        gw_w12_retainedMassFraction m1 m2 Mf =
+        gw_w12_radiatedMassEfficiency m1 m2 Mf) ∧
+    1 + gw_w28_radiatedToRemnantRatio
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) = 325 / 311 ∧
+    (325 / 311 : ℝ) ∈ Set.Icc (1045 / 1000 : ℝ) (1046 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) := by
+  refine ⟨?_, ?_, ?_,
+    gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent,
+    gw150914FinalMassTest_consistent, gw150914EnergyRadiatedTest_consistent⟩
+  · intro m1 m2 Mf hsum hMf
+    unfold gw_w28_radiatedToRemnantRatio gw_w7_mergerRadiatedEnergy
+      gw_w12_retainedMassFraction gw_w12_radiatedMassEfficiency
+    refine ⟨?_, ?_⟩
+    · field_simp [hsum, hMf]; ring
+    · field_simp [hsum, hMf]
+  · unfold gw_w28_radiatedToRemnantRatio gw_w7_mergerRadiatedEnergy
+    simp [gw150914_primary_initial_mass, gw150914_secondary_initial_mass, gw150914_final_mass]
+    norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **GW150914 relative uncertainty budget (`5/36`, `4/29`, `37/622 ∈ [0.059, 0.060]`, `1/6`) derived bridge
+    (`gw_w32_gw150914_rel_unc_matches_derived`):**
+    1. Evaluating `gw_w28_gw250114RelativeAreaUncertainty` on the four GW150914 mass-energy measurements yields
+       `5 / 36` (primary), `4 / 29` (secondary), `37 / 622 ∈ Set.Icc (59 / 1000 : ℝ) (60 / 1000)` (remnant), and `1 / 6` (radiated energy);
+    2. Both `GW250114InitialAreaTest` and `GW250114FinalAreaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gw_w32_gw150914_rel_unc_matches_derived :
+    gw_w28_gw250114RelativeAreaUncertainty gw150914_primary_initial_mass = 5 / 36 ∧
+    gw_w28_gw250114RelativeAreaUncertainty gw150914_secondary_initial_mass = 4 / 29 ∧
+    gw_w28_gw250114RelativeAreaUncertainty gw150914_final_mass = 37 / 622 ∧
+    gw_w28_gw250114RelativeAreaUncertainty gw150914_energy_radiated = 1 / 6 ∧
+    (37 / 622 : ℝ) ∈ Set.Icc (59 / 1000 : ℝ) (60 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent⟩
+  · unfold gw_w28_gw250114RelativeAreaUncertainty
+    simp only [gw150914_primary_initial_mass]; norm_num
+  · unfold gw_w28_gw250114RelativeAreaUncertainty
+    simp only [gw150914_secondary_initial_mass]; norm_num
+  · unfold gw_w28_gw250114RelativeAreaUncertainty
+    simp only [gw150914_final_mass]; norm_num
+  · unfold gw_w28_gw250114RelativeAreaUncertainty
+    simp only [gw150914_energy_radiated]; norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
 #check gw_w16_symmetricMassRatio
 #check gw_w16_effectiveRemnantMassRatio
 #check gw_w20_binaryReducedMass
@@ -1562,6 +1627,8 @@ theorem gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entrop
 #check gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived
 #check gw_w28_gw150914_radiated_to_remnant_odds_and_mass_ratio_identities_matches_derived
 #check gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entropy_bounds_matches_derived
+#check gw_w32_odds_inversion_matches_derived
+#check gw_w32_gw150914_rel_unc_matches_derived
 
 assert_pure_kernel gw250114_area_growth_matches_derived
 assert_pure_kernel gw170817_lightlike_speed_matches_derived
@@ -1578,6 +1645,8 @@ assert_pure_kernel gw_w24_gw150914_mass_asymmetry_and_remnant_retention_matches_
 assert_pure_kernel gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived
 assert_pure_kernel gw_w28_gw150914_radiated_to_remnant_odds_and_mass_ratio_identities_matches_derived
 assert_pure_kernel gw_w28_gw250114_ten_percent_uncertainty_symmetry_and_irreversible_entropy_bounds_matches_derived
+assert_pure_kernel gw_w32_odds_inversion_matches_derived
+assert_pure_kernel gw_w32_gw150914_rel_unc_matches_derived
 
 end PhysProof
 

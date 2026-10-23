@@ -26,9 +26,9 @@ full_revision=subprocess.check_output(['git','rev-parse',revision],cwd=ROOT,text
 # The speed card remains the Mandelstam-Tamm result in unchanged HilbertSpaceQM.
 source_reviews={
     'PhysProof/Validation/QuantumSpeedLimitTest.lean': {
-        'revision':'6b90a72813b8d98a1fe29db372771474468d5dc8',
+        'revision':'18a794490eda0eaf22e79b0e0bd2f4451cb1a88f',
         'reviewed':'2026-10-23',
-        'scope':'The added finite-state Margolus-Levitin result and Wave 28 pure-kernel *_matches_derived companion theorems preserve the recorded coefficients and the guide\'s Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded.',
+        'scope':'The added finite-state Margolus-Levitin result and Wave 32 pure-kernel *_matches_derived companion theorems preserve the recorded coefficients and the guide\'s Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded.',
     },
     'PhysProof/Physics/Quantum/HilbertSpaceQM.lean': {
         'revision':'5218f5a8c61abfd987aa64125819a5d1102e9ed6',
@@ -36,12 +36,12 @@ source_reviews={
         'scope':'Only REFERENCES comment metadata (DOI/URL fields) was repaired; all Lean declarations, Mandelstam-Tamm / Robertson statements, and proofs are byte-unchanged.',
     },
     'PhysProof/Validation/QuantumInfo/CHSHPrediction.lean': {
-        'revision':'6b90a72813b8d98a1fe29db372771474468d5dc8',
+        'revision':'18a794490eda0eaf22e79b0e0bd2f4451cb1a88f',
         'reviewed':'2026-10-23',
         'scope':'Appended pure-kernel *_matches_derived companion theorems; all existing CHSH prediction declarations, intervals, and proofs are byte-unchanged.',
     },
     'PhysProof/Validation/LandauerLadderTest.lean': {
-        'revision':'c3d577beed810bd36932ca6cab336af12768121e',
+        'revision':'c546e311e87a8e69e218155085d7ec43b42f6219',
         'reviewed':'2026-10-23',
         'scope':'Appended pure-kernel *_matches_derived companion theorems; all existing Landauer ladder declarations, intervals, and proofs are byte-unchanged.',
     },

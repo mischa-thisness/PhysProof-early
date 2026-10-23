@@ -1228,6 +1228,76 @@ theorem chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_mat
 
 #check chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Sixth-power Tsirelson ceiling `‖chshOp‖⁶ = 512`, corpus sixth-power window `(64, 512)`, and 1σ endpoint products
+    (`chsh_corpus_sixth_power_matches_derived`):**
+    (1) `‖chshOp‖ ^ 6 = 512` and the sixth-power Tsirelson-over-LHV gap is `‖chshOp‖ ^ 6 - 2 ^ 6 = 448`,
+    with `(m.value : ℝ) ^ 6 ∈ Set.Ioo (2 ^ 6) (‖chshOp‖ ^ 6)` for every `m ∈ chshCorpus`;
+    (2) the 1σ endpoint products evaluate to `2981 / 400` for `weihs1998_chsh` and `7166293 / 1000000`
+    for `nadlinger2022_chsh`;
+    (3) `weihs1998_chsh` and `nadlinger2022_chsh` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem chsh_corpus_sixth_power_matches_derived :
+    ‖Quantum.PauliCHSH.chshOp‖ ^ 6 = 512 ∧
+    ‖Quantum.PauliCHSH.chshOp‖ ^ 6 - (2 : ℝ) ^ 6 = 448 ∧
+    (∀ m ∈ chshCorpus,
+      (m.value : ℝ) ^ 6 ∈ Set.Ioo ((2 : ℝ) ^ 6) (‖Quantum.PauliCHSH.chshOp‖ ^ 6)) ∧
+    ((weihs1998_chsh.value : ℝ) - weihs1998_chsh.uncertainty) *
+      ((weihs1998_chsh.value : ℝ) + weihs1998_chsh.uncertainty) = 2981 / 400 ∧
+    ((nadlinger2022_chsh.value : ℝ) - nadlinger2022_chsh.uncertainty) *
+      ((nadlinger2022_chsh.value : ℝ) + nadlinger2022_chsh.uncertainty) = 7166293 / 1000000 ∧
+    weihs1998_chsh.consistentWith (Set.Icc (271 / 100 : ℝ) (275 / 100)) ∧
+    nadlinger2022_chsh.consistentWith (Set.Icc (2671 / 1000 : ℝ) (2683 / 1000)) := by
+  have hsq8 := chsh_corpus_pauli_sq_window_matches_derived.2.1
+  have h6 : ‖Quantum.PauliCHSH.chshOp‖ ^ 6 = 512 := by
+    linear_combination (‖Quantum.PauliCHSH.chshOp‖ ^ 4 + 8 * ‖Quantum.PauliCHSH.chshOp‖ ^ 2 + 64) * hsq8
+  refine ⟨h6, by rw [h6]; norm_num, ?_,
+    by norm_num [weihs1998_chsh],
+    by norm_num [nadlinger2022_chsh],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [weihs1998_chsh]) (by norm_num [weihs1998_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [nadlinger2022_chsh]) (by norm_num [nadlinger2022_chsh])⟩
+  intro m hm
+  rw [h6, Set.mem_Ioo]
+  simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    (constructor <;> norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh,
+      hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh])
+
+#check chsh_corpus_sixth_power_matches_derived
+
+/-- **1σ squared-endpoint difference/average identities and extremal squared-interval spans
+    (`chsh_corpus_corner_sq_gap_matches_derived`):**
+    (1) for every `m : Measurement`, the squared 1σ endpoints satisfy
+    `((m.value : ℝ) + m.uncertainty) ^ 2 - ((m.value : ℝ) - m.uncertainty) ^ 2 = 4 * m.value * m.uncertainty`
+    and `(((m.value : ℝ) + m.uncertainty) ^ 2 + ((m.value : ℝ) - m.uncertainty) ^ 2) / 2 = (m.value : ℝ) ^ 2 + (m.uncertainty : ℝ) ^ 2`;
+    (2) the squared 1σ span evaluates to `273 / 1250` for `weihs1998_chsh` and `15549 / 6250000` for
+    `ansmann2009_chsh`, while `((bbt2018_eth_chsh.value : ℝ) - 2) / 4 = 1533 / 20000`;
+    (3) `bbt2018_eth_chsh` and `matsukevich2008_chsh` satisfy tight bilateral `.consistentWith` checks. -/
+theorem chsh_corpus_corner_sq_gap_matches_derived :
+    (∀ m : Measurement,
+      ((m.value : ℝ) + m.uncertainty) ^ 2 - ((m.value : ℝ) - m.uncertainty) ^ 2 =
+        4 * m.value * m.uncertainty ∧
+      (((m.value : ℝ) + m.uncertainty) ^ 2 + ((m.value : ℝ) - m.uncertainty) ^ 2) / 2 =
+        (m.value : ℝ) ^ 2 + (m.uncertainty : ℝ) ^ 2) ∧
+    ((weihs1998_chsh.value : ℝ) + weihs1998_chsh.uncertainty) ^ 2 -
+      ((weihs1998_chsh.value : ℝ) - weihs1998_chsh.uncertainty) ^ 2 = 273 / 1250 ∧
+    ((ansmann2009_chsh.value : ℝ) + ansmann2009_chsh.uncertainty) ^ 2 -
+      ((ansmann2009_chsh.value : ℝ) - ansmann2009_chsh.uncertainty) ^ 2 = 15549 / 6250000 ∧
+    ((bbt2018_eth_chsh.value : ℝ) - 2) / 4 = 1533 / 20000 ∧
+    bbt2018_eth_chsh.consistentWith (Set.Icc (23054 / 10000 : ℝ) (23078 / 10000)) ∧
+    matsukevich2008_chsh.consistentWith (Set.Icc (215 / 100 : ℝ) (229 / 100)) :=
+  ⟨fun m => ⟨by ring, by ring⟩,
+   by norm_num [weihs1998_chsh],
+   by norm_num [ansmann2009_chsh],
+   by norm_num [bbt2018_eth_chsh],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [bbt2018_eth_chsh]) (by norm_num [bbt2018_eth_chsh]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [matsukevich2008_chsh]) (by norm_num [matsukevich2008_chsh])⟩
+
+#check chsh_corpus_corner_sq_gap_matches_derived
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -1281,6 +1351,8 @@ assert_no_sorry chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_
 assert_no_sorry chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
 assert_no_sorry chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived
 assert_no_sorry chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived
+assert_no_sorry chsh_corpus_sixth_power_matches_derived
+assert_no_sorry chsh_corpus_corner_sq_gap_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -1319,6 +1391,8 @@ assert_pure_kernel chsh_corpus_fourth_power_ceiling_and_sigma_significance_match
 assert_pure_kernel chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
 assert_pure_kernel chsh_corpus_normalized_excess_corridor_and_photonic_hierarchy_matches_derived
 assert_pure_kernel chsh_corpus_uncertainty_span_and_superconducting_loophole_free_chain_matches_derived
+assert_pure_kernel chsh_corpus_sixth_power_matches_derived
+assert_pure_kernel chsh_corpus_corner_sq_gap_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof

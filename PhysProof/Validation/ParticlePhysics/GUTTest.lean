@@ -982,6 +982,67 @@ theorem gut_s1006_sm_mssm_beta_shifts_and_weinberg_cotangent_ratio_matches_deriv
 #check gut_s1006_sm_mssm_beta_shifts_and_weinberg_cotangent_ratio_matches_derived
 assert_pure_kernel gut_s1006_sm_mssm_beta_shifts_and_weinberg_cotangent_ratio_matches_derived
 
+/-- **Simultaneous `(c M_X, c α_GUT, c m_p)` inverse-cubic scaling (`c⁻³`), reciprocal `(M_X / c)` inverse-quartic scaling (`c⁻⁴`), and Super-K channel mean and half-gap match proton decay bounds.**
+    Proves that `protonLifetime_from_gut (c * M_X) (c * α_GUT) (c * m_p) = c⁻¹ ^ 3 * protonLifetime_from_gut M_X α_GUT m_p`
+    and `protonLifetime_from_gut (M_X / c) α_GUT m_p = c⁻¹ ^ 4 * protonLifetime_from_gut M_X α_GUT m_p`
+    for `c ≠ 0`, and pins the Super-K channel midpoint `299 * 10 ^ 32 / 2` and half-difference
+    `181 * 10 ^ 32 / 2` alongside `ProtonStabilityTest` consistency. -/
+theorem gut_s1010_joint_mass_scale_matches_derived :
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut (c * M_X) (c * α_GUT) (c * m_p) =
+        c⁻¹ ^ 3 * protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut (M_X / c) α_GUT m_p =
+        c⁻¹ ^ 4 * protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (proton_lifetime_limit.value + proton_lifetime_nuK_limit.value) / 2 =
+      299 * 10 ^ 32 / 2 ∧
+    (proton_lifetime_limit.value - proton_lifetime_nuK_limit.value) / 2 =
+      181 * 10 ^ 32 / 2 ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          protonStabilityTest_consistent⟩
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+
+#check gut_s1010_joint_mass_scale_matches_derived
+assert_pure_kernel gut_s1010_joint_mass_scale_matches_derived
+
+/-- **Weinberg sine-cosine squared product (`sin²θ_W cos²θ_W = 15 α₁⁻¹ α₂⁻¹ / (5 α₁⁻¹ + 3 α₂⁻¹)²`), `15 / 64` GUT product, and PDG 1σ total window slack (`23 / 25000`) and ratio (`75 / 17`) match electroweak running.**
+    Proves that `weinbergAngle_running α1_inv α2_inv * (1 - weinbergAngle_running α1_inv α2_inv) = 15 * α1_inv * α2_inv / (5 * α1_inv + 3 * α2_inv) ^ 2`
+    when `5 * α1_inv + 3 * α2_inv ≠ 0`, evaluates `weinbergAngle_GUT * (1 - weinbergAngle_GUT) = 15 / 64`,
+    and pins the total two-sided 1σ interior slack (`23 / 25000`) and upper-to-lower slack ratio (`75 / 17`)
+    of `weak_mixing_angle_pdg` inside `[0.231, 0.232]` alongside `WeakMixingAngleTest` consistency. -/
+theorem gut_s1010_weinberg_product_matches_derived :
+    (∀ α1_inv α2_inv : ℝ, 5 * α1_inv + 3 * α2_inv ≠ 0 →
+      weinbergAngle_running α1_inv α2_inv * (1 - weinbergAngle_running α1_inv α2_inv) =
+        15 * α1_inv * α2_inv / (5 * α1_inv + 3 * α2_inv) ^ 2) ∧
+    weinbergAngle_GUT * (1 - weinbergAngle_GUT) = 15 / 64 ∧
+    ((weak_mixing_angle_pdg.value - weak_mixing_angle_pdg.uncertainty) - 231 / 1000) +
+      (232 / 1000 - (weak_mixing_angle_pdg.value + weak_mixing_angle_pdg.uncertainty)) =
+      23 / 25000 ∧
+    (232 / 1000 - (weak_mixing_angle_pdg.value + weak_mixing_angle_pdg.uncertainty)) /
+      ((weak_mixing_angle_pdg.value - weak_mixing_angle_pdg.uncertainty) - 231 / 1000) =
+      75 / 17 ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_,
+          by norm_num [weinbergAngle_GUT],
+          by norm_num [weak_mixing_angle_pdg],
+          by norm_num [weak_mixing_angle_pdg],
+          weakMixingAngleTest_consistent⟩
+  intro α1_inv α2_inv hsum
+  unfold weinbergAngle_running
+  field_simp [hsum]
+  ring
+
+#check gut_s1010_weinberg_product_matches_derived
+assert_pure_kernel gut_s1010_weinberg_product_matches_derived
+
 end PhysProof
 
 -- ============================================================

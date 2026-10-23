@@ -718,6 +718,79 @@ theorem cpt_s1006_null_interval_corner_products_and_pull_sum_matches_derived :
           kaon_deviation_includes_zero,
           alphaTest_consistent⟩
 
+/-- **Antisymmetry of `cptFractionalMassDiff` (`Δ(m, m̄) + Δ(m̄, m) = 0`) and two-sided 1σ interior window slacks for BASE (`68 × 10⁻¹²`) and CPLEAR (`32 × 10⁻¹⁸`) match CPT bounds.**
+    Proves that `cptFractionalMassDiff m m_bar + cptFractionalMassDiff m_bar m = 0` for all `m, m_bar : ℝ`,
+    and pins the lower and upper 1σ interior slacks and their sums for `base_qm_ratio_deviation_2022`
+    (`37 / 10¹² + 31 / 10¹² = 17 / 250000000000`) and `kaon_cpt_mass_deviation_1999`
+    (`13 / 10¹⁸ + 19 / 10¹⁸ = 8 / 250000000000000000`) alongside all three CPT consistency proofs. -/
+theorem cpt_s1010_skew_and_slacks_matches_derived :
+    (∀ (m m_bar : ℝ),
+      cptFractionalMassDiff m m_bar + cptFractionalMassDiff m_bar m = 0) ∧
+    (base_qm_ratio_deviation_2022.value - base_qm_ratio_deviation_2022.uncertainty) -
+      (-(5 / 10 ^ 11 : ℚ)) = 37 / 10 ^ 12 ∧
+    ((base_qm_ratio_deviation_2022.value - base_qm_ratio_deviation_2022.uncertainty) -
+      (-(5 / 10 ^ 11 : ℚ))) +
+      ((5 / 10 ^ 11 : ℚ) -
+        (base_qm_ratio_deviation_2022.value + base_qm_ratio_deviation_2022.uncertainty)) =
+      17 / 250000000000 ∧
+    (2 / 10 ^ 17 : ℚ) -
+      (kaon_cpt_mass_deviation_1999.value + kaon_cpt_mass_deviation_1999.uncertainty) =
+      19 / 10 ^ 18 ∧
+    ((kaon_cpt_mass_deviation_1999.value - kaon_cpt_mass_deviation_1999.uncertainty) -
+      (-(2 / 10 ^ 17 : ℚ))) +
+      ((2 / 10 ^ 17 : ℚ) -
+        (kaon_cpt_mass_deviation_1999.value + kaon_cpt_mass_deviation_1999.uncertainty)) =
+      8 / 250000000000000000 ∧
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [base_qm_ratio_deviation_2022]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [kaon_cpt_mass_deviation_1999]; norm_num,
+          baseTest_consistent,
+          alphaTest_consistent,
+          kaonCPTTest_consistent⟩
+  intro m m_bar
+  unfold cptFractionalMassDiff
+  ring
+
+/-- **Symmetric sum identity for `1 + cptQMRatioDeviation`, BASE/CPLEAR signed pull product (`-9 / 64`) and ratio (`-1 / 4`), and ALPHA 1σ slack asymmetry (`1800 Hz`) match CPT bounds.**
+    Proves that `(1 + cptQMRatioDeviation qm_p qm_pbar) + (1 + cptQMRatioDeviation qm_pbar qm_p) = -(qm_p ^ 2 + qm_pbar ^ 2) / (qm_p * qm_pbar)`
+    for `qm_p ≠ 0` and `qm_pbar ≠ 0`, evaluates the signed pull product (`-9 / 64`) and ratio (`-1 / 4`)
+    between BASE 2022 and CPLEAR 1999, and pins the ALPHA upper-minus-lower window slack difference
+    `1800 Hz` alongside both null-inclusion proofs and `AlphaAntihydrogenTest` consistency. -/
+theorem cpt_s1010_pull_product_matches_derived :
+    (∀ (qm_p qm_pbar : ℝ), qm_p ≠ 0 → qm_pbar ≠ 0 →
+      (1 + cptQMRatioDeviation qm_p qm_pbar) +
+        (1 + cptQMRatioDeviation qm_pbar qm_p) =
+        -(qm_p ^ 2 + qm_pbar ^ 2) / (qm_p * qm_pbar)) ∧
+    (base_qm_ratio_deviation_2022.value / base_qm_ratio_deviation_2022.uncertainty) *
+      (kaon_cpt_mass_deviation_1999.value / kaon_cpt_mass_deviation_1999.uncertainty) =
+      -9 / 64 ∧
+    (base_qm_ratio_deviation_2022.value / base_qm_ratio_deviation_2022.uncertainty) /
+      (kaon_cpt_mass_deviation_1999.value / kaon_cpt_mass_deviation_1999.uncertainty) =
+      -1 / 4 ∧
+    (2466061103096500 -
+      (alpha_antihydrogen_1s2s_2018.value + alpha_antihydrogen_1s2s_2018.uncertainty)) -
+      ((alpha_antihydrogen_1s2s_2018.value - alpha_antihydrogen_1s2s_2018.uncertainty) -
+        2466061103064100) = 1800 ∧
+    (0 : ℝ) ∈ base_qm_ratio_deviation_2022.interval ∧
+    (0 : ℝ) ∈ kaon_cpt_mass_deviation_1999.interval ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) := by
+  refine ⟨?_,
+          by simp [base_qm_ratio_deviation_2022, kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [base_qm_ratio_deviation_2022, kaon_cpt_mass_deviation_1999]; norm_num,
+          by simp [alpha_antihydrogen_1s2s_2018]; norm_num,
+          base_deviation_includes_zero,
+          kaon_deviation_includes_zero,
+          alphaTest_consistent⟩
+  intro qm_p qm_pbar hq hqbar
+  unfold cptQMRatioDeviation
+  field_simp [hq, hqbar]
+  ring
+
 #check base_qm_ratio_deviation_2022
 #check alpha_antihydrogen_1s2s_2018
 #check kaon_cpt_mass_deviation_1999
@@ -745,6 +818,8 @@ theorem cpt_s1006_null_interval_corner_products_and_pull_sum_matches_derived :
 #check cpt_s1002_alpha_upper_slack_and_null_interval_endpoint_ratios_matches_derived
 #check cpt_s1006_scaled_observable_invariance_and_alpha_window_slack_sum_matches_derived
 #check cpt_s1006_null_interval_corner_products_and_pull_sum_matches_derived
+#check cpt_s1010_skew_and_slacks_matches_derived
+#check cpt_s1010_pull_product_matches_derived
 
 assert_pure_kernel base_cpt_null_matches_derived
 assert_pure_kernel kaon_cpt_null_matches_derived
@@ -761,5 +836,7 @@ assert_pure_kernel cpt_s1002_fractional_mass_from_qm_ratio_and_uncertainty_hiera
 assert_pure_kernel cpt_s1002_alpha_upper_slack_and_null_interval_endpoint_ratios_matches_derived
 assert_pure_kernel cpt_s1006_scaled_observable_invariance_and_alpha_window_slack_sum_matches_derived
 assert_pure_kernel cpt_s1006_null_interval_corner_products_and_pull_sum_matches_derived
+assert_pure_kernel cpt_s1010_skew_and_slacks_matches_derived
+assert_pure_kernel cpt_s1010_pull_product_matches_derived
 
 end PhysProof

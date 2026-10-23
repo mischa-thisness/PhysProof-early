@@ -1218,6 +1218,66 @@ theorem sc_w28_london_stiffness_convexity_bias_and_bcs_relative_uncertainty_matc
     simp [london_penetration_al]; norm_num
   · simp [bcs_gap_ratio]; norm_num
 
+/-! ## Session 1010: Single-quasiparticle BCS gap-difference linearity (`Δ₀(T₁) - Δ₀(T₂)`) and London superfluid stiffness Jensen convexity excess (`299/9801`) derived bridges -/
+
+/-- **Single-quasiparticle BCS gap-difference linearity (`Δ₀(T₁) - Δ₀(T₂) = (2Δ₀(T₁) - 2Δ₀(T₂))/2`) & YBCO–Nb single-gap separation (`∈ [145, 147] K`) derived bridge
+    (`sc_w32_single_gap_diff_matches_derived`):**
+    1. For every `T₁, T₂ : ℝ`,
+       `sc_w7_bcsSingleGap_K T1 - sc_w7_bcsSingleGap_K T2 = sc_w28_bcsGapDifference_K T1 T2 / 2`
+       and `sc_w20_bcsInferredTcFromSingleGap_K (sc_w7_bcsSingleGap_K T1 - sc_w7_bcsSingleGap_K T2) = T1 - T2`;
+    2. Between YBCO (`92 K`) and Nb (`9.25 K`), the single-quasiparticle gap separation
+       `sc_w7_bcsSingleGap_K 92 - sc_w7_bcsSingleGap_K 9.25` lies in `Set.Icc (145 : ℝ) 147`;
+    3. `BCSGapRatioTest`, `NbCriticalTempTest`, and `YBCOCriticalTempTest` all satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w32_single_gap_diff_matches_derived :
+    (∀ T1 T2 : ℝ,
+      sc_w7_bcsSingleGap_K T1 - sc_w7_bcsSingleGap_K T2 =
+        sc_w28_bcsGapDifference_K T1 T2 / 2 ∧
+      sc_w20_bcsInferredTcFromSingleGap_K
+        (sc_w7_bcsSingleGap_K T1 - sc_w7_bcsSingleGap_K T2) = T1 - T2) ∧
+    sc_w7_bcsSingleGap_K (ybco_critical_temp.value : ℝ) -
+      sc_w7_bcsSingleGap_K (nb_critical_temp.value : ℝ) ∈
+      Set.Icc (145 : ℝ) 147 ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  have hbcs_ne : bcsGapRatio ≠ 0 := by linarith [hbcs.1]
+  refine ⟨?_, ?_,
+    bcsGapRatioTest_consistent, nbCriticalTempTest_consistent, ybcoCriticalTempTest_consistent⟩
+  · intro T1 T2
+    unfold sc_w20_bcsInferredTcFromSingleGap_K sc_w7_bcsSingleGap_K
+      sc_w7_bcsSingleGapRatio sc_w28_bcsGapDifference_K sc_val_bcsDoubleGap_K
+    refine ⟨by ring, ?_⟩
+    field_simp [hbcs_ne]
+  · unfold sc_w7_bcsSingleGap_K sc_w7_bcsSingleGapRatio
+    simp only [ybco_critical_temp, nb_critical_temp, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hbcs.1, hbcs.2]
+
+/-- **London superfluid stiffness Jensen convexity excess (`299 / 24502500 nm⁻²`, relative excess `299 / 9801 ∈ [0.0305, 0.0306]`) derived bridge
+    (`sc_w32_london_convexity_matches_derived`):**
+    1. The absolute Jensen convexity excess of the 1σ endpoint mean stiffness over the central stiffness (`50 nm`) is
+       `sc_w28_londonMeanEndpointStiffness_nm2 - sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) = 299 / 24502500`;
+    2. Normalized by `sc_w7_londonInverseSq_nm2 50`, this relative convexity bias equals
+       `299 / 9801 ∈ Set.Icc (305 / 10000 : ℝ) (306 / 10000)`;
+    3. Both `LondonPenetrationAlTest` and `BCSGapRatioTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w32_london_convexity_matches_derived :
+    sc_w28_londonMeanEndpointStiffness_nm2 -
+      sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) = 299 / 24502500 ∧
+    (sc_w28_londonMeanEndpointStiffness_nm2 -
+      sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ)) /
+      sc_w7_londonInverseSq_nm2 (london_penetration_al.value : ℝ) = 299 / 9801 ∧
+    (299 / 9801 : ℝ) ∈ Set.Icc (305 / 10000 : ℝ) (306 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) := by
+  refine ⟨?_, ?_, ?_, londonPenetrationAlTest_consistent, bcsGapRatioTest_consistent⟩
+  · unfold sc_w28_londonMeanEndpointStiffness_nm2 sc_w7_londonInverseSq_nm2
+    simp [london_penetration_al]; norm_num
+  · unfold sc_w28_londonMeanEndpointStiffness_nm2 sc_w7_londonInverseSq_nm2
+    simp [london_penetration_al]; norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
 #check sc_w16_bcsCondensationScale_K2
 #check sc_w16_londonStiffnessRatio
 #check sc_w20_bcsInferredTcFromSingleGap_K
@@ -1234,6 +1294,8 @@ theorem sc_w28_london_stiffness_convexity_bias_and_bcs_relative_uncertainty_matc
 #check sc_w24_london_stiffness_reciprocity_and_al_half_depth_matches_derived
 #check sc_w28_bcs_gap_difference_linearity_and_ybco_nb_gap_separation_matches_derived
 #check sc_w28_london_stiffness_convexity_bias_and_bcs_relative_uncertainty_matches_derived
+#check sc_w32_single_gap_diff_matches_derived
+#check sc_w32_london_convexity_matches_derived
 
 assert_pure_kernel bcs_gap_ratio_matches_derived
 assert_pure_kernel sc_val_bcs_precise_enclosure_matches_derived
@@ -1250,6 +1312,8 @@ assert_pure_kernel sc_w24_condensation_scale_ratio_and_nitrogen_fraction_matches
 assert_pure_kernel sc_w24_london_stiffness_reciprocity_and_al_half_depth_matches_derived
 assert_pure_kernel sc_w28_bcs_gap_difference_linearity_and_ybco_nb_gap_separation_matches_derived
 assert_pure_kernel sc_w28_london_stiffness_convexity_bias_and_bcs_relative_uncertainty_matches_derived
+assert_pure_kernel sc_w32_single_gap_diff_matches_derived
+assert_pure_kernel sc_w32_london_convexity_matches_derived
 
 end PhysProof
 

@@ -1062,4 +1062,67 @@ theorem af_s1006_inverse_coupling_corner_ratios_and_total_window_slack_matches_d
 #check af_s1006_inverse_coupling_corner_ratios_and_total_window_slack_matches_derived
 assert_pure_kernel af_s1006_inverse_coupling_corner_ratios_and_total_window_slack_matches_derived
 
+/-- **Pure-gauge `SU(3N)` beta-coefficient tripling (`b₀(3N) = 3 b₀(N)`), `SU(9) / SU(3) = 3`, and three-scale `α_s` arithmetic mean (`433 / 2500`) match QCD running.**
+    Proves that `Constructive.betaCoefficient_SUN (3 * N) = 3 * Constructive.betaCoefficient_SUN N`
+    for all `N : ℕ` and `Constructive.betaCoefficient_SUN 9 / Constructive.betaCoefficient_SUN 3 = 3`,
+    and evaluates `(α_s(m_τ) + α_s(M_Z) + α_s(1 TeV)) / 3 = 433 / 2500` with excess `69 / 1250`
+    above `α_s(M_Z)` alongside all three QCD running consistency proofs. -/
+theorem af_s1010_sun_beta_triple_matches_derived :
+    (∀ N : ℕ,
+      Constructive.betaCoefficient_SUN (3 * N) =
+        3 * Constructive.betaCoefficient_SUN N) ∧
+    Constructive.betaCoefficient_SUN 9 / Constructive.betaCoefficient_SUN 3 = 3 ∧
+    (alpha_s_tau.value + alpha_s_mz.value + alpha_s_1tev.value) / 3 = 433 / 2500 ∧
+    (alpha_s_tau.value + alpha_s_mz.value + alpha_s_1tev.value) / 3 - alpha_s_mz.value =
+      69 / 1250 ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [alpha_s_tau, alpha_s_mz, alpha_s_1tev],
+          by norm_num [alpha_s_tau, alpha_s_mz, alpha_s_1tev],
+          asymptoticFreedomTest_consistent,
+          alphaSTauTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  · intro N
+    unfold Constructive.betaCoefficient_SUN
+    push_cast
+    ring
+  · unfold Constructive.betaCoefficient_SUN
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    push_cast
+    field_simp
+    ring
+
+#check af_s1010_sun_beta_triple_matches_derived
+assert_pure_kernel af_s1010_sun_beta_triple_matches_derived
+
+/-- **Lower-times-upper 1σ interior window slack products (`2401 / 2500`, `1551 / 2000`, `943 / 5000`) and hypercharge-to-strong difference-to-sum ratio (`2021 / 2699`) at `M_Z` match Standard Model hierarchy.**
+    Pins the products of the lower and upper 1σ interior slacks of `alpha1_inv_mz` inside `[58, 60]`
+    (`2401 / 2500`), `alpha2_inv_mz` inside `[29, 31]` (`1551 / 2000`), and `alpha3_inv_mz` inside
+    `[8, 9]` (`943 / 5000`), and proves `(α₁⁻¹ - α₃⁻¹) / (α₁⁻¹ + α₃⁻¹) = 2021 / 2699`
+    alongside the three `M_Z` inverse-coupling consistency proofs. -/
+theorem af_s1010_inv_slack_prod_matches_derived :
+    ((alpha1_inv_mz.value - alpha1_inv_mz.uncertainty) - 58) *
+      (60 - (alpha1_inv_mz.value + alpha1_inv_mz.uncertainty)) = 2401 / 2500 ∧
+    ((alpha2_inv_mz.value - alpha2_inv_mz.uncertainty) - 29) *
+      (31 - (alpha2_inv_mz.value + alpha2_inv_mz.uncertainty)) = 1551 / 2000 ∧
+    ((alpha3_inv_mz.value - alpha3_inv_mz.uncertainty) - 8) *
+      (9 - (alpha3_inv_mz.value + alpha3_inv_mz.uncertainty)) = 943 / 5000 ∧
+    (alpha1_inv_mz.value - alpha3_inv_mz.value) /
+      (alpha1_inv_mz.value + alpha3_inv_mz.value) = 2021 / 2699 ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) := by
+  refine ⟨by norm_num [alpha1_inv_mz],
+          by norm_num [alpha2_inv_mz],
+          by norm_num [alpha3_inv_mz],
+          by norm_num [alpha1_inv_mz, alpha3_inv_mz],
+          alpha1InvMZTest_consistent,
+          alpha2InvMZTest_consistent,
+          alpha3InvMZTest_consistent⟩
+
+#check af_s1010_inv_slack_prod_matches_derived
+assert_pure_kernel af_s1010_inv_slack_prod_matches_derived
+
 end PhysProof

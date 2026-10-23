@@ -822,6 +822,71 @@ theorem bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_deriv
   · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
   · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
 
+/-- **2D Benincasa–Dowker 7-element causal chain action (`6 = S_BD(chain)`) and quintic layer moment (`248 = 31 C_2^{(2)}`) derived bridge
+    (`bd_2d_w32_seven_chain_matches_derived`):**
+    1. For the 7-element causal chain (`N₀ = 7`, `N₁ = 6` links, `N₂ = 5` size-1 intervals, `N₃ = 4`),
+       `7 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 5 * bdCoefficient 2 2 = (bd_2d_chain_action.value : ℝ)`
+       and equals `bd2dEmptyIntervalAction 3`, with `bdCoefficient 2 3 = 0` leaving the 4-layer sum invariant;
+    2. The fifth-order layer moment `∑_{k=0}^2 k⁵ C_k^{(2)} = 0⁵·2 + 1⁵·(-8) + 2⁵·8 = 248`
+       equals `31 * (bd_2d_coeff_c2.value : ℝ)` and dividing by `31` lands in `bd_2d_coeff_c2.interval`;
+    3. `7 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 5 * bdCoefficient 2 2 ∈ bd_2d_chain_action.interval`,
+       paired with `BD2DChainActionTest`, `BD2DCoeffC0Test`, and `BD2DCoeffC2Test` consistency. -/
+theorem bd_2d_w32_seven_chain_matches_derived :
+    7 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 5 * bdCoefficient 2 2 =
+      (bd_2d_chain_action.value : ℝ) ∧
+    7 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 5 * bdCoefficient 2 2 =
+      bd2dEmptyIntervalAction 3 ∧
+    7 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 5 * bdCoefficient 2 2 +
+      4 * bdCoefficient 2 3 = (bd_2d_chain_action.value : ℝ) ∧
+    (0 : ℝ) ^ 5 * bdCoefficient 2 0 + (1 : ℝ) ^ 5 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 5 * bdCoefficient 2 2 = 31 * (bd_2d_coeff_c2.value : ℝ) ∧
+    ((0 : ℝ) ^ 5 * bdCoefficient 2 0 + (1 : ℝ) ^ 5 * bdCoefficient 2 1 +
+      (2 : ℝ) ^ 5 * bdCoefficient 2 2) / 31 ∈ bd_2d_coeff_c2.interval ∧
+    7 * bdCoefficient 2 0 + 6 * bdCoefficient 2 1 + 5 * bdCoefficient 2 2 ∈
+      bd_2d_chain_action.interval ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    bd2DChainActionTest_consistent, bd2DCoeffC0Test_consistent, bd2DCoeffC2Test_consistent⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · unfold bd2dEmptyIntervalAction
+    simp [bdCoefficient, bdCoefficient2d]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_chain_action]; norm_num
+
+/-- **2D Benincasa–Dowker causal-chain step increment (`+2 = C_0^{(2)}`) and 8-element chain action (`8 = C_2^{(2)}`) derived bridge
+    (`bd_2d_w32_chain_step_matches_derived`):**
+    1. For every `n : ℝ`, `n * bdCoefficient 2 0 + (n - 1) * bdCoefficient 2 1 + (n - 2) * bdCoefficient 2 2 = 2 * n - 8`,
+       and incrementing `n → n + 1` increases the 3-layer chain action by `(bd_2d_coeff_c0.value : ℝ) = 2`;
+    2. For the 8-element causal chain (`N₀ = 8`, `N₁ = 7`, `N₂ = 6`),
+       `8 * bdCoefficient 2 0 + 7 * bdCoefficient 2 1 + 6 * bdCoefficient 2 2 = (bd_2d_coeff_c2.value : ℝ)`
+       and belongs to `bd_2d_coeff_c2.interval`;
+    3. `BD2DCoeffC0Test`, `BD2DCoeffC1Test`, and `BD2DCoeffC2Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bd_2d_w32_chain_step_matches_derived :
+    (∀ n : ℝ,
+      n * bdCoefficient 2 0 + (n - 1) * bdCoefficient 2 1 + (n - 2) * bdCoefficient 2 2 =
+        2 * n - 8 ∧
+      ((n + 1) * bdCoefficient 2 0 + n * bdCoefficient 2 1 + (n - 1) * bdCoefficient 2 2) -
+        (n * bdCoefficient 2 0 + (n - 1) * bdCoefficient 2 1 + (n - 2) * bdCoefficient 2 2) =
+        (bd_2d_coeff_c0.value : ℝ)) ∧
+    8 * bdCoefficient 2 0 + 7 * bdCoefficient 2 1 + 6 * bdCoefficient 2 2 =
+      (bd_2d_coeff_c2.value : ℝ) ∧
+    8 * bdCoefficient 2 0 + 7 * bdCoefficient 2 1 + 6 * bdCoefficient 2 2 ∈
+      bd_2d_coeff_c2.interval ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) := by
+  refine ⟨?_, ?_, ?_,
+    bd2DCoeffC0Test_consistent, bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent⟩
+  · intro n
+    simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c0]
+    exact ⟨by ring, by ring⟩
+  · simp [bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+  · simp [Measurement.interval, bdCoefficient, bdCoefficient2d, bd_2d_coeff_c2]; norm_num
+
 #check bd_2d_layer_moment_and_truncation_matches_derived
 #check bd_2d_chain_per_pair_scaling_matches_derived
 #check bd_2d_second_layer_moment_and_ratio_matches_derived
@@ -834,6 +899,8 @@ theorem bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_deriv
 #check bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived
 #check bd_2d_w28_six_element_chain_and_quartic_layer_moment_matches_derived
 #check bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_derived
+#check bd_2d_w32_seven_chain_matches_derived
+#check bd_2d_w32_chain_step_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -859,5 +926,7 @@ assert_pure_kernel bd_2d_w24_five_element_chain_and_antichain_equivalence_matche
 assert_pure_kernel bd_2d_w24_cubic_layer_moment_and_linear_combination_law_matches_derived
 assert_pure_kernel bd_2d_w28_six_element_chain_and_quartic_layer_moment_matches_derived
 assert_pure_kernel bd_2d_w28_empty_interval_additivity_and_crown_poset_action_matches_derived
+assert_pure_kernel bd_2d_w32_seven_chain_matches_derived
+assert_pure_kernel bd_2d_w32_chain_step_matches_derived
 
 end PhysProof

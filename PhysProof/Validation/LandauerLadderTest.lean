@@ -1027,6 +1027,90 @@ theorem landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_m
 
 #check landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived
 
+/-- **Wave 32 three-experiment mean erasure excess identity and 1σ ladder-average envelope
+    (`landauer_w32_mean_excess_matches_derived`):**
+    1. For any three normalized erasure ratios `r₁ r₂ r₃ : ℝ`, the average excess above the
+       Landauer floor `Real.log 2` satisfies
+       `((r₁ - Real.log 2) + (r₂ - Real.log 2) + (r₃ - Real.log 2)) / 3 = (r₁ + r₂ + r₃) / 3 - Real.log 2`;
+    2. The central mean of the three ladder benchmarks (`Jun 2014`, `Gaudenzi 2018`, `Hong 2016`)
+       equals `2177 / 1500`;
+    3. Across `j ∈ landauer_jun2014_asymptotic.interval`, `g ∈ landauer_gaudenzi2018_fe8.interval`,
+       and `h ∈ landauer_hong2016_nanomagnet.interval`,
+       `(j + g + h) / 3 ∈ Set.Icc (3461 / 3000 : ℝ) (5247 / 3000)` and
+       `(j + g + h) / 3 - Real.log 2 ∈ Set.Icc (460 / 1000 : ℝ) (1056 / 1000)`, paired with
+       `LandauerHong2016Test`, `LandauerJun2014AsymptoticTest`, and `LandauerGaudenzi2018Test` consistency. -/
+theorem landauer_w32_mean_excess_matches_derived :
+    (∀ r₁ r₂ r₃ : ℝ,
+      ((r₁ - Real.log 2) + (r₂ - Real.log 2) + (r₃ - Real.log 2)) / 3 =
+        (r₁ + r₂ + r₃) / 3 - Real.log 2) ∧
+    ((landauer_jun2014_asymptotic.value : ℝ) +
+      (landauer_gaudenzi2018_fe8.value : ℝ) +
+      (landauer_hong2016_nanomagnet.value : ℝ)) / 3 = 2177 / 1500 ∧
+    (∀ j ∈ landauer_jun2014_asymptotic.interval,
+      ∀ g ∈ landauer_gaudenzi2018_fe8.interval,
+        ∀ h ∈ landauer_hong2016_nanomagnet.interval,
+          (j + g + h) / 3 ∈ Set.Icc (3461 / 3000 : ℝ) (5247 / 3000) ∧
+          (j + g + h) / 3 - Real.log 2 ∈ Set.Icc (460 / 1000 : ℝ) (1056 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  refine ⟨fun r₁ r₂ r₃ => by ring, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · simp [landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8, landauer_hong2016_nanomagnet]
+    norm_num
+  · intro j hj g hg h hh
+    simp only [Measurement.interval, landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8,
+      landauer_hong2016_nanomagnet, Set.mem_Icc] at hj hg hh ⊢
+    push_cast at hj hg hh
+    exact ⟨⟨by linarith [hj.1, hg.1, hh.1], by linarith [hj.2, hg.2, hh.2]⟩,
+           ⟨by linarith [hj.1, hg.1, hh.1, hu], by linarith [hj.2, hg.2, hh.2, hl]⟩⟩
+
+/-- **Wave 32 two-bath midpoint erasure heat law and pairwise 1σ midpoint envelopes
+    (`landauer_w32_bath_midpoint_matches_derived`):**
+    1. For any bit count `n : ℝ` and bath temperatures `T₁ T₂ : ℝ`, the average of the two
+       minimum Landauer erasure heats satisfies
+       `((n * Awareness.kB_J_per_K * T₁ * Real.log 2) + (n * Awareness.kB_J_per_K * T₂ * Real.log 2)) / 2 = n * Awareness.kB_J_per_K * ((T₁ + T₂) / 2) * Real.log 2`;
+    2. Across `j ∈ landauer_jun2014_asymptotic.interval` (`[0.981, 1.067]`) and
+       `h ∈ landauer_hong2016_nanomagnet.interval` (`[1.59, 2.59]`),
+       `(j + h) / 2 ∈ Set.Icc (2571 / 2000 : ℝ) (3657 / 2000)`;
+    3. Across `j ∈ landauer_jun2014_asymptotic.interval` and
+       `g ∈ landauer_gaudenzi2018_fe8.interval` (`[0.89, 1.59]`),
+       `(j + g) / 2 ∈ Set.Icc (1871 / 2000 : ℝ) (2657 / 2000)`, paired with
+       `LandauerHong2016Test` and `LandauerJun2014AsymptoticTest` consistency. -/
+theorem landauer_w32_bath_midpoint_matches_derived :
+    (∀ n T₁ T₂ : ℝ,
+      ((n * Awareness.kB_J_per_K * T₁ * Real.log 2) +
+        (n * Awareness.kB_J_per_K * T₂ * Real.log 2)) / 2 =
+        n * Awareness.kB_J_per_K * ((T₁ + T₂) / 2) * Real.log 2) ∧
+    (∀ j ∈ landauer_jun2014_asymptotic.interval,
+      ∀ h ∈ landauer_hong2016_nanomagnet.interval,
+        (j + h) / 2 ∈ Set.Icc (2571 / 2000 : ℝ) (3657 / 2000)) ∧
+    (∀ j ∈ landauer_jun2014_asymptotic.interval,
+      ∀ g ∈ landauer_gaudenzi2018_fe8.interval,
+        (j + g) / 2 ∈ Set.Icc (1871 / 2000 : ℝ) (2657 / 2000)) ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) := by
+  refine ⟨fun n T₁ T₂ => by ring, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent⟩
+  · intro j hj h hh
+    simp only [Measurement.interval, landauer_jun2014_asymptotic, landauer_hong2016_nanomagnet,
+      Set.mem_Icc] at hj hh ⊢
+    push_cast at hj hh
+    constructor <;> linarith [hj.1, hj.2, hh.1, hh.2]
+  · intro j hj g hg
+    simp only [Measurement.interval, landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8,
+      Set.mem_Icc] at hj hg ⊢
+    push_cast at hj hg
+    constructor <;> linarith [hj.1, hj.2, hg.1, hg.2]
+
+#check landauer_w32_mean_excess_matches_derived
+#check landauer_w32_bath_midpoint_matches_derived
+
 /-! ## Guards
 
 Every theorem is sorry-free and rests on nothing but `propext`, `Classical.choice` and
@@ -1065,6 +1149,8 @@ assert_no_sorry landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_exce
 assert_no_sorry landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
 assert_no_sorry landauer_ladder_w28_two_bath_temperature_difference_and_pairwise_step_envelopes_matches_derived
 assert_no_sorry landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived
+assert_no_sorry landauer_w32_mean_excess_matches_derived
+assert_no_sorry landauer_w32_bath_midpoint_matches_derived
 
 assert_pure_kernel landauer_ladder_floor_matches_derived
 assert_pure_kernel landauerAccounted_ratio_clears_floor
@@ -1095,5 +1181,7 @@ assert_pure_kernel landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_e
 assert_pure_kernel landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
 assert_pure_kernel landauer_ladder_w28_two_bath_temperature_difference_and_pairwise_step_envelopes_matches_derived
 assert_pure_kernel landauer_ladder_w28_central_ratio_hierarchy_and_1sigma_ratio_envelopes_matches_derived
+assert_pure_kernel landauer_w32_mean_excess_matches_derived
+assert_pure_kernel landauer_w32_bath_midpoint_matches_derived
 
 end PhysProof

@@ -564,6 +564,82 @@ theorem chsh_pred_critical_radius_gap_and_ten_node_normalized_sq_matches_derived
       hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh,
       hensen2015, storz_chsh])
 
+/-- **Derived scaled-endpoint squared difference, `k = 19/10` 10-node LHV exclusion, and Storz/Hensen margins
+    (`chsh_pred_scaled_sq_diff_matches_derived`):**
+    (1) for every `m : Measurement` and `k : ℝ`, the `k`-scaled interval endpoints satisfy
+    `((m.value : ℝ) + k * m.uncertainty) ^ 2 - ((m.value : ℝ) - k * m.uncertainty) ^ 2 = 4 * k * m.value * m.uncertainty`
+    and `(((m.value : ℝ) - k * m.uncertainty) + ((m.value : ℝ) + k * m.uncertainty)) / 2 = m.value`;
+    (2) at `k = 19 / 10`, all 10 measurements in `chshPredictionCorpus` exclude the LHV bound `2`
+    (`(2 : ℝ) ∉ chshScaledInterval m (19 / 10)`), with `19 / 10`-sigma lower-edge margins `6843 / 100000`
+    for `storz_chsh` and `1 / 25` for `hensen2015`;
+    (3) `storz_chsh` and `hensen2015` satisfy tight bilateral `.consistentWith` witnesses. -/
+theorem chsh_pred_scaled_sq_diff_matches_derived :
+    (∀ (m : Measurement) (k : ℝ),
+      ((m.value : ℝ) + k * m.uncertainty) ^ 2 - ((m.value : ℝ) - k * m.uncertainty) ^ 2 =
+        4 * k * m.value * m.uncertainty ∧
+      (((m.value : ℝ) - k * m.uncertainty) + ((m.value : ℝ) + k * m.uncertainty)) / 2 =
+        m.value) ∧
+    (∀ m ∈ chshPredictionCorpus, (2 : ℝ) ∉ chshScaledInterval m (19 / 10)) ∧
+    ((storz_chsh.value : ℝ) - (19 / 10) * storz_chsh.uncertainty) - 2 = 6843 / 100000 ∧
+    ((hensen2015.value : ℝ) - (19 / 10) * hensen2015.uncertainty) - 2 = 1 / 25 ∧
+    storz_chsh.consistentWith (Set.Icc (20714 / 10000 : ℝ) (20780 / 10000)) ∧
+    hensen2015.consistentWith (Set.Icc (222 / 100 : ℝ) (262 / 100)) := by
+  refine ⟨fun m k => ⟨by ring, by ring⟩, ?_,
+    by norm_num [storz_chsh],
+    by norm_num [hensen2015],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [storz_chsh]) (by norm_num [storz_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hensen2015]) (by norm_num [hensen2015])⟩
+  intro m hm
+  simp only [chshScaledInterval, Set.mem_Icc, chshPredictionCorpus, chshCorpus,
+    List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hm ⊢
+  rcases hm with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) | (rfl | rfl) <;>
+    norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+      zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh,
+      hensen2015, storz_chsh]
+
+/-- **Derived sixth-power Tsirelson ceiling `‖chshOp‖⁶ = 512`, 10-node sixth-power corridor, and superconducting nesting
+    (`chsh_pred_ten_node_sixth_matches_derived`):**
+    (1) `‖chshOp‖ ^ 6 = 512` and for every `m ∈ chshPredictionCorpus`,
+    `(m.value : ℝ) ^ 6 ∈ Set.Ioo (2 ^ 6) (‖chshOp‖ ^ 6)`;
+    (2) the superconducting critical-radius difference between `ansmann2009_chsh` (`244`) and `storz_chsh`
+    (`249 / 11`) equals `2435 / 11`, and `chshScaledInterval ansmann2009_chsh 1 ⊆ chshScaledInterval storz_chsh 1`;
+    (3) `ansmann2009_chsh` and `weihs1998_chsh` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem chsh_pred_ten_node_sixth_matches_derived :
+    ‖Quantum.PauliCHSH.chshOp‖ ^ 6 = 512 ∧
+    (∀ m ∈ chshPredictionCorpus,
+      (m.value : ℝ) ^ 6 ∈ Set.Ioo ((2 : ℝ) ^ 6) (‖Quantum.PauliCHSH.chshOp‖ ^ 6)) ∧
+    (((ansmann2009_chsh.value : ℝ) - 2) / ansmann2009_chsh.uncertainty) -
+      (((storz_chsh.value : ℝ) - 2) / storz_chsh.uncertainty) = 2435 / 11 ∧
+    chshScaledInterval ansmann2009_chsh 1 ⊆ chshScaledInterval storz_chsh 1 ∧
+    ansmann2009_chsh.consistentWith (Set.Icc (20729 / 10000 : ℝ) (20735 / 10000)) ∧
+    weihs1998_chsh.consistentWith (Set.Icc (271 / 100 : ℝ) (275 / 100)) := by
+  have hsq8 : ‖Quantum.PauliCHSH.chshOp‖ ^ 2 = 8 := by
+    rw [Quantum.PauliCHSH.chsh_pauli_norm]
+    have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    nlinarith [h2]
+  have h6 : ‖Quantum.PauliCHSH.chshOp‖ ^ 6 = 512 := by
+    linear_combination (‖Quantum.PauliCHSH.chshOp‖ ^ 4 + 8 * ‖Quantum.PauliCHSH.chshOp‖ ^ 2 + 64) * hsq8
+  refine ⟨h6, ?_,
+    by norm_num [ansmann2009_chsh, storz_chsh],
+    ?_,
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [ansmann2009_chsh]) (by norm_num [ansmann2009_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [weihs1998_chsh]) (by norm_num [weihs1998_chsh])⟩
+  · intro m hm
+    rw [h6, Set.mem_Ioo]
+    simp only [chshPredictionCorpus, chshCorpus, List.mem_append, List.mem_cons,
+      List.not_mem_nil, or_false] at hm
+    rcases hm with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) | (rfl | rfl) <;>
+      (constructor <;> norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh,
+        hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh,
+        hensen2015, storz_chsh])
+  · intro x hx
+    simp only [chshScaledInterval, Set.mem_Icc, ansmann2009_chsh, storz_chsh] at hx ⊢
+    constructor <;> linarith [hx.1, hx.2]
+
 #check chsh_pred_critical_radius_lhv_and_sq_ceiling_matches_derived
 #check chsh_pred_cauchy_schwarz_and_unit_scale_matches_derived
 #check chsh_pred_three_halves_radius_and_nesting_matches_derived
@@ -574,6 +650,8 @@ theorem chsh_pred_critical_radius_gap_and_ten_node_normalized_sq_matches_derived
 #check chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived
 #check chsh_pred_seven_quarters_radius_and_superconducting_separation_matches_derived
 #check chsh_pred_critical_radius_gap_and_ten_node_normalized_sq_matches_derived
+#check chsh_pred_scaled_sq_diff_matches_derived
+#check chsh_pred_ten_node_sixth_matches_derived
 
 assert_no_sorry chsh_pred_pauli_observables_matches_derived
 assert_no_sorry chsh_pred_sharp_radius_window_matches_derived
@@ -589,6 +667,8 @@ assert_no_sorry chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_de
 assert_no_sorry chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived
 assert_no_sorry chsh_pred_seven_quarters_radius_and_superconducting_separation_matches_derived
 assert_no_sorry chsh_pred_critical_radius_gap_and_ten_node_normalized_sq_matches_derived
+assert_no_sorry chsh_pred_scaled_sq_diff_matches_derived
+assert_no_sorry chsh_pred_ten_node_sixth_matches_derived
 assert_pure_kernel chsh_pred_pauli_observables_matches_derived
 assert_pure_kernel chsh_pred_sharp_radius_window_matches_derived
 assert_pure_kernel chsh_pred_loophole_free_endpoints_matches_derived
@@ -603,5 +683,7 @@ assert_pure_kernel chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches
 assert_pure_kernel chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived
 assert_pure_kernel chsh_pred_seven_quarters_radius_and_superconducting_separation_matches_derived
 assert_pure_kernel chsh_pred_critical_radius_gap_and_ten_node_normalized_sq_matches_derived
+assert_pure_kernel chsh_pred_scaled_sq_diff_matches_derived
+assert_pure_kernel chsh_pred_ten_node_sixth_matches_derived
 
 end PhysProof

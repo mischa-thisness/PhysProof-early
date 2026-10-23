@@ -1145,6 +1145,73 @@ theorem cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived
   · unfold cmbench_w20_singleGapMetalRatio
     simp only [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
 
+/-! ## Session 1010: Graphene Dirac channel-conductance ratios (`2N+1`, `4N+2`, `1/3`, `3/5`) and Sn–Al squared-gap sum identity (`58829/2500`) derived bridges -/
+
+/-- **Graphene Dirac channel-conductance quantum ratios (`2N + 1`, `4N + 2`) & adjacent plateau conductance ratios (`1/3`, `3/5`) derived bridge
+    (`cmbench_w32_dirac_ratio_matches_derived`):**
+    1. For every `N : ℕ`,
+       `cmbench_w28_grapheneChannelConductance_S N / cmbench_w12_elementaryConductanceQuantum_S = 2 * (N : ℝ) + 1`
+       and `cmbench_w28_grapheneChannelConductance_S N / cmbench_w24_singleChannelConductanceQuantum_S = 4 * (N : ℝ) + 2`;
+    2. Across the `N = 0, 1, 2` (`ν = 2, 6, 10`) Dirac plateaus, the adjacent conductance ratios are
+       `cmbench_w28_grapheneChannelConductance_S 0 / cmbench_w28_grapheneChannelConductance_S 1 = 1 / 3`
+       and `cmbench_w28_grapheneChannelConductance_S 1 / cmbench_w28_grapheneChannelConductance_S 2 = 3 / 5`;
+    3. Both `JosephsonKJTest` and `VonKlitzingRKTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w32_dirac_ratio_matches_derived :
+    (∀ N : ℕ,
+      cmbench_w28_grapheneChannelConductance_S N /
+        cmbench_w12_elementaryConductanceQuantum_S = 2 * (N : ℝ) + 1 ∧
+      cmbench_w28_grapheneChannelConductance_S N /
+        cmbench_w24_singleChannelConductanceQuantum_S = 4 * (N : ℝ) + 2) ∧
+    cmbench_w28_grapheneChannelConductance_S 0 /
+      cmbench_w28_grapheneChannelConductance_S 1 = 1 / 3 ∧
+    cmbench_w28_grapheneChannelConductance_S 1 /
+      cmbench_w28_grapheneChannelConductance_S 2 = 3 / 5 ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) := by
+  have hrk : vonKlitzingConstantOhm ≠ 0 := by
+    unfold vonKlitzingConstantOhm; norm_num
+  refine ⟨?_, ?_, ?_, josephsonKJTest_consistent, vonKlitzingRKTest_consistent⟩
+  · intro N
+    unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w12_elementaryConductanceQuantum_S
+      cmbench_w24_singleChannelConductanceQuantum_S
+    refine ⟨?_, ?_⟩
+    · field_simp [hrk]
+      ring
+    · field_simp [hrk]
+  · unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w24_singleChannelConductanceQuantum_S vonKlitzingConstantOhm
+    norm_num
+  · unfold cmbench_w28_grapheneChannelConductance_S
+      cmbench_w24_singleChannelConductanceQuantum_S vonKlitzingConstantOhm
+    norm_num
+
+/-- **Sn–Al squared BCS gap-ratio sum (`3.46² + 3.40² = 58829/2500`) & universal BCS squared-sum excess (`∈ [1.24, 1.55]`) derived bridge
+    (`cmbench_w32_tin_al_sum_matches_derived`):**
+    1. The sum of squares of the Sn and Al BCS gap ratios decomposes as
+       `(bcs_ratio_tin.value : ℝ) ^ 2 + (bcs_ratio_aluminum.value : ℝ) ^ 2 = 2 * cmbench_w28_tinAlGeometricProduct + ((bcs_ratio_tin.value : ℝ) - (bcs_ratio_aluminum.value : ℝ)) ^ 2 = 58829 / 2500`;
+    2. Twice the universal squared BCS gap ratio `2 * cmbench_w24_bcsSquaredGapRatio` exceeds this sum by an amount in `Set.Icc (124 / 100 : ℝ) (155 / 100)`;
+    3. Both `BCSRatioTinTest` and `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w32_tin_al_sum_matches_derived :
+    (bcs_ratio_tin.value : ℝ) ^ 2 + (bcs_ratio_aluminum.value : ℝ) ^ 2 =
+      2 * cmbench_w28_tinAlGeometricProduct +
+        ((bcs_ratio_tin.value : ℝ) - (bcs_ratio_aluminum.value : ℝ)) ^ 2 ∧
+    (bcs_ratio_tin.value : ℝ) ^ 2 + (bcs_ratio_aluminum.value : ℝ) ^ 2 = 58829 / 2500 ∧
+    2 * cmbench_w24_bcsSquaredGapRatio -
+      ((bcs_ratio_tin.value : ℝ) ^ 2 + (bcs_ratio_aluminum.value : ℝ) ^ 2) ∈
+      Set.Icc (124 / 100 : ℝ) (155 / 100) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) := by
+  have hsq := cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived.2.1
+  rw [Set.mem_Icc] at hsq
+  have hsum : (bcs_ratio_tin.value : ℝ) ^ 2 + (bcs_ratio_aluminum.value : ℝ) ^ 2 = 58829 / 2500 := by
+    simp only [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
+  refine ⟨?_, hsum, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent⟩
+  · unfold cmbench_w28_tinAlGeometricProduct
+    ring
+  · rw [hsum, Set.mem_Icc]
+    exact ⟨by linarith [hsq.1], by linarith [hsq.2]⟩
+
 #check cmbench_w12_elementaryConductanceQuantum_S
 #check cmbench_w12_bcsSingleQuasiparticleRatio
 #check cmbench_w12_bcsMeanTinAlRatio
@@ -1164,6 +1231,8 @@ theorem cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived
 #check cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived
 #check cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived
 #check cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived
+#check cmbench_w32_dirac_ratio_matches_derived
+#check cmbench_w32_tin_al_sum_matches_derived
 
 assert_pure_kernel bcs_weak_coupling_band_matches_derived
 assert_pure_kernel josephson_KJ_band_matches_derived
@@ -1180,6 +1249,8 @@ assert_pure_kernel cmbench_w24_single_channel_conductance_and_metrology_flux_rat
 assert_pure_kernel cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived
 assert_pure_kernel cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived
 assert_pure_kernel cmbench_w28_tin_al_am_gm_identity_and_bcs_squared_excess_matches_derived
+assert_pure_kernel cmbench_w32_dirac_ratio_matches_derived
+assert_pure_kernel cmbench_w32_tin_al_sum_matches_derived
 
 end PhysProof
 

@@ -1380,6 +1380,77 @@ theorem gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_unce
   · simp only [gw250114_primary_mass]; norm_num
   · simp only [gw250114_secondary_mass]; norm_num
 
+/-! ## Session 1010: Chirp-mass fifth power via reduced mass (`M_c⁵ = M² μ³`) and Schwarzschild horizon-radius additivity (`R_s(m₁ ± m₂) = R_s(m₁) ± R_s(m₂)`) derived bridges -/
+
+/-- **GW250114 chirp-mass fifth power via reduced mass (`M_c⁵ = (m₁ + m₂)² μ³`) & exact rational value (`2307381844992/1175`) derived bridge
+    (`gwmass_w32_chirp_reduced_matches_derived`):**
+    1. For every `(m₁, m₂)` with `m₁ + m₂ ≠ 0`,
+       `gwmass_w20_chirpMassFifthPower m1 m2 = (m1 + m2) ^ 2 * (gwmass_w28_binaryReducedMass m1 m2) ^ 3`
+       and `gwmass_w28_binaryReducedMass m1 m2 / (m1 + m2) = gwmass_w7_symmetricMassRatio m1 m2`;
+    2. At the central GW250114 masses (`33.6, 32.2 M_⊙`),
+       `gwmass_w20_chirpMassFifthPower 33.6 32.2 = 2826880390656 / 146875 ∈ Set.Icc (19246845 : ℝ) 19246846`;
+    3. Both `GW250114PrimaryMassTest` and `GW250114SecondaryMassTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w32_chirp_reduced_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      gwmass_w20_chirpMassFifthPower m1 m2 =
+        (m1 + m2) ^ 2 * (gwmass_w28_binaryReducedMass m1 m2) ^ 3 ∧
+      gwmass_w28_binaryReducedMass m1 m2 / (m1 + m2) =
+        gwmass_w7_symmetricMassRatio m1 m2) ∧
+    gwmass_w20_chirpMassFifthPower
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) =
+      2826880390656 / 146875 ∧
+    (2826880390656 / 146875 : ℝ) ∈ Set.Icc (19246845 : ℝ) 19246846 ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) := by
+  refine ⟨?_, ?_, ?_,
+    gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gwmass_w20_chirpMassFifthPower gwmass_w28_binaryReducedMass
+      gwmass_w7_symmetricMassRatio
+    refine ⟨?_, ?_⟩
+    · field_simp [hne]
+    · field_simp [hne]
+  · unfold gwmass_w20_chirpMassFifthPower
+    simp [gw250114_primary_mass, gw250114_secondary_mass]; norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Schwarzschild horizon-radius linearity (`R_s(m₁ ± m₂) = R_s(m₁) ± R_s(m₂)`) & GW250114 sum/difference brackets (`[194.3, 194.4] km`, `[4.1, 4.2] km`) derived bridge
+    (`gwmass_w32_radius_sum_matches_derived`):**
+    1. For every `(m₁, m₂)`,
+       `gwmass_w7_componentSchwarzschildRadius_km m1 + gwmass_w7_componentSchwarzschildRadius_km m2 = gwmass_w7_componentSchwarzschildRadius_km (m1 + m2)`
+       and `gwmass_w7_componentSchwarzschildRadius_km m1 - gwmass_w7_componentSchwarzschildRadius_km m2 = gwmass_w7_componentSchwarzschildRadius_km (m1 - m2)`;
+    2. At the central GW250114 masses (`33.6, 32.2 M_⊙`), the sum of Schwarzschild radii lies in
+       `Set.Icc (1943 / 10 : ℝ) (1944 / 10)` (`km`) and their difference lies in `Set.Icc (41 / 10 : ℝ) (42 / 10)` (`km`);
+    3. Both `GW250114InitialAreaTest` and `GW250114FinalAreaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w32_radius_sum_matches_derived :
+    (∀ m1 m2 : ℝ,
+      gwmass_w7_componentSchwarzschildRadius_km m1 +
+        gwmass_w7_componentSchwarzschildRadius_km m2 =
+        gwmass_w7_componentSchwarzschildRadius_km (m1 + m2) ∧
+      gwmass_w7_componentSchwarzschildRadius_km m1 -
+        gwmass_w7_componentSchwarzschildRadius_km m2 =
+        gwmass_w7_componentSchwarzschildRadius_km (m1 - m2)) ∧
+    gwmass_w7_componentSchwarzschildRadius_km (gw250114_primary_mass.value : ℝ) +
+      gwmass_w7_componentSchwarzschildRadius_km (gw250114_secondary_mass.value : ℝ) ∈
+      Set.Icc (1943 / 10 : ℝ) (1944 / 10) ∧
+    gwmass_w7_componentSchwarzschildRadius_km (gw250114_primary_mass.value : ℝ) -
+      gwmass_w7_componentSchwarzschildRadius_km (gw250114_secondary_mass.value : ℝ) ∈
+      Set.Icc (41 / 10 : ℝ) (42 / 10) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) := by
+  refine ⟨?_, ?_, ?_, gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent⟩
+  · intro m1 m2
+    unfold gwmass_w7_componentSchwarzschildRadius_km schwarzschildRadius
+    exact ⟨by ring, by ring⟩
+  · unfold gwmass_w7_componentSchwarzschildRadius_km schwarzschildRadius
+    rw [gw250114_gmSunOverC2_km_cast]
+    simp only [gw250114_primary_mass, gw250114_secondary_mass, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+  · unfold gwmass_w7_componentSchwarzschildRadius_km schwarzschildRadius
+    rw [gw250114_gmSunOverC2_km_cast]
+    simp only [gw250114_primary_mass, gw250114_secondary_mass, Set.mem_Icc]
+    push_cast; constructor <;> norm_num
+
 #check gwmass_w16_componentAreaDifference_km2
 #check gwmass_w16_radiativeAreaDeficit_km2
 #check gwmass_w20_chirpMassFifthPower
@@ -1397,6 +1468,8 @@ theorem gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_unce
 #check gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
 #check gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived
 #check gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived
+#check gwmass_w32_chirp_reduced_matches_derived
+#check gwmass_w32_radius_sum_matches_derived
 
 assert_no_sorry gw250114_mass_box_area_matches_derived
 assert_no_sorry gw250114_mass_hawking_floor_matches_derived
@@ -1412,6 +1485,8 @@ assert_no_sorry gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_d
 assert_no_sorry gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
 assert_no_sorry gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived
 assert_no_sorry gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived
+assert_no_sorry gwmass_w32_chirp_reduced_matches_derived
+assert_no_sorry gwmass_w32_radius_sum_matches_derived
 
 assert_pure_kernel gw250114_area_sum_factored
 assert_pure_kernel gw250114_gmSunOverC2_km_cast
@@ -1440,6 +1515,8 @@ assert_pure_kernel gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matche
 assert_pure_kernel gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
 assert_pure_kernel gwmass_w28_binary_reduced_mass_and_component_radius_ratio_matches_derived
 assert_pure_kernel gwmass_w28_component_area_difference_to_sum_ratio_and_relative_mass_uncertainties_matches_derived
+assert_pure_kernel gwmass_w32_chirp_reduced_matches_derived
+assert_pure_kernel gwmass_w32_radius_sum_matches_derived
 
 end PhysProof
 

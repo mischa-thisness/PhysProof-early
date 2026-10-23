@@ -624,6 +624,69 @@ theorem empirical_discharge_s1006_weighted_band_closure_and_demo_2sigma_slacks_m
     unfold Measurement.withinBandQ at hband
     exact ⟨by linarith [hband.1], by linarith [hband.2]⟩
 
+/-- **Fifteen-sixteenths / one-sixteenth interior 1σ points satisfy `claim` and `demoMeasurement` `2σ` corner ratio (`141 / 101`) and product (`14241 / 2500`) match derived bounds.**
+    Proves that `(15 / 16) * v + (1 / 16) * (v ± σ)` lie inside `[c.lo, c.hi]` and satisfy `claim`
+    for every `c : EmpiricalDischarge claim`, and evaluates the `2σ` corner ratio (`141 / 101`)
+    and product (`14241 / 2500`) of `demoMeasurement` alongside `demoCertificate.discharge`. -/
+theorem ed_s1010_sixteenth_claim_matches_derived :
+    (∀ (claim : ℚ → Prop) (c : EmpiricalDischarge claim),
+      c.lo ≤ (15 / 16) * c.datum.value +
+        (1 / 16) * (c.datum.value - c.datum.uncertainty) ∧
+      (15 / 16) * c.datum.value +
+        (1 / 16) * (c.datum.value + c.datum.uncertainty) ≤ c.hi ∧
+      claim ((15 / 16) * c.datum.value +
+        (1 / 16) * (c.datum.value - c.datum.uncertainty)) ∧
+      claim ((15 / 16) * c.datum.value +
+        (1 / 16) * (c.datum.value + c.datum.uncertainty))) ∧
+    (demoMeasurement.value + 2 * demoMeasurement.uncertainty) /
+      (demoMeasurement.value - 2 * demoMeasurement.uncertainty) = 141 / 101 ∧
+    (demoMeasurement.value - 2 * demoMeasurement.uncertainty) *
+      (demoMeasurement.value + 2 * demoMeasurement.uncertainty) = 14241 / 2500 ∧
+    (2 : ℚ) ≤ demoMeasurement.value := by
+  refine ⟨?_,
+          by unfold demoMeasurement; norm_num,
+          by unfold demoMeasurement; norm_num,
+          demoCertificate.discharge⟩
+  intro claim c
+  have hband := c.evidence
+  unfold Measurement.withinBandQ at hband
+  have hpos := c.resolved
+  refine ⟨by linarith [hband.1, hband.2, hpos],
+          by linarith [hband.1, hband.2, hpos],
+          c.derivation _ (by linarith [hband.1, hband.2, hpos])
+            (by linarith [hband.1, hband.2, hpos]),
+          c.derivation _ (by linarith [hband.1, hband.2, hpos])
+            (by linarith [hband.1, hband.2, hpos])⟩
+
+/-- **Outward band-dilation monotonicity of `withinBandQ`, two-sided `2σ` window span lower bound, and `demoCertificate` `2σ` slack ratio (`9`) and product (`9 / 2500`) match derived bounds.**
+    Proves that `0 ≤ δ₁ → 0 ≤ δ₂ → m.withinBandQ k lo hi → m.withinBandQ k (lo - δ₁) (hi + δ₂)`,
+    that `2 * c.datum.uncertainty ≤ (c.datum.value - c.lo) + (c.hi - c.datum.value)`, and pins
+    the ratio (`9`) and product (`9 / 2500`) of the upper and lower `2σ` interior slacks of
+    `demoMeasurement` inside `[demoCertificate.lo, demoCertificate.hi]`. -/
+theorem ed_s1010_band_dilation_matches_derived :
+    (∀ (m : Measurement) (k lo hi δ₁ δ₂ : ℚ),
+      0 ≤ δ₁ → 0 ≤ δ₂ → m.withinBandQ k lo hi →
+      m.withinBandQ k (lo - δ₁) (hi + δ₂)) ∧
+    (∀ (claim : ℚ → Prop) (c : EmpiricalDischarge claim),
+      2 * c.datum.uncertainty ≤ (c.datum.value - c.lo) + (c.hi - c.datum.value)) ∧
+    (demoCertificate.hi - (demoMeasurement.value + 2 * demoMeasurement.uncertainty)) /
+      ((demoMeasurement.value - 2 * demoMeasurement.uncertainty) - demoCertificate.lo) = 9 ∧
+    ((demoMeasurement.value - 2 * demoMeasurement.uncertainty) - demoCertificate.lo) *
+      (demoCertificate.hi - (demoMeasurement.value + 2 * demoMeasurement.uncertainty)) =
+      9 / 2500 ∧
+    (2 : ℚ) ≤ demoMeasurement.value := by
+  refine ⟨?_, ?_,
+          by unfold demoCertificate demoMeasurement; norm_num,
+          by unfold demoCertificate demoMeasurement; norm_num,
+          demoCertificate.discharge⟩
+  · intro m k lo hi δ₁ δ₂ hδ₁ hδ₂ h
+    unfold Measurement.withinBandQ at h ⊢
+    exact ⟨by linarith [h.1], by linarith [h.2]⟩
+  · intro claim c
+    have hband := c.evidence
+    unfold Measurement.withinBandQ at hband
+    linarith [hband.1, hband.2]
+
 #check @empirical_discharge_window_consistency_matches_derived
 #check @empirical_discharge_k_sigma_monotonicity_matches_derived
 #check @empirical_discharge_demo_certificate_matches_derived
@@ -639,6 +702,8 @@ theorem empirical_discharge_s1006_weighted_band_closure_and_demo_2sigma_slacks_m
 #check @empirical_discharge_s1002_band_intersection_and_demo_midpoint_offset_matches_derived
 #check @empirical_discharge_s1006_seventh_eighths_convex_claims_and_demo_corner_products_matches_derived
 #check @empirical_discharge_s1006_weighted_band_closure_and_demo_2sigma_slacks_matches_derived
+#check @ed_s1010_sixteenth_claim_matches_derived
+#check @ed_s1010_band_dilation_matches_derived
 
 end PhysProof
 
@@ -665,6 +730,8 @@ assert_no_sorry empirical_discharge_s1002_quarter_eighth_convex_claims_and_demo_
 assert_no_sorry empirical_discharge_s1002_band_intersection_and_demo_midpoint_offset_matches_derived
 assert_no_sorry empirical_discharge_s1006_seventh_eighths_convex_claims_and_demo_corner_products_matches_derived
 assert_no_sorry empirical_discharge_s1006_weighted_band_closure_and_demo_2sigma_slacks_matches_derived
+assert_no_sorry ed_s1010_sixteenth_claim_matches_derived
+assert_no_sorry ed_s1010_band_dilation_matches_derived
 assert_pure_kernel Measurement.withinBandQ_one_iff
 assert_pure_kernel Measurement.consistentWith_of_withinBandQ_enclosure
 assert_pure_kernel EmpiricalDischarge.discharge
@@ -684,5 +751,7 @@ assert_pure_kernel empirical_discharge_s1002_quarter_eighth_convex_claims_and_de
 assert_pure_kernel empirical_discharge_s1002_band_intersection_and_demo_midpoint_offset_matches_derived
 assert_pure_kernel empirical_discharge_s1006_seventh_eighths_convex_claims_and_demo_corner_products_matches_derived
 assert_pure_kernel empirical_discharge_s1006_weighted_band_closure_and_demo_2sigma_slacks_matches_derived
+assert_pure_kernel ed_s1010_sixteenth_claim_matches_derived
+assert_pure_kernel ed_s1010_band_dilation_matches_derived
 end PhysProof
 -- ============================================================

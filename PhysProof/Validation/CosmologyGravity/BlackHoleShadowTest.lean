@@ -1491,6 +1491,69 @@ theorem bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncer
   · unfold bhshad_w28_extremalKerrShadowDiameter; simp [sgra_theta_g]; norm_num
   · simp [kerr_shadow_radius_coefficient]; norm_num
 
+/-! ## Session 1010: Extremal-Kerr squared-shadow deficit (`(396/25) θ_g²`) and cross-source mean inferred Bardeen coefficient (`41209/7790`) derived bridges -/
+
+/-- **Extremal-Kerr squared diameter (`(144/25) d_+²`) & spin-corridor squared-area span (`(396/25) θ_g²`) derived bridge
+    (`bhshad_w32_extremal_sq_matches_derived`):**
+    1. For every `theta_g : ℝ`, `(bhshad_w28_extremalKerrShadowDiameter theta_g) ^ 2 = (144 / 25 : ℝ) * bhshad_w24_squaredUnlensedHorizon_uas2 theta_g`
+       and `bhshad_w12_squaredShadowDiameter_uas2 theta_g - (bhshad_w28_extremalKerrShadowDiameter theta_g) ^ 2 = (396 / 25 : ℝ) * theta_g ^ 2`;
+    2. At M87\* (`3.8 μas`), this squared-shadow spin span equals `142956 / 625 ∈ Set.Icc (228 : ℝ) 229`;
+    3. Both `EHTM872019Test` and `EHTSgrA2022Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w32_extremal_sq_matches_derived :
+    (∀ theta_g : ℝ,
+      (bhshad_w28_extremalKerrShadowDiameter theta_g) ^ 2 =
+        (144 / 25 : ℝ) * bhshad_w24_squaredUnlensedHorizon_uas2 theta_g ∧
+      bhshad_w12_squaredShadowDiameter_uas2 theta_g -
+        (bhshad_w28_extremalKerrShadowDiameter theta_g) ^ 2 =
+        (396 / 25 : ℝ) * theta_g ^ 2) ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) -
+      (bhshad_w28_extremalKerrShadowDiameter (m87_theta_g : ℝ)) ^ 2 = 142956 / 625 ∧
+    (142956 / 625 : ℝ) ∈ Set.Icc (228 : ℝ) 229 ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have h108 := bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived.1
+  have hsq : ∀ theta_g : ℝ,
+      (bhshad_w28_extremalKerrShadowDiameter theta_g) ^ 2 =
+        (144 / 25 : ℝ) * bhshad_w24_squaredUnlensedHorizon_uas2 theta_g ∧
+      bhshad_w12_squaredShadowDiameter_uas2 theta_g -
+        (bhshad_w28_extremalKerrShadowDiameter theta_g) ^ 2 =
+        (396 / 25 : ℝ) * theta_g ^ 2 := by
+    intro theta_g
+    rw [h108 theta_g]
+    unfold bhshad_w28_extremalKerrShadowDiameter bhshad_w24_squaredUnlensedHorizon_uas2
+      bhshad_w12_unlensedHorizonDiameter
+    exact ⟨by ring, by ring⟩
+  refine ⟨hsq, ?_, ?_, ehtM872019Test_consistent, ehtSgrA2022Test_consistent⟩
+  · rw [(hsq (m87_theta_g : ℝ)).2]; simp [m87_theta_g]; norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Cross-source mean inferred Bardeen shadow-radius coefficient (`41209/7790 ∈ [5.28, 5.30]`) & EHT relative uncertainties (`1/14`, `23/518`) derived bridge
+    (`bhshad_w32_bardeen_mean_matches_derived`):**
+    1. The arithmetic mean of the central M87\* (`105/19`) and Sgr A\* (`1036/205`) inferred Bardeen shadow-radius coefficients is
+       `41209 / 7790 ∈ Set.Icc (528 / 100 : ℝ) (530 / 100)`;
+    2. The relative 1σ uncertainties of `eht_m87_2019_ring_diameter_uas` and `eht_sgr_a_2022_ring_diameter_uas` are `1 / 14` and `23 / 518`;
+    3. `KerrShadowCoefficientTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem bhshad_w32_bardeen_mean_matches_derived :
+    (bhshad_w16_inferredBardeenCoeff
+        (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) +
+      bhshad_w16_inferredBardeenCoeff
+        (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) (sgra_theta_g : ℝ)) / 2 =
+      41209 / 7790 ∧
+    (41209 / 7790 : ℝ) ∈ Set.Icc (528 / 100 : ℝ) (530 / 100) ∧
+    (eht_m87_2019_ring_diameter_uas.uncertainty : ℝ) /
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) = 1 / 14 ∧
+    (eht_sgr_a_2022_ring_diameter_uas.uncertainty : ℝ) /
+      (eht_sgr_a_2022_ring_diameter_uas.value : ℝ) = 23 / 518 ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) := by
+  refine ⟨?_, ?_, ?_, ?_, kerrShadowCoefficientTest_consistent⟩
+  · unfold bhshad_w16_inferredBardeenCoeff
+    simp [eht_m87_2019_ring_diameter_uas, m87_theta_g,
+      eht_sgr_a_2022_ring_diameter_uas, sgra_theta_g]
+    norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+  · simp [eht_m87_2019_ring_diameter_uas]; norm_num
+  · simp [eht_sgr_a_2022_ring_diameter_uas]; norm_num
+
 #check bhshad_w16_inferredBardeenCoeff
 #check bhshad_w16_shadowExcessOverHorizon
 #check bhshad_w20_kerrSpinDiameterWindow
@@ -1507,6 +1570,8 @@ theorem bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncer
 #check bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived
 #check bhshad_w28_squared_bardeen_residual_and_sgra_exact_rational_offset_matches_derived
 #check bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncertainty_matches_derived
+#check bhshad_w32_extremal_sq_matches_derived
+#check bhshad_w32_bardeen_mean_matches_derived
 
 assert_pure_kernel kerr_shadow_coefficient_matches_derived
 assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
@@ -1523,6 +1588,8 @@ assert_pure_kernel bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_
 assert_pure_kernel bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived
 assert_pure_kernel bhshad_w28_squared_bardeen_residual_and_sgra_exact_rational_offset_matches_derived
 assert_pure_kernel bhshad_w28_extremal_kerr_diameter_decomposition_and_coeff_relative_uncertainty_matches_derived
+assert_pure_kernel bhshad_w32_extremal_sq_matches_derived
+assert_pure_kernel bhshad_w32_bardeen_mean_matches_derived
 
 end PhysProof
 

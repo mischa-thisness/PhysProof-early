@@ -841,4 +841,67 @@ theorem h2026_s1006_residual_band_span_ratio_and_dirac_share_complement_matches_
 #check h2026_s1006_residual_band_span_ratio_and_dirac_share_complement_matches_derived
 assert_pure_kernel h2026_s1006_residual_band_span_ratio_and_dirac_share_complement_matches_derived
 
+/-- **Ritz-Rydberg `2→5→6` Balmer-gamma / Pfund-alpha cascade, `189 / 200` and `11 / 200` transition shares, and `3196751661797808 Hz` `1S–2S + 2S–6P` frequency sum match 2026 `2S–6P` spectroscopy.**
+    Proves that `rydbergTransition R 2 5 + rydbergTransition R 5 6 = rydbergTransition R 2 6`,
+    `rydbergTransition R 2 5 = (189 / 200) * rydbergTransition R 2 6`, and
+    `rydbergTransition R 5 6 = (11 / 200) * rydbergTransition R 2 6` for all `R : ℚ`, and pins
+    `hydrogen_1s_2s.value + hydrogen_2s_6p_2026.value = 3196751661797808` and
+    `hydrogen_2s_6p_2026.uncertainty - hydrogen_1s_2s.uncertainty = 469` alongside
+    `HydrogenCorrectionCertificate`. -/
+theorem h2026_s1010_2s5s6p_cascade_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 2 5 (by norm_num) (by norm_num) +
+        rydbergTransition R 5 6 (by norm_num) (by norm_num) =
+      rydbergTransition R 2 6 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 2 5 (by norm_num) (by norm_num) =
+        (189 / 200 : ℚ) * rydbergTransition R 2 6 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 5 6 (by norm_num) (by norm_num) =
+        (11 / 200 : ℚ) * rydbergTransition R 2 6 (by norm_num) (by norm_num)) ∧
+    hydrogen_1s_2s.value + hydrogen_2s_6p_2026.value = 3196751661797808 ∧
+    hydrogen_2s_6p_2026.uncertainty - hydrogen_1s_2s.uncertainty = 469 ∧
+    HydrogenCorrectionCertificate := by
+  refine ⟨?_, ?_, ?_,
+          by norm_num [hydrogen_1s_2s, hydrogen_2s_6p_2026],
+          by norm_num [hydrogen_2s_6p_2026, hydrogen_1s_2s],
+          hydrogen_correction_certificate⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+
+#check h2026_s1010_2s5s6p_cascade_matches_derived
+assert_pure_kernel h2026_s1010_2s5s6p_cascade_matches_derived
+
+/-- **Central Dirac share `(994 / 1000, 995 / 1000)` of the post-Bohr excess, exact `809298683 / 27 Hz` post-Dirac difference, and `491 Hz` uncertainty sum match 2026 `2S–6P` data.**
+    Brackets the central Dirac share `(144597696503 / 27) / (145406995186 / 27)` in
+    `(994 / 1000, 995 / 1000)`, pins `(145406995186 / 27) - 144597696503 / 27 = 809298683 / 27`,
+    and evaluates `hydrogen_2s_6p_2026.uncertainty + hydrogen_1s_2s.uncertainty = 491` alongside
+    `¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand` and `Hydrogen2026Certificate`. -/
+theorem h2026_s1010_dirac_share_matches_derived :
+    (994 / 1000 : ℝ) < (144597696503 / 27 : ℝ) / (145406995186 / 27) ∧
+    (144597696503 / 27 : ℝ) / (145406995186 / 27) < 995 / 1000 ∧
+    (145406995186 / 27 : ℝ) - 144597696503 / 27 = 809298683 / 27 ∧
+    hydrogen_2s_6p_2026.uncertainty + hydrogen_1s_2s.uncertainty = 491 ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand ∧
+    Hydrogen2026Certificate := by
+  refine ⟨by norm_num,
+          by norm_num,
+          by norm_num,
+          by norm_num [hydrogen_2s_6p_2026, hydrogen_1s_2s],
+          hydrogen2026_refutes_dirac_band,
+          hydrogen2026_certificate⟩
+
+#check h2026_s1010_dirac_share_matches_derived
+assert_pure_kernel h2026_s1010_dirac_share_matches_derived
+
 end PhysProof
