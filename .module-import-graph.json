@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T03:47:44.282263+00:00",
+  "generated": "2026-10-23T04:13:56.172292+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -106,9 +106,13 @@
     "PhysProof.Analysis.Polynomial.RationalComplexRootBounds",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay",
     "PhysProof.Analysis.SpectralGap.MeasureLogSobolev",
+    "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance",
+    "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression",
     "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
     "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
     "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+    "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus",
+    "PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM",
     "PhysProof.Analysis.SpectralTheory.PVMBridge",
     "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction",
     "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
@@ -121,6 +125,7 @@
     "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
     "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+    "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
     "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
@@ -147,6 +152,7 @@
     "PhysProof.Analysis.UnboundedOperator.DyadicFiltration",
     "PhysProof.Analysis.UnboundedOperator.HilleYosida",
     "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
+    "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2",
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
     "PhysProof.Analysis.UnboundedOperator.OffDiagOperator",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
@@ -615,10 +621,15 @@
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+    "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
+    "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+    "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
+    "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+    "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
     "PhysProof.Physics.Quantum.AharonovBohmInterference",
@@ -1537,6 +1548,26 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression",
+      "to": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
       "to": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness"
     },
@@ -1551,6 +1582,22 @@
     {
       "from": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus",
+      "to": "PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus",
+      "to": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.SpectralTheory.PVMBridge",
@@ -1667,6 +1714,14 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
+      "to": "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
@@ -1867,6 +1922,22 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
       "to": "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2",
+      "to": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2",
+      "to": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
@@ -5793,6 +5864,18 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
+      "to": "PhysProof.Physics.QFT.FreeField.MassShellLorentz"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
+      "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
       "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
     },
@@ -5803,6 +5886,10 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
       "to": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
+      "to": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -5894,6 +5981,58 @@
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
+      "to": "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
+      "to": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+      "to": "PhysProof.Physics.QFT.FreeField.ScalarField"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+      "to": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
+      "to": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
+      "to": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8810,18 +8949,18 @@
     }
   ],
   "stats": {
-    "node_count": 888,
-    "edge_count": 1979,
-    "external_count": 494,
-    "total_bytes": 28376943,
-    "avg_bytes_per_module": 31956.0,
+    "node_count": 899,
+    "edge_count": 2011,
+    "external_count": 499,
+    "total_bytes": 28500464,
+    "avg_bytes_per_module": 31702.4,
     "root_count": 152,
     "leaf_count": 58,
-    "max_fan_in": 333,
+    "max_fan_in": 340,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 23,
-      "Analysis": 142,
+      "Analysis": 148,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -8832,7 +8971,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 238,
+      "Physics": 243,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -8869,6 +9008,10 @@
         16
       ],
       [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        15
+      ],
+      [
         "Mathlib.Data.Real.StarOrdered",
         15
       ],
@@ -8881,12 +9024,12 @@
         15
       ],
       [
-        "Mathlib.Analysis.InnerProductSpace.Adjoint",
-        13
-      ],
-      [
         "Mathlib.Analysis.InnerProductSpace.StarOrder",
         12
+      ],
+      [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        11
       ],
       [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -8902,10 +9045,6 @@
       ],
       [
         "Mathlib.Algebra.Order.Ring.Star",
-        10
-      ],
-      [
-        "Mathlib.MeasureTheory.Function.L2Space",
         10
       ],
       [
@@ -9004,7 +9143,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        333
+        340
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9039,15 +9178,15 @@
         11
       ],
       [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        11
+      ],
+      [
         "PhysProof.Foundations.Awareness.PhysProof",
         10
       ],
       [
         "PhysProof.Validation.ParticleZooTest",
-        10
-      ],
-      [
-        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
         10
       ],
       [
@@ -9067,19 +9206,19 @@
         8
       ],
       [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        8
+      ],
+      [
+        "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+        8
+      ],
+      [
         "PhysProof.Analysis.UnboundedOperator.Adjoint",
         8
       ],
       [
         "PhysProof.Foundations.ItFromBit.GapDetector",
-        8
-      ],
-      [
-        "PhysProof.Foundations.ItFromBit.ItFromBit",
-        8
-      ],
-      [
-        "PhysProof.Validation.FundamentalConstantsTest",
         8
       ]
     ],
@@ -9090,7 +9229,7 @@
       ],
       [
         "PhysProof.Physics.QFT.FreeField.ScalarField",
-        21
+        22
       ],
       [
         "PhysProof.Targets.PregeometryTarget",
@@ -9185,7 +9324,6 @@
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
     "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
-    "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
     "PhysProof.Axioms.DegenerateStatements",
     "PhysProof.Bridge.QuantumInfoBridge",
     "PhysProof.Combinatorics.PlaneColoring.Bounds",
@@ -9277,6 +9415,7 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
+    "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombCharge",
