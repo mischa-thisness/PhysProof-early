@@ -1,0 +1,28 @@
+✖ [2326/2326] Building PhysProof.Algebra.LieGroup.OctonionAutomorphism (21s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean -o /home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/OctonionAutomorphism.olean -i /home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/OctonionAutomorphism.ilean -c /home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/OctonionAutomorphism.c --setup /home/mischa/.codex/worktrees/octonion-automorphism-nonabelian/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/OctonionAutomorphism.setup.json --json
+error: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:205:18: unsolved goals
+case a
+q r : ℍ
+⊢ -r.imJ + -q.imJ = -q.imJ + -r.imJ
+
+case a
+q r : ℍ
+⊢ -r.imK + -q.imK = -q.imK + -r.imK
+warning: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:214:16: declaration uses `sorry`
+warning: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:222:16: declaration uses `sorry`
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:259:0: PhysProof.Octonion.quaternionCycle_mul (q r : ℍ) : quaternionCycle (q * r) = quaternionCycle q * quaternionCycle r
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:260:0: PhysProof.Octonion.ofQuaternionAutomorphism (f : ℍ ≃ₗ[ℝ] ℍ) (hmul : ∀ (q r : ℍ), f (q * r) = f q * f r)
+  (hstar : ∀ (q : ℍ), f (star q) = star (f q)) : Aut
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:261:0: PhysProof.Octonion.not_commutative : ¬∀ (g h : Aut), g * h = h * g
+warning: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:266:16: declaration uses `sorry`
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:273:0: PhysProof.Octonion.finrank_space : Module.finrank ℝ Space = 8
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:274:0: PhysProof.Octonion.normSq_mul (x y : Space) : normSq (mul x y) = normSq x * normSq y
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:275:0: PhysProof.Octonion.automorphismSubgroup : Subgroup (Space →L[ℝ] Space)ˣ
+error: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:291:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionHalfTurn_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:293:0: assert_pure_kernel failed: 'PhysProof.Octonion.cycleAut_halfTurnAut_ne' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:294:0: assert_pure_kernel failed: 'PhysProof.Octonion.not_commutative' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:295:0: 'PhysProof.Octonion.not_commutative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.OctonionAutomorphism
+error: build failed
