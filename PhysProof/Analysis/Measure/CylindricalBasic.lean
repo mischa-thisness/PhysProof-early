@@ -209,8 +209,7 @@ marginals are the push-forwards `ν.map (ω ↦ (ω (f i))ᵢ)`; linear consiste
 def ofMeasure (ν : Measure (WeakDual ℝ E)) [IsProbabilityMeasure ν] :
     CylindricalMeasure E where
   marginal _ f := ν.map (WeakDual.evalAt f)
-  isProbabilityMeasure _ f :=
-    Measure.isProbabilityMeasure_map (WeakDual.measurable_evalAt f).aemeasurable
+  isProbabilityMeasure _ _ := inferInstance
   consistent f M := by
     rw [Measure.map_map (measurable_mulVec M) (WeakDual.measurable_evalAt f)]
     congr 1

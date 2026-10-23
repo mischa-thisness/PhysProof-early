@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "base_commit": "fae5aed3e2728d23c1c35e5cbf571f5071f35f75",
+  "scope": "Lean4.36 compatibility for four existing measure modules; statements and admissions preserved",
+  "build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Analysis.Measure.SignedRiesz",
+      "PhysProof.Analysis.Measure.CylindricalBasic",
+      "PhysProof.Analysis.Measure.Kolmogorov",
+      "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure"
+    ],
+    "exit_code": 0,
+    "jobs": 7657,
+    "log": "META/lean436-measure-port-2026-10-23/build01.log",
+    "log_sha256": "fb066310c44dcb9bd74554a1c26d983b74ecdeb2d446acf82a673dee62ab497c",
+    "toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "sources": [
+    {
+      "path": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "sha256": "8f894bd6cabcb8ddc72700860247c3b4f62ec6d64d37e275cd4d3f1f4c336a9b",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 58,
+      "assert_no_sorry_guards": 2,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+      "sha256": "d13a6386b0ed5cdef593a7b11450a73187d75196beb2cd60dcb8362fb6896f4f",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 23,
+      "assert_no_sorry_guards": 7,
+      "assert_pure_kernel_guards": 7
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "sha256": "eab019620f4312dcc1465e4ba7598e6d1a355549a820be56be02546baccb8669",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 23,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 3
+    },
+    {
+      "path": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "sha256": "77dfc8d3465d27156b7bba43090449377f01d279f95ebdeb558df39bc3c28bf3",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 32,
+      "assert_no_sorry_guards": 12,
+      "assert_pure_kernel_guards": 13
+    }
+  ],
+  "remaining": "Integrate with root-owned4.36pins, build combined project. Existing pure-kernel guards were executed; no new independent checker receipt for this batch."
+}

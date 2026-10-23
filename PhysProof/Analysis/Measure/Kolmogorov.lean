@@ -12,6 +12,7 @@ import Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
+import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Tactic
 import PhysProof.Util.AssertPureKernel
 
@@ -170,7 +171,7 @@ instance bitFamily_isProbabilityMeasure (e : E ≃ᵐ (ℕ → Bool))
     (A : Finset (I × ℕ)) : IsProbabilityMeasure (bitFamily e P A) :=
   by
     unfold bitFamily
-    exact Measure.isProbabilityMeasure_map (measurable_extract e A).aemeasurable
+    infer_instance
 
 /-- Consistent coordinate marginals induce consistent binary marginals. -/
 lemma bitFamily_projective (e : E ≃ᵐ (ℕ → Bool))
@@ -313,7 +314,7 @@ theorem projective_exists_of_cantor_equiv (e : E ≃ᵐ (ℕ → Bool))
     ∃ μ : ProbabilityMeasure (I → E),
       IsProjectiveLimit (α := fun _ : I => E) (μ : Measure (I → E)) P := by
   obtain ⟨μ, hμ⟩ := exists_bit_limit e P hP
-  refine ⟨μ.map (encodeEquiv e I).symm.measurable.aemeasurable, ?_⟩
+  refine ⟨μ.map (encodeEquiv e I).symm, ?_⟩
   exact decoded_isProjectiveLimit e P hP (μ : Measure _) hμ
 
 /-- Kolmogorov extension for real coordinates, without countability of the index set. -/

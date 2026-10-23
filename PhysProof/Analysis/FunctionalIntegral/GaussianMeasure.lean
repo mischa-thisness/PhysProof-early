@@ -381,7 +381,7 @@ instance gaussianMeasureOnH_isProbabilityMeasure
     (b : OrthonormalBasis ι ℝ H) (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
     IsProbabilityMeasure (gaussianMeasureOnH b m S) := by
   unfold gaussianMeasureOnH
-  exact Measure.isProbabilityMeasure_map b.repr.symm.continuous.aemeasurable
+  infer_instance
 
 open Matrix in
 /-- The matrix quadratic form `star x ⬝ᵥ (covarianceMatrix b cov) *ᵥ x`
