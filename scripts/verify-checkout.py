@@ -75,20 +75,47 @@ def run_step(name, command, root, output, env):
     return row
 
 
-def planned_steps(bootstrap=True):
+def checker_identity(root=ROOT):
+    """Record the bundled checker on new toolchains, or the legacy pinned helper."""
+    try:
+        lean = Path(subprocess.check_output(["elan", "which", "lean"], cwd=root, text=True).strip()).resolve()
+        checker = lean.parent / "leanchecker"
+        if checker.is_file():
+            return {"source": "toolchain-bundle", "binary": str(checker), "sha256": sha(checker),
+                    "toolchain": (root / "lean-toolchain").read_text().strip(),
+                    "available": os.access(checker, os.X_OK),
+                    "claim": "Bundled checker identity; does not by itself establish replay."}
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    directory = root / ".lake/lean4checker"
+    row = {"source": "legacy-helper", "expected_revision": (root / "scripts/lean4checker-revision").read_text().strip()}
+    if directory.is_dir():
+        row.update(actual_revision=git("rev-parse", "HEAD", root=directory), patch=git("diff", root=directory))
+    row["available"] = row.get("actual_revision") == row["expected_revision"]
+    return row
+
+
+def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None):
     steps = []
     if bootstrap:
         steps += [("mathlib-cache", ["lake", "exe", "cache", "get"]),
                   ("dashboard-install", ["npm", "ci", "--prefix", "dashboard"]),
                   ("tests-install", ["npm", "ci", "--prefix", "tests"])]
+    steps += [("build", ["bash", "scripts/lake-build.sh"])]
+    # Run while the checkout is still clean, before report-generating checks.
+    if kernel_manifest is not None:
+        if kernel_output is None:
+            raise ValueError("Kernel verification requires a receipt output directory")
+        steps += [("selected-kernels", ["python3", "scripts/verify-kernels.py", "--manifest",
+                                        str(kernel_manifest), "--output", str(kernel_output)])]
     return steps + [
-        ("build", ["bash", "scripts/lake-build.sh"]),
         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
         ("catalogue-scan", ["bash", "scripts/sorry-scan.sh"]),
         ("catalogue-classification", ["python3", "scripts/classify-proof-kind.py"]),
         ("integrity", ["make", "integrity"]),
         ("tooling-tests", ["python3", "tests/test-repository-maintenance.py"]),
         ("replay-wrapper-tests", ["bash", "tests/envcheck-wrapper-regression.sh"]),
+        ("kernel-wrapper-tests", ["python3", "tests/test-verify-kernels.py"]),
         ("docs-verifier", ["python3", "scripts/verify-docs-read.py", "--self-test"]),
         ("state-policy", ["python3", "scripts/repo_state.py", "--check"]),
         ("dashboard-build", ["npm", "run", "build", "--prefix", "dashboard"]),
@@ -102,6 +129,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--output", type=Path, required=True, help="new directory, preferably outside the clone")
     ap.add_argument("--skip-bootstrap", action="store_true", help="local rerun only; receipt records reuse")
+    ap.add_argument("--kernel-manifest", type=Path, help="also certify these selected theorem closures with all bundled kernels")
     args = ap.parse_args()
     out = args.output.resolve()
     if out == ROOT or ROOT in out.parents:
@@ -120,6 +148,8 @@ def main():
                                      "PUPPETEER_EXECUTABLE_PATH", "PUPPETEER_SKIP_DOWNLOAD")},
                "state_before": repo_state.inventory(),
                "claim": "Commands and exact source/dependency identity; not independent kernel replay. Integrity includes existing advisory checks."}
+    receipt["selected_kernel_verification"] = {"requested": args.kernel_manifest is not None,
+        "claim": "Separate optional receipt; acceptance covers only named theorem closures, never the whole project."}
     env = os.environ.copy()
     env.update(LAKE_NO_EMIT="1", LAKE_QUIET="1", GIT_TERMINAL_PROMPT="0",
                GIT_CONFIG_GLOBAL="/dev/null", GIT_CONFIG_NOSYSTEM="1")
@@ -135,16 +165,20 @@ def main():
             for name, command in [("lean-version", ["lean", "--version"]),
                                   ("node-version", ["node", "--version"]),
                                   ("npm-version", ["npm", "--version"]),
-                                  ("python-version", ["python3", "--version"])] + planned_steps(not args.skip_bootstrap):
+                                  ("python-version", ["python3", "--version"])] + planned_steps(
+                                      not args.skip_bootstrap,
+                                      args.kernel_manifest.resolve() if args.kernel_manifest else None,
+                                      out / "selected-kernels"):
                 receipt["steps"].append(run_step(name, command, ROOT, out, env))
             receipt["dependencies"] = dependencies()
-            checker = ROOT / ".lake/lean4checker"
-            receipt["checker"] = {"expected_revision": (ROOT / "scripts/lean4checker-revision").read_text().strip()}
-            if checker.is_dir():
-                receipt["checker"].update(actual_revision=git("rev-parse", "HEAD", root=checker),
-                                          patch=git("diff", root=checker))
-            if receipt["checker"].get("actual_revision") != receipt["checker"]["expected_revision"]:
-                receipt["errors"].append("Missing or mismatched replay-helper checkout.")
+            receipt["checker"] = checker_identity()
+            if not receipt["checker"]["available"]:
+                receipt["errors"].append("Missing bundled checker or mismatched legacy replay-helper checkout.")
+            if args.kernel_manifest:
+                kernel_receipt = out / "selected-kernels/receipt.json"
+                receipt["selected_kernel_verification"].update(
+                    receipt="selected-kernels/receipt.json", sha256=sha(kernel_receipt),
+                    result=json.loads(kernel_receipt.read_text()))
             if not all(p["matches_pin"] for p in receipt["dependencies"]):
                 receipt["errors"].append("Missing, dirty or mismatched dependency checkout.")
         except Exception as exc:
