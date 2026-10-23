@@ -1,0 +1,726 @@
+⚠ [6487/6813] Replayed PhysProof.Analysis.Polynomial.RationalComplexRootBounds
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Analysis.Polynomial.CauchyBound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Algebra.Polynomial.Reverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Analysis.Complex.Norm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.NumberTheory.Zsqrtd.GaussianInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean:149:0: PhysProof.RationalComplexRootBounds.norm_root_lt {p : ℂ[X]} {z : ℂ} {M l : ℝ} (hp : p ≠ 0) (hz : p.IsRoot z)
+  (hM : 0 ≤ M) (hl : 0 < l) (hc : ∀ (k : ℕ), ‖p.coeff k‖ ≤ M) (hlead : l ≤ ‖p.leadingCoeff‖) : ‖z‖ < M / l + 1
+info: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean:150:0: PhysProof.RationalComplexRootBounds.nonzero_root_lower_bound {p : ℂ[X]} {z : ℂ} {M l : ℝ} (hp : p ≠ 0) (hz : p.IsRoot z)
+  (hne : z ≠ 0) (hM : 0 ≤ M) (hl : 0 < l) (hc : ∀ (k : ℕ), ‖p.coeff k‖ ≤ M) (htrail : l ≤ ‖p.trailingCoeff‖) :
+  1 / (M / l + 1) < ‖z‖
+info: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean:151:0: PhysProof.RationalComplexRootBounds.coeff_prod_X_sub_C_le.{u_1} {ι : Type u_1} (s : Finset ι) (r : ι → ℂ) {R : ℝ}
+  (hR : 0 ≤ R) (hr : ∀ i ∈ s, ‖r i‖ ≤ R) (k : ℕ) : ‖(∏ i ∈ s, (X - C (r i))).coeff k‖ ≤ (1 + R) ^ s.card
+info: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean:152:0: PhysProof.RationalComplexRootBounds.gaussianInt_nonzero_root_lower_bound {p : GaussianInt[X]} {z : ℂ} {M : ℝ}
+  (hp : p ≠ 0) (hz : (map GaussianInt.toComplex p).IsRoot z) (hne : z ≠ 0) (hM : 0 ≤ M)
+  (hc : ∀ (k : ℕ), ‖(map GaussianInt.toComplex p).coeff k‖ ≤ M) : 1 / (M + 1) < ‖z‖
+⚠ [6488/6813] Ran PhysProof.Analysis.Polynomial.RationalComplexRootBounds:irArts
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Analysis.Polynomial.CauchyBound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Algebra.Polynomial.Reverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Algebra.Polynomial.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Analysis.Complex.Norm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.NumberTheory.Zsqrtd.GaussianInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7157/7227] Replayed PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Analysis.Complex.Convex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Analysis.Normed.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Order.Interval.Set.Monotone` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:13:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.RectangleResidues`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:113:2: The following tactic starts with 5 goals and ends with 12 goals, 4 of which are not operated on.
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:157:2: `Set.subset_diff` has been deprecated: Use `Set.subset_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵u̵b̵s̵e̵t̵_̵d̵i̵f̵f̵s̲u̲b̲s̲e̲t̲_̲s̲d̲i̲f̲f̲
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:164:2: `Set.subset_diff` has been deprecated: Use `Set.subset_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵u̵b̵s̵e̵t̵_̵d̵i̵f̵f̵s̲u̲b̲s̲e̲t̲_̲s̲d̲i̲f̲f̲
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:212:58: `Set.subset_diff` has been deprecated: Use `Set.subset_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵u̵b̵s̵e̵t̵_̵d̵i̵f̵f̵s̲u̲b̲s̲e̲t̲_̲s̲d̲i̲f̲f̲
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:218:59: `Set.subset_diff` has been deprecated: Use `Set.subset_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵u̵b̵s̵e̵t̵_̵d̵i̵f̵f̵s̲u̲b̲s̲e̲t̲_̲s̲d̲i̲f̲f̲
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:224:58: `Set.subset_diff` has been deprecated: Use `Set.subset_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵u̵b̵s̵e̵t̵_̵d̵i̵f̵f̵s̲u̲b̲s̲e̲t̲_̲s̲d̲i̲f̲f̲
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:230:59: `Set.subset_diff` has been deprecated: Use `Set.subset_sdiff` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵u̵b̵s̵e̵t̵_̵d̵i̵f̵f̵s̲u̲b̲s̲e̲t̲_̲s̲d̲i̲f̲f̲
+⚠ [7158/7227] Ran PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Analysis.Complex.Convex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Analysis.Normed.Order.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean: imports `Mathlib.Order.Interval.Set.Monotone` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7346/7431] Replayed PhysProof.Analysis.ModularTheory.Model
+warning: PhysProof/Analysis/ModularTheory/Model.lean: imports `Mathlib.Analysis.VonNeumannAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/Model.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/Model.lean:12:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ModularTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7347/7431] Ran PhysProof.Analysis.ModularTheory.Model:irArts
+warning: PhysProof/Analysis/ModularTheory/Model.lean: imports `Mathlib.Analysis.VonNeumannAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/Model.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7352/7431] Replayed PhysProof.Analysis.ModularTheory.SpectralCalculus
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Algebra.Order.Ring.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ModularTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean:152:23: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean:207:23: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+⚠ [7353/7431] Ran PhysProof.Analysis.ModularTheory.SpectralCalculus:irArts
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Algebra.Order.Ring.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/SpectralCalculus.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7354/7431] Replayed PhysProof.Analysis.ModularTheory.TomitaResolvent
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean: imports `Mathlib.Algebra.Order.Ring.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean: imports `Mathlib.Analysis.VonNeumannAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:13:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ModularTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:87:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:89:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:116:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:145:33: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:145:64: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:155:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:164:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:164:42: missing space in the source
+
+This part of the code
+  '(x,z) ∈'
+should be written as
+  '(x, z) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:169:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:168:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:168:42: missing space in the source
+
+This part of the code
+  '(a,b) ∈'
+should be written as
+  '(a, b) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:173:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:172:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:172:42: missing space in the source
+
+This part of the code
+  '(a,b) ∈'
+should be written as
+  '(a, b) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:178:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:176:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:176:42: missing space in the source
+
+This part of the code
+  '(a,b) ∈'
+should be written as
+  '(a, b) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:202:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:204:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:222:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                            ↓
+  ⏎omit [CompleteSpace H] in⏎⏎lemma antiunitary_inner (J : H ≃ₗᵢ⋆[ℂ] H) (x y : H) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:246:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:281:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:414:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:444:17: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:522:72: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:523:4: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:523:36: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:522:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:530:32: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:530:63: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:530:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:541:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:555:14: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:612:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:634:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7355/7431] Ran PhysProof.Analysis.ModularTheory.TomitaResolvent:irArts
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean: imports `Mathlib.Algebra.Order.Ring.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean: imports `Mathlib.Analysis.VonNeumannAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaResolvent.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7356/7431] Replayed PhysProof.Analysis.ModularTheory.PolarCutoff
+warning: PhysProof/Analysis/ModularTheory/PolarCutoff.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/PolarCutoff.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ModularTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ModularTheory/PolarCutoff.lean:234:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/PolarCutoff.lean:259:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7357/7431] Ran PhysProof.Analysis.ModularTheory.PolarCutoff:irArts
+warning: PhysProof/Analysis/ModularTheory/PolarCutoff.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7420/7431] Replayed PhysProof.Analysis.ModularTheory.TomitaFundamental
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.VonNeumannAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.InnerProductSpace.StarOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:15:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option backward.isDefEq.respectTransparency false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:38:28: missing space in the source
+
+This part of the code
+  '(z,q) ∈'
+should be written as
+  '(z, q) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:39:14: missing space in the source
+
+This part of the code
+  '(q,b-(lam:ℂ)'
+should be written as
+  '(q, b -'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:39:20: missing space in the source
+
+This part of the code
+  '(q,b-(lam:ℂ) •'
+should be written as
+  '(lam : ℂ)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:39:54: missing space in the source
+
+This part of the code
+  '(x,y) ∈'
+should be written as
+  '(x, y) ∈'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:98:14: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:105:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:116:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:123:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:178:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:170:59: missing space in the source
+
+This part of the code
+  '2*K) (h2'
+should be written as
+  '2 * K)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:170:78: missing space in the source
+
+This part of the code
+  'lam*(2*K))'
+should be written as
+  'lam * (2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean:170:81: missing space in the source
+
+This part of the code
+  'lam*(2*K)) :'
+should be written as
+  '(2 * K))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [7421/7431] Ran PhysProof.Analysis.ModularTheory.TomitaFundamental:irArts
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.VonNeumannAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.CStarAlgebra.Module.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ModularTheory/TomitaFundamental.lean: imports `Mathlib.Analysis.InnerProductSpace.StarOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7424/7431] Replayed PhysProof.Physics.Quantum.CoulombDiracQuantization
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Data.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:40:0: 'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by
+
+import Mathlib.Analysis.Real.Sqrt
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:49:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:64:0: PhysProof.CoulombDirac.RadialPolynomialSystem (a E gamma kappa lambda : ℝ) (p q : ℝ[X]) : Prop
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:83:52: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_add, coeff_sub, coeff_C_mul, mul_assoc, coeff_X_mul, coeff_derivative, hpz, hqz, mul_zero,
+    add_zero, coeff_zero] at ft gt
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:202:74: This simp argument is unused:
+  map_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_C, derivative_one, mul_zero, zero_add, map_add, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:29: This simp argument is unused:
+  derivative_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_C, mul_zero, zero_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:45: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_C, derivative_one, zero_add, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:204:55: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [derivative_C, derivative_one, mul_zero, map_add, map_sub, map_neg, map_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:215:0: PhysProof.CoulombDirac.polynomial_quantization {a E gamma kappa lambda : ℝ} {p q : ℝ[X]} {N : ℕ}
+  (hs : RadialPolynomialSystem a E gamma kappa lambda p q) (hp : p.natDegree ≤ N) (hq : q.natDegree ≤ N)
+  (hlead : p.coeff N ≠ 0) : E ^ 2 + lambda ^ 2 = 1 ∧ a * E = lambda * (↑N + gamma)
+info: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean:216:0: PhysProof.CoulombDirac.energy_from_quantization {a E lambda d : ℝ} (hE : 0 ≤ E) (hd : 0 < d)
+  (hshell : E ^ 2 + lambda ^ 2 = 1) (hq : a * E = lambda * d) : E = d / √(d ^ 2 + a ^ 2)
+⚠ [7425/7431] Ran PhysProof.Physics.Quantum.CoulombDiracQuantization:irArts
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Algebra.Polynomial.Derivative` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Data.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7426/7431] Replayed PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean: imports `Mathlib.Tactic.ComputeDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:40:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:116:0: PhysProof.CoulombDirac.laguerre_to_radial {N : ℕ} {a E gamma kappa lambda b t : ℝ} {H : ℝ[X]}
+  (hL : LaguerreRadial N gamma lambda H) (h1 : (E + 1) * t = lambda) (h2 : E - 1 = -lambda * t)
+  (h3 : a * t = b - ↑N - gamma) (h4 : a = t * (b + ↑N + gamma)) (hb : b ^ 2 - ↑N ^ 2 - 2 * ↑N * gamma - kappa ^ 2 = 0) :
+  RadialPolynomialSystem a E gamma kappa lambda (upperPolynomial N b kappa H) (lowerPolynomial N b kappa t H)
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:117:0: PhysProof.CoulombDirac.finiteLaguerre_equation {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
+  LaguerreRadial N g l (finiteLaguerre N g l)
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:122:15: This simp argument is unused:
+  ← map_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← map_add, ← map_ofNat]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:122:26: This simp argument is unused:
+  ← map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← map_mul, ← map_ofNat]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:122:37: This simp argument is unused:
+  ← map_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← map_mul, ← map_add]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:292:0: PhysProof.CoulombDirac.finitePolynomialLevel {a kappa : ℝ} {N : ℕ} (ha : 0 < a) (hak : a ^ 2 < kappa ^ 2)
+  (hN : SupportedRadialDegree N) (hbranch : 0 < N ∨ kappa < 0) : RegularPolynomialLevel a N kappa
+info: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:293:0: PhysProof.CoulombDirac.hydrogen_four_levels_exist {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
+  Nonempty (RegularPolynomialLevel a 0 (-1)) ∧
+    Nonempty (RegularPolynomialLevel a 1 (-1)) ∧
+      Nonempty (RegularPolynomialLevel a 5 1) ∧ Nonempty (RegularPolynomialLevel a 4 (-2))
+⚠ [7427/7431] Ran PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness:irArts
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean: imports `Mathlib.Tactic.ComputeDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7428/7431] Built PhysProof.Physics.Quantum.DirichletBox (4.2s)
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:88:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:2:0: * `id: dirichlet_bo`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:2:0: * `id: dirichlet_box`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:4:0: * `phase: 9
+difficulty: medium
+blocks: qd_region_capacity
+blockedBy:
+domain: quantum
+witness_level: intended
+desc: The frequency floor of a field confined between ideal walls, derived rather than defined. Every nontrivial C² solution of f'' = −k²f with f(0) = f(L) = 0 has k·L = nπ for a nonzero integer n (dirichlet_mode_quantized), hence |k| ≥ π/L (dirichlet_mode_wavenumber_ge). The proof uses two Wronskian-style invariants, A = f'cos(kx) + k f sin(kx) and B = k f cos(kx) − f' sin(kx), whose derivatives vanish on solutions; together they give the closed form k·f(x) = f'(0)·sin(kx) with no ODE-uniqueness theorem. DirichletEigenmode packages the eigen-ODE data (no closed-form spectrum is assumed), and sinMode inhabits it at every length and every mode index.
+relevance: The load-bearing physics of the region-capacity witness (QuantumDarwinism/RegionCapacity.lean). A massless quantum confined to a segment of length ℓ ≤ 2R carries frequency at least π/(2R), so R·E per carrier is bounded below and R cancels from the Bekenstein comparison. Because the floor is a theorem about every eigenmode, the spectrum (n+1)π/L is never taken as a definition; the sine family appears only as an existence witness. The quantization lemma (kL = nπ) is also the ODE-level fact behind the n² shape of Computable/HydrogenSpectrum.boxEnergy for a massive particle (E ∝ k²); it is not wired there.
+diffRationale: Medium. The invariants A and B turn the second-order ODE into two first-order conservation laws; the rest is sin_eq_zero_iff and an integer-absolute-value floor. The k = 0 branch is a genuine contradiction with the nontriviality hypothesis (f is linear, vanishes at both ends, so vanishes everywhere). Zero axioms, zero sorry.
+ref: Courant & Hilbert, Methods of Mathematical Physics I (1953), Ch. V §3; Griffiths, Introduction to Quantum Mechanics (2nd ed., 2005), §2.2 (infinite square well)
+url: https://en.wikipedia.org/wiki/Particle_in_a_box
+links:
+  - Particle in a box (Wikipedia) | https://en.wikipedia.org/wiki/Particle_in_a_box | wiki
+  - Dirichlet boundary condition (Wikipedia) | https://en.wikipedia.org/wiki/Dirichlet_boundary_condition | wiki
+  - Wronskian (Wikipedia) | https://en.wikipedia.org/wiki/Wronskian | wiki
+integrity: 100
+findings: 0
+contagion: 0`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:4:0: * `phase: 9
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:16:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:10:347: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:3:0: * `label: Dirichlet Box (Frequency Floor from the Eigen-ODE)`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:119:75: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:119:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/Quantum/DirichletBox.lean:328:0: dirichlet_mode_quantized : ∀ (L k : ℝ),
+  0 < L →
+    ∀ (f : ℝ → ℝ),
+      ContDiff ℝ 2 f →
+        (∀ (x : ℝ), deriv (deriv f) x = -k ^ 2 * f x) →
+          f 0 = 0 → f L = 0 → (∃ x ∈ Set.Icc 0 L, f x ≠ 0) → ∃ n, n ≠ 0 ∧ k * L = ↑n * Real.pi
+info: PhysProof/Physics/Quantum/DirichletBox.lean:329:0: dirichlet_mode_wavenumber_ge : ∀ (L k : ℝ),
+  0 < L →
+    ∀ (f : ℝ → ℝ),
+      ContDiff ℝ 2 f →
+        (∀ (x : ℝ), deriv (deriv f) x = -k ^ 2 * f x) →
+          f 0 = 0 → f L = 0 → (∃ x ∈ Set.Icc 0 L, f x ≠ 0) → Real.pi / L ≤ |k|
+info: PhysProof/Physics/Quantum/DirichletBox.lean:330:0: DirichletEigenmode : ℝ → Type
+info: PhysProof/Physics/Quantum/DirichletBox.lean:331:0: @DirichletEigenmode.freq_ge : ∀ {L : ℝ}, 0 < L → ∀ (m : DirichletEigenmode L), Real.pi / L ≤ |m.k|
+info: PhysProof/Physics/Quantum/DirichletBox.lean:332:0: @DirichletEigenmode.quantized : ∀ {L : ℝ}, 0 < L → ∀ (m : DirichletEigenmode L), ∃ n, n ≠ 0 ∧ m.k * L = ↑n * Real.pi
+info: PhysProof/Physics/Quantum/DirichletBox.lean:333:0: sinMode : (L : ℝ) → 0 < L → ℕ → DirichletEigenmode L
+info: PhysProof/Physics/Quantum/DirichletBox.lean:334:0: sinMode_abs_k : ∀ (L : ℝ) (hL : 0 < L) (n : ℕ), |(sinMode L hL n).k| = (↑n + 1) * Real.pi / L
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/DirichletBox.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7429/7431] Ran PhysProof.Physics.Quantum.DirichletBox:irArts
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/DirichletBox.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7430/7431] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.Products (4.2s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:37:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎open scoped BigOperators in⏎⏎lemma neg_log_one_sub_eq_tsum {z : ℂ} (hz : ‖z‖ < 1) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:312:71: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:312:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7431/7431] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.Products:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (7431 jobs).

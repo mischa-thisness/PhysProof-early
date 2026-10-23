@@ -1106,7 +1106,7 @@ lemma signedRieszPosMeasure_integral
   -- the integrals coincide and `convert` closes definitionally.
   convert RealRMK.integral_rieszMeasure
             (bddPosPartExtPLMcs φ)
-            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
+            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2 <;> rfl
 
 /-- **Integral pairing for the negative part:** for any `f : C(K, ℝ)`,
     `∫ x, f x ∂μ⁻ = bddNegPartExtCLM φ f`. Same proof shape as
@@ -1117,7 +1117,7 @@ lemma signedRieszNegMeasure_integral
   unfold signedRieszNegMeasure
   convert RealRMK.integral_rieszMeasure
             (bddNegPartExtPLMcs φ)
-            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2
+            (CompactlySupportedContinuousMap.continuousMapEquiv f) using 2 <;> rfl
 
 /-! ### Final assembly: signed Riesz representation
 
@@ -1273,7 +1273,7 @@ theorem signed_riesz_representation
     -- `fc : C_c(K, ℝ)` corresponds to a `f : C(K, ℝ)` via `continuousMapEquiv.symm`.
     have h := h_int_add (CompactlySupportedContinuousMap.continuousMapEquiv.symm fc)
     -- The underlying functions agree pointwise.
-    convert h using 2
+    convert h using 2 <;> rfl
   -- Step 4: convert measure equality into signed-measure equality
   -- and then to `μ' = signedRieszMeasure φ`.
   -- Reformulate as: μ'.pos.toSignedMeasure - μ'.neg.toSignedMeasure

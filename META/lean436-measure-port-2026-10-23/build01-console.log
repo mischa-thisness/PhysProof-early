@@ -1,0 +1,523 @@
+⚠ [5347/5427] Replayed PhysProof.Linter
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5348/5427] Ran PhysProof.Linter:irArts
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7650/7657] Built PhysProof.Analysis.Measure.CylindricalBasic (5.6s)
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Measure.Dirac` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Topology.Algebra.Module.WeakDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Analysis.LocallyConvex.WithSeminorms` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean:6:0: 'Mathlib.MeasureTheory.Measure.Dirac' has been deprecated: please replace this import by
+
+import Mathlib.MeasureTheory.Measure.Dirac.Def
+import Mathlib.MeasureTheory.Measure.Dirac.Basic
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean:10:0: 'Mathlib.Topology.Algebra.Module.WeakDual' has been deprecated: please replace this import by
+
+import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
+⚠ [7651/7657] Ran PhysProof.Analysis.Measure.CylindricalBasic:irArts
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Measure.Dirac` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Topology.Algebra.Module.WeakDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Analysis.LocallyConvex.WithSeminorms` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/CylindricalBasic.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7652/7657] Built PhysProof.Analysis.Measure.Kolmogorov (5.7s)
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.Constructions.Polish.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.OuterMeasure.OfAddContent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.Analysis.Real.Cardinality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:2:0: * `SPDX-License-Ide`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:2:13: * `Identifier: Apache-2.0`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:4:0: * `lean/OAI/Probability/StrongRayleigh/{BinaryProjective,CantorProjective}.lean.
+Upstream is distributed under Apache-2.0; see LICENSES/Apache-2.0.txt.
+Modified by Codex for PhysProof, 2026-10-06: combined the files, narrowed imports,renamed the namespace, adapted tactic syntax, added uniqueness and build guards.
+This file retains its Apache-2.0 provenance; it is not relicensed as CC0.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:4:0: * `lean/OAI/`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:7:61: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:4:71: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:3:0: * `Adapted from OpenAI, openai/math, commit adc7f1241b42e322a6451854ab7e4b4c146bf78a:`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean:233:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:348:0: @binary_projective_exists_unique : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → Bool))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃! μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:349:0: @CantorProjective.projective_exists_of_cantor_equiv : ∀ {I : Type u_1} {E : Type u_2} [inst : MeasurableSpace E]
+  (e : E ≃ᵐ (ℕ → Bool)) (P : (S : Finset I) → Measure (↥S → E)) [∀ (S : Finset I), IsProbabilityMeasure (P S)],
+  IsProjectiveMeasureFamily P → ∃ μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:350:0: @CantorProjective.real_projective_exists : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → ℝ))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃ μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:351:0: @real_projective_exists_unique : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → ℝ))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃! μ, IsProjectiveLimit (↑μ) P
+⚠ [7653/7657] Ran PhysProof.Analysis.Measure.Kolmogorov:irArts
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.Constructions.ProjectiveFamilyContent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.Constructions.Polish.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.MeasureTheory.OuterMeasure.OfAddContent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.Analysis.Real.Cardinality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/Kolmogorov.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7654/7657] Built PhysProof.Analysis.Measure.SignedRiesz (6.3s)
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Integral.BoundedContinuousFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Measure.Sub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Measure.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.ContinuousMap.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.ContinuousMap.Ordered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.ContinuousMap.CompactlySupported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.Metrizable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Algebra.Order.Module.PositiveLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:2:16: * `26 Mischa. Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:4:40: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:5:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:161:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.bddPosPartSet_zero_mem`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:180:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.bddPosPartSet_bddAbove`:
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:504:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.posPart_apply`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:507:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.negPart_apply`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:541:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.posPart_neg`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:545:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.negPart_neg`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:563:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.posPart_smul_nonneg`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:573:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.negPart_smul_nonneg`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:875:0: automatically included section variable(s) unused in theorem `PhysProof.SignedRiesz.phi_mem_bddPosPartSet`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:917:6: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:932:8: automatically included section variable(s) unused in theorem `_private.PhysProof.Analysis.Measure.SignedRiesz.0.PhysProof.SignedRiesz.zero_le_iff_pointwise`:
+  [CompactSpace K]
+  [T2Space K]
+  [MeasurableSpace K]
+  [BorelSpace K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSpace K] [T2Space K] [MeasurableSpace K] [BorelSpace K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:1341:18: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7655/7657] Ran PhysProof.Analysis.Measure.SignedRiesz:irArts
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Integral.BoundedContinuousFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Measure.Sub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.Measure.Regular` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.MeasureTheory.VectorMeasure.Decomposition.JordanSub` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.ContinuousMap.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.ContinuousMap.Ordered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.ContinuousMap.CompactlySupported` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Topology.Metrizable.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Algebra.Order.Module.PositiveLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Measure/SignedRiesz.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7656/7657] Built PhysProof.Analysis.FunctionalIntegral.GaussianMeasure (5.8s)
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Group.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Function.SpecialFunctions.Inner` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Function.SpecialFunctions.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.Distributions.Gaussian.Multivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.Moments.ComplexMGF` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:100:0: 'Mathlib.MeasureTheory.Measure.MeasureSpace' has been deprecated: please replace this import by
+
+import Mathlib.MeasureTheory.Measure.Basic
+import Mathlib.MeasureTheory.Measure.CompleteLattice
+import Mathlib.MeasureTheory.Measure.Continuity
+import Mathlib.MeasureTheory.Measure.Filter
+import Mathlib.MeasureTheory.Measure.Interval
+import Mathlib.MeasureTheory.Measure.Module
+import Mathlib.MeasureTheory.Measure.OuterMeasure
+import Mathlib.MeasureTheory.Measure.Sum
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:171:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `noncomputable section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:2:0: * `id: gaussian`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:2:0: * `id: gaussian`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:4:0: * `phase: 1
+difficulty: hard
+blocks: refl_pos
+blockedBy:
+desc: Probability measures on infinite-dimensional spaces; basis for path integrals
+relevance: The Euclidean path integral for Yang-Mills is formally a Gaussian measure perturbed by the interaction. Constructive QFT builds the Yang-Mills measure as a limit of Gaussians on finite-dimensional approximations.
+diffRationale: Gaussian measures on infinite-dimensional Hilbert spaces are not in Mathlib (Degenne's Brownian motion project has formalized pieces upstream). The Cameron-Martin density identity is proved in-house from the structure's mgf and charFunction fields by complex-MGF continuation and Measure.ext_of_charFun.
+ref: Glimm & Jaffe, Ch. 3
+url: https://en.wikipedia.org/wiki/Gaussian_measure
+links:
+  - Gaussian measure (Wikipedia) | https://en.wikipedia.org/wiki/Gaussian_measure | wiki
+  - Abstract Wiener space (Wikipedia) | https://en.wikipedia.org/wiki/Abstract_Wiener_space | wiki
+  - Gaussian measure (nLab) | https://ncatlab.org/nlab/show/Gaussian+measure | nlab
+  - Cameron-Martin theorem (Wikipedia) | https://en.wikipedia.org/wiki/Cameron%E2%80%93Martin_theorem | wiki
+  - Mathlib: MeasureSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/MeasureSpace.html | mathlib
+  - Mathlib: InnerProductSpace | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | book
+  - Bogachev, Gaussian Measures (AMS) | https://bookstore.ams.org/surv-62 | book
+  - Feldman-Hajek theorem (Wikipedia) | https://en.wikipedia.org/wiki/Feldman%E2%80%93H%C3%A1jek_theorem | wiki
+  - Fisher-Rao geometry of equivalent Gaussian measures on infinite-dimensional Hilbert spaces (2023) | https://arxiv.org/abs/2310.10182 | paper
+  - Integrals over Gaussian measure with nuclear covariance in separable Hilbert space (2024) | https://arxiv.org/abs/2408.01814 | paper
+integrity: 67
+findings: 1
+contagion: 0
+auditDate: 2026-03-17
+---
+# Gaussian Measures on Hilbert Spaces
+
+This file defines Gaussian measures on finite and infinite-dimensional
+Hilbert spaces, which form the mathematical foundation for Euclidean
+quantum field theory and the path integral formulation.
+
+## Main definitions
+
+* `PhysProof.GaussianMeasure` -- Gaussian measure on a Hilbert space
+* `PhysProof.GaussianMeasure.covariance` -- covariance operator
+* `PhysProof.CameronMartinSpace` -- Cameron-Martin space
+* `PhysProof.cameronMartinDensity` -- the Cameron-Martin density `ρ_k`
+* `PhysProof.GaussianMeasure.mgf_inner_withDensity`, `PhysProof.GaussianMeasure.integrableExpSet_inner_withDensity` -- real
+  moment generating function of `⟨ξ, ·⟩` under `μ.withDensity ρ_k`
+* `PhysProof.GaussianMeasure.charFun_withDensity`, `PhysProof.GaussianMeasure.charFun_map_translate` -- characteristic
+  functions of the reweighted and of the translated measure (both Gaussian
+  with mean `m + Ck` and covariance `C`)
+* `PhysProof.cameron_martin_withDensity` -- `μ(· + Ck) = μ.withDensity ρ_k`
+* `PhysProof.cameron_martin` -- Cameron-Martin theorem
+
+## Connection to Yang-Mills
+
+The constructive approach to Yang-Mills works in Euclidean space, where the
+path integral is a Gaussian measure mu_C with covariance C = (-Delta + m^2)^{-1}
+perturbed by the interaction term. The Yang-Mills measure is constructed as
+a limit of lattice Gaussians, and the mass gap manifests as exponential
+decay of the covariance at large distances.
+
+## Physics context
+
+The Euclidean path integral integral e^{-S[phi]} D phi is formally a Gaussian
+measure (for the free part e^{-S_0}) perturbed by the interaction. Making this
+rigorous requires Gaussian measures on infinite-dimensional function spaces.
+The Cameron-Martin theorem characterises which translations preserve absolute
+continuity -- essential for understanding symmetries of the path integral.
+
+## What is and is not claimed
+
+Every Cameron-Martin statement in this file is for a **separable** real
+Hilbert space (`[SecondCountableTopology H]`, session 919): on some
+non-separable `H` the identity fails in any model of ZFC with a
+real-valued-measurable cardinal, and separability is genuinely consumed by
+`Measure.ext_of_charFun`. Not claimed: the singularity converse (translations
+outside `Set.range C` are singular), the Feldman-Hajek dichotomy, or the
+existence of a Gaussian measure with a prescribed trace-class covariance; a
+`GaussianMeasure` is consumed as given, and only its `mgf` and `charFunction`
+fields enter the Cameron-Martin proof. The `[MeasurableAdd H]` binder on the
+Cameron-Martin theorems is kept for statement stability and is not used by
+the proof.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:4:0: * `phase: 1
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:14:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:10:238: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:9:113: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:3:0: * `label: Gaussian Measures`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:469:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:497:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:887:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:910:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1012:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1013:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1112:0: '_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1113:0: 'PhysProof.GaussianMeasure.mgf_inner_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1114:0: 'PhysProof.GaussianMeasure.integrableExpSet_inner_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1115:0: 'PhysProof.GaussianMeasure.charFun_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1116:0: 'PhysProof.GaussianMeasure.charFun_map_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1117:0: 'PhysProof.cameron_martin_withDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:1118:0: 'PhysProof.cameron_martin' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:87:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:125:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:127:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:154:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean:168:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7657/7657] Ran PhysProof.Analysis.FunctionalIntegral.GaussianMeasure:irArts
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Group.Arithmetic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Function.SpecialFunctions.Inner` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Function.SpecialFunctions.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.Distributions.Gaussian.Multivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.Distributions.Gaussian.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Probability.Moments.ComplexMGF` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (7657 jobs).
