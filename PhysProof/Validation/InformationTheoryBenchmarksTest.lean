@@ -1005,6 +1005,114 @@ theorem infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived :
     push_cast at hv
     constructor <;> nlinarith [hv.1, hv.2, hC.1, hC.2]
 
+/-- **Positive Shor–Preskill key rate at `1/16` QBER (`[5/16, 1/2]`) & Micius QKD headroom envelope derived bridge
+    (`infobench_w24_spectral_efficiency_step_and_sixteenth_qber_matches_derived`):**
+    1. For every `e : ℝ`, `infobench_w16_qkdHeadroom 0 e = infobench_shorPreskillKeyRate e` and
+       `infobench_w16_qkdHeadroom (infobench_shorPreskillKeyRate e) e = 0`;
+    2. At QBER `e = 1 / 16` (`6.25%`), `infobench_binaryEntropyBits (1 / 16) = 4 - (15 / 16 : ℝ) * Real.logb 2 15`;
+    3. Using `39 / 10 < Real.logb 2 15 < 4` (`2^{39} < 15^{10}` and `15 < 2^4`),
+       `infobench_binaryEntropyBits (1 / 16) ∈ Set.Icc (1 / 4 : ℝ) (11 / 32)` and
+       `infobench_shorPreskillKeyRate (1 / 16) ∈ Set.Icc (5 / 16 : ℝ) (1 / 2)`;
+    4. Across `m ∈ micius_qkd_rate_ratio.interval` (`[0.09, 0.15]`),
+       `infobench_w16_qkdHeadroom m (1 / 16) ∈ Set.Icc (13 / 80 : ℝ) (41 / 100)`,
+       with `MiciusQKDTest` and `HolevoQubitTest` consistent. -/
+theorem infobench_w24_spectral_efficiency_step_and_sixteenth_qber_matches_derived :
+    (∀ e : ℝ,
+      infobench_w16_qkdHeadroom 0 e = infobench_shorPreskillKeyRate e ∧
+      infobench_w16_qkdHeadroom (infobench_shorPreskillKeyRate e) e = 0) ∧
+    infobench_binaryEntropyBits (1 / 16) = 4 - (15 / 16 : ℝ) * Real.logb 2 15 ∧
+    infobench_binaryEntropyBits (1 / 16) ∈ Set.Icc (1 / 4 : ℝ) (11 / 32) ∧
+    infobench_shorPreskillKeyRate (1 / 16) ∈ Set.Icc (5 / 16 : ℝ) (1 / 2) ∧
+    (∀ m ∈ micius_qkd_rate_ratio.interval,
+      infobench_w16_qkdHeadroom m (1 / 16) ∈ Set.Icc (13 / 80 : ℝ) (41 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  have hlog2_one := holevo_qubit_ceiling_eq_log2_dim
+  have hlog_16th : Real.logb 2 (1 / 16 : ℝ) = -4 := by
+    rw [show (1 / 16 : ℝ) = ((2 : ℝ) ^ (4 : ℕ))⁻¹ by norm_num,
+        Real.logb_inv, Real.logb_pow, hlog2_one]
+    norm_num
+  have hlog_15_16 : Real.logb 2 (1 - 1 / 16 : ℝ) = Real.logb 2 15 - 4 := by
+    rw [show (1 - 1 / 16 : ℝ) = (15 : ℝ) / (2 : ℝ) ^ (4 : ℕ) by norm_num,
+        Real.logb_div (by norm_num) (by norm_num), Real.logb_pow, hlog2_one]
+    ring
+  have hH_16th : infobench_binaryEntropyBits (1 / 16) = 4 - (15 / 16 : ℝ) * Real.logb 2 15 := by
+    unfold infobench_binaryEntropyBits
+    rw [hlog_16th, hlog_15_16]
+    ring
+  have hlog15_lo : (39 / 10 : ℝ) < Real.logb 2 15 := by
+    have hpow39 : Real.logb 2 ((2 : ℝ) ^ (39 : ℕ)) = 39 := by
+      rw [Real.logb_pow, hlog2_one]; norm_num
+    have hpow10 : Real.logb 2 ((15 : ℝ) ^ (10 : ℕ)) = 10 * Real.logb 2 15 := by
+      rw [Real.logb_pow]; norm_num
+    have hlt : Real.logb 2 ((2 : ℝ) ^ (39 : ℕ)) < Real.logb 2 ((15 : ℝ) ^ (10 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    linarith
+  have hlog15_hi : Real.logb 2 15 < 4 := by
+    have hpow4 : Real.logb 2 ((2 : ℝ) ^ (4 : ℕ)) = 4 := by
+      rw [Real.logb_pow, hlog2_one]; norm_num
+    have hlt : Real.logb 2 (15 : ℝ) < Real.logb 2 ((2 : ℝ) ^ (4 : ℕ)) :=
+      Real.logb_lt_logb (by norm_num) (by positivity) (by norm_num)
+    linarith
+  have hRate_16th : infobench_shorPreskillKeyRate (1 / 16) ∈ Set.Icc (5 / 16 : ℝ) (1 / 2) := by
+    unfold infobench_shorPreskillKeyRate
+    rw [hH_16th, Set.mem_Icc]
+    constructor <;> linarith [hlog15_lo, hlog15_hi]
+  refine ⟨?_, hH_16th, ?_, hRate_16th, ?_, miciusQKDTest_consistent, holevoQubitTest_consistent⟩
+  · intro e; unfold infobench_w16_qkdHeadroom; constructor <;> ring
+  · rw [hH_16th, Set.mem_Icc]
+    constructor <;> linarith [hlog15_lo, hlog15_hi]
+  · intro m hm
+    unfold infobench_w16_qkdHeadroom
+    simp only [Measurement.interval, micius_qkd_rate_ratio, Set.mem_Icc] at hm hRate_16th ⊢
+    push_cast at hm
+    constructor <;> linarith [hm.1, hm.2, hRate_16th.1, hRate_16th.2]
+
+/-- **Dyadic SNR spectral-efficiency unit step & PSTN `S/N = 10⁵` spectral efficiency `[16, 17]` derived bridge
+    (`infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived`):**
+    1. For all `B : ℝ` and `k : ℕ`, `infobench_w16_spectralEfficiency ((2 : ℝ) ^ k - 1) = (k : ℝ)` and
+       `infobench_shannonCapacity B ((2 : ℝ) ^ (k + 1) - 1) - infobench_shannonCapacity B ((2 : ℝ) ^ k - 1) = B`;
+    2. At `snr = 15` (`k = 4`) and `snr = 31` (`k = 5`), `infobench_w16_spectralEfficiency 15 = 4`
+       and `infobench_w16_spectralEfficiency 31 = 5`;
+    3. At `S/N = 10⁵`, `infobench_w16_spectralEfficiency (10 ^ 5) ∈ Set.Icc (16 : ℝ) 17`, and the V.92
+       `56 kbps / 3 kHz = 56 / 3` spectral-efficiency excess `(56 / 3 : ℝ) - infobench_w16_spectralEfficiency (10 ^ 5)`
+       lies in `Set.Icc (5 / 3 : ℝ) (8 / 3)`, with `ShannonHartleyV92Test` and `HolevoQubitTest` consistent. -/
+theorem infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived :
+    (∀ (B : ℝ) (k : ℕ),
+      infobench_w16_spectralEfficiency ((2 : ℝ) ^ k - 1) = (k : ℝ) ∧
+      infobench_shannonCapacity B ((2 : ℝ) ^ (k + 1) - 1) -
+        infobench_shannonCapacity B ((2 : ℝ) ^ k - 1) = B) ∧
+    infobench_w16_spectralEfficiency 15 = 4 ∧
+    infobench_w16_spectralEfficiency 31 = 5 ∧
+    infobench_w16_spectralEfficiency (10 ^ 5) ∈ Set.Icc (16 : ℝ) 17 ∧
+    (56 / 3 : ℝ) - infobench_w16_spectralEfficiency (10 ^ 5) ∈ Set.Icc (5 / 3 : ℝ) (8 / 3) ∧
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  have hlog2_one := holevo_qubit_ceiling_eq_log2_dim
+  have hk : ∀ k : ℕ, infobench_w16_spectralEfficiency ((2 : ℝ) ^ k - 1) = (k : ℝ) := by
+    intro k
+    unfold infobench_w16_spectralEfficiency
+    rw [show 1 + ((2 : ℝ) ^ k - 1) = (2 : ℝ) ^ k by ring, Real.logb_pow, hlog2_one, mul_one]
+  obtain ⟨hl, hu⟩ := shannon_hartley_log_bracket
+  have heff_eq : infobench_w16_spectralEfficiency (10 ^ 5) = Real.logb 2 100001 := by
+    unfold infobench_w16_spectralEfficiency
+    norm_num
+  refine ⟨?_, ?_, ?_, ?_, ?_, shannonHartleyV92Test_consistent, holevoQubitTest_consistent⟩
+  · intro B k
+    refine ⟨hk k, ?_⟩
+    unfold infobench_shannonCapacity
+    change B * infobench_w16_spectralEfficiency ((2 : ℝ) ^ (k + 1) - 1) -
+      B * infobench_w16_spectralEfficiency ((2 : ℝ) ^ k - 1) = B
+    rw [hk (k + 1), hk k]
+    push_cast
+    ring
+  · have h4 := hk 4; norm_num at h4; exact h4
+  · have h5 := hk 5; norm_num at h5; exact h5
+  · rw [heff_eq, Set.mem_Icc]
+    constructor <;> linarith [hl, hu]
+  · rw [heff_eq, Set.mem_Icc]
+    constructor <;> linarith [hl, hu]
+
 #check infobench_shannonCapacity
 #check infobench_binaryEntropyBits
 #check infobench_shorPreskillKeyRate
@@ -1020,6 +1128,8 @@ theorem infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived :
 #check infobench_w16_qkd_headroom_and_quarter_qber_entropy_matches_derived
 #check infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived
 #check infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived
+#check infobench_w24_spectral_efficiency_step_and_sixteenth_qber_matches_derived
+#check infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -1042,7 +1152,7 @@ assert_pure_kernel infobench_w16_spectral_efficiency_factoring_and_pstn_band_mat
 assert_pure_kernel infobench_w16_qkd_headroom_and_quarter_qber_entropy_matches_derived
 assert_pure_kernel infobench_w20_shor_preskill_difference_and_eighth_qber_matches_derived
 assert_pure_kernel infobench_w20_bandwidth_additivity_and_v92_excess_rate_matches_derived
+assert_pure_kernel infobench_w24_spectral_efficiency_step_and_sixteenth_qber_matches_derived
+assert_pure_kernel infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived
 
 end PhysProof
-
-

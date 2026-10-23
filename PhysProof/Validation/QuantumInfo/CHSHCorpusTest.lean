@@ -1062,6 +1062,93 @@ theorem chsh_corpus_bell_eigenvalue_and_matter_ion_disjointness_matches_derived 
 
 #check chsh_corpus_bell_eigenvalue_and_matter_ion_disjointness_matches_derived
 
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived fourth-power Tsirelson ceiling (`‖chshOp‖⁴ = 64`), corpus fourth-power window, and high-precision σ-significances
+    (`chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived`):**
+    (1) `(‖chshOp‖ ^ 2 - 4) ^ 2 = 16` and `‖chshOp‖ ^ 4 = 64`;
+    (2) for every `m ∈ chshCorpus`, `16 < ((m.value : ℝ) - m.uncertainty) ^ 4` and
+    `((m.value : ℝ) + m.uncertainty) ^ 4 ≤ ‖chshOp‖ ^ 4`;
+    (3) the LHV violation significances `((m.value : ℝ) - 2) / m.uncertainty` evaluate to `244`
+    (`ansmann2009_chsh`), `511 / 2` (`bbt2018_eth_chsh`), `677 / 6` (`nadlinger2022_chsh`), and
+    `73 / 2` (`weihs1998_chsh`), with tight bilateral `.consistentWith` witnesses on the 2022 DIQKD nodes. -/
+theorem chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived :
+    (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 - 4) ^ 2 = 16 ∧
+    ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 4 = 64 ∧
+    (∀ m ∈ chshCorpus,
+      16 < ((m.value : ℝ) - m.uncertainty) ^ 4 ∧
+      ((m.value : ℝ) + m.uncertainty) ^ 4 ≤ ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 4) ∧
+    ((ansmann2009_chsh.value : ℝ) - 2) / ansmann2009_chsh.uncertainty = 244 ∧
+    ((bbt2018_eth_chsh.value : ℝ) - 2) / bbt2018_eth_chsh.uncertainty = 511 / 2 ∧
+    ((nadlinger2022_chsh.value : ℝ) - 2) / nadlinger2022_chsh.uncertainty = 677 / 6 ∧
+    ((weihs1998_chsh.value : ℝ) - 2) / weihs1998_chsh.uncertainty = 73 / 2 ∧
+    nadlinger2022_chsh.consistentWith (Set.Icc (2671 / 1000 : ℝ) (2683 / 1000)) ∧
+    zhang2022_chsh.consistentWith (Set.Icc (2503 / 1000 : ℝ) (2653 / 1000)) := by
+  have hsq8 := chsh_corpus_pauli_sq_window_matches_derived.2.1
+  have hpow4 : ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 4 = 64 := by
+    calc ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 4
+        = (‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2) ^ 2 := by ring
+      _ = 64 := by rw [hsq8]; norm_num
+  refine ⟨by rw [hsq8]; norm_num, hpow4, ?_,
+    by norm_num [ansmann2009_chsh],
+    by norm_num [bbt2018_eth_chsh],
+    by norm_num [nadlinger2022_chsh],
+    by norm_num [weihs1998_chsh],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [nadlinger2022_chsh]) (by norm_num [nadlinger2022_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [zhang2022_chsh]) (by norm_num [zhang2022_chsh])⟩
+  intro m hm
+  rw [hpow4]
+  simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    constructor <;>
+    norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+      zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+
+#check chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived
+
+open scoped Matrix.Norms.L2Operator in
+/-- **Derived universal squared Tsirelson headroom (`≥ 7/16`) and 4-step disjointness chain
+    (`chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived`):**
+    (1) for every `m ∈ chshCorpus`, the squared Tsirelson ceiling headroom satisfies
+    `7 / 16 ≤ ‖chshOp‖ ^ 2 - ((m.value : ℝ) + m.uncertainty) ^ 2`, attained with equality at `weihs1998_chsh`;
+    (2) the four benchmarks `ansmann2009_chsh`, `matsukevich2008_chsh`, `bbt2018_eth_chsh`, and
+    `nadlinger2022_chsh` form a strictly ascending chain of pairwise-disjoint 1σ intervals, with
+    trapped-ion era central-value gain `(nadlinger2022_chsh.value : ℝ) - (matsukevich2008_chsh.value : ℝ) = 457 / 1000`;
+    (3) `matsukevich2008_chsh` and `hensen2016_chsh` satisfy tight bilateral `.consistentWith` witnesses. -/
+theorem chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived :
+    (∀ m ∈ chshCorpus,
+      (7 / 16 : ℝ) ≤
+        ‖PhysProof.Quantum.PauliCHSH.chshOp‖ ^ 2 -
+          ((m.value : ℝ) + m.uncertainty) ^ 2) ∧
+    ansmann2009_chsh.disjointFrom matsukevich2008_chsh ∧
+    matsukevich2008_chsh.disjointFrom bbt2018_eth_chsh ∧
+    bbt2018_eth_chsh.disjointFrom nadlinger2022_chsh ∧
+    (nadlinger2022_chsh.value : ℝ) - (matsukevich2008_chsh.value : ℝ) = 457 / 1000 ∧
+    matsukevich2008_chsh.consistentWith (Set.Icc (215 / 100 : ℝ) (229 / 100)) ∧
+    hensen2016_chsh.consistentWith (Set.Icc (217 / 100 : ℝ) (253 / 100)) := by
+  have hsq8 := chsh_corpus_pauli_sq_window_matches_derived.2.1
+  refine ⟨?_,
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [ansmann2009_chsh, matsukevich2008_chsh]),
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [matsukevich2008_chsh, bbt2018_eth_chsh]),
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [bbt2018_eth_chsh, nadlinger2022_chsh]),
+    by norm_num [nadlinger2022_chsh, matsukevich2008_chsh],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [matsukevich2008_chsh]) (by norm_num [matsukevich2008_chsh]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hensen2016_chsh]) (by norm_num [hensen2016_chsh])⟩
+  intro m hm
+  rw [hsq8]
+  simp only [chshCorpus, List.mem_cons, List.not_mem_nil, or_false] at hm
+  rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh, hensen2016_chsh,
+      zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh, ansmann2009_chsh]
+
+#check chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
+
 /-! ## Falsifier (Popper, modus tollens over the corpus)
 
 Any theory predicting that the corpus lies in the LHV band `[0, 2]` is refuted by
@@ -1111,6 +1198,8 @@ assert_no_sorry chsh_corpus_extremal_span_and_disjointness_matches_derived
 assert_no_sorry chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived
 assert_no_sorry chsh_corpus_squared_lhv_gap_and_solid_state_disjointness_matches_derived
 assert_no_sorry chsh_corpus_bell_eigenvalue_and_matter_ion_disjointness_matches_derived
+assert_no_sorry chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived
+assert_no_sorry chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
 assert_no_sorry lhv_falsified_by_chsh_corpus
 
 assert_pure_kernel chshCorpus_in_window
@@ -1145,6 +1234,8 @@ assert_pure_kernel chsh_corpus_extremal_span_and_disjointness_matches_derived
 assert_pure_kernel chsh_corpus_normalized_sq_and_diqkd_separation_matches_derived
 assert_pure_kernel chsh_corpus_squared_lhv_gap_and_solid_state_disjointness_matches_derived
 assert_pure_kernel chsh_corpus_bell_eigenvalue_and_matter_ion_disjointness_matches_derived
+assert_pure_kernel chsh_corpus_fourth_power_ceiling_and_sigma_significance_matches_derived
+assert_pure_kernel chsh_corpus_tsirelson_squared_headroom_and_ion_chain_matches_derived
 assert_pure_kernel lhv_falsified_by_chsh_corpus
 
 end PhysProof

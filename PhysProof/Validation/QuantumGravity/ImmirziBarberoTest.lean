@@ -832,6 +832,98 @@ theorem immirzi_w20_meissner_to_abck_ratio_and_1sigma_separation_matches_derived
   · simp [immirzi_meissner_2004, immirzi_dreyer_2003]
     norm_num
 
+/-- **Mixed `(j=1, j=1/2)` horizon-puncture entropy additivity & ABCK-to-Dreyer ratio bracket derived bridge
+    (`immirzi_w24_mixed_puncture_entropy_additivity_and_abck_to_dreyer_ratio_matches_derived`):**
+    1. For any counts `n_D n_A : ℝ` of `j = 1` (Dreyer) and `j = 1/2` (ABCK) horizon punctures,
+       the combined Bekenstein–Hawking quarter-area satisfies
+       `(n_D * (8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma) + n_A * (8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma)) / 4 = n_D * Real.log 3 + n_A * Real.log 2`;
+    2. The inverse ratio `immirzi_val_abckGamma / immirzi_val_dreyerGamma` equals
+       `(2 * Real.sqrt 2 * Real.log 2) / (Real.sqrt 3 * Real.log 3)` and lies in
+       `Set.Icc (127 / 125 : ℝ) (128 / 123)`;
+    3. Across `d ∈ immirzi_dreyer_2003.interval` (`[0.12354, 0.12374]`),
+       `immirzi_val_abckGamma - d ∈ Set.Icc (326 / 100000 : ℝ) (446 / 100000)`,
+       with `ImmirziDreyer2003Test` and `ImmirziMeissner2004Test` consistent. -/
+theorem immirzi_w24_mixed_puncture_entropy_additivity_and_abck_to_dreyer_ratio_matches_derived :
+    (∀ n_D n_A : ℝ,
+      (n_D * (8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma) +
+        n_A * (8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma)) / 4 =
+        n_D * Real.log 3 + n_A * Real.log 2) ∧
+    immirzi_val_abckGamma / immirzi_val_dreyerGamma =
+      (2 * Real.sqrt 2 * Real.log 2) / (Real.sqrt 3 * Real.log 3) ∧
+    immirzi_val_abckGamma / immirzi_val_dreyerGamma ∈
+      Set.Icc (127 / 125 : ℝ) (128 / 123) ∧
+    (∀ d ∈ immirzi_dreyer_2003.interval,
+      immirzi_val_abckGamma - d ∈ Set.Icc (326 / 100000 : ℝ) (446 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have harea := immirzi_lqg_area_entropy_matching_matches_derived
+  have hhier := immirzi_dreyer_abck_meissner_hierarchy_matches_derived
+  have hD := hhier.1
+  have hA := hhier.2.1
+  simp only [Set.mem_Icc] at hD hA
+  have hD_pos : (0 : ℝ) < immirzi_val_dreyerGamma := by linarith [hD.1]
+  refine ⟨?_, ?_, ?_, ?_, immirziDreyer2003Test_consistent, immirziMeissner2004Test_consistent⟩
+  · intro n_D n_A
+    rw [harea.1, harea.2.1]
+    ring
+  · unfold immirzi_val_abckGamma immirzi_val_dreyerGamma
+    have hpi : (Real.pi : ℝ) ≠ 0 := Real.pi_ne_zero
+    have hs2 : (Real.sqrt 2 : ℝ) ≠ 0 := by positivity
+    have hs3 : (Real.sqrt 3 : ℝ) ≠ 0 := by positivity
+    have hln3 : (Real.log 3 : ℝ) ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+    field_simp
+  · rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hD_pos]; linarith [hA.1, hD.2]
+    · rw [div_le_iff₀ hD_pos]; linarith [hA.2, hD.1]
+  · intro d hd
+    simp only [Measurement.interval, immirzi_dreyer_2003, Set.mem_Icc] at hd ⊢
+    push_cast at hd
+    constructor <;> linarith [hA.1, hA.2, hd.1, hd.2]
+
+/-- **Dreyer–ABCK area-quantum gap (`4 ln(3/2)`) & Meissner-to-Dreyer 1σ ratio envelope (`[189/100, 194/100]`) derived bridge
+    (`immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived`):**
+    1. The difference between the Dreyer `j = 1` area quantum and the ABCK `j = 1/2` area quantum
+       equals `4 * Real.log (3 / 2)`:
+       `8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma - 8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma = 4 * Real.log (3 / 2)`;
+    2. Across `m ∈ immirzi_meissner_2004.interval` (`[0.23743, 0.23763]`),
+       `m / immirzi_val_dreyerGamma ∈ Set.Icc (189 / 100 : ℝ) (194 / 100)`, and across
+       `d ∈ immirzi_dreyer_2003.interval` (`[0.12354, 0.12374]`),
+       `m / d ∈ Set.Icc (191 / 100 : ℝ) (193 / 100)`;
+    3. Both `ImmirziDreyer2003Test` and `ImmirziMeissner2004Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived :
+    8 * Real.pi * Real.sqrt 2 * immirzi_val_dreyerGamma -
+      8 * Real.pi * (Real.sqrt 3 / 2) * immirzi_val_abckGamma =
+      4 * Real.log (3 / 2) ∧
+    (∀ m ∈ immirzi_meissner_2004.interval,
+      m / immirzi_val_dreyerGamma ∈ Set.Icc (189 / 100 : ℝ) (194 / 100)) ∧
+    (∀ d ∈ immirzi_dreyer_2003.interval,
+      ∀ m ∈ immirzi_meissner_2004.interval,
+        m / d ∈ Set.Icc (191 / 100 : ℝ) (193 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) := by
+  have harea := immirzi_lqg_area_entropy_matching_matches_derived
+  have hD := immirzi_dreyer_abck_meissner_hierarchy_matches_derived.1
+  simp only [Set.mem_Icc] at hD
+  have hD_pos : (0 : ℝ) < immirzi_val_dreyerGamma := by linarith [hD.1]
+  refine ⟨?_, ?_, ?_, immirziDreyer2003Test_consistent, immirziMeissner2004Test_consistent⟩
+  · rw [harea.1, harea.2.1, Real.log_div (by norm_num) (by norm_num)]
+    ring
+  · intro m hm
+    simp only [Measurement.interval, immirzi_meissner_2004, Set.mem_Icc] at hm ⊢
+    push_cast at hm
+    constructor
+    · rw [le_div_iff₀ hD_pos]; linarith [hD.2, hm.1]
+    · rw [div_le_iff₀ hD_pos]; linarith [hD.1, hm.2]
+  · intro d hd m hm
+    simp only [Measurement.interval, immirzi_dreyer_2003, immirzi_meissner_2004,
+      Set.mem_Icc] at hd hm ⊢
+    push_cast at hd hm
+    have hd_pos : (0 : ℝ) < d := by linarith [hd.1]
+    constructor
+    · rw [le_div_iff₀ hd_pos]; linarith [hd.2, hm.1]
+    · rw [div_le_iff₀ hd_pos]; linarith [hd.1, hm.2]
+
 #check immirzi_lqg_area_entropy_matching_matches_derived
 #check immirzi_dreyer_abck_meissner_hierarchy_matches_derived
 #check immirzi_dreyer_to_abck_exact_ratio_matches_derived
@@ -840,6 +932,8 @@ theorem immirzi_w20_meissner_to_abck_ratio_and_1sigma_separation_matches_derived
 #check immirzi_meissner_abck_gap_and_midpoint_matches_derived
 #check immirzi_w20_n_puncture_area_entropy_scaling_and_sum_bracket_matches_derived
 #check immirzi_w20_meissner_to_abck_ratio_and_1sigma_separation_matches_derived
+#check immirzi_w24_mixed_puncture_entropy_additivity_and_abck_to_dreyer_ratio_matches_derived
+#check immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived
 
 open Lean Elab Command in
 local elab "assert_pure_kernel " id:ident : command => do
@@ -861,6 +955,7 @@ assert_pure_kernel immirzi_abck_dreyer_area_quantum_ratio_matches_derived
 assert_pure_kernel immirzi_meissner_abck_gap_and_midpoint_matches_derived
 assert_pure_kernel immirzi_w20_n_puncture_area_entropy_scaling_and_sum_bracket_matches_derived
 assert_pure_kernel immirzi_w20_meissner_to_abck_ratio_and_1sigma_separation_matches_derived
+assert_pure_kernel immirzi_w24_mixed_puncture_entropy_additivity_and_abck_to_dreyer_ratio_matches_derived
+assert_pure_kernel immirzi_w24_meissner_to_dreyer_1sigma_ratio_and_area_gap_matches_derived
 
 end PhysProof
-

@@ -924,6 +924,71 @@ theorem ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_der
           hydrogen1S3SReducedMassTest_consistent,
           hydrogenLamb1STest_consistent⟩
 
+/-- **`1S–3S` to `1S–2S` nuclear-recoil shift ratio (`32 / 27`), `(1591, 1592) GHz` `1S–3S` recoil bracket, and `3 × ν_Ps = (9/8) R∞c` positronium–hydrogen Bohr sum match exotic-atom ladder.**
+    Proves that `hydrogen_1s_3s_bohr_Hz - hydrogen_1s_3s_reducedMass_Hz = (32 / 27) * (rydbergPrediction_1s_2s - rydbergPrediction_1s_2s * reducedMassFactor)`
+    and brackets it in `(1591 GHz, 1592 GHz)`, and proves `positroniumPrediction_1s_2s + rydbergPrediction_1s_2s = 3 * positroniumPrediction_1s_2s = (9 / 8) * rydbergFrequency.value`
+    alongside `Hydrogen1S3SReducedMassTest` and `PositroniumBohrTest` consistency. -/
+theorem ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived :
+    hydrogen_1s_3s_bohr_Hz - hydrogen_1s_3s_reducedMass_Hz =
+      (32 / 27 : ℚ) * (rydbergPrediction_1s_2s - rydbergPrediction_1s_2s * reducedMassFactor) ∧
+    (1591 * 10 ^ 9 : ℚ) < hydrogen_1s_3s_bohr_Hz - hydrogen_1s_3s_reducedMass_Hz ∧
+    hydrogen_1s_3s_bohr_Hz - hydrogen_1s_3s_reducedMass_Hz < 1592 * 10 ^ 9 ∧
+    positroniumPrediction_1s_2s + rydbergPrediction_1s_2s = 3 * positroniumPrediction_1s_2s ∧
+    positroniumPrediction_1s_2s + rydbergPrediction_1s_2s =
+      (9 / 8 : ℚ) * rydbergFrequency.value ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S3SReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PositroniumBohrTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+          hydrogen1S3SReducedMassTest_consistent,
+          positroniumBohrTest_consistent⟩
+  · unfold hydrogen_1s_3s_bohr_Hz hydrogen_1s_3s_reducedMass_Hz rydbergPrediction_1s_2s
+      rydbergTransition
+    norm_num
+    ring
+  · unfold hydrogen_1s_3s_bohr_Hz hydrogen_1s_3s_reducedMass_Hz reducedMassFactor rydbergTransition
+    norm_num [rydbergFrequency, proton_mass_mev, electron_mass_mev]
+  · unfold hydrogen_1s_3s_bohr_Hz hydrogen_1s_3s_reducedMass_Hz reducedMassFactor rydbergTransition
+    norm_num [rydbergFrequency, proton_mass_mev, electron_mass_mev]
+  · unfold positroniumPrediction_1s_2s rydbergPrediction_1s_2s rydbergTransition
+    norm_num
+    ring
+  · unfold positroniumPrediction_1s_2s rydbergPrediction_1s_2s rydbergTransition
+    norm_num
+    ring
+
+/-- **Muonium reduced-mass factor bracket (`(995186, 995187) × 10⁻⁶`), `(8×, 9×)` muonium-to-hydrogen recoil dominance, and `13 / 12` `1S` Lamb-sandwich midpoint ratio match hydrogen-like ladder.**
+    Brackets `muoniumPrediction_1s_2s / rydbergPrediction_1s_2s` in `(995186 / 10⁶, 995187 / 10⁶)`,
+    proves that the muonium recoil shift lies between `8×` and `9×` the hydrogen `1S–2S` recoil shift,
+    and proves `(lamb1S_sandwich_lo_MHz + lamb1S_sandwich_hi_MHz) / 2 = (13 / 12) * lamb1S_sandwich_lo_MHz`
+    alongside `MuoniumReducedMassTest`, `HydrogenLamb1STest`, and `HydrogenLadderRatioTest` consistency. -/
+theorem ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived :
+    (995186 / 10 ^ 6 : ℚ) < muoniumPrediction_1s_2s / rydbergPrediction_1s_2s ∧
+    muoniumPrediction_1s_2s / rydbergPrediction_1s_2s < 995187 / 10 ^ 6 ∧
+    8 * (rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) <
+      rydbergPrediction_1s_2s - muoniumPrediction_1s_2s ∧
+    rydbergPrediction_1s_2s - muoniumPrediction_1s_2s <
+      9 * (rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) ∧
+    (lamb1S_sandwich_lo_MHz + lamb1S_sandwich_hi_MHz) / 2 =
+      (13 / 12 : ℚ) * lamb1S_sandwich_lo_MHz ∧
+    TestablePrediction.isConsistent (alpha := MuoniumReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HydrogenLamb1STest) ∧
+    TestablePrediction.isConsistent (alpha := HydrogenLadderRatioTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+          by unfold lamb1S_sandwich_lo_MHz lamb1S_sandwich_hi_MHz; ring,
+          muoniumReducedMassTest_consistent,
+          hydrogenLamb1STest_consistent,
+          hydrogenLadderRatioTest_consistent⟩
+  · unfold muoniumPrediction_1s_2s rydbergPrediction_1s_2s muoniumReducedMassFactor
+    norm_num [rydbergFrequency, muon_mass_mev, electron_mass_mev]
+  · unfold muoniumPrediction_1s_2s rydbergPrediction_1s_2s muoniumReducedMassFactor
+    norm_num [rydbergFrequency, muon_mass_mev, electron_mass_mev]
+  · unfold muoniumPrediction_1s_2s reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+      muoniumReducedMassFactor
+    norm_num [rydbergFrequency, muon_mass_mev, electron_mass_mev, proton_electron_mass_ratio]
+  · unfold muoniumPrediction_1s_2s reducedMassPrediction_1s_2s rydbergPrediction_1s_2s
+      muoniumReducedMassFactor
+    norm_num [rydbergFrequency, muon_mass_mev, electron_mass_mev, proton_electron_mass_ratio]
+
 /-! ## Type checks and guards -/
 
 #check hydrogen_1s_3s_grinin2020
@@ -958,6 +1023,8 @@ theorem ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_der
 #check positronium_residual_bracket
 #check ladder_s998_positronium_to_hydrogen_bohr_ratios_and_muonium_recoil_matches_derived
 #check ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_derived
+#check ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived
+#check ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived
 
 /-- Concrete instantiation of the constants-free identity on the CODATA Rydberg frequency
     (Core Principle 6). -/
@@ -1006,6 +1073,8 @@ assert_no_sorry bohr_positronium_at_hydrogen_tolerance_refuted
 assert_no_sorry positronium_residual_bracket
 assert_no_sorry ladder_s998_positronium_to_hydrogen_bohr_ratios_and_muonium_recoil_matches_derived
 assert_no_sorry ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_derived
+assert_no_sorry ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived
+assert_no_sorry ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived
 
 assert_pure_kernel hydrogen_like_ladder_dimensions
 assert_pure_kernel hydrogen_ladder_ratio_is_quotient
@@ -1047,5 +1116,7 @@ assert_pure_kernel bohr_positronium_at_hydrogen_tolerance_refuted
 assert_pure_kernel positronium_residual_bracket
 assert_pure_kernel ladder_s998_positronium_to_hydrogen_bohr_ratios_and_muonium_recoil_matches_derived
 assert_pure_kernel ladder_s998_lamb_sandwich_width_and_four_species_consistency_matches_derived
+assert_pure_kernel ladder_s1002_1s3s_to_1s2s_recoil_ratio_and_positronium_bohr_sum_matches_derived
+assert_pure_kernel ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived
 
 end PhysProof

@@ -941,6 +941,91 @@ theorem qsl_sum_of_squares_and_disjoint_hierarchy_matches_derived :
     margolusLevitinCoefficientTest_consistent,
     lloydComputationCoefficientTest_consistent⟩
 
+/-- **Derived difference-of-squares identity `(π/2)² - (2/π)²`, Lloyd-to-MT squared ratio, and 5-digit consistency
+    (`qsl_difference_of_squares_and_lloyd_to_mt_ratio_matches_derived`):**
+    (1) `mtSaturationCoefficient ^ 2 - lloydCeilingCoefficient ^ 2 = (mtSaturationCoefficient + lloydCeilingCoefficient) * (mtSaturationCoefficient - lloydCeilingCoefficient)`,
+    `lloydCeilingCoefficient / mtSaturationCoefficient = lloydCeilingCoefficient ^ 2`, and
+    `qsl_w12_mt_to_lloyd_ratio * (lloydCeilingCoefficient / mtSaturationCoefficient) = 1`;
+    (2) `mtSaturationCoefficient ^ 2 - lloydCeilingCoefficient ^ 2 ∈ Set.Icc (20617 / 10000 : ℝ) (20626 / 10000)`
+    and `lloydCeilingCoefficient ^ 2 ∈ Set.Icc (4051 / 10000 : ℝ) (4054 / 10000)`, with rational
+    measurement difference of squares `51553827 / 25000000`;
+    (3) `mandelstam_tamm_saturation_coefficient`, `margolus_levitin_saturation_coefficient`, and
+    `lloyd_computation_ceiling_coefficient` satisfy tight bilateral `.consistentWith` witnesses. -/
+theorem qsl_difference_of_squares_and_lloyd_to_mt_ratio_matches_derived :
+    mtSaturationCoefficient ^ 2 - lloydCeilingCoefficient ^ 2 =
+      (mtSaturationCoefficient + lloydCeilingCoefficient) *
+        (mtSaturationCoefficient - lloydCeilingCoefficient) ∧
+    lloydCeilingCoefficient / mtSaturationCoefficient = lloydCeilingCoefficient ^ 2 ∧
+    qsl_w12_mt_to_lloyd_ratio * (lloydCeilingCoefficient / mtSaturationCoefficient) = 1 ∧
+    (mtSaturationCoefficient ^ 2 - lloydCeilingCoefficient ^ 2) ∈
+      Set.Icc (20617 / 10000 : ℝ) (20626 / 10000) ∧
+    lloydCeilingCoefficient ^ 2 ∈ Set.Icc (4051 / 10000 : ℝ) (4054 / 10000) ∧
+    mandelstam_tamm_saturation_coefficient.value ^ 2 -
+      lloyd_computation_ceiling_coefficient.value ^ 2 = 51553827 / 25000000 ∧
+    mandelstam_tamm_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) ∧
+    margolus_levitin_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) ∧
+    lloyd_computation_ceiling_coefficient.consistentWith
+      (Set.Icc (6365 / 10000 : ℝ) (6367 / 10000)) := by
+  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  have hmt := mtSaturationCoefficient_mem_band
+  have hll := lloydCeilingCoefficient_mem_band
+  rw [Set.mem_Icc] at hmt hll
+  refine ⟨by ring,
+    by unfold mtSaturationCoefficient lloydCeilingCoefficient; field_simp [hpi],
+    by unfold qsl_w12_mt_to_lloyd_ratio mtSaturationCoefficient lloydCeilingCoefficient; field_simp [hpi],
+    by rw [Set.mem_Icc]; constructor <;> nlinarith [hmt.1, hmt.2, hll.1, hll.2],
+    by rw [Set.mem_Icc]; constructor <;> nlinarith [hll.1, hll.2],
+    by norm_num [mandelstam_tamm_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+    ?_, ?_, ?_⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [mandelstam_tamm_saturation_coefficient] <;> norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [margolus_levitin_saturation_coefficient] <;> norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [lloyd_computation_ceiling_coefficient] <;> norm_num
+
+/-- **Derived reciprocal cubic sum/difference factorizations and pre-registered band headrooms
+    (`qsl_cubic_sum_identity_and_pre_registered_headroom_matches_derived`):**
+    (1) because `mtSaturationCoefficient * lloydCeilingCoefficient = 1`, the cubic sum and difference
+    satisfy `mtSaturationCoefficient ^ 3 + lloydCeilingCoefficient ^ 3 = (mtSaturationCoefficient + lloydCeilingCoefficient) * (mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2 - 1)`
+    and `mtSaturationCoefficient ^ 3 - lloydCeilingCoefficient ^ 3 = (mtSaturationCoefficient - lloydCeilingCoefficient) * (mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2 + 1)`;
+    (2) the 1σ lower and upper headrooms inside the pre-registered `TestablePrediction` bands (`[1.5, 1.6]`
+    and `[0.6, 0.7]`) equal `707 / 10000` and `291 / 10000` for MT/ML, and `365 / 10000` and `633 / 10000`
+    for Lloyd;
+    (3) all three `TestablePrediction` instances satisfy `TestablePrediction.isConsistent`. -/
+theorem qsl_cubic_sum_identity_and_pre_registered_headroom_matches_derived :
+    mtSaturationCoefficient ^ 3 + lloydCeilingCoefficient ^ 3 =
+      (mtSaturationCoefficient + lloydCeilingCoefficient) *
+        (mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2 - 1) ∧
+    mtSaturationCoefficient ^ 3 - lloydCeilingCoefficient ^ 3 =
+      (mtSaturationCoefficient - lloydCeilingCoefficient) *
+        (mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2 + 1) ∧
+    ((mandelstam_tamm_saturation_coefficient.value : ℝ) -
+      mandelstam_tamm_saturation_coefficient.uncertainty) - 15 / 10 = 707 / 10000 ∧
+    16 / 10 -
+      ((mandelstam_tamm_saturation_coefficient.value : ℝ) +
+        mandelstam_tamm_saturation_coefficient.uncertainty) = 291 / 10000 ∧
+    ((lloyd_computation_ceiling_coefficient.value : ℝ) -
+      lloyd_computation_ceiling_coefficient.uncertainty) - 6 / 10 = 365 / 10000 ∧
+    7 / 10 -
+      ((lloyd_computation_ceiling_coefficient.value : ℝ) +
+        lloyd_computation_ceiling_coefficient.uncertainty) = 633 / 10000 ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest) := by
+  have hprod := mt_lloyd_product_eq_one
+  refine ⟨by linear_combination -(mtSaturationCoefficient + lloydCeilingCoefficient) * hprod,
+    by linear_combination (mtSaturationCoefficient - lloydCeilingCoefficient) * hprod,
+    by norm_num [mandelstam_tamm_saturation_coefficient],
+    by norm_num [mandelstam_tamm_saturation_coefficient],
+    by norm_num [lloyd_computation_ceiling_coefficient],
+    by norm_num [lloyd_computation_ceiling_coefficient],
+    mandelstamTammCoefficientTest_consistent,
+    margolusLevitinCoefficientTest_consistent,
+    lloydComputationCoefficientTest_consistent⟩
+
 #check margolus_levitin_finite_inequality_derived
 #check margolus_levitin_attained_coefficient_mem_interval
 #check qsl_balanced_qubit_saturation_matches_derived
@@ -953,6 +1038,8 @@ theorem qsl_sum_of_squares_and_disjoint_hierarchy_matches_derived :
 #check qsl_sum_difference_invariants_and_two_level_action_matches_derived
 #check qsl_harmonic_arithmetic_mean_and_reciprocal_bounds_matches_derived
 #check qsl_sum_of_squares_and_disjoint_hierarchy_matches_derived
+#check qsl_difference_of_squares_and_lloyd_to_mt_ratio_matches_derived
+#check qsl_cubic_sum_identity_and_pre_registered_headroom_matches_derived
 
 assert_pure_kernel mandelstam_tamm_matches_derived
 assert_pure_kernel margolus_levitin_matches_derived
@@ -968,5 +1055,7 @@ assert_pure_kernel qsl_unitary_evolution_and_subthreshold_nonorthogonality_match
 assert_pure_kernel qsl_sum_difference_invariants_and_two_level_action_matches_derived
 assert_pure_kernel qsl_harmonic_arithmetic_mean_and_reciprocal_bounds_matches_derived
 assert_pure_kernel qsl_sum_of_squares_and_disjoint_hierarchy_matches_derived
+assert_pure_kernel qsl_difference_of_squares_and_lloyd_to_mt_ratio_matches_derived
+assert_pure_kernel qsl_cubic_sum_identity_and_pre_registered_headroom_matches_derived
 
 end PhysProof

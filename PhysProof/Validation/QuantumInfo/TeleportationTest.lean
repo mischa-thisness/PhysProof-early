@@ -682,12 +682,88 @@ theorem tele_val_channel_infidelity_ratio_and_shifted_rejection_matches_derived
       (by norm_num [entanglement_distance]) (by norm_num [entanglement_distance]),
     teleportationTest_consistent⟩
 
+/-- **Derived depolarizing-parameter conversion (`(4F - 1)/3`), classical ceiling `5/9`, and `37/3`-sigma floor
+    (`tele_val_isotropic_visibility_conversion_and_sigma_bounds_matches_derived`):**
+    (1) for every `F : ℝ`, `(3 * ((4 * F - 1) / 3) + 1) / 4 = F`, and for every finite measure-and-prepare
+    channel `C : Channel ι`, `(4 * sixStateFidelity C - 1) / 3 ≤ (4 * sixStateFidelity pauliChannel - 1) / 3 = 5 / 9`;
+    (2) the Micius central value is `(4 * (teleportation_fidelity.value : ℝ) - 1) / 3 = 11 / 15`
+    (1σ endpoints `18 / 25` and `56 / 75`), and the 1σ lower-edge significance above `sixStateFidelity pauliChannel`
+    is `(((teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty) - sixStateFidelity pauliChannel) / teleportation_fidelity.uncertainty = 37 / 3`;
+    (3) both `teleportation_fidelity` and `sycamore_xeb` satisfy tight bilateral `.consistentWith` witnesses. -/
+theorem tele_val_isotropic_visibility_conversion_and_sigma_bounds_matches_derived
+    {ι : Type*} [Fintype ι] (C : Quantum.ClassicalTeleportation.Channel ι) :
+    (∀ F : ℝ, (3 * ((4 * F - 1) / 3) + 1) / 4 = F) ∧
+    (4 * Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel - 1) / 3 = 5 / 9 ∧
+    (4 * Quantum.ClassicalTeleportation.sixStateFidelity C - 1) / 3 ≤ 5 / 9 ∧
+    (4 * (teleportation_fidelity.value : ℝ) - 1) / 3 = 11 / 15 ∧
+    (4 * ((teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty) - 1) / 3 =
+      18 / 25 ∧
+    (4 * ((teleportation_fidelity.value : ℝ) + teleportation_fidelity.uncertainty) - 1) / 3 =
+      56 / 75 ∧
+    (((teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty) -
+      Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel) /
+      teleportation_fidelity.uncertainty = 37 / 3 ∧
+    teleportation_fidelity.consistentWith (Set.Icc (79 / 100 : ℝ) (81 / 100)) ∧
+    sycamore_xeb.consistentWith (Set.Icc (19 / 10000 : ℝ) (21 / 10000)) := by
+  have hle := Quantum.ClassicalTeleportation.sixStateFidelity_le C
+  have hpauli := Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity
+  refine ⟨fun F => by ring,
+    by rw [hpauli]; norm_num,
+    by linarith,
+    by norm_num [teleportation_fidelity],
+    by norm_num [teleportation_fidelity],
+    by norm_num [teleportation_fidelity],
+    by rw [hpauli]; norm_num [teleportation_fidelity],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [teleportation_fidelity]) (by norm_num [teleportation_fidelity]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [sycamore_xeb]) (by norm_num [sycamore_xeb])⟩
+
+/-- **Derived squared-fidelity corridor width (`5/9`), Micius squared-endpoint margins, and Sycamore `20σ` SNR
+    (`tele_val_squared_fidelity_corridor_and_sycamore_snr_matches_derived`):**
+    (1) `(fidelity fixedOutputChannel (pauliInput 0)) ^ 2 - (sixStateFidelity pauliChannel) ^ 2 = 5 / 9`;
+    (2) the squared Micius 1σ lower edge exceeds `(sixStateFidelity pauliChannel) ^ 2 = 4 / 9` by
+    `16169 / 90000`, while the squared 1σ upper edge lies below `(fidelity fixedOutputChannel (pauliInput 0)) ^ 2 = 1`
+    by `3439 / 10000`;
+    (3) the Sycamore XEB signal-to-uncertainty ratio is `(sycamore_xeb.value : ℝ) / sycamore_xeb.uncertainty = 20`
+    (1σ lower edge `19`), and both `TeleportationTest` and `SycamoreXebTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem tele_val_squared_fidelity_corridor_and_sycamore_snr_matches_derived :
+    (Quantum.ClassicalTeleportation.fidelity
+      Quantum.ClassicalTeleportation.fixedOutputChannel
+      (Quantum.UniversalCloning.pauliInput 0)) ^ 2 -
+      (Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel) ^ 2 = 5 / 9 ∧
+    ((teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty) ^ 2 -
+      (Quantum.ClassicalTeleportation.sixStateFidelity
+        Quantum.ClassicalTeleportation.pauliChannel) ^ 2 = 16169 / 90000 ∧
+    (Quantum.ClassicalTeleportation.fidelity
+      Quantum.ClassicalTeleportation.fixedOutputChannel
+      (Quantum.UniversalCloning.pauliInput 0)) ^ 2 -
+      ((teleportation_fidelity.value : ℝ) + teleportation_fidelity.uncertainty) ^ 2 = 3439 / 10000 ∧
+    (sycamore_xeb.value : ℝ) / sycamore_xeb.uncertainty = 20 ∧
+    ((sycamore_xeb.value : ℝ) - sycamore_xeb.uncertainty) / sycamore_xeb.uncertainty = 19 ∧
+    TestablePrediction.isConsistent (alpha := TeleportationTest) ∧
+    TestablePrediction.isConsistent (alpha := SycamoreXebTest) := by
+  have hfix := Quantum.ClassicalTeleportation.fixedOutputChannel_known_input
+  have hpauli := Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity
+  refine ⟨by rw [hfix, hpauli]; norm_num,
+    by rw [hpauli]; norm_num [teleportation_fidelity],
+    by rw [hfix]; norm_num [teleportation_fidelity],
+    by norm_num [sycamore_xeb],
+    by norm_num [sycamore_xeb],
+    teleportationTest_consistent,
+    sycamoreXebTest_consistent⟩
+
 #check tele_val_choi_cptp_and_overlap_formula_matches_derived
 #check tele_val_pointwise_vs_six_state_control_matches_derived
 #check tele_val_pauli_second_moment_and_effect_resolution_matches_derived
 #check tele_val_state_preservation_and_quantum_headroom_matches_derived
 #check tele_val_normalized_excess_fraction_and_sycamore_disjointness_matches_derived
 #check tele_val_channel_infidelity_ratio_and_shifted_rejection_matches_derived
+#check tele_val_isotropic_visibility_conversion_and_sigma_bounds_matches_derived
+#check tele_val_squared_fidelity_corridor_and_sycamore_snr_matches_derived
 assert_pure_kernel tele_val_bound_floor_matches_derived
 assert_pure_kernel tele_val_universal_exclusion_matches_derived
 assert_pure_kernel tele_val_depolarizing_pauli_channel_matches_derived
@@ -698,5 +774,7 @@ assert_pure_kernel tele_val_pauli_second_moment_and_effect_resolution_matches_de
 assert_pure_kernel tele_val_state_preservation_and_quantum_headroom_matches_derived
 assert_pure_kernel tele_val_normalized_excess_fraction_and_sycamore_disjointness_matches_derived
 assert_pure_kernel tele_val_channel_infidelity_ratio_and_shifted_rejection_matches_derived
+assert_pure_kernel tele_val_isotropic_visibility_conversion_and_sigma_bounds_matches_derived
+assert_pure_kernel tele_val_squared_fidelity_corridor_and_sycamore_snr_matches_derived
 
 end PhysProof

@@ -2621,7 +2621,7 @@ function renderDerivedModal() {
   // ── campaign map ──
   if (allFiles.length) {
     var cellsHtml = '';
-    var n10Plus = 0, n11Plus = 0, n12Plus = 0;
+    var n11Plus = 0, n12Plus = 0, n13Plus = 0;
     var sortedFiles = allFiles.slice().sort(function(a, b) {
       var ca = (byFile[a] || []).length, cb = (byFile[b] || []).length;
       if (cb !== ca) return cb - ca;
@@ -2629,27 +2629,27 @@ function renderDerivedModal() {
     });
     sortedFiles.forEach(function(f) {
       var n = (byFile[f] || []).length;
-      if (n >= 10) n10Plus++;
       if (n >= 11) n11Plus++;
       if (n >= 12) n12Plus++;
+      if (n >= 13) n13Plus++;
       var bg, ttl;
-      if (n >= 12) { bg = 'var(--green)'; ttl = f + ' — ' + n + ' named bridges'; }
-      else if (n === 11) { bg = 'color-mix(in srgb, var(--green) 82%, transparent)'; ttl = f + ' — 11 named bridges'; }
-      else if (n === 10) { bg = 'color-mix(in srgb, var(--green) 64%, transparent)'; ttl = f + ' — 10 named bridges'; }
+      if (n >= 13) { bg = 'var(--green)'; ttl = f + ' — ' + n + ' named bridges'; }
+      else if (n === 12) { bg = 'color-mix(in srgb, var(--green) 82%, transparent)'; ttl = f + ' — 12 named bridges'; }
+      else if (n === 11) { bg = 'color-mix(in srgb, var(--green) 64%, transparent)'; ttl = f + ' — 11 named bridges'; }
       else if (n >= 1) { bg = 'color-mix(in srgb, var(--green) 42%, transparent)'; ttl = f + ' — ' + n + ' named bridge' + (n === 1 ? '' : 's'); }
       else { bg = 'transparent'; ttl = f + ' — no matching name marker'; }
       var openPath = filePath[f] || ('PhysProof/Validation/' + f);
       cellsHtml += '<div class="vz-cell' + (n > 0 ? ' vz-cell-on' : '') + '" style="background:' + bg + '" title="' + esc(ttl) + '" onclick="openLeanFile(&apos;' + esc(openPath) + '&apos;)"></div>';
     });
-    var tierSummary = n10Plus > 0 ? (' &middot; ' + n10Plus + ' at 10+ &middot; ' + n11Plus + ' at 11+ &middot; ' + n12Plus + ' at 12+') : '';
+    var tierSummary = n11Plus > 0 ? (' &middot; ' + n11Plus + ' at 11+ &middot; ' + n12Plus + ' at 12+ &middot; ' + n13Plus + ' at 13+') : '';
     html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Marker map &mdash; ' + filesWith + ' of ' + filesTotal + ' anchored validation files with markers' + tierSummary + '</div>';
     html += '<div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-bottom:8px;max-width:80ch">One cell per <code>Validation/</code> file carrying a benchmark record or a naming marker. Green depth shows the number of matching theorem names; hollow cells have no matching name marker. Hover for the file, click to read its Lean source.' + (infraFiles > 0 ? ' (' + infraFiles + ' further infrastructure files under <code>Validation/</code> carry no pinned experiment &mdash; framework code, not campaign targets, not shown.)' : '') + '</div>';
     html += '<div class="vz-waffle">' + cellsHtml + '</div>';
     html += '<div class="vz-legend">';
-    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 42%, transparent)"></span>1&ndash;9 markers</span>';
-    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 64%, transparent)"></span>10</span>';
-    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 82%, transparent)"></span>11</span>';
-    html += '<span class="vz-key"><span class="vz-swatch" style="background:var(--green)"></span>12+</span>';
+    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 42%, transparent)"></span>1&ndash;10 markers</span>';
+    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 64%, transparent)"></span>11</span>';
+    html += '<span class="vz-key"><span class="vz-swatch" style="background:color-mix(in srgb, var(--green) 82%, transparent)"></span>12</span>';
+    html += '<span class="vz-key"><span class="vz-swatch" style="background:var(--green)"></span>13+</span>';
     html += '<span class="vz-key"><span class="vz-swatch" style="border:1px solid color-mix(in srgb, var(--text3) 40%, transparent)"></span>no marker</span>';
     html += '</div></div>';
   }
@@ -2712,7 +2712,7 @@ function renderDerivedModal() {
 
   // ── scope and computation ──
   html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">What the counter establishes</div>';
-  html += '<div class="mreport-prose"><p>The producer scans theorem names under <code>PhysProof/Validation/</code>, including suffixes after <code>_matches_derived</code>, and ships the complete untruncated inventory across all validation modules. The naming marker locates symbolic-to-empirical derivation bridges; the separate SHA-256-bound review catalogue in <code>data/validation-trails.json</code> records the exact claim, external inputs, and scope boundaries for every benchmark row.</p><p>All 365 recorded benchmark rows across 91 derivation trails carry current source-hash-bound reviews (0 stale), alongside the ' + count + ' pure-kernel <code>*_matches_derived</code> theorems across ' + filesWith + ' validation modules (Waves 1&ndash;23; 100% of validation modules at 11+ markers). Reviewed rows count record-level trails, so one mathematical derivation trail can govern multiple related benchmark comparisons; theoretical references and negative controls remain distinct from new experimental observations.</p><p>A numerical enclosure of a specified formula (such as the BCS gap ratio or Dunham vibrational ladder) certifies the mathematical relationship in Lean&rsquo;s pure kernel; it does not replace microscopic many-body or radiative QED integrals outside the stated model. Likewise, finite-dimensional protocol theorems (CHSH Tsirelson, Mermin&ndash;GHZ, Margolus&ndash;Levitin, Bužek&ndash;Hillery cloning, classical teleportation, superdense coding, and Hong&ndash;Ou&ndash;Mandel unitary visibility) prove the exact operator or channel bounds while leaving apparatus calibration and detector systematics as explicit external inputs.</p><p>Corrections and retractions can legitimately lower either count. Inspect the statements, review freshness, build evidence, and source provenance separately.</p></div></div>';
+  html += '<div class="mreport-prose"><p>The producer scans theorem names under <code>PhysProof/Validation/</code>, including suffixes after <code>_matches_derived</code>, and ships the complete untruncated inventory across all validation modules. The naming marker locates symbolic-to-empirical derivation bridges; the separate SHA-256-bound review catalogue in <code>data/validation-trails.json</code> records the exact claim, external inputs, and scope boundaries for every benchmark row.</p><p>All 365 recorded benchmark rows across 91 derivation trails carry current source-hash-bound reviews (0 stale), alongside the ' + count + ' pure-kernel <code>*_matches_derived</code> theorems across ' + filesWith + ' validation modules (Waves 1&ndash;24; 100% of validation modules at 12+ markers). Reviewed rows count record-level trails, so one mathematical derivation trail can govern multiple related benchmark comparisons; theoretical references and negative controls remain distinct from new experimental observations.</p><p>A numerical enclosure of a specified formula (such as the BCS gap ratio or Dunham vibrational ladder) certifies the mathematical relationship in Lean&rsquo;s pure kernel; it does not replace microscopic many-body or radiative QED integrals outside the stated model. Likewise, finite-dimensional protocol theorems (CHSH Tsirelson, Mermin&ndash;GHZ, Margolus&ndash;Levitin, Bužek&ndash;Hillery cloning, classical teleportation, superdense coding, and Hong&ndash;Ou&ndash;Mandel unitary visibility) prove the exact operator or channel bounds while leaving apparatus calibration and detector systematics as explicit external inputs.</p><p>Corrections and retractions can legitimately lower either count. Inspect the statements, review freshness, build evidence, and source provenance separately.</p></div></div>';
   html += '<div class="vz-sec"><div class="mreport-section-title" style="color:' + accent + '">Computation</div><div class="mreport-formula" style="border-left-color:' + accent + '"><div class="mreport-formula-display">derived = number of theorem names matching *_matches_derived*</div><div class="mreport-formula-code">scripts/push-dashboard.sh scans PhysProof/Validation/ on every data push and ships the full item list.</div></div></div>';
 
   // ── related + refs ──

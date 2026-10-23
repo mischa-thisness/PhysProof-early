@@ -941,6 +941,97 @@ theorem info_w20_canonical_dissipated_fraction_and_multi_cycle_headroom_matches_
     · rw [le_div_iff₀ hln2_pos]; linarith [hu, hc.1]
     · rw [div_le_iff₀ hln2_pos]; linarith [hl, hc.2]
 
+/-- **1σ dissipated-headroom fraction envelopes (`[53/100, 66/100]`, `[35/100, 79/100]`) & Koski–Toyabe ratio derived bridge
+    (`info_w24_dissipated_fraction_1sigma_envelopes_and_koski_toyabe_ratio_matches_derived`):**
+    1. For every `w : ℝ`, `info_w16_dissipatedHeadroomFraction w = 1 - info_w16_szilardUtilizationFraction w`
+       and `info_w16_dissipatedHeadroomFraction w - info_w16_szilardUtilizationFraction w = 1 - (2 * w) / Real.log 2`;
+    2. Across `w ∈ toyabe_info_engine_work_ratio.interval` (`[0.24, 0.32]`),
+       `info_w16_dissipatedHeadroomFraction w ∈ Set.Icc (53 / 100 : ℝ) (66 / 100)`, and across
+       `w ∈ koski_set_demon_work_ratio.interval` (`[0.15, 0.45]`),
+       `info_w16_dissipatedHeadroomFraction w ∈ Set.Icc (35 / 100 : ℝ) (79 / 100)`;
+    3. The Koski-to-Toyabe central work ratio is `15 / 14` and their 1σ uncertainty ratio is `15 / 4`;
+    4. Both `ToyabeInfoEngineTest` and `KoskiSETDemonTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem info_w24_dissipated_fraction_1sigma_envelopes_and_koski_toyabe_ratio_matches_derived :
+    (∀ w : ℝ,
+      info_w16_dissipatedHeadroomFraction w = 1 - info_w16_szilardUtilizationFraction w ∧
+      info_w16_dissipatedHeadroomFraction w - info_w16_szilardUtilizationFraction w =
+        1 - (2 * w) / Real.log 2) ∧
+    (∀ w ∈ toyabe_info_engine_work_ratio.interval,
+      info_w16_dissipatedHeadroomFraction w ∈ Set.Icc (53 / 100 : ℝ) (66 / 100)) ∧
+    (∀ w ∈ koski_set_demon_work_ratio.interval,
+      info_w16_dissipatedHeadroomFraction w ∈ Set.Icc (35 / 100 : ℝ) (79 / 100)) ∧
+    (koski_set_demon_work_ratio.value : ℝ) / (toyabe_info_engine_work_ratio.value : ℝ) = 15 / 14 ∧
+    (koski_set_demon_work_ratio.uncertainty : ℝ) /
+      (toyabe_info_engine_work_ratio.uncertainty : ℝ) = 15 / 4 ∧
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) := by
+  have hpart := info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived.1
+  have henv := info_w16_experimental_1sigma_headroom_envelopes_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_, toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent⟩
+  · intro w
+    have hp := hpart w
+    refine ⟨by linarith, ?_⟩
+    have hd : info_w16_dissipatedHeadroomFraction w - info_w16_szilardUtilizationFraction w =
+        1 - 2 * info_w16_szilardUtilizationFraction w := by linarith
+    rw [hd]
+    unfold info_w16_szilardUtilizationFraction
+    ring
+  · intro w hw
+    have hp := hpart w
+    have hu := (henv.2.1 w hw).2
+    rw [Set.mem_Icc] at hu ⊢
+    constructor <;> linarith [hp, hu.1, hu.2]
+  · intro w hw
+    have hp := hpart w
+    have hu := (henv.2.2.1 w hw).2
+    rw [Set.mem_Icc] at hu ⊢
+    constructor <;> linarith [hp, hu.1, hu.2]
+  · simp [koski_set_demon_work_ratio, toyabe_info_engine_work_ratio]; norm_num
+  · simp [koski_set_demon_work_ratio, toyabe_info_engine_work_ratio]; norm_num
+
+/-- **Canonical binary feedback work offsets to Toyabe/Koski central values & Szilard ceiling 1σ residual derived bridge
+    (`info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived`):**
+    1. For all `w c : ℝ`, `(c - w) - szilardHeadroom w = c - Real.log 2`;
+    2. Relative to the canonical binary feedback engine's extracted work `W_can = Real.log 3 / 4`,
+       the Toyabe central offset `0.28 - W_can` lies in `Set.Icc (4 / 1000 : ℝ) (7 / 1000)` and the
+       Koski central offset `0.30 - W_can` lies in `Set.Icc (24 / 1000 : ℝ) (27 / 1000)`;
+    3. Across `c ∈ szilard_theoretical_ceiling.interval` (`[0.692, 0.694]`),
+       `szilardHeadroom c ∈ Set.Icc (-9 / 10000 : ℝ) (12 / 10000)`;
+    4. `ToyabeInfoEngineTest`, `KoskiSETDemonTest`, and `SzilardCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived :
+    (∀ w c : ℝ, (c - w) - szilardHeadroom w = c - Real.log 2) ∧
+    (toyabe_info_engine_work_ratio.value : ℝ) -
+      (-meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+        (fun _ => binaryEnergy) binaryFeedback) ∈
+      Set.Icc (4 / 1000 : ℝ) (7 / 1000) ∧
+    (koski_set_demon_work_ratio.value : ℝ) -
+      (-meanWork (joint 1 binaryEnergy revealChannel) binaryEnergy
+        (fun _ => binaryEnergy) binaryFeedback) ∈
+      Set.Icc (24 / 1000 : ℝ) (27 / 1000) ∧
+    (∀ c ∈ szilard_theoretical_ceiling.interval,
+      szilardHeadroom c ∈ Set.Icc (-9 / 10000 : ℝ) (12 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) ∧
+    TestablePrediction.isConsistent (alpha := SzilardCeilingTest) := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hw_br := canonical_binary_engine_numerical_bracket_matches_derived.1
+  rw [Set.mem_Icc] at hw_br
+  refine ⟨?_, ?_, ?_, ?_,
+    toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent, szilardCeilingTest_consistent⟩
+  · intro w c; unfold szilardHeadroom; ring
+  · simp only [toyabe_info_engine_work_ratio, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hw_br.1, hw_br.2]
+  · simp only [koski_set_demon_work_ratio, Set.mem_Icc]
+    push_cast
+    constructor <;> linarith [hw_br.1, hw_br.2]
+  · intro c hc
+    simp only [Measurement.interval, szilard_theoretical_ceiling, szilardHeadroom,
+      Set.mem_Icc] at hc ⊢
+    push_cast at hc
+    constructor <;> linarith [hl, hu, hc.1, hc.2]
+
 #check canonical_binary_work_below_recorded_szilard_upper
 #check canonical_binary_extraction_in_information_engine_band
 #check canonical_binary_engine_witness_matches_derived
@@ -953,6 +1044,8 @@ theorem info_w20_canonical_dissipated_fraction_and_multi_cycle_headroom_matches_
 #check info_w16_experimental_1sigma_headroom_envelopes_matches_derived
 #check info_w20_utilization_linearity_and_toyabe_koski_midpoint_matches_derived
 #check info_w20_canonical_dissipated_fraction_and_multi_cycle_headroom_matches_derived
+#check info_w24_dissipated_fraction_1sigma_envelopes_and_koski_toyabe_ratio_matches_derived
+#check info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived
 
 assert_pure_kernel toyabe_fraction_of_ceiling_matches_derived
 assert_pure_kernel szilard_ceiling_matches_derived
@@ -967,7 +1060,7 @@ assert_pure_kernel info_w16_szilard_utilization_partition_and_canonical_headroom
 assert_pure_kernel info_w16_experimental_1sigma_headroom_envelopes_matches_derived
 assert_pure_kernel info_w20_utilization_linearity_and_toyabe_koski_midpoint_matches_derived
 assert_pure_kernel info_w20_canonical_dissipated_fraction_and_multi_cycle_headroom_matches_derived
+assert_pure_kernel info_w24_dissipated_fraction_1sigma_envelopes_and_koski_toyabe_ratio_matches_derived
+assert_pure_kernel info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived
 
 end PhysProof
-
-

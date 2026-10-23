@@ -903,6 +903,110 @@ theorem hom_s998_polarization_match_1987_and_modern_central_matches_derived :
 #check hom_s998_polarization_match_1987_and_modern_central_matches_derived
 assert_pure_kernel hom_s998_polarization_match_1987_and_modern_central_matches_derived
 
+/-- **Bunching-difference identity, `3:1` (`t² = 3/4, r² = 1/4`) super-classical visibility (`3/5`), and 3-tier disjointness
+    (`hom_s1002_three_fourths_splitting_and_classical_transition_matches_derived`):**
+    1. For every beam splitter `(t, r)`, `homDistinguishableProb t r - homCoincidenceProb t r = 2 * t ^ 2 * r ^ 2`;
+    2. At a `75:25` (`3:1`) splitting ratio (`t ^ 2 = 3 / 4`, `r ^ 2 = 1 / 4`), `homDistinguishableProb t r = 5 / 8`,
+       `homCoincidenceProb t r = 1 / 4`, and `homVisibility t r = 3 / 5`, exceeding `(hom_classical_ceiling.value : ℝ) = 1 / 2`
+       by `1 / 10` (so the Fearn–Loudon threshold `1 / 2` is bracketed strictly between `4:1` visibility `8 / 17` and `3:1` visibility `3 / 5`);
+    3. `hom_classical_ceiling.disjointFrom hom_dip_hom_1987`, `hom_dip_hom_1987.disjointFrom hom_dip_on_chip_modern`,
+       and both experimental dip records satisfy tight bilateral `.consistentWith` bounds. -/
+theorem hom_s1002_three_fourths_splitting_and_classical_transition_matches_derived :
+    (∀ t r : ℝ,
+      homDistinguishableProb t r - homCoincidenceProb t r = 2 * t ^ 2 * r ^ 2) ∧
+    (∀ t r : ℝ, t ^ 2 = 3 / 4 → r ^ 2 = 1 / 4 →
+      homDistinguishableProb t r = 5 / 8 ∧
+      homCoincidenceProb t r = 1 / 4 ∧
+      homVisibility t r = 3 / 5 ∧
+      homVisibility t r - (hom_classical_ceiling.value : ℝ) = 1 / 10) ∧
+    hom_classical_ceiling.disjointFrom hom_dip_hom_1987 ∧
+    hom_dip_hom_1987.disjointFrom hom_dip_on_chip_modern ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    hom_dip_on_chip_modern.consistentWith (Set.Icc (98 / 100 : ℝ) (100 / 100)) := by
+  refine ⟨fun t r => by unfold homDistinguishableProb homCoincidenceProb; ring,
+    ?_,
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [hom_classical_ceiling, hom_dip_hom_1987]),
+    Measurement.disjointFrom_of_upper_lt_lower _ _
+      (by norm_num [hom_dip_hom_1987, hom_dip_on_chip_modern]),
+    hom_1987_within_observation_window,
+    hom_modern_near_unity⟩
+  intro t r ht hr
+  have hd : homDistinguishableProb t r = 5 / 8 := by
+    unfold homDistinguishableProb
+    calc t ^ 4 + r ^ 4 = (t ^ 2) ^ 2 + (r ^ 2) ^ 2 := by ring
+      _ = (3 / 4) ^ 2 + (1 / 4) ^ 2 := by rw [ht, hr]
+      _ = 5 / 8 := by norm_num
+  have hc : homCoincidenceProb t r = 1 / 4 := by
+    unfold homCoincidenceProb
+    have hdiff : r ^ 2 - t ^ 2 = -1 / 2 := by linarith
+    rw [hdiff]
+    norm_num
+  have hV : homVisibility t r = 3 / 5 := by
+    unfold homVisibility
+    rw [hc, hd]
+    norm_num
+  refine ⟨hd, hc, hV, ?_⟩
+  rw [hV]
+  norm_num [hom_classical_ceiling]
+
+#check hom_s1002_three_fourths_splitting_and_classical_transition_matches_derived
+assert_pure_kernel hom_s1002_three_fourths_splitting_and_classical_transition_matches_derived
+
+/-- **Polarization-overlap realizations of 1σ endpoints (`0.78`, `0.88`, `0.98`) and 5× uncertainty compression
+    (`hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived`):**
+    1. Whenever `(Complex.normSq a, Complex.normSq b) = (78 / 100, 22 / 100)` or `(88 / 100, 12 / 100)`,
+       the derived two-mode polarization visibility equals the 1987 1σ lower edge `(hom_dip_hom_1987.value : ℝ) - hom_dip_hom_1987.uncertainty`
+       (`39 / 50`) or upper edge `(hom_dip_hom_1987.value : ℝ) + hom_dip_hom_1987.uncertainty` (`22 / 25`);
+    2. Whenever `(Complex.normSq a, Complex.normSq b) = (98 / 100, 2 / 100)`, the derived two-mode polarization
+       visibility equals the modern on-chip 1σ lower edge `(hom_dip_on_chip_modern.value : ℝ) - hom_dip_on_chip_modern.uncertainty` (`49 / 50`);
+    3. The 1σ uncertainty compression ratio across eras is `(hom_dip_hom_1987.uncertainty : ℝ) / hom_dip_on_chip_modern.uncertainty = 5`,
+       `hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100))`, and both `HOMDipModernTest` and
+       `HOMClassicalCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived :
+    (∀ a b : ℂ, Complex.normSq a = 78 / 100 → Complex.normSq b = 22 / 100 →
+      1 - polarizedCoincidence
+          (evolvePolarized balancedAmplitude balancedAmplitude
+            (polarizedInput balancedAmplitude a b)) /
+        homDistinguishableProb balancedAmplitude balancedAmplitude =
+        (hom_dip_hom_1987.value : ℝ) - hom_dip_hom_1987.uncertainty) ∧
+    (∀ a b : ℂ, Complex.normSq a = 88 / 100 → Complex.normSq b = 12 / 100 →
+      1 - polarizedCoincidence
+          (evolvePolarized balancedAmplitude balancedAmplitude
+            (polarizedInput balancedAmplitude a b)) /
+        homDistinguishableProb balancedAmplitude balancedAmplitude =
+        (hom_dip_hom_1987.value : ℝ) + hom_dip_hom_1987.uncertainty) ∧
+    (∀ a b : ℂ, Complex.normSq a = 98 / 100 → Complex.normSq b = 2 / 100 →
+      1 - polarizedCoincidence
+          (evolvePolarized balancedAmplitude balancedAmplitude
+            (polarizedInput balancedAmplitude a b)) /
+        homDistinguishableProb balancedAmplitude balancedAmplitude =
+        (hom_dip_on_chip_modern.value : ℝ) - hom_dip_on_chip_modern.uncertainty) ∧
+    (hom_dip_hom_1987.uncertainty : ℝ) / hom_dip_on_chip_modern.uncertainty = 5 ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) := by
+  refine ⟨?_, ?_, ?_,
+    by norm_num [hom_dip_hom_1987, hom_dip_on_chip_modern],
+    hom_1987_within_observation_window,
+    homDipModernTest_consistent,
+    homClassicalCeilingTest_consistent⟩
+  · intro a b ha hb
+    have hnorm : Complex.normSq a + Complex.normSq b = 1 := by linarith
+    rw [hom_polarization_visibility_matches_derived a b hnorm, ha]
+    norm_num [hom_dip_hom_1987]
+  · intro a b ha hb
+    have hnorm : Complex.normSq a + Complex.normSq b = 1 := by linarith
+    rw [hom_polarization_visibility_matches_derived a b hnorm, ha]
+    norm_num [hom_dip_hom_1987]
+  · intro a b ha hb
+    have hnorm : Complex.normSq a + Complex.normSq b = 1 := by linarith
+    rw [hom_polarization_visibility_matches_derived a b hnorm, ha]
+    norm_num [hom_dip_on_chip_modern]
+
+#check hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived
+assert_pure_kernel hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived
