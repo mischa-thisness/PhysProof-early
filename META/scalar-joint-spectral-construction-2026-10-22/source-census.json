@@ -1,0 +1,551 @@
+{
+  "recorded_utc": "2026-10-23T03:10:09.316271+00:00",
+  "scope": "Read-only canonical source scanner; worker source only, not public/main",
+  "candidate_axioms": 107,
+  "base_commit": "17f197c73417a9710c358e8d4728b5e81f939bfa",
+  "base_axioms": 109,
+  "removed": [
+    "freeScalarField_jointSpectralMeasure_axiom",
+    "freeScalarField_spectralCondition_axiom"
+  ],
+  "remaining_scalar_axioms": [
+    "freeScalarField_locality_axiom"
+  ],
+  "candidate_entries": [
+    {
+      "name": "KillingFormNegativeDefinite.placeholder",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 320
+    },
+    {
+      "name": "compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 854
+    },
+    {
+      "name": "LieGroupRepIsSmooth.placeholder",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "line": 210
+    },
+    {
+      "name": "instCompactSimpleLieGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3577
+    },
+    {
+      "name": "E\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3598
+    },
+    {
+      "name": "instTopologicalSpaceE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3605
+    },
+    {
+      "name": "instGroupE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3610
+    },
+    {
+      "name": "instCompactSimpleLieGroupE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3618
+    },
+    {
+      "name": "clebschGordan_equivariant_iso_inhabited_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 841
+    },
+    {
+      "name": "OSHamiltonian_axiom",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 555
+    },
+    {
+      "name": "spectralPVM_exists_axiom",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 561
+    },
+    {
+      "name": "ArisesFromOrthogonalizingEvolution",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 1985
+    },
+    {
+      "name": "margolus_levitin_action_lower_bound_axiom",
+      "file": "PhysProof/Axioms/MathLibDebt.lean",
+      "line": 2106
+    },
+    {
+      "name": "ConstructorRetainsAbility.placeholder",
+      "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "line": 253
+    },
+    {
+      "name": "uniq_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 281
+    },
+    {
+      "name": "closedN'_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 298
+    },
+    {
+      "name": "weakN_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 314
+    },
+    {
+      "name": "isType_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 330
+    },
+    {
+      "name": "correspondence_falsifier_specified_to_H1",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 392
+    },
+    {
+      "name": "correspondence_falsifier_axiom_discharged_to_H2",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 440
+    },
+    {
+      "name": "IsDefEq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 180
+    },
+    {
+      "name": "IsDefEq.closedN'",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 204
+    },
+    {
+      "name": "IsDefEq.weakN",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 229
+    },
+    {
+      "name": "IsDefEq.isType",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 246
+    },
+    {
+      "name": "IsDefEq.uniq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 280
+    },
+    {
+      "name": "typeCheck_sound",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 334
+    },
+    {
+      "name": "BDActionContinuumLimitHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 312
+    },
+    {
+      "name": "CdtPhaseStructureHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 298
+    },
+    {
+      "name": "CdtSpectralDimensionReductionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 321
+    },
+    {
+      "name": "order_plus_number_eq_geometry",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 314
+    },
+    {
+      "name": "bekenstein_constrains_causet_size",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 350
+    },
+    {
+      "name": "RideoutSorkinClassificationHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 303
+    },
+    {
+      "name": "SpontaneousDimensionalReductionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 175
+    },
+    {
+      "name": "LawWithoutLawHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 243
+    },
+    {
+      "name": "BitCountDeterminesDimensionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 264
+    },
+    {
+      "name": "HauptvermutungHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 151
+    },
+    {
+      "name": "MalamentTheoremHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 176
+    },
+    {
+      "name": "KleitmanRothschildHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 203
+    },
+    {
+      "name": "CheegerMullerSchraderHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 403
+    },
+    {
+      "name": "ReggeParallelsWilsonHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 422
+    },
+    {
+      "name": "VolumeOperatorSelfAdjointHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 365
+    },
+    {
+      "name": "SpinNetworkFromTriangulationHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 387
+    },
+    {
+      "name": "SpinNetworkHolonomyHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 410
+    },
+    {
+      "name": "SpinfoamBoundaryHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 251
+    },
+    {
+      "name": "BarrettCraneAmplitudeHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 278
+    },
+    {
+      "name": "EPRLAmplitudeHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 303
+    },
+    {
+      "name": "SpinfoamReggeLimitHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 334
+    },
+    {
+      "name": "SpinfoamPartitionFunctionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 365
+    },
+    {
+      "name": "SpinfoamCosmologicalConstantHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 392
+    },
+    {
+      "name": "SpinfoamCompositionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 416
+    },
+    {
+      "name": "SprinklingExpectedCountHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 236
+    },
+    {
+      "name": "MyrheimMeyerDimensionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 296
+    },
+    {
+      "name": "MyrheimMeyer2dHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 306
+    },
+    {
+      "name": "IsPerfectHaPPY.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 208
+    },
+    {
+      "name": "MeraEntanglementAreaLawHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 279
+    },
+    {
+      "name": "BondIsBekenstein.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 328
+    },
+    {
+      "name": "strong_qd_implies_approx_sbs",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "line": 505
+    },
+    {
+      "name": "LieAlgValued1FormIsSmooth.placeholder",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 182
+    },
+    {
+      "name": "LieAlgValued2FormIsSmooth.placeholder",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 270
+    },
+    {
+      "name": "gribov_no_global_gauge_axiom",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 695
+    },
+    {
+      "name": "Spin10SpinorAnomalyFreeHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 362
+    },
+    {
+      "name": "PatiSalamSpinIsomorphismHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 642
+    },
+    {
+      "name": "Spin10.instCompactSimpleLieGroup",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 182
+    },
+    {
+      "name": "inclSU5_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 268
+    },
+    {
+      "name": "inclPS_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 291
+    },
+    {
+      "name": "baez_huerta_commutative_axiom",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 349
+    },
+    {
+      "name": "ElitzurTheoremHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 687
+    },
+    {
+      "name": "FmsMechanismHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 712
+    },
+    {
+      "name": "wightman_forward_tube_analyticity_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 795
+    },
+    {
+      "name": "wightman_reconstruction_antiunitary_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1284
+    },
+    {
+      "name": "borchers_wightman_hk_net",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 732
+    },
+    {
+      "name": "borchers_wightman_hk_gap_transfer",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 805
+    },
+    {
+      "name": "IsGloballyHyperbolicP.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 130
+    },
+    {
+      "name": "HasCauchySurfaceP.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 139
+    },
+    {
+      "name": "CausallyConvexM.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 170
+    },
+    {
+      "name": "PreservesOrientationM.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 179
+    },
+    {
+      "name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1849
+    },
+    {
+      "name": "WilsonActionClassicalLimitHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 275
+    },
+    {
+      "name": "ContinuumLimitImpliesPoincareHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 303
+    },
+    {
+      "name": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 528
+    },
+    {
+      "name": "mathlib_debt_limit_cluster_decomposition",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 1311
+    },
+    {
+      "name": "mathlib_debt_limit_temperedness",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 1364
+    },
+    {
+      "name": "transferMatrix_spectral_square_root_exists",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 582
+    },
+    {
+      "name": "WickTwoPointCompatible.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 197
+    },
+    {
+      "name": "freeScalarField_locality_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 2282
+    },
+    {
+      "name": "VerlindeEntropicGravityHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 732
+    },
+    {
+      "name": "WdwVsStoneHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 229
+    },
+    {
+      "name": "PageWoottersMechanismHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 239
+    },
+    {
+      "name": "HartleHawkingNoBoundaryHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 272
+    },
+    {
+      "name": "BekensteinVerificationBoundHolds.placeholder",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 537
+    },
+    {
+      "name": "BoussoBoundHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 194
+    },
+    {
+      "name": "CasiniBoundHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 228
+    },
+    {
+      "name": "HolographicPrincipleHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 258
+    },
+    {
+      "name": "EntanglementIsGeometryHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 281
+    },
+    {
+      "name": "PregeometryThesisHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 133
+    },
+    {
+      "name": "BitsToGeometryHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 140
+    },
+    {
+      "name": "GeometryToGravityHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 145
+    },
+    {
+      "name": "GravityToMatterHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 150
+    },
+    {
+      "name": "BootstrapHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 156
+    },
+    {
+      "name": "UniverseBitCountBoundHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 161
+    },
+    {
+      "name": "riemann_hypothesis_axiom",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 944
+    },
+    {
+      "name": "MontgomeryPairCorrelationHolds.placeholder",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 1099
+    },
+    {
+      "name": "ConnesTraceFormulaHolds.placeholder",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 1127
+    },
+    {
+      "name": "cubitt_perez_wolf_encoding",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 714
+    },
+    {
+      "name": "cubitt_perez_wolf_encoding_computable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 737
+    },
+    {
+      "name": "cubitt_perez_wolf_encoding_halting",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 817
+    },
+    {
+      "name": "constructive_yang_mills_existence_axiom",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 475
+    }
+  ]
+}
