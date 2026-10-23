@@ -1,0 +1,57 @@
+{
+  "axiom-discharge": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/borel-pvm-invariant-subspace/PhysProof/META/borel-pvm-invariant-subspace-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "2dea92e509d4bdcd9f3cd39cfe6d4d577b84905e1c1e010a4861f1fd1d2ee3a7"
+  },
+  "conditional-form": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/borel-pvm-invariant-subspace/PhysProof/META/borel-pvm-invariant-subspace-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "6e94455a9058f624a7b787743f1e5b6664633ee45b32de78b7d5009584dde3a4"
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/borel-pvm-invariant-subspace/PhysProof/META/borel-pvm-invariant-subspace-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "c437ec815d2ecbd5e6a17a1704334ecdaab4fafed45a363f8e87b5299458727c"
+  },
+  "degenerate-witness": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/borel-pvm-invariant-subspace/PhysProof/META/borel-pvm-invariant-subspace-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "edd6b12b57f7d90930c5bb376565cb15039c591c124200d95a1941ea8363fd7a"
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/borel-pvm-invariant-subspace/PhysProof/META/borel-pvm-invariant-subspace-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "c7a0d892676133c39fc5837d157356944b1654619f27f2a86196cd6a0acb646e"
+  }
+}
