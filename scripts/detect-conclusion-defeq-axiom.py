@@ -489,8 +489,9 @@ def main():
                   "high": len(high), "medium": len(medium)},
         "findings": findings,
     }
-    with open(REPORT, "w", encoding="utf-8") as fh:
-        json.dump(report, fh, indent=2, sort_keys=True)
+    if os.path.abspath(args.root) == os.path.abspath(LEAN_DIR):
+        from _atomic_json import write_json
+        write_json(REPORT, report, indent=2, sort_keys=True)
 
     print(f"Conclusion-defeq-to-axiom: {len(high)} obtain-rebuild (high) + "
           f"{len(medium)} axiom-branch (medium) over "

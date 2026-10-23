@@ -116,7 +116,9 @@ def main() -> int:
             print(f"  - `{nm}`")
         # Cross-reference mathlib-gaps if present
         if isinstance(gaps, dict):
-            matches = [g for g in gaps.get("gaps", []) if isinstance(g, dict) and key.split()[0].lower() in json.dumps(g).lower()]
+            raw_gaps = gaps.get("gaps") or []
+            gap_items = raw_gaps.values() if isinstance(raw_gaps, dict) else raw_gaps
+            matches = [g for g in gap_items if isinstance(g, dict) and key.split()[0].lower() in json.dumps(g).lower()]
             if matches:
                 for g in matches[:2]:
                     pr = g.get("upstream_pr") or g.get("mathlib_issue") or "none visible"

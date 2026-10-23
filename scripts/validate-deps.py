@@ -388,8 +388,9 @@ def main():
     if args.fix and all_findings:
         db, fix_count = auto_fix(db, all_findings)
         if fix_count > 0:
-            with open(SORRY_DB, 'w') as f:
-                json.dump(db, f, indent=2)
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            from _atomic_json import write_json
+            write_json(SORRY_DB, db, indent=2)
             print(f"Applied {fix_count} fixes to .sorry-db")
 
     result = {

@@ -45,8 +45,11 @@ import argparse
 import json
 import re
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "PhysProof"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _lean_comments import strip_comments_and_strings  # noqa: E402
 
 # (structure name) -> (disposition, note). Keyed by name because these
 # declarations are stable; a rename should re-surface the site as NEW rather
@@ -166,8 +169,7 @@ def scan_source(text, relpath):
         # strip doc/line comments from the field block BEFORE reading names:
         # a docstring that mentions the parameter must not count as a use.
         blob = "\n".join(fields)
-        blob = re.sub(r"/-.*?-/", " ", blob, flags=re.DOTALL)
-        blob = re.sub(r"--[^\n]*", " ", blob)
+        blob = strip_comments_and_strings(blob)
         field_types = [fl.split(":", 1)[1] if ":" in fl else fl
                        for fl in blob.split("\n")]
         used = set(IDENT.findall(" ".join(field_types)))
@@ -207,16 +209,6 @@ def scan_source(text, relpath):
         if phantom:
             sites.append((relpath, i + 1, m.group(1), phantom))
     return sites, scanned
-
-
-sites = []
-scanned = 0
-for path in sorted(ROOT.rglob("*.lean")):
-    _s, _n = scan_source(
-        path.read_text(encoding="utf-8", errors="replace"),
-        str(path.relative_to(ROOT.parent)))
-    sites.extend(_s)
-    scanned += _n
 
 
 # ── Self-test (v5, s790) ─────────────────────────────────────────────────
@@ -289,6 +281,15 @@ args = ap.parse_args()
 
 if args.self_test:
     raise SystemExit(self_test())
+
+sites = []
+scanned = 0
+for path in sorted(ROOT.rglob("*.lean")):
+    _s, _n = scan_source(
+        path.read_text(encoding="utf-8", errors="replace"),
+        str(path.relative_to(ROOT.parent)))
+    sites.extend(_s)
+    scanned += _n
 
 buckets = {"by-design": [], "gated": [], "NEW": []}
 for p, ln, nm, ph in sites:

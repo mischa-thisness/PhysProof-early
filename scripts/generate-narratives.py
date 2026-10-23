@@ -116,10 +116,16 @@ def load_narratives_db():
 # Sorry summary for a file
 # ---------------------------------------------------------------------------
 
+def _sorry_for_file(sorry_db, file_path):
+    by_file = sorry_db.get("_by_file")
+    if by_file is not None:
+        return by_file.get(file_path, [])
+    return [s for s in sorry_db.get("sorrys", []) if s.get("file") == file_path]
+
+
 def sorry_summary_for_file(sorry_db, file_path):
     """Compute {total, done, open} sorry counts for a given file path."""
-    sorrys = sorry_db.get("sorrys", [])
-    file_sorrys = [s for s in sorrys if s.get("file") == file_path]
+    file_sorrys = _sorry_for_file(sorry_db, file_path)
     total = len(file_sorrys)
     done = sum(1 for s in file_sorrys if s.get("status") == "done")
     open_count = total - done
@@ -128,8 +134,7 @@ def sorry_summary_for_file(sorry_db, file_path):
 
 def docstrings_for_file(sorry_db, file_path):
     """Extract unique body and desc fields from .sorry-db entries for a file."""
-    sorrys = sorry_db.get("sorrys", [])
-    file_sorrys = [s for s in sorrys if s.get("file") == file_path]
+    file_sorrys = _sorry_for_file(sorry_db, file_path)
     seen = set()
     parts = []
     for s in file_sorrys:
@@ -269,6 +274,9 @@ def call_claude_cli(user_prompt):
 # ---------------------------------------------------------------------------
 
 def main():
+    global MODEL
+    load_dotenv()
+    MODEL = os.environ.get("PHYSPROOF_LLM_MODEL", MODEL)
     # Argument hardening (session 845, hb-558 follow-up): this script SPENDS
     # TOKENS on a real run, so unknown flags must fail closed. Before this,
     # `--help` (or any typo) was silently ignored and a full generation run
@@ -318,6 +326,12 @@ def main():
     # Load input data
     refs_db = load_references_db()
     sorry_db = load_sorry_db()
+    by_file = {}
+    for s in sorry_db.get("sorrys", []):
+        fp = s.get("file")
+        if fp:
+            by_file.setdefault(fp, []).append(s)
+    sorry_db["_by_file"] = by_file
     existing_narratives = load_narratives_db()
 
     files = refs_db.get("files", {})

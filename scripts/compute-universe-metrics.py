@@ -205,32 +205,37 @@ def compute_critical_path(entries):
 
     def chain_depth(name, visited=None):
         if name in memo:
-            return memo[name]
+            return memo[name], False
         if visited is None:
             visited = set()
         if name in visited:
-            return 0  # cycle
+            return 0, True  # cycle
         visited.add(name)
         e = by_name.get(name)
         if not e:
             memo[name] = 0
-            return 0
+            return 0, False
         blockers = e.get("blocked_by", [])
         if not blockers:
             memo[name] = 0
-            return 0
+            return 0, False
         max_d = 0
+        had_cycle = False
         for b in blockers:
-            d = chain_depth(b, visited.copy()) + 1
+            sub_d, sub_cycle = chain_depth(b, visited.copy())
+            d = sub_d + 1
             if d > max_d:
                 max_d = d
-        memo[name] = max_d
-        return max_d
+            if sub_cycle:
+                had_cycle = True
+        if not had_cycle:
+            memo[name] = max_d
+        return max_d, had_cycle
 
     max_depth = 0
     deepest = ""
     for name in by_name:
-        d = chain_depth(name)
+        d, _ = chain_depth(name)
         if d > max_depth:
             max_depth = d
             deepest = name
@@ -247,7 +252,9 @@ def compute_critical_path(entries):
         best = ""
         best_d = -1
         for b in blockers:
-            d = memo.get(b, 0)
+            d = memo.get(b)
+            if d is None:
+                d, _ = chain_depth(b)
             if d > best_d:
                 best_d = d
                 best = b
@@ -374,12 +381,15 @@ def compute_entropy():
 
 # ── Spectral metrics: λ₂, von Neumann entropy, graph energy ─────────
 
-def _build_adjacency(sorry_db_path):
+def _build_adjacency(sorry_db_path, db_data=None):
     """Undirected union of valid blocks and blockedBy edges; self-links excluded."""
-    if not os.path.exists(sorry_db_path):
-        return [], {}, []
-    with open(sorry_db_path) as f:
-        data = json.load(f)
+    if db_data is not None:
+        data = db_data
+    else:
+        if not os.path.exists(sorry_db_path):
+            return [], {}, []
+        with open(sorry_db_path) as f:
+            data = json.load(f)
     nodes = data.get("nodes", [])
     if not nodes:
         return [], {}, []
@@ -570,14 +580,14 @@ def _graph_components(neighbours, omit=None):
     return sorted(components, key=lambda c: (-len(c), c[0]))
 
 
-def compute_spectral(sorry_db_path):
+def compute_spectral(sorry_db_path, db_data=None):
     """Finite combinatorial-Laplacian measurements of the curated graph.
 
     λ₂ counts zero eigenvalues with multiplicity. The first positive eigenvalue
     is a separate quantity when the graph is disconnected. Component counts and
     single-vertex cuts are exact combinatorics; eigenvalues use floating point.
     """
-    adj, id_to_idx, nodes = _build_adjacency(sorry_db_path)
+    adj, id_to_idx, nodes = _build_adjacency(sorry_db_path, db_data=db_data)
     n = len(adj)
     neighbours = [[j for j, edge in enumerate(row) if edge] for row in adj]
     components = _graph_components(neighbours)
@@ -702,16 +712,20 @@ def compute_spectral(sorry_db_path):
 
 # ── Quantum Darwinism redundancy ─────────────────────────────────────
 
-def compute_darwinism(sorry_db_path):
+def compute_darwinism(sorry_db_path, db_data=None):
     """Count distinct direct dependents recorded in curated blockedBy tags.
 
     Historical quantum/classical keys are compatibility buckets, not physical
     states or measurements of independent verification.
     """
-    if not os.path.exists(sorry_db_path):
-        return {"per_node": {}, "avg_redundancy": 0, "max_redundancy": 0}
-    with open(sorry_db_path) as f:
-        data = json.load(f)
+    from collections import deque
+    if db_data is not None:
+        data = db_data
+    else:
+        if not os.path.exists(sorry_db_path):
+            return {"per_node": {}, "avg_redundancy": 0, "max_redundancy": 0}
+        with open(sorry_db_path) as f:
+            data = json.load(f)
     nodes = data.get("nodes", [])
     if not nodes:
         return {"per_node": {}, "avg_redundancy": 0, "max_redundancy": 0}
@@ -733,13 +747,13 @@ def compute_darwinism(sorry_db_path):
     for nid in witnesses:
         # BFS: all nodes transitively downstream
         visited = set()
-        queue = list(witnesses.get(nid, []))
+        queue = deque(witnesses.get(nid, ()))
         while queue:
-            cur = queue.pop(0)
+            cur = queue.popleft()
             if cur in visited or cur == nid:
                 continue
             visited.add(cur)
-            for downstream in witnesses.get(cur, []):
+            for downstream in witnesses.get(cur, ()):
                 if downstream not in visited:
                     queue.append(downstream)
         direct = len(witnesses.get(nid, []))
@@ -791,13 +805,16 @@ def compute_darwinism(sorry_db_path):
 
 # ── Bekenstein ratio per module ──────────────────────────────────────
 
-def compute_bekenstein(sorry_db_path):
+def compute_bekenstein(sorry_db_path, db_data=None):
     """Bekenstein ratio: information content vs boundary surface per node."""
     import math
-    if not os.path.exists(sorry_db_path):
-        return {"per_node": {}}
-    with open(sorry_db_path) as f:
-        data = json.load(f)
+    if db_data is not None:
+        data = db_data
+    else:
+        if not os.path.exists(sorry_db_path):
+            return {"per_node": {}}
+        with open(sorry_db_path) as f:
+            data = json.load(f)
     nodes = data.get("nodes", [])
     if not nodes:
         return {"per_node": {}}
@@ -924,7 +941,7 @@ def push_to_dashboard(metrics):
     data = json.dumps(metrics, separators=(",", ":"))
     try:
         r = subprocess.run(
-            ["curl", "-s"] + [
+            ["curl", "-sf"] + [
                 "-X", "POST", f"{dash_url}/api/universe-metrics",
                 "-H", "Content-Type: application/json",
                 "-H", f"X-Sync-Key: {sync_key}",
@@ -982,7 +999,17 @@ def compute_provenance():
 
 def main():
     import datetime
-    entries = load_sorry_db()
+    db_data = {}
+    if os.path.exists(SORRY_DB):
+        with open(SORRY_DB) as fh:
+            raw_db = json.load(fh)
+            if isinstance(raw_db, dict):
+                db_data = raw_db
+                entries = raw_db.get("sorrys", [])
+            else:
+                entries = raw_db
+    else:
+        entries = []
 
     print("Computing universe metrics...", file=sys.stderr)
 
@@ -990,12 +1017,11 @@ def main():
     kolmogorov = compute_kolmogorov()
     constructor = compute_constructor(entries)
     critical = compute_critical_path(entries)
-    with open(SORRY_DB) as fh:
-        energy = compute_energy_estimate(json.load(fh).get("stats", {}))
+    energy = compute_energy_estimate(db_data.get("stats", {}))
     entropy = compute_entropy()
-    spectral = compute_spectral(SORRY_DB)
-    darwinism = compute_darwinism(SORRY_DB)
-    bekenstein = compute_bekenstein(SORRY_DB)
+    spectral = compute_spectral(SORRY_DB, db_data=db_data)
+    darwinism = compute_darwinism(SORRY_DB, db_data=db_data)
+    bekenstein = compute_bekenstein(SORRY_DB, db_data=db_data)
     temperature = compute_temperature(entries)
 
     print(f"  Spectral gap λ₂ = {spectral['spectral_gap']}", file=sys.stderr)

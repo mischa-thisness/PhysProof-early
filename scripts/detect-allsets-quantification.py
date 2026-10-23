@@ -449,18 +449,25 @@ def main() -> int:
     ap.add_argument("--gate", action="store_true",
                     help="exit 1 if any NEW finding exists")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--root", default=None,
+                    help="Scan alternate directory instead of PhysProof/ (does not overwrite report)")
     args = ap.parse_args()
 
     if args.self_test:
         return self_test()
 
+    scan_dir = Path(args.root) if args.root else (ROOT / "PhysProof")
+
     # Collect globally, classify once — the axiom pair lives in different
     # files from the structure it quantifies (s736 live-run catch: per-file
     # classification lost every cross-file reference).
     structs_all, axioms_all, file_of = [], [], {}
-    for path in sorted((ROOT / "PhysProof").rglob("*.lean")):
+    for path in sorted(scan_dir.rglob("*.lean")):
         structs, axs = scan_file(path)
-        rel = str(path.relative_to(ROOT))
+        try:
+            rel = str(path.relative_to(ROOT))
+        except ValueError:
+            rel = str(path)
         for name, body in structs:
             structs_all.append((name, body))
             file_of.setdefault(name, rel)
@@ -499,7 +506,9 @@ def main() -> int:
             "new": len(ns) + len(na),
         },
     }
-    REPORT.write_text(json.dumps(report, indent=2))
+    if args.root is None:
+        from _atomic_json import write_json
+        write_json(REPORT, report, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))

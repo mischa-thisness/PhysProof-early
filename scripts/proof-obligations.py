@@ -213,13 +213,20 @@ def get_obligations(target_name):
 
     # Strategy recommendations
     strategies = []
-    for s in strategy_idx.get('strategies', []):
-        if name.lower() in s.get('description', '').lower():
-            strategies.append(s)
+    raw_strats = (strategy_idx.get('strategies')
+                  or strategy_idx.get('patterns')
+                  or strategy_idx.get('effectiveness')
+                  or [])
+    for s in raw_strats if isinstance(raw_strats, list) else []:
+        if not isinstance(s, dict):
+            continue
+        desc = s.get('description') or s.get('pattern') or s.get('strategy') or ''
+        if name.lower() in desc.lower() or any(name.lower() in str(ex).lower() for ex in (s.get('examples') or [])):
+            strategies.append({'description': desc})
 
     # Blocked by
-    blocked_by = sorry_entry.get('blocked_by', [])
-    blocks = sorry_entry.get('blocks', [])
+    blocked_by = sorry_entry.get('blocked_by') or []
+    blocks = sorry_entry.get('blocks') or []
 
     return {
         'name': name,
