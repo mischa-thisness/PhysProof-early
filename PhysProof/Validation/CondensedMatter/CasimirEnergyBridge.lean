@@ -328,6 +328,54 @@ theorem cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived :
   rw [synthetic_potential (-3), synthetic_potential (-3 + u)]
   ring
 
+/-- Session 1003 Wave 25: Under triadic displacement scaling `x ↦ 3x`, the cubic anharmonicity
+cancels in `27 * V(x) - V(3x) = 27 x²` while the quadratic torque defect cancels in
+`τ(3x) - 9 * τ(x) = 18 x`, and at `x = ±1/10` the potential ratio `V(1/10) / V(-1/10)` equals
+`23 / 22 ∈ [1, 11/10]`. -/
+theorem cas_eng_s1003_triadic_displacement_potential_and_torque_matches_derived :
+    (∀ x : ℝ,
+      27 * potential 4 1 1 syntheticForce x - potential 4 1 1 syntheticForce (3 * x) =
+        27 * x ^ 2 ∧
+      torque 4 1 1 syntheticForce (3 * x) - 9 * torque 4 1 1 syntheticForce x =
+        18 * x) ∧
+    potential 4 1 1 syntheticForce (-1 / 10) = 11 / 750 ∧
+    potential 4 1 1 syntheticForce (1 / 10) /
+      potential 4 1 1 syntheticForce (-1 / 10) = 23 / 22 ∧
+    potential 4 1 1 syntheticForce (1 / 10) /
+      potential 4 1 1 syntheticForce (-1 / 10) ∈
+      Set.Icc (1 : ℝ) (11 / 10) := by
+  refine ⟨?_, by norm_num [synthetic_potential],
+    by norm_num [synthetic_potential],
+    by norm_num [synthetic_potential, Set.mem_Icc]⟩
+  intro x
+  rw [synthetic_potential x, synthetic_potential (3 * x),
+      synthetic_torque x, synthetic_torque (3 * x)]
+  exact ⟨by ring, by ring⟩
+
+/-- Session 1003 Wave 25: Doubling velocity shifts mechanical energy by
+`E(q, 2v) - E(q, v) = 3 v² / 2` with velocity parity `E(q, -v) = E(q, v)`, while at the
+certified state `(q₀, v₀) = (1/10, 1/10)` the right-to-left barrier safety-margin ratio
+`(V(1/5) - E(1/10, 1/10)) / (V(-1/5) - E(1/10, 1/10))` equals `127 / 111 ∈ [11/10, 6/5]`. -/
+theorem cas_eng_s1003_kinetic_scaling_and_barrier_margin_ratio_matches_derived :
+    (∀ q v : ℝ,
+      energy 1 4 1 1 syntheticForce q (2 * v) - energy 1 4 1 1 syntheticForce q v =
+        3 * v ^ 2 / 2 ∧
+      energy 1 4 1 1 syntheticForce q (-v) = energy 1 4 1 1 syntheticForce q v) ∧
+    (potential 4 1 1 syntheticForce (1 / 5) -
+      energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10)) /
+    (potential 4 1 1 syntheticForce (-1 / 5) -
+      energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10)) = 127 / 111 ∧
+    (potential 4 1 1 syntheticForce (1 / 5) -
+      energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10)) /
+    (potential 4 1 1 syntheticForce (-1 / 5) -
+      energy 1 4 1 1 syntheticForce (1 / 10) (1 / 10)) ∈
+      Set.Icc (11 / 10 : ℝ) (6 / 5) := by
+  refine ⟨?_, by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential, Set.mem_Icc]⟩
+  intro q v
+  unfold energy
+  exact ⟨by ring, by ring⟩
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
@@ -341,6 +389,8 @@ theorem cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived :
 #check cas_eng_s995_barrier_torque_work_identity_matches_derived
 #check cas_eng_s999_dyadic_displacement_potential_and_torque_matches_derived
 #check cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived
+#check cas_eng_s1003_triadic_displacement_potential_and_torque_matches_derived
+#check cas_eng_s1003_kinetic_scaling_and_barrier_margin_ratio_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -359,5 +409,7 @@ assert_pure_kernel cas_eng_s995_opposite_initial_state_energy_split_matches_deri
 assert_pure_kernel cas_eng_s995_barrier_torque_work_identity_matches_derived
 assert_pure_kernel cas_eng_s999_dyadic_displacement_potential_and_torque_matches_derived
 assert_pure_kernel cas_eng_s999_saddle_escape_energy_and_barrier_gap_matches_derived
+assert_pure_kernel cas_eng_s1003_triadic_displacement_potential_and_torque_matches_derived
+assert_pure_kernel cas_eng_s1003_kinetic_scaling_and_barrier_margin_ratio_matches_derived
 
 end PhysProof.CasimirEnergyBridge

@@ -334,6 +334,44 @@ theorem met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_m
       field_simp
       ring
 
+/-- Derived exact excess `1541 / (10086 * n)` of n-trial central MSE over the 4-photon standard quantum limit `1/(4n)`, 25-trial central MSE (`325/20172 ∈ [0.016, 0.017]`), and Nagata sensitivity consistency. -/
+theorem met_est_s1003_central_mse_excess_ratio_and_twenty_five_trial_enclosure_matches_derived :
+    (∀ (n : ℕ), 0 < n →
+      meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 - 1 / (4 * (n : ℝ)) =
+        1541 / (10086 * (n : ℝ))) ∧
+    meanSquareError (detectorProbability 0) 25 (calibratedEstimator 25) 0 = 325 / 20172 ∧
+    (325 / 20172 : ℝ) ∈ Set.Icc (16 / 1000 : ℝ) (17 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro n hn
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    rw [central_error n hn]
+    field_simp
+    ring
+  · rw [central_error 25 (by norm_num)]
+    norm_num
+
+/-- Derived opposite-phase detector probability reflection identity (`P(φ) + P(-φ) = 3/8`), constant-sample estimator dynamic range (`200/123 ∈ [1.62, 1.63]` rad for all `n > 0`), and Nagata visibility consistency. -/
+theorem met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived :
+    (∀ phi : ℝ, detectorProbability phi + detectorProbability (-phi) = 3 / 8) ∧
+    (∀ (n : ℕ), 0 < n →
+      calibratedEstimator n (constantSample n true) -
+        calibratedEstimator n (constantSample n false) = 200 / 123) ∧
+    (200 / 123 : ℝ) ∈ Set.Icc (162 / 100 : ℝ) (163 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataVisibilityTest_consistent⟩
+  · intro phi
+    dsimp [detectorProbability, PhysProof.MetrologyDetectionChannel.observedProbability,
+      PhysProof.MetrologyDetectionChannel.clickProbability,
+      PhysProof.MetrologyDetectionChannel.responseGain, eventProbability]
+    rw [show (4 : ℝ) * -phi = -(4 * phi) by ring, Real.sin_neg]
+    ring
+  · intro n hn
+    have hconst :=
+      met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived.2.2.1 n hn
+    rw [hconst.1, hconst.2]
+    norm_num
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -354,6 +392,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check met_est_s995_trough_mse_and_reference_information_duality_matches_derived
 #check met_est_s999_half_peak_estimator_expectation_and_single_trial_mse_matches_derived
 #check met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived
+#check met_est_s1003_central_mse_excess_ratio_and_twenty_five_trial_enclosure_matches_derived
+#check met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -379,4 +419,7 @@ assert_pure_kernel met_est_s995_sample_mean_bias_and_hundred_trial_mse_matches_d
 assert_pure_kernel met_est_s995_trough_mse_and_reference_information_duality_matches_derived
 assert_pure_kernel met_est_s999_half_peak_estimator_expectation_and_single_trial_mse_matches_derived
 assert_pure_kernel met_est_s999_five_hundred_trial_central_mse_and_constant_sample_values_matches_derived
+assert_pure_kernel met_est_s1003_central_mse_excess_ratio_and_twenty_five_trial_enclosure_matches_derived
+assert_pure_kernel met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived
 end PhysProof.MetrologyEstimatorBridge
+

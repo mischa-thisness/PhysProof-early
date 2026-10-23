@@ -289,6 +289,50 @@ theorem met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_deri
   · rw [recorded_visibility_model_quadrature, hinfo_neg]
     norm_num
 
+/-- Derived trial-count additivity of `countVariance`, zero-mean first moment of the quadrature log-likelihood `score` under `(3/8, 5/8)` outcome weights, rational enclosure `[161/100, 162/100]` of quadrature Fisher information, and Nagata sensitivity consistency. -/
+theorem met_sens_s1003_count_variance_linearity_and_quadrature_score_moment_matches_derived :
+    (∀ p : ℝ, ∀ k₁ k₂ : ℕ, countVariance p (k₁ + k₂) = countVariance p k₁ + countVariance p k₂) ∧
+    (3 / 8 : ℝ) *
+      score (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+        (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) true +
+    (5 / 8 : ℝ) *
+      score (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+        (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) false = 0 ∧
+    informationPerPhoton 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0 ∈
+      Set.Icc (161 / 100 : ℝ) (162 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, ?_, nagataSensitivityTest_consistent⟩
+  · intro p k₁ k₂
+    repeat rw [variance_count]
+    push_cast
+    ring
+  · rw [met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived.2.2.2.1,
+        met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived.2.2.2.2]
+    norm_num
+  · rw [recorded_visibility_model_quadrature, Set.mem_Icc]
+    norm_num
+
+/-- Derived opposite-phase fringe sum invariance (`P(φ) + P(-φ) = 3/4`), exact 1σ visibility-band Fisher information span (`1476/3125 ∈ [0.47, 0.48]`), and Nagata visibility consistency. -/
+theorem met_sens_s1003_fringe_sum_invariance_and_1sigma_information_span_matches_derived :
+    (∀ phi : ℝ,
+      eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) phi +
+        eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (-phi) = 3 / 4) ∧
+    informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) + (nagata_four_photon_visibility.uncertainty : ℝ)) 0 -
+    informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) - (nagata_four_photon_visibility.uncertainty : ℝ)) 0 =
+      1476 / 3125 ∧
+    (1476 / 3125 : ℝ) ∈ Set.Icc (47 / 100 : ℝ) (48 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataVisibilityTest_consistent⟩
+  · intro phi
+    unfold eventProbability
+    rw [show (4 : ℕ) * -phi = -((4 : ℕ) * phi) by ring, Real.sin_neg]
+    ring
+  · rw [met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived.1,
+        met_sens_s987_local_variance_and_1sigma_visibility_matches_derived.2.1]
+    norm_num
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
@@ -303,6 +347,8 @@ theorem met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_deri
 #check met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived
 #check met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived
 #check met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_derived
+#check met_sens_s1003_count_variance_linearity_and_quadrature_score_moment_matches_derived
+#check met_sens_s1003_fringe_sum_invariance_and_1sigma_information_span_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
@@ -318,5 +364,8 @@ assert_pure_kernel met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_ma
 assert_pure_kernel met_sens_s995_bright_dark_fringe_probabilities_and_boundary_controls_matches_derived
 assert_pure_kernel met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived
 assert_pure_kernel met_sens_s999_negative_half_peak_fringe_and_dark_shift_gain_matches_derived
+assert_pure_kernel met_sens_s1003_count_variance_linearity_and_quadrature_score_moment_matches_derived
+assert_pure_kernel met_sens_s1003_fringe_sum_invariance_and_1sigma_information_span_matches_derived
 
 end PhysProof.MetrologySensitivityBridge
+

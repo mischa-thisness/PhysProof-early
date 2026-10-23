@@ -816,7 +816,85 @@ theorem xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
   · rw [Set.mem_Icc]
     constructor <;> nlinarith [hS.1, hS.2]
 
+/-- **Wave 25 (s1003): Tree-level `U(1)_Y` hypercharge coupling squared `g'² = 4(m_Z² - m_W²) / v²`.** -/
+noncomputable def xval_s1003_treeHyperchargeCouplingSq (mW mZ v : ℝ) : ℝ :=
+  4 * (mZ ^ 2 - mW ^ 2) / v ^ 2
+
+/-- **Wave 25 (s1003): Fractional glueball excitation share `(m_{2++} - m_{0++}) / (m_{0-+} - m_{0++})`.** -/
+noncomputable def xval_s1003_glueballLevelSplittingRatio (m0pp m2pp m0mp : ℝ) : ℝ :=
+  (m2pp - m0pp) / (m0mp - m0pp)
+
+/-- **Derived tree-level electroweak hypercharge coupling `g'²`, neutral-current sum `g² + g'²`, and Weinberg identity.**
+    Proves that `(4 m_W² / v²) + g'² = 4 m_Z² / v²` and `(m_W / m_Z)² · g'² = e²` for `v ≠ 0, m_Z ≠ 0`,
+    and brackets the empirical tree-level hypercharge coupling `g'² ∈ [0.122, 0.123]` and neutral-current
+    sum `g² + g'² = 4 m_Z² / v² ∈ [0.548, 0.549]` alongside `WBosonMassTest`, `ZBosonMassTest`,
+    and `HiggsMassTest` consistency. -/
+theorem xval_s1003_electroweak_hypercharge_coupling_and_neutral_current_sum_matches_derived :
+    (∀ mW mZ v : ℝ, v ≠ 0 → mZ ≠ 0 →
+      (4 * mW ^ 2 / v ^ 2) + xval_s1003_treeHyperchargeCouplingSq mW mZ v =
+        4 * mZ ^ 2 / v ^ 2 ∧
+      (mW / mZ) ^ 2 * xval_s1003_treeHyperchargeCouplingSq mW mZ v =
+        xval_s999_treeElectricChargeSq mW mZ v) ∧
+    xval_s1003_treeHyperchargeCouplingSq
+      (w_boson_mass_cms.value : ℝ) (z_boson_mass_pdg.value : ℝ) (higgs_vev.value : ℝ) ∈
+      Set.Icc (122 / 1000 : ℝ) (123 / 1000) ∧
+    4 * (z_boson_mass_pdg.value : ℝ) ^ 2 / (higgs_vev.value : ℝ) ^ 2 ∈
+      Set.Icc (548 / 1000 : ℝ) (549 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [xval_s1003_treeHyperchargeCouplingSq,
+               w_boson_mass_cms, z_boson_mass_pdg, higgs_vev],
+          by rw [Set.mem_Icc]; norm_num [z_boson_mass_pdg, higgs_vev],
+          wBosonMassTest_consistent,
+          zBosonMassTest_consistent,
+          higgsMassTest_consistent⟩
+  intro mW mZ v hv hmZ
+  unfold xval_s1003_treeHyperchargeCouplingSq xval_s999_treeElectricChargeSq
+  constructor <;> (field_simp [hv, hmZ]; try ring)
+
+/-- **Derived glueball excitation-span partition (`4/5 + 1/5 = 1`) and 3-scale QCD coupling contraction.**
+    Proves that `xval_s1003_glueballLevelSplittingRatio m0pp m2pp m0mp + (m0mp - m2pp) / (m0mp - m0pp) = 1`
+    for `m0mp - m0pp ≠ 0` and `(a_tev / a_mz) * (a_mz / a_tau) = a_tev / a_tau` for `a_mz ≠ 0, a_tau ≠ 0`,
+    evaluates the lattice glueball `0++ → 2++` share of the `0++ → 0-+` span to `4 / 5` (with `1 / 5`
+    above `2++`), and bounds the 3-scale QCD coupling ratio `α_s(1 TeV) / α_s(m_τ) = 219 / 785 ∈ [0.27, 0.28]`. -/
+theorem xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_derived :
+    (∀ m0pp m2pp m0mp : ℝ, m0mp - m0pp ≠ 0 →
+      xval_s1003_glueballLevelSplittingRatio m0pp m2pp m0mp +
+        (m0mp - m2pp) / (m0mp - m0pp) = 1) ∧
+    (∀ a_tau a_mz a_tev : ℝ, a_mz ≠ 0 → a_tau ≠ 0 →
+      (a_tev / a_mz) * (a_mz / a_tau) = a_tev / a_tau) ∧
+    (xval_s1003_glueballLevelSplittingRatio
+       (glueball_0pp.value : ℝ) (glueball_2pp.value : ℝ) (glueball_0mp.value : ℝ) = 4 / 5 ∧
+     ((glueball_0mp.value : ℝ) - glueball_2pp.value) /
+       ((glueball_0mp.value : ℝ) - glueball_0pp.value) = 1 / 5) ∧
+    ((alpha_s_1tev.value : ℝ) / alpha_s_tau.value = 219 / 785 ∧
+     (219 / 785 : ℝ) ∈ Set.Icc (27 / 100 : ℝ) (28 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [xval_s1003_glueballLevelSplittingRatio,
+                        glueball_0pp, glueball_2pp, glueball_0mp],
+           by norm_num [glueball_0pp, glueball_2pp, glueball_0mp]⟩,
+          ⟨by norm_num [alpha_s_1tev, alpha_s_tau],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          glueballMassGapTest_consistent,
+          asymptoticFreedomTest_consistent,
+          alphaSTauTest_consistent,
+          alphaS1TeVTest_consistent⟩
+  · intro m0pp m2pp m0mp hspan
+    unfold xval_s1003_glueballLevelSplittingRatio
+    field_simp [hspan]
+    try ring
+  · intro a_tau a_mz a_tev hmz htau
+    field_simp [hmz, htau]
+
 #check xval_s999_treeElectricChargeSq
+#check xval_s1003_treeHyperchargeCouplingSq
+#check xval_s1003_glueballLevelSplittingRatio
 #check xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 #check xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 #check xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
@@ -825,6 +903,8 @@ theorem xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
 #check xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived
 #check xval_s999_electroweak_electric_charge_and_weinberg_product_matches_derived
 #check xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
+#check xval_s1003_electroweak_hypercharge_coupling_and_neutral_current_sum_matches_derived
+#check xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_derived
 assert_pure_kernel xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived
 assert_pure_kernel xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived
 assert_pure_kernel xval_s991_electroweak_mass_ratios_and_gaps_matches_derived
@@ -833,5 +913,7 @@ assert_pure_kernel xval_s995_higgs_quartic_vev_ratio_and_electroweak_sum_matches
 assert_pure_kernel xval_s995_sm_inverse_coupling_gaps_and_glueball_splitting_matches_derived
 assert_pure_kernel xval_s999_electroweak_electric_charge_and_weinberg_product_matches_derived
 assert_pure_kernel xval_s999_qcd_three_scale_running_ratios_and_bell_margin_matches_derived
+assert_pure_kernel xval_s1003_electroweak_hypercharge_coupling_and_neutral_current_sum_matches_derived
+assert_pure_kernel xval_s1003_glueball_span_partition_and_qcd_coupling_product_matches_derived
 
 end PhysProof

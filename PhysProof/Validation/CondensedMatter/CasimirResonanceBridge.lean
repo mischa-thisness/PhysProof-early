@@ -355,6 +355,43 @@ theorem cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_deri
   unfold inferredGradient
   exact ⟨by ring, by ring⟩
 
+/-- **Session 1003 derived witness (dyadic frequency-doubling gradient shift and static limit):**
+    Doubling the measured resonance frequency `w ↦ 2w` shifts `inferredGradient I k b w` by
+    `3 * (I / b^2) * w^2` while the static limit `w = 0` recovers `k / b^2`. At
+    `(I, k, b, w) = (1, 4, 1, 1/2)`, `inferredGradient 1 4 1 (1/2) = 15/4 ∈ [7/2, 4]`,
+    alongside the Decca QFT consistency witness. -/
+theorem cas_res_s1003_dyadic_frequency_gradient_shift_and_zero_mode_matches_derived :
+    (∀ I k b w : ℝ,
+      inferredGradient I k b w - inferredGradient I k b (2 * w) =
+        3 * (I / b ^ 2) * w ^ 2 ∧
+      inferredGradient I k b 0 = k / b ^ 2) ∧
+    inferredGradient 1 4 1 (1 / 2) = 15 / 4 ∧
+    inferredGradient 1 4 1 (1 / 2) ∈ Set.Icc (7 / 2 : ℝ) 4 ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, by norm_num [inferredGradient],
+    by norm_num [inferredGradient, Set.mem_Icc], casimir_matches_qft⟩
+  intro I k b w
+  unfold inferredGradient
+  exact ⟨by ring, by ring⟩
+
+/-- **Session 1003 derived witness (perturbation additivity and affine stiffness midpoint):**
+    For all `(k, b, g₁, g₂)`, `perturbation k b (g₁ + g₂) = perturbation k b g₁ + perturbation k b g₂`
+    and the midpoint of `stiffness` across `(g₁, g₂)` equals `stiffness k b ((g₁ + g₂) / 2)`.
+    At `(k, b, g₁, g₂) = (4, 1, 2, 3)`, `stiffness 4 1 2 / stiffness 4 1 3 = 2` and the average
+    perturbation is `5 / 8 ∈ [3/5, 2/3]`. -/
+theorem cas_res_s1003_perturbation_additivity_and_stiffness_average_matches_derived :
+    (∀ k b g₁ g₂ : ℝ,
+      perturbation k b (g₁ + g₂) = perturbation k b g₁ + perturbation k b g₂ ∧
+      (stiffness k b g₁ + stiffness k b g₂) / 2 = stiffness k b ((g₁ + g₂) / 2)) ∧
+    stiffness 4 1 2 / stiffness 4 1 3 = 2 ∧
+    (perturbation 4 1 2 + perturbation 4 1 3) / 2 = 5 / 8 ∧
+    (perturbation 4 1 2 + perturbation 4 1 3) / 2 ∈ Set.Icc (3 / 5 : ℝ) (2 / 3) := by
+  refine ⟨?_, by norm_num [stiffness],
+    by norm_num [perturbation], by norm_num [perturbation, Set.mem_Icc]⟩
+  intro k b g₁ g₂
+  unfold perturbation stiffness
+  exact ⟨by ring, by ring⟩
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
@@ -370,6 +407,8 @@ theorem cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_deri
 #check cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived
 #check cas_res_s999_perturbation_stiffness_partition_and_pull_in_matches_derived
 #check cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_derived
+#check cas_res_s1003_dyadic_frequency_gradient_shift_and_zero_mode_matches_derived
+#check cas_res_s1003_perturbation_additivity_and_stiffness_average_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
@@ -386,5 +425,7 @@ assert_pure_kernel cas_res_s995_inferred_gradient_stiffness_reconstruction_match
 assert_pure_kernel cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived
 assert_pure_kernel cas_res_s999_perturbation_stiffness_partition_and_pull_in_matches_derived
 assert_pure_kernel cas_res_s999_symmetric_frequency_bracket_average_and_defect_matches_derived
+assert_pure_kernel cas_res_s1003_dyadic_frequency_gradient_shift_and_zero_mode_matches_derived
+assert_pure_kernel cas_res_s1003_perturbation_additivity_and_stiffness_average_matches_derived
 
 end PhysProof.CasimirResonanceBridge

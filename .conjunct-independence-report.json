@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T21:51:36.785836+00:00",
+  "generated": "2026-10-23T03:52:09.447007+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11992,6 +11992,116 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "aware_val_w24_A3_gini_impurity_and_A1_margin_matches_derived",
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "line": 983,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "aware_val_w24_taxonomyActiveFraction",
+        null,
+        "aware_val_w24_taxonomyGiniImpurity",
+        "aware_val_w24_taxonomyGiniImpurity",
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "aware_val_w24_taxonomyActiveFraction = 2 / 5",
+          "text_j": "aware_val_w24_taxonomyGiniImpurity = 12 / 25",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`aware_val_w24_taxonomyGiniImpurity` (conjunct 3) is defined in this file and its body mentions `aware_val_w24_taxonomyActiveFraction` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "aware_val_w24_taxonomyActiveFraction = 2 / 5",
+          "text_j": "aware_val_w24_taxonomyGiniImpurity \u2208 Set.Icc (47 / 100 : \u211d) (49 / 100)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`aware_val_w24_taxonomyGiniImpurity` (conjunct 4) is defined in this file and its body mentions `aware_val_w24_taxonomyActiveFraction` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived",
+      "file": "PhysProof/Validation/COVibrationTest.lean",
+      "line": 577,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "\u03c9_e_x_e",
+        "covib_w20_dunhamTerm",
+        "covib_w20_dunhamTerm",
+        "covib_w24_birgeSponerCutoffQuantumNumber",
+        "co_vibrational_spacing_ratio.consistentWith"
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 \u03c9_e \u03c9_e_x_e : \u211d, \u03c9_e_x_e \u2260 0 \u2192 \u03c9_e - 2 * \u03c9_e_x_e * (covib_w24_birgeSponerCutoffQuantumNumber \u03c9_e \u03c9_e_x_e + 1) = 0)",
+          "text_j": "(\u2200 \u03c9_e \u03c9_e_x_e : \u211d, covib_w20_dunhamTerm \u03c9_e \u03c9_e_x_e 4 - covib_w20_dunhamTerm \u03c9_e \u03c9_e_x_e 0 = 4 * \u03c9_e - 20 * \u03c9_e_x_e)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`covib_w20_dunhamTerm` (conjunct 2) is defined in this file and its body mentions `\u03c9_e_x_e` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 \u03c9_e \u03c9_e_x_e : \u211d, \u03c9_e_x_e \u2260 0 \u2192 \u03c9_e - 2 * \u03c9_e_x_e * (covib_w24_birgeSponerCutoffQuantumNumber \u03c9_e \u03c9_e_x_e + 1) = 0)",
+          "text_j": "covib_w20_dunhamTerm (216981358 / 100000) (1328831 / 100000) 4 - covib_w20_dunhamTerm (216981358 / 100000) (1328831 / 10",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`covib_w20_dunhamTerm` (conjunct 3) is defined in this file and its body mentions `\u03c9_e_x_e` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 \u03c9_e \u03c9_e_x_e : \u211d, \u03c9_e_x_e \u2260 0 \u2192 \u03c9_e - 2 * \u03c9_e_x_e * (covib_w24_birgeSponerCutoffQuantumNumber \u03c9_e \u03c9_e_x_e + 1) = 0)",
+          "text_j": "covib_w24_birgeSponerCutoffQuantumNumber (216981358 / 100000) (1328831 / 100000) \u2208 Set.Icc (80 : \u211d) 81",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`covib_w24_birgeSponerCutoffQuantumNumber` (conjunct 4) is defined in this file and its body mentions `\u03c9_e_x_e` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "coll_comp_w5_gap_gene_fractional_redundancy_matches_derived",
       "file": "PhysProof/Validation/CollectiveComputationTest.lean",
       "line": 540,
@@ -13411,6 +13521,38 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "consistency_w24_three_fifths_weighted_blend_matches_derived",
+      "file": "PhysProof/Validation/Consistency.lean",
+      "line": 543,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 4,
+      "top_level_arity": 4,
+      "conjunct_heads": [
+        "m\u2081.consistentWith",
+        null,
+        null,
+        null
+      ],
+      "proof_components": 4,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 (m\u2081 m\u2082 : Measurement) (lo\u2081 hi\u2081 lo\u2082 hi\u2082 : \u211d), m\u2081.consistentWith (Set.Icc lo\u2081 hi\u2081) \u2192 m\u2082.consistentWith (Set.Icc lo\u2082 hi\u2082",
+          "text_j": "((Measurement.scaleValue (3 / 5) testMeasurement).addValues (Measurement.scaleValue (2 / 5) precisionMeasurement)).consi",
+          "evidence": [
+            {
+              "kind": "head-occurs-in-sibling",
+              "detail": "head predicate `consistentWith` of conjunct 1 occurs as a token inside conjunct 4"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "bhshad_w7_bardeen_impact_and_m87_scale_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
       "line": 795,
@@ -14000,6 +14142,53 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "bh_w24_cross_source_solid_angle_ratio_and_m87_mass_per_uas_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "line": 1103,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "theta_g",
+        "bh_w16_shadowSolidAngleCoeff",
+        "bh_w16_shadowSolidAngleCoeff",
+        null,
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 theta_g : \u211d, theta_g \u2260 0 \u2192 bh_w24_lensingExcessFraction theta_g = 23 / 27 \u2227 bh_w24_lensingExcessFraction theta_g + (b",
+          "text_j": "bh_w16_shadowSolidAngleCoeff (sgra_theta_g : \u211d) / bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : \u211d) = 42025 / 23104",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bh_w16_shadowSolidAngleCoeff` (conjunct 2) is defined in this file and its body mentions `theta_g` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 theta_g : \u211d, theta_g \u2260 0 \u2192 bh_w24_lensingExcessFraction theta_g = 23 / 27 \u2227 bh_w24_lensingExcessFraction theta_g + (b",
+          "text_j": "bh_w16_shadowSolidAngleCoeff (sgra_theta_g : \u211d) / bh_w16_shadowSolidAngleCoeff (bh_val_m87_theta_g : \u211d) \u2208 Set.Icc (181 /",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`bh_w16_shadowSolidAngleCoeff` (conjunct 3) is defined in this file and its body mentions `theta_g` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "cmb_s991_physical_matter_density_and_flatness_sum_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
       "line": 732,
@@ -14319,6 +14508,56 @@
             {
               "kind": "definitional-overlap",
               "detail": "`gw_w20_initialToFinalAreaFraction` (conjunct 4) is defined in this file and its body mentions `A_init` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "gw_w24_gw250114_entropy_doubling_deficit_and_catalog_relative_span_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "line": 1409,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "A_init",
+        "gw_w24_areaDoublingDeficit",
+        "gw_w24_areaDoublingDeficit",
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 A_init A_final : \u211d, A_init \u2260 0 \u2192 gw_w24_areaDoublingDeficit A_init A_final + gw_w7_relativeAreaGrowth A_init A_final ",
+          "text_j": "gw_w24_areaDoublingDeficit (gw250114_initial_total_area.value : \u211d) (gw250114_final_area.value : \u211d) = 1 / 3",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gw_w24_areaDoublingDeficit` (conjunct 2) is defined in this file and its body mentions `A_init` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 A_init A_final : \u211d, A_init \u2260 0 \u2192 gw_w24_areaDoublingDeficit A_init A_final + gw_w7_relativeAreaGrowth A_init A_final ",
+          "text_j": "(\u2200 Ai \u2208 gw250114_initial_total_area.interval, \u2200 Af \u2208 gw250114_final_area.interval, gw_w24_areaDoublingDeficit Ai Af \u2208 Se",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`gw_w24_areaDoublingDeficit` (conjunct 3) is defined in this file and its body mentions `A_init` (conjunct 1)"
             }
           ],
           "pair_strength": "weak",
@@ -15068,6 +15307,83 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "infobench_w24_spectral_efficiency_step_and_sixteenth_qber_matches_derived",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 1019,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "infobench_w16_qkdHeadroom",
+        "infobench_binaryEntropyBits",
+        "infobench_binaryEntropyBits",
+        "infobench_shorPreskillKeyRate",
+        "infobench_w16_qkdHeadroom",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "(\u2200 e : \u211d, infobench_w16_qkdHeadroom 0 e = infobench_shorPreskillKeyRate e \u2227 infobench_w16_qkdHeadroom (infobench_shorPre",
+          "text_j": "infobench_shorPreskillKeyRate (1 / 16) \u2208 Set.Icc (5 / 16 : \u211d) (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_w16_qkdHeadroom` (conjunct 1) is defined in this file and its body mentions `infobench_shorPreskillKeyRate` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "infobench_binaryEntropyBits (1 / 16) = 4 - (15 / 16 : \u211d) * Real.logb 2 15",
+          "text_j": "infobench_shorPreskillKeyRate (1 / 16) \u2208 Set.Icc (5 / 16 : \u211d) (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 4) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "infobench_binaryEntropyBits (1 / 16) \u2208 Set.Icc (1 / 4 : \u211d) (11 / 32)",
+          "text_j": "infobench_shorPreskillKeyRate (1 / 16) \u2208 Set.Icc (5 / 16 : \u211d) (1 / 2)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_shorPreskillKeyRate` (conjunct 4) is defined in this file and its body mentions `infobench_binaryEntropyBits` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "infobench_shorPreskillKeyRate (1 / 16) \u2208 Set.Icc (5 / 16 : \u211d) (1 / 2)",
+          "text_j": "(\u2200 m \u2208 micius_qkd_rate_ratio.interval, infobench_w16_qkdHeadroom m (1 / 16) \u2208 Set.Icc (13 / 80 : \u211d) (41 / 100))",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`infobench_w16_qkdHeadroom` (conjunct 5) is defined in this file and its body mentions `infobench_shorPreskillKeyRate` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "lot_w5_alphabet_relativity_and_falsifier_matches_derived",
       "file": "PhysProof/Validation/LanguageOfThoughtTest.lean",
       "line": 550,
@@ -15389,6 +15705,42 @@
             {
               "kind": "definitional-overlap",
               "detail": "`transition26` (conjunct 2) is defined in this file and its body mentions `scaledBinding` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "ladder_s1002_muonium_vs_hydrogen_recoil_ratio_and_lamb_sandwich_midpoint_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "line": 964,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        null,
+        "muoniumPrediction_1s_2s",
+        null,
+        "rydbergPrediction_1s_2s",
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "muoniumPrediction_1s_2s / rydbergPrediction_1s_2s < 995187 / 10 ^ 6",
+          "text_j": "rydbergPrediction_1s_2s - muoniumPrediction_1s_2s < 9 * (rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`muoniumPrediction_1s_2s` (conjunct 2) is defined in this file and its body mentions `rydbergPrediction_1s_2s` (conjunct 4)"
             }
           ],
           "pair_strength": "weak",
@@ -16607,6 +16959,75 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "chsh_pred_nine_fifths_radius_and_nv_center_comparison_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "line": 439,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "chshScaledInterval",
+        null,
+        null,
+        null,
+        "hensen2015.consistentWith",
+        "hensen2016_chsh.consistentWith"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "hensen2015.consistentWith (Set.Icc (222 / 100 : \u211d) (262 / 100))",
+          "text_j": "hensen2016_chsh.consistentWith (Set.Icc (217 / 100 : \u211d) (253 / 100))",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 5 and 6 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "chsh_pred_scaled_product_identity_and_storz_critical_radius_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "line": 469,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        null,
+        null,
+        null,
+        "chshScaledInterval",
+        "storz_chsh.disjointFrom",
+        "storz_chsh.consistentWith",
+        "bbt2018_eth_chsh.consistentWith"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 6,
+          "text_i": "storz_chsh.consistentWith (Set.Icc (20714 / 10000 : \u211d) (20780 / 10000))",
+          "text_j": "bbt2018_eth_chsh.consistentWith (Set.Icc (23054 / 10000 : \u211d) (23078 / 10000))",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 6 and 7 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "hbt_w15_thermal_coherent_ratio_and_beveratos_suppression_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "line": 859,
@@ -16723,6 +17144,40 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "hom_s1002_three_fourths_splitting_and_classical_transition_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "line": 914,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "homDistinguishableProb",
+        "t",
+        "hom_classical_ceiling.disjointFrom",
+        "hom_dip_hom_1987.disjointFrom",
+        "hom_dip_hom_1987.consistentWith",
+        "hom_dip_on_chip_modern.consistentWith"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "hom_classical_ceiling.disjointFrom hom_dip_hom_1987",
+          "text_j": "hom_dip_hom_1987.disjointFrom hom_dip_on_chip_modern",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.disjointFrom_of_upper_lt_lower` heads the proof components discharging conjuncts 3 and 4 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "idcap_w15_two_three_qubit_basis_codes_and_converse_slack_matches_derived",
       "file": "PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean",
       "line": 171,
@@ -16749,6 +17204,70 @@
             {
               "kind": "same-lemma-discharge",
               "detail": "the same lemma `Quantum.IdentityChannel.basisCode_error` heads the proof components discharging conjuncts 3 and 4 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "mermin_ghz_normalized_corridor_fraction_and_sigma_significance_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "line": 888,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "mermin_ghz_pan_2000.consistentWith",
+        "mermin_ghz_qm_ideal.consistentWith",
+        "mermin_ghz_lhv_ceiling.consistentWith"
+      ],
+      "proof_components": 8,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 6,
+          "text_i": "mermin_ghz_pan_2000.consistentWith (Set.Icc (274 / 100 : \u211d) (292 / 100))",
+          "text_j": "mermin_ghz_qm_ideal.consistentWith (Set.Icc (4 : \u211d) 4)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 6 and 7 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 7,
+          "text_i": "mermin_ghz_pan_2000.consistentWith (Set.Icc (274 / 100 : \u211d) (292 / 100))",
+          "text_j": "mermin_ghz_lhv_ceiling.consistentWith (Set.Icc (2 : \u211d) 2)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 6 and 8 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 6,
+          "conjunct_j": 7,
+          "text_i": "mermin_ghz_qm_ideal.consistentWith (Set.Icc (4 : \u211d) 4)",
+          "text_j": "mermin_ghz_lhv_ceiling.consistentWith (Set.Icc (2 : \u211d) 2)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `Measurement.consistentWith_Icc` heads the proof components discharging conjuncts 7 and 8 (weak: different arguments are ordinary mathematics)"
             }
           ],
           "pair_strength": "weak",
@@ -16950,6 +17469,71 @@
         }
       ],
       "evidence_strength": "moderate"
+    },
+    {
+      "name": "qsl_difference_of_squares_and_lloyd_to_mt_ratio_matches_derived",
+      "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "line": 954,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 9,
+      "top_level_arity": 9,
+      "conjunct_heads": [
+        "mtSaturationCoefficient",
+        "lloydCeilingCoefficient",
+        "qsl_w12_mt_to_lloyd_ratio",
+        null,
+        "lloydCeilingCoefficient",
+        "mandelstam_tamm_saturation_coefficient.value",
+        "mandelstam_tamm_saturation_coefficient.consistentWith",
+        "margolus_levitin_saturation_coefficient.consistentWith",
+        "lloyd_computation_ceiling_coefficient.consistentWith"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "mtSaturationCoefficient ^ 2 - lloydCeilingCoefficient ^ 2 = (mtSaturationCoefficient + lloydCeilingCoefficient) * (mtSat",
+          "text_j": "qsl_w12_mt_to_lloyd_ratio * (lloydCeilingCoefficient / mtSaturationCoefficient) = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`qsl_w12_mt_to_lloyd_ratio` (conjunct 3) is defined in this file and its body mentions `mtSaturationCoefficient` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "lloydCeilingCoefficient / mtSaturationCoefficient = lloydCeilingCoefficient ^ 2",
+          "text_j": "qsl_w12_mt_to_lloyd_ratio * (lloydCeilingCoefficient / mtSaturationCoefficient) = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`qsl_w12_mt_to_lloyd_ratio` (conjunct 3) is defined in this file and its body mentions `lloydCeilingCoefficient` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "qsl_w12_mt_to_lloyd_ratio * (lloydCeilingCoefficient / mtSaturationCoefficient) = 1",
+          "text_j": "lloydCeilingCoefficient ^ 2 \u2208 Set.Icc (4051 / 10000 : \u211d) (4054 / 10000)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`qsl_w12_mt_to_lloyd_ratio` (conjunct 3) is defined in this file and its body mentions `lloydCeilingCoefficient` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
     },
     {
       "name": "sat3_unsat_side_decreases",
@@ -20885,15 +21469,15 @@
   ],
   "stats": {
     "files_scanned": 888,
-    "declarations_scanned": 25418,
+    "declarations_scanned": 25523,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 1984,
-    "theorem_conjunctions_flagged": 150,
+    "theorem_conjunctions_seen": 2066,
+    "theorem_conjunctions_flagged": 162,
     "instance_duplicate_components": 58,
-    "total_findings": 219
+    "total_findings": 231
   }
 }

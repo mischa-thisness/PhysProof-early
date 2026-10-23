@@ -448,6 +448,81 @@ theorem jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derive
 #check jos_dyn_s999_polar_global_gauge_invariance_and_quadrature_shift_matches_derived
 #check jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derived
 
+/-- Supplement relative-phase reflection `φ ↦ 2θ + π - φ` (mapping `φ - θ` to `π - (φ - θ)`),
+which preserves `transferCurrent` while negating `voltageCorrection`, together with
+equal-radius (`s = r`) vanishing of `voltageCorrection` at arbitrary phase and quadratic
+`2 (K / h) r²` maximum quadrature current. -/
+theorem jos_dyn_s1003_polar_supplement_phase_reflection_and_equal_radius_matches_derived
+    (h q K r s θ φ : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
+    transferCurrent h K (polar r θ) (polar s (2 * θ + Real.pi - φ)) =
+      transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar r θ) (polar s (2 * θ + Real.pi - φ)) =
+      -voltageCorrection q K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar r θ) (polar s φ) +
+      voltageCorrection q K (polar r θ) (polar s (2 * θ + Real.pi - φ)) = 0 ∧
+    voltageCorrection q K (polar r θ) (polar r φ) = 0 ∧
+    transferCurrent h K (polar r θ) (polar r (θ + Real.pi / 2)) =
+      2 * (K / h) * r ^ 2 := by
+  have hsupp : (2 * θ + Real.pi - φ) - θ = Real.pi - (φ - θ) := by ring
+  have hvc_supp : voltageCorrection q K (polar r θ) (polar s (2 * θ + Real.pi - φ)) =
+      -voltageCorrection q K (polar r θ) (polar s φ) := by
+    unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ (2 * θ + Real.pi - φ) hr hs,
+        polar_phase_correction q K r s θ φ hr hs, hsupp, Real.cos_pi_sub]
+    ring
+  refine ⟨?_, hvc_supp, by linarith [hvc_supp], ?_, ?_⟩
+  · rw [sinusoidal_current, sinusoidal_current, hsupp, Real.sin_pi_sub]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r r θ φ hr hr]
+    ring
+  · have hq := (jos_dyn_s989_polar_quadrature_max_current_zero_correction_matches_derived
+      h q K r r θ hr hr).1
+    linarith [hq, sq r]
+
+/-- Quarter-period (`t = π/2`) population inversion (`9` and `1`) and voltage-correction
+reversal (`+8/3`) of `(resonant 1 3, resonant 3 1)` with conserved total population `10`,
+together with `(1, 4)` initial population ratio `1 : 16` and voltage correction `-15 / 4`. -/
+theorem jos_dyn_s1003_resonant_three_to_one_inversion_and_four_to_one_imbalance_matches_derived :
+    population (resonant 1 3 (Real.pi / 2)) = 9 ∧
+    population (resonant 3 1 (Real.pi / 2)) = 1 ∧
+    voltageCorrection 1 1 (resonant 1 3 (Real.pi / 2)) (resonant 3 1 (Real.pi / 2)) = 8 / 3 ∧
+    voltageCorrection 1 1 (resonant 1 3 0) (resonant 3 1 0) +
+      voltageCorrection 1 1 (resonant 1 3 (Real.pi / 2)) (resonant 3 1 (Real.pi / 2)) = 0 ∧
+    (∀ t : ℝ, population (resonant 1 3 t) + population (resonant 3 1 t) = 10) ∧
+    population (resonant 1 4 0) = 1 ∧
+    population (resonant 4 1 0) = 16 ∧
+    voltageCorrection 1 1 (resonant 1 4 0) (resonant 4 1 0) = -15 / 4 := by
+  have hr13_pi2 : resonant 1 3 (Real.pi / 2) = 3 * I := by
+    simp [resonant, Real.cos_pi_div_two, Real.sin_pi_div_two]
+    ring
+  have hr31_pi2 : resonant 3 1 (Real.pi / 2) = I := by
+    simp [resonant, Real.cos_pi_div_two, Real.sin_pi_div_two]
+  have hr14_0 : resonant 1 4 0 = 1 := by
+    simp [resonant]
+  have hr41_0 : resonant 4 1 0 = 4 := by
+    simp [resonant]
+  have hpop13_pi2 : population (resonant 1 3 (Real.pi / 2)) = 9 := by
+    rw [hr13_pi2]; norm_num [population, normSq_apply]
+  have hpop31_pi2 : population (resonant 3 1 (Real.pi / 2)) = 1 := by
+    rw [hr31_pi2]; norm_num [population, normSq_apply]
+  have hvc13_pi2 : voltageCorrection 1 1
+      (resonant 1 3 (Real.pi / 2)) (resonant 3 1 (Real.pi / 2)) = 8 / 3 := by
+    rw [hr13_pi2, hr31_pi2]
+    norm_num [voltageCorrection, coherence, population, normSq_apply]
+  have hs999 := jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derived
+  refine ⟨hpop13_pi2, hpop31_pi2, hvc13_pi2, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hs999.2.2.2.2.2.1, hvc13_pi2]; norm_num
+  · intro t
+    rw [total_population_conserved (resonant_solution 1 3) t 0,
+        hs999.2.2.2.1, hs999.2.2.2.2.1]
+    norm_num
+  · rw [hr14_0]; norm_num [population, normSq_apply]
+  · rw [hr41_0]; norm_num [population, normSq_apply]
+  · rw [hr14_0, hr41_0]; norm_num [voltageCorrection, coherence, population, normSq_apply]
+
+#check jos_dyn_s1003_polar_supplement_phase_reflection_and_equal_radius_matches_derived
+#check jos_dyn_s1003_resonant_three_to_one_inversion_and_four_to_one_imbalance_matches_derived
+
 end PhysProof.Validation.JosephsonDynamicsBridge
 
 assert_pure_kernel PhysProof.Validation.JosephsonDynamicsBridge.calibrated_voltage
@@ -478,4 +553,8 @@ open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s999_polar_global_gauge_invariance_and_quadrature_shift_matches_derived
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s999_resonant_full_period_and_imbalance_hierarchy_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s1003_polar_supplement_phase_reflection_and_equal_radius_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s1003_resonant_three_to_one_inversion_and_four_to_one_imbalance_matches_derived
 

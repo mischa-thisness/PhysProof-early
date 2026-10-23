@@ -878,6 +878,89 @@ theorem expo_s999_span_asymmetry_and_midpoint_excess_matches_derived :
           by field_simp [hsf]; ring,
           by field_simp [hsf]; ring⟩
 
+/-- **Wave 25 (s1003): Null-to-flat baseline KL ratio `shuf / flat`.** -/
+def expo_s1003_shuffledToFlatRatio (flat shuf : ℚ) : ℚ :=
+  shuf / flat
+
+/-- **Wave 25 (s1003): Signal-to-misallocation odds `(shuf - obs) / (obs - flat)`.** -/
+def expo_s1003_signalToMisallocationRatio (obs shuf flat : ℚ) : ℚ :=
+  (shuf - obs) / (obs - flat)
+
+/-- **Derived null-to-flat baseline ratio and factorization of flat-prior excess.**
+    Proves that `expo_s1003_shuffledToFlatRatio flat shuf * expo_s995_flatToNullRatio flat shuf = 1`
+    and `expo_s999_flatExcessRatio obs flat = (expo_s1003_shuffledToFlatRatio flat shuf - 1) * expo_w12_span_misallocated_share obs shuf flat`
+    for `flat ≠ 0, shuf ≠ 0, shuf - flat ≠ 0`, evaluates `expo_s1003_shuffledToFlatRatio` to
+    `259 / 106 ∈ [2.44, 2.45]` on `attempts` and `607 / 207 ∈ [2.93, 2.94]` on `prooflen`, and
+    verifies interval consistency for all six KL measurements. -/
+theorem expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived :
+    (∀ obs shuf flat : ℚ, flat ≠ 0 → shuf ≠ 0 → shuf - flat ≠ 0 →
+      expo_s1003_shuffledToFlatRatio flat shuf *
+        expo_s995_flatToNullRatio flat shuf = 1 ∧
+      expo_s999_flatExcessRatio obs flat =
+        (expo_s1003_shuffledToFlatRatio flat shuf - 1) *
+          expo_w12_span_misallocated_share obs shuf flat) ∧
+    (expo_s1003_shuffledToFlatRatio expo_attempts_flat.value expo_attempts_shuffled.value =
+       259 / 106 ∧
+     (259 / 106 : ℚ) ∈ Set.Icc (244 / 100 : ℚ) (245 / 100)) ∧
+    (expo_s1003_shuffledToFlatRatio expo_prooflen_flat.value expo_prooflen_shuffled.value =
+       607 / 207 ∧
+     (607 / 207 : ℚ) ∈ Set.Icc (293 / 100 : ℚ) (294 / 100)) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨?_,
+          ⟨by norm_num [expo_s1003_shuffledToFlatRatio, expo_attempts_flat, expo_attempts_shuffled],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [expo_s1003_shuffledToFlatRatio, expo_prooflen_flat, expo_prooflen_shuffled],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          expo_w5_attempts_and_prooflen_bounds_matches_derived.2⟩
+  intro obs shuf flat hflat hshuf hsf
+  unfold expo_s1003_shuffledToFlatRatio expo_s995_flatToNullRatio
+    expo_s999_flatExcessRatio expo_w12_span_misallocated_share
+  constructor <;> (field_simp [hflat, hshuf, hsf]; try ring)
+
+/-- **Derived signal-to-misallocation odds reciprocity and Cayley transform of span asymmetry.**
+    Proves that `expo_s1003_signalToMisallocationRatio obs shuf flat * expo_s995_misallocationToSignalRatio obs shuf flat = 1`
+    and `(1 + expo_s999_spanAsymmetry obs shuf flat) * expo_s1003_signalToMisallocationRatio obs shuf flat = 1 - expo_s999_spanAsymmetry obs shuf flat`
+    for `obs - flat ≠ 0, shuf - obs ≠ 0, shuf - flat ≠ 0`, evaluates the signal-to-misallocation
+    odds to `25 / 26 ∈ [0.961, 0.962]` on `attempts` and `183 / 217 ∈ [0.843, 0.844]` on `prooflen`,
+    and verifies interval consistency for all six KL measurements. -/
+theorem expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived :
+    (∀ obs shuf flat : ℚ, obs - flat ≠ 0 → shuf - obs ≠ 0 → shuf - flat ≠ 0 →
+      expo_s1003_signalToMisallocationRatio obs shuf flat *
+        expo_s995_misallocationToSignalRatio obs shuf flat = 1 ∧
+      (1 + expo_s999_spanAsymmetry obs shuf flat) *
+        expo_s1003_signalToMisallocationRatio obs shuf flat =
+        1 - expo_s999_spanAsymmetry obs shuf flat) ∧
+    (expo_s1003_signalToMisallocationRatio expo_attempts_observed.value
+       expo_attempts_shuffled.value expo_attempts_flat.value = 25 / 26 ∧
+     (25 / 26 : ℚ) ∈ Set.Icc (961 / 1000 : ℚ) (962 / 1000)) ∧
+    (expo_s1003_signalToMisallocationRatio expo_prooflen_observed.value
+       expo_prooflen_shuffled.value expo_prooflen_flat.value = 183 / 217 ∧
+     (183 / 217 : ℚ) ∈ Set.Icc (843 / 1000 : ℚ) (844 / 1000)) ∧
+    expo_attempts_observed.consistentWith (Set.Icc (2862 / 10000 : ℝ) (6993 / 10000)) ∧
+    expo_attempts_shuffled.consistentWith (Set.Icc (4968 / 10000 : ℝ) 2) ∧
+    expo_attempts_flat.consistentWith (Set.Icc (0 : ℝ) (4968 / 10000)) ∧
+    expo_prooflen_observed.consistentWith (Set.Icc (3726 / 10000 : ℝ) (10926 / 10000)) ∧
+    expo_prooflen_shuffled.consistentWith (Set.Icc (7632 / 10000 : ℝ) 2) ∧
+    expo_prooflen_flat.consistentWith (Set.Icc (0 : ℝ) (7632 / 10000)) := by
+  refine ⟨?_,
+          ⟨by norm_num [expo_s1003_signalToMisallocationRatio, expo_attempts_observed,
+                        expo_attempts_shuffled, expo_attempts_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [expo_s1003_signalToMisallocationRatio, expo_prooflen_observed,
+                        expo_prooflen_shuffled, expo_prooflen_flat],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          expo_w5_attempts_and_prooflen_bounds_matches_derived.2⟩
+  intro obs shuf flat hof hso hsf
+  unfold expo_s1003_signalToMisallocationRatio expo_s995_misallocationToSignalRatio
+    expo_s999_spanAsymmetry expo_w12_span_misallocated_share
+    expo_w12_span_recovered_share
+  constructor <;> (field_simp [hof, hso, hsf]; try ring)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (docstrings_beat_chance)
@@ -885,6 +968,8 @@ theorem expo_s999_span_asymmetry_and_midpoint_excess_matches_derived :
 #check (signal_fraction_bracket)
 #check (expo_s999_flatExcessRatio)
 #check (expo_s999_spanAsymmetry)
+#check (expo_s1003_shuffledToFlatRatio)
+#check (expo_s1003_signalToMisallocationRatio)
 #check (expo_chan_kl_ordering_matches_derived)
 #check (expo_chan_signal_recovery_matches_derived)
 #check (expo_w5_attempts_and_prooflen_bounds_matches_derived)
@@ -897,6 +982,8 @@ theorem expo_s999_span_asymmetry_and_midpoint_excess_matches_derived :
 #check (expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived)
 #check (expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived)
 #check (expo_s999_span_asymmetry_and_midpoint_excess_matches_derived)
+#check (expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived)
+#check (expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived)
 
 /-- Concrete instance: the prooflen corpus is more than forty times the size of
     the attempts corpus (7338 vs 161 declarations), so the agreement between
@@ -927,6 +1014,8 @@ assert_pure_kernel expo_s995_misallocation_to_signal_odds_and_logistic_inversion
 assert_pure_kernel expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived
 assert_pure_kernel expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived
 assert_pure_kernel expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
+assert_pure_kernel expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived
+assert_pure_kernel expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived
 
 end PhysProof
 
@@ -950,6 +1039,8 @@ assert_no_sorry expo_s995_misallocation_to_signal_odds_and_logistic_inversion_ma
 assert_no_sorry expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived
 assert_no_sorry expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived
 assert_no_sorry expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
+assert_no_sorry expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived
+assert_no_sorry expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived
 assert_pure_kernel docstrings_beat_chance
 assert_pure_kernel docstrings_worse_than_flat
 assert_pure_kernel signal_fraction_bracket
@@ -966,7 +1057,7 @@ assert_pure_kernel expo_s995_misallocation_to_signal_odds_and_logistic_inversion
 assert_pure_kernel expo_s995_flat_to_null_floor_and_signal_factorization_matches_derived
 assert_pure_kernel expo_s999_residual_null_decomposition_and_flat_excess_ratio_matches_derived
 assert_pure_kernel expo_s999_span_asymmetry_and_midpoint_excess_matches_derived
+assert_pure_kernel expo_s1003_shuffled_to_flat_ratio_and_excess_factorization_matches_derived
+assert_pure_kernel expo_s1003_signal_to_misallocation_odds_and_cayley_asymmetry_matches_derived
 end PhysProof
 -- ============================================================
-
-

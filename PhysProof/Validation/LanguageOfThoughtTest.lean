@@ -830,6 +830,60 @@ theorem lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_der
           by norm_num [lot_aphasia_controls, lot_aphasia_participants],
           aphasic_induction_consistent⟩
 
+/-- **Shift invariance of `lot_w4_conditionAbsoluteBOLD` and nonword-over-induction BOLD margin (`3398/10000`, relative drop `3398/7407 ∈ [0.458, 0.459]`) match derived bounds.**
+    Proves that shifting baseline intercept by `+c` and contrast effect by `-c` leaves
+    `lot_w4_conditionAbsoluteBOLD` invariant, derives the exact absolute BOLD margin
+    `0.7407 - (0.1408 + 0.2601) = 3398/10000` by which the nonword reading control exceeds
+    active rule induction in the language network, bounds the fractional reduction
+    `3398/7407 ∈ [458/1000, 459/1000]` (`≈ 45.88%` below nonwords), and confirms
+    `AphasicInductionExperiment` consistency. -/
+theorem lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived :
+    (∀ c intercept β : ℚ,
+      lot_w4_conditionAbsoluteBOLD (intercept + c) (β - c) =
+        lot_w4_conditionAbsoluteBOLD intercept β) ∧
+    langNetNonwordsIntercept -
+      lot_w4_conditionAbsoluteBOLD langNetInductionIntercept langNetInductionEffect =
+      3398 / 10000 ∧
+    (langNetNonwordsIntercept -
+      lot_w4_conditionAbsoluteBOLD langNetInductionIntercept langNetInductionEffect) /
+      langNetNonwordsIntercept = 3398 / 7407 ∧
+    (3398 / 7407 : ℚ) ∈ Set.Icc (458 / 1000 : ℚ) (459 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by intro c intercept β; unfold lot_w4_conditionAbsoluteBOLD; ring,
+          by norm_num [lot_w4_conditionAbsoluteBOLD, langNetNonwordsIntercept,
+                       langNetInductionIntercept, langNetInductionEffect],
+          by norm_num [lot_w4_conditionAbsoluteBOLD, langNetNonwordsIntercept,
+                       langNetInductionIntercept, langNetInductionEffect],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+
+/-- **Scale invariance of `lot_w4_itemAccuracy` and aphasic Raven's matrix error rates (`1/6` SA, `2/15 ∈ [0.13, 0.14]` GS, `3/20` pooled) match derived bounds.**
+    Proves that scaling numerator and denominator by `c ≠ 0` preserves `lot_w4_itemAccuracy`,
+    derives the exact error rates on the 30-item Raven's Coloured Progressive Matrices test for
+    patients SA (`(30 - 25)/30 = 1/6`) and GS (`(30 - 26)/30 = 2/15 ∈ [13/100, 14/100]`) and their
+    pooled 60-item error rate (`(60 - 51)/60 = 3/20`), and confirms `AphasicInductionExperiment`
+    consistency. -/
+theorem lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived :
+    (∀ c solved total : ℚ, c ≠ 0 →
+      lot_w4_itemAccuracy (c * solved) (c * total) = lot_w4_itemAccuracy solved total) ∧
+    lot_w4_itemAccuracy (30 - lot_aphasia_SA_matrix_problems.value) 30 = 1 / 6 ∧
+    lot_w4_itemAccuracy (30 - lot_aphasia_GS_matrix_problems.value) 30 = 2 / 15 ∧
+    (2 / 15 : ℚ) ∈ Set.Icc (13 / 100 : ℚ) (14 / 100) ∧
+    lot_w4_itemAccuracy
+      (60 - (lot_aphasia_SA_matrix_problems.value + lot_aphasia_GS_matrix_problems.value)) 60 =
+      3 / 20 ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨?_,
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_SA_matrix_problems],
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_GS_matrix_problems],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [lot_w4_itemAccuracy, lot_aphasia_SA_matrix_problems,
+                       lot_aphasia_GS_matrix_problems],
+          aphasic_induction_consistent⟩
+  intro c solved total hc
+  unfold lot_w4_itemAccuracy
+  exact mul_div_mul_left solved total hc
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -849,6 +903,8 @@ theorem lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_der
 #check (lot_s995_item_complement_and_study_sample_totals_matches_derived)
 #check (lot_s999_bold_contrast_difference_and_deduction_span_matches_derived)
 #check (lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived)
+#check (lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived)
+#check (lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -880,6 +936,8 @@ assert_pure_kernel lot_s995_tscore_reconstruction_and_syllogistic_contrast_match
 assert_pure_kernel lot_s995_item_complement_and_study_sample_totals_matches_derived
 assert_pure_kernel lot_s999_bold_contrast_difference_and_deduction_span_matches_derived
 assert_pure_kernel lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
+assert_pure_kernel lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived
+assert_pure_kernel lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
 
 end PhysProof
 
@@ -908,6 +966,8 @@ assert_no_sorry lot_s995_tscore_reconstruction_and_syllogistic_contrast_matches_
 assert_no_sorry lot_s995_item_complement_and_study_sample_totals_matches_derived
 assert_no_sorry lot_s999_bold_contrast_difference_and_deduction_span_matches_derived
 assert_no_sorry lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
+assert_no_sorry lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived
+assert_no_sorry lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -927,5 +987,8 @@ assert_pure_kernel lot_s995_tscore_reconstruction_and_syllogistic_contrast_match
 assert_pure_kernel lot_s995_item_complement_and_study_sample_totals_matches_derived
 assert_pure_kernel lot_s999_bold_contrast_difference_and_deduction_span_matches_derived
 assert_pure_kernel lot_s999_patient_composite_accuracy_and_control_cohort_ratio_matches_derived
+assert_pure_kernel lot_s1003_bold_shift_invariance_and_nonword_over_induction_margin_matches_derived
+assert_pure_kernel lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
 end PhysProof
 -- ============================================================
+

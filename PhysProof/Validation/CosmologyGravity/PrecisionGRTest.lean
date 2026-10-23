@@ -819,6 +819,74 @@ theorem pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived :
   unfold pgr_s987_gwFractionalSpeedBound
   field_simp [hc, hD]
 
+/-- **Wave 25 (s1003): PPN perihelion excess `(2 + 2γ - β) / 3 - 1 = (2(γ - 1) - (β - 1)) / 3`.** -/
+noncomputable def pgr_s1003_ppnPerihelionExcess (γ β : ℝ) : ℝ :=
+  pgr_w5_perihelionFactor γ β - 1
+
+/-- **Wave 25 (s1003): GW170817 light-travel time `D / c` in seconds.** -/
+def pgr_s1003_gwLightTravelTime_s (dist_m : ℚ) : ℚ :=
+  dist_m / 299792458
+
+/-- **Derived PPN perihelion-excess shift-invariance, Cassini–LLR excess, and joint 2-DOF pull-squared.**
+    Proves that `3 * pgr_s1003_ppnPerihelionExcess γ β = 2 * (γ - 1) - (β - 1)` and
+    `12 * pgr_s1003_ppnPerihelionExcess γ β + pgr_w5_nordtvedtParameter γ β = 7 * (γ - 1)`,
+    evaluates the Cassini–LLR central perihelion excess to `1 / 3000000 ∈ [3 × 10⁻⁷, 4 × 10⁻⁷]`,
+    and bounds the combined 2-parameter PPN pull-squared `(21 / 23)² + (41 / 78)² ∈ [1.10, 1.12]`. -/
+theorem pgr_s1003_ppn_perihelion_excess_and_joint_chi_sq_matches_derived :
+    (∀ γ β : ℝ,
+      3 * pgr_s1003_ppnPerihelionExcess γ β = 2 * (γ - 1) - (β - 1) ∧
+      12 * pgr_s1003_ppnPerihelionExcess γ β + pgr_w5_nordtvedtParameter γ β =
+        7 * (γ - 1) ∧
+      3 * pgr_s1003_ppnPerihelionExcess γ β + 2 * pgr_w5_nordtvedtParameter γ β =
+        7 * (β - 1)) ∧
+    (pgr_s1003_ppnPerihelionExcess (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) =
+       1 / 3000000 ∧
+     (1 / 3000000 : ℝ) ∈ Set.Icc (3 / 10000000 : ℝ) (4 / 10000000)) ∧
+    ((((ppn_gamma.value : ℝ) - 1) / ppn_gamma.uncertainty) ^ 2 +
+       (((ppn_beta.value : ℝ) - 1) / ppn_beta.uncertainty) ^ 2 ∈
+       Set.Icc (110 / 100 : ℝ) (112 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [pgr_s1003_ppnPerihelionExcess, pgr_w5_perihelionFactor,
+                        ppn_gamma, ppn_beta],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          by rw [Set.mem_Icc]; norm_num [ppn_gamma, ppn_beta],
+          ppnGammaTest_consistent,
+          ppnBetaTest_consistent⟩
+  intro γ β
+  unfold pgr_s1003_ppnPerihelionExcess pgr_w5_perihelionFactor pgr_w5_nordtvedtParameter
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- **Derived GW170817 light-travel time reciprocity (`40` Mpc) and Hulse–Taylor pull-squared.**
+    Proves that `pgr_s987_gwFractionalSpeedBound Δt D = Δt / pgr_s1003_gwLightTravelTime_s D` and
+    `pgr_s987_gwFractionalSpeedBound Δt D * pgr_s1003_gwLightTravelTime_s D = Δt` for `D ≠ 0`,
+    brackets the `40` Mpc NGC 4993 light-travel time in `[4.11 × 10¹⁵, 4.12 × 10¹⁵]` s (`≈ 130.5` Myr),
+    and evaluates the Hulse–Taylor pull-squared `((1 - 0.9983) / 0.0016)² = 289 / 256 ∈ [9 / 8, 73 / 64]`. -/
+theorem pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived :
+    (∀ Δt D : ℚ, D ≠ 0 →
+      pgr_s987_gwFractionalSpeedBound Δt D =
+        Δt / pgr_s1003_gwLightTravelTime_s D ∧
+      pgr_s987_gwFractionalSpeedBound Δt D *
+        pgr_s1003_gwLightTravelTime_s D = Δt) ∧
+    pgr_s1003_gwLightTravelTime_s (40 * 30857 * 10 ^ 18) ∈
+      Set.Icc (411 * 10 ^ 13 : ℚ) (412 * 10 ^ 13) ∧
+    (((1 - (hulse_taylor_ratio.value : ℝ)) / hulse_taylor_ratio.uncertainty) ^ 2 =
+       289 / 256 ∧
+     (289 / 256 : ℝ) ∈ Set.Icc (9 / 8 : ℝ) (73 / 64)) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [pgr_s1003_gwLightTravelTime_s],
+          ⟨by norm_num [hulse_taylor_ratio],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          hulseTaylorTest_consistent,
+          gwSpeedTest_consistent⟩
+  intro Δt D hD
+  have hc : (299792458 : ℚ) ≠ 0 := by norm_num
+  unfold pgr_s987_gwFractionalSpeedBound pgr_s1003_gwLightTravelTime_s
+  constructor <;> (field_simp [hD, hc]; try ring)
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
@@ -828,6 +896,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s987_betaFromGammaNordtvedt
 #check pgr_s987_gwFractionalSpeedBound
 #check pgr_s995_ppnDeflectionFactor
+#check pgr_s1003_ppnPerihelionExcess
+#check pgr_s1003_gwLightTravelTime_s
 #check cassini_ppn_null_matches_derived
 #check cassini_shapiro_factor_matches_derived
 #check pgr_w5_nordtvedt_ppn_matches_derived
@@ -840,6 +910,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived
 #check pgr_s999_gamma_elimination_and_cassini_llr_pull_matches_derived
 #check pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived
+#check pgr_s1003_ppn_perihelion_excess_and_joint_chi_sq_matches_derived
+#check pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
@@ -853,5 +925,7 @@ assert_pure_kernel pgr_s995_deflection_perihelion_nordtvedt_elimination_matches_
 assert_pure_kernel pgr_s995_hulse_taylor_deficit_and_gw_lag_window_matches_derived
 assert_pure_kernel pgr_s999_gamma_elimination_and_cassini_llr_pull_matches_derived
 assert_pure_kernel pgr_s999_gw_distance_scaling_and_hulse_taylor_pull_matches_derived
+assert_pure_kernel pgr_s1003_ppn_perihelion_excess_and_joint_chi_sq_matches_derived
+assert_pure_kernel pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived
 
 end PhysProof

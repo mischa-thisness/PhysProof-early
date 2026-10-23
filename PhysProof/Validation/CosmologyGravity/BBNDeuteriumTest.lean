@@ -1076,6 +1076,107 @@ theorem bbn_s999_lithium_survival_fraction_and_depletion_reciprocity_matches_der
 #check bbn_s999_ionized_plasma_molecular_weight_and_freezeout_matches_derived
 #check bbn_s999_lithium_survival_fraction_and_depletion_reciprocity_matches_derived
 
+/-- Primordial mean molecular weight per nuclear ion (or neutral atom post-recombination)
+    `μ_ion = 1 / (n_ion / n_b) = 4 / (4 - 3 Y_p)` in nucleon mass units. -/
+noncomputable def bbn_s1003_meanMolecularWeightPerIon (Y_p : ℝ) : ℝ :=
+  4 / (4 - 3 * Y_p)
+
+/-- Fractional shift `(d_obs - d_pred) / d_pred` between observed and SBBN-predicted
+    primordial deuterium abundances `(D/H)_p`. -/
+noncomputable def bbn_s1003_deuteriumFractionalShift (d_obs d_pred : ℝ) : ℝ :=
+  (d_obs - d_pred) / d_pred
+
+/-- **Derived BBN mean molecular weight per nuclear ion `μ_ion = 4 / (4 - 3 Y_p)`, freeze-out parameterization, and Aver 2021 enclosure lock.**
+    Proves that `(n_ion / n_b) · μ_ion = 1` for `4 - 3 Y_p ≠ 0`, evaluates the canonical
+    `r = 1/7` (`Y_p = 1/4`) ion molecular weight to `16 / 13`, proves `μ_ion(Y_p(r)) = 2(1 + r) / (2 - r)`,
+    and brackets `μ_ion ∈ [40000 / 32743, 40000 / 32539]` across `bbn_helium4_observed.interval`,
+    with `BBNHelium4Test` consistent. -/
+theorem bbn_s1003_neutral_gas_molecular_weight_and_ion_reciprocity_matches_derived :
+    bbn_s1003_meanMolecularWeightPerIon (bbnHeliumMassFraction (1 / 7)) = 16 / 13 ∧
+    (∀ Y_p : ℝ, 4 - 3 * Y_p ≠ 0 →
+      bbn_s995_totalIonPerBaryon Y_p * bbn_s1003_meanMolecularWeightPerIon Y_p = 1) ∧
+    (∀ r : ℝ, 1 + r ≠ 0 → 2 - r ≠ 0 →
+      bbn_s1003_meanMolecularWeightPerIon (bbnHeliumMassFraction r) =
+        2 * (1 + r) / (2 - r)) ∧
+    (∀ Y_p ∈ bbn_helium4_observed.interval,
+      bbn_s1003_meanMolecularWeightPerIon Y_p ∈
+        Set.Icc (40000 / 32743 : ℝ) (40000 / 32539)) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨by unfold bbn_s1003_meanMolecularWeightPerIon bbnHeliumMassFraction; norm_num,
+    ?_, ?_, ?_, bbnHelium4Test_consistent⟩
+  · intro Y_p hY
+    unfold bbn_s995_totalIonPerBaryon bbn_s1003_meanMolecularWeightPerIon
+    field_simp [hY]
+  · intro r hr1 hr2
+    unfold bbn_s1003_meanMolecularWeightPerIon bbnHeliumMassFraction
+    have hden : 4 - 3 * (2 * r / (1 + r)) = 2 * (2 - r) / (1 + r) := by
+      field_simp [hr1]
+      ring
+    rw [hden]
+    field_simp [hr1, hr2]
+    ring
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_observed] at hY
+    unfold bbn_s1003_meanMolecularWeightPerIon
+    have hpos : (0 : ℝ) < 4 - 3 * Y_p := by linarith [hY.2]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hpos]; linarith [hY.1]
+    · rw [div_le_iff₀ hpos]; linarith [hY.2]
+
+/-- **Derived Cooke–Pitrou deuterium fractional shift identity, 1σ shift enclosure, and `⁴He` predicted-observed concordance lock.**
+    Proves that `1 + bbn_s1003_deuteriumFractionalShift d_o d_p = bbn_s991_deuteriumRatio d_o d_p`
+    for `d_p ≠ 0`, evaluates the central fractional deuterium shift to `68 / 2459`, brackets
+    `bbn_s1003_deuteriumFractionalShift d_o d_p ∈ [2 / 2495, 134 / 2423]` across the Cooke 2018
+    and Pitrou 2018 1σ intervals, and brackets the `⁴He` predicted-minus-observed difference
+    `Y_p - Y_o ∈ [-178 / 100000, 536 / 100000]` (straddling zero), with `BBNDeuteriumTest` and
+    `BBNDeuteriumPredictedTest` consistent. -/
+theorem bbn_s1003_deuterium_fractional_shift_and_helium_concordance_matches_derived :
+    (∀ d_o d_p : ℝ, d_p ≠ 0 →
+      1 + bbn_s1003_deuteriumFractionalShift d_o d_p =
+        bbn_s991_deuteriumRatio d_o d_p) ∧
+    bbn_s1003_deuteriumFractionalShift
+      (bbn_deuterium_observed.value : ℝ) (bbn_deuterium_predicted.value : ℝ) = 68 / 2459 ∧
+    (∀ d_o ∈ bbn_deuterium_observed.interval,
+      ∀ d_p ∈ bbn_deuterium_predicted.interval,
+        bbn_s1003_deuteriumFractionalShift d_o d_p ∈
+          Set.Icc (2 / 2495 : ℝ) (134 / 2423)) ∧
+    (∀ Y_o ∈ bbn_helium4_observed.interval,
+      ∀ Y_p ∈ bbn_helium4_predicted.interval,
+        Y_p - Y_o ∈ Set.Icc (-178 / 100000 : ℝ) (536 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  refine ⟨?_,
+    by unfold bbn_s1003_deuteriumFractionalShift
+       simp [bbn_deuterium_observed, bbn_deuterium_predicted]; norm_num,
+    ?_, ?_, bbnDeuteriumTest_consistent, bbnDeuteriumPredictedTest_consistent⟩
+  · intro d_o d_p hp
+    unfold bbn_s1003_deuteriumFractionalShift bbn_s991_deuteriumRatio
+    field_simp [hp]
+    ring
+  · intro d_o ho d_p hp
+    rw [Measurement.interval, Set.mem_Icc] at ho hp
+    simp only [bbn_deuterium_observed] at ho
+    simp only [bbn_deuterium_predicted] at hp
+    unfold bbn_s1003_deuteriumFractionalShift
+    have hp_pos : (0 : ℝ) < d_p := by linarith [hp.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hp_pos]; linarith [ho.1, hp.2]
+    · rw [div_le_iff₀ hp_pos]; linarith [ho.2, hp.1]
+  · intro Y_o ho Y_p hp
+    rw [Measurement.interval, Set.mem_Icc] at ho hp
+    simp only [bbn_helium4_observed] at ho
+    simp only [bbn_helium4_predicted] at hp
+    rw [Set.mem_Icc]
+    constructor <;> linarith [ho.1, ho.2, hp.1, hp.2]
+
+#check bbn_s1003_meanMolecularWeightPerIon
+#check bbn_s1003_deuteriumFractionalShift
+#check bbn_s1003_neutral_gas_molecular_weight_and_ion_reciprocity_matches_derived
+#check bbn_s1003_deuterium_fractional_shift_and_helium_concordance_matches_derived
+
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
 assert_pure_kernel bbn_w5_helium4_predicted_inversion_matches_derived
@@ -1088,6 +1189,8 @@ assert_pure_kernel bbn_s995_mean_molecular_weight_per_electron_and_freezeout_dua
 assert_pure_kernel bbn_s995_primordial_ion_fraction_and_lithium_excess_matches_derived
 assert_pure_kernel bbn_s999_ionized_plasma_molecular_weight_and_freezeout_matches_derived
 assert_pure_kernel bbn_s999_lithium_survival_fraction_and_depletion_reciprocity_matches_derived
+assert_pure_kernel bbn_s1003_neutral_gas_molecular_weight_and_ion_reciprocity_matches_derived
+assert_pure_kernel bbn_s1003_deuterium_fractional_shift_and_helium_concordance_matches_derived
 
 end PhysProof
 

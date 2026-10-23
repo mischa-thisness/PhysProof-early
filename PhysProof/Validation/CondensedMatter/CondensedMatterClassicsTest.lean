@@ -1414,6 +1414,115 @@ theorem cm_classics_s999_pippard_mean_free_path_inversion_and_debye_lambda_ratio
 assert_pure_kernel cm_classics_s999_qhe_adjacent_plateau_step_and_telescoping_matches_derived
 assert_pure_kernel cm_classics_s999_pippard_mean_free_path_inversion_and_debye_lambda_ratio_matches_derived
 
+/-- Adjacent integer quantum Hall conductance step
+    `ΔG_xy(ν) = G_xy(ν + 1) - G_xy(ν)`. -/
+noncomputable def cm_classics_s1003_hallConductanceStep (ν : ℕ) : ℝ :=
+  cm_classics_s991_hallConductance (ν + 1) - cm_classics_s991_hallConductance ν
+
+/-- Clean-limit BCS Pippard coherence length `ξ_0 = 1 / (1 / ξ_eff - 1 / ℓ)`
+    recovered from dirty-limit effective coherence length `ξ_eff` and elastic mean free path `ℓ`. -/
+noncomputable def cm_classics_s1003_bcsCleanFromDirtyCoherence (xi_eff ell : ℝ) : ℝ :=
+  1 / (1 / xi_eff - 1 / ell)
+
+/-- **Derived QHE universal conductance step invariance `ΔG_xy(ν) = G_0`, 4-step plateau telescoping, and `ν = 5` bracket lock.**
+    Proves that the adjacent Hall conductance step `G_xy(ν + 1) - G_xy(ν)` equals `G_0`
+    independently of `ν`, establishes the 4-step resistance telescoping sum
+    `ΔR_xy(1) + ΔR_xy(2) + ΔR_xy(3) + ΔR_xy(4) = 4 R_xy(5)`, brackets
+    `R_xy(5) ∈ [5162.56, 5162.57] Ω` and `G_xy(5) ∈ [1.93702 × 10⁻⁴, 1.93703 × 10⁻⁴] S`,
+    and certifies `VonKlitzing1980Test` consistency. -/
+theorem cm_classics_s1003_qhe_conductance_step_invariance_and_fifth_plateau_matches_derived :
+    (∀ ν : ℕ,
+      cm_classics_s1003_hallConductanceStep ν =
+        cm_classics_s989_conductanceQuantumSI) ∧
+    cm_classics_s999_hallPlateauStep 1 + cm_classics_s999_hallPlateauStep 2 +
+      cm_classics_s999_hallPlateauStep 3 + cm_classics_s999_hallPlateauStep 4 =
+      4 * cm_classics_s989_hallPlateau 5 ∧
+    cm_classics_s989_hallPlateau 5 ∈
+      Set.Icc (516256 / 100 : ℝ) (516257 / 100) ∧
+    cm_classics_s991_hallConductance 5 ∈
+      Set.Icc (193702 / 10 ^ 9 : ℝ) (193703 / 10 ^ 9) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  refine ⟨?_, ?_, ?_, ?_, von_klitzing_1980_consistent⟩
+  · intro ν
+    unfold cm_classics_s1003_hallConductanceStep cm_classics_s991_hallConductance
+    push_cast
+    ring
+  · unfold cm_classics_s999_hallPlateauStep cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold cm_classics_s991_hallConductance cm_classics_s989_conductanceQuantumSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived Pippard clean-coherence recovery, aluminum dirty-to-clean `ξ_0` enclosure, and Debye-to-BKT ratio lock.**
+    Proves that `cm_classics_s1003_bcsCleanFromDirtyCoherence xi_eff ell = (xi_eff * ell) / (ell - xi_eff)`
+    and that it recovers `xi0` from `cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell`, brackets the
+    implied clean coherence length `ξ_0` across `aluminum_coherence_length.interval` (`[1500, 1700] nm`)
+    at elastic mean free path `ℓ = 5000 nm` inside `[15000 / 7, 85000 / 33] nm`, and brackets the
+    copper-Debye-to-2D-BKT temperature ratio `T_Cu / T_2d ∈ [33800 / 123, 34800 / 113]`, with
+    `AluminumCoherenceTest` and `BKTUniversalJumpTest` consistent. -/
+theorem cm_classics_s1003_pippard_clean_coherence_recovery_and_debye_bkt_ratio_matches_derived :
+    (∀ xi_eff ell : ℝ, xi_eff ≠ 0 → ell ≠ 0 → ell - xi_eff ≠ 0 →
+      cm_classics_s1003_bcsCleanFromDirtyCoherence xi_eff ell =
+        (xi_eff * ell) / (ell - xi_eff)) ∧
+    (∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 →
+      cm_classics_s1003_bcsCleanFromDirtyCoherence
+        (cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell) ell = xi0) ∧
+    (∀ xi_eff ∈ aluminum_coherence_length.interval,
+      cm_classics_s1003_bcsCleanFromDirtyCoherence xi_eff 5000 ∈
+        Set.Icc (15000 / 7 : ℝ) (85000 / 33)) ∧
+    (∀ T_Cu ∈ debye_temperature_copper.interval,
+      ∀ T_2d ∈ bkt_universal_jump_temperature.interval,
+        T_Cu / T_2d ∈ Set.Icc (33800 / 123 : ℝ) (34800 / 113)) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := BKTUniversalJumpTest) := by
+  have hclean_form : ∀ xi_eff ell : ℝ, xi_eff ≠ 0 → ell ≠ 0 → ell - xi_eff ≠ 0 →
+      cm_classics_s1003_bcsCleanFromDirtyCoherence xi_eff ell =
+        (xi_eff * ell) / (ell - xi_eff) := by
+    intro xi_eff ell heff hell _hdiff
+    unfold cm_classics_s1003_bcsCleanFromDirtyCoherence
+    have hsub : 1 / xi_eff - 1 / ell = (ell - xi_eff) / (xi_eff * ell) := by
+      field_simp [heff, hell]
+    rw [hsub, one_div_div]
+  refine ⟨hclean_form, ?_, ?_, ?_,
+    aluminum_coherence_consistent, bkt_universal_jump_consistent⟩
+  · intro xi0 ell _hxi0 _hell
+    unfold cm_classics_s1003_bcsCleanFromDirtyCoherence cm_classics_s995_bcsDirtyEffectiveCoherence
+    rw [one_div_one_div, add_sub_cancel_right, one_div_one_div]
+  · intro xi_eff hxi
+    rw [Measurement.interval, Set.mem_Icc] at hxi
+    simp only [aluminum_coherence_length] at hxi
+    push_cast at hxi
+    have heff_ne : xi_eff ≠ 0 := by linarith [hxi.1]
+    have hdiff_pos : (0 : ℝ) < 5000 - xi_eff := by linarith [hxi.2]
+    have hdiff_ne : (5000 : ℝ) - xi_eff ≠ 0 := ne_of_gt hdiff_pos
+    rw [hclean_form xi_eff 5000 heff_ne (by norm_num) hdiff_ne, Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hdiff_pos]; linarith [hxi.1]
+    · rw [div_le_iff₀ hdiff_pos]; linarith [hxi.2]
+  · intro T_Cu hCu T_2d h2d
+    rw [Measurement.interval, Set.mem_Icc] at hCu h2d
+    simp only [debye_temperature_copper] at hCu
+    simp only [bkt_universal_jump_temperature] at h2d
+    push_cast at hCu h2d
+    have h2d_pos : (0 : ℝ) < T_2d := by linarith [h2d.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ h2d_pos]; linarith [hCu.1, h2d.2]
+    · rw [div_le_iff₀ h2d_pos]; linarith [hCu.2, h2d.1]
+
+#check cm_classics_s1003_hallConductanceStep
+#check cm_classics_s1003_bcsCleanFromDirtyCoherence
+#check cm_classics_s1003_qhe_conductance_step_invariance_and_fifth_plateau_matches_derived
+#check cm_classics_s1003_pippard_clean_coherence_recovery_and_debye_bkt_ratio_matches_derived
+assert_pure_kernel cm_classics_s1003_qhe_conductance_step_invariance_and_fifth_plateau_matches_derived
+assert_pure_kernel cm_classics_s1003_pippard_clean_coherence_recovery_and_debye_bkt_ratio_matches_derived
+
 end PhysProof
 
 

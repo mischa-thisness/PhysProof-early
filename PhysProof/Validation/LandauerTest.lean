@@ -891,6 +891,52 @@ theorem landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_m
   · rw [Measurement.interval, Set.mem_Icc]
     simp [landauer_erasure_jun]; norm_num
 
+/-- **Temperature-difference linearity of `landauer_w5_jouleFloor` and room-to-nitrogen Joule gap (`2134.12 × 10⁻²⁴ J`) match derived Landauer bounds.**
+    Proves the symbolic temperature-subtraction identity
+    `landauer_w5_jouleFloor kB (T₁ - T₂) = landauer_w5_jouleFloor kB T₁ - landauer_w5_jouleFloor kB T₂`,
+    evaluates the room-to-liquid-nitrogen temperature step `300 K - 77 K = 223 K` at CODATA
+    `k_B = 1.380649 × 10⁻²³ J/K` into the bilateral enclosure `[2134 / 10^24, 2135 / 10^24]` J
+    (`223 × 1.380649 × 10⁻²³ × ln 2 ≈ 2.13412 × 10⁻²¹ J`), and links to `landauerCompatible`
+    and `LandauerTest` consistency. -/
+theorem landauer_s1003_temperature_difference_and_room_to_cryogenic_gap_matches_derived :
+    (∀ kB T₁ T₂ : ℝ,
+      landauer_w5_jouleFloor kB (T₁ - T₂) =
+        landauer_w5_jouleFloor kB T₁ - landauer_w5_jouleFloor kB T₂) ∧
+    landauer_w5_jouleFloor (1380649 / 10 ^ 29) (300 - 77) ∈
+      Set.Icc (2134 / 10 ^ 24 : ℝ) (2135 / 10 ^ 24) ∧
+    landauerCompatible landauer_erasure_jun.value ∧
+    TestablePrediction.isConsistent (alpha := LandauerTest) := by
+  have hlog_lo : (0.6931471803 : ℝ) < Real.log 2 := Real.log_two_gt_d9
+  have hlog_hi : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
+  refine ⟨?_, ?_, jun_is_landauer_compatible, landauerTest_consistent⟩
+  · intro kB T₁ T₂
+    unfold landauer_w5_jouleFloor
+    ring
+  · rw [Set.mem_Icc]
+    unfold landauer_w5_jouleFloor
+    constructor <;> linarith
+
+/-- **Scale invariance of `landauer_w5_normalizedHeat`, Bérut–Jun central offset (`3/100`), and combined variance sum (`65/10000 ∈ [0.006, 0.007]`) match derived Landauer bounds.**
+    Proves that `landauer_w5_normalizedHeat (c * q) (c * ln2) = landauer_w5_normalizedHeat q ln2`
+    for any nonzero unit conversion factor `c ≠ 0`, derives the exact central difference
+    `1.02 - 0.99 = 3/100` and independent variance sum `0.07² + 0.04² = 65/10000 ∈ [6/1000, 7/1000]`
+    between Bérut et al. (2012) and Jun et al. (2014), and confirms `LandauerBerutTest` consistency. -/
+theorem landauer_s1003_normalized_heat_scale_invariance_and_berut_jun_gap_matches_derived :
+    (∀ c q ln2 : ℚ, c ≠ 0 →
+      landauer_w5_normalizedHeat (c * q) (c * ln2) = landauer_w5_normalizedHeat q ln2) ∧
+    landauer_erasure_berut.value - landauer_erasure_jun.value = 3 / 100 ∧
+    landauer_erasure_berut.uncertainty ^ 2 + landauer_erasure_jun.uncertainty ^ 2 = 65 / 10000 ∧
+    (65 / 10000 : ℚ) ∈ Set.Icc (6 / 1000 : ℚ) (7 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) := by
+  refine ⟨?_,
+          by norm_num [landauer_erasure_berut, landauer_erasure_jun],
+          by norm_num [landauer_erasure_berut, landauer_erasure_jun],
+          by rw [Set.mem_Icc]; norm_num,
+          landauerBerutTest_consistent⟩
+  intro c q ln2 hc
+  unfold landauer_w5_normalizedHeat
+  exact mul_div_mul_left q ln2 hc
+
 #check landauer_w6_generalizedFloorKT
 #check landauer_w6_incomplete_erasure_entropy_and_bound_rule_matches_derived
 #check landauer_w6_nbit_scaling_and_overlap_matches_derived
@@ -900,6 +946,8 @@ theorem landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_m
 #check landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived
 #check landauer_s999_boltzmann_scaling_and_physiological_310K_floor_matches_derived
 #check landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_matches_derived
+#check landauer_s1003_temperature_difference_and_room_to_cryogenic_gap_matches_derived
+#check landauer_s1003_normalized_heat_scale_invariance_and_berut_jun_gap_matches_derived
 
 assert_pure_kernel berut_encoding_matches_derived
 assert_pure_kernel landauer_band_lower_edge_matches_derived
@@ -913,5 +961,8 @@ assert_pure_kernel landauer_s995_temperature_linearity_and_liquid_nitrogen_floor
 assert_pure_kernel landauer_s995_jun_table1_conversion_and_weighted_mean_matches_derived
 assert_pure_kernel landauer_s999_boltzmann_scaling_and_physiological_310K_floor_matches_derived
 assert_pure_kernel landauer_s999_inverse_variance_weighted_mean_and_interval_intersection_matches_derived
+assert_pure_kernel landauer_s1003_temperature_difference_and_room_to_cryogenic_gap_matches_derived
+assert_pure_kernel landauer_s1003_normalized_heat_scale_invariance_and_berut_jun_gap_matches_derived
 
 end PhysProof
+
