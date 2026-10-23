@@ -94,8 +94,9 @@ over the separable one-particle space). Energy-momentum is now constructed from
 strongly continuous coordinate translations, and spatial weak mixing proves
 vacuum uniqueness. The representation is now constructed by second quantization
 of the actual positive-phase and Lorentz mass-shell pullback; vacuum invariance
-and covariance are proved. The three remaining named model assumptions are
-locality, the joint spectral measure and its spectral condition.
+and covariance are proved. The joint spectral measure is constructed from the
+actual mass-shell model, with its forward-cone support proved. Locality remains
+the single named model assumption.
 
 ### On-shell energy infrastructure (SORRY-FREE)
 
@@ -159,9 +160,10 @@ This file constructs a free massive scalar field on completed Fock space. The
 field creates and annihilates particles, and the constructed Poincaré action
 moves the field with the laboratory while preserving the vacuum and inner
 products. The exact group laws, coordinate-translation generators and uniqueness
-of the invariant vacuum are proved. Locality, a joint spectral measure and its
-spectral condition remain explicit assumptions, so the full Wightman theory and
-its mass-gap headline remain conditional on those three facts.
+of the invariant vacuum are proved. The joint momentum measure is constructed
+on the complete Fock space and its forward-cone support is proved. Locality is
+the remaining model assumption. The mass-gap headline still takes two spectral
+properties as hypotheses; the constructed measure proves the energy-floor bound.
 confidence: 68
 breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,∞), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -243,31 +245,31 @@ PAPER: [Folland, QFT, §4.3](https://bookstore.ams.org/surv-149)
 -/
 
 /- NARRATIVE
-This file formalizes the free massive scalar field -- the simplest relativistic quantum
-field theory, describing a single species of non-interacting particle -- and works toward
-proving it satisfies the Wightman axioms, which would be the first complete such
-verification in any proof assistant. The construction follows the standard pipeline from
-Reed and Simon (Vol. II, Ch. X.7) and Glimm and Jaffe: define the on-shell energy omega_p
-= sqrt(norm(p)^2 + m^2), equip the mass shell with the Lorentz-invariant measure d^3p/(2
-omega_p), build the one-particle Hilbert space L^2(d Omega_m), then construct the Segal
-field operator phi(f) = a(f_tilde) + a-dagger(f_tilde) as annihilation plus creation of
-the Fourier-restricted test function on Fock space. The free scalar field is the textbook
-workhorse of particle physics: its spectrum sigma(H) = {0} union [m, infinity) exhibits a
-mass gap equal to the particle mass m, a structure experimentally confirmed whenever
-isolated massive particles (such as pions or Higgs bosons) appear as sharp poles in
-scattering amplitudes. Of 10 declarations involving sorry, 8 are fully proved, including
-the complete on-shell energy infrastructure (positivity, smoothness, the mass-shell
-relation omega_p^2 = norm(p)^2 + m^2, and the bound omega_p >= m), the mass shell measure
-with its sigma-finiteness and temperate growth, nontriviality of the mass shell
-restriction via Fourier surjectivity, and the nontriviality theorem
-freeScalarField_isWightman via sector decomposition and the canonical commutation
-relations. The two open sorries are freeScalarField_massGap and freeScalarField_twoPoint,
-both blocked by sorry'd fields in the WightmanTheory structure (energyMomentumOp and
-spectralMeasureH) that await Poincare representation infrastructure on Fock space; the
-mathematical arguments -- multi-particle energy bounds and inner product identities --
-are already proved and ready to deploy once those upstream gaps close.
+This file constructs the free massive scalar field on the completed bosonic Fock
+space over the positive mass shell. The one-particle energy is
+sqrt(norm(p)^2 + m^2), and the Lorentz-invariant measure is d^3p/(2 omega_p).
+The Segal field combines creation and annihilation with the inverse Fourier
+restriction of real Schwartz test functions. Its common domain is the
+finite-particle subspace. The Poincare representation, group laws, covariance,
+vacuum invariance and vacuum uniqueness are proved for this actual model.
+
+The joint momentum measure is constructed from indicator multiplication by the
+total momentum on each configuration space, restriction to completed symmetric
+sectors, and the full Hilbert direct sum. Its marginal spectral groups equal
+the existing translations, identifying the energy-momentum generators on their
+full domains. Pointwise positive mass-shell geometry proves forward-cone
+support. These constructions use only Lean's standard logical axioms. Locality
+remains the sole named model assumption in the complete Wightman constructor.
+
+The Fourier convention makes the one-particle translation frequency 2 pi omega_p.
+The constructed Hamiltonian marginal vanishes on (0, 2 pi m). The public
+freeScalarField_massGap theorem still has two explicit spectral premises and
+is a conditional reduction, not a proof of the complete spectrum or its sharp
+threshold. The two-point identity is proved from the actual Fock inner product.
+This module does not establish an experimental validation of the free model.
 -/
 
+import PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction
 import Mathlib
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.FreeField.FockCyclicity
@@ -1275,10 +1277,10 @@ The 2026-10-22 construction now provides the representation itself by second
 quantization of positive-phase multiplication and the measure-preserving
 transpose Lorentz action on the positive mass shell. Its vacuum invariance and
 field covariance are theorems with the original names and types. All these
-constructions have only the standard kernel axioms in their closure. The three
-remaining model assumptions are locality, the joint spectral measure and its
-spectral condition. The full `freeScalarField` constructor retains exactly those
-three dependencies; the remaining work is not claimed complete here.
+constructions have only the standard kernel axioms in their closure. The joint
+spectral measure and its forward-cone support are also constructed from positive
+mass-shell multiplication on completed symmetric sectors and their Hilbert sum.
+Locality is the sole remaining model assumption in `freeScalarField`.
 References:
   * Reed & Simon, Vol. I Thm II.6 (separability of Fock space; the reference
     for the theorem `freeScalarField_separable_axiom`).
@@ -2135,26 +2137,85 @@ private noncomputable def freeScalarField_spectralMeasureH_def (m : ℝ) (hm : 0
   letI := scalarFockSpace_nontrivial m hm
   canonicalSpectralMeasureB _ _
 
-/-- **Mathlib debt axiom:** joint spectral measure of the 4-momentum operators
-    (commuting self-adjoint ops, Reed-Simon Vol I Thm VIII.6).
+/-- The newly constructed action agrees on the entire completed one-particle
+space with the established positive coordinate-translation phase. -/
+private theorem scalarOneParticle_coordinateTranslation_phase (m : ℝ) (hm : 0 < m)
+    (μ : Fin 4) (t : ℝ) :
+    (scalarOneParticlePoincare m hm (scalarCoordinateTranslation μ t)).toContinuousLinearMap =
+      UnboundedOperator.phaseL2 (massShellCoordinateFrequency m hm μ)
+        (massShellCoordinateFrequency_measurable m hm μ) t := by
+  apply massShellRestriction_ext m hm
+  intro f
+  exact (scalarOneParticlePoincare_restriction m hm (scalarCoordinateTranslation μ t) f).trans
+    (massShellRestriction_coordinateTranslation_eq_phaseL2 m hm μ t f)
 
-    **s797 (2026-08-06 audit P0): retyped to `JointSpectralMeasureB`** —
-    the all-sets grade it demanded until s797 is CH-unsatisfiable at
-    continuous spectrum (s733), so the axiom asserted an object that
-    cannot exist; at the Borel grade each per-component `RepresentsBW`
-    marginal tie is individually a theorem (`spectral_theoremB`), and only
-    the JOINT existence (commuting-family spectral theorem) remains
-    genuine debt. The debt shrank to exactly its classical content. -/
-private axiom freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) :
+/-- The constructed joint model uses exactly the existing Fourier frequency. -/
+private theorem scalarJoint_frequency_eq (m : ℝ) (hm : 0 < m) (i : Fin 4) :
+    ScalarJointSpectralConstruction.frequency m i = massShellCoordinateFrequency m hm i := by
+  funext p
+  refine Fin.cases ?_ (fun j => ?_) i
+  · rfl
+  · rfl
+
+/-- The existing one-particle representation is the exact isometry used by the joint PVM. -/
+private theorem scalarOneParticle_coordinateTranslation_isometry (m : ℝ) (hm : 0 < m)
+    (i : Fin 4) (t : ℝ) :
+    scalarOneParticlePoincare m hm (scalarCoordinateTranslation i t) =
+      SymmetricL2Realization.phaseIsometry (MassShellLorentz.measure m)
+        (ScalarJointSpectralConstruction.frequency m i)
+        (ScalarJointSpectralConstruction.measurable_frequency m i) t := by
+  apply LinearIsometry.ext
+  intro x
+  change scalarOneParticlePoincare m hm (scalarCoordinateTranslation i t) x =
+    UnboundedOperator.phaseL2 (ScalarJointSpectralConstruction.frequency m i)
+      (ScalarJointSpectralConstruction.measurable_frequency m i) t x
+  simpa only [scalarJoint_frequency_eq m hm i] using
+    DFunLike.congr_fun (scalarOneParticle_coordinateTranslation_phase m hm i t) x
+
+/-- The actual coordinate translation group is the constructed marginal spectral group. -/
+private theorem freeScalarField_translationGroup_eq_spectral (m : ℝ) (hm : 0 < m)
+    (i : Fin 4) :
+    freeScalarField_translationGroup m hm i =
+      ((ScalarJointSpectralConstruction.pvm m).marginalPVMB i).unitaryGroup := by
+  apply StronglyContUnitaryGroup.ext_of_U
+  funext t
+  apply UnitaryOp.ext'
+  change freeScalarField_poincareRep_axiom m hm (scalarCoordinateTranslation i t) =
+    ((ScalarJointSpectralConstruction.pvm m).marginalPVMB i).expOp t
+  rw [ScalarJointSpectralConstruction.expOp_eq_secondQuantization]
+  unfold freeScalarField_poincareRep_axiom
+  rw [scalarOneParticle_coordinateTranslation_isometry]
+  rfl
+
+/-- **Axiom retired (2026-10-22):** the actual joint Borel momentum measure.
+    The construction uses positive mass-shell indicator projections, their
+    restriction to completed symmetric sectors, and the full Fock direct sum.
+    Its marginal spectral groups equal the existing translations, so the
+    original Stone operators are represented on their entire domains. -/
+private noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) :
     JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm)
-      (freeScalarField_momentum_selfAdjoint_axiom m hm)
+      (freeScalarField_momentum_selfAdjoint_axiom m hm) where
+  pvm := ScalarJointSpectralConstruction.pvm m
+  represents i := by
+    apply BorelPVM.representsBW_of_eq_unbOperatorB
+    change (freeScalarField_translationGroup m hm i).generator = _
+    rw [freeScalarField_translationGroup_eq_spectral]
+    exact BorelPVM.unitaryGroup_generator _
 
-/-- **Mathlib debt axiom:** spectral condition — joint support of the 4-momentum
-    lies in the forward light cone V+ (Streater-Wightman Axiom W3).
-    s797: quantified over measurable sets, matching the Borel-grade field. -/
-private axiom freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) :
+/-- **Axiom retired (2026-10-22):** the actual momentum PVM has forward-cone support.
+    Every finite particle configuration lies in the cone. Indicator projection,
+    isometric restriction, and the complete Hilbert sum preserve that support. -/
+private theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) :
     ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ →
-      (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero
+      (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero := by
+  intro S hS hcone
+  exact ScalarJointSpectralConstruction.pvm_support m S hS hcone
+
+assert_pure_kernel scalarJoint_frequency_eq
+assert_pure_kernel scalarOneParticle_coordinateTranslation_isometry
+assert_pure_kernel freeScalarField_translationGroup_eq_spectral
+assert_pure_kernel freeScalarField_jointSpectralMeasure_axiom
+assert_pure_kernel freeScalarField_spectralCondition_axiom
 
 assert_not_axiom freeScalarField_translationGroup uses freeScalarField_energyMomentumOp_axiom
 assert_not_axiom freeScalarField_translationGroup uses freeScalarField_translations_generated_axiom
@@ -2283,7 +2344,7 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
   -- individual Mathlib-debt axioms with citations.
 
 /-! Dependency audit after constructing the representation and its two laws.
-The constructor retains the three independent locality/joint-PVM/spectral assumptions. -/
+The constructor retains the independent locality assumption. -/
 assert_pure_kernel freeScalarField_poincareRep_one_axiom
 assert_pure_kernel freeScalarField_poincareUnitaryOp
 assert_pure_kernel freeScalarField_vacuum_unique_axiom
@@ -2293,9 +2354,6 @@ assert_pure_kernel freeScalarField_energyMomentumOp_axiom
 assert_pure_kernel freeScalarField_translations_generated_axiom
 assert_pure_kernel freeScalarField_momentum_selfAdjoint_axiom
 #print axioms freeScalarField
-assert_uses_axiom_matching freeScalarField
-  uses "PhysProof.freeScalarField_jointSpectralMeasure_axiom"
-assert_uses_axiom_matching freeScalarField uses "PhysProof.freeScalarField_spectralCondition_axiom"
 assert_uses_axiom_matching freeScalarField uses "PhysProof.freeScalarField_locality_axiom"
 
 /-- There exists a nonzero complex Schwartz function at any given point.
@@ -2537,27 +2595,12 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m)
   -- The first conjunct is hm; the other two are taken as hypotheses.
   unfold WightmanTheory.hasMassGap HasMassGapB BorelPVM.HasGap
   exact ⟨hm, h_vanish_below_gap, h_nonzero_above_gap⟩
-  -- NOTE: Conditional form (session 210 iter3). Both spectral measure
-  -- properties depend on the `spectralMeasureH` field of `freeScalarField`,
-  -- which is currently sorry'd (blocked by `energyMomentumOp` and
-  -- `spectralMeasureH` construction — downstream consumers of Fock-space
-  -- infrastructure). Once those fields are filled in, the two hypotheses
-  -- can be discharged from the concrete spectral decomposition
-  -- σ(H) = {0} ∪ [m, ∞) of the free Hamiltonian.
-  -- SORRY STATUS: Free scalar field has mass gap m
-  -- DIFFICULTY: medium (once energyMomentumOp and spectralMeasureH are filled)
-  -- STRATEGY:
-  --   1. Show H|0⟩ = 0 (vacuum has zero energy)
-  --   2. Show H|p⟩ = ω_p|p⟩ ≥ m|p⟩ (single-particle spectrum ≥ m)
-  --      INFRASTRUCTURE READY: `onShellEnergy_ge_mass` proves ω_p ≥ m
-  --   3. Show n-particle states have energy ≥ nm (sums of on-shell energies)
-  --      INFRASTRUCTURE READY: `multiParticle_energy_bound` proves ∑ω(pᵢ) ≥ nm
-  --   4. Show the gap is *exactly* m (infimum achieved at p = 0)
-  --      INFRASTRUCTURE READY: `onShellEnergy_eq_mass_iff` proves ω_p = m ↔ p = 0
-  --   5. Conclude σ(H) = {0} ∪ [m, ∞) so E((0,m)) = 0 and E([m,∞)) ≠ 0
-  -- BLOCKED BY: energyMomentumOp (sorry'd), spectralMeasureH (sorry'd)
-  -- NOTE: 0 < m proved from hm; spectral measure conditions blocked by sorry'd defs
-  -- REFERENCE: Reed & Simon Vol. II, Prop X.45
+  -- Conditional form is retained: the two spectral conclusions are hypotheses.
+  -- The 2026-10-22 construction supplies the actual joint PVM and proves
+  -- vanishing on (0, 2πm). A separate theorem must transport this fact to the
+  -- canonical Hamiltonian measure and exhibit a nonzero positive-energy sector
+  -- before removing the two premises. Neither threshold attainment nor the
+  -- complete spectrum {0} ∪ [2πm, ∞) is claimed by this reduction lemma.
 
 set_option maxHeartbeats 800000 in
 -- Fock space inner product unfolding + lp machinery exceeds default heartbeats
@@ -3165,11 +3208,8 @@ assert_no_sorry massShellDensity_pos
 assert_no_sorry massShellMeasure_sigmaFinite
 assert_no_sorry massShellMeasure_isOpenPosMeasure
 assert_no_sorry massShellRestriction_nonzero
--- NOTE: freeScalarField_massGap is conditional-form; its hypotheses reference
--- (freeScalarField m hm).spectralMeasureH which is sorry'd. Guard removed —
--- stale auto-guard introduced by session-update in commit 9a95f756, then
--- re-added by 7851ad9e (session 319 close-out no-op resume), removed again
--- in session 320 to match the comment's stated intent.
+-- The conditional mass-gap reduction is sorry-free. Its two explicit spectral
+-- premises remain visible; this guard does not establish them.
 assert_no_sorry freeScalarField_massGap
 assert_no_sorry freeScalarField_isWightman
 assert_no_sorry freeScalarField_twoPoint
@@ -3277,6 +3317,8 @@ assert_not_axiom freeScalarField uses freeScalarField_energyMomentumOp_axiom
 assert_not_axiom freeScalarField uses freeScalarField_translations_generated_axiom
 assert_not_axiom freeScalarField uses freeScalarField_poincareRep_domain_axiom
 assert_not_axiom freeScalarField uses freeScalarField_vacuum_unique_axiom
+assert_not_axiom freeScalarField uses freeScalarField_jointSpectralMeasure_axiom
+assert_not_axiom freeScalarField uses freeScalarField_spectralCondition_axiom
 assert_not_axiom freeScalarField_vacuum_unique_axiom
   uses freeScalarField_jointSpectralMeasure_axiom
 assert_not_axiom freeScalarField_vacuum_unique_axiom
@@ -3339,18 +3381,6 @@ assert_pure_kernel massShellRestriction_ext
 assert_pure_kernel massShellCoordinates_embed
 assert_pure_kernel exists_schwartz_massShell_extension
 assert_pure_kernel exists_real_massShellRestrictionFn_decomposition
-
-/-- The newly constructed action agrees on the entire completed one-particle
-space with the established positive coordinate-translation phase. -/
-private theorem scalarOneParticle_coordinateTranslation_phase (m : ℝ) (hm : 0 < m)
-    (μ : Fin 4) (t : ℝ) :
-    (scalarOneParticlePoincare m hm (scalarCoordinateTranslation μ t)).toContinuousLinearMap =
-      UnboundedOperator.phaseL2 (massShellCoordinateFrequency m hm μ)
-        (massShellCoordinateFrequency_measurable m hm μ) t := by
-  apply massShellRestriction_ext m hm
-  intro f
-  exact (scalarOneParticlePoincare_restriction m hm (scalarCoordinateTranslation μ t) f).trans
-    (massShellRestriction_coordinateTranslation_eq_phaseL2 m hm μ t f)
 
 /-- Actual massive spatial translations cannot all act identically on the
 one-particle space: the coefficient of a nonzero real-test restriction decays. -/

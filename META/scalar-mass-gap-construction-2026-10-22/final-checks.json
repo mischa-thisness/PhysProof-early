@@ -1,0 +1,71 @@
+{
+  "recorded_at": "2026-10-23T03:24:28.645379+00:00",
+  "build": "build02-result.json",
+  "inputs_rehashed": 903,
+  "mismatches": [],
+  "exact_closures": {
+    "constructedEnergy_hasGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "constructedEnergy_hasGap_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "freeScalarField_massGap_unconditional": [
+      "Classical.choice",
+      "PhysProof.freeScalarField_locality_axiom",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "owned_warnings": 0,
+  "strict_pure_guards": 3,
+  "no_sorry_guards": 1,
+  "locality_dependency_guards": 1,
+  "artifacts": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.olean": {
+      "sha256": "9c66c856ba661b889a314faa462be5a707805391debbf52cbf01c6b2fc66c058",
+      "mtime_ns": 1792725775030366982,
+      "size": 125520
+    },
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.ilean": {
+      "sha256": "d60e14c570b4245ef541bf2213fb79173ace9f30c9855c9daaecc5f81dc50b05",
+      "mtime_ns": 1792725775042047789,
+      "size": 11893
+    },
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.olean.hash": {
+      "sha256": "5c5457922021dccf3298ee801fd3719946afc30dbf38dfc8c1086d80bd862a67",
+      "mtime_ns": 1792725775273037927,
+      "size": 16
+    },
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.ilean.hash": {
+      "sha256": "56d8da8697d8f75866f658cb2e53d7e21f528af92c094862196857d4706c55c6",
+      "mtime_ns": 1792725775273083792,
+      "size": 16
+    },
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.trace": {
+      "sha256": "3df0d0e6f49b55a5fc996bd9877734fc5d99c01c5ee1d46d2181004193270ccb",
+      "mtime_ns": 1792725775273331789,
+      "size": 5466
+    },
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.setup.json": {
+      "sha256": "03de9c08b13563a161ab4d295fddd86e9f4b58124f0508a22da452b446d4ca12",
+      "mtime_ns": 1792725762401227167,
+      "size": 5923339
+    },
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.c": {
+      "sha256": "a3b4e2fc208a8b3e52e63ccce65004f848f4012fd3e57ed254e650332a6c76cf",
+      "mtime_ns": 1792725775042127571,
+      "size": 1638
+    },
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.c.hash": {
+      "sha256": "c7f574086a3c258b2ab8b9ae04b4230417e4e73cb96cc0a112ab916fb5150cd8",
+      "mtime_ns": 1792725775273118388,
+      "size": 16
+    }
+  },
+  "build_scope": "local targeted wrapper build; not full integration or independent clean kernel replay"
+}

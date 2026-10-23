@@ -1,0 +1,24 @@
+{
+  "generated": "2026-10-23T02:25:50.614153+00:00",
+  "findings": [
+    {
+      "name": "measurable_totalFrequency",
+      "file": "META/symmetric-l2-realization-2026-10-22/scratch/scan-inputs/SymmetricL2Realization.lean",
+      "line": 242,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold totalFrequency   fun_prop  omit [MeasurableSpace \u03b1] in"
+    }
+  ],
+  "stats": {
+    "total_findings": 1,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 1,
+    "high_confidence_3plus": 0
+  }
+}

@@ -1,0 +1,28 @@
+--- a/scripts/build-proof-atlas.py
++++ b/scripts/build-proof-atlas.py
+@@ -237,6 +237,25 @@
+             candidate = _patl_section_gzip(blob, memory_level)
+             if candidate is not None and len(candidate) < len(best):
+                 best = candidate
++    if boundaries and len(best) > GZ_BUDGET:
++        # Optional installed compressor for large valid PATL payloads. Preserve
++        # every stdlib candidate and the strict size gate; unavailable or failed
++        # compression falls back unchanged. Compressed bytes may vary by tool
++        # version, so require one complete member recovering every original byte.
++        try:
++            candidate = subprocess.run(
++                ["libdeflate-gzip", "-12", "-c"], input=blob,
++                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++                timeout=10, check=True).stdout
++            decoder = zlib.decompressobj(31)
++            decoded = decoder.decompress(candidate, len(blob) + 1)
++            if (candidate[:8] == b"\x1f\x8b\x08\x00\x00\x00\x00\x00"
++                    and decoder.eof and not decoder.unused_data
++                    and not decoder.unconsumed_tail and decoded == blob
++                    and len(candidate) < len(best)):
++                best = candidate
++        except (OSError, subprocess.SubprocessError, zlib.error):
++            pass
+     return best[:9] + b"\xff" + best[10:]
+ 
+ S_MIN = 4.0          # minimum node spacing (world units)

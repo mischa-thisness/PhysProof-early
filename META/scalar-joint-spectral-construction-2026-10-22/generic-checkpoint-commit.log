@@ -1,0 +1,55 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+9:02PM INF 0 commits scanned.
+9:02PM INF scanned ~2391473 bytes (2.39 MB) in 19.5s
+9:02PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 1 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  fe4f6fd4 → 8b9426fe).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+✅ Pre-commit checks passed - proceeding with commit
+[codex/scalar-joint-spectral-construction-2026-10-22 76ac6dfda] Construct the actual free scalar joint momentum measure on full Fock space
+ 11 files changed, 19469 insertions(+)
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/.gitignore
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/build.py
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/build02-inputs.json
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/build02-result.json
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/build02.log
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/cache-lineage.json
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/copy-reviewed-module.py
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/independent-review-generic-final.json
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/plan.json
+ create mode 100644 META/scalar-joint-spectral-construction-2026-10-22/reviewed-module-cache-copies.json
+ create mode 100644 PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean
