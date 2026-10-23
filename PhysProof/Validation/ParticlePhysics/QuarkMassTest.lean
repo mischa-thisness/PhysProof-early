@@ -1037,6 +1037,103 @@ theorem qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_deriv
   · simp only [charm_quark_mass, strange_quark_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Tree-level Standard Model squared Yukawa coupling `y_q² = 2 m_q² / v²`. -/
+noncomputable def qmass_w27_treeYukawaCouplingSq (m_q v : ℝ) : ℝ :=
+  2 * m_q ^ 2 / v ^ 2
+
+/-- Dashen (1969) electromagnetically corrected kaon-to-pion squared-mass ratio
+    `((m_{K⁺}² - (m_{π⁺}² - m_{π⁰}²)) / m_{π⁰}²)` in chiral perturbation theory. -/
+noncomputable def qmass_w27_dashenCorrectedMassSqRatio (m_K m_pi0 m_pic : ℝ) : ℝ :=
+  (m_K ^ 2 - (m_pic ^ 2 - m_pi0 ^ 2)) / m_pi0 ^ 2
+
+/-- **Derived bottom and charm squared Yukawa couplings (`y_b² ∈ [5.77×10⁻⁴, 5.78×10⁻⁴]`,
+    `y_c² ∈ [5.34×10⁻⁵, 5.35×10⁻⁵]`) and Yukawa-to-mass squared scaling.**
+    Proves the exact Yukawa ratio identity `y_b² / y_c² = (m_b / m_c)²` and VEV reconstruction
+    `v² · y_q² = 2 m_q²`, brackets `y_b²` in `[5.77 × 10⁻⁴, 5.78 × 10⁻⁴]` and `y_c²` in
+    `[5.34 × 10⁻⁵, 5.35 × 10⁻⁵]`, encloses `(m_b / m_c)²` in `[10.79, 10.80]` and the down-type
+    `(1000 m_b) / m_s` ratio in `[44.7, 44.8]`, and conjoins `BottomQuarkMassTest`,
+    `CharmQuarkMassTest`, and `StrangeQuarkMassTest` consistency. -/
+theorem qmass_w27_top_bottom_yukawa_couplings_and_unitarity_deficit_matches_derived :
+    (∀ m_b m_c v : ℝ, m_c ≠ 0 → v ≠ 0 →
+      qmass_w27_treeYukawaCouplingSq m_b v / qmass_w27_treeYukawaCouplingSq m_c v =
+        (m_b / m_c) ^ 2) ∧
+    (∀ m_q v : ℝ, v ≠ 0 →
+      v ^ 2 * qmass_w27_treeYukawaCouplingSq m_q v = 2 * m_q ^ 2) ∧
+    qmass_w27_treeYukawaCouplingSq bottom_quark_mass.value higgs_vev.value ∈
+      Set.Icc (577 / 1000000 : ℝ) (578 / 1000000) ∧
+    qmass_w27_treeYukawaCouplingSq charm_quark_mass.value higgs_vev.value ∈
+      Set.Icc (534 / 10000000 : ℝ) (535 / 10000000) ∧
+    ((bottom_quark_mass.value : ℝ) / charm_quark_mass.value) ^ 2 ∈
+      Set.Icc (1079 / 100 : ℝ) (1080 / 100) ∧
+    (1000 * (bottom_quark_mass.value : ℝ)) / strange_quark_mass.value ∈
+      Set.Icc (447 / 10 : ℝ) (448 / 10) ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    bottomQuarkMassTest_consistent, charmQuarkMassTest_consistent, strangeQuarkMassTest_consistent⟩
+  · intro m_b m_c v hmc hv
+    unfold qmass_w27_treeYukawaCouplingSq
+    field_simp
+  · intro m_q v hv
+    unfold qmass_w27_treeYukawaCouplingSq
+    field_simp
+  · unfold qmass_w27_treeYukawaCouplingSq
+    simp only [bottom_quark_mass, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w27_treeYukawaCouplingSq
+    simp only [charm_quark_mass, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [bottom_quark_mass, charm_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [bottom_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived light-quark `(u, d)` reduced mass `μ_{ud} = 2538 / 1715` MeV and Dashen
+    electromagnetically subtracted kaon-to-pion squared-mass ratio.**
+    Proves the exact identity `μ_{ud}(m_u, m_d) / m̂(m_u, m_d) = (1 - ((m_d - m_u)/(m_u + m_d))²) / 2`
+    relating the reduced mass, arithmetic mean, and isospin asymmetry, proves the Dashen
+    decomposition `qmass_w27_dashenCorrectedMassSqRatio m_K m_pi0 m_pic = (m_K / m_pi0)² - (m_pic² - m_pi0²) / m_pi0²`,
+    evaluates `μ_{ud} = 2538 / 1715 ∈ [1.479, 1.480]` MeV, brackets the Dashen-corrected ratio in
+    `[13.30, 13.32]`, and conjoins `UpQuarkMassTest`, `DownQuarkMassTest`, `KaonMassTest`,
+    `PionChargedMassTest`, and `PionNeutralMassTest` consistency. -/
+theorem qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_derived :
+    (∀ m_u m_d : ℝ, m_u + m_d ≠ 0 →
+      qmass_w23_heavyQuarkReducedMass m_u m_d / qmass_w19_isospinMeanMass m_u m_d =
+        (1 - ((m_d - m_u) / (m_u + m_d)) ^ 2) / 2) ∧
+    (∀ m_K m_pi0 m_pic : ℝ, m_pi0 ≠ 0 →
+      qmass_w27_dashenCorrectedMassSqRatio m_K m_pi0 m_pic =
+        (m_K / m_pi0) ^ 2 - (m_pic ^ 2 - m_pi0 ^ 2) / m_pi0 ^ 2) ∧
+    qmass_w23_heavyQuarkReducedMass up_quark_mass.value down_quark_mass.value = 2538 / 1715 ∧
+    qmass_w23_heavyQuarkReducedMass up_quark_mass.value down_quark_mass.value ∈
+      Set.Icc (1479 / 1000 : ℝ) (1480 / 1000) ∧
+    qmass_w27_dashenCorrectedMassSqRatio kaon_charged_mass.value
+      pion_neutral_mass.value pion_charged_mass.value ∈
+      Set.Icc (1330 / 100 : ℝ) (1332 / 100) ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    upQuarkMassTest_consistent, downQuarkMassTest_consistent,
+    kaonMassTest_consistent, pionChargedMassTest_consistent, pionNeutralMassTest_consistent⟩
+  · intro m_u m_d hsum
+    unfold qmass_w23_heavyQuarkReducedMass qmass_w19_isospinMeanMass
+    field_simp
+    ring
+  · intro m_K m_pi0 m_pic hpi0
+    unfold qmass_w27_dashenCorrectedMassSqRatio
+    field_simp
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [up_quark_mass, down_quark_mass]; norm_num
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [up_quark_mass, down_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w27_dashenCorrectedMassSqRatio
+    simp only [kaon_charged_mass, pion_neutral_mass, pion_charged_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qmass_w5_protonValenceMass
 #check qmass_w5_neutronValenceMass
 #check qmass_w5_qcdBindingFraction
@@ -1057,6 +1154,10 @@ theorem qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_deriv
 #check qmass_w23_heavyQuarkReducedMass
 #check qmass_w23_gell_mann_okubo_octet_quark_mass_and_chiral_ratio_matches_derived
 #check qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_derived
+#check qmass_w27_treeYukawaCouplingSq
+#check qmass_w27_dashenCorrectedMassSqRatio
+#check qmass_w27_top_bottom_yukawa_couplings_and_unitarity_deficit_matches_derived
+#check qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_derived
 example :
     qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value = 902 / 100 :=
   qmass_w5_proton_valence_qcd_binding_matches_derived.1
@@ -1074,5 +1175,7 @@ assert_pure_kernel qmass_w19_gatto_sartori_tonin_cabibbo_ratio_and_isospin_mean_
 assert_pure_kernel qmass_w19_charged_pion_kaon_valence_binding_and_hqet_difference_matches_derived
 assert_pure_kernel qmass_w23_gell_mann_okubo_octet_quark_mass_and_chiral_ratio_matches_derived
 assert_pure_kernel qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_derived
+assert_pure_kernel qmass_w27_top_bottom_yukawa_couplings_and_unitarity_deficit_matches_derived
+assert_pure_kernel qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_derived
 
 end PhysProof

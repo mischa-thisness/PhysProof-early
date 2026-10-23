@@ -411,6 +411,61 @@ theorem sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_
     simp [sorkin_kappa_sinha2010]
     norm_num
 
+/-- Wave 27 derived two-draw batch residual means across all four `(Bool × Bool)` phase pairs
+(`1`, `-1`, `0`, `0`) and their zero uniform expectation `(1/4)(1 + (-1) + 0 + 0) = 0`, paired
+with `SorkinKautenTest` and `SorkinSinhaTest` consistency. -/
+theorem sorkin_ens_w27_two_draw_residual_means_and_zero_residual_sum_matches_derived :
+    (twoDrawBatch (false, false)).residualMean = 1 ∧
+    (twoDrawBatch (true, true)).residualMean = -1 ∧
+    (twoDrawBatch (false, true)).residualMean = 0 ∧
+    (twoDrawBatch (true, false)).residualMean = 0 ∧
+    (∑ sample : Bool × Bool, (1 / 4 : ℝ) * (twoDrawBatch sample).residualMean) = 0 ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have h00 : (twoDrawBatch (false, false)).residualMean = 1 := by
+    norm_num [twoDrawBatch, contrastCycle, ideal, Ensemble.residualMean, Ensemble.average,
+      Readings.affine, Readings.map, Readings.residual, Fintype.sum_bool]
+  have h11 : (twoDrawBatch (true, true)).residualMean = -1 := by
+    norm_num [twoDrawBatch, contrastCycle, ideal, Ensemble.residualMean, Ensemble.average,
+      Readings.affine, Readings.map, Readings.residual, Fintype.sum_bool]
+  have h01 : (twoDrawBatch (false, true)).residualMean = 0 := by
+    norm_num [twoDrawBatch, contrastCycle, ideal, Ensemble.residualMean, Ensemble.average,
+      Readings.affine, Readings.map, Readings.residual, Fintype.sum_bool]
+  have h10 : (twoDrawBatch (true, false)).residualMean = 0 := by
+    norm_num [twoDrawBatch, contrastCycle, ideal, Ensemble.residualMean, Ensemble.average,
+      Readings.affine, Readings.map, Readings.residual, Fintype.sum_bool]
+  refine ⟨h00, h11, h01, h10, ?_, sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+  rw [Fintype.sum_prod_type]
+  simp only [Fintype.sum_bool, h00, h11, h01, h10]
+  norm_num
+
+/-- Wave 27 derived single-cycle pair scales (`6` and `12`) and opposite-sign residuals (`1` and
+`-1`) of `contrastCycle`, together with strict interval inclusion
+`sorkin_kappa_kauten2017.interval ⊆ sorkin_kappa_sinha2010.interval` and 1σ consistency of both
+benchmarks. -/
+theorem sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived :
+    (contrastCycle false).pairScale = 6 ∧
+    (contrastCycle true).pairScale = 12 ∧
+    (contrastCycle false).residual = 1 ∧
+    (contrastCycle true).residual = -1 ∧
+    (∀ x ∈ sorkin_kappa_kauten2017.interval, x ∈ sorkin_kappa_sinha2010.interval) ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-31 / 1000000 : ℝ) (31 / 1000000)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-55 / 10000 : ℝ) (183 / 10000)) := by
+  have h23 := sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_, h23.2.2.2.1, h23.2.2.2.2⟩
+  · norm_num [contrastCycle, ideal, Readings.pairScale, Readings.pairAB, Readings.pairAC,
+      Readings.pairBC]
+  · norm_num [contrastCycle, ideal, Readings.affine, Readings.map, Readings.pairScale,
+      Readings.pairAB, Readings.pairAC, Readings.pairBC]
+  · norm_num [contrastCycle, ideal, Readings.residual]
+  · norm_num [contrastCycle, ideal, Readings.affine, Readings.map, Readings.residual]
+  · intro x hx
+    rw [Measurement.interval, Set.mem_Icc] at hx ⊢
+    simp only [sorkin_kappa_kauten2017] at hx
+    simp only [sorkin_kappa_sinha2010]
+    push_cast at hx ⊢
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
 #check sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 #check sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 #check sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
@@ -419,6 +474,8 @@ theorem sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_
 #check sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived
 #check sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expectation_matches_derived
 #check sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
+#check sorkin_ens_w27_two_draw_residual_means_and_zero_residual_sum_matches_derived
+#check sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived
 assert_pure_kernel sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 assert_pure_kernel sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 assert_pure_kernel sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
@@ -427,5 +484,7 @@ assert_pure_kernel sorkin_ens_w19_two_draw_batch_spread_and_sinha_exclusion_matc
 assert_pure_kernel sorkin_ens_w19_scale_covariance_identity_and_interval_widths_matches_derived
 assert_pure_kernel sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expectation_matches_derived
 assert_pure_kernel sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
+assert_pure_kernel sorkin_ens_w27_two_draw_residual_means_and_zero_residual_sum_matches_derived
+assert_pure_kernel sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived
 
 end PhysProof

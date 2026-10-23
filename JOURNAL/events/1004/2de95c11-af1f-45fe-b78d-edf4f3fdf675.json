@@ -1,0 +1,13 @@
+{
+  "type": "stuck",
+  "target": "ghost_session_end",
+  "message": "session_end for session 1004 has no session_start earlier in the log (ghost-773 shape) — a close-out ran for a session that never opened; investigate the loop's session accounting, do not auto-repair",
+  "timestamp": "2026-10-23T06:12:26.424344+00:00",
+  "git_hash": "28cdc37ce",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "2de95c11-af1f-45fe-b78d-edf4f3fdf675",
+  "session_id": "1004",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T06:10:12.050042+00:00",
+  "generated": "2026-10-23T07:39:13.694366+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -12295,10 +12295,15 @@
           "name": "axiom_closure_min_level",
           "value": 0.85,
           "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
+        },
+        {
+          "name": "witness_depth_declared_grade",
+          "value": 0.9,
+          "evidence": "proved at declared witness grade (pair: freeScalarField_massGap)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
+      "score": 76.5,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -15719,12 +15724,12 @@
       33,
       0,
       14,
-      18,
-      32,
+      19,
+      31,
       343
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 61.74,
+    "mean": 61.73,
     "median": 85.0,
     "count_below_50": 303,
     "done_count_below_50": 262,
@@ -15782,8 +15787,8 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-23T04:57:03.266286+00:00",
-    "prev_mean": 61.74,
+    "prev_generated": "2026-10-23T06:30:19.451441+00:00",
+    "prev_mean": 61.73,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],

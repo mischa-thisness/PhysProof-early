@@ -891,5 +891,95 @@ assert_pure_kernel ult_laptop_w23_hardware_geometric_mean_and_midpoint_matches_d
 assert_pure_kernel ult_laptop_w23_relative_uncertainty_and_snr_matches_derived
 assert_pure_kernel ult_laptop_w23_popper_clearance_and_si_deficit_ratio_matches_derived
 
+/-! ## Wave 27 (s1005): Affine mass convexity / 1-mg ceiling & 1σ hardware interval span -/
+
+/-- **Wave 27: Affine mass convexity of `ult_laptop_margolusLevitinRate` and 1-milligram (`10⁻⁶` kg) ceiling
+    (`ult_laptop_s1005_margolus_levitin_convex_mass_and_milligram_ceiling_matches_derived`):**
+    1. `ult_laptop_margolusLevitinRate` preserves arbitrary affine combinations `w m₁ + (1 − w) m₂`
+       and differences `m₂ − m₁` in substrate mass;
+    2. For a 1-milligram (`10⁻⁶` kg) substrate, the SI-2019 derived ceiling `lloydCeilingDerived / 10 ^ 6`
+       lies in `Set.Icc (54255 * 10 ^ 40 : ℝ) (54256 * 10 ^ 40)` ops/s and the printed ceiling
+       `lloyd_2000_ultimate_ceiling_ops_per_second.value / 10 ^ 6` equals `54258 * 10 ^ 40` ops/s;
+    3. Both `Lloyd_Ceiling_PrintedBand` and `Apple_M4_Max_BelowLloydCeiling` satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_s1005_margolus_levitin_convex_mass_and_milligram_ceiling_matches_derived :
+    (∀ w m₁ m₂ c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate (w * m₁ + (1 - w) * m₂) c h π_val =
+        w * ult_laptop_margolusLevitinRate m₁ c h π_val +
+          (1 - w) * ult_laptop_margolusLevitinRate m₂ c h π_val) ∧
+    (∀ m₁ m₂ c h π_val : ℝ,
+      ult_laptop_margolusLevitinRate m₂ c h π_val -
+        ult_laptop_margolusLevitinRate m₁ c h π_val =
+        ult_laptop_margolusLevitinRate (m₂ - m₁) c h π_val) ∧
+    (lloydCeilingDerived : ℝ) / 10 ^ 6 ∈
+      Set.Icc (54255 * 10 ^ 40 : ℝ) (54256 * 10 ^ 40) ∧
+    lloyd_2000_ultimate_ceiling_ops_per_second.value / 10 ^ 6 = 54258 * 10 ^ 40 ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    lloyd_printed_value_consistent_with_own_band,
+    apple_m4_max_consistent_with_lloyd_ceiling⟩
+  · intro w m₁ m₂ c h π_val
+    unfold ult_laptop_margolusLevitinRate
+    ring
+  · intro m₁ m₂ c h π_val
+    unfold ult_laptop_margolusLevitinRate
+    ring
+  · simp only [Set.mem_Icc]
+    unfold lloydCeilingDerived
+    push_cast
+    constructor <;> norm_num
+  · simp [lloyd_2000_ultimate_ceiling_ops_per_second]
+    norm_num
+
+/-- **Wave 27: Printed 1σ lower/upper edge offsets from `lloydCeilingDerived` and 2003/2025 1σ interval spans
+    (`ult_laptop_s1005_hardware_interval_sum_and_lloyd_lower_edge_margin_matches_derived`):**
+    1. The printed 1σ lower edge `54257 × 10⁴⁶` exceeds `lloydCeilingDerived` by a margin in
+       `Set.Icc (1 * 10 ^ 46 : ℚ) (2 * 10 ^ 46)` and the printed 1σ upper edge `54259 × 10⁴⁶`
+       exceeds `lloydCeilingDerived` by a margin in `Set.Icc (3 * 10 ^ 46 : ℚ) (4 * 10 ^ 46)`;
+    2. Across all `r₂₀₀₃ ∈ commodity_laptop_2003_ops_per_second.interval` (`[2 × 10⁹, 4 × 10⁹]`)
+       and `r₂₀₂₅ ∈ apple_m4_max_2025_ops_per_second.interval` (`[10 × 10¹², 20 × 10¹²]`),
+       their sum `r₂₀₀₃ + r₂₀₂₅` lies in `[10002 × 10⁹, 20004 × 10⁹]` ops/s and their difference
+       `r₂₀₂₅ − r₂₀₀₃` lies in `[9996 × 10⁹, 19998 × 10⁹]` ops/s;
+    3. All three trajectory anchors satisfy `TestablePrediction.isConsistent`. -/
+theorem ult_laptop_s1005_hardware_interval_sum_and_lloyd_lower_edge_margin_matches_derived :
+    (lloyd_2000_ultimate_ceiling_ops_per_second.value -
+      lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty) - lloydCeilingDerived ∈
+      Set.Icc (1 * 10 ^ 46 : ℚ) (2 * 10 ^ 46) ∧
+    (lloyd_2000_ultimate_ceiling_ops_per_second.value +
+      lloyd_2000_ultimate_ceiling_ops_per_second.uncertainty) - lloydCeilingDerived ∈
+      Set.Icc (3 * 10 ^ 46 : ℚ) (4 * 10 ^ 46) ∧
+    (∀ r₂₀₀₃ ∈ commodity_laptop_2003_ops_per_second.interval,
+      ∀ r₂₀₂₅ ∈ apple_m4_max_2025_ops_per_second.interval,
+        r₂₀₀₃ + r₂₀₂₅ ∈ Set.Icc (10002 * 10 ^ 9 : ℝ) (20004 * 10 ^ 9 : ℝ) ∧
+        r₂₀₂₅ - r₂₀₀₃ ∈ Set.Icc (9996 * 10 ^ 9 : ℝ) (19998 * 10 ^ 9 : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) := by
+  refine ⟨?_, ?_, ?_,
+    commodity_2003_consistent_with_lloyd_ceiling,
+    apple_m4_max_consistent_with_lloyd_ceiling,
+    lloyd_printed_value_consistent_with_own_band⟩
+  · simp only [lloyd_2000_ultimate_ceiling_ops_per_second, Set.mem_Icc]
+    unfold lloydCeilingDerived
+    constructor <;> norm_num
+  · simp only [lloyd_2000_ultimate_ceiling_ops_per_second, Set.mem_Icc]
+    unfold lloydCeilingDerived
+    constructor <;> norm_num
+  · intro r₂₀₀₃ hr03 r₂₀₂₅ hr25
+    rw [Measurement.interval, Set.mem_Icc] at hr03 hr25
+    simp only [commodity_laptop_2003_ops_per_second] at hr03
+    simp only [apple_m4_max_2025_ops_per_second] at hr25
+    push_cast at hr03 hr25
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hr03.1, hr03.2, hr25.1, hr25.2]
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hr03.1, hr03.2, hr25.1, hr25.2]
+
+#check ult_laptop_s1005_margolus_levitin_convex_mass_and_milligram_ceiling_matches_derived
+#check ult_laptop_s1005_hardware_interval_sum_and_lloyd_lower_edge_margin_matches_derived
+assert_pure_kernel ult_laptop_s1005_margolus_levitin_convex_mass_and_milligram_ceiling_matches_derived
+assert_pure_kernel ult_laptop_s1005_hardware_interval_sum_and_lloyd_lower_edge_margin_matches_derived
+
 end PhysProof
 

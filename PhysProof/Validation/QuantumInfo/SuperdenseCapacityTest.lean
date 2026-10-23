@@ -413,6 +413,54 @@ theorem sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matche
     rw [Set.mem_Ioc, log2_four_eq_two]
     exact ⟨by linarith [sdc_log2_three_bracket.2], by linarith⟩
 
+/-- Wave 27 derived logarithm difference `log₂ 12 - log₂ 3 = sdc_quantum_theoretical_maximum.value`
+(`= 2`) and the exact `[61/1000, 99/1000]` pairwise capacity advantage band `w - l` of
+Williams et al. (2017) over `sdc_linear_optics_classical_bound.interval`, paired with 1σ
+consistency of `williams2017_sdc_capacity` and `Williams2017CapacityTest`. -/
+theorem sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived :
+    Real.logb 2 12 - Real.logb 2 3 = (sdc_quantum_theoretical_maximum.value : ℝ) ∧
+    (∀ l ∈ sdc_linear_optics_classical_bound.interval,
+      ∀ w ∈ williams2017_sdc_capacity.interval,
+        w - l ∈ Set.Icc (61 / 1000 : ℝ) (99 / 1000)) ∧
+    williams2017_sdc_capacity.consistentWith (Set.Icc (1647 / 1000 : ℝ) (1683 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) := by
+  have h12 : Real.logb 2 12 = (sdc_quantum_theoretical_maximum.value : ℝ) + Real.logb 2 3 :=
+    sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_band_matches_derived.2.1
+  have h23 := sdc_cap_w23_williams_barreiro_difference_band_and_quantum_headroom_matches_derived
+  refine ⟨by linarith [h12], ?_, h23.2.1, williams2017CapacityTest_consistent⟩
+  intro l hl w hw
+  rw [Measurement.interval, Set.mem_Icc] at hl hw
+  simp only [sdc_linear_optics_classical_bound] at hl
+  simp only [williams2017_sdc_capacity] at hw
+  push_cast at hl hw
+  rw [Set.mem_Icc]
+  exact ⟨by linarith [hw.1, hl.2], by linarith [hw.2, hl.1]⟩
+
+/-- Wave 27 derived relative shortfall ratio `(2 - 1665/1000) / 2 = 67/400` of the Williams et al.
+(2017) central capacity below the 2-bit quantum maximum, together with the three-benchmark
+cumulative interval sum band `l + b + w ∈ [4855/1000, 4905/1000]` across linear-optics, Barreiro
+et al. (2008), and Williams et al. (2017), and `SuperdenseCapacityCertificate`. -/
+theorem sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matches_derived :
+    ((sdc_quantum_theoretical_maximum.value : ℝ) - (williams2017_sdc_capacity.value : ℝ)) /
+      (sdc_quantum_theoretical_maximum.value : ℝ) = 67 / 400 ∧
+    (∀ l ∈ sdc_linear_optics_classical_bound.interval,
+      ∀ b ∈ barreiro_2008_sdc_capacity.interval,
+        ∀ w ∈ williams2017_sdc_capacity.interval,
+          l + b + w ∈ Set.Icc (4855 / 1000 : ℝ) (4905 / 1000)) ∧
+    SuperdenseCapacityCertificate := by
+  refine ⟨?_, ?_, superdense_capacity_certificate⟩
+  · simp only [sdc_quantum_theoretical_maximum, williams2017_sdc_capacity]
+    push_cast
+    norm_num
+  · intro l hl b hb w hw
+    rw [Measurement.interval, Set.mem_Icc] at hl hb hw
+    simp only [sdc_linear_optics_classical_bound] at hl
+    simp only [barreiro_2008_sdc_capacity] at hb
+    simp only [williams2017_sdc_capacity] at hw
+    push_cast at hl hb hw
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hl.1, hb.1, hw.1], by linarith [hl.2, hb.2, hw.2]⟩
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
@@ -428,6 +476,8 @@ theorem sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matche
 #check sdc_cap_w19_dual_experiment_average_and_quantum_deficit_matches_derived
 #check sdc_cap_w23_williams_barreiro_difference_band_and_quantum_headroom_matches_derived
 #check sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived
+#check sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived
+#check sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -447,6 +497,7 @@ assert_pure_kernel sdc_cap_w19_williams_linear_optics_interpolation_and_headroom
 assert_pure_kernel sdc_cap_w19_dual_experiment_average_and_quantum_deficit_matches_derived
 assert_pure_kernel sdc_cap_w23_williams_barreiro_difference_band_and_quantum_headroom_matches_derived
 assert_pure_kernel sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived
+assert_pure_kernel sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived
+assert_pure_kernel sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matches_derived
 
 end PhysProof
-

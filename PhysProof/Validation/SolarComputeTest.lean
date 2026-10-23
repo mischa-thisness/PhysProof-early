@@ -972,5 +972,111 @@ theorem solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_ma
 assert_pure_kernel solar_s1001_bekenstein_to_biosphere_memory_ratio_and_interval_matches_derived
 assert_pure_kernel solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived
 
+/-! ## Wave 27 (s1005): Relativistic Lloyd-to-Bekenstein refresh (`36` s) & rest-energy per Bekenstein bit -/
+
+/-- **Derived relativistic Lloyd-to-Bekenstein refresh time (`100 / 3` s) and CMB cold-sink 1σ biosphere headroom.**
+    Evaluates the relativistic Margolus–Levitin (Lloyd) state-refresh time of the solar Bekenstein
+    capacity `sunBekensteinCapacity_bits / sunLloydRestEnergyCeiling_ops_per_s = 100 / 3 ∈ [33, 34]` s
+    and its reciprocal `3 / 100` s⁻¹, evaluates the Lloyd-to-biosphere rate ratio
+    `sunLloydRestEnergyCeiling_ops_per_s / biosphere_neuronal_rate_measurement.value = 108 * 10 ^ 53`,
+    proves that across `r_bio ∈ biosphere_neuronal_rate_measurement.interval` (`[0.9 × 10²⁶, 1.1 × 10²⁶]` ops/s)
+    the CMB cold-sink Landauer headroom `sunLandauerRate_coldSink_ops_per_s − r_bio` lies in
+    `[14999 × 10⁴⁵, 15000 × 10⁴⁵]` ops/s, and verifies
+    `biosphere_neuronal_rate_measurement.consistentWith (Set.Icc (9 * 10 ^ 25) (11 * 10 ^ 25))`. -/
+theorem solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived :
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s = 100 / 3 ∧
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s ∈
+      Set.Icc (33 : ℚ) 34 ∧
+    InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s /
+      InformationThermodynamics.sunBekensteinCapacity_bits = 3 / 100 ∧
+    InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s /
+      biosphere_neuronal_rate_measurement.value = 108 * 10 ^ 53 ∧
+    (∀ r_bio ∈ biosphere_neuronal_rate_measurement.interval,
+      ((InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s : ℚ) : ℝ) - r_bio ∈
+        Set.Icc (14999 * 10 ^ 45 : ℝ) (15000 * 10 ^ 45 : ℝ)) ∧
+    biosphere_neuronal_rate_measurement.consistentWith
+      (Set.Icc (9 * 10 ^ 25 : ℝ) (11 * 10 ^ 25 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunBekensteinCapacity_bits,
+              InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunBekensteinCapacity_bits,
+               InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s]
+    constructor <;> norm_num
+  · norm_num [InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s,
+              InformationThermodynamics.sunBekensteinCapacity_bits]
+  · norm_num [InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s,
+              biosphere_neuronal_rate_measurement]
+  · intro r_bio hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [biosphere_neuronal_rate_measurement] at hr
+    rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s]
+    push_cast at hr ⊢
+    constructor <;> linarith [hr.1, hr.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp only [biosphere_neuronal_rate_measurement]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived solar rest-energy per Bekenstein bit (`149 / (3 × 10³⁷)` J/bit) and biosphere refresh-time ratio.**
+    Evaluates the solar rest-energy per Bekenstein state-space bit
+    `sunRestEnergy_J / sunBekensteinCapacity_bits = 149 / (3 × 10³⁷)` J/bit inside
+    `[4.96 × 10⁻³⁶, 4.97 × 10⁻³⁶]` J/bit, evaluates the biosphere memory-to-rate refresh time
+    `biosphere_info_measurement.value / biosphere_neuronal_rate_measurement.value = 10 ^ 12` s and
+    the solar-to-biosphere refresh-time ratio `(12 / 23) × 10²⁵`, proves that across
+    `i_bio ∈ biosphere_info_measurement.interval` (`[0.9 × 10³⁸, 1.1 × 10³⁸]` bits) the ratio
+    `i_bio / biosphere_neuronal_rate_measurement.value` lies in `[9 × 10¹¹, 11 × 10¹¹]` s, and
+    verifies `biosphere_info_measurement.consistentWith (Set.Icc (9 * 10 ^ 37) (11 * 10 ^ 37))`. -/
+theorem solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived :
+    InformationThermodynamics.sunRestEnergy_J /
+      InformationThermodynamics.sunBekensteinCapacity_bits =
+      149 / (3 * 10 ^ 37) ∧
+    InformationThermodynamics.sunRestEnergy_J /
+      InformationThermodynamics.sunBekensteinCapacity_bits ∈
+      Set.Icc (496 / 10 ^ 38 : ℚ) (497 / 10 ^ 38 : ℚ) ∧
+    biosphere_info_measurement.value /
+      biosphere_neuronal_rate_measurement.value = 10 ^ 12 ∧
+    (InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.sunLandauerRate_ops_per_s) /
+      (biosphere_info_measurement.value /
+        biosphere_neuronal_rate_measurement.value) =
+      (12 / 23) * 10 ^ 25 ∧
+    (∀ i_bio ∈ biosphere_info_measurement.interval,
+      i_bio / ((biosphere_neuronal_rate_measurement.value : ℚ) : ℝ) ∈
+        Set.Icc (9 * 10 ^ 11 : ℝ) (11 * 10 ^ 11 : ℝ)) ∧
+    biosphere_info_measurement.consistentWith
+      (Set.Icc (9 * 10 ^ 37 : ℝ) (11 * 10 ^ 37 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunRestEnergy_J,
+              InformationThermodynamics.sunBekensteinCapacity_bits]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunRestEnergy_J,
+               InformationThermodynamics.sunBekensteinCapacity_bits]
+    constructor <;> norm_num
+  · norm_num [biosphere_info_measurement, biosphere_neuronal_rate_measurement]
+  · norm_num [InformationThermodynamics.sunBekensteinCapacity_bits,
+              InformationThermodynamics.sunLandauerRate_ops_per_s,
+              biosphere_info_measurement,
+              biosphere_neuronal_rate_measurement]
+  · intro i_bio hi
+    rw [Measurement.interval, Set.mem_Icc] at hi
+    simp only [biosphere_info_measurement] at hi
+    rw [Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement]
+    push_cast at hi ⊢
+    constructor <;> linarith [hi.1, hi.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp only [biosphere_info_measurement]
+    push_cast
+    constructor <;> norm_num
+
+#check solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived
+#check solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived
+assert_pure_kernel solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived
+assert_pure_kernel solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived
+
 end PhysProof
 

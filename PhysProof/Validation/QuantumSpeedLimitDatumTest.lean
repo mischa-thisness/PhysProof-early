@@ -663,6 +663,111 @@ theorem qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived :
 assert_pure_kernel qsl_dat_s1001_min_duration_difference_and_octave_energy_drop_matches_derived
 assert_pure_kernel qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived
 
+/-! ## Wave 27 (s1005): Decade energy duration drop (`9/10`), rate convexity & three-quarter gap witness -/
+
+/-- **Derived `qsl_dat_s989_maxOpsPerSecond` affine convexity and `1 → 10` J decade duration drop (`9/10`).**
+    Proves that `qsl_dat_s989_maxOpsPerSecond` preserves affine combinations `w E₁ + (1 − w) E₂`
+    in energy spread, proves that a tenfold energy increase reduces `qsl_dat_s989_minDurationSeconds`
+    by `9 / 10` of its initial value (`minDuration(E) − minDuration(10 E) = (9 / 10) · minDuration(E)`),
+    evaluates the `1 → 10` J duration drop `minDuration(1) − minDuration(10) = 1192692627 / (80 × 10⁴¹)` s
+    inside `[1.4908657 × 10⁻³⁴, 1.4908658 × 10⁻³⁴]` s, and shows that `10 · minDuration(10)`
+    lies in `Set.Ici piHbarHalfJouleSeconds`. -/
+theorem qsl_dat_s1005_decade_energy_duration_drop_and_ops_convexity_matches_derived :
+    (∀ w E₁ E₂ : ℝ,
+      qsl_dat_s989_maxOpsPerSecond (w * E₁ + (1 - w) * E₂) =
+        w * qsl_dat_s989_maxOpsPerSecond E₁ +
+          (1 - w) * qsl_dat_s989_maxOpsPerSecond E₂) ∧
+    (∀ E : ℝ,
+      qsl_dat_s989_minDurationSeconds E - qsl_dat_s989_minDurationSeconds (10 * E) =
+        (9 / 10) * qsl_dat_s989_minDurationSeconds E) ∧
+    qsl_dat_s989_minDurationSeconds 1 - qsl_dat_s989_minDurationSeconds 10 =
+      1192692627 / (80 * 10 ^ 41) ∧
+    (qsl_dat_s989_minDurationSeconds 1 - qsl_dat_s989_minDurationSeconds 10) ∈
+      Set.Icc (14908657 / 10 ^ 41 : ℝ) (14908658 / 10 ^ 41 : ℝ) ∧
+    (10 * qsl_dat_s989_minDurationSeconds 10) ∈ Set.Ici piHbarHalfJouleSeconds := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro w E₁ E₂
+    unfold qsl_dat_s989_maxOpsPerSecond
+    ring
+  · intro E
+    unfold qsl_dat_s989_minDurationSeconds
+    ring
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    constructor <;> norm_num
+  · unfold qsl_dat_s989_minDurationSeconds
+    rw [Set.mem_Ici, heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds
+    norm_num
+
+/-- **Derived legacy-floor deficit complement, interquartile action-gap span, and three-quarter datum witness.**
+    Proves that for any convex weight `w : ℝ`, the deficit of
+    `(1 − w) · piHbarHalfJouleSeconds + w · qsl_dat_s989_legacyRoundedFloorJouleSeconds` below
+    `qsl_dat_s989_legacyRoundedFloorJouleSeconds` equals
+    `(1 − w) · (qsl_dat_s989_legacyRoundedFloorJouleSeconds − piHbarHalfJouleSeconds)`, evaluates the
+    interquartile action-gap span (`w = 3/4` minus `w = 1/4`) to `6597 / (16 × 10⁴¹)` J·s inside
+    `[4.12 × 10⁻³⁹, 4.13 × 10⁻³⁹]` J·s, and proves that any zero-uncertainty measurement at the
+    three-quarter-gap datum is `.consistentWith (Set.Ici piHbarHalfJouleSeconds)` while failing
+    `.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)`. -/
+theorem qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived :
+    (∀ w : ℝ,
+      qsl_dat_s989_legacyRoundedFloorJouleSeconds -
+        ((1 - w) * piHbarHalfJouleSeconds +
+          w * qsl_dat_s989_legacyRoundedFloorJouleSeconds) =
+      (1 - w) * (qsl_dat_s989_legacyRoundedFloorJouleSeconds - piHbarHalfJouleSeconds)) ∧
+    (piHbarHalfJouleSeconds + 3 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 -
+      (3 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 =
+      6597 / (16 * 10 ^ 41) ∧
+    ((piHbarHalfJouleSeconds + 3 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 -
+      (3 * piHbarHalfJouleSeconds + qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4) ∈
+      Set.Icc (412 / 10 ^ 41 : ℝ) (413 / 10 ^ 41 : ℝ) ∧
+    (∀ m : Measurement,
+      (m.value : ℝ) =
+        (piHbarHalfJouleSeconds + 3 * qsl_dat_s989_legacyRoundedFloorJouleSeconds) / 4 →
+      m.uncertainty = 0 →
+      m.consistentWith (Set.Ici piHbarHalfJouleSeconds) ∧
+        ¬ m.consistentWith (Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)) := by
+  have heq : piHbarHalfJouleSeconds = qsl_dat_w7_planckConstantJouleSeconds / 4 :=
+    InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+  refine ⟨fun w => by ring, ?_, ?_, ?_⟩
+  · rw [heq]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    norm_num
+  · rw [heq, Set.mem_Icc]
+    unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+    constructor <;> norm_num
+  · intro m hval hunc
+    refine ⟨?_, ?_⟩
+    · intro x hx
+      rw [Measurement.interval, Set.mem_Icc] at hx
+      rw [hunc] at hx
+      push_cast at hx
+      have hx_eq : x = (m.value : ℝ) := by linarith [hx.1, hx.2]
+      rw [Set.mem_Ici, hx_eq, hval, heq]
+      unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds
+      norm_num
+    · intro hcons
+      have hmem : (m.value : ℝ) ∈ m.interval := by
+        rw [Measurement.interval, Set.mem_Icc, hunc]
+        push_cast
+        exact ⟨by linarith, by linarith⟩
+      have hge := hcons hmem
+      rw [Set.mem_Ici, hval, heq] at hge
+      unfold qsl_dat_w7_planckConstantJouleSeconds qsl_dat_s989_legacyRoundedFloorJouleSeconds at hge
+      norm_num at hge
+
+#check qsl_dat_s1005_decade_energy_duration_drop_and_ops_convexity_matches_derived
+#check qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived
+assert_pure_kernel qsl_dat_s1005_decade_energy_duration_drop_and_ops_convexity_matches_derived
+assert_pure_kernel qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived
+
 end PhysProof
 
 -- Positive axiom pins: this chain MUST carry both project axioms, or it is not

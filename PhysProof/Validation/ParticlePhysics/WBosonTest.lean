@@ -986,6 +986,96 @@ theorem wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived :
     simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev, Set.mem_Icc]
     constructor <;> push_cast <;> norm_num
 
+/-- Z-pole charged-lepton left-right parity-violation asymmetry parameter
+    `A_ℓ(s_W²) = -2 g_V^ℓ g_A^ℓ / ((g_V^ℓ)² + (g_A^ℓ)²) = (1 - 4 s_W²) / (1 - 4 s_W² + 8 s_W⁴)`. -/
+noncomputable def wboson_w27_leptonLeftRightAsymmetry (s2 : ℝ) : ℝ :=
+  (1 - 4 * s2) / (1 - 4 * s2 + 8 * s2 ^ 2)
+
+/-- Inverse-variance weighted mean `(m₁ / σ₁² + m₂ / σ₂²) / (1 / σ₁² + 1 / σ₂²)` of two
+    W-boson mass measurements `(m₁ ± σ₁)` and `(m₂ ± σ₂)`. -/
+noncomputable def wboson_w27_inverseVarianceWeightedMass (m1 s1 m2 s2 : ℝ) : ℝ :=
+  (m1 / s1 ^ 2 + m2 / s2 ^ 2) / (1 / s1 ^ 2 + 1 / s2 ^ 2)
+
+/-- **Derived Z-pole charged-lepton left-right asymmetry `A_ℓ(s_W²) ∈ [0.149, 0.150]` and
+    on-shell vs MS-bar radiative scheme shift.**
+    Proves the exact coupling identity `A_ℓ(s₂) ((g_V^ℓ)² + (-1/2)²) = -2 g_V^ℓ (-1/2)` and
+    vanishing `A_ℓ(1/4) = 0`, encloses the MS-bar asymmetry `A_ℓ(0.23121)` in `[0.149, 0.150]`
+    and the on-shell asymmetry `A_ℓ(sin_sq_thetaW_onshell)` in `[0.210, 0.211]` with scheme shift
+    in `[0.060, 0.062]`, and conjoins `WBosonMassTest`, `ZBosonMassTest`, and
+    `WeakMixingAngleTest` consistency. -/
+theorem wboson_w27_lepton_left_right_asymmetry_and_scheme_shift_matches_derived :
+    (∀ s2 : ℝ,
+      2 * wboson_w23_chargedLeptonVectorCoupling s2 * (-1 / 2) = (1 - 4 * s2) / 2 ∧
+      wboson_w23_chargedLeptonVectorCoupling s2 ^ 2 + (-1 / 2 : ℝ) ^ 2 =
+        (1 - 4 * s2 + 8 * s2 ^ 2) / 2) ∧
+    wboson_w27_leptonLeftRightAsymmetry (1 / 4) = 0 ∧
+    wboson_w27_leptonLeftRightAsymmetry weak_mixing_angle_pdg.value ∈
+      Set.Icc (149 / 1000 : ℝ) (150 / 1000) ∧
+    wboson_w27_leptonLeftRightAsymmetry sin_sq_thetaW_onshell ∈
+      Set.Icc (210 / 1000 : ℝ) (211 / 1000) ∧
+    wboson_w27_leptonLeftRightAsymmetry sin_sq_thetaW_onshell -
+      wboson_w27_leptonLeftRightAsymmetry weak_mixing_angle_pdg.value ∈
+      Set.Icc (60 / 1000 : ℝ) (62 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨fun s2 => by unfold wboson_w23_chargedLeptonVectorCoupling; constructor <;> ring,
+    by unfold wboson_w27_leptonLeftRightAsymmetry; norm_num,
+    ?_, ?_, ?_,
+    wBosonMassTest_consistent, zBosonMassTest_consistent, weakMixingAngleTest_consistent⟩
+  · unfold wboson_w27_leptonLeftRightAsymmetry
+    simp only [weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w27_leptonLeftRightAsymmetry sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w27_leptonLeftRightAsymmetry sin_sq_thetaW_onshell
+    simp only [weak_mixing_angle_pdg, w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived inverse-variance weighted CMS-2024 + CDF-II W-boson combination
+    (`80.3987 ∈ [80.398, 80.399]` GeV) and two-experiment `χ² ∈ [28.8, 28.9]` tension.**
+    Proves the exact identities reducing `wboson_w27_inverseVarianceWeightedMass` to
+    `(m₁ σ₂² + m₂ σ₁²) / (σ₁² + σ₂²)` and its shift above the unweighted midpoint `(m₁ + m₂)/2`
+    to `(m₂ - m₁)(σ₁² - σ₂²) / (2 (σ₁² + σ₂²))`, encloses the inverse-variance combination of
+    CMS 2024 and CDF II 2022 in `[80.398, 80.399]` GeV and their two-experiment `χ²` statistic
+    `Δm_W² / (σ_CMS² + σ_CDF²) = 537289 / 18637` in `[28.8, 28.9]`, and conjoins
+    `WBosonMassTest` and `ZBosonMassTest` consistency. -/
+theorem wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_derived :
+    (∀ m1 s1 m2 s2 : ℝ, s1 ≠ 0 → s2 ≠ 0 → s1 ^ 2 + s2 ^ 2 ≠ 0 →
+      wboson_w27_inverseVarianceWeightedMass m1 s1 m2 s2 =
+        (m1 * s2 ^ 2 + m2 * s1 ^ 2) / (s1 ^ 2 + s2 ^ 2)) ∧
+    (∀ m1 s1 m2 s2 : ℝ, s1 ≠ 0 → s2 ≠ 0 → s1 ^ 2 + s2 ^ 2 ≠ 0 →
+      wboson_w27_inverseVarianceWeightedMass m1 s1 m2 s2 - (m1 + m2) / 2 =
+        (m2 - m1) * (s1 ^ 2 - s2 ^ 2) / (2 * (s1 ^ 2 + s2 ^ 2))) ∧
+    wboson_w27_inverseVarianceWeightedMass
+      w_boson_mass_cms.value w_boson_mass_cms.uncertainty
+      w_boson_mass_cdf.value w_boson_mass_cdf.uncertainty ∈
+      Set.Icc (80398 / 1000 : ℝ) (80399 / 1000) ∧
+    ((w_boson_mass_cdf.value : ℝ) - w_boson_mass_cms.value) ^ 2 /
+      ((w_boson_mass_cms.uncertainty : ℝ) ^ 2 + w_boson_mass_cdf.uncertainty ^ 2) =
+      537289 / 18637 ∧
+    ((w_boson_mass_cdf.value : ℝ) - w_boson_mass_cms.value) ^ 2 /
+      ((w_boson_mass_cms.uncertainty : ℝ) ^ 2 + w_boson_mass_cdf.uncertainty ^ 2) ∈
+      Set.Icc (288 / 10 : ℝ) (289 / 10) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · intro m1 s1 m2 s2 hs1 hs2 hsum
+    unfold wboson_w27_inverseVarianceWeightedMass
+    field_simp
+    ring
+  · intro m1 s1 m2 s2 hs1 hs2 hsum
+    unfold wboson_w27_inverseVarianceWeightedMass
+    field_simp
+    ring
+  · unfold wboson_w27_inverseVarianceWeightedMass
+    simp only [w_boson_mass_cms, w_boson_mass_cdf, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · simp only [w_boson_mass_cdf, w_boson_mass_cms]; push_cast; norm_num
+  · simp only [w_boson_mass_cdf, w_boson_mass_cms, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check wboson_s992_electricChargeSq
 #check wboson_s992_electric_charge_harmonic_relation_matches_derived
 #check wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
@@ -996,12 +1086,18 @@ theorem wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived :
 #check wboson_w23_neutralCurrentCouplingSq
 #check wboson_w23_lepton_vector_coupling_and_scheme_sensitivity_matches_derived
 #check wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived
+#check wboson_w27_leptonLeftRightAsymmetry
+#check wboson_w27_inverseVarianceWeightedMass
+#check wboson_w27_lepton_left_right_asymmetry_and_scheme_shift_matches_derived
+#check wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_derived
 assert_pure_kernel wboson_s992_electric_charge_harmonic_relation_matches_derived
 assert_pure_kernel wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
 assert_pure_kernel wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived
 assert_pure_kernel wboson_w19_neutral_charged_coupling_ratio_and_double_angle_cosine_matches_derived
 assert_pure_kernel wboson_w23_lepton_vector_coupling_and_scheme_sensitivity_matches_derived
 assert_pure_kernel wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived
+assert_pure_kernel wboson_w27_lepton_left_right_asymmetry_and_scheme_shift_matches_derived
+assert_pure_kernel wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_derived
 
 end PhysProof
 
