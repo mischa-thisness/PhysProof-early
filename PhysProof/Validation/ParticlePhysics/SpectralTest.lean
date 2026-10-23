@@ -943,4 +943,74 @@ theorem spec_s998_recoil_to_naive_ratio_identity_and_band_margin_asymmetry_match
 #check spec_s998_recoil_to_naive_ratio_identity_and_band_margin_asymmetry_matches_derived
 assert_pure_kernel spec_s998_recoil_to_naive_ratio_identity_and_band_margin_asymmetry_matches_derived
 
+/-- **Five-step Ritz-Rydberg cascade (`1→2→3→4→5→6`) and `1S–6S` / Pfund-alpha `5S–6S` transition ratios (`35 / 27` and `11 / 675`) match Bohr spectroscopy.**
+    Proves that for any Rydberg scale `R`, the Lyman-alpha (`1→2`), Balmer-alpha (`2→3`),
+    Paschen-alpha (`3→4`), Brackett-alpha (`4→5`), and Pfund-alpha (`5→6`) transitions sum to the
+    `1→6` transition (`3/4 + 5/36 + 7/144 + 9/400 + 11/900 = 35/36`), and that
+    `rydbergTransition R 1 6 = (35 / 27) * rydbergTransition R 1 2` while
+    `rydbergTransition R 5 6 = (11 / 675) * rydbergTransition R 1 2`, conjoined with
+    `TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)`. -/
+theorem spec_s1002_pfund_series_cascade_and_1s_6s_ratios_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 1 2 (by norm_num) (by norm_num) +
+        rydbergTransition R 2 3 (by norm_num) (by norm_num) +
+        rydbergTransition R 3 4 (by norm_num) (by norm_num) +
+        rydbergTransition R 4 5 (by norm_num) (by norm_num) +
+        rydbergTransition R 5 6 (by norm_num) (by norm_num) =
+      rydbergTransition R 1 6 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 1 6 (by norm_num) (by norm_num) =
+        (35 / 27 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 5 6 (by norm_num) (by norm_num) =
+        (11 / 675 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_, ?_, hydrogen1S2STest_consistent⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+
+#check spec_s1002_pfund_series_cascade_and_1s_6s_ratios_matches_derived
+assert_pure_kernel spec_s1002_pfund_series_cascade_and_1s_6s_ratios_matches_derived
+
+/-- **`2S`-ionization complement (`R∞c - ν_Bohr(1S–2S) = R∞c / 4 = ν_Bohr(1S–2S) / 3`) and reduced-mass factor / relative recoil brackets match 1S–2S data.**
+    Proves that `rydbergFrequency.value - rydbergPrediction_1s_2s = rydbergPrediction_1s_2s / 3 = 822460490062700`,
+    brackets the reduced-mass factor `reducedMassPrediction_1s_2s / rydbergPrediction_1s_2s` in
+    `(999455 / 10⁶, 999456 / 10⁶)`, and brackets the relative recoil shift
+    `(rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) / rydbergPrediction_1s_2s` in
+    `(544 / 10⁶, 545 / 10⁶)` alongside `hydrogen1S2STest_consistent`. -/
+theorem spec_s1002_rydberg_ionization_vs_1s_2s_ratio_and_recoil_fraction_bounds_matches_derived :
+    rydbergFrequency.value - rydbergPrediction_1s_2s = rydbergPrediction_1s_2s / 3 ∧
+    rydbergFrequency.value - rydbergPrediction_1s_2s = 822460490062700 ∧
+    (999455 / 10 ^ 6 : ℚ) < reducedMassPrediction_1s_2s / rydbergPrediction_1s_2s ∧
+    reducedMassPrediction_1s_2s / rydbergPrediction_1s_2s < 999456 / 10 ^ 6 ∧
+    (544 / 10 ^ 6 : ℚ) <
+      (rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) / rydbergPrediction_1s_2s ∧
+    (rydbergPrediction_1s_2s - reducedMassPrediction_1s_2s) / rydbergPrediction_1s_2s <
+      545 / 10 ^ 6 ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨by unfold rydbergPrediction_1s_2s; ring,
+          by unfold rydbergPrediction_1s_2s; norm_num [rydbergFrequency],
+          by unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s;
+             norm_num [rydbergFrequency, proton_electron_mass_ratio],
+          by unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s;
+             norm_num [rydbergFrequency, proton_electron_mass_ratio],
+          by unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s;
+             norm_num [rydbergFrequency, proton_electron_mass_ratio],
+          by unfold reducedMassPrediction_1s_2s rydbergPrediction_1s_2s;
+             norm_num [rydbergFrequency, proton_electron_mass_ratio],
+          hydrogen1S2STest_consistent⟩
+
+#check spec_s1002_rydberg_ionization_vs_1s_2s_ratio_and_recoil_fraction_bounds_matches_derived
+assert_pure_kernel spec_s1002_rydberg_ionization_vs_1s_2s_ratio_and_recoil_fraction_bounds_matches_derived
+
 end PhysProof

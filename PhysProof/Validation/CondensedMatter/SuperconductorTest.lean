@@ -1050,6 +1050,90 @@ theorem sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_de
     unfold sc_val_bcsDoubleGap_K sc_w7_bcsSingleGap_K sc_w7_bcsSingleGapRatio
     exact ⟨by linear_combination Tc * hmul, by linear_combination (Tc / 2) * hmul⟩
 
+/-! ## Session 1002: YBCO-to-Nb quadratic condensation-scale ratio (`(368/37)² ≈ 98.92`), YBCO fractional liquid-N₂ margin (`15/92`), and London superfluid stiffness reciprocity derived bridges -/
+
+/-- **YBCO-to-Nb BCS condensation energy-scale ratio**
+    `Δ(0)_YBCO² / Δ(0)_Nb² = (T_{c,YBCO} / T_{c,Nb})²`. -/
+noncomputable def sc_w24_ybcoOverNbCondensationRatio : ℝ :=
+  sc_w16_bcsCondensationScale_K2 (ybco_critical_temp.value : ℝ) /
+    sc_w16_bcsCondensationScale_K2 (nb_critical_temp.value : ℝ)
+
+/-- **Relative 1σ uncertainty of the aluminum London penetration depth**
+    `δλ_L / λ_{L,0} = 5 / 50 = 1 / 10`. -/
+noncomputable def sc_w24_londonRelativeUncertainty : ℝ :=
+  (london_penetration_al.uncertainty : ℝ) / (london_penetration_al.value : ℝ)
+
+/-- **Quadratic condensation-scale scaling (`(T₁/T₂)²`), YBCO-to-Nb condensation ratio (`135424/1369 ∈ [98.9, 99.0]`), and YBCO fractional N₂ margin (`15/92`) derived bridge
+    (`sc_w24_condensation_scale_ratio_and_nitrogen_fraction_matches_derived`):**
+    1. For every `T₁, T₂ : ℝ` with `T₂ ≠ 0`,
+       `sc_w16_bcsCondensationScale_K2 T1 / sc_w16_bcsCondensationScale_K2 T2 = (T1 / T2) ^ 2`;
+    2. `sc_w24_ybcoOverNbCondensationRatio = sc_w12_ybcoOverNbTcRatio ^ 2 = 135424 / 1369 ∈ Set.Icc (989 / 10 : ℝ) (990 / 10)`;
+    3. The fractional liquid-nitrogen headroom of YBCO is
+       `sc_w12_nitrogenMargin_K (ybco_critical_temp.value : ℝ) / (ybco_critical_temp.value : ℝ) = 15 / 92`;
+    4. Both `NbCriticalTempTest` and `YBCOCriticalTempTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w24_condensation_scale_ratio_and_nitrogen_fraction_matches_derived :
+    (∀ T1 T2 : ℝ, T2 ≠ 0 →
+      sc_w16_bcsCondensationScale_K2 T1 / sc_w16_bcsCondensationScale_K2 T2 = (T1 / T2) ^ 2) ∧
+    sc_w24_ybcoOverNbCondensationRatio = sc_w12_ybcoOverNbTcRatio ^ 2 ∧
+    sc_w24_ybcoOverNbCondensationRatio = 135424 / 1369 ∧
+    sc_w24_ybcoOverNbCondensationRatio ∈ Set.Icc (989 / 10 : ℝ) (990 / 10) ∧
+    sc_w12_nitrogenMargin_K (ybco_critical_temp.value : ℝ) / (ybco_critical_temp.value : ℝ) =
+      15 / 92 ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  have hbcs_ne : bcsGapRatio ≠ 0 := by linarith [hbcs.1]
+  have hscale : ∀ T1 T2 : ℝ, T2 ≠ 0 →
+      sc_w16_bcsCondensationScale_K2 T1 / sc_w16_bcsCondensationScale_K2 T2 = (T1 / T2) ^ 2 := by
+    intro T1 T2 hT2
+    unfold sc_w16_bcsCondensationScale_K2 sc_w7_bcsSingleGap_K sc_w7_bcsSingleGapRatio
+    field_simp [hbcs_ne, hT2]
+  have hnb_ne : (nb_critical_temp.value : ℝ) ≠ 0 := by
+    simp [nb_critical_temp]
+  have hrat_sq : sc_w24_ybcoOverNbCondensationRatio = sc_w12_ybcoOverNbTcRatio ^ 2 := by
+    unfold sc_w24_ybcoOverNbCondensationRatio sc_w12_ybcoOverNbTcRatio
+    exact hscale (ybco_critical_temp.value : ℝ) (nb_critical_temp.value : ℝ) hnb_ne
+  have hrat_val : sc_w24_ybcoOverNbCondensationRatio = 135424 / 1369 := by
+    rw [hrat_sq]
+    unfold sc_w12_ybcoOverNbTcRatio
+    simp [ybco_critical_temp, nb_critical_temp]
+    norm_num
+  refine ⟨hscale, hrat_sq, hrat_val, ?_, ?_,
+    nbCriticalTempTest_consistent, ybcoCriticalTempTest_consistent⟩
+  · rw [hrat_val, Set.mem_Icc]; constructor <;> norm_num
+  · unfold sc_w12_nitrogenMargin_K
+    simp [ybco_critical_temp]; norm_num
+
+/-- **London superfluid stiffness reciprocity (`S(λ₁,λ₂) S(λ₂,λ₁) = 1`), half-depth screening (`1/2`), and relative stiffness span (`4000/9801`) derived bridge
+    (`sc_w24_london_stiffness_reciprocity_and_al_half_depth_matches_derived`):**
+    1. For every `lam1 ≠ 0` and `lam2 ≠ 0`,
+       `sc_w16_londonStiffnessRatio lam1 lam2 * sc_w16_londonStiffnessRatio lam2 lam1 = 1`;
+    2. `sc_w20_londonSurfaceScreeningRatio ((london_penetration_al.value : ℝ) / 2) (london_penetration_al.value : ℝ) = 1 / 2`
+       and `sc_w24_londonRelativeUncertainty = 1 / 10`;
+    3. Across the `1σ` endpoints `45 nm` and `55 nm`, the relative superfluid stiffness span normalized by
+       `sc_w7_londonInverseSq_nm2 50` is `(sc_w7_londonInverseSq_nm2 45 - sc_w7_londonInverseSq_nm2 55) / sc_w7_londonInverseSq_nm2 50 = 4000 / 9801`;
+    4. Both `LondonPenetrationAlTest` and `BCSGapRatioTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sc_w24_london_stiffness_reciprocity_and_al_half_depth_matches_derived :
+    (∀ lam1 lam2 : ℝ, lam1 ≠ 0 → lam2 ≠ 0 →
+      sc_w16_londonStiffnessRatio lam1 lam2 * sc_w16_londonStiffnessRatio lam2 lam1 = 1) ∧
+    sc_w20_londonSurfaceScreeningRatio
+      ((london_penetration_al.value : ℝ) / 2) (london_penetration_al.value : ℝ) = 1 / 2 ∧
+    sc_w24_londonRelativeUncertainty = 1 / 10 ∧
+    (sc_w7_londonInverseSq_nm2 45 - sc_w7_londonInverseSq_nm2 55) /
+      sc_w7_londonInverseSq_nm2 50 = 4000 / 9801 ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) := by
+  refine ⟨?_, ?_, ?_, ?_, londonPenetrationAlTest_consistent, bcsGapRatioTest_consistent⟩
+  · intro lam1 lam2 h1 h2
+    unfold sc_w16_londonStiffnessRatio sc_w7_londonInverseSq_nm2
+    field_simp [h1, h2]
+  · unfold sc_w20_londonSurfaceScreeningRatio
+    simp [london_penetration_al]; norm_num
+  · unfold sc_w24_londonRelativeUncertainty
+    simp [london_penetration_al]; norm_num
+  · unfold sc_w7_londonInverseSq_nm2; norm_num
+
 example : 4 * sc_w16_bcsCondensationScale_K2 9.25 = (sc_val_bcsDoubleGap_K 9.25) ^ 2 :=
   (sc_w16_bcs_condensation_scale_and_nb_ybco_ratio_matches_derived.1 9.25).1
 
@@ -1065,10 +1149,14 @@ example : sc_w20_bcsInferredTcFromSingleGap_K (sc_w7_bcsSingleGap_K 9.25) = 9.25
 #check sc_w16_londonStiffnessRatio
 #check sc_w20_bcsInferredTcFromSingleGap_K
 #check sc_w20_londonSurfaceScreeningRatio
+#check sc_w24_ybcoOverNbCondensationRatio
+#check sc_w24_londonRelativeUncertainty
 #check sc_w16_bcs_condensation_scale_and_nb_ybco_ratio_matches_derived
 #check sc_w16_london_stiffness_scaling_and_bcs_residual_matches_derived
 #check sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived
 #check sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_derived
+#check sc_w24_condensation_scale_ratio_and_nitrogen_fraction_matches_derived
+#check sc_w24_london_stiffness_reciprocity_and_al_half_depth_matches_derived
 
 assert_pure_kernel bcs_gap_ratio_matches_derived
 assert_pure_kernel sc_val_bcs_precise_enclosure_matches_derived
@@ -1081,6 +1169,8 @@ assert_pure_kernel sc_w16_bcs_condensation_scale_and_nb_ybco_ratio_matches_deriv
 assert_pure_kernel sc_w16_london_stiffness_scaling_and_bcs_residual_matches_derived
 assert_pure_kernel sc_w20_bcs_single_gap_inversion_and_nb_condensation_sweeps_matches_derived
 assert_pure_kernel sc_w20_london_screening_attenuation_and_bcs_exp_gamma_product_matches_derived
+assert_pure_kernel sc_w24_condensation_scale_ratio_and_nitrogen_fraction_matches_derived
+assert_pure_kernel sc_w24_london_stiffness_reciprocity_and_al_half_depth_matches_derived
 
 end PhysProof
 

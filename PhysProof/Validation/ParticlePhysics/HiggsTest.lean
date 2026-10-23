@@ -700,4 +700,69 @@ theorem higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches
 assert_no_sorry higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches_derived
 assert_pure_kernel higgs_s998_tachyonic_mu_squared_to_vev_squared_and_window_slacks_matches_derived
 
+/-- **Mexican-hat vacuum energy depth (`(1/4) λ v⁴ = m_H² v² / 8`), ratio to `m_H² / 2` (`v² / 4`), and `v ± m_H` sum/difference (`120.97 GeV` and `371.47 GeV`) match electroweak parameters.**
+    Proves that `(1 / 4) * (m_H ^ 2 / (2 * v ^ 2)) * v ^ 4 = m_H ^ 2 * v ^ 2 / 8` for `v ≠ 0` and
+    `(m_H ^ 2 * v ^ 2 / 8) / (m_H ^ 2 / 2) = v ^ 2 / 4` for `m_H ≠ 0`, and pins
+    `higgs_vev.value - higgs_mass_combined.value = 12097 / 100`,
+    `higgs_vev.value + higgs_mass_combined.value = 37147 / 100`, and their ratio `12097 / 37147`
+    alongside both Higgs consistency proofs. -/
+theorem higgs_s1002_vacuum_energy_density_scaling_and_mass_vev_difference_matches_derived :
+    (∀ m_H v : ℝ, v ≠ 0 →
+      (1 / 4 : ℝ) * (m_H ^ 2 / (2 * v ^ 2)) * v ^ 4 = m_H ^ 2 * v ^ 2 / 8) ∧
+    (∀ m_H v : ℝ, m_H ≠ 0 →
+      (m_H ^ 2 * v ^ 2 / 8) / (m_H ^ 2 / 2) = v ^ 2 / 4) ∧
+    higgs_vev.value - higgs_mass_combined.value = 12097 / 100 ∧
+    higgs_vev.value + higgs_mass_combined.value = 37147 / 100 ∧
+    (higgs_vev.value - higgs_mass_combined.value) /
+      (higgs_vev.value + higgs_mass_combined.value) = 12097 / 37147 ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by norm_num [higgs_mass_combined, higgs_vev],
+          by norm_num [higgs_mass_combined, higgs_vev],
+          higgsMassTest_consistent,
+          higgsVEVTest_consistent⟩
+  · intro m_H v hv
+    field_simp [hv]
+    ring
+  · intro m_H v hm
+    field_simp [hm]
+    ring
+
+#check @higgs_s1002_vacuum_energy_density_scaling_and_mass_vev_difference_matches_derived
+assert_no_sorry higgs_s1002_vacuum_energy_density_scaling_and_mass_vev_difference_matches_derived
+assert_pure_kernel higgs_s1002_vacuum_energy_density_scaling_and_mass_vev_difference_matches_derived
+
+/-- **Simultaneous `(c m_H, c v)` scale invariance of `λ = m_H² / (2 v²)`, linear scaling of `λ₃`, and total two-sided 1σ window slacks (`33 / 50 GeV` and `49 / 50 GeV`) match electroweak bands.**
+    Proves that `(c * m_H) ^ 2 / (2 * (c * v) ^ 2) = m_H ^ 2 / (2 * v ^ 2)` and
+    `(c * m_H) ^ 2 / (2 * (c * v)) = c * (m_H ^ 2 / (2 * v))` for `c ≠ 0` and `v ≠ 0`,
+    and pins the total two-sided 1σ interior slack of `higgs_mass_combined` (`33 / 50 GeV`) and
+    `higgs_vev` (`49 / 50 GeV`) and their ratio `49 / 33` alongside `higgs_vev_matches_derived`. -/
+theorem higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum_matches_derived :
+    (∀ c m_H v : ℝ, c ≠ 0 → v ≠ 0 →
+      (c * m_H) ^ 2 / (2 * (c * v) ^ 2) = m_H ^ 2 / (2 * v ^ 2)) ∧
+    (∀ c m_H v : ℝ, c ≠ 0 → v ≠ 0 →
+      (c * m_H) ^ 2 / (2 * (c * v)) = c * (m_H ^ 2 / (2 * v))) ∧
+    ((higgs_mass_combined.value - higgs_mass_combined.uncertainty) - 125) +
+      (126 - (higgs_mass_combined.value + higgs_mass_combined.uncertainty)) = 33 / 50 ∧
+    ((higgs_vev.value - higgs_vev.uncertainty) - 246) +
+      (247 - (higgs_vev.value + higgs_vev.uncertainty)) = 49 / 50 ∧
+    (49 / 50 : ℚ) / (33 / 50) = 49 / 33 ∧
+    ((higgs_vev.value : ℝ) ∈ Set.Icc 246 247 ∧
+      higgsVev_derived ∈ Set.Icc 246 247) := by
+  refine ⟨?_, ?_,
+          by norm_num [higgs_mass_combined],
+          by norm_num [higgs_vev],
+          by norm_num,
+          higgs_vev_matches_derived⟩
+  · intro c m_H v hc hv
+    field_simp [hc, hv]
+  · intro c m_H v hc hv
+    field_simp [hc, hv]
+
+#check @higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum_matches_derived
+assert_no_sorry higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum_matches_derived
+assert_pure_kernel higgs_s1002_self_coupling_scale_invariance_and_combined_window_slack_sum_matches_derived
+
 end PhysProof

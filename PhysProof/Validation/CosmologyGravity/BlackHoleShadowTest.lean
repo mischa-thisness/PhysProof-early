@@ -1297,6 +1297,96 @@ theorem bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_d
   · rw [Set.mem_Icc]
     constructor <;> linarith [h1, h2]
 
+/-! ## Session 1002: Squared lensed-over-unlensed diameter excess (`92 θ_g²`), central M87* squared Bardeen coefficient (`11025/361`), Kerr spin-corridor angular width (`(2√27 - 9.6) θ_g`), and Sgr A* 1σ Bardeen bracket derived bridges -/
+
+/-- **Squared unlensed Schwarzschild horizon angular diameter**
+    `d_+(θ_g)² = (4 θ_g)² = 16 θ_g²` (in `μas²`). -/
+noncomputable def bhshad_w24_squaredUnlensedHorizon_uas2 (theta_g : ℝ) : ℝ :=
+  (bhshad_w12_unlensedHorizonDiameter theta_g) ^ 2
+
+/-- **Angular width of the full Kerr spin-and-inclination shadow-diameter corridor**
+    `d_Kerr(a_* = 0) - d_Kerr(a_* → 1) = (2√27 - 9.6) θ_g` (in `μas`). -/
+noncomputable def bhshad_w24_kerrSpinDiameterWidth (theta_g : ℝ) : ℝ :=
+  bhshad_w7_kerrRingPrediction theta_g - (96 / 10 : ℝ) * theta_g
+
+/-- **Squared lensed-minus-unlensed diameter excess (`92 θ_g²`) & M87\* central squared Bardeen coefficient (`11025/361`) derived bridge
+    (`bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_matches_derived`):**
+    1. For every `theta_g : ℝ`, `bhshad_w24_squaredUnlensedHorizon_uas2 theta_g = 16 * theta_g ^ 2`
+       and `bhshad_w12_squaredShadowDiameter_uas2 theta_g - bhshad_w24_squaredUnlensedHorizon_uas2 theta_g = 92 * theta_g ^ 2`;
+    2. At M87\* (`θ_g = 3.8 μas`) and Sgr A\* (`θ_g = 5.125 μas`), this squared-diameter lensing excess
+       equals `33212 / 25` (`1328.48 μas²`) and `38663 / 16` (`2416.4375 μas²`), while at the M87\* central
+       ring diameter `42 μas`, `bhshad_w20_squaredBardeenCoeff 42 3.8 = 11025 / 361`;
+    3. Both `EHTM872019Test` and `EHTSgrA2022Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_matches_derived :
+    (∀ theta_g : ℝ,
+      bhshad_w24_squaredUnlensedHorizon_uas2 theta_g = 16 * theta_g ^ 2 ∧
+      bhshad_w12_squaredShadowDiameter_uas2 theta_g -
+        bhshad_w24_squaredUnlensedHorizon_uas2 theta_g = 92 * theta_g ^ 2) ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (m87_theta_g : ℝ) -
+      bhshad_w24_squaredUnlensedHorizon_uas2 (m87_theta_g : ℝ) = 33212 / 25 ∧
+    bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) -
+      bhshad_w24_squaredUnlensedHorizon_uas2 (sgra_theta_g : ℝ) = 38663 / 16 ∧
+    bhshad_w20_squaredBardeenCoeff
+      (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) = 11025 / 361 ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) := by
+  have h108 := bhshad_w12_squared_shadow_diameter_exact_rational_matches_derived.1
+  have hex : ∀ theta_g : ℝ,
+      bhshad_w24_squaredUnlensedHorizon_uas2 theta_g = 16 * theta_g ^ 2 ∧
+      bhshad_w12_squaredShadowDiameter_uas2 theta_g -
+        bhshad_w24_squaredUnlensedHorizon_uas2 theta_g = 92 * theta_g ^ 2 := by
+    intro theta_g
+    rw [h108 theta_g]
+    unfold bhshad_w24_squaredUnlensedHorizon_uas2 bhshad_w12_unlensedHorizonDiameter
+    exact ⟨by ring, by ring⟩
+  refine ⟨hex, ?_, ?_, ?_, ehtM872019Test_consistent, ehtSgrA2022Test_consistent⟩
+  · rw [(hex (m87_theta_g : ℝ)).2]; simp [m87_theta_g]; norm_num
+  · rw [(hex (sgra_theta_g : ℝ)).2]; simp [sgra_theta_g]; norm_num
+  · unfold bhshad_w20_squaredBardeenCoeff bhshad_w16_inferredBardeenCoeff
+    simp [eht_m87_2019_ring_diameter_uas, m87_theta_g]; norm_num
+
+/-- **Kerr spin-corridor angular width (`(2√27 - 9.6) θ_g`) & Sgr A\* 1σ Bardeen bracket (`[198/41, 2164/410]`) derived bridge
+    (`bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived`):**
+    1. For every `theta_g : ℝ`, `bhshad_w24_kerrSpinDiameterWidth theta_g = (2 * Real.sqrt 27 - 96 / 10) * theta_g`,
+       with `bhshad_w24_kerrSpinDiameterWidth (m87_theta_g : ℝ) ∈ [3, 3.1] μas` and
+       `bhshad_w24_kerrSpinDiameterWidth (sgra_theta_g : ℝ) ∈ [4, 4.1] μas`;
+    2. Across the 1σ Sgr A\* ring interval `d ∈ eht_sgr_a_2022_ring_diameter_uas.interval`,
+       `bhshad_w16_inferredBardeenCoeff d (sgra_theta_g : ℝ)` lies in `[198 / 41, 2164 / 410]`, which
+       encloses `bhshad_w7_bardeenCriticalImpact = √27`;
+    3. `KerrShadowCoefficientTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived :
+    (∀ theta_g : ℝ,
+      bhshad_w24_kerrSpinDiameterWidth theta_g = (2 * Real.sqrt 27 - 96 / 10) * theta_g) ∧
+    bhshad_w24_kerrSpinDiameterWidth (m87_theta_g : ℝ) ∈ Set.Icc (3 : ℝ) (31 / 10) ∧
+    bhshad_w24_kerrSpinDiameterWidth (sgra_theta_g : ℝ) ∈ Set.Icc (4 : ℝ) (41 / 10) ∧
+    (∀ d ∈ eht_sgr_a_2022_ring_diameter_uas.interval,
+      bhshad_w16_inferredBardeenCoeff d (sgra_theta_g : ℝ) ∈
+        Set.Icc (198 / 41 : ℝ) (2164 / 410)) ∧
+    bhshad_w7_bardeenCriticalImpact ∈ Set.Icc (198 / 41 : ℝ) (2164 / 410) ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) := by
+  have h1 : (5196 / 1000 : ℝ) ≤ Real.sqrt 27 := Real.le_sqrt_of_sq_le (by norm_num)
+  have h2 : Real.sqrt 27 < 5197 / 1000 := by
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hform : ∀ theta_g : ℝ,
+      bhshad_w24_kerrSpinDiameterWidth theta_g = (2 * Real.sqrt 27 - 96 / 10) * theta_g := by
+    intro theta_g
+    unfold bhshad_w24_kerrSpinDiameterWidth bhshad_w7_kerrRingPrediction
+      bhshad_w7_shadowDiameterCoeff bhshad_w7_bardeenCriticalImpact
+    ring
+  refine ⟨hform, ?_, ?_,
+    bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived.2.2.2.2.2.2.1,
+    ?_, kerrShadowCoefficientTest_consistent⟩
+  · rw [hform (m87_theta_g : ℝ), Set.mem_Icc]
+    simp only [m87_theta_g]; push_cast
+    constructor <;> linarith [h1, h2]
+  · rw [hform (sgra_theta_g : ℝ), Set.mem_Icc]
+    simp only [sgra_theta_g]; push_cast
+    constructor <;> linarith [h1, h2]
+  · unfold bhshad_w7_bardeenCriticalImpact
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [h1], by linarith [h2]⟩
+
 example : bhshad_w16_inferredBardeenCoeff
     (eht_m87_2019_ring_diameter_uas.value : ℝ) (m87_theta_g : ℝ) = 105 / 19 :=
   bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived.2.2.1
@@ -1313,10 +1403,14 @@ example : bhshad_w12_squaredShadowDiameter_uas2 (sgra_theta_g : ℝ) -
 #check bhshad_w16_shadowExcessOverHorizon
 #check bhshad_w20_kerrSpinDiameterWindow
 #check bhshad_w20_squaredBardeenCoeff
+#check bhshad_w24_squaredUnlensedHorizon_uas2
+#check bhshad_w24_kerrSpinDiameterWidth
 #check bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_derived
 #check bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived
 #check bhshad_w20_extremal_kerr_spin_corridor_and_bardeen_ratio_matches_derived
 #check bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_derived
+#check bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_matches_derived
+#check bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived
 
 assert_pure_kernel kerr_shadow_coefficient_matches_derived
 assert_pure_kernel bh_shadow_m87_thetag_band_matches_derived
@@ -1329,6 +1423,8 @@ assert_pure_kernel bhshad_w16_inferred_bardeen_coeff_and_eht_intervals_matches_d
 assert_pure_kernel bhshad_w16_lensing_excess_over_horizon_and_area_gain_matches_derived
 assert_pure_kernel bhshad_w20_extremal_kerr_spin_corridor_and_bardeen_ratio_matches_derived
 assert_pure_kernel bhshad_w20_squared_shadow_difference_and_cross_source_area_sum_matches_derived
+assert_pure_kernel bhshad_w24_squared_bardeen_interval_and_unlensed_area_excess_matches_derived
+assert_pure_kernel bhshad_w24_sgra_bardeen_interval_and_kerr_spin_width_matches_derived
 
 end PhysProof
 

@@ -1155,6 +1155,108 @@ theorem gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived 
     push_cast
     linarith [hA_lo]
 
+/-! ## Session 1002: GW250114 post-Newtonian mass asymmetry (`δ = 1/47`, `η = 552/2209`), pre-to-no-loss area fraction (`1105/2209`), and Kerr spin area reduction (`[4079, 4084] km²`) derived bridges -/
+
+/-- **Post-Newtonian dimensionless mass-asymmetry parameter**
+    `δ(m₁, m₂) = (m₁ - m₂) / (m₁ + m₂)`. -/
+noncomputable def gwmass_w24_massAsymmetry (m1 m2 : ℝ) : ℝ :=
+  (m1 - m2) / (m1 + m2)
+
+/-- **Initial horizon-area reduction induced by dimensionless Kerr spin `χ`**
+    `A_init(0) - A_init(χ) = ((1 - √(1 - χ²)) / 2) A_init(0)` (in `km²`). -/
+noncomputable def gwmass_w24_kerrSpinAreaReduction_km2 (chi : ℝ) : ℝ :=
+  gw250114_derivedInitialArea_km2 - gwmass_w7_kerrInitialArea_km2 chi
+
+/-- **GW250114 mass asymmetry (`δ = 1/47`), symmetric mass ratio (`η = 552/2209`), and pre-to-zero-loss area fraction (`1105/2209`) derived bridge
+    (`gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived`):**
+    1. For every `(m₁, m₂)` with `m₁ + m₂ ≠ 0`,
+       `(gwmass_w24_massAsymmetry m1 m2) ^ 2 + 4 * gwmass_w7_symmetricMassRatio m1 m2 = 1`;
+    2. At the central GW250114 masses (`33.6 M_⊙, 32.2 M_⊙`),
+       `gwmass_w24_massAsymmetry 33.6 32.2 = 1 / 47` and
+       `gwmass_w7_symmetricMassRatio 33.6 32.2 = 552 / 2209`;
+    3. The ratio of the pre-merger Schwarzschild area sum `A(m₁) + A(m₂)` to the zero-loss merged
+       horizon area `A_merged,0(m₁, m₂)` at `(33.6, 32.2)` is `1105 / 2209`;
+    4. Both `GW250114PrimaryMassTest` and `GW250114SecondaryMassTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      (gwmass_w24_massAsymmetry m1 m2) ^ 2 +
+        4 * gwmass_w7_symmetricMassRatio m1 m2 = 1) ∧
+    gwmass_w24_massAsymmetry
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) = 1 / 47 ∧
+    gwmass_w7_symmetricMassRatio
+      (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) = 552 / 2209 ∧
+    (gwmass_w7_componentHorizonArea_km2 (gw250114_primary_mass.value : ℝ) +
+      gwmass_w7_componentHorizonArea_km2 (gw250114_secondary_mass.value : ℝ)) /
+      gwmass_w12_mergedNoLossArea_km2
+        (gw250114_primary_mass.value : ℝ) (gw250114_secondary_mass.value : ℝ) =
+      1105 / 2209 ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) := by
+  have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  have hK_ne : (gw250114_gmSunOverC2_km : ℝ) ≠ 0 := by
+    rw [gw250114_gmSunOverC2_km_cast]; norm_num
+  refine ⟨?_, ?_, ?_, ?_,
+    gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent⟩
+  · intro m1 m2 hne
+    unfold gwmass_w24_massAsymmetry gwmass_w7_symmetricMassRatio
+    field_simp [hne]
+    ring
+  · unfold gwmass_w24_massAsymmetry
+    simp [gw250114_primary_mass, gw250114_secondary_mass]; norm_num
+  · unfold gwmass_w7_symmetricMassRatio
+    simp [gw250114_primary_mass, gw250114_secondary_mass]; norm_num
+  · unfold gwmass_w7_componentHorizonArea_km2 gwmass_w12_mergedNoLossArea_km2
+      schwarzschildHorizonArea schwarzschildRadius
+    simp only [gw250114_primary_mass, gw250114_secondary_mass]
+    push_cast
+    field_simp [hpi_ne, hK_ne]
+    ring
+
+/-- **Kerr spin initial-area reduction (`[4069, 4084] km²` at `χ = 0.26`) & spin-swept Hawking area gain (`[162628, 166712] km²`) derived bridge
+    (`gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived`):**
+    1. For every `chi : ℝ`,
+       `gwmass_w24_kerrSpinAreaReduction_km2 chi = ((1 - Real.sqrt (1 - chi ^ 2)) / 2) * gw250114_derivedInitialArea_km2`
+       and `gwmass_w7_kerrInitialArea_km2 chi + gwmass_w24_kerrSpinAreaReduction_km2 chi = gw250114_derivedInitialArea_km2`,
+       with `gwmass_w24_kerrSpinAreaReduction_km2 0 = 0`;
+    2. At the LVK upper spin bound `χ = 0.26`, `gwmass_w24_kerrSpinAreaReduction_km2 (26 / 100) ∈ [4069, 4084] km²`;
+    3. Across `chi ∈ Set.Icc (0 : ℝ) (26 / 100)`, the Hawking area gain `400000 - gwmass_w7_kerrInitialArea_km2 chi`
+       lies in `[162628, 166712] km²`;
+    4. Both `GW250114InitialAreaTest` and `GW250114FinalAreaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived :
+    (∀ chi : ℝ,
+      gwmass_w24_kerrSpinAreaReduction_km2 chi =
+        ((1 - Real.sqrt (1 - chi ^ 2)) / 2) * gw250114_derivedInitialArea_km2 ∧
+      gwmass_w7_kerrInitialArea_km2 chi + gwmass_w24_kerrSpinAreaReduction_km2 chi =
+        gw250114_derivedInitialArea_km2) ∧
+    gwmass_w24_kerrSpinAreaReduction_km2 0 = 0 ∧
+    gwmass_w24_kerrSpinAreaReduction_km2 (26 / 100) ∈ Set.Icc (4069 : ℝ) 4084 ∧
+    (∀ chi ∈ Set.Icc (0 : ℝ) (26 / 100),
+      (gw250114_final_area.value : ℝ) - gwmass_w7_kerrInitialArea_km2 chi ∈
+        Set.Icc (162628 : ℝ) 166712) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) := by
+  obtain ⟨hA_lo, hA_hi⟩ := gw250114_initial_area_derived_bounds
+  have hkerr26 := gwmass_w7_kerr_spin_bound_and_mass_ratio_matches_derived.2.1
+  rw [Set.mem_Icc] at hkerr26
+  have hcorr := gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent⟩
+  · intro chi
+    unfold gwmass_w24_kerrSpinAreaReduction_km2 gwmass_w7_kerrInitialArea_km2
+      gwmass_w7_kerrAreaFactor
+    exact ⟨by ring, by ring⟩
+  · unfold gwmass_w24_kerrSpinAreaReduction_km2 gwmass_w7_kerrInitialArea_km2
+      gwmass_w7_kerrAreaFactor
+    norm_num
+  · unfold gwmass_w24_kerrSpinAreaReduction_km2
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hA_lo, hkerr26.2], by linarith [hA_hi, hkerr26.1]⟩
+  · intro chi hchi
+    have hc := (hcorr chi hchi).2.2.1
+    rw [Set.mem_Icc] at hc ⊢
+    simp only [gw250114_final_area]
+    push_cast
+    exact ⟨by linarith [hc.2], by linarith [hc.1]⟩
+
 example : gwmass_w7_componentHorizonArea_km2 (gw250114_primary_mass.value : ℝ) /
     gwmass_w7_componentHorizonArea_km2 (gw250114_secondary_mass.value : ℝ) = 576 / 529 :=
   gwmass_w16_component_area_difference_and_ratio_matches_derived.2.2.2.1
@@ -1171,10 +1273,14 @@ example : (gw250114_secondary_mass.value : ℝ) / (gw250114_primary_mass.value :
 #check gwmass_w20_chirpMassFifthPower
 #check gwmass_w20_crossTermArea_km2
 #check gwmass_w20_centralAreaResidual_km2
+#check gwmass_w24_massAsymmetry
+#check gwmass_w24_kerrSpinAreaReduction_km2
 #check gwmass_w16_component_area_difference_and_ratio_matches_derived
 #check gwmass_w16_radiative_area_deficit_and_entropy_gain_matches_derived
 #check gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_matches_derived
 #check gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived
+#check gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived
+#check gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
 
 assert_no_sorry gw250114_mass_box_area_matches_derived
 assert_no_sorry gw250114_mass_hawking_floor_matches_derived
@@ -1186,6 +1292,8 @@ assert_no_sorry gwmass_w16_component_area_difference_and_ratio_matches_derived
 assert_no_sorry gwmass_w16_radiative_area_deficit_and_entropy_gain_matches_derived
 assert_no_sorry gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_matches_derived
 assert_no_sorry gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived
+assert_no_sorry gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived
+assert_no_sorry gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
 
 assert_pure_kernel gw250114_area_sum_factored
 assert_pure_kernel gw250114_gmSunOverC2_km_cast
@@ -1210,6 +1318,8 @@ assert_pure_kernel gwmass_w16_component_area_difference_and_ratio_matches_derive
 assert_pure_kernel gwmass_w16_radiative_area_deficit_and_entropy_gain_matches_derived
 assert_pure_kernel gwmass_w20_chirp_mass_fifth_power_and_reduced_horizon_area_matches_derived
 assert_pure_kernel gwmass_w20_kerr_spin_corridor_and_central_area_residual_matches_derived
+assert_pure_kernel gwmass_w24_mass_asymmetry_and_equal_mass_area_fraction_matches_derived
+assert_pure_kernel gwmass_w24_kerr_spin_area_reduction_and_remnant_margin_matches_derived
 
 end PhysProof
 

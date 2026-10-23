@@ -1134,6 +1134,98 @@ theorem jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_
     rw [abs_le]
     constructor <;> norm_num
 
+/-! ## Session 1002: Programmable JVS array voltage in volts (`N n f Φ_0`), Shapiro harmonic second-difference linearity, and DC-SQUID fluxoid winding / CGPM-90 uncertainty fraction derived bridges -/
+
+/-- **Series-array Shapiro voltage in volts (`V`)**
+    `V_array(N, n, f) = N n f Φ_0 × 10⁻⁶` for `N` junctions at harmonic `n` and drive `f` (in `GHz`). -/
+noncomputable def jos_w24_seriesArrayVoltage_V (N n : ℕ) (f_GHz : ℝ) : ℝ :=
+  jos_w20_seriesArrayShapiroVoltage_mV N n f_GHz / 1000
+
+/-- **DC-SQUID normalized fluxoid winding number**
+    `Φ / Φ_0` for applied magnetic flux `Φ_fWb` (in `fWb`). -/
+noncomputable def jos_w24_squidPhaseTurns (Φ_fWb : ℝ) : ℝ :=
+  Φ_fWb / fluxQuantumFemtoWeber
+
+/-- **Programmable JVS array voltage step (`V`), `20,000`-junction `70 GHz` output (`[2.89, 2.90] V`), and Shapiro harmonic second-difference linearity derived bridge
+    (`jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_matches_derived`):**
+    1. For every array size `N`, harmonic `n`, and frequency `f_GHz`,
+       `jos_w24_seriesArrayVoltage_V N (n + 1) f_GHz - jos_w24_seriesArrayVoltage_V N n f_GHz = (N : ℝ) * f_GHz * fluxQuantumFemtoWeber / 10 ^ 6`;
+    2. A `20,000`-junction array driven at `70 GHz` on the `n = 1` step produces
+       `jos_w24_seriesArrayVoltage_V 20000 1 70 ∈ Set.Icc (289 / 100 : ℝ) (290 / 100)` (`≈ 2.895 V`);
+    3. Every `10 GHz` Shapiro harmonic step satisfies `jos_w7_shapiroHarmonicMicroVolt (n + 2) 10 - 2 * jos_w7_shapiroHarmonicMicroVolt (n + 1) 10 + jos_w7_shapiroHarmonicMicroVolt n 10 = 0`
+       and `jos_w7_shapiroHarmonicMicroVolt 2 10 - jos_w7_shapiroHarmonicMicroVolt 1 10 = shapiroStepMicroVolt`;
+    4. `ShapiroStep10GHzTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_matches_derived :
+    (∀ (N n : ℕ) (f_GHz : ℝ),
+      jos_w24_seriesArrayVoltage_V N (n + 1) f_GHz -
+        jos_w24_seriesArrayVoltage_V N n f_GHz =
+        (N : ℝ) * f_GHz * fluxQuantumFemtoWeber / 10 ^ 6) ∧
+    jos_w24_seriesArrayVoltage_V 20000 1 70 ∈ Set.Icc (289 / 100 : ℝ) (290 / 100) ∧
+    (∀ n : ℕ,
+      jos_w7_shapiroHarmonicMicroVolt (n + 2) 10 -
+        2 * jos_w7_shapiroHarmonicMicroVolt (n + 1) 10 +
+        jos_w7_shapiroHarmonicMicroVolt n 10 = 0) ∧
+    jos_w7_shapiroHarmonicMicroVolt 2 10 - jos_w7_shapiroHarmonicMicroVolt 1 10 =
+      shapiroStepMicroVolt ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) := by
+  refine ⟨?_, ?_, ?_, ?_, shapiroStep10GHzTest_consistent⟩
+  · intro N n f_GHz
+    unfold jos_w24_seriesArrayVoltage_V jos_w20_seriesArrayShapiroVoltage_mV
+      jos_w7_shapiroHarmonicMicroVolt fluxQuantumFemtoWeber josephsonConstantGHzPerVolt
+    push_cast
+    ring
+  · unfold jos_w24_seriesArrayVoltage_V jos_w20_seriesArrayShapiroVoltage_mV
+      jos_w7_shapiroHarmonicMicroVolt josephsonConstantGHzPerVolt
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · intro n
+    unfold jos_w7_shapiroHarmonicMicroVolt
+    push_cast
+    ring
+  · unfold jos_w7_shapiroHarmonicMicroVolt shapiroStepMicroVolt
+      fluxQuantumFemtoWeber josephsonConstantGHzPerVolt
+    push_cast
+    norm_num
+
+/-- **DC-SQUID fluxoid winding inversion (`Φ_n / Φ_0 = n`), `h/e` double winding (`2`), Deaver–Fairbank winding ratio (`∈ [1.001, 1.002]`), and CGPM-90 shift-to-uncertainty fraction (`∈ [-129/500, -103/400]`) derived bridge
+    (`jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived`):**
+    1. For every `n : ℕ`, `jos_w24_squidPhaseTurns (jos_w7_quantizedFluxFemtoWeber n) = (n : ℝ)`
+       and `jos_w24_squidPhaseTurns jos_w20_singleElectronFluxQuantum_fWb = 2`;
+    2. At the Deaver–Fairbank central flux `2.07 fWb`,
+       `jos_w24_squidPhaseTurns (flux_quantum_deaver_fairbank.value : ℝ) ∈ Set.Icc (1001 / 1000 : ℝ) (1002 / 1000)`;
+    3. The ratio of the CGPM-1988 vs. SI-2019 offset `jos_w12_cgpmVsSi2019Offset_GHzPerV` to
+       `josephson_cgpm_1988.uncertainty` lies in `Set.Icc (-129 / 500 : ℝ) (-103 / 400)`;
+    4. `JosephsonCgpmTest`, `JosephsonSi2019Test`, and `FluxQuantumDeaverFairbankTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived :
+    (∀ n : ℕ, jos_w24_squidPhaseTurns (jos_w7_quantizedFluxFemtoWeber n) = (n : ℝ)) ∧
+    jos_w24_squidPhaseTurns jos_w20_singleElectronFluxQuantum_fWb = 2 ∧
+    jos_w24_squidPhaseTurns (flux_quantum_deaver_fairbank.value : ℝ) ∈
+      Set.Icc (1001 / 1000 : ℝ) (1002 / 1000) ∧
+    jos_w12_cgpmVsSi2019Offset_GHzPerV / (josephson_cgpm_1988.uncertainty : ℝ) ∈
+      Set.Icc (-129 / 500 : ℝ) (-103 / 400) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) := by
+  have hphi_ne : fluxQuantumFemtoWeber ≠ 0 := by
+    unfold fluxQuantumFemtoWeber; norm_num
+  refine ⟨?_, ?_, ?_, ?_,
+    josephsonCgpmTest_consistent, josephsonSi2019Test_consistent,
+    fluxQuantumDeaverFairbankTest_consistent⟩
+  · intro n
+    unfold jos_w24_squidPhaseTurns jos_w7_quantizedFluxFemtoWeber
+    exact mul_div_cancel_right₀ (n : ℝ) hphi_ne
+  · unfold jos_w24_squidPhaseTurns jos_w20_singleElectronFluxQuantum_fWb
+    exact mul_div_cancel_right₀ (2 : ℝ) hphi_ne
+  · unfold jos_w24_squidPhaseTurns fluxQuantumFemtoWeber
+    simp only [flux_quantum_deaver_fairbank, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+  · unfold jos_w12_cgpmVsSi2019Offset_GHzPerV josephsonConstantGHzPerVolt
+    simp only [josephson_cgpm_1988, Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
 example : jos_w12_acFrequencyFromVoltage_GHz shapiroStepMicroVolt = 10 :=
   jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived.2.1
 
@@ -1148,12 +1240,16 @@ example : jos_w20_seriesArrayShapiroVoltage_mV 1000 1 10 = shapiroStepMicroVolt 
 #check jos_w12_cgpmVsSi2019Offset_GHzPerV
 #check jos_w20_seriesArrayShapiroVoltage_mV
 #check jos_w20_singleElectronFluxQuantum_fWb
+#check jos_w24_seriesArrayVoltage_V
+#check jos_w24_squidPhaseTurns
 #check jos_w12_ac_frequency_inversion_and_1e_exclusion_matches_derived
 #check jos_w12_cgpm90_offset_and_flux_quantum_product_matches_derived
 #check jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches_derived
 #check jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived
 #check jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived
 #check jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived
+#check jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_matches_derived
+#check jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived
 
 assert_pure_kernel josephson_constant_matches_derived
 assert_pure_kernel flux_quantum_matches_derived
@@ -1166,6 +1262,8 @@ assert_pure_kernel jos_w15_shapiro_step_bilinear_scaling_and_flux_bridge_matches
 assert_pure_kernel jos_w15_fluxoid_spacing_and_si2019_precision_gain_matches_derived
 assert_pure_kernel jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived
 assert_pure_kernel jos_w20_single_vs_pair_charge_ratio_and_si2019_sub_khz_residual_matches_derived
+assert_pure_kernel jos_w24_ten_volt_jvs_array_and_shapiro_harmonic_differences_matches_derived
+assert_pure_kernel jos_w24_squid_flux_periodicity_and_cgpm_relative_shift_matches_derived
 
 end PhysProof
 

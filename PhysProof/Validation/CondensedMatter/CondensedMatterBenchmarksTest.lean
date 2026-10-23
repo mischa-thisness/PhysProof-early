@@ -974,6 +974,78 @@ theorem cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_de
     push_cast
     exact ⟨⟨by linarith [hx.1], by linarith [hx.2]⟩, ⟨by linarith [hx.1], by linarith [hx.2]⟩⟩
 
+/-! ## Session 1002: Single-channel conductance quantum (`e²/h`), metrology triangle unit invariant, and squared BCS gap ratio (`(2π e^{-γ_E})² ∈ [12.43, 12.44]`) / Sn–Al squared-deviation sum derived bridges -/
+
+/-- **Single-spin, single-valley conductance quantum**
+    `e² / h = 1 / R_K` (in siemens `S`). -/
+noncomputable def cmbench_w24_singleChannelConductanceQuantum_S : ℝ :=
+  1 / vonKlitzingConstantOhm
+
+/-- **Squared universal BCS weak-coupling gap-to-`T_c` ratio**
+    `(2 Δ(0) / (k_B T_c))² = (2 π e^{-γ_E})²`. -/
+noncomputable def cmbench_w24_bcsSquaredGapRatio : ℝ :=
+  bcsGapRatio ^ 2
+
+/-- **Single-channel conductance quantum (`e²/h = G_0 / 2`), metrology triangle unit invariant, and ν=10/ν=2 Hall ratio (`1/5`) derived bridge
+    (`cmbench_w24_single_channel_conductance_and_metrology_flux_ratio_matches_derived`):**
+    1. `cmbench_w12_elementaryConductanceQuantum_S = 2 * cmbench_w24_singleChannelConductanceQuantum_S`,
+       `cmbench_w24_singleChannelConductanceQuantum_S * vonKlitzingConstantOhm = 1`, and
+       `cmbench_w24_singleChannelConductanceQuantum_S * vonKlitzingConstantOhm * (fluxQuantumFemtoWeber * josephsonConstantGHzPerVolt / 10 ^ 6) = 1`;
+    2. `cmbench_w24_singleChannelConductanceQuantum_S ∈ Set.Icc (38740 / 10 ^ 9 : ℝ) (38741 / 10 ^ 9)`
+       (`e²/h ≈ 38.74046 μS`), and the graphene plateau ratio `(graphene_rxy_nu10.value : ℝ) / graphene_rxy_nu2.value = 1 / 5`;
+    3. Both `JosephsonKJTest` and `VonKlitzingRKTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w24_single_channel_conductance_and_metrology_flux_ratio_matches_derived :
+    cmbench_w12_elementaryConductanceQuantum_S =
+      2 * cmbench_w24_singleChannelConductanceQuantum_S ∧
+    cmbench_w24_singleChannelConductanceQuantum_S * vonKlitzingConstantOhm = 1 ∧
+    cmbench_w24_singleChannelConductanceQuantum_S * vonKlitzingConstantOhm *
+      (fluxQuantumFemtoWeber * josephsonConstantGHzPerVolt / 10 ^ 6) = 1 ∧
+    cmbench_w24_singleChannelConductanceQuantum_S ∈
+      Set.Icc (38740 / 10 ^ 9 : ℝ) (38741 / 10 ^ 9) ∧
+    (graphene_rxy_nu10.value : ℝ) / (graphene_rxy_nu2.value : ℝ) = 1 / 5 ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, josephsonKJTest_consistent, vonKlitzingRKTest_consistent⟩
+  · unfold cmbench_w12_elementaryConductanceQuantum_S cmbench_w24_singleChannelConductanceQuantum_S
+    ring
+  · unfold cmbench_w24_singleChannelConductanceQuantum_S vonKlitzingConstantOhm
+    norm_num
+  · unfold cmbench_w24_singleChannelConductanceQuantum_S vonKlitzingConstantOhm
+      fluxQuantumFemtoWeber josephsonConstantGHzPerVolt
+    norm_num
+  · unfold cmbench_w24_singleChannelConductanceQuantum_S vonKlitzingConstantOhm
+    rw [Set.mem_Icc]
+    constructor <;> norm_num
+  · simp [graphene_rxy_nu10, graphene_rxy_nu2]; norm_num
+
+/-- **Squared BCS weak-coupling gap ratio (`(2π e^{-γ_E})² ∈ [12.39, 12.54]`) & Sn/Al sum of squared deviations (`18/10000`) derived bridge
+    (`cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived`):**
+    1. `cmbench_w24_bcsSquaredGapRatio = 4 * cmbench_w12_bcsSingleQuasiparticleRatio ^ 2`
+       and `cmbench_w24_bcsSquaredGapRatio ∈ Set.Icc (1239 / 100 : ℝ) (1254 / 100)`;
+    2. The Sn and Al gap ratios satisfy
+       `((bcs_ratio_tin.value : ℝ) - cmbench_w12_bcsMeanTinAlRatio) ^ 2 + ((bcs_ratio_aluminum.value : ℝ) - cmbench_w12_bcsMeanTinAlRatio) ^ 2 = 18 / 10000`
+       and `(bcs_ratio_tin.value : ℝ) / (bcs_ratio_aluminum.value : ℝ) = 173 / 170`;
+    3. Both `BCSRatioTinTest` and `BCSRatioAluminumTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived :
+    cmbench_w24_bcsSquaredGapRatio = 4 * cmbench_w12_bcsSingleQuasiparticleRatio ^ 2 ∧
+    cmbench_w24_bcsSquaredGapRatio ∈ Set.Icc (1239 / 100 : ℝ) (1254 / 100) ∧
+    ((bcs_ratio_tin.value : ℝ) - cmbench_w12_bcsMeanTinAlRatio) ^ 2 +
+      ((bcs_ratio_aluminum.value : ℝ) - cmbench_w12_bcsMeanTinAlRatio) ^ 2 = 18 / 10000 ∧
+    (bcs_ratio_tin.value : ℝ) / (bcs_ratio_aluminum.value : ℝ) = 173 / 170 ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) := by
+  have hbcs := bcsGapRatio_mem_precise_band
+  rw [Set.mem_Icc] at hbcs
+  refine ⟨?_, ?_, ?_, ?_, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent⟩
+  · unfold cmbench_w24_bcsSquaredGapRatio cmbench_w12_bcsSingleQuasiparticleRatio
+    ring
+  · unfold cmbench_w24_bcsSquaredGapRatio
+    rw [Set.mem_Icc]
+    constructor <;> nlinarith [hbcs.1, hbcs.2]
+  · unfold cmbench_w12_bcsMeanTinAlRatio
+    simp [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
+  · simp [bcs_ratio_tin, bcs_ratio_aluminum]; norm_num
+
 example : cmbench_w12_elementaryConductanceQuantum_S * vonKlitzingConstantOhm = 2 :=
   cmbench_w12_conductance_quantum_and_si_duality_matches_derived.1
 
@@ -988,12 +1060,16 @@ example : cmbench_w20_planckConstantFromMetrology_Js = 662607015 / 10 ^ 42 :=
 #check cmbench_w12_bcsMeanTinAlRatio
 #check cmbench_w20_planckConstantFromMetrology_Js
 #check cmbench_w20_singleGapMetalRatio
+#check cmbench_w24_singleChannelConductanceQuantum_S
+#check cmbench_w24_bcsSquaredGapRatio
 #check cmbench_w12_conductance_quantum_and_si_duality_matches_derived
 #check cmbench_w12_bcs_quasiparticle_and_tin_al_mean_matches_derived
 #check cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matches_derived
 #check cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived
 #check cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived
 #check cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived
+#check cmbench_w24_single_channel_conductance_and_metrology_flux_ratio_matches_derived
+#check cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived
 
 assert_pure_kernel bcs_weak_coupling_band_matches_derived
 assert_pure_kernel josephson_KJ_band_matches_derived
@@ -1006,6 +1082,8 @@ assert_pure_kernel cmbench_w15_si_charge_reconstruction_and_graphene_ratios_matc
 assert_pure_kernel cmbench_w15_bcs_tin_al_spread_and_quasiparticle_bounds_matches_derived
 assert_pure_kernel cmbench_w20_planck_constant_reconstruction_and_klitzing_channel_ladder_matches_derived
 assert_pure_kernel cmbench_w20_bcs_single_gap_metal_residuals_and_overlap_window_matches_derived
+assert_pure_kernel cmbench_w24_single_channel_conductance_and_metrology_flux_ratio_matches_derived
+assert_pure_kernel cmbench_w24_bcs_squared_gap_ratio_and_tin_al_variance_matches_derived
 
 end PhysProof
 

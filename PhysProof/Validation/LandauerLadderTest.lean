@@ -835,6 +835,96 @@ theorem landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_de
 
 #check landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
 
+/-- **Multi-cycle dissipation excess scaling, 1σ excess envelopes, and three-rung central average match derived Landauer bounds.**
+    1. For any cycle count `N : ℝ`, bath temperature `0 < T`, and normalized single-bit heat ratio `q : ℝ`,
+       `((N * q * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) - N * ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2)) / ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2) = N * (q - 1)`;
+    2. Across `h ∈ landauer_hong2016_nanomagnet.interval` (`[1.59, 2.59]`), `h - 1 ∈ Set.Icc (59 / 100 : ℝ) (159 / 100)`,
+       and across `j ∈ landauer_jun2014_asymptotic.interval` and `g ∈ landauer_gaudenzi2018_fe8.interval`,
+       `(j - 1) + (g - 1) ∈ Set.Icc (-129 / 1000 : ℝ) (657 / 1000)`;
+    3. The three-rung central mean `2177 / 1500` belongs to `landauer_gaudenzi2018_fe8.interval`,
+       with all three ladder predictions consistent. -/
+theorem landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_excess_envelope_matches_derived :
+    (∀ N q T : ℝ, 0 < T →
+      ((N * q * (Awareness.kB_J_per_K : ℝ) * T * Real.log 2) -
+        N * ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2)) /
+        ((Awareness.kB_J_per_K : ℝ) * T * Real.log 2) = N * (q - 1)) ∧
+    (∀ h ∈ landauer_hong2016_nanomagnet.interval,
+      h - 1 ∈ Set.Icc (59 / 100 : ℝ) (159 / 100)) ∧
+    (∀ j ∈ landauer_jun2014_asymptotic.interval,
+      ∀ g ∈ landauer_gaudenzi2018_fe8.interval,
+        (j - 1) + (g - 1) ∈ Set.Icc (-129 / 1000 : ℝ) (657 / 1000)) ∧
+    ((landauer_jun2014_asymptotic.value : ℝ) +
+      (landauer_gaudenzi2018_fe8.value : ℝ) +
+      (landauer_hong2016_nanomagnet.value : ℝ)) / 3 = 2177 / 1500 ∧
+    ((landauer_jun2014_asymptotic.value : ℝ) +
+      (landauer_gaudenzi2018_fe8.value : ℝ) +
+      (landauer_hong2016_nanomagnet.value : ℝ)) / 3 ∈
+      landauer_gaudenzi2018_fe8.interval ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · intro N q T hT
+    have hkB : (Awareness.kB_J_per_K : ℝ) ≠ 0 := by norm_num [Awareness.kB_J_per_K]
+    have hlog : Real.log 2 ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
+    have hTne : T ≠ 0 := ne_of_gt hT
+    field_simp
+  · intro h hh
+    simp only [Measurement.interval, landauer_hong2016_nanomagnet, Set.mem_Icc] at hh ⊢
+    push_cast at hh
+    constructor <;> linarith [hh.1, hh.2]
+  · intro j hj g hg
+    simp only [Measurement.interval, landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8,
+      Set.mem_Icc] at hj hg ⊢
+    push_cast at hj hg
+    constructor <;> linarith [hj.1, hj.2, hg.1, hg.2]
+  · norm_num [landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8, landauer_hong2016_nanomagnet]
+  · simp [Measurement.interval, landauer_jun2014_asymptotic, landauer_gaudenzi2018_fe8,
+      landauer_hong2016_nanomagnet, Set.mem_Icc]
+    norm_num
+
+#check landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_excess_envelope_matches_derived
+
+/-- **Relative 1σ uncertainty hierarchy (`43/1024 < 50/209 < 35/124`) and Gaudenzi Margolus–Levitin action ratio (`[13900, 14000]`) match derived bounds.**
+    1. For any central value `v ≠ 0` and uncertainty `σ`, `((v + σ) / v - (v - σ) / v) / 2 = σ / v`;
+    2. The relative 1σ uncertainties `uncertainty / value` equal `43 / 1024` (Jun 2014),
+       `50 / 209` (Hong 2016), and `35 / 124` (Gaudenzi 2018) in strict ascending order;
+    3. Using `piHbarHalfJouleSeconds_eq_planck_div_four`, the Gaudenzi `2.31 × 10⁻³⁰ J·s` action product
+       divided by `Axioms.piHbarHalfJouleSeconds` lies in `Set.Icc (13900 : ℝ) 14000`,
+       with all three ladder predictions consistent. -/
+theorem landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived :
+    (∀ v σ : ℝ, v ≠ 0 → ((v + σ) / v - (v - σ) / v) / 2 = σ / v) ∧
+    landauer_jun2014_asymptotic.uncertainty / landauer_jun2014_asymptotic.value = 43 / 1024 ∧
+    landauer_hong2016_nanomagnet.uncertainty / landauer_hong2016_nanomagnet.value = 50 / 209 ∧
+    landauer_gaudenzi2018_fe8.uncertainty / landauer_gaudenzi2018_fe8.value = 35 / 124 ∧
+    (landauer_jun2014_asymptotic.uncertainty / landauer_jun2014_asymptotic.value <
+      landauer_hong2016_nanomagnet.uncertainty / landauer_hong2016_nanomagnet.value ∧
+     landauer_hong2016_nanomagnet.uncertainty / landauer_hong2016_nanomagnet.value <
+      landauer_gaudenzi2018_fe8.uncertainty / landauer_gaudenzi2018_fe8.value) ∧
+    ((231 / 100 : ℝ) * (10 : ℝ) ^ (-30 : ℤ)) / Axioms.piHbarHalfJouleSeconds ∈
+      Set.Icc (13900 : ℝ) 14000 ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    landauerHong2016Test_consistent,
+    landauerJun2014AsymptoticTest_consistent,
+    landauerGaudenzi2018Test_consistent⟩
+  · intro v σ hv
+    field_simp
+    ring
+  · norm_num [landauer_jun2014_asymptotic]
+  · norm_num [landauer_hong2016_nanomagnet]
+  · norm_num [landauer_gaudenzi2018_fe8]
+  · norm_num [landauer_jun2014_asymptotic, landauer_hong2016_nanomagnet, landauer_gaudenzi2018_fe8]
+  · rw [InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four, Set.mem_Icc]
+    constructor <;> norm_num
+
+#check landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
+
 /-! ## Guards
 
 Every theorem is sorry-free and rests on nothing but `propext`, `Classical.choice` and
@@ -869,6 +959,8 @@ assert_no_sorry landauer_ladder_s990_overhead_excess_and_width_hierarchy_matches
 assert_no_sorry landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
 assert_no_sorry landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_derived
 assert_no_sorry landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
+assert_no_sorry landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_excess_envelope_matches_derived
+assert_no_sorry landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
 
 assert_pure_kernel landauer_ladder_floor_matches_derived
 assert_pure_kernel landauerAccounted_ratio_clears_floor
@@ -895,5 +987,7 @@ assert_pure_kernel landauer_ladder_s990_overhead_excess_and_width_hierarchy_matc
 assert_pure_kernel landauer_ladder_s990_room_to_cryo_kBT_ratio_and_ml_headroom_matches_derived
 assert_pure_kernel landauer_ladder_w20_n_bit_kBT_floor_and_hong_jun_gap_matches_derived
 assert_pure_kernel landauer_ladder_w20_signal_to_noise_excess_and_overlap_window_matches_derived
+assert_pure_kernel landauer_ladder_w24_multi_cycle_excess_scaling_and_combined_excess_envelope_matches_derived
+assert_pure_kernel landauer_ladder_w24_relative_uncertainty_hierarchy_and_ml_action_ratio_matches_derived
 
 end PhysProof
