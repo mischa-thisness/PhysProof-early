@@ -1,0 +1,784 @@
+{
+  "recorded_utc": "2026-10-23T04:05:48.898577+00:00",
+  "ours": "6804110b4179e302e8a69d8155d57d854f51ce55",
+  "landed_main": "90088a7715d28f18fd94e1f7086405c0386547e7",
+  "resolved_generated_paths": [
+    {
+      "path": ".axiom-closure-census.json",
+      "ours_sha256": "0c85a66280018f75052c15c1a9b1270a4b56a4bca92df8f318c17b7f242706ed",
+      "theirs_sha256": "fc426b8525e7aa0276042a960b0e629879960d21eb28185244e49b8f8b421495",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".axiom-dependency-matrix.json",
+      "ours_sha256": "ebf6ece1b0f5696c9d97cb072ee516a527fde86c91c383495e9ce3d636a601a0",
+      "theirs_sha256": "78e5549b71070f7674a39f465581447221263db7edfb185c2c2921abcf84a94f",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".axiom-discharge-report.json",
+      "ours_sha256": "4f09662a815d82c9e6df20d3b04df9cd3111b6c8c4568f768b2fa97ad8a2de51",
+      "theirs_sha256": "bdc1e665476e3001db59173fec11dd2cd88275618b1deffb0b558bdaa4f0bc5f",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".axiom-stratification.json",
+      "ours_sha256": "a82547c150c0851e8cc5af478c16c01e503550187c4fb778e0597d865e7803f1",
+      "theirs_sha256": "6936084b181089de22a851bbc101e6bdf65cf4667333f5252c5b5569f81d36f9",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".conclusion-defeq-report.json",
+      "ours_sha256": "d9e713902469e04a6aba44b4634b736e6b0de42c5f7c6b091d09d8b397aaba3c",
+      "theirs_sha256": "183146734b6ea1006d1fd72a08a5f21cbab688b70753ea81aba60de2430a15e8",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".conditional-form-report.json",
+      "ours_sha256": "44157eceab2f21fb7af85b41cd0921c0bdc4e3b90dad2780e366db073744b95a",
+      "theirs_sha256": "3ebc375cfec8c7e5c7e6b51ebda3fecdca8d6325cb9fea2bdf3c04d983d63bae",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".conjunct-independence-report.json",
+      "ours_sha256": "92704493b221c2653ea9aa40ad097c215119b024ecd55fc40f3a735fe2b59b19",
+      "theirs_sha256": "cabd9d86741798f58d1c5b64d90b93cd4411a6c4807a52bd4a9e4dcb6553ece3",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".construction-tautology-report.json",
+      "ours_sha256": "31a1fdce5e783d29c5d36a2c6074d03a3060eb5ce134bdebd632905c82244ebb",
+      "theirs_sha256": "aa2d5a8c68fbdf538547bd4f40fe1806d392bb22ee69c0c0844b6a9e6ffce2d3",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".dimensional-consistency-report.json",
+      "ours_sha256": "590d28c9570ffb4d3aefeb9bd510ec17784e03c1b0eebf81807f4a6e3893319d",
+      "theirs_sha256": "a0cf89aae0620235c20f2407556e4689cd7444e6cc049dab9e828c9305ffb14e",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".effort-summary.json",
+      "ours_sha256": "ac5613868fbabf6b8e8f4401becfb09c8279fbefe6fb60a70d02e3274f28a269",
+      "theirs_sha256": "c853690adbc62a5523d3c98bdb4c5d6f8093af6c3b12b6425bcb16d4cba2ca9e",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".emission-analytics.json",
+      "ours_sha256": "735942005f2beb530f31308f9fb7053870dbe2f4918676d476d23c0f8aa477b5",
+      "theirs_sha256": "0f630ad84c199e5cfb900680caf104dde93c54ef3d985e2d1764badbe7514ea5",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".empirical-slack-report.json",
+      "ours_sha256": "d898930482d23e910cded0746d6f872b1a85cf895ab22b7cd0350c41552c5cb1",
+      "theirs_sha256": "719cd322716b1cdf06dbd592b3faf41066e4d76ca462ce1e15858bfc066a873b",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".exfalso-vacuous-report.json",
+      "ours_sha256": "8c6ffcde3590942fbf2fba0216252c289517896d24f798bf6a4898e6dbb3dd6d",
+      "theirs_sha256": "96dd55e15adfbc9b028e1ed662418064eff2f00b641c8c039d328a046584b208",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".honesty-self-test.json",
+      "ours_sha256": "a568198f4ae6636bf33301cf1e4906d549dbcdb836381700d979a5d7dc07029a",
+      "theirs_sha256": "9618fd48581357d21f60f000cfdd47aa22300ac2206d9392aa4c4ba4e5349dd1",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".kernel-trust-report.json",
+      "ours_sha256": "6cd2509eabf382d8cbd60bab4982112fd3efa6be1e498e4d506f1cf989b6598e",
+      "theirs_sha256": "e119335fe2334e337e473ad74773b8079846b0c613cde73925674af2f699f51c",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".measurement-hygiene-report.json",
+      "ours_sha256": "ae61cafa94b1126c3f737527bac0f3d0a27cbafce42bce7cbc21bebd4fbff965",
+      "theirs_sha256": "34b3d187b8dd5b479fee12fe58f00cd444284a7bc23bb5c1ceef1582ac282ed8",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".module-import-graph.json",
+      "ours_sha256": "de390b80a2bd20a5a51d9d75d11690bdf4145e916fa7bb2c0da72b2affc94fe5",
+      "theirs_sha256": "74eeb70fda9b8b7e40437e41a4d17b194b1b48f93f50620a9f4729eebb95de53",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".orphan-premise-report.json",
+      "ours_sha256": "760ba32f5655cdb75f56be3a02372aa84d5a1d0f078265eea56449142022cae3",
+      "theirs_sha256": "e1c2ebfb4649c69e41a09541b9180f053e8f01eb141f951045d11ee99ceeb8cc",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".phantom-enforcement-report.json",
+      "ours_sha256": "f3ede2db9f97538e49390e92fa01c29c1973eb713848d06d172a451f9c97748a",
+      "theirs_sha256": "c5df5fbac763c8e95258e3420f1bc10cb8bead84db3de7aa26d4edbe48e15444",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".progress-observatory.json",
+      "ours_sha256": "f45df26de365b1d718066af18a1d906e4be79851efa71597585deaac381a7c13",
+      "theirs_sha256": "1a5d454a20928e2e667d9a0969fdfa9732a0ef27e8f8a1f4f74ef70663148046",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".proof-kind-history.jsonl",
+      "ours_sha256": "3404fb20a916d58fc6f1b75863bc4d4469e1936abadcd8b697f57f7a8b89d53c",
+      "theirs_sha256": "20928ab76a911dd288e757e404e43a61f6dcf68faaf5da76df7ecf2065a0a6c9",
+      "resolution": "landed main report seed; regenerate from merged checked source",
+      "all_exact_observations_preserved_in": "history-union-wave24.jsonl"
+    },
+    {
+      "path": ".proof-kind-summary.json",
+      "ours_sha256": "41ebb95b201e4ebf0d9f3f6c150452e4e662b55aa3de46eb9c1eb6ecbc2ed745",
+      "theirs_sha256": "23b16b7493f28e70ea0c256fd80c4d116d11631ec77edb31c62c80f4a7c7ded3",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".references-db",
+      "ours_sha256": "4d799af844d9de15244c0bbf01737cf7d0840649bfea03d7ba85ee108f26be2d",
+      "theirs_sha256": "f5583a9ed23c9c32d56502c2c217c6701d545538ea866ce2e9cf49ebae08900e",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".rigor-suite.json",
+      "ours_sha256": "f6fd6d8839e614b90c9674a97d4908f40ed3ab1374807beaa3df3097341398e4",
+      "theirs_sha256": "e0dc4318a628df53c199be023b5c621a7ac0bdcfeddacdcb60db683af36097b0",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".session-continuity.json",
+      "ours_sha256": "4e51946282d93e5068d7b6102fbb1aa1c15ce9fd014d7348a747508b8caf83a1",
+      "theirs_sha256": "e4702ac3d4a7b43f905455ba09efb8ab47d1c4cb3b9fbae123e9e69d1bf0822c",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".signature-drift.json",
+      "ours_sha256": "959831df582f1ed592fd89a8b9bf55ec24ef4b8bf272804d3aedb2b1c862cff2",
+      "theirs_sha256": "c57e8f9f6056ca1f2e19e5a2ca5dd9f48e3c7cebef5da6e073c06c86e83c9c2f",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".signature-registry",
+      "ours_sha256": "d6fcc7ef2e157154124047b252b8aa1204a70933fe1d47dec6fa79d4a33a838b",
+      "theirs_sha256": "72d72794d1d00a68f7a922bc44027b1cf082ffa4d4d6f8750b9d8b59c483bbe4",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".sorry-db",
+      "ours_sha256": "949c707b26bc2eba2fe74cf17ba61bf2048f0643ba10f669dc2f1c3c89ea7bb9",
+      "theirs_sha256": "8f299e86becce42ee4aecf6d76a8c23ba0332c5bf958028b6685fb4503368f39",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".trust-weighted.json",
+      "ours_sha256": "b9b211d1c41f62270ec2db144c4ab71c9ec98fb623b4fb56ce39ea433f966ff4",
+      "theirs_sha256": "a8d7ac15e273dc1e9560a8cbb72c17bfa31fd6f087ff6d031a1869ace371f9b7",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".unfalsifiable-prediction-report.json",
+      "ours_sha256": "2c5d970e722f12ff8271a9d6d4d0e478b45f13732bd384901133b98da0259394",
+      "theirs_sha256": "2ce125c597f91c392edb1a2836b4569a9d7d0798ae171d9777edcaff65969cff",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": ".validation-axiom-evidence.json",
+      "ours_sha256": "6fdd140fc66430f6ecbef0eaadc31f98e8628ba1111ab18a22a78cdb20e5cddb",
+      "theirs_sha256": "faa82cfab47d6f667930b1b8346df8926eac2c13b224d95603692d1b810fdf6c",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": "ROADMAP.md",
+      "ours_sha256": "6c997946e43e28f098feeb42e856cc1a73a98e10f5c015238862eebe5ed92294",
+      "theirs_sha256": "cceb6693590adcb56244b468c9941a9d966d160efc58e4e651b2c49a2905c670",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": "dashboard/src/data/unified-validation.json",
+      "ours_sha256": "94b1a695b7089e5ad9d218097eb408e0f2296a528b6a29fdd82f6bd345dcb425",
+      "theirs_sha256": "8cc532893bbfccf3b32eb1715e43bf84d2592c8daaedbead00072bbf19fe9d79",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    },
+    {
+      "path": "data/experiment-benchmark.json",
+      "ours_sha256": "cf2627294d785899685146b69f5614c87c3357c32babd888de6e62181232f668",
+      "theirs_sha256": "57ad502cd1b8b12893cce5b42da5820c5c6d4687aec7ead3ea21593d8316db5e",
+      "resolution": "landed main report seed; regenerate from merged checked source"
+    }
+  ],
+  "validation_files_preserved_exactly": [
+    {
+      "path": "PhysProof/Validation/AwarenessTest.lean",
+      "sha256": "2d976389a9530be9dcf3779a0b840045dc2775d03a0968676a294cfda89d5416"
+    },
+    {
+      "path": "PhysProof/Validation/COVibrationTest.lean",
+      "sha256": "98887dd71d10fed241b4485dc6659a5a0bbeee9180242a1a7e5830ede095589f"
+    },
+    {
+      "path": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "sha256": "73e3c33be14d0c9ff3ff7ad14a3cebb8b20141d61a423c28a4e089c81ccaf868"
+    },
+    {
+      "path": "PhysProof/Validation/CollectiveComputationTest.lean",
+      "sha256": "c76dd1fc72688caa5989c7f24832c5ba27a8bc3f2f460b6e0c54a0206299d4ff"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+      "sha256": "193e30d5b53328cd4246e825f7c9a24bc89ecab41f5a03679116184e44287dee"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
+      "sha256": "a75bbaf6fe0c78116d6d007fb79a8abacee8185ea5e770fce903b1bce5219a67"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+      "sha256": "b7f3f0941d30d4d21a46107e02bd68d21cf9ddeae81d001ce9865ea298031201"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
+      "sha256": "4407feb3964aebae9c5d66691560f7bcef160e1c51ee15c59bbe2a6c1c7426b7"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean",
+      "sha256": "d2e14f64c881d0dd25a8e580a68f7c7b1155423f4bed703c4e7a016458c161b3"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+      "sha256": "2699ea5e5e5a1bc8f07233e9457d3c78d63da8898cf77ad4d3d9ddc4f42b8368"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean",
+      "sha256": "fe6cdafcd5d327c4db8cf2aa7d90e72e964e3b62971dc83c641e0aff34d4bb39"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+      "sha256": "4922fdb8ea9074dfc5072fa6c6891fb94e53069a0eb908bf07e9bd47ab295221"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "sha256": "d53abac436bf46e0313174b3059e8357cbed85ca0992f5ca0827bf9d0ef959c9"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+      "sha256": "0a702c88e54632868c7a9e80a429e9cc481c135d54324a056d7f1a74478bd7ef"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
+      "sha256": "70b629dd796f25fd0247d22ae794460b109c1e923550e74d662c89e2ef878b9f"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+      "sha256": "850985c06fb0d9120ed56eace157c0b276e6a98e7e43dd5676df9ba7ccc87338"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
+      "sha256": "07c5e15c7d5856680732b335d57412d29e9c1371673e6ae9bfdd64e22c8c8997"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "sha256": "9031ee4a0da1f2a2f378a0554eaf05915b12952b3633ed96229fb38a219c3152"
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean",
+      "sha256": "e0c97a1aa659508fc26564b2e018ca7e1ee4b6a996483909a54f00abe2772221"
+    },
+    {
+      "path": "PhysProof/Validation/Consistency.lean",
+      "sha256": "686479f6f0157d0c13e1b5d029b4739d7c0383bed1e4be1d006be6606cd5da36"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "sha256": "659d363bd4e30bdd7c9fdc9ef55f35731c3392fba6cca42ee1c802d90aabab76"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+      "sha256": "ca7ad4b196bd9309dd2915d15898ad500fda8f5eef3966fca6920e00dca9afbe"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
+      "sha256": "449c7ad4e02d23f3389e693701e98cbb3994b48006f155554fa2c0d364e9c4d6"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+      "sha256": "ca0f6e873c72f9e48a620e6a2364e64e58f825e922207c0fc33189c0676d86c7"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "sha256": "9284a508f1ecff45954af2ad3ebf38d23f233042ee292ad281c24e448ecb2d2a"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "sha256": "3ea02480631a819f6be0d543d998ccf2326c84c36f2b532d248514a93ad48b5e"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "sha256": "053e4f7c0bdd880c3c3e3047cd348ee6b84c046b34077d90f4b5f4e9cc7eeac6"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "sha256": "2fdd6fb1e7c64ba015afde41a802a8a22448e4c1f7939170c9b8791fa7c70bd6"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/GravitationalWaveTest.lean",
+      "sha256": "3ea56cac2165011be85db499095eb52460523620534618329b1ff074b274a5b9"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "sha256": "21a07443da5ed3cb5122ad9ff7b09da526e3a6d3b94442ee620fd4aebd4d354b"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+      "sha256": "303b2df6af0e3078de4b7e0f4dc2dcb59d404a6e32570a2e7ffa5d7a6949c66b"
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+      "sha256": "b92fc4605f98d0232965e6faf14210243006d67049c3c94566dad9f69a0df8b3"
+    },
+    {
+      "path": "PhysProof/Validation/CrossValidation.lean",
+      "sha256": "7c81ffc6d9e2669e9a5c493fe3afb0f9b758a59d7660ed48a3477d89c84cd16f"
+    },
+    {
+      "path": "PhysProof/Validation/DigitalTest.lean",
+      "sha256": "5d2577dea540a195a4e1543991621c79a9c904557256437d841e9f0148458169"
+    },
+    {
+      "path": "PhysProof/Validation/EmpiricalDischarge.lean",
+      "sha256": "d36ca404f6bd53efb187a06cf871cfd35f2131e3b5802281d9ff18974a94dfa9"
+    },
+    {
+      "path": "PhysProof/Validation/ExpositionChannelTest.lean",
+      "sha256": "b07f41eeacd18dd8287b739d7035829b3744f5fa1b6a5e4c5ed5812738c633ff"
+    },
+    {
+      "path": "PhysProof/Validation/Falsifiability.lean",
+      "sha256": "bab37bdb7078166804399d60948694eacc1faa592775fe793a85402bff4e6386"
+    },
+    {
+      "path": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "sha256": "6f1846163d1522a802c037d0bba9fdc33e22d51c2b0213e6f485bd2104a5c91c"
+    },
+    {
+      "path": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
+      "sha256": "31521cbd342eac1989dfb79ad98ca4731a070bec1002a5af41c57d1802a2976a"
+    },
+    {
+      "path": "PhysProof/Validation/InformationEngineTest.lean",
+      "sha256": "9476effd109987a5958101ac53ec92b83ae763532f23e50687587016939a96e4"
+    },
+    {
+      "path": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "sha256": "3e2bd49aa00aef263195d7d129ed222b8732f8acb3311e6cc33c1f6048387e51"
+    },
+    {
+      "path": "PhysProof/Validation/LandauerLadderTest.lean",
+      "sha256": "41249d63584222d193e9c6f5d291ca29b6fc9ebad3b998ce4349f80127d2d4a6"
+    },
+    {
+      "path": "PhysProof/Validation/LandauerTest.lean",
+      "sha256": "cdbeb298a8cfb4ac79161311f6f77c5d3a1705d09770f6d4338440b2371289ec"
+    },
+    {
+      "path": "PhysProof/Validation/LanguageOfThoughtTest.lean",
+      "sha256": "5d8fa746b8c6b638eda1463e3fe866d0bcfcb8cbdfe96800089479525677f782"
+    },
+    {
+      "path": "PhysProof/Validation/Math2Test.lean",
+      "sha256": "52d9079f47a297ecefde8bbb9cb596a7e767ac79f0488548e69f196e421e4b8e"
+    },
+    {
+      "path": "PhysProof/Validation/Measurement.lean",
+      "sha256": "214b3bdf73691b6b35f3cad779fe32b96ae6ba66a760130c6e5f9dc6a9d3ad66"
+    },
+    {
+      "path": "PhysProof/Validation/MetrologyConfidenceBridge.lean",
+      "sha256": "855e8f7c88a05dc744fc331c584dc6e5929f4d64e84ffe6d7180a5b46e703c69"
+    },
+    {
+      "path": "PhysProof/Validation/MetrologyDetectionBridge.lean",
+      "sha256": "3cd1644d4a9f730d4eea9d3b93c88c0f47693eaa62ace089bda7e5237b3d2a03"
+    },
+    {
+      "path": "PhysProof/Validation/MetrologyEstimatorBridge.lean",
+      "sha256": "15ae5fe4829a830a70c8932e551e162684013ac396caa49754e4eabd44e96bdc"
+    },
+    {
+      "path": "PhysProof/Validation/MetrologyOptimalPhaseBridge.lean",
+      "sha256": "b13232ca78febdd6946636b3b8f28eabe06462a3cc2aff506e35df361318250b"
+    },
+    {
+      "path": "PhysProof/Validation/MetrologySensitivityBridge.lean",
+      "sha256": "465fafd835c7949bc7d6a7cf105f26360de8ac488b7e2cd241f5d49157e204e5"
+    },
+    {
+      "path": "PhysProof/Validation/MutationTest.lean",
+      "sha256": "38f025d97fb4c38f1e8883744423af6d18d1a68b1291588a7dc4c2064d5d4d9b"
+    },
+    {
+      "path": "PhysProof/Validation/Omnibus.lean",
+      "sha256": "a99005e4ddcb9959afb165665cf4eb9bc166b9db837a66a098c4d3edfa184105"
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersClockPOVMBridge.lean",
+      "sha256": "b1b4061384e892cd568dd334ee4bdf4b737aa9ab719c0d6760fcb559a562d490"
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersConditioningBridge.lean",
+      "sha256": "c26e6f6204162d0a5295c26b43675b7b017b7b8ef4ffa1cfbfba7878fe31549a"
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersFiniteWindowBridge.lean",
+      "sha256": "da18712aee661307224b0472e3a68e91445049ba10847dd4645f20640076539f"
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersTimeEmergenceTest.lean",
+      "sha256": "f534ab2e366b1358c4de1ab3df32f4d46911ea57b6924948383c7f881f8404d3"
+    },
+    {
+      "path": "PhysProof/Validation/PageWoottersTwoTimeBridge.lean",
+      "sha256": "83d6e734450724dc065653a831c1af8fc802abe3aff130d10e8e84276dfa770a"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
+      "sha256": "7e162a6329877cb15552310015249022b1cf0803f0f360a0c0be802395e68241"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "sha256": "017cca11bd8b8c506e234ee55378c14d7f7c985ce77a7414e822019e564748f0"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "sha256": "3d7f117e0704aaa8caadcdbe6670e24c9251ece4eb72d2421443e959c5136cab"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
+      "sha256": "4a461bda97cde423a7cb4d96e0e93dad22bf106dcaa69106dc8df35799a1b28f"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
+      "sha256": "c8e2564bdf9814ca25a592f78bec90d09562ac76eaef1ce78c7cb3170c14f885"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "sha256": "002ce3b5ec3323a195acafa4fa7d2e146aa68e9392955d4c91f900ba597e4a80"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+      "sha256": "ac3fd2453c03b164e5bfab6129ae2e3bf76e4fc058412dcd468bbc81c07c8e7f"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
+      "sha256": "b698d6a5b533bb8b6364bd5ba78dd933ab7f468fa41e0c75eb91467ab135b948"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/GUTTest.lean",
+      "sha256": "2434a76ab2397d6103a65df9a2f849862dcfd71d91c56bbe5c278d240c7df73e"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "sha256": "a70507990b2cb5bf215ebb4d3be5ab2d519f1f71e37020937de707ae9eb79a83"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "sha256": "0b7602039c8b0ccad76cf063835aae1a368260669aba8bf3fa82f04b041b0794"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "sha256": "36ca60326b8208625edd0bc992165cb6d901c665b3fe735e62dd6015f2a3e1dd"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "sha256": "8e32ef54780548d2410be980a4e60f2bba092f5a4ba95095a2a15d415d01ee8f"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "sha256": "e3b9149a30e7e4b162d549b1e5d2079d483592589115051697edd572e3ed025b"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "sha256": "aed3d521e917a8e3b671b237a3cb0359c4cc7f030f469d8aaf70402c71b54ddc"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "c282396fd16156db9c08be1552bd01b3e27627ad0682757d167a747650c7877b"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+      "sha256": "f6d33a75588b374e42704fd3fea60a1692465faaaf4716f8dc323f730e6aff08"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "sha256": "6a19157143cb54c1eb638f90374ffd01e0a373b7cfd746be2e318212cef6bf61"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+      "sha256": "a9ec5ed6b1a9b11b75211e17fbc7305f654e433ecfc86723ba5e062651c04af9"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+      "sha256": "8d2377dc52de78984085c37aa9d00bb5fbf59c9c2926854c64e2d755601bd3ed"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+      "sha256": "ddd3c01c881e9a07b235359bcd50eec77f41de2546d469ae2b802c49c19cd66d"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
+      "sha256": "5a5d71641f8f0019a1acf32ad1416b6229a43605781470b9cc60cd0309470176"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+      "sha256": "478f1a1fca08d2d0d9aded5ceee899c7672971c781c4bead1619550ef7f00c3a"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+      "sha256": "eeb8d767d56a4517ed38481be9bb966cf3ea24de8129c0ef14cefb84aafe2eab"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/WBosonTest.lean",
+      "sha256": "1b0d597dd90d4eb4e75dfa27aef330f469d7a8cb6d50585b807a38d91d8f9605"
+    },
+    {
+      "path": "PhysProof/Validation/ParticleZooTest.lean",
+      "sha256": "73bb69aae8ac0f484efc7b2fdd3970d77a8a76078566498f948e4fbd3cdde4e6"
+    },
+    {
+      "path": "PhysProof/Validation/ProofEconomyTest.lean",
+      "sha256": "b33b389175ee423f60858b3aa520ee953160927533c45dd0258bced7f7ac34fd"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumCloningTest.lean",
+      "sha256": "3e563fe4b3d808632727026bd9d7fa58ec235b26b02036064dd6e83b7ce1f1a6"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/BekensteinTest.lean",
+      "sha256": "9a572198a3ccad615f47716cc5ed46a741e194927d22c216f893713ffbd3bce8"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+      "sha256": "1cd3d606701976c1d92e7cb972ea9f029de457fefb7f7ad570e544522237b983"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean",
+      "sha256": "e2d0d5a0f9a0e60301fbb0e029ada9449e8ef6313b3892d7da0ddb0d8372d5d7"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "sha256": "2d94f6868120c59b692cb2d75b638dacd2e083f03adb38df03c6131a4b28a593"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean",
+      "sha256": "897f77e5a167b111964a639abce611beaa9a6205c7fa1e9dd3dbe09ee6c52381"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
+      "sha256": "acfd5bc2a8cbaf77d10bce83852a2e759a3862d3a9fb1a32eccd39e883e50d92"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean",
+      "sha256": "fd2ce5b986791b4f1467ebe0f3be3433325b1c64ef6dac9ce61011fa9140d346"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "sha256": "62b0e10bbfd86d6491252d5141ef4431235adcfa33cbfe057b53c8dfe3033333"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean",
+      "sha256": "70947029179e05140c86954939b13da85c80ead3e8b51e38aa9bb0e75da0ec63"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "sha256": "9de075aa7257202f723ab7e9b916b36a5e75f8cb94cf1c1675d11217abef14ee"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+      "sha256": "271602bfff4dc358e71494e4a7c1f5cb07b0a27c74fff26b24aedb30f94354ca"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmInterferenceBridge.lean",
+      "sha256": "84b4306f3469f142d3b35be20478de476530330a176132b4510add5c82dc7408"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "sha256": "0fe5f349526485ae04846bdd17cff31049a5167a907ea799c348814a68c36c7e"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "sha256": "9ee2a2a6609ea94f33d7c97cec337c9d9971e443318aeecd14bb3e38dd2853a7"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+      "sha256": "4db8d71e8e35d815084621e9c7d0dc3941577bb1732ace896ce9bf43f0346a37"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmVisibilityBridge.lean",
+      "sha256": "d0697ba0d81fcaacb038a064607976760149a8885735b212399108f25d12ca92"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+      "sha256": "855f56be79c54b1d22571e9e438e3fe536b26e67b76c725f5621a9c134133634"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "sha256": "b347ec214df32d6ffe7f424d2b094c03638a2b5eab4688daa3188bd1de05e898"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+      "sha256": "86a520777cb3de751974eb1096104a1cbc8308cd4a88bec66a739373148c1417"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "sha256": "d83524f0e8ca8892a2ecd67ef461cf595e4818409fd4f4001a26f5bef42264a8"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean",
+      "sha256": "6168efdefce17d19f0f8c4c8973a27861cc3753f488b235d732192e02d4c8f2f"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/GHZBipartitionBridge.lean",
+      "sha256": "cdb205440d7c91887c411fe079dec287f03c05ef2a2c5296bdb31c3207610307"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+      "sha256": "9ab3e2941d0628cddce11040cda071d83189ec88812f1adfbac724526941b675"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "sha256": "d08b60a822700cf5c635c07eb5b7b442d7f5333c6bbff7c3e028cbc3a37d728e"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean",
+      "sha256": "566f4cf6263508e703e0ce3e6112a17644b1e4ef1badfb36fcd2de4b161c4e8c"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "sha256": "8ef261a3948362951ab82303d3eaebcf87c101aa96525cf3cc152d90a5f7c9f7"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+      "sha256": "93340a1a6c9c8893f6a4d307bab17f6ccb6fe361773f0573fa2c745af598eb27"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDAttemptedTrialsBridge.lean",
+      "sha256": "d046488513a4aa2ad6cb77334e81ebb12d7c79a90ccb1543528f29577f67079d"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+      "sha256": "4058fd284712e8833edf58dfea514305bb51cd7e07c446a4bcbdab515cd6ca52"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDBranchingBBridge.lean",
+      "sha256": "1f40d2599ab54053a58b777b27b1abbcd74be34d0806f0c4e2cfa8ed2211471c"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDDensityWitnessBridge.lean",
+      "sha256": "3e67e0a833219dc00e6efc0f86297f8dc2216339ffdde2cfd3b47135fb02a49a"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDReadoutBridge.lean",
+      "sha256": "6b8a388904a4aee76c157a86b95e211f99c50e05442db7e1b38551c118d38750"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDRepeatedWitnessBridge.lean",
+      "sha256": "c3f3529f3e0b76871173cf1262bf0b88edaa5d40728720acc4f24398d6081067"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
+      "sha256": "d9d5c24bb3297f93f723c78e1b46d3f149b8005cc5a70e74c1c919ece09c1a10"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
+      "sha256": "4880badb2b372eabf6281c871cac3fc34e83042142b1276a9a6c966e3d9827a6"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/SorkinEnsembleBridge.lean",
+      "sha256": "0f91eae551c060c4c040b036f35d1655a6b424e697d9a7ea72297d2afe597306"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
+      "sha256": "367fbe2337679723ed537064c12747372c4c9455f432da38d07da5682fb07e1e"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "sha256": "62d405035eba8c3b259e70e2b054dddbe457d32be22563dcc6d9b22dbd4ac60a"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "sha256": "6a3bcc5352aedd4f138df3f5ccd8eb3ce6e537904c7b2fb37bbbe7109f5c3b2e"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
+      "sha256": "cd4fd8631fe240b876a2d468f1c93f16f02af558ca8ffeab41d3de790949753a"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
+      "sha256": "c5b4816fdb32d37631f063aedcffa0d7d26e2675e2a57fe78cac571087fbb846"
+    },
+    {
+      "path": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+      "sha256": "3abb1ff27f6980813b3c9cff543c8bbff5226afc498e2729378ae5c24db31709"
+    },
+    {
+      "path": "PhysProof/Validation/SATHardnessTest.lean",
+      "sha256": "b90e1e9eb0e5f6b48899d8fa0942d0f601d9e79dd8e69f103622fa5abd24bb2a"
+    },
+    {
+      "path": "PhysProof/Validation/SolarComputeTest.lean",
+      "sha256": "ba098953be542c9c0c42110be08b7299e885b2d749c308790d4288fa8ad5b1fe"
+    },
+    {
+      "path": "PhysProof/Validation/TestablePrediction.lean",
+      "sha256": "b7af0ab8c630bdd7c0e51b33d6b6a4f3d779ef585fee005f62f7eee0a3113b9c"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean",
+      "sha256": "57915e9f03c8d78161ffb06d4c2d4235b3a0b3b093d170d8e342f7b895ba0897"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean",
+      "sha256": "1e266c20982942dc7ad797cb2422f13c62cfb56b7d738f0886d6e38dd42b7b35"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/Quivers.lean",
+      "sha256": "d50204df3ac149d6f9a34e4943d1be070bf4ef6460c55da567fa95219c525f44"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
+      "sha256": "be56b704e4d3a132d8c61eb061e7c4223625e78a81602ab876bd6cdae20c3c9a"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/ThreeHole.lean",
+      "sha256": "ba177dd0b9192af8590ac3e53593e0f88495416625393bd120deea4d423b2aec"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaudeTest.lean",
+      "sha256": "8528035545264d135914caabb9f496e12d85a1d3053ff4e9a3bc151b4790c5a0"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "sha256": "3cfadc32741d4dd397a5337c579a74b4b188024dc61616dca7ca494f0a918893"
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
+      "sha256": "52961bf1eb714dbe0efb5ffe7c80e2e3faa0d2b67476cc4dee78dbff1ea65b7c"
+    },
+    {
+      "path": "PhysProof/Validation/UltimateLaptopTest.lean",
+      "sha256": "70b55fe8b71f4852a51b4a3e3ce04174bb392660cc7c6c8ecbb7bd33240fcbfa"
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "85c7f52c79ae275ba384a33bc65d06ce610af573beac20a85f77077af3ea20a9"
+    },
+    {
+      "path": "PhysProof/Validation/VericodingTest.lean",
+      "sha256": "7debcc9d9df0cb759ec7d2505b4c0b432bd53f506abe6892129cf05d66c7ebc6"
+    }
+  ],
+  "producer_exact_landed_main": true,
+  "our_compression_patch_applied": false
+}

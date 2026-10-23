@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-10-23T03:40:39.561758+00:00",
+  "read_only_parallel_review": true,
+  "axioms_retired_by_this_triage": 0,
+  "candidates": [
+    {
+      "target": "freeScalarField_locality_axiom",
+      "reviewer": "axiom_triage_physics",
+      "status": "Genuine high-value analytic gap",
+      "route": "Existing locality equivalence closes Fock algebra; prove spacelike support of the Pauli-Jordan distribution and the mass-shell inner-product imaginary part vanishes. No spectral conclusion can substitute for locality."
+    },
+    {
+      "target": "Spin10.instCompactSimpleLieGroup",
+      "reviewer": "axiom_triage_physics",
+      "status": "Genuine but substantial Clifford group construction",
+      "route": "Extract and normalize finite Lipschitz vector words, prove orthogonal action and orientation, centralizer/kernel plus or minus one, and surjectivity using even reflection factorization. A bounded product of spheres can then prove compactness and connectedness; transfer NSS and connected-normal simplicity from SO10 with finite-kernel argument. None of these bridges is assumed proved."
+    },
+    {
+      "target": "instCompactSimpleLieGroupG\u2082",
+      "reviewer": "axiom_triage_foundations",
+      "status": "Genuine but substantial octonion automorphism construction",
+      "route": "Prove preservation of real part by trace of left multiplication, then normSq and compactness as a closed subgroup of O8. Connectedness, nonabelianity, NSS and connected-normal simplicity remain; compactness alone would not retire the axiom."
+    },
+    {
+      "target": "clebschGordan_equivariant_iso_inhabited_axiom",
+      "reviewer": "axiom_triage_foundations",
+      "status": "Semantic blocker; do not close with a cardinality reindexing",
+      "route": "Opaque target has no actual SpinVec SU2 action. Requires genuine homogeneous-polynomial representations and equivariant tensor decomposition, consistent with prior attempts s347/s394."
+    }
+  ]
+}

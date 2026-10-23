@@ -1,0 +1,364 @@
+/-
+Copyright (c) 2026 PhysProof Contributors.
+Released under CC0 1.0 Universal as described in the file LICENSE.
+-/
+
+import PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2
+import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
+import PhysProof.Util.AssertPureKernel
+
+/-!
+# Spectral projections of measurable maps on L²
+
+Multiplication by measurable indicator functions gives actual orthogonal
+projections on L² of an arbitrary measure. Pulling sets back through a
+measurable real or four-component map gives a Borel projection-valued measure.
+This is the ambient multiplication model; no assertion about a Fock subspace
+or identification with a specified unbounded generator is assumed.
+-/
+
+noncomputable section
+open MeasureTheory Set Function Filter Topology
+open scoped InnerProductSpace ENNReal
+
+namespace PhysProof.MeasurableMapPVMOnL2
+
+open UnboundedOperator
+
+variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
+
+/-- The indicator multiplier on the completed L² space. -/
+def indicatorOp (S : Set α) (hS : MeasurableSet S) : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ :=
+  mulL2 (φ := S.indicator (fun _ => (1 : ℂ))) (measurable_const.indicator hS)
+    (ae_of_all _ fun x => by
+      by_cases hx : x ∈ S <;> simp [hx]) zero_le_one
+
+/-- The defining identity holds almost everywhere for actual L² representatives. -/
+theorem indicatorOp_coeFn (S : Set α) (hS : MeasurableSet S) (f : Lp ℂ 2 μ) :
+    indicatorOp S hS f =ᵐ[μ] S.indicator f := by
+  filter_upwards [mulL2_coeFn (φ := S.indicator (fun _ => (1 : ℂ))) (measurable_const.indicator hS)
+    (ae_of_all μ fun x => by
+      by_cases hx : x ∈ S <;> simp [hx]) zero_le_one f] with x hx
+  change indicatorOp S hS f x = _ at hx
+  rw [hx]
+  by_cases hxS : x ∈ S <;> simp [hxS]
+
+theorem indicatorOp_congr {S T : Set α} (h : S = T)
+    (hS : MeasurableSet S) (hT : MeasurableSet T) :
+    indicatorOp (μ := μ) S hS = indicatorOp T hT := by subst h; rfl
+
+@[simp] theorem indicatorOp_empty : indicatorOp (μ := μ) ∅ MeasurableSet.empty = 0 := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [indicatorOp_coeFn ∅ MeasurableSet.empty f, Lp.coeFn_zero ℂ 2 μ] with x hx hz
+  change indicatorOp ∅ MeasurableSet.empty f x = (0 : Lp ℂ 2 μ) x
+  exact (by simpa using hx : indicatorOp ∅ MeasurableSet.empty f x = (0 : ℂ)).trans hz.symm
+
+@[simp] theorem indicatorOp_univ :
+    indicatorOp (μ := μ) univ MeasurableSet.univ = ContinuousLinearMap.id ℂ _ := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [indicatorOp_coeFn univ MeasurableSet.univ f] with x hx
+  simpa using hx
+
+/-- Multiplying indicators intersects their measurable sets. -/
+theorem indicatorOp_inter (S T : Set α) (hS : MeasurableSet S) (hT : MeasurableSet T) :
+    indicatorOp (μ := μ) (S ∩ T) (hS.inter hT) =
+      (indicatorOp S hS).comp (indicatorOp T hT) := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [indicatorOp_coeFn (S ∩ T) (hS.inter hT) f,
+    indicatorOp_coeFn S hS (indicatorOp T hT f), indicatorOp_coeFn T hT f] with x hst hs ht
+  change _ = indicatorOp S hS (indicatorOp T hT f) x
+  rw [hst, hs]
+  by_cases hxS : x ∈ S <;> by_cases hxT : x ∈ T <;>
+    simp [hxS, hxT, ht]
+
+/-- The indicator multiplier is an orthogonal projection. -/
+def indicatorProjection (S : Set α) (hS : MeasurableSet S) :
+    OrthogonalProjection (Lp ℂ 2 μ) where
+  toClm := indicatorOp S hS
+  idempotent := by
+    rw [← indicatorOp_inter]
+    exact indicatorOp_congr (Set.inter_self S) _ _
+  self_adjoint := by
+    intro f g
+    rw [L2.inner_def, L2.inner_def]
+    apply integral_congr_ae
+    filter_upwards [indicatorOp_coeFn S hS f, indicatorOp_coeFn S hS g] with x hf hg
+    rw [hf, hg]
+    by_cases hx : x ∈ S <;> simp [hx]
+
+/-- Null support is enough; the underlying measure need not be finite. -/
+theorem indicatorOp_eq_zero_of_ae (S : Set α) (hS : MeasurableSet S)
+    (h : ∀ᵐ x ∂μ, x ∉ S) : indicatorOp (μ := μ) S hS = 0 := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [indicatorOp_coeFn S hS f, h, Lp.coeFn_zero ℂ 2 μ] with x hx hnot hz
+  change indicatorOp S hS f x = (0 : Lp ℂ 2 μ) x
+  exact (by simpa [hnot] using hx : indicatorOp S hS f x = (0 : ℂ)).trans hz.symm
+
+/-- Disjoint union is addition of the two actual bounded operators. -/
+theorem indicatorOp_union (S T : Set α) (hS : MeasurableSet S) (hT : MeasurableSet T)
+    (hdis : Disjoint S T) : indicatorOp (μ := μ) (S ∪ T) (hS.union hT) =
+      indicatorOp S hS + indicatorOp T hT := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [indicatorOp_coeFn (S ∪ T) (hS.union hT) f,
+    indicatorOp_coeFn S hS f, indicatorOp_coeFn T hT f,
+    Lp.coeFn_add (indicatorOp S hS f) (indicatorOp T hT f)] with x hu hs ht hadd
+  change _ = (indicatorOp S hS f + indicatorOp T hT f) x
+  rw [hu, hadd, Pi.add_apply, hs, ht]
+  by_cases hxS : x ∈ S <;> by_cases hxT : x ∈ T
+  · exact False.elim (Set.disjoint_left.mp hdis hxS hxT)
+  all_goals simp [hxS, hxT]
+
+/-- Dominated convergence for indicators whose membership stabilizes pointwise.
+The dominating function is the square of the given L² vector. -/
+theorem tendsto_indicatorOp_of_membership (S : ℕ → Set α)
+    (hS : ∀ n, MeasurableSet (S n)) (T : Set α) (hT : MeasurableSet T)
+    (h : ∀ x, ∀ᶠ n in atTop, x ∈ S n ↔ x ∈ T) (f : Lp ℂ 2 μ) :
+    Tendsto (fun n => indicatorOp (S n) (hS n) f) atTop
+      (𝓝 (indicatorOp T hT f)) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  have heq (n : ℕ) : ‖indicatorOp (S n) (hS n) f - indicatorOp T hT f‖ ^ 2 =
+      ∫ x, ‖(S n).indicator f x - T.indicator f x‖ ^ 2 ∂μ := by
+    rw [lp2_norm_sq_integral]
+    apply integral_congr_ae
+    filter_upwards [Lp.coeFn_sub (indicatorOp (S n) (hS n) f) (indicatorOp T hT f),
+      indicatorOp_coeFn (S n) (hS n) f, indicatorOp_coeFn T hT f] with x hsub hs ht
+    simp only [hsub, Pi.sub_apply, hs, ht]
+  have hlim : Tendsto (fun n => ∫ x, ‖(S n).indicator f x - T.indicator f x‖ ^ 2 ∂μ)
+      atTop (𝓝 (∫ _x : α, (0 : ℝ) ∂μ)) := by
+    apply tendsto_integral_of_dominated_convergence (fun x => ‖f x‖ ^ 2)
+    · intro n
+      exact (((Lp.aestronglyMeasurable f).indicator (hS n)).sub
+        ((Lp.aestronglyMeasurable f).indicator hT)).norm.pow 2
+    · simpa only [real_inner_self_eq_norm_sq] using L2.integrable_inner (𝕜 := ℝ) f f
+    · intro n
+      refine ae_of_all _ fun x => ?_
+      by_cases hs : x ∈ S n <;> by_cases ht : x ∈ T <;> simp [hs, ht]
+    · refine ae_of_all _ fun x => ?_
+      apply tendsto_const_nhds.congr'
+      filter_upwards [h x] with n hn
+      by_cases hx : x ∈ T
+      · simp [hx, hn.mpr hx]
+      · have hn' : x ∉ S n := fun hs => hx (hn.mp hs)
+        simp [hx, hn']
+  simp only [integral_zero] at hlim
+  have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hlim
+  simpa only [Function.comp_def, ← heq, Real.sqrt_sq_eq_abs, abs_norm,
+    Real.sqrt_zero] using hsqrt
+
+/-- A finite disjoint union is the finite sum of its indicator operators. -/
+theorem indicatorOp_biUnion_finset (S : ℕ → Set α) (hS : ∀ n, MeasurableSet (S n))
+    (hdis : Pairwise (Disjoint on S)) (s : Finset ℕ)
+    (hU : MeasurableSet (⋃ i ∈ s, S i)) :
+    indicatorOp (μ := μ) (⋃ i ∈ s, S i) hU = ∑ i ∈ s, indicatorOp (S i) (hS i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert i s hi ih =>
+    have hsub : MeasurableSet (⋃ j ∈ s, S j) :=
+      MeasurableSet.iUnion fun j => MeasurableSet.iUnion fun _ => hS j
+    have hu : (⋃ j ∈ insert i s, S j) = S i ∪ ⋃ j ∈ s, S j := by simp
+    rw [indicatorOp_congr hu hU ((hS i).union hsub)]
+    rw [indicatorOp_union _ _ (hS i) hsub, ih hsub, Finset.sum_insert hi]
+    exact Set.disjoint_iUnion_right.mpr fun j =>
+      Set.disjoint_iUnion_right.mpr fun hj => hdis (by aesop)
+
+/-- Countable disjoint additivity is strong convergence in the completed L²
+norm, proved using genuine L² integrability for domination. -/
+theorem indicatorOp_iUnion_disjoint (S : ℕ → Set α) (hS : ∀ n, MeasurableSet (S n))
+    (hdis : Pairwise (Disjoint on S)) (f : Lp ℂ 2 μ) :
+    Tendsto (fun n => ∑ i ∈ Finset.range n, indicatorOp (S i) (hS i) f) atTop
+      (𝓝 (indicatorOp (⋃ i, S i) (MeasurableSet.iUnion hS) f)) := by
+  let T (n : ℕ) : Set α := ⋃ i ∈ Finset.range n, S i
+  have hT (n : ℕ) : MeasurableSet (T n) :=
+    MeasurableSet.iUnion fun i => MeasurableSet.iUnion fun _ => hS i
+  have hmem (x : α) : ∀ᶠ n in atTop, x ∈ T n ↔ x ∈ ⋃ i, S i := by
+    by_cases hx : x ∈ ⋃ i, S i
+    · obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+      filter_upwards [eventually_gt_atTop i] with n hn
+      exact iff_of_true (by
+        simp only [T, Set.mem_iUnion]
+        exact ⟨i, Finset.mem_range.mpr hn, hi⟩) hx
+    · exact Eventually.of_forall fun n => iff_of_false
+        (by
+          intro ht
+          obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ht
+          obtain ⟨_, hi⟩ := Set.mem_iUnion.mp hi
+          exact hx (Set.mem_iUnion.mpr ⟨i, hi⟩)) hx
+  have hlim := tendsto_indicatorOp_of_membership T hT _ (MeasurableSet.iUnion hS) hmem f
+  convert hlim using 1
+  funext n
+  rw [indicatorOp_biUnion_finset S hS hdis (Finset.range n) (hT n)]
+  simp
+
+private theorem projection_ext {P Q : OrthogonalProjection (Lp ℂ 2 μ)}
+    (h : P.toClm = Q.toClm) : P = Q := by
+  cases P
+  cases Q
+  cases h
+  rfl
+
+/-- The spectral measure obtained by pulling real Borel sets back through an
+actual measurable function. -/
+def borelPVM (q : α → ℝ) (hq : Measurable q) : BorelPVM (Lp ℂ 2 μ) where
+  proj S hS := indicatorProjection (q ⁻¹' S) (hS.preimage hq)
+  proj_empty := by
+    apply projection_ext
+    change indicatorOp (q ⁻¹' ∅) (MeasurableSet.empty.preimage hq) = 0
+    exact (indicatorOp_congr Set.preimage_empty (MeasurableSet.empty.preimage hq)
+      MeasurableSet.empty).trans indicatorOp_empty
+  proj_univ := by
+    apply projection_ext
+    change indicatorOp (q ⁻¹' univ) (MeasurableSet.univ.preimage hq) = ContinuousLinearMap.id ℂ _
+    exact (indicatorOp_congr Set.preimage_univ (MeasurableSet.univ.preimage hq)
+      MeasurableSet.univ).trans indicatorOp_univ
+  proj_inter S T hS hT := indicatorOp_inter _ _ _ _
+  proj_iUnion_disjoint S hS hdis f := by
+    have hd : Pairwise (Disjoint on fun n => q ⁻¹' S n) :=
+      fun i j hij => (hdis hij).preimage q
+    have hlim := indicatorOp_iUnion_disjoint (fun n => q ⁻¹' S n)
+      (fun n => (hS n).preimage hq) hd f
+    have he : q ⁻¹' ⋃ n, S n = ⋃ n, q ⁻¹' S n := Set.preimage_iUnion
+    change Tendsto (fun n => ∑ i ∈ Finset.range n,
+      indicatorOp (q ⁻¹' S i) ((hS i).preimage hq) f) atTop
+      (𝓝 (indicatorOp (q ⁻¹' ⋃ i, S i) ((MeasurableSet.iUnion hS).preimage hq) f))
+    rw [indicatorOp_congr he ((MeasurableSet.iUnion hS).preimage hq)
+      (MeasurableSet.iUnion fun i => (hS i).preimage hq)]
+    exact hlim
+
+/-- The genuine four-component ambient PVM, with arbitrary Borel sets rather
+than only rectangles in its domain. -/
+def borelPVM4 (q : α → Fin 4 → ℝ) (hq : Measurable q) : BorelPVM4 (Lp ℂ 2 μ) where
+  proj S hS := indicatorProjection (q ⁻¹' S) (hS.preimage hq)
+  proj_empty := by
+    apply projection_ext
+    change indicatorOp (q ⁻¹' ∅) (MeasurableSet.empty.preimage hq) = 0
+    exact (indicatorOp_congr Set.preimage_empty (MeasurableSet.empty.preimage hq)
+      MeasurableSet.empty).trans indicatorOp_empty
+  proj_univ := by
+    apply projection_ext
+    change indicatorOp (q ⁻¹' univ) (MeasurableSet.univ.preimage hq) = ContinuousLinearMap.id ℂ _
+    exact (indicatorOp_congr Set.preimage_univ (MeasurableSet.univ.preimage hq)
+      MeasurableSet.univ).trans indicatorOp_univ
+  proj_inter S T hS hT := indicatorOp_inter _ _ _ _
+  proj_iUnion_disjoint S hS hdis f := by
+    have hd : Pairwise (Disjoint on fun n => q ⁻¹' S n) :=
+      fun i j hij => (hdis hij).preimage q
+    have hlim := indicatorOp_iUnion_disjoint (fun n => q ⁻¹' S n)
+      (fun n => (hS n).preimage hq) hd f
+    have he : q ⁻¹' ⋃ n, S n = ⋃ n, q ⁻¹' S n := Set.preimage_iUnion
+    change Tendsto (fun n => ∑ i ∈ Finset.range n,
+      indicatorOp (q ⁻¹' S i) ((hS i).preimage hq) f) atTop
+      (𝓝 (indicatorOp (q ⁻¹' ⋃ i, S i) ((MeasurableSet.iUnion hS).preimage hq) f))
+    rw [indicatorOp_congr he ((MeasurableSet.iUnion hS).preimage hq)
+      (MeasurableSet.iUnion fun i => (hS i).preimage hq)]
+    exact hlim
+
+/-- An exact representative identity for the ambient joint projection. -/
+theorem borelPVM4_coeFn (q : α → Fin 4 → ℝ) (hq : Measurable q)
+    (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S) (f : Lp ℂ 2 μ) :
+    ((borelPVM4 q hq).proj S hS).toClm f =ᵐ[μ] (q ⁻¹' S).indicator f :=
+  indicatorOp_coeFn _ _ _
+
+/-- The marginals are the actual coordinate pullback projections, with the
+same normalization and multiplicities. -/
+theorem borelPVM4_marginal (q : α → Fin 4 → ℝ) (hq : Measurable q) (i : Fin 4) :
+    (borelPVM4 (μ := μ) q hq).marginalPVMB i =
+      borelPVM (fun x => q x i) ((measurable_pi_apply i).comp hq) := rfl
+
+/-- Almost-everywhere avoidance of a Borel set forces its joint projection to
+vanish. This is the form needed for spectral-cone support. -/
+theorem borelPVM4_proj_eq_zero_of_ae (q : α → Fin 4 → ℝ) (hq : Measurable q)
+    (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S) (h : ∀ᵐ x ∂μ, q x ∉ S) :
+    (borelPVM4 (μ := μ) q hq).proj S hS = OrthogonalProjection.zero := by
+  apply projection_ext
+  exact indicatorOp_eq_zero_of_ae _ _ h
+
+/-- Pointwise cone containment is stronger than the required almost-everywhere
+condition and works even for an infinite ambient measure. -/
+theorem borelPVM4_proj_eq_zero_of_preimage_empty (q : α → Fin 4 → ℝ)
+    (hq : Measurable q) (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S)
+    (h : q ⁻¹' S = ∅) :
+    (borelPVM4 (μ := μ) q hq).proj S hS = OrthogonalProjection.zero := by
+  apply borelPVM4_proj_eq_zero_of_ae
+  exact ae_of_all _ fun x hx => by have : x ∈ q ⁻¹' S := hx; simpa [h] using this
+
+namespace Controls
+
+/-- A genuinely continuous, correlated four-coordinate map. -/
+def diagonalMap (x : ℝ) : Fin 4 → ℝ := fun _ => x
+
+theorem diagonalMap_measurable : Measurable diagonalMap := by
+  unfold diagonalMap
+  fun_prop
+
+/-- A normalized nonzero packet in L² of infinite Lebesgue measure. -/
+def packet : Lp ℂ 2 (volume : Measure ℝ) :=
+  indicatorConstLp (s := Ico (0 : ℝ) 1) 2 measurableSet_Ico (by simp) (1 : ℂ)
+
+@[simp] theorem norm_packet : ‖packet‖ = 1 := by
+  rw [packet, norm_indicatorConstLp (by norm_num) (by norm_num)]
+  norm_num
+
+private def band : Set (Fin 4 → ℝ) := (fun p => p 0) ⁻¹' Ico 0 1
+private theorem band_measurable : MeasurableSet band :=
+  measurableSet_Ico.preimage (measurable_pi_apply 0)
+
+theorem interval_packet_kept :
+    ((borelPVM4 diagonalMap diagonalMap_measurable).proj band band_measurable).toClm
+      packet = packet := by
+  apply Lp.ext
+  filter_upwards [borelPVM4_coeFn diagonalMap diagonalMap_measurable band band_measurable packet,
+    indicatorConstLp_coeFn (p := 2) (hs := measurableSet_Ico)
+      (hμs := by simp : (volume : Measure ℝ) (Ico (0 : ℝ) 1) ≠ ∞) (c := (1 : ℂ))]
+    with x hx hp
+  change _ = packet x
+  rw [hx]
+  by_cases hm : x ∈ Ico (0 : ℝ) 1
+  · simp [band, diagonalMap, hm]
+  · change (diagonalMap ⁻¹' band).indicator packet x = packet x
+    have hn : packet x = 0 := by simpa [packet, hm] using hp
+    simp [band, diagonalMap, hm, hn]
+
+theorem interval_projection_nonzero :
+    (borelPVM4 (μ := volume) diagonalMap diagonalMap_measurable).proj band band_measurable ≠
+      OrthogonalProjection.zero := by
+  intro h
+  have he := congrArg (fun P : OrthogonalProjection (Lp ℂ 2 (volume : Measure ℝ)) =>
+    P.toClm packet) h
+  rw [interval_packet_kept] at he
+  have hn := congrArg norm he
+  simpa [OrthogonalProjection.zero] using hn
+
+/-- A nonempty spectral singleton has zero projection in this continuous model. -/
+theorem singleton_zero :
+    (borelPVM4 (μ := volume) diagonalMap diagonalMap_measurable).proj {0}
+      (MeasurableSet.singleton 0) = OrthogonalProjection.zero := by
+  apply borelPVM4_proj_eq_zero_of_ae
+  filter_upwards [Measure.ae_ne (volume : Measure ℝ) 0] with x hx
+  intro he
+  have h0 := congrFun (Set.mem_singleton_iff.mp he) 0
+  exact hx h0
+
+end Controls
+
+#check @indicatorProjection
+#check @indicatorOp_eq_zero_of_ae
+assert_pure_kernel indicatorProjection
+assert_pure_kernel indicatorOp_union
+assert_pure_kernel indicatorOp_eq_zero_of_ae
+assert_pure_kernel indicatorOp_iUnion_disjoint
+assert_pure_kernel borelPVM
+assert_pure_kernel borelPVM4
+assert_pure_kernel borelPVM4_marginal
+assert_pure_kernel borelPVM4_proj_eq_zero_of_ae
+assert_pure_kernel Controls.norm_packet
+assert_pure_kernel Controls.interval_packet_kept
+assert_pure_kernel Controls.interval_projection_nonzero
+assert_pure_kernel Controls.singleton_zero
+
+end PhysProof.MeasurableMapPVMOnL2
