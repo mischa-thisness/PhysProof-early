@@ -118,7 +118,8 @@ theorem finiteLaguerre_equation {N : ℕ} (hN : SupportedRadialDegree N) (g l : 
 
 theorem finiteLaguerre_degree {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
     (finiteLaguerre N g l).natDegree ≤ N := by
-  rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;> compute_degree!
+  rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;>
+    simp only [← map_mul, ← map_add, ← map_ofNat] <;> compute_degree!
 
 theorem finiteLaguerre_top {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
     (finiteLaguerre N g l).coeff N = (2 * l) ^ N := by
