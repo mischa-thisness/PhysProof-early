@@ -123,6 +123,10 @@ def find_lean_files(root):
     return sorted(result)
 
 
+_READ_CACHE = {}
+_CLEAN_CACHE = {}
+
+
 def strip_comments(s):
     """Strip block (/- -/, nestable) and line (--) comments, preserving
     line structure (so line numbers stay exact)."""
@@ -152,11 +156,24 @@ def strip_comments(s):
 
 
 def _read(fp):
+    if fp in _READ_CACHE:
+        return _READ_CACHE[fp]
     try:
         with open(fp, "r", encoding="utf-8") as fh:
-            return fh.read()
+            content = fh.read()
     except (OSError, UnicodeDecodeError):
-        return None
+        content = None
+    _READ_CACHE[fp] = content
+    return content
+
+
+def _read_clean(fp):
+    if fp in _CLEAN_CACHE:
+        return _CLEAN_CACHE[fp]
+    content = _read(fp)
+    clean = strip_comments(content) if content is not None else None
+    _CLEAN_CACHE[fp] = clean
+    return clean
 
 
 def collect_axioms(files):
@@ -168,10 +185,9 @@ def collect_axioms(files):
     """
     axioms = []
     for fp in files:
-        content = _read(fp)
-        if content is None:
+        clean = _read_clean(fp)
+        if clean is None:
             continue
-        clean = strip_comments(content)
         lines = clean.split("\n")
         i = 0
         while i < len(lines):
@@ -213,10 +229,9 @@ def collect_totalised_operators(files):
     """
     ops = set(SUSPECT_OPERATOR_SEED)
     for fp in files:
-        content = _read(fp)
-        if content is None:
+        clean = _read_clean(fp)
+        if clean is None:
             continue
-        clean = strip_comments(content)
         lines = clean.split("\n")
         i = 0
         while i < len(lines):
@@ -248,10 +263,9 @@ def collect_totalised_operators(files):
 def collect_lemma_names(files):
     names = set()
     for fp in files:
-        content = _read(fp)
-        if content is None:
+        clean = _read_clean(fp)
+        if clean is None:
             continue
-        clean = strip_comments(content)
         for line in clean.split("\n"):
             m = THEOREM_RE.match(line)
             if m:
@@ -342,8 +356,9 @@ def main():
         "findings": findings,
     }
     if not skip_report_write:
-        with open(REPORT_PATH, "w") as fh:
-            json.dump(report, fh, indent=2)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from _atomic_json import write_json
+        write_json(REPORT_PATH, report, indent=2)
 
     gate_exit = 0
     if args.gate:

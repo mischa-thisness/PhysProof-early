@@ -44,6 +44,7 @@ SEARCH_FILENAMES = {"Makefile", "makefile"}
 EXCLUDE_DIRS = {
     "node_modules", ".git", "dist", ".lake", ".claude-cache",
     ".next", "__pycache__", ".pytest_cache", "scripts/archive",
+    ".worktrees", ".wrangler",
 }
 
 
@@ -67,33 +68,27 @@ def walk_search_files() -> list[Path]:
     for root, dirs, files in os.walk(PROJECT_DIR):
         rel_root = os.path.relpath(root, PROJECT_DIR)
         dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
-        if any(excl in rel_root for excl in ("scripts/archive", "node_modules", ".lake")):
+        if any(excl in rel_root for excl in ("scripts/archive", "node_modules", ".lake", ".worktrees")):
             continue
         for fname in files:
+            if rel_root == "." and fname.startswith(".") and fname.endswith(".json"):
+                continue
             fpath = Path(root) / fname
             if fpath.suffix in SEARCH_EXTENSIONS or fname in SEARCH_FILENAMES:
                 out.append(fpath)
     return out
 
 
-def find_callers(script: Path, search_files: list[Path]) -> list[Path]:
+import re
+
+EXT_RE = re.compile(r"\.(?:py|sh)")
+VALID_NAME_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-")
+
+
+def find_callers(script: Path, search_contents: dict[Path, str]) -> list[Path]:
     """Return every file that references this script by name."""
     name = script.name
-    rel = script.relative_to(PROJECT_DIR).as_posix()
-    # Patterns — first match wins per file.
-    needles = (name, rel, f"./{rel}")
-
-    callers: list[Path] = []
-    for f in search_files:
-        if f == script:
-            continue
-        try:
-            content = f.read_text(errors="ignore")
-        except (IOError, OSError):
-            continue
-        if any(n in content for n in needles):
-            callers.append(f)
-    return callers
+    return [f for f, content in search_contents.items() if f != script and name in content]
 
 
 def main() -> int:
@@ -101,12 +96,32 @@ def main() -> int:
     as_json = "--json" in sys.argv
 
     scripts = walk_scripts()
+    script_names = {s.name for s in scripts}
     search_files = walk_search_files()
+    callers_by_name: dict[str, list[Path]] = {name: [] for name in script_names}
+    for f in search_files:
+        try:
+            content = f.read_text(errors="ignore")
+        except (IOError, OSError):
+            continue
+        if ".py" not in content and ".sh" not in content:
+            continue
+        found: set[str] = set()
+        for m in EXT_RE.finditer(content):
+            end = m.end()
+            start = m.start()
+            while start > 0 and content[start - 1] in VALID_NAME_CHARS:
+                start -= 1
+            tok = content[start:end]
+            if tok in script_names:
+                found.add(tok)
+        for tok in found:
+            callers_by_name[tok].append(f)
 
     results: list[dict] = []
     orphans: list[Path] = []
     for s in scripts:
-        callers = find_callers(s, search_files)
+        callers = [c for c in callers_by_name.get(s.name, []) if c != s]
         rel = s.relative_to(PROJECT_DIR).as_posix()
         info = {
             "script": rel,

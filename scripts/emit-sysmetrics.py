@@ -404,17 +404,7 @@ def collect_metrics():
     # Find the main project's .claude/worktrees (not a worktree's own copy).
     # git --git-common-dir returns the main repo's .git even from worktrees,
     # but may be relative to cwd — resolve relative to SCRIPT_DIR.
-    try:
-        git_common = subprocess.check_output(
-            ["git", "rev-parse", "--git-common-dir"],
-            cwd=SCRIPT_DIR, text=True, stderr=subprocess.DEVNULL
-        ).strip()
-        # Resolve relative path against SCRIPT_DIR
-        if not os.path.isabs(git_common):
-            git_common = os.path.normpath(os.path.join(SCRIPT_DIR, git_common))
-        main_project = os.path.dirname(git_common)
-    except Exception:
-        main_project = os.path.realpath(os.path.join(SCRIPT_DIR, ".."))
+    main_project = _get_main_project()
     worktrees_dir = os.path.join(main_project, ".claude", "worktrees")
     if os.path.isdir(worktrees_dir):
         now = time.time()
@@ -473,25 +463,59 @@ def collect_metrics():
         "pkg_watts": pkg_watts,
         "cpu_temp": cpu_temp,
         "uptime": uptime_secs,
-        "os": platform.freedesktop_os_release().get("NAME", "Linux"),
-        "kernel": platform.release(),
+        "os": _OS_NAME,
+        "kernel": _KERNEL_REL,
         "ts": datetime.datetime.now().isoformat(),
     }
 
 
+_MAIN_PROJECT = None
+_DASH_CREDS = None
+import platform as _platform
+try:
+    _OS_NAME = _platform.freedesktop_os_release().get("NAME", "Linux")
+except Exception:
+    _OS_NAME = "Linux"
+_KERNEL_REL = _platform.release()
+
+
+def _get_main_project():
+    global _MAIN_PROJECT
+    if _MAIN_PROJECT is None:
+        try:
+            git_common = subprocess.check_output(
+                ["git", "rev-parse", "--git-common-dir"],
+                cwd=SCRIPT_DIR, text=True, stderr=subprocess.DEVNULL
+            ).strip()
+            if not os.path.isabs(git_common):
+                git_common = os.path.normpath(os.path.join(SCRIPT_DIR, git_common))
+            _MAIN_PROJECT = os.path.dirname(git_common)
+        except Exception:
+            _MAIN_PROJECT = os.path.realpath(os.path.join(SCRIPT_DIR, ".."))
+    return _MAIN_PROJECT
+
+
+def _get_dash_creds():
+    global _DASH_CREDS
+    if _DASH_CREDS is None:
+        env_path = os.path.join(os.path.dirname(SCRIPT_DIR), ".env")
+        dash_url = os.environ.get("PHYSPROOF_DASH_URL", "")
+        sync_key = os.environ.get("PHYSPROOF_SYNC_KEY", "")
+        if not dash_url and os.path.exists(env_path):
+            with open(env_path) as fh:
+                for line in fh:
+                    line = line.strip()
+                    if line.startswith("PHYSPROOF_DASH_URL="):
+                        dash_url = line.split("=", 1)[1]
+                    elif line.startswith("PHYSPROOF_SYNC_KEY="):
+                        sync_key = line.split("=", 1)[1]
+        _DASH_CREDS = (dash_url, sync_key)
+    return _DASH_CREDS
+
+
 def emit(metrics):
     """Push metrics to dashboard API via curl with DNS resolve workaround."""
-    # Load dashboard config from .env
-    env_path = os.path.join(os.path.dirname(SCRIPT_DIR), ".env")
-    dash_url = os.environ.get("PHYSPROOF_DASH_URL", "")
-    sync_key = os.environ.get("PHYSPROOF_SYNC_KEY", "")
-    if not dash_url and os.path.exists(env_path):
-        for line in open(env_path):
-            line = line.strip()
-            if line.startswith("PHYSPROOF_DASH_URL="):
-                dash_url = line.split("=", 1)[1]
-            elif line.startswith("PHYSPROOF_SYNC_KEY="):
-                sync_key = line.split("=", 1)[1]
+    dash_url, sync_key = _get_dash_creds()
     if not dash_url or not sync_key:
         return
     event = {

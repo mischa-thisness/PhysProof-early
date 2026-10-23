@@ -394,7 +394,7 @@ def analyse(path: Path, text: str, index: dict[str, set[str]] | None = None):
     return findings
 
 
-def build_field_index(root: Path) -> dict[str, set[str]]:
+def build_field_index(root: Path, preloaded: list[tuple[Path, str]] | None = None) -> dict[str, set[str]]:
     """name -> content words of that structure's own fields.
 
     A clause can be realised through a *type*, not only through a field
@@ -403,11 +403,14 @@ def build_field_index(root: Path) -> dict[str, set[str]]:
     carries `size` because `PolymerType` does. First-run false positives
     on both until this index existed."""
     index: dict[str, set[str]] = {}
-    for p in sorted(root.rglob("*.lean")):
-        try:
-            text = p.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
+    if preloaded is None:
+        preloaded = []
+        for p in sorted(root.rglob("*.lean")):
+            try:
+                preloaded.append((p, p.read_text(encoding="utf-8")))
+            except (OSError, UnicodeDecodeError):
+                continue
+    for _p, text in preloaded:
         lines = text.splitlines()
         for idx, line in enumerate(lines):
             m = STRUCT_RE.match(line)
@@ -443,13 +446,16 @@ def expand(hay: set[str], index: dict[str, set[str]], raw: str,
 def scan(root: Path):
     findings = []
     files = 0
-    index = build_field_index(root)
+    preloaded: list[tuple[Path, str]] = []
     for p in sorted(root.rglob("*.lean")):
         files += 1
         try:
-            findings.extend(analyse(p, p.read_text(encoding="utf-8"), index))
+            preloaded.append((p, p.read_text(encoding="utf-8")))
         except (OSError, UnicodeDecodeError):
             continue
+    index = build_field_index(root, preloaded=preloaded)
+    for p, text in preloaded:
+        findings.extend(analyse(p, text, index))
     return findings, files
 
 
@@ -617,11 +623,14 @@ def main() -> int:
         print(f"\n  … {len(findings) - 12} more; --verbose for the full list, "
               f"or read {args.json}")
 
-    Path(args.json).write_text(
-        json.dumps({"findings": findings, "files_scanned": files,
-                    "stats": {"total": len(findings), "high": high}},
-                   indent=1),
-        encoding="utf-8")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _atomic_json import write_json
+    write_json(
+        Path(args.json),
+        {"findings": findings, "files_scanned": files,
+         "stats": {"total": len(findings), "high": high}},
+        indent=1,
+    )
     return 0
 
 

@@ -38,6 +38,7 @@ from pathlib import Path
 
 # Local import — the shared activity-log reader (session 269).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_json import write_json  # noqa: E402
 from activity_log import iter_events, log_paths  # type: ignore
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -141,7 +142,8 @@ def collect_session_stats(include_archive: bool = True) -> list[dict]:
         errors = tc.get('error', 0)
 
         stuck_targets = {e['target'] for e in events if e['type'] == 'stuck' and e['target']}
-        proved_targets = {e['target'] for e in events if e['type'] == 'proved' and e['target']}
+        proved_target_list = [e['target'] for e in events if e['type'] == 'proved' and e.get('target')]
+        proved_targets = set(proved_target_list)
 
         stats.append({
             'session_id': sid,
@@ -159,6 +161,7 @@ def collect_session_stats(include_archive: bool = True) -> list[dict]:
             'stuck_to_proved': len(stuck_targets & proved_targets),
             'stuck_total': len(stuck_targets),
             'type_counts': dict(tc),
+            'proved_target_list': proved_target_list,
         })
 
     # Sort: None (pseudo-session) first, then ascending session_id. Callers
@@ -208,15 +211,11 @@ def compute_trends(session_stats: list[dict]) -> dict:
     total_stuck = sum(s['stuck_total'] for s in named)
     total_converted = sum(s['stuck_to_proved'] for s in named)
 
-    # Module frequency from proved-event targets.
+    # Module frequency from proved-event targets collected during collect_session_stats.
     module_proved: dict = defaultdict(int)
-    for s in named:
-        # We don't track targets on the per-session summary — re-derive.
-        pass
-    # Rebuild from raw events
-    for e in iter_events():
-        if e['type'] == 'proved' and e.get('target'):
-            parts = e['target'].split('.')
+    for s in session_stats:
+        for tgt in s.get('proved_target_list', []):
+            parts = tgt.split('.')
             if len(parts) >= 2:
                 module_proved['.'.join(parts[:2])] += 1
 
@@ -375,11 +374,11 @@ def save_analytics(trends, compliance, retro, session_stats):
         'compliance': compliance,
         'retrospective': retro,
         'session_stats': [
-            {k: v for k, v in s.items() if k != 'type_counts'}
+            {k: v for k, v in s.items() if k not in ('type_counts', 'proved_target_list')}
             for s in session_stats[-50:]
         ],
     }
-    ANALYTICS_DB.write_text(json.dumps(data, indent=2))
+    write_json(ANALYTICS_DB, data, indent=2)
 
 
 def auto_backfill_gaps():

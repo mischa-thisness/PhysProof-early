@@ -93,16 +93,21 @@ def strip_comments(s):
     return re.sub(r"--.*$", "", s, flags=re.MULTILINE)
 
 
-def collect_axioms(files):
+def collect_axioms(files, clean_cache=None):
     """Return dict: axiom_name → [file:line, ...]"""
     axioms = {}
     for fp in files:
-        try:
-            with open(fp, "r", encoding="utf-8") as fh:
-                content = fh.read()
-        except (OSError, UnicodeDecodeError):
-            continue
-        clean = strip_comments(content)
+        if clean_cache is not None and fp in clean_cache:
+            clean = clean_cache[fp]
+        else:
+            try:
+                with open(fp, "r", encoding="utf-8") as fh:
+                    content = fh.read()
+            except (OSError, UnicodeDecodeError):
+                continue
+            clean = strip_comments(content)
+            if clean_cache is not None:
+                clean_cache[fp] = clean
         for i, line in enumerate(clean.split("\n"), 1):
             m = AXIOM_LINE_RE.match(line)
             if m:
@@ -113,14 +118,15 @@ def collect_axioms(files):
     return axioms
 
 
-def extract_theorem_proofs(filepath):
+def extract_theorem_proofs(filepath, clean=None):
     """Yield {name, line, proof_text} for each theorem."""
-    try:
-        with open(filepath, "r", encoding="utf-8") as fh:
-            content = fh.read()
-    except (OSError, UnicodeDecodeError):
-        return
-    clean = strip_comments(content)
+    if clean is None:
+        try:
+            with open(filepath, "r", encoding="utf-8") as fh:
+                content = fh.read()
+        except (OSError, UnicodeDecodeError):
+            return
+        clean = strip_comments(content)
     lines = clean.split("\n")
 
     i = 0
@@ -149,7 +155,7 @@ def extract_theorem_proofs(filepath):
             stripped = lines[k].strip()
             if re.match(
                 DECL_PREFIX +
-                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\\s(?![^\\n]*\\bin\\b)|assert_no_sorry|#check|#eval|#print|axiom\b)",
+                r"(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|open\s(?![^\n]*\bin\b)|assert_no_sorry|#check|#eval|#print|axiom\b)",
                 stripped,
             ):
                 break
@@ -248,7 +254,8 @@ def main():
     scan_root = args.root if args.root else LEAN_DIR
     skip_report_write = args.root is not None
     files = find_lean_files(scan_root)
-    axioms = collect_axioms(files)
+    clean_cache = {}
+    axioms = collect_axioms(files, clean_cache=clean_cache)
     axiom_names = set(axioms.keys())
     # Also allow `Namespace.axiom_name` references to resolve to `axiom_name`
     short_to_full = {}
@@ -258,7 +265,7 @@ def main():
 
     findings = []
     for fp in files:
-        for thm in extract_theorem_proofs(fp):
+        for thm in extract_theorem_proofs(fp, clean=clean_cache.get(fp)):
             axiom = classify_discharge(thm["proof_text"], axiom_names)
             # Also try short names (e.g., proof says `foo_axiom` but axiom is `Ns.foo_axiom`)
             if not axiom:
@@ -282,8 +289,8 @@ def main():
         "findings": findings,
     }
     if not skip_report_write:
-        with open(REPORT_PATH, "w") as fh:
-            json.dump(report, fh, indent=2)
+        from _atomic_json import write_json
+        write_json(REPORT_PATH, report)
 
     # Gate mode: nonzero exit on findings; fail CLOSED when the scan saw
     # nothing (a missing/unreadable tree must not pass a gate).

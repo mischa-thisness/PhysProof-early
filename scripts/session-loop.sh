@@ -232,13 +232,13 @@ loop_publish() {
     # pipefail is set (top of file), so `git push | sed` reports the PUSH's
     # exit status, not sed's — push_ok is honest.
     local push_ok=0
-    if git push origin HEAD 2>&1 | sed 's/^/   /'; then
+    if git push origin HEAD 8>&- 2>&1 | sed 's/^/   /'; then
         echo "   ✓ pushed $cur_branch to origin"
         push_ok=1
     else
         echo "   !! push failed for $cur_branch — will retry next iteration"
         bash scripts/emit.sh pipeline_step "loop_push_fail" \
-            "git push of $cur_branch failed after the iteration" 2>/dev/null || true
+            "git push of $cur_branch failed after the iteration" 8>&- 2>/dev/null || true
     fi
 
     # ── Durability escalation (2026-06-18) ────────────────────────────
@@ -258,7 +258,7 @@ loop_publish() {
         echo "   ⚠ $ahead commit(s) ahead of upstream; unpushed-iteration streak=$div_count"
         if [ "$div_count" -ge 2 ]; then
             bash scripts/emit.sh stuck "loop_push_divergence" \
-                "$ahead commit(s) unpushed for $div_count consecutive iterations — remote may be down; proofs live only on local disk" 2>/dev/null || true
+                "$ahead commit(s) unpushed for $div_count consecutive iterations — remote may be down; proofs live only on local disk" 8>&- 2>/dev/null || true
             echo "   -> forcing FULL off-site repo bundle (remote unreachable; --auto 7-day timer too slow here)"
             timeout 600 bash scripts/backup-offsite.sh --full 8>&- 2>&1 | tail -3 | sed 's/^/   /' || \
                 echo "   !! full off-site bundle also failed — local disk is the only copy"
@@ -277,14 +277,14 @@ loop_publish() {
     if [ "$push_ok" -eq 0 ]; then
         echo "   ⏭ deploy SKIPPED — push failed; remote source verification is unavailable"
         bash scripts/emit.sh pipeline_step "loop_deploy_skip" \
-            "deploy skipped: $ahead commit(s) unpushed (provenance-lag guard)" 2>/dev/null || true
+            "deploy skipped: $ahead commit(s) unpushed (provenance-lag guard)" 8>&- 2>/dev/null || true
     elif PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}" \
         bash scripts/deploy-dashboard.sh 8>&- 2>&1 | tail -12 | sed 's/^/   /'; then
         echo "   ✓ deployed to live dashboard"
     else
         echo "   !! deploy failed — will retry next iteration (investigate if persistent)"
         bash scripts/emit.sh pipeline_step "loop_deploy_fail" \
-            "make deploy failed after the iteration" 2>/dev/null || true
+            "make deploy failed after the iteration" 8>&- 2>/dev/null || true
     fi
     # Offsite light backup (memory + plans, audit 2026-06-10 H-4) after each
     # publish. Fail-soft by design: a failed backup never halts the loop, but
@@ -294,7 +294,7 @@ loop_publish() {
     else
         echo "   !! offsite light backup FAILED — will retry next iteration"
         bash scripts/emit.sh pipeline_step "loop_backup_fail" \
-            "backup-offsite.sh --light failed after the iteration" 2>/dev/null || true
+            "backup-offsite.sh --light failed after the iteration" 8>&- 2>/dev/null || true
     fi
 }
 

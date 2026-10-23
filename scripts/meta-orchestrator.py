@@ -342,9 +342,16 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
         # Session 311: contagion awareness — downstream list + size.
         downstream = cascade_map.get(name, [])
 
+        from _sorry_classify import is_permanent, is_orphaned, is_statement_finding
         skip_reason = None
         repair = repair_for(s, repairs)
-        if repair is not None:
+        if is_permanent(s):
+            skip_reason = 'permanent-admission'
+        elif is_orphaned(s):
+            skip_reason = 'orphaned'
+        elif is_statement_finding(s):
+            skip_reason = 'statement-finding'
+        elif repair is not None:
             skip_reason = f"statement repair: {repair['id']} ({repair['decision_id']})"
         elif effective_difficulty in SKIP_DIFFICULTIES:
             skip_reason = 'mathlib-blocker'
@@ -384,7 +391,7 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
                 'sketch_pct': prio.get('sketch_pct', 0),
                 'cascade_count': prio.get('cascade_count', 0),
                 'is_frontier': prio.get('is_frontier', False),
-                'attempt_count': len(s.get('attempt_history', [])),
+                'attempt_count': len(s.get('attempt_history') or []),
                 'empty_dispatches': empty_dispatches,
                 'escalate': exhausted,
                 'escalation_directive': escalation_directive,
@@ -1087,7 +1094,7 @@ def update_claims_agent(agent_id, branch=None, results=None,
     completed_at are silently overwritten by another's stale in-memory
     copy.
     """
-    with open('.proof-claims.lock', 'w') as lk:
+    with open('.proof-claims.lock', 'a') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         return _update_claims_agent_locked(
             agent_id, branch=branch, results=results,

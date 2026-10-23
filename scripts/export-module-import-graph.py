@@ -95,20 +95,29 @@ def extract_imports(path: str) -> list[str]:
 
             if depth > 0:
                 # Continuing a multi-line comment — just update depth.
+                opens = stripped.count("/-")
+                closes = stripped.count("-/")
                 depth = max(depth + opens - closes, 0)
                 continue
 
             # depth == 0 at line start.
+            if stripped.startswith("--"):
+                continue
             if stripped.startswith("/-"):
                 # Opens a block. Does it close on the same line?
+                opens = stripped.count("/-")
+                closes = stripped.count("-/")
                 new_depth = opens - closes
                 depth = max(new_depth, 0)
                 continue
-            if stripped.startswith("--"):
-                continue
+            # Strip trailing `--` line comment outside block comments so `-- /-` does not open a block comment
+            code_part = line.split("--", 1)[0]
+            stripped = code_part.lstrip()
             if stripped == "":
                 continue
-            m = IMPORT_RE.match(line)
+            opens = stripped.count("/-")
+            closes = stripped.count("-/")
+            m = IMPORT_RE.match(code_part)
             if m:
                 out.append(m.group(1))
                 # Imports may have a `/- … -/` inline comment; update depth.
@@ -287,8 +296,9 @@ def main() -> int:
         print(compact_stats(payload))
 
     if not args.no_write:
-        with open(args.output, "w") as fh:
-            json.dump(payload, fh, indent=2, default=str)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from _atomic_json import write_json
+        write_json(args.output, payload, indent=2, default=str)
         bytesize = os.path.getsize(args.output)
         print(f"  wrote {args.output} ({bytesize:,} bytes)", file=sys.stderr)
 

@@ -1024,7 +1024,7 @@ def stage4_edges(A):
         for p in in_adj[i]:
             acc |= reach[p] | (1 << p)
         reach[i] = acc
-    counts = [bin(x).count("1") for x in reach]
+    counts = [x.bit_count() for x in reach]
     st["topReach"] = [[A.decls[i].name, counts[i]] for i in sorted(range(n), key=lambda i: (-counts[i], i))[:12]]
     A.reach_counts = counts
     A.timer.stage("4-edges")
@@ -3212,9 +3212,20 @@ def stage10_write(A, regions_json):
 
 
 def write_report(A):
+    import tempfile
     os.makedirs(A.args.out, exist_ok=True)
-    with open(os.path.join(A.args.out, "report.json"), "w", encoding="utf-8") as f:
-        json.dump(A.report, f, indent=1, sort_keys=True, ensure_ascii=False)
+    out_path = os.path.join(A.args.out, "report.json")
+    fd, tmp_path = tempfile.mkstemp(prefix=".report.", suffix=".tmp", dir=A.args.out)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(A.report, f, indent=1, sort_keys=True, ensure_ascii=False)
+        os.replace(tmp_path, out_path)
+    except BaseException:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
 
 
 # ================================================================ reader (self-test) + summary
@@ -3338,25 +3349,21 @@ def run_pipeline(args):
     if not regions_json or "regions" not in regions_json:
         log("scripts/atlas-regions.json missing or malformed")
         sys.exit(1)
-    stage1_freshness(A)
-    write_report(A)
-    stage2_parse_ileans(A)
-    write_report(A)
-    stage3_join(A)
-    assign_taxonomy(A, regions_json)
-    write_report(A)
-    stage4_edges(A)
-    write_report(A)
-    stage5_bedrock(A, regions_json)
-    stage6_semantics(A)
-    write_report(A)
-    stage7_text(A)
-    stage7b_empirical(A)
-    stage8_time(A)
-    write_report(A)
-    stage9_layout(A)
-    write_report(A)
-    stage10_write(A, regions_json)
+    try:
+        stage1_freshness(A)
+        stage2_parse_ileans(A)
+        stage3_join(A)
+        assign_taxonomy(A, regions_json)
+        stage4_edges(A)
+        stage5_bedrock(A, regions_json)
+        stage6_semantics(A)
+        stage7_text(A)
+        stage7b_empirical(A)
+        stage8_time(A)
+        stage9_layout(A)
+        stage10_write(A, regions_json)
+    finally:
+        write_report(A)
     return A
 
 
