@@ -566,6 +566,59 @@ theorem hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived {
     by ring,
     ⟨by linarith [hdiff.1], by linarith [hdiff.2]⟩⟩
 
+/-- **Derived `1S–6P` doublet decompositions around the Ritz sum and relativistic
+    cascade excess over the `35/72` Bohr baseline.**
+    Proves `scaledBinding x 0 1 - scaledBinding x 4 2 = (transition12 x + transition26 x) + hdirac_w6_fineStructure6P x / 3`
+    and `scaledBinding x 0 1 - scaledBinding x 5 1 = (transition12 x + transition26 x) - 2 * hdirac_w6_fineStructure6P x / 3`,
+    proves `(transition12 x + transition26 x) - 35 / 72 = (transition12 x - 3 / 8) + (transition26 x - 1 / 9)`,
+    and encloses `(transition12 x + transition26 x) - 35 / 72` in
+    `[6589823 / 10 ^ 12, 6589827 / 10 ^ 12]` across `couplingBox x`. -/
+theorem hdirac_w30_cascade_sum_bohr_excess_and_individual_1s_6p_centroid_decomposition_matches_derived
+    {x : ℝ} (hx : couplingBox x) :
+    scaledBinding x 0 1 - scaledBinding x 4 2 =
+      (transition12 x + transition26 x) + hdirac_w6_fineStructure6P x / 3 ∧
+    scaledBinding x 0 1 - scaledBinding x 5 1 =
+      (transition12 x + transition26 x) - 2 * hdirac_w6_fineStructure6P x / 3 ∧
+    (transition12 x + transition26 x) - 35 / 72 =
+      (transition12 x - 3 / 8) + (transition26 x - 1 / 9) ∧
+    (transition12 x + transition26 x) - 35 / 72 ∈
+      Set.Icc (6589823 / 10 ^ 12 : ℝ) (6589827 / 10 ^ 12) := by
+  have h12_ex := Set.mem_Icc.mp
+    (hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived hx).2.2.2
+  have h26_ex := Set.mem_Icc.mp
+    (hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived hx).2.2.2
+  refine ⟨by unfold transition12 transition26 hdirac_w6_fineStructure6P; ring,
+    by unfold transition12 transition26 hdirac_w6_fineStructure6P; ring,
+    by ring,
+    ⟨by linarith [h12_ex.1, h26_ex.1], by linarith [h12_ex.2, h26_ex.2]⟩⟩
+
+/-- **Derived `1S`, `2S`, and `6P`-centroid relativistic binding excesses over their
+    Schrödinger–Bohr limits `1/2`, `1/8`, `1/72` and `36 B(6P) - B(1S)` identity.**
+    Proves `36 * ((scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3) - scaledBinding x 0 1 = 36 * ((scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 - 1 / 72) - (scaledBinding x 0 1 - 1 / 2)`,
+    and encloses `scaledBinding x 0 1 - 1 / 2` in `[6656596 / 10 ^ 12, 6656597 / 10 ^ 12]`,
+    `scaledBinding x 1 1 - 1 / 8` in `[2080189 / 10 ^ 12, 2080190 / 10 ^ 12]`, and
+    `(scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 - 1 / 72` in
+    `[66770 / 10 ^ 12, 66772 / 10 ^ 12]` across `couplingBox x`. -/
+theorem hdirac_w30_level_bohr_excesses_and_six_p_scaling_excess_matches_derived {x : ℝ}
+    (hx : couplingBox x) :
+    36 * ((scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3) - scaledBinding x 0 1 =
+      36 * ((scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 - 1 / 72) -
+        (scaledBinding x 0 1 - 1 / 2) ∧
+    scaledBinding x 0 1 - 1 / 2 ∈
+      Set.Icc (6656596 / 10 ^ 12 : ℝ) (6656597 / 10 ^ 12) ∧
+    scaledBinding x 1 1 - 1 / 8 ∈
+      Set.Icc (2080189 / 10 ^ 12 : ℝ) (2080190 / 10 ^ 12) ∧
+    (scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 - 1 / 72 ∈
+      Set.Icc (66770 / 10 ^ 12 : ℝ) (66772 / 10 ^ 12) := by
+  have h1 := oneS_binding_bounds hx
+  have h2 := twoS_binding_bounds hx
+  have h6p := Set.mem_Icc.mp
+    (hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived hx).2.2.1
+  refine ⟨by ring,
+    ⟨by linarith [h1.1], by linarith [h1.2]⟩,
+    ⟨by linarith [h2.1], by linarith [h2.2]⟩,
+    ⟨by linarith [h6p.1], by linarith [h6p.2]⟩⟩
+
 #check transitionRatio_bounds
 #check centroid_scale_cancels
 #check radial_transition12_matches_derived
@@ -583,6 +636,8 @@ theorem hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived {
 #check hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived
 #check hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived
 #check hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived
+#check hdirac_w30_cascade_sum_bohr_excess_and_individual_1s_6p_centroid_decomposition_matches_derived
+#check hdirac_w30_level_bohr_excesses_and_six_p_scaling_excess_matches_derived
 example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
   apply alpha_envelope_in_couplingBox <;> norm_num
 
@@ -603,6 +658,8 @@ assert_pure_kernel hdirac_w22_one_s_six_p_doublet_transitions_and_splitting_matc
 assert_pure_kernel hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived
 assert_pure_kernel hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived
 assert_pure_kernel hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived
+assert_pure_kernel hdirac_w30_cascade_sum_bohr_excess_and_individual_1s_6p_centroid_decomposition_matches_derived
+assert_pure_kernel hdirac_w30_level_bohr_excesses_and_six_p_scaling_excess_matches_derived
 end PhysProof.CoulombDirac
 
 

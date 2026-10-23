@@ -579,6 +579,68 @@ theorem ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_
         partial_contrast, aharonov_bohm_phase_ratio_value]
     norm_num
 
+/-- Derived four-outcome joint cross-collision inner product (`1/4`) between `coherentControl`
+and `classicalControl`, correlation determinant `P(0,0) P(1,1) - P(0,1) P(1,0) = 6/25` for
+`coherentControl` versus `0` for `classicalControl`, and `TestablePrediction.isConsistent`
+witness. -/
+theorem ab_chan_s1008_joint_cross_collision_and_correlation_determinant_matches_derived :
+    (jointReadout.measure coherentControl (0, 0) : ℝ) *
+        (jointReadout.measure classicalControl (0, 0) : ℝ) +
+      (jointReadout.measure coherentControl (0, 1) : ℝ) *
+        (jointReadout.measure classicalControl (0, 1) : ℝ) +
+      (jointReadout.measure coherentControl (1, 0) : ℝ) *
+        (jointReadout.measure classicalControl (1, 0) : ℝ) +
+      (jointReadout.measure coherentControl (1, 1) : ℝ) *
+        (jointReadout.measure classicalControl (1, 1) : ℝ) = 1 / 4 ∧
+    (jointReadout.measure coherentControl (0, 0) : ℝ) *
+        (jointReadout.measure coherentControl (1, 1) : ℝ) -
+      (jointReadout.measure coherentControl (0, 1) : ℝ) *
+        (jointReadout.measure coherentControl (1, 0) : ℝ) = 6 / 25 ∧
+    (jointReadout.measure classicalControl (0, 0) : ℝ) *
+        (jointReadout.measure classicalControl (1, 1) : ℝ) -
+      (jointReadout.measure classicalControl (0, 1) : ℝ) *
+        (jointReadout.measure classicalControl (1, 0) : ℝ) = 0 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [coherent_joint_probability (0, 0), coherent_joint_probability (0, 1),
+        coherent_joint_probability (1, 0), coherent_joint_probability (1, 1),
+        classical_joint_probability (0, 0), classical_joint_probability (0, 1),
+        classical_joint_probability (1, 0), classical_joint_probability (1, 1)]
+    norm_num
+  · rw [coherent_joint_probability (0, 0), coherent_joint_probability (0, 1),
+        coherent_joint_probability (1, 0), coherent_joint_probability (1, 1)]
+    norm_num
+  · rw [classical_joint_probability (0, 0), classical_joint_probability (0, 1),
+        classical_joint_probability (1, 0), classical_joint_probability (1, 1)]
+    norm_num
+
+/-- Derived two-port harmonic mean (`288/625`), symmetrized odds difference
+(`P(0)/P(1) - P(1)/P(0) = 175/144`), symmetrized odds sum (`337/144 * aharonov_bohm_phase_ratio.value`),
+and interval membership of `aharonov_bohm_phase_ratio.value`. -/
+theorem ab_chan_s1008_port_harmonic_mean_and_symmetrized_odds_matches_derived :
+    2 / (1 / (portReadout.measure coherentControl.traceRight 0 : ℝ) +
+      1 / (portReadout.measure coherentControl.traceRight 1 : ℝ)) = 288 / 625 ∧
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) /
+        (portReadout.measure coherentControl.traceRight 1 : ℝ) -
+      (portReadout.measure coherentControl.traceRight 1 : ℝ) /
+        (portReadout.measure coherentControl.traceRight 0 : ℝ) = 175 / 144 ∧
+    (portReadout.measure coherentControl.traceRight 0 : ℝ) /
+        (portReadout.measure coherentControl.traceRight 1 : ℝ) +
+      (portReadout.measure coherentControl.traceRight 1 : ℝ) /
+        (portReadout.measure coherentControl.traceRight 0 : ℝ) =
+      (337 / 144) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  refine ⟨?_, ?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · rw [control_port_probability 0, control_port_probability 1]
+    norm_num
+  · rw [control_port_probability 0, control_port_probability 1]
+    norm_num
+  · rw [control_port_probability 0, control_port_probability 1,
+        aharonov_bohm_phase_ratio_value]
+    norm_num
+
 #check ab_port_imbalance_contrast_matches_derived
 #check ab_joint_correlation_excess_matches_derived
 #check ab_chan_w6_both_ports_dilation_agreement_matches_derived
@@ -593,6 +655,8 @@ theorem ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_
 #check ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived
 #check ab_chan_s1004_joint_euclidean_distance_and_linear_entropy_ratio_matches_derived
 #check ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_derived
+#check ab_chan_s1008_joint_cross_collision_and_correlation_determinant_matches_derived
+#check ab_chan_s1008_port_harmonic_mean_and_symmetrized_odds_matches_derived
 
 assert_pure_kernel portReadout
 assert_pure_kernel control_path_matrix
@@ -623,6 +687,8 @@ assert_pure_kernel ab_chan_s1000_port_collision_purity_and_linear_entropy_defici
 assert_pure_kernel ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived
 assert_pure_kernel ab_chan_s1004_joint_euclidean_distance_and_linear_entropy_ratio_matches_derived
 assert_pure_kernel ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_derived
+assert_pure_kernel ab_chan_s1008_joint_cross_collision_and_correlation_determinant_matches_derived
+assert_pure_kernel ab_chan_s1008_port_harmonic_mean_and_symmetrized_odds_matches_derived
 
 #check coherentControl
 #check classicalControl

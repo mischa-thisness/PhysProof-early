@@ -693,6 +693,110 @@ theorem qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityA]
 
+/-- Evaluates the exact three-outcome raw detector probabilities (`703 / 2000`, `297 / 2000`,
+`1 / 2`, summing to `1`) of `lossy (targetPOVM targetB targetB_norm) fairHalf` on the setting-B
+center ensemble density, together with its retained-yes excess `203 / 2000` over `halfDensity`
+under `fairHalf`, paired with `qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]`
+and `QDPhotonicObjectivityTestB`. -/
+theorem qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived :
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity (some true) : ℝ)) = 703 / 2000 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity (some false) : ℝ)) = 297 / 2000 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity none : ℝ)) = 1 / 2 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity (some true) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity (some false) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity none : ℝ)) = 1 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity (some true) : ℝ)) -
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some true) : ℝ)) = 203 / 2000 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hp :
+      yesProbability (targetPOVM targetB targetB_norm)
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity = 703 / 1000 := by
+    change acceptance targetB targetB_norm
+      (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+        qd_den_w7_centerMem).toDensity = 703 / 1000
+    rw [(interval_density_control _ qd_den_w7_centerMem).2.1]
+    norm_num [qdPhotonicBranchingFidelityB]
+  have hst :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity (some true) : ℝ)) = 703 / 2000 := by
+    rw [loss_yes, hp]
+    norm_num [fairHalf]
+  have hsf :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity (some false) : ℝ)) = 297 / 2000 := by
+    rw [loss_no, hp]
+    norm_num [fairHalf]
+  have hnone :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity none : ℝ)) = 1 / 2 := by
+    rw [loss_discard, hp]
+    norm_num [fairHalf]
+  have hhalf_p : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1 / 2 :=
+    half_acceptance
+  have hhalf_st :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+        (some true) : ℝ)) = 1 / 4 := by
+    rw [loss_yes, hhalf_p]
+    norm_num [fairHalf]
+  refine ⟨hst, hsf, hnone, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hst, hsf, hnone]
+    norm_num
+  · rw [hst, hhalf_st]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Proves that the threshold retained-count probabilities `k ∈ {3, 4, 5}` under `fairHalf` sum to
+`1 / 2` on any state `ρ`, evaluates the 5-attempt selective-retention acceptance gain
+`5616867 / 16000000` and retained-no suppression `49 / 200` of `biasedRetention` relative to
+`fairHalf` on `halfDensity`, and pairs with `qdPhotonicBranchingFidelityA` 1σ consistency
+`[857/1000, 861/1000]` and `QDPhotonicObjectivityTestA`. -/
+theorem qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived
+    (ρ : MState (Fin 6 → Bool)) :
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 3 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 4 +
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 5 = 1 / 2 ∧
+    acceptFive ((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity) -
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) =
+      5616867 / 16000000 ∧
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some false) : ℝ)) -
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      (some false) : ℝ)) = 49 / 200 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hhi := qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived ρ
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1 / 2 := half_acceptance
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [hhi.2.1, hhi.2.2.1, hhi.2.2.2.1]
+    norm_num
+  · rw [unfair_half_control.1, fair_half_control.1]
+    norm_num
+  · rw [loss_no, loss_no, hp]
+    norm_num [fairHalf, biasedRetention]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
@@ -709,6 +813,8 @@ theorem qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
 #check qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
 #check qd_att_w26_half_biased_raw_outcomes_and_conservation_matches_derived
 #check qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
+#check qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived
+#check qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived
 example :
     retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
   qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
@@ -741,4 +847,6 @@ assert_pure_kernel qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gap
 assert_pure_kernel qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
 assert_pure_kernel qd_att_w26_half_biased_raw_outcomes_and_conservation_matches_derived
 assert_pure_kernel qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
+assert_pure_kernel qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived
+assert_pure_kernel qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge

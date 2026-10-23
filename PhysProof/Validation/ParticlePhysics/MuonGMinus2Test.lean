@@ -997,6 +997,69 @@ theorem mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matc
   · rw [Set.mem_Icc, hsm]
     constructor <;> linarith [h1.1, h1.2]
 
+/-- **Derived 2-loop muon post-Schwinger gyromagnetic shift `[805620 × 10⁻¹¹, 829620 × 10⁻¹¹]`
+    and exact FNAL/SM anomaly and gyromagnetic midpoints.**
+    Proves `g(a_μ^{(2)}) - g(α/(2π)) = 2 (C₂ + C₂^{mass}(μ/e)) (α/π)²`, encloses this
+    gyromagnetic shift in `[805620 / 10 ^ 11, 829620 / 10 ^ 11]`, evaluates the exact
+    FNAL/SM midpoint `(a_μ^FNAL + a_μ^SM) / 2 = 233183869 / (2 * 10 ^ 11)` and its
+    `g`-factor `200233183869 / 10 ^ 11`, and conjoins `MuonGMinus2Test` consistency. -/
+theorem mg2_w30_two_loop_post_schwinger_gyromagnetic_shift_and_fnal_sm_midpoint_matches_derived :
+    eg2_electronGFactor mg2_w6_muonTwoLoopSum -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) =
+      2 * ((qedTwoLoopCoeff + mg2_w6_muonMassDepTwoLoopCoeff : ℝ) *
+        (alphaCODATA2022 / Real.pi) ^ 2) ∧
+    eg2_electronGFactor mg2_w6_muonTwoLoopSum -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) ∈
+      Set.Icc (805620 / 10 ^ 11 : ℝ) (829620 / 10 ^ 11) ∧
+    ((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2 =
+      233183869 / (2 * 10 ^ 11) ∧
+    eg2_electronGFactor (((muon_amu_fnal.value : ℝ) + muon_amu_sm.value) / 2) =
+      200233183869 / 10 ^ 11 ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  have hmu := Set.mem_Icc.mp
+    mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived.2.2.1
+  have h1 := schwinger_term_in_band
+  refine ⟨by unfold eg2_electronGFactor mg2_w6_muonTwoLoopSum; ring, ?_,
+    by simp [muon_amu_fnal, muon_amu_sm]; norm_num,
+    by unfold eg2_electronGFactor; simp [muon_amu_fnal, muon_amu_sm]; norm_num,
+    muonGMinus2Test_consistent⟩
+  unfold eg2_electronGFactor
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hmu.1, hmu.2, h1.1, h1.2]
+
+/-- **Derived muon-minus-electron 2-loop gyromagnetic splitting
+    `[1178080 × 10⁻¹¹, 1182180 × 10⁻¹¹]` and exact 1σ / 3σ FNAL–SM separation margins.**
+    Proves `g(a_μ^{(2)}) - g(a_e^{(2)}) = 2 C₂^{mass}(μ/e) (α/π)²`, encloses this
+    gyromagnetic splitting in `[1178080 / 10 ^ 11, 1182180 / 10 ^ 11]`, evaluates the
+    exact 1σ separation `184 / 10 ^ 11` and 3σ separation `54 / 10 ^ 11` between
+    `muon_amu_fnal` and `muon_amu_sm`, and conjoins `muon_amu_sm.disjointFrom muon_amu_fnal`. -/
+theorem mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separation_matches_derived :
+    eg2_electronGFactor mg2_w6_muonTwoLoopSum -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      2 * ((mg2_w6_muonMassDepTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∧
+    eg2_electronGFactor mg2_w6_muonTwoLoopSum -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (1178080 / 10 ^ 11 : ℝ) (1182180 / 10 ^ 11) ∧
+    ((muon_amu_fnal.value : ℝ) - muon_amu_fnal.uncertainty) -
+      ((muon_amu_sm.value : ℝ) + muon_amu_sm.uncertainty) = 184 / 10 ^ 11 ∧
+    ((muon_amu_fnal.value : ℝ) - 3 * muon_amu_fnal.uncertainty) -
+      ((muon_amu_sm.value : ℝ) + 3 * muon_amu_sm.uncertainty) = 54 / 10 ^ 11 ∧
+    muon_amu_sm.disjointFrom muon_amu_fnal := by
+  have hmu := Set.mem_Icc.mp
+    mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived.2.2.1
+  have he := two_loop_sum_in_band
+  refine ⟨by unfold eg2_electronGFactor mg2_w6_muonTwoLoopSum; ring, ?_,
+    by simp [muon_amu_fnal, muon_amu_sm]; norm_num,
+    by simp [muon_amu_fnal, muon_amu_sm]; norm_num,
+    muon_gminus2_tension⟩
+  unfold eg2_electronGFactor
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hmu.1, hmu.2, he.1, he.2]
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
 #check mg2_w6_muonMassDepTwoLoopCoeff
@@ -1013,6 +1076,8 @@ theorem mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matc
 #check mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived
 #check mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matches_derived
 #check mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived
+#check mg2_w30_two_loop_post_schwinger_gyromagnetic_shift_and_fnal_sm_midpoint_matches_derived
+#check mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separation_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
@@ -1028,6 +1093,8 @@ assert_pure_kernel mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic
 assert_pure_kernel mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived
 assert_pure_kernel mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matches_derived
 assert_pure_kernel mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived
+assert_pure_kernel mg2_w30_two_loop_post_schwinger_gyromagnetic_shift_and_fnal_sm_midpoint_matches_derived
+assert_pure_kernel mg2_w30_muon_electron_gyromagnetic_two_loop_gap_and_three_sigma_separation_matches_derived
 
 end PhysProof
 

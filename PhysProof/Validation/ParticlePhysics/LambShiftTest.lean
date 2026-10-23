@@ -998,6 +998,74 @@ theorem lamb_w26_one_loop_vs_two_term_experiment_residuals_and_shift_matches_der
   rw [Set.mem_Icc, hmeas]
   constructor <;> linarith [h2S.1, h2S.2]
 
+/-- **Derived positive `2S` radiative sum `lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz`
+    in `[1069, 1076.5]` MHz and net screening-minus-`2P_{1/2}` isolation.**
+    Proves `lamb_w6_twoTerm2S2P_MHz - (lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz) = lambShiftUehling2S_MHz - lambShift2P12_MHz`
+    and `(lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz) - lambShiftLeadingOrder_MHz = -lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz`,
+    encloses `lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz` in `[1069, 2153 / 2]` MHz
+    and `-lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz` in `[34, 71 / 2]` MHz, and
+    conjoins `LambShiftTest` and `LambShiftQedPredictionTest` consistency. -/
+theorem lamb_w30_self_energy_plus_bbf_and_net_screening_isolation_matches_derived :
+    lamb_w6_twoTerm2S2P_MHz -
+      (lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz) =
+      lambShiftUehling2S_MHz - lambShift2P12_MHz ∧
+    (lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz) -
+      lambShiftLeadingOrder_MHz =
+      -lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz ∧
+    lambShiftSelfEnergy2S_MHz + lamb_w6_bbfShift2S_MHz ∈
+      Set.Icc (1069 : ℝ) (2153 / 2) ∧
+    -lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_MHz ∈
+      Set.Icc (34 : ℝ) (71 / 2) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftTest) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftQedPredictionTest) := by
+  have h14 := lamb_w14_four_piece_two_term_decomposition_matches_derived.1
+  have hdecomp := lamb_shift_uehling_decomposition_matches_derived
+  have hueh := Set.mem_Icc.mp hdecomp.2.1
+  have hse := Set.mem_Icc.mp hdecomp.2.2
+  have hbbf := Set.mem_Icc.mp lamb_w6_bbf_relativistic_shift_matches_derived.1
+  refine ⟨by linarith [h14], by linarith [hdecomp.1], ?_, ?_,
+    lambShiftTest_consistent, lambShiftQedPredictionTest_consistent⟩
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hse.1, hse.2, hbbf.1, hbbf.2]
+  · rw [Set.mem_Icc]
+    constructor <;> linarith [hueh.1, hueh.2, hbbf.1, hbbf.2]
+
+/-- **Derived QED post-leading-order residual `[16.833, 22.833]` MHz, Lundeen–Pipkin
+    post-one-loop residual `[3.845, 10.845]` MHz, and `1057.839` MHz / `27` kHz 3σ overlap.**
+    Proves that subtracting the one-loop residual from the leading-order `2S` residual
+    isolates `-lambShift2P12_MHz`, encloses `(lamb_shift_qed_prediction.value : ℝ) - lambShiftLeadingOrder_MHz`
+    in `[16833 / 1000, 22833 / 1000]` MHz and `(lamb_shift_2s_2p.value : ℝ) - lambShiftOneLoop2S2P_MHz`
+    in `[3845 / 1000, 10845 / 1000]` MHz, evaluates the exact midpoint `1057839 / 1000` MHz
+    and 3σ overlap width `27 / 1000` MHz, and conjoins `lamb_shift_consistent_with_qed`. -/
+theorem lamb_w30_qed_post_leading_order_and_one_loop_residuals_plus_midpoint_matches_derived :
+    ((lamb_shift_qed_prediction.value : ℝ) - lambShiftLeadingOrder_MHz) -
+      ((lamb_shift_qed_prediction.value : ℝ) - lambShiftOneLoop2S2P_MHz) =
+      -lambShift2P12_MHz ∧
+    (lamb_shift_qed_prediction.value : ℝ) - lambShiftLeadingOrder_MHz ∈
+      Set.Icc (16833 / 1000 : ℝ) (22833 / 1000) ∧
+    (lamb_shift_2s_2p.value : ℝ) - lambShiftOneLoop2S2P_MHz ∈
+      Set.Icc (3845 / 1000 : ℝ) (10845 / 1000) ∧
+    ((lamb_shift_2s_2p.value : ℝ) + lamb_shift_qed_prediction.value) / 2 =
+      1057839 / 1000 ∧
+    ((lamb_shift_qed_prediction.value : ℝ) + 3 * lamb_shift_qed_prediction.uncertainty) -
+      ((lamb_shift_2s_2p.value : ℝ) - 3 * lamb_shift_2s_2p.uncertainty) = 27 / 1000 ∧
+    ¬ lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction := by
+  have h2S := lambShiftLeadingOrder_band
+  have h2P := Set.mem_Icc.mp lamb_shift_one_loop_window_matches_derived.1
+  have hmeas : (lamb_shift_2s_2p.value : ℝ) = 1057845 / 1000 := by
+    simp [lamb_shift_2s_2p]
+  have hqed : (lamb_shift_qed_prediction.value : ℝ) = 1057833 / 1000 := by
+    simp [lamb_shift_qed_prediction]
+  refine ⟨by unfold lambShiftOneLoop2S2P_MHz; ring, ?_, ?_,
+    by simp [lamb_shift_2s_2p, lamb_shift_qed_prediction]; norm_num,
+    by simp [lamb_shift_2s_2p, lamb_shift_qed_prediction]; norm_num,
+    lamb_shift_consistent_with_qed⟩
+  · rw [Set.mem_Icc, hqed]
+    constructor <;> linarith [h2S.1, h2S.2]
+  · unfold lambShiftOneLoop2S2P_MHz
+    rw [Set.mem_Icc, hmeas]
+    constructor <;> linarith [h2S.1, h2S.2, h2P.1, h2P.2]
+
 #check lamb_shift_one_loop_window_matches_derived
 #check lamb_shift_uehling_decomposition_matches_derived
 #check lamb_w6_bbfShift2S_MHz
@@ -1014,6 +1082,8 @@ theorem lamb_w26_one_loop_vs_two_term_experiment_residuals_and_shift_matches_der
 #check lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived
 #check lamb_w26_self_energy_plus_2p12_and_uehling_bbf_net_screening_matches_derived
 #check lamb_w26_one_loop_vs_two_term_experiment_residuals_and_shift_matches_derived
+#check lamb_w30_self_energy_plus_bbf_and_net_screening_isolation_matches_derived
+#check lamb_w30_qed_post_leading_order_and_one_loop_residuals_plus_midpoint_matches_derived
 
 assert_pure_kernel lamb_shift_one_loop_window_matches_derived
 assert_pure_kernel lamb_shift_uehling_decomposition_matches_derived
@@ -1029,6 +1099,8 @@ assert_pure_kernel lamb_w22_pure_2s_two_term_and_2p12_isolation_matches_derived
 assert_pure_kernel lamb_w22_two_term_residuals_and_experiment_theory_difference_matches_derived
 assert_pure_kernel lamb_w26_self_energy_plus_2p12_and_uehling_bbf_net_screening_matches_derived
 assert_pure_kernel lamb_w26_one_loop_vs_two_term_experiment_residuals_and_shift_matches_derived
+assert_pure_kernel lamb_w30_self_energy_plus_bbf_and_net_screening_isolation_matches_derived
+assert_pure_kernel lamb_w30_qed_post_leading_order_and_one_loop_residuals_plus_midpoint_matches_derived
 
 end PhysProof
 

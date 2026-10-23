@@ -400,6 +400,96 @@ theorem pw_povm_w26_symmetric_eighth_turn_contrast_and_sixth_turn_v_complement_m
     rw [sixthTurn_conditional_H, sixthTurn_conditional_H, Real.sin_pi_div_two_sub]
     linarith [Real.sin_sq_add_cos_sq θ]
 
+/-- **Derived `sixthTurn` branch-bias law `1 - 2 P_H(θ) = (1/2)(cos²θ - sin²θ)`, special-angle evaluations at `0, π/6, π/3, π/2`, and Moreva visibility witness.**
+    Proves that `1 - 2 * conditional sixthTurn θ false 0 (stateDensity singlet singlet_normalized) = (1/2) * (cos²θ - sin²θ)`
+    for all `θ : ℝ`, evaluates the exact bias at `θ = 0` (`1/2`), `π/6` (`1/4`), `π/3` (`-1/4`), and `π/2` (`-1/2`),
+    and certifies that `1 - conditional sixthTurn 0 false 0 (stateDensity singlet singlet_normalized) = 3/4`
+    lies in `moreva_2014_external_visibility.interval` alongside `Moreva2014ExternalVisibilityTest` consistency. -/
+theorem pw_povm_w30_sixth_turn_branch_bias_and_special_angles_matches_derived :
+    (∀ θ : ℝ,
+      1 - 2 * conditional sixthTurn θ false 0 (stateDensity singlet singlet_normalized) =
+        (1 / 2) * (Real.cos θ ^ 2 - Real.sin θ ^ 2)) ∧
+    1 - 2 * conditional sixthTurn 0 false 0 (stateDensity singlet singlet_normalized) = 1 / 2 ∧
+    1 - 2 * conditional sixthTurn (Real.pi / 6) false 0 (stateDensity singlet singlet_normalized) =
+      1 / 4 ∧
+    1 - 2 * conditional sixthTurn (Real.pi / 3) false 0 (stateDensity singlet singlet_normalized) =
+      -(1 / 4) ∧
+    1 - 2 * conditional sixthTurn (Real.pi / 2) false 0 (stateDensity singlet singlet_normalized) =
+      -(1 / 2) ∧
+    1 - conditional sixthTurn 0 false 0 (stateDensity singlet singlet_normalized) ∈
+      moreva_2014_external_visibility.interval ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) := by
+  have hs987 := pw_povm_s987_sixth_turn_extrema_and_lower_bound_matches_derived 0 false
+  have hw18 := pw_povm_w18_sixth_turn_and_third_turn_conditional_and_joint_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, moreva2014ExternalVisibilityTest_consistent⟩
+  · intro θ
+    rw [sixthTurn_conditional_H]
+    linarith [Real.sin_sq_add_cos_sq θ]
+  · rw [hs987.1]
+    norm_num
+  · rw [hw18.1]
+    norm_num
+  · rw [hw18.2.1]
+    norm_num
+  · rw [hs987.2.1]
+    norm_num
+  · rw [hs987.1]
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    simp [moreva_2014_external_visibility]
+    norm_num
+
+/-- **Derived `symmetric 0` unit contrast, Pythagorean contrast sum at `(π/12, π/6)`, and `3/4` squared-contrast sum for `(symmetric (π/8), sixthTurn)`.**
+    Proves that `symmetric 0` achieves unit contrast `1`, that the squared contrasts of
+    `symmetric (π/12)` (`3/4`) and `symmetric (π/6)` (`1/4`) sum to `1`, and that the squared contrasts
+    of `symmetric (π/8)` (`1/2`) and `sixthTurn` (`1/4`) sum to `3/4 ∈ moreva_2014_external_visibility.interval`,
+    alongside `PageWoottersQMCeilingTest` consistency. -/
+theorem pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived :
+    readoutContrast (fun θ => conditional (symmetric 0) θ false 0
+      (stateDensity singlet singlet_normalized)) = 1 ∧
+    (readoutContrast (fun θ => conditional (symmetric (Real.pi / 12)) θ false 0
+      (stateDensity singlet singlet_normalized))) ^ 2 +
+      (readoutContrast (fun θ => conditional (symmetric (Real.pi / 6)) θ false 0
+        (stateDensity singlet singlet_normalized))) ^ 2 = 1 ∧
+    (readoutContrast (fun θ => conditional (symmetric (Real.pi / 8)) θ false 0
+      (stateDensity singlet singlet_normalized))) ^ 2 +
+      (readoutContrast (fun θ => conditional sixthTurn θ false 0
+        (stateDensity singlet singlet_normalized))) ^ 2 = 3 / 4 ∧
+    (readoutContrast (fun θ => conditional (symmetric (Real.pi / 8)) θ false 0
+      (stateDensity singlet singlet_normalized))) ^ 2 +
+      (readoutContrast (fun θ => conditional sixthTurn θ false 0
+        (stateDensity singlet singlet_normalized))) ^ 2 ∈
+      moreva_2014_external_visibility.interval ∧
+    readoutContrast (fun θ => conditional (symmetric 0) θ false 0
+      (stateDensity singlet singlet_normalized)) ∈ page_wootters_qm_ceiling.interval ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  have hsym0 : readoutContrast (fun θ => conditional (symmetric 0) θ false 0
+      (stateDensity singlet singlet_normalized)) = 1 := by
+    rw [(pw_povm_s987_sharp_ceiling_and_symmetric_jitter_matches_derived 0 (by simp)).2.1]
+    simp
+  have h12 := pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived.2.1
+  have h6 := pw_povm_w18_symmetric_jitter_special_angles_and_noisy_complement_matches_derived.1
+  have h8 := pw_povm_w26_symmetric_eighth_turn_contrast_and_sixth_turn_v_complement_matches_derived.2.1
+  have hsum34 :
+      (readoutContrast (fun θ => conditional (symmetric (Real.pi / 8)) θ false 0
+        (stateDensity singlet singlet_normalized))) ^ 2 +
+      (readoutContrast (fun θ => conditional sixthTurn θ false 0
+        (stateDensity singlet singlet_normalized))) ^ 2 = 3 / 4 := by
+    rw [h8, sixthTurn_contrast]
+    norm_num
+  refine ⟨hsym0, ?_, hsum34, ?_, ?_, pageWoottersQMCeilingTest_consistent⟩
+  · rw [h12, h6]
+    norm_num
+  · rw [hsum34]
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    simp [moreva_2014_external_visibility]
+    norm_num
+  · rw [hsym0]
+    unfold Measurement.interval
+    rw [Set.mem_Icc]
+    simp [page_wootters_qm_ceiling]
+
 #check sixthTurn_contrast
 #check readout_does_not_identify_clock_noise
 #check pw_povm_moment_contrast_matches_derived
@@ -416,6 +506,8 @@ theorem pw_povm_w26_symmetric_eighth_turn_contrast_and_sixth_turn_v_complement_m
 #check pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived
 #check pw_povm_w26_third_turn_joint_and_noisy_sharp_probabilities_matches_derived
 #check pw_povm_w26_symmetric_eighth_turn_contrast_and_sixth_turn_v_complement_matches_derived
+#check pw_povm_w30_sixth_turn_branch_bias_and_special_angles_matches_derived
+#check pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived
 
 assert_pure_kernel attained_extrema
 assert_pure_kernel contrast_eq_moment
@@ -437,7 +529,10 @@ assert_pure_kernel pw_povm_w22_sixth_turn_sharp_interpolation_and_noisy_sixth_tu
 assert_pure_kernel pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived
 assert_pure_kernel pw_povm_w26_third_turn_joint_and_noisy_sharp_probabilities_matches_derived
 assert_pure_kernel pw_povm_w26_symmetric_eighth_turn_contrast_and_sixth_turn_v_complement_matches_derived
+assert_pure_kernel pw_povm_w30_sixth_turn_branch_bias_and_special_angles_matches_derived
+assert_pure_kernel pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived
 
 end
 
 end PhysProof.PageWoottersClockPOVMBridge
+
