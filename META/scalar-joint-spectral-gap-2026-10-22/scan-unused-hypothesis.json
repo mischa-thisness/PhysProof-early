@@ -1,0 +1,24 @@
+{
+  "generated": "2026-10-23T03:15:47.615487+00:00",
+  "findings": [
+    {
+      "name": "vacuum_sector_above_threshold_zero",
+      "file": "META/scalar-joint-spectral-gap-2026-10-22/scratch/scan-inputs/ScalarJointSpectralGap.lean",
+      "line": 98,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply BorelPVMIsometricCompression.compress_proj_eq_zero     (ambientPVM m 0) (realizationLinearIsometry (MassShellLorentz.measure m) 0)     (ambient_prese"
+    }
+  ],
+  "stats": {
+    "total_findings": 1,
+    "findings_with_3plus": 0,
+    "high_confidence": 0,
+    "low_confidence": 1,
+    "high_confidence_3plus": 0
+  }
+}
