@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "author": "Codex Poisson spatial worker",
+  "session": 1013,
+  "task": "poisson-spatial-2026-10-23",
+  "base_commit": "28e2ad5582ab7ab6ed1c64ef2e23b7bf114572f7",
+  "dependency_task": "poisson-sprinkling-2026-10-23",
+  "branch": "codex/poisson-spatial-law-2026-10-23",
+  "validated_at": "2026-10-23T23:27:06.912678+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+  "source_sha256": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/poisson-spatial-2026-10-23/build-03.log bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatial",
+  "exit_code": 0,
+  "dependency_jobs": 2666,
+  "new_module_seconds": 4.7,
+  "build_log": "META/poisson-spatial-2026-10-23/build-03.log",
+  "build_log_sha256": "5e9e63321d464151594b79a36ea30a05596e0af87c6d659ee2428033da879f80",
+  "build_log_normalization": "Trailing whitespace removed from tracked output; original bytes retained in private logs.",
+  "pure_kernel_assertions": [
+    "positions_independent",
+    "count_independent_positions",
+    "sample_size_law",
+    "countIn_eq_card",
+    "countIn_integrable",
+    "expected_count",
+    "expected_count_pos",
+    "finiteVolume_count_integrable",
+    "expected_count_volume"
+  ],
+  "printed_axioms": {
+    "expected_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_count_volume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "raw_local_logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-01.log",
+      "sha256": "9cf8a824e9ccddb21e4a624ae8475c4b2195b529222ccd0677ebf37b6052d836"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-01.log.exit",
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-01.log.target",
+      "sha256": "0490b5855f40ad8f68f25125240bf6e60fdcac3cfde0b07ea987f4d00545de11"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-02.log",
+      "sha256": "836af75cfc002d8fa3d591c888cfd81c8005f536d9e29aa8dedd3bf31e35a142"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-02.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-02.log.target",
+      "sha256": "0490b5855f40ad8f68f25125240bf6e60fdcac3cfde0b07ea987f4d00545de11"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-03.log",
+      "sha256": "e5556886822f4f73ff3c7b6095073c2159fc284a6707e2bdb192a49139f1fdfc"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-03.log.exit",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/poisson-spatial-law/validation-logs/build-03.log.target",
+      "sha256": "0490b5855f40ad8f68f25125240bf6e60fdcac3cfde0b07ea987f4d00545de11"
+    }
+  ],
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "diagnosis": "Command/doc-comment placement syntax error; expectation proofs already elaborated pure."
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "diagnosis": "All proofs pass; one scoped-Classical style warning."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "diagnosis": "Made cardinality helper decidability explicit; no warnings or errors."
+    }
+  ],
+  "limits": [
+    "Targeted incremental build in private reflink cache, not independent clean replay.",
+    "Counts retain multiplicity; atomless noncollision not proved.",
+    "Subregion Poisson distribution, disjoint-region independence, infinite-spacetime consistency and Lorentz covariance not proved.",
+    "Original opaque sprinkling interface and axioms unchanged. No existing axiom retired.",
+    "Integration and publication pending; registry binds committed receipts to exact submitted HEAD."
+  ]
+}

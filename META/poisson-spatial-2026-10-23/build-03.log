@@ -1,0 +1,17 @@
+ℹ [2488/2666] Replayed PhysProof.Foundations.Pregeometry.PoissonCount
+info: PhysProof/Foundations/Pregeometry/PoissonCount.lean:118:2: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: PhysProof/Foundations/Pregeometry/PoissonCount.lean:156:0: PhysProof.Pregeometry.PoissonCount.regionCountLaw (density volume : ℝ≥0) : Measure ℕ
+info: PhysProof/Foundations/Pregeometry/PoissonCount.lean:264:0: 'PhysProof.Pregeometry.PoissonCount.expected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonCount.lean:265:0: 'PhysProof.Pregeometry.PoissonCount.count_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonCount.lean:266:0: 'PhysProof.Pregeometry.PoissonCount.probability_count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2666/2666] Built PhysProof.Foundations.Pregeometry.PoissonSpatial (4.7s)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatial.lean:74:0: PhysProof.Pregeometry.PoissonSpatial.spatialLaw.{u_1} {X : Type u_1} [MeasurableSpace X] (r : ℝ≥0) (μ : Measure X)
+  [IsProbabilityMeasure μ] : Measure (ℕ × (ℕ → X))
+info: PhysProof/Foundations/Pregeometry/PoissonSpatial.lean:225:0: 'PhysProof.Pregeometry.PoissonSpatial.expected_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatial.lean:226:0: 'PhysProof.Pregeometry.PoissonSpatial.expected_count_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2666 jobs).
