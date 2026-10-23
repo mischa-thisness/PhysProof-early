@@ -1,0 +1,22 @@
+{
+  "reviewer": "axiom_triage_analysis",
+  "status": "mathematical PASS pending assembled compiler validation",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": "ade841f61ff386d944523fcad0d23aaf536221248624f23df6d62a5082f64339",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "37a4db0fb754e640ca24135de81aecd303894f3a210436ab12fba886c6df19a4"
+  },
+  "findings": [
+    "Positive 2pi frequencies match the exact prior coordinate translation.",
+    "Completed sector range is invariant under all positive and negative times before marginal and joint Borel restriction.",
+    "Full lp calculus includes infinite-sector states.",
+    "Complete group equality gives full-domain Stone operator equality for RepresentsBW.",
+    "No locality or spectral-condition premise is used.",
+    "Both original target type texts, the moved phase theorem, and the complete freeScalarField constructor are preserved.",
+    "New interval gap and nonzero vacuum controls are mathematically valid."
+  ],
+  "remaining": [
+    "Compile assembled source",
+    "Update older stale model-debt prose after checked core",
+    "Keep live/public counts separate from worker census"
+  ]
+}
