@@ -10,7 +10,7 @@ phase: 1
 difficulty: easy
 blocks:
 blockedBy: borel_pvm
-desc: Build-gated Stage-0 certificates (s736) — PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: §11 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and §12 added — the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq. s797: the axiom-backed front theorems deleted with tombstones (prop-2026-08-02-004) — spectral_theorem_axiom controls flipped from assert-uses to absence, the spectralPVM_exists_axiom control re-homed to spectralPVM (that axiom survives: live consumer chain found at the fresh grep).
+desc: Build-gated Stage-0 certificates (s736) — PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: §11 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and §12 added — the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq. s797: the axiom-backed front theorems deleted with tombstones (prop-2026-08-02-004) — spectral_theorem_axiom controls flipped from assert-uses to absence, the spectralPVM_exists_axiom control initially re-homed to spectralPVM. The final witness-chain removal replaces that control with the pure universal refutation and a whole-root absence guard.
 relevance: The general-case program supersedes the all-sets spectral axiom pair (not provable in ZFC as quantified, s733 §0) with theorems over BorelPVM. These pins record which foundations are already clean — a regression breaks the build instead of passing silently. Placed at bank time, BEFORE Stage 1, per the ST-A7 template.
 ref: META/spectral-general-case-program-2026-07-23.md, PVMBridge.lean, BorelPVM.lean, PhysProof/Util/AssertNotAxiom.lean
 integrity: 100
@@ -21,9 +21,8 @@ links:
 ---
 # Spectral general-case axiom certificates (Stage 0)
 
-Build-gated pins for the supersession program: what is already clean, what
-still carries the axiom pair, and the positive controls that keep the string
-pins honest.
+Build-gated pins for the supersession program: pure constructions, retained
+refutations, and historical controls documenting the retired axiom chain.
 -/
 
 /- NARRATIVE
@@ -35,23 +34,23 @@ Three groups. (1) The PVMBridge bounded-transform pipeline — resolvent layer,
 gram operator, `gramSqrt` via CFC, the closed-graph domain lemma, the
 transform CLM and its self-adjointness, the energy identities — is the
 Stage-1/2 foundation, and every declaration is pinned clean of BOTH
-PVM-integration axioms AND the bounded spectral existence axiom it will
-supersede. (2) The D5 scalar/polarization layer of `SpectralMeasure.lean` and
+PVM-integration axioms AND the bounded spectral existence axiom it
+superseded. (2) The D5 scalar/polarization layer of `SpectralMeasure.lean` and
 its s736 Borel port (`BorelPVM.lean`) are pinned clean of all four axioms —
-the new layer is certified clean at birth. (3) Positive controls: a
-declaration known to carry each surviving pinned axiom is asserted to USE
-it, so a rename or retirement fails these lines first and forces a re-audit
-of every string pin above — the mechanism that keeps string-matching pins
-from rotting into vacuous truths. (s797, prop-2026-08-02-004: the two
+the new layer is certified clean at birth. (3) Historical positive controls
+asserted that a declaration known to carry each pinned axiom used it.
+Renaming or retiring that axiom forced a re-audit of its string pins.
+These controls were replaced by absence and purity checks as the old chain
+was removed. (s797, prop-2026-08-02-004: the two
 axiom-backed front theorems `bounded_spectral_theorem` and
 `spectral_theorem` were deleted with tombstones; `spectral_theorem_axiom`
 is gone from the environment — its string pins are vacuously green by
-design — and the `spectralPVM_exists_axiom` control re-homed to
-`spectralPVM`, which still rides it.)
+design — and the `spectralPVM_exists_axiom` control initially re-homed to
+`spectralPVM`. The final witness-chain removal retires this control too; the
+universal refutation remains pure, and PhysProof.lean guards whole-root absence.)
 
-The private axioms (`spectralPVM_exists_axiom`, `spectral_theorem_axiom`,
-`integralBounded_indicatorBdd_tendsto_axiom` — the last two since DELETED, s797
-and s905) are invisible to cross-module
+The retired private axioms (`spectralPVM_exists_axiom`, `spectral_theorem_axiom`,
+`integralBounded_indicatorBdd_tendsto_axiom`) are invisible to cross-module
 ident resolution, so their pins use the string-matching command
 (`assert_not_axiom_matching`); the public `weighted_stepFun_L2_convergence`
 is pinned by ident.
@@ -61,10 +60,9 @@ is pinned by ident.
 Before renovating a bridge, the engineers tag every beam that is already
 certified sound, and wire each tag to an alarm: if any tagged beam ever
 starts carrying load from the condemned support pillar, the alarm trips at
-the next inspection instead of the failure surfacing years later. Two beams
-that genuinely DO rest on the condemned pillar are tagged the other way —
-"this one still leans on it" — so that if the pillar is ever quietly renamed
-or removed, those tags scream first and force a re-check of all the others.
+the next inspection. During replacement, separate tags identified beams
+that still depended on the old pillar. As those beams were retired, their
+tags were replaced by checks that the replacement stands independently.
 confidence: 82
 breaks: The alarm fires at build time, not on a schedule; "carrying load" means transitive axiom dependency via collectAxioms — sharper than structural load, with no partial degrees.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -102,18 +100,11 @@ again (the anti-rot policy from the s731 ST-A7 certificates). -/
 -- tombstones (superseded by `boundedBorelPVM_tie` s746 and
 -- `spectral_theoremB` s781, both proved). The controls flip accordingly:
 --
--- (a) `spectralPVM_exists_axiom` SURVIVES (fresh consumer grep found the
--- live chain spectralPVM_exists → spectralPVM → constructSpectralPVM →
--- constructSpectralPVM_domain_scalarMeasure_axiom's statement), so its
--- presence control re-homes to `spectralPVM`, the surviving choose base —
--- keeping every string pin on that axiom below honest.
--- 2026-09-07: the last link of that chain is gone — the terminal axiom was
--- deleted as FALSE. `constructSpectralPVM` now occurs only in the hypothesis
--- of the conditional refutation, so the chain ends in a refutation artifact,
--- not in a claim. The presence control below still passes and still tests
--- something real (spectralPVM genuinely rides the axiom); what changed is the
--- REASON the axiom is retained, which is now weaker than this note recorded.
-assert_uses_axiom_matching spectralPVM uses
+-- (a) The remaining all-sets witness chain has been removed. Whole-root
+-- environment absence is guarded in PhysProof.lean; the Borel construction
+-- and universal domain-characterisation refutation remain pinned pure below.
+assert_pure_kernel PhysProof.domain_secondMoment_characterisation_yields_false
+assert_not_axiom_matching PhysProof.domain_secondMoment_characterisation_yields_false uses
   "PhysProof.spectralPVM_exists_axiom"
 
 -- (b) `spectral_theorem_axiom` is GONE from the environment. The suite now
@@ -291,9 +282,9 @@ assert_not_axiom_matching PhysProof.ProjectionValuedMeasure.toBorelPVM uses
   "PhysProof.spectral_theorem_axiom"
 
 -- Audit trail: the front theorems were deleted s797 (prop-2026-08-02-004);
--- the surviving axiom-backed base's footprint stands in their place, for
--- the record alongside the controls above.
-#print axioms spectralPVM
+-- the stronger universal refutation now stands beside the Borel successor
+-- controls, without depending on any legacy spectral witness.
+#print axioms PhysProof.domain_secondMoment_characterisation_yields_false
 
 /-! ## Group 3 — the Stage-1 supersession pair (s746, withheld since s739)
 
@@ -303,22 +294,9 @@ control pair goes in **when the tie lands, not when the structure does**. A
 structure alone superseded nothing. §10.15 landed the tie this session, so the
 pair goes in now.
 
-Read the two halves together — neither is worth much alone:
-
-* the POSITIVE control at the top of this file asserts that
-  `spectralPVM` **does** ride `spectralPVM_exists_axiom` (re-homed s797 from
-  the deleted `bounded_spectral_theorem`, prop-2026-08-02-004). If that
-  line ever passes silently after a rename, every string pin here is vacuous.
-* the NEGATIVE controls below assert that the replacement —
-  `boundedBorelPVM_tie` and the whole §10.15 chain under it — rides **none**
-  of the four axioms. A construction that quietly re-imported the axiom it
-  claims to supersede would be caught here rather than in a docstring.
-
-**What the pair does not certify.** It does not say the axiom is discharged.
-`boundedBorelPVM_tie` is the *Borel-grade* statement; the axiom is the
-*all-sets* statement, which is not provable in ZFC (bank §0). The pins record
-independence of the construction from the axiom, which is the checkable half
-of "superseded". -/
+The whole-root absence guard records deletion of the legacy all-sets axiom.
+The guards below certify that the genuine Borel construction remains pure.
+They do not turn the deleted all-sets statement into a proved theorem. -/
 
 assert_not_axiom_matching PhysProof.RMKSpectral.boundedBorelPVM_tie uses
   "PhysProof.spectralPVM_exists_axiom"
