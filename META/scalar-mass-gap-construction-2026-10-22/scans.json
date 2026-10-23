@@ -1,0 +1,57 @@
+{
+  "axiom-discharge": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-mass-gap-construction/PhysProof/META/scalar-mass-gap-construction-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "313457df063f1fb66e9d4bf5069cda2d960d0d98e23a1bc510d56df30b51601d"
+  },
+  "conditional-form": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-mass-gap-construction/PhysProof/META/scalar-mass-gap-construction-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "72d3fb6b3a8d698e5c27d1986a682151de1809dc8b91638e0f3344c47ed499fc"
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-mass-gap-construction/PhysProof/META/scalar-mass-gap-construction-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "e85f7d22d73a86ea20666cb8556aa65dde4f390f13ff97324690e47850022845"
+  },
+  "degenerate-witness": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-mass-gap-construction/PhysProof/META/scalar-mass-gap-construction-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "bfa4276bb9cf1d414ef10217b42a7164c7dbf3b44d4c5272b68571394698f32b"
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-mass-gap-construction/PhysProof/META/scalar-mass-gap-construction-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "38323c9cc1cbbae03df4ac64f451b99eb94855ca0bb168ac3e78b0ecda13f36a"
+  }
+}
