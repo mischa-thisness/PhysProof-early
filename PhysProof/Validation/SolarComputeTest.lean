@@ -1078,5 +1078,107 @@ theorem solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches
 assert_pure_kernel solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived
 assert_pure_kernel solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived
 
-end PhysProof
+/-! ## Wave 31 (s1009): Specific per-kilogram solar compute/memory densities & biosphere-surpass energy per op -/
 
+/-- **Derived specific per-kilogram solar Lloyd ceiling, Bekenstein capacity, and Landauer rate densities.**
+    Evaluates the specific solar Margolus–Levitin (Lloyd) rate per kilogram
+    `sunLloydRestEnergyCeiling_ops_per_s / solarMass_kg = (12 / 221) × 10⁵²` ops/(s·kg) inside
+    `[5429 × 10⁴⁷, 5430 × 10⁴⁷]` ops/(s·kg), the specific Bekenstein capacity per kilogram
+    `sunBekensteinCapacity_bits / solarMass_kg = (4 / 221) × 10⁵⁴` bits/kg inside
+    `[1809 × 10⁴⁹, 1810 × 10⁴⁹]` bits/kg, the specific photospheric Landauer rate per kilogram
+    `sunLandauerRate_ops_per_s / solarMass_kg = (23 / 663) × 10¹⁷` ops/(s·kg), and proves that across
+    all `r_sun ∈ sun_landauer_rate_measurement.interval` (`[39 × 10⁴⁴, 99 × 10⁴⁴]` ops/s) the specific
+    rate `r_sun / solarMass_kg` lies in `[19 × 10¹⁴, 50 × 10¹⁴]` ops/(s·kg). -/
+theorem solar_s1009_lloyd_per_kg_matches_derived :
+    InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s /
+      InformationThermodynamics.solarMass_kg =
+      (12 / 221) * 10 ^ 52 ∧
+    InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s /
+      InformationThermodynamics.solarMass_kg ∈
+      Set.Icc (5429 * 10 ^ 47 : ℚ) (5430 * 10 ^ 47 : ℚ) ∧
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.solarMass_kg =
+      (4 / 221) * 10 ^ 54 ∧
+    InformationThermodynamics.sunBekensteinCapacity_bits /
+      InformationThermodynamics.solarMass_kg ∈
+      Set.Icc (1809 * 10 ^ 49 : ℚ) (1810 * 10 ^ 49 : ℚ) ∧
+    InformationThermodynamics.sunLandauerRate_ops_per_s /
+      InformationThermodynamics.solarMass_kg =
+      (23 / 663) * 10 ^ 17 ∧
+    (∀ r_sun ∈ sun_landauer_rate_measurement.interval,
+      r_sun / ((InformationThermodynamics.solarMass_kg : ℚ) : ℝ) ∈
+        Set.Icc (19 * 10 ^ 14 : ℝ) (50 * 10 ^ 14 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s,
+              InformationThermodynamics.solarMass_kg]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s,
+               InformationThermodynamics.solarMass_kg]
+    constructor <;> norm_num
+  · norm_num [InformationThermodynamics.sunBekensteinCapacity_bits,
+              InformationThermodynamics.solarMass_kg]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunBekensteinCapacity_bits,
+               InformationThermodynamics.solarMass_kg]
+    constructor <;> norm_num
+  · norm_num [InformationThermodynamics.sunLandauerRate_ops_per_s,
+              InformationThermodynamics.solarMass_kg]
+  · intro r_sun hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [sun_landauer_rate_measurement] at hr
+    rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.solarMass_kg]
+    push_cast at hr ⊢
+    constructor <;> linarith [hr.1, hr.2]
+
+/-- **Derived biosphere-surpass energy per operation (`11 / (2 × 10²⁰)` J/op) and rest-energy horizon.**
+    Evaluates the nominal photospheric energy per operation at the biosphere-surpass power benchmark
+    `energy_to_surpass_biosphere_measurement.value / biosphere_neuronal_rate_measurement.value = 11 / (2 × 10²⁰)` J/op,
+    evaluates the solar rest-energy horizon at biosphere-surpass power
+    `sunRestEnergy_J / energy_to_surpass_biosphere_measurement.value = (1788 / 55) × 10³⁹` s inside
+    `[3250 × 10³⁷, 3251 × 10³⁷]` s, proves that across all
+    `E_surp ∈ energy_to_surpass_biosphere_measurement.interval` (`[35 × 10⁵, 75 × 10⁵]` W) the ratio
+    `E_surp / biosphere_neuronal_rate_measurement.value` lies in `[35 × 10⁻²¹, 75 × 10⁻²¹]` J/op,
+    and verifies `energy_to_surpass_biosphere_measurement.consistentWith (Set.Icc (35 * 10 ^ 5) (75 * 10 ^ 5))`. -/
+theorem solar_s1009_surpass_power_matches_derived :
+    energy_to_surpass_biosphere_measurement.value /
+      biosphere_neuronal_rate_measurement.value =
+      11 / (2 * 10 ^ 20) ∧
+    InformationThermodynamics.sunRestEnergy_J /
+      energy_to_surpass_biosphere_measurement.value =
+      (1788 / 55) * 10 ^ 39 ∧
+    InformationThermodynamics.sunRestEnergy_J /
+      energy_to_surpass_biosphere_measurement.value ∈
+      Set.Icc (3250 * 10 ^ 37 : ℚ) (3251 * 10 ^ 37 : ℚ) ∧
+    (∀ E_surp ∈ energy_to_surpass_biosphere_measurement.interval,
+      E_surp / ((biosphere_neuronal_rate_measurement.value : ℚ) : ℝ) ∈
+        Set.Icc (35 / 10 ^ 21 : ℝ) (75 / 10 ^ 21 : ℝ)) ∧
+    energy_to_surpass_biosphere_measurement.consistentWith
+      (Set.Icc (35 * 10 ^ 5 : ℝ) (75 * 10 ^ 5 : ℝ)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · norm_num [energy_to_surpass_biosphere_measurement,
+              biosphere_neuronal_rate_measurement]
+  · norm_num [InformationThermodynamics.sunRestEnergy_J,
+              energy_to_surpass_biosphere_measurement]
+  · rw [Set.mem_Icc]
+    simp only [InformationThermodynamics.sunRestEnergy_J,
+               energy_to_surpass_biosphere_measurement]
+    constructor <;> norm_num
+  · intro E_surp hE
+    rw [Measurement.interval, Set.mem_Icc] at hE
+    simp only [energy_to_surpass_biosphere_measurement] at hE
+    rw [Set.mem_Icc]
+    simp only [biosphere_neuronal_rate_measurement]
+    push_cast at hE ⊢
+    constructor <;> linarith [hE.1, hE.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp only [energy_to_surpass_biosphere_measurement]
+    push_cast
+    constructor <;> norm_num
+
+#check solar_s1009_lloyd_per_kg_matches_derived
+#check solar_s1009_surpass_power_matches_derived
+assert_pure_kernel solar_s1009_lloyd_per_kg_matches_derived
+assert_pure_kernel solar_s1009_surpass_power_matches_derived
+
+end PhysProof

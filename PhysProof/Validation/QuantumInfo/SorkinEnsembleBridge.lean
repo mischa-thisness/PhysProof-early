@@ -466,6 +466,44 @@ theorem sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_
     push_cast at hx ⊢
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
+/-- Wave 31 derived two-draw batch scale spread and ratio across `(Bool × Bool)` phase pairs:
+`scaleMean (true, true) - scaleMean (false, false) = 6`,
+`scaleMean (true, true) / scaleMean (false, false) = 2`, and equal half-step increments `3` through
+`(false, true)`, paired with 1σ consistency of `sorkin_kappa_kauten2017` and
+`sorkin_kappa_sinha2010`. -/
+theorem sorkin_ens_w31_scale_spread_matches_derived :
+    (twoDrawBatch (true, true)).scaleMean - (twoDrawBatch (false, false)).scaleMean = 6 ∧
+    (twoDrawBatch (true, true)).scaleMean / (twoDrawBatch (false, false)).scaleMean = 2 ∧
+    (twoDrawBatch (false, true)).scaleMean - (twoDrawBatch (false, false)).scaleMean = 3 ∧
+    (twoDrawBatch (true, true)).scaleMean - (twoDrawBatch (false, true)).scaleMean = 3 ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-31 / 1000000 : ℝ) (31 / 1000000)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-55 / 10000 : ℝ) (183 / 10000)) := by
+  have h23 := sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expectation_matches_derived
+  have h27 := sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, h27.2.2.2.2.2.1, h27.2.2.2.2.2.2⟩
+  · rw [h23.2.1, h23.1]; norm_num
+  · rw [h23.2.1, h23.1]; norm_num
+  · rw [h23.2.2.1, h23.1]; norm_num
+  · rw [h23.2.1, h23.2.2.1]; norm_num
+
+/-- Wave 31 derived single-cycle kappa ratio `(contrastCycle false).kappa / (contrastCycle true).kappa = -2`,
+weighted cancellation `(contrastCycle false).kappa + 2 * (contrastCycle true).kappa = 0`, and pair-scale
+midpoint identity `((contrastCycle false).pairScale + (contrastCycle true).pairScale) / 2 = twoCycles.scaleMean`,
+paired with `SorkinKautenTest` and `SorkinSinhaTest` consistency. -/
+theorem sorkin_ens_w31_cycle_ratios_matches_derived :
+    (contrastCycle false).kappa / (contrastCycle true).kappa = -2 ∧
+    (contrastCycle false).kappa + 2 * (contrastCycle true).kappa = 0 ∧
+    ((contrastCycle false).pairScale + (contrastCycle true).pairScale) / 2 =
+      twoCycles.scaleMean ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have h23 := sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
+  have h27 := sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived
+  refine ⟨?_, ?_, ?_, sorkinKautenTest_consistent, sorkinSinhaTest_consistent⟩
+  · rw [h23.2.1, h23.2.2.1]; norm_num
+  · rw [h23.2.1, h23.2.2.1]; norm_num
+  · rw [h27.1, h27.2.1, averaging_order_counterexample.2.1]; norm_num
+
 #check sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 #check sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 #check sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
@@ -476,6 +514,8 @@ theorem sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_
 #check sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
 #check sorkin_ens_w27_two_draw_residual_means_and_zero_residual_sum_matches_derived
 #check sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived
+#check sorkin_ens_w31_scale_spread_matches_derived
+#check sorkin_ens_w31_cycle_ratios_matches_derived
 assert_pure_kernel sorkin_ens_s989_constant_scale_and_covariance_cancellation_matches_derived
 assert_pure_kernel sorkin_ens_s989_opposite_phase_normalization_and_dual_envelope_matches_derived
 assert_pure_kernel sorkin_ens_w15_two_draw_batch_table_and_regime_split_matches_derived
@@ -486,5 +526,7 @@ assert_pure_kernel sorkin_ens_w23_two_draw_scale_means_and_unbiased_scale_expect
 assert_pure_kernel sorkin_ens_w23_affine_gain_invariance_and_contrast_cycle_kappas_matches_derived
 assert_pure_kernel sorkin_ens_w27_two_draw_residual_means_and_zero_residual_sum_matches_derived
 assert_pure_kernel sorkin_ens_w27_contrast_cycle_scales_and_kauten_sinha_inclusion_matches_derived
+assert_pure_kernel sorkin_ens_w31_scale_spread_matches_derived
+assert_pure_kernel sorkin_ens_w31_cycle_ratios_matches_derived
 
 end PhysProof

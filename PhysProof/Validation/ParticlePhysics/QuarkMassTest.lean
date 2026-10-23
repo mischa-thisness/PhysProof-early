@@ -1134,6 +1134,86 @@ theorem qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_deriv
     simp only [kaon_charged_mass, pion_neutral_mass, pion_charged_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- **Derived heavy-quark (`b, c`) squared Yukawa sum (`[6.30×10⁻⁴, 6.31×10⁻⁴]`), difference
+    (`2(m_b - m_c)(m_b + m_c)/v² ∈ [5.23×10⁻⁴, 5.24×10⁻⁴]`), and `m_b ± m_c` splittings.**
+    Proves the exact identities `y_b² + y_c² = 2 (m_b² + m_c²) / v²` and
+    `y_b² - y_c² = 2 (m_b - m_c)(m_b + m_c) / v²`, encloses `y_b² + y_c²` in
+    `[6.30 × 10⁻⁴, 6.31 × 10⁻⁴]` and `y_b² - y_c²` in `[5.23 × 10⁻⁴, 5.24 × 10⁻⁴]`, evaluates
+    `m_b - m_c = 291 / 100` GeV and `m_b + m_c = 682 / 125` GeV, and conjoins
+    `BottomQuarkMassTest` and `CharmQuarkMassTest` consistency. -/
+theorem qmass_w31_top_yukawa_deficit_matches_derived :
+    (∀ m_b m_c v : ℝ,
+      qmass_w27_treeYukawaCouplingSq m_b v + qmass_w27_treeYukawaCouplingSq m_c v =
+        2 * (m_b ^ 2 + m_c ^ 2) / v ^ 2) ∧
+    (∀ m_b m_c v : ℝ,
+      qmass_w27_treeYukawaCouplingSq m_b v - qmass_w27_treeYukawaCouplingSq m_c v =
+        2 * (m_b - m_c) * (m_b + m_c) / v ^ 2) ∧
+    qmass_w27_treeYukawaCouplingSq bottom_quark_mass.value higgs_vev.value +
+      qmass_w27_treeYukawaCouplingSq charm_quark_mass.value higgs_vev.value ∈
+      Set.Icc (630 / 1000000 : ℝ) (631 / 1000000) ∧
+    qmass_w27_treeYukawaCouplingSq bottom_quark_mass.value higgs_vev.value -
+      qmass_w27_treeYukawaCouplingSq charm_quark_mass.value higgs_vev.value ∈
+      Set.Icc (523 / 1000000 : ℝ) (524 / 1000000) ∧
+    (bottom_quark_mass.value : ℝ) - charm_quark_mass.value = 291 / 100 ∧
+    (bottom_quark_mass.value : ℝ) + charm_quark_mass.value = 682 / 125 ∧
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) := by
+  refine ⟨fun m_b m_c v => by unfold qmass_w27_treeYukawaCouplingSq; ring,
+    fun m_b m_c v => by unfold qmass_w27_treeYukawaCouplingSq; ring,
+    ?_, ?_, ?_, ?_,
+    bottomQuarkMassTest_consistent, charmQuarkMassTest_consistent⟩
+  · unfold qmass_w27_treeYukawaCouplingSq
+    simp only [bottom_quark_mass, charm_quark_mass, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w27_treeYukawaCouplingSq
+    simp only [bottom_quark_mass, charm_quark_mass, higgs_vev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [bottom_quark_mass, charm_quark_mass]; norm_num
+  · simp only [bottom_quark_mass, charm_quark_mass]; norm_num
+
+/-- **Derived kaon valence `(u, s)` and `(d, s)` reduced quark masses (`10098 / 4783` and
+    `8789 / 1964` MeV) and heavy-light recoil shortfall identity.**
+    Proves the exact heavy-light reduced-mass shortfall `m_q - μ(m_q, m_s) = m_q² / (m_q + m_s)`
+    and fourfold reduced-mass identity `(m_q + m_s) - 4 μ(m_q, m_s) = (m_s - m_q)² / (m_q + m_s)`,
+    evaluates the charged-kaon `(u, s)` reduced quark mass `10098 / 4783 ∈ [2.111, 2.112]` MeV and
+    neutral-kaon `(d, s)` reduced quark mass `8789 / 1964 ∈ [4.475, 4.476]` MeV, and conjoins
+    `UpQuarkMassTest`, `DownQuarkMassTest`, and `StrangeQuarkMassTest` consistency. -/
+theorem qmass_w31_kaon_quark_reduced_matches_derived :
+    (∀ m_q m_s : ℝ, m_q + m_s ≠ 0 →
+      m_q - qmass_w23_heavyQuarkReducedMass m_q m_s = m_q ^ 2 / (m_q + m_s)) ∧
+    (∀ m_q m_s : ℝ, m_q + m_s ≠ 0 →
+      (m_q + m_s) - 4 * qmass_w23_heavyQuarkReducedMass m_q m_s =
+        (m_s - m_q) ^ 2 / (m_q + m_s)) ∧
+    qmass_w23_heavyQuarkReducedMass up_quark_mass.value strange_quark_mass.value = 10098 / 4783 ∧
+    qmass_w23_heavyQuarkReducedMass up_quark_mass.value strange_quark_mass.value ∈
+      Set.Icc (2111 / 1000 : ℝ) (2112 / 1000) ∧
+    qmass_w23_heavyQuarkReducedMass down_quark_mass.value strange_quark_mass.value = 8789 / 1964 ∧
+    qmass_w23_heavyQuarkReducedMass down_quark_mass.value strange_quark_mass.value ∈
+      Set.Icc (4475 / 1000 : ℝ) (4476 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_,
+    upQuarkMassTest_consistent, downQuarkMassTest_consistent, strangeQuarkMassTest_consistent⟩
+  · intro m_q m_s hsum
+    unfold qmass_w23_heavyQuarkReducedMass
+    field_simp
+    ring
+  · intro m_q m_s hsum
+    unfold qmass_w23_heavyQuarkReducedMass
+    field_simp
+    ring
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [up_quark_mass, strange_quark_mass]; norm_num
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [up_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [down_quark_mass, strange_quark_mass]; norm_num
+  · unfold qmass_w23_heavyQuarkReducedMass
+    simp only [down_quark_mass, strange_quark_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check qmass_w5_protonValenceMass
 #check qmass_w5_neutronValenceMass
 #check qmass_w5_qcdBindingFraction
@@ -1158,6 +1238,8 @@ theorem qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_deriv
 #check qmass_w27_dashenCorrectedMassSqRatio
 #check qmass_w27_top_bottom_yukawa_couplings_and_unitarity_deficit_matches_derived
 #check qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_derived
+#check qmass_w31_top_yukawa_deficit_matches_derived
+#check qmass_w31_kaon_quark_reduced_matches_derived
 example :
     qmass_w5_protonValenceMass up_quark_mass.value down_quark_mass.value = 902 / 100 :=
   qmass_w5_proton_valence_qcd_binding_matches_derived.1
@@ -1177,5 +1259,7 @@ assert_pure_kernel qmass_w23_gell_mann_okubo_octet_quark_mass_and_chiral_ratio_m
 assert_pure_kernel qmass_w23_heavy_quark_reduced_mass_and_charm_bottom_ratios_matches_derived
 assert_pure_kernel qmass_w27_top_bottom_yukawa_couplings_and_unitarity_deficit_matches_derived
 assert_pure_kernel qmass_w27_light_quark_reduced_mass_and_dashen_chiral_ratio_matches_derived
+assert_pure_kernel qmass_w31_top_yukawa_deficit_matches_derived
+assert_pure_kernel qmass_w31_kaon_quark_reduced_matches_derived
 
 end PhysProof

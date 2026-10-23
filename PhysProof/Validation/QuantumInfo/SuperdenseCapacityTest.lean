@@ -461,6 +461,52 @@ theorem sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matche
     rw [Set.mem_Icc]
     exact ⟨by linarith [hl.1, hb.1, hw.1], by linarith [hl.2, hb.2, hw.2]⟩
 
+/-- Wave 31 derived dyadic logarithm combination `log₂ 6 + log₂ 12 - 2 log₂ 3 = 3`, together with
+the exact `[1658/1000, 1742/1000]` extrapolated capacity band `2 w - b` across
+`barreiro_2008_sdc_capacity.interval` (`[1624/1000, 1636/1000]`) and
+`williams2017_sdc_capacity.interval` (`[1647/1000, 1683/1000]`), paired with
+`Williams2017CapacityTest` consistency. -/
+theorem sdc_cap_w31_log2_sum_and_gap_matches_derived :
+    Real.logb 2 6 + Real.logb 2 12 - 2 * Real.logb 2 3 = 3 ∧
+    (∀ b ∈ barreiro_2008_sdc_capacity.interval,
+      ∀ w ∈ williams2017_sdc_capacity.interval,
+        2 * w - b ∈ Set.Icc (1658 / 1000 : ℝ) (1742 / 1000)) ∧
+    williams2017_sdc_capacity.consistentWith (Set.Icc (1647 / 1000 : ℝ) (1683 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) := by
+  have h23 := sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_band_matches_derived
+  have h27 := sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived
+  refine ⟨?_, ?_, h27.2.2.1, williams2017CapacityTest_consistent⟩
+  · rw [h23.1, h23.2.1, sdc_quantum_theoretical_maximum_value]
+    ring
+  · intro b hb w hw
+    rw [Measurement.interval, Set.mem_Icc] at hb hw
+    simp only [barreiro_2008_sdc_capacity] at hb
+    simp only [williams2017_sdc_capacity] at hw
+    push_cast at hb hw
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hw.1, hb.2], by linarith [hw.2, hb.1]⟩
+
+/-- Wave 31 derived two-bit quantum headroom reduction `(2 - 163/100) - (2 - 1665/1000) = 7/200`
+and headroom ratio `(2 - 1665/1000) / (2 - 163/100) = 67/74` between Barreiro et al. (2008) and
+Williams et al. (2017), paired with `SuperdenseCapacityCertificate`. -/
+theorem sdc_cap_w31_headroom_ratios_matches_derived :
+    ((sdc_quantum_theoretical_maximum.value : ℝ) - (barreiro_2008_sdc_capacity.value : ℝ)) -
+      ((sdc_quantum_theoretical_maximum.value : ℝ) - (williams2017_sdc_capacity.value : ℝ)) =
+      7 / 200 ∧
+    ((sdc_quantum_theoretical_maximum.value : ℝ) - (williams2017_sdc_capacity.value : ℝ)) /
+      ((sdc_quantum_theoretical_maximum.value : ℝ) - (barreiro_2008_sdc_capacity.value : ℝ)) =
+      67 / 74 ∧
+    SuperdenseCapacityCertificate := by
+  refine ⟨?_, ?_, superdense_capacity_certificate⟩
+  · simp only [sdc_quantum_theoretical_maximum, barreiro_2008_sdc_capacity,
+      williams2017_sdc_capacity]
+    push_cast
+    norm_num
+  · simp only [sdc_quantum_theoretical_maximum, barreiro_2008_sdc_capacity,
+      williams2017_sdc_capacity]
+    push_cast
+    norm_num
+
 #check williams2017_sdc_capacity
 #check williams2017CapacityTest_consistent
 #check superdense_capacity_certificate
@@ -478,6 +524,8 @@ theorem sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matche
 #check sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived
 #check sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived
 #check sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matches_derived
+#check sdc_cap_w31_log2_sum_and_gap_matches_derived
+#check sdc_cap_w31_headroom_ratios_matches_derived
 
 example : Real.logb 2 3 ∉ williams2017_sdc_capacity.interval :=
   williams2017_excludes_three_state_rates _ le_rfl
@@ -499,5 +547,7 @@ assert_pure_kernel sdc_cap_w23_williams_barreiro_difference_band_and_quantum_hea
 assert_pure_kernel sdc_cap_w23_suboptimal_message_exclusion_and_convex_hull_in_bound_matches_derived
 assert_pure_kernel sdc_cap_w27_williams_linear_optics_gap_band_and_log2_twelve_ceiling_matches_derived
 assert_pure_kernel sdc_cap_w27_three_benchmark_sum_band_and_williams_shortfall_ratio_matches_derived
+assert_pure_kernel sdc_cap_w31_log2_sum_and_gap_matches_derived
+assert_pure_kernel sdc_cap_w31_headroom_ratios_matches_derived
 
 end PhysProof

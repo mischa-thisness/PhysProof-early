@@ -1076,6 +1076,82 @@ theorem wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_d
   · simp only [w_boson_mass_cdf, w_boson_mass_cms, Set.mem_Icc]
     constructor <;> push_cast <;> norm_num
 
+/-- **Derived Z-pole forward-backward lepton asymmetry `A_FB^{0,ℓ} = (3/4) A_ℓ²` and
+    chiral depolarization complement `1 - A_ℓ²`.**
+    Proves the exact chiral depolarization identity
+    `1 - wboson_w27_leptonLeftRightAsymmetry s₂ ^ 2 = (4 s₂ (1 - 2 s₂) / (1 - 4 s₂ + 8 s₂²)) ^ 2`,
+    evaluates `wboson_w27_leptonLeftRightAsymmetry 0 = 1`, encloses the MS-bar Z-pole
+    forward-backward lepton asymmetry `(3/4) A_ℓ(0.23121)²` in `[0.0167, 0.0168]` and the
+    on-shell value `(3/4) A_ℓ(sin_sq_thetaW_onshell)²` in `[0.0332, 0.0333]`, and conjoins
+    `WBosonMassTest`, `ZBosonMassTest`, and `WeakMixingAngleTest` consistency. -/
+theorem wboson_w31_z_pole_lepton_afb_matches_derived :
+    (∀ s2 : ℝ, 1 - 4 * s2 + 8 * s2 ^ 2 ≠ 0 →
+      1 - wboson_w27_leptonLeftRightAsymmetry s2 ^ 2 =
+        (4 * s2 * (1 - 2 * s2) / (1 - 4 * s2 + 8 * s2 ^ 2)) ^ 2) ∧
+    wboson_w27_leptonLeftRightAsymmetry 0 = 1 ∧
+    (3 / 4 : ℝ) * wboson_w27_leptonLeftRightAsymmetry weak_mixing_angle_pdg.value ^ 2 ∈
+      Set.Icc (167 / 10000 : ℝ) (168 / 10000) ∧
+    (3 / 4 : ℝ) * wboson_w27_leptonLeftRightAsymmetry sin_sq_thetaW_onshell ^ 2 ∈
+      Set.Icc (332 / 10000 : ℝ) (333 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_,
+    by unfold wboson_w27_leptonLeftRightAsymmetry; norm_num,
+    ?_, ?_,
+    wBosonMassTest_consistent, zBosonMassTest_consistent, weakMixingAngleTest_consistent⟩
+  · intro s2 hden
+    unfold wboson_w27_leptonLeftRightAsymmetry
+    rw [div_pow, div_pow, one_sub_div (pow_ne_zero 2 hden)]
+    congr 1
+    ring
+  · unfold wboson_w27_leptonLeftRightAsymmetry
+    simp only [weak_mixing_angle_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w27_leptonLeftRightAsymmetry sin_sq_thetaW_onshell
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived `SU(2)_L` vs `U(1)_Y` gauge-coupling asymmetry `(g₂² - g'²) / g_Z² = cos(2θ_W)`
+    and CMS-vs-CDF `g₂²` shift.**
+    Proves the exact electroweak coupling sum `g₂² + g'² = g_Z²` and normalized difference
+    `(g₂² - g'²) / g_Z² = cos(2θ_W)`, encloses `g₂² - g'²` at the CMS 2024 / PDG 2024 masses in
+    `[0.303, 0.304]` and the CDF-minus-CMS `SU(2)_L` coupling shift `g₂²(CDF) - g₂²(CMS)` in
+    `[7.7 × 10⁻⁴, 7.8 × 10⁻⁴]`, and conjoins `WBosonMassTest` and `ZBosonMassTest` consistency. -/
+theorem wboson_w31_ew_coupling_split_matches_derived :
+    (∀ m_W m_Z v : ℝ,
+      wboson_w5_su2GaugeCouplingSq m_W v + wboson_s988_u1HyperchargeCouplingSq m_W m_Z v =
+        wboson_w23_neutralCurrentCouplingSq m_Z v) ∧
+    (∀ m_W m_Z v : ℝ, m_Z ≠ 0 → v ≠ 0 →
+      (wboson_w5_su2GaugeCouplingSq m_W v - wboson_s988_u1HyperchargeCouplingSq m_W m_Z v) /
+        wboson_w23_neutralCurrentCouplingSq m_Z v =
+        wboson_w19_cosTwoThetaW m_W m_Z) ∧
+    wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value -
+      wboson_s988_u1HyperchargeCouplingSq
+        w_boson_mass_cms.value z_boson_mass_pdg.value higgs_vev.value ∈
+      Set.Icc (303 / 1000 : ℝ) (304 / 1000) ∧
+    wboson_w5_su2GaugeCouplingSq w_boson_mass_cdf.value higgs_vev.value -
+      wboson_w5_su2GaugeCouplingSq w_boson_mass_cms.value higgs_vev.value ∈
+      Set.Icc (77 / 100000 : ℝ) (78 / 100000) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  refine ⟨fun m_W m_Z v => by
+            unfold wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq
+              wboson_w23_neutralCurrentCouplingSq
+            ring,
+          ?_, ?_, ?_, wBosonMassTest_consistent, zBosonMassTest_consistent⟩
+  · intro m_W m_Z v hmZ hv
+    unfold wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq
+      wboson_w23_neutralCurrentCouplingSq wboson_w19_cosTwoThetaW
+    field_simp
+    ring
+  · unfold wboson_w5_su2GaugeCouplingSq wboson_s988_u1HyperchargeCouplingSq
+    simp only [w_boson_mass_cms, z_boson_mass_pdg, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold wboson_w5_su2GaugeCouplingSq
+    simp only [w_boson_mass_cdf, w_boson_mass_cms, higgs_vev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check wboson_s992_electricChargeSq
 #check wboson_s992_electric_charge_harmonic_relation_matches_derived
 #check wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
@@ -1090,6 +1166,8 @@ theorem wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_d
 #check wboson_w27_inverseVarianceWeightedMass
 #check wboson_w27_lepton_left_right_asymmetry_and_scheme_shift_matches_derived
 #check wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_derived
+#check wboson_w31_z_pole_lepton_afb_matches_derived
+#check wboson_w31_ew_coupling_split_matches_derived
 assert_pure_kernel wboson_s992_electric_charge_harmonic_relation_matches_derived
 assert_pure_kernel wboson_s992_linear_mass_gap_and_pdg2024_pull_matches_derived
 assert_pure_kernel wboson_w19_veltman_delta_rho_from_scheme_gap_and_cdf_rho_shift_matches_derived
@@ -1098,6 +1176,8 @@ assert_pure_kernel wboson_w23_lepton_vector_coupling_and_scheme_sensitivity_matc
 assert_pure_kernel wboson_w23_inverse_charge_additivity_and_gz_coupling_matches_derived
 assert_pure_kernel wboson_w27_lepton_left_right_asymmetry_and_scheme_shift_matches_derived
 assert_pure_kernel wboson_w27_inverse_variance_cms_cdf_combination_and_chi_square_matches_derived
+assert_pure_kernel wboson_w31_z_pole_lepton_afb_matches_derived
+assert_pure_kernel wboson_w31_ew_coupling_split_matches_derived
 
 end PhysProof
 

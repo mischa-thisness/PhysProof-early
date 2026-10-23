@@ -1795,6 +1795,91 @@ theorem zoo_w27_quarkonium_pair_decay_velocity_and_kaon_pion_difference_matches_
   · simp only [zoo_w27_symmetricPairBetaSq, upsilon_mass, tau_lepton_mass, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- **Derived two-body leptonic decay kinetic recoil `T_ℓ = (m_P - m_ℓ)² / (2 m_P)` and
+    `K⁺ → μ⁺ ν_μ` / `τ⁻ → π⁻ ν_τ` recoil energies.**
+    Proves the exact rest-frame kinetic-energy factorization
+    `E_ℓ(m_P, m_ℓ) - m_ℓ = (m_P - m_ℓ)² / (2 m_P)` and energy-asymmetry ratio
+    `(E_ℓ(m_P, m_ℓ) - E_ν(m_P, m_ℓ)) / m_P = (m_ℓ / m_P)²`, encloses the kaon-decay muon
+    kinetic energy `T_μ(K⁺ → μ⁺ ν_μ)` in `[152.48, 152.49]` MeV, the tau-decay pion total
+    energy `E_π(τ⁻ → π⁻ ν_τ)` in `[893.94, 893.95]` MeV, and the neutrino recoil energy
+    `E_ν(τ⁻ → π⁻ ν_τ)` in `[882.98, 882.99]` MeV, and conjoins `KaonMassTest`, `MuonMassTest`,
+    `TauMassTest`, and `PionChargedMassTest` consistency. -/
+theorem zoo_w31_lepton_recoil_energy_matches_derived :
+    (∀ m_P m_l : ℚ, m_P ≠ 0 →
+      zoo_w23_twoBodyDaughterEnergy m_P m_l - m_l = (m_P - m_l) ^ 2 / (2 * m_P)) ∧
+    (∀ m_P m_l : ℚ, m_P ≠ 0 →
+      (zoo_w23_twoBodyDaughterEnergy m_P m_l - zoo_w19_twoBodyNeutrinoEnergy m_P m_l) / m_P =
+        (m_l / m_P) ^ 2) ∧
+    zoo_w23_twoBodyDaughterEnergy kaon_charged_mass.value muon_mass_mev.value -
+      muon_mass_mev.value ∈ Set.Icc (15248 / 100 : ℚ) (15249 / 100) ∧
+    zoo_w23_twoBodyDaughterEnergy tau_lepton_mass.value pion_charged_mass.value ∈
+      Set.Icc (89394 / 100 : ℚ) (89395 / 100) ∧
+    zoo_w19_twoBodyNeutrinoEnergy tau_lepton_mass.value pion_charged_mass.value ∈
+      Set.Icc (88298 / 100 : ℚ) (88299 / 100) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := TauMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_,
+    kaonMassTest_consistent, muonMassTest_consistent,
+    tauMassTest_consistent, pionChargedMassTest_consistent⟩
+  · intro m_P m_l hmP
+    unfold zoo_w23_twoBodyDaughterEnergy
+    field_simp
+    ring
+  · intro m_P m_l hmP
+    unfold zoo_w23_twoBodyDaughterEnergy zoo_w19_twoBodyNeutrinoEnergy
+    field_simp
+    ring
+  · simp only [zoo_w23_twoBodyDaughterEnergy, kaon_charged_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w23_twoBodyDaughterEnergy, tau_lepton_mass, pion_charged_mass, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w19_twoBodyNeutrinoEnergy, tau_lepton_mass, pion_charged_mass, Set.mem_Icc]
+    constructor <;> norm_num
+
+/-- **Derived Z-pole Breit–Wigner full-width (`2 Γ_Z`) fivefold attenuation, symmetric detuning,
+    and `J/ψ → μ⁺ μ⁻` / `Υ(1S) → p p̄` pair-decay velocities.**
+    Proves that the Breit–Wigner inverse denominator `zoo_w19_breitWignerInvDenom` is symmetric
+    under `M_Z² ± Δs` and quintuples at `s = M_Z² + 2 M_Z Γ_Z` where the normalized peak ratio
+    `zoo_w23_breitWignerPeakRatio` drops to `1 / 5`, encloses `β²(J/ψ → μ⁺ μ⁻)` in `[0.995, 0.996]`
+    and `β²(Υ(1S) → p p̄)` in `[0.960, 0.961]`, and conjoins `ZooZBosonMassTest`, `ZBosonWidthTest`,
+    `JpsiMassTest`, `UpsilonMassTest`, `MuonMassTest`, and `ProtonMassTest` consistency. -/
+theorem zoo_w31_z_lineshape_detuning_matches_derived :
+    (∀ mZ gammaZ delta : ℝ,
+      zoo_w19_breitWignerInvDenom (mZ ^ 2 - delta) mZ gammaZ =
+        zoo_w19_breitWignerInvDenom (mZ ^ 2 + delta) mZ gammaZ) ∧
+    (∀ mZ gammaZ : ℝ,
+      zoo_w19_breitWignerInvDenom (mZ ^ 2 + 2 * mZ * gammaZ) mZ gammaZ =
+        5 * zoo_w19_breitWignerInvDenom (mZ ^ 2) mZ gammaZ) ∧
+    (∀ mZ gammaZ : ℝ, mZ ≠ 0 → gammaZ ≠ 0 →
+      zoo_w23_breitWignerPeakRatio (mZ ^ 2 + 2 * mZ * gammaZ) mZ gammaZ = 1 / 5) ∧
+    zoo_w27_symmetricPairBetaSq jpsi_mass.value muon_mass_mev.value ∈
+      Set.Icc (995 / 1000 : ℚ) (996 / 1000) ∧
+    zoo_w27_symmetricPairBetaSq upsilon_mass.value proton_mass_mev.value ∈
+      Set.Icc (960 / 1000 : ℚ) (961 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := ZooZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonWidthTest) ∧
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) ∧
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) := by
+  refine ⟨fun mZ gammaZ delta => by unfold zoo_w19_breitWignerInvDenom; ring,
+    fun mZ gammaZ => by unfold zoo_w19_breitWignerInvDenom; ring,
+    ?_, ?_, ?_,
+    zooZBosonMassTest_consistent, zBosonWidthTest_consistent,
+    jpsiMassTest_consistent, upsilonMassTest_consistent,
+    muonMassTest_consistent, protonMassTest_consistent⟩
+  · intro mZ gammaZ hmZ hgamma
+    unfold zoo_w23_breitWignerPeakRatio zoo_w19_breitWignerInvDenom
+    have hpos : mZ ^ 2 * gammaZ ^ 2 ≠ 0 := mul_ne_zero (pow_ne_zero 2 hmZ) (pow_ne_zero 2 hgamma)
+    field_simp
+    ring
+  · simp only [zoo_w27_symmetricPairBetaSq, jpsi_mass, muon_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+  · simp only [zoo_w27_symmetricPairBetaSq, upsilon_mass, proton_mass_mev, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check zoo_w5_koideRatio
 #check zoo_w5_tauDecayQValue
 #check zoo_w5_pionEmMassSqSplitting
@@ -1825,6 +1910,8 @@ theorem zoo_w27_quarkonium_pair_decay_velocity_and_kaon_pion_difference_matches_
 #check zoo_w23_breit_wigner_lineshape_and_quarkonium_z_scale_ratios_matches_derived
 #check zoo_w27_two_body_lepton_velocity_and_lorentz_factor_matches_derived
 #check zoo_w27_quarkonium_pair_decay_velocity_and_kaon_pion_difference_matches_derived
+#check zoo_w31_lepton_recoil_energy_matches_derived
+#check zoo_w31_z_lineshape_detuning_matches_derived
 example :
     zoo_w5_koideRatio electron_mass_mev.value muon_mass_mev.value tau_lepton_mass.value ∈
       Set.Icc (66666 / 100000 : ℝ) (66667 / 100000) :=
@@ -1845,6 +1932,8 @@ assert_pure_kernel zoo_w23_two_body_charged_lepton_energy_and_dispersion_matches
 assert_pure_kernel zoo_w23_breit_wigner_lineshape_and_quarkonium_z_scale_ratios_matches_derived
 assert_pure_kernel zoo_w27_two_body_lepton_velocity_and_lorentz_factor_matches_derived
 assert_pure_kernel zoo_w27_quarkonium_pair_decay_velocity_and_kaon_pion_difference_matches_derived
+assert_pure_kernel zoo_w31_lepton_recoil_energy_matches_derived
+assert_pure_kernel zoo_w31_z_lineshape_detuning_matches_derived
 
 end PhysProof
 

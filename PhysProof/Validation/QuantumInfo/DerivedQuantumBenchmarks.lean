@@ -403,6 +403,61 @@ theorem dqb_w27_singlet_five_sixth_pi_and_opposite_axis_sum_matches_derived (a �
         = (Real.sqrt 3) ^ 2 / 4 := by ring
       _ = 3 / 4 := by rw [Real.sq_sqrt (by norm_num)]
 
+/-- Wave 31 derived Grover two-step amplitude gap `afterTwo 0 - afterTwo 1 = 3 / √8`, its squared
+separation `9/8`, and the marked-minus-unmarked probability excess
+`afterTwo 0 ^ 2 - 7 * afterTwo 1 ^ 2 = 57/64`, anchored to `grover_3qubit_iterations` and
+`GroverThreeQubitTest`. -/
+theorem dqb_w31_grover_amp_prob_gap_matches_derived :
+    GroverThreeQubit.afterTwo 0 - GroverThreeQubit.afterTwo 1 = 3 / Real.sqrt 8 ∧
+    (GroverThreeQubit.afterTwo 0 - GroverThreeQubit.afterTwo 1) ^ 2 = 9 / 8 ∧
+    GroverThreeQubit.afterTwo 0 ^ 2 - 7 * (GroverThreeQubit.afterTwo 1 ^ 2) = 57 / 64 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  have ha0 : GroverThreeQubit.afterTwo 0 = 11 / (4 * Real.sqrt 8) := by
+    rw [GroverThreeQubit.afterTwo_amplitude]
+    simp
+  have ha1 : GroverThreeQubit.afterTwo 1 = -1 / (4 * Real.sqrt 8) := by
+    rw [GroverThreeQubit.afterTwo_amplitude]
+    simp
+  have hdiff : GroverThreeQubit.afterTwo 0 - GroverThreeQubit.afterTwo 1 = 3 / Real.sqrt 8 := by
+    rw [ha0, ha1]
+    ring
+  have hp0 : GroverThreeQubit.afterTwo 0 ^ 2 = 121 / 128 := by
+    rw [ha0]
+    norm_num [div_pow, mul_pow, Real.sq_sqrt]
+  have hp1 : GroverThreeQubit.afterTwo 1 ^ 2 = 1 / 128 :=
+    dqb_w3_grover_unmarked_suppression_and_failure_mass_matches_derived.1
+  refine ⟨hdiff, ?_, ?_, groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  · rw [hdiff]
+    calc (3 / Real.sqrt 8) ^ 2
+        = 9 / (Real.sqrt 8) ^ 2 := by ring
+      _ = 9 / 8 := by rw [Real.sq_sqrt (by norm_num)]
+  · rw [hp0, hp1]
+    norm_num
+
+/-- Wave 31 derived singlet Born reflection symmetry `E(a, a - θ) = E(a, a + θ)` and antipodal-to-
+aligned difference `E(a, a) - E(a, a + π) = -grover_3qubit_iterations.value = -2` (with squared
+span `4`), anchored to `grover_3qubit_iterations` and `GroverThreeQubitTest`. -/
+theorem dqb_w31_singlet_refl_pi_diff_matches_derived (a θ : ℝ) :
+    SingletBorn.expectation a (a - θ) = SingletBorn.expectation a (a + θ) ∧
+    SingletBorn.expectation a a - SingletBorn.expectation a (a + Real.pi) =
+      -(grover_3qubit_iterations.value : ℝ) ∧
+    (SingletBorn.expectation a a - SingletBorn.expectation a (a + Real.pi)) ^ 2 = 4 ∧
+    grover_3qubit_iterations.consistentWith (Set.Icc (2 : ℝ) 2) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) := by
+  have hdiff : SingletBorn.expectation a a - SingletBorn.expectation a (a + Real.pi) = -2 := by
+    rw [(singlet_born_correlation_matches_derived a a).2,
+      (dqb_w3_singlet_quadrature_and_tsirelson_square_matches_derived a).1]
+    norm_num
+  refine ⟨?_, ?_, ?_, groverThreeQubitTest_consistent, groverThreeQubitTest_consistent⟩
+  · rw [SingletBorn.expectation_eq_neg_cos, SingletBorn.expectation_eq_neg_cos,
+      show a - (a - θ) = θ by ring,
+      show a - (a + θ) = -θ by ring,
+      Real.cos_neg]
+  · rw [hdiff, grover_3qubit_iterations_value]
+  · rw [hdiff]
+    norm_num
+
 #check grover_three_qubit_benchmark_matches_derived
 #check singlet_born_correlation_matches_derived
 #check dqb_w7_singletBornCHSH
@@ -418,6 +473,8 @@ theorem dqb_w27_singlet_five_sixth_pi_and_opposite_axis_sum_matches_derived (a �
 #check dqb_w23_singlet_sixth_pi_and_pythagorean_quadrature_matches_derived
 #check dqb_w27_grover_marked_unmarked_probability_conservation_and_ratio_matches_derived
 #check dqb_w27_singlet_five_sixth_pi_and_opposite_axis_sum_matches_derived
+#check dqb_w31_grover_amp_prob_gap_matches_derived
+#check dqb_w31_singlet_refl_pi_diff_matches_derived
 example :
     GroverThreeQubit.successProbability / (GroverThreeQubit.initial 0 ^ 2) = 121 / 16 :=
   dqb_w7_grover_unitarity_and_amplification_matches_derived.2.2.2.1
@@ -436,4 +493,6 @@ assert_pure_kernel dqb_w23_grover_step_to_step_probability_ratios_and_chebyshev_
 assert_pure_kernel dqb_w23_singlet_sixth_pi_and_pythagorean_quadrature_matches_derived
 assert_pure_kernel dqb_w27_grover_marked_unmarked_probability_conservation_and_ratio_matches_derived
 assert_pure_kernel dqb_w27_singlet_five_sixth_pi_and_opposite_axis_sum_matches_derived
+assert_pure_kernel dqb_w31_grover_amp_prob_gap_matches_derived
+assert_pure_kernel dqb_w31_singlet_refl_pi_diff_matches_derived
 end PhysProof

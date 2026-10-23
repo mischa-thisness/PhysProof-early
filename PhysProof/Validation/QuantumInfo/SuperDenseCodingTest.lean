@@ -906,6 +906,60 @@ theorem sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogo
   · intro s t hst
     rw [Quantum.SuperdenseCoding.bell_decoding_probability s t, if_neg hst]
 
+/-- Wave 31 derived composite logarithm decomposition `log₂ 18 = 1 + 2 log₂ 3` and dyadic step
+`log₂ 24 - log₂ 6 = sdc_quantum_theoretical_maximum.value`, together with the exact
+`[3208/1000, 3222/1000]` joint sum band `l + b` across `sdc_linear_optics_classical_bound.interval`
+and `barreiro_2008_sdc_capacity.interval` and `Barreiro2008SDCTest` consistency. -/
+theorem sdc_w31_log2_eighteen_gap_matches_derived :
+    Real.logb 2 18 = 1 + 2 * Real.logb 2 3 ∧
+    Real.logb 2 24 - Real.logb 2 6 = (sdc_quantum_theoretical_maximum.value : ℝ) ∧
+    (∀ l ∈ sdc_linear_optics_classical_bound.interval,
+      ∀ b ∈ barreiro_2008_sdc_capacity.interval,
+        l + b ∈ Set.Icc (3208 / 1000 : ℝ) (3222 / 1000)) ∧
+    barreiro_2008_sdc_capacity.consistentWith (Set.Icc (1624 / 1000 : ℝ) (1636 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) := by
+  have h23 := sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_band_matches_derived
+  have h27 := sdc_w27_log2_nine_and_twentyfour_decompositions_and_barreiro_ratio_band_matches_derived
+  refine ⟨?_, ?_, ?_, h27.2.2.2.1, barreiro2008SDCTest_consistent⟩
+  · rw [show (18 : ℝ) = 2 * 9 by norm_num, Real.logb_mul (by norm_num) (by norm_num),
+      Real.logb_self_eq_one (by norm_num), h27.1]
+  · rw [h27.2.1, h23.1, sdc_quantum_theoretical_maximum_value]
+    ring
+  · intro l hl b hb
+    rw [Measurement.interval, Set.mem_Icc] at hl hb
+    simp only [sdc_linear_optics_classical_bound] at hl
+    simp only [barreiro_2008_sdc_capacity] at hb
+    push_cast at hl hb
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hl.1, hb.1], by linarith [hl.2, hb.2]⟩
+
+/-- Wave 31 derived full 4×4 Bell confusion-matrix double sum
+`∑ s, ∑ t, Tr(ρ_s ρ_t) = 4 = 2 * sdc_quantum_theoretical_maximum.value`, together with the exact
+`[414/1000, 416/1000]` linear-optics shortfall band `2 - l` across
+`sdc_linear_optics_classical_bound.interval` and 1σ consistency of
+`sdc_linear_optics_classical_bound` and `sdc_quantum_theoretical_maximum`. -/
+theorem sdc_w31_bell_matrix_sum_matches_derived :
+    (∑ s : Fin 4, ∑ t : Fin 4,
+      (Quantum.SuperdenseCoding.bellDensity s *
+        Quantum.SuperdenseCoding.bellDensity t).trace.re) =
+      2 * (sdc_quantum_theoretical_maximum.value : ℝ) ∧
+    (∀ l ∈ sdc_linear_optics_classical_bound.interval,
+      (sdc_quantum_theoretical_maximum.value : ℝ) - l ∈
+        Set.Icc (414 / 1000 : ℝ) (416 / 1000)) ∧
+    sdc_linear_optics_classical_bound.consistentWith (Set.Icc (1584 / 1000 : ℝ) (1586 / 1000)) ∧
+    sdc_quantum_theoretical_maximum.consistentWith (Set.Icc (2 : ℝ) 2) := by
+  have h23 := sdc_w23_linear_optics_convergent_inclusion_and_bell_row_sums_matches_derived
+  refine ⟨?_, ?_, h23.2.2.2.1, sdcQuantumMaxTest_consistent⟩
+  · simp only [h23.2.2.1, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      sdc_quantum_theoretical_maximum_value]
+    norm_num
+  · intro l hl
+    rw [Measurement.interval, Set.mem_Icc] at hl
+    simp only [sdc_linear_optics_classical_bound, sdc_quantum_theoretical_maximum] at hl ⊢
+    push_cast at hl ⊢
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hl.2], by linarith [hl.1]⟩
+
 #check sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 #check sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
 #check sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
@@ -916,6 +970,8 @@ theorem sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogo
 #check sdc_w23_linear_optics_convergent_inclusion_and_bell_row_sums_matches_derived
 #check sdc_w27_log2_nine_and_twentyfour_decompositions_and_barreiro_ratio_band_matches_derived
 #check sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogonality_matches_derived
+#check sdc_w31_log2_eighteen_gap_matches_derived
+#check sdc_w31_bell_matrix_sum_matches_derived
 assert_pure_kernel sdc_s989_local_pauli_encoding_and_five_message_nogo_matches_derived
 assert_pure_kernel sdc_s989_entanglement_doubling_and_barreiro_margins_matches_derived
 assert_pure_kernel sdc_w15_convergent_log3_sandwich_and_barreiro_ratio_matches_derived
@@ -926,5 +982,7 @@ assert_pure_kernel sdc_w23_log2_six_decomposition_and_barreiro_quantum_headroom_
 assert_pure_kernel sdc_w23_linear_optics_convergent_inclusion_and_bell_row_sums_matches_derived
 assert_pure_kernel sdc_w27_log2_nine_and_twentyfour_decompositions_and_barreiro_ratio_band_matches_derived
 assert_pure_kernel sdc_w27_linear_optics_to_barreiro_gap_band_and_bell_off_diagonal_orthogonality_matches_derived
+assert_pure_kernel sdc_w31_log2_eighteen_gap_matches_derived
+assert_pure_kernel sdc_w31_bell_matrix_sum_matches_derived
 
 end PhysProof

@@ -1091,6 +1091,106 @@ theorem lqc_s1005_friedmann_midpoint_complement_and_immirzi_sum_interval_matches
 assert_pure_kernel lqc_s1005_effective_hubble_two_density_difference_and_fifth_bounce_matches_derived
 assert_pure_kernel lqc_s1005_friedmann_midpoint_complement_and_immirzi_sum_interval_matches_derived
 
+/-! ## Wave 31 (s1009): Sixth-bounce (`5/36`) & tenth-bounce (`9/100`) effective Hubble locks -/
+
+/-- **Derived Friedmann two-density slope identity and sixth-bounce (`5/36`) effective Hubble lock.**
+    Proves that `lqc_w5_modifiedFriedmannFactor ρ₂ ρ_c − lqc_w5_modifiedFriedmannFactor ρ₁ ρ_c = −(ρ₂ − ρ₁) / ρ_c`,
+    proves that at `ρ = ρ_c / 6` and `ρ = 5 ρ_c / 6` (for `ρ_c ≠ 0`) the dimensionless effective Hubble
+    factor `lqc_s988_effectiveHubbleFactor` equals `5 / 36`, evaluates
+    `(1 / 6) · lqc_critical_density_ratio.value = 41 / 600 ∈ [0.068, 0.069]`, and shows that across
+    `ρ_c ∈ lqc_critical_density_ratio.interval` (`[0.40, 0.42]`) the five-sixths bounce density
+    `(5 / 6) · ρ_c` lies in `[0.333, 0.350]`, alongside `LQCCriticalDensityTest` and
+    `LQCBounceIdentityTest` consistency. -/
+theorem lqc_s1009_sixth_bounce_hubble_matches_derived :
+    (∀ rho₁ rho₂ rho_c : ℝ,
+      lqc_w5_modifiedFriedmannFactor rho₂ rho_c -
+        lqc_w5_modifiedFriedmannFactor rho₁ rho_c =
+        -(rho₂ - rho₁) / rho_c) ∧
+    (∀ rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c / 6) rho_c = 5 / 36 ∧
+      lqc_s988_effectiveHubbleFactor (5 * rho_c / 6) rho_c = 5 / 36) ∧
+    (1 / 6 : ℝ) * (lqc_critical_density_ratio.value : ℝ) = 41 / 600 ∧
+    (1 / 6 : ℝ) * (lqc_critical_density_ratio.value : ℝ) ∈
+      Set.Icc (68 / 1000 : ℝ) (69 / 1000) ∧
+    (∀ rho_c ∈ lqc_critical_density_ratio.interval,
+      (5 / 6 : ℝ) * rho_c ∈ Set.Icc (333 / 1000 : ℝ) (350 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, lqcCriticalDensityTest_consistent, lqcBounceIdentityTest_consistent⟩
+  · intro rho₁ rho₂ rho_c
+    unfold lqc_w5_modifiedFriedmannFactor
+    ring
+  · intro rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have hq1 : (rho_c / 6) / rho_c = 1 / 6 := by
+      rw [div_right_comm, div_self hrc]
+    have hq5 : (5 * rho_c / 6) / rho_c = 5 / 6 := by
+      calc (5 * rho_c / 6) / rho_c
+        _ = (rho_c * (5 / 6)) / rho_c := by ring
+        _ = 5 / 6 := mul_div_cancel_left₀ (5 / 6) hrc
+    refine ⟨?_, ?_⟩
+    · rw [hq1]; norm_num
+    · rw [hq5]; norm_num
+  · simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · simp only [lqc_critical_density_ratio, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · intro rho_c hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [lqc_critical_density_ratio] at hr
+    rw [Set.mem_Icc]
+    push_cast at hr
+    constructor <;> linarith [hr.1, hr.2]
+
+/-- **Derived tenth-bounce (`9/100`) effective Hubble lock and `Δ − 12 ρ_c` interval residual.**
+    Proves that at `ρ = ρ_c / 10` and `ρ = 9 ρ_c / 10` (for `ρ_c ≠ 0`) the dimensionless effective
+    Hubble factor `lqc_s988_effectiveHubbleFactor` equals `9 / 100`, evaluates the `12×` integer-multiple
+    residual `lqc_area_gap_over_planck_squared.value − 12 · lqc_critical_density_ratio.value = 1 / 4`,
+    and proves that across all `d ∈ lqc_area_gap_over_planck_squared.interval` (`[5.15, 5.19]`) and
+    `r ∈ lqc_critical_density_ratio.interval` (`[0.40, 0.42]`) the residual `d − 12 r` lies in
+    `[0.11, 0.39]`, alongside `LQCAreaGapTest` and `LQCCriticalDensityTest` consistency. -/
+theorem lqc_s1009_tenth_bounce_gap_matches_derived :
+    (∀ rho_c : ℝ, rho_c ≠ 0 →
+      lqc_s988_effectiveHubbleFactor (rho_c / 10) rho_c = 9 / 100 ∧
+      lqc_s988_effectiveHubbleFactor (9 * rho_c / 10) rho_c = 9 / 100) ∧
+    (9 / 10 : ℝ) * (lqc_critical_density_ratio.value : ℝ) = 369 / 1000 ∧
+    (lqc_area_gap_over_planck_squared.value : ℝ) -
+      12 * (lqc_critical_density_ratio.value : ℝ) = 1 / 4 ∧
+    (∀ d ∈ lqc_area_gap_over_planck_squared.interval,
+      ∀ r ∈ lqc_critical_density_ratio.interval,
+        d - 12 * r ∈ Set.Icc (11 / 100 : ℝ) (39 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) := by
+  refine ⟨?_, ?_, ?_, ?_, lqcAreaGapTest_consistent, lqcCriticalDensityTest_consistent⟩
+  · intro rho_c hrc
+    unfold lqc_s988_effectiveHubbleFactor lqc_w5_modifiedFriedmannFactor
+    have hq1 : (rho_c / 10) / rho_c = 1 / 10 := by
+      rw [div_right_comm, div_self hrc]
+    have hq9 : (9 * rho_c / 10) / rho_c = 9 / 10 := by
+      calc (9 * rho_c / 10) / rho_c
+        _ = (rho_c * (9 / 10)) / rho_c := by ring
+        _ = 9 / 10 := mul_div_cancel_left₀ (9 / 10) hrc
+    refine ⟨?_, ?_⟩
+    · rw [hq1]; norm_num
+    · rw [hq9]; norm_num
+  · simp only [lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · simp only [lqc_area_gap_over_planck_squared, lqc_critical_density_ratio]
+    push_cast
+    norm_num
+  · intro d hd r hr
+    rw [Measurement.interval, Set.mem_Icc] at hd hr
+    simp only [lqc_area_gap_over_planck_squared] at hd
+    simp only [lqc_critical_density_ratio] at hr
+    rw [Set.mem_Icc]
+    push_cast at hd hr
+    constructor <;> linarith [hd.1, hd.2, hr.1, hr.2]
+
+#check lqc_s1009_sixth_bounce_hubble_matches_derived
+#check lqc_s1009_tenth_bounce_gap_matches_derived
+assert_pure_kernel lqc_s1009_sixth_bounce_hubble_matches_derived
+assert_pure_kernel lqc_s1009_tenth_bounce_gap_matches_derived
+
 end PhysProof
-
-

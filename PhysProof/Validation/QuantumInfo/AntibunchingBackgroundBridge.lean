@@ -437,6 +437,75 @@ theorem antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived :
   · rw [(hgen 4 (by norm_num)).2]
     norm_num
 
+/-- Wave 31 derived six-photon Fock (`point 6`) dilution under unit-rate independent Poisson
+background: `mean = 6`, `second = 30`, `g2 = 5/6`, `signalFraction (point 6) 1 = 6/7`, and
+`observedG2 = 43/49`, which lies inside the sub-Poissonian window `Set.Ico 0 1` yet is strictly
+excluded from the Somaschi 2016 interval `[4/2500, 1/250]`. -/
+theorem antib_bg_w31_six_fock_bg_matches_derived :
+    (point 6).mean = 6 ∧
+    (point 6).second = 30 ∧
+    (point 6).g2 = 5 / 6 ∧
+    signalFraction (point 6) 1 = 6 / 7 ∧
+    observedG2 (point 6) (poisson 1 (by norm_num)) = 43 / 49 ∧
+    observedG2 (point 6) (poisson 1 (by norm_num)) ∈
+      TestablePrediction.theoreticalBound (alpha := Somaschi2016AntibunchingTest) ∧
+    observedG2 (point 6) (poisson 1 (by norm_num)) ∉ somaschi2016_g2.interval ∧
+    somaschi2016_g2.consistentWith (Set.Icc (4 / 2500 : ℝ) (1 / 250)) := by
+  have hm : (point 6).mean = 6 := by
+    simp [point, CountLaw.mean]
+  have hs : (point 6).second = 30 := by
+    norm_num [point, CountLaw.second, factorialCount]
+  have hg : (point 6).g2 = 5 / 6 := by
+    norm_num [CountLaw.g2, hm, hs]
+  have hsf : signalFraction (point 6) 1 = 6 / 7 := by
+    norm_num [signalFraction, hm]
+  have hob : observedG2 (point 6) (poisson 1 (by norm_num)) = 43 / 49 := by
+    rw [poisson_background_dilution (point 6) 1 (by linarith) (by norm_num), hsf, hg]
+    norm_num
+  refine ⟨hm, hs, hg, hsf, hob, ?_, ?_, ?_⟩
+  · change observedG2 (point 6) (poisson 1 (by norm_num)) ∈ Set.Ico 0 1
+    rw [hob, Set.mem_Ico]
+    norm_num
+  · rw [hob]
+    norm_num [Measurement.interval, somaschi2016_g2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [somaschi2016_g2]
+
+/-- Wave 31 derived closed-form five-photon Fock background dilution law
+`observedG2 (point 5) (poisson rate hr) = 1 - 5 / (5 + rate)^2` for every background rate
+`rate ≥ 0`, evaluated at equal signal-and-background intensity `rate = 5`
+(`signalFraction = 1/2`, `observedG2 = 19/20`), paired with Somaschi 2016 consistency. -/
+theorem antib_bg_w31_five_rate_law_matches_derived :
+    (∀ (rate : ℝ) (hr : 0 ≤ rate),
+      signalFraction (point 5) rate = 5 / (5 + rate) ∧
+      observedG2 (point 5) (poisson rate hr) = 1 - 5 / (5 + rate) ^ 2) ∧
+    signalFraction (point 5) 5 = 1 / 2 ∧
+    observedG2 (point 5) (poisson 5 (by norm_num)) = 19 / 20 ∧
+    somaschi2016_g2.consistentWith (Set.Icc (4 / 2500 : ℝ) (1 / 250)) ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  have hm5 : (point 5).mean = 5 :=
+    antib_bg_w27_five_photon_fock_background_dilution_matches_derived.1
+  have hg5 : (point 5).g2 = 4 / 5 :=
+    antib_bg_w27_five_photon_fock_background_dilution_matches_derived.2.2.1
+  have hgen : ∀ (rate : ℝ) (hr : 0 ≤ rate),
+      signalFraction (point 5) rate = 5 / (5 + rate) ∧
+      observedG2 (point 5) (poisson rate hr) = 1 - 5 / (5 + rate) ^ 2 := by
+    intro rate hr
+    have hsf : signalFraction (point 5) rate = 5 / (5 + rate) := by
+      unfold signalFraction
+      rw [hm5]
+    refine ⟨hsf, ?_⟩
+    rw [poisson_background_dilution (point 5) rate (by linarith [hm5]) hr,
+        hsf, hg5, div_pow]
+    ring
+  refine ⟨hgen, ?_, ?_,
+    antib_bg_w27_five_photon_fock_background_dilution_matches_derived.2.2.2.2.2.2.2,
+    somaschi2016AntibunchingTest_consistent⟩
+  · rw [(hgen 5 (by norm_num)).1]
+    norm_num
+  · rw [(hgen 5 (by norm_num)).2]
+    norm_num
+
 #check classical_counts_with_background_floor
 #check somaschi2016_excludes_independent_poisson_background
 #check subunit_observation_requires_subunit_signal
@@ -454,6 +523,8 @@ theorem antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived :
 #check antib_bg_w23_three_photon_arbitrary_background_rate_matches_derived
 #check antib_bg_w27_five_photon_fock_background_dilution_matches_derived
 #check antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived
+#check antib_bg_w31_six_fock_bg_matches_derived
+#check antib_bg_w31_five_rate_law_matches_derived
 assert_pure_kernel antib_bg_w6_signal_fraction_floor_and_subunit_inversion_matches_derived
 assert_pure_kernel antib_bg_w6_ideal_single_photon_and_correlated_control_matches_derived
 assert_pure_kernel antib_bg_w3_zero_signal_and_correlated_moment_exclusion_matches_derived
@@ -466,6 +537,8 @@ assert_pure_kernel antib_bg_w23_four_photon_fock_background_dilution_matches_der
 assert_pure_kernel antib_bg_w23_three_photon_arbitrary_background_rate_matches_derived
 assert_pure_kernel antib_bg_w27_five_photon_fock_background_dilution_matches_derived
 assert_pure_kernel antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived
+assert_pure_kernel antib_bg_w31_six_fock_bg_matches_derived
+assert_pure_kernel antib_bg_w31_five_rate_law_matches_derived
 
 end PhysProof
 
@@ -486,6 +559,8 @@ assert_pure_kernel PhysProof.antib_bg_w23_four_photon_fock_background_dilution_m
 assert_pure_kernel PhysProof.antib_bg_w23_three_photon_arbitrary_background_rate_matches_derived
 assert_pure_kernel PhysProof.antib_bg_w27_five_photon_fock_background_dilution_matches_derived
 assert_pure_kernel PhysProof.antib_bg_w27_four_photon_arbitrary_background_rate_matches_derived
+assert_pure_kernel PhysProof.antib_bg_w31_six_fock_bg_matches_derived
+assert_pure_kernel PhysProof.antib_bg_w31_five_rate_law_matches_derived
 #print axioms PhysProof.somaschi2016_excludes_independent_poisson_background
 
 -- ============================================================

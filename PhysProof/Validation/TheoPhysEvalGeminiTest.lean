@@ -858,6 +858,62 @@ theorem gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived :
             (by simp [theophyseval_cited_references])
             (by simp [theophyseval_cited_references])⟩
 
+/-- **Randall–Sundrum radion ratios at `d = 8, 9`, asymptotic defects, and benchmark score bounds match derived certificates.**
+    Evaluates the Randall–Sundrum radion ratio `gemini_eval_w5_radion_ratio d = 2(d - 1)/d` at
+    `d = 8` (`7/4`) and `d = 9` (`16/9`) with asymptotic defects `2 - 7/4 = 1/4` and
+    `2 - 16/9 = 2/9`, step increment `16/9 - 7/4 = 1/36`, and cumulative span
+    `16/9 - 3/2 = 5/18` from `d = 4` to `d = 9`, and certifies consistency of
+    `theophyseval_gemini_flash_repo_score` and `theophyseval_deepseek_repo_score`. -/
+theorem gemini_eval_s1009_radion_8_9_matches_derived :
+    (gemini_eval_w5_radion_ratio 8 = 7 / 4 ∧
+     2 - gemini_eval_w5_radion_ratio 8 = 1 / 4 ∧
+     gemini_eval_w5_radion_ratio 9 = 16 / 9 ∧
+     2 - gemini_eval_w5_radion_ratio 9 = 2 / 9 ∧
+     gemini_eval_w5_radion_ratio 9 - gemini_eval_w5_radion_ratio 8 = 1 / 36 ∧
+     gemini_eval_w5_radion_ratio 9 - gemini_eval_w5_radion_ratio 4 = 5 / 18) ∧
+    theophyseval_gemini_flash_repo_score.consistentWith (Set.Icc (34 : ℝ) 34) ∧
+    theophyseval_deepseek_repo_score.consistentWith (Set.Icc (27 : ℝ) 27) := by
+  refine ⟨by norm_num [gemini_eval_w5_radion_ratio],
+          Measurement.consistentWith_Icc _ _ _
+            (by simp [theophyseval_gemini_flash_repo_score])
+            (by simp [theophyseval_gemini_flash_repo_score]),
+          Measurement.consistentWith_Icc _ _ _
+            (by simp [theophyseval_deepseek_repo_score])
+            (by simp [theophyseval_deepseek_repo_score])⟩
+
+/-- **Symbolic API cache-savings identity, per-million cached-token savings across all five models, and benchmark bounds match derived certificates.**
+    Establishes the universal cache-savings law
+    `apiTrackCost pu pu po u c o - apiTrackCost pu pc po u c o = (pu - pc) * c` and
+    `gemini_eval_w5_cache_discount pu pc * pu = pu - pc` (for `pu ≠ 0`), evaluates the per-million
+    cached-token savings `(23/2, 24/5, 27/40, 147/500, 57/50)` and GLM 5.3 discount fraction
+    `57/70`, and certifies consistency of `theophyseval_glm_repo_score`,
+    `theophyseval_total_problems`, and `theophyseval_cited_references`. -/
+theorem gemini_eval_s1009_cache_save_matches_derived :
+    (∀ pu pc po u c o : ℚ,
+      apiTrackCost pu pu po u c o - apiTrackCost pu pc po u c o = (pu - pc) * c) ∧
+    (∀ pu pc : ℚ, pu ≠ 0 → gemini_eval_w5_cache_discount pu pc * pu = pu - pc) ∧
+    (gemini_eval_w5_cache_discount (7 / 5) (13 / 50) = 57 / 70 ∧
+     (25 / 2 - 1 : ℚ) = 23 / 2 ∧
+     (5 - 1 / 5 : ℚ) = 24 / 5 ∧
+     (3 / 4 - 3 / 40 : ℚ) = 27 / 40 ∧
+     (3 / 10 - 6 / 1000 : ℚ) = 147 / 500 ∧
+     (7 / 5 - 13 / 50 : ℚ) = 57 / 50) ∧
+    theophyseval_glm_repo_score.consistentWith (Set.Icc (21 : ℝ) 21) ∧
+    theophyseval_total_problems.consistentWith (Set.Icc (50 : ℝ) 50) ∧
+    theophyseval_cited_references.consistentWith (Set.Icc (61 : ℝ) 61) := by
+  refine ⟨fun pu pc po u c o => by simp only [apiTrackCost]; ring,
+          fun pu pc hpu => by simp only [gemini_eval_w5_cache_discount]; field_simp [hpu],
+          by norm_num [gemini_eval_w5_cache_discount],
+          Measurement.consistentWith_Icc _ _ _
+            (by simp [theophyseval_glm_repo_score])
+            (by simp [theophyseval_glm_repo_score]),
+          Measurement.consistentWith_Icc _ _ _
+            (by simp [theophyseval_total_problems])
+            (by simp [theophyseval_total_problems]),
+          Measurement.consistentWith_Icc _ _ _
+            (by simp [theophyseval_cited_references])
+            (by simp [theophyseval_cited_references])⟩
+
 #check (gemini_eval_benchmark_partition_matches_derived)
 #check (gemini_eval_tariff_and_physics_matches_derived)
 #check (gemini_eval_w5_score_hierarchy_and_cache_discounts_matches_derived)
@@ -872,6 +928,8 @@ theorem gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived :
 #check (gemini_eval_s1001_tariff_linearity_in_prices_and_hyperbolic_excess_matches_derived)
 #check (gemini_eval_s1005_repo_vs_isolated_rate_deltas_and_radion_six_seven_matches_derived)
 #check (gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived)
+#check (gemini_eval_s1009_radion_8_9_matches_derived)
+#check (gemini_eval_s1009_cache_save_matches_derived)
 
 assert_pure_kernel gemini_eval_benchmark_partition_matches_derived
 assert_pure_kernel gemini_eval_tariff_and_physics_matches_derived
@@ -887,6 +945,8 @@ assert_pure_kernel gemini_eval_s1001_isolated_accuracy_rates_and_radion_asymptot
 assert_pure_kernel gemini_eval_s1001_tariff_linearity_in_prices_and_hyperbolic_excess_matches_derived
 assert_pure_kernel gemini_eval_s1005_repo_vs_isolated_rate_deltas_and_radion_six_seven_matches_derived
 assert_pure_kernel gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived
+assert_pure_kernel gemini_eval_s1009_radion_8_9_matches_derived
+assert_pure_kernel gemini_eval_s1009_cache_save_matches_derived
 
 end PhysProof
 
@@ -917,6 +977,8 @@ assert_no_sorry gemini_eval_s1001_isolated_accuracy_rates_and_radion_asymptotic_
 assert_no_sorry gemini_eval_s1001_tariff_linearity_in_prices_and_hyperbolic_excess_matches_derived
 assert_no_sorry gemini_eval_s1005_repo_vs_isolated_rate_deltas_and_radion_six_seven_matches_derived
 assert_no_sorry gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived
+assert_no_sorry gemini_eval_s1009_radion_8_9_matches_derived
+assert_no_sorry gemini_eval_s1009_cache_save_matches_derived
 assert_pure_kernel theophyseval_theme_partition_50
 assert_pure_kernel theophyseval_harbor_packaging_partition
 assert_pure_kernel theophyseval_score_hierarchy
@@ -941,5 +1003,7 @@ assert_pure_kernel gemini_eval_s1001_isolated_accuracy_rates_and_radion_asymptot
 assert_pure_kernel gemini_eval_s1001_tariff_linearity_in_prices_and_hyperbolic_excess_matches_derived
 assert_pure_kernel gemini_eval_s1005_repo_vs_isolated_rate_deltas_and_radion_six_seven_matches_derived
 assert_pure_kernel gemini_eval_s1005_hyperbolic_step_diffs_and_xi_bounds_matches_derived
+assert_pure_kernel gemini_eval_s1009_radion_8_9_matches_derived
+assert_pure_kernel gemini_eval_s1009_cache_save_matches_derived
 end PhysProof
 -- ============================================================
