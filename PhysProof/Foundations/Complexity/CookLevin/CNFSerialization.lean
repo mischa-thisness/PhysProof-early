@@ -36,7 +36,7 @@ theorem readMany_append {α : Type} (encode : α → List Bool)
   induction xs with
   | nil => rfl
   | cons a xs ih =>
-    simp only [List.flatMap_cons, List.append_assoc, readMany]
+    simp only [List.length_cons, List.flatMap_cons, List.append_assoc, readMany]
     rw [h]
     simp [ih]
 

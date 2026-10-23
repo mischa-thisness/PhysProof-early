@@ -40,6 +40,9 @@ def machine : FinTM2 where
   initialState := none
   m := program
 
+-- Expose the bundled machine's component types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine FinTM2.Cfg
+
 abbrev Cfg := TM2.Cfg (fun _ : Fin 4 => Bool) (Fin 4) (Option Bool)
 
 def cfg (label : Option (Fin 4)) (input scratch output counter : List Bool) : Cfg :=
@@ -75,7 +78,8 @@ theorem headerTrace (n m : ℕ) (bits scratch output : List Bool) :
       (cfg (some 2) bits scratch output (natBits (n + m))) := by
   induction n generalizing m with
   | zero =>
-    simpa only [Nat.zero_add] using
+    simpa only [Nat.zero_add, natBits, List.replicate_zero, List.nil_append,
+      List.singleton_append] using
       Trace.cons (headerFalse bits scratch output (natBits m)) (Trace.refl _)
   | succ n ih =>
     have step : (TM2.step program)
@@ -153,7 +157,10 @@ theorem splitTrace (word certificate : List Bool) :
   have start := startStep (pairBits (word, certificate))
   simp only [pairBits, List.append_assoc] at start
   have h := Trace.cons start (header.trans (take.trans restore))
-  convert h using 1 <;> simp [pairBits, List.append_assoc, Nat.mul_comm] <;> omega
+  have hcount : word.length + 1 + (word.length + 1 + (word.length + 1)) + 1 =
+      3 * word.length + 4 := by omega
+  rw [hcount] at h
+  simpa only [pairBits, List.append_assoc] using h
 
 theorem splitTimeBound (word certificate : List Bool) :
     3 * word.length + 4 ≤ 2 * (pairBits (word, certificate)).length + 2 := by
