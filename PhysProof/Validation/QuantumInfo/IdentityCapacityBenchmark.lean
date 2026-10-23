@@ -348,6 +348,59 @@ theorem idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_
     simp [micius_qkd_rate_ratio]
     norm_num
 
+/-- Wave 27 derived six-qubit orthogonal basis code certificate (`M = 64 = 2^6`, zero average
+decoding error, and unit per-qubit rate `log₂ 64 / 6 = 1`), together with the six-qubit finite-block
+converse slack `(1 + 1/6) - C = 1/6` and `HolevoQubitTest` consistency. -/
+theorem idcap_w27_six_qubit_basis_code_and_converse_slack_matches_derived :
+    ((Quantum.IdentityChannel.basisCode 6).messages : ℝ) =
+      64 * (holevo_qubit_bound.value : ℝ) ∧
+    Quantum.IdentityChannel.averageError (Quantum.IdentityChannel.basisCode 6) = 0 ∧
+    Real.log ((Quantum.IdentityChannel.basisCode 6).messages : ℝ) / Real.log 2 / (6 : ℝ) =
+      (holevo_qubit_bound.value : ℝ) ∧
+    ((holevo_qubit_bound.value : ℝ) + 1 / (6 : ℝ)) - Quantum.IdentityChannel.capacity =
+      1 / 6 ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  refine ⟨?_, Quantum.IdentityChannel.basisCode_error 6, ?_, ?_, ?_,
+    holevoQubitTest_consistent⟩
+  · rw [holevo_qubit_bound_value]
+    simp [Quantum.IdentityChannel.basisCode]
+  · have hrate := Quantum.IdentityChannel.basisCode_rate (n := 6) (by decide)
+    push_cast at hrate
+    rw [hrate, holevo_qubit_bound_value]
+  · rw [holevo_qubit_bound_value, Quantum.IdentityChannel.capacity_eq_one]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    simp [holevo_qubit_bound]
+    norm_num
+
+/-- Wave 27 derived rate span `5/2 - 12/100 = 119/50` between the superluminal claim and the Micius
+satellite QKD rate ratio, together with the exact `[69/50, 81/50]` excess band `s - h` between
+`holevo_superluminal_claim.interval` and `holevo_qubit_bound.interval` and 1σ consistency of
+`holevo_qubit_bound` and `micius_qkd_rate_ratio`. -/
+theorem idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived :
+    (holevo_superluminal_claim.value : ℝ) - (micius_qkd_rate_ratio.value : ℝ) = 119 / 50 ∧
+    (∀ s ∈ holevo_superluminal_claim.interval,
+      ∀ h ∈ holevo_qubit_bound.interval,
+        s - h ∈ Set.Icc (69 / 50 : ℝ) (81 / 50) ∧
+        ¬ Quantum.IdentityChannel.Achievable s) ∧
+    holevo_qubit_bound.consistentWith (Set.Icc (98 / 100 : ℝ) (102 / 100)) ∧
+    micius_qkd_rate_ratio.consistentWith (Set.Icc (9 / 100 : ℝ) (15 / 100)) := by
+  have h23 := idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived
+  refine ⟨?_, ?_, h23.2.2.1, h23.2.2.2⟩
+  · simp only [holevo_superluminal_claim, micius_qkd_rate_ratio]
+    push_cast
+    norm_num
+  · intro s hs h hh
+    have hs_mem := hs
+    rw [Measurement.interval, Set.mem_Icc] at hs hh
+    simp only [holevo_superluminal_claim] at hs
+    simp only [holevo_qubit_bound] at hh
+    push_cast at hs hh
+    refine ⟨?_, (h23.2.1 s hs_mem).2⟩
+    rw [Set.mem_Icc]
+    exact ⟨by linarith [hs.1, hh.2], by linarith [hs.2, hh.1]⟩
+
 #check holevo_identity_capacity_matches_derived
 #check holevo_achievable_rate_matches_derived
 #check idcap_w7_basis_code_and_log2_dim_matches_derived
@@ -360,6 +413,8 @@ theorem idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_
 #check idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived
 #check idcap_w23_five_qubit_basis_code_and_exponential_doubling_matches_derived
 #check idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived
+#check idcap_w27_six_qubit_basis_code_and_converse_slack_matches_derived
+#check idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived
 example : ¬ Quantum.IdentityChannel.Achievable (holevo_superluminal_claim.value : ℝ) :=
   idcap_w7_finite_block_converse_and_falsifiers_matches_derived.2.2.1
 assert_pure_kernel holevo_identity_capacity_matches_derived
@@ -374,4 +429,6 @@ assert_pure_kernel idcap_w19_four_qubit_basis_code_and_converse_decay_matches_de
 assert_pure_kernel idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived
 assert_pure_kernel idcap_w23_five_qubit_basis_code_and_exponential_doubling_matches_derived
 assert_pure_kernel idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived
+assert_pure_kernel idcap_w27_six_qubit_basis_code_and_converse_slack_matches_derived
+assert_pure_kernel idcap_w27_qkd_to_superluminal_span_and_convex_unachievability_matches_derived
 end PhysProof

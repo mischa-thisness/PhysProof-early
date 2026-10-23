@@ -2523,6 +2523,165 @@ theorem vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_
   · exact Measurement.consistentWith_Icc _ _ _
       (by simp [physproof_done_headline]) (by simp [physproof_done_headline])
 
+/-- Sørensen–Dice similarity coefficient `2 |A ∩ B| / (|A| + |B|)` between two solved-task sets. -/
+def vericoding_w27_diceSimilarity (inter count_a count_b : ℚ) : ℚ :=
+  2 * inter / (count_a + count_b)
+
+/-- Relative unsolved-error reduction `(r_search - r_single) / (1 - r_single)` achieved by
+    upgrading from single-shot generation `r_single` to multi-sample search `r_search`. -/
+def vericoding_w27_searchErrorReduction (r_single r_search : ℚ) : ℚ :=
+  (r_search - r_single) / (1 - r_single)
+
+/-- **Derived MIPS vs GPT-4 Sørensen–Dice similarity `19 / 31`, Dice–Jaccard monotone conversion,
+    and Yao/DafnyBench relative error reductions (`352 / 377` and `7 / 8`).**
+    Proves the exact algebraic conversion `Dice · (1 + Jaccard) = 2 · Jaccard` and error-reduction
+    complement `errorReduction(r₁, r₂) + (1 - r₂)/(1 - r₁) = 1`, evaluates the MIPS/GPT-4 Dice
+    similarity `19 / 31 ∈ [0.612, 0.613]`, proves that Yao `k=50` search eliminates
+    `352 / 377 ∈ [0.933, 0.934]` of single-shot GPT-5.4 failures while the 2025 DafnyBench model
+    union eliminates `7 / 8` of Claude 3 Opus failures, and conjoins interval consistency of
+    `mips_task_count`, `mips_tasks_solved`, `gpt4_tasks_solved`, `mips_only_tasks`, and
+    `yao_lean_subset_count`. -/
+theorem vericoding_w27_mips_gpt4_dice_jaccard_conversion_and_yao_error_reduction_matches_derived :
+    (∀ a_only b_only inter : ℚ,
+      a_only + inter + b_only ≠ 0 →
+      a_only + b_only + 2 * inter ≠ 0 →
+      vericoding_w27_diceSimilarity inter (a_only + inter) (b_only + inter) *
+        (1 + vericoding_w23_jaccardSimilarity inter (a_only + inter + b_only)) =
+        2 * vericoding_w23_jaccardSimilarity inter (a_only + inter + b_only)) ∧
+    (∀ r1 r2 : ℚ, 1 - r1 ≠ 0 →
+      vericoding_w27_searchErrorReduction r1 r2 + (1 - r2) / (1 - r1) = 1) ∧
+    (vericoding_w27_diceSimilarity
+       vericoding_w12_mips_gpt4_overlap mips_tasks_solved.value gpt4_tasks_solved.value = 19 / 31 ∧
+     vericoding_w27_diceSimilarity
+       vericoding_w12_mips_gpt4_overlap mips_tasks_solved.value gpt4_tasks_solved.value ∈
+       Set.Icc (612 / 1000 : ℚ) (613 / 1000)) ∧
+    (vericoding_w27_searchErrorReduction
+       yao_gpt54_single_call_rate yao_gpt54_k50_rate = 352 / 377 ∧
+     vericoding_w27_searchErrorReduction
+       yao_gpt54_single_call_rate yao_gpt54_k50_rate ∈
+       Set.Icc (933 / 1000 : ℚ) (934 / 1000) ∧
+     vericoding_w27_searchErrorReduction
+       dafnybench_claude3opus_rate dafnybench_union_rate_2025 = 7 / 8) ∧
+    mips_task_count.consistentWith (Set.Icc (62 : ℝ) 62) ∧
+    mips_tasks_solved.consistentWith (Set.Icc (32 : ℝ) 32) ∧
+    gpt4_tasks_solved.consistentWith (Set.Icc (30 : ℝ) 30) ∧
+    mips_only_tasks.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    yao_lean_subset_count.consistentWith (Set.Icc (423 : ℝ) 423) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [vericoding_w27_diceSimilarity, vericoding_w12_mips_gpt4_overlap,
+                 mips_tasks_solved, gpt4_tasks_solved, mips_only_tasks],
+           by simp only [vericoding_w27_diceSimilarity, vericoding_w12_mips_gpt4_overlap,
+                 mips_tasks_solved, gpt4_tasks_solved, mips_only_tasks, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [vericoding_w27_searchErrorReduction,
+                 yao_gpt54_single_call_rate, yao_gpt54_k50_rate],
+           by simp only [vericoding_w27_searchErrorReduction,
+                 yao_gpt54_single_call_rate, yao_gpt54_k50_rate, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [vericoding_w27_searchErrorReduction,
+                 dafnybench_claude3opus_rate, dafnybench_union_rate_2025]⟩,
+          ?_, ?_, ?_, ?_, ?_⟩
+  · intro a_only b_only inter hunion hsum
+    unfold vericoding_w27_diceSimilarity vericoding_w23_jaccardSimilarity
+    have hsum' : a_only + inter + (b_only + inter) ≠ 0 := by
+      intro h
+      apply hsum
+      linarith
+    field_simp
+    ring
+  · intro r1 r2 hr1
+    unfold vericoding_w27_searchErrorReduction
+    field_simp
+    ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_task_count]) (by simp [mips_task_count])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_tasks_solved]) (by simp [mips_tasks_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [gpt4_tasks_solved]) (by simp [gpt4_tasks_solved])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [mips_only_tasks]) (by simp [mips_only_tasks])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [yao_lean_subset_count]) (by simp [yao_lean_subset_count])
+
+/-- **Derived 12,504-spec corpus-weighted unsolved rate (`1766603 / 3126000`), PhysProof 657-item
+    headline audit partition, and 33-token sorry partition (`26 / 33 + 7 / 33 = 1`).**
+    Proves that the corpus-weighted unsolved rate across all `12,504` vericoding specs is
+    `1 - vericoding_w19_weighted_union_rate = 1766603 / 3126000 ∈ [0.565, 0.566]`, proves that
+    PhysProof's `657` headline declarations partition into genuine (`557/657`), axiom-discharged
+    (`79/657 ∈ [0.120, 0.121]`), and specified (`21/657 = 7/219 ∈ [0.031, 0.032]`) shares summing to `1`,
+    proves that the `33` sorry tokens partition into permanent (`26/33 ∈ [0.787, 0.788]`) and open
+    (`7/33`) shares with ratio `26/7 ∈ [3.71, 3.72]`, and conjoins `SpecFailureExperiment` and
+    measurement consistency. -/
+theorem vericoding_w27_corpus_weighted_unsolved_rate_and_headline_audit_partition_matches_derived :
+    (1 - vericoding_w19_weighted_union_rate = 1766603 / 3126000 ∧
+     1 - vericoding_w19_weighted_union_rate ∈ Set.Icc (565 / 1000 : ℚ) (566 / 1000)) ∧
+    (physproof_genuine.value / physproof_done_headline.value +
+       physproof_axiom_discharged.value / physproof_done_headline.value +
+       physproof_specified.value / physproof_done_headline.value = 1 ∧
+     physproof_axiom_discharged.value / physproof_done_headline.value = 79 / 657 ∧
+     physproof_axiom_discharged.value / physproof_done_headline.value ∈
+       Set.Icc (120 / 1000 : ℚ) (121 / 1000) ∧
+     physproof_specified.value / physproof_done_headline.value = 7 / 219 ∧
+     physproof_specified.value / physproof_done_headline.value ∈
+       Set.Icc (31 / 1000 : ℚ) (32 / 1000)) ∧
+    (physproof_permanent_sorrys.value /
+       (physproof_permanent_sorrys.value + physproof_open_sorrys.value) +
+       physproof_open_sorrys.value /
+         (physproof_permanent_sorrys.value + physproof_open_sorrys.value) = 1 ∧
+     physproof_permanent_sorrys.value /
+       (physproof_permanent_sorrys.value + physproof_open_sorrys.value) = 26 / 33 ∧
+     physproof_permanent_sorrys.value /
+       (physproof_permanent_sorrys.value + physproof_open_sorrys.value) ∈
+       Set.Icc (787 / 1000 : ℚ) (788 / 1000) ∧
+     physproof_permanent_sorrys.value / physproof_open_sorrys.value ∈
+       Set.Icc (371 / 100 : ℚ) (372 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := SpecFailureExperiment) ∧
+    physproof_genuine.consistentWith (Set.Icc (557 : ℝ) 557) ∧
+    physproof_done_headline.consistentWith (Set.Icc (657 : ℝ) 657) ∧
+    physproof_axiom_discharged.consistentWith (Set.Icc (79 : ℝ) 79) ∧
+    physproof_specified.consistentWith (Set.Icc (21 : ℝ) 21) ∧
+    physproof_permanent_sorrys.consistentWith (Set.Icc (26 : ℝ) 26) ∧
+    physproof_open_sorrys.consistentWith (Set.Icc (7 : ℝ) 7) := by
+  refine ⟨⟨by norm_num [vericoding_w19_weighted_union_rate,
+                 vericoding_spec_count_dafny, vericoding_spec_count_verus,
+                 vericoding_spec_count_lean, vericoding_spec_count_total,
+                 vericoding_union_rate_dafny, vericoding_union_rate_verus,
+                 vericoding_union_rate_lean],
+           by simp only [vericoding_w19_weighted_union_rate,
+                 vericoding_spec_count_dafny, vericoding_spec_count_verus,
+                 vericoding_spec_count_lean, vericoding_spec_count_total,
+                 vericoding_union_rate_dafny, vericoding_union_rate_verus,
+                 vericoding_union_rate_lean, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [physproof_genuine, physproof_axiom_discharged,
+                 physproof_specified, physproof_done_headline],
+           by norm_num [physproof_axiom_discharged, physproof_done_headline],
+           by simp only [physproof_axiom_discharged, physproof_done_headline, Set.mem_Icc]
+              constructor <;> norm_num,
+           by norm_num [physproof_specified, physproof_done_headline],
+           by simp only [physproof_specified, physproof_done_headline, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          ⟨by norm_num [physproof_permanent_sorrys, physproof_open_sorrys],
+           by norm_num [physproof_permanent_sorrys, physproof_open_sorrys],
+           by simp only [physproof_permanent_sorrys, physproof_open_sorrys, Set.mem_Icc]
+              constructor <;> norm_num,
+           by simp only [physproof_permanent_sorrys, physproof_open_sorrys, Set.mem_Icc]
+              constructor <;> norm_num⟩,
+          spec_failure_consistent, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_genuine]) (by simp [physproof_genuine])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_done_headline]) (by simp [physproof_done_headline])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_axiom_discharged]) (by simp [physproof_axiom_discharged])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_specified]) (by simp [physproof_specified])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_permanent_sorrys]) (by simp [physproof_permanent_sorrys])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [physproof_open_sorrys]) (by simp [physproof_open_sorrys])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (dafnybench_program_count)
@@ -2548,6 +2707,10 @@ theorem vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_
 #check (vericoding_w23_engels_combined_accuracy)
 #check (vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived)
 #check (vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived)
+#check (vericoding_w27_diceSimilarity)
+#check (vericoding_w27_searchErrorReduction)
+#check (vericoding_w27_mips_gpt4_dice_jaccard_conversion_and_yao_error_reduction_matches_derived)
+#check (vericoding_w27_corpus_weighted_unsolved_rate_and_headline_audit_partition_matches_derived)
 
 /-- Regression: the raw literals behind the four sum theorems, checked by
     kernel evaluation over ℕ (the `.value` forms are ℚ and go through
@@ -2594,6 +2757,8 @@ assert_pure_kernel vericoding_w19_language_share_partition_and_weighted_union_ra
 assert_pure_kernel vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
 assert_pure_kernel vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived
 assert_pure_kernel vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived
+assert_pure_kernel vericoding_w27_mips_gpt4_dice_jaccard_conversion_and_yao_error_reduction_matches_derived
+assert_pure_kernel vericoding_w27_corpus_weighted_unsolved_rate_and_headline_audit_partition_matches_derived
 
 end PhysProof
 
@@ -2657,6 +2822,8 @@ assert_no_sorry vericoding_w19_language_share_partition_and_weighted_union_rate_
 assert_no_sorry vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
 assert_no_sorry vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived
 assert_no_sorry vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived
+assert_no_sorry vericoding_w27_mips_gpt4_dice_jaccard_conversion_and_yao_error_reduction_matches_derived
+assert_no_sorry vericoding_w27_corpus_weighted_unsolved_rate_and_headline_audit_partition_matches_derived
 assert_pure_kernel vericoding_counts_add
 assert_pure_kernel vericoding_lean_majority
 assert_pure_kernel vericoding_language_order
@@ -2714,6 +2881,8 @@ assert_pure_kernel vericoding_w19_language_share_partition_and_weighted_union_ra
 assert_pure_kernel vericoding_w19_feynman_combined_recovery_and_failure_mode_shares_matches_derived
 assert_pure_kernel vericoding_w23_mips_gpt4_jaccard_similarity_and_conditional_rescue_matches_derived
 assert_pure_kernel vericoding_w23_engels_pooled_accuracy_and_kernel_accepted_genuine_share_matches_derived
+assert_pure_kernel vericoding_w27_mips_gpt4_dice_jaccard_conversion_and_yao_error_reduction_matches_derived
+assert_pure_kernel vericoding_w27_corpus_weighted_unsolved_rate_and_headline_audit_partition_matches_derived
 end PhysProof
 -- ============================================================
 

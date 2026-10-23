@@ -991,6 +991,93 @@ theorem bek_s1001_surface_gravity_difference_and_mass_sum_interval_matches_deriv
 assert_pure_kernel bek_s1001_entropy_difference_factorization_and_eht_contrast_matches_derived
 assert_pure_kernel bek_s1001_surface_gravity_difference_and_mass_sum_interval_matches_derived
 
+/-! ## Wave 27 (s1005): Parallelogram entropy/area law & surface-gravity sum / radius-difference lock -/
+
+/-- **Derived Bekenstein–Hawking parallelogram identity and EHT midpoint-to-mean entropy ratio lock.**
+    Proves that for any two Schwarzschild masses `M₁, M₂ : ℝ`, the Bekenstein–Hawking entropy
+    and Schwarzschild horizon area satisfy the exact quadratic parallelogram identities
+    `S_BH(M₁ + M₂) + S_BH(M₁ − M₂) = 2 (S_BH(M₁) + S_BH(M₂))` and
+    `A(M₁ + M₂) + A(M₁ − M₂) = 2 (A(M₁) + A(M₂))`, evaluates the midpoint Schwarzschild radius
+    `R_s((M_sgr + M_m87) / 2) = 213 / 20`, and proves that the midpoint-to-mean squared-mass
+    ratio `((M_sgr + M_m87) / 2)² / ((M_sgr² + M_m87²) / 2)` equals `45369 / 47578 ∈ [0.953, 0.954]`,
+    alongside `SgrABekensteinTest` and `M87BekensteinTest` consistency. -/
+theorem bek_s1005_parallelogram_entropy_identity_and_eht_midpoint_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      bekensteinHawkingEntropy (M₁ + M₂) + bekensteinHawkingEntropy (M₁ - M₂) =
+        2 * (bekensteinHawkingEntropy M₁ + bekensteinHawkingEntropy M₂)) ∧
+    (∀ M₁ M₂ : ℝ,
+      schwarzschildHorizonArea (M₁ + M₂) + schwarzschildHorizonArea (M₁ - M₂) =
+        2 * (schwarzschildHorizonArea M₁ + schwarzschildHorizonArea M₂)) ∧
+    schwarzschildRadius (((sgrA_mass.value : ℝ) + (m87_mass.value : ℝ)) / 2) = 213 / 20 ∧
+    (((sgrA_mass.value : ℝ) + (m87_mass.value : ℝ)) / 2) ^ 2 /
+      (((sgrA_mass.value : ℝ) ^ 2 + (m87_mass.value : ℝ) ^ 2) / 2) = 45369 / 47578 ∧
+    (((sgrA_mass.value : ℝ) + (m87_mass.value : ℝ)) / 2) ^ 2 /
+      (((sgrA_mass.value : ℝ) ^ 2 + (m87_mass.value : ℝ) ^ 2) / 2) ∈
+      Set.Icc (953 / 1000 : ℝ) (954 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M₁ M₂
+    unfold bekensteinHawkingEntropy
+    ring
+  · intro M₁ M₂
+    unfold schwarzschildHorizonArea schwarzschildRadius
+    ring
+  · unfold schwarzschildRadius
+    simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · simp only [sgrA_mass, m87_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived Schwarzschild radius–surface-gravity cross-product and EHT 1σ radius-difference enclosure.**
+    Proves that `schwarzschildRadius M₁ * bek_s992_surfaceGravity M₂ = M₁ / (2 * M₂)` for all
+    `M₁, M₂ : ℝ` (so `R_s(M) · κ(M) = 1 / 2` for `M ≠ 0`), evaluates the sum of EHT central
+    surface gravities `κ(M_sgr) + κ(M_m87) = 213 / 2158 ∈ [0.0987, 0.0988]`, and proves that
+    across all `m₁ ∈ sgrA_mass.interval` and `m₂ ∈ m87_mass.interval` the Schwarzschild radius
+    difference `R_s(m₂) − R_s(m₁)` lies inside `[3.04, 6.36]`, alongside `SgrABekensteinTest`
+    and `M87BekensteinTest` consistency. -/
+theorem bek_s1005_surface_gravity_harmonic_mean_and_mass_difference_interval_matches_derived :
+    (∀ M₁ M₂ : ℝ,
+      schwarzschildRadius M₁ * bek_s992_surfaceGravity M₂ = M₁ / (2 * M₂)) ∧
+    bek_s992_surfaceGravity (sgrA_mass.value : ℝ) +
+      bek_s992_surfaceGravity (m87_mass.value : ℝ) = 213 / 2158 ∧
+    bek_s992_surfaceGravity (sgrA_mass.value : ℝ) +
+      bek_s992_surfaceGravity (m87_mass.value : ℝ) ∈
+      Set.Icc (987 / 10000 : ℝ) (988 / 10000) ∧
+    (∀ m₁ ∈ sgrA_mass.interval, ∀ m₂ ∈ m87_mass.interval,
+      schwarzschildRadius m₂ - schwarzschildRadius m₁ ∈
+        Set.Icc (304 / 100 : ℝ) (636 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) := by
+  refine ⟨?_, ?_, ?_, ?_, sgrABekensteinTest_consistent, m87BekensteinTest_consistent⟩
+  · intro M₁ M₂
+    unfold schwarzschildRadius bek_s992_surfaceGravity
+    ring
+  · unfold bek_s992_surfaceGravity
+    simp only [sgrA_mass, m87_mass]
+    push_cast
+    norm_num
+  · unfold bek_s992_surfaceGravity
+    simp only [sgrA_mass, m87_mass, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · intro m₁ hm₁ m₂ hm₂
+    rw [Measurement.interval, Set.mem_Icc] at hm₁ hm₂
+    simp only [sgrA_mass] at hm₁
+    simp only [m87_mass] at hm₂
+    unfold schwarzschildRadius
+    rw [Set.mem_Icc]
+    push_cast at hm₁ hm₂
+    constructor <;> linarith [hm₁.1, hm₁.2, hm₂.1, hm₂.2]
+
+#check bek_s1005_parallelogram_entropy_identity_and_eht_midpoint_matches_derived
+#check bek_s1005_surface_gravity_harmonic_mean_and_mass_difference_interval_matches_derived
+assert_pure_kernel bek_s1005_parallelogram_entropy_identity_and_eht_midpoint_matches_derived
+assert_pure_kernel bek_s1005_surface_gravity_harmonic_mean_and_mass_difference_interval_matches_derived
+
 end PhysProof
 
 

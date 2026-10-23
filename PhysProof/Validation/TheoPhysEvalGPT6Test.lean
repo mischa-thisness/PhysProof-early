@@ -975,6 +975,69 @@ theorem tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived :
     by rw [hcol]; simp,
     by rw [hcol]; simp [a2dPStar]; norm_num⟩
 
+/-- Along the B1 Gaussian thermostat trajectory for `(C₀, C₁) = (3/4, 1/4)`, at `t = 7, 8, 9`
+the normalizing denominator evaluates to `D(8) = 101` and `D(9) = 1007/8` with flow scale squares
+`s(8)² = 1/101` and `s(9)² = 8/1007`, the rational moment solutions simplify to
+`β(7) = 11/631`, `(α(8), β(8)) = (47/404, 11/808)`, and `α(9) = 105/1007`, and `α(7) = 83/631`
+lies inside `(0.131537, 0.131538)` with `α(9) < α(8) < α(7)`. -/
+theorem tpe_gpt6_s1005_a3a_eight_and_nine_step_and_alpha7_bracket_matches_derived :
+    analyticBeta (3 / 4) (1 / 4) 7 = 11 / 631 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 8 = 101 ∧
+    analyticAlpha (3 / 4) (1 / 4) 8 = 47 / 404 ∧
+    analyticBeta (3 / 4) (1 / 4) 8 = 11 / 808 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 9 = 1007 / 8 ∧
+    analyticAlpha (3 / 4) (1 / 4) 9 = 105 / 1007 ∧
+    a3aFlowScale 8 ^ 2 = 1 / 101 ∧
+    a3aFlowScale 9 ^ 2 = 8 / 1007 ∧
+    analyticAlpha (3 / 4) (1 / 4) 9 < analyticAlpha (3 / 4) (1 / 4) 8 ∧
+    analyticAlpha (3 / 4) (1 / 4) 8 < analyticAlpha (3 / 4) (1 / 4) 7 ∧
+    (0.131537 : ℝ) < analyticAlpha (3 / 4) (1 / 4) 7 ∧
+    analyticAlpha (3 / 4) (1 / 4) 7 < 0.131538 := by
+  refine ⟨by norm_num [analyticBeta, thermostatDenominator, initialBeta],
+    by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticBeta, thermostatDenominator, initialBeta],
+    by norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by rw [a3aFlowScale_sq 8]; norm_num [thermostatDenominator, initialBeta],
+    by rw [a3aFlowScale_sq 9]; norm_num [thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta],
+    by norm_num [analyticAlpha, thermostatDenominator, initialBeta]⟩
+
+/-- In A11a, the Newton power sums of squares of `(a11aRadiusSq, a11aEllSq)` and their algebraic
+conjugates evaluate to `R_+² + R_-² = 232/9` and `(L_+²)² + (L_-²)² = 928/13` with centered
+radical squares `(3 R_+ - 8)² = 52` and `(13 L_+² - 52)² = 3328`, while in A2d any simplex strategy
+with `p₂ = 0` achieves `2/3` against `a2dQStar` and the uniform profile `![1/3, 1/3, 1/3]` gives
+payoffs `4/9` and `2/3`. -/
+theorem tpe_gpt6_s1005_a11a_sum_of_squares_and_a2d_equal_first_two_matches_derived :
+    a11aRadiusSq ^ 2 + ((8 - 2 * Real.sqrt 13) / 3) ^ 2 = 232 / 9 ∧
+    a11aEllSq ^ 2 + (4 - 16 * Real.sqrt 13 / 13) ^ 2 = 928 / 13 ∧
+    (3 * a11aRadiusSq - 8) ^ 2 = 52 ∧
+    (13 * a11aEllSq - 52) ^ 2 = 3328 ∧
+    (∀ p : Fin 3 → ℝ, a2dSimplex p → p 2 = 0 →
+      a2dExpectedPayoff p a2dQStar = 2 / 3) ∧
+    a2dExpectedPayoff ![1 / 3, 1 / 3, 1 / 3] a2dQStar = 4 / 9 ∧
+    a2dExpectedPayoff a2dPStar ![1 / 3, 1 / 3, 1 / 3] = 2 / 3 ∧
+    a2dExpectedPayoff ![1 / 3, 1 / 3, 1 / 3] a2dQStar <
+      a2dExpectedPayoff a2dPStar a2dQStar := by
+  have hs : Real.sqrt 13 ^ 2 = 13 := Real.sq_sqrt (by norm_num)
+  have hell : a11aEllSq = 4 + 16 * Real.sqrt 13 / 13 :=
+    a11a_and_a2d_certificates_matches_derived.1
+  have hslack := tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived.2.2.2.1
+  have hcol := tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived.2.2.1
+  have hrow := tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived.2.2.2.2
+  have hsaddle := tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived.2.2.2.2.2.2.2
+  refine ⟨by unfold a11aRadiusSq; nlinarith [hs],
+    by rw [hell]; nlinarith [hs],
+    by unfold a11aRadiusSq; nlinarith [hs],
+    by rw [hell]; nlinarith [hs],
+    fun p hp hp2 => by have h := hslack p hp; linarith,
+    by rw [hcol]; simp; norm_num,
+    by rw [hrow]; simp; norm_num,
+    by rw [hcol, hsaddle]; simp; norm_num⟩
+
 #check @a3a_global_flow_bracket_matches_derived
 #check @a11a_and_a2d_certificates_matches_derived
 #check @tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived
@@ -987,6 +1050,8 @@ theorem tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived :
 #check @tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived
 #check @tpe_gpt6_s1001_a3a_six_and_seven_step_and_scale_decay_matches_derived
 #check @tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived
+#check @tpe_gpt6_s1005_a3a_eight_and_nine_step_and_alpha7_bracket_matches_derived
+#check @tpe_gpt6_s1005_a11a_sum_of_squares_and_a2d_equal_first_two_matches_derived
 
 /-! Every theorem is checked transitively for admitted gaps and nonstandard axioms. -/
 
@@ -1102,6 +1167,10 @@ assert_no_sorry tpe_gpt6_s1001_a3a_six_and_seven_step_and_scale_decay_matches_de
 assert_pure_kernel tpe_gpt6_s1001_a3a_six_and_seven_step_and_scale_decay_matches_derived
 assert_no_sorry tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived
 assert_pure_kernel tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived
+assert_no_sorry tpe_gpt6_s1005_a3a_eight_and_nine_step_and_alpha7_bracket_matches_derived
+assert_pure_kernel tpe_gpt6_s1005_a3a_eight_and_nine_step_and_alpha7_bracket_matches_derived
+assert_no_sorry tpe_gpt6_s1005_a11a_sum_of_squares_and_a2d_equal_first_two_matches_derived
+assert_pure_kernel tpe_gpt6_s1005_a11a_sum_of_squares_and_a2d_equal_first_two_matches_derived
 
 #print axioms a2d_saddle_certificate
 

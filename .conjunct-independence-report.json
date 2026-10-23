@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T05:13:42.130766+00:00",
+  "generated": "2026-10-23T06:12:16.712958+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -16630,6 +16630,40 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "lamb_w26_self_energy_plus_2p12_and_uehling_bbf_net_screening_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
+      "line": 944,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "lamb_w6_twoTerm2S2P_MHz",
+        "lambShiftOneLoop2S2P_MHz",
+        "lambShiftUehling2S_MHz",
+        "lambShiftSelfEnergy2S_MHz",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "lamb_w6_twoTerm2S2P_MHz - (lambShiftSelfEnergy2S_MHz - lambShift2P12_MHz) = lambShiftUehling2S_MHz + lamb_w6_bbfShift2S_",
+          "text_j": "lambShiftOneLoop2S2P_MHz - lambShiftUehling2S_MHz = lambShiftSelfEnergy2S_MHz - lambShift2P12_MHz",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`lamb_w6_twoTerm2S2P_MHz` (conjunct 1) is defined in this file and its body mentions `lambShiftOneLoop2S2P_MHz` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "mg2_w6_two_loop_muon_qed_matches_derived",
       "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "line": 562,
@@ -17230,6 +17264,82 @@
             {
               "kind": "same-lemma-discharge",
               "detail": "the same lemma `mmRatio_succ_lt` heads the proof components discharging conjuncts 1 and 2 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "mm_s1004_expected_two_chains_binomial_expansion_and_dim4_scaling_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
+      "line": 1116,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 6,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "mm_w5_expectedTwoChains",
+        "mmRatio",
+        "mmRatio",
+        "mm_w5_expectedTwoChains",
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 (d : \u2115) (n m : \u211a), mm_w5_expectedTwoChains d (n + m) = mm_w5_expectedTwoChains d n + mm_w5_expectedTwoChains d m + 2 ",
+          "text_j": "mmRatio 2 / mmRatio 4 = 15",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mm_w5_expectedTwoChains` (conjunct 1) is defined in this file and its body mentions `mmRatio` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "(\u2200 (d : \u2115) (n m : \u211a), mm_w5_expectedTwoChains d (n + m) = mm_w5_expectedTwoChains d n + mm_w5_expectedTwoChains d m + 2 ",
+          "text_j": "mmRatio 3 / mmRatio 4 = 15 / 4",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mm_w5_expectedTwoChains` (conjunct 1) is defined in this file and its body mentions `mmRatio` (conjunct 3)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "mmRatio 2 / mmRatio 4 = 15",
+          "text_j": "mm_w5_expectedTwoChains 4 60 = 60",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mm_w5_expectedTwoChains` (conjunct 4) is defined in this file and its body mentions `mmRatio` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "mmRatio 3 / mmRatio 4 = 15 / 4",
+          "text_j": "mm_w5_expectedTwoChains 4 60 = 60",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`mm_w5_expectedTwoChains` (conjunct 4) is defined in this file and its body mentions `mmRatio` (conjunct 3)"
             }
           ],
           "pair_strength": "weak",
@@ -22013,15 +22123,15 @@
   ],
   "stats": {
     "files_scanned": 899,
-    "declarations_scanned": 25835,
+    "declarations_scanned": 25899,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 2129,
-    "theorem_conjunctions_flagged": 170,
+    "theorem_conjunctions_seen": 2191,
+    "theorem_conjunctions_flagged": 172,
     "instance_duplicate_components": 58,
-    "total_findings": 239
+    "total_findings": 241
   }
 }

@@ -308,6 +308,100 @@ theorem pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived :
   · rw [Set.mem_Icc, averaging_order_control.2.2.1, averaging_order_control.2.2.2]
     constructor <;> norm_num
 
+/-- Two-branch collision purity (quadratic Rényi / Simpson index) `p_+² + p_-²`. -/
+def pw_two_w27_collisionPurity (p_plus p_minus : ℝ) : ℝ :=
+  p_plus ^ 2 + p_minus ^ 2
+
+/-- Probability-weighted two-branch expectation `w_0 p_0 + (1 - w_0) p_1`. -/
+def pw_two_w27_weightedBranchAverage (w0 p0 p1 : ℝ) : ℝ :=
+  w0 * p0 + (1 - w0) * p1
+
+/-- **Derived two-branch collision purity, Bernoulli variance complement, and conditioning-order
+    collision purity gap.**
+    Proves the exact identities `p_+² + p_-² + 2 p_+ (1 - p_+) = 1` and
+    `2 (p_+² + p_-²) = 1 + (p_+ - p_-)²` for any delay `δ`, evaluates the collision purities of
+    `twoPhaseConditional` (`149/200 ∈ [0.74, 0.75]`) and `averageConditionals`
+    (`17/32 ∈ [0.53, 0.54]`), and brackets their difference `171/800 ∈ [0.21, 0.22]`. -/
+theorem pw_two_w27_collision_purity_and_variance_duality_matches_derived :
+    (∀ δ : ℝ,
+      pw_two_w27_collisionPurity (conditional δ 0 1) (conditional δ 1 1) +
+        2 * pw_two_w23_bernoulliVariance (conditional δ 0 1) = 1) ∧
+    (∀ δ : ℝ,
+      2 * pw_two_w27_collisionPurity (conditional δ 0 1) (conditional δ 1 1) =
+        1 + (conditional δ 0 1 - conditional δ 1 1) ^ 2) ∧
+    pw_two_w27_collisionPurity twoPhaseConditional (1 - twoPhaseConditional) = 149 / 200 ∧
+    pw_two_w27_collisionPurity twoPhaseConditional (1 - twoPhaseConditional) ∈
+      Set.Icc (74 / 100 : ℝ) (75 / 100) ∧
+    pw_two_w27_collisionPurity averageConditionals (1 - averageConditionals) = 17 / 32 ∧
+    pw_two_w27_collisionPurity averageConditionals (1 - averageConditionals) ∈
+      Set.Icc (53 / 100 : ℝ) (54 / 100) ∧
+    pw_two_w27_collisionPurity twoPhaseConditional (1 - twoPhaseConditional) -
+      pw_two_w27_collisionPurity averageConditionals (1 - averageConditionals) ∈
+      Set.Icc (21 / 100 : ℝ) (22 / 100) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro δ
+    have hcomp := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).2.2.2
+    have h11 : conditional δ 1 1 = 1 - conditional δ 0 1 := by linarith [hcomp]
+    rw [h11]
+    unfold pw_two_w27_collisionPurity pw_two_w23_bernoulliVariance
+    ring
+  · intro δ
+    have hcomp := (pw_two_s987_vv_branch_envelope_and_complementarity_matches_derived δ).2.2.2
+    have h11 : conditional δ 1 1 = 1 - conditional δ 0 1 := by linarith [hcomp]
+    rw [h11]
+    unfold pw_two_w27_collisionPurity
+    ring
+  · rw [averaging_order_control.2.2.1]
+    unfold pw_two_w27_collisionPurity
+    norm_num
+  · rw [averaging_order_control.2.2.1, Set.mem_Icc]
+    unfold pw_two_w27_collisionPurity
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.2]
+    unfold pw_two_w27_collisionPurity
+    norm_num
+  · rw [averaging_order_control.2.2.2, Set.mem_Icc]
+    unfold pw_two_w27_collisionPurity
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2, Set.mem_Icc]
+    unfold pw_two_w27_collisionPurity
+    constructor <;> norm_num
+
+/-- **Derived Bayesian posterior-weight covariance decomposition of the conditioning-order gap.**
+    Proves that the difference between a posterior-weighted branch expectation
+    `w_0 p_0 + (1 - w_0) p_1` and the unweighted average `(p_0 + p_1) / 2` factors identically
+    as `(w_0 - 1/2) (p_0 - p_1)`, verifies that `twoPhaseConditional = 17/20` is the `(4/5, 1/5)`
+    clock-mass weighted average of the phase-`0` (`1`) and phase-`π/3` (`1/4`) conditionals
+    while `averageConditionals = 5/8` is their `(1/2, 1/2)` unweighted mean, and encloses their
+    ratio `34/25` in `[1.35, 1.37]` and difference `9/40` in `[0.22, 0.23]`. -/
+theorem pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_derived :
+    (∀ w0 p0 p1 : ℝ,
+      pw_two_w27_weightedBranchAverage w0 p0 p1 -
+        pw_two_w27_weightedBranchAverage (1 / 2) p0 p1 =
+        (w0 - 1 / 2) * (p0 - p1)) ∧
+    pw_two_w27_weightedBranchAverage (4 / 5) 1 (1 / 4) = twoPhaseConditional ∧
+    pw_two_w27_weightedBranchAverage (1 / 2) 1 (1 / 4) = averageConditionals ∧
+    (4 / 5 - 1 / 2 : ℝ) * (1 - 1 / 4) = twoPhaseConditional - averageConditionals ∧
+    twoPhaseConditional - averageConditionals ∈ Set.Icc (22 / 100 : ℝ) (23 / 100) ∧
+    twoPhaseConditional / averageConditionals = 34 / 25 ∧
+    twoPhaseConditional / averageConditionals ∈ Set.Icc (135 / 100 : ℝ) (137 / 100) := by
+  refine ⟨fun w0 p0 p1 => by unfold pw_two_w27_weightedBranchAverage; ring,
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [averaging_order_control.2.2.1]
+    unfold pw_two_w27_weightedBranchAverage
+    norm_num
+  · rw [averaging_order_control.2.2.2]
+    unfold pw_two_w27_weightedBranchAverage
+    norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2, Set.mem_Icc]
+    constructor <;> norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2]
+    norm_num
+  · rw [averaging_order_control.2.2.1, averaging_order_control.2.2.2, Set.mem_Icc]
+    constructor <;> norm_num
+
 #check pw_two_time_envelope_matches_derived
 #check pw_two_time_extrema_matches_derived
 #check pw_two_w6_positive_selection_and_distribution_matches_derived
@@ -321,6 +415,10 @@ theorem pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived :
 #check pw_two_w23_bernoulliVariance
 #check pw_two_w23_bernoulli_variance_and_four_outcome_partition_matches_derived
 #check pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived
+#check pw_two_w27_collisionPurity
+#check pw_two_w27_weightedBranchAverage
+#check pw_two_w27_collision_purity_and_variance_duality_matches_derived
+#check pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_derived
 
 assert_pure_kernel conditional_HV_bounds
 assert_pure_kernel attained_extrema
@@ -337,6 +435,8 @@ assert_pure_kernel pw_two_w19_complementary_outcomes_and_cross_branch_duality_ma
 assert_pure_kernel pw_two_w19_subpopulation_bayes_weights_and_collision_purity_matches_derived
 assert_pure_kernel pw_two_w23_bernoulli_variance_and_four_outcome_partition_matches_derived
 assert_pure_kernel pw_two_w23_pi_div_three_readout_and_conditioning_means_matches_derived
+assert_pure_kernel pw_two_w27_collision_purity_and_variance_duality_matches_derived
+assert_pure_kernel pw_two_w27_bayesian_weight_covariance_and_conditioning_ratio_matches_derived
 
 end
 end PhysProof.Validation.PageWoottersTwoTimeBridge

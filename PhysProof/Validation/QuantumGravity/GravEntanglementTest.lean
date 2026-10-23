@@ -1037,6 +1037,97 @@ theorem grav_ent_s1001_newtonian_differential_deficit_and_mass_interval_matches_
 assert_pure_kernel grav_ent_s1001_branch_distance_weighted_balance_and_separation_interval_matches_derived
 assert_pure_kernel grav_ent_s1001_newtonian_differential_deficit_and_mass_interval_matches_derived
 
+/-! ## Wave 27 (s1005): Branch reflection symmetry (`Δx → -Δx`) & differential-to-branch balance ratios -/
+
+/-- **Derived BMV branch-swap reflection symmetry (`Δx → -Δx`) and `5 : 7 : 2` phase balance lock.**
+    Proves that reversing the superposition displacement sign `dx_um → -dx_um` swaps
+    `grav_ent_s992_branchPhaseRL` and `grav_ent_s992_branchPhaseLR` so that their four-branch
+    sum is strictly even in `dx_um`, proves the exact linear phase-balance relations
+    `7 * bmvDifferentialPhase_derived - 5 * grav_ent_w5_bmvBranchPhaseRL_derived = 0` and
+    `2 * bmvDifferentialPhase_derived + 5 * grav_ent_s988_bmvBranchPhaseLR_derived = 0`,
+    and evaluates `(-grav_ent_s988_bmvBranchPhaseLR_derived) / bmvDifferentialPhase_derived = 2 / 5`,
+    alongside `BMVDetectabilityTest` and `BMVSeparationTest` consistency. -/
+theorem grav_ent_s1005_branch_swap_reflection_and_weighted_phase_combination_matches_derived :
+    (∀ prefactor d_um dx_um : ℝ,
+      grav_ent_s992_branchPhaseRL prefactor d_um (-dx_um) =
+        grav_ent_s992_branchPhaseLR prefactor d_um dx_um ∧
+      grav_ent_s992_branchPhaseLR prefactor d_um (-dx_um) =
+        grav_ent_s992_branchPhaseRL prefactor d_um dx_um) ∧
+    (∀ prefactor d_um dx_um : ℝ,
+      grav_ent_s992_branchPhaseRL prefactor d_um (-dx_um) +
+        grav_ent_s992_branchPhaseLR prefactor d_um (-dx_um) =
+      grav_ent_s992_branchPhaseRL prefactor d_um dx_um +
+        grav_ent_s992_branchPhaseLR prefactor d_um dx_um) ∧
+    7 * bmvDifferentialPhase_derived -
+      5 * grav_ent_w5_bmvBranchPhaseRL_derived = 0 ∧
+    2 * bmvDifferentialPhase_derived +
+      5 * grav_ent_s988_bmvBranchPhaseLR_derived = 0 ∧
+    (-grav_ent_s988_bmvBranchPhaseLR_derived) / bmvDifferentialPhase_derived = 2 / 5 ∧
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  have hLR := grav_ent_s988_bmv_branch_lr_decomposition_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, ?_, bmvDetectabilityTest_consistent, bmvSeparationTest_consistent⟩
+  · intro prefactor d_um dx_um
+    unfold grav_ent_s992_branchPhaseRL grav_ent_s992_branchPhaseLR
+    exact ⟨by ring, by ring⟩
+  · intro prefactor d_um dx_um
+    unfold grav_ent_s992_branchPhaseRL grav_ent_s992_branchPhaseLR
+    ring
+  · rw [bmvDifferentialPhase_derived_eq, hRL]
+    norm_num
+  · rw [bmvDifferentialPhase_derived_eq, hLR]
+    norm_num
+  · rw [bmvDifferentialPhase_derived_eq, hLR]
+    norm_num
+
+/-- **Derived total-branch-to-differential ratio (`9/5`), inner-branch Newtonian deficit (`19/144`), and joint 1σ band.**
+    Proves that the ratio of the total branch-magnitude budget
+    `grav_ent_w5_bmvBranchPhaseRL_derived - grav_ent_s988_bmvBranchPhaseLR_derived` to
+    `bmvDifferentialPhase_derived` equals `9 / 5`, evaluates the fractional Newtonian-to-inner
+    deficit `(bmvNewtonianPhase_derived - grav_ent_w5_bmvBranchPhaseRL_derived) / bmvNewtonianPhase_derived = 19 / 144`
+    inside `[0.131, 0.132]`, and proves that across all `m ∈ bmv_test_mass.interval` (`[0.5, 1.5]`)
+    and `τ ∈ bmv_required_coherence_time.interval` (`[1.5, 2.5]`) the sum `m + τ` lies in `[2, 4]`
+    and `2 m + τ` lies in `[2.5, 5.5]`, alongside `BMVTestMassTest` and `BMVCoherenceTimeTest`
+    consistency. -/
+theorem grav_ent_s1005_branch_sum_to_differential_ratio_and_joint_interval_matches_derived :
+    (grav_ent_w5_bmvBranchPhaseRL_derived - grav_ent_s988_bmvBranchPhaseLR_derived) /
+      bmvDifferentialPhase_derived = 9 / 5 ∧
+    (bmvNewtonianPhase_derived - grav_ent_w5_bmvBranchPhaseRL_derived) /
+      bmvNewtonianPhase_derived = 19 / 144 ∧
+    ((bmvNewtonianPhase_derived - grav_ent_w5_bmvBranchPhaseRL_derived) /
+      bmvNewtonianPhase_derived : ℚ) ∈
+      Set.Icc (131 / 1000 : ℚ) (132 / 1000) ∧
+    (∀ m ∈ bmv_test_mass.interval, ∀ τ ∈ bmv_required_coherence_time.interval,
+      m + τ ∈ Set.Icc (2 : ℝ) 4 ∧
+      2 * m + τ ∈ Set.Icc (25 / 10 : ℝ) (55 / 10)) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) := by
+  have hRL := grav_ent_w5_bmv_branch_rl_phase_matches_derived.1
+  have hLR := grav_ent_s988_bmv_branch_lr_decomposition_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, bmvTestMassTest_consistent, bmvCoherenceTimeTest_consistent⟩
+  · rw [hRL, hLR, bmvDifferentialPhase_derived_eq]
+    norm_num
+  · rw [bmvNewtonianPhase_derived_eq, hRL]
+    norm_num
+  · rw [bmvNewtonianPhase_derived_eq, hRL, Set.mem_Icc]
+    constructor <;> norm_num
+  · intro m hm τ hτ
+    rw [Measurement.interval, Set.mem_Icc] at hm hτ
+    simp only [bmv_test_mass] at hm
+    simp only [bmv_required_coherence_time] at hτ
+    push_cast at hm hτ
+    refine ⟨?_, ?_⟩
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hm.1, hm.2, hτ.1, hτ.2]
+    · rw [Set.mem_Icc]
+      constructor <;> linarith [hm.1, hm.2, hτ.1, hτ.2]
+
+#check grav_ent_s1005_branch_swap_reflection_and_weighted_phase_combination_matches_derived
+#check grav_ent_s1005_branch_sum_to_differential_ratio_and_joint_interval_matches_derived
+assert_pure_kernel grav_ent_s1005_branch_swap_reflection_and_weighted_phase_combination_matches_derived
+assert_pure_kernel grav_ent_s1005_branch_sum_to_differential_ratio_and_joint_interval_matches_derived
+
 /-! ## Sorry / axiom regression guards -/
 
 assert_no_sorry bmvNewtonianPhase_derived_eq

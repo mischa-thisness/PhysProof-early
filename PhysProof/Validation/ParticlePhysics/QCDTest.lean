@@ -797,6 +797,98 @@ theorem qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived 
 
 #check qcd_w5_su3_casimir_invariants_matches_derived
 #check qcd_w5_three_scale_running_and_reciprocal_matches_derived
+/-- One-loop asymptotic-freedom critical flavor threshold `n_f^{AF}(N_c) = 11 N_c / 2`
+    where `β₀(N_c, n_f) = 0`. -/
+noncomputable def qcd_w27_banksZaksCriticalNf (N : ℝ) : ℝ :=
+  11 * N / 2
+
+/-- Antisymmetric color-anti-triplet (`3 ⊗ 3 → 3̄`) one-gluon-exchange potential factor
+    `-(N_c + 1) / (2 N_c)` for a quark-quark diquark pair inside a baryon. -/
+noncomputable def qcd_w27_colorDiquarkAntiTripletFactor (N : ℝ) : ℝ :=
+  -(N + 1) / (2 * N)
+
+/-- **Derived one-loop asymptotic-freedom flavor boundary `n_f^{AF}(3) = 33/2` and
+    3-flavor / 4-flavor / 5-flavor two-loop-to-one-loop beta ratios.**
+    Proves the exact factorization `β₀(N_c, n_f) = (2/3) (n_f^{AF}(N_c) - n_f)` and vanishing
+    `β₀(N_c, n_f^{AF}(N_c)) = 0`, evaluates `n_f^{AF}(3) = 33/2`, encloses the `SU(3)`
+    two-loop-to-one-loop beta ratios `β₁ / β₀` at `n_f = 3` (`64/9 ∈ [7.11, 7.12]`) and
+    `n_f = 4` (`154/25 ∈ [6.15, 6.17]`) and the `M_Z`-weighted product
+    `(β₁(3,5)/β₀(3,5)) α_s(M_Z) = 3422/5750 ∈ [0.595, 0.596]`, and conjoins
+    `Su3DimensionTest`, `StrongCouplingMZTest`, and `AlphaSTauTest` consistency. -/
+theorem qcd_w27_asymptotic_freedom_flavor_boundary_and_two_loop_ratio_matches_derived :
+    (∀ N n_f : ℝ, qcd_w9_beta0 N n_f = (2 / 3) * (qcd_w27_banksZaksCriticalNf N - n_f)) ∧
+    (∀ N : ℝ, qcd_w9_beta0 N (qcd_w27_banksZaksCriticalNf N) = 0) ∧
+    qcd_w27_banksZaksCriticalNf 3 = 33 / 2 ∧
+    qcd_w23_twoLoopBeta1 3 3 / qcd_w9_beta0 3 3 = 64 / 9 ∧
+    qcd_w23_twoLoopBeta1 3 3 / qcd_w9_beta0 3 3 ∈ Set.Icc (711 / 100 : ℝ) (712 / 100) ∧
+    qcd_w23_twoLoopBeta1 3 4 / qcd_w9_beta0 3 4 = 154 / 25 ∧
+    qcd_w23_twoLoopBeta1 3 4 / qcd_w9_beta0 3 4 ∈ Set.Icc (615 / 100 : ℝ) (617 / 100) ∧
+    (qcd_w23_twoLoopBeta1 3 5 / qcd_w9_beta0 3 5) * strong_coupling_mz.value ∈
+      Set.Icc (595 / 1000 : ℝ) (596 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) := by
+  refine ⟨fun N n_f => by unfold qcd_w9_beta0 qcd_w5_casimirAdj qcd_w27_banksZaksCriticalNf; ring,
+    fun N => by unfold qcd_w9_beta0 qcd_w5_casimirAdj qcd_w27_banksZaksCriticalNf; ring,
+    by unfold qcd_w27_banksZaksCriticalNf; norm_num,
+    by unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num,
+    ?_,
+    by unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund; norm_num,
+    ?_, ?_,
+    su3_dimension_matches_gauge_algebra, strongCouplingMZTest_consistent, alphaSTauTest_consistent⟩
+  · unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund
+    rw [Set.mem_Icc]; constructor <;> norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund
+    rw [Set.mem_Icc]; constructor <;> norm_num
+  · unfold qcd_w23_twoLoopBeta1 qcd_w9_beta0 qcd_w5_casimirAdj qcd_w5_casimirFund
+    simp only [strong_coupling_mz, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
+/-- **Derived `SU(3)` baryon diquark half-singlet attraction rule (`-2/3 = -(1/2)(4/3)`) and
+    three-scale diquark Coulomb couplings.**
+    Proves that the difference between the antisymmetric diquark potential factor
+    `-(N_c + 1)/(2 N_c)` and half the negative meson color-singlet Casimir `-C_F(N_c)/2` equals
+    `(N_c - 3)(N_c + 1)/(4 N_c)` (vanishing uniquely at `N_c = 3`), evaluates the `SU(3)` diquark
+    factor `-2/3` and 3-pair baryon total `-2`, brackets the effective diquark Coulomb coupling
+    `(2/3) α_s(Q)` across `Q = M_Z` (`[0.078, 0.079]`), `Q = 1` TeV (`[0.058, 0.059]`), and
+    `Q = M_τ` (`[0.209, 0.210]`), and conjoins `Su3DimensionTest`, `StrongCouplingMZTest`,
+    `AlphaS1TeVTest`, and `AlphaSTauTest` consistency. -/
+theorem qcd_w27_baryon_diquark_half_singlet_attraction_and_scale_running_matches_derived :
+    (∀ N : ℝ, N ≠ 0 →
+      qcd_w27_colorDiquarkAntiTripletFactor N + (1 / 2) * qcd_w5_casimirFund N =
+        (N - 3) * (N + 1) / (4 * N)) ∧
+    qcd_w27_colorDiquarkAntiTripletFactor 3 = -2 / 3 ∧
+    3 * qcd_w27_colorDiquarkAntiTripletFactor 3 = -2 ∧
+    -qcd_w27_colorDiquarkAntiTripletFactor 3 * strong_coupling_mz.value ∈
+      Set.Icc (78 / 1000 : ℝ) (79 / 1000) ∧
+    -qcd_w27_colorDiquarkAntiTripletFactor 3 * alpha_s_1tev.value ∈
+      Set.Icc (58 / 1000 : ℝ) (59 / 1000) ∧
+    -qcd_w27_colorDiquarkAntiTripletFactor 3 * alpha_s_tau.value ∈
+      Set.Icc (209 / 1000 : ℝ) (210 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) := by
+  refine ⟨?_,
+    by unfold qcd_w27_colorDiquarkAntiTripletFactor; norm_num,
+    by unfold qcd_w27_colorDiquarkAntiTripletFactor; norm_num,
+    ?_, ?_, ?_,
+    su3_dimension_matches_gauge_algebra, strongCouplingMZTest_consistent,
+    alphaS1TeVTest_consistent, alphaSTauTest_consistent⟩
+  · intro N hN
+    unfold qcd_w27_colorDiquarkAntiTripletFactor qcd_w5_casimirFund
+    field_simp
+    ring
+  · unfold qcd_w27_colorDiquarkAntiTripletFactor
+    simp only [strong_coupling_mz, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold qcd_w27_colorDiquarkAntiTripletFactor
+    simp only [alpha_s_1tev, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+  · unfold qcd_w27_colorDiquarkAntiTripletFactor
+    simp only [alpha_s_tau, Set.mem_Icc]
+    constructor <;> push_cast <;> norm_num
+
 #check qcd_w9_beta0
 #check qcd_w9_one_loop_beta_color_decomposition_matches_derived
 #check qcd_w9_proton_mass_gap_and_pion_chiral_hierarchy_matches_derived
@@ -809,6 +901,10 @@ theorem qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived 
 #check qcd_w23_colorSingletPotentialFactor
 #check qcd_w23_two_loop_beta1_caswell_jones_and_mz_ratio_matches_derived
 #check qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived
+#check qcd_w27_banksZaksCriticalNf
+#check qcd_w27_colorDiquarkAntiTripletFactor
+#check qcd_w27_asymptotic_freedom_flavor_boundary_and_two_loop_ratio_matches_derived
+#check qcd_w27_baryon_diquark_half_singlet_attraction_and_scale_running_matches_derived
 example : qcd_w5_casimirFund 3 = 4 / 3 :=
   qcd_w5_su3_casimir_invariants_matches_derived.1
 assert_pure_kernel qcd_w5_su3_casimir_invariants_matches_derived
@@ -821,6 +917,8 @@ assert_pure_kernel qcd_w19_t_hooft_planar_coupling_and_nonplanar_casimir_correct
 assert_pure_kernel qcd_w19_casimir_scaling_identity_and_mz_reciprocal_offset_matches_derived
 assert_pure_kernel qcd_w23_two_loop_beta1_caswell_jones_and_mz_ratio_matches_derived
 assert_pure_kernel qcd_w23_color_singlet_octet_coulomb_factors_and_running_matches_derived
+assert_pure_kernel qcd_w27_asymptotic_freedom_flavor_boundary_and_two_loop_ratio_matches_derived
+assert_pure_kernel qcd_w27_baryon_diquark_half_singlet_attraction_and_scale_running_matches_derived
 
 end PhysProof
 

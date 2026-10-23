@@ -1001,6 +1001,148 @@ theorem proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_ma
       (by norm_num [physproof_canonicalized_results])
       (by norm_num [physproof_canonicalized_results])
 
+/-- Half-width `(c_max - c_min) / 2` of the First Proof per-problem compute cost range (USD). -/
+def proof_econ_w27_costRangeHalfWidth (c_min c_max : ℚ) : ℚ :=
+  (c_max - c_min) / 2
+
+/-- Queue drain horizon `B₀ / (d - u)` required to clear an initial backlog `B₀` when
+    downstream capacity `d` exceeds upstream arrival rate `u`. -/
+noncomputable def proof_econ_w27_drainHorizon (initial_backlog upstream_rate downstream_rate : ℝ) : ℝ :=
+  initial_backlog / (downstream_rate - upstream_rate)
+
+/-- **Derived First Proof cost-range half-width (`943/2` USD), relative dispersion (`943/959`),
+    and max-to-min cost ratio (`951/8`).**
+    Proves the exact midpoint/half-width reconstruction identities `midpoint - halfWidth = c_min`,
+    `midpoint + halfWidth = c_max`, and amortized batch-cost difference
+    `batchCost(c_max, p) - batchCost(c_min, p) = 2 · batchCost(halfWidth, p)`, evaluates the
+    First Proof cost half-width `943 / 2 = 471.5` USD, relative cost dispersion
+    `943 / 959 ∈ [0.983, 0.984]`, and max-to-min ratio `951 / 8 ∈ [118.8, 118.9]`, and conjoins
+    `firstProof_passing_problems`, `firstProof_min_cost_usd`, and `firstProof_max_cost_usd`
+    consistency alongside `TestablePrediction.isConsistent (alpha := Fin 1)`. -/
+theorem proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived :
+    (∀ c_min c_max : ℚ,
+      proof_econ_w19_batchMidpointCost c_min c_max -
+        proof_econ_w27_costRangeHalfWidth c_min c_max = c_min ∧
+      proof_econ_w19_batchMidpointCost c_min c_max +
+        proof_econ_w27_costRangeHalfWidth c_min c_max = c_max) ∧
+    (∀ c_min c_max p : ℚ,
+      proof_econ_w23_tenProblemBatchCostPerPass c_max p -
+        proof_econ_w23_tenProblemBatchCostPerPass c_min p =
+        2 * proof_econ_w23_tenProblemBatchCostPerPass
+          (proof_econ_w27_costRangeHalfWidth c_min c_max) p) ∧
+    proof_econ_w27_costRangeHalfWidth
+      firstProof_min_cost_usd.value firstProof_max_cost_usd.value = 943 / 2 ∧
+    proof_econ_w27_costRangeHalfWidth
+      firstProof_min_cost_usd.value firstProof_max_cost_usd.value /
+      proof_econ_w19_batchMidpointCost
+        firstProof_min_cost_usd.value firstProof_max_cost_usd.value = 943 / 959 ∧
+    proof_econ_w27_costRangeHalfWidth
+      firstProof_min_cost_usd.value firstProof_max_cost_usd.value /
+      proof_econ_w19_batchMidpointCost
+        firstProof_min_cost_usd.value firstProof_max_cost_usd.value ∈
+      Set.Icc (983 / 1000 : ℚ) (984 / 1000) ∧
+    firstProof_max_cost_usd.value / firstProof_min_cost_usd.value = 951 / 8 ∧
+    firstProof_max_cost_usd.value / firstProof_min_cost_usd.value ∈
+      Set.Icc (1188 / 10 : ℚ) (1189 / 10) ∧
+    firstProof_passing_problems.consistentWith (Set.Icc (7 : ℝ) 7) ∧
+    firstProof_min_cost_usd.consistentWith (Set.Icc (8 : ℝ) 8) ∧
+    firstProof_max_cost_usd.consistentWith (Set.Icc (951 : ℝ) 951) ∧
+    TestablePrediction.isConsistent (alpha := Fin 1) := by
+  refine ⟨fun c_min c_max => ⟨by unfold proof_econ_w19_batchMidpointCost proof_econ_w27_costRangeHalfWidth; ring,
+                              by unfold proof_econ_w19_batchMidpointCost proof_econ_w27_costRangeHalfWidth; ring⟩,
+          fun c_min c_max p => by
+            unfold proof_econ_w23_tenProblemBatchCostPerPass proof_econ_w27_costRangeHalfWidth
+            ring,
+          by norm_num [proof_econ_w27_costRangeHalfWidth, firstProof_min_cost_usd, firstProof_max_cost_usd],
+          by norm_num [proof_econ_w27_costRangeHalfWidth, proof_econ_w19_batchMidpointCost,
+               firstProof_min_cost_usd, firstProof_max_cost_usd],
+          by simp only [proof_econ_w27_costRangeHalfWidth, proof_econ_w19_batchMidpointCost,
+               firstProof_min_cost_usd, firstProof_max_cost_usd, Set.mem_Icc]
+             constructor <;> norm_num,
+          by norm_num [firstProof_max_cost_usd, firstProof_min_cost_usd],
+          by simp only [firstProof_max_cost_usd, firstProof_min_cost_usd, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_, ?_, proof_econ_first_proof_batch_matches_derived.2.2⟩
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_passing_problems])
+      (by norm_num [firstProof_passing_problems])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_min_cost_usd])
+      (by norm_num [firstProof_min_cost_usd])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [firstProof_max_cost_usd])
+      (by norm_num [firstProof_max_cost_usd])
+
+/-- **Derived queue drain horizon `T_drain = B₀ / (d - u)` and two-stage telescoping 1-step
+    backlog partition (`669 + 13 = 682`).**
+    Proves the exact linear queue-clearing identity `B₀ + (u - d) · (B₀ / (d - u)) = 0` when
+    `d ≠ u` and the two-stage net-rate telescoping `(r₁ - r₂) + (r₂ - r₃) = r₁ - r₃`, evaluates
+    the PhysProof 1-step verification-to-refereeing backlog `682 = 669 + 13` and the
+    verification-to-publication backlog share `669 / 682 ∈ [0.980, 0.981]`, and conjoins interval
+    consistency of `physproof_verified_declarations`, `physproof_published_papers`,
+    `physproof_external_referee_reports`, and `physproof_canonicalized_results`. -/
+theorem proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived :
+    (∀ B u d : ℝ, d - u ≠ 0 →
+      B + (u - d) * proof_econ_w27_drainHorizon B u d = 0) ∧
+    (∀ r1 r2 r3 : ℝ, (r1 - r2) + (r2 - r3) = r1 - r3) ∧
+    ProofEconomy.backlog
+      (physproof_verified_declarations.value : ℝ)
+      (physproof_external_referee_reports.value : ℝ) 1 = 682 ∧
+    ProofEconomy.backlog
+      (physproof_verified_declarations.value : ℝ)
+      (physproof_published_papers.value : ℝ) 1 +
+      ProofEconomy.backlog
+        (physproof_published_papers.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) 1 =
+      ProofEconomy.backlog
+        (physproof_verified_declarations.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) 1 ∧
+    ProofEconomy.backlog
+      (physproof_verified_declarations.value : ℝ)
+      (physproof_published_papers.value : ℝ) 1 /
+      ProofEconomy.backlog
+        (physproof_verified_declarations.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) 1 = 669 / 682 ∧
+    ProofEconomy.backlog
+      (physproof_verified_declarations.value : ℝ)
+      (physproof_published_papers.value : ℝ) 1 /
+      ProofEconomy.backlog
+        (physproof_verified_declarations.value : ℝ)
+        (physproof_external_referee_reports.value : ℝ) 1 ∈
+      Set.Icc (980 / 1000 : ℝ) (981 / 1000) ∧
+    physproof_verified_declarations.consistentWith (Set.Icc (682 : ℝ) 682) ∧
+    physproof_published_papers.consistentWith (Set.Icc (13 : ℝ) 13) ∧
+    physproof_external_referee_reports.consistentWith (Set.Icc (0 : ℝ) 0) ∧
+    physproof_canonicalized_results.consistentWith (Set.Icc (0 : ℝ) 0) := by
+  refine ⟨?_,
+          fun r1 r2 r3 => by ring,
+          by simp [ProofEconomy.backlog, physproof_verified_declarations,
+               physproof_external_referee_reports],
+          by simp [ProofEconomy.backlog, physproof_verified_declarations,
+               physproof_published_papers, physproof_external_referee_reports]; norm_num,
+          by simp [ProofEconomy.backlog, physproof_verified_declarations,
+               physproof_published_papers, physproof_external_referee_reports]; norm_num,
+          by simp only [ProofEconomy.backlog, physproof_verified_declarations,
+               physproof_published_papers, physproof_external_referee_reports, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_, ?_, ?_⟩
+  · intro B u d hdu
+    unfold proof_econ_w27_drainHorizon
+    field_simp
+    ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_verified_declarations])
+      (by norm_num [physproof_verified_declarations])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_published_papers])
+      (by norm_num [physproof_published_papers])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_external_referee_reports])
+      (by norm_num [physproof_external_referee_reports])
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by norm_num [physproof_canonicalized_results])
+      (by norm_num [physproof_canonicalized_results])
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (firstProof_majority_solved)
@@ -1020,6 +1162,10 @@ theorem proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_ma
 #check (proof_econ_w23_tenProblemBatchCostPerPass)
 #check (proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived)
 #check (proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived)
+#check (proof_econ_w27_costRangeHalfWidth)
+#check (proof_econ_w27_drainHorizon)
+#check (proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived)
+#check (proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived)
 
 /-- Regression: the cheapest submission really is under ten dollars and the
     dearest really is under a thousand — Tao's slide-14 bracket, checked. -/
@@ -1044,6 +1190,8 @@ assert_pure_kernel proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_ca
 assert_pure_kernel proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
 assert_pure_kernel proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived
 assert_pure_kernel proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived
+assert_pure_kernel proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived
+assert_pure_kernel proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived
 
 end PhysProof
 
@@ -1068,6 +1216,8 @@ assert_no_sorry proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_cap_m
 assert_no_sorry proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
 assert_no_sorry proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived
 assert_no_sorry proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived
+assert_no_sorry proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived
+assert_no_sorry proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived
 assert_pure_kernel firstProof_majority_solved
 assert_pure_kernel physproof_stage_profile_monotone
 assert_pure_kernel physproof_definitive_rate_eq_zero
@@ -1084,6 +1234,8 @@ assert_pure_kernel proof_econ_w19_amdahl_speedup_ceiling_and_canonicalization_ca
 assert_pure_kernel proof_econ_w19_exact_one_step_backlog_and_firstproof_cost_per_pass_matches_derived
 assert_pure_kernel proof_econ_w23_ten_problem_amortized_cost_per_pass_matches_derived
 assert_pure_kernel proof_econ_w23_saturated_publication_plus_digestion_and_backlog_ratio_matches_derived
+assert_pure_kernel proof_econ_w27_firstproof_cost_dispersion_and_log_spread_matches_derived
+assert_pure_kernel proof_econ_w27_queue_drain_horizon_and_two_stage_backlog_sum_matches_derived
 end PhysProof
 -- ============================================================
 
