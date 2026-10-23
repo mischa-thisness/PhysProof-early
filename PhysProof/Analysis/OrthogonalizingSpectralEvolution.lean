@@ -8,7 +8,7 @@ import PhysProof.Util.AssertPureKernel
 An arbitrary probability measure on the nonnegative energy axis, with finite
 first moment, gives a normalized constant vector in its complex L² space.
 Multiplication by `exp(-i t ε / ℏ)` is an actual strongly continuous unitary
-group. Its vacuum overlap is the characteristic integral of that measure.
+group. Its survival overlap is the characteristic integral of that measure.
 The finite first moment is the spectral mean energy; it does not impose the
 stronger second-moment condition needed for the vector to belong to the
 operator domain of the unbounded energy multiplier.
