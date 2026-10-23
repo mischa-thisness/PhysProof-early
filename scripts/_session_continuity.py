@@ -262,22 +262,25 @@ def build_report(root):
             except (OSError,ValueError,TypeError) as exc:
                 warn('invalid_record',p.name+': '+str(exc))
     event_dir=root/'JOURNAL/events'
+    event_sizes={}
     if not event_dir.is_symlink() and not (root/'JOURNAL').is_symlink():
         paths=sorted(event_dir.glob('*/*.json'))
         for p in paths:
             try:
-                if p.is_symlink() or p.parent.is_symlink() or p.stat().st_size>256*1024:raise ValueError('unsafe or oversized event')
+                st_size=p.stat().st_size
+                if p.is_symlink() or p.parent.is_symlink() or st_size>256*1024:raise ValueError('unsafe or oversized event')
                 e=json.loads(p.read_text());validate_event(e)
                 if e['event_id']!=p.stem or e.get('session_id','_unassigned')!=p.parent.name:raise ValueError('event archive identity does not match its path')
                 # Preserve the original identity payload; attribution display
                 # belongs to consumers and must not invalidate its fingerprint.
+                event_sizes[id(e)]=st_size
                 events.append(e)
             except (OSError,ValueError,TypeError) as exc:warn('invalid_event',p.name+': '+str(exc))
     # Cap the published archive, never delete source files or silently drop coverage.
     events.sort(key=lambda e:(e.get('timestamp',''),e['event_id']))
     selected=[];event_bytes=0
     for event in reversed(events):
-        size=len(json.dumps(event,ensure_ascii=False).encode())
+        size=event_sizes.get(id(event)) or len(json.dumps(event,ensure_ascii=False).encode())
         if len(selected)<4000 and event_bytes+size<=2*1024*1024:
             selected.append(event);event_bytes+=size
     omitted=len(events)-len(selected)
@@ -313,15 +316,23 @@ def build_report(root):
         try:heartbeat_ids=re.findall(r'^###\s+Heartbeat\s+#?([A-Za-z0-9._-]+)\b',hb_path.read_text(errors='replace'),re.M)
         except OSError:heartbeat_ids=[]
     event_followups=defaultdict(list)
+    events_by_id={e['event_id']:e for e in events}
+    events_by_st=defaultdict(list)
+    for e in events:
+        events_by_st[(e.get('session_id'),e.get('target'))].append(e)
     for f in followups:
         subject=f['subject'];kind=subject['kind'];matches=[]
         if kind=='event':
-            for e in events:
-                if (e['event_id']==subject['id'] if 'id' in subject else
-                    e.get('session_id')==subject['session_id'] and e.get('target')==subject['target'] and
-                    ('type' not in subject or e.get('type')==subject['type'])):
-                    matches.append(e['event_id'])
-                    event_followups[e['event_id']].append(f)
+            if 'id' in subject:
+                cand=events_by_id.get(subject['id'])
+                if cand is not None:
+                    matches.append(cand['event_id'])
+                    event_followups[cand['event_id']].append(f)
+            else:
+                for e in events_by_st.get((subject['session_id'],subject['target']),()):
+                    if 'type' not in subject or e.get('type')==subject['type']:
+                        matches.append(e['event_id'])
+                        event_followups[e['event_id']].append(f)
         elif kind in ('decision','investigation'):
             identity=kind+'_id';items=decisions if kind=='decision' else investigations
             matches=[r['id'] for r in items if subject['id'] in (r['id'],r.get(identity))]

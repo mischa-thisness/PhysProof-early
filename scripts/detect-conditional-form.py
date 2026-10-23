@@ -160,10 +160,10 @@ def extract_theorems(filepath):
         # Accumulate the full declaration up to and including `:=`
         decl_lines = [line]
         j = i + 1
-        found_assign = ":=" in line
+        found_assign = ":=" in re.sub(r"--.*$", "", line)
         while j < len(lines) and not found_assign:
             decl_lines.append(lines[j])
-            if ":=" in lines[j]:
+            if ":=" in re.sub(r"--.*$", "", lines[j]):
                 found_assign = True
             j += 1
 
@@ -195,7 +195,7 @@ def extract_theorems(filepath):
                 r'(theorem|def|noncomputable|instance|lemma|class|structure|'
                 r'axiom\b|abbrev\b|opaque\b|inductive\b|'
                 r'namespace|section|end\s|#check|#print|#eval|'
-                r'assert_no_sorry|open\\s(?![^\\n]*\\bin\\b)|/-!)',
+                r'assert_no_sorry|open\s(?![^\n]*\bin\b)|/-!)',
                 pstripped,
             ):
                 break

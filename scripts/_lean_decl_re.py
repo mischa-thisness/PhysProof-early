@@ -90,3 +90,10 @@ DECL_RE = decl_re()                                  # every kind
 THEOREM_RE = decl_re("theorem", "lemma")             # proof-bearing decls
 AXIOM_RE = decl_re("axiom", multiline=True)          # axiom census (finditer)
 AXIOM_LINE_RE = decl_re("axiom")                     # axiom census (per-line)
+BODY_STOP_RE = re.compile(
+    r"^[ \t]*" + DECL_PREFIX
+    + r"(?:theorem|lemma|def|abbrev|axiom|instance|class|structure|inductive"
+    r"|opaque|example|namespace|end\b|open\s(?![^\n]*\bin\b)|section\b|attribute\b|variable\b"
+    r"|assert_no_sorry|assert_not_vacuous|#check|#eval|#print|#guard|/-!)"
+)
+

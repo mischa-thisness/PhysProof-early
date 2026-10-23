@@ -337,7 +337,7 @@ def score_journal(filepath):
     return {
         'file': str(filepath),
         'score_role': 'legacy_quantity_report_only',
-        'diagnostics': content_diagnostics(filepath),
+        'diagnostics': content_diagnostics(filepath, content=content, sections=sections),
         'total_score': total_score,
         'grade': grade,
         'total_bytes': total_bytes,
@@ -364,16 +364,19 @@ def format_score(result):
     return '\n'.join(lines)
 
 
-def content_diagnostics(filepath):
+def content_diagnostics(filepath, content=None, sections=None):
     """Concrete defects, not a proxy for research or prose quality.
 
     Quantity measurements stay available to historical consumers only. Missing
     author conclusions cannot be inferred from event counts or prose length.
     """
     path = Path(filepath)
-    if not path.is_file():
-        return ['missing journal: author the session record before closeout']
-    text = path.read_text(errors='replace')
+    if content is None:
+        if not path.is_file():
+            return ['missing journal: author the session record before closeout']
+        text = path.read_text(errors='replace')
+    else:
+        text = content
     diagnostics = []
     # Actual template instructions are defects; an honest 'not applicable' or
     # 'no new pattern' observation is not a placeholder.
@@ -382,7 +385,7 @@ def content_diagnostics(filepath):
         diagnostics.append('unfilled placeholder: replace template instructions with observed evidence')
     if re.search(r'Auto-generated:\s*yes|\*\*Unreviewed automatic draft', text, re.I):
         diagnostics.append('unreviewed automatic draft: an author must verify the observations and outcome')
-    ok, reasons = plg_check(path)
+    ok, reasons = plg_check(path, content=text, sections=sections)
     if not ok:
         diagnostics.append('invalid plain-language gloss: ' + '; '.join(reasons))
     return diagnostics
@@ -392,10 +395,12 @@ def diagnose(result):
     """Specific editorial defects only; never prescribe more words or targets."""
     if result.get('excluded'):
         return [f"Excluded historical record: {result.get('marker', '')}"]
+    if 'diagnostics' in result:
+        return result['diagnostics']
     return content_diagnostics(result['file'])
 
 
-def plg_check(filepath):
+def plg_check(filepath, content=None, sections=None):
     """Validate the journal's '## In plain language' Plain-Language Gloss.
 
     Returns (ok: bool, reasons: list[str]). Uses the shared plg_lib rule so the
@@ -405,8 +410,10 @@ def plg_check(filepath):
     """
     if plg_lib is None:
         return False, ['plain-language validator unavailable; validity unknown']
-    content = Path(filepath).read_text(errors='replace')
-    sections = extract_sections(content)
+    if sections is None:
+        if content is None:
+            content = Path(filepath).read_text(errors='replace')
+        sections = extract_sections(content)
     body = None
     for head, txt in sections.items():
         if plg_lib.JOURNAL_HEADING.lower() in head.lower():
@@ -477,7 +484,8 @@ def record_history(result: dict) -> None:
             entries, key=lambda k: (int(re.match(r'\d+', str(k)).group()), str(k)))},
     }
     try:
-        HISTORY_PATH.write_text(json.dumps(out, indent=1) + "\n")
+        from _atomic_json import write_json
+        write_json(HISTORY_PATH, out, indent=1)
     except OSError:
         pass
 

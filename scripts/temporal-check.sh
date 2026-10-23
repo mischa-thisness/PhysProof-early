@@ -49,16 +49,38 @@ for line in lines:
     if stamp:
         ends.append((stamp, 'JOURNAL/activity.log:session_end'))
 
-for path in (root / 'JOURNAL/events').glob('*/*.json'):
-    try:
-        event = json.loads(path.read_text())
-    except (OSError, ValueError):
-        continue
-    if not isinstance(event, dict) or event.get('type') != 'session_end':
-        continue
-    stamp = parse_timestamp(event.get('timestamp'))
-    if stamp:
-        ends.append((stamp, path.relative_to(root).as_posix()))
+events_root = root / 'JOURNAL/events'
+if events_root.is_dir():
+    subdirs = [d for d in events_root.iterdir() if d.is_dir()]
+    num_dirs = sorted((d for d in subdirs if re.fullmatch(r'\d+', d.name)),
+                      key=lambda d: int(d.name), reverse=True)
+    other_dirs = [d for d in subdirs if not re.fullmatch(r'\d+', d.name)]
+    found_numeric = False
+    for d in num_dirs:
+        for path in d.glob('*.json'):
+            try:
+                event = json.loads(path.read_text())
+            except (OSError, ValueError):
+                continue
+            if not isinstance(event, dict) or event.get('type') != 'session_end':
+                continue
+            stamp = parse_timestamp(event.get('timestamp'))
+            if stamp:
+                ends.append((stamp, path.relative_to(root).as_posix()))
+                found_numeric = True
+        if found_numeric:
+            break
+    for d in other_dirs:
+        for path in d.glob('*.json'):
+            try:
+                event = json.loads(path.read_text())
+            except (OSError, ValueError):
+                continue
+            if not isinstance(event, dict) or event.get('type') != 'session_end':
+                continue
+            stamp = parse_timestamp(event.get('timestamp'))
+            if stamp:
+                ends.append((stamp, path.relative_to(root).as_posix()))
 
 last_end, end_source = max(ends) if ends else (None, None)
 seconds = (now - last_end).total_seconds() if last_end else None

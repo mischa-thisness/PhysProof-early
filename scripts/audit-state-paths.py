@@ -88,37 +88,45 @@ CACHE = {
 ALL_PATHS = {**DURABLE, **EPHEMERAL_AUDITS, **CACHE}
 
 
-def find_references(dotfile: str) -> list[tuple[str, int, str]]:
-    """grep for the dotfile name across code, return (path, lineno, line)."""
-    # Search for the literal string
-    try:
-        result = subprocess.run(
-            [
-                "grep", "-rn", "-F", dotfile,
-                "--include=*.py", "--include=*.sh", "--include=*.js",
-                "--include=*.ts", "--include=Makefile", "--include=*.toml",
-                "--exclude-dir=.git", "--exclude-dir=.lake",
-                "--exclude-dir=node_modules", "--exclude-dir=__pycache__",
-                "--exclude-dir=.wrangler", "--exclude-dir=.state",
-                "--exclude-dir=Papers", "--exclude-dir=JOURNAL",
-                str(PROJECT_ROOT),
-            ],
-            capture_output=True, text=True, timeout=90,
-        )
-    except Exception as e:
-        print(f"WARN: grep for {dotfile} failed: {e}", file=sys.stderr)
-        return []
+_EXCLUDE_DIRS = {
+    ".git", ".lake", "node_modules", "__pycache__", ".wrangler",
+    ".state", "Papers", "JOURNAL", ".worktrees", "dist",
+}
+_INCLUDE_SUFFIXES = {".py", ".sh", ".js", ".ts", ".toml"}
+_CODE_FILES_CACHE: list[tuple[str, str, list[str]]] | None = None
 
+
+def _get_code_files() -> list[tuple[str, str, list[str]]]:
+    global _CODE_FILES_CACHE
+    if _CODE_FILES_CACHE is not None:
+        return _CODE_FILES_CACHE
+    out: list[tuple[str, str, list[str]]] = []
+    for root, dirs, fnames in os.walk(PROJECT_ROOT):
+        dirs[:] = [d for d in dirs if d not in _EXCLUDE_DIRS]
+        for fn in fnames:
+            p = Path(root) / fn
+            if p.suffix in _INCLUDE_SUFFIXES or fn == "Makefile":
+                path_str = str(p)
+                if "dashboard/dist/" in path_str:
+                    continue
+                try:
+                    text = p.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                out.append((path_str, text, text.splitlines()))
+    _CODE_FILES_CACHE = out
+    return out
+
+
+def find_references(dotfile: str) -> list[tuple[str, int, str]]:
+    """Search for the dotfile name across code, return (path, lineno, line)."""
     hits = []
-    for line in result.stdout.splitlines():
-        m = re.match(r"^([^:]+):(\d+):(.*)$", line)
-        if not m:
+    for path_str, text, lines in _get_code_files():
+        if dotfile not in text:
             continue
-        path_str, lineno_str, content = m.groups()
-        # Skip dashboard/dist/ (built artifact)
-        if "dashboard/dist/" in path_str:
-            continue
-        hits.append((path_str, int(lineno_str), content.strip()))
+        for idx, line in enumerate(lines, 1):
+            if dotfile in line:
+                hits.append((path_str, idx, line.strip()))
     return hits
 
 

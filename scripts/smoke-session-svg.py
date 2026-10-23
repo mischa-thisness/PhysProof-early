@@ -543,6 +543,16 @@ def _jaccard(a, b):
     return len(a & b) / len(a | b)
 
 
+_SKELETON_CACHE = {}
+
+
+def _cached_skeleton(p: Path):
+    key = str(p.resolve())
+    if key not in _SKELETON_CACHE:
+        _SKELETON_CACHE[key] = structural_skeleton(p.read_text())
+    return _SKELETON_CACHE[key]
+
+
 def check_uniqueness(path, text, recent):
     """Advisory: flag a session SVG whose element skeleton is >=82% Jaccard-
     similar to any of the recent sessions (recycled scaffolding — the canonical
@@ -551,15 +561,17 @@ def check_uniqueness(path, text, recent):
     if not sk:
         return []
     best, who = 0.0, None
+    resolved_self = Path(path).resolve()
     for rp in recent:
-        if Path(rp).resolve() == Path(path).resolve():
+        rp_path = Path(rp)
+        if rp_path.resolve() == resolved_self:
             continue
         try:
-            j = _jaccard(sk, structural_skeleton(Path(rp).read_text()))
+            j = _jaccard(sk, _cached_skeleton(rp_path))
         except Exception:
             continue
         if j > best:
-            best, who = j, Path(rp).name
+            best, who = j, rp_path.name
     if best >= 0.82:
         return [f'  STRUCTURAL-DUP: {Path(path).name} is {best*100:.0f}% '
                 f'skeleton-similar to {who} (recycled scaffolding?)']

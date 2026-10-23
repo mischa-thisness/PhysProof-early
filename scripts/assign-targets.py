@@ -60,13 +60,18 @@ def main():
         if nid:
             node_status[nid] = n.get('status', 'open')
 
-    # Filter to ready/open targets
+    # Filter to ready/open attackable targets
+    from _sorry_classify import is_statement_finding
+    repairs = nt.active_repairs()
+    cur_session = nt._ps.current_session(db)
     candidates = []
     for s in all_sorrys:
         status = s.get('status', 'open')
         if status == 'done':
             continue
         if status not in {'ready', 'open'}:
+            continue
+        if nt.is_permanent(s) or is_statement_finding(s) or nt.repair_for(s, repairs) is not None:
             continue
         if not nt.check_unblocked(s, all_sorrys, node_status):
             continue
@@ -80,12 +85,13 @@ def main():
         f = s.get('file', '')
         by_file.setdefault(f, []).append(s)
 
-    # Score each file-group
+    # Score each file-group (compute score_sorry once per sorry)
     batches = []
     for filepath, sorrys in by_file.items():
-        scored = sorted(sorrys, key=lambda s: nt.score_sorry(s, audit)[0], reverse=True)
-        scored = scored[:args.max_per_agent]
-        total_score = sum(nt.score_sorry(s, audit)[0] for s in scored)
+        scored_pairs = [(s, *nt.score_sorry(s, audit, cur_session)) for s in sorrys]
+        scored_pairs.sort(key=lambda item: item[1], reverse=True)
+        scored_pairs = scored_pairs[:args.max_per_agent]
+        total_score = sum(score for _, score, _ in scored_pairs)
         module = filepath.replace('/', '.').replace('.lean', '')
         batches.append({
             'file': filepath,
@@ -95,12 +101,12 @@ def main():
                 'name': s['name'],
                 'line': s.get('line', 0),
                 'difficulty': s.get('difficulty', 'unknown'),
-                'score': nt.score_sorry(s, audit)[0],
-                'audit_tags': nt.score_sorry(s, audit)[1],
+                'score': score,
+                'audit_tags': audit_tags,
                 'strategy': s.get('strategy', ''),
                 'reference': s.get('reference', ''),
                 'kind': s.get('kind', ''),
-            } for s in scored],
+            } for s, score, audit_tags in scored_pairs],
         })
 
     # Sort batches by total score

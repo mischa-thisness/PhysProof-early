@@ -620,13 +620,17 @@ def main():
             nt = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(nt)
             audit = nt.load_audit_data()
+            repairs = nt.active_repairs()
+            cur_session = nt._ps.current_session(db)
             scored = []
             for s in open_sorrys:
-                if s.get('status') in ('blocked', 'stuck'):
+                if s.get('status') in ('blocked', 'stuck', 'orphaned'):
+                    continue
+                if nt.is_permanent(s) or nt.repair_for(s, repairs) is not None:
                     continue
                 if not nt.check_unblocked(s, sorrys):
                     continue
-                score, _ = nt.score_sorry(s, audit)
+                score, _ = nt.score_sorry(s, audit, cur_session)
                 scored.append((score, s))
             scored.sort(key=lambda x: -x[0])
             target_sorrys = [s for _, s in scored[:args.top]]

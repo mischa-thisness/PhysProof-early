@@ -29,14 +29,18 @@ if [ "${SORRY_SCAN_NO_LOCK:-}" != "1" ]; then
     fi
 fi
 
+DB_OUT="${SORRY_DB_OUT:-.sorry-db}"
+DB_IN="${SORRY_DB_IN:-$DB_OUT}"
+
 echo "Scanning $LEAN_DIR/ for sorry's..."
 
-python3 - "$LEAN_DIR" ".sorry-db" << 'PYEOF'
+python3 - "$LEAN_DIR" "$DB_OUT" "$DB_IN" << 'PYEOF'
 import json, re, os, sys, glob
 from datetime import datetime
 
 lean_dir = sys.argv[1]
 db_file = sys.argv[2]
+db_in_file = sys.argv[3] if len(sys.argv) > 3 else db_file
 
 # ── @dashboard block parser ──
 DASHBOARD_RE = re.compile(r'/- @dashboard\s*\n(.*?)-/', re.DOTALL)
@@ -122,9 +126,9 @@ old_done_count = 0        # raw done-status entries in the old db
 old_published_done = 0    # previously-PUBLISHED headline (stats.done); provenance-aware floor
 old_prov_census = {}      # previous provenance census, for the anti-laundering delta check
 old_meta = {}             # previous `meta` block (holds the vacuous-gate baseline)
-if os.path.exists(db_file):
+if os.path.exists(db_in_file):
     try:
-        with open(db_file) as f:
+        with open(db_in_file) as f:
             _old_json = json.load(f)
         for s in _old_json.get("sorrys", []):
             key = (s.get("file", ""), s.get("name", ""))
@@ -873,14 +877,14 @@ if done_present_count < old_published_done - 5 and os.environ.get('SORRY_SCAN_AL
 
 # Refresh the backup only from a db that parsed cleanly this run — never
 # propagate a damaged file over the last good backup
-if os.path.exists(db_file) and old_db_parsed_ok:
+if db_file == db_in_file and os.path.exists(db_file) and old_db_parsed_ok:
     import shutil
     shutil.copy2(db_file, backup_file)
 
 # Unique temp name (same idiom as update-sorry.py) — a fixed '.tmp' path lets
 # two concurrent scans interleave writes on the same inode
 import tempfile
-fd, tmp_file = tempfile.mkstemp(dir='.', suffix='.sorry-db.tmp')
+fd, tmp_file = tempfile.mkstemp(dir=os.path.dirname(os.path.abspath(db_file)) or '.', suffix='.sorry-db.tmp')
 try:
     with os.fdopen(fd, 'w') as f:
         json.dump(db, f, indent=2)
@@ -899,7 +903,7 @@ try:
         raise ValueError("sorry-db missing required keys ('sorrys', 'stats')")
 except (json.JSONDecodeError, ValueError) as e:
     print(f"  !! CORRUPTION DETECTED after write: {e}", file=sys.stderr)
-    if os.path.exists(backup_file):
+    if db_file == db_in_file and os.path.exists(backup_file):
         os.replace(backup_file, db_file)
         print(f"  !! Restored from backup {backup_file}", file=sys.stderr)
     sys.exit(1)
@@ -931,4 +935,4 @@ if done_entries:
         print(f"  {len(new_done)} newly resolved today!")
 PYEOF
 
-echo "Database written to .sorry-db"
+echo "Database written to $DB_OUT"

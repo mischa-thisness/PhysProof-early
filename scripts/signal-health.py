@@ -95,28 +95,19 @@ def parse_activity_log(path: Path, tail: int = 500) -> dict:
             out["lifecycle"] += 1
         elif kind in MANUAL_EVENT_KINDS and not is_retro:
             out["manual"] += 1
-        if kind == "proved" and not out["last_proved"]:
-            out["last_proved"] = ts
-        if kind == "pivot" and not out["last_pivot"]:
-            out["last_pivot"] = ts
-        if kind == "insight" and not out["last_insight"]:
-            out["last_insight"] = ts
-    # NB: iteration was oldest-first; to get "most-recent last_*", we should
-    # iterate in reverse. Fix by re-scanning.
     for ln in reversed(lines):
         m = re.match(r"^\[([^\]]+)\]\s+(\w+)", ln)
         if not m:
             continue
         ts, kind = m.group(1), m.group(2).lower()
-        if kind == "proved" and out["last_proved"] != ts:
+        if kind == "proved" and not out["last_proved"]:
             out["last_proved"] = ts
-        if kind == "pivot" and out["last_pivot"] != ts:
+        elif kind == "pivot" and not out["last_pivot"]:
             out["last_pivot"] = ts
-        if kind == "insight" and out["last_insight"] != ts:
+        elif kind == "insight" and not out["last_insight"]:
             out["last_insight"] = ts
-        if out["last_proved"] or out["last_pivot"] or out["last_insight"]:
-            if lines.index(ln) < 5:  # already have recent enough
-                break
+        if out["last_proved"] and out["last_pivot"] and out["last_insight"]:
+            break
     if out["total"]:
         out["signal_ratio"] = round(out["manual"] / out["total"], 3)
     cog = max(0, out["total"] - out["auto"] - out["lifecycle"])

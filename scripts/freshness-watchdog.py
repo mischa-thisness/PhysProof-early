@@ -133,7 +133,7 @@ def check_daemon(name, pid_file_name):
                 interval = daemon_info.get('interval', 60)
                 stale_threshold = interval * 3  # 3x interval = stale
 
-                if pid and _pid_alive(pid):
+                if pid and _pid_alive(pid, name):
                     age = time.time() - heartbeat
                     if age > stale_threshold:
                         return 'YELLOW', f'{name} daemon running (PID {pid}) but heartbeat stale ({age:.0f}s)', 'restart'
@@ -152,21 +152,28 @@ def check_daemon(name, pid_file_name):
     except (ValueError, OSError):
         return 'RED', f'{name} daemon PID file corrupt', 'restart'
 
-    if not _pid_alive(pid):
+    if not _pid_alive(pid, name):
         return 'RED', f'{name} daemon not running (PID {pid} dead, stale PID file)', 'restart'
 
     return 'GREEN', f'{name} daemon running (PID {pid})', None
 
 
-def _pid_alive(pid):
-    """Check if a PID is alive."""
+def _pid_alive(pid, name=None):
+    """Check if a PID is alive and matches the expected daemon identity."""
     try:
         os.kill(pid, 0)
-        return True
     except (ProcessLookupError, PermissionError):
         return False
     except Exception:
         return False
+    if name:
+        try:
+            sys.path.insert(0, str(PROJECT_ROOT / 'scripts'))
+            from _daemon_identity import matches_daemon
+            return bool(matches_daemon(name, pid))
+        except Exception:
+            return True
+    return True
 
 
 def _parse_iso(value):
@@ -418,47 +425,8 @@ def run_repair(check_name, repair_action):
 
     elif repair_action == 'archive':
         print(f"  Repairing: archiving activity log...")
-        log_path = PROJECT_ROOT / 'JOURNAL' / 'activity.log'
-        archive_path = PROJECT_ROOT / 'JOURNAL' / f'activity-{datetime.now().strftime("%Y%m%d")}.log.bak'
-        lock_path = PROJECT_ROOT / '.activity-log.lock'
-        try:
-            # Serialize against concurrent appenders: emit.sh (and the
-            # ~60s daemons that call it) append under the same
-            # .activity-log.lock sidecar that rotate-activity-log.sh uses.
-            # Without the lock, any line appended between read and rewrite
-            # is silently dropped.
-            with open(lock_path, 'a') as lock_f:
-                acquired = False
-                for _ in range(10):
-                    try:
-                        fcntl.flock(lock_f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                        acquired = True
-                        break
-                    except OSError:
-                        time.sleep(1)
-                if not acquired:
-                    print("    Skipped: .activity-log.lock busy >10s "
-                          "— log left unarchived")
-                    return False
-                # Keep last 2000 lines, archive the rest
-                lines = log_path.read_text().splitlines()
-                if len(lines) > 2000:
-                    archive_lines = lines[:-2000]
-                    keep_lines = lines[-2000:]
-                    # APPEND, never overwrite: a second same-day archival
-                    # must not destroy the first run's archived lines
-                    # (they were already removed from the live log).
-                    with open(archive_path, 'a') as af:
-                        af.write('\n'.join(archive_lines) + '\n')
-                    # Atomic replace of the live log — no torn write.
-                    tmp_path = log_path.with_name(log_path.name + '.tmp')
-                    tmp_path.write_text('\n'.join(keep_lines) + '\n')
-                    os.replace(tmp_path, log_path)
-                    print(f"    Archived {len(archive_lines)} lines to {archive_path.name}")
-                    return True
-        except Exception as e:
-            print(f"    Failed: {e}")
-            return False
+        return _run_fixer(
+            ['bash', 'scripts/rotate-activity-log.sh'], timeout=30)
 
     elif repair_action == 'autosync-wait' and check_name == 'dashboard_sync':
         print("  Repairing: starting the dashboard autosync waiter for the pending publish...")

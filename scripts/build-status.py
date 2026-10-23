@@ -7,7 +7,7 @@ p=argparse.ArgumentParser();p.add_argument('action',choices=['start','finish']);
 a=p.parse_args()
 def fingerprint():
     h=hashlib.sha256()
-    for path in sorted([*ROOT.glob('PhysProof/**/*.lean'),ROOT/'PhysProof.lean',ROOT/'lean-toolchain',ROOT/'lake-manifest.json']):
+    for path in sorted([*ROOT.glob('PhysProof/**/*.lean'),ROOT/'PhysProof.lean',ROOT/'lean-toolchain',ROOT/'lake-manifest.json',ROOT/'lakefile.lean',ROOT/'lakefile.toml']):
         if path.exists():h.update(str(path.relative_to(ROOT)).encode());h.update(path.read_bytes())
     return h.hexdigest()
 def write(path,data):
@@ -17,7 +17,7 @@ def write(path,data):
 path=ROOT/'.build-status.json'
 if a.action=='start':
     revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    dirty=bool(subprocess.check_output(['git','status','--porcelain','--','PhysProof','PhysProof.lean','lean-toolchain','lake-manifest.json'],cwd=ROOT,text=True).strip())
+    dirty=bool(subprocess.check_output(['git','status','--porcelain','--','PhysProof','PhysProof.lean','lean-toolchain','lake-manifest.json','lakefile.lean','lakefile.toml'],cwd=ROOT,text=True).strip())
     write(path,{'state':'running','pid':a.pid,'process_started_at':psutil.Process(a.pid).create_time(),'log':a.log,'target':a.target,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'revision':revision,'source_fingerprint':fingerprint(),'sources_clean':not dirty})
 else:
     record=json.loads(path.read_text())

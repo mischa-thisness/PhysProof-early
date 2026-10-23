@@ -282,20 +282,16 @@ def main():
     stats = recount_stats(db)
     stats["last_register_axiom_discharged"] = datetime.now(timezone.utc).isoformat()
 
-    # Atomic write with JSON validation
-    with tempfile.NamedTemporaryFile(
-        "w", dir=PROJECT_DIR, suffix=".sorry-db.tmp", delete=False
-    ) as tmp:
-        json.dump(db, tmp, indent=2)
-        tmp_path = tmp.name
-    try:
-        with open(tmp_path) as fh:
-            json.load(fh)
-    except json.JSONDecodeError as e:
-        os.unlink(tmp_path)
-        print(f"JSON validation failed after write: {e}", file=sys.stderr)
-        return 1
-    os.replace(tmp_path, SORRY_DB)
+    # Atomic write under .sorry-db.lock
+    import fcntl
+    from _atomic_json import write_json
+    lock_path = os.path.join(PROJECT_DIR, ".sorry-db.lock")
+    with open(lock_path, "a") as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            write_json(SORRY_DB, db, indent=2)
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
 
     print(f"Registered {len(new_entries)} silent axiom-discharge findings in .sorry-db.")
     print(f"  Total entries now: {len(sorrys)}")
