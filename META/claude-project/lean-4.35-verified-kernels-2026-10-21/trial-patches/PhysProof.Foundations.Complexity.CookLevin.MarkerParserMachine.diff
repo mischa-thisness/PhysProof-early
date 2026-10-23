@@ -1,0 +1,72 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean	2026-10-19 08:42:57.948482305 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean	2026-10-21 16:10:22.150707966 -0600
+@@ -66,13 +66,13 @@
+     machine.initialCfg bits = cfg (some 0) bits [] [] [] := by
+   apply cfg_ext <;> try rfl
+   funext k
+-  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
++  fin_cases k <;> first | rfl | exact List.map_id bits
+ 
+ theorem finalCfg_eq (bits : List Bool) :
+     machine.finalCfg bits = cfg none [] [] bits [] := by
+   apply cfg_ext <;> try rfl
+   funext k
+-  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
++  fin_cases k <;> first | rfl | exact List.map_id bits
+ 
+ theorem reverseTrace (bits : List Bool) :
+     Trace (TM2.step code) (bits.length + 1)
+@@ -80,7 +80,7 @@
+   have h := BitTransfer.fromTapes (0 : Fin 4) 1 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (0 : Fin 8) (some 1) code rfl
+     (cfg (some 0) bits [] [] []).stk (none : Option Bool)
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -91,7 +91,7 @@
+   have h := BitTransfer.fromTapes (3 : Fin 4) 0 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (3 : Fin 8) (some 4) code rfl
+     (cfg (some 3) [] [] output header).stk (none : Option Bool)
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -102,7 +102,7 @@
+   have h := BitTransfer.fromTapes (0 : Fin 4) 2 (by decide)
+     (Equiv.refl Bool) (Equiv.refl Bool) (4 : Fin 8) (some 5) code rfl
+     (cfg (some 4) input [] output []).stk (none : Option Bool)
+-  convert h using 1
++  convert! h using 1
+   apply cfg_ext <;> try rfl
+   funext k
+   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
+@@ -220,7 +220,7 @@
+   simp only [Nat.add_zero, List.reverse_reverse, List.length_reverse] at *
+   have h := h1.trans (h2.trans (h3.trans (Trace.cons
+     (tagStep (natBits bits.length ++ (bits.reverse ++ acc))) (.refl _))))
+-  convert h using 1
++  convert! h using 1
+   · simp [natBits]; omega
+   · simp [outputBits, pairBits, List.append_assoc]
+ 
+@@ -279,7 +279,7 @@
+   refine ⟨bits.length + 1 + steps, ?_, ?_⟩
+   · simp only [List.length_reverse, List.length_nil] at hb; omega
+   · rw [initialCfg_eq, finalCfg_eq]
+-    simpa [unpack] using (reverseTrace bits).trans ht
++    simpa [unpack] using! (reverseTrace bits).trans ht
+ 
+ noncomputable def polyProgram : PolyProgram id outputBits unpack where
+   machine := machine
+@@ -291,7 +291,7 @@
+ example : ∃ steps, steps ≤ 40 ∧ Trace machine.step steps
+     (machine.initialCfg (pack [true, true] [false, true]))
+     (machine.finalCfg (outputBits (some ([true, true], [false, true])))) := by
+-  simpa [pack, escape, unpack_pack] using allTrace (pack [true, true] [false, true])
++  simpa [pack, escape, unpack_pack] using! allTrace (pack [true, true] [false, true])
+ 
+ example : ∃ steps, steps ≤ 12 ∧ Trace machine.step steps
+     (machine.initialCfg [true]) (machine.finalCfg [false]) := by

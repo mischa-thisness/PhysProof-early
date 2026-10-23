@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean	2026-10-19 08:42:55.995474456 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean	2026-10-19 09:44:15.233945615 -0600
+@@ -118,7 +118,7 @@
+ 
+ theorem finiteLaguerre_degree {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
+     (finiteLaguerre N g l).natDegree ≤ N := by
+-  rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;> compute_degree!
++  rcases hN with rfl | rfl | rfl | rfl <;> simp only [finiteLaguerre] <;> compute_degree!
+ 
+ theorem finiteLaguerre_top {N : ℕ} (hN : SupportedRadialDegree N) (g l : ℝ) :
+     (finiteLaguerre N g l).coeff N = (2 * l) ^ N := by

@@ -1,0 +1,91 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean	2026-10-19 08:42:57.948482305 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean	2026-10-19 10:43:22.615397934 -0600
+@@ -154,7 +154,7 @@
+   have hfirst : Trace (TM2.step (code M)) (word.length + 1)
+       (cfg M (some (.inr 3)) (fun _ => []) word saved [])
+       (cfg M (some (.inr 4)) (fun _ => []) [] saved word.reverse) := by
+-    convert first using 1
++    convert! first using 1
+     apply cfg_ext <;> try rfl
+     funext k
+     cases k with
+@@ -166,7 +166,7 @@
+   have hsecond : Trace (TM2.step (code M)) (word.length + 1)
+       (cfg M (some (.inr 4)) (fun _ => []) [] saved word.reverse)
+       (cfg M (some (.inl M.main)) (M.initialCfg word).stk [] saved []) := by
+-    convert second using 1
++    convert! second using 1
+     · simp [cfg, extras]
+     · apply cfg_ext <;> try rfl
+       funext k
+@@ -199,7 +199,7 @@
+   have hfirst : Trace (TM2.step (code M)) (output.length + 1)
+       (cfg M (some (.inr 5)) (M.finalCfg output).stk [] saved [])
+       (cfg M (some (.inr 6)) (fun _ => []) [] saved output.reverse) := by
+-    convert first using 1
++    convert! first using 1
+     · simp [cfg, Machine.finalCfg, Machine.single]
+     · apply cfg_ext <;> try rfl
+       funext k
+@@ -219,7 +219,7 @@
+   have hsecond : Trace (TM2.step (code M)) (output.length + 1)
+       (cfg M (some (.inr 6)) (fun _ => []) [] saved output.reverse)
+       (cfg M (some (.inr 7)) (fun _ => []) output saved []) := by
+-    convert second using 1
++    convert! second using 1
+     · simp [cfg, extras]
+     · apply cfg_ext <;> try rfl
+       funext k
+@@ -233,7 +233,7 @@
+   have hthird : Trace (TM2.step (code M)) (saved.length + 1)
+       (cfg M (some (.inr 7)) (fun _ => []) output saved [])
+       (cfg M none (fun _ => []) (saved.reverse ++ output) [] []) := by
+-    convert third using 1
++    convert! third using 1
+     apply cfg_ext <;> try rfl
+     funext k
+     cases k with
+@@ -247,18 +247,22 @@
+   apply cfg_ext <;> try rfl
+   funext k
+   cases k with
+-  | inl k => simp [Machine.initialCfg, Machine.single, machine, cfg, MachineEmbedding.tapes]
++  | inl k => simp [Machine.initialCfg, Machine.single, machine, cfg, MachineEmbedding.tapes,
++      Function.update]
+   | inr k => fin_cases k <;>
+-      simp [Machine.initialCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes] <;> exact List.map_id bits
++      simp [Machine.initialCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes,
++        Function.update] <;> exact List.map_id bits
+ 
+ theorem finalCfg_eq (bits : List Bool) :
+     (machine M).finalCfg bits = cfg M none (fun _ => []) bits [] [] := by
+   apply cfg_ext <;> try rfl
+   funext k
+   cases k with
+-  | inl k => simp [Machine.finalCfg, Machine.single, machine, cfg, MachineEmbedding.tapes]
++  | inl k => simp [Machine.finalCfg, Machine.single, machine, cfg, MachineEmbedding.tapes,
++      Function.update]
+   | inr k => fin_cases k <;>
+-      simp [Machine.finalCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes] <;> exact List.map_id bits
++      simp [Machine.finalCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes,
++        Function.update] <;> exact List.map_id bits
+ 
+ /-- The exact overhead depends on both the source input and its actual output.
+ The first framed word is retained byte-for-byte, including all false bits. -/
+@@ -269,7 +273,7 @@
+       ((machine M).finalCfg (pairBits (question, output))) := by
+   let saved := (natBits question.length ++ question).reverse
+   have header := headerTrace M question.length 0 (question ++ word) []
+-  simp only [Nat.add_zero, List.append_nil] at header
++  simp only [Nat.add_zero, List.append_nil, show natBits 0 = [false] from rfl] at header
+   have take := takeTrace M question word (natBits question.length).reverse
+   have input := transferInput M word saved
+   have source := sourceTrace M h saved
+@@ -281,6 +285,7 @@
+     (by simpa only [pairBits, List.append_assoc] using
+       header.trans (take.trans (input.trans (source.trans outputTrace))))
+   rw [initialCfg_eq, finalCfg_eq]
++  change Trace (TM2.step (code M)) _ _ _
+   convert all using 1
+   · simp [saved, natBits]; omega
+   · simp [saved, pairBits, List.append_assoc]

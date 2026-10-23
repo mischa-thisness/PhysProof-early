@@ -1,0 +1,10 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean	2026-10-19 08:42:57.955482333 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean	2026-10-19 09:51:49.692692508 -0600
+@@ -785,7 +785,6 @@
+     push_cast; linarith
+   · intro h
+     have := congrArg (fun d => d.prob 0) h
+-    simp only at this
+     rw [e0] at this
+     have e1' : (awayLearner 1).prob 0 = 1 / 4 := by simpa using e1
+     rw [e1'] at this; norm_num at this

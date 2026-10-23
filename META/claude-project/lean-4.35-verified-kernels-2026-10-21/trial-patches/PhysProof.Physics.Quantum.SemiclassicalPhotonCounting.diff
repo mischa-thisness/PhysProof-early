@@ -1,0 +1,54 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean	2026-10-19 08:42:56.009474512 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean	2026-10-19 09:32:27.007177924 -0600
+@@ -151,29 +151,31 @@
+     HasSum m.countWeight 1 := by
+   have h := hasSum_sum (s := Finset.univ)
+     (fun i _ => (poissonWeight_hasSum (m.rate i)).mul_left (m.weight i))
+-  simpa [PoissonMixture.countWeight, m.weight_sum] using h
++  simpa [PoissonMixture.countWeight, m.weight_sum] using! h
+ 
+ theorem PoissonMixture.first_hasSum {n : ℕ} (m : PoissonMixture n) :
+     HasSum (fun k : ℕ => (k : ℝ) * m.countWeight k) m.mean := by
+   have h := hasSum_sum (s := Finset.univ)
+     (fun i _ => (poissonWeight_first_hasSum (m.rate i)).mul_left (m.weight i))
+   convert h using 1
+-  funext k
+-  simp only [PoissonMixture.countWeight, Finset.mul_sum]
+-  apply Finset.sum_congr rfl
+-  intro i _
+-  ring
++  · funext k
++    simp only [PoissonMixture.countWeight, Finset.mul_sum]
++    apply Finset.sum_congr rfl
++    intro i _
++    ring
++  · rfl
+ 
+ theorem PoissonMixture.second_hasSum {n : ℕ} (m : PoissonMixture n) :
+     HasSum (fun k : ℕ => (k : ℝ) * ((k : ℝ) - 1) * m.countWeight k) m.second := by
+   have h := hasSum_sum (s := Finset.univ)
+     (fun i _ => (poissonWeight_second_hasSum (m.rate i)).mul_left (m.weight i))
+   convert h using 1
+-  funext k
+-  simp only [PoissonMixture.countWeight, Finset.mul_sum]
+-  apply Finset.sum_congr rfl
+-  intro i _
+-  ring
++  · funext k
++    simp only [PoissonMixture.countWeight, Finset.mul_sum]
++    apply Finset.sum_congr rfl
++    intro i _
++    ring
++  · rfl
+ 
+ /-- The operational count ratio equals the intensity moment ratio by actual summation. -/
+ theorem PoissonMixture.factorialG2_eq {n : ℕ} (m : PoissonMixture n) :
+@@ -319,7 +321,7 @@
+ theorem thresholdWeight_hasSum (rate : ℝ) : HasSum (thresholdWeight rate) 1 := by
+   have h := (hasSum_ite_eq 0 (Real.exp (-rate))).add
+     (hasSum_ite_eq 1 (1 - Real.exp (-rate)))
+-  simpa [thresholdWeight] using h
++  simpa [thresholdWeight] using! h
+ 
+ /-- The binary weights aggregate zero and all positive counts of the same Poisson law. -/
+ theorem thresholdWeight_from_poisson (rate : ℝ) :

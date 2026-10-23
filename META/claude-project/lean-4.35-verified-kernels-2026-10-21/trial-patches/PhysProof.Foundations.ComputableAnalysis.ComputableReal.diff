@@ -1,0 +1,21 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean	2026-10-19 08:42:57.951482317 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean	2026-10-19 09:49:26.404579163 -0600
+@@ -431,8 +431,7 @@
+   -- Show these CauSeqs are equivalent (difference → 0)
+   unfold ComputableReal.toReal ComputableReal.add
+   simp only
+-  rw [← Real.mk_add]
+-  rw [Real.mk_eq]
++  refine (Real.mk_eq.2 ?_).trans Real.mk_add
+   -- Goal: CauSeq equivalence: the sum-of-subsequences ≈ the componentwise sum
+   -- f ≈ g ↔ ∀ ε > 0, ∃ i, ∀ j ≥ i, |f j - g j| < ε
+   intro ε hε
+@@ -477,7 +476,7 @@
+   unfold ComputableReal.toReal ComputableReal.neg
+   simp only
+   -- Goal: Real.mk ⟨fun n => -x.approx n, _⟩ = -Real.mk ⟨x.approx, _⟩
+-  rw [← Real.mk_neg]
++  refine (congrArg Real.mk ?_).trans Real.mk_neg
+   congr 1
+ 
+ /-- toReal sends computableFromRat q to (q : ℝ). -/

@@ -1,0 +1,10 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Metatheory/LiveImportHollow.lean	2026-10-19 08:42:58.136483061 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Metatheory/LiveImportHollow.lean	2026-10-21 16:13:26.096369673 -0600
+@@ -184,6 +184,7 @@
+ -- The fragment: 11 live modules, 13 live direct-import edges
+ -- ─────────────────────────────────────────────────────────────────
+ 
++set_option backward.isDefEq.respectTransparency false in
+ /-- The 11 modules of the live fragment: the union of the full
+     transitive-import down-sets of the three roots (s879 export).
+     Constructor ↦ full module name:

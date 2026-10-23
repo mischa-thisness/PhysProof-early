@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean	2026-10-19 08:42:55.986474420 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean	2026-10-19 09:51:27.119607918 -0600
+@@ -72,7 +72,7 @@
+   apply Integrable.mono' (integrable_const (|C| * (|F| * |G|)))
+     ((hc.comp measurable_fst).mul (hfm.mul hgm)).aestronglyMeasurable
+   exact Filter.Eventually.of_forall fun p => by
+-    simp only [Real.norm_eq_abs, abs_mul]
++    simp only [Real.norm_eq_abs, Pi.mul_apply, Function.comp_apply, abs_mul]
+     exact mul_le_mul
+       ((hC p.1).trans (le_abs_self C))
+       (mul_le_mul ((hF p.1 p.2.1).trans (le_abs_self F))

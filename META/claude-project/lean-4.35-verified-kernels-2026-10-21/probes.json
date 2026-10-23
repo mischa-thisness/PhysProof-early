@@ -1,0 +1,251 @@
+{
+ "kernels_v430_probe": {
+  "summary": "Mostly yes. Without changing PhysProof's toolchain, 5 of the 6 verified kernels bundled with v4.35.0 accept PhysProof's axiom-free content, read from the v4.30.0-rc1 build already in MAIN/.lake (HEAD 3aecebab5; the build at 4e94876b0 has identical Lean sources). I built lean4export at tag v4.30.0-rc1 and added two tools of my own: a scanner that computes every constant's axiom closure, and an exporter that reads constant names from a file. Of 34,840 non-internal PhysProof constants, 34,357 (98.6%) depend only on propext, Classical.choice and Quot.sound. The rest: 401 use a PhysProof-declared axiom, 50 use sorryAx, 32 use a native_decide axiom, and nothing uses Lean.trustCompiler or an axiom from Mathlib or QuantumInfo. My scanner agreed with Lean's own collectAxioms on all 1,054 constants it was compared on. Exporting the dependency closure of all 34,357 constants took 84 s and gave one 1.49 GB file of 138,215 declaration records, whose only axiom records are the standard three. con-leche --verified, con-ron --verified, nanoda, leanchecker and leanchecker-paranoid all accept that file; run one after another they take 23 min in total. The sixth checker, lean4lean, cannot read any v4.30 export that contains Nat.mod: it stops at the 225th record with \"unknown constant 'Decidable.intro'\", because Decidable changed shape in v4.35. The negative controls behave as they should: con-leche and con-ron decline exports that use a PhysProof axiom or a native_decide axiom, and all five accepting checkers reject an export where one theorem's proof was swapped for a different theorem's proof. I ran the checker binaries directly; I did not run `lake check` itself. A separate v4.35.0 trial build was running in the worktree throughout, so the times are noisy.",
+  "results": [
+   {
+    "step": "1 provenance",
+    "verdict": "MAIN quiescent and consistent",
+    "command": "git -C MAIN rev-parse HEAD; cat MAIN/lean-toolchain; stat PhysProof.olean; cat .build-status.json; ps scan for lake/lean under MAIN/.lake",
+    "exit_code": "0",
+    "wall_seconds": "n/a",
+    "peak_rss": "n/a",
+    "notes": "HEAD 3aecebab5513f1cbebc199eb30ebd2efe37c6e10. Toolchain leanprover/lean4:v4.30.0-rc1. PhysProof.olean mtime 2026-10-18 17:34:49 -0600. build-status: passed, revision 4e94876b0, exit 0, sources_clean. HEAD and the built revision have no .lean diff. No lake or lean process was working in MAIN; the only ones running were the worktree's v4.35.0 trial build. MAIN has 38 dirty entries, none of them .lean, lakefile, manifest or toolchain files."
+   },
+   {
+    "step": "2 lean4export v4.30.0-rc1",
+    "verdict": "built",
+    "command": "git clone https://github.com/leanprover/lean4export; git checkout v4.30.0-rc1 (fb517af7d); <v4.30.0-rc1>/bin/lake build lean4export lean4export-file axiomscan",
+    "exit_code": "0 (second attempt; the first exited 1 on my own AxiomScan code because SMap.size does not exist in 4.30)",
+    "wall_seconds": "4.17",
+    "peak_rss": "1.58 GB",
+    "notes": "The clone's lean-toolchain is v4.30.0-rc1 and its export format is 3.1.0. I added two programs: ExportFile.lean (reads one name per line as a JSON array of name components) and AxiomScan.lean. Upstream Main.lean and Export.lean are unchanged. /usr/bin/time is not installed on this host, so every timing comes from ptime.py, which reports the same peak-RSS figure (ru_maxrss of children)."
+   },
+   {
+    "step": "3 axiom-closure scan",
+    "verdict": "34,357 of 34,840 non-internal PhysProof constants are standard-only",
+    "command": "env PATH=<v4.30.0-rc1>/bin LEAN_PATH=<MAIN build + 9 package lib dirs> CROSSCHECK_STRIDE=50 axiomscan scan PhysProof",
+    "exit_code": "0",
+    "wall_seconds": "551.76",
+    "peak_rss": "6.87 GB",
+    "notes": "800,816 constants imported. 48,822 PhysProof constants including internal ones. The dependency graph has 149,303 nodes and 7.09M edges; finding cycles and propagating axiom sets took 12.9 s, and most of the remaining time went to the cross-check against Lean.collectAxioms (1,054 constants compared, 0 mismatches). Standard-only by kind: 20,472 theorems, 11,560 defs, 918 constructors, 666 recursors, 665 inductives, 76 opaques. Two earlier runs were killed by me and are not used. Name lists are in scan/standard-only.{txt,jsonl}."
+   },
+   {
+    "step": "4 export of the standard-only closure",
+    "verdict": "complete (no subset needed)",
+    "command": "lean4export-file scan/standard-only.jsonl PhysProof > exports/std-all.ndjson",
+    "exit_code": "0",
+    "wall_seconds": "83.75",
+    "peak_rss": "8.80 GB",
+    "notes": "1,487,872,347 bytes and 27,240,074 lines; sha256 31931bae...3891. 138,215 declaration records (104,326 thm, 31,445 def, 2,239 inductive, 198 opaque, 4 quot, 3 axiom) covering 143,405 constants. The only axiom records are propext, Quot.sound and Classical.choice."
+   },
+   {
+    "step": "5a con-leche --verified --jobs=8",
+    "verdict": "ACCEPT",
+    "command": "con-leche --verified --jobs=8 exports/std-all.ndjson",
+    "exit_code": "0",
+    "wall_seconds": "158.34",
+    "peak_rss": "18.00 GB",
+    "notes": "Output: \"con-leche: accepted 138215 declarations (--verified)\". It did not decline over the export coming from v4.30.0-rc1."
+   },
+   {
+    "step": "5b con-ron --verified --jobs=8",
+    "verdict": "ACCEPT",
+    "command": "con-ron --verified --jobs=8 exports/std-all.ndjson",
+    "exit_code": "0",
+    "wall_seconds": "68.70",
+    "peak_rss": "13.13 GB",
+    "notes": "Output: \"con-ron: accepted 138215 declarations (--verified)\"."
+   },
+   {
+    "step": "5c nanoda",
+    "verdict": "ACCEPT",
+    "command": "nanoda_bin results/std-all-nanoda.json (permitted_axioms [propext, Classical.choice, Quot.sound], unpermitted_axiom_hard_error false, num_threads 8, nat_extension true, string_extension true)",
+    "exit_code": "0",
+    "wall_seconds": "78.52",
+    "peak_rss": "10.50 GB",
+    "notes": "Output: \"Checked 143405 declarations with no typechecker errors\". It also prints \"1 pretty printer errors: Unable to print axioms\", which appears on the smoke export too and is not a type-checking verdict. CPU time was 5.4 times wall time, so it ran multithreaded."
+   },
+   {
+    "step": "5d leanchecker --from-export",
+    "verdict": "ACCEPT",
+    "command": "leanchecker --from-export exports/std-all.ndjson",
+    "exit_code": "0",
+    "wall_seconds": "472.27",
+    "peak_rss": "8.41 GB",
+    "notes": "Output: \"Lean default kernel accepts the solution\"."
+   },
+   {
+    "step": "5e leanchecker-paranoid --from-export",
+    "verdict": "ACCEPT",
+    "command": "leanchecker-paranoid --from-export exports/std-all.ndjson",
+    "exit_code": "0",
+    "wall_seconds": "598.31",
+    "peak_rss": "10.25 GB",
+    "notes": "Output: \"Lean default kernel accepts the solution\". It took 1.27 times as long as plain leanchecker."
+   },
+   {
+    "step": "5f lean4lean --import",
+    "verdict": "FAILS on a v4.30 export (toolchain mismatch, not a soundness verdict)",
+    "command": "lean4lean --import exports/std-all.ndjson",
+    "exit_code": "1",
+    "wall_seconds": "26.83",
+    "peak_rss": "2.58 GB",
+    "notes": "Exact message: \"uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'\". Nat.mod is record 225 of 138,215. The cause, from lean4lean's source: Lean4Lean/Primitive.lean checks the Nat primitives against template terms built at lean4lean's build time. Under v4.35 those templates use the new constructor Decidable.intro, which a v4.30 export does not contain. That the bundled binary is exactly this code compiled against v4.35 is my inference."
+   },
+   {
+    "step": "6a control: PhysProof-declared axiom",
+    "verdict": "con-leche DECLINES (exit 2)",
+    "command": "export of PhysProof.SU2Irreps.clebschGordanDecomp_unconditional (175 lines); run through all 6 checkers",
+    "exit_code": "con-leche 2, con-ron 2, nanoda 101, leanchecker 0, leanchecker-paranoid 0, lean4lean 0",
+    "wall_seconds": "<0.1 each",
+    "peak_rss": "<106 MB",
+    "notes": "con-leche: \"not implemented yet: non-standard axiom (PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom) [at axiom ..., fold position 18]\". nanoda panics with \"declaration not found in infer_const\". The Lean kernels accept, because the kernel admits declared axioms and lake check polices axioms in a separate pass. No ItFromBit constant uses a PhysProof-declared axiom, so this control comes from SU2Irreps."
+   },
+   {
+    "step": "6b control: native_decide axiom",
+    "verdict": "con-leche DECLINES (exit 2)",
+    "command": "export of PhysProof.scan_iter_frame_0 (GapCorrectnessFrames; 13,314 lines); run through all 6 checkers",
+    "exit_code": "con-leche 2, con-ron 2, nanoda 101, leanchecker 0, leanchecker-paranoid 0, lean4lean 1",
+    "wall_seconds": "<0.2 each",
+    "peak_rss": "<106 MB",
+    "notes": "con-leche: \"not implemented yet: non-standard axiom (PhysProof.scan_iter_frame_0._native.native_decide.ax_1_1) [at axiom ..., fold position 354]\". lean4lean fails with the same Decidable.intro error at Nat.mod."
+   },
+   {
+    "step": "6c mutation control",
+    "verdict": "REJECTED by every checker that accepted the clean export",
+    "command": "mutate.py std-all.ndjson mut-swapproof.ndjson 15587622 14862042 (PhysProof.gapDetectorUnary_correct's proof replaced by the earlier proof of PhysProof.gapDetectorDirect_eq_hasGap); a second mutant on PhysProof.it_from_bit with value := its own type id",
+    "exit_code": "con-leche 1, con-ron 1, nanoda 101 (panic), leanchecker 1, leanchecker-paranoid 1; second mutant con-leche 1",
+    "wall_seconds": "con-leche 39.06, con-ron 23.98, nanoda 73.96, leanchecker 222.33, paranoid 255.72; second mutant 145.06",
+    "peak_rss": "1.64 / 2.14 / 10.58 / 2.66 / 2.99 GB; second mutant 18.03 GB",
+    "notes": "con-leche: \"invalid: type mismatch in theorem PhysProof.gapDetectorUnary_correct [fold position 91376] (--verified)\". leanchecker prints the swapped proof's type (gapDetectorDirect spec = hasGap spec) against the expected BF-execution statement. nanoda: \"assertion failed: self.def_eq(u, v)\". Each mutant differs from the clean file in 3 to 5 bytes, and every reference still points backwards, so the files stay well-formed."
+   },
+   {
+    "step": "7 cleanup",
+    "verdict": "2.0 GB kept",
+    "command": "rm the two 1.49 GB mutant copies after recording their sha256; du -sh",
+    "exit_code": "0",
+    "wall_seconds": "n/a",
+    "peak_rss": "n/a",
+    "notes": "Kept: exports/std-all.ndjson (1.49 GB), the controls, the smoke export, scan/ (12 MB), results/, the lean4export clone with built binaries (606 MB), and src-ref/lean4lean. Peak usage was 4.8 GB. Nothing was written under MAIN or the protected worktree paths. One file under MAIN/.lake did change during the run, lean4checker/.git/index at 09:23:56, but none of my commands touched that directory."
+   }
+  ],
+  "findings": [
+   "The v4.35.0-bundled con-leche --verified --jobs=8 accepted all 138,215 declaration records of the v4.30.0-rc1 export in 158 s with 18.0 GB peak RSS, without declining over the toolchain difference.",
+   "con-ron --verified (69 s, 13.1 GB), nanoda (79 s, 10.5 GB, 143,405 declarations, no typechecker errors), leanchecker --from-export (472 s, 8.4 GB) and leanchecker-paranoid (598 s, 10.2 GB) also accepted the same 1.49 GB export, so 5 of 6 bundled checkers work today on MAIN's existing v4.30.0-rc1 oleans.",
+   "The bundled lean4lean cannot check any v4.30.0-rc1 export that contains Nat.mod: it exits 1 at the 225th of 138,215 records with \"at Nat.mod: (kernel) unknown constant 'Decidable.intro'\", because its built-in Nat-primitive templates assume v4.35's structure-based Decidable, while v4.30.0-rc1 has a class inductive with isFalse/isTrue.",
+   "Of 34,840 non-internal PhysProof constants, 34,357 (98.6%) depend only on the standard axioms (20,472 theorems, 11,560 defs); 401 use a PhysProof-declared axiom, 50 use sorryAx and 32 use a native_decide axiom.",
+   "No PhysProof constant depends on Lean.trustCompiler, Lean.ofReduceBool, or any axiom declared in Mathlib or QuantumInfo; the 157 non-standard axioms reached are 131 PhysProof-declared, 25 native_decide auxiliaries and sorryAx.",
+   "My own cycle-aware closure scan agreed with Lean's built-in collectAxioms on all 1,054 PhysProof constants compared (every 50th plus 79 notable names), with 0 mismatches.",
+   "PhysProof.it_from_bit and PhysProof.gapDetectorUnary_correct depend only on the standard axioms, and PhysProof.bfRunOnInputImplFast_ne_bfRunOnInput depends on no axioms at all; of the 76 *_unconditional theorems plus these 3 names, 51 are standard-only, 22 rest on PhysProof axioms (for example yang_mills_existence_and_mass_gap_unconditional and lattice_to_wightman_unconditional) and 6 on sorryAx.",
+   "Exporting the full closure of all 34,357 standard-only constants took 83.75 s and 8.8 GB RSS and produced 27,240,074 lines whose only axiom records are propext, Quot.sound and Classical.choice, so no subset was needed and lake check's trustCompiler concern does not arise for a closure export.",
+   "The full sequential run of all six checkers took 1,403 s (23.4 min) of wall time on a 24-core machine while a separate v4.35.0 build was also running.",
+   "con-leche and con-ron decline (exit 2) both a PhysProof-axiom closure (clebschGordanDecomp_unconditional) and a native_decide closure (scan_iter_frame_0), naming the axiom; nanoda panics (exit 101) on both, while leanchecker and leanchecker-paranoid accept both, since the Lean kernel admits declared axioms and lake check polices axioms in a separate pass.",
+   "Replacing one theorem's proof (gapDetectorUnary_correct) with another theorem's genuine proof, a 5-byte change, made con-leche, con-ron, leanchecker and leanchecker-paranoid all exit 1 naming that theorem, and made nanoda exit 101; con-leche also rejected a second mutant on it_from_bit, so the accepts are not produced by checkers that skip proof bodies.",
+   "PhysProof/Foundations/ItFromBit/GapCorrectness*.lean declares no axioms (all grep hits are the comment 'axiom per use'), contrary to the lead; it contains only native_decide users, and no ItFromBit constant uses a PhysProof-declared axiom.",
+   "Lean's collectAxioms took about 0.5 s per call over the imported environment (521 s for 1,054 calls), while my graph pass covered all 48,822 PhysProof constants in 12.9 s.",
+   "/usr/bin/time is not installed on this host, so all wall-time and peak-RSS figures come from a Python stand-in (ptime.py) that reports the same ru_maxrss figure."
+  ],
+  "receipt_dir": "/home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/kernels-v430"
+ },
+ "fork_v435_probe": {
+  "summary": "Estimate first: porting PhysProof's closure of the fork (9 roots, 52 modules) from main 38b8b753f to Lean/Mathlib v4.35.0 means fixing 96 failing declarations. Adding one package-wide escape-hatch option brings that down to 56. Rough effort is 1\u20132 days with the option and 1\u20132 more days without it. The four modules known broken at v4.32.2 are all still broken: Relative 29 errors, POVM 2, Qubit.Basic 1, Ensemble 1. PhysProof now imports all four, directly or indirectly.\n\nSetup: a fresh clone of main in `.scratch/qi-fork-v435/qi`, set to v4.35.0. The dependencies matched Mathlib's own manifest, `cache get` had nothing to download, and `lake build --no-build Mathlib` showed everything up to date, so Mathlib was not rebuilt. No fork file imports a Mathlib module that is missing at v4.35.0, so no import patches were needed.\n\nPlain keep-going build of the 9 roots (17.6 s, exit 1):\n- 9 modules compiled.\n- 3 modules failed with 26 errors: ClassicalInfo.Prob 12, ForMathlib.Matrix 4, ForMathlib.SionMinimax 10.\n- The other 40 of the 52 modules could not be checked, including all four modules of interest.\n\nLean writes no .olean for a file with errors, so to reach the downstream modules I temporarily replaced the proofs of failing declarations with `sorry`. Statements were left unchanged, so downstream files see the same definitions. This is a measuring aid, not a fix. One name clash also had to be fixed: Mathlib now has `Commute.log_left/right`, which collides with the fork's versions in `HermitianMat/LogExp.lean`, so I renamed the fork's two.\n\nWith that, all 52 modules elaborate (24 passes, exit 0):\n- **Default settings:** 148 errors in 25 modules, from 96 failing declarations. 27 modules have no errors.\n- **With `backward.isDefEq.respectTransparency.types false` set package-wide** (second clone, 17 passes): 96 errors in 19 modules, from 56 declarations. Every remaining error also occurs in the default run, so the option creates no new errors and removes exactly 51.\n\nWhat the 148 errors come from (classes come from re-running original proofs under different options, plus reading the messages):\n- **51:** the Lean 4.33 transparency change (#13895). They vanish with the option above.\n- **36:** renamed, removed or changed Mathlib lemmas and tactics, including errors they cause downstream. About 9 distinct changes are behind them.\n- **31:** `convert` producing a different number or order of goals, the same pattern the 4.31 migration doc describes. Some are 4.31 workarounds that are now stale: deleting one `\u00b7 rfl` makes the original proof work.\n- **9:** `simpa \u2026 using` that needs `using!`, all in Relative.\n- **5:** Mathlib renaming `setOf` to `Set.ofPred`, which `grind` and `simp` no longer see through.\n- **2:** `@[gcongr]` attributes that now need `@[gcongr only]`.\n- **1:** the import-level name clash above.\n- **13:** other causes.\n- I found no errors from the 4.35 instance-search change (#14624), the 4.35 `Decidable` redefinition, or the 4.32 `do` elaborator.\n\nOf the 148, 107 errors plus the clash are new since 4.32.2, in modules the migration doc lists as green there. 33 are in the four modules already broken at 4.32.2. 8 are in DPI and Entanglement, which were never checked at 4.31/4.32 because they sit behind Relative. There are 93 deprecation warnings.\n\nThe existing log for the pinned c5b75059d (no import fixes) shows two bad imports of deleted Mathlib modules: `Mathlib.Analysis.Matrix` and `Mathlib.Topology.Semicontinuous`. Behind them, 35 more modules fail only because of those imports. Prob (15 errors) and Misc (2) fail on their own, 7 modules compile and 6 were never built. Fork main has already fixed all of these.\n\nThe effort numbers above are guesses, based on the fork's own 4.31/4.32 pace (about two days by commit dates; SSA went from 27 errors to 0 in five builds). Error counts measured this way are a floor, because fixing one masked proof can expose later failures in the same proof.\n\nEverything is in the work directory. Nothing was written under MAIN, and W's `.lake`, `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` and `.scratch/lean435-trial` were not touched. There were no commits or pushes.",
+  "results": [
+   {
+    "step": "1 clone fork + record revisions + read migration doc",
+    "verdict": "PASS",
+    "command": "git clone https://git.sr.ht/~thisness-us/Lean-QuantumInfo qi (in W/.scratch/qi-fork-v435)",
+    "exit_code": "0",
+    "notes": "main=38b8b753fe860adff08b7a22e5fdcd1230594c49 (v4.32.2 port, 2026-08-03); physproof-lean-4.30=c5b75059d51f59d1e4ff6107ee1e6a35f0b17773. The migration doc lists 5 broken files at v4.32.2 (Relative 40, LimSupInf 6, POVM 2, Qubit.Basic 1, Ensemble 1). The 9-root closure (52 modules) contains 4 of them; LimSupInf is not in it.",
+    "peak_rss": "",
+    "wall_seconds": ""
+   },
+   {
+    "step": "2 bump to v4.35.0, lake update, cache get, check Mathlib not rebuilt",
+    "verdict": "PASS",
+    "command": "echo leanprover/lean4:v4.35.0 > lean-toolchain; mathlib @ \"v4.35.0\" in lakefile.lean; lake update; lake exe cache get; lake build --no-build Mathlib",
+    "exit_code": "0",
+    "notes": "mathlib 56a005855ea1 (tag v4.35.0); dependency revisions come from Mathlib's manifest and match the W trial; no mismatch reported. cache get: 'No files to download / Already decompressed 9031'. --no-build Mathlib: 'All targets up-to-date (9046 jobs)', so Mathlib was not compiled.",
+    "peak_rss": "",
+    "wall_seconds": "88.5 (lake update); 2.4 (no-build check)"
+   },
+   {
+    "step": "3a keep-going build of the 9 roots, no masks",
+    "verdict": "FAIL (measured)",
+    "command": "lake build QuantumInfo.Finite.Entropy.VonNeumann QuantumInfo.Finite.CPTPMap.CPTP QuantumInfo.Finite.POVM QuantumInfo.Finite.MState QuantumInfo.Finite.Entropy.SSA QuantumInfo.Finite.Qubit.Basic QuantumInfo.Finite.Entanglement QuantumInfo.Finite.CPTPMap.Unbundled QuantumInfo.Finite.CPTPMap.Bundled > build1.log",
+    "exit_code": "1",
+    "notes": "0 bad imports. Failed: ClassicalInfo.Prob 12 (L265 unsolved goals: to_U \u2191(mkT \u22ef) = to_U x\u2082), ForMathlib.Matrix 4 (L272 'Function expected at dotProduct_mulVec_zero_iff hA'), ForMathlib.SionMinimax 10 (L151 rfl failed: max vs \u2a06). 9 modules compiled; 40 of 52 not checked. 30 deprecation warnings in this pass.",
+    "peak_rss": "",
+    "wall_seconds": "17.6"
+   },
+   {
+    "step": "3b import-only fixes",
+    "verdict": "NOT NEEDED (one import-level name clash fixed)",
+    "command": "static check of every fork 'import Mathlib.*' against .lake/packages/mathlib; sed rename in HermitianMat/LogExp.lean",
+    "exit_code": "0",
+    "notes": "No missing Mathlib modules anywhere in the fork. 7 imported modules are deprecated (warnings only). Schatten failed at import: 'environment already contains Commute.log_left from ...LogExp'. Renamed the fork's Commute.log_left/right to Commute.hermitianMat_log_left/right; they are used only through an aesop rule set.",
+    "peak_rss": "",
+    "wall_seconds": ""
+   },
+   {
+    "step": "3c temporary sorry-masking to reach downstream modules (default options)",
+    "verdict": "GREEN under masks",
+    "command": "scratchpad/iter.sh + loop.sh (sorrymask.py replaces failing theorem proofs with sorry, statements unchanged; proof-only fields in defs/instances masked by hand); logs build1..build24",
+    "exit_code": "0 (pass 24)",
+    "notes": "148 errors in 25 modules (24 elaboration + 1 import clash), 96 failing declarations; 27 of 52 modules have no errors. A first attempt broke CPTP.lean (a `let` in a theorem statement); its logs were set aside in discarded-cptp-loop/, the file was restored, the tool fixed, and the loop given stop conditions.",
+    "peak_rss": "about 6.6 GB for the Qubit/Basic.lean lean process (one ps snapshot)",
+    "wall_seconds": "per pass 3-301; HermitianMat.Inner alone 164-278"
+   },
+   {
+    "step": "3d same measurement with the 4.33 escape hatch set package-wide (clone qi-opt)",
+    "verdict": "GREEN under masks",
+    "command": "lakefile.lean: package where leanOptions := #[\u27e8`backward.isDefEq.respectTransparency.types, false\u27e9]; same loop; logs opt1..opt17",
+    "exit_code": "0 (pass 17)",
+    "notes": "96 errors in 19 modules, 56 failing declarations. Matching by (file, line, message): all 96 also occur in the default run; 0 new; 52 removed (51 transparency + the clash, which was pre-fixed here). Clean with the option: Prob, Distribution, ClassicalInfo.Entropy, Reindex, Trace, CPTP.",
+    "peak_rss": "",
+    "wall_seconds": "per pass 3-99"
+   },
+   {
+    "step": "4 per-module errors and classification",
+    "verdict": "DONE",
+    "command": "scratchpad/aggregate.py, diag/Diag1.lean, diag/Diag2.lean, diag/rel/E0..E2.lean (lake env lean)",
+    "exit_code": "0",
+    "notes": "Per module (errors; pass first reached): Prob 12 (p1), SionMinimax 10 (p1), Matrix 4 (p1), Distribution 6, Isometry 16, HermitianMat.Basic 7, Majorization 10 (all p2), ClassicalInfo.Entropy 4, Reindex 3 (p3), Trace 1, Order 10, Inner 1, CFC 1, Schatten 1 clash + 1, MState 6, Ensemble 1, MatrixMap 7, CPTP 4, Dual 2, POVM 2, VonNeumann 1, Qubit.Basic 1, Relative 29, DPI 6, Entanglement 2. Classes: 51 transparency #13895; 36 renamed/re-signatured Mathlib lemmas or tactics; 31 convert goal-shape; 13 other; 9 simpa\u2192using!; 5 setOf\u2192Set.ofPred; 2 gcongr; 1 name clash; 0 from #14624, Decidable or the do elaborator. Deprecation warnings: 93.",
+    "peak_rss": "",
+    "wall_seconds": ""
+   },
+   {
+    "step": "5 summarise the existing pinned-fork log (read-only)",
+    "verdict": "DONE",
+    "command": "parse .scratch/lean435-trial/physproof-build.pass1-partial.log",
+    "exit_code": "",
+    "notes": "Pinned c5b75059d at v4.35.0: 7 modules OK; Prob 15 errors (zero_le/isBot_zero 4.31 rename, then the NNReal family) and Misc 2 (simpa); 2 bad imports of deleted Mathlib modules (IsMaximalSelfAdjoint \u2192 Mathlib.Analysis.Matrix, SionMinimax \u2192 Mathlib.Topology.Semicontinuous); 35 modules fail only because of those imports; 6 never built. 90 fork error lines, 17 not from bad imports.",
+    "peak_rss": "",
+    "wall_seconds": ""
+   },
+   {
+    "step": "6 port estimate",
+    "verdict": "ESTIMATE",
+    "command": "",
+    "exit_code": "",
+    "notes": "With the escape hatch: 56 declarations / 96 errors in 19 modules, about 1-2 days. 26 of those declarations are 4.31-pattern debt in Relative, POVM, Qubit.Basic, Ensemble, DPI and Entanglement; 30 are new and mostly mechanical. Without it: 40 more declarations / 51 errors needing case-by-case work, about +1-2 days. The four modules broken at v4.32.2 are still broken.",
+    "peak_rss": "",
+    "wall_seconds": ""
+   }
+  ],
+  "findings": [
+   "None of the fork's Mathlib imports is missing at v4.35.0, so there were zero bad imports. The one import-level failure is a name clash: Mathlib v4.35 now has Commute.log_left/log_right, which collide with the fork's HermitianMat versions (QuantumInfo/ForMathlib/HermitianMat/LogExp.lean:105,110) as soon as a module also imports Mathlib.Analysis.Normed.Algebra.Logarithm. Schatten does this via Majorization's `import Mathlib`. Renaming the fork's two theorems fixes it.",
+   "The largest new error family is the Lean 4.33 transparency change (#13895, `backward.isDefEq.respectTransparency.types` now on by default), not the 4.35 instance-search change (#14624). Original proofs of conj_zero, trace_reindex, negLog_ne_top, negLog_eq_top_iff and mix_zero fail by default, pass with `respectTransparency.types false` or `respectTransparency false`, and still fail with `instanceSearchTypes false`. Package-wide, the option removes exactly 51 of 148 errors and adds none.",
+   "Mathlib v4.35 changed NNReal to `NNReal.mk` plus a `@[coe] NNReal.toReal` coercion (Mathlib/Basic/NNReal/Defs.lean, which says to use NNReal.mk instead of \u27e8_, _\u27e9). Prob's \u27e8-Real.log p, _\u27e9 terms are now 'not type-correct under `implicit` transparency'. The old module Mathlib.Data.NNReal.Basic is deprecated in favour of Mathlib.Basic.NNReal.Basic.",
+   "The fork's 4.31 workarounds now break things: SionMinimax's `\u00b7 rfl` after `convert lowerSemicontinuousOn_ciSup` and Matrix.lean's `case e'_2 => rfl`. The extra instance goal they closed is no longer produced; deleting the bullet makes the original proof pass (diag/Diag2.lean).",
+   "Distinct Mathlib API changes behind the new rename errors: Matrix.isHermitian_iff_isSymmetric removed with no deprecation alias (successor Matrix.isSymmetric_toEuclideanLin_iff, reversed iff; 8 sites), Matrix.ofLp_toEuclideanLin_apply, toEuclideanLin_apply, EuclideanSpace.ofLp_single, IsSelfAdjoint.spectrum_nonempty, Set.restrict renamed to Set.domRestrict (`unfold` fails), PosSemidef.dotProduct_mulVec_zero_iff (vector argument now implicit), Finset.prod_le_prod (signature), and the linear_combination' tactic (removed). `setOf` is deprecated for `Set.ofPred`, which breaks grind/simp in SionMinimax.",
+   "Entropy.Relative, POVM and Qubit/Basic were never touched by the 4.31/4.32 port: their last commits are the 4.30 bump or earlier. Relative.lean already sets `backward.isDefEq.respectTransparency false`. Changing its 67 `simpa \u2026 using` to `using!` fixes 9 of its 29 errors with none added. Most of the remaining 20 are 4.31-style `convert` goal-shape errors, plus 2 `@[gcongr]` attributes that must become `@[gcongr only]`.",
+   "The migration doc's '56 errors in 5 files' counts only files that fail on their own. DPI (6 errors) and Entanglement (2) sit behind Relative and were never elaborated at 4.31/4.32, so their 4.31-style errors were hidden.",
+   "PhysProof's current imports pull in POVM, Qubit.Basic, Entanglement and CPTPMap.Unbundled (added 2026-10-09..17 in GridBellGate, HOMMeasurementBridge, LocalEntropyChange, PageWoottersTwoTimeInstrument and FiniteEnsembleWitness). That puts the four modules broken at v4.32.2 inside its closure: re-pinning to 38b8b753f would not build PhysProof even at v4.32.2. The migration doc's 'closure GREEN' claim was correct for the 5 roots PhysProof imported in August.",
+   "The fork already contains 42 `set_option backward.isDefEq.respectTransparency false` lines (the 4.31 escape hatch) in 27 files.",
+   "Lean writes no .olean for a module that has errors (Lean/Elab/Frontend.lean: `if hasErrors then return none` before writeModule). A plain keep-going build therefore stops at the first failing layer: 40 of 52 modules went unchecked here, which is why I masked failing proofs to reach the rest.",
+   "Coordination note: while looking for a v4.32.2 toolchain I read the lean-toolchain of /home/mischa/projects/Lean-QuantumInfo. It says leanprover/lean4:v4.33.0-rc2, uncommitted, on HEAD 38b8b753f, so someone may be partway through a port. Nothing else there was read, used or modified.",
+   "Incident in my run: the masking tool once took a `let` inside a theorem statement (CPTP.purify_isometry_condition) for the start of the proof. That caused a parse error and the loop then masked one more declaration per pass until pass 40. I restored CPTP.lean from git, fixed the tool, added stop conditions, and moved those logs to discarded-cptp-loop/; they are not in any count. Separately, 2 of Relative's 19 masks were unnecessary: the gcongr errors sit on attribute lines, so the declaration before each was masked. Statements were unchanged, so downstream counts are unaffected."
+  ],
+  "receipt_dir": "/home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/qi-fork-v435"
+ }
+}

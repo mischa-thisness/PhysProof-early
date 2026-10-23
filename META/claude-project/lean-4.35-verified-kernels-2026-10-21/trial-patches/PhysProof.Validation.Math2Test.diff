@@ -1,0 +1,22 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Validation/Math2Test.lean	2026-10-19 08:42:56.223475372 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Validation/Math2Test.lean	2026-10-19 09:44:35.601857204 -0600
+@@ -380,8 +380,8 @@
+ theorem etp_order_five_closed_form :
+     etp_enumerated_laws_by_order[5] = catalan 6 * Nat.bell 7 / 2 := by
+   rw [catalan_eq_centralBinom_div]
+-  simp [etp_enumerated_laws_by_order, Nat.bell_succ, Fin.sum_univ_succ, Nat.choose,
+-    Nat.centralBinom]
++  simp [etp_enumerated_laws_by_order, Nat.bell_succ, ← Nat.range_succ_eq_Iic,
++    Finset.sum_range_succ, Nat.choose, Nat.centralBinom]
+ 
+ /-- **Our reading of Tao's "3 billion implications" at order five.** Tao does
+     not say which count he meant. Ordered pairs of distinct laws of order
+@@ -436,7 +436,7 @@
+ example : catalan 6 = 132 ∧ Nat.bell 7 = 877 := by
+   refine ⟨?_, ?_⟩
+   · rw [catalan_eq_centralBinom_div]; decide
+-  · simp [Nat.bell_succ, Fin.sum_univ_succ, Nat.choose]
++  · simp [Nat.bell_succ, ← Nat.range_succ_eq_Iic, Finset.sum_range_succ, Nat.choose]
+ 
+ end PhysProof
+ 

@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean	2026-10-19 08:42:57.948204023 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean	2026-10-19 09:53:36.705448923 -0600
+@@ -36,7 +36,7 @@
+   induction xs with
+   | nil => rfl
+   | cons a xs ih =>
+-    simp only [List.flatMap_cons, List.append_assoc, readMany]
++    simp only [List.flatMap_cons, List.append_assoc, List.length_cons, readMany]
+     rw [h]
+     simp [ih]
+ 

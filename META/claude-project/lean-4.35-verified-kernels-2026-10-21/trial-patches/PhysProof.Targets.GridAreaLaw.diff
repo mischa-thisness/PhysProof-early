@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Targets/GridAreaLaw.lean	2026-10-19 08:42:56.011474520 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Targets/GridAreaLaw.lean	2026-10-19 09:51:01.064416329 -0600
+@@ -23,7 +23,7 @@
+ /-- The open square grid, with both directions of each nearest-neighbour edge. -/
+ def grid (L : ℕ) : SimpleGraph (Vertex L) where
+   Adj v w := ForwardAdjacent v w ∨ ForwardAdjacent w v
+-  symm := fun _ _ h => h.symm
++  symm := ⟨fun _ _ h => h.symm⟩
+   loopless := ⟨by
+     intro v
+     simp only [ForwardAdjacent]

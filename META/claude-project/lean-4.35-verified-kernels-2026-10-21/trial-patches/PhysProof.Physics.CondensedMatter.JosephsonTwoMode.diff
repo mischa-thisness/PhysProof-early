@@ -1,0 +1,29 @@
+--- PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean	2026-10-19 08:42:55.959474312 -0600
++++ .scratch/port-v435/src/PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean	2026-10-19 09:34:58.063285614 -0600
+@@ -114,6 +114,8 @@
+   have hr := (hasDerivAt_re ha).mul (hasDerivAt_re ha)
+   have hi := (hasDerivAt_im ha).mul (hasDerivAt_im ha)
+   convert hr.add hi using 1
++  · funext s
++    simp [population, normSq_apply]
+   simp [mul_re]
+   ring
+ 
+@@ -139,7 +141,7 @@
+ theorem total_population_hasDerivAt {h EL ER K t : ℝ} {a b : ℝ → ℂ}
+     (hab : CoupledAt h EL ER K a b t) :
+     HasDerivAt (fun s => population (a s) + population (b s)) 0 t := by
+-  simpa using (population_transfer hab).1.add (population_transfer hab).2
++  simpa using (population_transfer hab).1.fun_add (population_transfer hab).2
+ 
+ theorem total_population_conserved {h EL ER K : ℝ} {a b : ℝ → ℂ}
+     (hab : ∀ t, CoupledAt h EL ER K a b t) (s t : ℝ) :
+@@ -230,6 +232,8 @@
+     HasDerivAt (resonant a₀ b₀) (I * resonant b₀ a₀ t) t := by
+   convert ((Real.hasDerivAt_cos t).ofReal_comp.mul_const a₀).add
+     (((Real.hasDerivAt_sin t).ofReal_comp.const_mul I).mul_const b₀) using 1
++  · funext s
++    simp [resonant]
+   simp [resonant]
+   ring_nf
+   simp [I_sq, sub_eq_add_neg]

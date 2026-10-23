@@ -1,0 +1,12 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean	2026-10-19 08:42:57.949482309 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean	2026-10-21 16:31:43.247061834 -0600
+@@ -133,7 +133,8 @@
+     · change (flip bind machine.step)^[bits.length + 2]
+         (some (initList machine (bits.map id))) =
+           some (haltList machine ((natBits bits.length).map id))
+-      simpa only [List.map_id] using (lengthTrace bits).iterate_eq
++      simp only [List.map_id_fun]
++      exact (lengthTrace bits).iterate_eq
+     · simp
+ 
+ /-- An actual polynomial-time computation of the bound, still separate from

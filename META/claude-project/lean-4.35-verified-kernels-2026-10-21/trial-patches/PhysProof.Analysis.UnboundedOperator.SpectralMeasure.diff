@@ -1,0 +1,11 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean	2026-10-19 08:42:57.941482277 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean	2026-10-19 10:36:52.252359910 -0600
+@@ -2521,7 +2521,7 @@
+         exact offDiagIntegral_add_left_of_bounded E x₁ x₂ y hf_meas hf_bdd
+       map_smul' := fun c x => by
+         ext y
+-        simpa [smul_eq_mul] using
++        simpa [smul_eq_mul, offDiagRightCLM_apply] using
+           offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
+     (2 * C)
+     (fun x => by

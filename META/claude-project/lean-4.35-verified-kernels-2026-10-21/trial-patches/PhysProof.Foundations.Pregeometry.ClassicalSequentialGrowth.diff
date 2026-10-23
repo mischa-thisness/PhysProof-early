@@ -1,0 +1,16 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean	2026-10-19 08:42:58.138483069 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean	2026-10-19 09:49:39.771923225 -0600
+@@ -185,9 +185,11 @@
+ -- Smoke tests (CLAUDE.md principle 6): on the 3-chain the past of the last
+ -- element is exactly the two earlier elements — `0` is in it, `2` is not.
+ example : (0 : Fin 3) ∈ (chainLabeledCauset 3).pastOfLast (by decide) :=
+-  Finset.mem_filter.2 ⟨Finset.mem_univ _, by decide⟩
++  (Finset.mem_filter (α := Fin (chainLabeledCauset 3).size)).2
++    ⟨Finset.mem_univ _, show _ ∧ (0 : Fin 3) ≤ 2 by decide⟩
+ example : (2 : Fin 3) ∉ (chainLabeledCauset 3).pastOfLast (by decide) :=
+-  fun h => absurd (Finset.mem_filter.1 h).2 (by decide)
++  fun h => absurd (Finset.mem_filter (α := Fin (chainLabeledCauset 3).size) |>.1 h).2
++    (show ¬(_ ∧ (2 : Fin 3) ≤ 2) by decide)
+ 
+ -- ============================================================
+ -- TRANSITION RULES

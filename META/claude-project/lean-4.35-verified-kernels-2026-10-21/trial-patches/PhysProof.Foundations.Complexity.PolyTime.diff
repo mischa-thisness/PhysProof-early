@@ -1,0 +1,24 @@
+--- PhysProof/Foundations/Complexity/PolyTime.lean	2026-10-19 08:42:57.950482313 -0600
++++ .scratch/port-v435/src/PhysProof/Foundations/Complexity/PolyTime.lean	2026-10-19 09:27:43.731441472 -0600
+@@ -426,10 +426,10 @@
+       (some ⟨some (), false, inStacks l⟩) = some ⟨none, false, outStacks⟩ := by
+   induction l with
+   | nil =>
+-    rw [Function.iterate_succ_apply, flip_bind_some, constTrue_step_nil]
++    erw [Function.iterate_succ_apply, flip_bind_some, constTrue_step_nil]
+     rfl
+   | cons b l ih =>
+-    rw [List.length_cons, Function.iterate_succ_apply, flip_bind_some, constTrue_step_cons]
++    erw [List.length_cons, Function.iterate_succ_apply, flip_bind_some, constTrue_step_cons]
+     exact ih
+ 
+ /-- Mathlib's initial configuration `Turing.initList` on input `l` is the
+@@ -461,7 +461,7 @@
+       List (constTrueMachine.Γ constTrueMachine.k₀)) = x := by
+   induction x with
+   | nil => rfl
+-  | cons b l ih => rw [List.map_cons, ih]; rfl
++  | cons b l ih => erw [List.map_cons, ih]; rfl
+ 
+ /-- **The identity output alphabet, read at the output stack's element type.**
+     The output-side twin of `map_refl_invFun_in`, for the single symbol `[true]`. -/

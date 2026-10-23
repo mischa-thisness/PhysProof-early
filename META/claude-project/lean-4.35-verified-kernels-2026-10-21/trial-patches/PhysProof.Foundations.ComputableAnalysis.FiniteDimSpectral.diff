@@ -1,0 +1,23 @@
+--- PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean	2026-10-19 08:42:57.952482321 -0600
++++ .scratch/port-v435/src/PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean	2026-10-21 16:08:10.512232020 -0600
+@@ -769,7 +769,8 @@
+ follow the refutation section. -/
+ 
+ /-- The countermodel matrix as a `RatHermitian`. -/
+-private def sturmHermitian : RatHermitian 3 := ⟨sturmCounterexampleMatrix, by decide⟩
++private def sturmHermitian : RatHermitian 3 :=
++  ⟨sturmCounterexampleMatrix, by intro i j; fin_cases i <;> fin_cases j <;> decide⟩
+ 
+ /-- The leading-minor sequence of the countermodel at an ARBITRARY threshold. -/
+ private lemma leadingMinorSeq_sturm_general (t : ℚ) :
+@@ -1033,7 +1034,9 @@
+ 
+ instance {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) :
+     Decidable (IsUnreducedTridiagonal A) := by
+-  unfold IsUnreducedTridiagonal; infer_instance
++  unfold IsUnreducedTridiagonal
++  have : ∀ i j : Fin n, Decidable (A i j = 0) := fun i j => inferInstance
++  infer_instance
+ 
+ /-- **The countermodel fails the hypothesis**, so the restatements below are
+ not refuted by it: `A 0 2 = -2 ≠ 0` while `0 + 1 < 2`. -/

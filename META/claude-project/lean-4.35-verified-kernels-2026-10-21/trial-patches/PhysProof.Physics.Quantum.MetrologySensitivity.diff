@@ -1,0 +1,22 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Physics/Quantum/MetrologySensitivity.lean	2026-10-19 08:42:56.007474504 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Physics/Quantum/MetrologySensitivity.lean	2026-10-19 09:36:46.928532141 -0600
+@@ -85,7 +85,7 @@
+ theorem weight_sum (p : ℝ) : ∀ n, ∑ s, weight p n s = 1 := by
+   intro n
+   induction n with
+-  | zero => simp [Sample, weight]
++  | zero => simp [Sample, weight]; rfl
+   | succ n ih =>
+     have h : average p (n+1) (fun _ => 1) = 1 := by
+       rw [average_succ]
+@@ -162,7 +162,9 @@
+ theorem event_probability_derivative (N : ℕ) (eta V phi : ℝ) :
+     HasDerivAt (eventProbability N eta V) (eventSlope N eta V phi) phi := by
+   have h := (((hasDerivAt_id phi).const_mul (N : ℝ)).sin.const_mul V).const_add 1
+-  convert h.const_mul (eta/2) using 1 <;> simp [eventProbability, eventSlope] <;> ring
++  convert h.const_mul (eta/2) using 1
++  · funext y; simp [eventProbability]
++  · simp [eventSlope]; ring
+ 
+ /-- Probabilities are strictly inside the regular domain when visibility is below one. -/
+ theorem event_probability_regular (N : ℕ) (eta V phi : ℝ)

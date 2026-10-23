@@ -1,0 +1,15 @@
+--- /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/PhysProof/Foundations/Complexity/QMAUnitary.lean	2026-10-19 08:42:57.950482313 -0600
++++ /home/mischa/projects/PhysProof/.claude/worktrees/affectionate-mestorf-67e2ea/.scratch/port-v435/src/PhysProof/Foundations/Complexity/QMAUnitary.lean	2026-10-21 16:23:32.438690264 -0600
+@@ -90,9 +90,11 @@
+       Matrix.unitaryGroup (SourceSpinBasis (work + 1)) ℂ := by
+   classical
+   have hf := controlledNot_involutive work control target hct
++  show Matrix.of (fun s t => if s = qmaControlledNot work control target t then (1 : ℂ) else 0) ∈
++    Matrix.unitaryGroup (SourceSpinBasis (work + 1)) ℂ
+   apply Matrix.mem_unitaryGroup_iff'.mpr
+   ext s t
+-  simp only [Matrix.mul_apply, Matrix.star_apply]
++  simp only [Matrix.mul_apply, Matrix.star_apply, Matrix.of_apply]
+   by_cases hst : s = t
+   · subst t
+     simp
