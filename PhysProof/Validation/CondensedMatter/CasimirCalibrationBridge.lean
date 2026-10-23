@@ -465,6 +465,52 @@ theorem cas_cal_s1007_sign_reflection_invariance_and_opposition_ratio_matches_de
   dsimp only
   exact ⟨by ring, by ring⟩
 
+/-- **Session 1011 derived witness (triadic frequency readout shift and actual-opposition numerator mean):**
+    Tripling the readout frequency `ω ↦ 3ω` shifts `numerator` by `-8 * c.inertia * c.omega^2`
+    and `gradient` by `-8 * c.inertia * c.omega^2 / c.lever^2`, while the mean numerator across
+    `exampleActual` and `cas_cal_s991_oppositionReadout` equals `2669 / 1000 ∈ [13/5, 27/10]`. -/
+theorem cas_cal_s1011_triad_omega_matches_derived :
+    (∀ c : Readout,
+      numerator ⟨c.inertia, c.spring, c.lever, 3 * c.omega⟩ - numerator c =
+        -8 * c.inertia * c.omega ^ 2 ∧
+      gradient ⟨c.inertia, c.spring, c.lever, 3 * c.omega⟩ - gradient c =
+        -8 * c.inertia * c.omega ^ 2 / c.lever ^ 2) ∧
+    (numerator exampleActual + numerator cas_cal_s991_oppositionReadout) / 2 =
+      2669 / 1000 ∧
+    (numerator exampleActual + numerator cas_cal_s991_oppositionReadout) / 2 ∈
+      Set.Icc (13 / 5 : ℝ) (27 / 10) := by
+  refine ⟨?_,
+    by norm_num [exampleActual, cas_cal_s991_oppositionReadout, numerator],
+    by norm_num [exampleActual, cas_cal_s991_oppositionReadout, numerator, Set.mem_Icc]⟩
+  intro c
+  unfold numerator TorsionalCalibration.gradient inferredGradient
+  dsimp only
+  exact ⟨by ring, by ring⟩
+
+/-- **Session 1011 derived witness (joint inertia-spring homogeneity and opposition-to-actual gradient ratio):**
+    Simultaneously scaling `inertia` and `spring` by `s` scales both `numerator` and `gradient`
+    linearly by `s`, while the ratio `gradient cas_cal_s991_oppositionReadout / gradient exampleActual`
+    equals `310849 / 224289 ∈ [138/100, 139/100]`, alongside the Decca QFT consistency witness. -/
+theorem cas_cal_s1011_joint_scale_matches_derived :
+    (∀ (c : Readout) (s : ℝ),
+      numerator ⟨s * c.inertia, s * c.spring, c.lever, c.omega⟩ = s * numerator c ∧
+      gradient ⟨s * c.inertia, s * c.spring, c.lever, c.omega⟩ = s * gradient c) ∧
+    gradient cas_cal_s991_oppositionReadout / gradient exampleActual =
+      310849 / 224289 ∧
+    gradient cas_cal_s991_oppositionReadout / gradient exampleActual ∈
+      Set.Icc (138 / 100 : ℝ) (139 / 100) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_,
+    by norm_num [cas_cal_s991_oppositionReadout, exampleActual,
+      TorsionalCalibration.gradient, inferredGradient],
+    by norm_num [cas_cal_s991_oppositionReadout, exampleActual,
+      TorsionalCalibration.gradient, inferredGradient, Set.mem_Icc],
+    casimir_matches_qft⟩
+  intro c s
+  unfold numerator TorsionalCalibration.gradient inferredGradient
+  dsimp only
+  exact ⟨by ring, by ring⟩
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
@@ -484,6 +530,8 @@ example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check cas_cal_s1003_lever_dilation_scaling_and_error_ratio_matches_derived
 #check cas_cal_s1007_dyadic_frequency_readout_shift_and_gradient_ratio_matches_derived
 #check cas_cal_s1007_sign_reflection_invariance_and_opposition_ratio_matches_derived
+#check cas_cal_s1011_triad_omega_matches_derived
+#check cas_cal_s1011_joint_scale_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -507,4 +555,6 @@ assert_pure_kernel cas_cal_s1003_inertia_shift_linearity_and_nominal_ratio_match
 assert_pure_kernel cas_cal_s1003_lever_dilation_scaling_and_error_ratio_matches_derived
 assert_pure_kernel cas_cal_s1007_dyadic_frequency_readout_shift_and_gradient_ratio_matches_derived
 assert_pure_kernel cas_cal_s1007_sign_reflection_invariance_and_opposition_ratio_matches_derived
+assert_pure_kernel cas_cal_s1011_triad_omega_matches_derived
+assert_pure_kernel cas_cal_s1011_joint_scale_matches_derived
 end PhysProof.CasimirCalibrationBridge

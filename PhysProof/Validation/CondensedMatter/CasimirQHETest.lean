@@ -989,6 +989,70 @@ theorem cas_qhe_s1007_qhe_dyadic_subharmonic_sum_and_rydberg_scaling_matches_der
     rw [show (2 * a) ^ 2 = 4 * a ^ 2 by ring]
     field_simp [ha2]
 
+/-- Session 1011 Wave 33: Under sextic plate-separation dilation `d ↦ 6 * d` (`d ≠ 0`),
+    Casimir energy per unit area scales by `1 / 216`, Casimir pressure scales by `1 / 1296`,
+    and the areal work `E_C(6d)/A - E_C(d)/A` equals `(215 / 648) · d · P_C(d)`, while the
+    Lamoreaux–Decca normalized Casimir force spread equals `1 / 100 ∈ [1/200, 1/50]`. -/
+theorem cas_qhe_s1011_sextic_work_matches_derived :
+    (∀ ℏ c d : ℝ, d ≠ 0 →
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (6 * d) =
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d / 216 ∧
+      casimirPressureQFT ℏ c (6 * d) = casimirPressureQFT ℏ c d / 1296 ∧
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (6 * d) -
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+        (215 / 648 : ℝ) * d * casimirPressureQFT ℏ c d) ∧
+    casimir_force_lamoreaux.value - casimir_force_decca.value = 1 / 100 ∧
+    (casimir_force_lamoreaux.value - casimir_force_decca.value : ℚ) ∈
+      Set.Icc (1 / 200 : ℚ) (1 / 50) ∧
+    TestablePrediction.isConsistent (alpha := CasimirEffectTest) := by
+  refine ⟨?_,
+    by norm_num [casimir_force_lamoreaux, casimir_force_decca],
+    by simp only [casimir_force_lamoreaux, casimir_force_decca, Set.mem_Icc]
+       constructor <;> norm_num,
+    casimirEffectTest_consistent⟩
+  intro ℏ c d hd
+  have hd3 : d ^ 3 ≠ 0 := pow_ne_zero 3 hd
+  have hd4 : d ^ 4 ≠ 0 := pow_ne_zero 4 hd
+  refine ⟨?_, ?_, ?_⟩
+  · unfold cas_qhe_w5_casimirEnergyPerAreaQFT
+    rw [show (6 * d) ^ 3 = 216 * d ^ 3 by ring]
+    field_simp [hd3]
+  · unfold casimirPressureQFT
+    rw [show (6 * d) ^ 4 = 1296 * d ^ 4 by ring]
+    field_simp [hd4]
+  · unfold cas_qhe_w5_casimirEnergyPerAreaQFT casimirPressureQFT
+    rw [show (6 * d) ^ 3 = 216 * d ^ 3 by ring]
+    field_simp [hd, hd3, hd4]
+    ring
+
+/-- Session 1011 Wave 33: The triadic/quartic QHE plateau identities
+    `R_H(3) + 2 * R_H(6) = R_H(1) - R_H(3)` and `4 * R_H(8) = R_H(2)` hold alongside
+    inverse-nonic scaling `E_∞(3 * α⁻¹) = E_∞(α⁻¹) / 9` of `cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV`
+    and the centesimal ratio `qhe_alpha_inverse.value / 100 ∈ [13703/10000, 13704/10000]`. -/
+theorem cas_qhe_s1011_qhe_triad_matches_derived :
+    (∀ h e : ℝ,
+      qheHallResistance h e 3 + 2 * qheHallResistance h e 6 =
+        qheHallResistance h e 1 - qheHallResistance h e 3 ∧
+      4 * qheHallResistance h e 8 = qheHallResistance h e 2) ∧
+    (∀ m_e c2_over_e a : ℝ, a ≠ 0 →
+      cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV m_e c2_over_e (3 * a) =
+        cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV m_e c2_over_e a / 9) ∧
+    (qhe_alpha_inverse.value / 100 : ℚ) ∈
+      Set.Icc (13703 / 10000 : ℚ) (13704 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := QHEAlphaInverseTest) := by
+  refine ⟨?_, ?_,
+    by simp only [qhe_alpha_inverse, Set.mem_Icc]; constructor <;> norm_num,
+    qheAlphaInverseTest_consistent⟩
+  · intro h e
+    unfold qheHallResistance
+    push_cast
+    constructor <;> ring
+  · intro m_e c2_over_e a ha
+    have ha2 : a ^ 2 ≠ 0 := pow_ne_zero 2 ha
+    unfold cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
+    rw [show (3 * a) ^ 2 = 9 * a ^ 2 by ring]
+    field_simp [ha2]
+
 #check cas_qhe_w5_alphaInverseFromQHE
 #check cas_qhe_w5_rydbergEnergyFromQHEAlpha_eV
 #check cas_qhe_w5_casimirEnergyPerAreaQFT
@@ -1006,6 +1070,8 @@ theorem cas_qhe_s1007_qhe_dyadic_subharmonic_sum_and_rydberg_scaling_matches_der
 #check cas_qhe_s1003_qhe_harmonic_plateau_identity_and_alpha_metrology_matches_derived
 #check cas_qhe_s1007_casimir_quintic_dilation_and_areal_work_matches_derived
 #check cas_qhe_s1007_qhe_dyadic_subharmonic_sum_and_rydberg_scaling_matches_derived
+#check cas_qhe_s1011_sextic_work_matches_derived
+#check cas_qhe_s1011_qhe_triad_matches_derived
 example : qhe_alpha_inverse.value = alpha_inverse_codata2018.value :=
   cas_qhe_w5_alpha_inverse_qhe_metrology_matches_derived.2.1
 
@@ -1025,5 +1091,7 @@ assert_pure_kernel cas_qhe_s1003_casimir_quartic_dilation_and_areal_work_matches
 assert_pure_kernel cas_qhe_s1003_qhe_harmonic_plateau_identity_and_alpha_metrology_matches_derived
 assert_pure_kernel cas_qhe_s1007_casimir_quintic_dilation_and_areal_work_matches_derived
 assert_pure_kernel cas_qhe_s1007_qhe_dyadic_subharmonic_sum_and_rydberg_scaling_matches_derived
+assert_pure_kernel cas_qhe_s1011_sextic_work_matches_derived
+assert_pure_kernel cas_qhe_s1011_qhe_triad_matches_derived
 
 end PhysProof

@@ -1068,6 +1068,85 @@ theorem gw250114_s1007_observable_dynamic_range_cayley_and_220_bounds_matches_de
   · field_simp [hval, hvu, h1mr]
   · field_simp [hval, hvu, hsum]; ring
 
+/-- **Derived QNM period-rate ratio reciprocity and GW250114 `(2,2,0)` cycle-excess brackets.**
+    Proves that `ringdown_s1007_freqToTauRatio f τ * ringdown_s995_dampingToFreqRatio f τ = (ringdown_w4_dampingRate τ)²`,
+    `ringdown_w4_dampingRate τ / ringdown_w4_wavePeriod f = ringdown_s1007_freqToTauRatio f τ`,
+    and `ringdown_w5_qnmCycles f τ * (ringdown_w4_dampingRate τ)² = ringdown_s1007_freqToTauRatio f τ`
+    for `f ≠ 0, τ ≠ 0`, and brackets the GW250114 `(2,2,0)` cycle excess `f_220 τ_220 - 1 = 29453 / 1000000 ∈ [0.029, 0.030]`
+    and damping-ratio deficit `1 - γ_220 / f_220 = 29453 / 1029453 ∈ [0.028, 0.029]`. -/
+theorem gw250114_s1011_qnm_ratios_matches_derived :
+    (∀ f tau : ℝ, f ≠ 0 → tau ≠ 0 →
+      ringdown_s1007_freqToTauRatio f tau * ringdown_s995_dampingToFreqRatio f tau =
+        (ringdown_w4_dampingRate tau) ^ 2 ∧
+      ringdown_w4_dampingRate tau / ringdown_w4_wavePeriod f =
+        ringdown_s1007_freqToTauRatio f tau ∧
+      ringdown_w5_qnmCycles f tau * (ringdown_w4_dampingRate tau) ^ 2 =
+        ringdown_s1007_freqToTauRatio f tau) ∧
+    (ringdown_w5_qnmCycles (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) - 1 =
+       29453 / 1000000 ∧
+     (29453 / 1000000 : ℝ) ∈ Set.Icc (29 / 1000 : ℝ) (30 / 1000)) ∧
+    (1 - ringdown_s995_dampingToFreqRatio
+           (gw250114_f_220.value : ℝ) (gw250114_tau_220.value : ℝ) =
+       29453 / 1029453 ∧
+     (29453 / 1029453 : ℝ) ∈ Set.Icc (28 / 1000 : ℝ) (29 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) := by
+  refine ⟨?_,
+          ⟨by norm_num [ringdown_w5_qnmCycles, gw250114_f_220, gw250114_tau_220],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [ringdown_s995_dampingToFreqRatio, ringdown_w4_dampingRate,
+                        gw250114_f_220, gw250114_tau_220],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          gw250114F220Test_consistent,
+          gw250114Tau220Test_consistent⟩
+  intro f tau hf htau
+  unfold ringdown_s1007_freqToTauRatio ringdown_s995_dampingToFreqRatio
+    ringdown_w4_dampingRate ringdown_w4_wavePeriod ringdown_w5_qnmCycles
+  refine ⟨by field_simp [hf, htau],
+          by field_simp [hf, htau],
+          by field_simp [hf, htau]⟩
+
+/-- **Derived 1σ dynamic-range sign reciprocity and joint `(f_220, τ_220)` product bracket.**
+    Proves that `ringdown_s1007_observableDynamicRange val unc * ringdown_s1007_observableDynamicRange val (-unc) = 1`
+    and `ringdown_s1007_observableDynamicRange val unc - 1 = 2 * (unc / val) / (1 - unc / val)` for
+    `val ≠ 0, val - unc ≠ 0, val + unc ≠ 0`, and brackets the GW250114 `(2,2,0)` joint cycle-count
+    1σ dynamic-range product `(428 / 411) * (451 / 367) = 193028 / 150837 ∈ [1.279, 1.280]`. -/
+theorem gw250114_s1011_range_prod_matches_derived :
+    (∀ val unc : ℚ, val ≠ 0 → val - unc ≠ 0 → val + unc ≠ 0 →
+      ringdown_s1007_observableDynamicRange val unc *
+        ringdown_s1007_observableDynamicRange val (-unc) = 1 ∧
+      ringdown_s1007_observableDynamicRange val unc - 1 =
+        2 * ringdown_w12_relativeUncertainty val unc /
+          (1 - ringdown_w12_relativeUncertainty val unc)) ∧
+    (ringdown_s1007_observableDynamicRange
+       gw250114_f_220.value gw250114_f_220.uncertainty *
+     ringdown_s1007_observableDynamicRange
+       gw250114_tau_220.value gw250114_tau_220.uncertainty = 193028 / 150837 ∧
+     (193028 / 150837 : ℚ) ∈ Set.Icc (1279 / 1000 : ℚ) (1280 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) := by
+  refine ⟨?_,
+          ⟨by norm_num [ringdown_s1007_observableDynamicRange, gw250114_f_220, gw250114_tau_220],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          gw250114DeltaF220Test_consistent,
+          gw250114DeltaTau220Test_consistent⟩
+  intro val unc hval hvu hvpu
+  have h1mr : 1 - unc / val ≠ 0 := by
+    intro h0
+    apply hvu
+    have h1 : val * (1 - unc / val) = val - unc := by field_simp [hval]
+    linarith [h1, mul_eq_zero_of_right val h0]
+  unfold ringdown_s1007_observableDynamicRange ringdown_w12_relativeUncertainty
+  constructor
+  · have hvpu' : val - -unc ≠ 0 := by
+      intro h0
+      apply hvpu
+      linarith
+    field_simp [hvu, hvpu, hvpu']
+    ring
+  · field_simp [hval, hvu, h1mr]
+    ring
+
 example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
   (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
 
@@ -1104,6 +1183,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived
 #check gw250114_s1007_freq_to_tau_ratio_and_perturbation_factor_matches_derived
 #check gw250114_s1007_observable_dynamic_range_cayley_and_220_bounds_matches_derived
+#check gw250114_s1011_qnm_ratios_matches_derived
+#check gw250114_s1011_range_prod_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
@@ -1122,5 +1203,7 @@ assert_pure_kernel gw250114_s1003_perturbed_damping_freq_factor_and_reciprocity_
 assert_pure_kernel gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived
 assert_pure_kernel gw250114_s1007_freq_to_tau_ratio_and_perturbation_factor_matches_derived
 assert_pure_kernel gw250114_s1007_observable_dynamic_range_cayley_and_220_bounds_matches_derived
+assert_pure_kernel gw250114_s1011_qnm_ratios_matches_derived
+assert_pure_kernel gw250114_s1011_range_prod_matches_derived
 
 end PhysProof

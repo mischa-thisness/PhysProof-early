@@ -1323,6 +1323,70 @@ theorem cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_deriv
       (by simp [fanCosine_at_3]; norm_num)
       (by simp [fanCosine_at_3]; norm_num)
 
+/-- **Derived Nernst thermal-voltage midpoint invariance and 300 K midpoint bracket.**
+    Proves from `thermalVoltage` that the arithmetic mean of Nernst potentials across `(T₁, T₂)`
+    equals `thermalVoltage ((T₁ + T₂) / 2)` and that at the room-body midpoint
+    `T = (290 + 310) / 2 = 300 K` the thermal voltage equals `6903245 / 267029439 ∈ [0.0258, 0.0259]` V,
+    alongside interval consistency of `brain_power_W` and `cognitive_cycle_s`. -/
+theorem cog_arch_s1011_thermal_mid_matches_derived :
+    (∀ T₁ T₂ : ℚ,
+      (thermalVoltage T₁ + thermalVoltage T₂) / 2 =
+        thermalVoltage ((T₁ + T₂) / 2)) ∧
+    thermalVoltage 300 = 6903245 / 267029439 ∧
+    thermalVoltage 300 ∈ Set.Icc (258 / 10000 : ℚ) (259 / 10000) ∧
+    brain_power_W.consistentWith (Set.Icc (18 : ℝ) 22) ∧
+    cognitive_cycle_s.consistentWith (Set.Icc (5 / 100 : ℝ) (5 / 100)) := by
+  refine ⟨?_,
+          by norm_num [thermalVoltage],
+          by simp only [thermalVoltage, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro T₁ T₂
+    unfold thermalVoltage
+    ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [brain_power_W]; norm_num)
+      (by simp [brain_power_W]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [cognitive_cycle_s])
+      (by simp [cognitive_cycle_s])
+
+/-- **Derived HDM fan-6 retrieval latency progression and fan-2/fan-3 cosine ratio.**
+    Proves from `hdm_retrievalTime_linear_in_fan` that HDM retrieval latency at fan `f = 6`
+    equals `5 * F` and that the latency increment `RT(6) - RT(4)` is `2 * (RT(3) - RT(2))`,
+    while the empirical cosine ratio `fanCosine_at_2.value / fanCosine_at_3.value` equals
+    `71 / 58 ∈ [1.22, 1.23]`, alongside interval consistency of `fanCosine_at_2`
+    and `fanCosine_at_3`. -/
+theorem cog_arch_s1011_hdm_fan6_matches_derived :
+    (∀ F : ℝ,
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((6 : ℕ) : ℝ))) = 5 * F ∧
+      retrievalTime F (activationOfCosine (1 / Real.sqrt ((6 : ℕ) : ℝ))) -
+        retrievalTime F (activationOfCosine (1 / Real.sqrt ((4 : ℕ) : ℝ))) =
+        2 * (retrievalTime F (activationOfCosine (1 / Real.sqrt ((3 : ℕ) : ℝ))) -
+          retrievalTime F (activationOfCosine (1 / Real.sqrt ((2 : ℕ) : ℝ))))) ∧
+    fanCosine_at_2.value / fanCosine_at_3.value = 71 / 58 ∧
+    fanCosine_at_2.value / fanCosine_at_3.value ∈
+      Set.Icc (122 / 100 : ℚ) (123 / 100) ∧
+    fanCosine_at_2.consistentWith (Set.Icc (705 / 1000 : ℝ) (715 / 1000)) ∧
+    fanCosine_at_3.consistentWith (Set.Icc (575 / 1000 : ℝ) (585 / 1000)) := by
+  refine ⟨?_,
+          by norm_num [fanCosine_at_2, fanCosine_at_3],
+          by simp only [fanCosine_at_2, fanCosine_at_3, Set.mem_Icc]
+             constructor <;> norm_num,
+          ?_, ?_⟩
+  · intro F
+    rw [hdm_retrievalTime_linear_in_fan F (f := 6) (by norm_num),
+        hdm_retrievalTime_linear_in_fan F (f := 4) (by norm_num),
+        hdm_retrievalTime_linear_in_fan F (f := 3) (by norm_num),
+        hdm_retrievalTime_linear_in_fan F (f := 2) (by norm_num)]
+    constructor <;> ring
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_2]; norm_num)
+      (by simp [fanCosine_at_2]; norm_num)
+  · exact Measurement.consistentWith_Icc _ _ _
+      (by simp [fanCosine_at_3]; norm_num)
+      (by simp [fanCosine_at_3]; norm_num)
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (hcp_participants)
@@ -1344,6 +1408,8 @@ theorem cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_deriv
 #check (cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived)
 #check (cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived)
 #check (cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived)
+#check (cog_arch_s1011_thermal_mid_matches_derived)
+#check (cog_arch_s1011_hdm_fan6_matches_derived)
 
 /-- Regression: the cognitive-cycle Measurement agrees with the value the
     `Cognition/CognitiveCycle.lean` theorems are stated at. -/
@@ -1381,6 +1447,8 @@ assert_pure_kernel cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matc
 assert_pure_kernel cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived
 assert_pure_kernel cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived
 assert_pure_kernel cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived
+assert_pure_kernel cog_arch_s1011_thermal_mid_matches_derived
+assert_pure_kernel cog_arch_s1011_hdm_fan6_matches_derived
 
 end PhysProof
 
@@ -1411,6 +1479,8 @@ assert_no_sorry cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches
 assert_no_sorry cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived
 assert_no_sorry cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived
 assert_no_sorry cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived
+assert_no_sorry cog_arch_s1011_thermal_mid_matches_derived
+assert_no_sorry cog_arch_s1011_hdm_fan6_matches_derived
 assert_pure_kernel bms_posteriors_normalize
 assert_pure_kernel bms_normalization_refutes_text_value
 assert_pure_kernel brain_far_below_landauer_ceiling
@@ -1431,6 +1501,8 @@ assert_pure_kernel cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matc
 assert_pure_kernel cog_arch_s1003_hdm_fan_four_latency_and_bms_exceedance_ratio_matches_derived
 assert_pure_kernel cog_arch_s1007_power_per_neuron_superposition_and_cohort_ratio_matches_derived
 assert_pure_kernel cog_arch_s1007_hdm_fan_five_latency_and_bms_expected_ratio_matches_derived
+assert_pure_kernel cog_arch_s1011_thermal_mid_matches_derived
+assert_pure_kernel cog_arch_s1011_hdm_fan6_matches_derived
 end PhysProof
 -- ============================================================
 

@@ -430,6 +430,44 @@ theorem cas_res_s1007_lever_dilation_perturbation_and_stiffness_cancellation_mat
   unfold perturbation stiffness
   exact ⟨by ring, by ring⟩
 
+/-- **Session 1011 derived witness (quartic frequency-quadrupling gradient shift and third difference):**
+    Quadrupling the measured resonance frequency `w ↦ 4w` shifts `inferredGradient I k b w` by
+    `15 * (I / b^2) * w^2`, while the third difference across `(0, w, 2w, 3w)` vanishes identically.
+    At `(I, k, b, w) = (1, 4, 1, 1/4)`, `inferredGradient 1 4 1 (1/4) = 63/16 ∈ [39/10, 4]`,
+    alongside the Decca QFT consistency witness. -/
+theorem cas_res_s1011_quartic_freq_matches_derived :
+    (∀ I k b w : ℝ,
+      inferredGradient I k b w - inferredGradient I k b (4 * w) =
+        15 * (I / b ^ 2) * w ^ 2 ∧
+      inferredGradient I k b (3 * w) - 3 * inferredGradient I k b (2 * w) +
+        3 * inferredGradient I k b w - inferredGradient I k b 0 = 0) ∧
+    inferredGradient 1 4 1 (1 / 4) = 63 / 16 ∧
+    inferredGradient 1 4 1 (1 / 4) ∈ Set.Icc (39 / 10 : ℝ) 4 ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_, by norm_num [inferredGradient],
+    by norm_num [inferredGradient, Set.mem_Icc], casimir_matches_qft⟩
+  intro I k b w
+  unfold inferredGradient
+  exact ⟨by ring, by ring⟩
+
+/-- **Session 1011 derived witness (triadic lever-arm dilation and stiffness cancellation):**
+    Under triadic lever-arm scaling `b ↦ 3b`, `perturbation k (3 * b) g = 9 * perturbation k b g`
+    and the linear combination `9 * stiffness k b g - stiffness k (3 * b) g = 8 * k` eliminates
+    the Casimir force gradient `g`. At `(k, b, g) = (4, 1/3, 3)`, `stiffness 4 (1/3) 3 = 11/3`
+    and `perturbation 4 (1/3) 3 = 1/12`, with `11/3 ∈ [7/2, 15/4]`. -/
+theorem cas_res_s1011_triad_lever_matches_derived :
+    (∀ k b g : ℝ,
+      perturbation k (3 * b) g = 9 * perturbation k b g ∧
+      9 * stiffness k b g - stiffness k (3 * b) g = 8 * k) ∧
+    stiffness 4 (1 / 3) 3 = 11 / 3 ∧
+    perturbation 4 (1 / 3) 3 = 1 / 12 ∧
+    stiffness 4 (1 / 3) 3 ∈ Set.Icc (7 / 2 : ℝ) (15 / 4) := by
+  refine ⟨?_, by norm_num [stiffness],
+    by norm_num [perturbation], by norm_num [stiffness, Set.mem_Icc]⟩
+  intro k b g
+  unfold perturbation stiffness
+  exact ⟨by ring, by ring⟩
+
 #check casimir_matches_qft
 #check frequency_error_to_gradient
 #check first_order_readout_error
@@ -449,6 +487,8 @@ theorem cas_res_s1007_lever_dilation_perturbation_and_stiffness_cancellation_mat
 #check cas_res_s1003_perturbation_additivity_and_stiffness_average_matches_derived
 #check cas_res_s1007_triadic_frequency_gradient_shift_and_second_difference_matches_derived
 #check cas_res_s1007_lever_dilation_perturbation_and_stiffness_cancellation_matches_derived
+#check cas_res_s1011_quartic_freq_matches_derived
+#check cas_res_s1011_triad_lever_matches_derived
 assert_pure_kernel frequency_error_to_gradient
 assert_pure_kernel first_order_readout_error
 assert_pure_kernel force_interval_unidentifiable
@@ -469,5 +509,7 @@ assert_pure_kernel cas_res_s1003_dyadic_frequency_gradient_shift_and_zero_mode_m
 assert_pure_kernel cas_res_s1003_perturbation_additivity_and_stiffness_average_matches_derived
 assert_pure_kernel cas_res_s1007_triadic_frequency_gradient_shift_and_second_difference_matches_derived
 assert_pure_kernel cas_res_s1007_lever_dilation_perturbation_and_stiffness_cancellation_matches_derived
+assert_pure_kernel cas_res_s1011_quartic_freq_matches_derived
+assert_pure_kernel cas_res_s1011_triad_lever_matches_derived
 
 end PhysProof.CasimirResonanceBridge

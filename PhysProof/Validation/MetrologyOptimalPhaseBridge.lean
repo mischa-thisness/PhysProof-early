@@ -411,6 +411,44 @@ theorem met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_d
   unfold rootScale
   rw [neg_sq]
 
+/-- Derived single-to-four-photon linear scaling of `maximumInformation` (`maximumInformation 4 η V = 4 * maximumInformation 1 η V`), bilateral enclosure `[169/400, 17161/40000]` of single-photon maximum Fisher information at `(3/4, 41/50)`, exact optimal-to-quadrature Fisher information ratio `130/121 ∈ [1.07, 1.08]` at shifted-control `(50/77, 4/5)`, and Nagata sensitivity consistency. -/
+theorem met_opt_s1011_one_photon_matches_derived :
+    (∀ η V : ℝ, maximumInformation 4 η V = 4 * maximumInformation 1 η V) ∧
+    maximumInformation 1 (3/4) (41/50) ∈ Set.Icc (169 / 400 : ℝ) (17161 / 40000) ∧
+    informationPerPhoton 4 (50/77) (4/5) (optimalPhase 4 (50/77) (4/5)) /
+      informationPerPhoton 4 (50/77) (4/5) 0 = 130 / 121 ∧
+    (130 / 121 : ℝ) ∈ Set.Icc (107 / 100 : ℝ) (108 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hbds := optimized_central_information_bounds
+  have hscale : maximumInformation 4 (3/4) (41/50) = 4 * maximumInformation 1 (3/4) (41/50) := by
+    unfold maximumInformation
+    norm_num
+    ring
+  have hshift_opt := met_opt_s991_root_scale_enclosure_and_shifted_control_matches_derived.2.2.2.1
+  have hshift_quad : informationPerPhoton 4 (50/77) (4/5) 0 = 16 / 13 := by
+    rw [quadrature_information 4 (50/77) (4/5) (by norm_num) (by norm_num) (by norm_num)]
+    norm_num
+  refine ⟨by intro η V; unfold maximumInformation; norm_num; ring,
+          ?_,
+          by rw [hshift_opt, hshift_quad]; norm_num,
+          by rw [Set.mem_Icc]; norm_num,
+          nagataSensitivityTest_consistent⟩
+  rw [Set.mem_Icc]
+  constructor <;> linarith [hbds.1, hbds.2, hscale]
+
+/-- Derived difference-of-squares factorization `(excessA η V + excessB η V) * (excessA η V - excessB η V) = (excessA η V)^2 - (excessB η V)^2`, exact central radicand `(excessA (3/4) (41/50))^2 - (excessB (3/4) (41/50))^2 = 38796849 / 100000000 ∈ [0.38, 0.39]`, and Nagata visibility consistency. -/
+theorem met_opt_s1011_excess_norm_matches_derived :
+    (∀ η V : ℝ,
+      (excessA η V + excessB η V) * (excessA η V - excessB η V) =
+        (excessA η V) ^ 2 - (excessB η V) ^ 2) ∧
+    (excessA (3/4) (41/50)) ^ 2 - (excessB (3/4) (41/50)) ^ 2 = 38796849 / 100000000 ∧
+    (38796849 / 100000000 : ℝ) ∈ Set.Icc (38 / 100 : ℝ) (39 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨by intro η V; ring,
+          by norm_num [excessA, excessB],
+          by rw [Set.mem_Icc]; norm_num,
+          nagataVisibilityTest_consistent⟩
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
@@ -428,6 +466,8 @@ theorem met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_d
 #check met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived
 #check met_opt_s1007_two_photon_maximum_information_and_unit_efficiency_gap_matches_derived
 #check met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_derived
+#check met_opt_s1011_one_photon_matches_derived
+#check met_opt_s1011_excess_norm_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -448,5 +488,6 @@ assert_pure_kernel met_opt_s1003_optimal_improvement_over_quadrature_enclosure_m
 assert_pure_kernel met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived
 assert_pure_kernel met_opt_s1007_two_photon_maximum_information_and_unit_efficiency_gap_matches_derived
 assert_pure_kernel met_opt_s1007_excess_ratio_and_shifted_control_quadrature_gain_matches_derived
+assert_pure_kernel met_opt_s1011_one_photon_matches_derived
+assert_pure_kernel met_opt_s1011_excess_norm_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge
-

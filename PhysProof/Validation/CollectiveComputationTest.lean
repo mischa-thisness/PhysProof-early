@@ -1222,6 +1222,76 @@ theorem coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_mat
     · rw [div_le_iff₀ hred_pos]
       linarith [h_hb.1, h_kr.1, h_gt.1, h_kni.1, h_quad.2]
 
+/-- **Derived DKF odds-difference error factorization, KL-divergence reduction ratio, and 1σ error-rate sum enclosure lock.**
+    Proves that for any sparse and dense accuracies `a_s, a_d` with nonzero error rates,
+    `O(a_s) - O(a_d) = (a_s - a_d) / (E(a_s) · E(a_d))`, evaluates the dense-to-sparse KL
+    divergence reduction `dkfDenseKL - dkfSparseKL = 17 / 100` (`17 / 21` of `dkfDenseKL`),
+    and brackets the combined error-rate sum `E(a_s) + E(a_d) ∈ [77 / 100, 119 / 100]` across
+    the 1σ intervals, with `CollectiveSparseCodeTest` consistent. -/
+theorem coll_comp_s1011_dkf_kl_matches_derived :
+    (∀ a_s a_d : ℝ, 1 - a_s ≠ 0 → 1 - a_d ≠ 0 →
+      coll_comp_s999_dkfOddsRatio a_s - coll_comp_s999_dkfOddsRatio a_d =
+        (a_s - a_d) /
+          (coll_comp_s995_dkfErrorRate a_s * coll_comp_s995_dkfErrorRate a_d)) ∧
+    (dkfDenseKL : ℝ) - (dkfSparseKL : ℝ) = 17 / 100 ∧
+    ((dkfDenseKL : ℝ) - (dkfSparseKL : ℝ)) / (dkfDenseKL : ℝ) = 17 / 21 ∧
+    (∀ a_s ∈ dkfSparseCodeAccuracy.interval,
+      ∀ a_d ∈ dkfDenseNullAccuracy.interval,
+        coll_comp_s995_dkfErrorRate a_s + coll_comp_s995_dkfErrorRate a_d ∈
+          Set.Icc (77 / 100 : ℝ) (119 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := CollectiveSparseCodeTest) := by
+  refine ⟨?_,
+    by simp [dkfDenseKL, dkfSparseKL]; norm_num,
+    by simp [dkfDenseKL, dkfSparseKL]; norm_num,
+    ?_, collectiveSparseCodeTest_consistent⟩
+  · intro a_s a_d hs hd
+    unfold coll_comp_s999_dkfOddsRatio coll_comp_s995_dkfErrorRate
+    field_simp [hs, hd]
+    ring
+  · intro a_s hs a_d hd
+    rw [Measurement.interval, Set.mem_Icc] at hs hd
+    simp only [dkfSparseCodeAccuracy] at hs
+    simp only [dkfDenseNullAccuracy] at hd
+    unfold coll_comp_s995_dkfErrorRate
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hs.1, hs.2, hd.1, hd.2]
+
+/-- **Derived Dubuis 2013 gap-gene inverse normalized redundancy identity `1 + E/R = 1/R_norm` and 1σ enclosure lock.**
+    Proves that `1 + coll_comp_s1007_gapGeneEfficiencyToRedundancyRatio = 1 / coll_comp_s999_gapGeneNormalizedRedundancy`
+    for nonzero redundancy, evaluates the central inverse normalized redundancy to `78 / 35`,
+    and brackets `1 + coll_comp_s1007_gapGeneEfficiencyToRedundancyRatio ∈ [802 / 387, 758 / 313]`
+    across the five Dubuis 2013 1σ intervals, with `CollectiveSparseCodeTest` consistent. -/
+theorem coll_comp_s1011_gap_gene_matches_derived :
+    (∀ i_hb i_kr i_gt i_kni i_quad : ℝ,
+      i_hb + i_kr + i_gt + i_kni - i_quad ≠ 0 →
+      1 + coll_comp_s1007_gapGeneEfficiencyToRedundancyRatio i_hb i_kr i_gt i_kni i_quad =
+        1 / coll_comp_s999_gapGeneNormalizedRedundancy i_hb i_kr i_gt i_kni i_quad) ∧
+    1 + coll_comp_s1007_gapGeneEfficiencyToRedundancyRatio
+      (gapGeneHbMI.value : ℝ) (gapGeneKrMI.value : ℝ)
+      (gapGeneGtMI.value : ℝ) (gapGeneKniMI.value : ℝ)
+      (gapGeneQuadrupletMI.value : ℝ) = 78 / 35 ∧
+    (∀ i_hb ∈ gapGeneHbMI.interval,
+      ∀ i_kr ∈ gapGeneKrMI.interval,
+        ∀ i_gt ∈ gapGeneGtMI.interval,
+          ∀ i_kni ∈ gapGeneKniMI.interval,
+            ∀ i_quad ∈ gapGeneQuadrupletMI.interval,
+              1 + coll_comp_s1007_gapGeneEfficiencyToRedundancyRatio
+                i_hb i_kr i_gt i_kni i_quad ∈
+                Set.Icc (802 / 387 : ℝ) (758 / 313)) ∧
+    TestablePrediction.isConsistent (alpha := CollectiveSparseCodeTest) := by
+  have hs1007 := coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_matches_derived
+  refine ⟨?_, ?_, ?_, collectiveSparseCodeTest_consistent⟩
+  · intro i_hb i_kr i_gt i_kni i_quad hred
+    unfold coll_comp_s1007_gapGeneEfficiencyToRedundancyRatio
+      coll_comp_s999_gapGeneNormalizedRedundancy
+    field_simp [hred]
+    ring
+  · rw [hs1007.2.2.1]; norm_num
+  · intro i_hb h_hb i_kr h_kr i_gt h_gt i_kni h_kni i_quad h_quad
+    have henc := hs1007.2.2.2 i_hb h_hb i_kr h_kr i_gt h_gt i_kni h_kni i_quad h_quad
+    rw [Set.mem_Icc] at henc ⊢
+    constructor <;> linarith [henc.1, henc.2]
+
 /-! ## Type checks -/
 
 #check dkfSparseCodeAccuracy
@@ -1266,6 +1336,8 @@ theorem coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_mat
 #check coll_comp_s1003_gap_gene_efficiency_redundancy_excess_matches_derived
 #check coll_comp_s1007_dkf_diagnostic_odds_multiplier_and_error_odds_duality_matches_derived
 #check coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_matches_derived
+#check coll_comp_s1011_dkf_kl_matches_derived
+#check coll_comp_s1011_gap_gene_matches_derived
 
 assert_pure_kernel coll_comp_cas_broadcast_matches_derived
 assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
@@ -1283,6 +1355,8 @@ assert_pure_kernel coll_comp_s1003_dkf_odds_accuracy_involution_and_excess_odds_
 assert_pure_kernel coll_comp_s1003_gap_gene_efficiency_redundancy_excess_matches_derived
 assert_pure_kernel coll_comp_s1007_dkf_diagnostic_odds_multiplier_and_error_odds_duality_matches_derived
 assert_pure_kernel coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_matches_derived
+assert_pure_kernel coll_comp_s1011_dkf_kl_matches_derived
+assert_pure_kernel coll_comp_s1011_gap_gene_matches_derived
 
 end PhysProof
 
@@ -1314,6 +1388,8 @@ assert_no_sorry coll_comp_s1003_dkf_odds_accuracy_involution_and_excess_odds_mat
 assert_no_sorry coll_comp_s1003_gap_gene_efficiency_redundancy_excess_matches_derived
 assert_no_sorry coll_comp_s1007_dkf_diagnostic_odds_multiplier_and_error_odds_duality_matches_derived
 assert_no_sorry coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_matches_derived
+assert_no_sorry coll_comp_s1011_dkf_kl_matches_derived
+assert_no_sorry coll_comp_s1011_gap_gene_matches_derived
 assert_pure_kernel coll_comp_cas_broadcast_matches_derived
 assert_pure_kernel coll_comp_gap_gene_redundancy_matches_derived
 assert_pure_kernel coll_comp_w5_min_fraction_and_interval_separation_matches_derived
@@ -1330,6 +1406,9 @@ assert_pure_kernel coll_comp_s1003_dkf_odds_accuracy_involution_and_excess_odds_
 assert_pure_kernel coll_comp_s1003_gap_gene_efficiency_redundancy_excess_matches_derived
 assert_pure_kernel coll_comp_s1007_dkf_diagnostic_odds_multiplier_and_error_odds_duality_matches_derived
 assert_pure_kernel coll_comp_s1007_gap_gene_efficiency_redundancy_ratio_and_reciprocity_matches_derived
+assert_pure_kernel coll_comp_s1011_dkf_kl_matches_derived
+assert_pure_kernel coll_comp_s1011_gap_gene_matches_derived
 end PhysProof
+
 
 

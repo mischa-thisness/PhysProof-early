@@ -963,6 +963,67 @@ theorem pgr_s1007_gw_lag_inversion_and_hulse_taylor_dynamic_range_matches_derive
     pgr_s1003_gwLightTravelTime_s
   constructor <;> (field_simp [hD, hc]; try ring)
 
+/-- **Derived PPN Shapiro–perihelion excess syzygies and Cassini–LLR excess ratio.**
+    Proves that `4 * pgr_s1007_ppnShapiroExcess γ - 3 * pgr_s1003_ppnPerihelionExcess γ β = β - 1`,
+    `pgr_s995_ppnDeflectionFactor γ + pgr_s1007_ppnShapiroExcess γ = γ`, and
+    `6 * pgr_s1003_ppnPerihelionExcess γ β + pgr_w5_nordtvedtParameter γ β = 6 * pgr_s1007_ppnShapiroExcess γ + 2 * (β - 1)`,
+    and evaluates the Cassini–LLR Shapiro-to-perihelion excess ratio `63 / 2 ∈ [31, 32]` and
+    central Nordtvedt parameter `143 / 1000000 ∈ [14 × 10⁻⁵, 15 × 10⁻⁵]`. -/
+theorem pgr_s1011_ppn_excess_sum_matches_derived :
+    (∀ γ β : ℝ,
+      4 * pgr_s1007_ppnShapiroExcess γ - 3 * pgr_s1003_ppnPerihelionExcess γ β = β - 1 ∧
+      pgr_s995_ppnDeflectionFactor γ + pgr_s1007_ppnShapiroExcess γ = γ ∧
+      6 * pgr_s1003_ppnPerihelionExcess γ β + pgr_w5_nordtvedtParameter γ β =
+        6 * pgr_s1007_ppnShapiroExcess γ + 2 * (β - 1)) ∧
+    (pgr_s1007_ppnShapiroExcess (ppn_gamma.value : ℝ) /
+       pgr_s1003_ppnPerihelionExcess (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) = 63 / 2 ∧
+     (63 / 2 : ℝ) ∈ Set.Icc (31 : ℝ) 32) ∧
+    (pgr_w5_nordtvedtParameter (ppn_gamma.value : ℝ) (ppn_beta.value : ℝ) = 143 / 1000000 ∧
+     (143 / 1000000 : ℝ) ∈ Set.Icc (14 / 100000 : ℝ) (15 / 100000)) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [pgr_s1007_ppnShapiroExcess, pgr_s995_ppnDeflectionFactor,
+                        pgr_s1003_ppnPerihelionExcess, pgr_w5_perihelionFactor,
+                        ppn_gamma, ppn_beta],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [pgr_w5_nordtvedtParameter, ppn_gamma, ppn_beta],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ppnGammaTest_consistent,
+          ppnBetaTest_consistent⟩
+  intro γ β
+  unfold pgr_s1007_ppnShapiroExcess pgr_s995_ppnDeflectionFactor
+    pgr_s1003_ppnPerihelionExcess pgr_w5_perihelionFactor pgr_w5_nordtvedtParameter
+  refine ⟨by ring, by ring, by ring⟩
+
+/-- **Derived GW170817 arrival-lag difference linearity (`40` Mpc vs `26` Mpc) and Hulse–Taylor SNR.**
+    Proves lag-difference linearity for `pgr_s987_gwFractionalSpeedBound` and distance-difference
+    linearity for `pgr_s1003_gwLightTravelTime_s`, brackets the `14` Mpc light-travel time difference
+    between `40` Mpc and `26` Mpc inside `[1.44 × 10¹⁵, 1.45 × 10¹⁵] s`, and evaluates the
+    Hulse–Taylor orbital-decay SNR `9983 / 16 ∈ [623, 624]`. -/
+theorem pgr_s1011_gw_lag_diff_matches_derived :
+    (∀ Δt₁ Δt₂ D₁ D₂ : ℚ,
+      pgr_s987_gwFractionalSpeedBound (Δt₁ - Δt₂) D₁ =
+        pgr_s987_gwFractionalSpeedBound Δt₁ D₁ - pgr_s987_gwFractionalSpeedBound Δt₂ D₁ ∧
+      pgr_s1003_gwLightTravelTime_s D₂ - pgr_s1003_gwLightTravelTime_s D₁ =
+        pgr_s1003_gwLightTravelTime_s (D₂ - D₁)) ∧
+    pgr_s1003_gwLightTravelTime_s (40 * 30857 * 10 ^ 18) -
+      pgr_s1003_gwLightTravelTime_s (26 * 30857 * 10 ^ 18) ∈
+      Set.Icc (144 * 10 ^ 13 : ℚ) (145 * 10 ^ 13) ∧
+    (hulse_taylor_ratio.value / hulse_taylor_ratio.uncertainty = 9983 / 16 ∧
+     (9983 / 16 : ℚ) ∈ Set.Icc (623 : ℚ) 624) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) := by
+  refine ⟨?_,
+          by rw [Set.mem_Icc]; norm_num [pgr_s1003_gwLightTravelTime_s],
+          ⟨by norm_num [hulse_taylor_ratio],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          hulseTaylorTest_consistent,
+          gwSpeedTest_consistent⟩
+  intro Δt₁ Δt₂ D₁ D₂
+  unfold pgr_s987_gwFractionalSpeedBound pgr_s1003_gwLightTravelTime_s
+  constructor <;> ring
+
 example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
   pgr_w5_nordtvedt_ppn_matches_derived.1
 
@@ -992,6 +1053,8 @@ example : pgr_w5_nordtvedtParameter 1 1 = 0 :=
 #check pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived
 #check pgr_s1007_ppn_shapiro_excess_and_nordtvedt_reconstruction_matches_derived
 #check pgr_s1007_gw_lag_inversion_and_hulse_taylor_dynamic_range_matches_derived
+#check pgr_s1011_ppn_excess_sum_matches_derived
+#check pgr_s1011_gw_lag_diff_matches_derived
 
 assert_pure_kernel cassini_ppn_null_matches_derived
 assert_pure_kernel cassini_shapiro_factor_matches_derived
@@ -1009,5 +1072,7 @@ assert_pure_kernel pgr_s1003_ppn_perihelion_excess_and_joint_chi_sq_matches_deri
 assert_pure_kernel pgr_s1003_gw_light_travel_time_and_hulse_taylor_chi_sq_matches_derived
 assert_pure_kernel pgr_s1007_ppn_shapiro_excess_and_nordtvedt_reconstruction_matches_derived
 assert_pure_kernel pgr_s1007_gw_lag_inversion_and_hulse_taylor_dynamic_range_matches_derived
+assert_pure_kernel pgr_s1011_ppn_excess_sum_matches_derived
+assert_pure_kernel pgr_s1011_gw_lag_diff_matches_derived
 
 end PhysProof

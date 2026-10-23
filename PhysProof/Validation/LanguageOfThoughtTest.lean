@@ -925,6 +925,48 @@ theorem lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches
           by rw [Set.mem_Icc]; norm_num,
           aphasic_induction_consistent⟩
 
+/-- **Convex combination linearity of `lot_w4_conditionAbsoluteBOLD` and exact sentence-to-matrix absolute BOLD gap (`11813/5000 ∈ [2.36, 2.37]` % signal change) match derived LoT dissociation bounds.**
+    Proves the symbolic convex-combination identity
+    `lot_w4_conditionAbsoluteBOLD (w * i₁ + (1 - w) * i₂) (w * e₁ + (1 - w) * e₂) = w * lot_w4_conditionAbsoluteBOLD i₁ e₁ + (1 - w) * lot_w4_conditionAbsoluteBOLD i₂ e₂`,
+    evaluates the exact absolute BOLD gap `2.2925 - (-0.0701) = 11813/5000` (`2.3626` % signal change)
+    between sentence comprehension and matrix reasoning, verifies its bilateral enclosure `[236/100, 237/100]`,
+    and confirms `AphasicInductionExperiment` consistency. -/
+theorem lot_s1011_bold_convex_gap_matches_derived :
+    (∀ w i₁ e₁ i₂ e₂ : ℚ,
+      lot_w4_conditionAbsoluteBOLD (w * i₁ + (1 - w) * i₂) (w * e₁ + (1 - w) * e₂) =
+        w * lot_w4_conditionAbsoluteBOLD i₁ e₁ + (1 - w) * lot_w4_conditionAbsoluteBOLD i₂ e₂) ∧
+    lot_w4_conditionAbsoluteBOLD langNetNonwordsIntercept langNetSentencesEffect -
+      lot_w4_conditionAbsoluteBOLD langNetMatrixIntercept langNetMatrixEffect = 11813 / 5000 ∧
+    (11813 / 5000 : ℚ) ∈ Set.Icc (236 / 100 : ℚ) (237 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by intro w i₁ e₁ i₂ e₂; unfold lot_w4_conditionAbsoluteBOLD; ring,
+          by norm_num [lot_w4_conditionAbsoluteBOLD, langNetNonwordsIntercept,
+                       langNetSentencesEffect, langNetMatrixIntercept, langNetMatrixEffect],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+
+/-- **Affine midpoint invariance of `lot_w5_tScore_z`, patient T-score midpoint (`141/2`, `z = 41/20 ∈ [2.0, 2.1]`), and G.S.-to-S.A. induction item ratio (`39/19 ∈ [2.05, 2.06]`) match derived LoT bounds.**
+    Proves that `lot_w5_tScore_z ((t₁ + t₂) / 2) = (lot_w5_tScore_z t₁ + lot_w5_tScore_z t₂) / 2`,
+    evaluates the aphasia patient T-score midpoint `(73 + 68) / 2 = 141/2` (`70.5`) and its z-score
+    `41/20 ∈ [2, 21/10]`, evaluates the G.S.-to-S.A. induction solved-item ratio `39/19 ∈ [205/100, 206/100]`,
+    and confirms `AphasicInductionExperiment` consistency. -/
+theorem lot_s1011_tscore_midpoint_matches_derived :
+    (∀ t₁ t₂ : ℚ,
+      lot_w5_tScore_z ((t₁ + t₂) / 2) = (lot_w5_tScore_z t₁ + lot_w5_tScore_z t₂) / 2) ∧
+    (matrixTScoreSA + matrixTScoreGS) / 2 = 141 / 2 ∧
+    lot_w5_tScore_z ((matrixTScoreSA + matrixTScoreGS) / 2) = 41 / 20 ∧
+    (41 / 20 : ℚ) ∈ Set.Icc (2 : ℚ) (21 / 10) ∧
+    lot_aphasia_GS_induction_problems.value / lot_aphasia_SA_induction_problems.value = 39 / 19 ∧
+    (39 / 19 : ℚ) ∈ Set.Icc (205 / 100 : ℚ) (206 / 100) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) := by
+  refine ⟨by intro t₁ t₂; unfold lot_w5_tScore_z matrixTScoreNorm matrixTScoreSD; ring,
+          by norm_num [matrixTScoreSA, matrixTScoreGS],
+          by norm_num [lot_w5_tScore_z, matrixTScoreNorm, matrixTScoreSD, matrixTScoreSA, matrixTScoreGS],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [lot_aphasia_GS_induction_problems, lot_aphasia_SA_induction_problems],
+          by rw [Set.mem_Icc]; norm_num,
+          aphasic_induction_consistent⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (langNetSentencesEffect)
@@ -948,6 +990,8 @@ theorem lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches
 #check (lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived)
 #check (lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived)
 #check (lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived)
+#check (lot_s1011_bold_convex_gap_matches_derived)
+#check (lot_s1011_tscore_midpoint_matches_derived)
 
 /-- Regression: the sharp bracket really is sharp — 6× fails as a lower bound,
     which is why the paper's "over four times" understates the result. -/
@@ -983,6 +1027,8 @@ assert_pure_kernel lot_s1003_bold_shift_invariance_and_nonword_over_induction_ma
 assert_pure_kernel lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
 assert_pure_kernel lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived
 assert_pure_kernel lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived
+assert_pure_kernel lot_s1011_bold_convex_gap_matches_derived
+assert_pure_kernel lot_s1011_tscore_midpoint_matches_derived
 
 end PhysProof
 
@@ -1015,6 +1061,8 @@ assert_no_sorry lot_s1003_bold_shift_invariance_and_nonword_over_induction_margi
 assert_no_sorry lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
 assert_no_sorry lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived
 assert_no_sorry lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived
+assert_no_sorry lot_s1011_bold_convex_gap_matches_derived
+assert_no_sorry lot_s1011_tscore_midpoint_matches_derived
 assert_pure_kernel language_effect_brackets_induction
 assert_pure_kernel induction_condition_below_nonword_control
 assert_pure_kernel deduction_effects_within_tenth_of_language
@@ -1038,6 +1086,7 @@ assert_pure_kernel lot_s1003_bold_shift_invariance_and_nonword_over_induction_ma
 assert_pure_kernel lot_s1003_item_accuracy_scaling_and_matrix_error_rates_matches_derived
 assert_pure_kernel lot_s1007_tscore_difference_scaling_and_patient_tscore_gap_matches_derived
 assert_pure_kernel lot_s1007_bold_intercept_cancellation_and_syllogistic_matrix_gap_matches_derived
+assert_pure_kernel lot_s1011_bold_convex_gap_matches_derived
+assert_pure_kernel lot_s1011_tscore_midpoint_matches_derived
 end PhysProof
 -- ============================================================
-

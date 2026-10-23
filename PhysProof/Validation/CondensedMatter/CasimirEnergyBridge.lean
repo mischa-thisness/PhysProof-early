@@ -423,6 +423,48 @@ theorem cas_eng_s1007_triadic_velocity_energy_shift_and_rest_ratio_matches_deriv
   unfold energy
   exact ⟨by ring, by ring⟩
 
+/-- Session 1011 Wave 33: Under quintic displacement scaling `x ↦ 5x`, the cubic anharmonicity
+`x³ / 3` cancels in `125 * V(x) - V(5x) = 150 x²` while the restoring torque satisfies
+`25 * τ(x) - τ(5x) = -60 x`, and the symmetric barrier potential sum `V(1/5) + V(-1/5)`
+equals `3 / 25 ∈ [11/100, 13/100]`. -/
+theorem cas_eng_s1011_quintic_pot_matches_derived :
+    (∀ x : ℝ,
+      125 * potential 4 1 1 syntheticForce x - potential 4 1 1 syntheticForce (5 * x) =
+        150 * x ^ 2 ∧
+      25 * torque 4 1 1 syntheticForce x - torque 4 1 1 syntheticForce (5 * x) =
+        -60 * x) ∧
+    potential 4 1 1 syntheticForce (1 / 5) + potential 4 1 1 syntheticForce (-1 / 5) =
+      3 / 25 ∧
+    potential 4 1 1 syntheticForce (1 / 5) + potential 4 1 1 syntheticForce (-1 / 5) ∈
+      Set.Icc (11 / 100 : ℝ) (13 / 100) := by
+  refine ⟨?_, by norm_num [synthetic_potential],
+    by norm_num [synthetic_potential, Set.mem_Icc]⟩
+  intro x
+  rw [synthetic_potential x, synthetic_potential (5 * x),
+      synthetic_torque x, synthetic_torque (5 * x)]
+  exact ⟨by ring, by ring⟩
+
+/-- Session 1011 Wave 33: Quadrupling velocity shifts mechanical energy by
+`E(q, 4v) - E(q, v) = 15 v² / 2` with vanishing third difference
+`E(q, 3v) - 3 E(q, 2v) + 3 E(q, v) - E(q, 0) = 0`, while at `(q₀, v₀) = (1/10, 1/5)`
+the mechanical energy `E(1/10, 1/5)` equals `53 / 1500 ∈ [35/1000, 36/1000]`. -/
+theorem cas_eng_s1011_quartic_vel_matches_derived :
+    (∀ q v : ℝ,
+      energy 1 4 1 1 syntheticForce q (4 * v) - energy 1 4 1 1 syntheticForce q v =
+        15 * v ^ 2 / 2 ∧
+      energy 1 4 1 1 syntheticForce q (3 * v) -
+        3 * energy 1 4 1 1 syntheticForce q (2 * v) +
+        3 * energy 1 4 1 1 syntheticForce q v -
+        energy 1 4 1 1 syntheticForce q 0 = 0) ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 5) = 53 / 1500 ∧
+    energy 1 4 1 1 syntheticForce (1 / 10) (1 / 5) ∈
+      Set.Icc (35 / 1000 : ℝ) (36 / 1000) := by
+  refine ⟨?_, by norm_num [energy, synthetic_potential],
+    by norm_num [energy, synthetic_potential, Set.mem_Icc]⟩
+  intro q v
+  unfold energy
+  exact ⟨by ring, by ring⟩
+
 #check nonlinear_confined_solution
 #check casimir_energy_conservation_matches_derived
 #check casimir_harmonic_confinement_matches_derived
@@ -440,6 +482,8 @@ theorem cas_eng_s1007_triadic_velocity_energy_shift_and_rest_ratio_matches_deriv
 #check cas_eng_s1003_kinetic_scaling_and_barrier_margin_ratio_matches_derived
 #check cas_eng_s1007_quartic_displacement_potential_and_torque_matches_derived
 #check cas_eng_s1007_triadic_velocity_energy_shift_and_rest_ratio_matches_derived
+#check cas_eng_s1011_quintic_pot_matches_derived
+#check cas_eng_s1011_quartic_vel_matches_derived
 example : (0 : ℝ) < 1-1*(1/10) := by norm_num
 assert_pure_kernel synthetic_potential
 assert_pure_kernel populated_barriers
@@ -462,5 +506,7 @@ assert_pure_kernel cas_eng_s1003_triadic_displacement_potential_and_torque_match
 assert_pure_kernel cas_eng_s1003_kinetic_scaling_and_barrier_margin_ratio_matches_derived
 assert_pure_kernel cas_eng_s1007_quartic_displacement_potential_and_torque_matches_derived
 assert_pure_kernel cas_eng_s1007_triadic_velocity_energy_shift_and_rest_ratio_matches_derived
+assert_pure_kernel cas_eng_s1011_quintic_pot_matches_derived
+assert_pure_kernel cas_eng_s1011_quartic_vel_matches_derived
 
 end PhysProof.CasimirEnergyBridge

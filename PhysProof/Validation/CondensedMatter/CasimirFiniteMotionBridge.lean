@@ -435,6 +435,50 @@ theorem cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_deriv
   · unfold torque quadraticForce stiffness; ring
   · unfold torque quadraticForce; ring
 
+/-- **Session 1011 derived witness (sextic secant extrapolation and quintic force remainder):**
+    Across the excursion pair `(x, 6x)` (`b ≠ 0, x ≠ 0`), `(6 * secant(x) - secant(6x)) / 5`
+    eliminates the quadratic curvature `q` and recovers `g`, while the Taylor remainder scales
+    quadratically as `forceRemainder(5h) = 25 * forceRemainder(h)`. At
+    `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 3/5)`, `secant(3/5) = 2/5 ∈ [1/3, 1/2]`. -/
+theorem cas_fin_s1011_sextic_sec_matches_derived
+    (F0 g q z k b x h : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (6 * secantGradient (quadraticForce F0 g q z) k b z x -
+      secantGradient (quadraticForce F0 g q z) k b z (6 * x)) / 5 = g ∧
+    forceRemainder (quadraticForce F0 g q z) z (5 * h) =
+      25 * forceRemainder (quadraticForce F0 g q z) z h ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (3 / 5) = 2 / 5 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (3 / 5) ∈
+      Set.Icc (1 / 3 : ℝ) (1 / 2) := by
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs6 := quadratic_secant F0 g q z k b (6 * x) hb (mul_ne_zero (by norm_num) hx)
+  refine ⟨?_, ?_,
+    by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  · rw [hs1, hs6]; ring
+  · rw [quadratic_remainder F0 g q z (5 * h), quadratic_remainder F0 g q z h]; ring
+
+/-- **Session 1011 derived witness (quartic torque elimination and antisymmetric torque difference):**
+    Under `quadraticForce 0 g q z`, the linear combination `16 * τ(x) - τ(4x)` cancels the
+    quadratic force contribution and equals `-12 * stiffness k b g * x` while the antisymmetric
+    difference `τ(x) - τ(-x)` isolates `-2 * stiffness k b g * x`. At
+    `(g, q, z, k, b, x) = (1, 2, 0, 4, 1, 2/5)`, `τ(2/5) = -34 / 25 ∈ [-7/5, -13/10]`. -/
+theorem cas_fin_s1011_quartic_tor_matches_derived
+    (g q z k b x : ℝ) :
+    16 * torque k b z (quadraticForce 0 g q z) x -
+      torque k b z (quadraticForce 0 g q z) (4 * x) =
+      -12 * stiffness k b g * x ∧
+    torque k b z (quadraticForce 0 g q z) x -
+      torque k b z (quadraticForce 0 g q z) (-x) =
+      -2 * stiffness k b g * x ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (2 / 5) = -34 / 25 ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (2 / 5) ∈
+      Set.Icc (-7 / 5 : ℝ) (-13 / 10) := by
+  refine ⟨?_, ?_,
+    by norm_num [torque, quadraticForce],
+    by norm_num [torque, quadraticForce, Set.mem_Icc]⟩
+  · unfold torque quadraticForce stiffness; ring
+  · unfold torque quadraticForce stiffness; ring
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
@@ -452,6 +496,8 @@ theorem cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_deriv
 #check cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
 #check cas_fin_s1007_quintic_secant_extrapolation_and_quartic_remainder_matches_derived
 #check cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_derived
+#check cas_fin_s1011_sextic_sec_matches_derived
+#check cas_fin_s1011_quartic_tor_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -476,5 +522,7 @@ assert_pure_kernel cas_fin_s1003_quartic_secant_extrapolation_and_remainder_matc
 assert_pure_kernel cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
 assert_pure_kernel cas_fin_s1007_quintic_secant_extrapolation_and_quartic_remainder_matches_derived
 assert_pure_kernel cas_fin_s1007_triadic_torque_combination_and_symmetric_sum_matches_derived
+assert_pure_kernel cas_fin_s1011_sextic_sec_matches_derived
+assert_pure_kernel cas_fin_s1011_quartic_tor_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

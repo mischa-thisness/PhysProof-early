@@ -1259,10 +1259,90 @@ theorem bbn_s1007_lithium_fractional_excess_and_spite_depletion_matches_derived 
     · rw [le_div_iff₀ ho_pos]; linarith [hp.1, ho.2]
     · rw [div_le_iff₀ ho_pos]; linarith [hp.2, ho.1]
 
+/-- **Derived BBN electron-to-ion number quotient, molecular-weight difference factorization, and total particle-per-baryon enclosure lock.**
+    Proves that `(n_e / n_b) / (n_ion / n_b) = μ_ion / μ_e` and
+    `μ_ion - μ_e = ((n_e - n_ion) / n_b) · μ_e · μ_ion` for `2 - Y_p ≠ 0` and `4 - 3 Y_p ≠ 0`,
+    evaluates the `r = 1/7` (`Y_p = 1/4`) electron-to-ion ratio to `14 / 13`, and brackets the
+    total free-particle number per baryon `n_e / n_b + n_ion / n_b ∈ [13513 / 8000, 13581 / 8000]`
+    across `bbn_helium4_observed.interval`, with `BBNHelium4Test` consistent. -/
+theorem bbn_s1011_electron_ion_matches_derived :
+    bbn_s991_electronPerBaryon (bbnHeliumMassFraction (1 / 7)) /
+      bbn_s995_totalIonPerBaryon (bbnHeliumMassFraction (1 / 7)) = 14 / 13 ∧
+    (∀ Y_p : ℝ, 2 - Y_p ≠ 0 → 4 - 3 * Y_p ≠ 0 →
+      bbn_s991_electronPerBaryon Y_p / bbn_s995_totalIonPerBaryon Y_p =
+        bbn_s1003_meanMolecularWeightPerIon Y_p /
+          bbn_s995_meanMolecularWeightPerElectron Y_p ∧
+      bbn_s1003_meanMolecularWeightPerIon Y_p -
+        bbn_s995_meanMolecularWeightPerElectron Y_p =
+          bbn_s1007_electronExcessPerIon Y_p *
+            bbn_s995_meanMolecularWeightPerElectron Y_p *
+              bbn_s1003_meanMolecularWeightPerIon Y_p) ∧
+    (∀ Y_p ∈ bbn_helium4_observed.interval,
+      bbn_s991_electronPerBaryon Y_p + bbn_s995_totalIonPerBaryon Y_p ∈
+        Set.Icc (13513 / 8000 : ℝ) (13581 / 8000)) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) := by
+  refine ⟨by unfold bbn_s991_electronPerBaryon bbn_s995_totalIonPerBaryon
+               bbnHeliumMassFraction; norm_num,
+    ?_, ?_, bbnHelium4Test_consistent⟩
+  · intro Y_p hY2 hY4
+    have hden2 : 1 - Y_p / 2 ≠ 0 := by intro h0; apply hY2; linarith
+    have hden4 : 1 - 3 * Y_p / 4 ≠ 0 := by intro h0; apply hY4; linarith
+    unfold bbn_s1007_electronExcessPerIon bbn_s995_meanMolecularWeightPerElectron
+      bbn_s1003_meanMolecularWeightPerIon bbn_s991_electronPerBaryon
+      bbn_s995_totalIonPerBaryon
+    constructor
+    · field_simp [hY2, hY4, hden2, hden4]
+    · field_simp [hY2, hY4, hden2, hden4]
+  · intro Y_p hY
+    rw [Measurement.interval, Set.mem_Icc] at hY
+    simp only [bbn_helium4_observed] at hY
+    unfold bbn_s991_electronPerBaryon bbn_s995_totalIonPerBaryon
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hY.1, hY.2]
+
+/-- **Derived BBN lithium survival-excess reciprocity, deuterium ratio-shift difference, and inverse deuterium ratio enclosure lock.**
+    Proves that `f_Li · (1 + δ_Li) = 1` for nonzero lithium abundances, that
+    `R_D - δ_D = 1` for nonzero predicted deuterium abundance, and brackets the inverse
+    predicted-to-observed deuterium ratio `d_p / d_o ∈ [2423 / 2557, 2495 / 2497]` across the
+    Cooke 2018 and Pitrou 2018 1σ intervals, with `BBNDeuteriumTest` and
+    `BBNDeuteriumPredictedTest` consistent. -/
+theorem bbn_s1011_li_deut_ratio_matches_derived :
+    (∀ li_p li_o : ℝ, li_p ≠ 0 → li_o ≠ 0 →
+      bbn_s999_lithiumSurvivalFraction li_o li_p *
+        (1 + bbn_s1007_lithiumFractionalExcess li_p li_o) = 1) ∧
+    (∀ d_o d_p : ℝ, d_p ≠ 0 →
+      bbn_s991_deuteriumRatio d_o d_p -
+        bbn_s1003_deuteriumFractionalShift d_o d_p = 1) ∧
+    (∀ d_o ∈ bbn_deuterium_observed.interval,
+      ∀ d_p ∈ bbn_deuterium_predicted.interval,
+        d_p / d_o ∈ Set.Icc (2423 / 2557 : ℝ) (2495 / 2497)) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) := by
+  refine ⟨?_, ?_, ?_, bbnDeuteriumTest_consistent, bbnDeuteriumPredictedTest_consistent⟩
+  · intro li_p li_o hp ho
+    unfold bbn_s999_lithiumSurvivalFraction bbn_s1007_lithiumFractionalExcess
+    field_simp [hp, ho]
+    ring
+  · intro d_o d_p hp
+    unfold bbn_s991_deuteriumRatio bbn_s1003_deuteriumFractionalShift
+    field_simp [hp]
+    ring
+  · intro d_o ho d_p hp
+    rw [Measurement.interval, Set.mem_Icc] at ho hp
+    simp only [bbn_deuterium_observed] at ho
+    simp only [bbn_deuterium_predicted] at hp
+    have ho_pos : (0 : ℝ) < d_o := by linarith [ho.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ ho_pos]; linarith [hp.1, ho.2]
+    · rw [div_le_iff₀ ho_pos]; linarith [hp.2, ho.1]
+
 #check bbn_s1007_electronExcessPerIon
 #check bbn_s1007_lithiumFractionalExcess
 #check bbn_s1007_electron_ion_excess_and_molecular_weight_harmonic_sum_matches_derived
 #check bbn_s1007_lithium_fractional_excess_and_spite_depletion_matches_derived
+#check bbn_s1011_electron_ion_matches_derived
+#check bbn_s1011_li_deut_ratio_matches_derived
 
 assert_pure_kernel bbn_helium4_freezeout_matches_derived
 assert_pure_kernel bbn_deuterium_concordance_matches_derived
@@ -1280,6 +1360,9 @@ assert_pure_kernel bbn_s1003_neutral_gas_molecular_weight_and_ion_reciprocity_ma
 assert_pure_kernel bbn_s1003_deuterium_fractional_shift_and_helium_concordance_matches_derived
 assert_pure_kernel bbn_s1007_electron_ion_excess_and_molecular_weight_harmonic_sum_matches_derived
 assert_pure_kernel bbn_s1007_lithium_fractional_excess_and_spite_depletion_matches_derived
+assert_pure_kernel bbn_s1011_electron_ion_matches_derived
+assert_pure_kernel bbn_s1011_li_deut_ratio_matches_derived
 
 end PhysProof
+
 

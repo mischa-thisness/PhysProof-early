@@ -594,10 +594,90 @@ theorem jos_dyn_s1007_resonant_four_to_one_inversion_and_five_to_one_imbalance_m
   · rw [hr51_0]; norm_num [population, normSq_apply]
   · rw [hr15_0, hr51_0]; norm_num [voltageCorrection, coherence, population, normSq_apply]
 
+/-- Full-turn phase periodicity `φ ↦ φ + 2π`, simultaneous half-turn phase shift
+`(θ, φ) ↦ (θ + π, φ + π)`, and simultaneous amplitude negation `(r, s) ↦ (-r, -s)` leave
+both `transferCurrent` and `voltageCorrection` invariant. -/
+theorem jos_dyn_s1011_polar_qtr_matches_derived
+    (h q K r s θ φ : ℝ) (hr : r ≠ 0) (hs : s ≠ 0) :
+    transferCurrent h K (polar r θ) (polar s (φ + 2 * Real.pi)) =
+      transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar r θ) (polar s (φ + 2 * Real.pi)) =
+      voltageCorrection q K (polar r θ) (polar s φ) ∧
+    transferCurrent h K (polar r (θ + Real.pi)) (polar s (φ + Real.pi)) =
+      transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar r (θ + Real.pi)) (polar s (φ + Real.pi)) =
+      voltageCorrection q K (polar r θ) (polar s φ) ∧
+    transferCurrent h K (polar (-r) θ) (polar (-s) φ) =
+      transferCurrent h K (polar r θ) (polar s φ) ∧
+    voltageCorrection q K (polar (-r) θ) (polar (-s) φ) =
+      voltageCorrection q K (polar r θ) (polar s φ) := by
+  have h2pi : (φ + 2 * Real.pi) - θ = (φ - θ) + 2 * Real.pi := by ring
+  have hboth : (φ + Real.pi) - (θ + Real.pi) = φ - θ := by ring
+  have hnr : -r ≠ 0 := neg_ne_zero.mpr hr
+  have hns : -s ≠ 0 := neg_ne_zero.mpr hs
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [sinusoidal_current, sinusoidal_current, h2pi, Real.sin_add_two_pi]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s θ (φ + 2 * Real.pi) hr hs,
+        polar_phase_correction q K r s θ φ hr hs, h2pi, Real.cos_add_two_pi]
+  · rw [sinusoidal_current, sinusoidal_current, hboth]
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K r s (θ + Real.pi) (φ + Real.pi) hr hs,
+        polar_phase_correction q K r s θ φ hr hs, hboth]
+  · rw [sinusoidal_current, sinusoidal_current]
+    ring
+  · unfold voltageCorrection
+    rw [polar_phase_correction q K (-r) (-s) θ φ hnr hns,
+        polar_phase_correction q K r s θ φ hr hs]
+    field_simp [hr, hs, hnr, hns]
+
+/-- Quarter-period (`t = π/2`) population inversion (`25` and `1`) and voltage-correction
+reversal (`+24/5`) of `(resonant 1 5, resonant 5 1)` with conserved total population `26`,
+together with `(1, 6)` initial population ratio `1 : 36` and voltage correction `-35 / 6`. -/
+theorem jos_dyn_s1011_res_five_matches_derived :
+    population (resonant 1 5 (Real.pi / 2)) = 25 ∧
+    population (resonant 5 1 (Real.pi / 2)) = 1 ∧
+    voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5 ∧
+    voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) +
+      voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 0 ∧
+    (∀ t : ℝ, population (resonant 1 5 t) + population (resonant 5 1 t) = 26) ∧
+    population (resonant 1 6 0) = 1 ∧
+    population (resonant 6 1 0) = 36 ∧
+    voltageCorrection 1 1 (resonant 1 6 0) (resonant 6 1 0) = -35 / 6 := by
+  have hr15_pi2 : resonant 1 5 (Real.pi / 2) = 5 * I := by
+    simp [resonant, Real.cos_pi_div_two, Real.sin_pi_div_two]
+    ring
+  have hr51_pi2 : resonant 5 1 (Real.pi / 2) = I := by
+    simp [resonant, Real.cos_pi_div_two, Real.sin_pi_div_two]
+  have hr16_0 : resonant 1 6 0 = 1 := by
+    simp [resonant]
+  have hr61_0 : resonant 6 1 0 = 6 := by
+    simp [resonant]
+  have hpop15_pi2 : population (resonant 1 5 (Real.pi / 2)) = 25 := by
+    rw [hr15_pi2]; norm_num [population, normSq_apply]
+  have hpop51_pi2 : population (resonant 5 1 (Real.pi / 2)) = 1 := by
+    rw [hr51_pi2]; norm_num [population, normSq_apply]
+  have hvc15_pi2 : voltageCorrection 1 1
+      (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5 := by
+    rw [hr15_pi2, hr51_pi2]
+    norm_num [voltageCorrection, coherence, population, normSq_apply]
+  have hs1007 := jos_dyn_s1007_resonant_four_to_one_inversion_and_five_to_one_imbalance_matches_derived
+  refine ⟨hpop15_pi2, hpop51_pi2, hvc15_pi2, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hs1007.2.2.2.2.2.2.2, hvc15_pi2]; norm_num
+  · intro t
+    rw [total_population_conserved (resonant_solution 1 5) t 0,
+        hs1007.2.2.2.2.2.1, hs1007.2.2.2.2.2.2.1]
+    norm_num
+  · rw [hr16_0]; norm_num [population, normSq_apply]
+  · rw [hr61_0]; norm_num [population, normSq_apply]
+  · rw [hr16_0, hr61_0]; norm_num [voltageCorrection, coherence, population, normSq_apply]
+
 #check jos_dyn_s1003_polar_supplement_phase_reflection_and_equal_radius_matches_derived
 #check jos_dyn_s1003_resonant_three_to_one_inversion_and_four_to_one_imbalance_matches_derived
 #check jos_dyn_s1007_polar_half_turn_phase_shift_and_amplitude_inversion_matches_derived
 #check jos_dyn_s1007_resonant_four_to_one_inversion_and_five_to_one_imbalance_matches_derived
+#check jos_dyn_s1011_polar_qtr_matches_derived
+#check jos_dyn_s1011_res_five_matches_derived
 
 end PhysProof.Validation.JosephsonDynamicsBridge
 
@@ -637,4 +717,9 @@ open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s1007_polar_half_turn_phase_shift_and_amplitude_inversion_matches_derived
 open PhysProof.Validation.JosephsonDynamicsBridge in
 assert_pure_kernel jos_dyn_s1007_resonant_four_to_one_inversion_and_five_to_one_imbalance_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s1011_polar_qtr_matches_derived
+open PhysProof.Validation.JosephsonDynamicsBridge in
+assert_pure_kernel jos_dyn_s1011_res_five_matches_derived
+
 

@@ -410,6 +410,43 @@ theorem met_est_s1007_alias_excess_over_central_and_constant_sample_midpoint_mat
     rw [hconst.1, hconst.2]
     norm_num
 
+/-- Derived two-sample central MSE difference law (`MSE(m) - MSE(n) = ((n - m) / (m * n)) * MSE(1)` for `m, n > 0`), exact 25-to-50-trial MSE reduction (`325/40344 ∈ [0.008, 0.009]` rad²), and Nagata sensitivity consistency. -/
+theorem met_est_s1011_mse_25_50_matches_derived :
+    (∀ (m n : ℕ), 0 < m → 0 < n →
+      meanSquareError (detectorProbability 0) m (calibratedEstimator m) 0 -
+        meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0 =
+        (((n : ℝ) - (m : ℝ)) / ((m : ℝ) * (n : ℝ))) *
+          meanSquareError (detectorProbability 0) 1 (calibratedEstimator 1) 0) ∧
+    meanSquareError (detectorProbability 0) 25 (calibratedEstimator 25) 0 -
+      meanSquareError (detectorProbability 0) 50 (calibratedEstimator 50) 0 = 325 / 40344 ∧
+    (325 / 40344 : ℝ) ∈ Set.Icc (8 / 1000 : ℝ) (9 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro m n hm hn
+    have hm' : (m : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    rw [central_error m hm, central_error n hn, central_error 1 (by norm_num)]
+    field_simp
+    ring
+  · rw [central_error 25 (by norm_num), central_error 50 (by norm_num)]
+    norm_num
+
+/-- Derived correlated-to-independent central MSE scaling law (`correlatedMSE(n) = n * MSE(n)` for all `n > 0`), exact 40-trial central MSE (`1625/161376 ∈ [0.010, 0.011]` rad²), and Nagata visibility consistency. -/
+theorem met_est_s1011_corr_ratio_matches_derived :
+    (∀ (n : ℕ), 0 < n →
+      correlatedMSE (detectorProbability 0) n (calibratedEstimator n) 0 =
+        (n : ℝ) * meanSquareError (detectorProbability 0) n (calibratedEstimator n) 0) ∧
+    meanSquareError (detectorProbability 0) 40 (calibratedEstimator 40) 0 = 1625 / 161376 ∧
+    (1625 / 161376 : ℝ) ∈ Set.Icc (10 / 1000 : ℝ) (11 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataVisibilityTest_consistent⟩
+  · intro n hn
+    have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hn)
+    rw [correlated_error n hn, central_error n hn]
+    field_simp
+  · rw [central_error 40 (by norm_num)]
+    norm_num
+
 example : meanSquareError (detectorProbability 0) 10 (calibratedEstimator 10) 0 =
     1625/40344 := by rw [central_error 10 (by norm_num)]; norm_num
 
@@ -434,6 +471,8 @@ example : correlatedMSE (detectorProbability 0) 10 (calibratedEstimator 10) 0 = 
 #check met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived
 #check met_est_s1007_central_mse_harmonic_scaling_and_fifty_trial_enclosure_matches_derived
 #check met_est_s1007_alias_excess_over_central_and_constant_sample_midpoint_matches_derived
+#check met_est_s1011_mse_25_50_matches_derived
+#check met_est_s1011_corr_ratio_matches_derived
 assert_pure_kernel central_calibration
 assert_pure_kernel recorded_visibility_law
 assert_pure_kernel probability_regular
@@ -463,5 +502,6 @@ assert_pure_kernel met_est_s1003_central_mse_excess_ratio_and_twenty_five_trial_
 assert_pure_kernel met_est_s1003_fringe_reflection_symmetry_and_constant_sample_span_matches_derived
 assert_pure_kernel met_est_s1007_central_mse_harmonic_scaling_and_fifty_trial_enclosure_matches_derived
 assert_pure_kernel met_est_s1007_alias_excess_over_central_and_constant_sample_midpoint_matches_derived
+assert_pure_kernel met_est_s1011_mse_25_50_matches_derived
+assert_pure_kernel met_est_s1011_corr_ratio_matches_derived
 end PhysProof.MetrologyEstimatorBridge
-
