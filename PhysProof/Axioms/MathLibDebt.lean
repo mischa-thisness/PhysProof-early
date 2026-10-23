@@ -2061,9 +2061,10 @@ spectral witnesses. This theorem preserves the original regression against
 mistaking an arbitrary positive pair for an orthogonalizing evolution.
 
 **Hypothesis form, per the s800 idiom.** It consumes the *statement* of the
-bare-positivity claim and never the axiom, so the countermodel is kernel-checked
-without a closed proof of `False` entering the environment. `assert_not_axiom`
-below pins that property.
+bare-positivity claim and never the (historical) axiom, so the countermodel is
+kernel-checked without a closed proof of `False` entering the environment. The strict
+`assert_pure_kernel` guard below pins that property; the older `assert_not_axiom` pin
+is kept as a record but cannot fail since the 2026-10-22 retirement.
 
 Related: the same "citation true, transcription false" mechanism refuted
 `weighted_stepFun_L2_convergence` (s800 at `H = ℂ`, s801 in general). There the
