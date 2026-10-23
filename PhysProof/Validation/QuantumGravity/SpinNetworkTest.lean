@@ -942,5 +942,74 @@ theorem spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_deri
 assert_pure_kernel spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived
 assert_pure_kernel spin_net_s1000_three_puncture_commutativity_and_casimir_sum_matches_derived
 
+/-- **Derived SU(2) Casimir first-order step identity and 8-puncture horizon area lock.**
+    Proves that for every spin label `j : SpinLabel`, the single-step and two-step Casimir
+    increments satisfy `C_{j+1} - C_j = d_j / 2 + 1/4` and `C_{j+2} - C_j = d_j + 1`, shows that an
+    8-puncture spin-`1/2` surface (`[1, 1, 1, 1, 1, 1, 1, 1]`) has area `8 * area_gap gamma_lP2`,
+    and encloses the resulting dimensionless 8-puncture area inside `[41.12, 41.60]` across
+    `lqg_barbero_immirzi_parameter.interval`, alongside `LQGMinSpinTest` and
+    `LQGSpinHalfCasimirTest` consistency. -/
+theorem spin_net_s1004_casimir_step_difference_and_eight_puncture_area_matches_derived :
+    (∀ j : SpinLabel,
+      casimirEigenvalue (j + 1) - casimirEigenvalue j = (spinDim j : ℝ) / 2 + 1 / 4 ∧
+      casimirEigenvalue (j + 2) - casimirEigenvalue j = (spinDim j : ℝ) + 1) ∧
+    (∀ gamma_lP2 : ℝ,
+      areaEigenvalue gamma_lP2 [1, 1, 1, 1, 1, 1, 1, 1] = 8 * area_gap gamma_lP2) ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      areaEigenvalue γ [1, 1, 1, 1, 1, 1, 1, 1] ∈ Set.Icc (4112 / 100 : ℝ) (4160 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) := by
+  have h8 : ∀ gamma_lP2 : ℝ,
+      areaEigenvalue gamma_lP2 [1, 1, 1, 1, 1, 1, 1, 1] = 8 * area_gap gamma_lP2 := by
+    intro gamma_lP2
+    unfold areaEigenvalue area_gap
+    simp
+    norm_num
+    ring
+  refine ⟨?_, h8, ?_, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent⟩
+  · intro j
+    refine ⟨?_, ?_⟩
+    · unfold casimirEigenvalue spinDim
+      push_cast
+      ring
+    · unfold casimirEigenvalue spinDim
+      push_cast
+      ring
+  · intro γ hγ
+    have hgap := (spin_net_w5_dimensionless_area_gap_matches_derived.2.1 γ hγ).1
+    rw [Set.mem_Icc] at hgap ⊢
+    rw [h8]
+    exact ⟨by linarith [hgap.1], by linarith [hgap.2]⟩
+
+/-- **Derived five-spin cumulative Casimir and dimension sums and Meissner deviation lock.**
+    Evaluates the cumulative Casimir sum `C_{1/2} + C_1 + C_{3/2} + C_2 + C_{5/2} = 85 / 4`,
+    representation dimension sum `d_{1/2} + d_1 + d_{3/2} + d_2 + d_{5/2} = 20`, and spin-`5/2`
+    to spin-`1/2` Casimir ratio `C_{5/2} / C_{1/2} = 35 / 3`, and proves that every
+    `γ ∈ lqg_barbero_immirzi_parameter.interval` satisfies `|γ - 2375 / 10000| ≤ 1 / 1000`,
+    alongside `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s1004_five_term_casimir_sum_and_meissner_safety_margins_matches_derived :
+    casimirEigenvalue 1 + casimirEigenvalue 2 + casimirEigenvalue 3 +
+      casimirEigenvalue 4 + casimirEigenvalue 5 = 85 / 4 ∧
+    spinDim 1 + spinDim 2 + spinDim 3 + spinDim 4 + spinDim 5 = 20 ∧
+    casimirEigenvalue 5 / casimirEigenvalue 1 = 35 / 3 ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      |γ - 2375 / 10000| ≤ 1 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨by unfold casimirEigenvalue; norm_num,
+          by unfold spinDim; rfl,
+          by unfold casimirEigenvalue; norm_num,
+          ?_, lqgBarberoImmirziTest_consistent⟩
+  intro γ hγ
+  rw [Measurement.interval, Set.mem_Icc] at hγ
+  simp only [lqg_barbero_immirzi_parameter] at hγ
+  push_cast at hγ
+  rw [abs_le]
+  exact ⟨by linarith [hγ.1], by linarith [hγ.2]⟩
+
+#check spin_net_s1004_casimir_step_difference_and_eight_puncture_area_matches_derived
+#check spin_net_s1004_five_term_casimir_sum_and_meissner_safety_margins_matches_derived
+assert_pure_kernel spin_net_s1004_casimir_step_difference_and_eight_puncture_area_matches_derived
+assert_pure_kernel spin_net_s1004_five_term_casimir_sum_and_meissner_safety_margins_matches_derived
+
 end PhysProof
 

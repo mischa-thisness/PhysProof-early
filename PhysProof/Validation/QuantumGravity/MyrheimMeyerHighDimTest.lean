@@ -1279,6 +1279,65 @@ theorem mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_d
 assert_pure_kernel mm_hi_s1000_high_dim_step_factor_telescoping_and_reciprocal_ratios_matches_derived
 assert_pure_kernel mm_hi_s1000_relative_uncertainties_and_dim7_interval_enclosure_matches_derived
 
+/-- **Derived high-dimensional cumulative reciprocal sums and four-step recurrence telescoping.**
+    Proves that the cumulative sums of reciprocal Myrheim–Meyer ordering fractions across
+    `d = 5..8` evaluate to `224 + 840 = 1064`, `1064 + 3168 = 4232`, and `4232 + 12012 = 16244`,
+    and verifies the four-step telescoping product
+    `g(4) g(5) g(6) g(7) = f(8) / f(4) = 5 / 1001`, alongside `MMRatioDim5Test` and
+    `MMRatioDim6Test` consistency. -/
+theorem mm_hi_s1004_cumulative_reciprocal_sums_and_four_step_telescoping_matches_derived :
+    1 / mmRatio 5 + 1 / mmRatio 6 = 1064 ∧
+    1 / mmRatio 5 + 1 / mmRatio 6 + 1 / mmRatio 7 = 4232 ∧
+    1 / mmRatio 5 + 1 / mmRatio 6 + 1 / mmRatio 7 + 1 / mmRatio 8 = 16244 ∧
+    mm_w5_stepFactor 4 * mm_w5_stepFactor 5 * mm_w5_stepFactor 6 * mm_w5_stepFactor 7 =
+      mmRatio 8 / mmRatio 4 ∧
+    mmRatio 8 / mmRatio 4 = 5 / 1001 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) := by
+  refine ⟨by norm_num [mmRatio_five, mmRatio_six],
+          by norm_num [mmRatio_five, mmRatio_six, mmRatio_seven],
+          by norm_num [mmRatio_five, mmRatio_six, mmRatio_seven, mmRatio_eight],
+          by norm_num [mm_w5_stepFactor, mmRatio_four, mmRatio_eight],
+          by norm_num [mmRatio_four, mmRatio_eight],
+          mmRatioDim5Test_consistent, mmRatioDim6Test_consistent⟩
+
+/-- **Derived high-dimensional step-factor deficits below `1/3` and normalized interval enclosures.**
+    Evaluates the exact deficits below `1/3` at `d = 5, 6, 7`
+    (`1/3 - g(5) = 1/15`, `1/3 - g(6) = 3/44`, `1/3 - g(7) = 19/273`) and encloses the
+    unit-normalized ordering fractions `224 * v ∈ [977/1000, 1023/1000]` for
+    `v ∈ mm_ratio_dim5.interval` and `840 * v ∈ [958/1000, 1042/1000]` for
+    `v ∈ mm_ratio_dim6.interval`, alongside `MMRatioDim7Test` consistency. -/
+theorem mm_hi_s1004_normalized_interval_enclosures_and_step_factor_deficits_matches_derived :
+    1 / 3 - mm_w5_stepFactor 5 = 1 / 15 ∧
+    1 / 3 - mm_w5_stepFactor 6 = 3 / 44 ∧
+    1 / 3 - mm_w5_stepFactor 7 = 19 / 273 ∧
+    (∀ v ∈ mm_ratio_dim5.interval,
+      224 * v ∈ Set.Icc (977 / 1000 : ℝ) (1023 / 1000)) ∧
+    (∀ v ∈ mm_ratio_dim6.interval,
+      840 * v ∈ Set.Icc (958 / 1000 : ℝ) (1042 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          ?_, ?_, mmRatioDim7Test_consistent⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim5] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim6] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_hi_s1004_cumulative_reciprocal_sums_and_four_step_telescoping_matches_derived
+#check mm_hi_s1004_normalized_interval_enclosures_and_step_factor_deficits_matches_derived
+assert_pure_kernel mm_hi_s1004_cumulative_reciprocal_sums_and_four_step_telescoping_matches_derived
+assert_pure_kernel mm_hi_s1004_normalized_interval_enclosures_and_step_factor_deficits_matches_derived
+
 end PhysProof
 
 

@@ -609,6 +609,90 @@ theorem qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_match
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityA]
 
+/-- Evaluates the exact three-outcome raw detector probabilities (`9 / 20`, `1 / 200`, `109 / 200`,
+summing to `1`) of `lossy (targetPOVM targetB targetB_norm) biasedRetention` on `halfDensity`,
+together with the retained-yes excess `4 / 20 = 1 / 5` of `biasedRetention` over `fairHalf` on
+`halfDensity`, paired with `qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]`
+and `QDPhotonicObjectivityTestB`. -/
+theorem qd_att_w26_half_biased_raw_outcomes_and_conservation_matches_derived :
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      (some true) : ℝ)) = 9 / 20 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      (some false) : ℝ)) = 1 / 200 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      none : ℝ)) = 109 / 200 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      (some true) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      (some false) : ℝ)) +
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      none : ℝ)) = 1 ∧
+    (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+      (some true) : ℝ)) -
+    (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+      (some true) : ℝ)) = 1 / 5 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hp : yesProbability (targetPOVM targetB targetB_norm) halfDensity = 1 / 2 := half_acceptance
+  have hst :
+      (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+        (some true) : ℝ)) = 9 / 20 := by
+    rw [loss_yes, hp]
+    norm_num [biasedRetention]
+  have hsf :
+      (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+        (some false) : ℝ)) = 1 / 200 := by
+    rw [loss_no, hp]
+    norm_num [biasedRetention]
+  have hnone :
+      (((lossy (targetPOVM targetB targetB_norm) biasedRetention).measure halfDensity
+        none : ℝ)) = 109 / 200 := by
+    rw [loss_discard, hp]
+    norm_num [biasedRetention]
+  have hfair_st :
+      (((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity
+        (some true) : ℝ)) = 1 / 4 := by
+    rw [loss_yes, hp]
+    norm_num [fairHalf]
+  refine ⟨hst, hsf, hnone, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hst, hsf, hnone]
+    norm_num
+  · rw [hst, hfair_st]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Establishes the binomial reflection symmetries (`k ↔ 5 - k` for `k = 0, 1, 2`) of the 5-attempt
+retained-count distribution under `fairHalf` on any state `ρ`, verifies that the threshold clean
+masses `k ∈ {3, 4, 5}` of `halfDensity` under `fairHalf` sum to `acceptFive ... = 51 / 1024`, and
+pairs with `qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and
+`QDPhotonicObjectivityTestA`. -/
+theorem qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
+    (ρ : MState (Fin 6 → Bool)) :
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 0 =
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 5 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 1 =
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 4 ∧
+    countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 2 =
+      countMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure ρ) 5 3 ∧
+    cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) 5 3 +
+      cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) 5 4 +
+      cleanMass ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) 5 5 =
+      acceptFive ((lossy (targetPOVM targetB targetB_norm) fairHalf).measure halfDensity) ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hhi := qd_att_w4_fair_count_distribution_and_ideal_clean_matches_derived ρ
+  have hlow := qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived ρ
+  have hclean := qd_att_w15_half_clean_masses_and_selective_gain_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [hhi.1, hhi.2.2.2.1]
+  · rw [hlow.1, hhi.2.2.1]
+  · rw [hlow.2.1, hhi.2.1]
+  · rw [hclean.1, hclean.2.1, hclean.2.2.1, fair_half_control.1]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check conditional_count_law
 #check unfair_half_control
 #check qd_fair_loss_ordering_matches_derived
@@ -623,6 +707,8 @@ theorem qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_match
 #check qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived
 #check qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived
 #check qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
+#check qd_att_w26_half_biased_raw_outcomes_and_conservation_matches_derived
+#check qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
 example :
     retention (targetPOVM targetB targetB_norm) halfDensity fairHalf = 1 / 2 :=
   qd_att_w7_fair_vs_biased_retention_factorization_matches_derived.1
@@ -653,4 +739,6 @@ assert_pure_kernel qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matche
 assert_pure_kernel qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived
 assert_pure_kernel qd_att_w22_ideal_vs_unfair_half_and_fair_half_accept_five_gaps_matches_derived
 assert_pure_kernel qd_att_w22_fair_retention_invariance_and_half_biased_retention_gap_matches_derived
+assert_pure_kernel qd_att_w26_half_biased_raw_outcomes_and_conservation_matches_derived
+assert_pure_kernel qd_att_w26_fair_count_symmetry_and_threshold_clean_sum_matches_derived
 end PhysProof.Validation.QDAttemptedTrialsBridge

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T04:56:47.889580+00:00",
+  "generated": "2026-10-23T06:09:56.840303+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -3777,6 +3777,18 @@
       "proof_preview": "by   unfold phaseSymbol   fun_prop"
     },
     {
+      "name": "measurable_totalFrequency",
+      "file": "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean",
+      "line": 242,
+      "unused": [
+        "h\u03c9"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold totalFrequency   fun_prop  omit [MeasurableSpace \u03b1] in"
+    },
+    {
       "name": "minSufficientFraction_ge_inv_card",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
       "line": 151,
@@ -5457,6 +5469,18 @@
       "proof_preview": "by   have hr := o.radius_pos   have habs : \u2016Complex.I * (s : \u2102)\u2016 = |s| := by     rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]   h"
     },
     {
+      "name": "vacuum_sector_above_threshold_zero",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean",
+      "line": 98,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply BorelPVMIsometricCompression.compress_proj_eq_zero     (ambientPVM m 0) (realizationLinearIsometry (MassShellLorentz.measure m) 0)     (ambient_prese"
+    },
+    {
       "name": "val_add_one_of_lt_half",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
       "line": 136,
@@ -5554,10 +5578,10 @@
     }
   ],
   "stats": {
-    "total_findings": 450,
+    "total_findings": 452,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 435,
+    "low_confidence": 437,
     "high_confidence_3plus": 3
   }
 }
