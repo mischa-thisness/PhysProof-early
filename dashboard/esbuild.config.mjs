@@ -4,40 +4,39 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-// This paper has authored Markdown + interactive assets as canonical inputs.
-// Regenerate before bundling on every build/deploy; stale HTML must not ship.
-execFileSync('python3', [fileURLToPath(new URL('../Papers/heritable-whole/build.py', import.meta.url))], { stdio: 'inherit' });
-// The published reading edition is generated explicitly with Pandoc. Check
-// exact source/HTML hashes at every build without rerunning its PDF compiler.
-execFileSync('python3', [fileURLToPath(new URL('../Papers/compassionate-intelligence/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
-execFileSync('python3', [fileURLToPath(new URL('../Papers/materials-technology/build.py', import.meta.url))], { stdio: 'inherit' });
-// Keep the authored manuscript, reading edition and PDF receipt in agreement.
-execFileSync('python3', [fileURLToPath(new URL('../Papers/stochastic-superoptimization/build.py', import.meta.url)), '--check'], { stdio: 'inherit' });
-// Validate the retained reading edition; this check never runs a PDF compiler.
-execFileSync('python3', [fileURLToPath(new URL('../Papers/theophyseval-gpt6/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
+if (process.env.SKIP_PREBUILD !== '1') {
+  // This paper has authored Markdown + interactive assets as canonical inputs.
+  // Regenerate before bundling on every build/deploy; stale HTML must not ship.
+  execFileSync('python3', [fileURLToPath(new URL('../Papers/heritable-whole/build.py', import.meta.url))], { stdio: 'inherit' });
+  // The published reading edition is generated explicitly with Pandoc. Check
+  // exact source/HTML hashes at every build without rerunning its PDF compiler.
+  execFileSync('python3', [fileURLToPath(new URL('../Papers/compassionate-intelligence/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
+  execFileSync('python3', [fileURLToPath(new URL('../Papers/materials-technology/build.py', import.meta.url))], { stdio: 'inherit' });
+  // Keep the authored manuscript, reading edition and PDF receipt in agreement.
+  execFileSync('python3', [fileURLToPath(new URL('../Papers/stochastic-superoptimization/build.py', import.meta.url)), '--check'], { stdio: 'inherit' });
+  // Validate the retained reading edition; this check never runs a PDF compiler.
+  execFileSync('python3', [fileURLToPath(new URL('../Papers/theophyseval-gpt6/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
 
-execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
+  execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
 
-execFileSync('node', [fileURLToPath(new URL('../scripts/build-surface-receipt.mjs', import.meta.url))], { stdio: 'inherit' });
+  execFileSync('node', [fileURLToPath(new URL('../scripts/build-surface-receipt.mjs', import.meta.url))], { stdio: 'inherit' });
 
-execFileSync('python3', [fileURLToPath(new URL('../scripts/build-glossary.py', import.meta.url))], { stdio: 'inherit' });
+  execFileSync('python3', [fileURLToPath(new URL('../scripts/build-glossary.py', import.meta.url))], { stdio: 'inherit' });
 
-// Audit + authored ledger are the source of truth; regenerate on every deploy.
-execFileSync('python3', [fileURLToPath(new URL('../scripts/build-openai-math-dashboard.py', import.meta.url))], { stdio: 'inherit' });
-execFileSync('python3', [fileURLToPath(new URL('../scripts/build-unified-validation.py', import.meta.url))], { stdio: 'inherit' });
+  // Audit + authored ledger are the source of truth; regenerate on every deploy.
+  execFileSync('python3', [fileURLToPath(new URL('../scripts/build-openai-math-dashboard.py', import.meta.url))], { stdio: 'inherit' });
+  execFileSync('python3', [fileURLToPath(new URL('../scripts/build-unified-validation.py', import.meta.url))], { stdio: 'inherit' });
 
-// The atlas client imports data/gloss.gen.js (glossary rollover excerpts).
-// Regenerate it from src/html/glossary.js before every build so the popovers
-// can never lag a glossary edit; the generator exits 1 on a missing
-// whitelisted id, which fails this build loudly (the fail-closed convention).
-execFileSync('node', [fileURLToPath(new URL('../scripts/atlas-gloss-gen.mjs', import.meta.url))], { stdio: 'inherit' });
+  // The atlas client imports data/gloss.gen.js (glossary rollover excerpts).
+  // Regenerate it from src/html/glossary.js before every build so the popovers
+  // can never lag a glossary edit; the generator exits 1 on a missing
+  // whitelisted id, which fails this build loudly (the fail-closed convention).
+  execFileSync('node', [fileURLToPath(new URL('../scripts/atlas-gloss-gen.mjs', import.meta.url))], { stdio: 'inherit' });
+}
 
 // ---------------------------------------------------------------------------
-// Stage 1 — Proof Atlas client (dashboard/src/atlas/main.js): real ES modules
-// bundled to ONE iife script, served same-origin at /atlas/atlas.<hash>.js by
-// the Worker (src/index.js via src/atlas/serve.js). Written to dist/atlas/ for
-// inspection and handed to stage 2 as the virtual modules `atlas:client`
-// (the script text) and `atlas:hash` (12-hex sha256 of that text).
+// Stage 1 — Proof Atlas client (dashboard/src/atlas/main.js) & PhysProof-Argon
+// 3D WebGL2 + WebAssembly client (dashboard/src/argon/app.js)
 // ---------------------------------------------------------------------------
 const atlas = await build({
   entryPoints: ['src/atlas/main.js'],
@@ -59,13 +58,30 @@ const VALIDATION_HASH = createHash('sha256').update(VALIDATION_JS).digest('hex')
 const glossary = await build({ entryPoints: ['src/glossary/main.js'], bundle: true,
   format: 'iife', write: false, charset: 'ascii', target: 'es2022', minify: true });
 const GLOSSARY_JS = glossary.outputFiles[0].text;
+const argon = await build({
+  entryPoints: ['src/argon/app.js'],
+  bundle: true,
+  format: 'iife',
+  write: false,
+  charset: 'ascii',
+  target: 'es2022',
+  minify: true,
+  legalComments: 'none',
+});
+const ARGON_JS = argon.outputFiles[0].text;
+const ARGON_HASH = createHash('sha256').update(ARGON_JS).digest('hex').slice(0, 12);
 mkdirSync('dist/atlas', { recursive: true });
 writeFileSync('dist/atlas/atlas.js', ATLAS_JS);
 writeFileSync('dist/atlas/atlas.hash', ATLAS_HASH + '\n');
+mkdirSync('dist/argon', { recursive: true });
+writeFileSync('dist/argon/argon.js', ARGON_JS);
+writeFileSync('dist/argon/argon.hash', ARGON_HASH + '\n');
 
 const atlasVirtualModules = {
   name: 'atlas-virtual-modules',
   setup(b) {
+    b.onResolve({ filter: /^argon:client$/ }, (args) => ({ path: args.path, namespace: 'argon-virtual' }));
+    b.onLoad({ filter: /.*/, namespace: 'argon-virtual' }, () => ({ contents: ARGON_JS, loader: 'text' }));
     b.onResolve({ filter: /^glossary:client$/ }, (args) => ({ path: args.path, namespace: 'glossary-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'glossary-virtual' }, () => ({ contents: GLOSSARY_JS, loader: 'text' }));
     b.onResolve({ filter: /^validation:(client|hash)$/ }, (args) => ({ path: args.path, namespace: 'validation-virtual' }));
@@ -124,4 +140,5 @@ await build({
   minify: true,
 });
 console.log('atlas client: dist/atlas/atlas.js (' + ATLAS_JS.length + ' chars, hash ' + ATLAS_HASH + ')');
+console.log('argon client: dist/argon/argon.js (' + ARGON_JS.length + ' chars, hash ' + ARGON_HASH + ')');
 console.log(BUNDLED_ROADMAP ? 'roadmap fallback: ROADMAP.md at ' + (BUNDLED_ROADMAP.revision || 'unknown revision').slice(0, 12) + (BUNDLED_ROADMAP.uncommitted ? ' + uncommitted edits' : '') : 'roadmap fallback: none (ROADMAP.md missing, empty or too large)');

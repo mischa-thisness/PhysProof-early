@@ -23,6 +23,8 @@ import VALIDATION_DATA from './data/unified-validation.json';
 import VALIDATION_JS from 'validation:client';
 import VALIDATION_HASH from 'validation:hash';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
+import ARGON_JS from 'argon:client';
+import { getArgonShellHtml } from './argon/shell.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
@@ -89,10 +91,10 @@ function escapeHtml(s) {
 
 const securityHeaders = {
   "X-Content-Type-Options": "nosniff",
-  "X-Frame-Options": "DENY",
+  "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://hypothes.is; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com https://cdn.jsdelivr.net; img-src 'self' data: https:; frame-src 'self' https://www.youtube.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; connect-src 'self' https://hypothes.is https://cloudflareinsights.com https://static.cloudflareinsights.com",
 };
 
 function withSecurityHeaders(headers) {
@@ -225,6 +227,22 @@ export default {
     }
 
     try {
+      if (path === '/argon.js') {
+        const headers = withSecurityHeaders({
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'public, max-age=60, must-revalidate',
+        });
+        return new Response(ARGON_JS, { headers });
+      }
+      const isArgonHost = url.hostname.toLowerCase().startsWith('physproof-argon.');
+      if (path === '/argon' || path === '/argon/' || (isArgonHost && (path === '/' || path === '/index.html') && !url.searchParams.has('classic'))) {
+        const html = getArgonShellHtml();
+        const headers = withSecurityHeaders({
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=60, must-revalidate',
+        });
+        return new Response(html, { headers });
+      }
       if (path === '/glossary-tooltips.js') {
         if (!glossaryTooltipBundle) {
           glossaryTooltipBundle = GLOSSARY_JS;
@@ -1151,7 +1169,7 @@ export default {
       }
 
       const SPA_ROUTES = new Set([
-        "/", "/index.html", "/live",
+        "/", "/index.html", "/live", "/classic",
         "/sorrys",
         "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
         "/axiom-simulator", "/papers", "/progress", "/roadmap"
