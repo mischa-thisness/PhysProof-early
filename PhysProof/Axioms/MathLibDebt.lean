@@ -128,7 +128,12 @@ breaks: The list is a static name-registry read by #print axioms, not a board wh
 -/
 
 /- NARRATIVE
-This module is PhysProof's honest ledger of mathematical infrastructure the project still owes itself — renamed in session 397 from the "Mathlib-Debt Tracker" to the "In-House Build Queue" under the Yang-Mills construction charter, which commits PhysProof to building every layer of constructive 4-D QFT mathematics in-house rather than waiting on upstream Mathlib. It makes the epistemic boundary between proved, axiom-discharged, and not-yet-built a first-class, machine-checkable object readable by #print axioms. The bulk of the file is two registries of string identifiers with charter-tagged retirement plans: mathlibDebtItems (queue entries like the SymmetricPower/ExteriorPower inner-product gap, Stone's-theorem bijection, OS reconstruction, the headline constructive_yang_mills_existence_axiom Clay-Prize integration point, Berry-Keating, Cubitt-Perez-Wolf, and Nelson's analytic-vector self-adjointness, each naming a target file, LOC estimate, and charter layer) and frontierResearchItems (deliberately deferred physics statements like Barrett-Crane, Benincasa-Dowker, Malament, Connes' trace formula). References span Reed-Simon Vol. II Ch. X.7, Bourbaki Algebra, and Margolus-Levitin 1998. As to current status: the file is essentially proved, not pending. It contains exactly one live axiom declaration, margolus_levitin_action_lower_bound_axiom (the E·τ ≥ πℏ/2 quantum-speed-limit inequality), and zero sorry proof-terms — every "sorry" in the text is descriptive prose. Five theorems are genuinely proved, including symMap_descent_injective, elemMap_injective, antiExtLift_injective, exterior_gramDet_quadForm_definite, and stepFun_tendsto_continuous_of_finite_borel_measure, the last carrying a full ε-N dyadic-convergence argument; the former three are honest retirements of older axioms (sessions 333).
+This registry records in-house construction targets and their retirement history.
+The former Margolus-Levitin inequality and opaque evolution predicate have both
+been replaced: spectral probability data now generate an actual unitary L² model,
+and integration of a proved trigonometric estimate establishes the unchanged
+energy-time bound. Equal two-level states attain its exact SI threshold. The
+remaining string registry refers to targets elsewhere; it is not an axiom census.
 -/
 
 /- REFERENCES
@@ -160,6 +165,8 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.SymMapDescent
 import PhysProof.Util.AssertNotAxiom
+import PhysProof.Analysis.MargolusLevitinBound
+import PhysProof.Analysis.OrthogonalizingSpectralEvolution
 
 noncomputable section
 
@@ -685,34 +692,10 @@ def mathlibDebtItems : List String :=
       --     formula or the Regge-symmetry tables.
       --   Discharges `clebschGordanDecomp_unconditional`. Consumed by
       --   `PhysProof/Algebra/LieGroup/SU2Irreps.lean`.
-    "margolus_levitin_action_lower_bound_axiom",
-      -- Session 391 addition. Margolus-Levitin 1998 (Physica D 120, 188-195;
-      -- arXiv:quant-ph/9710043). For any unitary quantum evolution between a
-      -- state and an orthogonal state, the time-energy product satisfies
-      -- E·τ ≥ π·ℏ/2 where E is the mean energy above ground state and τ is
-      -- the orthogonalization time.
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean
-      --     (EXTEND, +~80 LOC, charter Layer 1 + Layer 4): the file
-      --     already carries the structural shape (s391 OrthogonalizingEvolution
-      --     carrier + axiom statement). The retirement is a 50-80 line
-      --     proof following Margolus-Levitin §2: (1) Stone's theorem
-      --     (use stones_theorem_bijection_nontrivial discharge from L1)
-      --     to identify the unitary's spectral measure; (2) Cauchy-
-      --     Schwarz on the autocorrelation derivative
-      --     d/dt ⟨ψ(0)|ψ(t)⟩; (3) the trigonometric estimate
-      --     |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E).
-      --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
-      --   for the spectral functional calculus on unbounded SA
-      --   Hamiltonians; a theorem since s913 (the unbounded calculus itself
-      --   is BorelGradeUnbounded.lean), so this dependency is met.
-      --   Consumed by `Foundations.InformationThermodynamics.MargolusLevitin`
-      --   to discharge the structural ML inequality powering the Lloyd
-      --   ultimate-laptop ceiling.
-      -- s919: the threshold `piHbarHalfJouleSeconds` was rounded UP (1.6566e-34 >
-      --   h/4 = 1.6565175375e-34 J·s), so under the predicate's documented reading the
-      --   axiom failed at the saturating two-level gate (ML 1998 §2.1). It is now exactly
-      --   h/4; guards `InformationThermodynamics.piHbarHalfJouleSeconds_{eq,le}_planck_div_four`.
+    -- RETIRED 2026-10-22: Margolus-Levitin is proved below from the global
+    -- scalar trigonometric inequality integrated against a positive-energy
+    -- probability measure. The former opaque evolution predicate now has an
+    -- actual strongly continuous unitary L² realization and sharp witnesses.
     -- RETIRED s476: `courant_fischer_intermediate_k_axiom` was the L2
     -- Mathlib-debt axiom for the intermediate-k Courant-Fischer min-max.
     -- Closed sorry-free in `PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean`
@@ -1951,160 +1934,115 @@ theorem stepFun_tendsto_continuous_of_finite_borel_measure
 
 /-! ## Margolus-Levitin orthogonalization-time bound (session 391) -/
 
-/-- **The physical premise, as a type rather than a sentence** (s801 repair).
+/-- The reduced Planck constant in joule-seconds, using the exact SI value
+`h = 6.62607015 × 10⁻³⁴ J·s` and the identity `ℏ = h / (2π)`. -/
+noncomputable def reducedPlanckJouleSeconds : ℝ :=
+  ((662607015 / 100000000) * (10 : ℝ) ^ (-34 : ℤ)) / (2 * Real.pi)
 
-    `ArisesFromOrthogonalizingEvolution E τ` holds when `E` and `τ` really are
-    the mean energy above ground state and the orthogonalization time of *some*
-    unitary evolution on *some* Hilbert space carrying a normalized state to an
-    orthogonal one.
+theorem reducedPlanckJouleSeconds_pos : 0 < reducedPlanckJouleSeconds := by
+  unfold reducedPlanckJouleSeconds
+  positivity
 
-    **Why this is an uninterpreted predicate.** Stating it properly needs the
-    unbounded spectral calculus (charter Layer 1) — a Hilbert space, a
-    self-adjoint `H`, a normalized `ψ`, `⟨ψ, H ψ⟩ = E` and `⟨ψ, e^{-iHτ/ℏ} ψ⟩ = 0`.
-    None of that is available at this layer. Declaring the predicate
-    uninterpreted is the project's standard move for a premise that is real but
-    not yet formalizable (`DIRECTIVES.md`: replace a `True` placeholder with an
-    opaque Prop plus a named axiom, so `#print axioms` surfaces the debt).
+/-- A normalized positive-energy spectral distribution whose actual unitary
+phase evolution has zero overlap at time `τ` and finite mean energy `E`.
 
-    **What it adds, alone and jointly (corrected s919).** On its own an
-    uninterpreted `ℝ → ℝ → Prop` adds no strength: every predicate is a model of
-    it. It does not stand alone, though. Jointly with
-    `margolus_levitin_action_lower_bound_axiom`, a reading is a model exactly
-    when it accepts no pair of positive reals with `E · τ < piHbarHalfJouleSeconds`.
-    So `fun _ _ => True` is NOT a joint model: it reinstates the pre-s801
-    bare-positivity statement, which `margolus_levitin_bare_positivity_yields_false`
-    refutes. (Until s919 this docstring said any model could read the predicate
-    as `True`; that holds for the predicate alone, not for the pair.) Joint
-    models exist — the threshold reading
-    `fun E τ => piHbarHalfJouleSeconds ≤ E * τ` and the `fun _ _ => False`
-    reading — so the pair introduces no inconsistency, which is precisely what
-    the unguarded field did. The intended reading (pairs that come from actual
-    orthogonalizing evolutions) can be a joint model only if the constant does
-    not exceed `π ℏ / 2`, because the bound is attained; that is why
-    `piHbarHalfJouleSeconds` is exactly `h / 4` since s919. -/
-axiom ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop
+This replaces the historical opaque predicate with a construction, without
+assuming an energy-time inequality. `OrthogonalizingSpectralEvolution` realizes
+every witness in complex L², proves strong continuity and unitarity, identifies
+its mean energy and overlap, and constructs an equal two-level witness for every
+positive `E`. Continuous and unbounded spectra are allowed. Finite first moment
+is enough; membership in the unbounded Hamiltonian's operator domain is not
+silently imposed. Identifying a particular experimental system with this model
+remains a separate physical premise. -/
+def ArisesFromOrthogonalizingEvolution (E τ : ℝ) : Prop :=
+  OrthogonalizingSpectralEvolution.Witness reducedPlanckJouleSeconds E τ
 
-/-- **Orthogonalizing-evolution witness.** A pair `(E, τ)` capturing
-    the mean energy above ground state (in joules) and the
-    orthogonalization time (in seconds) of a unitary quantum
-    evolution that takes some normalized state to an orthogonal
-    state. This structure is the abstraction layer for the
-    Margolus-Levitin bound: the axiom `margolus_levitin_action_lower_bound_axiom`
-    asserts that *any* such witness satisfies `E·τ ≥ π·ℏ/2`.
+/-- Mean energy and positive orthogonalization time of a spectral unitary
+quantum evolution. The `arises` field supplies actual spectral data, and the
+Margolus-Levitin lower bound is proved from those data below.
 
-    **⚠ REPAIRED s801 — the premise used to live in this docstring only.**
-    Until session 801 the structure carried exactly two reals and two
-    positivity proofs, and the sentence "the structure existence is the
-    physical premise (some unitary evolution exists with these parameters)"
-    was the whole of the physics. Nothing in the type said it. So *every*
-    pair of positive reals inhabited the structure, and
-    `margolus_levitin_action_lower_bound_axiom` — which quantifies over
-    inhabitants — asserted `E·τ ≥ π·ℏ/2` for all of them. Taking
-    `E = τ = 10⁻²⁰` gives `10⁻⁴⁰ ≥ 1.6566 × 10⁻³⁴` (the constant's value until s919),
-    refuted by `norm_num`:
-    the axiom was FALSE, and `False` was derivable in the live environment.
-    Kernel-checked at the time of repair; the record is
-    `margolus_levitin_bare_positivity_yields_false` below, which is stated in
-    hypothesis form so it never invokes the axiom.
-
-    The citation was never the problem. Margolus–Levitin 1998 §2 is exactly
-    right; what went missing in transcription was every hypothesis that makes
-    it true. This is the *citation true, transcription false* pattern found in
-    `weighted_stepFun_L2_convergence` (s800/s801) and in the s751 junk-set
-    reading — third instance, and the first where the missing content was a
-    structure field rather than a clause.
-
-    The `arises` field below is the repair: an inhabitant now requires the
-    physical premise, so the axiom quantifies over evolutions again instead of
-    over arbitrary number pairs. It returns the axiom to honest recorded debt —
-    neither provable nor refutable at this layer, which is the correct state
-    for a Mathlib-gap axiom.
-
-    **Census verdict (s904).** `ArisesFromOrthogonalizingEvolution` is an
-    uninterpreted axiom predicate with no producer and no eliminator, so nothing
-    inhabits the `arises` field at this layer — by the s801 decision above, not
-    by oversight. The structure is neither provably empty nor provably inhabited
-    here (the s904 witness-census fleet, 43/43 rows compiler-settled, confirmed
-    no honest witness exists; `Validation/QuantumSpeedLimitDatumTest.lean`
-    already states that nothing inhabits it). Minting a witness would need an
-    axiom asserting the predicate at a point — the same debt in a worse place —
-    so the row is suppressed as a human verdict, not filled:
-    unwitnessed-by-design (retire this marker with the predicate itself). -/
+Historical repairs remain relevant: s801 added the physical premise because
+positivity alone implies a false bound; s919 corrected an upward-rounded
+threshold to exact `h/4`. The counterexample to bare positivity is retained.
+The former unwitnessed-by-design marker is retired with the opaque predicate:
+`OrthogonalizingEvolution.twoLevel` now constructs an inhabitant for every
+positive mean energy. -/
 structure OrthogonalizingEvolution where
   /-- Mean energy above ground state, in joules. -/
   meanEnergyJoules : ℝ
   /-- Orthogonalization time, in seconds. -/
   durationSeconds : ℝ
-  /-- Mean energy is strictly positive (a state already at ground
-      cannot orthogonalize). -/
+  /-- Mean energy is strictly positive. -/
   meanEnergyJoules_pos : 0 < meanEnergyJoules
-  /-- Duration is strictly positive (instantaneous orthogonalization
-      is forbidden by ML). -/
+  /-- Duration is strictly positive. -/
   durationSeconds_pos : 0 < durationSeconds
-  /-- **The physical premise (s801).** These two numbers are the mean energy
-      and orthogonalization time of an actual unitary evolution between
-      orthogonal states — not merely two positive reals. Without this field
-      the ML axiom is false; see the structure docstring. -/
+  /-- Actual spectral realization of the two parameters. -/
   arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds
 
-/-- **π·ℏ/2 in joule-seconds — exactly `h / 4` (repaired s919).** The
-    Margolus-Levitin minimum-action constant. Since `ℏ = h / (2π)`,
-    `π · ℏ / 2 = h / 4` identically, and the 2019 SI redefinition fixes
-    `h = 6.62607015 × 10⁻³⁴ J·s` exactly, so
-    `π · ℏ / 2 = 1.6565175375 × 10⁻³⁴ J·s` with no rounding at all. Stored as
-    the rational coefficient `16565175375 / 10¹⁰` times `10⁻³⁴` to permit
-    `norm_num` reasoning. `piHbarHalfJouleSeconds_eq_planck_div_four` in
-    `Foundations/InformationThermodynamics/MargolusLevitin.lean` checks the
-    coefficient against `h / 4`. The constant is the threshold that no
-    orthogonalizing evolution can cross from below.
-
-    **⚠ REPAIRED s919: the constant used to be rounded UP.** Until session 919
-    this was `16566 / 10000 × 10⁻³⁴ = 1.6566 × 10⁻³⁴` J·s, documented as a
-    truncation from `ℏ = 1.0545 × 10⁻³⁴ J·s` and `π/2 ≈ 1.5708` (those inputs
-    give `1.6564…`, not `1.6566`). It exceeded the true floor `h / 4` by
-    `8.24625 × 10⁻³⁹` J·s. The bound is attained (the two-level gate of
-    Margolus–Levitin 1998 §2.1 has `⟨E⟩ · τ = π ℏ / 2` exactly), so under the
-    documented reading of `ArisesFromOrthogonalizingEvolution` the axiom below
-    was false at every saturating evolution; the s919 axiom sweep
-    kernel-checked that against the old value. It was not a Lean
-    inconsistency, since the predicate is opaque, but it was an axiom that
-    could never be retired once the predicate got its real definition.
-    `piHbarHalfJouleSeconds_le_planck_div_four` (same module) guards against
-    rounding it up again. -/
+/-- The exact Margolus-Levitin action threshold `πℏ/2 = h/4` in joule-seconds.
+The rational form preserves the existing public constant and its arithmetic
+rounding guards. Before s919 this constant was rounded upward; the sharp
+witness below would refute that older value. -/
 noncomputable def piHbarHalfJouleSeconds : ℝ :=
   (16565175375 / 10000000000) * (10 : ℝ) ^ (-34 : ℤ)
 
-/-- **Margolus-Levitin orthogonalization-time bound (axiom form).**
-    For any unitary quantum evolution between a normalized state and
-    an orthogonal state, the product of mean energy above ground state
-    and orthogonalization time is bounded below by `π·ℏ/2`:
-    `E · τ ≥ π·ℏ/2`.
+/-- Exact conversion from the phase convention to the existing SI threshold. -/
+theorem pi_mul_reducedPlanck_div_two :
+    Real.pi * reducedPlanckJouleSeconds / 2 = piHbarHalfJouleSeconds := by
+  unfold reducedPlanckJouleSeconds piHbarHalfJouleSeconds
+  field_simp [Real.pi_ne_zero]
+  ring
 
-    This is the *dimensionful* form of the Lloyd `2/π` ceiling that
-    `Validation.QuantumSpeedLimitTest` already encodes as a
-    dimensionless rational coefficient. The axiom abstracts over the
-    Hilbert space, Hamiltonian spectrum, and choice of initial state,
-    expressing the universal physical content of Margolus-Levitin
-    1998 (Physica D 120, 188-195) §2.
+/-- The Margolus-Levitin action bound, now a theorem. The historical `_axiom`
+name is retained for downstream source compatibility. Its proof integrates
+`cos x ≥ 1 - (2/π)(x + sin x)` against the spectral probability measure and
+uses the real and imaginary parts of the vanishing overlap. No speed-limit
+inequality is included among the realization premises. -/
+theorem margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
+    e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds := by
+  rcases e.arises with ⟨μ, hμ, hpos, hint, hmean, horth⟩
+  letI : MeasureTheory.IsProbabilityMeasure μ := hμ
+  have hbound := Analysis.margolus_levitin_spectral_action_bound μ
+    reducedPlanckJouleSeconds e.meanEnergyJoules e.durationSeconds
+    reducedPlanckJouleSeconds_pos e.durationSeconds_pos.le hpos hint hmean
+    (OrthogonalizingSpectralEvolution.cosine_integral_eq_zero μ _ _ horth)
+    (OrthogonalizingSpectralEvolution.sine_integral_eq_zero μ _ _ horth)
+  simpa only [pi_mul_reducedPlanck_div_two] using hbound
 
-    **Mathlib gap.** A genuine proof rides on three ingredients:
-    (i) Stone's theorem on one-parameter unitary groups (Mathlib has
-    a partial bijection in `Mathlib.Analysis.NormedSpace.Stone` but
-    not the full spectral consequences for unbounded self-adjoint
-    operators on infinite-dimensional spaces); (ii) Cauchy-Schwarz
-    applied to `d/dt ⟨ψ(0)|ψ(t)⟩`; (iii) the trigonometric estimate
-    `|⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ))` valid up to `t = πℏ/(2E)`.
-    Estimated 50–80 lines once the Mathlib infrastructure lands.
+/-- Equal superposition of ground energy zero and excited energy `2E`.
+This constructs actual orthogonalizing evolution, rather than requiring a
+speed-limit witness as an input. -/
+noncomputable def OrthogonalizingEvolution.twoLevel (E : ℝ) (hE : 0 < E) :
+    OrthogonalizingEvolution where
+  meanEnergyJoules := E
+  durationSeconds := Real.pi * reducedPlanckJouleSeconds / (2 * E)
+  meanEnergyJoules_pos := hE
+  durationSeconds_pos := OrthogonalizingSpectralEvolution.twoLevel_duration_pos _ _
+    reducedPlanckJouleSeconds_pos hE
+  arises := OrthogonalizingSpectralEvolution.twoLevel_witness _ _
+    reducedPlanckJouleSeconds_pos hE
 
-    **Tight, not over-rounded (s919).** `piHbarHalfJouleSeconds` is exactly
-    `h / 4 = π ℏ / 2`
-    (`InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four`), so
-    the saturating two-level gate of Margolus–Levitin 1998 §2.1 meets this bound
-    with equality. While the constant was rounded up to `1.6566 × 10⁻³⁴` that
-    gate violated it. The statement text is unchanged; its threshold is now
-    lower by `8.24625 × 10⁻³⁹` J·s (relative `≈ 5 × 10⁻⁵`). -/
-axiom margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
-    e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+/-- The existing threshold is attained for every positive mean energy. -/
+theorem OrthogonalizingEvolution.twoLevel_action (E : ℝ) (hE : 0 < E) :
+    (twoLevel E hE).meanEnergyJoules * (twoLevel E hE).durationSeconds =
+      piHbarHalfJouleSeconds := by
+  change E * (Real.pi * reducedPlanckJouleSeconds / (2 * E)) = _
+  rw [OrthogonalizingSpectralEvolution.twoLevel_action _ _ hE.ne',
+    pi_mul_reducedPlanck_div_two]
+
+/-- Concrete nonvacuity of the carrier used by the public bound. -/
+theorem orthogonalizingEvolution_nonempty : Nonempty OrthogonalizingEvolution :=
+  ⟨OrthogonalizingEvolution.twoLevel 1 (by norm_num)⟩
+
+example : (OrthogonalizingEvolution.twoLevel 1 (by norm_num)).meanEnergyJoules = 1 := rfl
+example : ¬ ArisesFromOrthogonalizingEvolution 1 0 :=
+  OrthogonalizingSpectralEvolution.not_witness_zero_time _ _
+
+assert_pure_kernel ArisesFromOrthogonalizingEvolution
+assert_pure_kernel margolus_levitin_action_lower_bound_axiom
+assert_pure_kernel OrthogonalizingEvolution.twoLevel
+assert_pure_kernel OrthogonalizingEvolution.twoLevel_action
+assert_pure_kernel orthogonalizingEvolution_nonempty
 
 /-- **The tripwire for the s801 repair: bare positivity is not enough.**
 
@@ -2113,17 +2051,14 @@ positivity, so `margolus_levitin_action_lower_bound_axiom` said exactly what
 this theorem's hypothesis says — and this theorem shows that sentence entails
 `False`. The witness is not delicate: `E = τ = 10⁻²⁰` J·s gives
 `10⁻⁴⁰ ≥ 1.6565175375 × 10⁻³⁴`, which `norm_num` refutes. Any pair whose product
-falls below the constant does the same, which is every pair small enough — a
-nanojoule for a nanosecond is already 15 orders of magnitude under.
+falls below the constant does the same. Here the proposed positive energy and
+duration have product 10⁻⁴⁰ J·s, strictly below the exact threshold.
 
-**Why this theorem exists rather than a comment.** The repair is one structure
-field (`arises`), and a field is easy to delete: it looks like an unused
-hypothesis, `#lint` will not miss it, and no test covers a premise nobody
-constructs. Correcting prose with prose is the failure this project keeps
-rediscovering, so the correction ships as something that *fails*. Delete
-`arises`, or weaken it back to positivity, and this theorem stops being a
-statement about a discarded past design and starts being a derivation of
-`False` — from an axiom the build still carries.
+**Why the counterexample remains.** Positivity alone is insufficient; the
+spectral realization field is essential. The current implementation constructs
+that field using a genuine two-level system and derives the bound for arbitrary
+spectral witnesses. This theorem preserves the original regression against
+mistaking an arbitrary positive pair for an orthogonalizing evolution.
 
 **Hypothesis form, per the s800 idiom.** It consumes the *statement* of the
 bare-positivity claim and never the axiom, so the countermodel is kernel-checked
