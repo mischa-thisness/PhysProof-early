@@ -1,0 +1,35 @@
+{
+  "author": "Codex G2 norm worker",
+  "session": 1013,
+  "base": "37c01bf7cdb477236242c18d28912dbbb3289823",
+  "dependency_task": "octonion-automorphism-nonabelian-2026-10-23",
+  "status": "targeted build and inline pure-kernel guards passed",
+  "source": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+  "source_sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+  "build_log": "META/octonion-automorphism-norm-2026-10-23/build-03.log",
+  "build_log_sha256": "9c3331741a59194b47f1ca082e73e3875a8c782e08eaa0fc1df515759e1cc3e7",
+  "exit_code": 0,
+  "jobs": 2327,
+  "timestamp_utc": "2026-10-23T23:27:33.361575+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "checked_exports": [
+    "PhysProof.Octonion.equiv_normSq",
+    "PhysProof.Octonion.instCompactSpaceAut"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "added_axioms": 0,
+  "added_sorry": 0,
+  "existing_declarations_changed": false,
+  "new_root_import_required": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+  "full_project_build": "not run; integrator gate required",
+  "remaining_G2_instance_obligations": [
+    "connectedness",
+    "simplicity",
+    "noSmallSubgroups"
+  ]
+}
