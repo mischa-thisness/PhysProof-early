@@ -611,8 +611,9 @@ Mandelstam–Tamm inequality itself is ALSO proved, further down in this file
 orthogonalization is `orthogonalization_time_bound` — both closed via the
 geodesic (arccos) bound `arccos_survivalProbability_le`, not the `arcsin`
 integration this comment once named.  The energy-*mean* Margolus–Levitin bound
-is a distinct inequality and stays the asserted axiom
-`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`).  (The
+is a distinct inequality, carried as the theorem
+`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`; historical name,
+proved 2026-10-22 from a spectral probability measure).  (The
 companion node `MandelstamTammConstant` derives the saturation *constant*
 `π/2`; the general Ehrenfest bridge its docstring once named as the missing
 first piece is now `ehrenfest_general`, s696.) -/
@@ -1281,8 +1282,9 @@ probability vanishes at time `τ` (`P(τ) = 0`, orthogonality), then `π/2 ≤ �
 geodesic bound at `τ` reads `arccos √0 = arccos 0 = π/2 ≤ ΔE·τ`.
 
 This is the energy-*variance* (Mandelstam–Tamm 1945) form of the quantum speed limit, distinct
-from the energy-*mean* (Margolus–Levitin) bound `⟨E⟩·τ ≥ π/2` carried separately as the asserted
-`margolus_levitin_action_lower_bound_axiom`; the two are independent inequalities. -/
+from the energy-*mean* (Margolus–Levitin) bound `⟨E⟩·τ ≥ π/2` carried separately as the theorem
+`margolus_levitin_action_lower_bound_axiom` (historical name; proved 2026-10-22); the two are
+independent inequalities. -/
 theorem orthogonalization_time_bound (H_op : Observable H) (ψ : QuantumState H) {τ : ℝ}
     (hτ : 0 ≤ τ) (horth : survivalProbability H_op ψ τ = 0) :
     Real.pi / 2 ≤ stdDev H_op ψ * τ := by

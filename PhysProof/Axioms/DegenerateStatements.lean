@@ -26,7 +26,8 @@ restatement; this file is the register of that label. It is a separate module, n
 list inside MathLibDebt.lean, because adding two declarations to MathLibDebt.lean
 reordered its constants and tripped a Lean v4.30.0-rc1 axiom-cache defect that dropped
 an axiom from the cached closure of the Margolus-Levitin inductive (the in-build pin in
-Validation/QuantumSpeedLimitDatumTest.lean caught it). This file declares no inductive,
+Validation/QuantumSpeedLimitDatumTest.lean caught it; that pin was retired with the axiom on
+2026-10-23 and the file now carries assert_pure_kernel guards). This file declares no inductive,
 so it cannot trigger that defect.
 -/
 
