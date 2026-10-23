@@ -343,16 +343,17 @@ theorem hasProdUniformlyOn_divisorCanonicalProduct_univ
     have hcontE : Continuous (fun z : ℂ => weierstrassFactor m z) :=
       (differentiable_weierstrassFactor m).continuous
     have hdiv : Continuous fun z : ℂ => z / divisorZeroIndex₀Val p := by
-      simpa [div_eq_mul_inv] using (continuous_id.mul continuous_const)
+      convert (continuous_id.mul
+        (continuous_const : Continuous fun _ : ℂ => (divisorZeroIndex₀Val p)⁻¹)) using 1 <;> rfl
     have hcont : Continuous fun z : ℂ => weierstrassFactor m (z / divisorZeroIndex₀Val p) :=
       hcontE.comp hdiv
-    simpa only [g] using hcont.continuousOn.sub continuous_const.continuousOn
+    convert hcont.continuousOn.sub continuous_const.continuousOn using 1 <;> rfl
   have hprod :
       HasProdUniformlyOn (fun p z ↦ 1 + g p z) (fun z ↦ ∏' p, (1 + g p z)) K := by
     simpa using
       Summable.hasProdUniformlyOn_one_add (f := g) (u := u) (K := K) hK hu hBound hcts
-  simpa [g, divisorCanonicalProduct, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
-    using hprod
+  convert hprod using 1 <;>
+    simp [g, sub_eq_add_neg, add_comm] <;> rfl
 
 theorem hasProdLocallyUniformlyOn_divisorCanonicalProduct_univ
     (m : ℕ) (f : ℂ → ℂ)
@@ -404,7 +405,7 @@ theorem differentiableOn_divisorCanonicalProduct_univ
               ((divisorZeroIndex₀Val p)⁻¹)
           simp [div_eq_mul_inv]
         exact (differentiable_weierstrassFactor m).comp hdiv
-      simpa [F] using (Differentiable.fun_finset_prod (𝕜 := ℂ) (f := F) (u := s) hF')
+      simpa [F] using (Differentiable.fun_finsetProd (𝕜 := ℂ) (f := F) (u := s) hF')
     simpa using hdiff.differentiableOn
   have : (Filter.atTop : Filter (Finset (divisorZeroIndex₀ f (Set.univ : Set ℂ)))).NeBot :=
     Filter.atTop_neBot
@@ -466,7 +467,7 @@ theorem logDeriv_divisorCanonicalProduct_one_eq_tsum
   calc
     logDeriv (divisorCanonicalProduct 1 f (Set.univ : Set ℂ)) z
         = ∑' p, logDeriv (Φ p) z := by
-          simpa [Φ, divisorCanonicalProduct] using hlog
+          convert hlog using 1 <;> rfl
     _ = ∑' p : divisorZeroIndex₀ f (Set.univ : Set ℂ),
           (1 / (z - divisorZeroIndex₀Val p) + 1 / divisorZeroIndex₀Val p) := by
           refine tsum_congr fun p => ?_
@@ -551,7 +552,7 @@ lemma divisorZeroIndex₀FiberFinset_card_eq_toNat_divisor (f : ℂ → ℂ) {z�
           intro x
           rcases x with ⟨p, hp⟩
           rcases p with ⟨⟨z, q⟩, hz⟩
-          have hzEq : z = z₀ := by simpa [divisorZeroIndex₀Val] using hp
+          have hzEq : z = z₀ := by simpa [S, divisorZeroIndex₀Val] using hp
           subst hzEq
           simpa [n] using q
         invFun := by
@@ -562,7 +563,7 @@ lemma divisorZeroIndex₀FiberFinset_card_eq_toNat_divisor (f : ℂ → ℂ) {z�
         left_inv := by
           rintro ⟨p, hp⟩
           rcases p with ⟨⟨z, q⟩, hz⟩
-          have hzEq : z = z₀ := by simpa [divisorZeroIndex₀Val] using hp
+          have hzEq : z = z₀ := by simpa [S, divisorZeroIndex₀Val] using hp
           subst hzEq
           (ext; rfl)
         right_inv := by

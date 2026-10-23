@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "base_commit": "4d89209fc0d1ca6ffcdad3ca970c1c00a06edea3",
+  "scope": "Five downstream Lean4.36 compatibility repairs; statements and admission status preserved",
+  "build": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics",
+      "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
+      "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles",
+      "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure",
+      "PhysProof.Analysis.ModularTheory.PositiveKernels"
+    ],
+    "exit_code": 0,
+    "jobs": 7597,
+    "log": "META/lean436-analysis-followup-2026-10-23/build02.log",
+    "log_sha256": "fa96420e5ec16cfadb3d42eef8ec81a08a6b8aa0dedc5551492eda1500e89770",
+    "toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "sources": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+      "sha256": "6a89ad89a5253c6d05920c7cb07b52fc03bf829254625183c78a6876d5b377ed",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 26,
+      "guards_unchanged": true,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean",
+      "sha256": "a8e88030032417ab19500a2f4f7d325a369540902337fde6d81a51aabdf99613",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 42,
+      "guards_unchanged": true,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+      "sha256": "08f22353028e1d423f070416c6f1d52d6def7d2e16e8b7b516ca4556b81d78d5",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 84,
+      "guards_unchanged": true,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "sha256": "808db329b552cd8dd277f896373f651dac981edf34f1adcf9612da0327758f0d",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 35,
+      "guards_unchanged": true,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 21
+    },
+    {
+      "path": "PhysProof/Analysis/ModularTheory/PositiveKernels.lean",
+      "sha256": "ed6f06988426027f04e14674f34aacfdcad100ad1a6d321113eaa917dfa92a89",
+      "declaration_headers_equal": true,
+      "declaration_headers_compared": 53,
+      "guards_unchanged": true,
+      "assert_no_sorry_guards": 0,
+      "assert_pure_kernel_guards": 0
+    }
+  ],
+  "heartbeat_limit_changed": false,
+  "new_backward_options": false,
+  "remaining": "Coordinator combines all exact worker SHAs and root-owned pins, then performs full project and selected source-rebuild certification."
+}
