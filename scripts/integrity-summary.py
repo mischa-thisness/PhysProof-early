@@ -107,7 +107,7 @@ WARNING_PATTERNS = [
     r'(?<!\b0 )native_decide\b',
     r'\b[1-9]\d* (?:bare Prop|tainted|poisoned)',
     r'\b[1-9]\d* (?:new suppression)',
-    r'\b(?:heavy|nuclear)\b',
+    r'(?<!\b0 )(?:heavy|nuclear)\b',
     # s803, same default-to-pass hole: `#lint` prints "#lint: Found 363 errors
     # in 10327 declarations", with 'lint' BEFORE the count, so the lint-scoped
     # CRITICAL pattern above never matched and 363 findings were listed under
@@ -140,16 +140,9 @@ def classify(output):
         if re.search(pat, text, re.IGNORECASE):
             return 'warning'
 
-    # Check if all clean patterns match — strong pass signal
-    has_clean = any(re.search(pat, lower) for pat in CLEAN_PATTERNS)
-
     # Check for WARNING patterns
     for pat in WARNING_PATTERNS:
         if re.search(pat, text, re.IGNORECASE):
-            # If clean indicators dominate, downgrade to pass
-            # e.g., "0 nuclear imports, 3 heavy" has "heavy" but "0 nuclear"
-            if has_clean:
-                return 'warning'
             return 'warning'
 
     return 'pass'

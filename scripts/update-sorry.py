@@ -30,10 +30,15 @@ def load_db():
         return json.load(f)
 
 def save_db(db):
-    with tempfile.NamedTemporaryFile('w', dir='.', suffix='.sorry-db.tmp', delete=False) as tmp:
-        json.dump(db, tmp, indent=2)
-        tmp_path = tmp.name
-    os.replace(tmp_path, '.sorry-db')
+    import fcntl
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _atomic_json import write_json
+    with open('.sorry-db.lock', 'a') as lf:
+        fcntl.flock(lf, fcntl.LOCK_EX)
+        try:
+            write_json('.sorry-db', db, indent=2)
+        finally:
+            fcntl.flock(lf, fcntl.LOCK_UN)
 
 def find_sorry(db, name):
     """Find sorry by name (exact or substring match)."""

@@ -44,8 +44,16 @@ def open_sorrys(db: dict) -> List[dict]:
     return out
 
 
-def module_of(name: str) -> str:
-    """Heuristic: take the part before the last '.' (or first '.') as module."""
+def module_of(name: str, file_path: str = "") -> str:
+    """Derive module from file path when present, or dotted declaration name."""
+    if file_path:
+        clean = file_path.replace("\\", "/")
+        if clean.startswith("PhysProof/"):
+            clean = clean[len("PhysProof/"):]
+        if clean.endswith(".lean"):
+            clean = clean[:-len(".lean")]
+        if clean:
+            return clean.replace("/", ".")
     if "." in name:
         parts = name.split(".")
         if len(parts) >= 2:
@@ -56,9 +64,10 @@ def module_of(name: str) -> str:
 def module_stats(db: dict, module: str) -> Dict[str, int]:
     """Count done/open/stuck in the same module."""
     stats = Counter()
+    mod_suffix = module.replace(".", "/") + ".lean"
     for s in db.get("sorrys", []):
         nm = s.get("name", "")
-        if nm.startswith(module + ".") or s.get("file", "").endswith(module.replace(".", "/") + ".lean"):
+        if nm.startswith(module + ".") or s.get("file", "").endswith(mod_suffix):
             stats[s.get("status", "unknown")] += 1
     return dict(stats)
 
@@ -135,7 +144,7 @@ def render_card(s: dict, db: dict, strategy_index: dict) -> str:
     if blocker:
         out.append(f"- **Named blocker:** `{blocker}`")
 
-    mod = module_of(name)
+    mod = module_of(name, s.get("file", ""))
     mstats = module_stats(db, mod)
     if mstats:
         stat_parts = [f"{k}: {v}" for k, v in sorted(mstats.items())]
@@ -157,16 +166,25 @@ def render_card(s: dict, db: dict, strategy_index: dict) -> str:
     else:
         out.append("- **Strategies attempted on this target:** _(none logged — ladder is cold)_")
 
-    # Cross-target strategy effectiveness from strategy-index (module-level)
+    # Cross-target strategy effectiveness from strategy-index (module-level or global)
     if strategy_index:
-        eff = strategy_index.get("effectiveness") or {}
+        eff = strategy_index.get("by_module") or strategy_index.get("effectiveness") or {}
         if isinstance(eff, dict):
-            # Look for keys matching this module
             hits = [(k, v) for k, v in eff.items() if mod in str(k) or name in str(k)]
             if hits:
                 out.append("- **Module-level strategy index hits:**")
                 for k, v in hits[:4]:
                     out.append(f"  - `{k}` → {json.dumps(v)[:180]}")
+        elif isinstance(eff, list):
+            mod_leaf = mod.split(".")[-1].lower()
+            hits = [item for item in eff if isinstance(item, dict) and (
+                mod_leaf in json.dumps(item).lower() or item.get("success_rate", 0) > 0
+            )]
+            if hits:
+                out.append("- **Top strategy index hits:**")
+                for item in hits[:4]:
+                    st_name = item.get("strategy") or item.get("pattern") or "?"
+                    out.append(f"  - `{st_name}` → {json.dumps(item)[:180]}")
 
     # Verdict. Fatigued blockers get a distinct verdict that does not imply
     # "run through the attempt ladder again"; attackable targets keep the

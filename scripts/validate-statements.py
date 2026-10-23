@@ -224,12 +224,20 @@ def check_duplicate_statements(sorrys_data):
 # Statement extraction from Lean source
 # ============================================================
 
+_FILE_LINES_CACHE = {}
+
+
 def extract_statement(filepath, line_num, decl_name):
     """Extract the type signature of a declaration from a Lean file."""
-    try:
-        with open(filepath, encoding='utf-8', errors='replace') as f:
-            lines = f.readlines()
-    except OSError:
+    lines = _FILE_LINES_CACHE.get(filepath)
+    if lines is None:
+        try:
+            with open(filepath, encoding='utf-8', errors='replace') as f:
+                lines = f.readlines()
+        except OSError:
+            lines = []
+        _FILE_LINES_CACHE[filepath] = lines
+    if not lines:
         return None
 
     if line_num < 1 or line_num > len(lines):
@@ -452,8 +460,9 @@ def save_json(results, duplicates):
         "results": results,
         "duplicates": duplicates,
     }
-    with open(OUTPUT_PATH, 'w') as f:
-        json.dump(output, f, indent=2)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _atomic_json import write_json
+    write_json(OUTPUT_PATH, output, indent=2)
     print(f"Saved to {OUTPUT_PATH}", file=sys.stderr)
 
 

@@ -21,7 +21,7 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 
-TARGET="${1:-}"
+TARGET=""
 DRY_RUN=false
 AUTO=false
 
@@ -33,6 +33,8 @@ for arg in "$@"; do
     case "$arg" in
         --dry-run) DRY_RUN=true ;;
         --auto)    AUTO=true ;;
+        --*)       ;;
+        *)         if [ -z "$TARGET" ]; then TARGET="$arg"; fi ;;
     esac
 done
 
@@ -61,10 +63,11 @@ fi
 # ── Look up target info ──
 TARGET_INFO=$(python3 -c "
 import json, sys
+tgt = sys.argv[1]
 db = json.load(open('.sorry-db'))
 for s in db.get('sorrys', []):
     name = s.get('decl_name', s.get('name', ''))
-    if name == '$TARGET' or '$TARGET' in name:
+    if name == tgt or tgt in name:
         print(json.dumps({
             'name': name,
             'file': s.get('file', ''),
@@ -75,7 +78,7 @@ for s in db.get('sorrys', []):
         }))
         sys.exit(0)
 print('{}')
-" 2>/dev/null)
+" "$TARGET" 2>/dev/null)
 
 if [ "$TARGET_INFO" = "{}" ]; then
     echo "ERROR: Target '$TARGET' not found in .sorry-db"
@@ -100,18 +103,19 @@ echo ""
 
 # ── Check sketch progress ──
 SKETCH_PCT=$(python3 -c "
-import json
+import json, sys
+tgt = sys.argv[1]
 try:
     db = json.load(open('.sketch-db.json'))
     for s in db.get('sketches', []):
-        if s['target'] == '$TARGET':
+        if s['target'] == tgt:
             print(f\"{s['progress']*100:.0f}\")
             break
     else:
         print('0')
 except:
     print('0')
-" 2>/dev/null)
+" "$TARGET" 2>/dev/null)
 
 if [ "$SKETCH_PCT" != "0" ]; then
     echo "  Sketch progress: ${SKETCH_PCT}% — incorporating into strategy"
@@ -138,12 +142,13 @@ echo ""
 
 # ── Extract full .sorry-db entry (attempt history, description, blocked_by) ──
 SORRY_ENTRY=$(python3 -c "
-import json
+import json, sys
+tgt = sys.argv[1]
 try:
     db = json.load(open('.sorry-db'))
     for s in db.get('sorrys', []):
         name = s.get('decl_name', s.get('name', ''))
-        if name == '$TARGET':
+        if name == tgt:
             out = []
             desc = s.get('description', '') or s.get('body', '')
             if desc:
@@ -167,16 +172,17 @@ try:
         print('(target not found in sorry-db)')
 except Exception as e:
     print(f'(sorry-db read failed: {e})')
-" 2>/dev/null)
+" "$TARGET" 2>/dev/null)
 
 # ── Extract triage verdict reason ──
 TRIAGE_REASON=$(python3 -c "
-import json
+import json, sys
+tgt = sys.argv[1]
 try:
     rep = json.load(open('.triage-report.json'))
     for t in rep.get('findings', rep.get('targets', [])):
         name = t.get('name', t.get('target', ''))
-        if name == '$TARGET':
+        if name == tgt:
             verdict = t.get('verdict', '?')
             reason = (t.get('reason') or t.get('explanation') or '')[:300]
             print(f'Verdict: {verdict}')
@@ -187,32 +193,34 @@ try:
         print('')
 except Exception:
     print('')
-" 2>/dev/null)
+" "$TARGET" 2>/dev/null)
 
 # ── Extract most-recent heartbeat (prior-voice context) ──
 HEARTBEAT_SNIPPET=$(python3 scripts/extract-heartbeat-digest.py --last 2 2>/dev/null | head -40)
 
 # ── Extract per-target knowledge bundle if present ──
 KNOWLEDGE_SNIPPET=$(python3 -c "
-import json, os
+import json, os, sys
+tgt = sys.argv[1]
 try:
-    path = f'.knowledge/{\"$TARGET\".replace(\"/\", \"_\")}.md'
+    path = f'.knowledge/{tgt.replace(\"/\", \"_\")}.md'
     if os.path.exists(path):
         with open(path) as f:
             print(f.read()[:2000])
 except Exception:
     pass
-" 2>/dev/null)
+" "$TARGET" 2>/dev/null)
 
 # ── Session 311 (C1): hot-target detection ──
 # Count failed parallel:* attempts. If ≥ 2, this is a "hot" target and we
 # enforce strict strategy diversity (each agent forbidden from the others').
 HOT_COUNT=$(python3 -c "
-import json
+import json, sys
+tgt = sys.argv[1]
 try:
     db = json.load(open('.sorry-db'))
     for s in db.get('sorrys', []):
-        if s.get('decl_name', s.get('name', '')) == '$TARGET':
+        if s.get('decl_name', s.get('name', '')) == tgt:
             ah = s.get('attempt_history', []) or []
             fails = sum(1 for a in ah
                         if (a.get('strategy') or '').lower().startswith('parallel:')
@@ -223,7 +231,7 @@ try:
         print(0)
 except Exception:
     print(0)
-" 2>/dev/null)
+" "$TARGET" 2>/dev/null)
 
 if [ "${HOT_COUNT:-0}" -ge 2 ] 2>/dev/null; then
     HOT_TARGET=true

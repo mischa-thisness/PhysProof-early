@@ -857,17 +857,14 @@ def s_process_experiments() -> str:
     return out
 
 
+_SESSION_OBJECTIVE_CACHE: Optional[dict] = None
+
+
 def _session_objective_data() -> dict:
-    """Structured session objective (WS-3, session 576).
-
-    The single goal for THIS session — the #1 ranked target with ranked
-    fallbacks, framed by the active regime. Consumed by s_session_objective()
-    for rendering AND persisted to `.session-execution-plan.json` so the
-    autonomous loop emits the same objective it is working toward.
-
-    Reads `.priority-ranking.json` (ranking) + `.regime.json` (regime/pillar)
-    + `.sorry-db` (difficulty / attempt count). Caller must ensure
-    `.regime.json` is fresh (compose() computes s_regime() first)."""
+    """Structured session objective (WS-3, session 576)."""
+    global _SESSION_OBJECTIVE_CACHE
+    if _SESSION_OBJECTIVE_CACHE is not None:
+        return _SESSION_OBJECTIVE_CACHE
     targets: List[dict] = []
     try:
         pr = json.loads((PROJECT_DIR / ".priority-ranking.json").read_text(encoding="utf-8"))
@@ -953,7 +950,7 @@ def _session_objective_data() -> dict:
         w = enrich(walls[0])
         w["referent"] = _referent(walls[0])
         wall_rotation = w
-    return {
+    _SESSION_OBJECTIVE_CACHE = {
         "session": SESSION_ID,
         "generated": now_iso(),
         "regime": regime.get("regime", "PROOF"),
@@ -965,6 +962,7 @@ def _session_objective_data() -> dict:
         "wall_rotation": wall_rotation,
         "walls_total": len(walls),
     }
+    return _SESSION_OBJECTIVE_CACHE
 
 
 def s_session_objective() -> str:
@@ -1073,9 +1071,8 @@ def write_execution_plan() -> None:
     toward. Best-effort; never raises. (WS-3, session 576.)"""
     try:
         data = _session_objective_data()
-        (PROJECT_DIR / ".session-execution-plan.json").write_text(
-            json.dumps(data, indent=1), encoding="utf-8"
-        )
+        from _atomic_json import write_json
+        write_json(PROJECT_DIR / ".session-execution-plan.json", data, indent=1)
     except Exception:
         pass
 
@@ -2072,8 +2069,8 @@ def s_calibration_delta() -> str:
         for d in deltas[:8]:
             name = d.get("name", "?")
             what = d.get("kind") or d.get("change") or "changed"
-            frm = d.get("from", "")
-            to = d.get("to", "")
+            frm = d.get("from") or d.get("difficulty_was") or d.get("status_was") or ""
+            to = d.get("to") or d.get("difficulty_now") or d.get("status_now") or ""
             arrow = f"{frm} → {to}" if frm and to else what
             lines.append(f"- `{name}` — {arrow}")
         if len(deltas) > 8:

@@ -89,8 +89,8 @@ def smallest_domain(benchmark_path: Path) -> Optional[Tuple[str, int]]:
     return min(counts.items(), key=lambda kv: kv[1])
 
 
-def recurring_named_blocker(sorry_db: dict) -> Optional[str]:
-    """Return the most-shared named blocker across open sorrys."""
+def recurring_named_blocker(sorry_db: dict) -> Optional[Tuple[str, int]]:
+    """Return the most-shared named blocker and its count across open sorrys."""
     counter = Counter()
     for s in sorry_db.get("sorrys", []):
         if s.get("status") != "open":
@@ -106,7 +106,7 @@ def recurring_named_blocker(sorry_db: dict) -> Optional[str]:
             counter[m.group(1)] += 1
     if not counter:
         return None
-    return counter.most_common(1)[0][0]
+    return counter.most_common(1)[0]
 
 
 def open_tried_recently(sorry_db: dict) -> Tuple[int, int]:
@@ -151,6 +151,8 @@ def main() -> int:
         return 0
     pri = load(Path(args.priority)) or {}
     heartbeat_dir = latest_heartbeat_directive(Path(args.nature))
+    if not heartbeat_dir and args.nature == "Claude.Nature.md":
+        heartbeat_dir = latest_heartbeat_directive(Path("heartbeats.md"))
 
     # s849: permanent-by-design admissions never count as open/ready plays,
     # regardless of what the status field says (shared classifier wins).
@@ -164,7 +166,7 @@ def main() -> int:
     # the same briefing's triage table showed 11 FATIGUED walls.
     fatigued_count = sum(
         1
-        for t in (load(Path(args.priority)) or {}).get("targets", [])
+        for t in pri.get("targets", [])
         if str(t.get("triage_verdict", "")).upper() == "FATIGUED"
     )
 
@@ -172,7 +174,7 @@ def main() -> int:
     dom = smallest_domain(Path(args.benchmark))
 
     # Recurring blocker
-    blocker = recurring_named_blocker(db)
+    blocker_info = recurring_named_blocker(db)
 
     plays: List[str] = []
     idx = 1
@@ -228,7 +230,8 @@ def main() -> int:
         idx += 1
 
     # Play C: architectural refactor (if shared blocker exists)
-    if blocker:
+    if blocker_info:
+        blocker, blocker_count = blocker_info
         plays.append(render_play(
             idx,
             f"Start `{blocker}` refactor in isolated worktree",
@@ -237,7 +240,7 @@ def main() -> int:
             "multi-session — this is architectural work, not a proof",
             "high — single session may show no visible progress; needs dedicated worktree + branch",
             "no prior attempt at this scope; precedent exists for Lp-via-def pattern (GOTCHAS.md #7)",
-            f"{sum(1 for s in db.get('sorrys', []) if s.get('status') == 'open'):d} open sorrys share this blocker class",
+            f"{blocker_count:d} open sorrys share this blocker class",
         ))
         idx += 1
 

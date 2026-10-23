@@ -31,6 +31,16 @@ def trust_level(strat: dict, axiom_name: str) -> str:
     if not isinstance(strat, dict):
         return "unknown"
     axioms = strat.get("axioms") or {}
+    if isinstance(axioms, list):
+        for item in axioms:
+            if isinstance(item, dict) and item.get("name") == axiom_name:
+                return str(item.get("stratum") or item.get("trust_level") or item.get("level") or "unknown")
+        for item in axioms:
+            if isinstance(item, dict):
+                k = str(item.get("name") or "")
+                if k and (axiom_name in k or k in axiom_name):
+                    return str(item.get("stratum") or item.get("trust_level") or item.get("level") or "unknown")
+        return "unknown"
     if isinstance(axioms, dict) and axiom_name in axioms:
         entry = axioms[axiom_name]
         if isinstance(entry, dict):
@@ -40,18 +50,25 @@ def trust_level(strat: dict, axiom_name: str) -> str:
     for k, v in (axioms.items() if isinstance(axioms, dict) else []):
         if axiom_name in k or k in axiom_name:
             if isinstance(v, dict):
-                return str(v.get("stratum") or v.get("trust_level") or "unknown")
+                return str(v.get("stratum") or v.get("trust_level") or v.get("level") or "unknown")
     return "unknown"
 
 
 def target_axioms(matrix: dict, target: str) -> List[str]:
-    """Find axioms that this target transitively depends on.
-    In PhysProof's matrix, entries are lists of experiment names. Since the matrix maps
-    axiom→experiments (not axiom→sorrys), we can't directly look up a target's axioms here.
-    Fall back: try (1) an axiom_deps / depends_on field on the sorry entry itself,
-    (2) a reverse-lookup in a .contagion-db if present.
-    """
-    return []  # Per-target axiom lookup requires a different data store; handled via sorry entry instead.
+    """Find axioms that this target transitively depends on."""
+    if not isinstance(matrix, dict):
+        return []
+    bare = target.split()[-1] if target else ""
+    by_target = matrix.get("by_target") or matrix.get("targets") or {}
+    if isinstance(by_target, dict):
+        for key in (target, bare):
+            if key and key in by_target:
+                val = by_target[key]
+                if isinstance(val, list):
+                    return [str(x) for x in val]
+                if isinstance(val, dict):
+                    return [str(x) for x in (val.get("axioms") or [])]
+    return []
 
 
 def experiments_for_axiom_entries(entry: Any) -> List[str]:
