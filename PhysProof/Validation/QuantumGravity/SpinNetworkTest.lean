@@ -1011,5 +1011,73 @@ theorem spin_net_s1004_five_term_casimir_sum_and_meissner_safety_margins_matches
 assert_pure_kernel spin_net_s1004_casimir_step_difference_and_eight_puncture_area_matches_derived
 assert_pure_kernel spin_net_s1004_five_term_casimir_sum_and_meissner_safety_margins_matches_derived
 
+/-- **Derived constant Casimir second difference, two-step increment, and 12-puncture area band.**
+    Proves that for every `j : SpinLabel`, the second finite difference
+    `C_{j+2} - 2 C_{j+1} + C_j = 1 / 2` is constant and the two-step increment satisfies
+    `C_{j+2} - C_j = (spinDim j : ℝ) + 1`, and proves that a 12-puncture minimal spin-`1/2`
+    surface has `areaEigenvalue γ [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = 12 * area_gap γ`
+    enclosed in `[6168/100, 6240/100]` across `lqg_barbero_immirzi_parameter.interval`,
+    alongside `LQGMinSpinTest` and `LQGSpinHalfCasimirTest` consistency. -/
+theorem spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived :
+    (∀ j : SpinLabel,
+      casimirEigenvalue (j + 2) - 2 * casimirEigenvalue (j + 1) + casimirEigenvalue j = 1 / 2 ∧
+      casimirEigenvalue (j + 2) - casimirEigenvalue j = (spinDim j : ℝ) + 1) ∧
+    (∀ γ : ℝ,
+      areaEigenvalue γ [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = 12 * area_gap γ) ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      areaEigenvalue γ [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ∈
+        Set.Icc (6168 / 100 : ℝ) (6240 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) := by
+  have h12 : ∀ γ : ℝ,
+      areaEigenvalue γ [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] = 12 * area_gap γ := by
+    intro γ
+    unfold areaEigenvalue area_gap
+    simp [List.map, List.sum_cons, List.sum_nil]
+    ring
+  refine ⟨?_, h12, ?_, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent⟩
+  · intro j
+    refine ⟨?_, ?_⟩
+    · unfold casimirEigenvalue
+      push_cast
+      ring
+    · unfold casimirEigenvalue spinDim
+      push_cast
+      ring
+  · intro γ hγ
+    have hgap := (spin_net_w5_dimensionless_area_gap_matches_derived.2.1 γ hγ).1
+    rw [Set.mem_Icc] at hgap ⊢
+    rw [h12]
+    exact ⟨by linarith [hgap.1], by linarith [hgap.2]⟩
+
+/-- **Derived six-spin cumulative Casimir and dimension sums and squared Barbero–Immirzi enclosure.**
+    Evaluates the six-term Casimir sum `∑_{j=1}^6 C_j = 133 / 4`, six-term representation
+    dimension sum `∑_{j=1}^6 d_j = 27`, and spin-`3` to spin-`1/2` Casimir ratio
+    `C_3 / C_{1/2} = 16`, and encloses `γ ^ 2 ∈ [559/10000, 569/10000]` across
+    `lqg_barbero_immirzi_parameter.interval`, alongside `LQGBarberoImmirziTest` consistency. -/
+theorem spin_net_s1008_six_term_casimir_sum_and_squared_immirzi_enclosure_matches_derived :
+    casimirEigenvalue 1 + casimirEigenvalue 2 + casimirEigenvalue 3 +
+      casimirEigenvalue 4 + casimirEigenvalue 5 + casimirEigenvalue 6 = 133 / 4 ∧
+    spinDim 1 + spinDim 2 + spinDim 3 + spinDim 4 + spinDim 5 + spinDim 6 = 27 ∧
+    casimirEigenvalue 6 / casimirEigenvalue 1 = 16 ∧
+    (∀ γ ∈ lqg_barbero_immirzi_parameter.interval,
+      γ ^ 2 ∈ Set.Icc (559 / 10000 : ℝ) (569 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) := by
+  refine ⟨by unfold casimirEigenvalue; norm_num,
+          by unfold spinDim; rfl,
+          by unfold casimirEigenvalue; norm_num,
+          ?_, lqgBarberoImmirziTest_consistent⟩
+  intro γ hγ
+  rw [Measurement.interval, Set.mem_Icc] at hγ
+  rw [Set.mem_Icc]
+  simp only [lqg_barbero_immirzi_parameter] at hγ
+  push_cast at hγ
+  exact ⟨by nlinarith [hγ.1, hγ.2], by nlinarith [hγ.1, hγ.2]⟩
+
+#check spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived
+#check spin_net_s1008_six_term_casimir_sum_and_squared_immirzi_enclosure_matches_derived
+assert_pure_kernel spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived
+assert_pure_kernel spin_net_s1008_six_term_casimir_sum_and_squared_immirzi_enclosure_matches_derived
+
 end PhysProof
 

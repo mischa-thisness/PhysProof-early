@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T09:03:30.902216+00:00",
+  "generated": "2026-10-23T10:00:53.106528+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -979,6 +979,19 @@
         "time_"
       ],
       "statement_preview": "25 * (ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty) ^ 2 < (ringdown_w12_relativeUncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty) ^ 2"
+    },
+    {
+      "decl": "gw250114_s1007_freq_to_tau_ratio_and_perturbation_factor_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 994,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "(ringdown_s1007_freqToTauRatio (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) = 25170000 / 409 \u2227 (25170000 / 409 : \u211d) \u2208 Set.Icc (61540 : \u211d) 61541)"
     },
     {
       "decl": "proton_mass_chain_exact_gap",
@@ -2347,15 +2360,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 20861,
+    "statements_scanned": 20925,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 202,
+    "findings_total": 203,
     "by_severity": {
       "medium": 67,
-      "high": 60,
+      "high": 61,
       "informational": 75
     },
-    "gating_findings": 60
+    "gating_findings": 61
   }
 }

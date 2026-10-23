@@ -1167,5 +1167,73 @@ theorem mm_s1004_step_factor_reciprocal_excess_and_dim4_reciprocal_enclosure_mat
 assert_pure_kernel mm_s1004_expected_two_chains_binomial_expansion_and_dim4_scaling_matches_derived
 assert_pure_kernel mm_s1004_step_factor_reciprocal_excess_and_dim4_reciprocal_enclosure_matches_derived
 
+/-- **Derived expected 2-chain parallelogram polarization and `d = 5` scaling benchmarks.**
+    Proves the universal parallelogram and polarization identities
+    `⟨N₂(n + m)⟩ + ⟨N₂(n - m)⟩ = 2 ⟨N₂(n)⟩ + 2 ⟨N₂(m)⟩` and
+    `⟨N₂(n + m)⟩ - ⟨N₂(n - m)⟩ = 4 f(d) n m` for `mm_w5_expectedTwoChains d`, evaluates the
+    exact `d = 5` and `d = 4` benchmarks `mm_w5_expectedTwoChains 5 224 = 224` and
+    `mm_w5_expectedTwoChains 4 120 = 240`, and proves the equal-cardinality ratio
+    `mm_w5_expectedTwoChains 2 60 = 15 * mm_w5_expectedTwoChains 4 60`, alongside
+    `MMRatioDim2Test` and `MMRatioDim4Test` consistency. -/
+theorem mm_s1008_expected_two_chains_polarization_and_five_dim_scaling_matches_derived :
+    (∀ (d : ℕ) (n m : ℚ),
+      mm_w5_expectedTwoChains d (n + m) + mm_w5_expectedTwoChains d (n - m) =
+        2 * mm_w5_expectedTwoChains d n + 2 * mm_w5_expectedTwoChains d m ∧
+      mm_w5_expectedTwoChains d (n + m) - mm_w5_expectedTwoChains d (n - m) =
+        4 * mmRatio d * n * m) ∧
+    mm_w5_expectedTwoChains 5 224 = 224 ∧
+    mm_w5_expectedTwoChains 4 120 = 240 ∧
+    mm_w5_expectedTwoChains 2 60 = 15 * mm_w5_expectedTwoChains 4 60 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨?_,
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_five_eq],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_four],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_two, mmRatio_four],
+          mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+  intro d n m
+  refine ⟨?_, ?_⟩
+  · unfold mm_w5_expectedTwoChains
+    ring
+  · unfold mm_w5_expectedTwoChains
+    ring
+
+/-- **Derived adjacent step-factor differences around the `d = 4` peak and interval deviation bounds.**
+    Evaluates the adjacent step-factor increments `g(3) - g(2) = 1 / 60 = mmRatio 4`,
+    `g(4) - g(3) = 1 / 840`, `g(4) - g(5) = 1 / 840`, and `g(4) - g(2) = 1 / 56`, and proves
+    the centered `1σ` deviation bounds `|v - 1 / 60| ≤ 1 / 10000` on `mm_ratio_dim4.interval`
+    and `|d - 4| ≤ 1 / 2` on `mm_dim_inferred_from_ratio.interval`, alongside
+    `MMDimInferredTest` consistency. -/
+theorem mm_s1008_step_factor_differences_and_dim4_deviation_bounds_matches_derived :
+    mm_w5_stepFactor 3 - mm_w5_stepFactor 2 = mmRatio 4 ∧
+    mm_w5_stepFactor 4 - mm_w5_stepFactor 3 = 1 / 840 ∧
+    mm_w5_stepFactor 4 - mm_w5_stepFactor 5 = 1 / 840 ∧
+    mm_w5_stepFactor 4 - mm_w5_stepFactor 2 = 1 / 56 ∧
+    (∀ v ∈ mm_ratio_dim4.interval, |v - 1 / 60| ≤ 1 / 10000) ∧
+    (∀ d ∈ mm_dim_inferred_from_ratio.interval, |d - 4| ≤ 1 / 2) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨by norm_num [mm_w5_stepFactor, mmRatio_four],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          ?_, ?_, mmDimInferredTest_consistent⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    simp only [mm_ratio_dim4] at hv
+    push_cast at hv
+    rw [abs_le]
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+  · intro d hd
+    rw [Measurement.interval, Set.mem_Icc] at hd
+    simp only [mm_dim_inferred_from_ratio] at hd
+    push_cast at hd
+    rw [abs_le]
+    exact ⟨by linarith [hd.1], by linarith [hd.2]⟩
+
+#check mm_s1008_expected_two_chains_polarization_and_five_dim_scaling_matches_derived
+#check mm_s1008_step_factor_differences_and_dim4_deviation_bounds_matches_derived
+assert_pure_kernel mm_s1008_expected_two_chains_polarization_and_five_dim_scaling_matches_derived
+assert_pure_kernel mm_s1008_step_factor_differences_and_dim4_deviation_bounds_matches_derived
+
 end PhysProof
 

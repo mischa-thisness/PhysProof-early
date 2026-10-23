@@ -1051,6 +1051,67 @@ theorem bell_w26_popescu_rohrlich_headroom_and_loophole_free_overlap_matches_der
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [giustina2015] at hv,
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [shalm2015] at hv⟩
 
+/-- **Derived singlet correlation at `5π/6` (`√3/2`, squared `3/4`), general quadrature identity, and exact pairwise CHSH shifts across all four Bell experiments.**
+    Evaluates `quantumCorrelation_singlet 0 (5π/6) = √3 / 2` with square `3 / 4`, proves the
+    general two-angle quadrature identity `E(a, b - π/2)² + E(a, b)² = 1`, and computes the exact
+    pairwise CHSH differences across `aspect1982`, `hensen2015`, `shalm2015`, and `giustina2015`
+    alongside `HensenBellTest` and `AspectBellTest` consistency. -/
+theorem bell_w30_singlet_five_sixth_turn_and_2015_triad_pairwise_shifts_matches_derived :
+    quantumCorrelation_singlet 0 (5 * Real.pi / 6) = Real.sqrt 3 / 2 ∧
+    (quantumCorrelation_singlet 0 (5 * Real.pi / 6)) ^ 2 = 3 / 4 ∧
+    (∀ a b : ℝ,
+      (quantumCorrelation_singlet a (b - Real.pi / 2)) ^ 2 +
+        (quantumCorrelation_singlet a b) ^ 2 = 1) ∧
+    (hensen2015.value : ℝ) - shalm2015.value = 1 / 20 ∧
+    (shalm2015.value : ℝ) - giustina2015.value = 1 / 100 ∧
+    (hensen2015.value : ℝ) - giustina2015.value = 3 / 50 ∧
+    (aspect1982.value : ℝ) - hensen2015.value = 7 / 25 ∧
+    TestablePrediction.isConsistent (alpha := HensenBellTest) ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) := by
+  have h56 : quantumCorrelation_singlet 0 (5 * Real.pi / 6) = Real.sqrt 3 / 2 := by
+    unfold quantumCorrelation_singlet
+    rw [show (0 : ℝ) - 5 * Real.pi / 6 = -(Real.pi - Real.pi / 6) by ring,
+      Real.cos_neg, Real.cos_pi_sub, Real.cos_pi_div_six, neg_neg]
+  refine ⟨h56,
+    by rw [h56, div_pow, Real.sq_sqrt (by norm_num)]; norm_num,
+    ?_,
+    by simp [hensen2015, shalm2015]; norm_num,
+    by simp [shalm2015, giustina2015]; norm_num,
+    by simp [hensen2015, giustina2015]; norm_num,
+    by simp [aspect1982, hensen2015]; norm_num,
+    hensenBellTest_consistent,
+    aspectBellTest_consistent⟩
+  intro a b
+  unfold quantumCorrelation_singlet
+  rw [show a - (b - Real.pi / 2) = Real.pi / 2 - (b - a) by ring,
+    show a - b = -(b - a) by ring, Real.cos_pi_div_two_sub, Real.cos_neg]
+  nlinarith [Real.sin_sq_add_cos_sq (b - a)]
+
+/-- **Derived multi-σ LHV lower-edge clearances (`21/8`, `54/25`, `201/100`, `101/50`) and refutation of `[0, 11/5]` across all four Bell experiments.**
+    Proves that the 5σ lower edge of `aspect1982` (`21/8`), the 2σ lower edge of `giustina2015` (`54/25`),
+    the 4σ lower edge of `shalm2015` (`201/100`), and the 2σ lower edge of `hensen2015` (`101/50`)
+    all strictly exceed the classical LHV ceiling `2`, and certifies that all three 2015
+    loophole-free experiments refute the sub-`11/5` (`2.20`) interval `Set.Icc 0 (11 / 5)`. -/
+theorem bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_derived :
+    (aspect1982.value : ℝ) - 5 * aspect1982.uncertainty = 21 / 8 ∧
+    (giustina2015.value : ℝ) - 2 * giustina2015.uncertainty = 54 / 25 ∧
+    (shalm2015.value : ℝ) - 4 * shalm2015.uncertainty = 201 / 100 ∧
+    (hensen2015.value : ℝ) - 2 * hensen2015.uncertainty = 101 / 50 ∧
+    (2 : ℝ) < (shalm2015.value : ℝ) - 4 * shalm2015.uncertainty ∧
+    (2 : ℝ) < (hensen2015.value : ℝ) - 2 * hensen2015.uncertainty ∧
+    ¬ hensen2015.consistentWith (Set.Icc 0 (11 / 5)) ∧
+    ¬ giustina2015.consistentWith (Set.Icc 0 (11 / 5)) ∧
+    ¬ shalm2015.consistentWith (Set.Icc 0 (11 / 5)) := by
+  refine ⟨by simp [aspect1982]; norm_num,
+    by simp [giustina2015]; norm_num,
+    by simp [shalm2015]; norm_num,
+    by simp [hensen2015]; norm_num,
+    by simp [shalm2015]; norm_num,
+    by simp [hensen2015]; norm_num,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [hensen2015] at hv,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [giustina2015] at hv,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [shalm2015] at hv⟩
+
 #check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 #check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
 #check bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
@@ -1063,6 +1124,8 @@ theorem bell_w26_popescu_rohrlich_headroom_and_loophole_free_overlap_matches_der
 #check bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived
 #check bell_w26_singlet_shift_invariance_sixth_turn_and_3sigma_lhv_clearance_matches_derived
 #check bell_w26_popescu_rohrlich_headroom_and_loophole_free_overlap_matches_derived
+#check bell_w30_singlet_five_sixth_turn_and_2015_triad_pairwise_shifts_matches_derived
+#check bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_derived
 assert_pure_kernel singlet_correlation_matches_derived
 assert_pure_kernel chsh_tsirelson_matches_derived
 assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
@@ -1077,6 +1140,9 @@ assert_pure_kernel bell_w22_singlet_angle_reflection_half_turn_and_1sigma_interv
 assert_pure_kernel bell_w22_relative_lhv_excess_fraction_and_five_halves_threshold_matches_derived
 assert_pure_kernel bell_w26_singlet_shift_invariance_sixth_turn_and_3sigma_lhv_clearance_matches_derived
 assert_pure_kernel bell_w26_popescu_rohrlich_headroom_and_loophole_free_overlap_matches_derived
+assert_pure_kernel bell_w30_singlet_five_sixth_turn_and_2015_triad_pairwise_shifts_matches_derived
+assert_pure_kernel bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_derived
 
 end PhysProof
+
 

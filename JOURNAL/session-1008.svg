@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg1008" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="50%" stop-color="#0e172a"/>
+      <stop offset="100%" stop-color="#09131c"/>
+    </linearGradient>
+    <linearGradient id="accent1008" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg1008)"/>
+  <rect x="40" y="40" width="1120" height="550" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <rect x="40" y="40" width="1120" height="6" rx="3" fill="url(#accent1008)"/>
+
+  <text x="80" y="105" fill="#38bdf8" font-family="monospace" font-size="20" font-weight="bold">SESSION 1008 · EXPERIMENTAL VALIDATION DERIVATIONS · WAVE 30</text>
+  <text x="80" y="152" fill="#f8fafc" font-family="sans-serif" font-size="36" font-weight="bold">2,103 Pure-Kernel Derived Bounds · 77.5% of Modules at 15+ Depth</text>
+  <text x="80" y="190" fill="#94a3b8" font-family="sans-serif" font-size="19">+64 symbolic-to-interval *_matches_derived theorems across 32 derived=14 validation modules (14 → 16)</text>
+
+  <!-- 4 Worker Cards -->
+  <g transform="translate(80, 225)">
+    <rect width="245" height="195" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#10b981" font-family="monospace" font-size="15" font-weight="bold">WORKER 1 · 8 FILES</text>
+    <text x="20" y="62" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold">Page–Wootters &amp; Bell/CP</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="monospace" font-size="12">PWConditioning / ClockPOVM</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="monospace" font-size="12">PWFiniteWindow / BellTest</text>
+    <text x="20" y="130" fill="#cbd5e1" font-family="monospace" font-size="12">CHSHLoopholeFree / CPViolation</text>
+    <text x="20" y="150" fill="#cbd5e1" font-family="monospace" font-size="12">Neutrino / ChargeAndUnitarity</text>
+    <text x="20" y="176" fill="#34d399" font-family="monospace" font-size="14" font-weight="bold">+16 theorems (14 → 16)</text>
+  </g>
+
+  <g transform="translate(345, 225)">
+    <rect width="245" height="195" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">WORKER 2 · 8 FILES</text>
+    <text x="20" y="62" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold">QED &amp; Hydrogen</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="monospace" font-size="12">ElectronGMinus2 / MuonGMinus2</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="monospace" font-size="12">Glueball / HydrogenDiracEncl</text>
+    <text x="20" y="130" fill="#cbd5e1" font-family="monospace" font-size="12">HydrogenRecoilEncl / RecoilTest</text>
+    <text x="20" y="150" fill="#cbd5e1" font-family="monospace" font-size="12">HydrogenSpectrum / LambShift</text>
+    <text x="20" y="176" fill="#38bdf8" font-family="monospace" font-size="14" font-weight="bold">+16 theorems (14 → 16)</text>
+  </g>
+
+  <g transform="translate(610, 225)">
+    <rect width="245" height="195" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#a855f7" font-family="monospace" font-size="15" font-weight="bold">WORKER 3 · 8 FILES</text>
+    <text x="20" y="62" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold">QG &amp; Aharonov–Bohm</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="monospace" font-size="12">MyrheimMeyer / MMHighDim</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="monospace" font-size="12">SpinNetwork / AharonovBohmTest</text>
+    <text x="20" y="130" fill="#cbd5e1" font-family="monospace" font-size="12">ABInterference / ABVisibility</text>
+    <text x="20" y="150" fill="#cbd5e1" font-family="monospace" font-size="12">ABPhaseChannel / LocalDetection</text>
+    <text x="20" y="176" fill="#c084fc" font-family="monospace" font-size="14" font-weight="bold">+16 theorems (14 → 16)</text>
+  </g>
+
+  <g transform="translate(875, 225)">
+    <rect width="245" height="195" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="20" y="34" fill="#f59e0b" font-family="monospace" font-size="15" font-weight="bold">WORKER 4 · 8 FILES</text>
+    <text x="20" y="62" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold">Quantum Darwinism</text>
+    <text x="20" y="90" fill="#cbd5e1" font-family="monospace" font-size="12">QuantumDarwinism / GHZBipart</text>
+    <text x="20" y="110" fill="#cbd5e1" font-family="monospace" font-size="12">QDBranchingB / QDBiseparable</text>
+    <text x="20" y="130" fill="#cbd5e1" font-family="monospace" font-size="12">QDDensityWitness / RepeatedWit</text>
+    <text x="20" y="150" fill="#cbd5e1" font-family="monospace" font-size="12">QDReadout / AttemptedTrials</text>
+    <text x="20" y="176" fill="#fbbf24" font-family="monospace" font-size="14" font-weight="bold">+16 theorems (14 → 16)</text>
+  </g>
+
+  <!-- Footer Metrics Bar -->
+  <rect x="80" y="450" width="1040" height="105" rx="12" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <text x="110" y="488" fill="#10b981" font-family="monospace" font-size="24" font-weight="bold">2,039 → 2,103 (+64)</text>
+  <text x="110" y="518" fill="#94a3b8" font-family="sans-serif" font-size="15">Pure-kernel *_matches_derived bounds</text>
+
+  <text x="455" y="488" fill="#38bdf8" font-family="monospace" font-size="24" font-weight="bold">107 / 138 (77.5% ≥ 15)</text>
+  <text x="455" y="518" fill="#94a3b8" font-family="sans-serif" font-size="15">31 at 14 · 43 at 15 · 64 at 16 (100% ≥ 14)</text>
+
+  <text x="820" y="488" fill="#a855f7" font-family="monospace" font-size="24" font-weight="bold">365 / 365 Trails</text>
+  <text x="820" y="518" fill="#94a3b8" font-family="sans-serif" font-size="15">91 derivation trails · 0 sorry · 2 axioms</text>
+</svg>

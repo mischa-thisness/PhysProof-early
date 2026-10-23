@@ -1338,6 +1338,73 @@ theorem mm_hi_s1004_normalized_interval_enclosures_and_step_factor_deficits_matc
 assert_pure_kernel mm_hi_s1004_cumulative_reciprocal_sums_and_four_step_telescoping_matches_derived
 assert_pure_kernel mm_hi_s1004_normalized_interval_enclosures_and_step_factor_deficits_matches_derived
 
+/-- **Derived high-dimensional expected 2-chain benchmarks and equal-cardinality scaling ratios.**
+    Evaluates `mm_w5_expectedTwoChains d` at the reciprocal-denominator cardinalities for
+    `d = 5, 6, 7, 8` (`224`, `840`, `3168`, `12012`), and proves the universal equal-cardinality
+    scaling laws `mm_w5_expectedTwoChains 5 n = (15 / 4) * mm_w5_expectedTwoChains 6 n` and
+    `mm_w5_expectedTwoChains 6 n = (132 / 35) * mm_w5_expectedTwoChains 7 n`, alongside
+    `MMRatioDim5Test` and `MMRatioDim6Test` consistency. -/
+theorem mm_hi_s1008_expected_two_chains_high_dim_benchmarks_and_ratios_matches_derived :
+    mm_w5_expectedTwoChains 5 224 = 224 ∧
+    mm_w5_expectedTwoChains 6 840 = 840 ∧
+    mm_w5_expectedTwoChains 7 3168 = 3168 ∧
+    mm_w5_expectedTwoChains 8 12012 = 12012 ∧
+    (∀ n : ℚ,
+      mm_w5_expectedTwoChains 5 n = (15 / 4) * mm_w5_expectedTwoChains 6 n ∧
+      mm_w5_expectedTwoChains 6 n = (132 / 35) * mm_w5_expectedTwoChains 7 n) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) := by
+  refine ⟨by norm_num [mm_w5_expectedTwoChains, mmRatio_five],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_six],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_seven],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_eight],
+          ?_, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent⟩
+  intro n
+  refine ⟨?_, ?_⟩
+  · unfold mm_w5_expectedTwoChains
+    rw [mmRatio_five, mmRatio_six]
+    ring
+  · unfold mm_w5_expectedTwoChains
+    rw [mmRatio_six, mmRatio_seven]
+    ring
+
+/-- **Derived high-dimensional adjacent step-factor differences and `d = 7` interval enclosures.**
+    Evaluates the adjacent step-factor decrements `g(5) - g(6) = 1 / 660` and
+    `g(6) - g(7) = 17 / 12012 = 17 * mmRatio 8`, encloses the unit-normalized `d = 7` ordering
+    fraction `3168 * v ∈ [984/1000, 1016/1000]` across `mm_ratio_dim7.interval`, and proves
+    `|v - 1 / 3168| ≤ 1 / 200000` on `mm_ratio_dim7.interval`, alongside `MMRatioDim7Test`
+    consistency. -/
+theorem mm_hi_s1008_normalized_dim7_enclosure_and_adjacent_step_differences_matches_derived :
+    mm_w5_stepFactor 5 - mm_w5_stepFactor 6 = 1 / 660 ∧
+    mm_w5_stepFactor 6 - mm_w5_stepFactor 7 = 17 / 12012 ∧
+    mm_w5_stepFactor 6 - mm_w5_stepFactor 7 = 17 * mmRatio 8 ∧
+    (∀ v ∈ mm_ratio_dim7.interval,
+      3168 * v ∈ Set.Icc (984 / 1000 : ℝ) (1016 / 1000)) ∧
+    (∀ v ∈ mm_ratio_dim7.interval,
+      |v - 1 / 3168| ≤ 1 / 200000) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor, mmRatio_eight],
+          ?_, ?_, mmRatioDim7Test_consistent⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    rw [Set.mem_Icc]
+    simp only [mm_ratio_dim7] at hv
+    push_cast at hv
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+  · intro v hv
+    rw [Measurement.interval, Set.mem_Icc] at hv
+    simp only [mm_ratio_dim7] at hv
+    push_cast at hv
+    rw [abs_le]
+    exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_hi_s1008_expected_two_chains_high_dim_benchmarks_and_ratios_matches_derived
+#check mm_hi_s1008_normalized_dim7_enclosure_and_adjacent_step_differences_matches_derived
+assert_pure_kernel mm_hi_s1008_expected_two_chains_high_dim_benchmarks_and_ratios_matches_derived
+assert_pure_kernel mm_hi_s1008_normalized_dim7_enclosure_and_adjacent_step_differences_matches_derived
+
 end PhysProof
 
 

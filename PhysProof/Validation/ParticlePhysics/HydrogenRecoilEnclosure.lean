@@ -611,6 +611,56 @@ theorem hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matche
     by dsimp [transition12]; linarith [h1.1, h2.2],
     by dsimp [transition12]; linarith [h1.2, h2.1]⟩
 
+/-- On `couplingBox x` and `massRatioBox rho`, proves the `6P` centroid binding
+    decompositions around `binding x rho 5 1` and `binding x rho 4 2`, proves
+    `transition26 x rho - 1 / 9 = (binding x rho 1 1 - 1 / 8) - ((binding x rho 5 1 + 2 * binding x rho 4 2) / 3 - 1 / 72)`,
+    and encloses the finite-mass `2S–6P` excess over `1/9` in
+    `[2013642122704 / 10 ^ 18, 2013642201712 / 10 ^ 18]`. -/
+theorem hrecoil_enc_w30_2s_6p_bohr_excess_and_6p_centroid_decomposition_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 =
+      binding x rho 5 1 - 2 * (binding x rho 5 1 - binding x rho 4 2) / 3 ∧
+    (binding x rho 5 1 + 2 * binding x rho 4 2) / 3 =
+      binding x rho 4 2 + (binding x rho 5 1 - binding x rho 4 2) / 3 ∧
+    transition26 x rho - 1 / 9 =
+      (binding x rho 1 1 - 1 / 8) -
+        ((binding x rho 5 1 + 2 * binding x rho 4 2) / 3 - 1 / 72) ∧
+    (2013642122704 / 1000000000000000000 : ℝ) ≤
+      transition26 x rho - 1 / 9 ∧
+    transition26 x rho - 1 / 9 ≤
+      (2013642201712 / 1000000000000000000 : ℝ) := by
+  have ht26 := hrecoil_enc_w18_centroid_2s6p_and_doublet_average_matches_derived x rho hx hr
+  refine ⟨by ring, by ring,
+    by unfold transition26; ring,
+    by linarith [ht26.2.2.1],
+    by linarith [ht26.2.2.2]⟩
+
+/-- On `couplingBox x` and `massRatioBox rho`, proves that the Ritz cascade sum
+    and transition-difference excesses over the Bohr `35/72` and `19/72` baselines
+    decompose into `(transition12 x rho - 3 / 8) ± (transition26 x rho - 1 / 9)`,
+    and encloses both excesses in explicit 18-digit rational intervals. -/
+theorem hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : massRatioBox rho) :
+    (transition12 x rho + transition26 x rho) - 35 / 72 =
+      (transition12 x rho - 3 / 8) + (transition26 x rho - 1 / 9) ∧
+    (transition12 x rho - transition26 x rho) - 19 / 72 =
+      (transition12 x rho - 3 / 8) - (transition26 x rho - 1 / 9) ∧
+    (6593444059018 / 1000000000000000000 : ℝ) ≤
+      (transition12 x rho + transition26 x rho) - 35 / 72 ∧
+    (transition12 x rho + transition26 x rho) - 35 / 72 ≤
+      (6593445003021 / 1000000000000000000 : ℝ) ∧
+    (2566159734602 / 1000000000000000000 : ℝ) ≤
+      (transition12 x rho - transition26 x rho) - 19 / 72 ∧
+    (transition12 x rho - transition26 x rho) - 19 / 72 ≤
+      (2566160678605 / 1000000000000000000 : ℝ) := by
+  have h12 := (hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matches_derived x rho hx hr).2.2.2
+  have h26 := (hrecoil_enc_w30_2s_6p_bohr_excess_and_6p_centroid_decomposition_matches_derived x rho hx hr).2.2.2
+  refine ⟨by ring, by ring,
+    by linarith [h12.2.1, h26.1],
+    by linarith [h12.2.2, h26.2],
+    by linarith [h12.2.1, h26.2],
+    by linarith [h12.2.2, h26.1]⟩
+
 #check transitionRatio_lt_dirac
 #check transitionRatio_bounds
 #check displayed_transition12_matches_derived
@@ -627,6 +677,8 @@ theorem hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matche
 #check hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived
 #check hrecoil_enc_w26_1s_6p3_transition_and_centroid_decomposition_matches_derived
 #check hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matches_derived
+#check hrecoil_enc_w30_2s_6p_bohr_excess_and_6p_centroid_decomposition_matches_derived
+#check hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived
 example : massRatioBox (1836152673426 / 1000000000 : ℝ) := by norm_num [massRatioBox]
 assert_pure_kernel transitionRatio_lt_dirac
 assert_pure_kernel transitionRatio_bounds
@@ -645,5 +697,7 @@ assert_pure_kernel hrecoil_enc_w22_individual_2s_6p_doublet_transitions_matches_
 assert_pure_kernel hrecoil_enc_w22_cascade_ratio_and_1s_6p_doublet_bounds_matches_derived
 assert_pure_kernel hrecoil_enc_w26_1s_6p3_transition_and_centroid_decomposition_matches_derived
 assert_pure_kernel hrecoil_enc_w26_transition_difference_ratio_and_1s_2s_bohr_excess_matches_derived
+assert_pure_kernel hrecoil_enc_w30_2s_6p_bohr_excess_and_6p_centroid_decomposition_matches_derived
+assert_pure_kernel hrecoil_enc_w30_cascade_sum_and_difference_bohr_excesses_matches_derived
 end PhysProof.CoulombFiniteMass
 

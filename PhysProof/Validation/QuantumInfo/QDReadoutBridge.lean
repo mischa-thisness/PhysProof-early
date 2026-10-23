@@ -733,6 +733,88 @@ theorem qd_ro_w26_center_lossy_outcomes_and_heterogeneous_retention_gap_matches_
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityA]
 
+/-- Evaluates the 1%-confused readout excess `(13769 - 6125√5) / 100000` of the setting-B center
+ensemble density over `heterogeneousEnsemble.toDensity`, the confused-readout headroom
+`(343 - 49√5) / 800` from `heterogeneousEnsemble.toDensity` to the ideal target density `targetB`,
+and the confused-readout span `(245 + 49√5) / 400` from `flippedTarget` to `boundaryDensity`,
+paired with `qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived :
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity -
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        heterogeneousEnsemble.toDensity =
+      (13769 - 6125 * Real.sqrt 5) / 100000 ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        (density targetB targetB_norm) -
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        heterogeneousEnsemble.toDensity =
+      (343 - 49 * Real.sqrt 5) / 800 ∧
+    yesProbability (confused (targetPOVM targetB targetB_norm) onePercent) boundaryDensity -
+      yesProbability (confused (targetPOVM targetB targetB_norm) onePercent)
+        (density flippedTarget flippedTarget_norm) =
+      (245 + 49 * Real.sqrt 5) / 400 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hc := qd_ro_w15_confused_interval_shift_and_band_matches_derived.2.1
+  have hh := qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived.1
+  have hb := qd_ro_w4_boundary_attains_sharp_confused_null_matches_derived.1
+  have he := endpoints_attained
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hc, hh]
+    ring
+  · rw [he.1, hh]
+    ring
+  · rw [hb, he.2]
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Evaluates the exact biased-retention probabilities of the ideal target density `targetB`
+(`9 / 10`) and the orthogonal `flippedTarget` density (`1 / 100`), together with the biased-retention
+headroom `26433 / 100000` from the setting-B center ensemble density to `targetB`, paired with
+`qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and
+`QDPhotonicObjectivityTestA`. -/
+theorem qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived :
+    retention (targetPOVM targetB targetB_norm) (density targetB targetB_norm) biasedRetention =
+      9 / 10 ∧
+    retention (targetPOVM targetB targetB_norm)
+      (density flippedTarget flippedTarget_norm) biasedRetention =
+      1 / 100 ∧
+    retention (targetPOVM targetB targetB_norm) (density targetB targetB_norm) biasedRetention -
+      retention (targetPOVM targetB targetB_norm)
+        (intervalEnsemble (qdPhotonicBranchingFidelityB.value : ℝ)
+          qd_den_w7_centerMem).toDensity biasedRetention =
+      26433 / 100000 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hideal :
+      retention (targetPOVM targetB targetB_norm) (density targetB targetB_norm) biasedRetention =
+        9 / 10 := by
+    rw [retention_eq]
+    change biasedRetention.yes * acceptance targetB targetB_norm (density targetB targetB_norm) +
+      biasedRetention.no * (1 - acceptance targetB targetB_norm (density targetB targetB_norm)) = _
+    rw [acceptance_pure, ideal_target_above_cut_ceiling.1]
+    norm_num [biasedRetention]
+  have hflip :
+      retention (targetPOVM targetB targetB_norm)
+        (density flippedTarget flippedTarget_norm) biasedRetention =
+        1 / 100 := by
+    rw [retention_eq]
+    change biasedRetention.yes *
+        acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm) +
+      biasedRetention.no *
+        (1 - acceptance targetB targetB_norm (density flippedTarget flippedTarget_norm)) = _
+    rw [flipped_target_zero_acceptance]
+    norm_num [biasedRetention]
+  have hc := qd_ro_w18_interval_biased_retention_band_and_center_matches_derived.2.1
+  refine ⟨hideal, hflip, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [hideal, hc]
+    norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check one_percent_false_positive
 #check selection_false_positive_control
 #check qd_noisy_readout_separation_matches_derived
@@ -749,6 +831,8 @@ theorem qd_ro_w26_center_lossy_outcomes_and_heterogeneous_retention_gap_matches_
 #check qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived
 #check qd_ro_w26_boundary_vs_center_confused_readout_and_ideal_headroom_matches_derived
 #check qd_ro_w26_center_lossy_outcomes_and_heterogeneous_retention_gap_matches_derived
+#check qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived
+#check qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived
 example : cutCeiling < (99 / 100 : ℝ) :=
   qd_ro_w7_retained_bias_and_loss_outcomes_matches_derived.2.1
 assert_pure_kernel one_percent_uniform
@@ -775,4 +859,6 @@ assert_pure_kernel qd_ro_w22_center_confused_readout_vs_endpoints_and_sum_matche
 assert_pure_kernel qd_ro_w22_boundary_vs_heterogeneous_biased_retention_gap_matches_derived
 assert_pure_kernel qd_ro_w26_boundary_vs_center_confused_readout_and_ideal_headroom_matches_derived
 assert_pure_kernel qd_ro_w26_center_lossy_outcomes_and_heterogeneous_retention_gap_matches_derived
+assert_pure_kernel qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived
+assert_pure_kernel qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived
 end PhysProof.Validation.QDReadoutBridge

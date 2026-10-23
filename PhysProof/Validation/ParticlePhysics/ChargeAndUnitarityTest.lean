@@ -1073,6 +1073,67 @@ theorem charge_unitarity_w26_ckm_direct_3sigma_window_and_lep_overlap_witness_ma
    ckmDirectRow1Test_consistent,
    neutrinoCountCorrectedTest_consistent⟩
 
+/-- **Derived per-generation `[U(1)_Y]³` cubic (`-2/9` left and right) and `[SU(3)_c]² U(1)_Y` mixed gauge anomaly cancellation and exact 2σ neutrality intervals.**
+    Proves that both the left-handed (`3 × 2 Y(Q_L)³ + 2 Y(L_L)³`) and right-handed
+    (`3 Y(u_R)³ + 3 Y(d_R)³ + Y(e_R)³`) cubic hypercharge sums equal `-2/9` so their chiral
+    difference vanishes, that the mixed colour-hypercharge anomaly `2 Y(Q_L) - (Y(u_R) + Y(d_R))`
+    vanishes, and locks the exact 2σ endpoints of `neutron_charge` (`[-9/5, 7/5]`) and
+    `matter_neutrality` (`[-23/10, 21/10]`) alongside `NeutronChargeTest` and `MatterNeutralityTest` consistency. -/
+theorem charge_unitarity_w30_cubic_hypercharge_anomaly_and_neutrality_2sigma_windows_matches_derived :
+    3 * 2 * (hypercharge .quarkDoubletL) ^ 3 + 2 * (hypercharge .leptonDoubletL) ^ 3 = -(2 / 9) ∧
+    3 * (hypercharge .upQuarkR) ^ 3 + 3 * (hypercharge .downQuarkR) ^ 3 +
+      (hypercharge .electronR) ^ 3 = -(2 / 9) ∧
+    (3 * 2 * (hypercharge .quarkDoubletL) ^ 3 + 2 * (hypercharge .leptonDoubletL) ^ 3) -
+      (3 * (hypercharge .upQuarkR) ^ 3 + 3 * (hypercharge .downQuarkR) ^ 3 +
+        (hypercharge .electronR) ^ 3) = 0 ∧
+    2 * hypercharge .quarkDoubletL - (hypercharge .upQuarkR + hypercharge .downQuarkR) = 0 ∧
+    (neutron_charge.value : ℝ) - 2 * neutron_charge.uncertainty = -(9 / 5) ∧
+    (neutron_charge.value : ℝ) + 2 * neutron_charge.uncertainty = 7 / 5 ∧
+    (matter_neutrality.value : ℝ) - 2 * matter_neutrality.uncertainty = -(23 / 10) ∧
+    (matter_neutrality.value : ℝ) + 2 * matter_neutrality.uncertainty = 21 / 10 ∧
+    TestablePrediction.isConsistent (alpha := NeutronChargeTest) ∧
+    TestablePrediction.isConsistent (alpha := MatterNeutralityTest) :=
+  ⟨by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by norm_num [hypercharge],
+   by simp [neutron_charge]; norm_num,
+   by simp [neutron_charge]; norm_num,
+   by simp [matter_neutrality]; norm_num,
+   by simp [matter_neutrality]; norm_num,
+   neutronChargeTest_consistent,
+   matterNeutralityTest_consistent⟩
+
+/-- **Derived direct-to-global CKM row-1 deficit ratio `640000 / 6831 ∈ [93, 94]`, corrected LEP 2σ window `[5963/2000, 30111/10000]`, and refutation of `[12/5, 13/5]`.**
+    Proves that the ratio of the direct CKM row-1 deficit `1 - ckm_row1_direct_sum.value` to the
+    unitarity-fit deficit `1 - ckm_row1_sum_sq.value` equals `640000 / 6831 ∈ [93, 94]`, computes
+    the exact 2σ endpoints of `neutrino_generations_lep_corrected`, and refutes `Set.Icc (12 / 5) (13 / 5)`
+    alongside `CKMDirectRow1Test` and `NeutrinoCountCorrectedTest` consistency. -/
+theorem charge_unitarity_w30_ckm_direct_vs_fit_deficit_ratio_and_lep_corrected_2sigma_window_matches_derived :
+    (1 - (ckm_row1_direct_sum.value : ℝ)) / (1 - (ckm_row1_sum_sq.value : ℝ)) =
+      640000 / 6831 ∧
+    (1 - (ckm_row1_direct_sum.value : ℝ)) / (1 - (ckm_row1_sum_sq.value : ℝ)) ∈
+      Set.Icc (93 : ℝ) 94 ∧
+    (neutrino_generations_lep_corrected.value : ℝ) -
+      2 * neutrino_generations_lep_corrected.uncertainty = 5963 / 2000 ∧
+    (neutrino_generations_lep_corrected.value : ℝ) +
+      2 * neutrino_generations_lep_corrected.uncertainty = 30111 / 10000 ∧
+    ¬ neutrino_generations_lep_corrected.consistentWith (Set.Icc (12 / 5 : ℝ) (13 / 5)) ∧
+    TestablePrediction.isConsistent (alpha := CKMDirectRow1Test) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoCountCorrectedTest) :=
+  ⟨by simp [ckm_row1_direct_sum, ckm_row1_sum_sq]; norm_num,
+   by rw [Set.mem_Icc]; simp [ckm_row1_direct_sum, ckm_row1_sum_sq]; norm_num,
+   by simp [neutrino_generations_lep_corrected]; norm_num,
+   by simp [neutrino_generations_lep_corrected]; norm_num,
+   by
+     intro h
+     have hv := (Measurement.consistentWith_Icc_iff
+       neutrino_generations_lep_corrected (12 / 5) (13 / 5)).mp h
+     simp [neutrino_generations_lep_corrected] at hv
+     linarith [hv.2],
+   ckmDirectRow1Test_consistent,
+   neutrinoCountCorrectedTest_consistent⟩
+
 #check charge_unitarity_w6_beta_decay_charge_conservation_matches_derived
 #check charge_unitarity_w6_ckm_anomaly_and_lep_resolution_matches_derived
 #check charge_unitarity_w14_generation_anomaly_cancellation_and_neutrality_window_matches_derived
@@ -1083,6 +1144,8 @@ theorem charge_unitarity_w26_ckm_direct_3sigma_window_and_lep_overlap_witness_ma
 #check charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived
 #check charge_unitarity_w26_nucleon_isospin_charge_step_and_combined_neutrality_window_matches_derived
 #check charge_unitarity_w26_ckm_direct_3sigma_window_and_lep_overlap_witness_matches_derived
+#check charge_unitarity_w30_cubic_hypercharge_anomaly_and_neutrality_2sigma_windows_matches_derived
+#check charge_unitarity_w30_ckm_direct_vs_fit_deficit_ratio_and_lep_corrected_2sigma_window_matches_derived
 
 /-- Concrete instance (Core Principle 6): the derived neutron charge, cast to `ℝ`, is
     the real number `0`, and it sits in the PDG interval. -/
@@ -1144,6 +1207,8 @@ assert_no_sorry charge_unitarity_w22_hypercharge_cancellation_and_neutrality_bou
 assert_no_sorry charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived
 assert_no_sorry charge_unitarity_w26_nucleon_isospin_charge_step_and_combined_neutrality_window_matches_derived
 assert_no_sorry charge_unitarity_w26_ckm_direct_3sigma_window_and_lep_overlap_witness_matches_derived
+assert_no_sorry charge_unitarity_w30_cubic_hypercharge_anomaly_and_neutrality_2sigma_windows_matches_derived
+assert_no_sorry charge_unitarity_w30_ckm_direct_vs_fit_deficit_ratio_and_lep_corrected_2sigma_window_matches_derived
 assert_pure_kernel electricCharge_chirality_blind
 assert_pure_kernel neutronChargeSM_eq_zero
 assert_pure_kernel hydrogenChargeSM_eq_zero
@@ -1187,6 +1252,9 @@ assert_pure_kernel charge_unitarity_w22_hypercharge_cancellation_and_neutrality_
 assert_pure_kernel charge_unitarity_w22_lep_corrected_two_and_four_species_pulls_matches_derived
 assert_pure_kernel charge_unitarity_w26_nucleon_isospin_charge_step_and_combined_neutrality_window_matches_derived
 assert_pure_kernel charge_unitarity_w26_ckm_direct_3sigma_window_and_lep_overlap_witness_matches_derived
+assert_pure_kernel charge_unitarity_w30_cubic_hypercharge_anomaly_and_neutrality_2sigma_windows_matches_derived
+assert_pure_kernel charge_unitarity_w30_ckm_direct_vs_fit_deficit_ratio_and_lep_corrected_2sigma_window_matches_derived
 end PhysProof
 -- ============================================================
+
 

@@ -988,6 +988,91 @@ theorem eg2_w26_schwinger_vs_two_loop_gyromagnetic_shift_and_midpoint_matches_de
   rw [Set.mem_Icc]
   constructor <;> linarith [h2.1, h2.2]
 
+/-- **Derived 3-loop gyromagnetic increment `[294 × 10⁻¹⁰, 298 × 10⁻¹⁰]`, 1-loop
+    Schwinger `g`-factor window, and 3-loop post-Schwinger gyromagnetic shift.**
+    Proves `g(a_e^{(3)}) - g(a_e^{(2)}) = 2 C₃ (α/π)³`, encloses this 3-loop `g`-factor
+    increment in `[294 / 10 ^ 10, 298 / 10 ^ 10]`, encloses `g(α/(2π))` in
+    `[20023228 / 10 ^ 7, 20023230 / 10 ^ 7]`, proves `g(a_e^{(3)}) - g(α/(2π)) = 2 (a_e^{(3)} - α/(2π))`
+    with enclosure `[-36962 / 10 ^ 10, -34948 / 10 ^ 10]`, and conjoins
+    `ElectronGMinus2Test` consistency. -/
+theorem eg2_w30_three_loop_gyromagnetic_increment_and_schwinger_g_window_matches_derived :
+    eg2_electronGFactor eg2_w6_threeLoopSum -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      2 * ((eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3) ∧
+    eg2_electronGFactor eg2_w6_threeLoopSum -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (294 / 10 ^ 10 : ℝ) (298 / 10 ^ 10) ∧
+    eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) ∈
+      Set.Icc (20023228 / 10 ^ 7 : ℝ) (20023230 / 10 ^ 7) ∧
+    eg2_electronGFactor eg2_w6_threeLoopSum -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) =
+      2 * (eg2_w6_threeLoopSum - alphaCODATA2022 / (2 * Real.pi)) ∧
+    eg2_electronGFactor eg2_w6_threeLoopSum -
+      eg2_electronGFactor (alphaCODATA2022 / (2 * Real.pi)) ∈
+      Set.Icc (-36962 / 10 ^ 10 : ℝ) (-34948 / 10 ^ 10) ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) := by
+  have hc3_eq :=
+    eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived.1
+  have hc3 := Set.mem_Icc.mp
+    eg2_w14_three_loop_increment_and_fine_structure_ratio_matches_derived.2.1
+  have h1 := schwinger_term_in_band
+  have h3 := Set.mem_Icc.mp
+    eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived.2.1
+  have hinc :
+      eg2_electronGFactor eg2_w6_threeLoopSum -
+        eg2_electronGFactor
+          (alphaCODATA2022 / (2 * Real.pi) +
+            (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+        2 * ((eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3) := by
+    unfold eg2_electronGFactor eg2_w6_threeLoopSum; ring
+  refine ⟨hinc, ?_, ?_, by unfold eg2_electronGFactor; ring, ?_,
+    electronGMinus2Test_consistent⟩
+  · rw [Set.mem_Icc, hinc]
+    constructor <;> linarith [hc3.1, hc3.2, hc3_eq]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h1.1, h1.2]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h3.1, h3.2, h1.1, h1.2]
+
+/-- **Derived 5-loop QED post-2-loop residual `[1448161 × 10⁻¹⁴, 1498161 × 10⁻¹⁴]`,
+    additive 3-loop + post-3-loop decomposition, and 1σ / 4σ separation-overlap identities.**
+    Proves `a_e^QED - a_e^{(2)} = C₃ (α/π)³ + (a_e^QED - a_e^{(3)})`, encloses
+    `a_e^QED - a_e^{(2)}` in `[1448161 / 10 ^ 14, 1498161 / 10 ^ 14]`, evaluates the
+    exact 1σ gap `66 / 10 ^ 14` and 4σ overlap width `42 / 10 ^ 14` between Fan 2023
+    and 5-loop QED, and conjoins `electron_ae_consistent_with_qed_bound`. -/
+theorem eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_derived :
+    (electron_ae_qed.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 +
+        ((electron_ae_qed.value : ℝ) - eg2_w6_threeLoopSum) ∧
+    (electron_ae_qed.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (1448161 / 10 ^ 14 : ℝ) (1498161 / 10 ^ 14) ∧
+    ((electron_ae_qed.value : ℝ) - electron_ae_qed.uncertainty) -
+      ((electron_ae_measured.value : ℝ) + electron_ae_measured.uncertainty) =
+      66 / 10 ^ 14 ∧
+    ((electron_ae_measured.value : ℝ) + 4 * electron_ae_measured.uncertainty) -
+      ((electron_ae_qed.value : ℝ) - 4 * electron_ae_qed.uncertainty) =
+      42 / 10 ^ 14 ∧
+    electron_ae_measured.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000)) := by
+  have h2 := two_loop_sum_in_band
+  have hq : (electron_ae_qed.value : ℝ) = 115965218161 / 10 ^ 14 := by
+    simp [electron_ae_qed]; norm_num
+  refine ⟨by unfold eg2_w6_threeLoopSum; ring, ?_,
+    by simp [electron_ae_qed, electron_ae_measured]; norm_num,
+    by simp [electron_ae_qed, electron_ae_measured]; norm_num,
+    electron_ae_consistent_with_qed_bound⟩
+  rw [Set.mem_Icc, hq]
+  constructor <;> linarith [h2.1, h2.2]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -1013,6 +1098,8 @@ theorem eg2_w26_schwinger_vs_two_loop_gyromagnetic_shift_and_midpoint_matches_de
 #check eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived
 #check eg2_w26_five_loop_post_three_loop_residual_and_gyromagnetic_gap_matches_derived
 #check eg2_w26_schwinger_vs_two_loop_gyromagnetic_shift_and_midpoint_matches_derived
+#check eg2_w30_three_loop_gyromagnetic_increment_and_schwinger_g_window_matches_derived
+#check eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
@@ -1028,6 +1115,8 @@ assert_pure_kernel eg2_w22_measured_three_loop_residual_and_gyromagnetic_gap_mat
 assert_pure_kernel eg2_w22_two_sigma_gap_three_sigma_overlap_and_laporta_excess_matches_derived
 assert_pure_kernel eg2_w26_five_loop_post_three_loop_residual_and_gyromagnetic_gap_matches_derived
 assert_pure_kernel eg2_w26_schwinger_vs_two_loop_gyromagnetic_shift_and_midpoint_matches_derived
+assert_pure_kernel eg2_w30_three_loop_gyromagnetic_increment_and_schwinger_g_window_matches_derived
+assert_pure_kernel eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_derived
 
 end PhysProof
 

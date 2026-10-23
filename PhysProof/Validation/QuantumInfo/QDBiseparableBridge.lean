@@ -631,6 +631,71 @@ theorem qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_ma
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityB]
 
+/-- Evaluates the exact radical excesses of setting A's central fidelity (`(593 - 125√5) / 2000`)
+and the inter-setting midpoint fidelity (`(437 - 125√5) / 2000`) above the equal-weight
+heterogeneous cut-product ensemble `(9 + √5) / 16`, evaluates the component fidelity sum
+`(9 + √5) / 8` of `mixedState 0` and `mixedState 1`, and pairs with `qdPhotonicBranchingFidelityA`
+1σ consistency `[857/1000, 861/1000]` and `QDPhotonicObjectivityTestA`. -/
+theorem qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived :
+    (qdPhotonicBranchingFidelityA.value : ℝ) -
+      GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 / 2 : ℝ)) mixedState =
+      (593 - 125 * Real.sqrt 5) / 2000 ∧
+    ((qdPhotonicBranchingFidelityA.value : ℝ) +
+      (qdPhotonicBranchingFidelityB.value : ℝ)) / 2 -
+      GHZFidelityWitness.ensembleFidelity targetB (fun _ : Fin 2 => (1 / 2 : ℝ)) mixedState =
+      (437 - 125 * Real.sqrt 5) / 2000 ∧
+    GHZFidelityWitness.pureFidelity targetB (mixedState 0) +
+      GHZFidelityWitness.pureFidelity targetB (mixedState 1) =
+      (9 + Real.sqrt 5) / 8 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  have hm0 := qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived.2.1
+  have hm1 := qd_bis_w4_mixed_cut_component_fidelities_and_midpoint_matches_derived.2.2.1
+  have hhet := qd_heterogeneous_cut_ensemble_matches_derived.1
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · rw [hhet]
+    norm_num [qdPhotonicBranchingFidelityA]
+    ring
+  · rw [hhet]
+    norm_num [qdPhotonicBranchingFidelityA, qdPhotonicBranchingFidelityB]
+    ring
+  · rw [hm0, hm1]
+    unfold cutCeiling
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
+/-- Lower-bounds the unit-fidelity deficit `1 - pureFidelity ≥ (3 - √5) / 8` of any normalized
+nontrivial-cut product state below unit `targetB` self-fidelity, evaluates the excesses of setting
+B's (`199 / 1000`) and setting A's (`357 / 1000`) lower 1σ endpoints above `|000000⟩`, and pairs
+with `qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived
+    (S : NontrivialCut 6) (x : LeftSpace S.val) (y : RightSpace S.val)
+    (hx : ‖x‖ = 1) (hy : ‖y‖ = 1) :
+    (3 - Real.sqrt 5) / 8 ≤
+      1 - GHZFidelityWitness.pureFidelity targetB (cutProduct S.val x y) ∧
+    ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) -
+      GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) =
+      199 / 1000 ∧
+    ((qdPhotonicBranchingFidelityA.value : ℝ) - qdPhotonicBranchingFidelityA.uncertainty) -
+      GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) =
+      357 / 1000 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hcut := targetB_all_cut_product_bound S x y hx hy
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · have hcomp : 1 - cutCeiling = (3 - Real.sqrt 5) / 8 := by
+      unfold cutCeiling
+      ring
+    linarith [hcut, hcomp]
+  · rw [zero_product_fidelity]
+    norm_num [qdPhotonicBranchingFidelityB]
+  · rw [zero_product_fidelity]
+    norm_num [qdPhotonicBranchingFidelityA]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
 #check branchingVector_eq_targetB
 #check targetB_biseparable_bound
 #check qd_all_cut_ceiling_and_interval_matches_derived
@@ -647,6 +712,8 @@ theorem qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_ma
 #check qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived
 #check qd_bis_w26_mixed_state_unit_deficits_and_sum_matches_derived
 #check qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_matches_derived
+#check qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived
+#check qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived
 example :
     GHZFidelityWitness.pureFidelity targetB (zeroVector (Fin 6)) ∈
       TestablePrediction.theoreticalBound QDPhotonicObjectivityTestB :=
@@ -679,5 +746,7 @@ assert_pure_kernel qd_bis_w22_mixed_state_fidelity_span_and_midpoint_identity_ma
 assert_pure_kernel qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived
 assert_pure_kernel qd_bis_w26_mixed_state_unit_deficits_and_sum_matches_derived
 assert_pure_kernel qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_matches_derived
+assert_pure_kernel qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived
+assert_pure_kernel qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived
 
 end PhysProof.Validation.QDBiseparableBridge

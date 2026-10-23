@@ -568,5 +568,62 @@ theorem ab_test_s1004_squared_phase_ratio_interval_enclosure_and_span_matches_de
 assert_pure_kernel ab_test_s1004_integer_fluxon_scaling_homomorphism_and_step_increment_matches_derived
 assert_pure_kernel ab_test_s1004_squared_phase_ratio_interval_enclosure_and_span_matches_derived
 
+/-- **Derived integer-fluxon phase second difference and symmetric midpoint identity.**
+    Proves that for any integer fluxon counts `n m : ℤ` and non-zero `e ℏ : ℝ`, the second
+    finite difference of the normalized electron Aharonov–Bohm phase across `n - 1, n, n + 1`
+    vanishes identically and the symmetric sum across `n + m` and `n - m` equals twice the
+    `n`-fluxon phase scaled by `aharonov_bohm_phase_ratio.value = 1`, alongside
+    `AharonovBohmTest` consistency. -/
+theorem ab_test_s1008_fluxon_second_difference_and_symmetric_midpoint_matches_derived
+    (n m : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    ((e / ℏ) * (((n + 1 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi -
+      2 * (((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) +
+      ((e / ℏ) * (((n - 1 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi = 0 ∧
+    ((e / ℏ) * (((n + m : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi +
+      ((e / ℏ) * (((n - m : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi =
+      2 * (((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) *
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [ab_phase_n_fluxons (n + 1) e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ,
+      ab_phase_n_fluxons (n - 1) e ℏ he hℏ]
+    push_cast
+    field_simp
+    ring
+  · rw [ab_phase_n_fluxons (n + m) e ℏ he hℏ, ab_phase_n_fluxons (n - m) e ℏ he hℏ,
+      ab_phase_n_fluxons n e ℏ he hℏ, aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+    ring
+
+/-- **Derived squared Shapiro-to-fluxon ratio, 1σ midpoint identity, and quadratic deviation bound.**
+    Evaluates `(shapiroStepMicroVolt / fluxQuantumFemtoWeber) ^ 2 = 100 * aharonov_bohm_phase_ratio.value`,
+    recovers the central value as the exact midpoint of the `1σ` interval endpoints, and proves
+    `(v - 1) ^ 2 ≤ 9 / 10000` for every `v ∈ aharonov_bohm_phase_ratio.interval`, alongside
+    `AharonovBohmTest` consistency. -/
+theorem ab_test_s1008_quadratic_deviation_bound_and_shapiro_flux_ratio_matches_derived :
+    (shapiroStepMicroVolt / fluxQuantumFemtoWeber) ^ 2 =
+      100 * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (((aharonov_bohm_phase_ratio.value : ℝ) - aharonov_bohm_phase_ratio.uncertainty) +
+      ((aharonov_bohm_phase_ratio.value : ℝ) + aharonov_bohm_phase_ratio.uncertainty)) / 2 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (∀ v ∈ aharonov_bohm_phase_ratio.interval, (v - 1) ^ 2 ≤ 9 / 10000) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨by unfold shapiroStepMicroVolt fluxQuantumFemtoWeber;
+             rw [aharonov_bohm_phase_ratio_value]; norm_num,
+          by ring,
+          ?_, aharonovBohmTest_consistent⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  simp only [aharonov_bohm_phase_ratio] at hv
+  push_cast at hv
+  nlinarith [hv.1, hv.2]
+
+#check ab_test_s1008_fluxon_second_difference_and_symmetric_midpoint_matches_derived
+#check ab_test_s1008_quadratic_deviation_bound_and_shapiro_flux_ratio_matches_derived
+assert_pure_kernel ab_test_s1008_fluxon_second_difference_and_symmetric_midpoint_matches_derived
+assert_pure_kernel ab_test_s1008_quadratic_deviation_bound_and_shapiro_flux_ratio_matches_derived
+
 end PhysProof
 

@@ -981,6 +981,58 @@ theorem chsh_lf_w26_relative_lhv_excess_fractions_and_sub_225_storz_separation_m
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [giustina_chsh] at hv,
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [shalm_chsh] at hv⟩
 
+/-- **Derived visibility-squared midpoint convexity identity and `1/1000`-width central visibility brackets across all four loophole-free platforms.**
+    Proves the quadratic midpoint convexity relation
+    `(chsh_lf_w5_visibilitySq s₁ + chsh_lf_w5_visibilitySq s₂) / 2 - chsh_lf_w5_visibilitySq ((s₁ + s₂) / 2) = (s₁ - s₂)² / 32`,
+    and brackets `chsh_lf_w5_visibilitySq` in bilateral rational intervals of width `1/1000` across
+    `hensen_chsh` (`[732/1000, 733/1000]`), `shalm_chsh` (`[702/1000, 703/1000]`),
+    `giustina_chsh` (`[696/1000, 697/1000]`), and `storz_chsh` (`[538/1000, 539/1000]`),
+    alongside `HensenCHSHTest` and `StorzCHSHTest` consistency. -/
+theorem chsh_lf_w30_visibility_midpoint_convexity_and_fine_brackets_matches_derived :
+    (∀ s1 s2 : ℝ,
+      (chsh_lf_w5_visibilitySq s1 + chsh_lf_w5_visibilitySq s2) / 2 -
+        chsh_lf_w5_visibilitySq ((s1 + s2) / 2) = (s1 - s2) ^ 2 / 32) ∧
+    chsh_lf_w5_visibilitySq hensen_chsh.value ∈ Set.Icc (732 / 1000 : ℝ) (733 / 1000) ∧
+    chsh_lf_w5_visibilitySq shalm_chsh.value ∈ Set.Icc (702 / 1000 : ℝ) (703 / 1000) ∧
+    chsh_lf_w5_visibilitySq giustina_chsh.value ∈ Set.Icc (696 / 1000 : ℝ) (697 / 1000) ∧
+    chsh_lf_w5_visibilitySq storz_chsh.value ∈ Set.Icc (538 / 1000 : ℝ) (539 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := HensenCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) := by
+  refine ⟨fun s1 s2 => by unfold chsh_lf_w5_visibilitySq; ring,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [hensen_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [shalm_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [giustina_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [storz_chsh]; norm_num,
+    hensenCHSHTest_consistent,
+    storzCHSHTest_consistent⟩
+
+/-- **Derived multi-σ LHV lower-edge clearances (`101/50`, `201/100`, `54/25`), Storz 10σ window `[20417/10000, 21077/10000]`, and Hensen refutation of `[0, 11/5]`.**
+    Proves that the 2σ lower edge of `hensen_chsh` (`101/50`), 4σ lower edge of `shalm_chsh` (`201/100`),
+    2σ lower edge of `giustina_chsh` (`54/25`), and 10σ lower edge of `storz_chsh` (`20417/10000`)
+    all strictly exceed the classical LHV ceiling `2`, locks the 10σ upper edge of `storz_chsh`
+    (`21077/10000`), and certifies that `hensen_chsh` refutes `Set.Icc 0 (11 / 5)`. -/
+theorem chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_derived :
+    (hensen_chsh.value : ℝ) - 2 * hensen_chsh.uncertainty = 101 / 50 ∧
+    (shalm_chsh.value : ℝ) - 4 * shalm_chsh.uncertainty = 201 / 100 ∧
+    (giustina_chsh.value : ℝ) - 2 * giustina_chsh.uncertainty = 54 / 25 ∧
+    (storz_chsh.value : ℝ) - 10 * storz_chsh.uncertainty = 20417 / 10000 ∧
+    (storz_chsh.value : ℝ) + 10 * storz_chsh.uncertainty = 21077 / 10000 ∧
+    (2 : ℝ) < (hensen_chsh.value : ℝ) - 2 * hensen_chsh.uncertainty ∧
+    (2 : ℝ) < (shalm_chsh.value : ℝ) - 4 * shalm_chsh.uncertainty ∧
+    ¬ hensen_chsh.consistentWith (Set.Icc 0 (11 / 5)) ∧
+    TestablePrediction.isConsistent (alpha := ShalmCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaCHSHTest) := by
+  refine ⟨by simp [hensen_chsh]; norm_num,
+    by simp [shalm_chsh]; norm_num,
+    by simp [giustina_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by simp [hensen_chsh]; norm_num,
+    by simp [shalm_chsh]; norm_num,
+    by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [hensen_chsh] at hv,
+    shalmCHSHTest_consistent,
+    giustinaCHSHTest_consistent⟩
+
 #check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 #check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
 #check chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
@@ -993,6 +1045,8 @@ theorem chsh_lf_w26_relative_lhv_excess_fractions_and_sub_225_storz_separation_m
 #check chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived
 #check chsh_lf_w26_visibility_polarization_identity_and_2015_triad_overlap_matches_derived
 #check chsh_lf_w26_relative_lhv_excess_fractions_and_sub_225_storz_separation_matches_derived
+#check chsh_lf_w30_visibility_midpoint_convexity_and_fine_brackets_matches_derived
+#check chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_derived
 example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
   chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
 assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
@@ -1007,6 +1061,9 @@ assert_pure_kernel chsh_lf_w22_visibility_quadratic_scaling_and_pairwise_platfor
 assert_pure_kernel chsh_lf_w22_three_sigma_lhv_clearance_and_pr_box_headroom_matches_derived
 assert_pure_kernel chsh_lf_w26_visibility_polarization_identity_and_2015_triad_overlap_matches_derived
 assert_pure_kernel chsh_lf_w26_relative_lhv_excess_fractions_and_sub_225_storz_separation_matches_derived
+assert_pure_kernel chsh_lf_w30_visibility_midpoint_convexity_and_fine_brackets_matches_derived
+assert_pure_kernel chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_derived
 
 end PhysProof
+
 
