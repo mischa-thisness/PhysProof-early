@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T10:01:00.493799+00:00",
+  "generated": "2026-10-23T10:57:40.794942+00:00",
   "detectors": [
     {
       "key": "dimensional-homogeneity",
@@ -279,9 +279,47 @@
     "files_scanned_min": 899,
     "files_scanned_max": 899,
     "live_lean_files": 899,
-    "newest_lean_mtime": "2026-10-23T09:51:05.401066+00:00",
-    "stale_detectors": [],
-    "stale_reasons": {},
+    "newest_lean_mtime": "2026-10-23T10:47:46.560738+00:00",
+    "stale_detectors": [
+      "conjunct-independence",
+      "construction-tautology",
+      "dimensional-homogeneity",
+      "empirical-slack",
+      "kernel-trust",
+      "measurement-hygiene",
+      "orphan-premise",
+      "phantom-enforcement",
+      "unfalsifiable-prediction"
+    ],
+    "stale_reasons": {
+      "conjunct-independence": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "construction-tautology": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "dimensional-homogeneity": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "empirical-slack": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "kernel-trust": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "measurement-hygiene": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "orphan-premise": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "phantom-enforcement": [
+        "generated before the newest PhysProof .lean edit"
+      ],
+      "unfalsifiable-prediction": [
+        "generated before the newest PhysProof .lean edit"
+      ]
+    },
     "note": "`generated` on this file is when the nine reports were ADDED UP, not when they were produced. Read `oldest_generated` and `stale_detectors` before quoting the headline. The dashboard refresh helper runs `rigor-summary.py --refresh-stale`, which re-runs every detector whose inputs changed before adding up; a plain run re-reads the reports as they are."
   },
   "caveat": "total_findings sums heterogeneous detectors and is not a quality score; `actionable` (critical + high) is the number to read. See docs/RIGOR-DETECTORS.md.",

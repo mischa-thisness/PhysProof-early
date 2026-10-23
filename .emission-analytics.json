@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-23T04:24:22.719379",
+  "updated": "2026-10-23T04:58:12.360581",
   "trends": {
     "sessions_analyzed": 939,
     "max_session": 1008,
@@ -47,7 +47,7 @@
       0.026,
       0.025,
       0.026,
-      0.023
+      0.026
     ],
     "cognitive_trend": [
       0.816,
@@ -69,7 +69,7 @@
       0.804,
       0.787,
       0.771,
-      0.685
+      0.748
     ],
     "stuck_to_proved_rate": 0.011,
     "anomalies": [
@@ -97,8 +97,8 @@
       "Proved 11 pure-kernel declarations in PlanarPathLift.lean: right-action equivariance HorizontalAlong": 2
     },
     "latest_proved_avg": 0.0,
-    "latest_signal_avg": 0.023,
-    "latest_cognitive_avg": 0.685,
+    "latest_signal_avg": 0.026,
+    "latest_cognitive_avg": 0.748,
     "orphan_events": 391
   },
   "compliance": {
@@ -903,17 +903,17 @@
     },
     {
       "session_id": 1008,
-      "total_events": 57,
-      "cognitive_events": 0,
-      "manual_events": 0,
+      "total_events": 167,
+      "cognitive_events": 8,
+      "manual_events": 5,
       "retro_events": 0,
-      "auto_events": 45,
-      "lifecycle_events": 12,
+      "auto_events": 146,
+      "lifecycle_events": 13,
       "proved": 0,
       "stuck": 0,
       "errors": 0,
-      "signal_ratio": 0.0,
-      "cognitive_ratio": 0,
+      "signal_ratio": 0.03,
+      "cognitive_ratio": 0.625,
       "stuck_to_proved": 0,
       "stuck_total": 0
     }
