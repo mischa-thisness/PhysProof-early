@@ -540,7 +540,7 @@
       "date": "2026-10-13",
       "claim": "Every normalized finite complex state with nonnegative fixed spectral energies, positive hbar, nonnegative time and an evolved state orthogonal to its initial state obeys pi*hbar/2 <= mean(E)*t. A balanced two-level state attains equality, and its exact pi/2 coefficient lies in the stored rounding interval.",
       "inputs_note": "The finite spectral evolution, normalization and energy assumptions specify the mathematical model. The recorded coefficient and rounding interval are external inputs to the comparison: this row is a theoretical reference, not an apparatus observation.",
-      "limits": "This finite-state result does not retire the opaque general-carrier Margolus-Levitin axiom or cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation.",
+      "limits": "Correction 2026-10-23: the general-carrier Margolus-Levitin bound is now a theorem (margolus_levitin_action_lower_bound_axiom, historical name retained, proved 2026-10-22 from a spectral probability measure in PhysProof/Analysis/MargolusLevitinBound.lean); this finite-state result remains a separate finite-spectrum derivation and retires nothing by itself. It does not cover general driven, open or infinite-spectrum dynamics. Exact membership in the stored interval is an arithmetic comparison, not a new observation or independent experimental validation.",
       "steps": [
         {
           "file": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
