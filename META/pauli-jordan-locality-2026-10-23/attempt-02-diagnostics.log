@@ -1,0 +1,41 @@
+Building PhysProof.Physics.QFT.FreeField.PauliJordan (41s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:132:2: Type mismatch
+  Eq.symm (MassShellLorentz.shell_shellMap m hm (MassShellLorentz.transposeLorentz Λ) p)
+has type
+  (Matrix.toEuclideanLin ↑(MassShellLorentz.transposeLorentz Λ)) (MassShellLorentz.shell m p) =
+    MassShellLorentz.shell m (MassShellLorentz.shellMap m (MassShellLorentz.transposeLorentz Λ) p)
+but is expected to have type
+  Complex.exp (0 * Complex.I) *
+      𝓕⁻ (fun x ↦ ↑(f x)) (WithLp.toLp 2 ((↑Λ).transpose.mulVec (MassShellLorentz.shell m p).ofLp)) =
+    𝓕⁻ (fun x ↦ ↑(f x)) (MassShellLorentz.shell m (MassShellLorentz.shellMap m (MassShellLorentz.transposeLorentz Λ) p))
+warning: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:129:61: This simp argument is unused:
+  Complex.exp_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [inner_zero_left, mul_zero, Complex.ofReal_zero, C̵o̵m̵p̵l̵e̵x̵.̵e̵x̵p̵_̵z̵e̵r̵o̵,̵ ̵one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:129:79: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [inner_zero_left, mul_zero, Complex.ofReal_zero, Complex.exp_zero,̵ ̵o̵n̵e̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:369:0: PhysProof.PauliJordan.restrictionCLM (m : ℝ) (hm : 0 < m) : SchwartzSpace4 →L[ℝ] SchwartzMap Momentum ℂ
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:370:0: PhysProof.PauliJordan.distribution (m : ℝ) (hm : 0 < m) : SchwartzSpace4 →L[ℝ] ℝ
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:371:0: PhysProof.PauliJordan.distribution_correlation (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+  (distribution m hm) (correlation f g) = 2 * (inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)).im
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:372:0: PhysProof.PauliJordan.antisymmetric_inner_eq_integral (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+  inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g) -
+      inner ℂ (massShellRestriction m hm g) (massShellRestriction m hm f) =
+    ∫ (p : EuclideanSpace ℝ (Fin 3)),
+      (starRingEnd ℂ) (massShellRestrictionFn m hm f p) * massShellRestrictionFn m hm g p -
+        (starRingEnd ℂ) (massShellRestrictionFn m hm g p) * massShellRestrictionFn m hm f p ∂massShellMeasure m hm
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:393:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:394:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:395:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordan
+error: build failed
