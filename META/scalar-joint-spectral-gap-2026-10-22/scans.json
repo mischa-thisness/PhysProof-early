@@ -1,0 +1,57 @@
+{
+  "axiom-discharge": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-joint-spectral-gap/PhysProof/META/scalar-joint-spectral-gap-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "918a7e3345d825c35762973dd5b23732755887a6ded389f7a45be74139ade330"
+  },
+  "conditional-form": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-joint-spectral-gap/PhysProof/META/scalar-joint-spectral-gap-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "3f0dbab92899dd606ba1dc218694db5c66f4c76cba35a6e0007e04b9fd78d35c"
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-joint-spectral-gap/PhysProof/META/scalar-joint-spectral-gap-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "57ee941c49fbdf172f02b245e851e2140a31adcdfce7ce248b4d06b52229da91"
+  },
+  "degenerate-witness": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-joint-spectral-gap/PhysProof/META/scalar-joint-spectral-gap-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "ef990ca98e9ea44dd22c6048a31942d7faf6ef88ed57f406dfb553e1a0baa96d"
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/scalar-joint-spectral-gap/PhysProof/META/scalar-joint-spectral-gap-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "dfb73658445fc83cd306a1177c7d78dddfad693ca2434a8d593ab728d02a816f"
+  }
+}
