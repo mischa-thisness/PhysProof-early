@@ -319,6 +319,60 @@ theorem pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_d
   · rw [short_window_masses.2.1, short_window_masses.2.2]
     ring
 
+/-- Derived length-512 tightened conditional (17/4088), joint (9/16384), and clock (1/2048) error
+    bounds, clock marginal lower bound 511/2048, and 6-period exact average recovery. -/
+theorem pw_win_w26_length512_tightened_bounds_and_six_periods_matches_derived
+    (a δ : ℝ) (b j : Fin 2) :
+    511 / 2048 ≤ windowClock a 512 δ b ∧
+    |windowConditional a 512 δ b j - conditional δ b j| ≤ 17 / 4088 ∧
+    |windowJoint a 512 δ (b, j) - averagedJoint δ (b, j)| ≤ 9 / 16384 ∧
+    |windowClock a 512 δ b - 1 / 4| ≤ 1 / 2048 ∧
+    windowJoint a (12 * Real.pi) δ (b, j) = averagedJoint δ (b, j) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have h := (windowClock_lower a 512 δ b (by norm_num)).2
+    norm_num at h
+    exact h
+  · have h := windowConditional_error a 512 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowJoint_error a 512 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowClock_error a 512 δ b (by norm_num)
+    norm_num at h
+    exact h
+  · simpa only [Nat.cast_ofNat, show (6 : ℝ) * (2 * Real.pi) = 12 * Real.pi by ring] using
+      full_periods_exact a δ 6 (by norm_num) b j
+
+/-- Derived short-window [0, π/4] conditional departure 2 / (4π + 8) from the full-period
+    limit, within-clock-branch joint biases, cross-branch asymmetry 1/π, and diagonal equality. -/
+theorem pw_win_w26_short_window_branch_ratio_and_conditional_departures_matches_derived :
+    windowConditional 0 (Real.pi / 4) 0 0 1 - conditional 0 0 1 =
+      2 / (4 * Real.pi + 8) ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 1) -
+      windowJoint 0 (Real.pi / 4) 0 (0, 0) = 1 / 8 + 1 / (2 * Real.pi) ∧
+    windowJoint 0 (Real.pi / 4) 0 (1, 0) -
+      windowJoint 0 (Real.pi / 4) 0 (1, 1) = 1 / 8 - 1 / (2 * Real.pi) ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 1) -
+      windowJoint 0 (Real.pi / 4) 0 (1, 0) = 1 / Real.pi ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 0) =
+      windowJoint 0 (Real.pi / 4) 0 (1, 1) := by
+  have h991 := pw_win_s991_short_window_complement_conditional_and_second_branch_matches_derived
+  have h00 := (pw_win_s987_single_period_exact_and_short_complement_matches_derived 0 0 0 0).2.1
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [short_window_control.2.2.1, conditional_HV]
+    norm_num
+    have hden : (4 * Real.pi + 8 : ℝ) ≠ 0 := by linarith [Real.pi_pos]
+    field_simp [hden]
+    ring
+  · rw [short_window_masses.1, h00]
+    ring
+  · rw [h991.2.2.1, h991.2.2.2]
+    ring
+  · rw [short_window_masses.1, h991.2.2.1]
+    ring
+  · rw [h00, h991.2.2.2]
+
 #check length32_certificate
 #check short_window_control
 #check pw_finite_window_length32_matches_derived
@@ -333,6 +387,8 @@ theorem pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_d
 #check pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_matches_derived
 #check pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived
 #check pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived
+#check pw_win_w26_length512_tightened_bounds_and_six_periods_matches_derived
+#check pw_win_w26_short_window_branch_ratio_and_conditional_departures_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
@@ -349,5 +405,7 @@ assert_pure_kernel pw_win_w18_length128_tightened_bounds_and_four_periods_matche
 assert_pure_kernel pw_win_w18_short_window_second_clock_branch_conditional_and_total_sum_matches_derived
 assert_pure_kernel pw_win_w22_length256_tightened_bounds_and_five_periods_matches_derived
 assert_pure_kernel pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived
+assert_pure_kernel pw_win_w26_length512_tightened_bounds_and_six_periods_matches_derived
+assert_pure_kernel pw_win_w26_short_window_branch_ratio_and_conditional_departures_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge

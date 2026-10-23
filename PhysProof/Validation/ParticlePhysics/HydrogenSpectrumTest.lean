@@ -881,6 +881,75 @@ theorem hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived :
     simp only [hydrogen_balmer_alpha_nist, proton_mass_mev, electron_mass_mev]
     norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
 
+/-- **Four-step Ritz `1 → 2 → 3 → 4 → 5` Brackett cascade identity, Lyman-δ / Lyman-α `32/25`
+    ratio, Balmer-γ / Balmer-α `189/125` ratio, and Lyman-δ / Balmer-γ energy brackets.**
+    Proves `hydrogenEnergy 1 / hydrogenEnergy 5 = 25`, the four-transition Ritz sum
+    `hydrogenTransition 2 1 + hydrogenTransition 3 2 + hydrogenTransition 4 3 + hydrogenTransition 5 4 = hydrogenTransition 5 1`,
+    the exact transition ratios `hydrogenTransition 5 1 / hydrogenTransition 2 1 = 32 / 25` and
+    `hydrogenTransition 5 2 / hydrogenTransition 3 2 = 189 / 125`, brackets `hydrogenTransition 5 1`
+    in `(1306 / 100, 1307 / 100)` eV and `hydrogenTransition 5 2` in `(285 / 100, 286 / 100)` eV,
+    and conjoins `LymanAlphaReducedMassTest` and `BalmerAlphaReducedMassTest` consistency. -/
+theorem hspec_w26_brackett_cascade_and_balmer_gamma_ratios_matches_derived :
+    hydrogenEnergy 1 / hydrogenEnergy 5 = 25 ∧
+    hydrogenTransition 2 1 + hydrogenTransition 3 2 +
+      hydrogenTransition 4 3 + hydrogenTransition 5 4 =
+      hydrogenTransition 5 1 ∧
+    hydrogenTransition 5 1 / hydrogenTransition 2 1 = 32 / 25 ∧
+    hydrogenTransition 5 2 / hydrogenTransition 3 2 = 189 / 125 ∧
+    (1306 / 100 : ℚ) < hydrogenTransition 5 1 ∧
+    hydrogenTransition 5 1 < 1307 / 100 ∧
+    (285 / 100 : ℚ) < hydrogenTransition 5 2 ∧
+    hydrogenTransition 5 2 < 286 / 100 ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    lymanAlphaReducedMassTest_consistent,
+    balmerAlphaReducedMassTest_consistent⟩
+  · norm_num [hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
+/-- **Derived NIST ionization sandwich decomposition and CODATA Rydberg-to-Dirac /
+    Rydberg-to-NIST ionization gaps.**
+    Proves the additive sandwich split
+    `ionization_dirac_codata_eV - ionization_reducedMass_codata_eV = (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) + (hydrogen_ionization_nist.value - ionization_reducedMass_codata_eV)`
+    and `rydbergEnergy_codata_eV - ionization_dirac_codata_eV = (rydbergEnergy_codata_eV - ionization_reducedMass_codata_eV) - (ionization_dirac_codata_eV - ionization_reducedMass_codata_eV)`,
+    brackets `rydbergEnergy_codata_eV - ionization_dirac_codata_eV` in `(72 / 10000, 73 / 10000)` eV
+    and `rydbergEnergy_codata_eV - hydrogen_ionization_nist.value` in `(725 / 100000, 726 / 100000)` eV,
+    and conjoins `HydrogenIonizationReducedMassTest` consistency. -/
+theorem hspec_w26_ionization_sandwich_split_and_dirac_recoil_cancel_matches_derived :
+    ionization_dirac_codata_eV - ionization_reducedMass_codata_eV =
+      (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) +
+        (hydrogen_ionization_nist.value - ionization_reducedMass_codata_eV) ∧
+    rydbergEnergy_codata_eV - ionization_dirac_codata_eV =
+      (rydbergEnergy_codata_eV - ionization_reducedMass_codata_eV) -
+        (ionization_dirac_codata_eV - ionization_reducedMass_codata_eV) ∧
+    (72 / 10000 : ℚ) < rydbergEnergy_codata_eV - ionization_dirac_codata_eV ∧
+    rydbergEnergy_codata_eV - ionization_dirac_codata_eV < 73 / 10000 ∧
+    (725 / 100000 : ℚ) < rydbergEnergy_codata_eV - hydrogen_ionization_nist.value ∧
+    rydbergEnergy_codata_eV - hydrogen_ionization_nist.value < 726 / 100000 ∧
+    TestablePrediction.isConsistent (alpha := HydrogenIonizationReducedMassTest) := by
+  refine ⟨by ring, by ring, ?_, ?_, ?_, ?_, hydrogenIonizationReducedMassTest_consistent⟩
+  · unfold ionization_dirac_codata_eV ionization_reducedMass_codata_eV rydbergEnergy_codata_eV
+      reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold ionization_dirac_codata_eV ionization_reducedMass_codata_eV rydbergEnergy_codata_eV
+      reducedMassFactor eOverH_HzPerEV
+    simp only [rydbergFrequency, alpha_inverse_codata2022, proton_mass_mev, electron_mass_mev]
+    norm_num
+  · unfold rydbergEnergy_codata_eV eOverH_HzPerEV
+    simp only [rydbergFrequency, hydrogen_ionization_nist]
+    norm_num
+  · unfold rydbergEnergy_codata_eV eOverH_HzPerEV
+    simp only [rydbergFrequency, hydrogen_ionization_nist]
+    norm_num
+
 /-! ## Type checks and guards -/
 
 #check hcOverE_eVnm
@@ -908,6 +977,8 @@ theorem hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived :
 #check hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived
 #check hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived
 #check hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived
+#check hspec_w26_brackett_cascade_and_balmer_gamma_ratios_matches_derived
+#check hspec_w26_ionization_sandwich_split_and_dirac_recoil_cancel_matches_derived
 
 assert_no_sorry rydbergEnergy_eV_matches_derived
 assert_no_sorry hydrogen_lyman_alpha_matches_derived
@@ -936,6 +1007,8 @@ assert_pure_kernel hspec_w18_paschen_cascade_and_lyman_gamma_ratios_matches_deri
 assert_pure_kernel hspec_w18_ionization_recoil_shift_and_codata_agreement_matches_derived
 assert_pure_kernel hspec_w22_balmer_beta_and_paschen_alpha_cascade_ratios_matches_derived
 assert_pure_kernel hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived
+assert_pure_kernel hspec_w26_brackett_cascade_and_balmer_gamma_ratios_matches_derived
+assert_pure_kernel hspec_w26_ionization_sandwich_split_and_dirac_recoil_cancel_matches_derived
 
 end PhysProof
 

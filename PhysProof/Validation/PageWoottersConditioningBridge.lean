@@ -283,6 +283,66 @@ theorem pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_deriv
   rw [h18.2.1, ← h18.2.2.1]
   exact h18.2.2.2.2
 
+/-- Derived V-branch even parity P(V|-θ) = P(V|θ), supplementary-angle symmetry
+    P(j|π - θ) = P(j|θ) on both readout branches, exact 2π/3 H-branch probability 3/4,
+    and Moreva interval membership. -/
+theorem pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived :
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (-θ)) 1 =
+      conditionalProb singlet (clockKet θ) 1) ∧
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (Real.pi - θ)) 0 =
+      conditionalProb singlet (clockKet θ) 0) ∧
+    (∀ θ : ℝ, conditionalProb singlet (clockKet (Real.pi - θ)) 1 =
+      conditionalProb singlet (clockKet θ) 1) ∧
+    conditionalProb singlet (clockKet (2 * Real.pi / 3)) 0 = 3 / 4 ∧
+    conditionalProb singlet (clockKet (2 * Real.pi / 3)) 0 ∈
+      moreva_2014_external_visibility.interval := by
+  have h18 := pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+  have h2pi3 : conditionalProb singlet (clockKet (2 * Real.pi / 3)) 0 = 3 / 4 := by
+    rw [show (2 * Real.pi / 3 : ℝ) = Real.pi - Real.pi / 3 by ring,
+      singlet_prob_H, Real.sin_pi_sub, ← singlet_prob_H]
+    exact h18.2.2.1
+  refine ⟨fun θ => by rw [singlet_prob_V, singlet_prob_V, Real.cos_neg],
+    fun θ => by rw [singlet_prob_H, singlet_prob_H, Real.sin_pi_sub],
+    fun θ => by rw [singlet_prob_V, singlet_prob_V, Real.cos_pi_sub]; ring,
+    h2pi3,
+    ?_⟩
+  rw [h2pi3, ← h18.2.2.1]
+  exact h18.2.2.2.2
+
+/-- Derived squared conditional probability normalization
+    P(H|θ)² + P(V|θ)² + 2 P(H|θ) P(V|θ) = 1, exact purity sums at π/4 (1/2)
+    and π/6 (5/8), stationarity interval membership, and Moreva consistency. -/
+theorem pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived :
+    (∀ θ : ℝ, conditionalProb singlet (clockKet θ) 0 ^ 2 +
+      conditionalProb singlet (clockKet θ) 1 ^ 2 +
+      2 * conditionalProb singlet (clockKet θ) 0 *
+        conditionalProb singlet (clockKet θ) 1 = 1) ∧
+    conditionalProb singlet (clockKet (Real.pi / 4)) 0 ^ 2 +
+      conditionalProb singlet (clockKet (Real.pi / 4)) 1 ^ 2 = 1 / 2 ∧
+    conditionalProb singlet (clockKet (Real.pi / 6)) 0 ^ 2 +
+      conditionalProb singlet (clockKet (Real.pi / 6)) 1 ^ 2 = 5 / 8 ∧
+    conditionalProb singlet (clockKet (Real.pi / 4)) 0 +
+      conditionalProb singlet (clockKet (Real.pi / 4)) 1 ∈
+      moreva_2014_internal_stationarity_fidelity.interval ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) := by
+  have h991 := pw_cond_s991_quadrature_equipartition_and_zero_clock_control_matches_derived
+  have h18 := pw_cond_w18_sixth_and_third_turn_conditional_probabilities_matches_derived
+  refine ⟨fun θ => by
+      have hsum : conditionalProb singlet (clockKet θ) 0 +
+          conditionalProb singlet (clockKet θ) 1 = 1 := by
+        rw [singlet_prob_H, singlet_prob_V]
+        exact Real.sin_sq_add_cos_sq θ
+      nlinarith [hsum],
+    by rw [h991.1, h991.2.1]; norm_num,
+    by rw [h18.1, h18.2.1]; norm_num,
+    by
+      rw [h991.1, h991.2.1]
+      unfold Measurement.interval
+      rw [Set.mem_Icc]
+      simp [moreva_2014_internal_stationarity_fidelity]
+      norm_num,
+    moreva2014ExternalVisibilityTest_consistent⟩
+
 example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
   norm_num [readoutContrast]
 
@@ -300,6 +360,8 @@ example : readoutContrast (fun _ => (1 / 2 : ℝ)) = 0 := by
 #check pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived
 #check pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived
 #check pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived
+#check pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived
+#check pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived
 
 assert_pure_kernel contrast_range
 assert_pure_kernel ideal_fringe_extrema
@@ -319,6 +381,8 @@ assert_pure_kernel pw_cond_w18_sixth_and_third_turn_conditional_probabilities_ma
 assert_pure_kernel pw_cond_w18_complementary_angle_duality_and_moreva_intervals_matches_derived
 assert_pure_kernel pw_cond_w22_pi_periodicity_parity_and_stationarity_interval_matches_derived
 assert_pure_kernel pw_cond_w22_branch_bias_identity_and_sixth_third_turn_bias_matches_derived
+assert_pure_kernel pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived
+assert_pure_kernel pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived
 
 end
 

@@ -1106,5 +1106,66 @@ theorem mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derive
 assert_pure_kernel mm_s1000_expected_two_chains_scale_doubling_and_step_factor_telescoping_matches_derived
 assert_pure_kernel mm_s1000_harmonic_reciprocal_sum_and_dim4_inferred_margin_matches_derived
 
+/-- **Derived expected two-chain parallelogram law and `d = 4` canonical normalization lock.**
+    Proves that for every dimension `d : ℕ` and sprinkling cardinalities `n m : ℚ`, the expected
+    2-chain functional satisfies the quadratic binomial expansion
+    `⟨C₂⟩_d(n + m) = ⟨C₂⟩_d(n) + ⟨C₂⟩_d(m) + 2 f(d) n m` and the parallelogram identity
+    `⟨C₂⟩_d(n + m) + ⟨C₂⟩_d(n - m) = 2 (⟨C₂⟩_d(n) + ⟨C₂⟩_d(m))`, evaluates the inter-dimensional
+    ratios `f(2) / f(4) = 15`, `f(3) / f(4) = 15 / 4`, and canonical normalization `⟨C₂⟩₄(60) = 60`,
+    alongside `MMRatioDim2Test` and `MMRatioDim4Test` consistency. -/
+theorem mm_s1004_expected_two_chains_binomial_expansion_and_dim4_scaling_matches_derived :
+    (∀ (d : ℕ) (n m : ℚ),
+      mm_w5_expectedTwoChains d (n + m) =
+        mm_w5_expectedTwoChains d n + mm_w5_expectedTwoChains d m + 2 * mmRatio d * n * m ∧
+      mm_w5_expectedTwoChains d (n + m) + mm_w5_expectedTwoChains d (n - m) =
+        2 * (mm_w5_expectedTwoChains d n + mm_w5_expectedTwoChains d m)) ∧
+    mmRatio 2 / mmRatio 4 = 15 ∧
+    mmRatio 3 / mmRatio 4 = 15 / 4 ∧
+    mm_w5_expectedTwoChains 4 60 = 60 ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) := by
+  refine ⟨?_,
+          by norm_num [mmRatio_two, mmRatio_four],
+          by norm_num [mmRatio_three, mmRatio_four],
+          by norm_num [mm_w5_expectedTwoChains, mmRatio_four],
+          mmRatioDim2Test_consistent, mmRatioDim4Test_consistent⟩
+  intro d n m
+  refine ⟨?_, ?_⟩
+  · unfold mm_w5_expectedTwoChains
+    ring
+  · unfold mm_w5_expectedTwoChains
+    ring
+
+/-- **Derived `d = 3, 5` step-factor coincidence, reciprocal step excesses, and `60 · f(4)` interval lock.**
+    Proves the exact coincidence `mm_w5_stepFactor 3 = mm_w5_stepFactor 5 = 4 / 15` across the
+    `d = 4` peak, evaluates the reciprocal step-factor excesses `1 / g(2) - 3 = 1`,
+    `1 / g(3) - 3 = 3 / 4`, and `1 / g(4) - 3 = 11 / 15`, and encloses the normalized `d = 4`
+    ordering fraction `60 * v` inside `[994/1000, 1006/1000]` across `mm_ratio_dim4.interval`,
+    alongside `MMDimInferredTest` consistency. -/
+theorem mm_s1004_step_factor_reciprocal_excess_and_dim4_reciprocal_enclosure_matches_derived :
+    mm_w5_stepFactor 3 = mm_w5_stepFactor 5 ∧
+    1 / mm_w5_stepFactor 2 - 3 = 1 ∧
+    1 / mm_w5_stepFactor 3 - 3 = 3 / 4 ∧
+    1 / mm_w5_stepFactor 4 - 3 = 11 / 15 ∧
+    (∀ v ∈ mm_ratio_dim4.interval,
+      60 * v ∈ Set.Icc (994 / 1000 : ℝ) (1006 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) := by
+  refine ⟨by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          by norm_num [mm_w5_stepFactor],
+          ?_, mmDimInferredTest_consistent⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  rw [Set.mem_Icc]
+  simp only [mm_ratio_dim4] at hv
+  push_cast at hv
+  exact ⟨by linarith [hv.1], by linarith [hv.2]⟩
+
+#check mm_s1004_expected_two_chains_binomial_expansion_and_dim4_scaling_matches_derived
+#check mm_s1004_step_factor_reciprocal_excess_and_dim4_reciprocal_enclosure_matches_derived
+assert_pure_kernel mm_s1004_expected_two_chains_binomial_expansion_and_dim4_scaling_matches_derived
+assert_pure_kernel mm_s1004_step_factor_reciprocal_excess_and_dim4_reciprocal_enclosure_matches_derived
+
 end PhysProof
 

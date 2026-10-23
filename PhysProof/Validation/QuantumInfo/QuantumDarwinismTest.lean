@@ -798,6 +798,83 @@ theorem qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived :
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicPointerCoherenceB]
 
+/-- Connects the second-fragment normalized quantum discord step
+`(I(S:E) - I(S:E_{1})) / H(S) = 1` in `broadcastQubitSetup` to the two-sided excess
+`107/1000 ≤ a - 3/4 ≤ 111/1000` of `qdPhotonicBranchingFidelityA.interval` above the unbalanced
+`3/4` Schmidt control and the two-sided deficit `43/1000 ≤ 3/4 - b ≤ 51/1000` of
+`qdPhotonicBranchingFidelityB.interval` below `3/4`, paired with `qdPhotonicBranchingFidelityB`
+1σ consistency `[699/1000, 707/1000]` and `QDPhotonicObjectivityTestB`. -/
+theorem qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived :
+    (QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup Finset.univ -
+      QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {1}) /
+      QuantumDarwinism.broadcastQubitSetup.system_entropy = 1 ∧
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      107 / 1000 ≤ a - 3 / 4 ∧ a - 3 / 4 ≤ 111 / 1000) ∧
+    (∀ b ∈ qdPhotonicBranchingFidelityB.interval,
+      43 / 1000 ≤ 3 / 4 - b ∧ 3 / 4 - b ≤ 51 / 1000) ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have h01 :
+      QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {1} =
+        QuantumDarwinism.fragmentMutualInfo QuantumDarwinism.broadcastQubitSetup {0} :=
+    qd_w18_singleton_plateau_symmetry_and_settingB_biseparable_excess_matches_derived.1.symm
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [h01, sub_div, ghz_model_ceiling_ratio_two, ghz_model_plateau_ratio_one]
+    norm_num
+  · intro a ha
+    rw [Measurement.interval, Set.mem_Icc] at ha
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    push_cast at ha
+    constructor <;> linarith [ha.1, ha.2]
+  · intro b hb
+    rw [Measurement.interval, Set.mem_Icc] at hb
+    simp only [qdPhotonicBranchingFidelityB] at hb
+    push_cast at hb
+    constructor <;> linarith [hb.1, hb.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
+/-- Quantifies the joint unit-fidelity headroom sum `432/1000 ≤ (1 - a) + (1 - b) ≤ 444/1000` and
+headroom difference identity `(1 - b) - (1 - a) = a - b` across Settings A and B, together with the
+within-setting fidelity-minus-coherence intervals `852/1000 ≤ a - cA ≤ 864/1000` and
+`673/1000 ≤ b - cB ≤ 693/1000`, paired with `qdPhotonicBranchingFidelityA` 1σ consistency
+`[857/1000, 861/1000]` and `QDPhotonicObjectivityTestA`. -/
+theorem qd_w26_joint_headroom_sum_and_fidelity_coherence_difference_matches_derived :
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      ∀ b ∈ qdPhotonicBranchingFidelityB.interval,
+        432 / 1000 ≤ (1 - a) + (1 - b) ∧
+        (1 - a) + (1 - b) ≤ 444 / 1000 ∧
+        (1 - b) - (1 - a) = a - b) ∧
+    (∀ a ∈ qdPhotonicBranchingFidelityA.interval,
+      ∀ cA ∈ qdPhotonicPointerCoherenceA.interval,
+        852 / 1000 ≤ a - cA ∧ a - cA ≤ 864 / 1000) ∧
+    (∀ b ∈ qdPhotonicBranchingFidelityB.interval,
+      ∀ cB ∈ qdPhotonicPointerCoherenceB.interval,
+        673 / 1000 ≤ b - cB ∧ b - cB ≤ 693 / 1000) ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · intro a ha b hb
+    rw [Measurement.interval, Set.mem_Icc] at ha hb
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    simp only [qdPhotonicBranchingFidelityB] at hb
+    push_cast at ha hb
+    refine ⟨by linarith [ha.2, hb.2], by linarith [ha.1, hb.1], by ring⟩
+  · intro a ha cA hcA
+    rw [Measurement.interval, Set.mem_Icc] at ha hcA
+    simp only [qdPhotonicBranchingFidelityA] at ha
+    simp only [qdPhotonicPointerCoherenceA] at hcA
+    push_cast at ha hcA
+    constructor <;> linarith [ha.1, ha.2, hcA.1, hcA.2]
+  · intro b hb cB hcB
+    rw [Measurement.interval, Set.mem_Icc] at hb hcB
+    simp only [qdPhotonicBranchingFidelityB] at hb
+    simp only [qdPhotonicPointerCoherenceB] at hcB
+    push_cast at hb hcB
+    constructor <;> linarith [hb.1, hb.2, hcB.1, hcB.2]
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
 #check qd_w5_broadcast_redundancy_and_einselection_matches_derived
 #check qd_w5_branch_mixture_and_fidelity_separation_matches_derived
 #check qd_w4_objectivity_bound_and_strong_qd_witness_matches_derived
@@ -808,6 +885,8 @@ theorem qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived :
 #check qd_w18_settingA_headroom_and_pointer_coherence_tight_enclosures_matches_derived
 #check qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived
 #check qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived
+#check qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived
+#check qd_w26_joint_headroom_sum_and_fidelity_coherence_difference_matches_derived
 example :
     QuantumDarwinism.redundancy QuantumDarwinism.broadcastQubitSetup (1 / 2) = 2 :=
   qd_w5_broadcast_redundancy_and_einselection_matches_derived.1
@@ -824,6 +903,8 @@ assert_pure_kernel qd_w18_singleton_plateau_symmetry_and_settingB_biseparable_ex
 assert_pure_kernel qd_w18_settingA_headroom_and_pointer_coherence_tight_enclosures_matches_derived
 assert_pure_kernel qd_w22_broadcast_plateau_double_and_settingB_headroom_matches_derived
 assert_pure_kernel qd_w22_fidelity_coherence_tradeoff_and_interval_sums_matches_derived
+assert_pure_kernel qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived
+assert_pure_kernel qd_w26_joint_headroom_sum_and_fidelity_coherence_difference_matches_derived
 
 end PhysProof
 

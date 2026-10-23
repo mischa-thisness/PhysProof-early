@@ -854,6 +854,47 @@ theorem cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derive
     simp [jarlskog_invariant, ckm_vud, ckm_vus, ckm_vcb]
     norm_num
 
+/-- **Derived exact squared CKM row-1 contributions (`379743169 / 400000000` and `81 / 1600`), diagonal-to-Cabibbo squared ratio `[1875/100, 1876/100]`, and CKM magnitude signal-to-noise pulls.**
+    Proves that `|V_ud|² = 379743169 / 400000000`, `|V_us|² = 81 / 1600`, and their sum equals `ckm_row1_sum_sq.value`,
+    brackets `|V_ud|² / |V_us|²` in `[1875/100, 1876/100]`, and computes the exact signal-to-noise pulls
+    `|V_ij| / σ` (`97435/16`, `22500/67`, `4182/85`) alongside `CKMUnitarityTest` consistency. -/
+theorem cp_viol_w26_ckm_diagonal_dominance_pulls_and_squared_contributions_matches_derived :
+    (ckm_vud.value : ℝ) ^ 2 = 379743169 / 400000000 ∧
+    (ckm_vus.value : ℝ) ^ 2 = 81 / 1600 ∧
+    (ckm_vud.value : ℝ) ^ 2 + (ckm_vus.value : ℝ) ^ 2 = (ckm_row1_sum_sq.value : ℝ) ∧
+    (ckm_vud.value : ℝ) ^ 2 / (ckm_vus.value : ℝ) ^ 2 ∈ Set.Icc (1875 / 100 : ℝ) (1876 / 100) ∧
+    (ckm_vud.value : ℝ) / ckm_vud.uncertainty = 97435 / 16 ∧
+    (ckm_vus.value : ℝ) / ckm_vus.uncertainty = 22500 / 67 ∧
+    (ckm_vcb.value : ℝ) / ckm_vcb.uncertainty = 4182 / 85 ∧
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  refine ⟨by simp [ckm_vud]; norm_num,
+    by simp [ckm_vus]; norm_num,
+    by simp only [ckm_vud, ckm_vus, ckm_row1_sum_sq]; norm_num,
+    by rw [Set.mem_Icc]; simp [ckm_vud, ckm_vus]; norm_num,
+    by simp [ckm_vud]; norm_num,
+    by simp [ckm_vus]; norm_num,
+    by simp [ckm_vcb]; norm_num,
+    ckmUnitarityTest_consistent⟩
+
+/-- **Derived Jarlskog-to-`λ⁶` ratio `J / |V_us|⁶ ∈ [237/1000, 238/1000]`, Wolfenstein `A²` bracket `[682/1000, 683/1000]`, and 10σ Jarlskog CP-violation clearance.**
+    Brackets `J / |V_us|⁶` in `[237/1000, 238/1000]` and `cp_viol_w14_wolfensteinA ^ 2` in `[682/1000, 683/1000]`,
+    and proves that the 10σ lower and upper edges of `jarlskog_invariant` are `79 / 5000000 > 0`
+    and `229 / 5000000` alongside `JarlskogCPTest` consistency. -/
+theorem cp_viol_w26_jarlskog_cabibbo_sixth_power_ratio_and_10sigma_clearance_matches_derived :
+    (jarlskog_invariant.value : ℝ) / (ckm_vus.value : ℝ) ^ 6 ∈
+      Set.Icc (237 / 1000 : ℝ) (238 / 1000) ∧
+    cp_viol_w14_wolfensteinA ^ 2 ∈ Set.Icc (682 / 1000 : ℝ) (683 / 1000) ∧
+    (jarlskog_invariant.value : ℝ) - 10 * jarlskog_invariant.uncertainty = 79 / 5000000 ∧
+    (jarlskog_invariant.value : ℝ) + 10 * jarlskog_invariant.uncertainty = 229 / 5000000 ∧
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) - 10 * jarlskog_invariant.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) := by
+  refine ⟨by rw [Set.mem_Icc]; simp [jarlskog_invariant, ckm_vus]; norm_num,
+    by unfold cp_viol_w14_wolfensteinA; rw [Set.mem_Icc]; simp [ckm_vcb, ckm_vus]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    by simp [jarlskog_invariant]; norm_num,
+    jarlskogCPTest_consistent⟩
+
 #check cp_viol_vub_sq_unitarity_deficit_matches_derived
 #check cp_viol_cabibbo_power_scaling_matches_derived
 #check cp_viol_w6_unitary_two_gen_cabibbo_conservation_matches_derived
@@ -867,6 +908,8 @@ theorem cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derive
 #check cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived
 #check cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived
 #check cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived
+#check cp_viol_w26_ckm_diagonal_dominance_pulls_and_squared_contributions_matches_derived
+#check cp_viol_w26_jarlskog_cabibbo_sixth_power_ratio_and_10sigma_clearance_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -890,6 +933,8 @@ assert_pure_kernel cp_viol_w18_exact_row1_unitarity_deficit_and_wolfenstein_lamb
 assert_pure_kernel cp_viol_w18_jarlskog_zero_pull_and_5sigma_cp_violation_clearance_matches_derived
 assert_pure_kernel cp_viol_w22_ckm_1sigma_intervals_and_wolfenstein_apex_sq_matches_derived
 assert_pure_kernel cp_viol_w22_reduced_jarlskog_complement_and_jmax_headroom_matches_derived
+assert_pure_kernel cp_viol_w26_ckm_diagonal_dominance_pulls_and_squared_contributions_matches_derived
+assert_pure_kernel cp_viol_w26_jarlskog_cabibbo_sixth_power_ratio_and_10sigma_clearance_matches_derived
 
 end PhysProof
 

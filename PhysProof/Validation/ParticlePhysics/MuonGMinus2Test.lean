@@ -931,6 +931,72 @@ theorem mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches
   rw [Set.mem_Icc]
   constructor <;> linarith [hmu.1, hmu.2, he.1, he.2]
 
+/-- **Derived SM post-2-loop residual `[37 × 10⁻⁸, 39 × 10⁻⁸]` and SM vs 2-loop
+    muon gyromagnetic factor gap `[74 × 10⁻⁸, 78 × 10⁻⁸]`.**
+    Proves `(muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum = ((muon_amu_sm.value : ℝ) - α/(2π)) - (mg2_w6_muonTwoLoopSum - α/(2π))`
+    and `eg2_electronGFactor muon_amu_sm.value - eg2_electronGFactor mg2_w6_muonTwoLoopSum = 2 * ((muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum)`,
+    encloses `(muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum` in `[37 / 10 ^ 8, 39 / 10 ^ 8]`
+    and its gyromagnetic gap in `[74 / 10 ^ 8, 78 / 10 ^ 8]`, and conjoins
+    `muon_amu_sm_consistent_with_qed_band`. -/
+theorem mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matches_derived :
+    (muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum =
+      ((muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)) -
+        (mg2_w6_muonTwoLoopSum - alphaCODATA2022 / (2 * Real.pi)) ∧
+    eg2_electronGFactor muon_amu_sm.value -
+      eg2_electronGFactor mg2_w6_muonTwoLoopSum =
+      2 * ((muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum) ∧
+    (muon_amu_sm.value : ℝ) - mg2_w6_muonTwoLoopSum ∈
+      Set.Icc (37 / 10 ^ 8 : ℝ) (39 / 10 ^ 8) ∧
+    eg2_electronGFactor muon_amu_sm.value -
+      eg2_electronGFactor mg2_w6_muonTwoLoopSum ∈
+      Set.Icc (74 / 10 ^ 8 : ℝ) (78 / 10 ^ 8) ∧
+    muon_amu_sm.consistentWith
+      (TestablePrediction.theoreticalBound (alpha := MuonGMinus2Test)) := by
+  have h18 := Set.mem_Icc.mp
+    mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_matches_derived.2.2.1
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 10 ^ 11 := by
+    simp [muon_amu_sm]; norm_num
+  refine ⟨by ring, by unfold eg2_electronGFactor; ring, ?_, ?_,
+    muon_amu_sm_consistent_with_qed_band⟩
+  · rw [Set.mem_Icc, hsm]
+    constructor <;> linarith [h18.1, h18.2]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hsm]
+    constructor <;> linarith [h18.1, h18.2]
+
+/-- **Derived FNAL vs 2-loop muon gyromagnetic gap `[74498 × 10⁻¹¹, 78498 × 10⁻¹¹]`
+    and SM post-Schwinger window `[441810 × 10⁻¹¹, 451810 × 10⁻¹¹]`.**
+    Proves `eg2_electronGFactor muon_amu_fnal.value - eg2_electronGFactor mg2_w6_muonTwoLoopSum = 2 * ((muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum)`
+    and encloses this gap in `[74498 / 10 ^ 11, 78498 / 10 ^ 11]`, proves the Schwinger
+    reference cancellation `((muon_amu_fnal.value : ℝ) - α/(2π)) - ((muon_amu_sm.value : ℝ) - α/(2π)) = (muon_amu_fnal.value : ℝ) - muon_amu_sm.value`,
+    encloses `(muon_amu_sm.value : ℝ) - α/(2π)` in `[441810 / 10 ^ 11, 451810 / 10 ^ 11]`,
+    and conjoins `MuonGMinus2Test` consistency. -/
+theorem mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived :
+    eg2_electronGFactor muon_amu_fnal.value -
+      eg2_electronGFactor mg2_w6_muonTwoLoopSum =
+      2 * ((muon_amu_fnal.value : ℝ) - mg2_w6_muonTwoLoopSum) ∧
+    eg2_electronGFactor muon_amu_fnal.value -
+      eg2_electronGFactor mg2_w6_muonTwoLoopSum ∈
+      Set.Icc (74498 / 10 ^ 11 : ℝ) (78498 / 10 ^ 11) ∧
+    ((muon_amu_fnal.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)) -
+      ((muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi)) =
+      (muon_amu_fnal.value : ℝ) - muon_amu_sm.value ∧
+    (muon_amu_sm.value : ℝ) - alphaCODATA2022 / (2 * Real.pi) ∈
+      Set.Icc (441810 / 10 ^ 11 : ℝ) (451810 / 10 ^ 11) ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  have h22 := Set.mem_Icc.mp
+    mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic_matches_derived.2.1
+  have h1 := schwinger_term_in_band
+  have hsm : (muon_amu_sm.value : ℝ) = 116591810 / 10 ^ 11 := by
+    simp [muon_amu_sm]; norm_num
+  refine ⟨by unfold eg2_electronGFactor; ring, ?_, by ring, ?_,
+    muonGMinus2Test_consistent⟩
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc]
+    constructor <;> linarith [h22.1, h22.2]
+  · rw [Set.mem_Icc, hsm]
+    constructor <;> linarith [h1.1, h1.2]
+
 #check muon_ae_schwinger_scale_matches_derived
 #check muon_electron_mass_shift_matches_derived
 #check mg2_w6_muonMassDepTwoLoopCoeff
@@ -945,6 +1011,8 @@ theorem mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches
 #check mg2_w18_fnal_sm_discrepancy_identity_and_post_schwinger_fnal_matches_derived
 #check mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic_matches_derived
 #check mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived
+#check mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matches_derived
+#check mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived
 
 assert_pure_kernel muon_ae_schwinger_scale_matches_derived
 assert_pure_kernel muon_electron_mass_shift_matches_derived
@@ -958,6 +1026,8 @@ assert_pure_kernel mg2_w18_two_loop_sum_window_and_muon_gyromagnetic_shift_match
 assert_pure_kernel mg2_w18_fnal_sm_discrepancy_identity_and_post_schwinger_fnal_matches_derived
 assert_pure_kernel mg2_w22_fnal_post_two_loop_residual_and_two_loop_gyromagnetic_matches_derived
 assert_pure_kernel mg2_w22_muon_electron_two_loop_splitting_and_multi_sigma_margins_matches_derived
+assert_pure_kernel mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matches_derived
+assert_pure_kernel mg2_w26_fnal_post_two_loop_gyromagnetic_gap_and_sm_schwinger_window_matches_derived
 
 end PhysProof
 

@@ -513,5 +513,60 @@ theorem ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_mat
 assert_pure_kernel ab_test_s1000_fluxon_scaling_additivity_and_negation_symmetry_matches_derived
 assert_pure_kernel ab_test_s1000_von_klitzing_flux_quantum_product_and_interval_margins_matches_derived
 
+/-- **Derived integer-fluxon multiplicative homogeneity and unit-fluxon step increment.**
+    Proves that for any integer fluxon counts `k n : ℤ` and non-zero `e ℏ : ℝ`, the normalized
+    electron Aharonov–Bohm phase scales homogeneously under `k * n` and increments by exactly
+    `aharonov_bohm_phase_ratio.value = 1` under `n ↦ n + 1`, alongside `AharonovBohmTest`
+    consistency. -/
+theorem ab_test_s1004_integer_fluxon_scaling_homomorphism_and_step_increment_matches_derived
+    (k n : ℤ) (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    ((e / ℏ) * (((k * n : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi =
+      (k : ℝ) * (((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi) *
+        (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    ((e / ℏ) * (((n + 1 : ℤ) : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi -
+      ((e / ℏ) * ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)) / Real.pi =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+  refine ⟨?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [ab_phase_n_fluxons (k * n) e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ,
+      aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+  · rw [ab_phase_n_fluxons (n + 1) e ℏ he hℏ, ab_phase_n_fluxons n e ℏ he hℏ,
+      aharonov_bohm_phase_ratio_value]
+    push_cast
+    field_simp
+    ring
+
+/-- **Derived Tonomura 1σ interval span, Shapiro decadal scaling, and squared phase-ratio enclosure.**
+    Evaluates the full 1σ interval width `2 σ = 3 / 50`, connects `shapiroStepMicroVolt` to
+    `10 * fluxQuantumFemtoWeber * aharonov_bohm_phase_ratio.value`, and encloses the squared
+    phase ratio `v ^ 2` inside `[9409/10000, 10609/10000]` across `aharonov_bohm_phase_ratio.interval`,
+    alongside `AharonovBohmTest` consistency. -/
+theorem ab_test_s1004_squared_phase_ratio_interval_enclosure_and_span_matches_derived :
+    ((aharonov_bohm_phase_ratio.value : ℝ) + aharonov_bohm_phase_ratio.uncertainty) -
+      ((aharonov_bohm_phase_ratio.value : ℝ) - aharonov_bohm_phase_ratio.uncertainty) =
+      3 / 50 ∧
+    shapiroStepMicroVolt =
+      10 * fluxQuantumFemtoWeber * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    (∀ v ∈ aharonov_bohm_phase_ratio.interval,
+      v ^ 2 ∈ Set.Icc (9409 / 10000 : ℝ) (10609 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  refine ⟨by simp [aharonov_bohm_phase_ratio]; norm_num,
+          by unfold shapiroStepMicroVolt; rw [aharonov_bohm_phase_ratio_value]; ring,
+          ?_, aharonovBohmTest_consistent⟩
+  intro v hv
+  rw [Measurement.interval, Set.mem_Icc] at hv
+  rw [Set.mem_Icc]
+  simp only [aharonov_bohm_phase_ratio] at hv
+  push_cast at hv
+  exact ⟨by nlinarith [hv.1, hv.2], by nlinarith [hv.1, hv.2]⟩
+
+#check ab_test_s1004_integer_fluxon_scaling_homomorphism_and_step_increment_matches_derived
+#check ab_test_s1004_squared_phase_ratio_interval_enclosure_and_span_matches_derived
+assert_pure_kernel ab_test_s1004_integer_fluxon_scaling_homomorphism_and_step_increment_matches_derived
+assert_pure_kernel ab_test_s1004_squared_phase_ratio_interval_enclosure_and_span_matches_derived
+
 end PhysProof
 

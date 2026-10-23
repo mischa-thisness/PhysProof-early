@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T04:14:16.159467+00:00",
+  "generated": "2026-10-23T05:13:45.944275+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -680,6 +680,34 @@
       "statement_preview": "cog_arch_w12_energy_per_cycle_J brain_power_W.value hcp_repetitionTime_s.value = 72 / 5"
     },
     {
+      "decl": "cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1190,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power], hcp_repetitionTime_s [time_]",
+      "tags": [
+        "dimensionless",
+        "power",
+        "time_"
+      ],
+      "statement_preview": "cog_arch_w12_energy_per_cycle_J (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value) hcp_repetitionTime_s.value = 6 / 35875000000"
+    },
+    {
+      "decl": "cog_arch_s1003_energy_per_cycle_bilinearity_and_tr_power_matches_derived",
+      "file": "PhysProof/Validation/CognitiveArchitectureTest.lean",
+      "line": 1190,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: brain_neuron_count [dimensionless], brain_power_W [power], hcp_repetitionTime_s [time_]",
+      "tags": [
+        "dimensionless",
+        "power",
+        "time_"
+      ],
+      "statement_preview": "cog_arch_w12_energy_per_cycle_J (cog_arch_w12_power_per_neuron_W brain_power_W.value brain_neuron_count.value) hcp_repetitionTime_s.value \u2208 Set.Icc (16 / 10 ^ 11 : \u211a) (17 / 10 ^ 11)"
+    },
+    {
       "decl": "bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
       "line": 725,
@@ -925,6 +953,32 @@
         "time_"
       ],
       "statement_preview": "ringdown_s995_dampingToFreqRatio (gw250114_f_220.value : \u211d) (gw250114_tau_220.value : \u211d) \u2208 Set.Icc (971 / 1000 : \u211d) (972 / 1000)"
+    },
+    {
+      "decl": "gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 952,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "ringdown_s1003_quadratureRelativeUncertaintySq gw250114_f_220.value gw250114_f_220.uncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty \u2208 Set.Icc (109 / 10000 : \u211a) (110 / 10000)"
+    },
+    {
+      "decl": "gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+      "line": 952,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: gw250114_f_220 [frequency], gw250114_tau_220 [time_]",
+      "tags": [
+        "frequency",
+        "time_"
+      ],
+      "statement_preview": "25 * (ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty) ^ 2 < (ringdown_w12_relativeUncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty) ^ 2"
     },
     {
       "decl": "proton_mass_chain_exact_gap",
@@ -2202,15 +2256,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 20587,
+    "statements_scanned": 20651,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 191,
+    "findings_total": 195,
     "by_severity": {
       "medium": 63,
-      "high": 53,
+      "high": 57,
       "informational": 75
     },
-    "gating_findings": 53
+    "gating_findings": 57
   }
 }

@@ -411,6 +411,51 @@ theorem ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived
   · rw [coherent_power.1, aharonov_bohm_phase_ratio_value, classical_error.1, Set.mem_Icc]
     constructor <;> norm_num
 
+/-- Derived binary paired-parity Bernoulli variance (`(49/50)(1/50) = 49/2500` for
+`coherentControl` versus `1/4` for `classicalControl`), squared Euclidean (`ℓ₂²`) distance
+`2 (12/25)² = 288/625` between their paired-parity laws, and `TestablePrediction.isConsistent`
+witness. -/
+theorem ab_loc_s1004_paired_bernoulli_variance_and_euclidean_distance_matches_derived :
+    (pairedLaw coherentControl 0 : ℝ) * (pairedLaw coherentControl 1 : ℝ) = 49 / 2500 ∧
+    (pairedLaw classicalControl 0 : ℝ) * (pairedLaw classicalControl 1 : ℝ) = 1 / 4 ∧
+    ((pairedLaw coherentControl 0 : ℝ) - (pairedLaw classicalControl 0 : ℝ)) ^ 2 +
+      ((pairedLaw coherentControl 1 : ℝ) - (pairedLaw classicalControl 1 : ℝ)) ^ 2 =
+      2 * (12 / 25 : ℝ) ^ 2 ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hw3 := ab_loc_w3_paired_disagreement_and_parity_expectation_matches_derived
+  refine ⟨?_, ?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [coherent_agreement, hw3.1]
+    norm_num
+  · rw [classical_agreement, hw3.2.1]
+    norm_num
+  · rw [coherent_agreement, hw3.1, classical_agreement, hw3.2.1]
+    norm_num
+
+/-- Derived Z-basis record readout branch odds ratio (`(8/25)/(9/50) = 16/9` on each path branch),
+four-outcome Z-basis linear entropy (`1 - 337/1250 = 913/1250`), and interval membership of
+`aharonov_bohm_phase_ratio.value`. -/
+theorem ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived :
+    (recordZReadout.measure coherentControl (0, 0) : ℝ) /
+      (recordZReadout.measure coherentControl (0, 1) : ℝ) = 16 / 9 ∧
+    (recordZReadout.measure coherentControl (1, 0) : ℝ) /
+      (recordZReadout.measure coherentControl (1, 1) : ℝ) = 16 / 9 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) -
+      ((recordZReadout.measure coherentControl (0, 0) : ℝ) ^ 2 +
+        (recordZReadout.measure coherentControl (0, 1) : ℝ) ^ 2 +
+        (recordZReadout.measure coherentControl (1, 0) : ℝ) ^ 2 +
+        (recordZReadout.measure coherentControl (1, 1) : ℝ) ^ 2) = 913 / 1250 ∧
+    (aharonov_bohm_phase_ratio.value : ℝ) ∈ aharonov_bohm_phase_ratio.interval := by
+  have hz := ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived.1
+  refine ⟨?_, ?_, ?_,
+    (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).1 ▸
+      (ab_one_fluxon_phase_ratio_matches_derived 1 1 one_ne_zero one_ne_zero).2.1⟩
+  · rw [hz (0, 0), hz (0, 1)]
+    norm_num
+  · rw [hz (1, 0), hz (1, 1)]
+    norm_num
+  · rw [hz (0, 0), hz (0, 1), hz (1, 0), hz (1, 1), aharonov_bohm_phase_ratio_value]
+    norm_num
+
 #check ab_local_paired_agreement_gap_matches_derived
 #check ab_sequential_commutation_and_basis_erasure_matches_derived
 #check ab_loc_w6_five_copy_decision_bounds_matches_derived
@@ -423,6 +468,8 @@ theorem ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived
 #check ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived
 #check ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived
 #check ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived
+#check ab_loc_s1004_paired_bernoulli_variance_and_euclidean_distance_matches_derived
+#check ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived
 
 assert_pure_kernel effect_identification
 assert_pure_kernel operational_readout
@@ -449,6 +496,8 @@ assert_pure_kernel ab_loc_s996_paired_collision_purity_and_single_copy_likelihoo
 assert_pure_kernel ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived
 assert_pure_kernel ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived
 assert_pure_kernel ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived
+assert_pure_kernel ab_loc_s1004_paired_bernoulli_variance_and_euclidean_distance_matches_derived
+assert_pure_kernel ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived
 end
 end PhysProof.AharonovBohmLocalDetectionBridge
 

@@ -511,6 +511,61 @@ theorem hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived {x :
     by unfold transition12; ring,
     ⟨by linarith [ht12, h1.1, h2.2], by linarith [ht12, h1.2, h2.1]⟩⟩
 
+/-- **Derived `6P` centroid binding enclosure `[13888955659 × 10⁻¹², 13888955660 × 10⁻¹²]`
+    and `2S–6P` relativistic excess over `1/9`.**
+    Proves `(scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 = scaledBinding x 5 1 - 2 * hdirac_w6_fineStructure6P x / 3`,
+    proves `transition26 x - 1 / 9 = (scaledBinding x 1 1 - 1 / 8) - ((scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 - 1 / 72)`,
+    and encloses `(scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3` in
+    `[13888955659 / 10 ^ 12, 13888955660 / 10 ^ 12]` and `transition26 x - 1 / 9` in
+    `[2013417 / 10 ^ 12, 2013419 / 10 ^ 12]` across `couplingBox x`. -/
+theorem hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived {x : ℝ}
+    (hx : couplingBox x) :
+    (scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 =
+      scaledBinding x 5 1 - 2 * hdirac_w6_fineStructure6P x / 3 ∧
+    transition26 x - 1 / 9 =
+      (scaledBinding x 1 1 - 1 / 8) -
+        ((scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 - 1 / 72) ∧
+    (scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3 ∈
+      Set.Icc (13888955659 / 10 ^ 12 : ℝ) (13888955660 / 10 ^ 12) ∧
+    transition26 x - 1 / 9 ∈
+      Set.Icc (2013417 / 10 ^ 12 : ℝ) (2013419 / 10 ^ 12) := by
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  have ht26 := Set.mem_Icc.mp
+    (hdirac_w18_six_p_centroid_and_doublet_splitting_matches_derived hx).2.2.1
+  refine ⟨by unfold hdirac_w6_fineStructure6P; ring,
+    by unfold transition26; ring,
+    ⟨by linarith [h3.1, h4.1], by linarith [h3.2, h4.2]⟩,
+    ⟨by linarith [ht26.1], by linarith [ht26.2]⟩⟩
+
+/-- **Derived `(transition12 x - transition26 x) / transition12 x = 1 - transitionRatio x`
+    complement ratio enclosure and relativistic excess over `19/72`.**
+    Proves `(transition12 x - transition26 x) / transition12 x = 1 - transitionRatio x`,
+    encloses `(transition12 x - transition26 x) / transition12 x` in
+    `[70370195053512 / 10 ^ 14, 70370195053603 / 10 ^ 14]`, proves
+    `(transition12 x - transition26 x) - 19 / 72 = (transition12 x - 3 / 8) - (transition26 x - 1 / 9)`,
+    and encloses `(transition12 x - transition26 x) - 19 / 72` in
+    `[2562987 / 10 ^ 12, 2562992 / 10 ^ 12]` across `couplingBox x`. -/
+theorem hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived {x : ℝ}
+    (hx : couplingBox x) :
+    (transition12 x - transition26 x) / transition12 x = 1 - transitionRatio x ∧
+    (transition12 x - transition26 x) / transition12 x ∈
+      Set.Icc (70370195053512 / 10 ^ 14 : ℝ) (70370195053603 / 10 ^ 14) ∧
+    (transition12 x - transition26 x) - 19 / 72 =
+      (transition12 x - 3 / 8) - (transition26 x - 1 / 9) ∧
+    (transition12 x - transition26 x) - 19 / 72 ∈
+      Set.Icc (2562987 / 10 ^ 12 : ℝ) (2562992 / 10 ^ 12) := by
+  have hp : transition12 x ≠ 0 := ne_of_gt (transition12_pos hx)
+  have hrat := transitionRatio_bounds hx
+  have hdiff := Set.mem_Icc.mp
+    (hdirac_w18_transition_difference_and_ratio_complement_matches_derived hx).2.2
+  have hratio_id : (transition12 x - transition26 x) / transition12 x = 1 - transitionRatio x := by
+    unfold transitionRatio; field_simp [hp]
+  refine ⟨hratio_id,
+    ⟨by linarith [hratio_id, hrat.2], by linarith [hratio_id, hrat.1]⟩,
+    by ring,
+    ⟨by linarith [hdiff.1], by linarith [hdiff.2]⟩⟩
+
 #check transitionRatio_bounds
 #check centroid_scale_cancels
 #check radial_transition12_matches_derived
@@ -526,6 +581,8 @@ theorem hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived {x :
 #check hdirac_w18_transition_difference_and_ratio_complement_matches_derived
 #check hdirac_w22_one_s_six_p_doublet_transitions_and_splitting_matches_derived
 #check hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived
+#check hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived
+#check hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived
 example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
   apply alpha_envelope_in_couplingBox <;> norm_num
 
@@ -544,6 +601,8 @@ assert_pure_kernel hdirac_w18_six_p_centroid_and_doublet_splitting_matches_deriv
 assert_pure_kernel hdirac_w18_transition_difference_and_ratio_complement_matches_derived
 assert_pure_kernel hdirac_w22_one_s_six_p_doublet_transitions_and_splitting_matches_derived
 assert_pure_kernel hdirac_w22_cascade_sum_ratio_and_one_s_two_s_excess_matches_derived
+assert_pure_kernel hdirac_w26_six_p_centroid_binding_and_bohr_excess_matches_derived
+assert_pure_kernel hdirac_w26_transition_difference_ratio_and_bohr_excess_matches_derived
 end PhysProof.CoulombDirac
 
 

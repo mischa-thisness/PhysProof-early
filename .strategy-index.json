@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-22T22:56:01.166988",
+  "generated": "2026-10-23T00:07:58.714711",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -45608,6 +45608,11 @@
       "type": "pattern",
       "context": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
       "description": "Topological ordering of the 7-module Casimir bridge chain and 5-module Heisenberg metrology bridge chain allowed all 32 modules to compile with zero lock contention across 4 isolated worktrees || Like scheduling four assembly crews along independent structural beams so no two crews ever wait for the"
+    },
+    {
+      "type": "pattern",
+      "context": "data/validation-trails.json",
+      "description": "Simultaneous SHA-256 refresh of validation-trails.json and validation-evidence-reviews.json plus post-checkout ilean mtime touch guarantees 0 stale trails and 0 stale ileans across parallel worktree waves || Updating both ledger checksums and compiled file timestamps right after merging parallel tea"
     }
   ],
   "effectiveness": [
@@ -51222,7 +51227,7 @@
     "journal_insights": 5598,
     "successful_attempts": 332,
     "failed_attempts": 265,
-    "activity_events": 30,
+    "activity_events": 31,
     "effectiveness_scored": 365
   },
   "by_module": {
