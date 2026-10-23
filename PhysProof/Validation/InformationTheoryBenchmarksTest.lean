@@ -1210,6 +1210,74 @@ theorem infobench_w28_shannon_capacity_bilinear_scaling_and_dyadic_snr_six_seven
     exact ⟨⟨by linarith [hs.1, hh.2], by linarith [hs.2, hh.1]⟩,
            ⟨by linarith [hs.1, hh.1], by linarith [hs.2, hh.2]⟩⟩
 
+/-- **Wave 32 dyadic SNR `k = 8, 9` (`255, 511`) spectral efficiencies and V.92 1σ headroom
+    (`infobench_w32_snr_eight_matches_derived`):**
+    1. At dyadic SNRs `2^8 - 1 = 255` and `2^9 - 1 = 511`, `infobench_w16_spectralEfficiency 255 = 8`
+       and `infobench_w16_spectralEfficiency 511 = 9`, and for every bandwidth `B : ℝ`,
+       `infobench_shannonCapacity B 511 - infobench_shannonCapacity B 255 = B`;
+    2. Across `s ∈ shannon_hartley_v92.interval` (`[0.96, 1.16]`),
+       `8 - s ∈ Set.Icc (684 / 100 : ℝ) (704 / 100)` and `9 - s ∈ Set.Icc (784 / 100 : ℝ) (804 / 100)`;
+    3. Both `ShannonHartleyV92Test` and `HolevoQubitTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem infobench_w32_snr_eight_matches_derived :
+    infobench_w16_spectralEfficiency 255 = 8 ∧
+    infobench_w16_spectralEfficiency 511 = 9 ∧
+    (∀ B : ℝ, infobench_shannonCapacity B 511 - infobench_shannonCapacity B 255 = B) ∧
+    (∀ s ∈ shannon_hartley_v92.interval,
+      8 - s ∈ Set.Icc (684 / 100 : ℝ) (704 / 100) ∧
+      9 - s ∈ Set.Icc (784 / 100 : ℝ) (804 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  have hdyadic := infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived.1
+  have h8 : infobench_w16_spectralEfficiency 255 = 8 := by
+    have h := (hdyadic 1 8).1
+    norm_num at h
+    exact h
+  have h9 : infobench_w16_spectralEfficiency 511 = 9 := by
+    have h := (hdyadic 1 9).1
+    norm_num at h
+    exact h
+  refine ⟨h8, h9, ?_, ?_, shannonHartleyV92Test_consistent, holevoQubitTest_consistent⟩
+  · intro B
+    have hstep := (hdyadic B 8).2
+    norm_num at hstep
+    exact hstep
+  · intro s hs
+    simp only [Measurement.interval, shannon_hartley_v92, Set.mem_Icc] at hs ⊢
+    push_cast at hs
+    exact ⟨⟨by linarith [hs.2], by linarith [hs.1]⟩,
+           ⟨by linarith [hs.2], by linarith [hs.1]⟩⟩
+
+/-- **Wave 32 QKD headroom affine combination law (`a + b = 1`) and Holevo–Micius 1σ envelope
+    (`infobench_w32_qkd_affine_matches_derived`):**
+    1. For all `a b r₁ r₂ e : ℝ` with `a + b = 1`,
+       `infobench_w16_qkdHeadroom (a * r₁ + b * r₂) e = a * infobench_w16_qkdHeadroom r₁ e + b * infobench_w16_qkdHeadroom r₂ e`,
+       and for all `r e : ℝ`, `r + infobench_w16_qkdHeadroom r e = infobench_shorPreskillKeyRate e`;
+    2. Across `m ∈ micius_qkd_rate_ratio.interval` (`[0.09, 0.15]`) and `h ∈ holevo_qubit_bound.interval` (`[0.98, 1.02]`),
+       `h - m ∈ Set.Icc (83 / 100 : ℝ) (93 / 100)` and `h + m ∈ Set.Icc (107 / 100 : ℝ) (117 / 100)`;
+    3. Both `MiciusQKDTest` and `HolevoQubitTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem infobench_w32_qkd_affine_matches_derived :
+    (∀ a b r₁ r₂ e : ℝ, a + b = 1 →
+      infobench_w16_qkdHeadroom (a * r₁ + b * r₂) e =
+        a * infobench_w16_qkdHeadroom r₁ e + b * infobench_w16_qkdHeadroom r₂ e) ∧
+    (∀ r e : ℝ, r + infobench_w16_qkdHeadroom r e = infobench_shorPreskillKeyRate e) ∧
+    (∀ m ∈ micius_qkd_rate_ratio.interval,
+      ∀ h ∈ holevo_qubit_bound.interval,
+        h - m ∈ Set.Icc (83 / 100 : ℝ) (93 / 100) ∧
+        h + m ∈ Set.Icc (107 / 100 : ℝ) (117 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) := by
+  refine ⟨?_, fun r e => by unfold infobench_w16_qkdHeadroom; ring, ?_,
+    miciusQKDTest_consistent, holevoQubitTest_consistent⟩
+  · intro a b r₁ r₂ e hab
+    unfold infobench_w16_qkdHeadroom
+    linear_combination -infobench_shorPreskillKeyRate e * hab
+  · intro m hm h hh
+    simp only [Measurement.interval, micius_qkd_rate_ratio, holevo_qubit_bound,
+      Set.mem_Icc] at hm hh ⊢
+    push_cast at hm hh
+    exact ⟨⟨by linarith [hh.1, hm.2], by linarith [hh.2, hm.1]⟩,
+           ⟨by linarith [hh.1, hm.1], by linarith [hh.2, hm.2]⟩⟩
+
 #check infobench_shannonCapacity
 #check infobench_binaryEntropyBits
 #check infobench_shorPreskillKeyRate
@@ -1229,6 +1297,8 @@ theorem infobench_w28_shannon_capacity_bilinear_scaling_and_dyadic_snr_six_seven
 #check infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived
 #check infobench_w28_qkd_headroom_difference_and_dyadic_qber_thirty_second_matches_derived
 #check infobench_w28_shannon_capacity_bilinear_scaling_and_dyadic_snr_six_seven_matches_derived
+#check infobench_w32_snr_eight_matches_derived
+#check infobench_w32_qkd_affine_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -1255,5 +1325,7 @@ assert_pure_kernel infobench_w24_spectral_efficiency_step_and_sixteenth_qber_mat
 assert_pure_kernel infobench_w24_dyadic_snr_ladder_and_v92_spectral_efficiency_matches_derived
 assert_pure_kernel infobench_w28_qkd_headroom_difference_and_dyadic_qber_thirty_second_matches_derived
 assert_pure_kernel infobench_w28_shannon_capacity_bilinear_scaling_and_dyadic_snr_six_seven_matches_derived
+assert_pure_kernel infobench_w32_snr_eight_matches_derived
+assert_pure_kernel infobench_w32_qkd_affine_matches_derived
 
 end PhysProof

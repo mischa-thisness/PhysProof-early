@@ -1116,6 +1116,87 @@ theorem qsl_one_sigma_corner_residuals_and_balanced_action_scaling_matches_deriv
     margolusLevitinCoefficientTest_consistent,
     lloydComputationCoefficientTest_consistent⟩
 
+/-- **Derived sixth-power reciprocal identity `(π/2)⁶ + (2/π)⁶` and 1σ squared-endpoint spans
+    (`qsl_sixth_power_sum_matches_derived`):**
+    (1) because `mtSaturationCoefficient * lloydCeilingCoefficient = 1`, the sixth-power sum satisfies
+    `mtSaturationCoefficient ^ 6 + lloydCeilingCoefficient ^ 6 = (mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2) * ((mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2) ^ 2 - 3)`
+    and `mtSaturationCoefficient ^ 6 * lloydCeilingCoefficient ^ 6 = 1`;
+    (2) the squared 1σ endpoint spans `(m.value + m.uncertainty) ^ 2 - (m.value - m.uncertainty) ^ 2`
+    evaluate to `3927 / 6250000` for `mandelstam_tamm_saturation_coefficient` and `3183 / 12500000`
+    for `lloyd_computation_ceiling_coefficient`;
+    (3) `mandelstam_tamm_saturation_coefficient`, `margolus_levitin_saturation_coefficient`, and
+    `lloyd_computation_ceiling_coefficient` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem qsl_sixth_power_sum_matches_derived :
+    mtSaturationCoefficient ^ 6 + lloydCeilingCoefficient ^ 6 =
+      (mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2) *
+        ((mtSaturationCoefficient ^ 2 + lloydCeilingCoefficient ^ 2) ^ 2 - 3) ∧
+    mtSaturationCoefficient ^ 6 * lloydCeilingCoefficient ^ 6 = 1 ∧
+    (mandelstam_tamm_saturation_coefficient.value +
+        mandelstam_tamm_saturation_coefficient.uncertainty) ^ 2 -
+      (mandelstam_tamm_saturation_coefficient.value -
+        mandelstam_tamm_saturation_coefficient.uncertainty) ^ 2 = 3927 / 6250000 ∧
+    (lloyd_computation_ceiling_coefficient.value +
+        lloyd_computation_ceiling_coefficient.uncertainty) ^ 2 -
+      (lloyd_computation_ceiling_coefficient.value -
+        lloyd_computation_ceiling_coefficient.uncertainty) ^ 2 = 3183 / 12500000 ∧
+    mandelstam_tamm_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) ∧
+    margolus_levitin_saturation_coefficient.consistentWith
+      (Set.Icc (15707 / 10000 : ℝ) (15709 / 10000)) ∧
+    lloyd_computation_ceiling_coefficient.consistentWith
+      (Set.Icc (6365 / 10000 : ℝ) (6367 / 10000)) := by
+  have hprod := mt_lloyd_product_eq_one
+  have hpi : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+  refine ⟨by unfold mtSaturationCoefficient lloydCeilingCoefficient; field_simp [hpi]; ring,
+    by rw [← mul_pow, hprod]; norm_num,
+    by norm_num [mandelstam_tamm_saturation_coefficient],
+    by norm_num [lloyd_computation_ceiling_coefficient],
+    ?_, ?_, ?_⟩
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [mandelstam_tamm_saturation_coefficient] <;> norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [margolus_levitin_saturation_coefficient] <;> norm_num
+  · rw [Measurement.consistentWith_Icc_iff]
+    refine ⟨?_, ?_⟩ <;> simp [lloyd_computation_ceiling_coefficient] <;> norm_num
+
+/-- **Derived anti-diagonal 1σ corner product residuals and sum/difference laws
+    (`qsl_cross_corner_residual_matches_derived`):**
+    (1) for every `m l u : ℚ`, the anti-diagonal corner residuals `(m - u, l + u)` and `(m + u, l - u)` satisfy
+    `qsl_w12_product_rounding_residual (m - u) (l + u) + qsl_w12_product_rounding_residual (m + u) (l - u) = 2 * qsl_w12_product_rounding_residual m l + 2 * u ^ 2`
+    and `qsl_w12_product_rounding_residual (m + u) (l - u) - qsl_w12_product_rounding_residual (m - u) (l + u) = 2 * u * (m - l)`;
+    (2) for `mandelstam_tamm_saturation_coefficient` and `lloyd_computation_ceiling_coefficient`, the
+    anti-diagonal corner residuals evaluate to `-6469 / 100000000` and `2443 / 20000000`;
+    (3) all three `TestablePrediction` instances satisfy `TestablePrediction.isConsistent`. -/
+theorem qsl_cross_corner_residual_matches_derived :
+    (∀ m l u : ℚ,
+      qsl_w12_product_rounding_residual (m - u) (l + u) +
+        qsl_w12_product_rounding_residual (m + u) (l - u) =
+        2 * qsl_w12_product_rounding_residual m l + 2 * u ^ 2 ∧
+      qsl_w12_product_rounding_residual (m + u) (l - u) -
+        qsl_w12_product_rounding_residual (m - u) (l + u) =
+        2 * u * (m - l)) ∧
+    qsl_w12_product_rounding_residual
+      (mandelstam_tamm_saturation_coefficient.value -
+        mandelstam_tamm_saturation_coefficient.uncertainty)
+      (lloyd_computation_ceiling_coefficient.value +
+        lloyd_computation_ceiling_coefficient.uncertainty) = -6469 / 100000000 ∧
+    qsl_w12_product_rounding_residual
+      (mandelstam_tamm_saturation_coefficient.value +
+        mandelstam_tamm_saturation_coefficient.uncertainty)
+      (lloyd_computation_ceiling_coefficient.value -
+        lloyd_computation_ceiling_coefficient.uncertainty) = 2443 / 20000000 ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest) :=
+  ⟨fun m l u => by unfold qsl_w12_product_rounding_residual; constructor <;> ring,
+   by norm_num [qsl_w12_product_rounding_residual,
+     mandelstam_tamm_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+   by norm_num [qsl_w12_product_rounding_residual,
+     mandelstam_tamm_saturation_coefficient, lloyd_computation_ceiling_coefficient],
+   mandelstamTammCoefficientTest_consistent,
+   margolusLevitinCoefficientTest_consistent,
+   lloydComputationCoefficientTest_consistent⟩
+
 #check margolus_levitin_finite_inequality_derived
 #check margolus_levitin_attained_coefficient_mem_interval
 #check qsl_balanced_qubit_saturation_matches_derived
@@ -1132,6 +1213,8 @@ theorem qsl_one_sigma_corner_residuals_and_balanced_action_scaling_matches_deriv
 #check qsl_cubic_sum_identity_and_pre_registered_headroom_matches_derived
 #check qsl_fourth_power_reciprocal_identity_and_band_headroom_ratios_matches_derived
 #check qsl_one_sigma_corner_residuals_and_balanced_action_scaling_matches_derived
+#check qsl_sixth_power_sum_matches_derived
+#check qsl_cross_corner_residual_matches_derived
 
 assert_pure_kernel mandelstam_tamm_matches_derived
 assert_pure_kernel margolus_levitin_matches_derived
@@ -1151,5 +1234,7 @@ assert_pure_kernel qsl_difference_of_squares_and_lloyd_to_mt_ratio_matches_deriv
 assert_pure_kernel qsl_cubic_sum_identity_and_pre_registered_headroom_matches_derived
 assert_pure_kernel qsl_fourth_power_reciprocal_identity_and_band_headroom_ratios_matches_derived
 assert_pure_kernel qsl_one_sigma_corner_residuals_and_balanced_action_scaling_matches_derived
+assert_pure_kernel qsl_sixth_power_sum_matches_derived
+assert_pure_kernel qsl_cross_corner_residual_matches_derived
 
 end PhysProof

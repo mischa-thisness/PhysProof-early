@@ -1074,4 +1074,66 @@ theorem spec_s1006_hydrogen_1s2s_window_slack_sum_and_bohr_excess_matches_derive
 #check spec_s1006_hydrogen_1s2s_window_slack_sum_and_bohr_excess_matches_derived
 assert_pure_kernel spec_s1006_hydrogen_1s2s_window_slack_sum_and_bohr_excess_matches_derived
 
+/-- **Seven-step Ritz-Rydberg cascade (`1→2→3→4→5→6→7→8`) and `1S–8S` / `7S–8S` transition ratios (`21 / 16` and `5 / 784`) match Bohr spectroscopy.**
+    Proves that for any Rydberg scale `R`, the consecutive Bohr transitions from `n = 1` through
+    `n = 8` sum to `rydbergTransition R 1 8` (`63 / 64`), and that
+    `rydbergTransition R 1 8 = (21 / 16) * rydbergTransition R 1 2` while
+    `rydbergTransition R 7 8 = (5 / 784) * rydbergTransition R 1 2`, conjoined with
+    `TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)`. -/
+theorem spec_s1010_cascade_1s_8s_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 1 2 (by norm_num) (by norm_num) +
+        rydbergTransition R 2 3 (by norm_num) (by norm_num) +
+        rydbergTransition R 3 4 (by norm_num) (by norm_num) +
+        rydbergTransition R 4 5 (by norm_num) (by norm_num) +
+        rydbergTransition R 5 6 (by norm_num) (by norm_num) +
+        rydbergTransition R 6 7 (by norm_num) (by norm_num) +
+        rydbergTransition R 7 8 (by norm_num) (by norm_num) =
+      rydbergTransition R 1 8 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 1 8 (by norm_num) (by norm_num) =
+        (21 / 16 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 7 8 (by norm_num) (by norm_num) =
+        (5 / 784 : ℚ) * rydbergTransition R 1 2 (by norm_num) (by norm_num)) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨?_, ?_, ?_, hydrogen1S2STest_consistent⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+
+#check spec_s1010_cascade_1s_8s_matches_derived
+assert_pure_kernel spec_s1010_cascade_1s_8s_matches_derived
+
+/-- **`Hydrogen1S2STest` `[2465, 2468]` THz 1σ interior margins (`1061413187007 Hz` and `1938586812971 Hz`), total slack (`2999999999978 Hz`), and `4 ×` `2S`-ionization identity match 1S–2S spectroscopy.**
+    Pins the lower (`1061413187007 Hz`) and upper (`1938586812971 Hz`) 1σ interior slacks of
+    `hydrogen_1s_2s` inside `[2465 THz, 2468 THz]` and their sum (`2999999999978 Hz`), and proves
+    `rydbergFrequency.value = 4 * (rydbergFrequency.value - rydbergPrediction_1s_2s)` alongside
+    `hydrogen1S2STest_consistent`. -/
+theorem spec_s1010_window_margins_matches_derived :
+    (hydrogen_1s_2s.value - hydrogen_1s_2s.uncertainty) - 2465000000000000 = 1061413187007 ∧
+    2468000000000000 - (hydrogen_1s_2s.value + hydrogen_1s_2s.uncertainty) = 1938586812971 ∧
+    ((hydrogen_1s_2s.value - hydrogen_1s_2s.uncertainty) - 2465000000000000) +
+      (2468000000000000 - (hydrogen_1s_2s.value + hydrogen_1s_2s.uncertainty)) =
+      2999999999978 ∧
+    rydbergFrequency.value = 4 * (rydbergFrequency.value - rydbergPrediction_1s_2s) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) := by
+  refine ⟨by norm_num [hydrogen_1s_2s],
+          by norm_num [hydrogen_1s_2s],
+          by norm_num [hydrogen_1s_2s],
+          by unfold rydbergPrediction_1s_2s; ring,
+          hydrogen1S2STest_consistent⟩
+
+#check spec_s1010_window_margins_matches_derived
+assert_pure_kernel spec_s1010_window_margins_matches_derived
+
 end PhysProof

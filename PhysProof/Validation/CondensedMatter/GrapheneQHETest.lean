@@ -1369,6 +1369,82 @@ theorem gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_ma
   · simp [graphene_berry_phase]; norm_num
   · rw [Set.mem_Icc]; constructor <;> norm_num
 
+/-! ## Session 1010: Two-step Dirac plateau ratio factorization (`R_{N+2}/R_N`) and bilayer relative conductance excess (`1/(2N+2)`) derived bridges -/
+
+/-- **Two-step Dirac plateau resistance ratio factorization (`R_N / R_{N+2}`) & two-step retention product (`(1 - ΔR/R_N)(1 - ΔR/R_{N+1}) = R_{N+2}/R_N`) derived bridge
+    (`gqhe_w32_two_step_ratio_matches_derived`):**
+    1. For every Landau level `N : ℕ`, the two-step plateau resistance ratio factors as
+       `graphene_qhe_diracHallResistance N / graphene_qhe_diracHallResistance (N + 2) = gqhe_w24_adjacentResistanceRatio N * gqhe_w24_adjacentResistanceRatio (N + 1)`,
+       and the two-step retention product satisfies
+       `(1 - gqhe_w28_relativePlateauStepDrop N) * (1 - gqhe_w28_relativePlateauStepDrop (N + 1)) = graphene_qhe_diracHallResistance (N + 2) / graphene_qhe_diracHallResistance N`;
+    2. At `N = 0` (`ν = 2 → 10`), `graphene_qhe_diracHallResistance 0 / graphene_qhe_diracHallResistance 2 = 5` and
+       `(1 - gqhe_w28_relativePlateauStepDrop 0) * (1 - gqhe_w28_relativePlateauStepDrop 1) = 1 / 5`;
+    3. Both `GrapheneRxyNu2Test` and `GrapheneRxyNu10Test` satisfy `TestablePrediction.isConsistent`. -/
+theorem gqhe_w32_two_step_ratio_matches_derived :
+    (∀ N : ℕ,
+      graphene_qhe_diracHallResistance N / graphene_qhe_diracHallResistance (N + 2) =
+        gqhe_w24_adjacentResistanceRatio N * gqhe_w24_adjacentResistanceRatio (N + 1) ∧
+      (1 - gqhe_w28_relativePlateauStepDrop N) *
+        (1 - gqhe_w28_relativePlateauStepDrop (N + 1)) =
+        graphene_qhe_diracHallResistance (N + 2) / graphene_qhe_diracHallResistance N) ∧
+    graphene_qhe_diracHallResistance 0 / graphene_qhe_diracHallResistance 2 = 5 ∧
+    (1 - gqhe_w28_relativePlateauStepDrop 0) *
+      (1 - gqhe_w28_relativePlateauStepDrop 1) = 1 / 5 ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) := by
+  have hrk_ne : (graphene_qhe_rk_ohm : ℝ) ≠ 0 := by
+    unfold graphene_qhe_rk_ohm; norm_num
+  refine ⟨?_, ?_, ?_, graphene_rxy_nu2_consistent, graphene_rxy_nu10_consistent⟩
+  · intro N
+    have hnu0 : (4 * (N : ℝ) + 2) ≠ 0 := by positivity
+    have hnu1 : (4 * ((N : ℝ) + 1) + 2) ≠ 0 := by positivity
+    have hnu2 : (4 * ((N : ℝ) + 2) + 2) ≠ 0 := by positivity
+    unfold gqhe_w24_adjacentResistanceRatio gqhe_w28_relativePlateauStepDrop
+      gqhe_w12_plateauStepDrop graphene_qhe_diracHallResistance
+    push_cast
+    refine ⟨?_, ?_⟩
+    · field_simp [hrk_ne, hnu0, hnu1, hnu2]
+      ring
+    · field_simp [hrk_ne, hnu0, hnu1, hnu2]
+      ring
+  · unfold graphene_qhe_diracHallResistance graphene_qhe_rk_ohm; norm_num
+  · unfold gqhe_w28_relativePlateauStepDrop gqhe_w12_plateauStepDrop
+      graphene_qhe_diracHallResistance graphene_qhe_rk_ohm
+    norm_num
+
+/-- **Bilayer-over-monolayer relative conductance excess (`1 / (2N + 2)`) & `ν = 6` relative uncertainty (`1 / 430213`) derived bridge
+    (`gqhe_w32_bilayer_excess_matches_derived`):**
+    1. For every `N : ℕ`, the ratio of the bilayer-minus-monolayer conductance offset `gqhe_w28_bilayerConductanceExcess N`
+       to the bilayer Hall conductance `gqhe_w20_bilayerHallConductance N` equals `(1 : ℝ) / (2 * (N : ℝ) + 2)`;
+    2. At `N = 1` (`ν_bilayer = 8, ν_Dirac = 6`), this relative conductance excess is `1 / 4`;
+    3. The relative 1σ uncertainty of `graphene_rxy_nu6` is `1 / 430213 ∈ Set.Icc (232 / 10 ^ 8 : ℝ) (233 / 10 ^ 8)`;
+    4. Both `GrapheneRxyNu6Test` and `GrapheneBerryPhaseTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem gqhe_w32_bilayer_excess_matches_derived :
+    (∀ N : ℕ,
+      gqhe_w28_bilayerConductanceExcess N / gqhe_w20_bilayerHallConductance N =
+        (1 : ℝ) / (2 * (N : ℝ) + 2)) ∧
+    gqhe_w28_bilayerConductanceExcess 1 / gqhe_w20_bilayerHallConductance 1 = 1 / 4 ∧
+    (graphene_rxy_nu6.uncertainty : ℝ) / (graphene_rxy_nu6.value : ℝ) = 1 / 430213 ∧
+    (1 / 430213 : ℝ) ∈ Set.Icc (232 / 10 ^ 8 : ℝ) (233 / 10 ^ 8) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) := by
+  have hrk_ne : (graphene_qhe_rk_ohm : ℝ) ≠ 0 := by
+    unfold graphene_qhe_rk_ohm; norm_num
+  have hrel : ∀ N : ℕ,
+      gqhe_w28_bilayerConductanceExcess N / gqhe_w20_bilayerHallConductance N =
+        (1 : ℝ) / (2 * (N : ℝ) + 2) := by
+    intro N
+    have hden : (2 * (N : ℝ) + 2) ≠ 0 := by positivity
+    have h4 : (4 * (N : ℝ) + 4) ≠ 0 := by positivity
+    unfold gqhe_w28_bilayerConductanceExcess gqhe_w20_bilayerHallConductance
+      gqhe_w7_diracHallConductance gqhe_w7_diracFillingFactor
+    field_simp [hrk_ne, hden, h4]
+    ring
+  refine ⟨hrel, ?_, ?_, ?_, graphene_rxy_nu6_consistent, graphene_berry_phase_consistent⟩
+  · rw [hrel 1]; norm_num
+  · simp [graphene_rxy_nu6]; norm_num
+  · rw [Set.mem_Icc]; constructor <;> norm_num
+
 #check gqhe_w12_plateauStepDrop
 #check gqhe_w12_berryPhaseNormalized
 #check gqhe_w20_singleValleySpinConductance
@@ -1387,6 +1463,8 @@ theorem gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_ma
 #check gqhe_w24_bilayer_to_dirac_resistance_ratio_and_sdh_berry_sum_matches_derived
 #check gqhe_w28_relative_plateau_step_drop_and_adjacent_partition_matches_derived
 #check gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_matches_derived
+#check gqhe_w32_two_step_ratio_matches_derived
+#check gqhe_w32_bilayer_excess_matches_derived
 
 assert_pure_kernel graphene_berry_phase_matches_derived
 assert_pure_kernel graphene_qhe_dirac_plateaus_matches_derived
@@ -1403,6 +1481,8 @@ assert_pure_kernel gqhe_w24_dirac_plateau_cross_ratios_and_conductance_sum_match
 assert_pure_kernel gqhe_w24_bilayer_to_dirac_resistance_ratio_and_sdh_berry_sum_matches_derived
 assert_pure_kernel gqhe_w28_relative_plateau_step_drop_and_adjacent_partition_matches_derived
 assert_pure_kernel gqhe_w28_bilayer_dirac_conductance_offset_and_berry_uncertainty_ratio_matches_derived
+assert_pure_kernel gqhe_w32_two_step_ratio_matches_derived
+assert_pure_kernel gqhe_w32_bilayer_excess_matches_derived
 
 end PhysProof
 

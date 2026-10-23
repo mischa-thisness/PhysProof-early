@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T10:59:32.177702+00:00",
+  "generated": "2026-10-23T12:08:30.884482+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -1358,6 +1358,19 @@
       "statement_preview": "(\u2200 m \u2208 bmv_test_mass.interval, \u2200 \u03c4 \u2208 bmv_required_coherence_time.interval, m + \u03c4 \u2208 Set.Icc (2 : \u211d) 4 \u2227 2 * m + \u03c4 \u2208 Set.Icc (25 / 10 : \u211d) (55 / 10))"
     },
     {
+      "decl": "grav_ent_s1009_mass_polar_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean",
+      "line": 1184,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: bmv_superposition_separation [length_], bmv_test_mass [mass_]",
+      "tags": [
+        "length_",
+        "mass_"
+      ],
+      "statement_preview": "(\u2200 m \u2208 bmv_test_mass.interval, \u2200 dx \u2208 bmv_superposition_separation.interval, dx - 100 * m \u2208 Set.Icc (50 : \u211d) 250)"
+    },
+    {
       "decl": "liv_grb221009a_time_delay_matches_derived",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
       "line": 581,
@@ -1475,6 +1488,19 @@
       "statement_preview": "livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) (2 * (eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) \u2208 grb221009a_time_lag_bound.interval"
     },
     {
+      "decl": "lv_grb_s1009_five_eqg_scaling_matches_derived",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 1286,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: eqg_lower_bound_linear [energy], grb221009a_photon_energy_high [energy], grb221009a_time_lag_bound [time_]",
+      "tags": [
+        "energy",
+        "time_"
+      ],
+      "statement_preview": "livTimeDelay ((grb221009a_photon_energy_high.value : \u211d) * 10 ^ 3) (5 * (eqg_lower_bound_linear.value : \u211d) * 10 ^ 18) (24 * 10 ^ 12) \u2208 grb221009a_time_lag_bound.interval"
+    },
+    {
       "decl": "solar_w5_surpass_power_and_cold_sink_matches_derived",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
       "line": 493,
@@ -1577,6 +1603,32 @@
         "frequency"
       ],
       "statement_preview": "(\u2200 i_bio \u2208 biosphere_info_measurement.interval, i_bio / ((biosphere_neuronal_rate_measurement.value : \u211a) : \u211d) \u2208 Set.Icc (9 * 10 ^ 11 : \u211d) (11 * 10 ^ 11 : \u211d))"
+    },
+    {
+      "decl": "solar_s1009_surpass_power_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1143,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_neuronal_rate_measurement [frequency], energy_to_surpass_biosphere_measurement [power]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "energy_to_surpass_biosphere_measurement.value / biosphere_neuronal_rate_measurement.value = 11 / (2 * 10 ^ 20)"
+    },
+    {
+      "decl": "solar_s1009_surpass_power_matches_derived",
+      "file": "PhysProof/Validation/SolarComputeTest.lean",
+      "line": 1143,
+      "check": "inhomogeneous-comparison",
+      "severity": "high",
+      "detail": "statement relates measurements carrying different Dimension tags: biosphere_neuronal_rate_measurement [frequency], energy_to_surpass_biosphere_measurement [power]",
+      "tags": [
+        "frequency",
+        "power"
+      ],
+      "statement_preview": "(\u2200 E_surp \u2208 energy_to_surpass_biosphere_measurement.interval, E_surp / ((biosphere_neuronal_rate_measurement.value : \u211a) : \u211d) \u2208 Set.Icc (35 / 10 ^ 21 : \u211d) (75 / 10 ^ 21 : \u211d))"
     }
   ],
   "bound_findings": [
@@ -2360,15 +2412,15 @@
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 20989,
+    "statements_scanned": 21049,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
-    "findings_total": 203,
+    "findings_total": 207,
     "by_severity": {
       "medium": 67,
-      "high": 61,
+      "high": 65,
       "informational": 75
     },
-    "gating_findings": 61
+    "gating_findings": 65
   }
 }

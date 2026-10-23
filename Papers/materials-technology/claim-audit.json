@@ -4,9 +4,9 @@
   "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
   "source_reviews": {
     "PhysProof/Validation/QuantumSpeedLimitTest.lean": {
-      "revision": "6b90a72813b8d98a1fe29db372771474468d5dc8",
+      "revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
       "reviewed": "2026-10-23",
-      "scope": "The added finite-state Margolus-Levitin result and Wave 28 pure-kernel *_matches_derived companion theorems preserve the recorded coefficients and the guide's Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded."
+      "scope": "The added finite-state Margolus-Levitin result and Wave 32 pure-kernel *_matches_derived companion theorems preserve the recorded coefficients and the guide's Mandelstam-Tamm claim. The support file still provides theoretical reference values, not independent laboratory confirmation. No application-card claim is expanded."
     },
     "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": {
       "revision": "5218f5a8c61abfd987aa64125819a5d1102e9ed6",
@@ -14,12 +14,12 @@
       "scope": "Only REFERENCES comment metadata (DOI/URL fields) was repaired; all Lean declarations, Mandelstam-Tamm / Robertson statements, and proofs are byte-unchanged."
     },
     "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": {
-      "revision": "6b90a72813b8d98a1fe29db372771474468d5dc8",
+      "revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f",
       "reviewed": "2026-10-23",
       "scope": "Appended pure-kernel *_matches_derived companion theorems; all existing CHSH prediction declarations, intervals, and proofs are byte-unchanged."
     },
     "PhysProof/Validation/LandauerLadderTest.lean": {
-      "revision": "c3d577beed810bd36932ca6cab336af12768121e",
+      "revision": "c546e311e87a8e69e218155085d7ec43b42f6219",
       "reviewed": "2026-10-23",
       "scope": "Appended pure-kernel *_matches_derived companion theorems; all existing Landauer ladder declarations, intervals, and proofs are byte-unchanged."
     }
@@ -95,9 +95,9 @@
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
           "declaration": "chshPredictionCorpus_sharp_radius",
           "line": 75,
-          "sha256": "09a49a05395235746e2c68162ef09e862dfb487f02fbd557a570d237caaaeb7e",
+          "sha256": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
           "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L75",
-          "source_revision": "6b90a72813b8d98a1fe29db372771474468d5dc8"
+          "source_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f"
         },
         {
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
@@ -114,9 +114,9 @@
         "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
         "declaration": "chsh_prediction_certificate",
         "line": 136,
-        "sha256": "09a49a05395235746e2c68162ef09e862dfb487f02fbd557a570d237caaaeb7e",
+        "sha256": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
         "href": "/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136",
-        "source_revision": "6b90a72813b8d98a1fe29db372771474468d5dc8"
+        "source_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -138,9 +138,9 @@
           "file": "PhysProof/Validation/LandauerLadderTest.lean",
           "declaration": "landauer_hong2016_encoding_matches_derived",
           "line": 353,
-          "sha256": "883a63f5ec029fce9e460218efe4371baae67c5b95f7dc05893e164d61b89ab6",
+          "sha256": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
           "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L353",
-          "source_revision": "c3d577beed810bd36932ca6cab336af12768121e"
+          "source_revision": "c546e311e87a8e69e218155085d7ec43b42f6219"
         }
       ],
       "reference": "https://www.nature.com/articles/nature10872",
@@ -149,9 +149,9 @@
         "file": "PhysProof/Validation/LandauerLadderTest.lean",
         "declaration": "landauer_ladder_floor_matches_derived",
         "line": 320,
-        "sha256": "883a63f5ec029fce9e460218efe4371baae67c5b95f7dc05893e164d61b89ab6",
+        "sha256": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
         "href": "/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L320",
-        "source_revision": "c3d577beed810bd36932ca6cab336af12768121e"
+        "source_revision": "c546e311e87a8e69e218155085d7ec43b42f6219"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -259,9 +259,9 @@
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
           "declaration": "",
           "line": 1,
-          "sha256": "a47881d5d99fee3c11f81da42470e7d78c55bc64967b4198e2d65f626cbe02f0",
+          "sha256": "42a2f154ed6482624b75624e00a76c9bfef4c9bce350ceb6d78ff4dcc9d9df42",
           "href": "/?file=PhysProof%2FValidation%2FQuantumSpeedLimitTest.lean#L1",
-          "source_revision": "6b90a72813b8d98a1fe29db372771474468d5dc8"
+          "source_revision": "18a794490eda0eaf22e79b0e0bd2f4451cb1a88f"
         }
       ],
       "reference": null,
@@ -400,7 +400,7 @@
     }
   ],
   "chsh_source_hashes": {
-    "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "db232a506e520a8d195212ab49401dd4abc00da1934551daeba74b922901b9bd",
+    "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "0112e1652f6b6d023d5fea3d71e9cd2dbf14adfcc61aed758c8b141fc6f159ad",
     "PhysProof/Validation/ParticlePhysics/BellTest.lean": "a388ee32b709f7ba548ce1afe2c7db76b0aa0eba7b9ba895c821eaaad167a1a9",
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "97295847e8e787e8fcd54f3b001940e64ad972e75fb9f5c6d8b12ce55a5830bb"
   }

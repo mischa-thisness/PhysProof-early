@@ -1031,6 +1031,73 @@ theorem cqft_val_w28_kp_six_scale_margin_and_casimir_spin_eight_nine_matches_der
     rw [hlog128, Set.mem_Icc]
     constructor <;> linarith [hl, hu]
 
+/-- **Wave 32 `SU(11)` and `SU(12)` Gross–Wilczek–Politzer one-loop β-brackets and Killing/curvature invariants
+    (`cqft_w32_su11_su12_beta_matches_derived`):**
+    1. `betaCoefficient_SUN 11 = (11 / 2 : ℝ) * betaCoefficient_SUN 2` (`∈ [25536/100000, 25548/100000]`)
+       and `betaCoefficient_SUN 12 = 6 * betaCoefficient_SUN 2` (`∈ [27858/100000, 27870/100000]`);
+    2. `bakryEmeryCurvature_SUN 11 = 11 / 4`, `bakryEmeryCurvature_SUN 12 = 3`,
+       `killingFormCoefficient_SUN 11 = 22`, and `killingFormCoefficient_SUN 12 = 24`;
+    3. For every coupling `g : ℝ`, `massGap_2D_SUN g 12 - massGap_2D_SUN g 11 = g ^ 2 / 2`. -/
+theorem cqft_w32_su11_su12_beta_matches_derived :
+    betaCoefficient_SUN 11 = (11 / 2 : ℝ) * betaCoefficient_SUN 2 ∧
+    betaCoefficient_SUN 12 = 6 * betaCoefficient_SUN 2 ∧
+    betaCoefficient_SUN 11 ∈ Set.Icc (25536 / 100000 : ℝ) (25548 / 100000) ∧
+    betaCoefficient_SUN 12 ∈ Set.Icc (27858 / 100000 : ℝ) (27870 / 100000) ∧
+    bakryEmeryCurvature_SUN 11 = 11 / 4 ∧
+    bakryEmeryCurvature_SUN 12 = 3 ∧
+    killingFormCoefficient_SUN 11 = 22 ∧
+    killingFormCoefficient_SUN 12 = 24 ∧
+    (∀ g : ℝ, massGap_2D_SUN g 12 - massGap_2D_SUN g 11 = g ^ 2 / 2) := by
+  have hb2 := betaCoefficient_SU2_in_band
+  have h11 : betaCoefficient_SUN 11 = (11 / 2 : ℝ) * betaCoefficient_SUN 2 := by
+    unfold betaCoefficient_SUN; push_cast; ring
+  have h12 : betaCoefficient_SUN 12 = 6 * betaCoefficient_SUN 2 := by
+    unfold betaCoefficient_SUN; push_cast; ring
+  refine ⟨h11, h12, ?_, ?_,
+    by unfold bakryEmeryCurvature_SUN; norm_num,
+    by unfold bakryEmeryCurvature_SUN; norm_num,
+    by unfold killingFormCoefficient_SUN; norm_num,
+    by unfold killingFormCoefficient_SUN; norm_num,
+    fun g => by unfold massGap_2D_SUN; push_cast; ring⟩
+  · rw [h11, Set.mem_Icc]
+    constructor <;> linarith [hb2.1, hb2.2]
+  · rw [h12, Set.mem_Icc]
+    constructor <;> linarith [hb2.1, hb2.2]
+
+/-- **Wave 32 8-scale and 9-scale Kotecký–Preiss margins (`kpMargin 8 256`, `kpMargin 9 512`) and `SU(2)` Casimir two-step law
+    (`cqft_w32_kp_eight_nine_matches_derived`):**
+    1. For every integer spin `j : ℕ`, `quadraticCasimir_SU2 (j + 2) - quadraticCasimir_SU2 j = 4 * (j : ℝ) + 6`;
+    2. `kpMargin 8 256 ∈ Set.Icc (2454 / 1000 : ℝ) (2455 / 1000)` and
+       `kpMargin 9 512 ∈ Set.Icc (2761 / 1000 : ℝ) (2762 / 1000)`;
+    3. `quadraticCasimir_SU2 11 = 132` and `quadraticCasimir_SU2 12 = 156`. -/
+theorem cqft_w32_kp_eight_nine_matches_derived :
+    (∀ j : ℕ, quadraticCasimir_SU2 (j + 2) - quadraticCasimir_SU2 j = 4 * (j : ℝ) + 6) ∧
+    kpMargin 8 256 ∈ Set.Icc (2454 / 1000 : ℝ) (2455 / 1000) ∧
+    kpMargin 9 512 ∈ Set.Icc (2761 / 1000 : ℝ) (2762 / 1000) ∧
+    quadraticCasimir_SU2 11 = 132 ∧
+    quadraticCasimir_SU2 12 = 156 := by
+  have hl := Real.log_two_gt_d9
+  have hu := Real.log_two_lt_d9
+  have hlog256 : Real.log (256 : ℝ) = 8 * Real.log 2 := by
+    rw [show (256 : ℝ) = (2 : ℝ) ^ (8 : ℕ) by norm_num, Real.log_pow]
+    push_cast; ring
+  have hlog512 : Real.log (512 : ℝ) = 9 * Real.log 2 := by
+    rw [show (512 : ℝ) = (2 : ℝ) ^ (9 : ℕ) by norm_num, Real.log_pow]
+    push_cast; ring
+  refine ⟨?_, ?_, ?_,
+    by unfold quadraticCasimir_SU2; norm_num,
+    by unfold quadraticCasimir_SU2; norm_num⟩
+  · intro j
+    unfold quadraticCasimir_SU2
+    push_cast
+    ring
+  · unfold kpMargin
+    rw [hlog256, Set.mem_Icc]
+    constructor <;> linarith [hl, hu]
+  · unfold kpMargin
+    rw [hlog512, Set.mem_Icc]
+    constructor <;> linarith [hl, hu]
+
 #check @cqft_val_beta_su3_and_ratio_matches_derived
 #check @cqft_val_casimir_haar_and_kp_matches_derived
 #check @cqft_val_mass_gap_coupling_scaling_matches_derived
@@ -1043,6 +1110,8 @@ theorem cqft_val_w28_kp_six_scale_margin_and_casimir_spin_eight_nine_matches_der
 #check @cqft_val_w24_kp_dyadic_step_and_casimir_spin_six_seven_matches_derived
 #check @cqft_val_w28_su9_su10_beta_hierarchy_and_killing_curvature_ratio_matches_derived
 #check @cqft_val_w28_kp_six_scale_margin_and_casimir_spin_eight_nine_matches_derived
+#check @cqft_w32_su11_su12_beta_matches_derived
+#check @cqft_w32_kp_eight_nine_matches_derived
 assert_pure_kernel cqft_val_beta_su3_and_ratio_matches_derived
 assert_pure_kernel cqft_val_casimir_haar_and_kp_matches_derived
 assert_pure_kernel cqft_val_mass_gap_coupling_scaling_matches_derived
@@ -1055,6 +1124,8 @@ assert_pure_kernel cqft_val_w24_beta_sun_additivity_and_su7_su8_invariants_match
 assert_pure_kernel cqft_val_w24_kp_dyadic_step_and_casimir_spin_six_seven_matches_derived
 assert_pure_kernel cqft_val_w28_su9_su10_beta_hierarchy_and_killing_curvature_ratio_matches_derived
 assert_pure_kernel cqft_val_w28_kp_six_scale_margin_and_casimir_spin_eight_nine_matches_derived
+assert_pure_kernel cqft_w32_su11_su12_beta_matches_derived
+assert_pure_kernel cqft_w32_kp_eight_nine_matches_derived
 
 example : 0 < kpMargin 2 4 :=
   cqft_val_curvature_and_rg_scaling_matches_derived.2.2.2

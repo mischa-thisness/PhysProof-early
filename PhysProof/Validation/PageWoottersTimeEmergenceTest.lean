@@ -1122,6 +1122,85 @@ theorem pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_match
     push_cast at hv hf ⊢
     constructor <;> linarith [hv.1, hv.2, hf.1, hf.2]
 
+/-- **Wave 32 antipodal Malus difference / square-difference (`cos(θ_R - θ_C)`) and Moreva 1σ midpoint envelope
+    (`pw_time_w32_malus_diff_matches_derived`):**
+    1. For all `θ_R θ_C : ℝ`, both `pw_time_malusProb θ_R θ_C - pw_time_malusProb (θ_R + Real.pi) θ_C`
+       and `pw_time_malusProb θ_R θ_C ^ 2 - pw_time_malusProb (θ_R + Real.pi) θ_C ^ 2` equal
+       `Real.cos (θ_R - θ_C)`;
+    2. Across `v ∈ moreva_2014_external_visibility.interval` (`[0.75, 0.95]`) and
+       `f ∈ moreva_2014_internal_stationarity_fidelity.interval` (`[0.90, 1.00]`),
+       `(v + f) / 2 ∈ Set.Icc (33 / 40 : ℝ) (39 / 40)`;
+    3. Both `Moreva2014ExternalVisibilityTest` and `Moreva2014InternalStationarityTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem pw_time_w32_malus_diff_matches_derived :
+    (∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C - pw_time_malusProb (θ_R + Real.pi) θ_C =
+        Real.cos (θ_R - θ_C) ∧
+      pw_time_malusProb θ_R θ_C ^ 2 - pw_time_malusProb (θ_R + Real.pi) θ_C ^ 2 =
+        Real.cos (θ_R - θ_C)) ∧
+    (∀ v ∈ moreva_2014_external_visibility.interval,
+      ∀ f ∈ moreva_2014_internal_stationarity_fidelity.interval,
+        (v + f) / 2 ∈ Set.Icc (33 / 40 : ℝ) (39 / 40)) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) := by
+  refine ⟨?_, ?_,
+    moreva2014ExternalVisibilityTest_consistent,
+    moreva2014InternalStationarityTest_consistent⟩
+  · intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_R + Real.pi - θ_C = (θ_R - θ_C) + Real.pi by ring, Real.cos_add_pi]
+    exact ⟨by ring, by ring⟩
+  · intro v hv f hf
+    simp only [Measurement.interval, moreva_2014_external_visibility,
+      moreva_2014_internal_stationarity_fidelity, Set.mem_Icc] at hv hf ⊢
+    push_cast at hv hf
+    constructor <;> linarith [hv.1, hv.2, hf.1, hf.2]
+
+/-- **Wave 32 shifted-antipodal four-phase average (`1/2`), antipodal second moment, and half-visibility excess envelopes
+    (`pw_time_w32_eight_phase_matches_derived`):**
+    1. For all `θ_R θ_C δ : ℝ`, the average of two antipodal Malus pairs separated by any phase shift `δ`
+       satisfies `(pw_time_malusProb θ_R θ_C + pw_time_malusProb (θ_R + Real.pi) θ_C + pw_time_malusProb (θ_R + δ) θ_C + pw_time_malusProb (θ_R + δ + Real.pi) θ_C) / 4 = 1 / 2`,
+       and `pw_time_malusProb θ_R θ_C ^ 2 + pw_time_malusProb (θ_R + Real.pi) θ_C ^ 2 = (1 + Real.cos (θ_R - θ_C) ^ 2) / 2`;
+    2. Across `v ∈ moreva_2014_external_visibility.interval` (`[0.75, 0.95]`) and
+       `f ∈ moreva_2014_internal_stationarity_fidelity.interval` (`[0.90, 1.00]`),
+       `v - 1 / 2 ∈ Set.Icc (1 / 4 : ℝ) (9 / 20)` and `f - 1 / 2 ∈ Set.Icc (2 / 5 : ℝ) (1 / 2)`;
+    3. Both `Moreva2014ExternalVisibilityTest` and `PageWoottersQMCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem pw_time_w32_eight_phase_matches_derived :
+    (∀ θ_R θ_C δ : ℝ,
+      (pw_time_malusProb θ_R θ_C + pw_time_malusProb (θ_R + Real.pi) θ_C +
+        pw_time_malusProb (θ_R + δ) θ_C + pw_time_malusProb (θ_R + δ + Real.pi) θ_C) / 4 =
+        1 / 2) ∧
+    (∀ θ_R θ_C : ℝ,
+      pw_time_malusProb θ_R θ_C ^ 2 + pw_time_malusProb (θ_R + Real.pi) θ_C ^ 2 =
+        (1 + Real.cos (θ_R - θ_C) ^ 2) / 2) ∧
+    (∀ v ∈ moreva_2014_external_visibility.interval,
+      v - 1 / 2 ∈ Set.Icc (1 / 4 : ℝ) (9 / 20)) ∧
+    (∀ f ∈ moreva_2014_internal_stationarity_fidelity.interval,
+      f - 1 / 2 ∈ Set.Icc (2 / 5 : ℝ) (1 / 2)) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  refine ⟨?_, ?_, ?_, ?_,
+    moreva2014ExternalVisibilityTest_consistent,
+    pageWoottersQMCeilingTest_consistent⟩
+  · intro θ_R θ_C δ
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_R + Real.pi - θ_C = (θ_R - θ_C) + Real.pi by ring,
+        show θ_R + δ + Real.pi - θ_C = (θ_R + δ - θ_C) + Real.pi by ring,
+        Real.cos_add_pi, Real.cos_add_pi]
+    ring
+  · intro θ_R θ_C
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    rw [show θ_R + Real.pi - θ_C = (θ_R - θ_C) + Real.pi by ring, Real.cos_add_pi]
+    ring
+  · intro v hv
+    simp only [Measurement.interval, moreva_2014_external_visibility, Set.mem_Icc] at hv ⊢
+    push_cast at hv
+    constructor <;> linarith [hv.1, hv.2]
+  · intro f hf
+    simp only [Measurement.interval, moreva_2014_internal_stationarity_fidelity,
+      Set.mem_Icc] at hf ⊢
+    push_cast at hf
+    constructor <;> linarith [hf.1, hf.2]
+
 #check pw_time_malusProb
 #check pw_time_malus_visibility_matches_derived
 #check pw_time_internal_stationarity_matches_derived
@@ -1137,6 +1216,8 @@ theorem pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_match
 #check pw_time_w24_pi_fourth_diagonal_contrast_and_moreva_ratio_envelope_matches_derived
 #check pw_time_w28_pi_sixth_evolution_and_complement_product_matches_derived
 #check pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_matches_derived
+#check pw_time_w32_malus_diff_matches_derived
+#check pw_time_w32_eight_phase_matches_derived
 assert_pure_kernel page_wootters_ceiling_matches_derived
 assert_pure_kernel pw_time_malus_visibility_matches_derived
 assert_pure_kernel pw_time_internal_stationarity_matches_derived
@@ -1152,5 +1233,7 @@ assert_pure_kernel pw_time_w24_quadrature_variance_and_four_phase_second_moment_
 assert_pure_kernel pw_time_w24_pi_fourth_diagonal_contrast_and_moreva_ratio_envelope_matches_derived
 assert_pure_kernel pw_time_w28_pi_sixth_evolution_and_complement_product_matches_derived
 assert_pure_kernel pw_time_w28_complement_product_quarter_sin_sq_and_fidelity_deficit_matches_derived
+assert_pure_kernel pw_time_w32_malus_diff_matches_derived
+assert_pure_kernel pw_time_w32_eight_phase_matches_derived
 
 end PhysProof

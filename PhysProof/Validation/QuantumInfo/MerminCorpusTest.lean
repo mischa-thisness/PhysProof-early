@@ -750,6 +750,75 @@ theorem mermin_corpus_fourth_power_lhv_ceiling_and_inter_node_gap_matches_derive
   have hsq0 : 0 ≤ m.correlation ^ 2 := sq_nonneg m.correlation
   nlinarith
 
+/-- **Derived LHV squared-headroom floor `(4 - M)(4 + M) ≥ 12`, 1σ endpoint products, and headroom-to-excess ratios
+    (`mermin_corpus_1sigma_prod_matches_derived`):**
+    (1) for every `n : ℕ` and `m : FiniteMerminModel n`, `(4 - m.correlation) * (4 + m.correlation) ≥ 12`;
+    (2) the 1σ endpoint products evaluate to `15333 / 2000` for `erven2014_mermin` and `23079 / 2500`
+    for `hamel2014_mermin`, and the quantum-headroom-to-LHV-excess ratios equal `123 / 77` and `12 / 13`;
+    (3) `erven2014_mermin` and `hamel2014_mermin` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem mermin_corpus_1sigma_prod_matches_derived :
+    (∀ (n : ℕ) (m : FiniteMerminModel n),
+      12 ≤ (4 - m.correlation) * (4 + m.correlation)) ∧
+    ((erven2014_mermin.value : ℝ) - erven2014_mermin.uncertainty) *
+      ((erven2014_mermin.value : ℝ) + erven2014_mermin.uncertainty) = 15333 / 2000 ∧
+    ((hamel2014_mermin.value : ℝ) - hamel2014_mermin.uncertainty) *
+      ((hamel2014_mermin.value : ℝ) + hamel2014_mermin.uncertainty) = 23079 / 2500 ∧
+    (‖Quantum.MerminGHZ.merminOp‖ - (erven2014_mermin.value : ℝ)) /
+      ((erven2014_mermin.value : ℝ) - merminAllPlus.correlation) = 123 / 77 ∧
+    (‖Quantum.MerminGHZ.merminOp‖ - (hamel2014_mermin.value : ℝ)) /
+      ((hamel2014_mermin.value : ℝ) - merminAllPlus.correlation) = 12 / 13 ∧
+    erven2014_mermin.consistentWith (Set.Icc (269 / 100 : ℝ) (285 / 100)) ∧
+    hamel2014_mermin.consistentWith (Set.Icc (294 / 100 : ℝ) (314 / 100)) := by
+  have hplus : merminAllPlus.correlation = 2 := by
+    norm_num [FiniteMerminModel.correlation, merminAllPlus]
+  refine ⟨?_,
+    by norm_num [erven2014_mermin],
+    by norm_num [hamel2014_mermin],
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]; norm_num [erven2014_mermin],
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]; norm_num [hamel2014_mermin],
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [erven2014_mermin]) (by norm_num [erven2014_mermin]),
+    Measurement.consistentWith_Icc _ _ _
+      (by norm_num [hamel2014_mermin]) (by norm_num [hamel2014_mermin])⟩
+  intro n m
+  have hlo := m.neg_two_le_correlation
+  have hhi := m.correlation_le_two
+  nlinarith
+
+/-- **Derived sixth-power LHV ceiling `M⁶ ≤ 64`, quantum sixth-power `‖merminOp‖⁶ = 4096`, and 1σ squared spans
+    (`mermin_corpus_sixth_power_matches_derived`):**
+    (1) for every `n : ℕ` and `m : FiniteMerminModel n`, `m.correlation ^ 6 ≤ 64`, while
+    `‖merminOp‖ ^ 6 = 4096` and `‖merminOp‖ ^ 6 / merminAllPlus.correlation ^ 6 = 64`;
+    (2) the squared 1σ endpoint spans `((m.value : ℝ) + m.uncertainty) ^ 2 - ((m.value : ℝ) - m.uncertainty) ^ 2`
+    evaluate to `554 / 625` for `erven2014_mermin` and `152 / 125` for `hamel2014_mermin`;
+    (3) both `Erven2014MerminTest` and `Hamel2014MerminTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem mermin_corpus_sixth_power_matches_derived :
+    (∀ (n : ℕ) (m : FiniteMerminModel n), m.correlation ^ 6 ≤ 64) ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 6 = 4096 ∧
+    ‖Quantum.MerminGHZ.merminOp‖ ^ 6 / merminAllPlus.correlation ^ 6 = 64 ∧
+    ((erven2014_mermin.value : ℝ) + erven2014_mermin.uncertainty) ^ 2 -
+      ((erven2014_mermin.value : ℝ) - erven2014_mermin.uncertainty) ^ 2 = 554 / 625 ∧
+    ((hamel2014_mermin.value : ℝ) + hamel2014_mermin.uncertainty) ^ 2 -
+      ((hamel2014_mermin.value : ℝ) - hamel2014_mermin.uncertainty) ^ 2 = 152 / 125 ∧
+    TestablePrediction.isConsistent (alpha := Erven2014MerminTest) ∧
+    TestablePrediction.isConsistent (alpha := Hamel2014MerminTest) := by
+  have hplus : merminAllPlus.correlation = 2 := by
+    norm_num [FiniteMerminModel.correlation, merminAllPlus]
+  refine ⟨?_,
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four]; norm_num,
+    by rw [Quantum.MerminGHZ.norm_merminOp_eq_four, hplus]; norm_num,
+    by norm_num [erven2014_mermin],
+    by norm_num [hamel2014_mermin],
+    erven2014MerminTest_consistent,
+    hamel2014MerminTest_consistent⟩
+  intro n m
+  have hlo := m.neg_two_le_correlation
+  have hhi := m.correlation_le_two
+  have hsq : m.correlation ^ 2 ≤ 4 := by nlinarith
+  have hsq0 : 0 ≤ m.correlation ^ 2 := sq_nonneg m.correlation
+  have hq4 : m.correlation ^ 4 ≤ 16 := by nlinarith
+  nlinarith
+
 #check mermin_corpus_joint_measurability_and_involution_matches_derived
 #check mermin_corpus_signed_mixture_bounds_and_ordering_matches_derived
 #check mermin_corpus_hermitian_observables_and_visibility_matches_derived
@@ -760,6 +829,8 @@ theorem mermin_corpus_fourth_power_lhv_ceiling_and_inter_node_gap_matches_derive
 #check mermin_corpus_squared_deficit_and_sigma_lower_margins_matches_derived
 #check mermin_corpus_normalized_visibility_corridor_and_uncertainty_ratio_matches_derived
 #check mermin_corpus_fourth_power_lhv_ceiling_and_inter_node_gap_matches_derived
+#check mermin_corpus_1sigma_prod_matches_derived
+#check mermin_corpus_sixth_power_matches_derived
 assert_no_sorry mermin_corpus_ghz_eigenvalue_matches_derived
 assert_no_sorry mermin_corpus_classical_ceiling_matches_derived
 assert_no_sorry mermin_corpus_four_observable_product_matches_derived
@@ -774,6 +845,8 @@ assert_no_sorry mermin_corpus_normalized_excess_fraction_and_corridor_width_matc
 assert_no_sorry mermin_corpus_squared_deficit_and_sigma_lower_margins_matches_derived
 assert_no_sorry mermin_corpus_normalized_visibility_corridor_and_uncertainty_ratio_matches_derived
 assert_no_sorry mermin_corpus_fourth_power_lhv_ceiling_and_inter_node_gap_matches_derived
+assert_no_sorry mermin_corpus_1sigma_prod_matches_derived
+assert_no_sorry mermin_corpus_sixth_power_matches_derived
 assert_pure_kernel mermin_corpus_ghz_eigenvalue_matches_derived
 assert_pure_kernel mermin_corpus_classical_ceiling_matches_derived
 assert_pure_kernel mermin_corpus_four_observable_product_matches_derived
@@ -788,5 +861,7 @@ assert_pure_kernel mermin_corpus_normalized_excess_fraction_and_corridor_width_m
 assert_pure_kernel mermin_corpus_squared_deficit_and_sigma_lower_margins_matches_derived
 assert_pure_kernel mermin_corpus_normalized_visibility_corridor_and_uncertainty_ratio_matches_derived
 assert_pure_kernel mermin_corpus_fourth_power_lhv_ceiling_and_inter_node_gap_matches_derived
+assert_pure_kernel mermin_corpus_1sigma_prod_matches_derived
+assert_pure_kernel mermin_corpus_sixth_power_matches_derived
 
 end PhysProof

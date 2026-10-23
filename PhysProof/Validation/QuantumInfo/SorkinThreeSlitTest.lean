@@ -785,6 +785,78 @@ theorem sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived :
    sorkinKautenTest_consistent,
    sorkinSinhaTest_consistent⟩
 
+/-- **Derived affine pairwise-sum and inclusion-exclusion covariance, Sinha 1σ squared span, and Kauten endpoint product
+    (`sorkin_three_affine_sum_matches_derived`):**
+    (1) for every `r : Readings` and `g d : ℝ`, affine calibration scales both the pairwise-contrast sum
+    `(r.affine g d).pairAB + (r.affine g d).pairAC + (r.affine g d).pairBC = g * (r.pairAB + r.pairAC + r.pairBC)`
+    and the background-corrected three-slit combination
+    `(r.affine g d).abc - (r.affine g d).a - (r.affine g d).b - (r.affine g d).c + 2 * (r.affine g d).closed = g * (r.abc - r.a - r.b - r.c + 2 * r.closed)`;
+    (2) the squared 1σ endpoint span of `sorkin_kappa_sinha2010` equals `119 / 390625`, and the 1σ endpoint
+    product of `sorkin_kappa_kauten2017` equals `-961 / 10 ^ 12`;
+    (3) both `sorkin_kappa_kauten2017` and `sorkin_kappa_sinha2010` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem sorkin_three_affine_sum_matches_derived :
+    (∀ (r : Quantum.SorkinDetectorResponse.Readings) (g d : ℝ),
+      (r.affine g d).pairAB + (r.affine g d).pairAC + (r.affine g d).pairBC =
+        g * (r.pairAB + r.pairAC + r.pairBC) ∧
+      (r.affine g d).abc - (r.affine g d).a - (r.affine g d).b - (r.affine g d).c +
+        2 * (r.affine g d).closed =
+        g * (r.abc - r.a - r.b - r.c + 2 * r.closed)) ∧
+    ((sorkin_kappa_sinha2010.value : ℝ) + sorkin_kappa_sinha2010.uncertainty) ^ 2 -
+      ((sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_sinha2010.uncertainty) ^ 2 =
+      119 / 390625 ∧
+    ((sorkin_kappa_kauten2017.value : ℝ) - sorkin_kappa_kauten2017.uncertainty) *
+      ((sorkin_kappa_kauten2017.value : ℝ) + sorkin_kappa_kauten2017.uncertainty) =
+      -961 / 10 ^ 12 ∧
+    sorkin_kappa_kauten2017.consistentWith (Set.Icc (-(31 : ℝ) / 10 ^ 6) (31 / 10 ^ 6)) ∧
+    sorkin_kappa_sinha2010.consistentWith (Set.Icc (-(55 : ℝ) / 10 ^ 4) (183 / 10 ^ 4)) :=
+  ⟨fun r g d => by
+      dsimp [Quantum.SorkinDetectorResponse.Readings.affine,
+        Quantum.SorkinDetectorResponse.Readings.map,
+        Quantum.SorkinDetectorResponse.Readings.pairAB,
+        Quantum.SorkinDetectorResponse.Readings.pairAC,
+        Quantum.SorkinDetectorResponse.Readings.pairBC]
+      refine ⟨by ring, by ring⟩,
+   by norm_num [sorkin_kappa_sinha2010],
+   by norm_num [sorkin_kappa_kauten2017],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sorkin_kappa_kauten2017]) (by norm_num [sorkin_kappa_kauten2017]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sorkin_kappa_sinha2010]) (by norm_num [sorkin_kappa_sinha2010])⟩
+
+/-- **Derived `0.1%` quadratic reading margins inside Sinha 2010 and Sinha-to-Kauten uncertainty ratio
+    (`sorkin_three_quad_margin_matches_derived`):**
+    (1) for `q = (ideal 1 1 1).quadratic 1 (1 / 1000)` (`q.kappa = 6 / 1007`), the upper-edge and lower-edge
+    margins inside `sorkin_kappa_sinha2010.interval` equal `124281 / 10070000` and `115385 / 10070000`,
+    and `q.residual / q.pairScale = 6 / 1007`;
+    (2) the experimental uncertainty improvement ratio `(sorkin_kappa_sinha2010.uncertainty : ℝ) / sorkin_kappa_kauten2017.uncertainty = 11900 / 31 ∈ Set.Icc (383 : ℝ) 384`;
+    (3) both `SorkinKautenTest` and `SorkinSinhaTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem sorkin_three_quad_margin_matches_derived :
+    (let q := (Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)
+     ((sorkin_kappa_sinha2010.value : ℝ) + sorkin_kappa_sinha2010.uncertainty) - q.kappa =
+       124281 / 10070000 ∧
+     q.kappa - ((sorkin_kappa_sinha2010.value : ℝ) - sorkin_kappa_sinha2010.uncertainty) =
+       115385 / 10070000 ∧
+     q.residual / q.pairScale = 6 / 1007) ∧
+    (sorkin_kappa_sinha2010.uncertainty : ℝ) / sorkin_kappa_kauten2017.uncertainty = 11900 / 31 ∧
+    ((sorkin_kappa_sinha2010.uncertainty : ℝ) / sorkin_kappa_kauten2017.uncertainty) ∈
+      Set.Icc (383 : ℝ) 384 ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) := by
+  have hq := Quantum.SorkinDetectorResponse.quadratic_counterexample
+  have hres := (Quantum.SorkinDetectorResponse.quadratic_false_positive 1 (1 / 1000)).2
+  refine ⟨?_,
+    by norm_num [sorkin_kappa_sinha2010, sorkin_kappa_kauten2017],
+    by rw [Set.mem_Icc]; constructor <;> norm_num [sorkin_kappa_sinha2010, sorkin_kappa_kauten2017],
+    sorkinKautenTest_consistent,
+    sorkinSinhaTest_consistent⟩
+  dsimp only
+  have hres_eq : ((Quantum.SorkinDetectorResponse.ideal 1 1 1).quadratic 1 (1 / 1000)).residual = 9 / 250 := by
+    linarith [hres]
+  rw [hq.2, hres_eq, hq.1]
+  refine ⟨by norm_num [sorkin_kappa_sinha2010],
+    by norm_num [sorkin_kappa_sinha2010],
+    by norm_num⟩
+
 #check sorkin_three_background_and_shutter_controls_matches_derived
 #check sorkin_three_calibrated_sinha_and_sharp_envelope_matches_derived
 #check sorkin_three_affine_pairscale_and_resolution_ratio_matches_derived
@@ -795,6 +867,8 @@ theorem sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived :
 #check sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived
 #check sorkin_three_quadratic_exclusion_significance_and_eight_error_kappa_matches_derived
 #check sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived
+#check sorkin_three_affine_sum_matches_derived
+#check sorkin_three_quad_margin_matches_derived
 
 end PhysProof
 
@@ -814,3 +888,5 @@ assert_pure_kernel PhysProof.sorkin_three_residual_pair_decomposition_and_lower_
 assert_pure_kernel PhysProof.sorkin_three_affine_pair_contrasts_and_nested_bounds_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_quadratic_exclusion_significance_and_eight_error_kappa_matches_derived
 assert_pure_kernel PhysProof.sorkin_three_affine_composition_and_headroom_asymmetry_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_affine_sum_matches_derived
+assert_pure_kernel PhysProof.sorkin_three_quad_margin_matches_derived

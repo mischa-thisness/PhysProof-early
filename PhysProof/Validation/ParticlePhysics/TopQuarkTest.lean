@@ -974,6 +974,57 @@ theorem top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derive
           topQuarkMassTest_consistent,
           higgsMassTest_consistent⟩
 
+/-- **Tree-level W-helicity ratio (`F_0(r) / F_L(r) = 1 / (2r)`), asymmetry relation (`(1 + A_{0L}(r)) · (2r) = 1 - A_{0L}(r)`), and total two-sided `[170, 175]` GeV window slacks (`221 / 50` and `217 / 50`) match top-quark data.**
+    Proves that `F_0(r) / F_L(r) = 1 / (2 * r)` and `(1 + A_{0L}(r)) * (2 * r) = 1 - A_{0L}(r)`
+    for `1 + 2 * r ≠ 0` and `r ≠ 0`, and pins the total two-sided 1σ interior slacks inside
+    `[170, 175]` GeV for `top_mass_world` (`221 / 50`) and `top_mass_cms` (`217 / 50`) alongside
+    `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_s1010_helicity_ratio_matches_derived :
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 → r ≠ 0 →
+      top_w19_longitudinalHelicityFraction r / top_w19_leftHandedHelicityFraction r =
+        1 / (2 * r)) ∧
+    (∀ r : ℝ, 1 + 2 * r ≠ 0 →
+      (1 + top_w23_helicityAsymmetry r) * (2 * r) = 1 - top_w23_helicityAsymmetry r) ∧
+    ((top_mass_world.value - top_mass_world.uncertainty) - 170) +
+      (175 - (top_mass_world.value + top_mass_world.uncertainty)) = 221 / 50 ∧
+    ((top_mass_cms.value - top_mass_cms.uncertainty) - 170) +
+      (175 - (top_mass_cms.value + top_mass_cms.uncertainty)) = 217 / 50 ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [top_mass_world],
+          by norm_num [top_mass_cms],
+          topQuarkMassTest_consistent,
+          higgsMassTest_consistent⟩
+  · intro r hr hr0
+    unfold top_w19_longitudinalHelicityFraction top_w19_leftHandedHelicityFraction
+    field_simp [hr, hr0]
+  · intro r hr
+    unfold top_w23_helicityAsymmetry
+    field_simp [hr]
+    ring
+
+/-- **CMS-only and ATLAS-only 7+8 TeV 1σ interior window slacks inside `[170, 175]` GeV (`21/10`, `103/50`, `223/100`, `181/100`) and top-to-VEV mass ratio (`17257 / 24622`) match top-quark measurements.**
+    Pins the lower and upper 1σ interior slacks inside `[170, 175]` GeV for `top_mass_atlas`
+    (`21 / 10` and `103 / 50`) and `top_mass_atlas_7_8_tev` (`223 / 100` and `181 / 100`),
+    together with `top_mass_world.value / higgs_vev.value = 17257 / 24622` alongside
+    `TopQuarkMassTest` and `HiggsMassTest` consistency. -/
+theorem top_s1010_atlas_cms_slacks_matches_derived :
+    (top_mass_atlas.value - top_mass_atlas.uncertainty) - 170 = 21 / 10 ∧
+    175 - (top_mass_atlas.value + top_mass_atlas.uncertainty) = 103 / 50 ∧
+    (top_mass_atlas_7_8_tev.value - top_mass_atlas_7_8_tev.uncertainty) - 170 = 223 / 100 ∧
+    175 - (top_mass_atlas_7_8_tev.value + top_mass_atlas_7_8_tev.uncertainty) = 181 / 100 ∧
+    top_mass_world.value / higgs_vev.value = 17257 / 24622 ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) := by
+  refine ⟨by norm_num [top_mass_atlas],
+          by norm_num [top_mass_atlas],
+          by norm_num [top_mass_atlas_7_8_tev],
+          by norm_num [top_mass_atlas_7_8_tev],
+          by norm_num [top_mass_world, higgs_vev],
+          topQuarkMassTest_consistent,
+          higgsMassTest_consistent⟩
+
 #check @top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 #check @top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 #check @top_w19_longitudinalHelicityFraction
@@ -987,6 +1038,8 @@ theorem top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derive
 #check @top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
 #check @top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived
 #check @top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived
+#check @top_s1010_helicity_ratio_matches_derived
+#check @top_s1010_atlas_cms_slacks_matches_derived
 assert_no_sorry top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_no_sorry top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 assert_no_sorry top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
@@ -995,6 +1048,8 @@ assert_no_sorry top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_deriv
 assert_no_sorry top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
 assert_no_sorry top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived
 assert_no_sorry top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived
+assert_no_sorry top_s1010_helicity_ratio_matches_derived
+assert_no_sorry top_s1010_atlas_cms_slacks_matches_derived
 assert_pure_kernel top_s992_cms_only_yukawa_and_stat_syst_quadrature_matches_derived
 assert_pure_kernel top_s992_top_w_mass_ratio_and_phase_space_suppression_matches_derived
 assert_pure_kernel top_w19_w_boson_helicity_fractions_in_top_decay_matches_derived
@@ -1003,6 +1058,8 @@ assert_pure_kernel top_w23_helicity_asymmetry_and_w_recoil_kinematics_matches_de
 assert_pure_kernel top_w23_yukawa_anomalous_dimension_and_top_higgs_linear_splitting_matches_derived
 assert_pure_kernel top_s1006_helicity_product_identity_and_cms_atlas_window_slacks_matches_derived
 assert_pure_kernel top_s1006_atlas_run1_vs_run2_shift_and_top_vev_difference_matches_derived
+assert_pure_kernel top_s1010_helicity_ratio_matches_derived
+assert_pure_kernel top_s1010_atlas_cms_slacks_matches_derived
 
 end PhysProof
 

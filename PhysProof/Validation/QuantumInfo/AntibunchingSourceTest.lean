@@ -712,6 +712,74 @@ theorem antibunch_src_w28_fock_ratio_law_and_thermal_to_qd_1sigma_envelope_match
     · rw [le_div_iff₀ hs_pos]; linarith [ht.1, hs.2]
     · rw [div_le_iff₀ hs_pos]; linarith [ht.2, hs.1]
 
+/-- **Wave 32 seven- and eight-photon Fock thresholds (`6/7`, `7/8`), three-step Fock difference law, and Somaschi 1σ gap
+    (`antibunch_w32_seven_fock_matches_derived`):**
+    1. `g2Fock 7 = 6 / 7`, `g2Fock 8 = 7 / 8`, `g2Fock 7 - g2Fock 6 = 1 / 42`, and `g2Fock 8 - g2Fock 7 = 1 / 56`;
+    2. For every `n : ℕ` with `1 ≤ n`, `g2Fock (n + 3) - g2Fock n = 3 / ((n : ℝ) * ((n : ℝ) + 3))`;
+    3. Across `s ∈ somaschi2016_g2.interval` (`[0.0016, 0.0040]`),
+       `g2Fock 7 - s ∈ Set.Icc (59720 / 70000 : ℝ) (59888 / 70000)`, paired with
+       `Somaschi2016AntibunchingTest` consistency. -/
+theorem antibunch_w32_seven_fock_matches_derived :
+    g2Fock 7 = 6 / 7 ∧
+    g2Fock 8 = 7 / 8 ∧
+    g2Fock 7 - g2Fock 6 = 1 / 42 ∧
+    g2Fock 8 - g2Fock 7 = 1 / 56 ∧
+    (∀ n : ℕ, 1 ≤ n →
+      g2Fock (n + 3) - g2Fock n = 3 / ((n : ℝ) * ((n : ℝ) + 3))) ∧
+    (∀ s ∈ somaschi2016_g2.interval,
+      g2Fock 7 - s ∈ Set.Icc (59720 / 70000 : ℝ) (59888 / 70000)) ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  have hg6 : g2Fock 6 = 5 / 6 := by
+    rw [g2_fock_n_eq 6 (by decide)]; norm_num
+  have hg7 : g2Fock 7 = 6 / 7 := by
+    rw [g2_fock_n_eq 7 (by decide)]; norm_num
+  have hg8 : g2Fock 8 = 7 / 8 := by
+    rw [g2_fock_n_eq 8 (by decide)]; norm_num
+  refine ⟨hg7, hg8, by rw [hg7, hg6]; norm_num, by rw [hg8, hg7]; norm_num,
+    ?_, ?_, somaschi2016AntibunchingTest_consistent⟩
+  · intro n hn
+    rw [g2_fock_n_eq (n + 3) (by omega), g2_fock_n_eq n hn]
+    have hne : (n : ℝ) ≠ 0 := by positivity
+    have hne3 : (n : ℝ) + 3 ≠ 0 := by positivity
+    push_cast
+    field_simp
+    ring
+  · intro s hs
+    rw [hg7]
+    simp only [Measurement.interval, somaschi2016_g2, Set.mem_Icc] at hs ⊢
+    push_cast at hs
+    constructor <;> linarith [hs.1, hs.2]
+
+/-- **Wave 32 Fock coherent-deficit scaling (`(1 - g2Fock n) * n = 1`) and HBT thermal vs Beveratos NV-center 1σ separation
+    (`antibunch_w32_thermal_nv_matches_derived`):**
+    1. For every `n : ℕ` with `1 ≤ n`, `(1 - g2Fock n) * (n : ℝ) = 1`;
+    2. Across `t ∈ hbt_thermal_g2_zero.interval` (`[1.95, 2.05]`) and
+       `v ∈ beveratos_2002_nv_g2_zero.interval` (`[0.05, 0.09]`),
+       `t - v ∈ Set.Icc (186 / 100 : ℝ) (200 / 100)` and `t / v ∈ Set.Icc (195 / 9 : ℝ) (205 / 5)`;
+    3. `Somaschi2016AntibunchingTest` satisfies `TestablePrediction.isConsistent`. -/
+theorem antibunch_w32_thermal_nv_matches_derived :
+    (∀ n : ℕ, 1 ≤ n → (1 - g2Fock n) * (n : ℝ) = 1) ∧
+    (∀ t ∈ hbt_thermal_g2_zero.interval,
+      ∀ v ∈ beveratos_2002_nv_g2_zero.interval,
+        t - v ∈ Set.Icc (186 / 100 : ℝ) (200 / 100) ∧
+        t / v ∈ Set.Icc (195 / 9 : ℝ) (205 / 5)) ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) := by
+  refine ⟨?_, ?_, somaschi2016AntibunchingTest_consistent⟩
+  · intro n hn
+    rw [g2_fock_n_eq n hn]
+    have hne : (n : ℝ) ≠ 0 := by positivity
+    field_simp
+    ring
+  · intro t ht v hv
+    simp only [Measurement.interval, hbt_thermal_g2_zero, beveratos_2002_nv_g2_zero,
+      Set.mem_Icc] at ht hv ⊢
+    push_cast at ht hv
+    have hv_pos : (0 : ℝ) < v := by linarith [hv.1]
+    refine ⟨⟨by linarith [ht.1, hv.2], by linarith [ht.2, hv.1]⟩, ?_⟩
+    constructor
+    · rw [le_div_iff₀ hv_pos]; linarith [ht.1, hv.2]
+    · rw [div_le_iff₀ hv_pos]; linarith [ht.2, hv.1]
+
 #check antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived
 #check antibunch_src_scale_moments_and_nv_comparison_matches_derived
 #check antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived
@@ -722,6 +790,8 @@ theorem antibunch_src_w28_fock_ratio_law_and_thermal_to_qd_1sigma_envelope_match
 #check antibunch_src_w24_thermal_to_fock_gap_and_nv_qd_1sigma_separation_matches_derived
 #check antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived
 #check antibunch_src_w28_fock_ratio_law_and_thermal_to_qd_1sigma_envelope_matches_derived
+#check antibunch_w32_seven_fock_matches_derived
+#check antibunch_w32_thermal_nv_matches_derived
 assert_no_sorry antibunch_src_poisson_counts_matches_derived
 assert_no_sorry antibunch_src_fock_hierarchy_matches_derived
 assert_no_sorry antibunch_src_shot_noise_variance_matches_derived
@@ -736,6 +806,8 @@ assert_no_sorry antibunch_src_w24_adjacent_fock_step_law_and_five_photon_thresho
 assert_no_sorry antibunch_src_w24_thermal_to_fock_gap_and_nv_qd_1sigma_separation_matches_derived
 assert_no_sorry antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived
 assert_no_sorry antibunch_src_w28_fock_ratio_law_and_thermal_to_qd_1sigma_envelope_matches_derived
+assert_no_sorry antibunch_w32_seven_fock_matches_derived
+assert_no_sorry antibunch_w32_thermal_nv_matches_derived
 assert_pure_kernel antibunch_src_poisson_counts_matches_derived
 assert_pure_kernel antibunch_src_fock_hierarchy_matches_derived
 assert_pure_kernel antibunch_src_shot_noise_variance_matches_derived
@@ -750,5 +822,7 @@ assert_pure_kernel antibunch_src_w24_adjacent_fock_step_law_and_five_photon_thre
 assert_pure_kernel antibunch_src_w24_thermal_to_fock_gap_and_nv_qd_1sigma_separation_matches_derived
 assert_pure_kernel antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived
 assert_pure_kernel antibunch_src_w28_fock_ratio_law_and_thermal_to_qd_1sigma_envelope_matches_derived
+assert_pure_kernel antibunch_w32_seven_fock_matches_derived
+assert_pure_kernel antibunch_w32_thermal_nv_matches_derived
 
 end PhysProof

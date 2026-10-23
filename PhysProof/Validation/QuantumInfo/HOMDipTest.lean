@@ -1092,6 +1092,72 @@ theorem hom_s1006_normalized_classical_excess_and_sigma_significance_matches_der
 #check hom_s1006_normalized_classical_excess_and_sigma_significance_matches_derived
 assert_pure_kernel hom_s1006_normalized_classical_excess_and_sigma_significance_matches_derived
 
+/-- **Session 1010 — Pythagorean `(5/13, 12/13)` beamsplitter sub-classical visibility and probability sum identity
+    (`hom_five_twelfths_beam_matches_derived`):**
+    (1) for every `t r : ℝ`, `homDistinguishableProb t r + homCoincidenceProb t r = 2 * (t ^ 4 - t ^ 2 * r ^ 2 + r ^ 4)`
+    and `(t ^ 2 + r ^ 2) ^ 2 - homDistinguishableProb t r = 2 * t ^ 2 * r ^ 2`;
+    (2) at the normalized 5–12–13 beamsplitter `(t, r) = (5 / 13, 12 / 13)`, `homCoincidenceProb (5 / 13) (12 / 13) = 14161 / 28561`,
+    `homDistinguishableProb (5 / 13) (12 / 13) = 21361 / 28561`, and `homVisibility (5 / 13) (12 / 13) = 7200 / 21361 < hom_classical_ceiling.value`;
+    (3) `hom_dip_hom_1987` and `hom_dip_on_chip_modern` satisfy tight bilateral `.consistentWith` bounds. -/
+theorem hom_five_twelfths_beam_matches_derived :
+    (∀ t r : ℝ,
+      homDistinguishableProb t r + homCoincidenceProb t r =
+        2 * (t ^ 4 - t ^ 2 * r ^ 2 + r ^ 4) ∧
+      (t ^ 2 + r ^ 2) ^ 2 - homDistinguishableProb t r = 2 * t ^ 2 * r ^ 2) ∧
+    homCoincidenceProb (5 / 13) (12 / 13) = 14161 / 28561 ∧
+    homDistinguishableProb (5 / 13) (12 / 13) = 21361 / 28561 ∧
+    homVisibility (5 / 13) (12 / 13) = 7200 / 21361 ∧
+    homVisibility (5 / 13) (12 / 13) < hom_classical_ceiling.value ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    hom_dip_on_chip_modern.consistentWith (Set.Icc (98 / 100 : ℝ) 1) :=
+  ⟨fun t r => by unfold homDistinguishableProb homCoincidenceProb; constructor <;> ring,
+   by unfold homCoincidenceProb; norm_num,
+   by unfold homDistinguishableProb; norm_num,
+   by unfold homVisibility homCoincidenceProb homDistinguishableProb; norm_num,
+   by unfold homVisibility homCoincidenceProb homDistinguishableProb; norm_num [hom_classical_ceiling],
+   hom_1987_within_observation_window,
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [hom_dip_on_chip_modern]) (by norm_num [hom_dip_on_chip_modern])⟩
+
+#check hom_five_twelfths_beam_matches_derived
+assert_pure_kernel hom_five_twelfths_beam_matches_derived
+
+/-- **Session 1010 —Visibility complement `1 - V = P_c / P_d`, 1σ endpoint products, and residual-infidelity ratio
+    (`hom_one_sigma_products_matches_derived`):**
+    (1) for every `t r : ℝ` with `homDistinguishableProb t r ≠ 0`, `1 - homVisibility t r = homCoincidenceProb t r / homDistinguishableProb t r`;
+    (2) the 1σ endpoint products evaluate to `429 / 625` for `hom_dip_hom_1987` and `49 / 50` for
+    `hom_dip_on_chip_modern`, while the residual-infidelity ratio `(1 - hom_dip_hom_1987.value) / (1 - hom_dip_on_chip_modern.value) = 17`
+    and uncertainty ratio `hom_dip_hom_1987.uncertainty / hom_dip_on_chip_modern.uncertainty = 5`;
+    (3) `hom_dip_hom_1987` lies in `[78/100, 88/100]` and both `HOMDipModernTest` and
+    `HOMClassicalCeilingTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem hom_one_sigma_products_matches_derived :
+    (∀ t r : ℝ, homDistinguishableProb t r ≠ 0 →
+      1 - homVisibility t r = homCoincidenceProb t r / homDistinguishableProb t r) ∧
+    ((hom_dip_hom_1987.value : ℝ) - hom_dip_hom_1987.uncertainty) *
+      ((hom_dip_hom_1987.value : ℝ) + hom_dip_hom_1987.uncertainty) = 429 / 625 ∧
+    ((hom_dip_on_chip_modern.value : ℝ) - hom_dip_on_chip_modern.uncertainty) *
+      ((hom_dip_on_chip_modern.value : ℝ) + hom_dip_on_chip_modern.uncertainty) = 49 / 50 ∧
+    (1 - (hom_dip_hom_1987.value : ℝ)) / (1 - (hom_dip_on_chip_modern.value : ℝ)) = 17 ∧
+    (hom_dip_hom_1987.uncertainty : ℝ) / hom_dip_on_chip_modern.uncertainty = 5 ∧
+    hom_dip_hom_1987.consistentWith (Set.Icc (78 / 100 : ℝ) (88 / 100)) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) := by
+  refine ⟨?_,
+    by norm_num [hom_dip_hom_1987],
+    by norm_num [hom_dip_on_chip_modern],
+    by norm_num [hom_dip_hom_1987, hom_dip_on_chip_modern],
+    by norm_num [hom_dip_hom_1987, hom_dip_on_chip_modern],
+    hom_1987_within_observation_window,
+    homDipModernTest_consistent,
+    homClassicalCeilingTest_consistent⟩
+  intro t r hne
+  unfold homVisibility
+  field_simp [hne]
+  ring
+
+#check hom_one_sigma_products_matches_derived
+assert_pure_kernel hom_one_sigma_products_matches_derived
+
 end PhysProof
 
 assert_pure_kernel PhysProof.homCoincidenceProb_matches_state_derived

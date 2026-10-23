@@ -662,6 +662,66 @@ theorem covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matche
   · unfold covib_w28_hotBandRatio covib_dunhamInterval
     simp [co_vibrational_spacing_ratio]; norm_num
 
+/-! ## Session 1010: Fifth-overtone (`v = 0 → 5`) midpoint-interval identity (`ΔG_{5,0} = 5 ΔG_{5/2}`) and `v = 2 → 3` hot-band anharmonic deficit (`2 ω_e x_e / ΔG_{3/2}`) derived bridges -/
+
+/-- **Fifth-overtone (`v = 0 → 5`) midpoint-interval identity (`ΔG_{5,0} = 5 ΔG_{5/2}`) & CO `10450.4186 cm⁻¹` band derived bridge
+    (`covib_w32_fifth_overtone_matches_derived`):**
+    1. For every `ω_e, ω_e_x_e : ℝ`, the fifth overtone (`v = 5`) satisfies
+       `covib_w28_overtoneEnergy ω_e ω_e_x_e 5 - covib_w28_overtoneEnergy ω_e ω_e_x_e 4 = covib_dunhamInterval ω_e ω_e_x_e 4`
+       and equals five times the central (`v = 2 → 3`) hot-band spacing:
+       `covib_w28_overtoneEnergy ω_e ω_e_x_e 5 = 5 * covib_dunhamInterval ω_e ω_e_x_e 2`;
+    2. At the Irikura (2007) `¹²C¹⁶O` constants,
+       `covib_w28_overtoneEnergy (216981358 / 100000) (1328831 / 100000) 5 = 104504186 / 10000 ∈ Set.Icc (10450 : ℝ) 10451`;
+    3. `co_vibrational_spacing_ratio` is consistent with the anharmonic band `[0.985, 0.99]`. -/
+theorem covib_w32_fifth_overtone_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ,
+      covib_w28_overtoneEnergy ω_e ω_e_x_e 5 -
+        covib_w28_overtoneEnergy ω_e ω_e_x_e 4 =
+        covib_dunhamInterval ω_e ω_e_x_e 4 ∧
+      covib_w28_overtoneEnergy ω_e ω_e_x_e 5 =
+        5 * covib_dunhamInterval ω_e ω_e_x_e 2) ∧
+    covib_w28_overtoneEnergy (216981358 / 100000) (1328831 / 100000) 5 =
+      104504186 / 10000 ∧
+    covib_w28_overtoneEnergy (216981358 / 100000) (1328831 / 100000) 5 ∈
+      Set.Icc (10450 : ℝ) 10451 ∧
+    co_vibrational_spacing_ratio.consistentWith (Set.Icc (985 / 1000 : ℝ) (99 / 100)) := by
+  refine ⟨?_, ?_, ?_, co_spacing_ratio_within_anharmonic_band⟩
+  · intro ω_e ω_e_x_e
+    unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm covib_dunhamInterval
+    push_cast
+    exact ⟨by ring, by ring⟩
+  · unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm; norm_num
+  · unfold covib_w28_overtoneEnergy covib_w20_dunhamTerm
+    rw [Set.mem_Icc]; constructor <;> norm_num
+
+/-- **Excited-state (`v = 2 → 3` vs. `v = 1 → 2`) hot-band anharmonic deficit (`2 ω_e x_e / ΔG_{3/2}`) derived bridge
+    (`covib_w32_hot_band_shift_matches_derived`):**
+    1. For every `ω_e, ω_e_x_e : ℝ` with `covib_dunhamInterval ω_e ω_e_x_e 1 ≠ 0`,
+       `1 - covib_w28_hotBandRatio ω_e ω_e_x_e = (2 * ω_e_x_e) / covib_dunhamInterval ω_e ω_e_x_e 1`;
+    2. At the Irikura (2007) `¹²C¹⁶O` constants,
+       `1 - covib_w28_hotBandRatio (216981358 / 100000) (1328831 / 100000) = 1328831 / 105833017 ∈ Set.Icc (125 / 10000 : ℝ) (126 / 10000)`;
+    3. `co_vibrational_spacing_ratio` refutes the harmonic `[0.999, 1.001]` band. -/
+theorem covib_w32_hot_band_shift_matches_derived :
+    (∀ ω_e ω_e_x_e : ℝ, covib_dunhamInterval ω_e ω_e_x_e 1 ≠ 0 →
+      1 - covib_w28_hotBandRatio ω_e ω_e_x_e =
+        (2 * ω_e_x_e) / covib_dunhamInterval ω_e ω_e_x_e 1) ∧
+    1 - covib_w28_hotBandRatio (216981358 / 100000) (1328831 / 100000) =
+      1328831 / 105833017 ∧
+    1 - covib_w28_hotBandRatio (216981358 / 100000) (1328831 / 100000) ∈
+      Set.Icc (125 / 10000 : ℝ) (126 / 10000) ∧
+    ¬ co_vibrational_spacing_ratio.consistentWith (Set.Icc (999 / 1000 : ℝ) (1001 / 1000)) := by
+  refine ⟨?_, ?_, ?_, co_spacing_ratio_not_consistent_with_harmonic⟩
+  · intro ω_e ω_e_x_e hne
+    unfold covib_w28_hotBandRatio
+    rw [one_sub_div hne]
+    unfold covib_dunhamInterval
+    push_cast
+    congr 1
+    ring
+  · unfold covib_w28_hotBandRatio covib_dunhamInterval; norm_num
+  · unfold covib_w28_hotBandRatio covib_dunhamInterval
+    rw [Set.mem_Icc]; constructor <;> norm_num
+
 #check covib_dunhamInterval
 #check covib_w20_dunhamTerm
 #check covib_w20_birgeSponerDissociation_cm1
@@ -683,6 +743,8 @@ theorem covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matche
 #check covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
 #check covib_w28_overtone_excitation_formula_and_fourth_overtone_matches_derived
 #check covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matches_derived
+#check covib_w32_fifth_overtone_matches_derived
+#check covib_w32_hot_band_shift_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -709,6 +771,8 @@ assert_pure_kernel covib_w24_dunham_term_second_difference_and_zpe_fraction_matc
 assert_pure_kernel covib_w24_dissociation_quantum_cutoff_and_third_overtone_matches_derived
 assert_pure_kernel covib_w28_overtone_excitation_formula_and_fourth_overtone_matches_derived
 assert_pure_kernel covib_w28_hot_band_spacing_ratio_and_dissociation_cutoff_identity_matches_derived
+assert_pure_kernel covib_w32_fifth_overtone_matches_derived
+assert_pure_kernel covib_w32_hot_band_shift_matches_derived
 
 end PhysProof
 
