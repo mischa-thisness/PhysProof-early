@@ -7,8 +7,8 @@ blocks: spectral_thm
 blockedBy: spectral_measure
 milestone: true
 desc: Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem
-relevance: Mathlib has CFC for C*-algebras but NOT projection-valued measures. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.
-diffRationale: Spectral-PVM existence carried by the in-house axiom spectralPVM_exists_axiom (Mathlib-debt; statement corrected s647 — the pre-647 scalarMeasure-univ form was inconsistent, asserting T = I for every bounded self-adjoint T). boundedTransform pipeline fully proved. Retiring the axiom means building the PVM-from-CFC construction (Riesz-Markov), 500-1500 lines estimated. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.
+relevance: Constructs bounded self-adjoint operators and the bounded transform using CFC. The genuine Borel spectral PVM and its strong convergence theorem are constructed in RMKSpectralConstruction.lean; the obsolete all-sets witness is retired here.
+diffRationale: The bounded-transform construction is proved. The obsolete all-sets spectral witness was removed with its historical consumer; the genuine Borel spectral existence and strong convergence theorems are in RMKSpectralConstruction.lean.
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
@@ -37,7 +37,7 @@ for the spectral theorem for unbounded self-adjoint operators.
 ## Main definitions
 
 * `PhysProof.BoundedSelfAdjoint` -- bounded self-adjoint operators
-* `PhysProof.spectralPVM` -- PVM for a bounded self-adjoint operator
+* The legacy all-sets `spectralPVM` choice constructor is retired; see the tombstone below.
 * `PhysProof.bounded_spectral_theorem` -- DELETED s797 (prop-2026-08-02-004);
   superseded by the proved `RMKSpectral.boundedBorelPVM_tie` (s746). Tombstone below.
 * `PhysProof.boundedTransform` -- B = T(I + T^2)^{-1/2}, reduces unbounded to bounded
@@ -47,22 +47,23 @@ for the spectral theorem for unbounded self-adjoint operators.
 The spectral theorem is the mathematical foundation of the mass gap: the
 Hamiltonian H of a QFT is a self-adjoint operator, and the mass gap is
 the infimum of its positive spectrum. The PVM E gives H = integral lambda dE(lambda),
-and the mass gap Delta > 0 means E((0, Delta)) = 0. This file provides
-the bounded base case; the unbounded spectral theorem (SpectralTheorem.lean)
-lifts it via the bounded transform to handle physical Hamiltonians.
+and the mass gap Delta > 0 means E((0, Delta)) = 0. This file provides the
+bounded-transform construction; the Borel spectral program constructs the
+representing measure and lifts it to physical Hamiltonians in
+`BoundedTransformLift.lean` and `SpectralUniqueness.lean`.
 
 ## Strategy
 
-The unbounded spectral theorem (in SpectralTheorem.lean) uses the
-bounded transform: for self-adjoint T, define B = T(I + T^2)^{-1/2},
-which is a bounded self-adjoint operator with norm(B) <= 1. Apply THIS
-file's bounded spectral theorem to B, then lift back to T.
+For self-adjoint T, define B = T(I + T^2)^{-1/2}, a bounded self-adjoint
+operator with norm(B) <= 1. The constructed Borel PVM for B comes from
+`RMKSpectralConstruction.lean`; the Borel lifting program then recovers T.
+The historical all-sets constructor in this file was superseded, not proved.
 -/
 
 /- PLAIN
 Imagine a measuring tape (the operator) that can read off any length: this file shows you can equivalently replace it with a complete set of labeled bins, one for every possible reading, so that dropping an object into the **spectral** bins and adding up reconstructs exactly the original tape's measurement. It also proves the tape's readings can never fall outside a fixed range, and sets up a trick for shrinking an infinitely long tape down to a finite one so the same binning argument still works.
 confidence: 77
-breaks: the bins are non-commuting projection operators and a single quantum state spreads across many bins at once; the reconstruction is an operator-valued integral, not an arithmetic sum into one bin.
+breaks: the bins are mutually commuting spectral projections and a single quantum state spreads across many bins at once; the reconstruction is proved in the Borel successor modules, while this file supplies the bounded-transform construction.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="12" y1="14" x2="68" y2="14" stroke="var(--text2)"/>
   <line x1="24" y1="14" x2="24" y2="10" stroke="var(--text2)"/>
@@ -148,31 +149,17 @@ PAPER: [Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://schola
 -/
 
 /- NARRATIVE
-This file formalizes the spectral theorem for bounded self-adjoint operators and the
-bounded transform that reduces unbounded operators to bounded ones -- together, the
-mathematical backbone for decomposing any quantum observable into its measurable
-outcomes. The proof strategy follows two textbook paths in parallel: Reed and Simon's
-construction of projection-valued measures (PVMs) from the continuous functional calculus
-for the bounded case, and Schmudgen's bounded transform B = T(I + T^2)^{-1/2} for lifting
-to unbounded operators via von Neumann's resolvent method. The bounded transform
-pipeline, fully proved across seven steps and over 1400 lines, constructs the Gram
-resolvent S = R(-i)R(i), takes its square root via Mathlib's CFC, proves this square root
-maps the full Hilbert space into the operator's domain, establishes the norm bound ||B||
-<= 1 through an energy identity and closed-graph argument, and finally proves B is
-self-adjoint using a density argument threading through commutativity of the square root
-with T on its domain. In quantum field theory, this machinery is what lets physicists
-write the Hamiltonian as H = integral of lambda dE(lambda) and define the mass gap as the
-infimum of positive spectrum -- the central object in the Yang-Mills Millennium Prize
-problem. Of the file's declarations with regression guards, all but the spectral-PVM
-existence cluster are fully proved (sorry-free and compiler-verified). The existence of
-the spectral PVM and the integration identity T = integral lambda dE(lambda) are carried
-by a single in-house axiom (spectralPVM_exists_axiom, Mathlib-debt) whose statement was
-corrected in session 647: the session 239-646 form (scalarMeasure of univ) collapsed via
-E(R) = I to the false claim T = I, making the axiom logically inconsistent (session 646
-source audit, critical finding). The corrected axiom states the genuine representation --
-the dyadic spectral Riemann sums of the identity converge strongly to T. Discharging it
-requires bridging Mathlib's CFC to Borel measures via Riesz-Markov-Kakutani, a very
-hard but self-contained gap that does not block the downstream bounded transform pipeline.
+This file constructs the bounded transform of an unbounded self-adjoint
+operator using continuous functional calculus. It builds the Gram resolvent,
+its square root, the domain and range identities, the operator norm bound,
+and self-adjointness. These are the foundations used by the genuine Borel
+spectral construction in RMKSpectralConstruction and BoundedTransformLift.
+
+The former all-sets spectral existence axiom and its choice constructor are
+retired with their last historical consumer. That is removal of a superseded
+assertion, not a proof of its all-sets statement: the measurable-grade
+replacement is RMKSpectral.boundedBorelPVM_tie. The tombstone preserves the
+independence finding, statement history and references.
 -/
 
 noncomputable section
@@ -444,190 +431,35 @@ theorem cfcApply_spectrum [Nontrivial H]
 
 end BoundedSelfAdjoint
 
-/-- **Mathlib debt axiom (session 239; statement corrected session 647):**
-    Spectral PVM existence for bounded self-adjoint operators.
+/-! ## Historical all-sets spectral constructor — retired by reviewed deletion
 
-    **Mathematical content.** For every bounded self-adjoint operator `T` on
-    a complex Hilbert space, there exists a projection-valued measure `E`
-    on ℝ representing `T` as the spectral integral `T = ∫ λ dE(λ)`: the
-    dyadic Riemann-Stieltjes sums
-    `(E.stepApprox (fun t => (t : ℂ)) n) x = Σ_k λ_k • E([λ_k, λ_k + 2⁻ⁿ)) x`
-    converge to `T x` for every `x ∈ H`. This is the existence half of the
-    bounded spectral theorem (Reed-Simon Vol I, Thm VII.7-VII.8,
-    projection-valued-measure form), stated in the strong Riemann-sum
-    form on which the file family's integral notion is built
-    (`stepApprox` in SpectralMeasure.lean, `integralBounded` in
-    PVMIntegration.lean).
+The axiom `spectralPVM_exists_axiom`, private existence wrapper
+`spectralPVM_exists`, and public choice constructor `spectralPVM` formerly
+stood here. `bounded_spectral_theorem` was deleted in s797 under
+prop-2026-08-02-004. This final removal requires the separately reviewed
+2026-10-23 extension to that approval; it is deletion, not a proof of the
+all-sets statement.
 
-    **Statement history (honesty-critical).** From session 239 to session
-    646 this axiom was stated as `⟨x, T y⟩ = E.scalarMeasure x y Set.univ`.
-    Since every PVM satisfies `proj_univ : E(univ) = I`, that right-hand
-    side equals `⟨x, y⟩` for ANY `E`, so the old statement asserted
-    `T = I` for every bounded self-adjoint `T` — false for `T ≠ I`, and
-    instantiating `H := ℂ`, `T := 0` made `False` derivable. The session
-    646 source audit flagged the axiom as logically inconsistent; session
-    647 restated it as the genuine spectral representation above. The
-    intended content (`T = ∫ λ dE(λ)`) was always what the docstring
-    claimed; only the formal statement was wrong.
+Preserved independence finding: for continuous-spectrum operators, an
+all-sets PVM representing multiplication by the coordinate on L²[0,1]
+would induce a total, sigma-additive, singleton-vanishing extension of
+Lebesgue measure to every subset. Under CH this is impossible
+(Banach-Kuratowski 1929); in ZFC its existence has real-valued-measurable
+cardinal strength (Ulam 1930). This argument is documented mathematics,
+not a kernel formalization. Atomic all-sets PVMs remain valid.
 
-    **Witness uniqueness (remark, not formalized).** The convergence
-    property pins `E` down: each partial sum is a finite combination of
-    `E`-projections (which pairwise commute by `proj_inter`), so the
-    strong limit `T` commutes with every `E(S)`; on the exhausting
-    reducing subspaces `ran E([-m, m))` the sums converge to the
-    compactly supported spectral integral, whose moments are the powers
-    of the restricted `T`, and Stone-Weierstrass uniqueness applies.
-    Hence `spectralPVM` (the `Exists.choose` witness below) denotes
-    *the* spectral measure of `T` — which is what the downstream
-    consumer `constructSpectralPVM` (SpectralTheorem.lean) relies on.
+The s239-s646 statement was additionally inconsistent because evaluating
+scalarMeasure on univ asserted every operator was the identity. The s647
+repair expressed strong step-approximation convergence but retained the
+all-sets grade. The honest Borel replacement already exists:
+`RMKSpectral.boundedBorelPVM_tie` and `RMKSpectral.stepApprox_tendsto`,
+proved in `RMKSpectralConstruction.lean`.
 
-    **Mathlib gap.** Mathlib v4.30 has the continuous functional calculus
-    for self-adjoint elements of C*-algebras
-    (`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus`) and
-    the spectral theorem for compact self-adjoint operators on a Hilbert
-    space, but does *not* have the PVM form of the spectral theorem for
-    arbitrary bounded self-adjoint operators. Constructing the PVM
-    either via Riesz-Markov (dualising `f ↦ ⟨x, f(T)y⟩` for continuous
-    f) or directly via spectral projections is a 500+ line formalization
-    effort — charter build-queue work per
-    docs/YANG-MILLS-CONSTRUCTION.md.
-
-    **Independence finding (recorded session 736; recon session 733 —
-    NOT the textbook statement).** As quantified, this axiom is *not
-    provable in ZFC* and is *false under CH* at continuous-spectrum
-    instances. `ProjectionValuedMeasure` (SpectralMeasure.lean, s736
-    anchor: `structure ProjectionValuedMeasure`) requires
-    `proj : Set ℝ → OrthogonalProjection H` with `proj_inter` and
-    `proj_iUnion_disjoint` quantified over **arbitrary** sets — no
-    measurability hypothesis. Take `T` = multiplication by the
-    coordinate on L²[0,1] (bounded, self-adjoint). Any all-sets PVM
-    representing `T` restricts on Borel sets to the standard spectral
-    measure (bounded moment uniqueness — the witness-uniqueness remark
-    above); `proj_inter` over arbitrary sets forces each `E(V)` into
-    the commutant of L^∞[0,1] (maximal abelian), so `E(V)` is
-    multiplication by an indicator `1_{W(V)}`, and
-    `proj_iUnion_disjoint` over arbitrary disjoint families then makes
-    `S ↦ Leb(W(S))` a σ-additive, total-mass-1, singleton-vanishing
-    extension of Lebesgue measure to ALL subsets of [0,1]. Under CH no
-    such extension exists (Banach–Kuratowski 1929); in ZFC its
-    existence carries real-valued-measurable-cardinal strength
-    (Ulam 1930). The metatheoretic argument is textbook-level and NOT
-    formalized. The diagonal family (`diagPVM`) is untouched — atomic
-    PVMs extend to all sets canonically by summing over atoms, which is
-    exactly why the diagonal program never hit this.
-
-    **Program consequence.** This axiom is *superseded, not
-    discharged*: the Borel-grade replacement (`BorelPVM`, `proj`
-    restricted to measurable sets — where Reed–Simon VII.7-8 actually
-    lives) is built by the spectral general-case program
-    (`META/spectral-general-case-program-2026-07-23.md`, Stage 1). The
-    axiom remains for its existing consumers and is headed for
-    deprecated-with-zero-consumers; deletion is a level-2 proposal.
-    **s797 execution note (prop-2026-08-02-004).** The approved Stage-5
-    deletion pass removed the paired front theorems
-    (`spectral_theorem_axiom` + `spectral_theorem`,
-    SpectralTheorem.lean; `bounded_spectral_theorem`, tombstone below)
-    but KEPT this axiom: the mandated fresh consumer grep found it
-    still live-consumed via `spectralPVM_exists` → `spectralPVM` →
-    `constructSpectralPVM` (SpectralTheorem.lean) → the statement of
-    `constructSpectralPVM_domain_scalarMeasure_axiom`. Its deletion
-    waits on the spectralPVM-consumer migration (~500-800 LOC, priced
-    in Axioms/MathLibDebt.lean).
-
-    **The last link of that chain changed 2026-09-07.** The terminal
-    axiom was deleted for being FALSE (universal refutation:
-    `SpectralTheorem.domain_secondMoment_characterisation_yields_false`,
-    pure kernel). `constructSpectralPVM` now appears in exactly one
-    statement — the HYPOTHESIS of
-    `constructSpectralPVM_domain_scalarMeasure_axiom_yields_false`,
-    the conditional form of that refutation, which names the false
-    characterisation without asserting it. So this axiom's surviving
-    consumer chain terminates in a refutation artifact rather than in a
-    claim the library makes. That is a weaker warrant for keeping it
-    than the s797 grep recorded, and re-pricing the migration against
-    it is open work, not a settled reason. Do not read the sentence
-    above as still current on its own.
-
-    **References.**
-    * Reed & Simon Vol. I, Thm VII.7-VII.8 (spectral theorem, PVM form).
-    * Birman & Solomyak, *Spectral Theory of Self-Adjoint Operators*,
-      Ch. 5.
-    * Kato, *Perturbation Theory for Linear Operators*, V.3.
-    * Banach & Kuratowski, *Sur une généralisation du problème de la
-      mesure*, Fund. Math. 14 (1929) — no total σ-additive
-      singleton-vanishing extension of Lebesgue measure under CH.
-    * Ulam, *Zur Masstheorie in der allgemeinen Mengenlehre*,
-      Fund. Math. 16 (1930) — real-valued measurable cardinals. -/
-private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :
-    ∃ (E : ProjectionValuedMeasure H),
-      ∀ (x : H), Filter.Tendsto
-        (fun n : ℕ => (E.stepApprox (fun t : ℝ => (t : ℂ)) n) x)
-        Filter.atTop (nhds (T.toClm x))
-
-/-- Existence of the spectral PVM for a bounded self-adjoint operator.
-
-    Given a bounded self-adjoint T, there exists a PVM E on ℝ whose
-    dyadic spectral Riemann sums of the identity function converge
-    strongly to T — i.e. `T = ∫ λ dE(λ)`.
-
-    Carried by `spectralPVM_exists_axiom` (Mathlib-debt; see that axiom
-    for the construction outline, the session 647 statement correction,
-    and the Mathlib-gap analysis). -/
-private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) :
-    ∃ (E : ProjectionValuedMeasure H),
-      ∀ (x : H), Filter.Tendsto
-        (fun n : ℕ => (E.stepApprox (fun t : ℝ => (t : ℂ)) n) x)
-        Filter.atTop (nhds (T.toClm x)) :=
-  spectralPVM_exists_axiom T
-
-/-- The spectral PVM for a bounded self-adjoint operator.
-    Defined via `Exists.choose` from `spectralPVM_exists`.
-    The existence content lives in the Prop-valued, axiom-backed
-    existence theorem, not in the definition body — the placement
-    originally chosen to keep the then-open sorry contagion-free. -/
-noncomputable def spectralPVM (T : BoundedSelfAdjoint H) :
-    ProjectionValuedMeasure H :=
-  (spectralPVM_exists T).choose
-
-/- ══════════════════════════════════════════════════════════════════════
-TOMBSTONE — deleted s797, prop-2026-08-02-004 (approved by Mischa
-2026-08-06: "DELETE with tombstone comments preserving the
-ZFC-independence finding; fresh consumer grep before deletion per
-bank §8 step 3").
-
-`theorem bounded_spectral_theorem` stood here: for bounded self-adjoint
-T, the dyadic Riemann–Stieltjes sums of `spectralPVM T` converge
-strongly to T at every vector — the axiom-backed front form of
-`T = ∫ λ dE(λ)` over the all-sets `ProjectionValuedMeasure` (statement
-corrected s647; the s239-646 form was inconsistent, asserting T = I).
-Its body was `(spectralPVM_exists T).choose_spec`.
-
-WHY DELETED. Superseded by the PROVED Borel-grade tie
-`RMKSpectral.boundedBorelPVM_tie` (s746, RMKSpectralConstruction.lean)
-— the same statement shape one honest grade down (`BorelPVM`, proj
-restricted to measurable sets), constructed via Riesz–Markov with no
-spectral axiom. Zero term-mode consumers at deletion time (fresh grep
-at execution, s797: only audit pins and comments referenced the name).
-
-ZFC-INDEPENDENCE FINDING (PRESERVED per the approval): the all-sets
-existence this theorem repackaged is *not provable in ZFC* and is
-*false under CH* at continuous-spectrum instances — for multiplication
-by the coordinate on L²[0,1], an all-sets representing PVM would induce
-a σ-additive, total-mass-1, singleton-vanishing extension of Lebesgue
-measure to ALL subsets of [0,1]: impossible under CH
-(Banach–Kuratowski 1929), of real-valued-measurable-cardinal strength
-in ZFC (Ulam 1930). The full argument lives in the
-`spectralPVM_exists_axiom` docstring above. That axiom SURVIVES this
-deletion pass: the s797 fresh consumer grep found it still
-live-consumed via `spectralPVM_exists` → `spectralPVM` →
-`constructSpectralPVM` (SpectralTheorem.lean) → the statement of
-`constructSpectralPVM_domain_scalarMeasure_axiom`; its deletion waits
-on the spectralPVM-consumer migration (~500-800 LOC, priced in
-Axioms/MathLibDebt.lean). **Superseded 2026-09-07:** that terminal axiom
-was deleted as FALSE, so the chain now ends in the hypothesis of the
-conditional refutation rather than in a live claim — see the expanded
-note on the `spectralPVM_exists_axiom` docstring above.
-══════════════════════════════════════════════════════════════════════ -/
+The last consumer was a specialized historical refutation in
+`SpectralTheorem.lean`; its stronger universal theorem
+`domain_secondMoment_characterisation_yields_false` is preserved unchanged.
+No remaining theorem has its premises or conclusion weakened.
+-/
 
 /-- For a self-adjoint unbounded operator T, the imaginary unit i is in the
 resolvent set: i ∈ ρ(T).
@@ -2491,14 +2323,6 @@ assert_no_sorry commute_gramSqrt_boundedTransformClm
 assert_no_sorry mem_range_gramSqrt_of_mem_domain
 assert_no_sorry range_gramSqrt_eq_domain
 assert_no_sorry one_or_neg_one_mem_spectrum_of_domain_ne_top
--- s647: guard enabled — the front theorem has been axiom-backed (not
--- sorry-backed) since s239; the old "transitive sorry" skip reason was stale.
--- s797 (prop-2026-08-02-004): `assert_no_sorry bounded_spectral_theorem`
--- removed with the declaration (tombstone above); the surviving choose
--- chain stays guarded below.
-assert_no_sorry spectralPVM_exists
--- (s799: a transcript-replay landing in a77ce72a4 briefly resurrected
--- `assert_no_sorry bounded_spectral_theorem` here, two lines below the
--- comment recording its s797 removal — deleted again with the cause named.)
+-- Historical all-sets existence guards retired with their declarations.
 end PhysProof
 -- ============================================================

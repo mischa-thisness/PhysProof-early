@@ -1,0 +1,39 @@
+{
+  "base": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "review_predecessor": "edcce67fae757ef78886f42f86a5d5f7b292d0ca",
+  "session": 1013,
+  "author": "Codex spectral axiom worker",
+  "status": "three-module proposal build passed; pending canonical public API-deletion decision",
+  "applied_module_paths": [
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean"
+  ],
+  "unapplied_integrator_owned_path": "PhysProof.lean",
+  "universal_refutation_byte_preserved": true,
+  "universal_refutation_sha256": "efde26aa016876bc448d4c5b023f637b0206c3b2a9422db32dfa437258bb5f0e",
+  "candidate_patch_sha256": "04263ecbc5368f77b27ca63b8edbd120af06bcf1a904a4bdc3a4ad47b7bd26af",
+  "source_hashes": {
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "01ba74aa3efb5908549709b044c53e6591ed34e9d427e9bdff90d3e7a4c04ed4",
+    "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean": "771f74599cc098b0173755b05ee4cf8bb99172b2a128d3bb88d06ef5284edcf0",
+    "PhysProof.lean": "fa67e67a1a16a82d07be49a1bb4c840ba1d6dc65049a522d3227536460ba1b10"
+  },
+  "lean_build": "passed",
+  "reverse_patch_module_check": "passed",
+  "build_exit_code": 0,
+  "build_jobs": 2927,
+  "build_time_utc": "2026-10-23T23:23:12.441316+00:00",
+  "build_command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Analysis.SpectralTheory.PVMBridge PhysProof.Analysis.UnboundedOperator.SpectralTheorem PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+  "build_log_local_path": "/home/mischa/.codex/worktrees/spectral-axiom-retirement-review/spectral-proposal-build-02.log",
+  "build_log_sha256": "37d39e396615b361868b863a85320d5b0898b75c019f07cb743599e62948533b",
+  "committed_build_excerpt": "META/spectral-axiom-retirement-review-2026-10-23/proposal-build-summary.txt",
+  "guard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "post_removal_consumer_scan": "META/spectral-axiom-retirement-review-2026-10-23/proposal-consumers-after.json",
+  "full_build": "not run; coordinator restricted worker to targeted modules",
+  "root_retired_guard": "candidate patch only; integrator-owned root unchanged and not compiled"
+}
