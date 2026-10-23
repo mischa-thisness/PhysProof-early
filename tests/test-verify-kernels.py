@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fail-closed controls for selected kernel receipts; no Lean download or replay."""
+import contextlib
 import importlib.util
 import json
 import os
@@ -81,12 +82,16 @@ class ReceiptTests(unittest.TestCase):
         self.binary = self.base / "executable"
         self.binary.write_text("fixture executable")
         self.bins = {name: self.binary for name in ["lake", "leanexport", "bwrap", *verify.CHECKERS.values()]}
-        self.source = {"commit": "a" * 40, "tree": "b" * 40, "files": {"Fixture.lean": "c" * 64}}
+        self.source_file = self.root / "Fixture.lean"
+        self.source_file.write_text("theorem result : True := True.intro\n")
+        self.source = {"commit": "a" * 40, "tree": "b" * 40, "files": {"Fixture.lean": verify.sha(self.source_file)}}
         self.patches = [
             patch.object(verify, "git", return_value=""),
             patch.object(verify, "source_snapshot", return_value=self.source),
             patch.object(verify, "dependencies", return_value=[{"name": "dep", "revision": "d" * 40}]),
             patch.object(verify, "artifact_snapshot", return_value={"Fixture.olean": "e" * 64}),
+            patch.object(verify, "trusted_toolchain", return_value={"lib/runtime": "fixture hash"}),
+            patch.object(verify, "private_sources", side_effect=self.private),
             patch.object(verify, "toolchain", return_value=(self.base, self.bins, {
                 "pin": "leanprover/lean4:v4.36.0-rc1",
                 "lean": {"version": "4.36.0-rc1", "githash": "fixture"}, "binaries": {
@@ -100,12 +105,22 @@ class ReceiptTests(unittest.TestCase):
             p.stop()
         self.tmp.cleanup()
 
+    @contextlib.contextmanager
+    def private(self, root, output, snapshot, dependencies, receipt):
+        receipt["dependency_sources"] = {}
+        overrides = root / ".kernel-packages.json"
+        overrides.write_text("{}")
+        receipt["package_overrides"] = {"sha256": verify.sha(overrides)}
+        yield root
+
     def stage(self, name, command, root, output, env, timeout, export=False):
         log = output / f"{name}.log"
         code = 0
-        if name == "freshness":
-            self.assertIn("--no-build", command)
-            self.assertIn("--rehash", command)
+        if name == "rebuild":
+            self.assertNotIn("--no-build", command)
+            self.assertIn("--no-cache", command)
+            self.assertIn("LAKE_ARTIFACT_CACHE", command)
+            self.assertIn("false", command)
             self.assertIn("--offline", command)
             self.assertIn("scripts/lake-build.sh", command)
         if name == "export":
@@ -125,6 +140,8 @@ class ReceiptTests(unittest.TestCase):
                     f.write("{}\n")
             if self.mode == "mutated-binary":
                 self.binary.write_text("changed")
+            if self.mode == "mutated-private-source":
+                self.source_file.write_text("different theorem")
             if self.mode == "mutated-manifest":
                 self.manifest.write_text("{}")
         else:
@@ -150,6 +167,13 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(row["manifest"]["theorems"], ["Fixture.result"])
         self.assertEqual(set(row["checker_acceptance"]), set(verify.CHECKERS))
         self.assertIn("not the entire project", row["scope"])
+
+    def test_private_source_mutation_fails(self):
+        self.assertFalse(self.run_case("mutated-private-source")["passed"])
+
+    def test_runtime_mutation_fails(self):
+        self.mocks[4].side_effect = [{"runtime": "old"}, {"runtime": "new"}]
+        self.assertFalse(self.run_case()["passed"])
 
     def test_no_success_with_checker_failure(self):
         self.assertFalse(self.run_case("reject")["passed"])
@@ -193,6 +217,34 @@ class ReceiptTests(unittest.TestCase):
         row = self.run_case(allow_dirty=True)
         self.assertTrue(row["passed"])
         self.assertFalse(row["commit_bound"])
+
+
+class PrivateRebuildTests(unittest.TestCase):
+    def test_copy_only_recorded_source_never_artifacts_or_traces(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, output = Path(td) / "source", Path(td) / "receipt"
+            (root / ".lake/build").mkdir(parents=True)
+            output.mkdir()
+            (root / "lake-manifest.json").write_text('{"packages": []}')
+            (root / "Fixture.lean").write_text("theorem result : 2 + 2 = 4 := rfl")
+            for name in ("Fixture.olean", "Fixture.olean.hash", "Fixture.trace"):
+                (root / ".lake/build" / name).write_text("forged artifact and sidecars")
+            snapshot = {"files": {"Fixture.lean": verify.sha(root / "Fixture.lean")}}
+            receipt = {}
+            with verify.private_sources(root, output, snapshot, [], receipt) as private:
+                self.assertEqual((private / "Fixture.lean").read_bytes(), (root / "Fixture.lean").read_bytes())
+                self.assertEqual(list((private / ".lake").rglob("*.olean*")), [])
+                self.assertEqual(list((private / ".lake").rglob("*.trace")), [])
+            self.assertTrue((output / "rebuild/Fixture.lean").is_file())
+
+    def test_copy_rejects_changed_source_and_tracked_binary(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "Fixture.lean").write_text("changed")
+            with self.assertRaisesRegex(ValueError, "Source changed"):
+                verify.copy_sources(root, root / "copy", {"files": {"Fixture.lean": "wrong hash"}})
+            with self.assertRaisesRegex(ValueError, "Compiled artifact"):
+                verify.copy_sources(root, root / "copy", {"files": {"Fixture.olean": "hash"}})
 
 
 class ProcessTests(unittest.TestCase):

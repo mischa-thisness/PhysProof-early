@@ -68,3 +68,10 @@ Remaining integration work: combine with the upgrade pins, build actual project
 modules through `lake-build.sh`, select explicit ready theorem closures, and
 record their own receipts. Full-root ordinary replay, scientific assumptions,
 admissions, main-branch integration and deployment remain separate claims.
+
+## Source-binding correction
+
+The later artifact-transplant control showed that the freshness method above
+cannot establish source correspondence. See `rebuild-followup.md` for the
+counterexample and schema-version-2 private rebuild. Original receipts remain
+export-acceptance evidence only; their source-binding claims are superseded.
