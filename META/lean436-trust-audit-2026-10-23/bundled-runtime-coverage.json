@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "mode": "bundled-project-module-replay",
+  "input_fingerprint": "c90fbe57280cd527806ff5a88ecb19c48d9c96a8cc4d86cd579698e508140967",
+  "modules": [
+    "PhysProof",
+    "PhysProof.Included",
+    "PhysProof.Orphan"
+  ],
+  "module_list_sha256": "e547b9c3df5dadfb559c4008243b142efe87adc1064a5c4a1962875a21bb0abf",
+  "actions": [
+    "headers",
+    "replay"
+  ],
+  "covered_module_count": 3,
+  "compiled_imports": {
+    "PhysProof": [
+      "PhysProof.Included"
+    ],
+    "PhysProof.Included": [
+      "Init.Prelude"
+    ],
+    "PhysProof.Orphan": [
+      "Init.Prelude"
+    ]
+  },
+  "completed_modules": [
+    "PhysProof",
+    "PhysProof.Included",
+    "PhysProof.Orphan"
+  ],
+  "completed": true,
+  "workers": 1,
+  "checker_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanchecker",
+  "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "checker_entrypoint": "LeanChecker.replayFromImports",
+  "adapter_path": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/scripts/EnvcheckCoverage.lean",
+  "adapter_sha256": "6b27918daa7e336690ad41d3e69c73dfcef2408b1b1b290e86b98fa0078c9d76",
+  "claim": "Project declarations replayed against trusted imported environments; project/native axioms permitted; not strict multi-kernel certification"
+}

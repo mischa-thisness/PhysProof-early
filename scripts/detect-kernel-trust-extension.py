@@ -5,7 +5,7 @@ detect-kernel-trust-extension.py — Detector H2: TRUSTED-KERNEL EXTENSION.
 PhysProof's whole credibility claim is "the Lean kernel checked it". Some
 Lean facilities do not go through the kernel. `native_decide` evaluates the
 decision procedure with the COMPILED evaluator and discharges the goal by
-adding `Lean.ofReduceBool` to the theorem's axiom set — a trust assumption
+adding a native-evaluation axiom to the theorem's axiom set — a trust assumption
 on the Lean compiler, its C runtime, and the CPU. `@[implemented_by]`,
 `@[extern]`, and `@[csimp]` replace a definition's *executable* meaning
 without the kernel ever seeing the replacement, which is precisely the
@@ -13,8 +13,15 @@ lever that makes an unsound `native_decide` possible
 (leanprover/lean4#7463). `unsafe` declarations bypass the termination and
 type-safety obligations entirely.
 
+Lean 4.36 generates a fresh `<declaration>._native.<tactic>.ax...` axiom for
+each successful native evaluation; older releases used `Lean.ofReduceBool`
+and related global axioms. `decide +native` and `bv_decide` also use this
+mechanism. Source-site detection cannot establish a compiled axiom closure:
+configuration or preprocessing can avoid native evaluation, and macros or
+imported lemmas can introduce it without a visible source token.
+
 None of this is fraud, and none of it is hidden from Lean: `#print axioms`
-shows `Lean.ofReduceBool` plainly. But the project's honest-count machinery
+shows the resulting axiom dependencies. But the project's honest-count machinery
 has, until now, treated a `native_decide` closure and a kernel reduction as
 the same kind of "done". This detector makes the distinction machine-checked
 and, more importantly, makes its BLAST RADIUS legible: which headline
@@ -29,15 +36,17 @@ Scope boundary — what this detector does NOT own
   The two axes are orthogonal: a declaration can be sorry-free and
   compiler-trusted, or sorry'd and kernel-pure.
 * PROJECT axioms and their stratification are owned by
-  `scripts/axiom-stratification.py`. `Lean.ofReduceBool` is not a project
-  axiom and does not appear there.
+  `scripts/axiom-stratification.py`. Native-evaluation assumptions are
+  compiler trust even when their generated names lie in a project namespace.
 * Overlap with existing tooling is real and is stated plainly below under
   "Novelty vs. existing tooling". Read it before treating any number here
   as new information.
 
 The five checks
 ---------------
-1. ESCAPE SITES. Every `native_decide`, `Lean.ofReduceBool`,
+1. ESCAPE SITES. `native_decide`, literal `decide +native` or
+   `decide (config := { native := true })`, `bv_decide` / `bv_check`,
+   explicit references to generated native-evaluation axioms, `Lean.ofReduceBool`,
    `Lean.ofReduceNat`,
    `Lean.trustCompiler`, `@[implemented_by]` / `attribute [implemented_by]`,
    `@[extern]`, `@[csimp]`, and `unsafe` declaration under `PhysProof/`,
@@ -88,7 +97,7 @@ The five checks
    alone", never "does depend". Where the anchor carries an
    `assert_pure_kernel` guard, the build itself REFUTES the transitive
    suspicion — `PhysProof/Util/AssertPureKernel.lean` permits only
-   `propext`, `Classical.choice`, `Quot.sound`, so `Lean.ofReduceBool`
+   `propext`, `Classical.choice`, `Quot.sound`, so any native-evaluation axiom
    anywhere in that declaration's closure would fail the build. Those
    anchors are reported `refuted_by_assert_pure_kernel` and are not
    counted as compiler-trusted.
@@ -161,7 +170,10 @@ False-positive profile (read this before acting on any finding)
    "worth 60 seconds of `decide`", nothing more. It never gates.
 5. FALSE NEGATIVES. `native_decide` reached through a Mathlib or Std lemma
    is invisible here (only `PhysProof/` is scanned). A locally-defined
-   tactic macro that expands to `native_decide` is invisible. `partial def`
+   tactic macro that expands to `native_decide` is invisible. Computed tactic
+   configurations are not evaluated; literal native syntax is a potential
+   source site, not proof that its compiled declaration carries an axiom.
+   `partial def`
    is deliberately NOT treated as an escape — it is kernel-opaque rather
    than kernel-bypassing, and folding it in would swamp the signal — so a
    proof relying on a `partial` definition's runtime behaviour is not
@@ -264,12 +276,44 @@ ATTR_ONLY_LINE_RE = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t]*)+$")
 # `severity_floor` is the severity used when the escape is undisclosed and
 # not in a headline-anchor module.
 # ---------------------------------------------------------------------------
+# Names in printed axiom sets must not be counted as tactic calls. A native
+# declaration can have a private prefix and a fresh-name numeric suffix.
+NATIVE_DECIDE_PATTERN = (
+    r"(?<![\w.'])native_decide(?![\w.'])"
+    r"|(?<![\w.'])decide\b(?:\s+[+-][A-Za-z_]\w*)*\s+\+native\b"
+    r"|(?<![\w.'])decide\s*\(\s*config\s*:=\s*\{"
+    r"[^{}]*\bnative\s*:=\s*true\b[^{}]*\}\s*\)"
+)
+GENERATED_NATIVE_AXIOM_PATTERN = (
+    r"(?<![\w.'])[\w][\w.']*\._native\.[\w.']+\.ax(?:_\d+)*(?![\w.'])"
+)
+NATIVE_AXIOM_DESCRIPTION = (
+    "native-evaluation axiom (Lean 4.36: generated per-use "
+    "<declaration>._native.<tactic>.ax...; older Lean: Lean.ofReduceBool)"
+)
+
 ESCAPE_KINDS = {
     "native_decide": {
-        "pattern": re.compile(r"\bnative_decide\b"),
-        "adds": "Lean.ofReduceBool",
-        "why": "goal discharged by the COMPILED evaluator, not the kernel; "
-               "adds Lean.ofReduceBool to the axiom set",
+        "pattern": re.compile(NATIVE_DECIDE_PATTERN),
+        "adds": NATIVE_AXIOM_DESCRIPTION,
+        "why": "native decision source site: compiled evaluation can introduce "
+               "a per-use axiom; inspect collectAxioms/#print axioms for actual "
+               "transitive dependencies",
+        "severity_floor": "high",
+    },
+    "bv_decide": {
+        "pattern": re.compile(r"(?<![\w.'])bv_(?:decide|check)(?![\w.'])"),
+        "adds": NATIVE_AXIOM_DESCRIPTION,
+        "why": "bit-vector certificate-checking source site: compiled certificate "
+               "evaluation can introduce a per-use native axiom; preprocessing "
+               "may close the goal without it, so measure the axiom closure",
+        "severity_floor": "high",
+    },
+    "native_axiom": {
+        "pattern": re.compile(GENERATED_NATIVE_AXIOM_PATTERN),
+        "adds": NATIVE_AXIOM_DESCRIPTION,
+        "why": "explicit reference matching Lean's generated native-evaluation "
+               "axiom naming scheme; confirm its declaration kind in the environment",
         "severity_floor": "high",
     },
     "ofReduceBool": {
@@ -281,9 +325,7 @@ ESCAPE_KINDS = {
     "ofReduceNat": {
         "pattern": re.compile(r"\b(?:Lean\.)?ofReduceNat\b"),
         "adds": "Lean.ofReduceNat",
-        "why": "direct reference to the compiler-trust axiom (the Nat-valued "
-               "sibling of ofReduceBool; `native_decide` on a Nat-reducing "
-               "goal discharges through this one)",
+        "why": "direct reference to the legacy Nat-valued compiler-trust axiom",
         "severity_floor": "high",
     },
     "trustCompiler": {
@@ -332,14 +374,16 @@ UNSAFE_DECL_RE = re.compile(
 # `kernel-checked` and `pure-kernel` are deliberately NOT explicit markers:
 # they are common PhysProof prose and would wrongly clear a real escape.
 DISCLOSURE_EXPLICIT_RE = re.compile(
-    r"ofReduceBool|trustCompiler|compiler[ -]trust|trust(?:ed)?[ -]base"
+    r"ofReduceBool|ofReduceNat|trustCompiler|compiler[ -]trust|trust(?:ed)?[ -]base"
+    r"|native[ -]evaluation axiom|generated per-use axiom"
     r"|trust in the Lean compiler|compiled evaluator|compiled interpreter"
     r"|outside the kernel|not kernel[- ]checked|bypass(?:es)? the kernel"
     r"|compiler soundness|trust(?:s|ed)? the (?:compiler|evaluator)"
     r"|Lean compiler|compiler[- ]trusted",
     re.IGNORECASE)
 DISCLOSURE_NAMED_RE = re.compile(
-    r"native_decide|implemented_by|@\[extern|csimp|\bunsafe\b", re.IGNORECASE)
+    r"native_decide|decide\s+\+native|bv_decide|bv_check|implemented_by|@\[extern|csimp|\bunsafe\b",
+    re.IGNORECASE)
 
 SEVERITY_LADDER = ["critical", "high", "medium", "low"]
 
@@ -711,16 +755,18 @@ def scan_file(fp, root, raw, code, prose):
     guards = {g.split(".")[-1] for g in guards} | guards
     module_discloses = bool(DISCLOSURE_EXPLICIT_RE.search(prose))
 
+    # Match whole stripped text so a literal configuration spanning lines
+    # still belongs to its tactic's first line. Comments retain their newlines.
+    matches_by_line = {}
+    for kind, spec in ESCAPE_KINDS.items():
+        if spec["pattern"] is None:
+            continue
+        for match in spec["pattern"].finditer(code):
+            lineno = code.count("\n", 0, match.start()) + 1
+            matches_by_line.setdefault(lineno, {}).setdefault(kind, match.group(0))
     sites = []
     for lineno, line in enumerate(code_lines, 1):
-        matched = []
-        for kind, spec in ESCAPE_KINDS.items():
-            pat = spec["pattern"]
-            if pat is None:
-                continue
-            m = pat.search(line)
-            if m:
-                matched.append((kind, m.group(0)))
+        matched = list(matches_by_line.get(lineno, {}).items())
         if UNSAFE_DECL_RE.match(line):
             matched.append(("unsafe_decl", "unsafe"))
         if not matched:
@@ -929,7 +975,7 @@ def run_scan(root):
                 "conclusion": concl,
                 "detail": "closed ground goal with no hypotheses — try plain "
                           "`decide` (kernel-checked) before accepting "
-                          "Lean.ofReduceBool in the axiom set"
+                          "a native-evaluation axiom in the axiom set"
                           + ("" if atier == "arithmetic" else
                              "; WEAK: the goal names a project definition "
                              "that may be exactly the expensive computation "
@@ -1028,7 +1074,8 @@ def run_scan(root):
             entry["status"] = "refuted_by_assert_pure_kernel"
             entry["detail"] = (
                 "every named declaration carries assert_pure_kernel, which the "
-                "build enforces against Lean.ofReduceBool — the import-level "
+                "build enforces against all non-standard axioms, including "
+                "generated native-evaluation axioms — the import-level "
                 "suspicion is refuted by a stronger, kernel-level check")
         blast.append(entry)
 
@@ -1226,7 +1273,8 @@ def run_self_test(verbose=True):
 def main():
     ap = argparse.ArgumentParser(
         description="Detect trusted-kernel extensions (native_decide, "
-                    "ofReduceBool, implemented_by, extern, csimp, unsafe) and "
+                    "decide +native, bv_decide, generated/legacy native axioms, "
+                    "implemented_by, extern, csimp, unsafe) and "
                     "their blast radius over headline results")
     ap.add_argument("--json", action="store_true",
                     help="Print the report JSON to stdout")
