@@ -1360,6 +1360,115 @@ theorem fqhe_val_s1007_two_fifths_transmission_conjugate_noise_and_charge_recove
   · rw [hest25_q4]
     norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
 
+/-- **Derived `m = 9` Laughlin/Jain conjugate hierarchy (`ν = 1/9, 2/9, 7/9, 8/9`), sum rules, and 1σ exclusion lock.**
+    For all nonzero `e, h`, proves that `pumpedCharge ν e h / e` at `ν = 1/9, 2/9, 7/9, 8/9`
+    satisfies the particle-hole sum rules `1/9 + 8/9 = 1` and `2/9 + 7/9 = 1` and difference
+    identities `1/3 - 2/9 = 1/9` and `7/9 - 2/9 = 5/9`, while excluding `pumpedCharge (2 / 9) e h / e`
+    from the Laughlin `1/3`, de Picciotto `e/3`, and Dolev `e/4` 1σ intervals, with all three
+    FQHE benchmark tests consistent. -/
+theorem fqhe_val_s1011_ninths_matches_derived
+    (e h : ℝ) (he : e ≠ 0) (hh : h ≠ 0) :
+    (pumpedCharge (2 / 9) e h / e) + (pumpedCharge (7 / 9) e h / e) = 1 ∧
+    (pumpedCharge (1 / 9) e h / e) + (pumpedCharge (8 / 9) e h / e) = 1 ∧
+    (pumpedCharge (1 / 3) e h / e) - (pumpedCharge (2 / 9) e h / e) = 1 / 9 ∧
+    (pumpedCharge (7 / 9) e h / e) - (pumpedCharge (2 / 9) e h / e) = 5 / 9 ∧
+    pumpedCharge (1 / 3) e h / e ∈
+      laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    pumpedCharge (2 / 9) e h / e ∉
+      laughlin_1983_fqhe_fractional_charge_third.interval ∧
+    pumpedCharge (2 / 9) e h / e ∉
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    pumpedCharge (2 / 9) e h / e ∉
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    TestablePrediction.isConsistent (alpha := Laughlin1983FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := DePicciotto1997FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := Dolev2008FQHETest) := by
+  have hp19 : pumpedCharge (1 / 9) e h / e = 1 / 9 := by
+    rw [laughlin_pumped_charge (1 / 9) e h he hh]; field_simp
+  have hp29 : pumpedCharge (2 / 9) e h / e = 2 / 9 := by
+    rw [laughlin_pumped_charge (2 / 9) e h he hh]; field_simp
+  have hp79 : pumpedCharge (7 / 9) e h / e = 7 / 9 := by
+    rw [laughlin_pumped_charge (7 / 9) e h he hh]; field_simp
+  have hp89 : pumpedCharge (8 / 9) e h / e = 8 / 9 := by
+    rw [laughlin_pumped_charge (8 / 9) e h he hh]; field_simp
+  rw [laughlin_third_quasiparticle_charge e h he hh, hp19, hp29, hp79, hp89]
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_, ?_, ?_, ?_,
+    laughlin1983FQHETest_consistent,
+    dePicciotto1997FQHETest_consistent,
+    dolev2008FQHETest_consistent⟩
+  · norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+  · norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+  · norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- **Derived `p = 1/6` vs. `p = 5/6` complementary-transmission partition noise invariance and charge recovery lock.**
+    For `M16 = independentPair (1/6)` and `M56 = independentPair (5/6)` at `q = 1/3`, proves that
+    their currents `1/9` and `5/9` satisfy `5 I_{1/6} = I_{5/6}`, their partition noises are
+    identically `5 / 81`, and `inferredCharge` recovers `1/3` (inside
+    `depicciotto_1997_fqhe_quasiparticle_charge_third.interval`) and `1/4` (inside
+    `dolev_2008_fqhe_quasiparticle_charge_quarter.interval`), with `DePicciotto1997FQHETest`
+    and `Dolev2008FQHETest` consistent. -/
+theorem fqhe_val_s1011_sixth_pair_matches_derived :
+    let M16 := independentPair (1 / 6) (by norm_num) (by norm_num)
+    let M56 := independentPair (5 / 6) (by norm_num) (by norm_num)
+    M16.current (1 / 3) 1 = 1 / 9 ∧
+    M56.current (1 / 3) 1 = 5 / 9 ∧
+    5 * M16.current (1 / 3) 1 = M56.current (1 / 3) 1 ∧
+    M16.windowNoise (1 / 3) 1 = 5 / 81 ∧
+    M56.windowNoise (1 / 3) 1 = M16.windowNoise (1 / 3) 1 ∧
+    inferredCharge (M16.windowNoise (1 / 3) 1) (M16.current (1 / 3) 1) M16.p = 1 / 3 ∧
+    inferredCharge (M56.windowNoise (1 / 3) 1) (M56.current (1 / 3) 1) M56.p = 1 / 3 ∧
+    inferredCharge (M16.windowNoise (1 / 3) 1) (M16.current (1 / 3) 1) M16.p ∈
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (M16.windowNoise (1 / 4) 1) (M16.current (1 / 4) 1) M16.p ∈
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    TestablePrediction.isConsistent (alpha := DePicciotto1997FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := Dolev2008FQHETest) := by
+  dsimp
+  have hcur16 : (independentPair (1 / 6) (by norm_num) (by norm_num)).current (1 / 3) 1 = 1 / 9 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hcur56 : (independentPair (5 / 6) (by norm_num) (by norm_num)).current (1 / 3) 1 = 5 / 9 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise16 : (independentPair (1 / 6) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1 = 5 / 81 := by
+    rw [Trials.partition_noise, hcur16]
+    norm_num [independentPair]
+  have hnoise56 : (independentPair (5 / 6) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1 = 5 / 81 := by
+    rw [Trials.partition_noise, hcur56]
+    norm_num [independentPair]
+  have hcur16_q4 : (independentPair (1 / 6) (by norm_num) (by norm_num)).current (1 / 4) 1 = 1 / 12 := by
+    rw [Trials.current, Trials.mean_charge]
+    norm_num [independentPair]
+  have hnoise16_q4 : (independentPair (1 / 6) (by norm_num) (by norm_num)).windowNoise (1 / 4) 1 = 5 / 144 := by
+    rw [Trials.partition_noise, hcur16_q4]
+    norm_num [independentPair]
+  have hest16 : inferredCharge
+      ((independentPair (1 / 6) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1)
+      ((independentPair (1 / 6) (by norm_num) (by norm_num)).current (1 / 3) 1)
+      (independentPair (1 / 6) (by norm_num) (by norm_num)).p = 1 / 3 := by
+    rw [hnoise16, hcur16]
+    norm_num [inferredCharge, independentPair]
+  have hest56 : inferredCharge
+      ((independentPair (5 / 6) (by norm_num) (by norm_num)).windowNoise (1 / 3) 1)
+      ((independentPair (5 / 6) (by norm_num) (by norm_num)).current (1 / 3) 1)
+      (independentPair (5 / 6) (by norm_num) (by norm_num)).p = 1 / 3 := by
+    rw [hnoise56, hcur56]
+    norm_num [inferredCharge, independentPair]
+  have hest16_q4 : inferredCharge
+      ((independentPair (1 / 6) (by norm_num) (by norm_num)).windowNoise (1 / 4) 1)
+      ((independentPair (1 / 6) (by norm_num) (by norm_num)).current (1 / 4) 1)
+      (independentPair (1 / 6) (by norm_num) (by norm_num)).p = 1 / 4 := by
+    rw [hnoise16_q4, hcur16_q4]
+    norm_num [inferredCharge, independentPair]
+  refine ⟨hcur16, hcur56, by rw [hcur16, hcur56]; norm_num, hnoise16,
+    by rw [hnoise56, hnoise16], hest16, hest56, ?_, ?_,
+    dePicciotto1997FQHETest_consistent, dolev2008FQHETest_consistent⟩
+  · rw [hest16]
+    norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · rw [hest16_q4]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
 #check fqhe_val_flux_pumping_bands_matches_derived
 #check fqhe_val_partition_noise_inference_matches_derived
 #check fqhe_val_w1_flux_pumping_charge_difference_matches_derived
@@ -1374,6 +1483,8 @@ theorem fqhe_val_s1007_two_fifths_transmission_conjugate_noise_and_charge_recove
 #check fqhe_val_s1003_fifth_transmission_conjugate_noise_and_charge_recovery_matches_derived
 #check fqhe_val_s1007_jain_three_sevenths_conjugate_hierarchy_and_exclusion_matches_derived
 #check fqhe_val_s1007_two_fifths_transmission_conjugate_noise_and_charge_recovery_matches_derived
+#check fqhe_val_s1011_ninths_matches_derived
+#check fqhe_val_s1011_sixth_pair_matches_derived
 
 assert_pure_kernel laughlin_fraction_matches_derived
 assert_pure_kernel dolev_fraction_matches_derived
@@ -1391,7 +1502,10 @@ assert_pure_kernel fqhe_val_s1003_jain_conjugate_hierarchy_and_nine_fifths_exclu
 assert_pure_kernel fqhe_val_s1003_fifth_transmission_conjugate_noise_and_charge_recovery_matches_derived
 assert_pure_kernel fqhe_val_s1007_jain_three_sevenths_conjugate_hierarchy_and_exclusion_matches_derived
 assert_pure_kernel fqhe_val_s1007_two_fifths_transmission_conjugate_noise_and_charge_recovery_matches_derived
+assert_pure_kernel fqhe_val_s1011_ninths_matches_derived
+assert_pure_kernel fqhe_val_s1011_sixth_pair_matches_derived
 end FQHEPartitionNoiseBridge
 
 end PhysProof
+
 

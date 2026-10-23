@@ -797,6 +797,60 @@ theorem cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches
     rw [Set.mem_Icc]
     constructor <;> nlinarith [hq.1, hq.2]
 
+/-- **Derived lower-to-upper kinetic energy retention `(u / v)² = 1 - ΔK / K` and COW thermal benchmark.**
+    Proves that `1 - energyFraction v u = (cow_s999_upperToLowerSpeedRatio v u)² = (1 - cow_s1003_fractionalSpeedDeficit v u)²`
+    for `v ≠ 0`, evaluates the thermal-neutron kinetic retention ratio at `v = 2000, u = 1999`
+    to `3996001 / 4000000 ∈ [0.9990, 0.9991]`, and certifies `CowNeutronPhaseTest` consistency. -/
+theorem cow_s1011_kinetic_ratio_matches_derived :
+    (∀ v u : ℝ, v ≠ 0 →
+      1 - energyFraction v u = (cow_s999_upperToLowerSpeedRatio v u) ^ 2 ∧
+      1 - energyFraction v u = (1 - cow_s1003_fractionalSpeedDeficit v u) ^ 2 ∧
+      energyFraction v u + (1 - cow_s1003_fractionalSpeedDeficit v u) ^ 2 = 1) ∧
+    (1 - energyFraction 2000 1999 = 3996001 / 4000000 ∧
+     (3996001 / 4000000 : ℝ) ∈ Set.Icc (9990 / 10000 : ℝ) (9991 / 10000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [energyFraction],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          cowNeutronPhaseTest_consistent⟩
+  intro v u hv
+  unfold energyFraction cow_s999_upperToLowerSpeedRatio cow_s1003_fractionalSpeedDeficit
+  refine ⟨by field_simp [hv]; try ring,
+          by field_simp [hv]; try ring,
+          by field_simp [hv]; try ring⟩
+
+/-- **Derived mean-arm speed reconstruction and COW statistical SNR.**
+    Proves that `cow_s1007_meanArmSpeed v u * speedCorrection v u = v` and
+    `cow_s1007_meanArmSpeed v u * speedCorrection u v = u` for `v + u ≠ 0`, and
+    `(cow_s1007_meanArmSpeed v u - u) / v = cow_s1003_fractionalSpeedDeficit v u / 2` for `v ≠ 0`,
+    evaluates the COW statistical SNR `0.992 / 0.001 = 992` and squared SNR `992² = 984064 ∈ [984060, 984070]`,
+    and certifies `CowNeutronPhaseTest` consistency. -/
+theorem cow_s1011_harmonic_speed_matches_derived :
+    (∀ v u : ℝ, v + u ≠ 0 →
+      cow_s1007_meanArmSpeed v u * speedCorrection v u = v ∧
+      cow_s1007_meanArmSpeed v u * speedCorrection u v = u) ∧
+    (∀ v u : ℝ, v ≠ 0 →
+      (cow_s1007_meanArmSpeed v u - u) / v =
+        cow_s1003_fractionalSpeedDeficit v u / 2) ∧
+    (cow_neutron_phase_ratio.value / cow_neutron_phase_ratio.uncertainty = 992 ∧
+     (cow_neutron_phase_ratio.value / cow_neutron_phase_ratio.uncertainty) ^ 2 = 984064 ∧
+     (984064 : ℚ) ∈ Set.Icc (984060 : ℚ) 984070) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [cow_neutron_phase_ratio],
+           by norm_num [cow_neutron_phase_ratio],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          cowNeutronPhaseTest_consistent⟩
+  · intro v u hvu
+    have huv : u + v = v + u := by ring
+    unfold cow_s1007_meanArmSpeed speedCorrection
+    rw [huv]
+    constructor <;> (field_simp [hvu]; try ring)
+  · intro v u hv
+    unfold cow_s1007_meanArmSpeed cow_s1003_fractionalSpeedDeficit
+    field_simp [hv]
+    ring
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
@@ -823,6 +877,8 @@ theorem cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches
 #check cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived
 #check cow_s1007_mean_arm_speed_factorization_and_thermal_benchmark_matches_derived
 #check cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches_derived
+#check cow_s1011_kinetic_ratio_matches_derived
+#check cow_s1011_harmonic_speed_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -849,5 +905,7 @@ assert_pure_kernel cow_s1003_fractional_speed_deficit_and_quadratic_energy_match
 assert_pure_kernel cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived
 assert_pure_kernel cow_s1007_mean_arm_speed_factorization_and_thermal_benchmark_matches_derived
 assert_pure_kernel cow_s1007_energy_to_speed_deficit_ratio_and_squared_deficit_band_matches_derived
+assert_pure_kernel cow_s1011_kinetic_ratio_matches_derived
+assert_pure_kernel cow_s1011_harmonic_speed_matches_derived
 
 end PhysProof

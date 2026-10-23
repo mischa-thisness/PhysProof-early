@@ -1263,10 +1263,107 @@ theorem cyclic_s1007_friedmann_lambda_hubble_closure_and_log_span_difference_mat
     rw [Set.mem_Icc]
     constructor <;> linarith [hdS.1, hdS.2, hobs.1, hobs.2]
 
+/-- **Derived de Sitter Hubble-area law `A_dS(1/H) = 4 S_dS(H)`, linear Hubble temperature `T_dS(1/H) = H/(2π)`, and patch area bracket lock.**
+    Proves that `cyclic_s995_bekensteinAreaFromRadius (1 / H) = 4 * cyclic_s1003_bekensteinEntropyFromHubble H`
+    and `cyclic_s995_gibbonsHawkingTempFromRadius (1 / H) = H / (2 * Real.pi)` for `H ≠ 0`,
+    verifies that evaluating both at `measuredDeSitterPatch.H` recovers `measuredDeSitterPatch.horizonArea`
+    and `measuredDeSitterPatch.temperature`, and brackets `measuredDeSitterPatch.horizonArea ∈ [4 · 10¹²⁰, 4 · 10¹²⁵]`,
+    with `DeSitterEntropyTest` and `DeSitterTemperatureTest` consistent. -/
+theorem cyclic_s1011_area_hubble_matches_derived :
+    (∀ H : ℝ, H ≠ 0 →
+      cyclic_s995_bekensteinAreaFromRadius (1 / H) =
+        4 * cyclic_s1003_bekensteinEntropyFromHubble H ∧
+      cyclic_s995_gibbonsHawkingTempFromRadius (1 / H) = H / (2 * Real.pi)) ∧
+    cyclic_s995_bekensteinAreaFromRadius (1 / measuredDeSitterPatch.H) =
+      measuredDeSitterPatch.horizonArea ∧
+    cyclic_s995_gibbonsHawkingTempFromRadius (1 / measuredDeSitterPatch.H) =
+      measuredDeSitterPatch.temperature ∧
+    measuredDeSitterPatch.horizonArea ∈
+      Set.Icc (4 * (10 : ℝ) ^ 120) (4 * (10 : ℝ) ^ 125) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterEntropyTest) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterTemperatureTest) := by
+  have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  have hrad : 1 / measuredDeSitterPatch.H = measuredDeSitterPatch.horizonRadius := rfl
+  have hs995 := cyclic_s995_horizon_temperature_area_law_and_planck_temp_bracket_matches_derived
+  have hs1007 := cyclic_s1007_horizon_area_temperature_law_and_patch_area_recovery_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, deSitterEntropyTest_consistent, deSitterTemperatureTest_consistent⟩
+  · intro H hH
+    unfold cyclic_s995_bekensteinAreaFromRadius cyclic_s1003_bekensteinEntropyFromHubble
+      cyclic_s995_gibbonsHawkingTempFromRadius
+    constructor
+    · field_simp [hH]
+    · field_simp [hH, hpi_ne]
+  · rw [hrad]; exact hs995.2.2.1
+  · rw [hrad]; exact hs995.2.1
+  · have hq := hs1007.2.2.1
+    rw [hs1007.2.1, Set.mem_Icc] at hq
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hq.1, hq.2]
+
+/-- **Derived de Sitter temperature-to-`Λ` law `Λ = 12 π² T_dS²`, patch `Λ` recovery, and combined log-span sum enclosure lock.**
+    Proves that composing `cyclic_s999_lambdaFromEntropy 1` with `S_dS(R_H(T_dS))` yields
+    `12 * Real.pi ^ 2 * T_dS ^ 2 = cyclic_s1007_lambdaFromHubble (2 * Real.pi * T_dS)` for `T_dS ≠ 0`,
+    verifies that `12 * Real.pi ^ 2 * measuredDeSitterPatch.temperature ^ 2 = measuredLambdaPlanck`,
+    and across the 1σ intervals brackets the combined logarithmic temperature span
+    `cyclic_s991_temperatureEntropyLogSpan s_dS t_dS + cyclic_s995_obsEntropyToTempLogSpan s_obs t_dS ∈ [287, 297]` dex,
+    with `DeSitterEntropyTest`, `DeSitterTemperatureTest`, and `UniverseEntropyTest` consistent. -/
+theorem cyclic_s1011_lambda_temp_matches_derived :
+    (∀ T_dS : ℝ, T_dS ≠ 0 →
+      cyclic_s999_lambdaFromEntropy 1
+        (cyclic_s999_bekensteinEntropyFromRadius (cyclic_s1003_horizonRadiusFromTemp T_dS)) =
+        12 * Real.pi ^ 2 * T_dS ^ 2 ∧
+      12 * Real.pi ^ 2 * T_dS ^ 2 =
+        cyclic_s1007_lambdaFromHubble (2 * Real.pi * T_dS)) ∧
+    12 * Real.pi ^ 2 * measuredDeSitterPatch.temperature ^ 2 = measuredLambdaPlanck ∧
+    (∀ s_dS ∈ de_sitter_entropy_log10.interval,
+      ∀ s_obs ∈ observable_universe_entropy_log10.interval,
+        ∀ t_dS ∈ de_sitter_temperature_log10_eV.interval,
+          cyclic_s991_temperatureEntropyLogSpan s_dS t_dS +
+            cyclic_s995_obsEntropyToTempLogSpan s_obs t_dS ∈ Set.Icc (287 : ℝ) 297) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterEntropyTest) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyTest) := by
+  have hpi_ne : Real.pi ≠ 0 := Real.pi_ne_zero
+  have hT_ne : measuredDeSitterPatch.temperature ≠ 0 := by
+    unfold DeSitterPatch.temperature
+    have hH_ne : measuredDeSitterPatch.H ≠ 0 := ne_of_gt measuredDeSitterPatch.H_pos
+    positivity
+  have hlaw : ∀ T_dS : ℝ, T_dS ≠ 0 →
+      cyclic_s999_lambdaFromEntropy 1
+        (cyclic_s999_bekensteinEntropyFromRadius (cyclic_s1003_horizonRadiusFromTemp T_dS)) =
+        12 * Real.pi ^ 2 * T_dS ^ 2 ∧
+      12 * Real.pi ^ 2 * T_dS ^ 2 =
+        cyclic_s1007_lambdaFromHubble (2 * Real.pi * T_dS) := by
+    intro T_dS hT
+    unfold cyclic_s999_lambdaFromEntropy cyclic_s999_bekensteinEntropyFromRadius
+      cyclic_s1003_horizonRadiusFromTemp cyclic_s1007_lambdaFromHubble
+    constructor
+    · field_simp [hT, hpi_ne]
+      ring
+    · ring
+  refine ⟨hlaw, ?_, ?_,
+    deSitterEntropyTest_consistent, deSitterTemperatureTest_consistent,
+    universeEntropyTest_consistent⟩
+  · rw [← (hlaw measuredDeSitterPatch.temperature hT_ne).1,
+        cyclic_s1003_horizon_radius_temperature_involution_and_entropy_temp_law_matches_derived.2.2.1,
+        cyclic_s999_bekenstein_entropy_radius_law_and_smarr_identity_matches_derived.2.2.1]
+    exact cyclic_s999_lambda_entropy_involution_and_interval_gap_matches_derived.2.1
+  · intro s_dS hdS s_obs hobs t_dS ht
+    rw [Measurement.interval, Set.mem_Icc] at hdS hobs ht
+    simp only [de_sitter_entropy_log10] at hdS
+    simp only [observable_universe_entropy_log10] at hobs
+    simp only [de_sitter_temperature_log10_eV] at ht
+    push_cast at hdS hobs ht
+    unfold cyclic_s991_temperatureEntropyLogSpan cyclic_s995_obsEntropyToTempLogSpan
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hdS.1, hdS.2, hobs.1, hobs.2, ht.1, ht.2]
+
 #check cyclic_s1007_bekensteinAreaFromTemp
 #check cyclic_s1007_lambdaFromHubble
 #check cyclic_s1007_horizon_area_temperature_law_and_patch_area_recovery_matches_derived
 #check cyclic_s1007_friedmann_lambda_hubble_closure_and_log_span_difference_matches_derived
+#check cyclic_s1011_area_hubble_matches_derived
+#check cyclic_s1011_lambda_temp_matches_derived
 
 assert_pure_kernel de_sitter_entropy_log10_matches_derived
 assert_pure_kernel de_sitter_temperature_log10_matches_derived
@@ -1284,6 +1381,9 @@ assert_pure_kernel cyclic_s1003_horizon_radius_temperature_involution_and_entrop
 assert_pure_kernel cyclic_s1003_hubble_entropy_scaling_and_three_band_log_span_matches_derived
 assert_pure_kernel cyclic_s1007_horizon_area_temperature_law_and_patch_area_recovery_matches_derived
 assert_pure_kernel cyclic_s1007_friedmann_lambda_hubble_closure_and_log_span_difference_matches_derived
+assert_pure_kernel cyclic_s1011_area_hubble_matches_derived
+assert_pure_kernel cyclic_s1011_lambda_temp_matches_derived
 
 end PhysProof
+
 

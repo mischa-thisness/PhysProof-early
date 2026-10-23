@@ -442,6 +442,47 @@ theorem cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_der
     norm_num
     linarith
 
+/-- Session 1011 Wave 33: Under quartic displacement scaling `x ↦ 4x`, the strong cubic
+    anharmonicity `10 x³` cancels in `64 * V_strong(x) - V_strong(4x) = 72 x²` while the
+    cubic Taylor budget satisfies `budget (3 * C) 1 x = 3 * budget C 1 x`, and the
+    barrier-to-half-barrier ratio `V_strong(1/5) / V_strong(1/10)` equals `28 / 5 ∈ [11/2, 6]`. -/
+theorem cas_pot_s1011_quartic_str_matches_derived :
+    (∀ C x : ℝ,
+      64 * potential 4 1 1 strongForce x - potential 4 1 1 strongForce (4 * x) =
+        72 * x ^ 2 ∧
+      budget (3 * C) 1 x = 3 * budget C 1 x) ∧
+    potential 4 1 1 strongForce (1 / 5) / potential 4 1 1 strongForce (1 / 10) = 28 / 5 ∧
+    potential 4 1 1 strongForce (1 / 5) / potential 4 1 1 strongForce (1 / 10) ∈
+      Set.Icc (11 / 2 : ℝ) (6 : ℝ) := by
+  refine ⟨?_,
+    by norm_num [strong_potential],
+    by norm_num [strong_potential, Set.mem_Icc]⟩
+  intro C x
+  rw [strong_potential x, strong_potential (4 * x)]
+  unfold budget
+  exact ⟨by ring, by ring⟩
+
+/-- Session 1011 Wave 33: At negative initial displacement `q₀ = -1/10` and velocity `v₀ = 1/10`
+    with `(I, K, b, B) = (1, 3, 1, 1/5)`, the certified confinement condition
+    `BarrierCriterion 1 3 C 1 (1/5) (-1/10) (1/10)` holds iff `C < 80 / 3`, and at `C = 2`
+    the criterion holds with critical curvature `80 / 3 ∈ [26, 27]`. -/
+theorem cas_pot_s1011_neg_init_matches_derived :
+    (∀ C : ℝ, BarrierCriterion 1 3 C 1 (1 / 5) (-1 / 10) (1 / 10) ↔ C < 80 / 3) ∧
+    BarrierCriterion 1 3 2 1 (1 / 5) (-1 / 10) (1 / 10) ∧
+    (80 / 3 : ℝ) ∈ Set.Icc (26 : ℝ) 27 := by
+  refine ⟨?_, ⟨by norm_num, by norm_num [budget]⟩, by norm_num [Set.mem_Icc]⟩
+  intro C
+  simp only [BarrierCriterion, budget]
+  constructor
+  · intro h
+    have h2 := h.2
+    norm_num at h2
+    linarith
+  · intro hC
+    refine ⟨by norm_num, ?_⟩
+    norm_num
+    linarith
+
 #check certified_moving_solution
 #check tangent_only_certificate_fails
 #check casimir_cubic_budget_matches_derived
@@ -460,6 +501,8 @@ theorem cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_der
 #check cas_pot_s1003_zero_velocity_curvature_threshold_and_ratio_matches_derived
 #check cas_pot_s1007_triadic_strong_potential_and_asymmetry_ratio_matches_derived
 #check cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_derived
+#check cas_pot_s1011_quartic_str_matches_derived
+#check cas_pot_s1011_neg_init_matches_derived
 example : budget 2 1 (-1/5) = (1/375 : ℝ) := by norm_num [budget]
 assert_pure_kernel cubic_sharpness
 assert_pure_kernel populated_criterion
@@ -483,5 +526,7 @@ assert_pure_kernel cas_pot_s1003_dyadic_strong_potential_and_barrier_sum_matches
 assert_pure_kernel cas_pot_s1003_zero_velocity_curvature_threshold_and_ratio_matches_derived
 assert_pure_kernel cas_pot_s1007_triadic_strong_potential_and_asymmetry_ratio_matches_derived
 assert_pure_kernel cas_pot_s1007_centered_velocity_threshold_and_headroom_ratio_matches_derived
+assert_pure_kernel cas_pot_s1011_quartic_str_matches_derived
+assert_pure_kernel cas_pot_s1011_neg_init_matches_derived
 
 end PhysProof.CasimirPotentialBridge

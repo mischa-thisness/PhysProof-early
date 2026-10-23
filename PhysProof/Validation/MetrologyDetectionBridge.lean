@@ -306,6 +306,39 @@ theorem met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_defici
           by rw [Set.mem_Icc]; norm_num,
           nagataVisibilityTest_consistent⟩
 
+/-- Derived linear efficiency scaling of `heraldInformationPerPhoton`, exact 25%-registration heralded quadrature Fisher information (`5043/12500 ∈ [0.40, 0.41]`), and Nagata sensitivity consistency. -/
+theorem met_det_s1011_herald_scale_matches_derived :
+    (∀ c eff phi : ℝ,
+      heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (c * eff) phi =
+        c * heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) eff phi) ∧
+    heraldInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/4) 0 =
+      5043 / 12500 ∧
+    (5043 / 12500 : ℝ) ∈ Set.Icc (40 / 100 : ℝ) (41 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro c eff phi
+    repeat rw [herald_information_per_incident_photon]
+    ring
+  · rw [herald_information_per_incident_photon, recorded_visibility_model_quadrature]
+    norm_num
+
+/-- Derived convex efficiency combination identity for `clickProbability`, exact quadrature Fisher information retention ratio `27/43 ∈ [0.62, 0.63]` under 10% dark counts at 50% registration efficiency, and Nagata visibility consistency. -/
+theorem met_det_s1011_click_convex_matches_derived :
+    (∀ w p eff₁ eff₂ dark : ℝ,
+      clickProbability p (w * eff₁ + (1 - w) * eff₂) dark =
+        w * clickProbability p eff₁ dark + (1 - w) * clickProbability p eff₂ dark) ∧
+    observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) (1/10) 0 /
+      observedInformationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) (1/2) 0 0 =
+      27 / 43 ∧
+    (27 / 43 : ℝ) ∈ Set.Icc (62 / 100 : ℝ) (63 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hzero := met_det_s987_quadrature_loss_channel_exact_matches_derived.2.2
+  have hdark := met_det_s999_noisy_quadrature_dark_count_degradation_matches_derived.2.2.2.1
+  refine ⟨by intro w p eff₁ eff₂ dark; unfold clickProbability responseGain; ring,
+          by rw [hzero, hdark]; norm_num,
+          by rw [Set.mem_Icc]; norm_num,
+          nagataVisibilityTest_consistent⟩
+
 #check recorded_visibility_half_registration_below_benchmark
 #check metrology_half_registration_ceiling_matches_derived
 #check metrology_registration_loss_matches_derived
@@ -323,6 +356,8 @@ theorem met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_defici
 #check met_det_s1003_herald_score_zero_mean_and_coincidence_loss_complement_matches_derived
 #check met_det_s1007_herald_efficiency_additivity_and_three_quarter_herald_info_matches_derived
 #check met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_deficit_matches_derived
+#check met_det_s1011_herald_scale_matches_derived
+#check met_det_s1011_click_convex_matches_derived
 example : observedInformationPerPhoton 4 (3/4) (41/50) (1/2) 0 0 < 1 :=
   ideal_advantage_and_loss_counterexample.2 0
 assert_pure_kernel half_registration_information_bound
@@ -344,5 +379,6 @@ assert_pure_kernel met_det_s1003_herald_over_click_quadrature_gain_and_ratio_mat
 assert_pure_kernel met_det_s1003_herald_score_zero_mean_and_coincidence_loss_complement_matches_derived
 assert_pure_kernel met_det_s1007_herald_efficiency_additivity_and_three_quarter_herald_info_matches_derived
 assert_pure_kernel met_det_s1007_click_probability_affine_shift_and_noisy_quadrature_deficit_matches_derived
+assert_pure_kernel met_det_s1011_herald_scale_matches_derived
+assert_pure_kernel met_det_s1011_click_convex_matches_derived
 end PhysProof.MetrologyDetectionBridge
-

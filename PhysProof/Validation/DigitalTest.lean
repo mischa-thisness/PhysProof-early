@@ -818,6 +818,69 @@ theorem digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_
     rw [Set.mem_Icc]
     constructor <;> linarith [h1s.1, h1s.2]
 
+/-- **Derived Planck-sphere Bekenstein entropy `S(4π ℓ_P²) = π` nats and CODATA squared SNR.**
+    Proves that `digital_s999_bekensteinEntropyNats digital_s991_planckSphereAreaSI = Real.pi`,
+    `digital_s995_bekensteinNatAreaSI * digital_s1007_entropyPerUnitAreaSI = 1`, and
+    `digital_s999_bekensteinEntropyNats (n * digital_s991_planckSphereAreaSI) = n * Real.pi`,
+    and brackets the CODATA Planck-length squared SNR `(1616255 / 18)² ∈ [8062593287, 8062593288]`. -/
+theorem digital_s1011_sphere_nats_matches_derived :
+    digital_s999_bekensteinEntropyNats digital_s991_planckSphereAreaSI = Real.pi ∧
+    digital_s995_bekensteinNatAreaSI * digital_s1007_entropyPerUnitAreaSI = 1 ∧
+    (∀ n : ℝ,
+      digital_s999_bekensteinEntropyNats (n * digital_s991_planckSphereAreaSI) =
+        n * Real.pi) ∧
+    (planck_length_codata.value / planck_length_codata.uncertainty) ^ 2 ∈
+      Set.Icc (8062593287 : ℚ) 8062593288 ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  have hlp : digital_val_planckLengthSqSI ≠ 0 :=
+    ne_of_gt (by unfold digital_val_planckLengthSqSI; positivity)
+  refine ⟨?_, ?_, ?_,
+          by rw [Set.mem_Icc]; norm_num [planck_length_codata],
+          planckLengthTest_consistent⟩
+  · unfold digital_s999_bekensteinEntropyNats digital_s991_planckSphereAreaSI
+      digital_s995_bekensteinNatAreaSI
+    field_simp [hlp]
+  · unfold digital_s1007_entropyPerUnitAreaSI digital_s995_bekensteinNatAreaSI
+    field_simp [hlp]
+  · intro n
+    unfold digital_s999_bekensteinEntropyNats digital_s991_planckSphereAreaSI
+      digital_s995_bekensteinNatAreaSI
+    field_simp [hlp]
+
+/-- **Derived Holometer shear-variance to 4-volume ratio and Hogan squared-significance excess.**
+    Proves that `(digital_s987_holographicShearVarianceSq L)² / digital_s1003_planckVolumeFourDimSI = L⁴`
+    for all `L` and `digital_s1007_spacetimePlanckCellSI / digital_s987_planckTimeSqSI = c² ℓ_P²`,
+    and evaluates the Hogan-model squared significance `(23 / 5)² = 529 / 25 ∈ [21, 22]`
+    and its excess above the `3σ` discovery threshold `(23 / 5)² - 3² = 304 / 25 ∈ [12, 13]`. -/
+theorem digital_s1011_holo_cell_matches_derived :
+    (∀ L : ℝ, digital_val_planckLengthSqSI ≠ 0 →
+      (digital_s987_holographicShearVarianceSq L) ^ 2 /
+        digital_s1003_planckVolumeFourDimSI = L ^ 4) ∧
+    (digital_s987_planckTimeSqSI ≠ 0 →
+      digital_s1007_spacetimePlanckCellSI / digital_s987_planckTimeSqSI =
+        (299792458 : ℝ) ^ 2 * digital_val_planckLengthSqSI) ∧
+    ((hogan_holographic_noise_prediction.value / holometer_null_result.uncertainty) ^ 2 =
+       529 / 25 ∧
+     (529 / 25 : ℚ) ∈ Set.Icc (21 : ℚ) 22) ∧
+    ((hogan_holographic_noise_prediction.value / holometer_null_result.uncertainty) ^ 2 - 3 ^ 2 =
+       304 / 25 ∧
+     (304 / 25 : ℚ) ∈ Set.Icc (12 : ℚ) 13) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [hogan_holographic_noise_prediction, holometer_null_result],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [hogan_holographic_noise_prediction, holometer_null_result],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          holometer_consistency,
+          planckLengthTest_consistent⟩
+  · intro L hlp
+    unfold digital_s987_holographicShearVarianceSq digital_s1003_planckVolumeFourDimSI
+    field_simp [hlp]
+  · intro htp
+    unfold digital_s1007_spacetimePlanckCellSI
+    field_simp [htp]
+
 #check digital_val_planckLengthSqSI
 #check digital_s987_planckTimeSqSI
 #check digital_s987_holographicShearVarianceSq
@@ -843,6 +906,8 @@ theorem digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_
 #check digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived
 #check digital_s1007_planck_frequency_squared_and_bandwidth_ratio_matches_derived
 #check digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_derived
+#check digital_s1011_sphere_nats_matches_derived
+#check digital_s1011_holo_cell_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -870,5 +935,7 @@ assert_pure_kernel digital_s1003_planck_four_volume_and_codata_variance_matches_
 assert_pure_kernel digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived
 assert_pure_kernel digital_s1007_planck_frequency_squared_and_bandwidth_ratio_matches_derived
 assert_pure_kernel digital_s1007_bekenstein_areal_density_and_codata_dynamic_range_matches_derived
+assert_pure_kernel digital_s1011_sphere_nats_matches_derived
+assert_pure_kernel digital_s1011_holo_cell_matches_derived
 
 end PhysProof

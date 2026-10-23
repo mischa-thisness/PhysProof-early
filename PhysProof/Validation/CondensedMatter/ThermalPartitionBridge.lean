@@ -773,12 +773,136 @@ theorem therm_part_s1007_fifth_channel_noise_step_and_thermal_ratio_matches_deri
   · rw [hm_35]
     norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
 
+/-- Compares the particle-hole conjugate directed ensembles at transmission `p = 1/6` and
+`p = 5/6`: their currents `q/6` and `5q/6` sum to `q`, their finite-window partition noises
+are identically `5 q² / 18`, and both estimators recover `q` (`1/3` and `1/4` inside the
+de Picciotto and Dolev 1σ intervals). -/
+theorem therm_part_s1011_sixths_matches_derived
+    (q : ℝ) (hq : 0 < q) :
+    let C16 : Unit → Channel := fun _ => directed (1 / 6) (by norm_num) (by norm_num)
+    let C56 : Unit → Channel := fun _ => directed (5 / 6) (by norm_num) (by norm_num)
+    current C16 q 1 = q / 6 ∧
+    current C56 q 1 = 5 * q / 6 ∧
+    current C16 q 1 + current C56 q 1 = q ∧
+    windowNoise C16 q 1 = 5 * q ^ 2 / 18 ∧
+    windowNoise C56 q 1 = windowNoise C16 q 1 ∧
+    inferredCharge (windowNoise C16 q 1) (current C16 q 1) (1 / 6) = q ∧
+    inferredCharge (windowNoise C56 q 1) (current C56 q 1) (5 / 6) = q ∧
+    inferredCharge (windowNoise C16 (1 / 3) 1) (current C16 (1 / 3) 1) (1 / 6) ∈
+      depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (windowNoise C56 (1 / 4) 1) (current C56 (1 / 4) 1) (5 / 6) ∈
+      dolev_2008_fqhe_quasiparticle_charge_quarter.interval := by
+  dsimp
+  have hd16_cur : ∀ r : ℝ,
+      current (fun _ : Unit => directed (1 / 6) (by norm_num) (by norm_num)) r 1 = r / 6 := by
+    intro r
+    rw [current_eq]
+    norm_num [directed]
+    ring
+  have hd56_cur : ∀ r : ℝ,
+      current (fun _ : Unit => directed (5 / 6) (by norm_num) (by norm_num)) r 1 = 5 * r / 6 := by
+    intro r
+    rw [current_eq]
+    norm_num [directed]
+    ring
+  have hd16_noise : ∀ r : ℝ,
+      windowNoise (fun _ : Unit => directed (1 / 6) (by norm_num) (by norm_num)) r 1 =
+        5 * r ^ 2 / 18 := by
+    intro r
+    rw [windowNoise_eq]
+    norm_num [directed]
+    ring
+  have hd56_noise : ∀ r : ℝ,
+      windowNoise (fun _ : Unit => directed (5 / 6) (by norm_num) (by norm_num)) r 1 =
+        5 * r ^ 2 / 18 := by
+    intro r
+    rw [windowNoise_eq]
+    norm_num [directed]
+    ring
+  have hd16_est : ∀ r : ℝ, 0 < r →
+      inferredCharge
+        (windowNoise (fun _ : Unit => directed (1 / 6) (by norm_num) (by norm_num)) r 1)
+        (current (fun _ : Unit => directed (1 / 6) (by norm_num) (by norm_num)) r 1)
+        (1 / 6) = r := by
+    intro r hr
+    rw [hd16_cur r, hd16_noise r]
+    unfold inferredCharge
+    have hr_ne : r ≠ 0 := ne_of_gt hr
+    field_simp [hr_ne]
+    ring
+  have hd56_est : ∀ r : ℝ, 0 < r →
+      inferredCharge
+        (windowNoise (fun _ : Unit => directed (5 / 6) (by norm_num) (by norm_num)) r 1)
+        (current (fun _ : Unit => directed (5 / 6) (by norm_num) (by norm_num)) r 1)
+        (5 / 6) = r := by
+    intro r hr
+    rw [hd56_cur r, hd56_noise r]
+    unfold inferredCharge
+    have hr_ne : r ≠ 0 := ne_of_gt hr
+    field_simp [hr_ne]
+    ring
+  refine ⟨hd16_cur q, hd56_cur q, ?_, hd16_noise q, ?_, hd16_est q hq, hd56_est q hq, ?_, ?_⟩
+  · rw [hd16_cur q, hd56_cur q]; ring
+  · rw [hd56_noise q, hd16_noise q]
+  · rw [hd16_est (1 / 3) (by norm_num)]
+    norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · rw [hd56_est (1 / 4) (by norm_num)]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- Establishes the directed partition-noise step from `p = 1/3` to `p = 1/5` (`28 q² / 225`),
+the `25/16` and `75/64` variance ratios of `p = 1/2` and `p = 1/4` against `p = 1/5`, and
+the exclusion of the uncalibrated `mixedChannels` estimator at `q = 1/6` (`1/2`) from both
+the de Picciotto `e/3` and Dolev `e/4` 1σ intervals. -/
+theorem therm_part_s1011_ratios_matches_derived
+    (q : ℝ) (hq : 0 < q) :
+    windowNoise therm_part_s1003_directedThirdChannels q 1 -
+      windowNoise therm_part_s1007_directedFifthChannels q 1 = 28 * q ^ 2 / 225 ∧
+    windowNoise therm_part_s991_directedHalfChannels q 1 /
+      windowNoise therm_part_s1007_directedFifthChannels q 1 = 25 / 16 ∧
+    windowNoise therm_part_s995_directedQuarterChannels q 1 /
+      windowNoise therm_part_s1007_directedFifthChannels q 1 = 75 / 64 ∧
+    inferredCharge (windowNoise mixedChannels (1 / 6) 1)
+      (current mixedChannels (1 / 6) 1) (1 / 2) = 1 / 2 ∧
+    inferredCharge (windowNoise mixedChannels (1 / 6) 1)
+      (current mixedChannels (1 / 6) 1) (1 / 2) ∉
+        depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (windowNoise mixedChannels (1 / 6) 1)
+      (current mixedChannels (1 / 6) 1) (1 / 2) ∉
+        dolev_2008_fqhe_quasiparticle_charge_quarter.interval := by
+  have hd12 := therm_part_s991_directed_vs_thermal_excess_variance_matches_derived q hq
+  have hd13 := therm_part_s1003_conjugate_third_channels_noise_invariance_matches_derived q hq
+  have hd14 := therm_part_s995_equal_current_thermal_excess_noise_matches_derived q hq
+  have hd15 := therm_part_s1007_conjugate_fifth_channels_noise_invariance_matches_derived q hq
+  have hq_ne : q ≠ 0 := ne_of_gt hq
+  have hm_q6 := (therm_part_s991_mixed_channels_and_equilibrium_noise_matches_derived
+    (1 / 6) (by norm_num)).2.2.1
+  have hm_12 : inferredCharge (windowNoise mixedChannels (1 / 6) 1)
+      (current mixedChannels (1 / 6) 1) (1 / 2) = 1 / 2 := by
+    linarith [hm_q6]
+  refine ⟨?_, ?_, ?_, hm_12, ?_, ?_⟩
+  · rw [hd13.2.2.2.1, hd15.2.2.2.1]; ring
+  · rw [hd12.2.1, hd15.2.2.2.1]
+    field_simp [hq_ne]
+    ring
+  · rw [hd14.2.2.1, hd15.2.2.2.1]
+    field_simp [hq_ne]
+    ring
+  · rw [hm_12]
+    norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · rw [hm_12]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
 #check therm_part_s1007_directedFifthChannels
 #check therm_part_s1007_directedFourFifthChannels
 #check therm_part_s1007_conjugate_fifth_channels_noise_invariance_matches_derived
 #check therm_part_s1007_fifth_channel_noise_step_and_thermal_ratio_matches_derived
+#check therm_part_s1011_sixths_matches_derived
+#check therm_part_s1011_ratios_matches_derived
 assert_pure_kernel therm_part_s1007_conjugate_fifth_channels_noise_invariance_matches_derived
 assert_pure_kernel therm_part_s1007_fifth_channel_noise_step_and_thermal_ratio_matches_derived
+assert_pure_kernel therm_part_s1011_sixths_matches_derived
+assert_pure_kernel therm_part_s1011_ratios_matches_derived
 
 end PhysProof
+
 

@@ -374,6 +374,48 @@ theorem met_sens_s1007_half_period_fringe_invariance_and_1sigma_midpoint_excess_
         recorded_visibility_model_quadrature]
     norm_num
 
+/-- Derived `π/2`-periodicity of four-photon `eventSlope` (`eventSlope (φ + π/2) = eventSlope φ`), exact upper-to-lower 1σ quadrature Fisher information ratio (`484/361 ∈ [1.34, 1.35]`), and Nagata sensitivity consistency. -/
+theorem met_sens_s1011_slope_shift_matches_derived :
+    (∀ phi : ℝ,
+      eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (phi + Real.pi / 2) =
+        eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) phi) ∧
+    informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) + (nagata_four_photon_visibility.uncertainty : ℝ)) 0 /
+    informationPerPhoton 4 (3 / 4)
+      ((nagata_four_photon_visibility.value : ℝ) - (nagata_four_photon_visibility.uncertainty : ℝ)) 0 =
+      484 / 361 ∧
+    (484 / 361 : ℝ) ∈ Set.Icc (134 / 100 : ℝ) (135 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro phi
+    unfold eventSlope
+    rw [show (4 : ℕ) * (phi + Real.pi / 2) = (4 : ℕ) * phi + 2 * Real.pi by ring,
+        Real.cos_add_two_pi]
+  · rw [met_sens_s991_upper_1sigma_visibility_and_sql_criterion_matches_derived.1,
+        met_sens_s987_local_variance_and_1sigma_visibility_matches_derived.2.1]
+    norm_num
+
+/-- Derived `π/4` half-period anti-periodicity of four-photon `eventProbability` (`P(φ + π/4) + P(φ) = 3/4`), exact quadrature binary log-likelihood score product (`-20172/3125 ∈ [-6.46, -6.45]`), and Nagata visibility consistency. -/
+theorem met_sens_s1011_fringe_anti_matches_derived :
+    (∀ phi : ℝ,
+      eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) (phi + Real.pi / 4) +
+        eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) phi = 3 / 4) ∧
+    score (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+        (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) true *
+      score (eventProbability 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0)
+        (eventSlope 4 (3 / 4) (nagata_four_photon_visibility.value : ℝ) 0) false = -20172 / 3125 ∧
+    (-20172 / 3125 : ℝ) ∈ Set.Icc (-646 / 100 : ℝ) (-645 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataVisibilityTest_consistent⟩
+  · intro phi
+    unfold eventProbability
+    rw [show (4 : ℕ) * (phi + Real.pi / 4) = (4 : ℕ) * phi + Real.pi by ring,
+        Real.sin_add_pi]
+    ring
+  · rw [met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived.2.2.2.1,
+        met_sens_s999_positive_half_peak_fringe_and_quadrature_score_matches_derived.2.2.2.2]
+    norm_num
+
 #check quadrature_gain_in_stored_interval
 #check stored_visibility_low_efficiency_control
 #check metrology_quadrature_info_matches_derived
@@ -392,6 +434,8 @@ theorem met_sens_s1007_half_period_fringe_invariance_and_1sigma_midpoint_excess_
 #check met_sens_s1003_fringe_sum_invariance_and_1sigma_information_span_matches_derived
 #check met_sens_s1007_opposite_phase_slope_invariance_and_quadrature_score_spread_matches_derived
 #check met_sens_s1007_half_period_fringe_invariance_and_1sigma_midpoint_excess_matches_derived
+#check met_sens_s1011_slope_shift_matches_derived
+#check met_sens_s1011_fringe_anti_matches_derived
 assert_pure_kernel recorded_visibility_model_quadrature
 assert_pure_kernel quadrature_gain_in_stored_interval
 assert_pure_kernel stored_visibility_low_efficiency_control
@@ -411,6 +455,7 @@ assert_pure_kernel met_sens_s1003_count_variance_linearity_and_quadrature_score_
 assert_pure_kernel met_sens_s1003_fringe_sum_invariance_and_1sigma_information_span_matches_derived
 assert_pure_kernel met_sens_s1007_opposite_phase_slope_invariance_and_quadrature_score_spread_matches_derived
 assert_pure_kernel met_sens_s1007_half_period_fringe_invariance_and_1sigma_midpoint_excess_matches_derived
+assert_pure_kernel met_sens_s1011_slope_shift_matches_derived
+assert_pure_kernel met_sens_s1011_fringe_anti_matches_derived
 
 end PhysProof.MetrologySensitivityBridge
-

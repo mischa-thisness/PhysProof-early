@@ -1306,6 +1306,61 @@ theorem pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived 
   unfold pta_s1007_componentMassCubeSum pta_s987_symmetricMassRatio pta_s995_massAsymmetry
   constructor <;> (field_simp [hsum]; ring)
 
+/-- **Derived Mercury apsidal squared-difference identity and reciprocal apsidal-ratio excess.**
+    Proves that `(a(1 + e))² - (a(1 - e))² = 4 a² e`, equates `r_+² - r_-²` to
+    `4 a · pta_s999_mercuryLinearEccentricity_m`, and shows that
+    `(r_+ / r_-) - (r_- / r_+) = 4 e / (1 - e²) ∈ [0.858, 0.859]`
+    alongside `MercuryPerihelionTest` consistency. -/
+theorem pta_s1011_apsidal_diff_matches_derived :
+    (∀ a e : ℝ, (a * (1 + e)) ^ 2 - (a * (1 - e)) ^ 2 = 4 * a ^ 2 * e) ∧
+    pta_s995_mercuryAphelion_m ^ 2 - pta_s995_mercuryPerihelion_m ^ 2 =
+      4 * mercurySemiMajorAxis_m * pta_s999_mercuryLinearEccentricity_m ∧
+    pta_s999_mercuryApsidalRatio - 1 / pta_s999_mercuryApsidalRatio =
+      4 * mercuryEccentricity / (1 - mercuryEccentricity ^ 2) ∧
+    pta_s999_mercuryApsidalRatio - 1 / pta_s999_mercuryApsidalRatio ∈
+      Set.Icc (858 / 1000 : ℚ) (859 / 1000) ∧
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) := by
+  refine ⟨fun a e => by ring,
+          by unfold pta_s995_mercuryAphelion_m pta_s995_mercuryPerihelion_m
+               pta_s999_mercuryLinearEccentricity_m; ring,
+          by unfold pta_s999_mercuryApsidalRatio pta_s995_mercuryAphelion_m
+               pta_s995_mercuryPerihelion_m mercurySemiMajorAxis_m mercuryEccentricity; norm_num,
+          by rw [Set.mem_Icc]; unfold pta_s999_mercuryApsidalRatio pta_s995_mercuryAphelion_m
+               pta_s995_mercuryPerihelion_m mercurySemiMajorAxis_m mercuryEccentricity; norm_num,
+          mercuryPerihelionTest_consistent⟩
+
+/-- **Derived quartic binary component-mass identity `(m₁⁴ + m₂⁴) / M⁴ = 1 - 4η + 2η² = (1 + 6δ² + δ⁴) / 8` and BNS/PTA SNR bounds.**
+    Proves that `(m₁⁴ + m₂⁴) / (m₁ + m₂)⁴ = 1 - 4η + 2η² = (1 + 6δ² + δ⁴) / 8` and
+    `(m₁² + m₂²)² - 2(m₁ m₂)² = m₁⁴ + m₂⁴` for `m₁ + m₂ ≠ 0`, evaluates the GW170817
+    squared chirp-mass SNR `(1.188 / 0.004)² = 88209`, and brackets the NANOGrav 15-yr
+    squared fractional uncertainty `(7 / 24)² = 49 / 576 ∈ [0.085, 0.086]`. -/
+theorem pta_s1011_mass_quartic_matches_derived :
+    (∀ m1 m2 : ℝ, m1 + m2 ≠ 0 →
+      (m1 ^ 4 + m2 ^ 4) / (m1 + m2) ^ 4 =
+        1 - 4 * pta_s987_symmetricMassRatio m1 m2 +
+          2 * (pta_s987_symmetricMassRatio m1 m2) ^ 2 ∧
+      (m1 ^ 4 + m2 ^ 4) / (m1 + m2) ^ 4 =
+        (1 + 6 * (pta_s995_massAsymmetry m1 m2) ^ 2 +
+          (pta_s995_massAsymmetry m1 m2) ^ 4) / 8 ∧
+      (pta_s1003_componentMassSumSq m1 m2) ^ 2 - 2 * (m1 * m2) ^ 2 =
+        m1 ^ 4 + m2 ^ 4) ∧
+    (gw170817_chirp_mass.value / gw170817_chirp_mass.uncertainty) ^ 2 = 88209 ∧
+    ((nanograv_15yr_amplitude.uncertainty / nanograv_15yr_amplitude.value) ^ 2 = 49 / 576 ∧
+     (49 / 576 : ℚ) ∈ Set.Icc (85 / 1000 : ℚ) (86 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NANOGravGWBTest) := by
+  refine ⟨?_,
+          by norm_num [gw170817_chirp_mass],
+          ⟨by norm_num [nanograv_15yr_amplitude],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          gw170817ChirpMassTest_consistent,
+          nanoGravGWBTest_consistent⟩
+  intro m1 m2 hsum
+  unfold pta_s987_symmetricMassRatio pta_s995_massAsymmetry pta_s1003_componentMassSumSq
+  refine ⟨by field_simp [hsum]; ring,
+          by field_simp [hsum]; ring,
+          by ring⟩
+
 #check pta_s991_mercurySemiLatusRectum_m
 #check pta_s991_solarGravitationalRadius_m
 #check pta_s991_reducedMass
@@ -1328,6 +1383,8 @@ theorem pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived 
 #check pta_s1007_componentMassCubeSum
 #check pta_s1007_mercury_semi_minor_axis_sq_and_reciprocal_apsides_matches_derived
 #check pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived
+#check pta_s1011_apsidal_diff_matches_derived
+#check pta_s1011_mass_quartic_matches_derived
 
 assert_pure_kernel mercury_gr_precession_matches_derived
 assert_pure_kernel gw170817_chirp_and_total_mass_matches_derived
@@ -1345,5 +1402,7 @@ assert_pure_kernel pta_s1003_mercury_harmonic_mean_and_apsidal_inversion_matches
 assert_pure_kernel pta_s1003_component_mass_sum_sq_and_nanograv_dynamic_range_matches_derived
 assert_pure_kernel pta_s1007_mercury_semi_minor_axis_sq_and_reciprocal_apsides_matches_derived
 assert_pure_kernel pta_s1007_component_mass_cube_sum_and_bns_dynamic_range_matches_derived
+assert_pure_kernel pta_s1011_apsidal_diff_matches_derived
+assert_pure_kernel pta_s1011_mass_quartic_matches_derived
 
 end PhysProof

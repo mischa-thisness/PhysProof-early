@@ -1635,13 +1635,110 @@ theorem cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_rat
     · rw [le_div_iff₀ h2d_pos]; linarith [hHe.1, h2d.2]
     · rw [div_le_iff₀ h2d_pos]; linarith [hHe.2, h2d.1]
 
+/-- **Derived QHE adjacent-plateau quotient complementarity, 6-step telescoping, and ninth-plateau bracket lock.**
+    Proves that for every nonzero filling factor `ν`, the adjacent Hall plateau ratio
+    `R_xy(ν + 1) / R_xy(ν) = ν / (ν + 1)` and `R_xy(ν + 1) / R_xy(ν) + ΔR_xy(ν) / R_xy(ν) = 1`,
+    establishes the 6-step resistance telescoping sum `∑_{k=1}^6 ΔR_xy(k) = 6 R_xy(7)`, and
+    brackets the SI `ν = 9` plateau in `[2868.08, 2868.09]` Ω with `G_xy(9) = 9 G_0`,
+    with `VonKlitzing1980Test` consistent. -/
+theorem cm_classics_s1011_qhe_matches_derived :
+    (∀ ν : ℕ, ν ≠ 0 →
+      cm_classics_s989_hallPlateau (ν + 1) / cm_classics_s989_hallPlateau ν =
+        (ν : ℝ) / ((ν : ℝ) + 1) ∧
+      cm_classics_s989_hallPlateau (ν + 1) / cm_classics_s989_hallPlateau ν +
+        cm_classics_s1007_hallPlateauStepRatio ν = 1) ∧
+    cm_classics_s999_hallPlateauStep 1 + cm_classics_s999_hallPlateauStep 2 +
+      cm_classics_s999_hallPlateauStep 3 + cm_classics_s999_hallPlateauStep 4 +
+      cm_classics_s999_hallPlateauStep 5 + cm_classics_s999_hallPlateauStep 6 =
+        6 * cm_classics_s989_hallPlateau 7 ∧
+    cm_classics_s991_hallConductance 9 = 9 * cm_classics_s989_conductanceQuantumSI ∧
+    cm_classics_s989_hallPlateau 9 ∈ Set.Icc (286808 / 100 : ℝ) (286809 / 100) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) := by
+  have hs1007 := cm_classics_s1007_qhe_fractional_plateau_step_and_eighth_plateau_matches_derived.1
+  refine ⟨?_, ?_,
+    by unfold cm_classics_s991_hallConductance; push_cast; ring,
+    ?_, von_klitzing_1980_consistent⟩
+  · intro ν hν
+    have hνR : (ν : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hν
+    have hν1R : (ν : ℝ) + 1 ≠ 0 := by
+      have hpos : (0 : ℝ) < (ν : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hν)
+      linarith
+    have hvk_ne : cm_classics_s989_vonKlitzingSI ≠ 0 := by
+      unfold cm_classics_s989_vonKlitzingSI
+      norm_num
+    have hq : cm_classics_s989_hallPlateau (ν + 1) / cm_classics_s989_hallPlateau ν =
+        (ν : ℝ) / ((ν : ℝ) + 1) := by
+      unfold cm_classics_s989_hallPlateau
+      push_cast
+      field_simp [hνR, hν1R, hvk_ne]
+    refine ⟨hq, ?_⟩
+    rw [hq, hs1007 ν hν]
+    field_simp [hν1R]
+  · unfold cm_classics_s999_hallPlateauStep cm_classics_s989_hallPlateau
+    push_cast
+    ring
+  · unfold cm_classics_s989_hallPlateau cm_classics_s989_vonKlitzingSI
+    rw [Set.mem_Icc]
+    push_cast
+    constructor <;> norm_num
+
+/-- **Derived Pippard conjugate attenuation quotient `f_att(xi0, ell) / f_att(ell, xi0) = ell / xi0` and Copper-Debye-to-⁴He-lambda ratio lock.**
+    Proves that the ratio of conjugate Pippard attenuation factors equals `ell / xi0` and that
+    `(1 - f_att(xi0, ell)) · xi0 = ξ_eff(xi0, ell) · (xi0 / ell)` for nonzero `xi0, ell` with
+    `xi0 + ell ≠ 0`, and brackets the copper-Debye-to-⁴He-lambda temperature ratio
+    `T_Cu / T_He ∈ [3380000 / 21769, 3480000 / 21767]` across the 1σ intervals, with
+    `AluminumCoherenceTest`, `Helium4LambdaTest`, and `BKTUniversalJumpTest` consistent. -/
+theorem cm_classics_s1011_pippard_matches_derived :
+    (∀ xi0 ell : ℝ, xi0 ≠ 0 → ell ≠ 0 → xi0 + ell ≠ 0 →
+      cm_classics_s1007_pippardAttenuationFactor xi0 ell /
+        cm_classics_s1007_pippardAttenuationFactor ell xi0 = ell / xi0 ∧
+      (1 - cm_classics_s1007_pippardAttenuationFactor xi0 ell) * xi0 =
+        cm_classics_s995_bcsDirtyEffectiveCoherence xi0 ell * (xi0 / ell)) ∧
+    (∀ T_Cu ∈ debye_temperature_copper.interval,
+      ∀ T_He ∈ helium4_lambda_temperature.interval,
+        T_Cu / T_He ∈ Set.Icc (3380000 / 21769 : ℝ) (3480000 / 21767)) ∧
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := Helium4LambdaTest) ∧
+    TestablePrediction.isConsistent (alpha := BKTUniversalJumpTest) := by
+  have hs1007 := cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_ratio_matches_derived.1
+  have hs995 := cm_classics_s995_pippard_dirty_limit_and_debye_helium_gap_matches_derived.1
+  refine ⟨?_, ?_,
+    aluminum_coherence_consistent, helium4_lambda_consistent, bkt_universal_jump_consistent⟩
+  · intro xi0 ell hxi hell hsum
+    have hsum' : ell + xi0 ≠ 0 := by intro h0; apply hsum; linarith
+    have h1 := (hs1007 xi0 ell hxi hell hsum).1
+    have h2 := (hs1007 ell xi0 hell hxi hsum').1
+    have hp := hs995 xi0 ell hxi hell hsum
+    refine ⟨?_, ?_⟩
+    · rw [h1, h2]
+      field_simp [hxi, hell, hsum, hsum']
+      ring
+    · rw [h1, hp]
+      field_simp [hxi, hell, hsum]
+      ring
+  · intro T_Cu hCu T_He hHe
+    rw [Measurement.interval, Set.mem_Icc] at hCu hHe
+    simp only [debye_temperature_copper] at hCu
+    simp only [helium4_lambda_temperature] at hHe
+    push_cast at hCu hHe
+    have hHe_pos : (0 : ℝ) < T_He := by linarith [hHe.1]
+    rw [Set.mem_Icc]
+    constructor
+    · rw [le_div_iff₀ hHe_pos]; linarith [hCu.1, hHe.2]
+    · rw [div_le_iff₀ hHe_pos]; linarith [hCu.2, hHe.1]
+
 #check cm_classics_s1007_hallPlateauStepRatio
 #check cm_classics_s1007_pippardAttenuationFactor
 #check cm_classics_s1007_qhe_fractional_plateau_step_and_eighth_plateau_matches_derived
 #check cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_ratio_matches_derived
+#check cm_classics_s1011_qhe_matches_derived
+#check cm_classics_s1011_pippard_matches_derived
 assert_pure_kernel cm_classics_s1007_qhe_fractional_plateau_step_and_eighth_plateau_matches_derived
 assert_pure_kernel cm_classics_s1007_pippard_attenuation_complementarity_and_superfluid_ratio_matches_derived
+assert_pure_kernel cm_classics_s1011_qhe_matches_derived
+assert_pure_kernel cm_classics_s1011_pippard_matches_derived
 
 end PhysProof
+
 
 

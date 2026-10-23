@@ -411,6 +411,50 @@ theorem cas_loc_s1007_center_slab_budget_and_near_to_center_ratio_matches_derive
   unfold budget
   ring
 
+/-- Session 1011 Wave 33: Under sextic gap dilation `d ↦ 6d` (`d > 0`), the inverse-cube law
+    and its derivatives scale by `6⁻³ = 1/216`, `6⁻⁴ = 1/1296`, and `6⁻⁵ = 1/7776`, while the
+    near-to-far slab force ratio `inverseCube 1 (9/5) / inverseCube 1 (11/5)` equals
+    `1331 / 729 ∈ [9/5, 19/10]`. -/
+theorem cas_loc_s1011_sextic_gap_matches_derived :
+    (∀ γ d : ℝ, 0 < d →
+      inverseCube γ (6 * d) = inverseCube γ d / 216 ∧
+      deriv (inverseCube γ) (6 * d) = deriv (inverseCube γ) d / 1296 ∧
+      deriv (deriv (inverseCube γ)) (6 * d) = deriv (deriv (inverseCube γ)) d / 7776 ∧
+      inverseCubeCurvature γ (6 * d) = inverseCubeCurvature γ d / 7776) ∧
+    inverseCube 1 (9 / 5) / inverseCube 1 (11 / 5) = 1331 / 729 ∧
+    inverseCube 1 (9 / 5) / inverseCube 1 (11 / 5) ∈ Set.Icc (9 / 5 : ℝ) (19 / 10) := by
+  refine ⟨?_, by norm_num [inverseCube], by norm_num [inverseCube, Set.mem_Icc]⟩
+  intro γ d hd
+  have hne : d ≠ 0 := ne_of_gt hd
+  have h6pos : 0 < 6 * d := by positivity
+  have h6ne : 6 * d ≠ 0 := ne_of_gt h6pos
+  rw [(inverseCube_derivative γ d hne).deriv,
+      (inverseCube_derivative γ (6 * d) h6ne).deriv,
+      inverseCube_second γ d hd,
+      inverseCube_second γ (6 * d) h6pos]
+  unfold inverseCube inverseCubeCurvature
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
+/-- Session 1011 Wave 33: At the equilibrium center `d = 2` with barrier excursion `B = 1/5`,
+    the cubic Taylor budget `budget (inverseCubeCurvature 1 2) 1 (1/5)` equals `1 / 2000`,
+    and the center-to-far-wall budget ratio across `d = 2` and `d = 11/5` equals
+    `161051 / 100000 ∈ [8/5, 33/20]`. -/
+theorem cas_loc_s1011_far_center_matches_derived :
+    (∀ C b q : ℝ, budget (6 * C) b q = 6 * budget C b q) ∧
+    budget (inverseCubeCurvature 1 2) 1 (1 / 5) = 1 / 2000 ∧
+    budget (inverseCubeCurvature 1 2) 1 (1 / 10) /
+      budget (inverseCubeCurvature 1 (2 + 1 / 5)) 1 (1 / 10) = 161051 / 100000 ∧
+    budget (inverseCubeCurvature 1 2) 1 (1 / 10) /
+      budget (inverseCubeCurvature 1 (2 + 1 / 5)) 1 (1 / 10) ∈
+      Set.Icc (8 / 5 : ℝ) (33 / 20) := by
+  refine ⟨?_,
+    by norm_num [budget, inverseCubeCurvature],
+    by norm_num [budget, inverseCubeCurvature],
+    by norm_num [budget, inverseCubeCurvature, Set.mem_Icc]⟩
+  intro C b q
+  unfold budget
+  ring
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
@@ -429,6 +473,8 @@ theorem cas_loc_s1007_center_slab_budget_and_near_to_center_ratio_matches_derive
 #check cas_loc_s1003_far_wall_budget_and_endpoint_budget_ratio_matches_derived
 #check cas_loc_s1007_quintic_gap_dilation_and_far_wall_force_matches_derived
 #check cas_loc_s1007_center_slab_budget_and_near_to_center_ratio_matches_derived
+#check cas_loc_s1011_sextic_gap_matches_derived
+#check cas_loc_s1011_far_center_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
@@ -449,5 +495,7 @@ assert_pure_kernel cas_loc_s1003_quartic_gap_dilation_and_coupling_linearity_mat
 assert_pure_kernel cas_loc_s1003_far_wall_budget_and_endpoint_budget_ratio_matches_derived
 assert_pure_kernel cas_loc_s1007_quintic_gap_dilation_and_far_wall_force_matches_derived
 assert_pure_kernel cas_loc_s1007_center_slab_budget_and_near_to_center_ratio_matches_derived
+assert_pure_kernel cas_loc_s1011_sextic_gap_matches_derived
+assert_pure_kernel cas_loc_s1011_far_center_matches_derived
 
 end PhysProof.CasimirLocalGapBridge
