@@ -522,6 +522,98 @@ theorem ab_int_s1008_seven_thirds_and_eight_thirds_fluxon_fringes_matches_derive
   rw [hp73, hp83, aharonov_bohm_phase_ratio_value]
   norm_num
 
+/-- Derived ten-thirds and eleven-thirds superconducting fluxon port probabilities
+(`P(10 Φ₀(2e)/3, 0) = 1/4` and `P(11 Φ₀(2e)/3, 0) = 3/4`), their half-contrast separation `1/2`,
+their unit sum `aharonov_bohm_phase_ratio.value = 1`, and `TestablePrediction.isConsistent`
+witness. -/
+theorem ab_int_s1012_thirds_matches_derived
+    (e ℏ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ ((10 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 ∧
+    fluxProbability e ℏ ((11 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 3 / 4 ∧
+    fluxProbability e ℏ ((11 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 -
+      fluxProbability e ℏ ((10 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 2 ∧
+    fluxProbability e ℏ ((10 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 +
+      fluxProbability e ℏ ((11 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 =
+      (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have h45 := ab_int_s1004_four_thirds_and_five_thirds_fluxon_fringes_matches_derived e ℏ he hℏ
+  have hper1 := (ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+    e ℏ ((4 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 he hℏ).2.1
+  have hper2 := (ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+    e ℏ ((5 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 he hℏ).2.1
+  have h103 :
+      (4 / 3) * fluxQuantumNatural (2 * e) ℏ + 2 * fluxQuantumNatural (2 * e) ℏ =
+        (10 / 3) * fluxQuantumNatural (2 * e) ℏ := by ring
+  have h113 :
+      (5 / 3) * fluxQuantumNatural (2 * e) ℏ + 2 * fluxQuantumNatural (2 * e) ℏ =
+        (11 / 3) * fluxQuantumNatural (2 * e) ℏ := by ring
+  rw [h103] at hper1
+  rw [h113] at hper2
+  have hp103 : fluxProbability e ℏ ((10 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 1 / 4 := by
+    linarith [h45.1, hper1]
+  have hp113 : fluxProbability e ℏ ((11 / 3) * fluxQuantumNatural (2 * e) ℏ) 0 = 3 / 4 := by
+    linarith [h45.2.1, hper2]
+  refine ⟨hp103, hp113, by linarith, ?_, aharonovBohmTest_consistent⟩
+  rw [hp103, hp113, aharonov_bohm_phase_ratio_value]
+  norm_num
+
+/-- Derived four-point half-fluxon quadrature opposite-pair product sum
+(`P(Φ) P(Φ + Φ₀) + P(Φ + Φ₀/2) P(Φ + 3Φ₀/2) = 1/4`), cubic moment
+(`∑_{k=0}^3 P(Φ + k Φ₀(2e)/2, θ)³ = 5/4`), and `TestablePrediction.isConsistent` witness. -/
+theorem ab_int_s1012_quad_matches_derived
+    (e ℏ Φ θ : ℝ) (he : e ≠ 0) (hℏ : ℏ ≠ 0) :
+    fluxProbability e ℏ Φ θ *
+        fluxProbability e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ +
+      fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ *
+        fluxProbability e ℏ (Φ + (3 / 2) * fluxQuantumNatural (2 * e) ℏ) θ =
+      (1 / 4) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    fluxProbability e ℏ Φ θ ^ 3 +
+      fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ ^ 3 +
+      fluxProbability e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ ^ 3 +
+      fluxProbability e ℏ (Φ + (3 / 2) * fluxQuantumNatural (2 * e) ℏ) θ ^ 3 =
+      (5 / 4) * (aharonov_bohm_phase_ratio.value : ℝ) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hp1 := (ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+    e ℏ Φ θ he hℏ).1
+  have hp2 := (ab_int_s996_flux_shift_inversion_and_two_fluxon_translation_matches_derived
+    e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ he hℏ).1
+  have h32 :
+      Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ + fluxQuantumNatural (2 * e) ℏ =
+        Φ + (3 / 2) * fluxQuantumNatural (2 * e) ℏ := by ring
+  rw [h32, aharonov_bohm_phase_ratio_value] at hp2
+  rw [aharonov_bohm_phase_ratio_value] at hp1
+  have hsub1 :
+      fluxProbability e ℏ (Φ + fluxQuantumNatural (2 * e) ℏ) θ =
+        1 - fluxProbability e ℏ Φ θ := by linarith [hp1]
+  have hsub2 :
+      fluxProbability e ℏ (Φ + (3 / 2) * fluxQuantumNatural (2 * e) ℏ) θ =
+        1 - fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ := by linarith [hp2]
+  have hq2 := (ab_int_s1008_four_point_fluxon_quadrature_second_moment_and_opposite_differences_matches_derived
+    e ℏ Φ θ he hℏ).2.1
+  rw [hsub1, hsub2, aharonov_bohm_phase_ratio_value] at hq2
+  have hid1 :
+      fluxProbability e ℏ Φ θ * (1 - fluxProbability e ℏ Φ θ) +
+        fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ *
+          (1 - fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ) =
+      1 - (fluxProbability e ℏ Φ θ ^ 2 +
+        fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ ^ 2 +
+        (1 - fluxProbability e ℏ Φ θ) ^ 2 +
+        (1 - fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ) ^ 2) / 2 := by ring
+  have hid2 :
+      fluxProbability e ℏ Φ θ ^ 3 +
+        fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ ^ 3 +
+        (1 - fluxProbability e ℏ Φ θ) ^ 3 +
+        (1 - fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ) ^ 3 =
+      (3 / 2) * (fluxProbability e ℏ Φ θ ^ 2 +
+        fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ ^ 2 +
+        (1 - fluxProbability e ℏ Φ θ) ^ 2 +
+        (1 - fluxProbability e ℏ (Φ + (1 / 2) * fluxQuantumNatural (2 * e) ℏ) θ) ^ 2) - 1 := by ring
+  refine ⟨?_, ?_, aharonovBohmTest_consistent⟩
+  · rw [hsub1, hsub2, aharonov_bohm_phase_ratio_value]
+    linarith [hid1, hq2]
+  · rw [hsub1, hsub2, aharonov_bohm_phase_ratio_value]
+    linarith [hid2, hq2]
+
 #check transport_to_flux
 #check one_fluxon_half_fringe
 #check ab_one_fluxon_null_matches_derived
@@ -540,6 +632,8 @@ theorem ab_int_s1008_seven_thirds_and_eight_thirds_fluxon_fringes_matches_derive
 #check ab_int_s1004_four_thirds_and_five_thirds_fluxon_fringes_matches_derived
 #check ab_int_s1008_four_point_fluxon_quadrature_second_moment_and_opposite_differences_matches_derived
 #check ab_int_s1008_seven_thirds_and_eight_thirds_fluxon_fringes_matches_derived
+#check ab_int_s1012_thirds_matches_derived
+#check ab_int_s1012_quad_matches_derived
 example : fluxProbability 1 1 0 0 = 1 := populated_electron_control.2.2
 
 assert_pure_kernel flux_prediction
@@ -567,6 +661,8 @@ assert_pure_kernel ab_int_s1004_four_point_fluxon_quadrature_variance_and_bias_s
 assert_pure_kernel ab_int_s1004_four_thirds_and_five_thirds_fluxon_fringes_matches_derived
 assert_pure_kernel ab_int_s1008_four_point_fluxon_quadrature_second_moment_and_opposite_differences_matches_derived
 assert_pure_kernel ab_int_s1008_seven_thirds_and_eight_thirds_fluxon_fringes_matches_derived
+assert_pure_kernel ab_int_s1012_thirds_matches_derived
+assert_pure_kernel ab_int_s1012_quad_matches_derived
 
 end PhysProof.AharonovBohmInterferenceBridge
 

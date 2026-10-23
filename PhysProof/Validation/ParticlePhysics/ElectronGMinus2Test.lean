@@ -1073,6 +1073,84 @@ theorem eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_
   rw [Set.mem_Icc, hq]
   constructor <;> linarith [h2.1, h2.2]
 
+/-- **Derived Fan 2023 post-2-loop residual `[1448059 × 10⁻¹⁴, 1498059 × 10⁻¹⁴]` and
+    gyromagnetic gap `[2896118 × 10⁻¹⁴, 2996118 × 10⁻¹⁴]`.**
+    Proves `a_e^meas - a_e^{(2)} = C₃ (α/π)³ + (a_e^meas - a_e^{(3)})` and
+    `g(a_e^meas) - g(a_e^{(2)}) = 2 (a_e^meas - a_e^{(2)})`, encloses both in explicit
+    width-`5 × 10⁻¹⁰` and width-`10⁻⁹` intervals, and conjoins `ElectronGMinus2Test` consistency. -/
+theorem eg2_w34_meas_2loop_matches_derived :
+    (electron_ae_measured.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      (eg2_w6_qedThreeLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 3 +
+        ((electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum) ∧
+    eg2_electronGFactor electron_ae_measured.value -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      2 * ((electron_ae_measured.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)) ∧
+    (electron_ae_measured.value : ℝ) -
+      (alphaCODATA2022 / (2 * Real.pi) +
+        (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (1448059 / 10 ^ 14 : ℝ) (1498059 / 10 ^ 14) ∧
+    eg2_electronGFactor electron_ae_measured.value -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (2896118 / 10 ^ 14 : ℝ) (2996118 / 10 ^ 14) ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) := by
+  have h2 := two_loop_sum_in_band
+  have hm : (electron_ae_measured.value : ℝ) = 115965218059 / 10 ^ 14 := by
+    simp [electron_ae_measured]; norm_num
+  refine ⟨by unfold eg2_w6_threeLoopSum; ring, by unfold eg2_electronGFactor; ring, ?_, ?_,
+    electronGMinus2Test_consistent⟩
+  · rw [Set.mem_Icc, hm]
+    constructor <;> linarith [h2.1, h2.2]
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hm]
+    constructor <;> linarith [h2.1, h2.2]
+
+/-- **Derived 5-loop QED vs 2-loop QED gyromagnetic gap `[2896322 × 10⁻¹⁴, 2996322 × 10⁻¹⁴]`
+    and experiment–theory midpoint post-3-loop residual.**
+    Proves `g(a_e^QED) - g(a_e^{(2)}) = 2 (a_e^QED - a_e^{(2)})` and encloses it in
+    `[2896322 / 10 ^ 14, 2996322 / 10 ^ 14]`, proves that the midpoint post-3-loop
+    residual equals the average of the individual residuals and lies in
+    `[-4189 / 10 ^ 13, 2811 / 10 ^ 13]`, and conjoins `electron_ae_qed_in_bound`. -/
+theorem eg2_w34_qed_2loop_g_matches_derived :
+    eg2_electronGFactor electron_ae_qed.value -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) =
+      2 * ((electron_ae_qed.value : ℝ) -
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2)) ∧
+    eg2_electronGFactor electron_ae_qed.value -
+      eg2_electronGFactor
+        (alphaCODATA2022 / (2 * Real.pi) +
+          (qedTwoLoopCoeff : ℝ) * (alphaCODATA2022 / Real.pi) ^ 2) ∈
+      Set.Icc (2896322 / 10 ^ 14 : ℝ) (2996322 / 10 ^ 14) ∧
+    (((electron_ae_measured.value : ℝ) + electron_ae_qed.value) / 2) - eg2_w6_threeLoopSum =
+      (((electron_ae_measured.value : ℝ) - eg2_w6_threeLoopSum) +
+        ((electron_ae_qed.value : ℝ) - eg2_w6_threeLoopSum)) / 2 ∧
+    (((electron_ae_measured.value : ℝ) + electron_ae_qed.value) / 2) - eg2_w6_threeLoopSum ∈
+      Set.Icc (-4189 / 10 ^ 13 : ℝ) (2811 / 10 ^ 13) ∧
+    electron_ae_qed.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000)) := by
+  have h2 := two_loop_sum_in_band
+  have h3 := (Set.mem_Icc.mp
+    eg2_w18_three_loop_window_and_post_schwinger_shift_matches_derived.2.1)
+  have hq : (electron_ae_qed.value : ℝ) = 115965218161 / 10 ^ 14 := by
+    simp [electron_ae_qed]; norm_num
+  have hm : (electron_ae_measured.value : ℝ) = 115965218059 / 10 ^ 14 := by
+    simp [electron_ae_measured]; norm_num
+  refine ⟨by unfold eg2_electronGFactor; ring, ?_, by ring, ?_, electron_ae_qed_in_bound⟩
+  · unfold eg2_electronGFactor
+    rw [Set.mem_Icc, hq]
+    constructor <;> linarith [h2.1, h2.2]
+  · rw [Set.mem_Icc, hm, hq]
+    constructor <;> linarith [h3.1, h3.2]
+
 #check alphaCODATA2022
 #check schwinger_term_in_band
 #check schwinger_term_matches_measured
@@ -1100,6 +1178,8 @@ theorem eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_
 #check eg2_w26_schwinger_vs_two_loop_gyromagnetic_shift_and_midpoint_matches_derived
 #check eg2_w30_three_loop_gyromagnetic_increment_and_schwinger_g_window_matches_derived
 #check eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_derived
+#check eg2_w34_meas_2loop_matches_derived
+#check eg2_w34_qed_2loop_g_matches_derived
 
 assert_pure_kernel electron_ae_two_loop_band_matches_derived
 assert_pure_kernel electron_ae_schwinger_shift_matches_derived
@@ -1117,6 +1197,8 @@ assert_pure_kernel eg2_w26_five_loop_post_three_loop_residual_and_gyromagnetic_g
 assert_pure_kernel eg2_w26_schwinger_vs_two_loop_gyromagnetic_shift_and_midpoint_matches_derived
 assert_pure_kernel eg2_w30_three_loop_gyromagnetic_increment_and_schwinger_g_window_matches_derived
 assert_pure_kernel eg2_w30_five_loop_post_two_loop_residual_and_four_sigma_overlap_matches_derived
+assert_pure_kernel eg2_w34_meas_2loop_matches_derived
+assert_pure_kernel eg2_w34_qed_2loop_g_matches_derived
 
 end PhysProof
 

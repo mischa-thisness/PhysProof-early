@@ -1013,6 +1013,65 @@ theorem hspec_w30_balmer_paschen_brackett_ratios_and_nist_ionization_gaps_matche
   · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
   · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
 
+/-- **Six-step Ritz `1 → 2 → 3 → 4 → 5 → 6 → 7` Humphreys cascade identity, exact `64/49`
+    and `81/49` transition ratios, and `7 → 1` / `7 → 2` energy brackets.**
+    Proves `hydrogenEnergy 1 / hydrogenEnergy 7 = 49`, the six-transition Ritz sum
+    to `hydrogenTransition 7 1`, the exact transition ratios
+    `hydrogenTransition 7 1 / hydrogenTransition 2 1 = 64 / 49` and
+    `hydrogenTransition 7 2 / hydrogenTransition 3 2 = 81 / 49`, brackets
+    `hydrogenTransition 7 1` in `(1332 / 100, 1333 / 100)` eV and `hydrogenTransition 7 2`
+    in `(312 / 100, 313 / 100)` eV, and conjoins `LymanAlphaReducedMassTest` and
+    `BalmerAlphaReducedMassTest` consistency. -/
+theorem hspec_w34_humphreys_matches_derived :
+    hydrogenEnergy 1 / hydrogenEnergy 7 = 49 ∧
+    hydrogenTransition 2 1 + hydrogenTransition 3 2 + hydrogenTransition 4 3 +
+      hydrogenTransition 5 4 + hydrogenTransition 6 5 + hydrogenTransition 7 6 =
+      hydrogenTransition 7 1 ∧
+    hydrogenTransition 7 1 / hydrogenTransition 2 1 = 64 / 49 ∧
+    hydrogenTransition 7 2 / hydrogenTransition 3 2 = 81 / 49 ∧
+    (1332 / 100 : ℚ) < hydrogenTransition 7 1 ∧
+    hydrogenTransition 7 1 < 1333 / 100 ∧
+    (312 / 100 : ℚ) < hydrogenTransition 7 2 ∧
+    hydrogenTransition 7 2 < 313 / 100 ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    lymanAlphaReducedMassTest_consistent,
+    balmerAlphaReducedMassTest_consistent⟩
+  · norm_num [hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
+/-- **Derived `4 → 5 → 6` Brackett–Pfund cascade, exact `125/81` and `44/81` transition
+    ratios, and Pfund-α (`6 → 5`) / Brackett-β (`6 → 4`) energy brackets.**
+    Proves `hydrogenTransition 5 4 + hydrogenTransition 6 5 = hydrogenTransition 6 4`,
+    `hydrogenTransition 6 4 / hydrogenTransition 5 4 = 125 / 81`,
+    `hydrogenTransition 6 5 / hydrogenTransition 5 4 = 44 / 81`, brackets
+    `hydrogenTransition 6 5` in `(166 / 1000, 167 / 1000)` eV and `hydrogenTransition 6 4`
+    in `(472 / 1000, 473 / 1000)` eV, and conjoins `HydrogenIonizationReducedMassTest` consistency. -/
+theorem hspec_w34_pfund_alpha_matches_derived :
+    hydrogenTransition 5 4 + hydrogenTransition 6 5 = hydrogenTransition 6 4 ∧
+    hydrogenTransition 6 4 / hydrogenTransition 5 4 = 125 / 81 ∧
+    hydrogenTransition 6 5 / hydrogenTransition 5 4 = 44 / 81 ∧
+    (166 / 1000 : ℚ) < hydrogenTransition 6 5 ∧
+    hydrogenTransition 6 5 < 167 / 1000 ∧
+    (472 / 1000 : ℚ) < hydrogenTransition 6 4 ∧
+    hydrogenTransition 6 4 < 473 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := HydrogenIonizationReducedMassTest) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, hydrogenIonizationReducedMassTest_consistent⟩
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+  · norm_num [hydrogenTransition, hydrogenEnergy, rydbergEnergy_eV]
+
 /-! ## Type checks and guards -/
 
 #check hcOverE_eVnm
@@ -1044,6 +1103,8 @@ theorem hspec_w30_balmer_paschen_brackett_ratios_and_nist_ionization_gaps_matche
 #check hspec_w26_ionization_sandwich_split_and_dirac_recoil_cancel_matches_derived
 #check hspec_w30_pfund_cascade_and_balmer_delta_ratios_matches_derived
 #check hspec_w30_balmer_paschen_brackett_ratios_and_nist_ionization_gaps_matches_derived
+#check hspec_w34_humphreys_matches_derived
+#check hspec_w34_pfund_alpha_matches_derived
 
 assert_no_sorry rydbergEnergy_eV_matches_derived
 assert_no_sorry hydrogen_lyman_alpha_matches_derived
@@ -1076,6 +1137,8 @@ assert_pure_kernel hspec_w26_brackett_cascade_and_balmer_gamma_ratios_matches_de
 assert_pure_kernel hspec_w26_ionization_sandwich_split_and_dirac_recoil_cancel_matches_derived
 assert_pure_kernel hspec_w30_pfund_cascade_and_balmer_delta_ratios_matches_derived
 assert_pure_kernel hspec_w30_balmer_paschen_brackett_ratios_and_nist_ionization_gaps_matches_derived
+assert_pure_kernel hspec_w34_humphreys_matches_derived
+assert_pure_kernel hspec_w34_pfund_alpha_matches_derived
 
 end PhysProof
 

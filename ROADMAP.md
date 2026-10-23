@@ -4,7 +4,7 @@ Forward-looking view. For session-by-session state, see [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Current state (session <!-- AUTO-STATE:session -->1011<!-- /AUTO-STATE:session -->)
+## Current state (session <!-- AUTO-STATE:session -->1012<!-- /AUTO-STATE:session -->)
 
 Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
 they track the live source-of-truth files rather than a snapshot. This block
@@ -18,7 +18,7 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Validation benchmark rows: <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->899<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->562219<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->580<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->899<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->564504<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->580<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
@@ -144,7 +144,7 @@ repository will construct, not a ticket waiting on someone else.
 
 ## Open items from session 917 (milestone checklist)
 
-> **Dated milestone checklist (captured at session 917, 2026-10-06; current project state is session <!-- AUTO-STATE:session -->1011<!-- /AUTO-STATE:session -->).** The 22 items below record the action list from the session-917 close-out and the 2026-10-05 two-seat merge, with their `JOURNAL/continuity/` decision IDs preserved so `/roadmap` can join each entry against its live resolution status. For live continuity records across all sessions up to <!-- AUTO-STATE:session -->1011<!-- /AUTO-STATE:session -->, consult `JOURNAL/continuity/decisions.jsonl` (`python3 scripts/session-record.py status`) and `.session-continuity.json`.
+> **Dated milestone checklist (captured at session 917, 2026-10-06; current project state is session <!-- AUTO-STATE:session -->1012<!-- /AUTO-STATE:session -->).** The 22 items below record the action list from the session-917 close-out and the 2026-10-05 two-seat merge, with their `JOURNAL/continuity/` decision IDs preserved so `/roadmap` can join each entry against its live resolution status. For live continuity records across all sessions up to <!-- AUTO-STATE:session -->1012<!-- /AUTO-STATE:session -->, consult `JOURNAL/continuity/decisions.jsonl` (`python3 scripts/session-record.py status`) and `.session-continuity.json`.
 
 Each item has a decision record in `JOURNAL/continuity/`, and the session
 briefing lists it under "Recorded decisions". When an item is done, add a

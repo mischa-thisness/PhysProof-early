@@ -192,7 +192,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Removed the false claim t
 <p>Source: <code>docs/YANG-MILLS-CONSTRUCTION.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source review needs renewal · source changed: docs/YANG-MILLS-CONSTRUCTION.md
 
 ## attackable sorry {#attackable-sorry}
 
@@ -262,7 +262,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced theorem-count an
 <p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>
 
 
-Source review needs renewal · source changed: dashboard/src/html/client-app.js
+Source review needs renewal · source changed: dashboard/src/html/client-app.js; source changed: docs/PROJECT-CONTEXT.md
 
 ## layer / track / phase (graph lenses) {#graph-lenses}
 
@@ -3506,7 +3506,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The queue is derived from
 <p>Its fifteen-layer plan organizes prerequisites and named construction targets. It is a research commitment, not evidence that the layers are complete or a guarantee of a completion date.</p>
 <p>It resembles a workshop’s promise to make missing parts rather than wait indefinitely for a supplier; the design and manufacture can still contain unresolved problems.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced fixed line-count sizing and the implication that mathematics has no genuine blockers.
+Source review needs renewal · source changed: docs/YANG-MILLS-CONSTRUCTION.md
 
 ## Mathlib-debt {#mathlib-debt}
 
@@ -3543,7 +3543,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The full entry correctly 
 <p>Under the coordination contract, the named integrator owns this global workflow. A worker supplies scoped changes and evidence from its own worktree rather than invoking supersession independently.</p>
 <p>Like an opening inspection, it records the checks that ran; a completed checklist does not guarantee every mathematical statement or physical interpretation is correct.</p>
 
-Source review needs renewal · source changed: docs/COORDINATION.md
+Source review needs renewal · source changed: Makefile; source changed: docs/COORDINATION.md
 
 ## TestablePrediction {#testable-prediction}
 
@@ -3572,7 +3572,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The definition and empiri
 <p>Source: <code>PROTOCOLS.md</code></p>
 
 
-Source reviewed 2026-10-11 at revision bd5afb3d3536 · Definition retained after comparison with PROTOCOLS File Confidence Rating. Generic confidence-score matching removed because PLG analogy fidelity is a distinct score.
+Source review needs renewal · source changed: PROTOCOLS.md
 
 ## heartbeat {#heartbeat}
 
@@ -3631,7 +3631,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · The entry correctly separ
 <p>Source: <code>docs/AUDIT-PROTOCOL.md</code></p>
 
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The explicit INTEGRITY_CHECKS list and integrity recipe are unchanged. New budget-capsule and UI regressions enter test/test-session, so the entry correctly continues to describe a scoped suite without a frozen count or guarantee that no defect remains. Source review only; runtime repair and publication are separate evidence.
+Source review needs renewal · source changed: Makefile
 
 ## difficulty calibration {#calibration}
 
@@ -3875,7 +3875,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Corrected the implication
 <p>These are source and ledger summaries, not a complete kernel-generated list of all mathematical prerequisites. The report consumes Sketch DB information; it does not verify the sketch or produce its completion estimate.</p>
 <p>It resembles an itemized work note assembled from several ledgers, whose entries still need checking against the actual job.</p>
 
-Source reviewed 2026-10-13 at revision 84deebea2c72 · RETAIN. The obligations dispatch and source/ledger extractor are unchanged; the Makefile locator moves from 1030-1035 to 1034-1039. The existing text correctly denies complete kernel prerequisites and independent sketch verification. Source review only; runtime repair and publication are separate evidence.
+Source review needs renewal · source changed: Makefile
 
 ## Lean 4 (proof assistant) {#lean4}
 
@@ -5650,7 +5650,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p class="entry-references"><a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: docs/YANG-MILLS-CONSTRUCTION.md
 
 ## Value of information {#value-of-information}
 

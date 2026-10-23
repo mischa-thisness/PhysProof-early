@@ -430,6 +430,62 @@ theorem pw_win_w30_short_window_clock_sq_diff_and_joint_values_matches_derived :
   · rw [h00, h991.2.2.2, Set.mem_Icc]
     norm_num
 
+/-- **Derived `L = 2048` tightened finite-window clock/conditional/joint bounds and exact eight-period (`L = 16π`) recovery.**
+    Instantiates the finite-window theorems at `L = 2048` to establish
+    `windowClock a 2048 δ b ≥ 2047 / 8192`, conditional error `≤ 17 / 16376`,
+    joint error `≤ 9 / 65536`, and clock error `≤ 1 / 8192`, and proves exact
+    joint recovery at eight periods `L = 16π`. -/
+theorem pw_win_w34_length2048_matches_derived
+    (a δ : ℝ) (b j : Fin 2) :
+    2047 / 8192 ≤ windowClock a 2048 δ b ∧
+    |windowConditional a 2048 δ b j - conditional δ b j| ≤ 17 / 16376 ∧
+    |windowJoint a 2048 δ (b, j) - averagedJoint δ (b, j)| ≤ 9 / 65536 ∧
+    |windowClock a 2048 δ b - 1 / 4| ≤ 1 / 8192 ∧
+    windowJoint a (16 * Real.pi) δ (b, j) = averagedJoint δ (b, j) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have h := (windowClock_lower a 2048 δ b (by norm_num)).2
+    norm_num at h
+    exact h
+  · have h := windowConditional_error a 2048 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowJoint_error a 2048 δ b j (by norm_num)
+    norm_num at h
+    exact h
+  · have h := windowClock_error a 2048 δ b (by norm_num)
+    norm_num at h
+    exact h
+  · simpa only [Nat.cast_ofNat, show (8 : ℝ) * (2 * Real.pi) = 16 * Real.pi by ring] using
+      full_periods_exact a δ 8 (by norm_num) b j
+
+/-- **Derived short-window `[0, π/4]` anti-diagonal vs diagonal joint difference `1/4`, ratio `3`, squared clock-sum `1/4`, and `[37/100, 38/100]` witness.**
+    Proves that on `[0, π/4]` at `δ = 0`, the anti-diagonal joint sum `windowJoint 0 (π/4) 0 (0, 1) + windowJoint 0 (π/4) 0 (1, 0) = 3/8`
+    exceeds the diagonal joint sum `windowJoint 0 (π/4) 0 (0, 0) + windowJoint 0 (π/4) 0 (1, 1) = 1/8` by `1/4`
+    with exact ratio `3` and product `3/64`, the squared clock-marginal sum equals `1/4`, and the anti-diagonal
+    sum `3/8` lies in `Set.Icc (37/100 : ℝ) (38/100)`. -/
+theorem pw_win_w34_short_prod_matches_derived :
+    (windowJoint 0 (Real.pi / 4) 0 (0, 1) + windowJoint 0 (Real.pi / 4) 0 (1, 0)) -
+      (windowJoint 0 (Real.pi / 4) 0 (0, 0) + windowJoint 0 (Real.pi / 4) 0 (1, 1)) = 1 / 4 ∧
+    (windowJoint 0 (Real.pi / 4) 0 (0, 1) + windowJoint 0 (Real.pi / 4) 0 (1, 0)) /
+      (windowJoint 0 (Real.pi / 4) 0 (0, 0) + windowJoint 0 (Real.pi / 4) 0 (1, 1)) = 3 ∧
+    (windowJoint 0 (Real.pi / 4) 0 (0, 1) + windowJoint 0 (Real.pi / 4) 0 (1, 0)) *
+      (windowJoint 0 (Real.pi / 4) 0 (0, 0) + windowJoint 0 (Real.pi / 4) 0 (1, 1)) = 3 / 64 ∧
+    (windowClock 0 (Real.pi / 4) 0 0 + windowClock 0 (Real.pi / 4) 0 1) ^ 2 = 1 / 4 ∧
+    windowJoint 0 (Real.pi / 4) 0 (0, 1) + windowJoint 0 (Real.pi / 4) 0 (1, 0) ∈
+      Set.Icc (37 / 100 : ℝ) (38 / 100) := by
+  have hw22 := pw_win_w22_short_window_conditional_bias_and_cross_branch_sums_matches_derived
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [hw22.2.2.1, hw22.2.2.2.1]
+    norm_num
+  · rw [hw22.2.2.1, hw22.2.2.2.1]
+    norm_num
+  · rw [hw22.2.2.1, hw22.2.2.2.1]
+    norm_num
+  · rw [short_window_masses.2.1, short_window_masses.2.2]
+    ring
+  · rw [hw22.2.2.1, Set.mem_Icc]
+    norm_num
+
 #check length32_certificate
 #check short_window_control
 #check pw_finite_window_length32_matches_derived
@@ -448,6 +504,8 @@ theorem pw_win_w30_short_window_clock_sq_diff_and_joint_values_matches_derived :
 #check pw_win_w26_short_window_branch_ratio_and_conditional_departures_matches_derived
 #check pw_win_w30_length1024_tightened_bounds_and_seven_periods_matches_derived
 #check pw_win_w30_short_window_clock_sq_diff_and_joint_values_matches_derived
+#check pw_win_w34_length2048_matches_derived
+#check pw_win_w34_short_prod_matches_derived
 assert_pure_kernel length32_certificate
 assert_pure_kernel two_periods_exact
 assert_pure_kernel short_window_masses
@@ -468,6 +526,8 @@ assert_pure_kernel pw_win_w26_length512_tightened_bounds_and_six_periods_matches
 assert_pure_kernel pw_win_w26_short_window_branch_ratio_and_conditional_departures_matches_derived
 assert_pure_kernel pw_win_w30_length1024_tightened_bounds_and_seven_periods_matches_derived
 assert_pure_kernel pw_win_w30_short_window_clock_sq_diff_and_joint_values_matches_derived
+assert_pure_kernel pw_win_w34_length2048_matches_derived
+assert_pure_kernel pw_win_w34_short_prod_matches_derived
 
 end PhysProof.Validation.PageWoottersFiniteWindowBridge
 

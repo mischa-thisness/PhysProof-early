@@ -965,6 +965,59 @@ theorem glueball_w30_mass_sq_sum_and_ground_pseudoscalar_two_sigma_gap_matches_d
     glueballMassGapTest_consistent,
     pionMassTest_consistent⟩
 
+/-- **Derived `(2++, 0-+)` excited glueball sum `4.95` GeV, exact `45/4` string-tension
+    ratio, Sommer-scale sum `4059/2000`, and `(m(0++)² + m(0-+)²) / σ ∈ [48.95, 48.96]`.**
+    Proves `glueball_w5_massRatio m(2++) √σ + glueball_w5_massRatio m(0-+) √σ = 45 / 4`,
+    `r₀ m(2++) + r₀ m(0-+) = 4059 / 2000`, evaluates `m(0++)² + m(0-+)² = 94777 / 10000` GeV²
+    and brackets `(m(0++)² + m(0-+)²) / σ` in `[4895 / 100, 4896 / 100]`, and conjoins
+    `GlueballMassGapTest` and `StringTensionTest` consistency. -/
+theorem glueball_w34_exc_sum_matches_derived :
+    (glueball_2pp.value : ℝ) + glueball_0mp.value = 99 / 20 ∧
+    glueball_w5_massRatio glueball_2pp.value string_tension.value +
+      glueball_w5_massRatio glueball_0mp.value string_tension.value = 45 / 4 ∧
+    (glueball_w6_sommerScaleGeV : ℝ) * glueball_2pp.value +
+      (glueball_w6_sommerScaleGeV : ℝ) * glueball_0mp.value = 4059 / 2000 ∧
+    (glueball_0pp.value : ℝ) ^ 2 + (glueball_0mp.value : ℝ) ^ 2 = 94777 / 10000 ∧
+    ((glueball_0pp.value : ℝ) ^ 2 + (glueball_0mp.value : ℝ) ^ 2) /
+      glueball_w14_stringTensionSq string_tension.value ∈
+      Set.Icc (4895 / 100 : ℝ) (4896 / 100) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := StringTensionTest) := by
+  refine ⟨by simp [glueball_2pp, glueball_0mp]; norm_num,
+    by unfold glueball_w5_massRatio; simp [glueball_2pp, glueball_0mp, string_tension]; norm_num,
+    by unfold glueball_w6_sommerScaleGeV; simp [glueball_2pp, glueball_0mp]; norm_num,
+    by simp [glueball_0pp, glueball_0mp]; norm_num,
+    by unfold glueball_w14_stringTensionSq; rw [Set.mem_Icc]; simp [glueball_0pp, glueball_0mp, string_tension]; norm_num,
+    glueballMassGapTest_consistent,
+    stringTensionTest_consistent⟩
+
+/-- **Derived `(0++, 2++, 0-+)` three-state glueball triad sum `6.66` GeV, dimensionless
+    ratio sum `[15.13, 15.14]`, and excited mass-squared sum `(m(2++)² + m(0-+)²) / σ ∈ [63.35, 63.36]`.**
+    Proves three-state `glueball_w5_massRatio` additivity, evaluates `m(0++) + m(2++) + m(0-+) = 333 / 50` GeV
+    and brackets its string-tension ratio in `[1513 / 100, 1514 / 100]`, brackets
+    `(m(2++)² + m(0-+)²) / σ` in `[6335 / 100, 6336 / 100]`, and conjoins
+    `GlueballMassGapTest` and `PionMassTest` consistency. -/
+theorem glueball_w34_triad_sum_matches_derived :
+    (∀ m₁ m₂ m₃ s : ℝ,
+      glueball_w5_massRatio m₁ s + glueball_w5_massRatio m₂ s + glueball_w5_massRatio m₃ s =
+        (m₁ + m₂ + m₃) / s) ∧
+    (glueball_0pp.value : ℝ) + glueball_2pp.value + glueball_0mp.value = 333 / 50 ∧
+    glueball_w5_massRatio glueball_0pp.value string_tension.value +
+      glueball_w5_massRatio glueball_2pp.value string_tension.value +
+      glueball_w5_massRatio glueball_0mp.value string_tension.value ∈
+      Set.Icc (1513 / 100 : ℝ) (1514 / 100) ∧
+    ((glueball_2pp.value : ℝ) ^ 2 + (glueball_0mp.value : ℝ) ^ 2) /
+      glueball_w14_stringTensionSq string_tension.value ∈
+      Set.Icc (6335 / 100 : ℝ) (6336 / 100) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := PionMassTest) := by
+  refine ⟨fun m₁ m₂ m₃ s => by unfold glueball_w5_massRatio; ring,
+    by simp [glueball_0pp, glueball_2pp, glueball_0mp]; norm_num,
+    by unfold glueball_w5_massRatio; rw [Set.mem_Icc]; simp [glueball_0pp, glueball_2pp, glueball_0mp, string_tension]; norm_num,
+    by unfold glueball_w14_stringTensionSq; rw [Set.mem_Icc]; simp [glueball_2pp, glueball_0mp, string_tension]; norm_num,
+    glueballMassGapTest_consistent,
+    pionMassTest_consistent⟩
+
 #check glueball_w5_excited_spectrum_ratios_matches_derived
 #check glueball_w5_regge_slope_and_goldstone_ratio_matches_derived
 #check glueball_w6_sommerScaleGeV
@@ -981,6 +1034,8 @@ theorem glueball_w30_mass_sq_sum_and_ground_pseudoscalar_two_sigma_gap_matches_d
 #check glueball_w26_two_and_three_sigma_excited_gaps_and_mass_ratio_sum_matches_derived
 #check glueball_w30_excited_centroid_and_mass_ratio_average_matches_derived
 #check glueball_w30_mass_sq_sum_and_ground_pseudoscalar_two_sigma_gap_matches_derived
+#check glueball_w34_exc_sum_matches_derived
+#check glueball_w34_triad_sum_matches_derived
 example : glueball_0pp.disjointFrom glueball_0mp :=
   glueball_w5_excited_spectrum_ratios_matches_derived.2.2.2.2.1
 assert_pure_kernel glueball_w5_excited_spectrum_ratios_matches_derived
@@ -997,6 +1052,8 @@ assert_pure_kernel glueball_w26_pseudoscalar_tensor_mass_sq_gap_and_ratio_sq_ide
 assert_pure_kernel glueball_w26_two_and_three_sigma_excited_gaps_and_mass_ratio_sum_matches_derived
 assert_pure_kernel glueball_w30_excited_centroid_and_mass_ratio_average_matches_derived
 assert_pure_kernel glueball_w30_mass_sq_sum_and_ground_pseudoscalar_two_sigma_gap_matches_derived
+assert_pure_kernel glueball_w34_exc_sum_matches_derived
+assert_pure_kernel glueball_w34_triad_sum_matches_derived
 
 end PhysProof
 

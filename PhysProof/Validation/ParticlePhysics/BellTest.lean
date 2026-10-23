@@ -1112,6 +1112,61 @@ theorem bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_deriv
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [giustina2015] at hv,
     by intro h; have hv := h (Measurement.value_mem_interval _); rw [Set.mem_Icc] at hv; norm_num [shalm2015] at hv⟩
 
+/-- **Derived singlet `2π`-periodicity, `4π/3` correlation (`1/2`), four-experiment and 2015-triad CHSH means (`197/80`, `143/60`), and 1σ overlap membership.**
+    Proves that `quantumCorrelation_singlet a (b + 2π) = quantumCorrelation_singlet a b` for all `a, b : ℝ`,
+    evaluates `quantumCorrelation_singlet 0 (4π/3) = 1/2` and the balanced sum `E(0, π/3) + E(0, 2π/3) = 0`,
+    computes the exact four-benchmark CHSH mean `197/80` and 2015 loophole-free triad mean `143/60`,
+    and certifies that `143/60` lies in both `hensen2015.interval` and `shalm2015.interval`. -/
+theorem bell_w34_2pi3_shift_matches_derived :
+    (∀ a b : ℝ, quantumCorrelation_singlet a (b + 2 * Real.pi) = quantumCorrelation_singlet a b) ∧
+    quantumCorrelation_singlet 0 (4 * Real.pi / 3) = 1 / 2 ∧
+    quantumCorrelation_singlet 0 (Real.pi / 3) +
+      quantumCorrelation_singlet 0 (2 * Real.pi / 3) = 0 ∧
+    ((hensen2015.value : ℝ) + aspect1982.value + giustina2015.value + shalm2015.value) / 4 =
+      197 / 80 ∧
+    ((hensen2015.value : ℝ) + giustina2015.value + shalm2015.value) / 3 = 143 / 60 ∧
+    (143 / 60 : ℝ) ∈ hensen2015.interval ∧
+    (143 / 60 : ℝ) ∈ shalm2015.interval ∧
+    TestablePrediction.isConsistent (alpha := HensenBellTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmBellTest) := by
+  have h18 := bell_w18_singlet_special_angle_correlations_and_squared_excess_matches_derived
+  refine ⟨?_, ?_,
+    by linarith [h18.1, h18.2.1],
+    by simp [hensen2015, aspect1982, giustina2015, shalm2015]; norm_num,
+    by simp [hensen2015, giustina2015, shalm2015]; norm_num,
+    by unfold Measurement.interval; rw [Set.mem_Icc]; simp [hensen2015]; norm_num,
+    by unfold Measurement.interval; rw [Set.mem_Icc]; simp [shalm2015]; norm_num,
+    hensenBellTest_consistent,
+    shalmBellTest_consistent⟩
+  · intro a b
+    unfold quantumCorrelation_singlet
+    rw [show a - (b + 2 * Real.pi) = (a - b) - 2 * Real.pi by ring, Real.cos_sub_two_pi]
+  · unfold quantumCorrelation_singlet
+    rw [show (0 : ℝ) - 4 * Real.pi / 3 = -(Real.pi / 3 + Real.pi) by ring,
+      Real.cos_neg, Real.cos_add_pi, Real.cos_pi_div_three, neg_neg]
+
+/-- **Derived exact LHV significance step increments (`3/2`, `23/45`, `383/9`) and Aspect 1982 10σ window `[51/20, 57/20]` above `5/2`.**
+    Computes the exact consecutive LHV significance pull increments across Hensen 2015, Giustina 2015,
+    Shalm 2015, and Aspect 1982, proves that the 10σ lower and upper edges of `aspect1982` equal
+    `51/20 > 5/2` and `57/20`, and bundles `AspectBellTest` and `GiustinaBellTest` consistency. -/
+theorem bell_w34_3sigma_span_matches_derived :
+    bell_w14_lhvSignificance giustina2015 - bell_w14_lhvSignificance hensen2015 = 3 / 2 ∧
+    bell_w14_lhvSignificance shalm2015 - bell_w14_lhvSignificance giustina2015 = 23 / 45 ∧
+    bell_w14_lhvSignificance aspect1982 - bell_w14_lhvSignificance shalm2015 = 383 / 9 ∧
+    (aspect1982.value : ℝ) - 10 * aspect1982.uncertainty = 51 / 20 ∧
+    (aspect1982.value : ℝ) + 10 * aspect1982.uncertainty = 57 / 20 ∧
+    (5 / 2 : ℝ) < (aspect1982.value : ℝ) - 10 * aspect1982.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaBellTest) := by
+  refine ⟨by unfold bell_w14_lhvSignificance; simp [giustina2015, hensen2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [shalm2015, giustina2015]; norm_num,
+    by unfold bell_w14_lhvSignificance; simp [aspect1982, shalm2015]; norm_num,
+    by simp [aspect1982]; norm_num,
+    by simp [aspect1982]; norm_num,
+    by simp [aspect1982]; norm_num,
+    aspectBellTest_consistent,
+    giustinaBellTest_consistent⟩
+
 #check bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
 #check bell_w5_singlet_optimal_chsh_and_four_benchmarks_matches_derived
 #check bell_w6_landau_commutator_obstruction_and_squared_window_matches_derived
@@ -1126,6 +1181,8 @@ theorem bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_deriv
 #check bell_w26_popescu_rohrlich_headroom_and_loophole_free_overlap_matches_derived
 #check bell_w30_singlet_five_sixth_turn_and_2015_triad_pairwise_shifts_matches_derived
 #check bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_derived
+#check bell_w34_2pi3_shift_matches_derived
+#check bell_w34_3sigma_span_matches_derived
 assert_pure_kernel singlet_correlation_matches_derived
 assert_pure_kernel chsh_tsirelson_matches_derived
 assert_pure_kernel bell_w5_all_four_experiments_tsirelson_and_lhv_matches_derived
@@ -1142,6 +1199,8 @@ assert_pure_kernel bell_w26_singlet_shift_invariance_sixth_turn_and_3sigma_lhv_c
 assert_pure_kernel bell_w26_popescu_rohrlich_headroom_and_loophole_free_overlap_matches_derived
 assert_pure_kernel bell_w30_singlet_five_sixth_turn_and_2015_triad_pairwise_shifts_matches_derived
 assert_pure_kernel bell_w30_multi_sigma_lhv_clearance_and_sub_220_refutations_matches_derived
+assert_pure_kernel bell_w34_2pi3_shift_matches_derived
+assert_pure_kernel bell_w34_3sigma_span_matches_derived
 
 end PhysProof
 

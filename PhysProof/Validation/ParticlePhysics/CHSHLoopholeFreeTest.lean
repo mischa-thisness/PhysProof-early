@@ -1033,6 +1033,59 @@ theorem chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_d
     shalmCHSHTest_consistent,
     giustinaCHSHTest_consistent⟩
 
+/-- **Derived visibility-squared parallelogram law, 2015-triad squared-visibility sum `170429 / 80000 ∈ [213/100, 214/100]`, and platform CHSH means.**
+    Proves the quadratic parallelogram identity
+    `chsh_lf_w5_visibilitySq (s₁ + s₂) + chsh_lf_w5_visibilitySq (s₁ - s₂) = 2 * (chsh_lf_w5_visibilitySq s₁ + chsh_lf_w5_visibilitySq s₂)`,
+    evaluates the exact 2015-triad squared-visibility sum `170429 / 80000 ∈ [213/100, 214/100]`,
+    computes the 2015-triad mean `143/60 ∈ giustina_chsh.interval` and four-platform mean `92247/40000`,
+    and bundles `HensenCHSHTest` and `GiustinaCHSHTest` consistency. -/
+theorem chsh_lf_w34_vis_sum_matches_derived :
+    (∀ s1 s2 : ℝ,
+      chsh_lf_w5_visibilitySq (s1 + s2) + chsh_lf_w5_visibilitySq (s1 - s2) =
+        2 * (chsh_lf_w5_visibilitySq s1 + chsh_lf_w5_visibilitySq s2)) ∧
+    chsh_lf_w5_visibilitySq hensen_chsh.value +
+      chsh_lf_w5_visibilitySq shalm_chsh.value +
+      chsh_lf_w5_visibilitySq giustina_chsh.value = 170429 / 80000 ∧
+    (chsh_lf_w5_visibilitySq hensen_chsh.value +
+      chsh_lf_w5_visibilitySq shalm_chsh.value +
+      chsh_lf_w5_visibilitySq giustina_chsh.value) ∈ Set.Icc (213 / 100 : ℝ) (214 / 100) ∧
+    ((hensen_chsh.value : ℝ) + shalm_chsh.value + giustina_chsh.value) / 3 = 143 / 60 ∧
+    ((hensen_chsh.value : ℝ) + shalm_chsh.value + giustina_chsh.value + storz_chsh.value) / 4 =
+      92247 / 40000 ∧
+    (143 / 60 : ℝ) ∈ giustina_chsh.interval ∧
+    TestablePrediction.isConsistent (alpha := HensenCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaCHSHTest) := by
+  refine ⟨fun s1 s2 => by unfold chsh_lf_w5_visibilitySq; ring,
+    by unfold chsh_lf_w5_visibilitySq; simp [hensen_chsh, shalm_chsh, giustina_chsh]; norm_num,
+    by unfold chsh_lf_w5_visibilitySq; rw [Set.mem_Icc]; simp [hensen_chsh, shalm_chsh, giustina_chsh]; norm_num,
+    by simp [hensen_chsh, shalm_chsh, giustina_chsh]; norm_num,
+    by simp [hensen_chsh, shalm_chsh, giustina_chsh, storz_chsh]; norm_num,
+    by unfold Measurement.interval; rw [Set.mem_Icc]; simp [giustina_chsh]; norm_num,
+    hensenCHSHTest_consistent,
+    giustinaCHSHTest_consistent⟩
+
+/-- **Derived loophole-free LHV pull step increments (`3/2`, `23/45`, `1834/99`) and Storz 2023 15σ window `[5063/2500, 10621/5000]` above `2`.**
+    Computes the exact consecutive LHV significance pull increments across Hensen 2015, Giustina 2015,
+    Shalm 2015, and Storz 2023, proves that the 15σ lower and upper edges of `storz_chsh` equal
+    `5063 / 2500 > 2` and `10621 / 5000`, and bundles `ShalmCHSHTest` and `StorzCHSHTest` consistency. -/
+theorem chsh_lf_w34_15sigma_matches_derived :
+    chsh_lf_w14_lhvPull giustina_chsh - chsh_lf_w14_lhvPull hensen_chsh = 3 / 2 ∧
+    chsh_lf_w14_lhvPull shalm_chsh - chsh_lf_w14_lhvPull giustina_chsh = 23 / 45 ∧
+    chsh_lf_w14_lhvPull storz_chsh - chsh_lf_w14_lhvPull shalm_chsh = 1834 / 99 ∧
+    (storz_chsh.value : ℝ) - 15 * storz_chsh.uncertainty = 5063 / 2500 ∧
+    (storz_chsh.value : ℝ) + 15 * storz_chsh.uncertainty = 10621 / 5000 ∧
+    (2 : ℝ) < (storz_chsh.value : ℝ) - 15 * storz_chsh.uncertainty ∧
+    TestablePrediction.isConsistent (alpha := ShalmCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) := by
+  refine ⟨by unfold chsh_lf_w14_lhvPull; simp [giustina_chsh, hensen_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [shalm_chsh, giustina_chsh]; norm_num,
+    by unfold chsh_lf_w14_lhvPull; simp [storz_chsh, shalm_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    by simp [storz_chsh]; norm_num,
+    shalmCHSHTest_consistent,
+    storzCHSHTest_consistent⟩
+
 #check chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
 #check chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived
 #check chsh_lf_w6_excess_over_lhv_and_pauli_dichotomy_matches_derived
@@ -1047,6 +1100,8 @@ theorem chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_d
 #check chsh_lf_w26_relative_lhv_excess_fractions_and_sub_225_storz_separation_matches_derived
 #check chsh_lf_w30_visibility_midpoint_convexity_and_fine_brackets_matches_derived
 #check chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_derived
+#check chsh_lf_w34_vis_sum_matches_derived
+#check chsh_lf_w34_15sigma_matches_derived
 example : chsh_lf_w5_visibilitySq 2 = 1 / 2 :=
   chsh_lf_w5_visibility_fraction_and_lhv_gap_matches_derived.1
 assert_pure_kernel chsh_lf_w5_pauli_eigenstate_and_consistency_matches_derived
@@ -1063,6 +1118,8 @@ assert_pure_kernel chsh_lf_w26_visibility_polarization_identity_and_2015_triad_o
 assert_pure_kernel chsh_lf_w26_relative_lhv_excess_fractions_and_sub_225_storz_separation_matches_derived
 assert_pure_kernel chsh_lf_w30_visibility_midpoint_convexity_and_fine_brackets_matches_derived
 assert_pure_kernel chsh_lf_w30_multi_sigma_lhv_clearance_and_storz_10sigma_window_matches_derived
+assert_pure_kernel chsh_lf_w34_vis_sum_matches_derived
+assert_pure_kernel chsh_lf_w34_15sigma_matches_derived
 
 end PhysProof
 

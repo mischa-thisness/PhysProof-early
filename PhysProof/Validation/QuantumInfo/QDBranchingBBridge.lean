@@ -749,6 +749,101 @@ theorem qd_br_w30_center_branch_weight_difference_and_product_midpoint_matches_d
   · rw [Measurement.consistentWith_Icc_iff]
     norm_num [qdPhotonicBranchingFidelityB]
 
+/-- Evaluates the exact radical offsets of `cutCeiling = (5 + √5) / 8` above setting A's lower
+(`(125√5 - 232) / 1000`) and upper (`(125√5 - 236) / 1000`) 1σ endpoints, together with the
+ideal-to-attaining product branch fidelity gap `(3 - √5) / 8`, paired with
+`qdPhotonicBranchingFidelityA` 1σ consistency `[857/1000, 861/1000]` and
+`QDPhotonicObjectivityTestA`. -/
+theorem qd_br_w34_ceil_a_gaps_matches_derived :
+    cutCeiling -
+      ((qdPhotonicBranchingFidelityA.value : ℝ) - qdPhotonicBranchingFidelityA.uncertainty) =
+      (125 * Real.sqrt 5 - 232) / 1000 ∧
+    cutCeiling -
+      ((qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty) =
+      (125 * Real.sqrt 5 - 236) / 1000 ∧
+    GHZFidelityWitness.pureFidelity targetB targetB -
+      GHZFidelityWitness.pureFidelity targetB (productState 0) =
+      (3 - Real.sqrt 5) / 8 ∧
+    qdPhotonicBranchingFidelityA.consistentWith (Set.Icc (857 / 1000 : ℝ) (861 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) := by
+  refine ⟨?_, ?_, ?_, ?_, qdPhotonicObjectivityTestA_consistent⟩
+  · unfold cutCeiling
+    norm_num [qdPhotonicBranchingFidelityA]
+    ring
+  · unfold cutCeiling
+    norm_num [qdPhotonicBranchingFidelityA]
+    ring
+  · rw [ideal_target_above_cut_ceiling.1, attaining_product_fidelity]
+    unfold cutCeiling
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityA]
+
+/-- Evaluates the `cutCeiling`-scaled mixture-weight biases `(773 - 125√5) / 1000` and
+`(789 - 125√5) / 1000` between the attaining (`0`) and crossed (`1`) product branches at the lower
+and upper 1σ endpoints of `qdPhotonicBranchingFidelityB`, together with their endpoint bias span
+`16 / 1000`, paired with `qdPhotonicBranchingFidelityB` 1σ consistency `[699/1000, 707/1000]` and
+`QDPhotonicObjectivityTestB`. -/
+theorem qd_br_w34_branch_bias_matches_derived :
+    (mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 0 -
+      mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 1) *
+        cutCeiling =
+      (773 - 125 * Real.sqrt 5) / 1000 ∧
+    (mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 0 -
+      mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 1) *
+        cutCeiling =
+      (789 - 125 * Real.sqrt 5) / 1000 ∧
+    (mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 0 -
+      mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 1) *
+        cutCeiling -
+      (mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 0 -
+      mixtureWeight
+        ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 1) *
+        cutCeiling =
+      16 / 1000 ∧
+    qdPhotonicBranchingFidelityB.consistentWith (Set.Icc (699 / 1000 : ℝ) (707 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) := by
+  have hcne : cutCeiling ≠ 0 := ne_of_gt cutCeiling_pos
+  have hmul (f : ℝ) :
+      (mixtureWeight f 0 - mixtureWeight f 1) * cutCeiling = 2 * f - cutCeiling := by
+    simp only [mixtureWeight, Matrix.cons_val_zero, Matrix.cons_val_one]
+    have h1 : f / cutCeiling * cutCeiling = f := div_mul_cancel₀ f hcne
+    linarith [h1]
+  have hlo :
+      (mixtureWeight
+          ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 0 -
+        mixtureWeight
+          ((qdPhotonicBranchingFidelityB.value : ℝ) - qdPhotonicBranchingFidelityB.uncertainty) 1) *
+          cutCeiling =
+        (773 - 125 * Real.sqrt 5) / 1000 := by
+    rw [hmul]
+    unfold cutCeiling
+    norm_num [qdPhotonicBranchingFidelityB]
+    ring
+  have hhi :
+      (mixtureWeight
+          ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 0 -
+        mixtureWeight
+          ((qdPhotonicBranchingFidelityB.value : ℝ) + qdPhotonicBranchingFidelityB.uncertainty) 1) *
+          cutCeiling =
+        (789 - 125 * Real.sqrt 5) / 1000 := by
+    rw [hmul]
+    unfold cutCeiling
+    norm_num [qdPhotonicBranchingFidelityB]
+    ring
+  refine ⟨hlo, hhi, ?_, ?_, qdPhotonicObjectivityTestB_consistent⟩
+  · rw [hhi, hlo]
+    ring
+  · rw [Measurement.consistentWith_Icc_iff]
+    norm_num [qdPhotonicBranchingFidelityB]
+
 #check targetB_cut
 #check targetB_cut_product_bound
 #check attaining_product_fidelity
@@ -769,6 +864,8 @@ theorem qd_br_w30_center_branch_weight_difference_and_product_midpoint_matches_d
 #check qd_br_w26_center_vs_endpoint_weight_steps_and_symmetry_matches_derived
 #check qd_br_w30_cut_ceiling_setting_a_and_b_endpoint_offsets_matches_derived
 #check qd_br_w30_center_branch_weight_difference_and_product_midpoint_matches_derived
+#check qd_br_w34_ceil_a_gaps_matches_derived
+#check qd_br_w34_branch_bias_matches_derived
 example :
     (qdPhotonicBranchingFidelityA.value : ℝ) + qdPhotonicBranchingFidelityA.uncertainty <
       cutCeiling :=
@@ -805,5 +902,7 @@ assert_pure_kernel qd_br_w26_cut_ceiling_midpoint_offset_and_setting_ab_gap_matc
 assert_pure_kernel qd_br_w26_center_vs_endpoint_weight_steps_and_symmetry_matches_derived
 assert_pure_kernel qd_br_w30_cut_ceiling_setting_a_and_b_endpoint_offsets_matches_derived
 assert_pure_kernel qd_br_w30_center_branch_weight_difference_and_product_midpoint_matches_derived
+assert_pure_kernel qd_br_w34_ceil_a_gaps_matches_derived
+assert_pure_kernel qd_br_w34_branch_bias_matches_derived
 
 end PhysProof.Validation.QDBranchingBBridge

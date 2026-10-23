@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T13:22:45.634520+00:00",
+  "generated": "2026-10-23T14:18:17.580142+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -13117,6 +13117,39 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "cm_classics_s1011_qhe_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 1644,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "\u03bd",
+        "cm_classics_s999_hallPlateauStep",
+        "cm_classics_s991_hallConductance",
+        "cm_classics_s989_hallPlateau",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "cm_classics_s999_hallPlateauStep 1 + cm_classics_s999_hallPlateauStep 2 + cm_classics_s999_hallPlateauStep 3 + cm_classi",
+          "text_j": "cm_classics_s989_hallPlateau 9 \u2208 Set.Icc (286808 / 100 : \u211d) (286809 / 100)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`cm_classics_s999_hallPlateauStep` (conjunct 2) is defined in this file and its body mentions `cm_classics_s989_hallPlateau` (conjunct 4)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "jos_dyn_w7_resonant_balanced_transfer_matches_derived",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
       "line": 136,
@@ -13946,6 +13979,238 @@
           "conjunct_j": 7,
           "text_i": "population (resonant 5 1 0) = 25",
           "text_j": "voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) = -24 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 8) is defined in this file and its body mentions `population` (conjunct 7)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "jos_dyn_s1011_res_five_matches_derived",
+      "file": "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+      "line": 637,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 8,
+      "conjunct_heads": [
+        "population",
+        "population",
+        "voltageCorrection",
+        "voltageCorrection",
+        "population",
+        "population",
+        "population",
+        "voltageCorrection"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "population (resonant 1 5 (Real.pi / 2)) = 25",
+          "text_j": "voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "population (resonant 1 5 (Real.pi / 2)) = 25",
+          "text_j": "voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) + voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 7,
+          "text_i": "population (resonant 1 5 (Real.pi / 2)) = 25",
+          "text_j": "voltageCorrection 1 1 (resonant 1 6 0) (resonant 6 1 0) = -35 / 6",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 8) is defined in this file and its body mentions `population` (conjunct 1)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "population (resonant 5 1 (Real.pi / 2)) = 1",
+          "text_j": "voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "population (resonant 5 1 (Real.pi / 2)) = 1",
+          "text_j": "voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) + voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 7,
+          "text_i": "population (resonant 5 1 (Real.pi / 2)) = 1",
+          "text_j": "voltageCorrection 1 1 (resonant 1 6 0) (resonant 6 1 0) = -35 / 6",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 8) is defined in this file and its body mentions `population` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 4,
+          "text_i": "voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5",
+          "text_j": "(\u2200 t : \u211d, population (resonant 1 5 t) + population (resonant 5 1 t) = 26)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 5,
+          "text_i": "voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5",
+          "text_j": "population (resonant 1 6 0) = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 6,
+          "text_i": "voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5 1 (Real.pi / 2)) = 24 / 5",
+          "text_j": "population (resonant 6 1 0) = 36",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 3) is defined in this file and its body mentions `population` (conjunct 7)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 4,
+          "text_i": "voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) + voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5",
+          "text_j": "(\u2200 t : \u211d, population (resonant 1 5 t) + population (resonant 5 1 t) = 26)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 5,
+          "text_i": "voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) + voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5",
+          "text_j": "population (resonant 1 6 0) = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 3,
+          "conjunct_j": 6,
+          "text_i": "voltageCorrection 1 1 (resonant 1 5 0) (resonant 5 1 0) + voltageCorrection 1 1 (resonant 1 5 (Real.pi / 2)) (resonant 5",
+          "text_j": "population (resonant 6 1 0) = 36",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 4) is defined in this file and its body mentions `population` (conjunct 7)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 7,
+          "text_i": "(\u2200 t : \u211d, population (resonant 1 5 t) + population (resonant 5 1 t) = 26)",
+          "text_j": "voltageCorrection 1 1 (resonant 1 6 0) (resonant 6 1 0) = -35 / 6",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 8) is defined in this file and its body mentions `population` (conjunct 5)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 7,
+          "text_i": "population (resonant 1 6 0) = 1",
+          "text_j": "voltageCorrection 1 1 (resonant 1 6 0) (resonant 6 1 0) = -35 / 6",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`voltageCorrection` (conjunct 8) is defined in this file and its body mentions `population` (conjunct 6)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 6,
+          "conjunct_j": 7,
+          "text_i": "population (resonant 6 1 0) = 36",
+          "text_j": "voltageCorrection 1 1 (resonant 1 6 0) (resonant 6 1 0) = -35 / 6",
           "evidence": [
             {
               "kind": "definitional-overlap",
@@ -15368,6 +15633,53 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "pta_s1011_apsidal_diff_matches_derived",
+      "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+      "line": 1314,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        null,
+        "pta_s995_mercuryAphelion_m",
+        "pta_s999_mercuryApsidalRatio",
+        "pta_s999_mercuryApsidalRatio",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 5,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "pta_s995_mercuryAphelion_m ^ 2 - pta_s995_mercuryPerihelion_m ^ 2 = 4 * mercurySemiMajorAxis_m * pta_s999_mercuryLinearE",
+          "text_j": "pta_s999_mercuryApsidalRatio - 1 / pta_s999_mercuryApsidalRatio = 4 * mercuryEccentricity / (1 - mercuryEccentricity ^ 2",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`pta_s999_mercuryApsidalRatio` (conjunct 3) is defined in this file and its body mentions `pta_s995_mercuryAphelion_m` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "pta_s995_mercuryAphelion_m ^ 2 - pta_s995_mercuryPerihelion_m ^ 2 = 4 * mercurySemiMajorAxis_m * pta_s999_mercuryLinearE",
+          "text_j": "pta_s999_mercuryApsidalRatio - 1 / pta_s999_mercuryApsidalRatio \u2208 Set.Icc (858 / 1000 : \u211a) (859 / 1000)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`pta_s999_mercuryApsidalRatio` (conjunct 4) is defined in this file and its body mentions `pta_s995_mercuryAphelion_m` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "cyclic_s1003_horizon_radius_temperature_involution_and_entropy_temp_law_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
       "line": 1067,
@@ -16013,6 +16325,89 @@
             {
               "kind": "definitional-overlap",
               "detail": "`digital_s999_bekensteinEntropyNats` (conjunct 1) is defined in this file and its body mentions `digital_s995_bekensteinNatAreaSI` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "digital_s1011_sphere_nats_matches_derived",
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "line": 826,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 5,
+      "top_level_arity": 5,
+      "conjunct_heads": [
+        "digital_s999_bekensteinEntropyNats",
+        "digital_s995_bekensteinNatAreaSI",
+        "digital_s999_bekensteinEntropyNats",
+        null,
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "digital_s999_bekensteinEntropyNats digital_s991_planckSphereAreaSI = Real.pi",
+          "text_j": "digital_s995_bekensteinNatAreaSI * digital_s1007_entropyPerUnitAreaSI = 1",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`digital_s999_bekensteinEntropyNats` (conjunct 1) is defined in this file and its body mentions `digital_s995_bekensteinNatAreaSI` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "digital_s995_bekensteinNatAreaSI * digital_s1007_entropyPerUnitAreaSI = 1",
+          "text_j": "(\u2200 n : \u211d, digital_s999_bekensteinEntropyNats (n * digital_s991_planckSphereAreaSI) = n * Real.pi)",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`digital_s999_bekensteinEntropyNats` (conjunct 3) is defined in this file and its body mentions `digital_s995_bekensteinNatAreaSI` (conjunct 2)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "digital_s1011_holo_cell_matches_derived",
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "line": 855,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 8,
+      "top_level_arity": 6,
+      "conjunct_heads": [
+        "digital_val_planckLengthSqSI",
+        "digital_s987_planckTimeSqSI",
+        null,
+        null,
+        null,
+        null,
+        "TestablePrediction.isConsistent",
+        "TestablePrediction.isConsistent"
+      ],
+      "proof_components": 6,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "(\u2200 L : \u211d, digital_val_planckLengthSqSI \u2260 0 \u2192 (digital_s987_holographicShearVarianceSq L) ^ 2 / digital_s1003_planckVolum",
+          "text_j": "(digital_s987_planckTimeSqSI \u2260 0 \u2192 digital_s1007_spacetimePlanckCellSI / digital_s987_planckTimeSqSI = (299792458 : \u211d) ^",
+          "evidence": [
+            {
+              "kind": "definitional-overlap",
+              "detail": "`digital_s987_planckTimeSqSI` (conjunct 2) is defined in this file and its body mentions `digital_val_planckLengthSqSI` (conjunct 1)"
             }
           ],
           "pair_strength": "weak",
@@ -25900,15 +26295,15 @@
   ],
   "stats": {
     "files_scanned": 899,
-    "declarations_scanned": 26379,
+    "declarations_scanned": 26443,
     "predicates_with_arity_ge_3": 151,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 135,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 2608,
-    "theorem_conjunctions_flagged": 218,
+    "theorem_conjunctions_seen": 2670,
+    "theorem_conjunctions_flagged": 223,
     "instance_duplicate_components": 58,
-    "total_findings": 287
+    "total_findings": 292
   }
 }
