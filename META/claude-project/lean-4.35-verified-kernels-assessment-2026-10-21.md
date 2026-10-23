@@ -23,10 +23,18 @@ the verified kernels announced in
    deliberate, and the quantumInfo fork closure adds 20 sorry tokens and 1 axiom. So the way to use
    the kernels is to check the closure of the standard-axiom constants and keep the existing axiom
    ledger for the rest.
-3. **The full upgrade is large but mechanical.** The trial build at v4.35.0 fixed 104 PhysProof files
-   in scratch copies across two layers: 1,136 errors, +568/−515 lines, 0 sorrys added, every patch
-   adversarially audited. 495 of 844 modules now build at v4.35.0. Layer 3 shows 30 more failing
-   files (347 error lines), and about 319 modules sit behind them, so far unmeasured.
+3. **The full upgrade is large but mechanical.** The trial build at v4.35.0 patched 104 PhysProof
+   files in scratch copies across two layers, addressing 1,136 error lines with +568/−515 lines and
+   0 sorrys added. 103 of the patches carry an audit record in `trial-port-results.json`; the
+   layer-2b `GapCorrectnessStructureScanChecks` patch (two lines) has none. 35 errors stayed
+   unresolved in five layer-2 files that import the quantum-information fork
+   (`HOMMeasurementBridge` 14, `DensityOperator` 8, `UniversalCloningBound` 8, `SuperdenseCoding` 3,
+   `LocalEntropyChange` 2); the last two "patches" are therefore empty files. The trial pointed the
+   fork at a sorry-masked v4.35 build and muted 35 `assert_pure_kernel`/`assert_no_sorry` guards in
+   those five files (receipts README), so "495 of 844 modules build at v4.35.0" is a count under
+   that masking. Layer 3 shows 30 more failing files (347 error lines), and about 319 modules sit
+   behind them, so far unmeasured. (Corrected 2026-10-23 by the integrator after an adversarial
+   re-read of the receipts; the original wording said "fixed 104 files … every patch audited".)
 4. **Drop the fork and move to physlib.** physlib v4.35.0 (`af04d60b`) uses the same Mathlib
    (`56a005855ea1`) and contains all 175 fork constants PhysProof uses (0 missing). Its closure has
    0 sorrys and 0 axioms. The move is about 14 files and 20 lines, plus a 2-line upstream rename (a
@@ -75,7 +83,7 @@ refinement of it (Aeneas), which its own README calls "not a high assurance veri
 | leanchecker / leanchecker-paranoid `--from-export` | accept, 472 s / 598 s |
 | lean4lean | cannot read v4.30 exports ("unknown constant 'Decidable.intro'"); needs a v4.35 export |
 | `lake check --from-export` (v4.35, sandboxed) | exit 0, 604 s, "Uses axioms: propext, Quot.sound, Classical.choice" |
-| Controls | con-leche/con-ron decline a PhysProof-axiom closure and a native_decide closure; all five accepting checkers reject a 5-byte proof swap |
+| Controls | con-leche/con-ron decline a PhysProof-axiom closure and a native_decide closure; four of the five accepting checkers reject a 5-byte proof swap with a named type mismatch, and nanoda panics on it (exit 101, assertion failure, no declaration named) |
 
 Among the 79 capstone names checked, `it_from_bit`, `gapDetectorUnary_correct` and 49 others are
 standard-only. `bfRunOnInputImplFast_ne_bfRunOnInput` uses no axioms at all. 22 rest on PhysProof
@@ -104,7 +112,7 @@ errors, so each layer hides the next.
 | Layer | Files | Errors | Lines | Sorrys | Backward options | Effort classes |
 |---|---|---|---|---|---|---|
 | 1 | 62 | 668 | +342/−363 | 0 | 0 | 38 trivial, 16 mechanical, 8 moderate |
-| 2 | 42 | 468 | +226/−152 | 0 | 1 (LiveImportHollow, scoped) | 27 trivial, 13 mechanical, 2 moderate |
+| 2 | 42 (41 with audit records + the unaudited ScanChecks patch) | 468 (35 unresolved in 5 fork-importing files) | +226/−152 | 0 | 1 (LiveImportHollow, scoped) | 27 trivial, 13 mechanical, 2 moderate |
 | 3 | 30 | 347 (build log) | not ported | | | |
 | Behind layer 3 | ~319 modules | unmeasured | | | | |
 
@@ -234,7 +242,11 @@ The receipts are in the worktree `.claude/worktrees/affectionate-mestorf-67e2ea`
 - `qi-fork-v435/`: fork port measurement.
 - `physlib-v435/` and `physlib-recheck/`.
 
-Small copies are kept next to this file in `lean-4.35-verified-kernels-2026-10-21/`. Every
-quantitative claim above was checked by three independent verifiers (primary source,
-counter-evidence, scope) or by a per-patch audit. None was refuted, and their corrections are folded
-in.
+Small copies are kept next to this file in `lean-4.35-verified-kernels-2026-10-21/`. The fourteen
+claims in `claim-verdicts.json` were each checked by three independent verifiers (primary source,
+counter-evidence, scope), and the 103 audited patches by a per-patch audit; none was refuted, and
+their corrections are folded in. The remaining headline numbers (the layer-3 count and error
+extract, the 495/844 build census, the cascade tally, the job-time line, the commit-log statistic
+and the token figure) rest on the probe notes and build logs under `notes/` and were not
+separately verified; an integrator re-read on 2026-10-23 corrected items 3 and the controls row
+above.

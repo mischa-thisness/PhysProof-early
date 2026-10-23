@@ -5,7 +5,7 @@ phase: 10
 difficulty: easy
 blocks: wheeler_catalogue
 blockedBy: wheeler_basic, margolus_levitin_foundations
-desc: Wheeler metaphor 7's "infinite power / sophistication" refuted by physics. Genuine kernel wheeler_finite_energy_bounds_orthogonalization_time — derived from the project's Margolus-Levitin bound, a finite-energy system needs time ≥ πℏ/(2⟨E⟩) to reach an orthogonal (distinguishable) state, so its operation rate is finite. Honestly carries margolus_levitin_action_lower_bound_axiom (axiom-discharged, not sorry). Landauer's erasure cost (metaphor 23 hierarchy of cost) and the Bekenstein/holographic memory bound (metaphor 47 centralized/bounded) are reuse-cited from ThermoTriangle and BekensteinBousso.
+desc: Wheeler metaphor 7's "infinite power / sophistication" refuted by physics. Genuine kernel wheeler_finite_energy_bounds_orthogonalization_time — derived from the project's Margolus-Levitin bound, a finite-energy system needs time ≥ πℏ/(2⟨E⟩) to reach an orthogonal (distinguishable) state, so its operation rate is finite. Pure kernel since 2026-10-22, when margolus_levitin_action_lower_bound_axiom became a theorem (historical name retained). Landauer's erasure cost (metaphor 23 hierarchy of cost) and the Bekenstein/holographic memory bound (metaphor 47 centralized/bounded) are reuse-cited from ThermoTriangle and BekensteinBousso.
 relevance: Metaphor 7 imagines a computer of "infinite … power, … sophistication". Physics says no: the Margolus-Levitin theorem caps the rate of distinct-state transitions at 2⟨E⟩/(πℏ) for finite mean energy, Landauer caps the efficiency of erasure at kT ln 2 per bit, and the Bekenstein/holographic bound caps the memory of a bounded region by its area. The universe-as-computer has finite, calculable resources — the quantitative core of Lloyd's "computational capacity of the universe".
 ref: Wheeler metaphor 7; Margolus-Levitin (1998); Landauer (1961); Bekenstein (1981); Lloyd (2000, 2002)
 links:
@@ -64,13 +64,13 @@ The genuine new kernel here is the **Margolus–Levitin operation-rate ceiling**
   is strictly positive — there is no "infinite power".
 
 This theorem is **derived honestly** from the project's
-`margolus_levitin_action_lower_bound`, and therefore *inherits* the named physical
-axiom `margolus_levitin_action_lower_bound_axiom` (which names the precise Mathlib
-gap: Stone's theorem + spectral calculus for unbounded self-adjoint Hamiltonians).
-That dependency is **axiom-discharged, not a `sorry`** — running `#print axioms`
-on it shows the ML axiom and Lean's three standard axioms, nothing else. We guard
-it with `assert_no_sorry` (not `assert_pure_kernel`, which it would correctly fail,
-because it legitimately rests on the physical ML axiom).
+`margolus_levitin_action_lower_bound`. Until 2026-10-22 that bound rested on the
+named physical axiom `margolus_levitin_action_lower_bound_axiom` and this theorem
+was axiom-discharged, guarded only by `assert_no_sorry`. The bound is now a theorem
+(same name, same statement, proved in `MathLibDebt.lean` from the spectral
+construction in `Analysis/MargolusLevitinBound.lean`), so `#print axioms` on this
+theorem shows only Lean's three standard axioms and it is guarded with
+`assert_pure_kernel` below.
 
 **Reuse-cited (proved elsewhere, embedded in the essay from their home modules):**
 
@@ -112,8 +112,9 @@ fixed minimum of time set by the available energy.
 Derived from `margolus_levitin_action_lower_bound` by dividing the action bound
 `⟨E⟩·τ ≥ πℏ/2` through by the (strictly positive) mean energy.
 
-AXIOM NOTE: this is `axiom-discharged` against `margolus_levitin_action_lower_bound_axiom`,
-not closed by `sorry`; see the module docstring. FORMALIZATION GAP as noted there. -/
+AXIOM NOTE: until 2026-10-22 this was `axiom-discharged` against
+`margolus_levitin_action_lower_bound_axiom`; that name is now a theorem, so this
+theorem is pure kernel (guarded below); see the module docstring. -/
 theorem wheeler_finite_energy_bounds_orthogonalization_time (e : OrthogonalizingEvolution) :
     piHbarHalfJouleSeconds / e.meanEnergyJoules ≤ e.durationSeconds := by
   have hE := e.meanEnergyJoules_pos
@@ -135,11 +136,14 @@ theorem wheeler_orthogonalization_time_pos (e : OrthogonalizingEvolution) :
 end PhysProof.Wheeler
 
 -- ============================================================
--- Mechanical-honesty guard. This kernel is NOT pure-kernel: it honestly rests on
--- the physical Margolus-Levitin axiom (axiom-discharged, see docstring). We assert
--- only that it contains no `sorry`.
+-- Mechanical-honesty guard. Until 2026-10-22 this kernel rested on the physical
+-- Margolus-Levitin axiom and could only be guarded with `assert_no_sorry`. The
+-- bound is now a theorem (`MathLibDebt.lean`, historical name retained), so the
+-- strict kernel guard holds and is pinned as a build invariant.
 namespace PhysProof.Wheeler
 assert_no_sorry wheeler_finite_energy_bounds_orthogonalization_time
 assert_no_sorry wheeler_orthogonalization_time_pos
+assert_pure_kernel wheeler_finite_energy_bounds_orthogonalization_time
+assert_pure_kernel wheeler_orthogonalization_time_pos
 end PhysProof.Wheeler
 -- ============================================================

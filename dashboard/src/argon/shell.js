@@ -1343,6 +1343,7 @@ export function getArgonShellHtml() {
   </footer>
 
   <script src="/glossary-tooltips.js" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>
   <script src="/argon.js" defer></script>
 </body>
 </html>`;
