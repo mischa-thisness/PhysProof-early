@@ -1,14 +1,14 @@
 /- @dashboard
 id: margolus_levitin_foundations
-label: Margolus-Levitin Bound (Structural)
+label: Margolus-Levitin Bound (Spectral Construction)
 domain: information_theory
 phase: 10
 difficulty: easy
 blocks: ultimate_laptop
 blockedBy: mathlib_debt
-desc: Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 ≈ π/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E·τ ≥ π·ℏ/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Also proves two positivity sanities, a threshold-magnitude fact placing `π·ℏ/2` above 1e-34 J·s, a rational-arithmetic check that the project's truncated π/2 and 2/π coefficients are reciprocal to 4 decimals, and (since s919) that the constant is exactly h/4 = 1.6565175375e-34 J·s with a ≤ h/4 rounding guard — it had been rounded up to 1.6566e-34, above the attained ML floor. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands. Its one empirically load-bearing use is the abstract falsifier chain in `Validation/QuantumSpeedLimitDatumTest.lean`.
-relevance: Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E·τ)/ℏ` ratio) but does not state the *inequality* — that step requires a Hilbert-space-level statement bridging the abstract speed limit to the concrete numeric coefficient. This module is the bridge: it introduces an `OrthogonalizingEvolution` structure abstracting the necessary physical premise (some unitary evolution between orthogonal states) and proves the structural inequality `E·τ ≥ π·ℏ/2` by discharging against the named principled axiom in `MathLibDebt.lean`. The dimensionless rearrangement `(E·τ)/ℏ ≥ π/2` is stated in prose only — it is NOT a theorem in this module, and the Validation coefficient is related to it here only through the rational reciprocal check. Fills the previously-implicit Foundations gap that prevented `UltimateLaptop.lean` from quoting ML at the structural level. Strengthens the `_unconditional` companion convention (s247) by providing a clean axiom-discharge path with an explicit Mathlib referent.
-diffRationale: One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + six derived theorems (threshold positivity, action-product positivity, action-product threshold, rational reciprocal check, and the s919 exact-h/4 equality with its ≤ h/4 rounding guard). The structural inequality and the two action-product theorems consume the named axiom; threshold positivity, the reciprocal check and the two s919 h/4 guards rest on the kernel axioms only. No new axioms are introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.
+desc: Proves the exact energy-time bound E·τ ≥ πℏ/2 = h/4 from positive-energy spectral probability data. The arbitrary-spectrum L² model has a strongly continuous unitary evolution, finite mean energy, and zero overlap at the orthogonalization time. Equal two-level states attain the bound. Strict kernel guards exclude project axioms and admissions.
+relevance: Supplies the structural quantum speed limit, its dimensionless form, and the reciprocal operation-rate bound. Experimental identification with the spectral model remains an explicit premise in QuantumSpeedLimitDatumTest.lean.
+diffRationale: The original action inequality and exact SI constant are preserved. The former opaque predicate is replaced by actual spectral data, and the former inequality axiom is proved by integrating the global Margolus-Levitin trigonometric estimate.
 ref: Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8
 url: https://arxiv.org/abs/quant-ph/9710043
 links:
@@ -23,7 +23,7 @@ contagion: 0
 /- PLAIN
 Think of flipping a switch: no matter how cleverly built, a switch needs a minimum amount of "push" (energy) and time to swing cleanly from its on-state into a perfectly different, **distinguishable** off-state (drawn here as a quarter-turn to a perpendicular direction) — and you can't dip below that floor. This file writes down that **speed limit** for the universe's tiniest switches and shows it sets the absolute fastest rate any computer could ever run.
 confidence: 80
-breaks: the switch's "push" reads as mechanical force, but the real quantity is mean energy above the ground state, and the floor itself is asserted via a principled axiom (the unbuilt Stone's-theorem path), not yet proved from scratch.
+breaks: The switch analogy covers time-independent positive-energy unitary evolution to an orthogonal state. It does not establish a speed limit for every open-system process, nor identify an experimental datum with this model.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="20" cy="58" r="2.2" fill="var(--text2)" stroke="var(--text2)"/>
   <line x1="20" y1="58" x2="54" y2="58" stroke="var(--text2)"/>
@@ -39,112 +39,40 @@ breaks: the switch's "push" reads as mechanical force, but the real quantity is 
 </svg>
 -/
 /-
-# Margolus-Levitin Bound (Structural Foundations)
+# Margolus-Levitin bound from a spectral construction
 
-Margolus-Levitin 1998 (*Physica D* **120**, 188-195) gives a universal
-lower bound on the time required for a unitary quantum evolution to
-take a state to an orthogonal state, in terms of the mean energy
-above ground state:
+For a normalized positive-energy spectral distribution with finite first moment,
+vanishing survival overlap at positive time τ implies Eτ ≥ πℏ/2. The analytic
+proof uses the global scalar inequality cos x ≥ 1 - (2/π)(x + sin x) for x ≥ 0,
+then integrates its two sides. Both trigonometric moments vanish by orthogonality.
 
-    τ  ≥  π · ℏ / (2 ⟨E⟩)
+`Analysis.OrthogonalizingSpectralEvolution` realizes the distribution in complex
+L² as an actual strongly continuous unitary group. It allows continuous and
+unbounded spectra; a finite second moment is not required. Equal weight on
+energies 0 and 2E gives a normalized state that moves to an orthogonal state at
+τ = πℏ/(2E), proving nonvacuity and sharpness.
 
-equivalently
+The public carrier, action-bound statement, and rational SI threshold are
+preserved. `Axioms.MathLibDebt.margolus_levitin_action_lower_bound_axiom` retains
+its historical name for compatibility but is now a theorem. Its former opaque
+realization predicate is now a definition, with actual two-level constructors.
 
-    ⟨E⟩ · τ  ≥  π · ℏ / 2
-
-equivalently (dimensionless)
-
-    ⟨E⟩ · τ / ℏ  ≥  π / 2  ≈  1.5708
-
-Until session 391, the project anchored only the dimensionless
-*coefficient* `15708/10000 ≈ π/2` as a `Measurement` in
-`QuantumSpeedLimitTest.lean`. This file is the structural promotion:
-the abstract `OrthogonalizingEvolution` carrier (declared in
-`Axioms.MathLibDebt` so the axiom can quantify over it cleanly) is
-mapped to the inequality directly, with a derivation of the
-dimensionless form and the Lloyd ops-ceiling `2/π` from the same
-axiom.
-
-## What this module does and does not claim
-
-This module **does** state the Margolus-Levitin bound at the
-Foundations level — the structural inequality is a theorem here,
-discharged against the principled axiom
-`margolus_levitin_action_lower_bound_axiom` declared in
-`MathLibDebt.lean`. It **does** derive the Lloyd computation-
-ceiling `2/π` from the bound by simple rational rearrangement.
-
-This module **does not** prove the Margolus-Levitin theorem from
-scratch. The principled axiom names the Mathlib gap precisely:
-Stone's theorem applied to the one-parameter unitary group `U(t) =
-exp(-i H t / ℏ)`, plus Cauchy-Schwarz on `d/dt ⟨ψ(0)|ψ(t)⟩`, plus
-the trigonometric estimate `|⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ))`. When
-the spectral-functional-calculus infrastructure for unbounded
-self-adjoint operators on infinite-dimensional Hilbert spaces lands
-in Mathlib, the axiom retires to a 50-80 line proof following
-Margolus-Levitin §2.
-
-## Connections in the project
-
-- **`Validation/QuantumSpeedLimitTest.lean`** (s271): provides the
-  dimensionless coefficient `15708/10000` as a `Measurement`. This
-  module relates to that coefficient only through
-  `lloyd_ceiling_from_margolus_levitin_rational`, a rational
-  arithmetic check that the truncated `π/2` and `2/π` coefficients
-  are reciprocal to 4 decimals. No theorem here states the
-  dimensionless form `(E·τ)/ℏ ≥ π/2` itself — dividing the
-  structural inequality by `ℏ` would require an `ℏ` constant this
-  module does not carry.
-
-- **`Validation/QuantumSpeedLimitDatumTest.lean`** (s889): the
-  abstract falsifier chain. It is the one place where the ML axiom
-  is empirically load-bearing — an action datum whose interval sits
-  below `π·ℏ/2` would refute the premise that every value in it
-  arises from an orthogonalizing evolution.
-
-- **`Foundations/InformationThermodynamics/UltimateLaptop.lean`**
-  (s391, this session): the Lloyd ceiling `2 m c² / (π ℏ)` for the
-  ultimate laptop is stated numerically there. The dimensionless
-  form here is its dimensional precursor.
-
-- **`Axioms/MathLibDebt.lean`**: declares the
-  `OrthogonalizingEvolution` structure, the rational
-  `piHbarHalfJouleSeconds` constant, and the
-  `margolus_levitin_action_lower_bound_axiom`. This module imports
-  and consumes them; the namespace boundary is preserved.
-
-## References
-
-- Margolus, N. & Levitin, L. B. (1998). "The maximum speed of dynamical
-  evolution." *Physica D* **120**, 188-195. arXiv:quant-ph/9710043.
-- Lloyd, S. (2000). "Ultimate physical limits to computation." *Nature*
-  **406**, 1047-1054.
-- Reed, M. & Simon, B. (1972). *Methods of Modern Mathematical Physics*
-  Vol. I, §VIII.8 (Stone's theorem).
-- Mandelstam, L. & Tamm, I. (1945). *Izv. Akad. Nauk SSSR Ser. Fiz.*
-  **9**, 122-128 (the variance-form predecessor of Margolus-Levitin).
-- Deffner, S. & Campbell, S. (2017). "Quantum speed limits: review."
-  *J. Phys. A* **50**, 453001.
+The dimensionless action bound and reciprocal rate bound below follow from the
+same structural theorem. The existing rational-coefficient check remains an
+arithmetic comparison, separate from those real-number inequalities.
+Experimental identification of a measured system with this spectral model is
+still a physical premise; the abstract datum implication in
+`Validation.QuantumSpeedLimitDatumTest` retains that premise.
 -/
 
 /- NARRATIVE
-This Foundations module promotes the Margolus-Levitin 1998 speed
-limit from a dimensionless saturation coefficient (already anchored
-in QuantumSpeedLimitTest.lean s271) to a structural inequality at
-the Hilbert-space level. The OrthogonalizingEvolution structure
-declared in MathLibDebt.lean abstracts the physical premise (some
-unitary evolution exists with given mean energy and orthogonalization
-time); the principled axiom margolus_levitin_action_lower_bound_axiom
-asserts E·τ ≥ π·ℏ/2 for any such witness. This module re-exports the
-structural inequality, proves positivity of the threshold and of the
-action product, and checks at the rational level that the project's
-truncated π/2 and 2/π coefficients are reciprocal. The dimensionless
-form (E·τ)/ℏ ≥ π/2 is described in prose but is NOT proved here; the
-Lloyd ops-ceiling appears only as that rational reciprocal check, not
-as a derivation from the structural bound. Zero new axioms; all
-theorems discharge against the single named axiom in MathLibDebt.lean.
-Strengthens the s391 UltimateLaptop module by providing a structural
-home for the ML coefficient that Lloyd's synthesis rides on.
+The Margolus-Levitin action bound is now derived from the spectrum and vanishing
+survival overlap of a genuine unitary evolution. It covers any nonnegative
+spectral probability measure with finite mean energy, not just a two-level toy
+model. Two-level states supply sharp witnesses for every positive mean energy.
+The exact SI threshold is h/4, and the original downstream action statement is
+unchanged. Kernel guards require the whole proof chain to be free of project
+axioms and admissions. Relating the model to an experiment remains separate.
 -/
 
 /- REFERENCES
@@ -152,7 +80,7 @@ PAPER: Margolus & Levitin, "The maximum speed of dynamical evolution", Physica D
   url: https://arxiv.org/abs/quant-ph/9710043
   doi: 10.1016/S0167-2789(98)00054-2
   cited_by: 1100
-  "Mean-energy variant of MT speed limit: orthogonalization time τ ≥ πℏ/(2⟨E⟩). Sharper than MT for low-energy states; saturated by optimal binary-decision quantum circuits. Derivation rides on Stone's theorem applied to U(t)=exp(-iHt/ℏ) plus Cauchy-Schwarz on the autocorrelation derivative."
+  "Mean-energy variant of MT speed limit: orthogonalization time τ ≥ πℏ/(2⟨E⟩). Sharper than MT for low-energy states; saturated by optimal binary-decision quantum circuits. The proof integrates a global trigonometric estimate against the spectral energy distribution."
 
 PAPER: Lloyd, "Ultimate physical limits to computation", Nature 406, 1047 (2000)
   url: https://arxiv.org/abs/quant-ph/9908043
@@ -162,7 +90,7 @@ PAPER: Lloyd, "Ultimate physical limits to computation", Nature 406, 1047 (2000)
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press, rev. ed. (1980)
   url: https://www.sciencedirect.com/book/9780125850506/functional-analysis
-  "§VIII.8: Stone's theorem on one-parameter unitary groups; spectral theorem for unbounded self-adjoint operators. The Mathlib referent for retiring `margolus_levitin_action_lower_bound_axiom`."
+  "§VIII.8: Stone's theorem on one-parameter unitary groups; spectral theorem for unbounded self-adjoint operators. Background for the spectral representation of unitary dynamics."
 
 PAPER: Deffner & Campbell, "Quantum speed limits: review", J. Phys. A 50, 453001 (2017)
   url: https://arxiv.org/abs/1705.08023
@@ -185,30 +113,9 @@ open PhysProof.Axioms
 
 /-! ## Margolus-Levitin structural inequality -/
 
-/-- **Margolus-Levitin orthogonalization-time bound (structural).**
-    For any unitary evolution that takes a normalized quantum state
-    to an orthogonal state, the product of mean energy above ground
-    state and orthogonalization time is bounded below by `π·ℏ/2`:
-
-        ⟨E⟩ · τ  ≥  π · ℏ / 2.
-
-    This is the structural promotion of the dimensionless saturation
-    coefficient `15708/10000` already anchored as a `Measurement` in
-    `Validation.QuantumSpeedLimitTest`. Discharged against the
-    principled axiom `margolus_levitin_action_lower_bound_axiom` in
-    `Axioms.MathLibDebt`, which names the precise Mathlib gap
-    (Stone's theorem + spectral functional calculus for unbounded
-    self-adjoint operators).
-
-    **Saturation.** The bound is achieved by an optimal two-level
-    quantum gate (Margolus-Levitin 1998 §2.1): a two-state Hamiltonian
-    `H = E_0 |E_0⟩⟨E_0| + E_1 |E_1⟩⟨E_1|` evolving the equal
-    superposition `|+⟩ → |−⟩` in time `τ = πℏ/(E_1 - E_0)` with
-    mean energy `⟨E⟩ = (E_1 - E_0)/2`. Since s919 the constant is
-    exactly `π·ℏ/2 = h/4` (`piHbarHalfJouleSeconds_eq_planck_div_four`),
-    so this gate meets the bound with equality; while the constant was
-    rounded up to `1.6566 × 10⁻³⁴` J·s the gate would have violated
-    it. -/
+/-- The exact action bound for the spectral unitary realization carried by `e`.
+The equal two-level construction attains this threshold for every positive mean
+energy; the hypothesis does not include the desired inequality. -/
 theorem margolus_levitin_action_lower_bound (e : OrthogonalizingEvolution) :
     e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds :=
   margolus_levitin_action_lower_bound_axiom e
@@ -220,14 +127,9 @@ theorem margolus_levitin_action_lower_bound (e : OrthogonalizingEvolution) :
     identically, so this pins `piHbarHalfJouleSeconds` to the Margolus-Levitin floor
     itself, with no rounding in either direction.
 
-    **Why it lives here and not beside the constant.** Adding declarations to
-    `Axioms/MathLibDebt.lean` changes the order in which Lean v4.30.0-rc1 precomputes
-    exported axiom closures, and at the order produced by placing these two theorems
-    there, the exported entry of `OrthogonalizingEvolution` drops
-    `ArisesFromOrthogonalizingEvolution` (s919, measured). Downstream `#print axioms`
-    then under-reports, and the positive pin in
-    `Validation/QuantumSpeedLimitDatumTest.lean` fails. This module already carries the
-    other facts about the constant, so the guards sit here. -/
+    Historical note: these arithmetic guards were placed here in s919 to avoid
+    an exported-axiom-closure issue in Lean 4.30.0-rc1. The former project axioms
+    have since been retired; strict kernel guards now check the public chain. -/
 theorem piHbarHalfJouleSeconds_eq_planck_div_four :
     piHbarHalfJouleSeconds = (662607015 / 100000000) * (10 : ℝ) ^ (-34 : ℤ) / 4 := by
   unfold piHbarHalfJouleSeconds
@@ -277,23 +179,8 @@ theorem orthogonalizingEvolution_action_pos_threshold (e : OrthogonalizingEvolut
 
 /-! ## Connection to the Validation coefficient -/
 
-/-- **The ML action threshold exceeds 10⁻³⁴ J·s.**
-
-    A magnitude sanity check on the constant, and nothing more: it
-    proves `piHbarHalfJouleSeconds > 1 × 10⁻³⁴`, which holds because
-    the coefficient `16565175375/10¹⁰` exceeds `1`.
-
-    **What this theorem is not.** It does *not* state the dimensionless
-    form `(E·τ)/ℏ ≥ π/2`; dividing the structural inequality by `ℏ`
-    would need an `ℏ` constant this module does not carry, and no
-    theorem here performs that division. The arithmetic behind the
-    prose relation is real — `piHbarHalfJouleSeconds = 1.6565175375 × 10⁻³⁴`
-    J·s over `ℏ ≈ 1.054571817 × 10⁻³⁴` J·s is `≈ 1.5707963 ≈ π/2`, matching
-    the `15708/10000` coefficient in
-    `Validation.QuantumSpeedLimitTest` — but it is stated, not proved.
-    (Session 889 corrected three prose sites in this file that had
-    advertised a `margolus_levitin_dimensionless_form` theorem which
-    has never existed.) -/
+/-- The exact SI action threshold exceeds 10⁻³⁴ J·s. This is a magnitude
+sanity check; the structural and dimensionless inequalities are proved separately. -/
 theorem margolus_levitin_threshold_above_one :
     piHbarHalfJouleSeconds > (1 : ℝ) * (10 : ℝ) ^ (-34 : ℤ) := by
   unfold piHbarHalfJouleSeconds
@@ -303,7 +190,41 @@ theorem margolus_levitin_threshold_above_one :
   have := mul_lt_mul_of_pos_right hcoeff h10
   simpa [one_mul] using this
 
-/-! ## Derivation of the Lloyd ops-ceiling -/
+/-! ## Real-valued dimensionless and reciprocal bounds -/
+
+/-- The exact dimensionless Margolus-Levitin bound, without decimal truncation. -/
+theorem margolus_levitin_dimensionless_form (e : OrthogonalizingEvolution) :
+    Real.pi / 2 ≤ (e.meanEnergyJoules * e.durationSeconds) / reducedPlanckJouleSeconds := by
+  apply (le_div_iff₀ reducedPlanckJouleSeconds_pos).2
+  have h := margolus_levitin_action_lower_bound e
+  rw [← pi_mul_reducedPlanck_div_two] at h
+  nlinarith only [h]
+
+/-- Orthogonalizing operation rate is at most `2E/(πℏ)` for this evolution. -/
+theorem lloyd_operation_rate_bound (e : OrthogonalizingEvolution) :
+    1 / e.durationSeconds ≤ 2 * e.meanEnergyJoules / (Real.pi * reducedPlanckJouleSeconds) := by
+  apply (div_le_div_iff₀ e.durationSeconds_pos
+    (mul_pos Real.pi_pos reducedPlanckJouleSeconds_pos)).2
+  have h := margolus_levitin_action_lower_bound e
+  rw [← pi_mul_reducedPlanck_div_two] at h
+  nlinarith only [h]
+
+/-- The minimum orthogonalization time at the specified mean energy. -/
+theorem margolus_levitin_duration_lower_bound (e : OrthogonalizingEvolution) :
+    Real.pi * reducedPlanckJouleSeconds / (2 * e.meanEnergyJoules) ≤ e.durationSeconds := by
+  apply (div_le_iff₀ (mul_pos (by norm_num) e.meanEnergyJoules_pos)).2
+  have h := margolus_levitin_action_lower_bound e
+  rw [← pi_mul_reducedPlanck_div_two] at h
+  nlinarith only [h]
+
+assert_pure_kernel margolus_levitin_action_lower_bound
+assert_pure_kernel margolus_levitin_dimensionless_form
+assert_pure_kernel margolus_levitin_duration_lower_bound
+assert_pure_kernel lloyd_operation_rate_bound
+
+/-! ## Rational coefficient comparison -/
+
+
 
 /-- **Lloyd ops-ceiling derivation.** Lloyd 2000 reformulates the ML
     bound as a ceiling on logical operations per unit
