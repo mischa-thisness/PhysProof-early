@@ -305,7 +305,7 @@ detect"). Concretely:
 
 - If the artwork states a theorem (the exact-statement / Lean-level
   annotation), that theorem must be `genuine` or `specified` per the
-  five-bucket honest-count (PROTOCOLS.md) — not an open `sorry`, not
+  seven-bucket honest-count (`PROTOCOLS.md`) — not an open `sorry`, not
   an `_unconditional` companion still open.
 - Drive any "PROVED" / "QED" framing off the `.sorry-db` `proof_kind`:
   `genuine` → celebrate; `axiom_discharged` → label "rests on a

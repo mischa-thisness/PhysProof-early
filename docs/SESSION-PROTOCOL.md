@@ -91,28 +91,18 @@ make integrity             # run ALL standalone checks
 make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
 
-# Continuous learning
+# Continuous learning, innovation & intelligence (full script tables below)
 make calibrate             # show deadends + apply difficulty calibrations from journals + auto-calibrate
-make auto-calibrate        # auto-calibrate difficulty from attempt signals only
 make guards                # generate assert_no_sorry guards (CHECK=1 for report only)
-make knowledge             # per-target knowledge bundles from prior sessions
-make knowledge-query ARGS="--target X"  # unified query across all 6 data stores
-make query-history ARGS="--target X"  # query activity log + attempt history
-make reclassify            # auto-unblock sorrys whose blockers are done
-make strategies            # show strategy index summary (with effectiveness scores)
+make knowledge-query ARGS="--target X"  # unified query across all 6 data stores (see also make knowledge, make query-history, make reclassify, make strategies)
+make triage                # 6-dim sorry triage (see also make sketches, make priority, make obligations, make axiom-debt, make prove, make watch)
+make compliance            # emission quality report (see also make freshness, make analytics, make journal-quality, make retro)
 
-# Intelligence (automated quality monitoring)
-make compliance            # emission quality report (activity/thinking/SVG counts vs targets)
-make freshness             # staleness check for indexes, daemons, logs (REPAIR=1 to auto-fix)
-make analytics             # emission trend analysis (proved/session, stuck-to-proved, anomalies)
-make journal-quality       # report journal content diagnostics (ALL=1 for all journals)
-make retro                 # retrospective learning loop (prediction accuracy, trends)
-
-# Empirical alignment (session 213+)
-make axiom-matrix          # axiom-to-experiment dependency matrix (which experiments validate which axioms)
+# Empirical alignment (full table in OPERATIONS.md § Empirical Alignment Tooling)
+make axiom-matrix          # axiom-to-experiment dependency matrix
 make stratification        # classify axioms by epistemic level, compute per-node trust scores
 make conditional-form      # detect conditional-form theorems inflating done count
-make benchmark             # extract all @experiment benchmarks to data/experiment-benchmark.json
+make benchmark             # extract all @experiment benchmarks to data/experiment-benchmark.json (see also make omnibus / make omnibus-check)
 
 # Dashboard & publishing — named integrator only
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync

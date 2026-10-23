@@ -1,0 +1,168 @@
+```json
+{
+  "reviewer": "Codex",
+  "verified_commit": "be2d9cfa2",
+  "overall_verdict": "agree_with_revisions",
+  "item_verdicts": {
+    "F1": {
+      "verdict": "revise",
+      "evidence_checked": "scripts/update-doc-state.py:497-569; scripts/check-doc-staleness.py:197-224; scripts/check-doc-freshness.py:352-393,642-727; Makefile:881-885. Read-only runs: update-doc-state.py --dry-run reports 16 updates across README.md (12), ROADMAP.md (1), PITCHES.md (2), STRATEGY.md (1); freshness exits 0 after scanning 24 files; staleness exits 0 with zero findings.",
+      "note": "The defect is confirmed. Implement --check as strictly non-writing, rather than merely returning 1 after the existing mutation path. Explicitly propagate its failure through the intended Make target: doc-freshness currently suppresses exit 1 and only propagates exit 2. Include failure behavior for unavailable sources, unknown keys and missing requested files. Refresh against execution-time inputs; the inspected values include 888 Lean files, 530568 LOC and 109 axioms. Preserve DIRECTIVES.md byte-for-byte."
+    },
+    "F2": {
+      "verdict": "revise",
+      "evidence_checked": "scripts/update-doc-state.py:208,422-441; scripts/classify-proof-kind.py:396-406,452-455; PROTOCOLS.md:13-26,210; docs/PROJECT-CONTEXT.md:67-70; docs/QUICKSTART.md:94-104; docs/AUDIT-PROTOCOL.md:94; dashboard/src/html/client-app.js:4735-4748.",
+      "note": "The renderer omits sorry_transitive and returns 6, but neither PROTOCOLS.md nor PROJECT-CONTEXT.md currently contains an AUTO-STATE:proof-kinds marker: their six-bucket claims are hardcoded. Fix those sentences and the PROTOCOLS table/exclusion list as well as the renderer. Correct the bucket names, not just the numerals: stuck/open are lifecycle states, separate from the seven done-kind classifications. Preserve WITNESS-DEPTH.md:136-142 as an attributed s247 account with a current-taxonomy clarification; changing four to seven alone would also leave its 'fifth dimension' explanation inconsistent. The renderer's missing-key-only validation does not detect newly added classifier buckets."
+    },
+    "F3": {
+      "verdict": "agree",
+      "evidence_checked": "docs/PITCHES.md:125-128; docs/STRATEGY.md:36; .proof-kind-summary.json:6-19; scripts/update-doc-state.py:352-354. Live renderer returns 32 permanent admissions while counts.stuck is 0.",
+      "note": "Separate attackable stuck targets from permanent admissions and use sorrys:permanent for the latter. Preserve the admissions and their policy status. Apply the same correction to the missed occurrence at README.md:530; README.md:192-194 already demonstrates the correct separation."
+    },
+    "F4": {
+      "verdict": "revise",
+      "evidence_checked": "scripts/sync-briefing-doc.py:146-159,181-201; docs/BRIEFING-SYSTEM.md:222-233,247-270,312-330,510-515; README.md:451. sync-briefing-doc.py --check exits 0 with 64 sections; read-only extraction places Confidence frontier/Delta/histogram at 21/22/26.",
+      "note": "First-match-only checking is confirmed, but the proposal's suggested 19/20/24 positions come from an already stale table. Reconcile the whole inventory against compose(), including connected records, decisions and statement repairs, and derive or check current counts and positions together. Distinguish catalogued sections from conditional runtime sections. The 58 at BRIEFING-SYSTEM.md:515 is in a version-comparison table; preserve or explicitly qualify that historical comparison instead of blindly replacing every number with 64."
+    },
+    "F5": {
+      "verdict": "revise",
+      "evidence_checked": "docs/AXIOM-DISCHARGE-PROTOCOL.md:114-119; docs/YANG-MILLS-CONSTRUCTION.md:354-356,700-702; docs/UPSTREAM-STRATEGY.md:57-64; docs/STRATEGY.md:102-105; PhysProof/Geometry/FiberBundle/Connection.lean:810-822,1547-1564; PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:556-561,1851-1872; PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:656-662.",
+      "note": "The active dispatch language is stale. Correct the chronology: cauchySeq_stepApprox_measurable_inner was eliminated in s252; s906 removed stepApprox_convergence and cauchySeq_stepApprox_measurable_fixed. pathVelocity_const_coords is also already a theorem. Route horizontal-lift work to the reviewed statement-repair project, since the remaining statements require joint restatement over a genuine derivative. Record the proved Borel-grade spectral theorem without implying that every stronger formulation is complete. Use dated corrections that preserve historical provenance."
+    },
+    "F6": {
+      "verdict": "revise",
+      "evidence_checked": "docs/YANG-MILLS-CONSTRUCTION.md:397-414,550-552,698-704,834-870; PhysProof/Physics/QFT/FreeField/FockSpace.lean:7981-7988,8081-8095; PhysProof/Targets/MassGapFromLattice.lean:842-851,1232-1255,1312-1319,1381-1391,1892-1908.",
+      "note": "A dated v1.0.5 correction is appropriate, but 'closed' must not imply completed transfer-matrix mathematics. The fermionic boundedness axioms retired in s333; s919 retired other remaining private FockSpace axioms. operatorLogTransferMatrix is still fun _ => 0, explicitly a trivial stub. Positive-largest-eigenvalue and spectral-gap results retain substantive hspec/hgap assumptions. Remove obsolete axiom/sorry queues while retaining and accurately describing the substantive operator-logarithm and spectral-construction obligations."
+    },
+    "F7": {
+      "verdict": "agree",
+      "evidence_checked": "docs/WORKFLOW-MAP.md:254-267; AUTONOMY.md:125; scripts/session-loop.sh:64-81,168-204.",
+      "note": "Budget telemetry and LAND are informational; the LAND branch logs regime_land_informational and returns 0. Correct the summary to identify actual failure/user-stop conditions. Also remove the implication that every entry in .session-loop-stops.log represents a stop, since informational LAND entries are written there while execution continues."
+    },
+    "F8": {
+      "verdict": "agree",
+      "evidence_checked": "docs/WORKFLOW-MAP.md:142,180; scripts/end-session.sh:1261-1270; scripts/superend-session.sh:758-767; docs/COORDINATION.md:56-71 and its Validation and handoff section.",
+      "note": "Both implementations already retain worktrees and branches for explicit owner-reviewed cleanup. Update the workflow descriptions to match. Preserve unfinished work and recovery references; age, cleanliness or lease expiry does not authorize deletion."
+    },
+    "F9": {
+      "verdict": "revise",
+      "evidence_checked": "docs/WORKFLOW-MAP.md:257; docs/RIGOR-DETECTORS.md:3-8; scripts/integrity-summary.py:17-40; Makefile:403-408; docs/AUDIT-PROTOCOL.md:8,12-33; scripts/check-doc-freshness.py:290-323,642-667.",
+      "note": "The live quantities are 22 reported dimensions and 49 standalone targets. AUDIT-PROTOCOL has 22 dimension rows; the packet's 25-bundle/38-target description is unsupported by this checkout. WORKFLOW-MAP conflates the quantities; RIGOR's 22 is defensible as the summary count but needs explicit scope. In-memory probes confirm 'Integrity summary: 22 reported dimensions' matches and passes the dimension fence, while 49 dimensions fails; 49 standalone checks passes, while 22 fails. Neither current problematic phrasing matches the fence, and both files are omitted from the default freshness target list."
+    },
+    "F10": {
+      "verdict": "agree",
+      "evidence_checked": "README.md:459; Makefile target inspection; scripts/ots* absence; removal commit 5f10157ad, dated 2026-05-29.",
+      "note": "Remove the current make ots-start instruction and nonexistent CLAUDE.md section reference. The live occurrence is a paragraph at line 459, not the proposed table row at line 450. Any retained historical account should explicitly identify OTS as retired."
+    },
+    "F11": {
+      "verdict": "revise",
+      "evidence_checked": "docs/ARCHITECTURE.md:123,477-480,495-497; docs/WORKFLOW-MAP.md:138; PhysProof/Foundations/Awareness/PhysProof.lean:61-77,227,274,321,373,403,440,484-489; dashboard/src/index.js:1153-1158,1184; dashboard/src/api/routes.js:1635; .state/README.md:21-23; .state/MIGRATION-SURFACE.md:42-43,136-143.",
+      "note": "Correct both occurrences of the obsolete Awareness axioms/sorry description and the retired route/extraction descriptions. Preserve the declared/stub-witness grade when describing the proved Awareness results. Router source supports 404 behavior; this review did not perform public HTTP readback. Do not rewrite MIGRATION-SURFACE.md as a current inventory: it is explicitly a historical audit. An additive provenance banner is appropriate; deleting its historical references is not."
+    },
+    "F12": {
+      "verdict": "agree",
+      "evidence_checked": "docs/COWORK-PROJECT-INSTRUCTIONS.md:21-29,44; scripts/mandatory_docs.py:21-39; AGENTS.md:9-26,42-71; scripts/classify-proof-kind.py:396-406.",
+      "note": "Use the four-file core plus task-routed manuals, including coordination for writing and parallel work. Correct both six-kind references to include sorry_transitive. Reconcile the skill entrypoint with the unified paper inventory. Also replace the edit-in-place guidance with worktree, claim and integrator boundaries. Avoid introducing another hardcoded always-load list."
+    },
+    "F13": {
+      "verdict": "revise",
+      "evidence_checked": "ROADMAP.md:141-297; CLAUDE.md:56; JOURNAL/session-1000.md:1-69; scripts/journal_utils.py:122-145,191-207; scripts/next_priority.py:14-17,95-108; scripts/update-claude-context.sh:133-137.",
+      "note": "Reconcile the s917 checklist item by item, retaining dated milestones and unresolved obligations. Reject the proposed parser widening on this evidence: session 1000 contains achievement, verification and plain-language sections, but no next-step section or next-action prose. The parser already recognizes numerous next-step aliases and correctly returns no result. Preserve the honest missing-data message; record future decisions or an attributed followup instead of reinterpreting achievement summaries or rewriting the historical journal."
+    },
+    "F14": {
+      "verdict": "revise",
+      "evidence_checked": "Papers/README.md:7-15,72-97; .agents/skills/papers-index/SKILL.md:4-8,60-64,71,85,95; .claude/skills/papers-index/SKILL.md:65,79; dashboard/src/html/client-app.js:5625-5658; dashboard/src/html/papers.js:6-25.",
+      "note": "Inventory drift is confirmed. The 24-row README ledger also omits materials-technology and theophyseval-gemini-4-argon. The .agents body has 20 companion entries and its description lists 17; it omits all three TheoPhysEval companions. Reconcile a categorized inventory: the inspected collection comprises 23 companions plus five pillar/theorem entries. Merge fields rather than copying one skill over the other: .claude retains Objectivity Geometry V1.2 while .agents has V1.1; .agents contains the newer Validation as Proof revision. Preserve historical versions, admission policy and distinctions between prepared routes and verified publication."
+    },
+    "F15": {
+      "verdict": "revise",
+      "evidence_checked": "README.md:168-179; ROADMAP.md:107-124; docs/PITCHES.md:113-120; docs/PILLAR-COMPLETION-CRITERIA.md:193-195; docs/QUICKSTART.md:52; scripts/update-doc-state.py:374-393; dashboard/src/html/client-app.js:5625-5658; dashboard/src/html/papers.js:6-25,42.",
+      "note": "The six/seven current-publication claims need correction, but AUTO-STATE:papers is not yet a safe replacement: it counts 21 static navigation entries while runtime registration adds GPT6 and Gemini, yielding 23 companions. Repair that producer first and label the quantity explicitly; it is not evidence of publication. ROADMAP's nine-row table is scoped to sessions 306-763, and 'Both papers shipped' describes an original two-paper completion threshold. Clarify those scopes rather than substituting a global count or changing release criteria."
+    },
+    "F16": {
+      "verdict": "revise",
+      "evidence_checked": "SECURITY-AUDIT.md:3,94-96; docs/M2-PERCOLATION-COMPARISON.md:3-6,30-64,86-99; docs/STATEMENT-REPAIR-PROTOTYPES.md:3-5,308,339-359,378-381; docs/POST-PUBLICATION-PLAN.md:3-6,28-33; scripts/check-doc-staleness.py:121-128,321-335.",
+      "note": "Narrow the historical classification. SECURITY-AUDIT and M2 already carry dates; clearer provenance banners can help. STATEMENT-REPAIR-PROTOTYPES contains later followups and live specification obligations. POST-PUBLICATION-PLAN defines the current canonical workflow and is required by the papers reading route. Preserve historical observations while keeping active obligations current. Do not grant blanket whole-file exemptions to mixed historical/current documents."
+    },
+    "O1": {
+      "verdict": "revise",
+      "evidence_checked": "scripts/check-doc-staleness.py:121-128,321-335; scripts/mandatory_docs.py:38-39; docs/STATEMENT-REPAIRS.md:9-18; docs/POST-PUBLICATION-PLAN.md:3-6,30-33. Direct read-only scans of the four proposed files returned zero findings.",
+      "note": "Add accurate dated scope notices and current-reference pointers where useful. Register only genuinely historical-only files. SECURITY-AUDIT.md is not in the scanner's current root target list, so adding its name to SELF_DECLARED_HISTORICAL currently has no effect. Exempting the active post-publication workflow or the whole statement-repair record would remove future coverage without resolving a present scanner failure."
+    },
+    "O2": {
+      "verdict": "revise",
+      "evidence_checked": "docs/DASHBOARD-GUIDE.md:106-128,313-385,716-741,752-787,937-993; docs/DASHBOARD-GLOSSARY.md:3-11,30-50; scripts/mandatory_docs.py. Measured guide size: 103156 bytes and 1133 lines; 10.18% of the complete 54-file audit inventory.",
+      "note": "The size claim is substantially correct, but this is the full audit inventory, not the four-file mandatory core. There is one API endpoint table, at 716-741; the proposed duplicate-table ranges contain other material. Genuine glossary repetition occurs at 752-787 and 937-986, with distinct coverage, runtime, accessibility and validation requirements. Consolidation is reasonable after mapping those requirements. Preserve the separate surface-receipt requirements at 988-993 and the architectural/smoke obligations."
+    },
+    "O3": {
+      "verdict": "agree",
+      "evidence_checked": "Owner decision: keep DIRECTIVES.md untouched",
+      "note": "Honor that boundary throughout execution, including automated refreshes. Apply the existing affirmative-framing, provenance and permanent-admission rules to the other changes. No directive revision is necessary for this review."
+    },
+    "O4": {
+      "verdict": "revise",
+      "evidence_checked": "OPERATIONS.md:172-180,206-212 and distributed command references; docs/SESSION-PROTOCOL.md:44-129,344-377; docs/AUDIT-PROTOCOL.md:12-33; README.md:445-497.",
+      "note": "The consolidation direction is sound, but OPERATIONS.md is not currently exhaustive. Migrate and verify missing commands before trimming other references; examples absent there include make build, check, audit-session, test-session, deploy, parallel, quick and superend. Keep detector meanings and advisory/gate semantics in AUDIT-PROTOCOL. Preserve SESSION-PROTOCOL's procedural lifecycle explanations and role boundaries while reducing duplicated command listings."
+    }
+  },
+  "missed_findings": [
+    {
+      "file": "Makefile",
+      "lines": "881-885",
+      "issue": "The existing doc-freshness recipe converts a numeric-drift exit status of 1 into success. Wiring AUTO-STATE parity into that checker alone would not make the Make target enforce parity.",
+      "proposed_fix": "Give the new parity check explicit failure propagation at its intended gate, while documenting any numeric checks that intentionally remain advisory."
+    },
+    {
+      "file": "README.md",
+      "lines": "530",
+      "issue": "A third occurrence equates zero stuck targets with permanent-by-design admissions, despite the correct separate permanent count earlier in the same file.",
+      "proposed_fix": "Use sorrys:permanent for the admission count and keep counts:stuck separately labeled, matching lines 192-194."
+    },
+    {
+      "file": "scripts/update-doc-state.py",
+      "lines": "374-393",
+      "issue": "The paper renderer counts only the static PP_PAPERS initializer and misses the two registrations in dashboard/src/html/papers.js:6-25. It returns 21 while the runtime companion array contains 23.",
+      "proposed_fix": "Derive navigation, paper indexes and the renderer from one categorized inventory, with regression coverage for runtime registrations and separate publication status."
+    },
+    {
+      "file": "scripts/check-doc-freshness.py",
+      "lines": "290-323,642-667",
+      "issue": "WORKFLOW-MAP.md and RIGOR-DETECTORS.md are absent from the default scan list, and their current integrity-count phrasings evade the regexes even when explicitly scanned.",
+      "proposed_fix": "Include the active reference surfaces in validation and use explicit reported-dimension/standalone-check wording. Retain positive and negative checks for both sides of the count fence."
+    },
+    {
+      "file": "docs/WORKFLOW-MAP.md",
+      "lines": "257",
+      "issue": "The same row also says integrity checks never block startup/closeout. end-session.sh:351-367 and 1482-1504 contain blocking failure paths.",
+      "proposed_fix": "Describe advisory reports and blocking producer/truth-critical gates separately, using the current implementation as evidence."
+    },
+    {
+      "file": "docs/RIGOR-DETECTORS.md",
+      "lines": "303-311",
+      "issue": "The claim that none of these detectors belongs to INTEGRITY_CHECKS is stale; Makefile:403 includes construction-tautology-gate, kernel-trust-gate and rigor-gate-advisory.",
+      "proposed_fix": "Retain the s739 triage as dated history and add current wiring and gate-status information."
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "lines": "477-480",
+      "issue": "The obsolete four-Awareness-axioms and unconditional-sorry description is repeated outside the location named in F11.",
+      "proposed_fix": "Correct both descriptions together, preserving the distinction between declared/stub-grade witnesses and richer operational claims."
+    },
+    {
+      "file": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "lines": "422",
+      "issue": "The Layer 8 entrypoint points to nonexistent PhysProof/Physics/Quantum/FockSpace.lean.",
+      "proposed_fix": "Point to PhysProof/Physics/QFT/FreeField/FockSpace.lean in the dated factual revision."
+    },
+    {
+      "file": "docs/WORKFLOW-MAP.md",
+      "lines": "142",
+      "issue": "Normal closeout is still described as generating journal stubs based on age. end-session.sh:1272-1277 now selects the assigned journal, while superend-session.sh:769-783 retains a different age-based path.",
+      "proposed_fix": "Correct the normal-closeout description and distinguish the two implementations. Track the remaining superend behavior separately instead of claiming the workflows are identical."
+    }
+  ],
+  "execution_role_agreement": "revise",
+  "execution_notes": "The three review-seat roles are acceptable, but Proposer status and consensus do not confer integrator authority. Keep Codex and Claude as independent reviewers; implementation belongs in an owned worktree with exact claims, and canonical regeneration, integration, main pushes and publication remain with the explicitly designated integrator under docs/COORDINATION.md. This review made no repository edits and ran no lifecycle, build or publication commands. HEAD remained be2d9cfa2; generated stores and other files were already dirty, so this is live-source and read-only-check evidence, not a clean-commit build receipt. The reviewed documentation/script paths had no tracked working-tree diff at the closing inspection. Execute Slices 1-3 and the revised O1/O2/O4 scope while preserving DIRECTIVES.md, immutable history and permanent admissions. Validate the implemented script changes with non-writing parity checks, stale/fresh/error cases, both integrity regex fences, source-derived briefing inventory checks and paper-inventory reconciliation. Preserve explicit missing next-step data and remaining mathematical obligations. Follow the normal integration build/smoke requirements; publication requires its own source-bound readback."
+}
+```
+

@@ -354,6 +354,10 @@ fibre bundles. PhysProof has `Geometry/FiberBundle/Connection.lean` and
 related files with three placeholder axioms (`horizontalLift_ode_existence`,
 `horizontalLift_ode_uniqueness`, `pathVelocity_const_coords`) tagged for
 in-house Picard-Lindelöf discharge.
+*s840 / s920+ update:* `pathVelocity_const_coords` was proved as a theorem,
+while `horizontalLift_ode_existence` and `horizontalLift_ode_uniqueness` were
+kernel-refuted as stated and deleted in s840 (their honest restatement is
+tracked in `docs/STATEMENT-REPAIR-PROTOTYPES.md` §1.2).
 *s919 (2026-10-06):* `PrincipalBundle` gained the field `division_continuous`
 (continuous division on the fibres). The private axiom
 `gaugeElement_inv_continuous_axiom` had been kernel-refuted over the old field
@@ -372,7 +376,10 @@ theorem `GaugeTransformation.continuous_gaugeElement_inv_smul`.
   to `G`; the gauge orbit space.
 - Faddeev-Popov gauge fixing (Coulomb gauge as the standard choice;
   `Lorenz` is more familiar, mathematically harder).
-- Three Picard-Lindelöf axiom retirements named above.
+- Three Picard-Lindelöf axiom retirements named above *(historical s397 plan:
+  `pathVelocity_const_coords` is now a theorem; `horizontalLift_ode_existence`
+  and `horizontalLift_ode_uniqueness` were kernel-refuted and deleted in s840,
+  so the remaining work is their repaired Picard-Lindelöf formulation)*.
 
 **Entry-point file.** `PhysProof/Geometry/FiberBundle/PrincipalBundle.lean` (extend
 existing infrastructure).
@@ -411,7 +418,8 @@ statements. The file now declares no axiom.
 
 - The two boundedness axioms above as in-house theorems. Both have
   retirement plans of ~1-2 k LOC each, paralleling the existing CCR
-  pattern.
+  pattern. *(Closed in s333; the remaining five private axioms in
+  `FockSpace.lean` were retired in s919.)*
 - Wick ordering as an explicit operator-level construction.
 - Bogoliubov transformations and the Shale-Stinespring theorem
   (criterion for unitary implementability of a symplectic /
@@ -419,7 +427,8 @@ statements. The file now declares no axiom.
 - Spectral analysis of the free Hamiltonian: gap equal to the lowest
   particle mass.
 
-**Entry-point file.** `PhysProof/Physics/Quantum/FockSpace.lean` (extend).
+**Entry-point file.** `PhysProof/Physics/QFT/FreeField/FockSpace.lean` (extend;
+originally written `PhysProof/Physics/Quantum/FockSpace.lean` in v1.0).
 
 **LOC estimate.** ~3 k additional on top of the existing module.
 
@@ -548,8 +557,14 @@ chain, reflection positivity verification for Wilson action.
 - The lattice mass gap: `T` has a spectral gap above its top
   eigenvalue, equal to (lattice spacing) × (lattice mass).
 - `transferMatrix_eigenvalue_*` (4 sorrys) — the immediate close
-  targets named in `docs/STRATEGY.md`.
-- `operatorLogTransferMatrix` — the bridge from `T` to `H = -log T / a`.
+  targets named in `docs/STRATEGY.md`. *(s920+ update: the local `sorry` tokens
+  on `transferMatrix_eigenvalue_*` and `operatorLogTransferMatrix` are closed,
+  while `operatorLogTransferMatrix` in `Targets/MassGapFromLattice.lean`
+  remains a stub definition `fun _ => 0` and the spectral-gap theorems retain
+  explicit `hspec` / `hgap` hypotheses pending the M1–M4 Wilson–Gibbs measure
+  construction.)*
+- `operatorLogTransferMatrix` — the bridge from `T` to `H = -log T / a`
+  *(see stub/hypothesis note above)*.
 
 **Entry-point file.** `PhysProof/Physics/QFT/Lattice/Wilson.lean` (extend
 `MassGapFromLattice.lean`).
@@ -696,12 +711,21 @@ of the rest of the stack.
 3. **Layer 2 (Tempered distributions, BHW analyticity)** — entrance to
    Wightman-OS analytic continuation.
 4. **Layer 8 axioms** — close the two new fermionic boundedness
-   axioms; reuses the CCR pattern.
+   axioms; reuses the CCR pattern. *(Closed: the two fermionic boundedness
+   axioms were proved in s333, and the remaining five private axioms in
+   `FockSpace.lean` were retired in s919; `FockSpace.lean` declares no axiom.)*
 5. **Layer 7 ODE axioms** — Picard-Lindelöf retirements
    (`horizontalLift_ode_*`, `pathVelocity_const_coords`) via Mathlib's
-   ODE infrastructure.
+   ODE infrastructure. *(`pathVelocity_const_coords` proved as a theorem;
+   `horizontalLift_ode_existence` and `horizontalLift_ode_uniqueness` were
+   kernel-refuted as stated and deleted in s840, routed to statement repair in
+   `docs/STATEMENT-REPAIR-PROTOTYPES.md` §1.2.)*
 6. **Layer 12 transfer-matrix sorrys** — `transferMatrix_eigenvalue_*`,
-   `operatorLogTransferMatrix`. Concrete short-horizon work.
+   `operatorLogTransferMatrix`. Concrete short-horizon work. *(Local `sorry`
+   tokens closed; `operatorLogTransferMatrix` in `Targets/MassGapFromLattice.lean`
+   remains a `fun _ => 0` stub and the spectral-gap theorems retain `hspec`/`hgap`
+   hypotheses, superseded on the summit path by the s888 M1–M4 Wilson–Gibbs
+   measure construction.)*
 7. **Layer 3 (Cylindrical measures, Minlos)** — opens the door to all
    path integrals.
 8. **Layer 4 (Free scalar field)** — first nontrivial measure.
@@ -868,3 +892,12 @@ follow; this is the contract under which they will be written.
     the time-slice measures were normalised to `haarMeasure ⊤`.
 
   The original sentences are kept as quoted history where they were wrong.
+- **v1.0.5** (2026-10-22, 3-seat doc audit consensus) — factual status annotations
+  on Layers 7, 8, 12 and §3 Build Queue items 4–6 (`horizontalLift_ode_*`
+  kernel-refuted and deleted in s840, routed to statement repair;
+  `pathVelocity_const_coords` proved; Layer 8 entry-point path updated to
+  `PhysProof/Physics/QFT/FreeField/FockSpace.lean` and §3 #4 marked closed;
+  Layer 12 and §3 #6 annotated with the closure of local `sorry` tokens on
+  `transferMatrix_eigenvalue_*` / `operatorLogTransferMatrix` while noting the
+  remaining `fun _ => 0` stub and `hspec`/`hgap` hypotheses in
+  `Targets/MassGapFromLattice.lean`).

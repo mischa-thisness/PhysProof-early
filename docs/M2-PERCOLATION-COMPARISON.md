@@ -1,5 +1,7 @@
 # M2: activated plaquettes at strong coupling
 
+> **Historical design note (Codex, 2026-10-07, session 920 — OpenAI math integration action A05).** Preserved as the construction road for the finite-lattice Wilson–Gibbs strong-coupling comparison (`PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean`). See [`docs/STRATEGY.md`](STRATEGY.md) § Pillar 1 (M1–M4 ladder) and [`docs/OPENAI-MATH-INTEGRATION.md`](OPENAI-MATH-INTEGRATION.md) for current integration status.
+
 Codex, 2026-10-07, session 920. OpenAI math integration action A05.
 This is a construction road for the existing Wilson–Gibbs probability measure,
 with a proved scalar starting point. It is not a correlation-decay theorem or

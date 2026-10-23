@@ -120,7 +120,7 @@ PhysProof/
 │   │   │   └── QuantumInfoBridge.lean          # Bridge to Lean-QuantumInfo: CPTP, SSA (Phase 6D)
 │   │   ├── Awareness/
 │   │   │   ├── Core.lean                       # PhysicalAwareSystem, A1-A4 predicates, IsAware (Phase 10)
-│   │   │   └── PhysProof.lean                  # physproofSystem instance + 4 axioms + _unconditional sorry (Phase 10)
+│   │   │   └── PhysProof.lean                  # physproofSystem instance + A1-A4 theorems (retired s314/s340) + proved _unconditional (s258; 0 axioms, 0 sorrys) (Phase 10)
 │   │   ├── ComputableAnalysis/
 │   │   │   ├── ComputableReal.lean             # Computable real numbers, arithmetic (Phase 7)
 │   │   │   ├── CertifiedApproximation.lean     # Certified approximation framework (Phase 7)
@@ -470,15 +470,17 @@ CausalSet, FaithfulEmbedding, BenincasaDowkerAction, ClassicalSequentialGrowth, 
 9D: GrandUnification capstone.
 Note: AnomalyMatching ('t Hooft UV/IR) planned but not yet created.
 
-### Phase 10: AWARENESS — The Participatory Proof (2 files, session 257)
+### Phase 10: AWARENESS — The Participatory Proof (2 core files + companions, session 257)
 Meta-reflection pillar. `Foundations/Awareness/Core.lean` defines the four
 paper conditions (A1 alphabetization closure, A2 thermodynamic grounding,
 A3 honest self-accounting, A4 empirical coupling) and their conjunction
 `IsAware`. `Foundations/Awareness/PhysProof.lean` carries `physproofSystem`
-(the instance), four instance-specific axioms with named retirement paths,
-the conditional capstone `physproof_isAware`, and the honest
-`physproof_isAware_unconditional` sorry companion per the session-247
-pattern. Anchors the paper at `Papers/awareness/` (published April 2026,
+(the instance), the four A1–A4 theorems (retired from instance-specific
+axioms to stub-witness theorems in sessions 314 and 340, with A4 grounded
+over a 9-entry PDG 2024 / CODATA 2022 benchmark in `Empirical.lean`, s612),
+the genuine capstone `physproof_isAware` (since s340), and
+`physproof_isAware_unconditional` (closed genuine and sorry-free in s258;
+the file has 0 axioms and 0 sorrys). Anchors the paper at `Papers/awareness/` (published April 2026,
 live at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness)).
 Entails no phenomenal property and claims no rank on a consciousness
 scale (paper V4.0 retired the earlier "strictly weaker" wording; only
@@ -491,10 +493,12 @@ Dashboard structure (navigation, status bar, node-inspect panel, live feed,
 deploy pipeline) is documented in **[docs/DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)**
 — the authoritative reference. Orienting summary only:
 
-- Two header nav views: **Graph** (`/`, dependency graph) and **Live**
-  (`/live`, session activity feed). The legacy `/paradigm` and `/learn`
-  routes were retired (views removed s156) and 301-redirect to `/`; the
-  `/api/paradigm` data endpoint remains, feeding the paradigm stats overlay.
+- Two primary header nav views: **Graph** (`/`, dependency graph) and **Live**
+  (`/live`, session activity feed), plus secondary/research routes (`/audit`,
+  `/heartbeats`, `/art`, `/sessions`, `/blueprint`, `/papers`, `/collaborate`,
+  `/axiom-simulator`, `/theophyseval`, and the paper routes). The legacy
+  `/paradigm`, `/learn`, and `/api/paradigm` endpoints were completely removed
+  (s156+) and return `404`.
 - Clicking a graph node opens a detail panel (meta line, integrity/health
   grade, dependencies, open sorrys, references, proof replay, critical path,
   experimental evidence, …). Field-by-field breakdown lives in the guide.
