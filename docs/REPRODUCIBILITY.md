@@ -96,11 +96,17 @@ unsandboxed fallback. The runner holds `.lake-build.lock` with a bounded wait,
 copies the recorded source files and exact clean dependency sources into a fresh
 `rebuild/` directory, and invokes `lake-build.sh --offline --no-cache` there.
 Project and dependency `.lake` trees, compiled configuration, `.olean` files,
-trace/hash sidecars and downloaded caches are never copied. Lake receives a
+cache trace/hash sidecars and downloaded caches are never copied. Tracked
+historical compiled artifacts (for example, old `.olean` evidence under `META`)
+are omitted from the private tree and individually recorded with their original
+hashes; the originals still participate in the unchanged-input check. Other
+tracked inputs, including ProofWidgets JavaScript and its tracked trace, remain
+part of the copied source snapshot. A build that genuinely needs an omitted
+precompiled artifact must fail rather than silently importing it. Lake receives a
 recorded `--packages` mapping from each verified pinned revision to its copied
 source directory, so it does not need copied Git metadata or network access.
 The original manifest bytes are preserved. The sandbox disables
-network access and the artifact cache, gives the build two Lean threads, mounts
+network access and the artifact cache, gives the build two Lean threads by default, mounts
 source files read-only and permits writes only to fresh `.lake` directories.
 This rebuilds the selected modules' complete import closure, which can be much
 larger than the named theorem closure. Mathlib-heavy selections can take a long
@@ -123,7 +129,8 @@ receipt also records the verification runner's hash.
 Default runs require a clean checkout. `--allow-dirty` explicitly produces a
 working-tree snapshot receipt with `commit_bound: false`; it cannot certify the
 recorded commit's bytes. `--timeout` bounds each subprocess (default 7200 seconds)
-and `--lock-timeout` bounds the build-lock wait.
+and `--lock-timeout` bounds the build-lock wait. `--threads` accepts a positive
+Lean thread count, defaults to 2, and records the requested value in the receipt.
 
 This establishes acceptance of the retained selected closures after a fresh
 rebuild of their selected module import closure. It trusts the installed Lean

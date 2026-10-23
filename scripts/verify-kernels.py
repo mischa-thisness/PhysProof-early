@@ -116,13 +116,16 @@ def artifact_snapshot(root):
 def copy_sources(source, destination, snapshot):
     """Copy only recorded source inputs; never carry cache metadata or compiled code."""
     destination.mkdir(parents=True, exist_ok=True)
+    omitted = {}
     for rel, expected in snapshot["files"].items():
         path = Path(rel)
         if path.is_absolute() or ".." in path.parts or any(p in (".lake", ".git") for p in path.parts):
             raise ValueError(f"Unsupported source path: {rel}")
-        if path.suffix in (".olean", ".ilean", ".so", ".o", ".a") or ".olean." in path.name:
-            raise ValueError(f"Compiled artifact cannot be a rebuild source: {rel}")
         if expected is None:
+            continue
+        if (path.suffix in (".olean", ".ilean", ".so", ".o", ".a")
+                or any(part in path.name for part in (".olean.", ".ilean."))):
+            omitted[rel] = expected
             continue
         target = destination / rel
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -132,6 +135,7 @@ def copy_sources(source, destination, snapshot):
             shutil.copy2(source / rel, target)
             if sha(target) != expected:
                 raise ValueError(f"Source changed while copying: {rel}")
+    return omitted
 
 
 @contextlib.contextmanager
@@ -140,14 +144,14 @@ def private_sources(root, output, snapshot, dependency_rows, receipt):
     # Retained for inspection; CI archives should exclude this potentially large tree.
     private = output / "rebuild"
     private.mkdir()
-    copy_sources(root, private, snapshot)
+    receipt["omitted_compiled_inputs"] = {".": copy_sources(root, private, snapshot)}
     (private / ".lake/packages").mkdir(parents=True)
     receipt["dependency_sources"] = {}
     for dependency in dependency_rows:
         rel = dependency["directory"]
         dep_snapshot = source_snapshot(root / rel)
         receipt["dependency_sources"][rel] = dep_snapshot
-        copy_sources(root / rel, private / rel, dep_snapshot)
+        receipt["omitted_compiled_inputs"][rel] = copy_sources(root / rel, private / rel, dep_snapshot)
         (private / rel / ".lake").mkdir()
     entries = []
     manifest = json.loads((root / "lake-manifest.json").read_text())
@@ -217,14 +221,14 @@ def toolchain(root):
                           "binaries": {n: {"path": str(p), "sha256": sha(p)} for n, p in bins.items()}}
 
 
-def clean_env(prefix, bwrap):
+def clean_env(prefix, bwrap, threads=2):
     # In particular, never inherit LAKE_CHECK_EXPORT, LEAN_PATH or LD_PRELOAD.
     return {"PATH": f"{prefix / 'bin'}:/usr/bin:/bin", "HOME": "/tmp",
             "LANG": "C.UTF-8", "LEAN_ABORT_ON_PANIC": "1", "COMPARATOR_BWRAP": str(bwrap),
-            "LAKE_ARTIFACT_CACHE": "false", "LAKE_NO_CACHE": "1", "LEAN_NUM_THREADS": "2"}
+            "LAKE_ARTIFACT_CACHE": "false", "LAKE_NO_CACHE": "1", "LEAN_NUM_THREADS": str(threads)}
 
 
-def sandbox(root, prefix, bwrap, command, writable_lake=False, package_dirs=()):
+def sandbox(root, prefix, bwrap, command, writable_lake=False, package_dirs=(), threads=2):
     args = [str(bwrap), "--ro-bind", "/", "/", "--tmpfs", "/home", "--tmpfs", "/root",
             "--tmpfs", "/run", "--tmpfs", "/var", "--tmpfs", "/tmp", "--dir", "/tmp/home",
             "--dev", "/dev", "--proc", "/proc", "--clearenv",
@@ -234,7 +238,7 @@ def sandbox(root, prefix, bwrap, command, writable_lake=False, package_dirs=()):
                  "--ro-bind", str(root / ".lake/packages"), str(root / ".lake/packages")]
         for rel in package_dirs:
             args += ["--bind", str(root / rel / ".lake"), str(root / rel / ".lake")]
-    env = clean_env(prefix, bwrap) | {"HOME": "/tmp/home", "LAKE_NO_LOCK": "1",
+    env = clean_env(prefix, bwrap, threads) | {"HOME": "/tmp/home", "LAKE_NO_LOCK": "1",
           "LAKE_NO_EMIT": "1", "LAKE_QUIET": "1", "LAKE_BUILD_LOG": "/tmp/rebuild.log"}
     for key, value in env.items():
         args += ["--setenv", key, value]
@@ -314,7 +318,7 @@ def checker_verdict(log):
     return result
 
 
-def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=False):
+def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=False, threads=2):
     if output == root or root in output.parents:
         raise ValueError("Receipt directory must be outside the checkout")
     output.mkdir(parents=True, exist_ok=False)
@@ -322,10 +326,12 @@ def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=F
                "scope": "Only the explicitly selected theorem dependency closures; not the entire project",
                "source_binding": "Fresh private rebuild of selected module import closures from recorded sources; no project or dependency build caches",
                "trust_boundary": "Installed Lean compiler, runtime and standard-library artifacts; source-controlled build logic and exporter; host sandbox implementation",
-               "resources": {"subprocess_timeout_seconds": timeout, "lean_num_threads": 2,
+               "resources": {"subprocess_timeout_seconds": timeout, "lean_num_threads": threads,
                              "lock_timeout_seconds": lock_timeout, "network": False, "artifact_cache": False},
                "sandbox": True, "required_checkers": CHECKERS, "platform": platform.platform()}
     try:
+        if type(threads) is not int or threads < 1:
+            raise ValueError("Threads must be a positive integer")
         with build_lock(root, lock_timeout):
             runner = Path(__file__).resolve()
             receipt["runner"] = {"path": str(runner), "sha256": sha(runner)}
@@ -340,14 +346,14 @@ def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=F
             receipt["dependencies"] = dependencies(root)
             prefix, bins, receipt["toolchain"] = toolchain(root)
             receipt["trusted_toolchain_files"] = trusted_toolchain(prefix)
-            env = clean_env(prefix, bins["bwrap"])
+            env = clean_env(prefix, bins["bwrap"], threads)
             with private_sources(root, output, receipt["source_before"], receipt["dependencies"], receipt) as private:
                 commands = [
                     ("rebuild", sandbox(private, prefix, bins["bwrap"],
                         ["/bin/bash", "scripts/lake-build.sh", "--offline", "--no-cache", "--packages=.kernel-packages.json", *data["modules"]],
-                        True, receipt["dependency_sources"]), False),
+                        True, receipt["dependency_sources"], threads), False),
                     ("export", sandbox(private, prefix, bins["bwrap"],
-                        [str(bins["lake"]), "--offline", "--packages=.kernel-packages.json", "env", str(bins["leanexport"]), *data["modules"], "--", *data["theorems"]]), True),
+                        [str(bins["lake"]), "--offline", "--packages=.kernel-packages.json", "env", str(bins["leanexport"]), *data["modules"], "--", *data["theorems"]], threads=threads), True),
                     ("paranoid", [str(bins["lake"]), "check", "--paranoid", f"--from-export={output / 'selected.ndjson'}"], False),
                 ]
                 for name, command, exporting in commands:
@@ -372,6 +378,8 @@ def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=F
                 snapshots = {".": receipt["source_before"], **receipt["dependency_sources"]}
                 for directory, snapshot in snapshots.items():
                     for rel, expected in snapshot["files"].items():
+                        if rel in receipt["omitted_compiled_inputs"][directory]:
+                            continue
                         path = private / directory / rel
                         actual = ({"symlink": os.readlink(path)} if path.is_symlink()
                                   else sha(path) if path.is_file() else None)
@@ -408,12 +416,15 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--timeout", type=float, default=7200, help="positive seconds per subprocess (default: 7200)")
     parser.add_argument("--lock-timeout", type=float, default=600, help="nonnegative seconds")
+    parser.add_argument("--threads", type=int, default=2, help="positive Lean thread count (default: 2)")
     parser.add_argument("--allow-dirty", action="store_true", help="record working-tree hashes; never claim commit-bound evidence")
     args = parser.parse_args()
     if not math.isfinite(args.timeout) or not math.isfinite(args.lock_timeout) or args.timeout <= 0 or args.lock_timeout < 0:
         parser.error("Timeout must be positive; lock timeout must be nonnegative")
+    if args.threads < 1:
+        parser.error("Threads must be a positive integer")
     return 0 if verify(args.root.resolve(), args.manifest.resolve(), args.output.resolve(),
-                       args.timeout, args.lock_timeout, args.allow_dirty)["passed"] else 1
+                       args.timeout, args.lock_timeout, args.allow_dirty, args.threads)["passed"] else 1
 
 
 if __name__ == "__main__":

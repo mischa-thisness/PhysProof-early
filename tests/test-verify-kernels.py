@@ -99,6 +99,7 @@ class ReceiptTests(unittest.TestCase):
         ]
         self.mocks = [p.start() for p in self.patches]
         self.mode = "ok"
+        self.threads = 2
 
     def tearDown(self):
         for p in reversed(self.patches):
@@ -108,6 +109,7 @@ class ReceiptTests(unittest.TestCase):
     @contextlib.contextmanager
     def private(self, root, output, snapshot, dependencies, receipt):
         receipt["dependency_sources"] = {}
+        receipt["omitted_compiled_inputs"] = {".": {}}
         overrides = root / ".kernel-packages.json"
         overrides.write_text("{}")
         receipt["package_overrides"] = {"sha256": verify.sha(overrides)}
@@ -116,7 +118,9 @@ class ReceiptTests(unittest.TestCase):
     def stage(self, name, command, root, output, env, timeout, export=False):
         log = output / f"{name}.log"
         code = 0
+        self.assertEqual(env["LEAN_NUM_THREADS"], str(self.threads))
         if name == "rebuild":
+            self.assertEqual(command[command.index("LEAN_NUM_THREADS") + 1], str(self.threads))
             self.assertNotIn("--no-build", command)
             self.assertIn("--no-cache", command)
             self.assertIn("LAKE_ARTIFACT_CACHE", command)
@@ -151,6 +155,7 @@ class ReceiptTests(unittest.TestCase):
 
     def run_case(self, mode="ok", **kwargs):
         self.mode = mode
+        self.threads = kwargs.get("threads", 2)
         with patch.object(verify, "run_stage", side_effect=self.stage):
             receipt = verify.verify(self.root, self.manifest, self.base / "receipt", **kwargs)
         stored = json.loads((self.base / "receipt/receipt.json").read_text())
@@ -167,6 +172,14 @@ class ReceiptTests(unittest.TestCase):
         self.assertEqual(row["manifest"]["theorems"], ["Fixture.result"])
         self.assertEqual(set(row["checker_acceptance"]), set(verify.CHECKERS))
         self.assertIn("not the entire project", row["scope"])
+
+    def test_positive_threads_are_explicit_and_recorded(self):
+        row = self.run_case(threads=6)
+        self.assertTrue(row["passed"])
+        self.assertEqual(row["resources"]["lean_num_threads"], 6)
+
+    def test_nonpositive_threads_fail_before_running(self):
+        self.assertFalse(self.run_case(threads=0)["passed"])
 
     def test_private_source_mutation_fails(self):
         self.assertFalse(self.run_case("mutated-private-source")["passed"])
@@ -237,14 +250,34 @@ class PrivateRebuildTests(unittest.TestCase):
                 self.assertEqual(list((private / ".lake").rglob("*.trace")), [])
             self.assertTrue((output / "rebuild/Fixture.lean").is_file())
 
-    def test_copy_rejects_changed_source_and_tracked_binary(self):
+    def test_copy_rejects_changed_source(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "Fixture.lean").write_text("changed")
             with self.assertRaisesRegex(ValueError, "Source changed"):
                 verify.copy_sources(root, root / "copy", {"files": {"Fixture.lean": "wrong hash"}})
-            with self.assertRaisesRegex(ValueError, "Compiled artifact"):
-                verify.copy_sources(root, root / "copy", {"files": {"Fixture.olean": "hash"}})
+
+    def test_tracked_historical_compiled_artifacts_are_recorded_but_not_copied(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, output = Path(td) / "source", Path(td) / "receipt"
+            (root / "META").mkdir(parents=True)
+            (root / "widget/js").mkdir(parents=True)
+            output.mkdir()
+            (root / "lake-manifest.json").write_text('{"packages": []}')
+            names = ["META/old.olean", "META/old.olean.hash", "META/old.ilean", "META/old.o"]
+            retained = ["widget/js/lake.trace", "widget/js/index.js"]
+            for name in names + retained:
+                (root / name).write_text("preserved historical bytes")
+            snapshot = {"files": {name: verify.sha(root / name) for name in names + retained}}
+            receipt = {}
+            with verify.private_sources(root, output, snapshot, [], receipt) as private:
+                self.assertEqual(receipt["omitted_compiled_inputs"],
+                                 {".": {name: snapshot["files"][name] for name in names}})
+                for name in names:
+                    self.assertFalse((private / name).exists())
+                    self.assertEqual(verify.sha(root / name), snapshot["files"][name])
+                for name in retained:
+                    self.assertEqual(verify.sha(private / name), snapshot["files"][name])
 
 
 class ProcessTests(unittest.TestCase):
