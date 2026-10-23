@@ -107,3 +107,28 @@ itself is insufficient. For sprinkling, establish the subregion Poisson law
 and disjoint-region independence before building compatible infinite regions.
 Keep the OS repair decision in force: specify reflection positivity,
 clustering, and nondegenerate mass-gap controls before migrating consumers.
+
+
+## In plain language
+
+Turn a marked cube halfway around one axis, then cycle its three axes.
+Reversing these two moves can send the same marked arrow in the opposite
+direction. The octonion proof makes that difference exact: two permitted
+moves preserve multiplication, yet their order changes the answer. This is
+one property the complete G₂ construction needs, not that whole construction.
+
+The Poisson model is like drawing a random number of raindrops and placing
+them independently on a tray. A marked patch gets its share on average. We
+proved that average from the actual sampling law. We have not yet proved
+that disjoint patches have independent counts or built an infinite tray.
+
+Analogy confidence: 85/100
+
+Breaks down where: the cube depicts only the selected quaternion-coordinate
+action, not all eight octonion coordinates or the full exceptional group.
+Physical raindrops need not be independent, and the formal count still
+retains repeated positions. These are intuitions for the proved components,
+not additional physical assumptions.
+
+This section was appended during the session-1013 editorial closeout repair;
+all previously committed journal text is preserved.
