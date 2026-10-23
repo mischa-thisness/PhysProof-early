@@ -1,0 +1,158 @@
+{
+  "base": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "method": "all PhysProof/**/*.lean, nested comments and strings removed, exact identifier token matches",
+  "references": [
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 561,
+      "names": [
+        "spectralPVM_exists_axiom"
+      ],
+      "code": "private axiom spectralPVM_exists_axiom (T : BoundedSelfAdjoint H) :"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 576,
+      "names": [
+        "spectralPVM_exists"
+      ],
+      "code": "private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) :"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 581,
+      "names": [
+        "spectralPVM_exists_axiom"
+      ],
+      "code": "spectralPVM_exists_axiom T"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 588,
+      "names": [
+        "spectralPVM"
+      ],
+      "code": "noncomputable def spectralPVM (T : BoundedSelfAdjoint H) :"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 590,
+      "names": [
+        "spectralPVM_exists"
+      ],
+      "code": "(spectralPVM_exists T).choose"
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 2499,
+      "names": [
+        "spectralPVM_exists"
+      ],
+      "code": "assert_no_sorry spectralPVM_exists"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 116,
+      "names": [
+        "spectralPVM"
+      ],
+      "code": "assert_uses_axiom_matching spectralPVM uses"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
+      "line": 296,
+      "names": [
+        "spectralPVM"
+      ],
+      "code": "#print axioms spectralPVM"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 343,
+      "names": [
+        "constructSpectralPVM"
+      ],
+      "code": "private def constructSpectralPVM (T : UnboundedOperator H)"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 345,
+      "names": [
+        "spectralPVM"
+      ],
+      "code": "pushforwardPVM (spectralPVM (boundedTransform T hsa))"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 969,
+      "names": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
+      ],
+      "code": "theorem constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 975,
+      "names": [
+        "constructSpectralPVM"
+      ],
+      "code": "x (((constructSpectralPVM T hsa).proj"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 981,
+      "names": [
+        "spectralPVM"
+      ],
+      "code": "exact pushforward_secondMoment_set_eq_univ (spectralPVM (boundedTransform T\u2080 hsa\u2080))"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 983,
+      "names": [
+        "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
+      ],
+      "code": "assert_no_sorry constructSpectralPVM_domain_scalarMeasure_axiom_yields_false"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1008,
+      "names": [
+        "domain_secondMoment_characterisation_yields_false"
+      ],
+      "code": "theorem domain_secondMoment_characterisation_yields_false"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1023,
+      "names": [
+        "domain_secondMoment_characterisation_yields_false"
+      ],
+      "code": "assert_no_sorry domain_secondMoment_characterisation_yields_false"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1024,
+      "names": [
+        "domain_secondMoment_characterisation_yields_false"
+      ],
+      "code": "assert_pure_kernel domain_secondMoment_characterisation_yields_false"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1983,
+      "names": [
+        "domain_secondMoment_characterisation_yields_false"
+      ],
+      "code": "assert_no_sorry domain_secondMoment_characterisation_yields_false"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1984,
+      "names": [
+        "domain_secondMoment_characterisation_yields_false"
+      ],
+      "code": "assert_pure_kernel domain_secondMoment_characterisation_yields_false"
+    }
+  ]
+}
