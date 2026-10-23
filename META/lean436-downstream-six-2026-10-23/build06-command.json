@@ -1,0 +1,38 @@
+{
+  "cwd": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/scripts/lake-build.sh",
+    "PhysProof.Geometry.FiberBundle.Curvature",
+    "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+    "PhysProof.Analysis.Measure.MinlosSupport",
+    "PhysProof.Analysis.Measure.CylindricalExtension",
+    "PhysProof.Analysis.UnboundedOperator.HilleYosida",
+    "PhysProof.Physics.Classical.Hamiltonian"
+  ],
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_BUILD_LOG": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-downstream-six-2026-10-23/build06-all6.log"
+  },
+  "started_at": "2026-10-23T23:49:31.616189+00:00",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/Curvature.lean": "32f885455c80c7a402cf961be30d1887feac753f6d050ff8815df1758fe355f8",
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean": "47987713ba488393b6d7b1be4c918e9eadbd6ee76ec783711ba46bfbc5ac27d7",
+    "PhysProof/Analysis/Measure/MinlosSupport.lean": "12eab952dcc011cd4a4cf236c5d905a3af9299c4a003dec59e9c6136f8e92626",
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": "c3f59f416bfeabdb734a55bf02f5b67e027c82c002348433e4dd3ae67467ed47",
+    "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean": "c35a4d0e4221ae4c860b9c13bdab7ffbdc9aafcf8a0dbb984ec4a24e32b218cb",
+    "PhysProof/Physics/Classical/Hamiltonian.lean": "95936245a6e94d193613253a46b986e82a0e268a5c541873da954ffb92569e5e",
+    "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": "c946719f3c8b0639deb1b3600d7c245c979f2d02c262f8cb086fe988c653cf27",
+    "PhysProof/Physics/Classical/Lagrangian.lean": "4fc3697475749c5a46d340a44e209c47809f7e81cb85d90075b05e62e533d0bd",
+    "PhysProof/Analysis/Matrix/DeterminantDerivative.lean": "1eda614be6060a5c17084747fe9f2a404f0df00c8900d352edc45c7b49ec93fb",
+    "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean": "d56fa193a00cdbd83bde7b416f9de8f09b06f4868493278be269c0449590ca47"
+  },
+  "exit_code": 0,
+  "completed_at": "2026-10-23T23:50:34.331000+00:00",
+  "inputs_unchanged": true
+}
