@@ -1,0 +1,39 @@
+{
+  "checked_utc": "2026-10-23T03:18:56.396646+00:00",
+  "source_sha256": "281094972e6920b05129b1c27af9a3d59fc167ff672a0b2f028e34b8d773c685",
+  "browser_run": false,
+  "network_run": false,
+  "lean_build": false,
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "META/scalar-spectral-browser-check-2026-10-22/scalar-spectral-browser-check.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "META/scalar-spectral-browser-check-2026-10-22/scalar-spectral-browser-check.cjs",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS structural controls: configuration, target kinds, closure equality, and negative cases.\nNo browser, network, Lean build, deployment or publication was tested.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
