@@ -245,6 +245,20 @@ else
         echo "  ❌ FAIL: /atlas did not return the Proof Atlas shell (${#ATLAS_HTML_SMOKE} bytes)"
         SMOKE_OK=false
     fi
+
+    # The PhysProof-Argon 3D client rides on the same Worker too (the /argon
+    # shell plus the /argon.js bundle, dashboard/src/argon/). A missing route
+    # or an empty bundle must fail here, not after the deploy.
+    ARGON_HTML_SMOKE=$(curl -sf --max-time 60 "http://localhost:$SMOKE_PORT/argon" 2>/dev/null || echo "")
+    if [[ "$ARGON_HTML_SMOKE" != *"<!DOCTYPE html>"* ]] || [[ "$ARGON_HTML_SMOKE" != *"/argon.js"* ]]; then
+        echo "  ❌ FAIL: /argon did not return the Argon shell (${#ARGON_HTML_SMOKE} bytes)"
+        SMOKE_OK=false
+    fi
+    ARGON_JS_BYTES=$(curl -sf --max-time 60 "http://localhost:$SMOKE_PORT/argon.js" 2>/dev/null | wc -c)
+    if [ "${ARGON_JS_BYTES:-0}" -lt 100000 ]; then
+        echo "  ❌ FAIL: /argon.js returned ${ARGON_JS_BYTES:-0} bytes (expected the Argon client bundle)"
+        SMOKE_OK=false
+    fi
 fi
 
 # Tear down
