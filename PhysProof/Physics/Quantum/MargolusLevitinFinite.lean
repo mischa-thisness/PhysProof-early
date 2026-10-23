@@ -7,7 +7,7 @@ difficulty: medium
 blocks: quantum_speed_limit_test
 blockedBy:
 desc: Derives the mean-energy action bound πℏ/2 ≤ <E>t for every normalized finite complex state with nonnegative fixed spectral energies, positive ℏ, nonnegative time and orthogonal evolved state. Verifies norm preservation, the coordinate Schrödinger equation and an attaining two-level state.
-relevance: Connects the Margolus-Levitin coefficient to concrete finite Hilbert-space evolution and a sharp witness. The general-carrier bound became a theorem on 2026-10-22 (margolus_levitin_action_lower_bound_axiom, historical name retained, proved from a spectral probability measure); this finite-spectrum result is a separate derivation. No apparatus measurement or infinite-dimensional extension is claimed.
+relevance: Connects the Margolus-Levitin coefficient to concrete finite Hilbert-space evolution and a sharp witness. The older general-carrier axiom remains unresolved; no apparatus measurement or infinite-dimensional extension is claimed.
 ref: Margolus and Levitin, Physica D 120 (1998), 188-195, equations 6-11
 url: https://arxiv.org/abs/quant-ph/9710043
 integrity: 100
@@ -38,11 +38,8 @@ import PhysProof.Util.AssertPureKernel
 The energies are measured above a lower spectral bound and the probabilities
 are normalized. Orthogonality is the vanishing of the actual complex spectral
 overlap. We derive the mean-energy action bound, including its sharp two-level
-instance, without the project's `OrthogonalizingEvolution` carrier. The bound over
-that carrier was itself proved on 2026-10-22 from a spectral probability measure
-(`Analysis/MargolusLevitinBound.lean`; the historical name
-`margolus_levitin_action_lower_bound_axiom` is retained); this finite-spectrum
-result is a separate derivation and retires nothing by itself.
+instance, without the project's opaque `OrthogonalizingEvolution` predicate.
+This finite-spectrum result does not retire the axiom over that opaque carrier.
 
 Reference: Margolus and Levitin, Physica D 120 (1998), 188–195, §2.1,
 https://arxiv.org/html/quant-ph/9710043v2 (equations 6–11).
