@@ -15,10 +15,22 @@ META = Path(__file__).resolve().parent
 ROOT = META.parents[1]
 os.environ['PHYSPROOF_ROOT'] = str(ROOT)
 sys.path.insert(0, str(ROOT / 'scripts'))
+binding = json.loads((META / 'compression-proposal.json').read_text())
+original = ROOT / 'scripts/build-proof-atlas.py'
+original_hash = hashlib.sha256(original.read_bytes()).hexdigest()
+candidate = META / 'scratch/build-proof-atlas-proposal.py'
+candidate.parent.mkdir(exist_ok=True)
+if original_hash == binding['proposal_sha256']:
+    candidate.write_bytes(original.read_bytes())
+else:
+    assert original_hash == binding['current_source_sha256'], 'Producer changed; rebase and review the proposal'
+    subprocess.run(['patch', '--silent', '--output', str(candidate), str(original),
+                    str(META / 'atlas-compression-proposal.patch')], check=True)
+assert hashlib.sha256(candidate.read_bytes()).hexdigest() == binding['proposal_sha256']
 proposal = types.ModuleType('atlas_compression_proposal')
 proposal.__file__ = str(ROOT / 'scripts/build-proof-atlas.py')
 sys.modules[proposal.__name__] = proposal
-code = (META / 'scratch/build-proof-atlas-proposal.py').read_text()
+code = candidate.read_text()
 exec(compile(code, proposal.__file__, 'exec'), proposal.__dict__)
 spec = importlib.util.spec_from_file_location('compression_tests', ROOT / 'scripts/tests/test_atlas_compression.py')
 tests = importlib.util.module_from_spec(spec)
