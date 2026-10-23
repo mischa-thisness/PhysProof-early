@@ -858,6 +858,66 @@ theorem gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_der
 #check gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived
 assert_pure_kernel gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived
 
+/-- **Joint `(c M_X, c² α_GUT)` and `(c⁵ M_X, c⁴ m_p)` invariance of `protonLifetime_from_gut` and Super-K channel sum-to-difference ratio (`299 / 181`) match proton decay bounds.**
+    Proves that `protonLifetime_from_gut (c * M_X) (c ^ 2 * α_GUT) m_p = protonLifetime_from_gut M_X α_GUT m_p`
+    and `protonLifetime_from_gut (c ^ 5 * M_X) α_GUT (c ^ 4 * m_p) = protonLifetime_from_gut M_X α_GUT m_p`
+    for `c ≠ 0`, and pins `(τ(e⁺π⁰) + τ(ν̄K⁺)) / (τ(e⁺π⁰) - τ(ν̄K⁺)) = 299 / 181` with
+    `4 * τ(ν̄K⁺) < τ(e⁺π⁰) < 5 * τ(ν̄K⁺)` alongside `ProtonStabilityTest` consistency. -/
+theorem gut_s1002_joint_scale_coupling_invariance_and_superk_harmonic_bounds_matches_derived :
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut (c * M_X) (c ^ 2 * α_GUT) m_p =
+        protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (∀ c M_X α_GUT m_p : ℝ, c ≠ 0 →
+      protonLifetime_from_gut (c ^ 5 * M_X) α_GUT (c ^ 4 * m_p) =
+        protonLifetime_from_gut M_X α_GUT m_p) ∧
+    (proton_lifetime_limit.value + proton_lifetime_nuK_limit.value) /
+      (proton_lifetime_limit.value - proton_lifetime_nuK_limit.value) = 299 / 181 ∧
+    4 * proton_lifetime_nuK_limit.value < proton_lifetime_limit.value ∧
+    proton_lifetime_limit.value < 5 * proton_lifetime_nuK_limit.value ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) := by
+  refine ⟨?_, ?_,
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          by norm_num [proton_lifetime_limit, proton_lifetime_nuK_limit],
+          protonStabilityTest_consistent⟩
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+  · intro c M_X α_GUT m_p hc
+    unfold protonLifetime_from_gut
+    field_simp [hc]
+
+#check gut_s1002_joint_scale_coupling_invariance_and_superk_harmonic_bounds_matches_derived
+assert_pure_kernel gut_s1002_joint_scale_coupling_invariance_and_superk_harmonic_bounds_matches_derived
+
+/-- **Weinberg tangent-squared ratio (`tan²θ_W = (3/5)(α₂⁻¹/α₁⁻¹)`), `3 / 5` GUT ratio, `M_Z` ratio (`23121 / 76879`), and PDG 1σ window slacks match electroweak running.**
+    Proves that `weinbergAngle_running α1_inv α2_inv / (1 - weinbergAngle_running α1_inv α2_inv) = (3 / 5) * (α2_inv / α1_inv)`
+    when `5 * α1_inv + 3 * α2_inv ≠ 0` and `α1_inv ≠ 0`, evaluates `weinbergAngle_GUT / (1 - weinbergAngle_GUT) = 3 / 5`
+    and `weak_mixing_angle_pdg.value / (1 - weak_mixing_angle_pdg.value) = 23121 / 76879`, and pins the
+    1σ interior window slacks (`17 / 100000` lower, `3 / 4000` upper) inside `[0.231, 0.232]`. -/
+theorem gut_s1002_weinberg_tangent_squared_ratio_and_pdg_window_slacks_matches_derived :
+    (∀ α1_inv α2_inv : ℝ, 5 * α1_inv + 3 * α2_inv ≠ 0 → α1_inv ≠ 0 →
+      weinbergAngle_running α1_inv α2_inv / (1 - weinbergAngle_running α1_inv α2_inv) =
+        (3 / 5) * (α2_inv / α1_inv)) ∧
+    weinbergAngle_GUT / (1 - weinbergAngle_GUT) = 3 / 5 ∧
+    weak_mixing_angle_pdg.value / (1 - weak_mixing_angle_pdg.value) = 23121 / 76879 ∧
+    (weak_mixing_angle_pdg.value - weak_mixing_angle_pdg.uncertainty) - 231 / 1000 = 17 / 100000 ∧
+    232 / 1000 - (weak_mixing_angle_pdg.value + weak_mixing_angle_pdg.uncertainty) = 3 / 4000 ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) := by
+  refine ⟨?_,
+          by norm_num [weinbergAngle_GUT],
+          by norm_num [weak_mixing_angle_pdg],
+          by norm_num [weak_mixing_angle_pdg],
+          by norm_num [weak_mixing_angle_pdg],
+          weakMixingAngleTest_consistent⟩
+  intro α1_inv α2_inv hsum hα1
+  unfold weinbergAngle_running
+  field_simp [hsum, hα1]
+  ring
+
+#check gut_s1002_weinberg_tangent_squared_ratio_and_pdg_window_slacks_matches_derived
+assert_pure_kernel gut_s1002_weinberg_tangent_squared_ratio_and_pdg_window_slacks_matches_derived
+
 end PhysProof
 
 -- ============================================================

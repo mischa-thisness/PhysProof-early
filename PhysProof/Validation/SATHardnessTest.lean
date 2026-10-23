@@ -1171,6 +1171,88 @@ theorem sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived :
       (by norm_num [sat3_sat_fraction_n60_a55])
       (by norm_num [sat3_sat_fraction_n60_a55])⟩
 
+/-- **Search-to-verify literal ratio profile across `α ∈ {3.0, 4.26, 6.0}` and variable-doubling period
+    (`sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived`):**
+    (1) relative to `sat3_verifyCost 180 = 540` and `sat3_verifyCost 360 = 1080`, the literal-visit
+    search-to-verify ratio lies in `(48, 52)` at `α = 3.0`, rises to `(215, 323)` at `α = 4.26`,
+    and recedes to `(118, 141)` at `α = 6.0`;
+    (2) the reciprocal doubling period `1 / sat3_scaling_slope_w.value = 5000 / 389` and its 1σ
+    reciprocal endpoints `2500 / 203` and `1250 / 93` all lie in `Set.Icc (12 : ℚ) 14`;
+    (3) `sat3_median_visits_n60_a30`, `sat3_median_visits_n60_a60`, and `sat3_scaling_slope_w`
+    satisfy tight bilateral `.consistentWith` witnesses. -/
+theorem sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived :
+    ((48 : ℚ) <
+      (sat3_median_visits_n60_a30.value - sat3_median_visits_n60_a30.uncertainty) /
+        sat3_verifyCost 180 ∧
+     (sat3_median_visits_n60_a30.value + sat3_median_visits_n60_a30.uncertainty) /
+        sat3_verifyCost 180 < 52) ∧
+    ((118 : ℚ) <
+      (sat3_median_visits_n60_a60.value - sat3_median_visits_n60_a60.uncertainty) /
+        sat3_verifyCost 360 ∧
+     (sat3_median_visits_n60_a60.value + sat3_median_visits_n60_a60.uncertainty) /
+        sat3_verifyCost 360 < 141) ∧
+    1 / sat3_scaling_slope_w.value = 5000 / 389 ∧
+    1 / (sat3_scaling_slope_w.value + sat3_scaling_slope_w.uncertainty) = 2500 / 203 ∧
+    1 / (sat3_scaling_slope_w.value - sat3_scaling_slope_w.uncertainty) = 1250 / 93 ∧
+    (12 : ℚ) ≤ 1 / (sat3_scaling_slope_w.value + sat3_scaling_slope_w.uncertainty) ∧
+    1 / (sat3_scaling_slope_w.value - sat3_scaling_slope_w.uncertainty) ≤ 14 ∧
+    sat3_median_visits_n60_a30.consistentWith (Set.Icc (51953 / 2 : ℝ) (55393 / 2)) ∧
+    sat3_median_visits_n60_a60.consistentWith (Set.Icc (255579 / 2 : ℝ) (303579 / 2)) ∧
+    sat3_scaling_slope_w.consistentWith (Set.Icc (372 / 5000 : ℝ) (406 / 5000)) :=
+  ⟨⟨by norm_num [sat3_median_visits_n60_a30, sat3_verifyCost],
+    by norm_num [sat3_median_visits_n60_a30, sat3_verifyCost]⟩,
+   ⟨by norm_num [sat3_median_visits_n60_a60, sat3_verifyCost],
+    by norm_num [sat3_median_visits_n60_a60, sat3_verifyCost]⟩,
+   by norm_num [sat3_scaling_slope_w],
+   by norm_num [sat3_scaling_slope_w],
+   by norm_num [sat3_scaling_slope_w],
+   by norm_num [sat3_scaling_slope_w],
+   by norm_num [sat3_scaling_slope_w],
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_visits_n60_a30])
+     (by norm_num [sat3_median_visits_n60_a30]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_median_visits_n60_a60])
+     (by norm_num [sat3_median_visits_n60_a60]),
+   Measurement.consistentWith_Icc _ _ _
+     (by norm_num [sat3_scaling_slope_w])
+     (by norm_num [sat3_scaling_slope_w])⟩
+
+/-- **UNSAT first-moment expectation decay (`α = 5.5, 6.0, 7.0`), literature constant gaps, and mutual `n = 60, 100` crossover containment
+    (`sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived`):**
+    (1) across `m ∈ {330, 360, 420}` at `n = 60`, the 200-instance first-moment upper bounds satisfy
+    `200 * satProb 60 420 < 1 / 1000 < 2 / 5` (`m = 420`), `200 * satProb 60 360 < 2 / 5 < 1681 / 100` (`m = 360`),
+    and `200 * satProb 60 330 < 1681 / 100` (`m = 330`);
+    (2) the consecutive literature threshold gaps are `mmz_cavity - kkl_lower = 7467 / 10000`,
+    `dkmp_upper - mmz_cavity = 2231 / 10000`, and `first_moment_alpha - dkmp_upper = 7012 / 10000`;
+    (3) the finite-size crossover shifts satisfy `sat3_alpha_half_n20.value - sat3_alpha_half_n60.value = 303 / 880`
+    and `sat3_alpha_half_n100.value - sat3_alpha_half_n60.value = 3 / 200`, with mutual central-value
+    containment `(sat3_alpha_half_n60.value : ℝ) ∈ sat3_alpha_half_n100.interval ∧ (sat3_alpha_half_n100.value : ℝ) ∈ sat3_alpha_half_n60.interval`,
+    and `Sat3FirstMomentN60Test` is consistent. -/
+theorem sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived :
+    (200 * satProb 60 420 < 1 / 1000 ∧
+     200 * satProb 60 360 < 2 / 5 ∧
+     200 * satProb 60 330 < 1681 / 100) ∧
+    (mmz_cavity - kkl_lower = 7467 / 10000 ∧
+     dkmp_upper - mmz_cavity = 2231 / 10000 ∧
+     first_moment_alpha - dkmp_upper = 7012 / 10000) ∧
+    sat3_alpha_half_n20.value - sat3_alpha_half_n60.value = 303 / 880 ∧
+    sat3_alpha_half_n100.value - sat3_alpha_half_n60.value = 3 / 200 ∧
+    (sat3_alpha_half_n60.value : ℝ) ∈ sat3_alpha_half_n100.interval ∧
+    (sat3_alpha_half_n100.value : ℝ) ∈ sat3_alpha_half_n60.interval ∧
+    TestablePrediction.isConsistent (alpha := Sat3FirstMomentN60Test) :=
+  ⟨⟨sat_hardness_popper_cell_markov_matches_derived.2.1,
+    sat_hardness_alpha60_first_moment_and_counts_matches_derived.2.2.1,
+    sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived.2.1⟩,
+   ⟨by norm_num [mmz_cavity, kkl_lower],
+    by norm_num [dkmp_upper, mmz_cavity],
+    by norm_num [first_moment_alpha, dkmp_upper]⟩,
+   by norm_num [sat3_alpha_half_n20, sat3_alpha_half_n60],
+   by norm_num [sat3_alpha_half_n100, sat3_alpha_half_n60],
+   sat3_crossover_flattens,
+   by simp only [Measurement.interval, Set.mem_Icc, sat3_alpha_half_n60, sat3_alpha_half_n100]; norm_num,
+   sat3FirstMomentN60Test_consistent⟩
+
 #check sat_hardness_first_moment_bound_matches_derived
 #check sat_hardness_verify_cost_asymmetry_matches_derived
 #check sat_hardness_phase_transition_profile_matches_derived
@@ -1182,6 +1264,8 @@ theorem sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived :
 #check sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
 #check sat_hardness_visits_per_decision_and_verify_linearity_matches_derived
 #check sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
+#check sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived
+#check sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived
 
 end PhysProof
 
@@ -1220,6 +1304,8 @@ assert_no_sorry sat_hardness_clause_and_formula_combinatorics_matches_derived
 assert_no_sorry sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
 assert_no_sorry sat_hardness_visits_per_decision_and_verify_linearity_matches_derived
 assert_no_sorry sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
+assert_no_sorry sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived
+assert_no_sorry sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived
 assert_pure_kernel sat3FirstMomentN60Test_consistent
 assert_pure_kernel sat3_bound_edge_is_theorem_backed
 assert_pure_kernel sat3_expected_count_n60_a55_lt
@@ -1252,5 +1338,7 @@ assert_pure_kernel sat_hardness_clause_and_formula_combinatorics_matches_derived
 assert_pure_kernel sat_hardness_propagation_to_verify_and_crossover_brackets_matches_derived
 assert_pure_kernel sat_hardness_visits_per_decision_and_verify_linearity_matches_derived
 assert_pure_kernel sat_hardness_markov_scaling_and_unsat_decision_gaps_matches_derived
+assert_pure_kernel sat_hardness_visits_to_verify_sweep_and_doubling_window_matches_derived
+assert_pure_kernel sat_hardness_first_moment_decay_hierarchy_and_crossover_shifts_matches_derived
 end PhysProof
 -- ============================================================

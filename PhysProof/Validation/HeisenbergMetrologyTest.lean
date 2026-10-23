@@ -1101,6 +1101,77 @@ theorem nagata_s998_visibility_to_threshold_ratio_and_sensitivity_midpoint_match
           nagataVisibilityTest_consistent,
           nagataSensitivityTest_consistent⟩
 
+/-- **GLM 16-photon quartering (`1/√(16N) = (1/4)/√N`) and 25-photon fifth-scaling (`1/√(25N) = (1/5)/√N`) laws with `N = 16, 25` ratios match derived metrology bounds.**
+    Proves that `glmHeisenbergSqlRatio (16 * N) = (1 / 4) * glmHeisenbergSqlRatio N` and
+    `glmHeisenbergSqlRatio (25 * N) = (1 / 5) * glmHeisenbergSqlRatio N` for all `N : ℕ`,
+    evaluates `glmHeisenbergSqlRatio 16 = 1 / 4` and `glmHeisenbergSqlRatio 25 = 1 / 5`, and pins
+    `heisenberg_to_sql_ratio_n4.value - 1 / 4 = 1 / 4` and `heisenberg_to_sql_ratio_n4.value - 1 / 5 = 3 / 10`
+    alongside both `N = 4` and `N = 3` consistency proofs. -/
+theorem glm_s1002_sixteen_photon_quartering_and_n16_n25_ratios_matches_derived :
+    (∀ N : ℕ, glmHeisenbergSqlRatio (16 * N) = (1 / 4 : ℝ) * glmHeisenbergSqlRatio N) ∧
+    (∀ N : ℕ, glmHeisenbergSqlRatio (25 * N) = (1 / 5 : ℝ) * glmHeisenbergSqlRatio N) ∧
+    glmHeisenbergSqlRatio 16 = 1 / 4 ∧
+    glmHeisenbergSqlRatio 25 = 1 / 5 ∧
+    heisenberg_to_sql_ratio_n4.value - 1 / 4 = 1 / 4 ∧
+    heisenberg_to_sql_ratio_n4.value - 1 / 5 = 3 / 10 ∧
+    TestablePrediction.isConsistent (alpha := HeisenbergSQLRatioN4Test) ∧
+    TestablePrediction.isConsistent (alpha := HeisenbergSQLRatioN3Test) := by
+  have h16 : Real.sqrt 16 = 4 := by
+    have : (16 : ℝ) = 4 ^ 2 := by norm_num
+    rw [this, Real.sqrt_sq (by norm_num)]
+  have h25 : Real.sqrt 25 = 5 := by
+    have : (25 : ℝ) = 5 ^ 2 := by norm_num
+    rw [this, Real.sqrt_sq (by norm_num)]
+  have hquar : ∀ N : ℕ, glmHeisenbergSqlRatio (16 * N) = (1 / 4 : ℝ) * glmHeisenbergSqlRatio N := by
+    intro N
+    unfold glmHeisenbergSqlRatio
+    push_cast
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 16), h16, ← one_div_mul_one_div]
+  have hfifth : ∀ N : ℕ, glmHeisenbergSqlRatio (25 * N) = (1 / 5 : ℝ) * glmHeisenbergSqlRatio N := by
+    intro N
+    unfold glmHeisenbergSqlRatio
+    push_cast
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 25), h25, ← one_div_mul_one_div]
+  have h1 : glmHeisenbergSqlRatio 1 = 1 := by
+    unfold glmHeisenbergSqlRatio
+    simp
+  have h16_val : glmHeisenbergSqlRatio 16 = 1 / 4 := by
+    have h := hquar 1
+    simpa [h1] using h
+  have h25_val : glmHeisenbergSqlRatio 25 = 1 / 5 := by
+    have h := hfifth 1
+    simpa [h1] using h
+  refine ⟨hquar, hfifth, h16_val, h25_val,
+          by simp [heisenberg_to_sql_ratio_n4]; norm_num,
+          by simp [heisenberg_to_sql_ratio_n4]; norm_num,
+          heisenbergSQLRatioN4Test_consistent,
+          heisenbergSQLRatioN3Test_consistent⟩
+
+/-- **Nagata sub-SQL discharge span-to-`2σ` ratio (`29 / 12`) with slack margin (`1 / 12`) and phase-sensitivity SQL excess (`3σ`) vs GLM ceiling margin (`7σ`) match derived metrology bounds.**
+    Proves that `(nagataSubSQLDischarge.hi - nagataSubSQLDischarge.lo) / (2 * nagata_four_photon_visibility.uncertainty) = 29 / 12`
+    with slack margin `nagataSubSQLDischarge.slackFactor - 29 / 12 = 1 / 12`, and that
+    `nagata_phase_sensitivity_multiple.value - 1 = 3 * nagata_phase_sensitivity_multiple.uncertainty`
+    while `2 - nagata_phase_sensitivity_multiple.value = 7 * nagata_phase_sensitivity_multiple.uncertainty`,
+    conjoined with `beatsSubSQLThresholdN4` and both Nagata consistency proofs. -/
+theorem nagata_s1002_visibility_discharge_span_ratio_and_sensitivity_zscore_matches_derived :
+    (nagataSubSQLDischarge.hi - nagataSubSQLDischarge.lo) /
+      (2 * nagata_four_photon_visibility.uncertainty) = 29 / 12 ∧
+    nagataSubSQLDischarge.slackFactor - 29 / 12 = 1 / 12 ∧
+    nagata_phase_sensitivity_multiple.value - 1 =
+      3 * nagata_phase_sensitivity_multiple.uncertainty ∧
+    2 - nagata_phase_sensitivity_multiple.value =
+      7 * nagata_phase_sensitivity_multiple.uncertainty ∧
+    beatsSubSQLThresholdN4 nagata_four_photon_visibility.value ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨by simp [nagataSubSQLDischarge, nagata_four_photon_visibility]; norm_num,
+          by simp [nagataSubSQLDischarge]; norm_num,
+          by simp [nagata_phase_sensitivity_multiple]; norm_num,
+          by simp [nagata_phase_sensitivity_multiple]; norm_num,
+          nagata_beats_subSQL_threshold,
+          nagataVisibilityTest_consistent,
+          nagataSensitivityTest_consistent⟩
+
 #check nagata_sensitivity_glm_ceiling_matches_derived
 #check glm_scaling_chain_and_disjoint_ratios_matches_derived
 #check glm_variance_ratio_law_matches_derived
@@ -1109,6 +1180,8 @@ theorem nagata_s998_visibility_to_threshold_ratio_and_sensitivity_midpoint_match
 #check nagata_visibility_and_sensitivity_combined_margins_matches_derived
 #check glm_s998_nine_photon_trisection_and_n9_ratio_matches_derived
 #check nagata_s998_visibility_to_threshold_ratio_and_sensitivity_midpoint_matches_derived
+#check glm_s1002_sixteen_photon_quartering_and_n16_n25_ratios_matches_derived
+#check nagata_s1002_visibility_discharge_span_ratio_and_sensitivity_zscore_matches_derived
 
 assert_pure_kernel heisenberg_to_sql_ratio_n4_matches_derived
 assert_pure_kernel heisenberg_to_sql_ratio_n3_matches_derived
@@ -1121,5 +1194,7 @@ assert_pure_kernel glm_quadruple_photon_halving_and_n4_n3_ratio_matches_derived
 assert_pure_kernel nagata_visibility_and_sensitivity_combined_margins_matches_derived
 assert_pure_kernel glm_s998_nine_photon_trisection_and_n9_ratio_matches_derived
 assert_pure_kernel nagata_s998_visibility_to_threshold_ratio_and_sensitivity_midpoint_matches_derived
+assert_pure_kernel glm_s1002_sixteen_photon_quartering_and_n16_n25_ratios_matches_derived
+assert_pure_kernel nagata_s1002_visibility_discharge_span_ratio_and_sensitivity_zscore_matches_derived
 
 end PhysProof

@@ -53,6 +53,7 @@ import json
 import math
 import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -237,6 +238,19 @@ def compress_atlas_gzip(blob: bytes) -> bytes:
             candidate = _patl_section_gzip(blob, memory_level)
             if candidate is not None and len(candidate) < len(best):
                 best = candidate
+        sevenz = shutil.which("7z") or ("/usr/bin/7z" if os.path.exists("/usr/bin/7z") else None)
+        if sevenz:
+            try:
+                proc = subprocess.run(
+                    [sevenz, "a", "-tgzip", "-mx=9", "-mpass=15", "-mfb=258", "-si", "-so", "atlas.gz"],
+                    input=blob, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False, timeout=30
+                )
+                if proc.returncode == 0 and len(proc.stdout) >= 18 and proc.stdout[:4] == b"\x1f\x8b\x08\x00":
+                    candidate = b"\x1f\x8b\x08\x00\x00\x00\x00\x00" + proc.stdout[8:9] + b"\xff" + proc.stdout[10:]
+                    if len(candidate) < len(best) and gzip.decompress(candidate) == blob:
+                        best = candidate
+            except Exception:
+                pass
     return best[:9] + b"\xff" + best[10:]
 
 S_MIN = 4.0          # minimum node spacing (world units)

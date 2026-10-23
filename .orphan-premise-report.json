@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T03:38:56.045192+00:00",
+  "generated": "2026-10-22T21:51:44.675427+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4015,7 +4015,7 @@
           "bracket": "(",
           "binder": "hgap : HasMassGapB T hsa E \u0394",
           "state": "supplied",
-          "producer_count": 3,
+          "producer_count": 2,
           "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:144",
           "defined_kind": "def"
         },
@@ -4163,7 +4163,7 @@
           "bracket": "(",
           "binder": "hgap : HasMassGapB T hsa E \u0394",
           "state": "supplied",
-          "producer_count": 3,
+          "producer_count": 2,
           "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:144",
           "defined_kind": "def"
         }
@@ -5460,12 +5460,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 316,
-    "total_occurrences": 13313,
+    "total_occurrences": 13103,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1126
+        1100
       ],
       [
         "List",
@@ -5473,15 +5473,15 @@
       ],
       [
         "Finset",
-        829
+        827
       ],
       [
         "Set",
-        625
+        583
       ],
       [
         "Measurable",
-        547
+        526
       ],
       [
         "E",
@@ -5493,7 +5493,7 @@
       ],
       [
         "NormedAddCommGroup",
-        366
+        364
       ],
       [
         "Matrix",
@@ -5505,7 +5505,7 @@
       ],
       [
         "h",
-        351
+        350
       ],
       [
         "Nat",
@@ -5513,11 +5513,7 @@
       ],
       [
         "InnerProductSpace",
-        335
-      ],
-      [
-        "MeasurableSet",
-        260
+        333
       ],
       [
         "TopologicalSpace",
@@ -5529,11 +5525,15 @@
       ],
       [
         "CompleteSpace",
-        233
+        230
+      ],
+      [
+        "MeasurableSet",
+        219
       ],
       [
         "DecidableEq",
-        199
+        194
       ],
       [
         "NeZero",
@@ -5557,15 +5557,11 @@
       ],
       [
         "\u03b1",
-        116
+        115
       ],
       [
         "P",
         110
-      ],
-      [
-        "\u03b9",
-        109
       ],
       [
         "UInt8",
@@ -5574,6 +5570,10 @@
       [
         "Integrable",
         101
+      ],
+      [
+        "\u03b9",
+        97
       ],
       [
         "HasDerivWithinAt",
@@ -5586,17 +5586,17 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 180,
-    "total_occurrences": 5129,
+    "distinct_symbols": 175,
+    "total_occurrences": 5071,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1185
+        1170
       ],
       [
         "L",
-        344
+        342
       ],
       [
         "State",
@@ -5612,7 +5612,7 @@
       ],
       [
         "K",
-        136
+        132
       ],
       [
         "F",
@@ -5699,16 +5699,16 @@
         40
       ],
       [
-        "Momentum",
-        40
-      ],
-      [
         "unitaryGroup",
         39
       ],
       [
         "Activation",
         38
+      ],
+      [
+        "Q",
+        36
       ]
     ]
   },
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 899,
-    "declarations_parsed": 27860,
+    "files_scanned": 888,
+    "declarations_parsed": 27633,
     "prop_valued_defs": 130,
     "prop_def_unfoldings": 149,
-    "definition_sites": 6097,
-    "producer_symbols": 1795,
-    "theorems_with_premises": 10816,
+    "definition_sites": 6057,
+    "producer_symbols": 1790,
+    "theorems_with_premises": 10692,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5129,
+    "data_alias_premises_skipped": 5071,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,

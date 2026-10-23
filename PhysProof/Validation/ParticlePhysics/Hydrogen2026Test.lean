@@ -707,4 +707,74 @@ theorem h2026_s998_three_step_residual_partition_and_sigma_multiples_matches_der
 #check h2026_s998_three_step_residual_partition_and_sigma_multiples_matches_derived
 assert_pure_kernel h2026_s998_three_step_residual_partition_and_sigma_multiples_matches_derived
 
+/-- **Ritz-Rydberg `1→2→6` and `2→4→6` cascades, `4→6` to `2→6` ratio (`5 / 32`), and `35 / 27` `1S–2S + 2S–6P` Bohr sum match 2026 `2S–6P` spectroscopy.**
+    Proves that `rydbergTransition R 1 2 + rydbergTransition R 2 6 = rydbergTransition R 1 6`,
+    `rydbergTransition R 2 6 - rydbergTransition R 2 4 = rydbergTransition R 4 6`, and
+    `rydbergTransition R 4 6 = (5 / 32) * rydbergTransition R 2 6` for all `R : ℚ`, and pins
+    `ν(1S–2S) + (8 / 27) * ν(1S–2S) = (35 / 27) * ν(1S–2S)` and `σ_26 * σ_12 = 5280` alongside
+    `HydrogenCorrectionCertificate`. -/
+theorem h2026_s1002_balmer_gamma_to_delta_cascade_and_1s_6s_sum_matches_derived :
+    (∀ R : ℚ,
+      rydbergTransition R 1 2 (by norm_num) (by norm_num) +
+        rydbergTransition R 2 6 (by norm_num) (by norm_num) =
+      rydbergTransition R 1 6 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 2 6 (by norm_num) (by norm_num) -
+        rydbergTransition R 2 4 (by norm_num) (by norm_num) =
+      rydbergTransition R 4 6 (by norm_num) (by norm_num)) ∧
+    (∀ R : ℚ,
+      rydbergTransition R 4 6 (by norm_num) (by norm_num) =
+        (5 / 32 : ℚ) * rydbergTransition R 2 6 (by norm_num) (by norm_num)) ∧
+    (hydrogen_1s_2s.value : ℝ) + (8 / 27 : ℝ) * (hydrogen_1s_2s.value : ℝ) =
+      (35 / 27 : ℝ) * (hydrogen_1s_2s.value : ℝ) ∧
+    hydrogen_2s_6p_2026.uncertainty * hydrogen_1s_2s.uncertainty = 5280 ∧
+    HydrogenCorrectionCertificate := by
+  refine ⟨?_, ?_, ?_, by ring, by norm_num [hydrogen_2s_6p_2026, hydrogen_1s_2s],
+          hydrogen_correction_certificate⟩
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+  · intro R
+    unfold rydbergTransition
+    norm_num
+    ring
+
+#check h2026_s1002_balmer_gamma_to_delta_cascade_and_1s_6s_sum_matches_derived
+assert_pure_kernel h2026_s1002_balmer_gamma_to_delta_cascade_and_1s_6s_sum_matches_derived
+
+/-- **`hydrogenCorrectionResidualBand` midpoint (`145406995186 / 27 Hz`), half-width (`13048 / 27 Hz = σ_26 + (8/27)σ_12`), and `> 4×` Dirac-to-additional shift dominance match 2026 `2S–6P` data.**
+    Proves that the midpoint and half-width of `hydrogenCorrectionResidualBand` equal the central
+    post-Bohr excess `145406995186 / 27 Hz` and combined uncertainty `13048 / 27 Hz`, and that across
+    the entire certified coupling box the one-body Dirac shift exceeds `4×` the remaining post-Dirac
+    discrepancy, alongside `¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand` and `Hydrogen2026Certificate`. -/
+theorem h2026_s1002_residual_band_midpoint_and_dirac_to_additional_ratio_matches_derived :
+    ((145406982138 / 27 : ℝ) + 145407008234 / 27) / 2 = 145406995186 / 27 ∧
+    ((145407008234 / 27 : ℝ) - 145406982138 / 27) / 2 = 13048 / 27 ∧
+    (hydrogen_2s_6p_2026.uncertainty : ℝ) + (8 / 27 : ℝ) * (hydrogen_1s_2s.uncertainty : ℝ) =
+      13048 / 27 ∧
+    (∀ x nu12 nu26 : ℝ, CoulombDirac.couplingBox x →
+      nu12 ∈ hydrogen_1s_2s.interval → nu26 ∈ hydrogen_2s_6p_2026.interval →
+      4 * (nu26 - CoulombDirac.transitionRatio x * nu12) <
+        (CoulombDirac.transitionRatio x - 8 / 27) * nu12) ∧
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand ∧
+    Hydrogen2026Certificate := by
+  refine ⟨by norm_num,
+          by norm_num,
+          by norm_num [hydrogen_2s_6p_2026, hydrogen_1s_2s],
+          ?_,
+          hydrogen2026_refutes_dirac_band,
+          hydrogen2026_certificate⟩
+  intro x nu12 nu26 hx h12 h26
+  have hdir := hydrogen_dirac_correction_bounds hx h12
+  have hadd := hydrogen_additional_correction_required hx h12 h26
+  linarith [hdir.1, hadd.2]
+
+#check h2026_s1002_residual_band_midpoint_and_dirac_to_additional_ratio_matches_derived
+assert_pure_kernel h2026_s1002_residual_band_midpoint_and_dirac_to_additional_ratio_matches_derived
+
 end PhysProof
