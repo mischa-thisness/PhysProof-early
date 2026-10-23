@@ -1,0 +1,227 @@
+import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+import PhysProof.Util.AssertPureKernel
+
+/-! DRAFT ONLY: generic compression once genuine projection invariance has been proved.
+This does not establish that the realized Fock sector is invariant under all Borel projections. -/
+
+noncomputable section
+namespace PhysProof.BorelPVMIsometricCompression
+open Filter Topology
+variable {H K : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+
+/-- The actual orthogonal projection onto a complete subspace. -/
+def subspaceProjection (L : Submodule ℂ K) [CompleteSpace L] : OrthogonalProjection K where
+  toClm := L.starProjection
+  idempotent := by
+    ext x
+    exact L.starProjection_eq_self_iff.mpr (L.starProjection_apply_mem x)
+  self_adjoint := L.inner_starProjection_left_eq_right
+
+/-- Two-sided spectral evolution invariance makes the orthogonal projection
+    commute with the evolution. Negative time supplies the adjoint invariance. -/
+theorem subspaceProjection_commute_expOp (E : BorelPVM K)
+    (L : Submodule ℂ K) [CompleteSpace L]
+    (hinv : ∀ t x, x ∈ L → E.expOp t x ∈ L) (t : ℝ) :
+    Commute (subspaceProjection L).toClm (E.expOp t) := by
+  change L.starProjection * E.expOp t = E.expOp t * L.starProjection
+  ext x
+  apply L.eq_starProjection_of_mem_of_inner_eq_zero
+  · exact hinv t _ (L.starProjection_apply_mem x)
+  · intro w hw
+    rw [← map_sub, ← ContinuousLinearMap.adjoint_inner_right, BorelPVM.expOp_adjoint]
+    exact L.starProjection_inner_eq_zero x _ (hinv (-t) w hw)
+
+/-- A closed subspace invariant under the actual all-time spectral exponential
+    is invariant under every Borel spectral projection. No generator or
+    projection invariance is assumed in this conclusion. -/
+theorem projection_mem_of_expOp_invariant (E : BorelPVM K)
+    (L : Submodule ℂ K) (hL : IsClosed (L : Set K))
+    (hinv : ∀ t x, x ∈ L → E.expOp t x ∈ L)
+    (S : Set ℝ) (hS : MeasurableSet S) (x : K) (hx : x ∈ L) :
+    (E.proj S hS).toClm x ∈ L := by
+  rcases subsingleton_or_nontrivial K with hsub | hnon
+  · letI := hsub
+    rw [Subsingleton.elim ((E.proj S hS).toClm x) 0]
+    exact L.zero_mem
+  · letI := hnon
+    letI : CompleteSpace L := hL.completeSpace_coe
+    let P := subspaceProjection L
+    let G := E.unitaryGroup
+    let F : SpectralMeasureB G.generator (stones_theorem_reverse G) :=
+      ⟨E, BorelPVM.representsBW_of_eq_unbOperatorB _ _ E
+        (BorelPVM.unitaryGroup_generator E)⟩
+    have hcomm : ∀ t, Commute
+        (UnitaryBorelConjugation.unitaryEquiv
+          (UnitaryBorelConjugation.projectionReflection P) : K →L[ℂ] K)
+        (G.U t).toClm := by
+      intro t
+      exact (UnitaryBorelConjugation.commute_projectionReflection_iff P (E.expOp t)).mpr
+        (subspaceProjection_commute_expOp E L hinv t)
+    have hp := UnitaryBorelConjugation.spectralMeasureB_proj_commute
+      (UnitaryBorelConjugation.unitaryEquiv (UnitaryBorelConjugation.projectionReflection P))
+      F (UnitaryBorelConjugation.commutes_generator _ G hcomm) S hS
+    have hproj : Commute P.toClm (E.proj S hS).toClm :=
+      (UnitaryBorelConjugation.commute_projectionReflection_iff P _).mp hp
+    apply L.starProjection_eq_self_iff.mp
+    have he := congrArg (fun A : K →L[ℂ] K => A x) hproj.eq
+    change L.starProjection ((E.proj S hS).toClm x) =
+      (E.proj S hS).toClm (L.starProjection x) at he
+    simpa only [L.starProjection_eq_self_iff.mpr hx] using he
+
+assert_pure_kernel projection_mem_of_expOp_invariant
+
+private theorem adjoint_apply (J : H →ₗᵢ[ℂ] K) (x : H) :
+    J.toContinuousLinearMap.adjoint (J x) = x := by
+  exact congrArg (fun A : H →L[ℂ] H => A x) (LinearIsometry.adjoint_comp_self J)
+
+/-- The bounded compression, prior to imposing invariance. -/
+def compressCLM (J : H →ₗᵢ[ℂ] K) (A : K →L[ℂ] K) : H →L[ℂ] H :=
+  J.toContinuousLinearMap.adjoint.comp (A.comp J.toContinuousLinearMap)
+
+/-- Invariance is exactly what makes compression intertwine the ambient operator. -/
+theorem map_compress (J : H →ₗᵢ[ℂ] K) (A : K →L[ℂ] K)
+    (hA : ∀ x, A (J x) ∈ Set.range J) (x : H) :
+    J (compressCLM J A x) = A (J x) := by
+  rcases hA x with ⟨y, hy⟩
+  change J (J.toContinuousLinearMap.adjoint (A (J x))) = A (J x)
+  rw [← hy, adjoint_apply]
+
+/-- A projection restricts to a genuinely invariant isometric range. -/
+def compressProjection (J : H →ₗᵢ[ℂ] K) (P : OrthogonalProjection K)
+    (hP : ∀ x, P.toClm (J x) ∈ Set.range J) : OrthogonalProjection H where
+  toClm := compressCLM J P.toClm
+  idempotent := by
+    ext x
+    change J.toContinuousLinearMap.adjoint
+      (P.toClm (J (compressCLM J P.toClm x))) =
+      J.toContinuousLinearMap.adjoint (P.toClm (J x))
+    rw [map_compress J P.toClm hP, P.apply_apply]
+  self_adjoint x y := by
+    change inner ℂ (J.toContinuousLinearMap.adjoint (P.toClm (J x))) y =
+      inner ℂ x (J.toContinuousLinearMap.adjoint (P.toClm (J y)))
+    rw [ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right]
+    exact P.self_adjoint (J x) (J y)
+
+private theorem projection_ext {P Q : OrthogonalProjection H}
+    (h : P.toClm = Q.toClm) : P = Q := by
+  cases P
+  cases Q
+  simpa only [OrthogonalProjection.mk.injEq] using h
+
+/-- The joint Borel PVM pulled back to an invariant completed Hilbert space. -/
+def compress (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+    (hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J) : BorelPVM4 H where
+  proj S hS := compressProjection J (E.proj S hS) (hE S hS)
+  proj_empty := by
+    apply projection_ext
+    ext x
+    change J.toContinuousLinearMap.adjoint ((E.proj ∅ MeasurableSet.empty).toClm (J x)) = 0
+    rw [E.proj_empty]
+    simp [OrthogonalProjection.zero]
+  proj_univ := by
+    apply projection_ext
+    ext x
+    change J.toContinuousLinearMap.adjoint ((E.proj Set.univ MeasurableSet.univ).toClm (J x)) = x
+    rw [E.proj_univ]
+    exact adjoint_apply J x
+  proj_inter S T hS hT := by
+    ext x
+    change J.toContinuousLinearMap.adjoint ((E.proj (S ∩ T) (hS.inter hT)).toClm (J x)) =
+      J.toContinuousLinearMap.adjoint ((E.proj S hS).toClm
+        (J (compressCLM J (E.proj T hT).toClm x)))
+    rw [E.proj_inter, ContinuousLinearMap.comp_apply,
+      map_compress J _ (hE T hT)]
+  proj_iUnion_disjoint f hf hd x := by
+    have h := J.toContinuousLinearMap.adjoint.continuous.tendsto
+      ((E.proj (⋃ i, f i) (MeasurableSet.iUnion hf)).toClm (J x))
+        |>.comp (E.proj_iUnion_disjoint f hf hd (J x))
+    simpa only [compressProjection, compressCLM, ContinuousLinearMap.comp_apply,
+      Function.comp_apply, map_sum] using h
+
+/-- Exact operator intertwining on every measurable set. -/
+theorem compress_intertwine (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+    (hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J)
+    (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S) (x : H) :
+    J (((compress E J hE).proj S hS).toClm x) = (E.proj S hS).toClm (J x) :=
+  map_compress J _ (hE S hS) x
+
+/-- Ambient support bounds survive compression. -/
+theorem compress_proj_eq_zero (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+    (hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J)
+    (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S)
+    (hzero : E.proj S hS = OrthogonalProjection.zero) :
+    (compress E J hE).proj S hS = OrthogonalProjection.zero := by
+  apply projection_ext
+  ext x
+  change J.toContinuousLinearMap.adjoint ((E.proj S hS).toClm (J x)) = 0
+  rw [hzero]
+  simp [OrthogonalProjection.zero]
+
+/-- Each coordinate scalar measure is exactly the ambient scalar measure of the
+    isometrically embedded vector. -/
+theorem scalarMeasure_marginal (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+    (hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J)
+    (μ : Fin 4) (x : H) :
+    BorelPVM.scalarPVMMeasureB ((compress E J hE).marginalPVMB μ) x =
+      BorelPVM.scalarPVMMeasureB (E.marginalPVMB μ) (J x) := by
+  apply MeasureTheory.Measure.ext
+  intro S hS
+  rw [BorelPVM.scalarPVMMeasureB_apply, BorelPVM.scalarPVMMeasureB_apply]
+  have hn : ‖(((compress E J hE).marginalPVMB μ).proj S hS).toClm x‖ =
+      ‖((E.marginalPVMB μ).proj S hS).toClm (J x)‖ := by
+    rw [← J.norm_map]
+    exact congrArg norm (compress_intertwine E J hE
+      ((fun p : Fin 4 → ℝ => p μ) ⁻¹' S) (hS.preimage (measurable_pi_apply μ)) x)
+  rw [hn]
+
+/-- The bounded measurable calculus commutes with the genuine isometric compression. -/
+theorem compress_offDiagOpB_marginal (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+    (hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J)
+    (μ : Fin 4) (f : ℝ → ℂ) (hf : Measurable f) {C : ℝ} (hb : ∀ t, ‖f t‖ ≤ C) :
+    compressCLM J (BorelPVM.offDiagOpB (E.marginalPVMB μ) f hf hb) =
+      BorelPVM.offDiagOpB ((compress E J hE).marginalPVMB μ) f hf hb := by
+  apply BorelPVM.eq_offDiagOpB_of_inner
+  apply BorelPVM.inner_eq_offDiagIntegralB_of_diag
+  intro x
+  change inner ℂ x (J.toContinuousLinearMap.adjoint
+    (BorelPVM.offDiagOpB (E.marginalPVMB μ) f hf hb (J x))) = _
+  rw [ContinuousLinearMap.adjoint_inner_right, BorelPVM.inner_offDiagOpB_self,
+    scalarMeasure_marginal]
+
+assert_pure_kernel scalarMeasure_marginal
+assert_pure_kernel compress_offDiagOpB_marginal
+
+/-- The complete bounded calculus genuinely intertwines, beyond its adjoint
+    compression. Scalar spectral norms rule out a perpendicular residual. -/
+theorem map_offDiagOpB_marginal (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+    (hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J)
+    (μ : Fin 4) (f : ℝ → ℂ) (hf : Measurable f) {C : ℝ} (hb : ∀ t, ‖f t‖ ≤ C)
+    (x : H) :
+    J (BorelPVM.offDiagOpB ((compress E J hE).marginalPVMB μ) f hf hb x) =
+      BorelPVM.offDiagOpB (E.marginalPVMB μ) f hf hb (J x) := by
+  let A := BorelPVM.offDiagOpB (E.marginalPVMB μ) f hf hb
+  let B := BorelPVM.offDiagOpB ((compress E J hE).marginalPVMB μ) f hf hb
+  have hAB : compressCLM J A = B := compress_offDiagOpB_marginal E J hE μ f hf hb
+  have hn : ‖A (J x)‖ ^ 2 = ‖B x‖ ^ 2 := by
+    dsimp only [A, B]
+    rw [BorelPVM.norm_offDiagOpB_apply_sq, BorelPVM.norm_offDiagOpB_apply_sq,
+      scalarMeasure_marginal]
+  have hi : inner ℂ (J (B x)) (A (J x)) = inner ℂ (B x) (B x) := by
+    rw [← ContinuousLinearMap.adjoint_inner_right]
+    change inner ℂ (B x) (compressCLM J A x) = _
+    rw [hAB]
+  have hz : ‖J (B x) - A (J x)‖ ^ 2 = 0 := by
+    rw [norm_sub_sq (𝕜 := ℂ), J.norm_map, hi, inner_self_eq_norm_sq, hn]
+    ring
+  exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hz))
+
+assert_pure_kernel map_offDiagOpB_marginal
+
+assert_pure_kernel compress
+assert_pure_kernel compress_intertwine
+assert_pure_kernel compress_proj_eq_zero
+end PhysProof.BorelPVMIsometricCompression

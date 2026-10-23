@@ -1,0 +1,57 @@
+{
+  "axiom-discharge": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/symmetric-l2-realization/PhysProof/META/symmetric-l2-realization-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "45896b7f257c84ab34e5c166619ba65791cac0e945edf13784e827b6d3fc6743"
+  },
+  "conditional-form": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/symmetric-l2-realization/PhysProof/META/symmetric-l2-realization-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "4b6dc6dcff6035387bdb3b6fc088d4987614a6c7cd9d1b6dafc07c539a79a257"
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/symmetric-l2-realization/PhysProof/META/symmetric-l2-realization-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "7727f592cd044265924a667213c0c43eada87d7c2fe155e08acb7efff007496d"
+  },
+  "degenerate-witness": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/symmetric-l2-realization/PhysProof/META/symmetric-l2-realization-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "0ec2cff374c3a718c64c32af681d7de8216898733d1f36363de8112f1f518200"
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "/home/mischa/.codex/worktrees/symmetric-l2-realization/PhysProof/META/symmetric-l2-realization-2026-10-22/scratch/scan-inputs",
+      "--json"
+    ],
+    "report_sha256": "c1dbced1bd3fe61caa7d003356c69c9f69d9e610a1e976c69fe34dadc2686720"
+  }
+}

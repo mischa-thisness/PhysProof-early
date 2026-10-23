@@ -9147,3 +9147,23 @@ assert_no_sorry BoseFockSpace.segalField_conjugateMomentum_commutator
 assert_pure_kernel BoseFockSpace.segalField_conjugateMomentum_commutator
 end PhysProof
 -- ============================================================
+
+
+namespace PhysProof.BoseFockSpace
+
+/-- Completed symmetric pure tensors have the full Gram-permanent inner product.
+    This exposes the existing algebraic identity through the isometric completion. -/
+theorem inner_pureTensor (h : Type*) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] [CompleteSpace h] (n : ℕ) (v w : Fin n → h) :
+    inner ℂ (pureTensor h n v) (pureTensor h n w) =
+      ∑ σ : Equiv.Perm (Fin n), ∏ i, inner ℂ (v i) (w (σ i)) := by
+  change inner ℂ
+    (UniformSpace.Completion.coe' (α := BosonNParticleSpaceAlg h n)
+      (SymmetricPower.tprod ℂ v))
+    (UniformSpace.Completion.coe' (α := BosonNParticleSpaceAlg h n)
+      (SymmetricPower.tprod ℂ w)) = _
+  simp only [UniformSpace.Completion.inner_coe, BosonNParticleSpaceAlg.inner_eq,
+    bosonSectorInner_tprod_tprod, bosonGramPerm]
+
+assert_pure_kernel inner_pureTensor
+end PhysProof.BoseFockSpace
