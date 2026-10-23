@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-23T01:20:04.052140+00:00",
+  "base": "17f197c73417a9710c358e8d4728b5e81f939bfa",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Analysis.MargolusLevitinBound",
+  "exit_code": 0,
+  "jobs": 2533,
+  "source": "PhysProof/Analysis/MargolusLevitinBound.lean",
+  "source_sha256": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+  "log_sha256": "fe4a6eafef4d5f6cf66b47dd748b03916aba24c6f5e308ab353d8d2eb5dd185e",
+  "pure_kernel_guards": [
+    "mul_cos_le_sin_of_nonneg",
+    "margolus_levitin_cos_lower_bound",
+    "margolus_levitin_integral_lower_bound",
+    "margolus_levitin_mean_phase_bound",
+    "margolus_levitin_spectral_action_bound",
+    "margolus_levitin_scalar_negative_control"
+  ],
+  "scope": "Arbitrary probability measures and finite first moments; no project axioms and no finite-support restriction. Original physical predicate integration pending.",
+  "retirements_so_far": 0
+}
