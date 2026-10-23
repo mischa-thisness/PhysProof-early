@@ -1,0 +1,69 @@
+{
+  "scope": "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+  "source_sha256": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+  "checks": {
+    "conditional-form": {
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_stats": {
+        "generated": "2026-10-23T23:34:55.211735+00:00",
+        "stats": {
+          "total_theorems": 720,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      },
+      "new_module_findings": {
+        "conditional_form": [],
+        "tautological": [],
+        "undisclosed": [],
+        "allowlisted": []
+      }
+    },
+    "axiom-discharge": {
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_stats": {
+        "generated": "2026-10-23T23:34:55.425935+00:00",
+        "total_axioms": 1,
+        "total_findings": 0
+      },
+      "new_module_findings": {
+        "findings": []
+      }
+    },
+    "exfalso-vacuous": {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_stats": {
+        "generated": "2026-10-23T23:34:55.539649+00:00",
+        "total_findings": 0,
+        "high_severity": 0
+      },
+      "new_module_findings": {
+        "findings": []
+      }
+    },
+    "unused-hypothesis": {
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_stats": {
+        "generated": "2026-10-23T23:34:55.773047+00:00",
+        "stats": {
+          "total_findings": 6,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 6,
+          "high_confidence_3plus": 0
+        }
+      },
+      "new_module_findings": {
+        "findings": []
+      }
+    }
+  }
+}

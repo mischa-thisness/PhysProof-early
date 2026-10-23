@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-10-23T23:34:55.037063+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1013,
+  "task": "pauli-jordan-wave-equation-2026-10-23",
+  "base_commit": "ffbd9c3dd63081b4631876527950aad0b6329282",
+  "dependency_task": "pauli-jordan-locality-2026-10-23",
+  "dependency_reason": "The actual Pauli-Jordan distribution and its correlation bridge are defined in the exact submitted predecessor.",
+  "branch": "codex/pauli-jordan-wave-equation-2026-10-23",
+  "worktree": "/home/mischa/.codex/worktrees/pauli-jordan-wave-equation/PhysProof",
+  "module": "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+  "source_sha256": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+  "command": "env PHYSPROOF_AGENT=\"Codex Pauli-Jordan worker\" PHYSPROOF_INVESTIGATION_ID=pauli-jordan-wave-equation-2026-10-23 PHYSPROOF_SESSION_ID=1013 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/pauli-jordan-wave-attempts/attempt-07.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation",
+  "exit_code": 0,
+  "jobs": 8344,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5"
+  },
+  "raw_log_path": "/home/mischa/.codex/pauli-jordan-wave-attempts/attempt-07.log",
+  "raw_log_sha256": "20003c7ddcc244bef8d19609a0bb648cda4dbc7b094db9896ab150638dd5665b",
+  "compact_diagnostics": "META/pauli-jordan-wave-equation-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 10,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "restriction_coordinateDeriv",
+    "restriction_kleinGordon",
+    "distribution_kleinGordon"
+  ],
+  "olean_sha256": "a23302a091bbed7f461402b484939734fb6ab911f1a041c2edffcb19cbc0039d",
+  "limits": [
+    "Targeted incremental wrapper build using private writable cache seeded from exact predecessor; not a full project build or clean independent replay.",
+    "No original axiom retired. Homogeneous equation alone does not prove causal support.",
+    "No main integration or publication performed by this worker."
+  ]
+}
