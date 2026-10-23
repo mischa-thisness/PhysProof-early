@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T14:18:27.527796+00:00",
+  "generated": "2026-10-23T21:26:21.674983+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -9,7 +9,7 @@
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 146,
       "UNDEFINED_ZERO_WIDTH": 50,
-      "NEGATED_CLAIM": 120,
+      "NEGATED_CLAIM": 121,
       "HYPOTHESIS_POSITION": 39
     },
     "median_approach_margin_decades": 0.6728,
@@ -4118,7 +4118,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -4168,6 +4168,11 @@
           "name": "ghz_bip_w30_cut_ensemble_setting_a_lower_excess_and_coherence_spans_matches_derived",
           "line": 490,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "ghz_w34_ensemble_upper_matches_derived",
+          "line": 558,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -4181,7 +4186,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -4225,6 +4230,11 @@
         {
           "name": "ghz_bip_w30_branch_self_fidelity_deficits_and_setting_b_lower_excess_matches_derived",
           "line": 522,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "ghz_w34_prod_b_upper_matches_derived",
+          "line": 591,
           "site_kind": "consistentWith"
         }
       ]
@@ -5200,7 +5210,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 6,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -5255,6 +5265,11 @@
           "name": "qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived",
           "line": 725,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_att_w34_clean_gaps_matches_derived",
+          "line": 814,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5268,7 +5283,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -5308,6 +5323,11 @@
           "name": "qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived",
           "line": 786,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_att_w34_ctr_loss_matches_derived",
+          "line": 848,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5321,7 +5341,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -5370,6 +5390,11 @@
         {
           "name": "qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived",
           "line": 684,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_bis_w34_het_b_gaps_matches_derived",
+          "line": 714,
           "site_kind": "consistentWith"
         }
       ]
@@ -5432,7 +5457,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -5472,6 +5497,11 @@
           "name": "qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived",
           "line": 650,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_bis_w34_zero_excess_matches_derived",
+          "line": 749,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5485,7 +5515,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -5535,6 +5565,11 @@
           "name": "qd_br_w30_center_branch_weight_difference_and_product_midpoint_matches_derived",
           "line": 736,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_br_w34_branch_bias_matches_derived",
+          "line": 811,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5548,7 +5583,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -5592,6 +5627,11 @@
         {
           "name": "qd_br_w30_cut_ceiling_setting_a_and_b_endpoint_offsets_matches_derived",
           "line": 706,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_br_w34_ceil_a_gaps_matches_derived",
+          "line": 767,
           "site_kind": "consistentWith"
         }
       ]
@@ -5647,7 +5687,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -5691,6 +5731,11 @@
         {
           "name": "qd_den_w30_attaining_vs_crossed_and_heterogeneous_witness_sums_matches_derived",
           "line": 713,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_den_w34_ideal_het_matches_derived",
+          "line": 786,
           "site_kind": "consistentWith"
         }
       ]
@@ -5746,7 +5791,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -5786,6 +5831,11 @@
           "name": "qd_den_w30_flipped_target_vs_attaining_and_crossed_witness_identities_matches_derived",
           "line": 749,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_den_w34_ctr_cross_matches_derived",
+          "line": 828,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5799,7 +5849,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -5843,6 +5893,11 @@
         {
           "name": "qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived",
           "line": 758,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_ro_w34_conf_sums_matches_derived",
+          "line": 837,
           "site_kind": "consistentWith"
         }
       ]
@@ -5898,7 +5953,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -5938,6 +5993,11 @@
           "name": "qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived",
           "line": 790,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_ro_w34_ret_sums_matches_derived",
+          "line": 873,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -5951,7 +6011,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -5996,6 +6056,11 @@
           "name": "qd_rep_w30_boundary_vs_center_one_and_two_trial_advantages_matches_derived",
           "line": 684,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_rep_w34_hi_pow_sum_matches_derived",
+          "line": 766,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -6009,7 +6074,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -6048,6 +6113,11 @@
         {
           "name": "qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_derived",
           "line": 717,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_rep_w34_bound_ideal_matches_derived",
+          "line": 818,
           "site_kind": "consistentWith"
         }
       ]
@@ -6284,7 +6354,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -6323,6 +6393,11 @@
         {
           "name": "qd_w30_fidelity_plus_coherence_intervals_and_unbalanced_sum_matches_derived",
           "line": 929,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_w34_coherence_spans_matches_derived",
+          "line": 1005,
           "site_kind": "consistentWith"
         }
       ]
@@ -6433,7 +6508,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -6472,6 +6547,11 @@
         {
           "name": "qd_w30_singleton_plateau_mean_and_midpoint_biseparable_excess_matches_derived",
           "line": 895,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_w34_plateau_ceiling_matches_derived",
+          "line": 972,
           "site_kind": "consistentWith"
         }
       ]
@@ -10550,7 +10630,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 7,
+      "sites": 8,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -10583,6 +10663,11 @@
         {
           "name": "hrecoil_w30_experimental_cascade_sum_and_difference_remainders_matches_derived",
           "line": 650,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hrecoil_w34_bohr_casc_matches_derived",
+          "line": 715,
           "site_kind": "consistentWith"
         }
       ]
@@ -11359,7 +11444,7 @@
     {
       "name": "ml_axiom_predicts_action_datum_in_Ici",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 116,
+      "line": 113,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici piHbarHalfJouleSeconds)",
@@ -11372,37 +11457,37 @@
       "also_at": [
         {
           "name": "qsl_datum_consistency_and_falsifier_matches_derived",
-          "line": 185,
+          "line": 181,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_datum_consistency_and_falsifier_matches_derived",
-          "line": 191,
+          "line": 187,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 245,
+          "line": 241,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 248,
+          "line": 244,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 256,
+          "line": 252,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived",
-          "line": 351,
+          "line": 347,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived",
-          "line": 434,
+          "line": 430,
           "site_kind": "consistentWith"
         }
       ]
@@ -11410,7 +11495,7 @@
     {
       "name": "ml_falsified_by_sub_threshold_datum",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 136,
+      "line": 132,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici piHbarHalfJouleSeconds)",
@@ -11423,17 +11508,17 @@
       "also_at": [
         {
           "name": "qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived",
-          "line": 624,
+          "line": 620,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
-          "line": 735,
+          "line": 731,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s1009_eighth_witness_matches_derived",
-          "line": 831,
+          "line": 827,
           "site_kind": "consistentWith"
         }
       ]
@@ -11441,7 +11526,7 @@
     {
       "name": "qsl_datum_consistency_and_falsifier_matches_derived",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 187,
+      "line": 183,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici piHbarHalfJouleSeconds)",
@@ -11454,7 +11539,7 @@
       "also_at": [
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 252,
+          "line": 248,
           "site_kind": "consistentWith"
         }
       ]
@@ -11462,7 +11547,7 @@
     {
       "name": "qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 352,
+      "line": 348,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)",
@@ -11475,7 +11560,7 @@
       "also_at": [
         {
           "name": "qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived",
-          "line": 435,
+          "line": 431,
           "site_kind": "consistentWith"
         }
       ]
@@ -11483,7 +11568,7 @@
     {
       "name": "qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 625,
+      "line": 621,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)",
@@ -11496,12 +11581,12 @@
       "also_at": [
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
-          "line": 736,
+          "line": 732,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s1009_eighth_witness_matches_derived",
-          "line": 832,
+          "line": 828,
           "site_kind": "consistentWith"
         }
       ]
@@ -26322,6 +26407,45 @@
       "negated_but_contained": false
     },
     {
+      "name": "charge_w34_lep_5sig_matches_derived",
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "line": 1189,
+      "site_kind": "consistentWith",
+      "measurement": "neutrino_generations_lep_corrected",
+      "bound_raw": "Set.Icc (31 / 10 : \u211d) (32 / 10)",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "measurement_value": "29963/10000",
+      "measurement_uncertainty": "37/5000",
+      "measurement_interval": [
+        "29889/10000",
+        "30037/10000"
+      ],
+      "bound": [
+        "31/10",
+        "16/5"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1/10",
+      "measurement_width": "37/2500",
+      "dist_to_lo": "-1111/10000",
+      "dist_to_hi": "1963/10000",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": 0.8297,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "ElectronGMinus2Test",
       "file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "line": 282,
@@ -26386,7 +26510,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/ElectronGMinus2Test.lean",
       "measurement_value": "115965218161/100000000000000",
       "measurement_uncertainty": "23/100000000000000",
@@ -26432,6 +26556,11 @@
         {
           "name": "eg2_w26_five_loop_post_three_loop_residual_and_gyromagnetic_gap_matches_derived",
           "line": 949,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "eg2_w34_qed_2loop_g_matches_derived",
+          "line": 1139,
           "site_kind": "consistentWith"
         }
       ]
@@ -28063,7 +28192,7 @@
       "negated": true,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 7,
+      "sites": 8,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
@@ -28096,6 +28225,11 @@
         {
           "name": "hrecoil_w30_experimental_cascade_sum_and_difference_remainders_matches_derived",
           "line": 650,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "hrecoil_w34_bohr_casc_matches_derived",
+          "line": 715,
           "site_kind": "consistentWith"
         }
       ]
@@ -28956,7 +29090,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "measurement_value": "11659181/10000000000",
       "measurement_uncertainty": "43/100000000000",
@@ -29002,6 +29136,11 @@
         {
           "name": "mg2_w26_sm_post_two_loop_residual_and_gyromagnetic_gap_matches_derived",
           "line": 953,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "mg2_w34_mid_2loop_gap_matches_derived",
+          "line": 1114,
           "site_kind": "consistentWith"
         }
       ]
@@ -36317,7 +36456,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -36367,6 +36506,11 @@
           "name": "ghz_bip_w30_cut_ensemble_setting_a_lower_excess_and_coherence_spans_matches_derived",
           "line": 490,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "ghz_w34_ensemble_upper_matches_derived",
+          "line": 558,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -36380,7 +36524,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -36424,6 +36568,11 @@
         {
           "name": "ghz_bip_w30_branch_self_fidelity_deficits_and_setting_b_lower_excess_matches_derived",
           "line": 522,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "ghz_w34_prod_b_upper_matches_derived",
+          "line": 591,
           "site_kind": "consistentWith"
         }
       ]
@@ -38387,7 +38536,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 6,
+      "sites": 7,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -38442,6 +38591,11 @@
           "name": "qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived",
           "line": 725,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_att_w34_clean_gaps_matches_derived",
+          "line": 814,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38455,7 +38609,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -38495,6 +38649,11 @@
           "name": "qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived",
           "line": 786,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_att_w34_ctr_loss_matches_derived",
+          "line": 848,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38508,7 +38667,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -38557,6 +38716,11 @@
         {
           "name": "qd_bis_w30_all_cut_product_unit_deficit_and_zero_product_endpoint_excesses_matches_derived",
           "line": 684,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_bis_w34_het_b_gaps_matches_derived",
+          "line": 714,
           "site_kind": "consistentWith"
         }
       ]
@@ -38619,7 +38783,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -38659,6 +38823,11 @@
           "name": "qd_bis_w30_heterogeneous_ensemble_vs_setting_a_and_midpoint_offsets_matches_derived",
           "line": 650,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_bis_w34_zero_excess_matches_derived",
+          "line": 749,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38672,7 +38841,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 5,
+      "sites": 6,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -38722,6 +38891,11 @@
           "name": "qd_br_w30_center_branch_weight_difference_and_product_midpoint_matches_derived",
           "line": 736,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_br_w34_branch_bias_matches_derived",
+          "line": 811,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38735,7 +38909,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -38779,6 +38953,11 @@
         {
           "name": "qd_br_w30_cut_ceiling_setting_a_and_b_endpoint_offsets_matches_derived",
           "line": 706,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_br_w34_ceil_a_gaps_matches_derived",
+          "line": 767,
           "site_kind": "consistentWith"
         }
       ]
@@ -38834,7 +39013,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -38878,6 +39057,11 @@
         {
           "name": "qd_den_w30_attaining_vs_crossed_and_heterogeneous_witness_sums_matches_derived",
           "line": 713,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_den_w34_ideal_het_matches_derived",
+          "line": 786,
           "site_kind": "consistentWith"
         }
       ]
@@ -38933,7 +39117,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -38973,6 +39157,11 @@
           "name": "qd_den_w30_flipped_target_vs_attaining_and_crossed_witness_identities_matches_derived",
           "line": 749,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_den_w34_ctr_cross_matches_derived",
+          "line": 828,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -38986,7 +39175,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -39030,6 +39219,11 @@
         {
           "name": "qd_ro_w30_center_vs_heterogeneous_confused_readout_and_ideal_headroom_matches_derived",
           "line": 758,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_ro_w34_conf_sums_matches_derived",
+          "line": 837,
           "site_kind": "consistentWith"
         }
       ]
@@ -39085,7 +39279,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -39125,6 +39319,11 @@
           "name": "qd_ro_w30_ideal_and_flipped_biased_retentions_and_center_headroom_matches_derived",
           "line": 790,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_ro_w34_ret_sums_matches_derived",
+          "line": 873,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -39138,7 +39337,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 4,
+      "sites": 5,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -39183,6 +39382,11 @@
           "name": "qd_rep_w30_boundary_vs_center_one_and_two_trial_advantages_matches_derived",
           "line": 684,
           "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_rep_w34_hi_pow_sum_matches_derived",
+          "line": 766,
+          "site_kind": "consistentWith"
         }
       ]
     },
@@ -39196,7 +39400,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -39235,6 +39439,11 @@
         {
           "name": "qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_derived",
           "line": 717,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_rep_w34_bound_ideal_matches_derived",
+          "line": 818,
           "site_kind": "consistentWith"
         }
       ]
@@ -39919,7 +40128,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "703/1000",
       "measurement_uncertainty": "1/250",
@@ -39958,6 +40167,11 @@
         {
           "name": "qd_w30_fidelity_plus_coherence_intervals_and_unbalanced_sum_matches_derived",
           "line": 929,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_w34_coherence_spans_matches_derived",
+          "line": 1005,
           "site_kind": "consistentWith"
         }
       ]
@@ -40068,7 +40282,7 @@
       "negated": false,
       "hypothesis": false,
       "suppressed": false,
-      "sites": 3,
+      "sites": 4,
       "measurement_file": "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
       "measurement_value": "859/1000",
       "measurement_uncertainty": "1/500",
@@ -40107,6 +40321,11 @@
         {
           "name": "qd_w30_singleton_plateau_mean_and_midpoint_biseparable_excess_matches_derived",
           "line": 895,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "qd_w34_plateau_ceiling_matches_derived",
+          "line": 972,
           "site_kind": "consistentWith"
         }
       ]
@@ -41420,7 +41639,7 @@
     {
       "name": "ml_axiom_predicts_action_datum_in_Ici",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 116,
+      "line": 113,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici piHbarHalfJouleSeconds)",
@@ -41433,37 +41652,37 @@
       "also_at": [
         {
           "name": "qsl_datum_consistency_and_falsifier_matches_derived",
-          "line": 185,
+          "line": 181,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_datum_consistency_and_falsifier_matches_derived",
-          "line": 191,
+          "line": 187,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 245,
+          "line": 241,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 248,
+          "line": 244,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 256,
+          "line": 252,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived",
-          "line": 351,
+          "line": 347,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived",
-          "line": 434,
+          "line": 430,
           "site_kind": "consistentWith"
         }
       ]
@@ -41471,7 +41690,7 @@
     {
       "name": "ml_falsified_by_sub_threshold_datum",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 136,
+      "line": 132,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici piHbarHalfJouleSeconds)",
@@ -41484,17 +41703,17 @@
       "also_at": [
         {
           "name": "qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived",
-          "line": 624,
+          "line": 620,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
-          "line": 735,
+          "line": 731,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s1009_eighth_witness_matches_derived",
-          "line": 831,
+          "line": 827,
           "site_kind": "consistentWith"
         }
       ]
@@ -41502,7 +41721,7 @@
     {
       "name": "qsl_datum_consistency_and_falsifier_matches_derived",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 187,
+      "line": 183,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici piHbarHalfJouleSeconds)",
@@ -41515,7 +41734,7 @@
       "also_at": [
         {
           "name": "qsl_dat_w7_saturating_and_sub_threshold_datum_matches_derived",
-          "line": 252,
+          "line": 248,
           "site_kind": "consistentWith"
         }
       ]
@@ -41523,7 +41742,7 @@
     {
       "name": "qsl_dat_s989_legacy_rounding_gap_and_saturating_false_rejection_matches_derived",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 352,
+      "line": 348,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)",
@@ -41536,7 +41755,7 @@
       "also_at": [
         {
           "name": "qsl_dat_s993_relative_rounding_excess_and_half_gap_datum_matches_derived",
-          "line": 435,
+          "line": 431,
           "site_kind": "consistentWith"
         }
       ]
@@ -41544,7 +41763,7 @@
     {
       "name": "qsl_dat_s1001_quarter_and_three_quarter_gap_witnesses_matches_derived",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
-      "line": 625,
+      "line": 621,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ici qsl_dat_s989_legacyRoundedFloorJouleSeconds)",
@@ -41557,12 +41776,12 @@
       "also_at": [
         {
           "name": "qsl_dat_s1005_legacy_deficit_complement_and_three_quarter_witness_matches_derived",
-          "line": 736,
+          "line": 732,
           "site_kind": "consistentWith"
         },
         {
           "name": "qsl_dat_s1009_eighth_witness_matches_derived",
-          "line": 832,
+          "line": 828,
           "site_kind": "consistentWith"
         }
       ]
@@ -44264,12 +44483,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 899,
+    "files_scanned": 902,
     "measurements_indexed": 404,
-    "claims_total": 786,
-    "claims_parsed": 655,
+    "claims_total": 787,
+    "claims_parsed": 656,
     "claims_unparsed": 131,
-    "coverage_pct": 83.33,
+    "coverage_pct": 83.35,
     "findings_count": 169,
     "suppressed_count": 6,
     "containment_violation_count": 0,
