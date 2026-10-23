@@ -654,12 +654,85 @@ theorem cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_deriv
     norm_num
     constructor <;> linarith [hr.1, hr.2]
 
+/-- **Wave 25 (s1003): Fractional horizontal speed deficit `(v - u) / v` between lower and upper interferometer arms.** -/
+noncomputable def cow_s1003_fractionalSpeedDeficit (v u : ℝ) : ℝ :=
+  (v - u) / v
+
+/-- **Wave 25 (s1003): Antisymmetric arm-exchange difference `speedCorrection v u - speedCorrection u v`.** -/
+noncomputable def cow_s1003_speedExchangeDifference (v u : ℝ) : ℝ :=
+  speedCorrection v u - speedCorrection u v
+
+/-- **Derived quadratic decomposition of `energyFraction` in terms of fractional speed deficit.**
+    Proves that for `v ≠ 0` and `v + u ≠ 0`, `cow_s1003_fractionalSpeedDeficit v u = 1 - u / v`,
+    `energyFraction v u = δv * (2 - δv)`, and `speedCorrection v u * (2 - δv) = 2`, evaluates
+    `cow_s1003_fractionalSpeedDeficit 2001 2000 = 1 / 2001 ∈ [4.99 × 10⁻⁴, 5.00 × 10⁻⁴]`, and
+    bounds the asymmetry `(1 - r) - (r - 0.99) ∈ [0.004, 0.008]` across `cow_neutron_phase_ratio.interval`. -/
+theorem cow_s1003_fractional_speed_deficit_and_quadratic_energy_matches_derived :
+    (∀ v u : ℝ, v ≠ 0 → v + u ≠ 0 →
+      cow_s1003_fractionalSpeedDeficit v u =
+        1 - cow_s999_upperToLowerSpeedRatio v u ∧
+      energyFraction v u =
+        cow_s1003_fractionalSpeedDeficit v u *
+          (2 - cow_s1003_fractionalSpeedDeficit v u) ∧
+      speedCorrection v u * (2 - cow_s1003_fractionalSpeedDeficit v u) = 2) ∧
+    (cow_s1003_fractionalSpeedDeficit 2001 2000 = 1 / 2001 ∧
+     (1 / 2001 : ℝ) ∈ Set.Icc (499 / 1000000 : ℝ) (500 / 1000000)) ∧
+    (∀ r ∈ cow_neutron_phase_ratio.interval,
+      (1 - r) - (r - 99 / 100) ∈ Set.Icc (4 / 1000 : ℝ) (8 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [cow_s1003_fractionalSpeedDeficit],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ?_,
+          cowNeutronPhaseTest_consistent⟩
+  · intro v u hv hvu
+    unfold cow_s1003_fractionalSpeedDeficit cow_s999_upperToLowerSpeedRatio
+      energyFraction speedCorrection
+    refine ⟨by field_simp [hv]; try ring,
+            by field_simp [hv]; try ring,
+            by field_simp [hv, hvu]; try ring⟩
+  · intro r hr
+    rw [Measurement.interval, Set.mem_Icc] at hr
+    simp only [cow_neutron_phase_ratio] at hr
+    norm_num at hr
+    rw [Set.mem_Icc]
+    constructor <;> linarith [hr.1, hr.2]
+
+/-- **Derived arm-exchange conservation law `speedCorrection v u + speedCorrection u v = 2` and 1σ ratio.**
+    Proves that for all `v + u ≠ 0`, `speedCorrection v u + speedCorrection u v = 2` and
+    `cow_s1003_speedExchangeDifference v u = 2 * (v - u) / (v + u)`, evaluates the thermal-neutron
+    exchange difference `2 / 4001 ∈ [4.99 × 10⁻⁴, 5.00 × 10⁻⁴]`, and bounds the COW 1σ upper-to-lower
+    phase ratio `993 / 991 ∈ [1.002, 1.003]`. -/
+theorem cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived :
+    (∀ v u : ℝ, v + u ≠ 0 →
+      speedCorrection v u + speedCorrection u v = 2 ∧
+      cow_s1003_speedExchangeDifference v u = 2 * (v - u) / (v + u)) ∧
+    (cow_s1003_speedExchangeDifference 2001 2000 = 2 / 4001 ∧
+     (2 / 4001 : ℝ) ∈ Set.Icc (499 / 1000000 : ℝ) (500 / 1000000)) ∧
+    ((cow_neutron_phase_ratio.value + cow_neutron_phase_ratio.uncertainty) /
+       (cow_neutron_phase_ratio.value - cow_neutron_phase_ratio.uncertainty) = 993 / 991 ∧
+     (993 / 991 : ℝ) ∈ Set.Icc (1002 / 1000 : ℝ) (1003 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [cow_s1003_speedExchangeDifference, speedCorrection],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          ⟨by norm_num [cow_neutron_phase_ratio],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          cowNeutronPhaseTest_consistent⟩
+  intro v u hvu
+  have huv : u + v = v + u := by ring
+  unfold cow_s1003_speedExchangeDifference speedCorrection
+  rw [huv]
+  constructor <;> (field_simp [hvu]; try ring)
+
 #check cow_mass_ratio_mem_of_phase_model
 #check cow_mass_ratio_sensitivity_envelope
 #check cow_ep_requires_negative_offset
 #check cow_five_percent_mass_deficit_excluded
 #check speedCorrection_self
 #check cow_s999_upperToLowerSpeedRatio
+#check cow_s1003_fractionalSpeedDeficit
+#check cow_s1003_speedExchangeDifference
 #check cow_weak_ep_equal_speed_matches_derived
 #check cow_mass_ratio_envelope_matches_derived
 #check cow_w6_phase_model_offset_and_deficit_matches_derived
@@ -672,6 +745,8 @@ theorem cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_deriv
 #check cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived
 #check cow_s999_speed_correction_energy_fraction_inversion_and_benchmark_matches_derived
 #check cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived
+#check cow_s1003_fractional_speed_deficit_and_quadratic_energy_matches_derived
+#check cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived
 
 example : (1 : ℝ) ∈ Set.Icc ((981 : ℝ) / 1001) (1003 / 1000) := by norm_num
 
@@ -694,5 +769,7 @@ assert_pure_kernel cow_s995_energy_fraction_from_speed_correction_and_band_match
 assert_pure_kernel cow_s995_mass_exchange_symmetry_and_systematic_margin_matches_derived
 assert_pure_kernel cow_s999_speed_correction_energy_fraction_inversion_and_benchmark_matches_derived
 assert_pure_kernel cow_s999_debroglie_wavelength_reciprocity_and_pull_squared_matches_derived
+assert_pure_kernel cow_s1003_fractional_speed_deficit_and_quadratic_energy_matches_derived
+assert_pure_kernel cow_s1003_speed_exchange_sum_and_phase_dynamic_range_matches_derived
 
 end PhysProof

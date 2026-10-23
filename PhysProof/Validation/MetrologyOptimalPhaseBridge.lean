@@ -336,6 +336,39 @@ theorem met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scalin
   · rw [hprob_eq, hquad_prob]
     linarith [hsine_bds.2.1]
 
+/-- Derived bilateral rational enclosure `[238/3125, 5117/50000]` of the optimal-over-quadrature Fisher information increment `maximumInformation 4 (3/4) (41/50) - informationPerPhoton 4 (3/4) V 0`, null-visibility zero-information control, and Nagata sensitivity consistency. -/
+theorem met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived :
+    maximumInformation 4 (3/4) (41/50) -
+      informationPerPhoton 4 (3/4) (nagata_four_photon_visibility.value : ℝ) 0 ∈
+        Set.Icc (238 / 3125 : ℝ) (5117 / 50000) ∧
+    (∀ N : ℕ, informationPerPhoton N (3/4) 0 0 = 0) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  have hbds := optimized_central_information_bounds
+  have hquad := recorded_visibility_model_quadrature
+  refine ⟨?_, ?_, nagataSensitivityTest_consistent⟩
+  · rw [Set.mem_Icc, hquad]
+    constructor <;> linarith [hbds.1, hbds.2]
+  · intro N
+    unfold informationPerPhoton information eventSlope score
+    simp
+
+/-- Derived sum (`11557/10000`) and difference (`3357/10000`) of `excessA` and `excessB` at `(η, V) = (3/4, 41/50)`, squared optimal sine enclosure `[(4100/13757)^2, (4100/13657)^2]`, and Nagata visibility consistency. -/
+theorem met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived :
+    excessA (3/4) (41/50) + excessB (3/4) (41/50) = 11557 / 10000 ∧
+    excessA (3/4) (41/50) - excessB (3/4) (41/50) = 3357 / 10000 ∧
+    (optimalSine (3/4) (nagata_four_photon_visibility.value : ℝ)) ^ 2 ∈
+      Set.Icc ((4100 / 13757 : ℝ) ^ 2) ((4100 / 13657 : ℝ) ^ 2) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hsine := met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived
+  refine ⟨by norm_num [excessA, excessB],
+          by norm_num [excessA, excessB],
+          ?_,
+          nagataVisibilityTest_consistent⟩
+  rw [Set.mem_Icc]
+  constructor
+  · nlinarith [hsine.1, hsine.2.1]
+  · nlinarith [hsine.1, hsine.2.1]
+
 #check optimized_gain_bounds
 #check metrology_optimal_gain_matches_derived
 #check metrology_optimal_stored_interval_matches_derived
@@ -349,6 +382,8 @@ theorem met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scalin
 #check met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived
 #check met_opt_s999_root_scale_characteristic_quadratic_and_product_matches_derived
 #check met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived
+#check met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived
+#check met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived
 assert_pure_kernel optimized_central_information_bounds
 assert_pure_kernel optimized_gain_bounds
 assert_pure_kernel optimized_gain_in_stored_interval
@@ -365,4 +400,7 @@ assert_pure_kernel met_opt_s995_square_certificate_and_discriminant_identity_mat
 assert_pure_kernel met_opt_s995_perfect_visibility_regular_and_dark_gap_matches_derived
 assert_pure_kernel met_opt_s999_root_scale_characteristic_quadratic_and_product_matches_derived
 assert_pure_kernel met_opt_s999_optimal_phase_event_probability_enclosure_and_photon_scaling_matches_derived
+assert_pure_kernel met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived
+assert_pure_kernel met_opt_s1003_excess_sum_diff_and_optimal_sine_square_enclosure_matches_derived
 end PhysProof.MetrologyOptimalPhaseBridge
+

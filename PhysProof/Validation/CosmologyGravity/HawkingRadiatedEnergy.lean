@@ -495,11 +495,95 @@ theorem hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matche
     rw [hsq, Real.sq_sqrt (by positivity)]
     ring
 
+/-- **Wave 25 (s1003): Remnant mass excess `M_f - √(m₁² + m₂²)` above the Hawking minimum.** -/
+noncomputable def hawk_rad_s1003_remnantMassExcess (m₁ m₂ M_f : ℝ) : ℝ :=
+  M_f - hawk_rad_s987_minRemnantMass m₁ m₂
+
+/-- **Wave 25 (s1003): Fractional Hawking radiated-energy headroom `1 - E_rad / E_max`.** -/
+noncomputable def hawk_rad_s1003_fractionalHeadroom (E_rad m₁ m₂ : ℝ) : ℝ :=
+  1 - hawk_rad_s999_efficiencyUtilization E_rad m₁ m₂
+
+/-- **Derived remnant mass excess conservation, conjugate area product, and GW150914 bracket.**
+    Proves `hawk_rad_s1003_remnantMassExcess m₁ m₂ M_f = radiatedEnergyBound m₁ m₂ - (m₁ + m₂ - M_f)`,
+    establishes `(M_f + √(m₁² + m₂²)) · (M_f - √(m₁² + m₂²)) = M_f² - (m₁² + m₂²)`, and bounds the
+    GW150914 remnant mass excess `62.2 - √2137 ∈ [79 / 5, 16]` (`[15.8, 16.0] M_☉`). -/
+theorem hawk_rad_s1003_remnant_mass_excess_and_conjugate_area_matches_derived :
+    (∀ m₁ m₂ M_f : ℝ,
+      hawk_rad_s1003_remnantMassExcess m₁ m₂ M_f =
+        radiatedEnergyBound m₁ m₂ - (m₁ + m₂ - M_f)) ∧
+    (∀ m₁ m₂ M_f : ℝ,
+      (M_f + hawk_rad_s987_minRemnantMass m₁ m₂) *
+        hawk_rad_s1003_remnantMassExcess m₁ m₂ M_f =
+        M_f ^ 2 - (m₁ ^ 2 + m₂ ^ 2)) ∧
+    hawk_rad_s1003_remnantMassExcess
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ)
+      (gw150914_final_mass.value : ℝ) ∈
+      Set.Icc (79 / 5 : ℝ) 16 ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  have hbr := hawk_rad_w6_gw150914_central_bracket_matches_derived.1
+  rw [Set.mem_Icc] at hbr
+  simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass] at hbr
+  norm_num at hbr
+  refine ⟨?_, ?_, ?_, hawkingRadiatedEnergyTest_consistent⟩
+  · intro m₁ m₂ M_f
+    unfold hawk_rad_s1003_remnantMassExcess hawk_rad_s987_minRemnantMass radiatedEnergyBound
+    ring
+  · intro m₁ m₂ M_f
+    unfold hawk_rad_s1003_remnantMassExcess hawk_rad_s987_minRemnantMass
+    have hprod :
+        (M_f + Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) * (M_f - Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) =
+          M_f ^ 2 - (Real.sqrt (m₁ ^ 2 + m₂ ^ 2)) ^ 2 := by ring
+    rw [hprod, Real.sq_sqrt (by positivity)]
+  · rw [Set.mem_Icc]
+    unfold hawk_rad_s1003_remnantMassExcess hawk_rad_s987_minRemnantMass
+    simp only [gw150914_primary_initial_mass, gw150914_secondary_initial_mass,
+               gw150914_final_mass]
+    norm_num
+    unfold radiatedEnergyBound at hbr
+    norm_num at hbr
+    constructor <;> linarith [hbr.1, hbr.2]
+
+/-- **Derived Hawking radiated-energy fractional headroom partition and GW150914 headroom bracket.**
+    Proves that `efficiencyUtilization + fractionalHeadroom = 1` and
+    `fractionalHeadroom = (E_max - E_rad) / E_max` for `E_max ≠ 0`, and bounds the GW150914
+    fractional Hawking headroom `1 - E_rad / E_max` inside `[26 / 31, 79 / 94] ⊂ [0.838, 0.841]`
+    (`≈ 84.0%` of the Hawking limit retained in the remnant). -/
+theorem hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matches_derived :
+    (∀ E_rad m₁ m₂ : ℝ,
+      hawk_rad_s999_efficiencyUtilization E_rad m₁ m₂ +
+        hawk_rad_s1003_fractionalHeadroom E_rad m₁ m₂ = 1) ∧
+    (∀ E_rad m₁ m₂ : ℝ, radiatedEnergyBound m₁ m₂ ≠ 0 →
+      hawk_rad_s1003_fractionalHeadroom E_rad m₁ m₂ =
+        (radiatedEnergyBound m₁ m₂ - E_rad) / radiatedEnergyBound m₁ m₂) ∧
+    hawk_rad_s1003_fractionalHeadroom
+      (gw150914_energy_radiated.value : ℝ)
+      (gw150914_primary_initial_mass.value : ℝ)
+      (gw150914_secondary_initial_mass.value : ℝ) ∈
+      Set.Icc (26 / 31 : ℝ) (79 / 94) ∧
+    (26 / 31 : ℝ) > 838 / 1000 ∧
+    (79 / 94 : ℝ) < 841 / 1000 ∧
+    TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest) := by
+  have hutil := hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_matches_derived.2.1
+  rw [Set.mem_Icc] at hutil
+  refine ⟨?_, ?_, ?_, by norm_num, by norm_num, hawkingRadiatedEnergyTest_consistent⟩
+  · intro E_rad m₁ m₂
+    unfold hawk_rad_s1003_fractionalHeadroom
+    ring
+  · intro E_rad m₁ m₂ hb
+    unfold hawk_rad_s1003_fractionalHeadroom hawk_rad_s999_efficiencyUtilization
+    field_simp [hb]
+  · rw [Set.mem_Icc]
+    unfold hawk_rad_s1003_fractionalHeadroom
+    constructor <;> linarith [hutil.1, hutil.2]
+
 #check radiatedEnergy_le_of_mass_area
 #check hawkingRadiatedEnergyTest_consistent
 #check radiatedEnergyBound_equal_mass
 #check hawk_rad_s987_minRemnantMass
 #check hawk_rad_s999_efficiencyUtilization
+#check hawk_rad_s1003_remnantMassExcess
+#check hawk_rad_s1003_fractionalHeadroom
 #check hawking_equal_mass_efficiency_matches_derived
 #check hawking_gw150914_energy_bound_matches_derived
 #check hawk_rad_w6_gw150914_interval_robustness_matches_derived
@@ -512,6 +596,8 @@ theorem hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matche
 #check hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
 #check hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_matches_derived
 #check hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived
+#check hawk_rad_s1003_remnant_mass_excess_and_conjugate_area_matches_derived
+#check hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matches_derived
 example : (3 : ℝ) ≤ radiatedEnergyBound 36 29 := by
   have h := gw150914_energy_endpoint_le_bound (m₁ := 36) (m₂ := 29)
     (by norm_num) (by norm_num)
@@ -533,4 +619,6 @@ assert_pure_kernel hawk_rad_s995_mass_conservation_and_remnant_fraction_matches_
 assert_pure_kernel hawk_rad_s995_horizon_area_scaling_and_irreducible_ratio_matches_derived
 assert_pure_kernel hawk_rad_s999_homogeneous_scaling_and_efficiency_utilization_matches_derived
 assert_pure_kernel hawk_rad_s999_horizon_radius_additivity_excess_and_gw150914_radii_matches_derived
+assert_pure_kernel hawk_rad_s1003_remnant_mass_excess_and_conjugate_area_matches_derived
+assert_pure_kernel hawk_rad_s1003_fractional_headroom_partition_and_gw150914_bracket_matches_derived
 end PhysProof.Holography

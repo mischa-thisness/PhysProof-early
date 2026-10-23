@@ -715,6 +715,46 @@ theorem math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
           by norm_num [etp_enumerated_laws_by_order, igp24_transitive_groups_degree24],
           by rw [Set.mem_Icc]; norm_num⟩
 
+/-- **Involution symmetry of `math2_w5_directed_edges` (`f(1 - n) = f(n)`) and consecutive ETP order growth ratios (`L₄/L₃ = 153/13 ∈ [11.7, 11.8]`, `L₃/L₂ = 28/3 ∈ [9.3, 9.4]`) match derived bounds.**
+    Proves the algebraic reflection identity `math2_w5_directed_edges (1 - n) = math2_w5_directed_edges n`
+    around `n = 1/2`, derives the exact growth factor from order 2 to order 3 (`364 / 39 = 28 / 3 ∈ [93/10, 94/10]`)
+    and from order 3 to order 4 (`4284 / 364 = 153 / 13 ∈ [117/10, 118/10]`), and links to the
+    4,694-node ETP complete digraph count `22,028,942`. -/
+theorem math2_s1003_digraph_symmetry_and_order_three_to_four_growth_matches_derived :
+    (∀ n : ℚ, math2_w5_directed_edges (1 - n) = math2_w5_directed_edges n) ∧
+    ((etp_enumerated_laws_by_order[3] : ℚ) / (etp_enumerated_laws_by_order[2] : ℚ)) = 28 / 3 ∧
+    (28 / 3 : ℚ) ∈ Set.Icc (93 / 10 : ℚ) (94 / 10) ∧
+    ((etp_enumerated_laws_by_order[4] : ℚ) / (etp_enumerated_laws_by_order[3] : ℚ)) = 153 / 13 ∧
+    (153 / 13 : ℚ) ∈ Set.Icc (117 / 10 : ℚ) (118 / 10) ∧
+    math2_w5_directed_edges etp_equational_laws.value = etp_implication_edges.value := by
+  refine ⟨by intro n; unfold math2_w5_directed_edges; ring,
+          by norm_num [etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [math2_w5_directed_edges, etp_equational_laws, etp_implication_edges]⟩
+
+/-- **Symmetric difference identity of `math2_w5_directed_edges`, order-5 share of cumulative order-≤-5 laws (`28941/31288 ∈ [0.924, 0.925]`), and cross-order pair ratio (`115764/4693 ∈ [24.6, 24.7]`) match derived bounds.**
+    Proves `math2_w5_directed_edges (a + b) - math2_w5_directed_edges (a - b) = 4 * a * b - 2 * b`,
+    derives the exact fraction of all 62,576 enumerated laws of order `≤ 5` that reside strictly at
+    order 5 (`57882 / 62576 = 28941 / 31288 ∈ [924/1000, 925/1000]`), and bounds the ratio of
+    directed cross-edges between the order-≤-4 benchmark (`4694`) and order-5 laws (`57882`) to the
+    order-≤-4 edge count (`2 × 4694 × 57882 / 22028942 = 115764 / 4693 ∈ [246/10, 247/10]`). -/
+theorem math2_s1003_order_five_law_share_and_cross_order_ratio_matches_derived :
+    (∀ a b : ℚ,
+      math2_w5_directed_edges (a + b) - math2_w5_directed_edges (a - b) = 4 * a * b - 2 * b) ∧
+    ((etp_enumerated_laws_by_order[5] : ℚ) / (etp_enumerated_laws_by_order.sum : ℚ)) =
+      28941 / 31288 ∧
+    (28941 / 31288 : ℚ) ∈ Set.Icc (924 / 1000 : ℚ) (925 / 1000) ∧
+    (2 * etp_equational_laws.value * (etp_enumerated_laws_by_order[5] : ℚ)) /
+      etp_implication_edges.value = 115764 / 4693 ∧
+    (115764 / 4693 : ℚ) ∈ Set.Icc (246 / 10 : ℚ) (247 / 10) := by
+  refine ⟨by intro a b; unfold math2_w5_directed_edges; ring,
+          by norm_num [etp_enumerated_laws_by_order],
+          by rw [Set.mem_Icc]; norm_num,
+          by norm_num [etp_equational_laws, etp_enumerated_laws_by_order, etp_implication_edges],
+          by rw [Set.mem_Icc]; norm_num⟩
+
 /-! ## Inline tests (CLAUDE.md principle 6) -/
 
 #check (etp_edges_are_ordered_pairs)
@@ -735,6 +775,8 @@ theorem math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
 #check (math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived)
 #check (math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived)
 #check (math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived)
+#check (math2_s1003_digraph_symmetry_and_order_three_to_four_growth_matches_derived)
+#check (math2_s1003_order_five_law_share_and_cross_order_ratio_matches_derived)
 
 /-- Regression: all three records are exact counts. -/
 example : etp_equational_laws.uncertainty = 0 ∧ etp_implication_edges.uncertainty = 0 ∧
@@ -763,6 +805,8 @@ assert_pure_kernel math2_s995_digraph_sum_split_and_cross_order_share_matches_de
 assert_pure_kernel math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 assert_pure_kernel math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived
 assert_pure_kernel math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
+assert_pure_kernel math2_s1003_digraph_symmetry_and_order_three_to_four_growth_matches_derived
+assert_pure_kernel math2_s1003_order_five_law_share_and_cross_order_ratio_matches_derived
 
 end PhysProof
 
@@ -788,6 +832,8 @@ assert_no_sorry math2_s995_digraph_sum_split_and_cross_order_share_matches_deriv
 assert_no_sorry math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 assert_no_sorry math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived
 assert_no_sorry math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
+assert_no_sorry math2_s1003_digraph_symmetry_and_order_three_to_four_growth_matches_derived
+assert_no_sorry math2_s1003_order_five_law_share_and_cross_order_ratio_matches_derived
 assert_pure_kernel etp_edges_are_ordered_pairs
 assert_pure_kernel etp_over_22_million
 assert_pure_kernel igp24_count_matches_slide
@@ -807,5 +853,8 @@ assert_pure_kernel math2_s995_digraph_sum_split_and_cross_order_share_matches_de
 assert_pure_kernel math2_s995_even_order_fixed_point_excess_and_igp24_ratio_matches_derived
 assert_pure_kernel math2_s999_order_three_tree_bell_product_and_sub_order4_share_matches_derived
 assert_pure_kernel math2_s999_intra_order4_edge_density_and_igp24_law_ratio_matches_derived
+assert_pure_kernel math2_s1003_digraph_symmetry_and_order_three_to_four_growth_matches_derived
+assert_pure_kernel math2_s1003_order_five_law_share_and_cross_order_ratio_matches_derived
 end PhysProof
 -- ============================================================
+

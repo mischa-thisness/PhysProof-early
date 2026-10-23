@@ -898,6 +898,86 @@ theorem gw250114_s999_five_parameter_chi_sq_and_dof_average_matches_derived :
   unfold ringdown_s999_chiSqContribution
   ring
 
+/-- **Wave 25 (s1003): Perturbed damping-to-frequency multiplicative factor `1 / ((1 + δf)(1 + δτ))`.** -/
+noncomputable def ringdown_s1003_perturbedDampingToFreqFactor (df dtau : ℝ) : ℝ :=
+  1 / ((1 + df) * (1 + dtau))
+
+/-- **Wave 25 (s1003): Quadrature fractional variance `(σ_f / f)² + (σ_τ / τ)²` for QNM cycle count `N = f · τ`.** -/
+def ringdown_s1003_quadratureRelativeUncertaintySq (f df tau dtau : ℚ) : ℚ :=
+  (df / f) ^ 2 + (dtau / tau) ^ 2
+
+/-- **Derived perturbed damping-to-frequency scaling, reciprocal cycle identity, and GW250114 factor.**
+    Proves that `ringdown_s995_dampingToFreqRatio (f(1 + δf)) (τ(1 + δτ))` factors into the Kerr
+    baseline ratio times `ringdown_s1003_perturbedDampingToFreqFactor δf δτ` for non-zero parameters,
+    establishes exact reciprocity with `ringdown_s999_perturbedCyclesFactor δf δτ`, and evaluates the
+    GW250114 `(2,2,0)` central factor `5000 / 5049 ∈ [0.990, 0.991]`. -/
+theorem gw250114_s1003_perturbed_damping_freq_factor_and_reciprocity_matches_derived :
+    (∀ f tau df dtau : ℝ, f ≠ 0 → tau ≠ 0 → 1 + df ≠ 0 → 1 + dtau ≠ 0 →
+      ringdown_s995_dampingToFreqRatio
+        (ringdown_s995_reconstructedObservable f df)
+        (ringdown_s995_reconstructedObservable tau dtau) =
+        ringdown_s995_dampingToFreqRatio f tau *
+          ringdown_s1003_perturbedDampingToFreqFactor df dtau ∧
+      ringdown_s999_perturbedCyclesFactor df dtau *
+        ringdown_s1003_perturbedDampingToFreqFactor df dtau = 1) ∧
+    (∀ df dtau : ℝ,
+      ringdown_s999_perturbedCyclesFactor df dtau - 1 = df + dtau + df * dtau) ∧
+    (ringdown_s1003_perturbedDampingToFreqFactor
+       gw250114_delta_f_220.value gw250114_delta_tau_220.value = 5000 / 5049 ∧
+     (5000 / 5049 : ℝ) ∈ Set.Icc (990 / 1000 : ℝ) (991 / 1000)) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) := by
+  refine ⟨?_, ?_,
+          ⟨by norm_num [ringdown_s1003_perturbedDampingToFreqFactor,
+                        gw250114_delta_f_220, gw250114_delta_tau_220],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          gw250114DeltaF220Test_consistent,
+          gw250114DeltaTau220Test_consistent⟩
+  · intro f tau df dtau hf htau hdf hdtau
+    have htau' : tau * (1 + dtau) ≠ 0 := mul_ne_zero htau hdtau
+    have hf' : f * (1 + df) ≠ 0 := mul_ne_zero hf hdf
+    unfold ringdown_s995_dampingToFreqRatio ringdown_w4_dampingRate
+      ringdown_s995_reconstructedObservable
+      ringdown_s1003_perturbedDampingToFreqFactor ringdown_s999_perturbedCyclesFactor
+    constructor <;> (field_simp [hf, htau, hdf, hdtau, htau', hf']; try ring)
+  · intro df dtau
+    unfold ringdown_s999_perturbedCyclesFactor
+    ring
+
+/-- **Derived QNM cycle-count quadrature fractional variance and damping-dominated error budget.**
+    Proves that `ringdown_s1003_quadratureRelativeUncertaintySq` equals the sum of squared relative
+    uncertainties and is invariant under independent unit rescalings `(c₁ f, c₁ σ_f)` and `(c₂ τ, c₂ σ_τ)`,
+    bounds the GW250114 `(2,2,0)` quadrature fractional variance in `[0.0109, 0.0110]`, and proves that
+    the damping-time fractional variance exceeds `25×` the frequency fractional variance. -/
+theorem gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived :
+    (∀ f df tau dtau : ℚ,
+      ringdown_s1003_quadratureRelativeUncertaintySq f df tau dtau =
+        (ringdown_w12_relativeUncertainty f df) ^ 2 +
+          (ringdown_w12_relativeUncertainty tau dtau) ^ 2) ∧
+    (∀ c1 c2 f df tau dtau : ℚ, c1 ≠ 0 → c2 ≠ 0 → f ≠ 0 → tau ≠ 0 →
+      ringdown_s1003_quadratureRelativeUncertaintySq (c1 * f) (c1 * df) (c2 * tau) (c2 * dtau) =
+        ringdown_s1003_quadratureRelativeUncertaintySq f df tau dtau) ∧
+    ringdown_s1003_quadratureRelativeUncertaintySq
+      gw250114_f_220.value gw250114_f_220.uncertainty
+      gw250114_tau_220.value gw250114_tau_220.uncertainty ∈
+      Set.Icc (109 / 10000 : ℚ) (110 / 10000) ∧
+    25 * (ringdown_w12_relativeUncertainty gw250114_f_220.value gw250114_f_220.uncertainty) ^ 2 <
+      (ringdown_w12_relativeUncertainty gw250114_tau_220.value gw250114_tau_220.uncertainty) ^ 2 ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) := by
+  refine ⟨?_, ?_,
+          by rw [Set.mem_Icc]; norm_num [ringdown_s1003_quadratureRelativeUncertaintySq,
+               gw250114_f_220, gw250114_tau_220],
+          by norm_num [ringdown_w12_relativeUncertainty, gw250114_f_220, gw250114_tau_220],
+          gw250114DeltaF220Test_consistent,
+          gw250114DeltaTau220Test_consistent⟩
+  · intro f df tau dtau
+    unfold ringdown_s1003_quadratureRelativeUncertaintySq ringdown_w12_relativeUncertainty
+    ring
+  · intro c1 c2 f df tau dtau hc1 hc2 hf htau
+    unfold ringdown_s1003_quadratureRelativeUncertaintySq
+    field_simp [hc1, hc2, hf, htau]
+
 example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
   (gw250114_imr_mass_spin_consistency_matches_derived 62 0).1
 
@@ -914,6 +994,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check ringdown_s995_dampingToFreqRatio
 #check ringdown_s999_perturbedCyclesFactor
 #check ringdown_s999_chiSqContribution
+#check ringdown_s1003_perturbedDampingToFreqFactor
+#check ringdown_s1003_quadratureRelativeUncertaintySq
 #check gw250114_kerr_221_null_matches_derived
 #check gw250114_kerr_tau220_null_matches_derived
 #check gw250114_imr_mass_spin_consistency_matches_derived
@@ -926,6 +1008,8 @@ example : ringdown_w5_imrFractionalConsistency 62 62 = 0 :=
 #check gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
 #check gw250114_s999_qnm_cycles_perturbation_and_kerr_product_matches_derived
 #check gw250114_s999_five_parameter_chi_sq_and_dof_average_matches_derived
+#check gw250114_s1003_perturbed_damping_freq_factor_and_reciprocity_matches_derived
+#check gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived
 
 assert_pure_kernel kerrFractionalDeviation_self
 assert_pure_kernel gw250114_kerr_221_null_matches_derived
@@ -940,6 +1024,7 @@ assert_pure_kernel gw250114_s995_kerr_baseline_inversion_and_interval_enclosure_
 assert_pure_kernel gw250114_s995_damping_to_frequency_ratio_and_reciprocity_matches_derived
 assert_pure_kernel gw250114_s999_qnm_cycles_perturbation_and_kerr_product_matches_derived
 assert_pure_kernel gw250114_s999_five_parameter_chi_sq_and_dof_average_matches_derived
+assert_pure_kernel gw250114_s1003_perturbed_damping_freq_factor_and_reciprocity_matches_derived
+assert_pure_kernel gw250114_s1003_qnm_quadrature_uncertainty_and_variance_dominance_matches_derived
 
 end PhysProof
-

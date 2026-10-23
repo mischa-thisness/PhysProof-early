@@ -507,5 +507,140 @@ theorem therm_part_s999_excess_noise_subtraction_charge_recovery_matches_derived
 assert_pure_kernel therm_part_s999_conjugate_directed_channels_noise_invariance_matches_derived
 assert_pure_kernel therm_part_s999_excess_noise_subtraction_charge_recovery_matches_derived
 
+/-- Single-channel zero-temperature directed ensemble at transmission `1/3`. -/
+noncomputable def therm_part_s1003_directedThirdChannels : Unit → Channel :=
+  fun _ => directed (1 / 3) (by norm_num) (by norm_num)
+
+/-- Single-channel zero-temperature directed ensemble at transmission `2/3`, particle-hole
+    conjugate to `therm_part_s1003_directedThirdChannels`. -/
+noncomputable def therm_part_s1003_directedTwoThirdChannels : Unit → Channel :=
+  fun _ => directed (2 / 3) (by norm_num) (by norm_num)
+
+/-- Compares the particle-hole conjugate directed ensembles
+`therm_part_s1003_directedThirdChannels` (`p = 1/3`) and
+`therm_part_s1003_directedTwoThirdChannels` (`p = 2/3`): their currents `q/3` and `2q/3`
+sum to `q`, their finite-window partition noises are identically `4 q² / 9`, and both
+estimators recover `q` (`1/3` and `1/4` inside the de Picciotto and Dolev 1σ intervals). -/
+theorem therm_part_s1003_conjugate_third_channels_noise_invariance_matches_derived
+    (q : ℝ) (hq : 0 < q) :
+    current therm_part_s1003_directedThirdChannels q 1 = q / 3 ∧
+    current therm_part_s1003_directedTwoThirdChannels q 1 = 2 * q / 3 ∧
+    current therm_part_s1003_directedThirdChannels q 1 +
+      current therm_part_s1003_directedTwoThirdChannels q 1 = q ∧
+    windowNoise therm_part_s1003_directedThirdChannels q 1 = 4 * q ^ 2 / 9 ∧
+    windowNoise therm_part_s1003_directedTwoThirdChannels q 1 =
+      windowNoise therm_part_s1003_directedThirdChannels q 1 ∧
+    inferredCharge (windowNoise therm_part_s1003_directedThirdChannels q 1)
+      (current therm_part_s1003_directedThirdChannels q 1) (1 / 3) = q ∧
+    inferredCharge (windowNoise therm_part_s1003_directedTwoThirdChannels q 1)
+      (current therm_part_s1003_directedTwoThirdChannels q 1) (2 / 3) = q ∧
+    inferredCharge (windowNoise therm_part_s1003_directedThirdChannels (1 / 3) 1)
+      (current therm_part_s1003_directedThirdChannels (1 / 3) 1) (1 / 3) ∈
+        depicciotto_1997_fqhe_quasiparticle_charge_third.interval ∧
+    inferredCharge (windowNoise therm_part_s1003_directedTwoThirdChannels (1 / 4) 1)
+      (current therm_part_s1003_directedTwoThirdChannels (1 / 4) 1) (2 / 3) ∈
+        dolev_2008_fqhe_quasiparticle_charge_quarter.interval := by
+  have hd13_cur : ∀ r : ℝ,
+      current therm_part_s1003_directedThirdChannels r 1 = r / 3 := by
+    intro r
+    rw [current_eq]
+    norm_num [therm_part_s1003_directedThirdChannels, directed]
+    ring
+  have hd23_cur : ∀ r : ℝ,
+      current therm_part_s1003_directedTwoThirdChannels r 1 = 2 * r / 3 := by
+    intro r
+    rw [current_eq]
+    norm_num [therm_part_s1003_directedTwoThirdChannels, directed]
+    ring
+  have hd13_noise : ∀ r : ℝ,
+      windowNoise therm_part_s1003_directedThirdChannels r 1 = 4 * r ^ 2 / 9 := by
+    intro r
+    rw [windowNoise_eq]
+    norm_num [therm_part_s1003_directedThirdChannels, directed]
+    ring
+  have hd23_noise : ∀ r : ℝ,
+      windowNoise therm_part_s1003_directedTwoThirdChannels r 1 = 4 * r ^ 2 / 9 := by
+    intro r
+    rw [windowNoise_eq]
+    norm_num [therm_part_s1003_directedTwoThirdChannels, directed]
+    ring
+  have hd13_est : ∀ r : ℝ, 0 < r →
+      inferredCharge (windowNoise therm_part_s1003_directedThirdChannels r 1)
+        (current therm_part_s1003_directedThirdChannels r 1) (1 / 3) = r := by
+    intro r hr
+    rw [hd13_cur r, hd13_noise r]
+    unfold inferredCharge
+    have hr_ne : r ≠ 0 := ne_of_gt hr
+    field_simp [hr_ne]
+    ring
+  have hd23_est : ∀ r : ℝ, 0 < r →
+      inferredCharge (windowNoise therm_part_s1003_directedTwoThirdChannels r 1)
+        (current therm_part_s1003_directedTwoThirdChannels r 1) (2 / 3) = r := by
+    intro r hr
+    rw [hd23_cur r, hd23_noise r]
+    unfold inferredCharge
+    have hr_ne : r ≠ 0 := ne_of_gt hr
+    field_simp [hr_ne]
+    ring
+  refine ⟨hd13_cur q, hd23_cur q, ?_, hd13_noise q, ?_, hd13_est q hq, hd23_est q hq, ?_, ?_⟩
+  · rw [hd13_cur q, hd23_cur q]; ring
+  · rw [hd23_noise q, hd13_noise q]
+  · rw [hd13_est (1 / 3) (by norm_num)]
+    norm_num [Measurement.interval, depicciotto_1997_fqhe_quasiparticle_charge_third]
+  · rw [hd23_est (1 / 4) (by norm_num)]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+
+/-- Establishes the directed partition-noise differences across transmissions `p = 1/2`, `1/3`, `1/4`
+(`q²/18` and `5q²/72`), the `4/3` and `3` thermal-to-directed variance inflation ratios of
+`biasedThermalChannels` and `mixedChannels`, and the exclusion of the uncalibrated `biasedThermalChannels`
+estimator at `q = 1/4` (`1/2`) from both the Dolev `e/4` and Laughlin `e/3` 1σ intervals. -/
+theorem therm_part_s1003_transmission_noise_differences_and_thermal_inflation_matches_derived
+    (q : ℝ) (hq : 0 < q) :
+    windowNoise therm_part_s991_directedHalfChannels q 1 -
+      windowNoise therm_part_s1003_directedThirdChannels q 1 = q ^ 2 / 18 ∧
+    windowNoise therm_part_s1003_directedThirdChannels q 1 -
+      windowNoise therm_part_s995_directedQuarterChannels q 1 = 5 * q ^ 2 / 72 ∧
+    windowNoise biasedThermalChannels q 1 /
+      windowNoise therm_part_s995_directedQuarterChannels q 1 = 4 / 3 ∧
+    windowNoise mixedChannels q 1 /
+      windowNoise therm_part_s991_directedHalfChannels q 1 = 3 ∧
+    inferredCharge (windowNoise biasedThermalChannels (1 / 4) 1)
+      (current biasedThermalChannels (1 / 4) 1) (1 / 2) = 1 / 2 ∧
+    inferredCharge (windowNoise biasedThermalChannels (1 / 4) 1)
+      (current biasedThermalChannels (1 / 4) 1) (1 / 2) ∉
+        dolev_2008_fqhe_quasiparticle_charge_quarter.interval ∧
+    inferredCharge (windowNoise biasedThermalChannels (1 / 4) 1)
+      (current biasedThermalChannels (1 / 4) 1) (1 / 2) ∉
+        laughlin_1983_fqhe_fractional_charge_third.interval := by
+  have hd12 := therm_part_s991_directed_vs_thermal_excess_variance_matches_derived q hq
+  have hd13 := therm_part_s1003_conjugate_third_channels_noise_invariance_matches_derived q hq
+  have hd14 := therm_part_s995_equal_current_thermal_excess_noise_matches_derived q hq
+  have hm := therm_part_s991_mixed_channels_and_equilibrium_noise_matches_derived q hq
+  have hbt := biased_thermal_charge q
+  have hq_ne : q ≠ 0 := ne_of_gt hq
+  have hbt_q4 : inferredCharge (windowNoise biasedThermalChannels (1 / 4) 1)
+      (current biasedThermalChannels (1 / 4) 1) (1 / 2) = 1 / 2 := by
+    rw [(biased_thermal_charge (1 / 4)).1, (biased_thermal_charge (1 / 4)).2]
+    norm_num [inferredCharge]
+  refine ⟨?_, ?_, ?_, ?_, hbt_q4, ?_, ?_⟩
+  · rw [hd12.2.1, hd13.2.2.2.1]; ring
+  · rw [hd13.2.2.2.1, hd14.2.2.1]; ring
+  · rw [hbt.2, hd14.2.2.1]
+    field_simp [hq_ne]
+    ring
+  · rw [hm.2.1, hd12.2.1]
+    field_simp [hq_ne]
+  · rw [hbt_q4]
+    norm_num [Measurement.interval, dolev_2008_fqhe_quasiparticle_charge_quarter]
+  · rw [hbt_q4]
+    norm_num [Measurement.interval, laughlin_1983_fqhe_fractional_charge_third]
+
+#check therm_part_s1003_directedThirdChannels
+#check therm_part_s1003_directedTwoThirdChannels
+#check therm_part_s1003_conjugate_third_channels_noise_invariance_matches_derived
+#check therm_part_s1003_transmission_noise_differences_and_thermal_inflation_matches_derived
+assert_pure_kernel therm_part_s1003_conjugate_third_channels_noise_invariance_matches_derived
+assert_pure_kernel therm_part_s1003_transmission_noise_differences_and_thermal_inflation_matches_derived
+
 end PhysProof
 

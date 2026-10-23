@@ -378,6 +378,49 @@ theorem cas_cal_s999_spring_shift_linearity_and_midpoint_gradient_matches_derive
   dsimp only
   exact ⟨by ring, by ring⟩
 
+/-- **Session 1003 derived witness (inertia-shift linearity and actual-to-nominal numerator ratio):**
+    Varying only the moment of inertia `I₁ ↦ I₂` at fixed `(k, b, ω)` shifts `numerator` by
+    `-(I₁ - I₂) * ω^2` and `gradient` by `-(I₁ - I₂) * ω^2 / b^2`, while the ratio
+    `numerator exampleActual / numerator exampleNominal` equals `923 / 1000 ∈ [9/10, 19/20]`. -/
+theorem cas_cal_s1003_inertia_shift_linearity_and_nominal_ratio_matches_derived :
+    (∀ I₁ I₂ k b w : ℝ,
+      numerator ⟨I₁, k, b, w⟩ - numerator ⟨I₂, k, b, w⟩ = -(I₁ - I₂) * w ^ 2 ∧
+      gradient ⟨I₁, k, b, w⟩ - gradient ⟨I₂, k, b, w⟩ =
+        -(I₁ - I₂) * w ^ 2 / b ^ 2) ∧
+    numerator exampleActual / numerator exampleNominal = 923 / 1000 ∧
+    numerator exampleActual / numerator exampleNominal ∈
+      Set.Icc (9 / 10 : ℝ) (19 / 20) := by
+  refine ⟨?_,
+    by norm_num [exampleActual, exampleNominal, numerator],
+    by norm_num [exampleActual, exampleNominal, numerator, Set.mem_Icc]⟩
+  intro I₁ I₂ k b w
+  unfold numerator TorsionalCalibration.gradient inferredGradient
+  dsimp only
+  exact ⟨by ring, by ring⟩
+
+/-- **Session 1003 derived witness (lever-arm dilation scaling and relative numerator-error ratio):**
+    Rescaling only the lever arm `b ↦ s * b` (`s ≠ 0`) leaves `numerator` invariant and scales
+    `gradient` by `1 / s^2`, while the relative numerator error bound
+    `numeratorError exampleNominal exampleTolerance / numerator exampleNominal` equals
+    `431 / 3000 ∈ [7/50, 3/20]`, alongside the Decca QFT consistency witness. -/
+theorem cas_cal_s1003_lever_dilation_scaling_and_error_ratio_matches_derived :
+    (∀ (c : Readout) (s : ℝ), s ≠ 0 →
+      numerator ⟨c.inertia, c.spring, s * c.lever, c.omega⟩ = numerator c ∧
+      gradient ⟨c.inertia, c.spring, s * c.lever, c.omega⟩ = gradient c / s ^ 2) ∧
+    numeratorError exampleNominal exampleTolerance / numerator exampleNominal =
+      431 / 3000 ∧
+    numeratorError exampleNominal exampleTolerance / numerator exampleNominal ∈
+      Set.Icc (7 / 50 : ℝ) (3 / 20) ∧
+    casimir_force_decca.consistentWith (Set.Icc (99 / 100 : ℝ) (101 / 100)) := by
+  refine ⟨?_,
+    by norm_num [exampleNominal, exampleTolerance, numeratorError, numerator],
+    by norm_num [exampleNominal, exampleTolerance, numeratorError, numerator, Set.mem_Icc],
+    casimir_matches_qft⟩
+  intro c s _hs
+  unfold numerator TorsionalCalibration.gradient inferredGradient
+  dsimp only
+  exact ⟨by ring, by ring⟩
+
 example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check casimir_matches_qft
 #check calibrated_gradient_interval
@@ -393,6 +436,8 @@ example : mode 1 (11/10) 0 = 1 := by simp [mode]
 #check cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived
 #check cas_cal_s999_inertial_frequency_scale_invariance_matches_derived
 #check cas_cal_s999_spring_shift_linearity_and_midpoint_gradient_matches_derived
+#check cas_cal_s1003_inertia_shift_linearity_and_nominal_ratio_matches_derived
+#check cas_cal_s1003_lever_dilation_scaling_and_error_ratio_matches_derived
 assert_pure_kernel gradient_from_dynamics
 assert_pure_kernel calibrated_gradient_interval
 assert_pure_kernel positive_gradient_of_margin
@@ -412,4 +457,6 @@ assert_pure_kernel cas_cal_s995_uniform_scale_invariance_and_tolerance_linearity
 assert_pure_kernel cas_cal_s995_opposition_vs_actual_spread_and_lever_contribution_matches_derived
 assert_pure_kernel cas_cal_s999_inertial_frequency_scale_invariance_matches_derived
 assert_pure_kernel cas_cal_s999_spring_shift_linearity_and_midpoint_gradient_matches_derived
+assert_pure_kernel cas_cal_s1003_inertia_shift_linearity_and_nominal_ratio_matches_derived
+assert_pure_kernel cas_cal_s1003_lever_dilation_scaling_and_error_ratio_matches_derived
 end PhysProof.CasimirCalibrationBridge

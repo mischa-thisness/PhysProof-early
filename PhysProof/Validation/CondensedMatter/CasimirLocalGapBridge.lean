@@ -324,6 +324,50 @@ theorem cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived
   unfold inverseCube inverseCubeCurvature
   exact ⟨by ring, by ring, by ring, by ring⟩
 
+/-- Session 1003 Wave 25: Under quartic gap dilation `d ↦ 4d` (`d > 0`), `inverseCube γ`,
+    `deriv (inverseCube γ)`, `deriv (deriv (inverseCube γ))`, and `inverseCubeCurvature γ`
+    scale by exact factors of `1/64`, `1/256`, `1/1024`, and `1/1024` respectively, while at the
+    near-wall separation `d = 9/5`, `inverseCube 1 (9/5) = -125 / 729 ∈ [-9/50, -17/100]`. -/
+theorem cas_loc_s1003_quartic_gap_dilation_and_coupling_linearity_matches_derived :
+    (∀ γ d : ℝ, 0 < d →
+      inverseCube γ (4 * d) = inverseCube γ d / 64 ∧
+      deriv (inverseCube γ) (4 * d) = deriv (inverseCube γ) d / 256 ∧
+      deriv (deriv (inverseCube γ)) (4 * d) = deriv (deriv (inverseCube γ)) d / 1024 ∧
+      inverseCubeCurvature γ (4 * d) = inverseCubeCurvature γ d / 1024) ∧
+    inverseCube 1 (9 / 5) = -125 / 729 ∧
+    inverseCube 1 (9 / 5) ∈ Set.Icc (-9 / 50 : ℝ) (-17 / 100) := by
+  refine ⟨?_, by norm_num [inverseCube], by norm_num [inverseCube, Set.mem_Icc]⟩
+  intro γ d hd
+  have hne : d ≠ 0 := ne_of_gt hd
+  have h4pos : 0 < 4 * d := by positivity
+  have h4ne : 4 * d ≠ 0 := ne_of_gt h4pos
+  rw [(inverseCube_derivative γ d hne).deriv,
+      (inverseCube_derivative γ (4 * d) h4ne).deriv,
+      inverseCube_second γ d hd,
+      inverseCube_second γ (4 * d) h4pos]
+  unfold inverseCube inverseCubeCurvature
+  exact ⟨by ring, by ring, by ring, by ring⟩
+
+/-- Session 1003 Wave 25: At the far-wall slab endpoint `d = 2 + 1/5 = 11/5` with displacement
+    `q₀ = 1/10`, the cubic Taylor budget `budget (inverseCubeCurvature 1 (11/5)) 1 (1/10)` equals
+    `25 / 644204`, and the near-to-far slab budget ratio across `d = 9/5` and `d = 11/5` equals
+    `161051 / 59049 ∈ [272/100, 273/100]`. -/
+theorem cas_loc_s1003_far_wall_budget_and_endpoint_budget_ratio_matches_derived :
+    (∀ C b q : ℝ, budget (4 * C) b q = 4 * budget C b q) ∧
+    budget (inverseCubeCurvature 1 (2 + 1 / 5)) 1 (1 / 10) = 25 / 644204 ∧
+    budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 10) /
+      budget (inverseCubeCurvature 1 (2 + 1 / 5)) 1 (1 / 10) = 161051 / 59049 ∧
+    budget (inverseCubeCurvature 1 (2 - 1 / 5)) 1 (1 / 10) /
+      budget (inverseCubeCurvature 1 (2 + 1 / 5)) 1 (1 / 10) ∈
+      Set.Icc (272 / 100 : ℝ) (273 / 100) := by
+  refine ⟨?_,
+    by norm_num [budget, inverseCubeCurvature],
+    by norm_num [budget, inverseCubeCurvature],
+    by norm_num [budget, inverseCubeCurvature, Set.mem_Icc]⟩
+  intro C b q
+  unfold budget
+  ring
+
 #check certified_inverse_cube_solution
 #check center_curvature_fails
 #check casimir_inverse_cube_barrier_matches_derived
@@ -338,6 +382,8 @@ theorem cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived
 #check cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived
 #check cas_loc_s999_opposite_slab_endpoint_force_remainders_and_ratio_matches_derived
 #check cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived
+#check cas_loc_s1003_quartic_gap_dilation_and_coupling_linearity_matches_derived
+#check cas_loc_s1003_far_wall_budget_and_endpoint_budget_ratio_matches_derived
 assert_pure_kernel populated_local_criterion
 assert_pure_kernel certified_inverse_cube_solution
 assert_pure_kernel center_curvature_fails
@@ -354,5 +400,7 @@ assert_pure_kernel cas_loc_s995_inverse_cube_scale_laws_and_force_remainder_matc
 assert_pure_kernel cas_loc_s995_sharp_slab_barrier_criterion_and_margin_matches_derived
 assert_pure_kernel cas_loc_s999_opposite_slab_endpoint_force_remainders_and_ratio_matches_derived
 assert_pure_kernel cas_loc_s999_triadic_gap_dilation_and_far_wall_curvature_matches_derived
+assert_pure_kernel cas_loc_s1003_quartic_gap_dilation_and_coupling_linearity_matches_derived
+assert_pure_kernel cas_loc_s1003_far_wall_budget_and_endpoint_budget_ratio_matches_derived
 
 end PhysProof.CasimirLocalGapBridge

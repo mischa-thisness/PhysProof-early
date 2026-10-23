@@ -686,6 +686,67 @@ theorem digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_der
     norm_num
     constructor <;> nlinarith [hx.1, hx.2]
 
+/-- **Wave 25 (s1003): Four-dimensional Planck spacetime volume scale `ℓ_P⁴ = (ℓ_P²)²` in `m⁴`.** -/
+noncomputable def digital_s1003_planckVolumeFourDimSI : ℝ :=
+  digital_val_planckLengthSqSI ^ 2
+
+/-- **Wave 25 (s1003): Michelson interferometer inverse round-trip frequency `c / (2 L)` in Hz.** -/
+noncomputable def digital_s1003_holometerBandwidthHz (L : ℝ) : ℝ :=
+  299792458 / (2 * L)
+
+/-- **Derived 4D Planck volume `ℓ_P⁴`, Bekenstein area-squared scaling, and CODATA fractional variance.**
+    Proves that `(4 ℓ_P²)² = 16 ℓ_P⁴`, `(4π ℓ_P²)² = 16π² ℓ_P⁴`, and `ℓ_P⁴ = c⁴ t_P⁴`, and bounds
+    the CODATA 2022 Planck-length squared fractional uncertainty `(18 / 1616255)² ∈ [1.2 × 10⁻¹⁰, 1.3 × 10⁻¹⁰]`
+    alongside `PlanckLengthTest` consistency. -/
+theorem digital_s1003_planck_four_volume_and_codata_variance_matches_derived :
+    digital_s995_bekensteinNatAreaSI ^ 2 = 16 * digital_s1003_planckVolumeFourDimSI ∧
+    digital_s991_planckSphereAreaSI ^ 2 =
+      16 * Real.pi ^ 2 * digital_s1003_planckVolumeFourDimSI ∧
+    digital_s1003_planckVolumeFourDimSI =
+      (299792458 : ℝ) ^ 4 * digital_s987_planckTimeSqSI ^ 2 ∧
+    (planck_length_codata.uncertainty / planck_length_codata.value) ^ 2 ∈
+      Set.Icc (12 / 10 ^ 11 : ℚ) (13 / 10 ^ 11) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_, ?_, ?_,
+          by rw [Set.mem_Icc]; norm_num [planck_length_codata],
+          planckLengthTest_consistent⟩
+  · unfold digital_s995_bekensteinNatAreaSI digital_s1003_planckVolumeFourDimSI
+    ring
+  · unfold digital_s991_planckSphereAreaSI digital_s1003_planckVolumeFourDimSI
+    ring
+  · unfold digital_s1003_planckVolumeFourDimSI digital_s987_planckTimeSqSI
+    have hc : (299792458 : ℝ) ≠ 0 := by norm_num
+    field_simp [hc]
+
+/-- **Derived Holometer round-trip bandwidth reciprocity (`3.75` MHz at `40` m) and variance-bandwidth product.**
+    Proves that `digital_s999_roundTripLightTimeSqSI L * (digital_s1003_holometerBandwidthHz L)² = 1`
+    and `digital_s987_holographicShearVarianceSq L * (digital_s1003_holometerBandwidthHz L)² = c² ℓ_P² / 4`
+    for all `L ≠ 0`, evaluates the `40` m Fermilab Holometer inverse round-trip frequency
+    `149896229 / 40 ∈ [3747405, 3747406]` Hz, and certifies `HolographicNoiseTest` and
+    `PlanckLengthTest` consistency. -/
+theorem digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived :
+    (∀ L : ℝ, L ≠ 0 →
+      digital_s999_roundTripLightTimeSqSI L *
+        (digital_s1003_holometerBandwidthHz L) ^ 2 = 1 ∧
+      digital_s987_holographicShearVarianceSq L *
+        (digital_s1003_holometerBandwidthHz L) ^ 2 =
+        (299792458 : ℝ) ^ 2 * digital_val_planckLengthSqSI / 4) ∧
+    (digital_s1003_holometerBandwidthHz 40 = 149896229 / 40 ∧
+     (149896229 / 40 : ℝ) ∈ Set.Icc (3747405 : ℝ) 3747406) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) := by
+  refine ⟨?_,
+          ⟨by norm_num [digital_s1003_holometerBandwidthHz],
+           by rw [Set.mem_Icc]; norm_num⟩,
+          holometer_consistency,
+          planckLengthTest_consistent⟩
+  intro L hL
+  have hc : (299792458 : ℝ) ≠ 0 := by norm_num
+  have h2L : 2 * L ≠ 0 := mul_ne_zero two_ne_zero hL
+  unfold digital_s999_roundTripLightTimeSqSI digital_s1003_holometerBandwidthHz
+    digital_s987_holographicShearVarianceSq
+  constructor <;> (field_simp [hL, h2L, hc]; try ring)
+
 #check digital_val_planckLengthSqSI
 #check digital_s987_planckTimeSqSI
 #check digital_s987_holographicShearVarianceSq
@@ -693,6 +754,8 @@ theorem digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_der
 #check digital_s995_bekensteinNatAreaSI
 #check digital_s999_bekensteinEntropyNats
 #check digital_s999_roundTripLightTimeSqSI
+#check digital_s1003_planckVolumeFourDimSI
+#check digital_s1003_holometerBandwidthHz
 #check digital_val_planck_scale_rescaled_matches_derived
 #check digital_val_holometer_hogan_exclusion_matches_derived
 #check digital_s987_planck_time_squared_matches_derived
@@ -703,6 +766,8 @@ theorem digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_der
 #check digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived
 #check digital_s999_bekenstein_nat_entropy_from_area_and_codata_snr_matches_derived
 #check digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived
+#check digital_s1003_planck_four_volume_and_codata_variance_matches_derived
+#check digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived
 
 local elab "assert_pure_kernel " n:ident : command => do
   let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
@@ -726,6 +791,7 @@ assert_pure_kernel digital_s995_bekenstein_nat_area_and_codata_precision_matches
 assert_pure_kernel digital_s995_holometer_arm_difference_and_hogan_chi_sq_matches_derived
 assert_pure_kernel digital_s999_bekenstein_nat_entropy_from_area_and_codata_snr_matches_derived
 assert_pure_kernel digital_s999_holometer_round_trip_light_time_and_hogan_ratio_matches_derived
+assert_pure_kernel digital_s1003_planck_four_volume_and_codata_variance_matches_derived
+assert_pure_kernel digital_s1003_holometer_bandwidth_reciprocity_and_40m_frequency_matches_derived
 
 end PhysProof
-

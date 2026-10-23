@@ -347,6 +347,51 @@ theorem cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_deriv
   · rw [hs1, hs3]; ring
   · rw [hs1, hs2, hs3]; ring
 
+/-- **Session 1003 derived witness (quartic secant extrapolation and triadic force remainder):**
+    Across the excursion pair `(x, 4x)` (`b ≠ 0, x ≠ 0`), `(4 * secant(x) - secant(4x)) / 3`
+    eliminates the quadratic curvature `q` and recovers `g`, while the Taylor remainder scales
+    quadratically as `forceRemainder(3h) = 9 * forceRemainder(h)`. At
+    `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 1/10)`, `secant(4/10) = 3/5 ∈ [1/2, 7/10]`. -/
+theorem cas_fin_s1003_quartic_secant_extrapolation_and_remainder_matches_derived
+    (F0 g q z k b x h : ℝ) (hb : b ≠ 0) (hx : x ≠ 0) :
+    (4 * secantGradient (quadraticForce F0 g q z) k b z x -
+      secantGradient (quadraticForce F0 g q z) k b z (4 * x)) / 3 = g ∧
+    forceRemainder (quadraticForce F0 g q z) z (3 * h) =
+      9 * forceRemainder (quadraticForce F0 g q z) z h ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (2 / 5) = 3 / 5 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (2 / 5) ∈
+      Set.Icc (1 / 2 : ℝ) (7 / 10) := by
+  have hs1 := quadratic_secant F0 g q z k b x hb hx
+  have hs4 := quadratic_secant F0 g q z k b (4 * x) hb (mul_ne_zero (by norm_num) hx)
+  refine ⟨?_, ?_,
+    by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  · rw [hs1, hs4]; ring
+  · rw [quadratic_remainder F0 g q z (3 * h), quadratic_remainder F0 g q z h]; ring
+
+/-- **Session 1003 derived witness (dyadic torque elimination and opposite-excursion secant ratio):**
+    Under `quadraticForce 0 g q z`, the linear combination `4 * τ(x) - τ(2x)` cancels the
+    quadratic force contribution and equals `-2 * stiffness k b g * x`, while at
+    `(F0, g, q, z, k, b, x) = (0, 1, 2, 0, 4, 1, 1/10)` the opposite-excursion secant ratio
+    `secant(-1/10) / secant(1/10)` equals `11 / 9 ∈ [6/5, 5/4]`. -/
+theorem cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
+    (g q z k b x : ℝ) :
+    4 * torque k b z (quadraticForce 0 g q z) x -
+      torque k b z (quadraticForce 0 g q z) (2 * x) =
+      -2 * stiffness k b g * x ∧
+    torque 4 1 0 (quadraticForce 0 1 2 0) (1 / 5) = -16 / 25 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10) /
+      secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) = 11 / 9 ∧
+    secantGradient (quadraticForce 0 1 2 0) 4 1 0 (-1 / 10) /
+      secantGradient (quadraticForce 0 1 2 0) 4 1 0 (1 / 10) ∈
+      Set.Icc (6 / 5 : ℝ) (5 / 4) := by
+  refine ⟨?_,
+    by norm_num [torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce],
+    by norm_num [secantGradient, torque, quadraticForce, Set.mem_Icc]⟩
+  unfold torque quadraticForce stiffness
+  ring
+
 #check tangent_gradient_interval
 #check casimir_secant_enclosure_matches_derived
 #check casimir_symmetric_gradient_matches_derived
@@ -360,6 +405,8 @@ theorem cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_deriv
 #check cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
 #check cas_fin_s999_secant_stiffness_average_and_asymmetry_matches_derived
 #check cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
+#check cas_fin_s1003_quartic_secant_extrapolation_and_remainder_matches_derived
+#check cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
 example : (0 : ℝ) < 1/10 := by norm_num
 assert_pure_kernel amplitude_gradient_bound
 assert_pure_kernel tangent_gradient_interval
@@ -380,5 +427,7 @@ assert_pure_kernel cas_fin_s995_richardson_secant_extrapolation_matches_derived
 assert_pure_kernel cas_fin_s995_quadratic_force_remainder_and_stiffness_shift_matches_derived
 assert_pure_kernel cas_fin_s999_secant_stiffness_average_and_asymmetry_matches_derived
 assert_pure_kernel cas_fin_s999_triadic_secant_interpolation_and_torque_ratio_matches_derived
+assert_pure_kernel cas_fin_s1003_quartic_secant_extrapolation_and_remainder_matches_derived
+assert_pure_kernel cas_fin_s1003_dyadic_torque_combination_and_secant_ratio_matches_derived
 
 end PhysProof.CasimirFiniteMotionBridge

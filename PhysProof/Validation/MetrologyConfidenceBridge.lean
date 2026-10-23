@@ -298,6 +298,46 @@ theorem met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_deriv
   · rw [frequency_mse (detectorProbability 0) 500 (by norm_num), central_calibration.1]
     norm_num
 
+/-- Derived antisymmetry of `inversePhase` across the quadrature click probability `3/16` (`inversePhase (3/8 - q) = -inversePhase q`), 2000-trial 98.75% (`79/80 ∈ [0.98, 0.99]`) Chebyshev confidence coverage across `phaseBranch`, and Nagata sensitivity consistency. -/
+theorem met_conf_s1003_inverse_phase_odd_symmetry_and_two_thousand_trial_coverage_matches_derived :
+    (∀ q : ℝ, inversePhase (3 / 8 - q) = -inversePhase q) ∧
+    (∀ truth ∈ phaseBranch,
+      (79 / 80 : ℝ) ≤ eventMass (detectorProbability truth) 2000
+        (fun s => truth ∈ confidenceSet detectorProbability phaseBranch 2000 (1 / 10) (1 / 100) s)) ∧
+    (79 / 80 : ℝ) ∈ Set.Icc (98 / 100 : ℝ) (99 / 100) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
+  refine ⟨?_, ?_, by rw [Set.mem_Icc]; norm_num, nagataSensitivityTest_consistent⟩
+  · intro q
+    unfold inversePhase
+    rw [show (3 / 8 - q - 3 / 16) / (123 / 800) = -((q - 3 / 16) / (123 / 800)) by ring,
+        Real.arcsin_neg]
+    ring
+  · intro truth htruth
+    have hcov := calibrated_coverage (detectorProbability truth) truth
+      (1 / 10) (1 / 100) detectorProbability phaseBranch 2000 (by norm_num)
+      (probability_regular truth).1.le (probability_regular truth).2.le
+      (by norm_num) htruth (by norm_num)
+    linarith
+
+/-- Derived 1000-trial central empirical-frequency MSE (`39/256000 ∈ [15/100000, 16/100000]`), all-click 16-trial empirical frequency (`1`), exclusion of `0` from the all-click 16-trial confidence set, and Nagata visibility consistency. -/
+theorem met_conf_s1003_sample16_complement_frequency_and_thousand_trial_frequency_mse_matches_derived :
+    meanSquareError (detectorProbability 0) 1000 (frequency 1000) (detectorProbability 0) =
+      39 / 256000 ∧
+    (39 / 256000 : ℝ) ∈ Set.Icc (15 / 100000 : ℝ) (16 / 100000) ∧
+    frequency 16 (constantSample 16 true) = 1 ∧
+    (0 : ℝ) ∉ confidenceSet detectorProbability phaseBranch 16 (1 / 10) (1 / 100)
+      (constantSample 16 true) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
+  have hfreq_true : frequency 16 (constantSample 16 true) = 1 := by
+    simp [frequency, count_constant]
+  refine ⟨?_, by rw [Set.mem_Icc]; norm_num, hfreq_true, ?_, nagataVisibilityTest_consistent⟩
+  · rw [frequency_mse (detectorProbability 0) 1000 (by norm_num), central_calibration.1]
+    norm_num
+  · intro h
+    have hh := h.2
+    rw [central_calibration.1, hfreq_true] at hh
+    norm_num at hh
+
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
@@ -320,6 +360,8 @@ example : 0 < weight (detectorProbability 0) 16 sample16 := sample16_positive
 #check met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived
 #check met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_matches_derived
 #check met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived
+#check met_conf_s1003_inverse_phase_odd_symmetry_and_two_thousand_trial_coverage_matches_derived
+#check met_conf_s1003_sample16_complement_frequency_and_thousand_trial_frequency_mse_matches_derived
 assert_pure_kernel nominal_fringe
 assert_pure_kernel branch_angle
 assert_pure_kernel branch_inverse
@@ -343,4 +385,7 @@ assert_pure_kernel met_conf_s995_all_false_sample16_weight_and_complement_matche
 assert_pure_kernel met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derived
 assert_pure_kernel met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_matches_derived
 assert_pure_kernel met_conf_s999_sample16_exact_weight_and_copied_bit_control_matches_derived
+assert_pure_kernel met_conf_s1003_inverse_phase_odd_symmetry_and_two_thousand_trial_coverage_matches_derived
+assert_pure_kernel met_conf_s1003_sample16_complement_frequency_and_thousand_trial_frequency_mse_matches_derived
 end PhysProof.MetrologyConfidenceBridge
+
