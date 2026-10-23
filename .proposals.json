@@ -1899,6 +1899,18 @@
       "status": "approved",
       "resolved_at": "2026-10-13T01:43:48Z",
       "resolution_note": "Mischa, 2026-10-13T01:20:48Z, in the M1 route options project thread: \"reflect\". Approved: M1 recorded at its proven scope with U4b-iii superseded (.roads.json scope_note); road-2026-10-13-001 opened, Stage A (U0, A1-A4) assigned to Codex with a stop after A4. Not approved: Stage B (B1, link reflections), any change to WilsonLoopExpectation's fields, and any 0 \u2264 field (option (c) of prop-2026-08-31-001 stays rejected)."
+    },
+    {
+      "id": "prop-2026-10-23-001",
+      "created_at": "2026-10-23T23:26:52Z",
+      "expires_at": "2026-11-22T23:26:52Z",
+      "session": 1013,
+      "level": 3,
+      "title": "Retire the obsolete all-sets spectral public constructor chain",
+      "rationale": "Approve the bounded four-file candidate at reviewed worker SHA 5730f3b5edc614e9a1fb42459c3c54b0d3890661, documented in META/spectral-axiom-retirement-review-2026-10-23/report.md: remove spectralPVM_exists_axiom, private spectralPVM_exists, public spectralPVM, private constructSpectralPVM, and public constructSpectralPVM_domain_scalarMeasure_axiom_yields_false. Preserve domain_secondMoment_characterisation_yields_false byte-for-byte and the proved Borel construction; add the root retired-axiom guard. Three changed modules pass a 2927-job targeted wrapper build. This is public API removal, not proof of the old all-sets assertion. Prior approval prop-2026-08-02-004 covered private declarations; the Borel restatement proposal expired. Specific user decision requested in the current Codex chat; no response is not approval.",
+      "status": "approved",
+      "resolved_at": "2026-10-23T23:27:25Z",
+      "resolution_note": "Mischa explicitly approved the bounded removal in the current Codex chat on 2026-10-23: Approve the bounded removal (Recommended). Applies to the reviewed four-file candidate at worker SHA 5730f3b5edc614e9a1fb42459c3c54b0d3890661; preserve the universal refutation and Borel construction; add and check the root retirement guard."
     }
   ]
 }

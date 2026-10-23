@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820. Scale 360/460 = .78; body 16 gives 12.5 px.
+(26,40,390,22,"Order changes the answer")
+(26,73,380,16,"Actual octonion automorphisms")
+(26,100,380,16,"preserve multiplication.")
+(306,139,100,14,"PROVED")
+(26,195,380,18,"Half-turn, then cycle")
+(42,252,70,20,"(i, 0)")
+(195,252,70,20,"(i, 0)")
+(346,252,70,20,"(j, 0)")
+(26,353,380,18,"Cycle, then half-turn")
+(42,410,70,20,"(i, 0)")
+(195,410,70,20,"(j, 0)")
+(332,410,95,20,"(-j, 0)")
+(26,504,390,16,"Changing the order can reverse the result")
+(26,533,390,16,"even though both moves preserve")
+(26,562,390,16,"the same multiplication rule.")
+(26,628,390,16,"This proves Aut(O) is nonabelian.")
+(26,660,390,16,"The full compact-simple G2 instance")
+(26,689,390,16,"remains open.")
+(26,743,400,14,"OctonionAutomorphism.lean:255 ↗")
+(26,785,400,12,"Session 1013 · Codex · no G2 axiom used")
+-->
+<title id="title">Two orders, opposite octonions</title><desc id="desc">The first sequence gives (j,0), the second (-j,0), demonstrating a concrete noncommuting pair.</desc>
+<rect width="460" height="820" rx="16" fill="#111c2c"/>
+<g font-family="sans-serif" fill="#edf3fc">
+<text x="26" y="40" font-size="22">Order changes the answer</text>
+<text x="26" y="73" font-size="16" fill="#b9c8dd">Actual octonion automorphisms</text>
+<text x="26" y="100" font-size="16" fill="#b9c8dd">preserve multiplication.</text>
+<rect x="288" y="117" width="146" height="32" rx="16" fill="#164d3b"/><text x="306" y="139" font-size="14" fill="#baffd9">PROVED</text>
+<text x="26" y="195" font-size="18" fill="#9cdeed">Half-turn, then cycle</text>
+<rect x="26" y="217" width="408" height="64" rx="8" fill="#183746"/>
+<path d="M125 245 H175 L164 239 M175 245 L164 251 M275 245 H326 L315 239 M326 245 L315 251" stroke="#9cdeed" stroke-width="2" fill="none"/>
+<text x="42" y="252" font-size="20">(i, 0)</text><text x="195" y="252" font-size="20">(i, 0)</text><text x="346" y="252" font-size="20" fill="#baffd9">(j, 0)</text>
+<text x="26" y="353" font-size="18" fill="#d7baf9">Cycle, then half-turn</text>
+<rect x="26" y="375" width="408" height="64" rx="8" fill="#353048"/>
+<path d="M125 403 H175 L164 397 M175 403 L164 409 M275 403 H316 L305 397 M316 403 L305 409" stroke="#d7baf9" stroke-width="2" fill="none"/>
+<text x="42" y="410" font-size="20">(i, 0)</text><text x="195" y="410" font-size="20">(j, 0)</text><text x="332" y="410" font-size="20" fill="#ffd5a3">(-j, 0)</text>
+<text x="26" y="504" font-size="16">Changing the order can reverse the result</text><text x="26" y="533" font-size="16">even though both moves preserve</text><text x="26" y="562" font-size="16">the same multiplication rule.</text>
+<path d="M26 593 H434" stroke="#6888aa" stroke-dasharray="5 6"/>
+<text x="26" y="628" font-size="16">This proves Aut(O) is nonabelian.</text><text x="26" y="660" font-size="16">The full compact-simple G2 instance</text><text x="26" y="689" font-size="16">remains open.</text>
+<text x="26" y="743" font-size="14" data-lean-file="PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean" data-lean-line="255" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">OctonionAutomorphism.lean:255 ↗</text>
+<text x="26" y="785" font-size="12" font-style="italic" fill="#b9c8dd">Session 1013 · Codex · no G2 axiom used</text>
+</g></svg>

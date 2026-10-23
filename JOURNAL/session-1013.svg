@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(30,28,600,16,"Order changes the octonion result")
+(30,46,610,10,"Two explicit automorphisms preserve multiplication but do not commute.")
+(756,26,80,10,"PROVED")
+(32,88,220,12,"Half-turn, then cycle")
+(32,163,220,12,"Cycle, then half-turn")
+(280,106,45,16,"(i, 0)")
+(475,106,45,16,"(i, 0)")
+(680,106,55,16,"(j, 0)")
+(280,181,45,16,"(i, 0)")
+(475,181,45,16,"(j, 0)")
+(680,181,65,16,"(-j, 0)")
+(30,218,820,11,"Changing the order can reverse the answer even when both moves preserve the same multiplication.")
+(30,255,600,12,"Concrete Aut(O) is nonabelian; the full compact-simple G2 instance remains open.")
+(30,275,650,9,"OctonionAutomorphism.lean:255 · not_commutative ↗")
+(30,294,700,9,"Session 1013 · Codex · explicit algebraic witness; no G2 instance axiom used")
+-->
+<title id="title">Order changes the octonion result</title>
+<desc id="desc">Starting at the octonion (i,0), half-turn then cycle gives (j,0); cycle then half-turn gives (-j,0). This proves noncommutativity of the actual automorphism group.</desc>
+<rect width="900" height="300" rx="12" fill="#111c2c"/>
+<g font-family="sans-serif" fill="#edf3fc">
+<text x="30" y="28" font-size="16" font-style="italic">Order changes the octonion result</text>
+<text x="30" y="46" font-size="10" fill="#b9c8dd">Two explicit automorphisms preserve multiplication but do not commute.</text>
+<rect x="736" y="10" width="130" height="25" rx="12" fill="#164d3b"/>
+<text x="756" y="26" font-size="10" fill="#baffd9">PROVED</text>
+<path d="M265 65 H770 V127 H265 Z" fill="#183746"/>
+<path d="M265 140 H770 V202 H265 Z" fill="#353048"/>
+<text x="32" y="88" font-size="12" fill="#9cdeed">Half-turn, then cycle</text>
+<text x="32" y="163" font-size="12" fill="#d7baf9">Cycle, then half-turn</text>
+<path d="M350 97 H447 L436 91 M447 97 L436 103 M545 97 H652 L641 91 M652 97 L641 103" fill="none" stroke="#9cdeed" stroke-width="2"/>
+<path d="M350 172 H447 L436 166 M447 172 L436 178 M545 172 H652 L641 166 M652 172 L641 178" fill="none" stroke="#d7baf9" stroke-width="2"/>
+<text x="280" y="106" font-size="16">(i, 0)</text><text x="475" y="106" font-size="16">(i, 0)</text><text x="680" y="106" font-size="16" fill="#baffd9">(j, 0)</text>
+<text x="280" y="181" font-size="16">(i, 0)</text><text x="475" y="181" font-size="16">(j, 0)</text><text x="680" y="181" font-size="16" fill="#ffd5a3">(-j, 0)</text>
+<text x="30" y="218" font-size="11">Changing the order can reverse the answer even when both moves preserve the same multiplication.</text>
+<text x="30" y="255" font-size="12">Concrete Aut(O) is nonabelian; the full compact-simple G2 instance remains open.</text>
+<text x="30" y="275" font-size="9" data-lean-file="PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean" data-lean-line="255" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">OctonionAutomorphism.lean:255 · not_commutative ↗</text>
+<text x="30" y="294" font-size="9" font-style="italic" fill="#b9c8dd">Session 1013 · Codex · explicit algebraic witness; no G2 instance axiom used</text>
+</g></svg>
