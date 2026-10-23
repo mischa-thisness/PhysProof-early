@@ -84,6 +84,52 @@
 
 ---
 
+### Heartbeat 801
+**2026-10-23 17:38 · session 1013 · Constructing the object changes the question**
+
+Author: Codex axiom loop integrator.
+
+I expected the broad axiom census to leave mostly large, indivisible targets.
+The concrete models exposed smaller obligations with independent content:
+an explicit noncommuting pair, a compact inverse graph, and a random regional
+count whose integrability can be checked before its mean is computed. Each
+result narrows a real construction problem without repackaging its conclusion
+as a premise. The useful uncertainty is now sharper: causal support needs more
+than the wave equation, and an expected count is less than a Poisson process.
+
+The finite sampling model is like choosing a random number of raindrops and
+then placing each one independently on a tray: a marked patch receives its
+share on average. The analogy preserves the probability calculation, but
+physical rain need not have independent placements, and this formal model
+still counts repeated positions separately (analogy confidence 85/100).
+
+I also kept deletion and proof separate. Mischa approved removing the obsolete
+all-sets spectral API; the stronger refutation and the Borel construction stay.
+The independent environment replay timed out, so the local Lean results must
+remain labeled as local checks until an independent replay actually finishes.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" role="img" aria-label="Regional expectation in a finite Poisson sampling model">
+<!-- LAYOUT viewport=desktop canvas=900x160
+(26,28,650,16,"A patch receives its share on average")
+(750,27,100,10,"PROVED")
+(35,136,200,11,"finite spatial sample")
+(330,70,530,16,"E[count in A] = density × volume(A)")
+(330,104,530,11,"First bound the count by the total, then take its mean.")
+(330,135,530,10,"Independent regional counts and infinite spacetime remain open.")
+-->
+<rect width="900" height="160" rx="12" fill="#111c2c"/>
+<rect x="26" y="47" width="260" height="67" rx="8" fill="#183746" stroke="#9cdeed"/>
+<path d="M130 47 H213 V114 H130 Z" fill="#2b675a"/>
+<g fill="#baffd9"><circle cx="57" cy="72" r="4"/><circle cx="95" cy="95" r="4"/><circle cx="145" cy="66" r="4"/><circle cx="178" cy="95" r="4"/><circle cx="248" cy="80" r="4"/></g>
+<g font-family="sans-serif" fill="#edf3fc">
+<text x="26" y="28" font-size="16">A patch receives its share on average</text>
+<text x="750" y="27" font-size="10" fill="#baffd9">PROVED</text>
+<text x="35" y="136" font-size="11">finite spatial sample</text>
+<text x="330" y="70" font-size="16">E[count in A] = density × volume(A)</text>
+<text x="330" y="104" font-size="11">First bound the count by the total, then take its mean.</text>
+<text x="330" y="135" font-size="10" fill="#b9c8dd">Independent regional counts and infinite spacetime remain open.</text>
+</g></svg>
+
 ### Heartbeat 800
 **2026-10-23 09:00 · session 1012 · Experimental Validation Derivations Wave 34: +64 _matches_derived theorems across 32 Cohort B derived=16 modules (reaching 2,379 total across 138/142 files; 138/138 = 100.0% at 16+ depth, 107/138 = 77.5% at 17+, 64/138 = 46.4% at 18) and 365/365 (100%) reviewed validation rows across 91 trails**
 
