@@ -1,7 +1,7 @@
 # Scalar spectral construction release
 
 This user-authorized isolated integration preserves the canonical Gemini checkout.
-Its source checkpoint is `22e5cc7b7167fd519bdba949706117501324ff13`, descending
+Its initial source checkpoint was `22e5cc7b7167fd519bdba949706117501324ff13`, descending
 from fetched `17f197c73417a9710c358e8d4728b5e81f939bfa`.
 
 ## Proved changes
@@ -24,7 +24,7 @@ full-model statement retains the existing locality dependency. This is not an
 extra axiom retirement, a proof of locality, a sharpness result, or a complete
 spectrum classification. Existing conditional statements remain available unchanged.
 
-## Validation and provenance
+## Initial validation and provenance
 
 Full wrapper build02 passed 9,217 jobs. All 903 source/configuration inputs were
 unchanged throughout, with zero missing or stale project ileans. The source-bound
@@ -40,7 +40,7 @@ not invent timestamps or modify freshness gates. All changed and new inputs were
 excluded. `verified-predecessor-metadata.json` records this lineage; build02 then
 independently passed the normal unchanged-input and artifact-freshness checks.
 
-All 142 Validation files remain byte-identical to the integration base. No Gemini
+At the initial checkpoint, all 142 Validation files remained byte-identical to its integration base. No Gemini
 validation work, claimed producer source, or handwritten frontend source was edited.
 The observed existing canonical runtime counter is 1002; it is not this task's
 assigned session. No session number was reserved, no journal fabricated, and
@@ -69,3 +69,34 @@ therefore superseded; its narrow-handoff question no longer blocks this route.
 The initial browser-proposal03 receipt applies only to the old checked source
 and local candidate transport. The combined Wave 24 source requires a new full
 build, regeneration and browser/public checks before publication.
+
+## Combined Wave 24 verification
+
+Source `5fe5cfcc43e751d43d10580ab1a38347986bc550` adopts Gemini's landed
+`90088a7715d28f18fd94e1f7086405c0386547e7` validation and exact Atlas producer.
+Full wrapper build03 passed 9,217 jobs with all 903 inputs unchanged and zero
+missing or stale project artifacts. An independent audit rehashed 7,200 artifact
+facets and verified all 142 Validation source files match Gemini's landed revision.
+The selected source-bound receipt verifies this local incremental build.
+
+Normal Atlas generation passed the unchanged 786,432-byte budget at 763,146 bytes,
+with 26,448 nodes. Full artifact roundtrip checks passed. The only Atlas warning is
+docstring coverage 0.745 below its advisory 0.8 target. No graph data was removed.
+Header refresh03 and independent source census all report 107 axioms, exactly two
+fewer with no new declarations. The full field retains locality alone; the two
+constructed spectral results and raw energy-gap lemmas are pure-kernel.
+Normal JS validation passed, and the narrative gate reports no overclaims, with
+134 existing coverage gaps and 16 stale underclaims.
+
+Gemini's canonical deployment was observed still uploading source files after
+its Wave 24 landing. This release waits for that publication to finish before
+starting its own deployment; the canonical checkout and process are untouched.
+
+The actual-data local browser check03 passed all 56 checks, including the visible
+107-axiom header, selected source-bound build receipt, served Lean source bytes,
+Atlas WebGL rendering and all six selected declarations with their exact project
+axiom closures. It recorded no uncaught browser exceptions.
+
+The already reserved canonical runtime counter was observed and mirrored as 1003.
+This observation assigns no session to this investigation; no global lifecycle or
+fallback emission was run.

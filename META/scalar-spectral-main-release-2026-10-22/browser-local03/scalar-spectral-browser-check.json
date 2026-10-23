@@ -1,0 +1,2814 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-10-23T04:19:19.992Z",
+  "source_commit": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+  "expected_publish_revision": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+  "release_root": "/home/mischa/.codex/worktrees/scalar-spectral-main-release/PhysProof",
+  "origin": "http://127.0.0.1:8821",
+  "expected_axioms": 107,
+  "api_interception": false,
+  "evidence_grade": "actual-data browser readback; not a Lean replay",
+  "assertions": [
+    {
+      "name": "selected receipt is successful, full-build scoped and source-bound",
+      "ok": true
+    },
+    {
+      "name": "authoritative complete-source receipt check passed",
+      "ok": true,
+      "detail": {
+        "verified": true,
+        "checked_at": "2026-10-23T04:10:16.261450+00:00",
+        "revision": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+        "scope": "Local full wrapper build of scalar joint spectral construction and axiom retirement with landed Gemini validation sources; genuine incremental artifacts, not independent clean kernel replay",
+        "receipt": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/scalar-spectral-main-release-2026-10-22/full-build03-result.json"
+      }
+    },
+    {
+      "name": "all receipt input bytes match the exact Git revision",
+      "ok": true,
+      "detail": {
+        "inputs": 903,
+        "drift": []
+      }
+    },
+    {
+      "name": "full constructor print has exactly locality plus three logical axioms",
+      "ok": true,
+      "detail": [
+        [
+          "Classical.choice",
+          "PhysProof.freeScalarField_locality_axiom",
+          "Quot.sound",
+          "propext"
+        ],
+        [
+          "Classical.choice",
+          "PhysProof.freeScalarField_locality_axiom",
+          "Quot.sound",
+          "propext"
+        ]
+      ]
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom local measured closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom local measured closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "freeScalarField local measured closure is exact",
+      "ok": true,
+      "detail": [
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+      ]
+    },
+    {
+      "name": "constructedEnergy_hasGap local measured closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass local measured closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "freeScalarField_massGap_unconditional local measured closure is exact",
+      "ok": true,
+      "detail": [
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+      ]
+    },
+    {
+      "name": "HTTP /api/intelligence",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "url": "http://127.0.0.1:8821/api/intelligence"
+      }
+    },
+    {
+      "name": "axioms actual axiom count",
+      "ok": true,
+      "detail": 107
+    },
+    {
+      "name": "axioms excludes freeScalarField_jointSpectralMeasure_axiom",
+      "ok": true
+    },
+    {
+      "name": "axioms excludes freeScalarField_spectralCondition_axiom",
+      "ok": true
+    },
+    {
+      "name": "axioms Scalar ledger retains exactly locality",
+      "ok": true,
+      "detail": [
+        {
+          "name": "freeScalarField_locality_axiom",
+          "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+          "line": 2282,
+          "level": 2,
+          "level_name": "Mathlib Debt",
+          "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+          "degenerate_statement": false,
+          "dependents": [
+            "PhysProof.OS_reconstruction_unconditional",
+            "PhysProof.freeScalarField",
+            "PhysProof.freeScalarField_isWightman",
+            "PhysProof.freeScalarField_isWightman.match_1_1",
+            "PhysProof.freeScalarField_massGap",
+            "PhysProof.freeScalarField_massGap_unconditional",
+            "PhysProof.freeScalarField_twoPoint",
+            "PhysProof.free_scalar_has_mass_gap",
+            "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+            "PhysProof.freeScalarField_locality_axiom"
+          ],
+          "dependents_total": 10,
+          "dependents_source": "collectAxioms",
+          "retirement_plan": "* PhysProof/Physics/QFT/FreeField/PauliJordan.lean (NEW, ~450 LOC, charter Layer 2 + Layer 9): the Pauli- Jordan distribution Δ_m as the odd Lorentz-invariant solution of the Klein-Gordon equation; support-in-the- light-cone theorem via Lorentz invariance + antisymmetry (every spacelike vector is conjugate to its negative). Builds on the in-house TemperedDistribution layer. * Consumer-side closure in ScalarField.lean (+~150 LOC, charter Layer 9): CCR for Segal fields reduces the commutator to Im⟨f̃, g̃⟩ = Δ_m(f, g).",
+          "plan_source": "MathLibDebt.lean"
+        }
+      ]
+    },
+    {
+      "name": "HTTP /api/state?include=",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "url": "http://127.0.0.1:8821/api/state?include="
+      }
+    },
+    {
+      "name": "state reports clean build",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "state publication revision matches expectation",
+      "ok": true,
+      "detail": "5fe5cfcc4"
+    },
+    {
+      "name": "HTTP /api/file?path=PhysProof%2FPhysics%2FQFT%2FFreeField%2FScalarField.lean",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "url": "http://127.0.0.1:8821/api/file?path=PhysProof%2FPhysics%2FQFT%2FFreeField%2FScalarField.lean"
+      }
+    },
+    {
+      "name": "PhysProof/Physics/QFT/FreeField/ScalarField.lean served source matches checked inputs",
+      "ok": true
+    },
+    {
+      "name": "HTTP /api/file?path=PhysProof%2FPhysics%2FQFT%2FFreeField%2FScalarMassGapConstruction.lean",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "url": "http://127.0.0.1:8821/api/file?path=PhysProof%2FPhysics%2FQFT%2FFreeField%2FScalarMassGapConstruction.lean"
+      }
+    },
+    {
+      "name": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean served source matches checked inputs",
+      "ok": true
+    },
+    {
+      "name": "visible axiom header matches expected count",
+      "ok": true,
+      "detail": "107\naxioms"
+    },
+    {
+      "name": "browser selects exact verified build receipt",
+      "ok": true,
+      "detail": {
+        "verified": true,
+        "checked_at": "2026-10-23T04:10:16.261450+00:00",
+        "revision": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+        "scope": "Local full wrapper build of scalar joint spectral construction and axiom retirement with landed Gemini validation sources; genuine incremental artifacts, not independent clean kernel replay",
+        "receipt": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/scalar-spectral-main-release-2026-10-22/full-build03-result.json"
+      }
+    },
+    {
+      "name": "visible receipt names revision and qualified build scope",
+      "ok": true,
+      "detail": "It from Bit: the checked result\n\nFor a finite spectrum of natural-number energy levels, PhysProof proves that its formal gap condition holds exactly when a concrete Brainfuck detector returns [1] on the specified encoding, given sufficient execution fuel.\n\nFinite spectrum\n→\nEncoding\n→\nDetector\n→\n[1] ⇔ gap\nTrust and encoding\n\nBuild checked The build guards pass for these sources: no unfinished proof or project axiom in the detector theorems’ dependency closure. Standard Lean foundations remain: propext, Classical.choice and Quot.sound.\n\nReceipt 2026-10-23T04:10:16.261450+00:00 · revision 5fe5cfcc43e7 · Local full wrapper build of scalar joint spectral construction and axiom retirement with landed Gemini validation sources; genuine incremental artifacts, not independent clean kernel replay · Build receipt ↗\n\nExact condition and a small example\n\nStatement and build guards ↗ · Short detector ↗\n\nOpen bridge to physics\n\nThe encoding and finite model matter. This result does not establish Wheeler’s philosophical thesis or solve the Yang–Mills problem. The constructive Yang–Mills endpoint still depends on a named, unproved axiom.\n\nOpen Yang–Mills endpoint ↗ · Follow the proof workshop →\n\nOther boundaries worth keeping clear"
+    },
+    {
+      "name": "rendered ledger retains locality and excludes both retirements",
+      "ok": true
+    },
+    {
+      "name": "actual Atlas has matching manifest and working WebGL2 inspector",
+      "ok": true,
+      "detail": {
+        "hash": "774d8b794802",
+        "gl": "webgl2",
+        "errors": [],
+        "nodes": 26448,
+        "hasInspector": true
+      }
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom Atlas declaration kind/file/line match",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "index": 5709,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 2195,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) : JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm) (freeScalarField_momentum_selfAdjoint_axiom m hm)"
+      }
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom actual Atlas closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom Atlas trust is consistent with measured closure",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "index": 5709,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 2195,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) : JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm) (freeScalarField_momentum_selfAdjoint_axiom m hm)"
+      }
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom Atlas records completed pure declaration",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "index": 5709,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 2195,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) : JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm) (freeScalarField_momentum_selfAdjoint_axiom m hm)"
+      }
+    },
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom source viewer shows exact declaration",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom Atlas declaration kind/file/line match",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_spectralCondition_axiom",
+        "index": 5710,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 2208,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) : ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ → (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero"
+      }
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom actual Atlas closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom Atlas trust is consistent with measured closure",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_spectralCondition_axiom",
+        "index": 5710,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 2208,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) : ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ → (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero"
+      }
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom Atlas records completed pure declaration",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_spectralCondition_axiom",
+        "index": 5710,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 2208,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) : ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ → (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero"
+      }
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom source viewer shows exact declaration",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField Atlas declaration kind/file/line match",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField",
+        "index": 5714,
+        "kind": 2,
+        "status": 10,
+        "trust": 1,
+        "line": 2310,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+        ],
+        "signature": "noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm)"
+      }
+    },
+    {
+      "name": "freeScalarField actual Atlas closure is exact",
+      "ok": true,
+      "detail": [
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+      ]
+    },
+    {
+      "name": "freeScalarField Atlas trust is consistent with measured closure",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField",
+        "index": 5714,
+        "kind": 2,
+        "status": 10,
+        "trust": 1,
+        "line": 2310,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+        ],
+        "signature": "noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm)"
+      }
+    },
+    {
+      "name": "freeScalarField source viewer shows exact declaration",
+      "ok": true
+    },
+    {
+      "name": "constructedEnergy_hasGap Atlas declaration kind/file/line match",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap",
+        "index": 5819,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 28,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap (2 * Real.pi * m)"
+      }
+    },
+    {
+      "name": "constructedEnergy_hasGap actual Atlas closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "constructedEnergy_hasGap Atlas trust is consistent with measured closure",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap",
+        "index": 5819,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 28,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap (2 * Real.pi * m)"
+      }
+    },
+    {
+      "name": "constructedEnergy_hasGap Atlas records completed pure declaration",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap",
+        "index": 5819,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 28,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap (2 * Real.pi * m)"
+      }
+    },
+    {
+      "name": "constructedEnergy_hasGap source viewer shows exact declaration",
+      "ok": true
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass Atlas declaration kind/file/line match",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap_mass",
+        "index": 5821,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 48,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap m"
+      }
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass actual Atlas closure is exact",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass Atlas trust is consistent with measured closure",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap_mass",
+        "index": 5821,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 48,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap m"
+      }
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass Atlas records completed pure declaration",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap_mass",
+        "index": 5821,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 48,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap m"
+      }
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass source viewer shows exact declaration",
+      "ok": true
+    },
+    {
+      "name": "freeScalarField_massGap_unconditional Atlas declaration kind/file/line match",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_massGap_unconditional",
+        "index": 5822,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 56,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+        ],
+        "signature": "theorem freeScalarField_massGap_unconditional (m : ℝ) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m"
+      }
+    },
+    {
+      "name": "freeScalarField_massGap_unconditional actual Atlas closure is exact",
+      "ok": true,
+      "detail": [
+        "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+      ]
+    },
+    {
+      "name": "freeScalarField_massGap_unconditional Atlas trust is consistent with measured closure",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_massGap_unconditional",
+        "index": 5822,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 56,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+        ],
+        "signature": "theorem freeScalarField_massGap_unconditional (m : ℝ) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m"
+      }
+    },
+    {
+      "name": "freeScalarField_massGap_unconditional source viewer shows exact declaration",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser exceptions",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "targets": [
+    {
+      "name": "freeScalarField_jointSpectralMeasure_axiom",
+      "kind": "def",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "closure": [],
+      "source_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+      "line": 2195,
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
+        "index": 5709,
+        "kind": 2,
+        "status": 10,
+        "trust": 0,
+        "line": 2195,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) : JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm) (freeScalarField_momentum_selfAdjoint_axiom m hm)",
+        "inspector_text": "free Scalar Field joint Spectral Measure axiom\ndefinition\na definition\ndef\n×\nAtlas\n›\nQuantum Field Theory\n›\nScalarField.lean\n›\nfreeScalarField_jointSpectralMeasure_axiom\nSOURCE STATEMENT EXCERPT\nprivate noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) : JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm) (freeScalarField_momentum_selfAdjoint_axiom m hm)\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Axiom retired (2026-10-22):** the actual joint Borel momentum measure. The construction uses positive mass-shell indicator projections, their restriction to completed symmetric sectors, and the full Fock direct sum. Its marginal spectral groups equal the existing translations, so the original Stone operators are represented on their entire domains.\nIN PLAIN LANGUAGE\nThis file constructs a free massive scalar field on completed Fock space. The field creates and annihilates particles, and the constructed Poincaré action moves the field with the laboratory while preserving the vacuum and inner products. The exact group laws, coordinate-translation generators and uniqueness of the invariant vacuum are proved. The joint momentum measure is constructed on the complete Fock space and its forward-cone support is proved. Locality is the remaining model assumption. The mass-gap headline still takes two spectral properties as hypotheses; the constructed measure proves the energy-floor bound.\nconfidence 68 · fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,∞), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file’s gloss — this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nkernel-pure\naxiom closure\nnone recorded\nPOSITION\ndepth\n59 steps above bedrock · height 4\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:2195\nleans on it\n2 · rests on 9 · cites 2 bedrock constants\nextent\n14 source lines\nRESTS ON (9)\ngenerator\n63\npvm\n11\nfree Scalar Field energy Momentum Op axiom\n7\nJoint Spectral Measure B\n6\nrepresents BW of eq unb Operator B\n5\nunitary Group generator\n4\nfree Scalar Field translation Group\n4\nfree Scalar Field momentum self Adjoint axiom\n3\nfree Scalar Field translation Group eq spectral\n1\nbedrock: Mathlib.Data, Real\nRESTED ON BY (2)\nfree Scalar Field\n7\nfree Scalar Field spectral Condition axiom\n1\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-23 03:12:08 UTC · Retire scalar joint spectral measure and spectral support axioms\nLight ancestry\nfull viewer ↗\nGraph view ↗\nCopy link"
+      },
+      "source_viewer_line": "2195\nprivate noncomputable def freeScalarField_jointSpectralMeasure_axiom (m : ℝ) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_spectralCondition_axiom",
+      "kind": "theorem",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "closure": [],
+      "source_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+      "line": 2208,
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_spectralCondition_axiom",
+        "index": 5710,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 2208,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [],
+        "signature": "private theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) : ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ → (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero",
+        "inspector_text": "free Scalar Field spectral Condition axiom\nstatement\nproved from the bedrock alone\ntheorem\n×\nAtlas\n›\nQuantum Field Theory\n›\nScalarField.lean\n›\nfreeScalarField_spectralCondition_axiom\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem’s hypotheses still apply.\nprivate theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) : ∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S), S ⊆ forwardLightConeᶜ → (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\n**Axiom retired (2026-10-22):** the actual momentum PVM has forward-cone support. Every finite particle configuration lies in the cone. Indicator projection, isometric restriction, and the complete Hilbert sum preserve that support.\nIN PLAIN LANGUAGE\nThis file constructs a free massive scalar field on completed Fock space. The field creates and annihilates particles, and the constructed Poincaré action moves the field with the laboratory while preserving the vacuum and inner products. The exact group laws, coordinate-translation generators and uniqueness of the invariant vacuum are proved. The joint momentum measure is constructed on the complete Fock space and its forward-cone support is proved. Locality is the remaining model assumption. The mass-gap headline still takes two spectral properties as hypotheses; the constructed measure proves the energy-floor bound.\nconfidence 68 · fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,∞), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file’s gloss — this statement shares it)\nHONESTY\nstatus\nproved from the bedrock alone (kernel pure)\ntrust\nkernel-pure\naxiom closure\nno extra axioms recorded\nPOSITION\ndepth\n60 steps above bedrock · height 3\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:2208\nleans on it\n1 · rests on 6 · cites 7 bedrock constants\nextent\n8 source lines\nRESTS ON (6)\nzero\n128\nBorel PVM4\n68\nforward Light Cone\n7\nJoint Spectral Measure B\n6\nfree Scalar Field joint Spectral Measure axiom\n2\npvm support\n1\nbedrock: Mathlib.Data, Init, Real, Fin, Mathlib.MeasureTheory, Set, MeasurableSet\nRESTED ON BY (1)\nfree Scalar Field\n7\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-23 03:12:08 UTC · Retire scalar joint spectral measure and spectral support axioms\nLight ancestry\nfull viewer ↗\nGraph view ↗\nCopy link"
+      },
+      "source_viewer_line": "2208\nprivate theorem freeScalarField_spectralCondition_axiom (m : ℝ) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField",
+      "kind": "def",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "closure": [
+        "freeScalarField_locality_axiom"
+      ],
+      "source_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+      "line": 2310,
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField",
+        "index": 5714,
+        "kind": 2,
+        "status": 10,
+        "trust": 1,
+        "line": 2310,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "closure": [
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+        ],
+        "signature": "noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm)",
+        "inspector_text": "free Scalar Field\ndefinition\na definition\ndef\n×\nAtlas\n›\nQuantum Field Theory\n›\nScalarField.lean\n›\nfreeScalarField\nSOURCE STATEMENT EXCERPT\nnoncomputable def freeScalarField (m : ℝ) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm)\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe free scalar field operator φ(f) = a(f̃) + a†(f̃). φ(f) maps n-particle states to superpositions of (n−1)- and (n+1)-particle states. Session 239: 7 Poincare-related sorry'd sub-fields lifted into named `private axiom` declarations above. Concrete fields (`.vacuum`, `.fieldMap`, etc.) retain their explicit values. **Session 904 (`prop-2026-09-09-002`, option (a)):** `commonDomain` is the finite-particle submodule `scalarFPDomain m hm`, not `⊤`. Both linearity fields of `fieldMap` are THEOREMS (`segalFieldFn_map_add` on the domain, `segalFieldFn_smul` everywhere). The domain axiom introduced in s904 was retired on 2026-10-21 using actual finite-cutoff cyclicity and covariance; its historical name `freeScalarField_poincareRep_domain_axiom` remains. The def carries no `sorry` (the former `@[nolint sorryInDef]` was stale since s239).\nIN PLAIN LANGUAGE\nThis file constructs a free massive scalar field on completed Fock space. The field creates and annihilates particles, and the constructed Poincaré action moves the field with the laboratory while preserving the vacuum and inner products. The exact group laws, coordinate-translation generators and uniqueness of the invariant vacuum are proved. The joint momentum measure is constructed on the complete Fock space and its forward-cone support is proved. Locality is the remaining model assumption. The mass-gap headline still takes two spectral properties as hypotheses; the constructed measure proves the energy-floor bound.\nconfidence 68 · fair analogy\nWhere this breaks: The discrete level-ticks read as a quantized ladder, but the real spectrum above m is a continuum [m,∞), and the picture cannot show the continuum of momentum states or the line between the proved energy-floor backbone and the still-conditional 'gap equals m' headline.\n(the file’s gloss — this statement shares it)\nHONESTY\nstatus\na definition (def)\ntrust\nL2 Mathlib debt\nproof kind\ngenuine\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom\nPOSITION\ndepth\n61 steps above bedrock · height 2\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarField.lean:2310\nleans on it\n7 · rests on 28 · cites 8 bedrock constants\nextent\n48 source lines\nRESTS ON (28)\nWightman Theory\n124\nvacuum\n86\nOne Particle Space\n59\nScalar Fock Space\n53\nsegal Field Fn\n35\nscalar FPDomain\n21\nvacuum norm\n16\nfree Scalar Field poincare Rep axiom\n15\nvacuum mem finite Particle\n9\nfree Scalar Field vacuum invariant axiom\n8\nfree Scalar Field energy Momentum Op axiom\n7\nfree Scalar Field covariance axiom\n6\nshow all 28\nbedrock: Mathlib.Data, Init, Real, Mathlib.Algebra, Subtype.val, Subtype.property, Subtype.ext, Unit\nRESTED ON BY (7)\nfree Scalar Field is Wightman\n1\nfree Scalar Field mass Gap\n1\nOS reconstruction unconditional\n0\nfree Scalar Field two Point\n0\nfree Scalar Field mass Gap unconditional\n0\nfree scalar has mass gap\n0\nhydrogen hamiltonian selfadjoint unconditional\n0\nPROVENANCE\nfile origin estimate\nsession 1\nfile last commit\n2026-10-23 03:12:08 UTC · Retire scalar joint spectral measure and spectral support axioms\nLight ancestry\nfull viewer ↗\nGraph view ↗\nCopy link"
+      },
+      "source_viewer_line": "2310\nnoncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :"
+    },
+    {
+      "name": "constructedEnergy_hasGap",
+      "kind": "theorem",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+      "closure": [],
+      "source_sha256": "14d53fe973eadcb0de576e7b9709257215bd2b333947ad49359e8168217eb0d5",
+      "line": 28,
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap",
+        "index": 5819,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 28,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap (2 * Real.pi * m)",
+        "inspector_text": "constructed Energy has Gap\nstatement\nproved from the bedrock alone\ntheorem\n×\nAtlas\n›\nQuantum Field Theory\n›\nScalarMassGapConstruction.lean\n›\nconstructedEnergy_hasGap\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem’s hypotheses still apply.\ntheorem constructedEnergy_hasGap (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap (2 * Real.pi * m)\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe actual joint energy PVM has a gap at the Fourier-normalized threshold, with nonzero spectral mass above it supplied by a proved mass-shell state.\nIN PLAIN LANGUAGE\nno plain-language gloss for this file yet\nHONESTY\nstatus\nproved from the bedrock alone (kernel pure)\ntrust\nkernel-pure\naxiom closure\nno extra axioms recorded\nPOSITION\ndepth\n59 steps above bedrock · height 2\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean:28\nleans on it\n1 · rests on 6 · cites 4 bedrock constants\nextent\n8 source lines\nRESTS ON (6)\nmass Shell Restriction\n51\nmarginal PVMB\n33\npvm\n11\nHas Gap\n8\nmass Shell Restriction nonzero\n5\nhas Gap of one Particle ne zero\n1\nbedrock: Mathlib.Data, Real, Mathlib.Analysis, Real.pi\nRESTED ON BY (1)\nconstructed Energy has Gap mass\n1\nPROVENANCE\nfile origin estimate\nsession 975\nfile last commit\n2026-10-23 03:25:38 UTC · Prove the constructed scalar field mass gap without spectral premises\nLight ancestry\nfull viewer ↗\nGraph view ↗\nCopy link"
+      },
+      "source_viewer_line": "28\ntheorem constructedEnergy_hasGap (m : ℝ) (hm : 0 < m) :"
+    },
+    {
+      "name": "constructedEnergy_hasGap_mass",
+      "kind": "theorem",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+      "closure": [],
+      "source_sha256": "14d53fe973eadcb0de576e7b9709257215bd2b333947ad49359e8168217eb0d5",
+      "line": 48,
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.constructedEnergy_hasGap_mass",
+        "index": 5821,
+        "kind": 0,
+        "status": 9,
+        "trust": 0,
+        "line": 48,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [],
+        "signature": "theorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap m",
+        "inspector_text": "constructed Energy has Gap mass\nstatement\nproved from the bedrock alone\ntheorem\n×\nAtlas\n›\nQuantum Field Theory\n›\nScalarMassGapConstruction.lean\n›\nconstructedEnergy_hasGap_mass\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem’s hypotheses still apply.\ntheorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) : ((ScalarJointSpectralConstruction.pvm m).marginalPVMB 0).HasGap m\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe same constructed PVM also satisfies the original, weaker threshold `m`.\nIN PLAIN LANGUAGE\nno plain-language gloss for this file yet\nHONESTY\nstatus\nproved from the bedrock alone (kernel pure)\ntrust\nkernel-pure\naxiom closure\nno extra axioms recorded\nPOSITION\ndepth\n60 steps above bedrock · height 1\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean:48\nleans on it\n1 · rests on 5 · cites 3 bedrock constants\nextent\n5 source lines\nRESTS ON (5)\nmarginal PVMB\n33\npvm\n11\nHas Gap\n8\nconstructed Energy has Gap\n1\nhas Gap of le\n1\nbedrock: Mathlib.Data, Real, Mathlib.Analysis\nRESTED ON BY (1)\nfree Scalar Field mass Gap unconditional\n0\nPROVENANCE\nfile origin estimate\nsession 975\nfile last commit\n2026-10-23 03:25:38 UTC · Prove the constructed scalar field mass gap without spectral premises\nLight ancestry\nfull viewer ↗\nGraph view ↗\nCopy link"
+      },
+      "source_viewer_line": "48\ntheorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) :"
+    },
+    {
+      "name": "freeScalarField_massGap_unconditional",
+      "kind": "theorem",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+      "closure": [
+        "freeScalarField_locality_axiom"
+      ],
+      "source_sha256": "14d53fe973eadcb0de576e7b9709257215bd2b333947ad49359e8168217eb0d5",
+      "line": 56,
+      "atlas": {
+        "hits": 1,
+        "fullName": "PhysProof.freeScalarField_massGap_unconditional",
+        "index": 5822,
+        "kind": 0,
+        "status": 7,
+        "trust": 1,
+        "line": 56,
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+        "closure": [
+          "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+        ],
+        "signature": "theorem freeScalarField_massGap_unconditional (m : ℝ) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m",
+        "inspector_text": "free Scalar Field mass Gap unconditional\nstatement\nproved, resting on project assumptions\ntheorem\n×\nAtlas\n›\nQuantum Field Theory\n›\nScalarMassGapConstruction.lean\n›\nfreeScalarField_massGap_unconditional\nSOURCE STATEMENT EXCERPT\nKernel-pure means no extra axioms were recorded; the theorem’s hypotheses still apply.\ntheorem freeScalarField_massGap_unconditional (m : ℝ) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m\nThis source excerpt is not a complete list of assumptions; it may omit hypotheses, surrounding variables, and implicit arguments.\nOpen source\nDOCSTRING\nThe actual massive scalar Wightman model has a mass gap without any spectral premise. The remaining locality axiom belongs to the model's type; no locality or gap premise is used to construct its energy spectral measure.\nIN PLAIN LANGUAGE\nno plain-language gloss for this file yet\nHONESTY\nstatus\nproved, resting on project assumptions (carries axiom)\ntrust\nL2 Mathlib debt\naxiom closure\n_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom\nPOSITION\ndepth\n62 steps above bedrock · height 0\ncontinent\nQuantum Field Theory\nfile\nPhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean:56\nleans on it\n0 · rests on 14 · cites 5 bedrock constants\nextent\n18 source lines\nRESTS ON (14)\nBose Fock Space\n170\nWightman Theory\n124\nvacuum\n86\nOne Particle Space\n59\nScalar Fock Space\n53\nhas Mass Gap\n46\nSpectral Measure B\n35\nmarginal PVMB\n33\nvacuum norm\n16\nHas Mass Gap B\n8\nfree Scalar Field\n7\nJoint Spectral Measure B\n6\nshow all 14\nbedrock: Mathlib.Data, Real, Mathlib.Algebra, Mathlib.Analysis, Mathlib.Logic\nRESTED ON BY (0)\nnothing rests on it yet (a frontier statement)\nPROVENANCE\nfile origin estimate\nsession 975\nfile last commit\n2026-10-23 03:25:38 UTC · Prove the constructed scalar field mass gap without spectral premises\nLight ancestry\nfull viewer ↗\nGraph view ↗\nCopy link"
+      },
+      "source_viewer_line": "56\ntheorem freeScalarField_massGap_unconditional (m : ℝ) (hm : 0 < m) :"
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [
+    "Access to XMLHttpRequest at 'https://cloudflareinsights.com/cdn-cgi/rum' from origin 'http://127.0.0.1:8821' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://127.0.0.1' that is not equal to the supplied origin.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "resource_errors": [],
+  "requests_failed": [
+    {
+      "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+      "failure": {
+        "errorText": "net::ERR_FAILED"
+      }
+    }
+  ],
+  "build_receipt": {
+    "path": "META/scalar-spectral-main-release-2026-10-22/full-build03-result.json",
+    "sha256": "21f8d5e418a6ce54ea8643eef9f824a672f3c8fde86afa0d6c4997bd3e2ebc26",
+    "revision": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+    "checked_at": "2026-10-23T04:10:16.261450+00:00",
+    "scope": "Local full wrapper build of scalar joint spectral construction and axiom retirement with landed Gemini validation sources; genuine incremental artifacts, not independent clean kernel replay",
+    "log_sha256": "1113009fc8d76d321a29dcfaf0ef0adeb909743564a578839ab4b98e5abdf1b5",
+    "inputs": 903
+  },
+  "constructor_printed_closures": [
+    [
+      "Classical.choice",
+      "PhysProof.freeScalarField_locality_axiom",
+      "Quot.sound",
+      "propext"
+    ],
+    [
+      "Classical.choice",
+      "PhysProof.freeScalarField_locality_axiom",
+      "Quot.sound",
+      "propext"
+    ]
+  ],
+  "actual_ledger": {
+    "axioms": [
+      {
+        "name": "ArisesFromOrthogonalizingEvolution",
+        "file": "PhysProof/Axioms/MathLibDebt.lean",
+        "line": 1985,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Axiom in MathLibDebt infrastructure",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
+          "PhysProof.Axioms.OrthogonalizingEvolution",
+          "PhysProof.Axioms.OrthogonalizingEvolution.arises",
+          "PhysProof.Axioms.OrthogonalizingEvolution.durationSeconds",
+          "PhysProof.Axioms.OrthogonalizingEvolution.durationSeconds_pos",
+          "PhysProof.Axioms.OrthogonalizingEvolution.meanEnergyJoules",
+          "PhysProof.Axioms.OrthogonalizingEvolution.meanEnergyJoules_pos",
+          "PhysProof.Axioms.OrthogonalizingEvolution.mk",
+          "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
+          "PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound",
+          "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos",
+          "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold",
+          "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time",
+          "PhysProof.Wheeler.wheeler_orthogonalization_time_pos",
+          "PhysProof.ml_axiom_predicts_action_datum_in_Ici",
+          "PhysProof.ml_falsified_by_sub_threshold_datum"
+        ],
+        "dependents_total": 16,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "IsDefEq",
+        "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "line": 180,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.HasType",
+          "PhysProof.Metatheory.IsDefEq",
+          "PhysProof.Metatheory.IsDefEq.closedN'",
+          "PhysProof.Metatheory.IsDefEq.isType",
+          "PhysProof.Metatheory.IsDefEq.uniq",
+          "PhysProof.Metatheory.IsDefEq.weakN",
+          "PhysProof.Metatheory.self_verification_chain",
+          "PhysProof.Metatheory.typeCheck_sound",
+          "PhysProof.verified_digital_physics_bootstrap"
+        ],
+        "dependents_total": 9,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "IsDefEq.closedN'",
+        "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "line": 204,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.IsDefEq.closedN'"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "IsDefEq.isType",
+        "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "line": 246,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.IsDefEq.isType"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "IsDefEq.uniq",
+        "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "line": 280,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.IsDefEq.uniq"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "IsDefEq.weakN",
+        "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "line": 229,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.IsDefEq.weakN"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "LieAlgValued1FormIsSmooth.placeholder",
+        "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+        "line": 182,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.ConnectionForm.localGaugePotential",
+          "PhysProof.ConnectionForm.maurerCartan",
+          "PhysProof.GaugeEquivalent",
+          "PhysProof.GaugeOrbit",
+          "PhysProof.GaugeQuotientSpace",
+          "PhysProof.HorizontalLiftChoice.Vstar_hyps_inhabited",
+          "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar",
+          "PhysProof.HorizontalLiftChoice.kernel_const_of_schema",
+          "PhysProof.HorizontalLiftChoice.lB_not_horizontal_at_Vstar",
+          "PhysProof.HorizontalLiftChoice.live_choice_dependent",
+          "PhysProof.HorizontalLiftChoice.live_forces_nonzero_velocity",
+          "PhysProof.HorizontalLiftChoice.live_iff_zuniq",
+          "PhysProof.HorizontalLiftChoice.live_pair_unsat",
+          "PhysProof.HorizontalLiftChoice.live_unique_refutes_exists",
+          "PhysProof.HorizontalLiftChoice.pair_unsat",
+          "PhysProof.HorizontalLiftChoice.schema_false_at_zero",
+          "PhysProof.HorizontalLiftChoice.schema_iff_zuniq",
+          "PhysProof.HorizontalLiftChoice.ω₀",
+          "PhysProof.HorizontalLiftGap.canonicalConnection",
+          "PhysProof.HorizontalLiftGap.canonicalForm",
+          "PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined",
+          "PhysProof.IsContinuousGaugeSlice",
+          "PhysProof.IsGaugeSlice",
+          "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+          "PhysProof.gaugeActionOnConnection",
+          "PhysProof.gaugeAction_comp",
+          "PhysProof.gaugeAction_one",
+          "PhysProof.gaugeEquivalent_equiv",
+          "PhysProof.gaugeEquivalent_equiv.match_1_1",
+          "PhysProof.gaugeOrbit_eq_of_gaugeEquivalent",
+          "PhysProof.gaugeOrbit_nonempty",
+          "PhysProof.gaugeSetoid",
+          "PhysProof.gribov_hypothesis_is_necessary",
+          "PhysProof.gribov_no_global_gauge",
+          "PhysProof.localFieldStrength_eq_dA_plus_AwedgeA",
+          "PhysProof.mem_gaugeOrbit_iff",
+          "PhysProof.mem_gaugeOrbit_self",
+          "PhysProof.yangMills_constant_on_orbit",
+          "PhysProof.yangMills_gauge_invariant_bundle",
+          "PhysProof.gribov_no_global_gauge_axiom"
+        ],
+        "dependents_total": 40,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "LieAlgValued2FormIsSmooth.placeholder",
+        "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+        "line": 270,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.CurvatureForm",
+          "PhysProof.CurvatureForm.equivariant",
+          "PhysProof.CurvatureForm.is_horizontal",
+          "PhysProof.IsAntiSelfDualBundle",
+          "PhysProof.IsSelfDualBundle",
+          "PhysProof.IsYangMillsBundle",
+          "PhysProof.LieAlgValued2Form.zero",
+          "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+          "PhysProof.antiSelfDual_is_yangMills",
+          "PhysProof.bianchi_identity_bundle",
+          "PhysProof.covariantExteriorDerivative",
+          "PhysProof.instNegLieAlgValued2Form",
+          "PhysProof.localFieldStrength",
+          "PhysProof.localFieldStrength_eq_dA_plus_AwedgeA",
+          "PhysProof.selfDual_is_yangMills"
+        ],
+        "dependents_total": 15,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "LieGroupRepIsSmooth.placeholder",
+        "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+        "line": 210,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.LieGroupRep.trivial",
+          "PhysProof.LieGroupRepIsSmooth.placeholder",
+          "PhysProof.adjointRep",
+          "PhysProof.antiFundamentalRepSU",
+          "PhysProof.character_trivial",
+          "PhysProof.fiveBarRep",
+          "PhysProof.fundamentalRepSU",
+          "PhysProof.fundamentalRepSU_irreducible",
+          "PhysProof.gluonRep",
+          "PhysProof.quarkColorRep",
+          "PhysProof.fundamentalRepSU_apply",
+          "PhysProof.fundamentalRepSU_diag_apply",
+          "PhysProof.rotationMatrix_apply_basis_j",
+          "PhysProof.suAction_span_basis"
+        ],
+        "dependents_total": 14,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "(multi-session structural refactor, NOT a single in-iteration target): * PhysProof/Geometry/Manifold/SmoothBundleValuedForms.lean (NEW, ~1,200 LOC, charter Layer 6 + Layer 7): bundle- valued differential forms with smoothness predicates anchored in Mathlib's SmoothManifoldWithCorners. Three phases: (1) wire PhysProof's TangentData into SmoothManifoldWithCorners (~600 LOC, prerequisite for horizontalLift_ode_* as well); (2) define SmoothBundleValuedForm with ContMDiff predicate (~300 LOC); (3) replace each placeholder Prop by SmoothBundleValuedForm n (~300 LOC across Connection.lean + Curvature.lean + Representations.lean callers). * Each existing caller of LieGroupRep / Connection / Curvatur",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "baez_huerta_commutative_axiom",
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "line": 349,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.baez_huerta_commutative",
+          "PhysProof.grand_unified_proof_spin10",
+          "PhysProof.grand_unified_proof_spin10_unconditional",
+          "PhysProof.baez_huerta_commutative_axiom"
+        ],
+        "dependents_total": 4,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Physics/GUT/CliffordEmbeddings.lean (NEW, ~1,200 LOC, charter Layer 6): concrete Clifford-algebra Cl(10) model of Spin(10), explicit constructions of inclSU5_Spin10 (via the exterior-algebra ΛC⁵ spinor rep) and inclPS_Spin10 (via Spin(4)×Spin(6) ↪ Spin(10)), retiring the two embedding axioms; the commutation is then a finite computation on generators per Baez-Huerta §6, discharging this axiom as a theorem. Consumer: GUP pillar (gup release track) — this is the single axiom-kind blocker on that track as of s711. ══════════════════════════════════════════════════════════════ Session 787: thirteen axioms that were NEVER TRIAGED. `scripts/axiom-stratification.py` assigns level 2 only",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "borchers_wightman_hk_gap_transfer",
+        "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "line": 805,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.borchersWightmanHKNetProperty",
+          "PhysProof.borchers_wightman_hk_gap_transfer",
+          "PhysProof.wightman_to_haagKastler_unconditional"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Foundations/QFT/HaagKastler/BorchersConstruction.lean (NEW, ~700 LOC, charter Layer 9-bridge to Layer 11): builds the local algebra net A(O) from a Wightman QFT by taking polynomial combinations of smeared field operators with test functions supported in O. Three pieces: (1) the algebra-net constructor (data side), (2) Haag duality and locality (properties side), (3) mass-gap transfer via vacuum vector + spectral condition.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "borchers_wightman_hk_net",
+        "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "line": 732,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.borchersWightmanHKNetProperty",
+          "PhysProof.borchers_wightman_hk_gap_transfer",
+          "PhysProof.borchers_wightman_hk_net",
+          "PhysProof.wightman_to_haagKastler_unconditional"
+        ],
+        "dependents_total": 4,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "clebschGordan_equivariant_iso_inhabited_axiom",
+        "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+        "line": 841,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.SU2Irreps.clebschGordanDecomp_unconditional",
+          "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Algebra/LieGroup/WignerDMatrices.lean (NEW, ~600 LOC, charter Layer 6): SU(2) Wigner D-matrices as the explicit unitary representations on V_{j}; the Schur orthogonality identity. Builds on PhysProof's SU2Irreps.lean (existing). * PhysProof/Algebra/LieGroup/ClebschGordan.lean (NEW, ~400 LOC, charter Layer 6): the Clebsch-Gordan coefficient unitary construction via 3j-symbols, plus the equivariance proof making it SU(2)-equivariant. Discharges this axiom by inhabiting ClebschGordanEquivariantIso constructively for every (j1, j2). The 3j-symbols are computed via Racah's formula or the Regge-symmetry tables. Discharges `clebschGordanDecomp_unconditional`. Consumed by `PhysProof/Alge",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "constructive_yang_mills_existence_axiom",
+        "file": "PhysProof/Targets/YangMillsMassGap.lean",
+        "line": 475,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.constructive_yang_mills_existence_axiom",
+          "PhysProof.grand_unified_bootstrap_unconditional",
+          "PhysProof.grand_unified_proof_spin10_unconditional",
+          "PhysProof.grand_unified_proof_su5_unconditional",
+          "PhysProof.mass_gap_universality_unconditional",
+          "PhysProof.yang_mills_existence_and_mass_gap_unconditional"
+        ],
+        "dependents_total": 6,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "(Clay Prize headline): This axiom is the integration point of the entire 15-layer Yang-Mills construction stack. Its retirement IS the Clay Prize. Per docs/YANG-MILLS-CONSTRUCTION.md the road is: * PhysProof/Targets/YangMillsExistenceMassGap.lean (EXTEND scaffolding, +~600 LOC for the integration proof, charter Layer 15): composes Layer 14 (block-spin / Balaban UV stability, ~30k LOC new build) + Layer 11 (OS reconstruction, ~1.5k LOC extend) into a Wightman QFT for SU(N) YM in 4D. The classicalAction / eulerLagrangeOp consistency conjunct is the bridge: continuum-limit YM measure (Layer 14) + reconstruction (Layer 11) → Wightman theory whose vacuum sector satisfies the YM equations of motio",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "cubitt_perez_wolf_encoding",
+        "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "line": 714,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.cubittPerezWolfEncodingProperty",
+          "PhysProof.cubitt_perez_wolf_encoding",
+          "PhysProof.cubitt_perez_wolf_encoding_computable",
+          "PhysProof.cubitt_perez_wolf_encoding_halting",
+          "PhysProof.spectral_gap_halting_reduction_unconditional"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "cubitt_perez_wolf_encoding_computable",
+        "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "line": 737,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.cubittPerezWolfEncodingProperty",
+          "PhysProof.cubitt_perez_wolf_encoding_computable",
+          "PhysProof.spectral_gap_halting_reduction_unconditional"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "cubitt_perez_wolf_encoding_halting",
+        "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "line": 817,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.cubittPerezWolfEncodingProperty",
+          "PhysProof.cubitt_perez_wolf_encoding_halting",
+          "PhysProof.spectral_gap_halting_reduction_unconditional"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "(research-frontier): * PhysProof/Foundations/ItFromBit/CubittPerezWolf.lean (NEW, ~3,000-5,000 LOC, charter Layer 12 + Layer 8 bridge): the encoding from partial-recursive codes to lattice Hamiltonians with halting ↔ gaplessness. The full Cubitt- Perez-Garcia-Wolf 2015 paper is 146 pages of intricate constructions: aperiodic tilings (Robinson 1971), quantum Turing machines, weighted-tilings encoding, padding tricks to embed the QTM execution into a translationally-invariant Hamiltonian's ground-state structure. Highest-cost axiom in the L2 list and the deepest single piece of the undecidability-of-spectral-gap result. Realistic horizon: 6-12 months of dedicated work. Note: this is the undeci",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "freeScalarField_locality_axiom",
+        "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "line": 2282,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.OS_reconstruction_unconditional",
+          "PhysProof.freeScalarField",
+          "PhysProof.freeScalarField_isWightman",
+          "PhysProof.freeScalarField_isWightman.match_1_1",
+          "PhysProof.freeScalarField_massGap",
+          "PhysProof.freeScalarField_massGap_unconditional",
+          "PhysProof.freeScalarField_twoPoint",
+          "PhysProof.free_scalar_has_mass_gap",
+          "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+          "PhysProof.freeScalarField_locality_axiom"
+        ],
+        "dependents_total": 10,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Physics/QFT/FreeField/PauliJordan.lean (NEW, ~450 LOC, charter Layer 2 + Layer 9): the Pauli- Jordan distribution Δ_m as the odd Lorentz-invariant solution of the Klein-Gordon equation; support-in-the- light-cone theorem via Lorentz invariance + antisymmetry (every spacelike vector is conjugate to its negative). Builds on the in-house TemperedDistribution layer. * Consumer-side closure in ScalarField.lean (+~150 LOC, charter Layer 9): CCR for Segal fields reduces the commutator to Im⟨f̃, g̃⟩ = Δ_m(f, g).",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "margolus_levitin_action_lower_bound_axiom",
+        "file": "PhysProof/Axioms/MathLibDebt.lean",
+        "line": 2106,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
+          "PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound",
+          "PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold",
+          "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time",
+          "PhysProof.ml_axiom_predicts_action_datum_in_Ici",
+          "PhysProof.ml_falsified_by_sub_threshold_datum"
+        ],
+        "dependents_total": 6,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean (EXTEND, +~80 LOC, charter Layer 1 + Layer 4): the file already carries the structural shape (s391 OrthogonalizingEvolution carrier + axiom statement). The retirement is a 50-80 line proof following Margolus-Levitin §2: (1) Stone's theorem (use stones_theorem_bijection_nontrivial discharge from L1) to identify the unitary's spectral measure; (2) Cauchy- Schwarz on the autocorrelation derivative d/dt ⟨ψ(0)|ψ(t)⟩; (3) the trigonometric estimate |⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ)) for every t ≤ πℏ/(2E). Depends on: stones_theorem_bijection_nontrivial_axiom (above) for the spectral functional calculus on unbounded SA Hamiltonians; ",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+        "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+        "line": 1849,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.OS_massGap_implies_Wightman_massGap_unconditional",
+          "PhysProof.lattice_to_wightman_unconditional",
+          "PhysProof.lattice_to_wightman_unconditional_strong",
+          "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+          "PhysProof.os_reconstruction_with_mass_gap_unconditional",
+          "PhysProof.yang_mills_3d_mass_gap_unconditional"
+        ],
+        "dependents_total": 6,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Foundations/QFT/OS/Reconstruction.lean (EXTEND existing, +~900 LOC, charter Layer 11 — the entire OS reconstruction theorem layer): the existing file carries the OS axiom signatures; what's missing is the full reconstruction proof — (1) Wick rotation from Schwinger functions to Wightman functions, (2) reflection-positivity → physical Hilbert space construction, (3) spectral condition transfer, (4) mass-gap transfer using transferMatrix spectral square root, (5) nontriviality via clustering. Depends on Layer 9 (Wightman) + Layer 1 (spectral theory) + transferMatrix_spectral_square_root (above). This is the headline Layer 11 build piece.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "spectralPVM_exists_axiom",
+        "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+        "line": 561,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom_yields_false",
+          "PhysProof.spectralPVM",
+          "PhysProof.spectralPVM_exists",
+          "PhysProof.spectralPVM_exists_axiom",
+          "PhysProof.constructSpectralPVM"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "transferMatrix_spectral_square_root_exists",
+        "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+        "line": 582,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.Constructive.transferMatrix_positive_unconditional",
+          "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Analysis/HilbertSchmidt.lean (EXTEND, +~300 LOC, charter Layer 1): the file already carries the Hilbert-Schmidt operator framework; what's missing is compact-self-adjoint spectral square root via Mercer's theorem + extension of CFC.sqrt to compact operators. Builds on Mathlib's CFC.sqrt for bounded SA operators (CStarAlgebra.ContinuousFunctionalCalculus.Sqrt) and extends to compact case via spectral decomposition into summable rank-one projections. * PhysProof/Physics/QFT/Lattice/TransferMatrix.lean (USE): consumer site for the d≥2 ∧ L≥1 branch. This blocker also gates CPT and OS reconstruction axioms (per s336 transferMatrix_postmortem; the Berry-Keating entry it also named was ",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "typeCheck_sound",
+        "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "line": 334,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.Metatheory.typeCheck_sound"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "uniq_through_adapter",
+        "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+        "line": 281,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "Foundations/Metatheory/Lean4LeanAdapter.lean. Rides with the Lean4Lean port that also retires the five IsDefEq axioms (Carneiro arXiv:2403.14064). ~2 k LOC for the whole adapter.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "wightman_forward_tube_analyticity_axiom",
+        "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "line": 795,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.cpt_implies_equal_masses_unconditional",
+          "PhysProof.cpt_theorem_unconditional",
+          "PhysProof.jost_cpt_theorem",
+          "PhysProof.wightman_forward_tube_analyticity_axiom"
+        ],
+        "dependents_total": 4,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Analysis/Distribution/HolomorphyOnTube.lean (NEW, ~600 LOC, charter Layer 2): multi-variable holomorphy with distributional boundary values. Builds on Mathlib's TemperedDistribution + Mathlib.Analysis.Complex.Basic. Provides the wedge-of-the-edge theorem and analytic continuation of distributions across the forward tube boundary T_n ⊂ ℂⁿ. * PhysProof/Foundations/QFT/Wightman/SpectralCondition.lean (EXTEND, +~150 LOC): the W3 spectral condition's Fourier-side encoding (support in V_+) implies analytic-tube extension via the Paley-Wiener theorem for tempered distributions. Session 346 iter 7 (Stream D): bargmann_hall_wightman_extension_axiom RETIRED to a theorem. BargmannHallWightm",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "wightman_reconstruction_antiunitary_axiom",
+        "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "line": 1284,
+        "level": 2,
+        "level_name": "Mathlib Debt",
+        "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.BargmannHallWightmanProperty.feeds_wightman_reconstruction",
+          "PhysProof.cpt_implies_equal_masses_unconditional",
+          "PhysProof.cpt_theorem_unconditional",
+          "PhysProof.jost_cpt_theorem",
+          "PhysProof.wightman_reconstruction_antiunitary_axiom"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms",
+        "retirement_plan": "* PhysProof/Foundations/QFT/Wightman/Reconstruction.lean (NEW, ~800 LOC, charter Layer 9): Wightman reconstruction for the tensor algebra of Schwartz space. Builds the GNS state space from a positive Wightman functional, then extracts the antiunitary CPT operator via reflection positivity + the Bargmann-Hall-Wightman extension. Uses PhysProof's existing TemperedDistribution infrastructure (Layer 2). The \"non-C*-algebraic\" obstacle is the tensor algebra's lack of a normed structure; the workaround is to define positivity via the Wightman cone explicitly.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "E₈",
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "line": 3598,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Type axiom for E₈ (Killing-Cartan classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.E₈",
+          "PhysProof.instCompactSimpleLieGroupE₈",
+          "PhysProof.instGroupE₈",
+          "PhysProof.instT2SpaceE₈",
+          "PhysProof.instTopologicalSpaceE₈"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "OSHamiltonian_axiom",
+        "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+        "line": 555,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Physics standard: OS reconstruction (Glimm-Jaffe, Hille-Yosida)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.OS_Hamiltonian",
+          "PhysProof.ReflPos.OSHamiltonian",
+          "PhysProof.ReflPos.OSHamiltonian_axiom"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "Spin10.instCompactSimpleLieGroup",
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "line": 182,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Instance axiom for Spin10 (Killing-Cartan classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Spin10.instCompactSimpleLieGroup",
+          "PhysProof.grand_unified_proof_spin10",
+          "PhysProof.grand_unified_proof_spin10_unconditional",
+          "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1",
+          "PhysProof.instCompactSimpleLieGroupSpin10",
+          "PhysProof.mass_gap_universality",
+          "PhysProof.mass_gap_universality_unconditional",
+          "PhysProof.mass_gap_universality_unconditional.match_1_5"
+        ],
+        "dependents_total": 8,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "compact_simple_classification",
+        "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+        "line": 854,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Physics standard: Killing-Cartan classification theorem",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.compact_simple_classification",
+          "PhysProof.constructive_yang_mills_existence_axiom",
+          "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false",
+          "PhysProof.grand_unified_bootstrap",
+          "PhysProof.grand_unified_bootstrap_unconditional",
+          "PhysProof.grand_unified_bootstrap_unconditional.match_1_1",
+          "PhysProof.grand_unified_proof_spin10",
+          "PhysProof.grand_unified_proof_spin10_unconditional",
+          "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1",
+          "PhysProof.grand_unified_proof_su5",
+          "PhysProof.grand_unified_proof_su5_unconditional",
+          "PhysProof.grand_unified_proof_su5_unconditional.match_1_1",
+          "PhysProof.lattice_to_wightman",
+          "PhysProof.lattice_to_wightman_unconditional",
+          "PhysProof.lattice_to_wightman_unconditional_strong",
+          "PhysProof.lieDim",
+          "PhysProof.lieDim_pos",
+          "PhysProof.mass_gap_universality",
+          "PhysProof.mass_gap_universality_unconditional",
+          "PhysProof.mass_gap_universality_unconditional.match_1_1",
+          "PhysProof.mass_gap_universality_unconditional.match_1_3",
+          "PhysProof.mass_gap_universality_unconditional.match_1_5",
+          "PhysProof.os_reconstruction_with_mass_gap",
+          "PhysProof.os_reconstruction_with_mass_gap_unconditional",
+          "PhysProof.yangMillsFieldContent",
+          "PhysProof.yangMillsFieldContent_decidableEq",
+          "PhysProof.yangMillsFieldContent_fintype",
+          "PhysProof.yang_mills_3d_mass_gap",
+          "PhysProof.yang_mills_3d_mass_gap_unconditional",
+          "PhysProof.yang_mills_existence_and_mass_gap",
+          "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+          "PhysProof.yang_mills_it_from_bit",
+          "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
+          "PhysProof.ym_wightman_from_os"
+        ],
+        "dependents_total": 34,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "inclPS_Spin10",
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "line": 291,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.baez_huerta_commutative",
+          "PhysProof.grand_unified_proof_spin10",
+          "PhysProof.grand_unified_proof_spin10_unconditional",
+          "PhysProof.inclPS_Spin10",
+          "PhysProof.baez_huerta_commutative_axiom"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "inclSU5_Spin10",
+        "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+        "line": 268,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.baez_huerta_commutative",
+          "PhysProof.grand_unified_proof_spin10",
+          "PhysProof.grand_unified_proof_spin10_unconditional",
+          "PhysProof.inclSU5_Spin10",
+          "PhysProof.baez_huerta_commutative_axiom"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "instCompactSimpleLieGroupE₈",
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "line": 3618,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.instCompactSimpleLieGroupE₈",
+          "PhysProof.instT2SpaceE₈"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "instCompactSimpleLieGroupG₂",
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "line": 3577,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Instance axiom for G₂ (Killing-Cartan classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.instCompactSimpleLieGroupG₂"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "instGroupE₈",
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "line": 3610,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.instCompactSimpleLieGroupE₈",
+          "PhysProof.instGroupE₈",
+          "PhysProof.instT2SpaceE₈"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "instTopologicalSpaceE₈",
+        "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+        "line": 3605,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.instCompactSimpleLieGroupE₈",
+          "PhysProof.instT2SpaceE₈",
+          "PhysProof.instTopologicalSpaceE₈"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "mathlib_debt_limit_cluster_decomposition",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 1311,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Physics standard (references: glimm, jaffe)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.Constructive.constructInfiniteVolumeLimit",
+          "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+          "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+          "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+          "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "mathlib_debt_limit_temperedness",
+        "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+        "line": 1364,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Physics standard (references: glimm, jaffe, reed)",
+        "degenerate_statement": true,
+        "dependents": [
+          "PhysProof.Constructive.constructInfiniteVolumeLimit",
+          "PhysProof.Constructive.mathlib_debt_limit_temperedness",
+          "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+          "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+          "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional"
+        ],
+        "dependents_total": 5,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "order_plus_number_eq_geometry",
+        "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+        "line": 314,
+        "level": 3,
+        "level_name": "Physics Standard",
+        "reason": "Physics standard (references: bekenstein, malament)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.order_plus_number_eq_geometry"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "BDActionContinuumLimitHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+        "line": 312,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder",
+          "PhysProof.Pregeometry.bdAction_continuum_limit"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Benincasa-Dowker 2010. Continuum limit of the BD discrete action on a causal set. arXiv:1001.2725.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BarrettCraneAmplitudeHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 278,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder",
+          "PhysProof.Pregeometry.barrettCraneAmplitude"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Barrett-Crane 1998. Well-definedness of the BC vertex amplitude for 4D Spin(4) spinfoam quantum gravity. arXiv:gr-qc/9709028.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BekensteinVerificationBoundHolds.placeholder",
+        "file": "PhysProof/Targets/GrandUnification.lean",
+        "line": 537,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.BekensteinVerificationBoundHolds.placeholder",
+          "PhysProof.grand_unified_bootstrap"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Verification context for the Bekenstein bound in the GUP scope (information-capacity bound on bounded regions). Bekenstein 1981 (re-cited from awareness pillar). doi:10.1103/PhysRevD.23.287. Riemann hypothesis — research-frontier programs",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BitCountDeterminesDimensionHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+        "line": 264,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.BitCountDeterminesDimensionHolds.placeholder",
+          "PhysProof.Pregeometry.bit_count_determines_dimension"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Wheeler \"It from bit\" dimensional emergence claim. Pregeometric, no formal proof.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BitsToGeometryHolds.placeholder",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 140,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder",
+          "PhysProof.PregeometryTarget.bits_to_geometry"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Bit-substrate to geometry bridge (Wheeler \"It from Bit\" pregeometry). Same framework reference.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BondIsBekenstein.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "line": 328,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.BondIsBekenstein.placeholder",
+          "PhysProof.Pregeometry.bond_dimension_is_bekenstein"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Tensor-network: each bond saturates the Bekenstein bound. Pastawski-Yoshida-Harlow-Preskill 2015 holographic-code intuition. arXiv:1503.06237.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BootstrapHolds.placeholder",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 156,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PregeometryTarget.BootstrapHolds.placeholder",
+          "PhysProof.PregeometryTarget.the_bootstrap"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Self-bootstrap of pregeometric chain (Wheeler \"self-synthesizing universe\"). Treated as a research-direction philosophical claim.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "BoussoBoundHolds.placeholder",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 194,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder",
+          "PhysProof.HolographicEntropy.bousso_covariant_entropy_bound"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Bousso 1999 covariant entropy bound. Generalizes Bekenstein bound to arbitrary spacelike surfaces via light-sheet construction. arXiv:hep-th/9905177.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "CasiniBoundHolds.placeholder",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 228,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder",
+          "PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Casini 2008 modular entropy bound. Tighter version of Bekenstein bound via modular Hamiltonian relative entropy. arXiv:0804.2182.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "CausallyConvexM.placeholder",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 170,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.LCQFT.CausallyConvexM.placeholder",
+          "PhysProof.LCQFT.IsometricLocMorphism.comp",
+          "PhysProof.LCQFT.IsometricLocMorphism.id",
+          "PhysProof.LCQFT.LocCovQFT",
+          "PhysProof.LCQFT.LocCovQFT.algebra",
+          "PhysProof.LCQFT.LocCovQFT.mk",
+          "PhysProof.LCQFT.LocCovQFT.push",
+          "PhysProof.LCQFT.LocCovQFT.push_comp",
+          "PhysProof.LCQFT.LocCovQFT.push_id",
+          "PhysProof.LCQFT.LocCovQFTTheory",
+          "PhysProof.LCQFT.LocCovQFTTheory.einsteinCausality",
+          "PhysProof.LCQFT.LocCovQFTTheory.mk",
+          "PhysProof.LCQFT.LocCovQFTTheory.timeSlice",
+          "PhysProof.LCQFT.LocCovQFTTheory.toLocCovQFT",
+          "PhysProof.LCQFT.LocMorphism.comp",
+          "PhysProof.LCQFT.LocMorphism.id",
+          "PhysProof.LCQFT.canonicalEmbed",
+          "PhysProof.LCQFT.canonicalEmbed_incl",
+          "PhysProof.LCQFT.canonicalIncl",
+          "PhysProof.LCQFT.canonicalIncl_refl",
+          "PhysProof.LCQFT.canonicalIncl_trans",
+          "PhysProof.LCQFT.canonicalNet",
+          "PhysProof.LCQFT.canonical_covariance",
+          "PhysProof.LCQFT.causalSymmetryMorphism",
+          "PhysProof.LCQFT.causalSymmetryOnRegion",
+          "PhysProof.LCQFT.causalSymmetry_embed_comm",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
+          "PhysProof.LCQFT.locCovQFTTheory_nonempty",
+          "PhysProof.LCQFT.locMorphism_need_not_be_isometric",
+          "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "PhysProof.LCQFT.minkowskiRegionEmbed_incl",
+          "PhysProof.LCQFT.minkowskiRegionIncl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_refl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_trans",
+          "PhysProof.LCQFT.minkowski_recovers_poincare",
+          "PhysProof.LCQFT.minkowski_recovers_poincare_unconditional",
+          "PhysProof.LCQFT.push_comp_eq",
+          "PhysProof.LCQFT.push_id_eq",
+          "PhysProof.LCQFT.relative_cauchy_evolution",
+          "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
+          "PhysProof.LCQFT.spacelikeSeparatedRegions_locMorphism_separated",
+          "PhysProof.LCQFT.trivialLocCovQFTTheory"
+        ],
+        "dependents_total": 44,
+        "dependents_source": "collectAxioms",
+        "justification": "Causally convex region in a globally hyperbolic spacetime. O'Neill \"Semi-Riemannian Geometry\" 1983 §14. Mathlib has differential-geometry pieces but not LCQFT region theory.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "CdtPhaseStructureHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+        "line": 298,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder",
+          "PhysProof.Pregeometry.cdtPhaseStructure"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Causal dynamical triangulations: phase diagram of the lattice gravitational path integral (Ambjørn-Jurkiewicz-Loll 2005). arXiv:hep-th/0411152.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "CdtSpectralDimensionReductionHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+        "line": 321,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder",
+          "PhysProof.Pregeometry.cdtSpectralDimensionReduction"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "AJL 2005 dimensional reduction at short scales. Spectral dimension flows from 4 to 2. arXiv:hep-th/0505154.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "CheegerMullerSchraderHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+        "line": 403,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder",
+          "PhysProof.Pregeometry.cheeger_muller_schrader"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Cheeger-Müller-Schrader analytic-vs-Reissner discrete equivalence for Regge calculus. Cheeger 1983 / Müller 1978 + Schrader 1992.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "ConnesTraceFormulaHolds.placeholder",
+        "file": "PhysProof/Targets/RiemannHypothesis.lean",
+        "line": 1127,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder",
+          "PhysProof.RiemannHypothesis.connesTraceFormula"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Connes trace formula (NCG approach to the Riemann hypothesis). Connes 1996 / 1999. arXiv:math/9811068. The full trace formula is a research-frontier result, not yet a Lean-formalizable theorem.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "ConstructorRetainsAbility.placeholder",
+        "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+        "line": 253,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
+          "PhysProof.ConstructorTheory.classicalMedium",
+          "PhysProof.ConstructorTheory.information_medium_classical_copyable",
+          "PhysProof.ConstructorTheory.quantum_no_cloning_from_constructors"
+        ],
+        "dependents_total": 4,
+        "dependents_source": "collectAxioms",
+        "justification": "Deutsch-Marletto constructor theory: a constructor retains its ability to perform a task after performing it. Deutsch 2013 \"Constructor theory.\" arXiv:1210.7439. Treated as a research-direction principle. Number theory (an open mathematical conjecture, not physics)",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "ContinuumLimitImpliesPoincareHolds.placeholder",
+        "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+        "line": 303,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder",
+          "PhysProof.Constructive.continuum_limit_implies_poincare"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Continuum limit of OS-positive lattice theory recovers Poincaré invariance. Osterwalder-Schrader 1973/75 program.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "EPRLAmplitudeHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 303,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.EPRLAmplitude",
+          "PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Engle-Pereira-Rovelli-Livine 2007. EPRL-FK vertex amplitude for 4D Lorentzian spinfoam. arXiv:0711.0146.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "ElitzurTheoremHolds.placeholder",
+        "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+        "line": 687,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.ElitzurTheoremHolds.placeholder",
+          "PhysProof.elitzur_theorem_statement"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Elitzur 1975. Gauge-invariant local observables cannot serve as order parameters for gauge-symmetry breaking — the \"no spontaneous breaking of local gauge symmetry\" theorem. doi:10.1103/PhysRevD.12.3978.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "EntanglementIsGeometryHolds.placeholder",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 281,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder",
+          "PhysProof.HolographicEntropy.entanglement_is_geometry"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Van Raamsdonk 2010 \"Building up spacetime with quantum entanglement.\" ER=EPR informal motivation; entanglement structure determines emergent geometry. arXiv:1005.3035. GravityIsEquationOfStateHolds.placeholder RETIRED (session 613): redefined as the genuine ∀-quantified Jacobson statement and proved from jacobson_einstein_from_thermodynamics. Jacobson 1995 \"Thermodynamics of spacetime: the Einstein equation of state\", arXiv:gr-qc/9504004 — now a theorem, no longer an axiom.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "FmsMechanismHolds.placeholder",
+        "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+        "line": 712,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.FmsMechanismHolds.placeholder",
+          "PhysProof.fms_mechanism_statement"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Fröhlich-Morchio-Strocchi 1981. Gauge-invariant characterization of the Higgs mechanism via composite-operator bound-state spectrum. Nucl. Phys. B190 (1981) 553.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "GeometryToGravityHolds.placeholder",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 145,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder",
+          "PhysProof.PregeometryTarget.geometry_to_gravity"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Geometry to gravity bridge in the Wheeler pregeometry chain. Connects to Jacobson 1995 + Verlinde 2010 derivations.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "GravityToMatterHolds.placeholder",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 150,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder",
+          "PhysProof.PregeometryTarget.gravity_to_matter"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Gravity to matter bridge: matter content emerges from gauge structure. Wheeler / Tegmark mathematical-universe tradition.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "HartleHawkingNoBoundaryHolds.placeholder",
+        "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+        "line": 272,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder",
+          "PhysProof.WheelerDeWitt.hartle_hawking_no_boundary"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Hartle-Hawking 1983 no-boundary proposal for the wave function of the universe. doi:10.1103/PhysRevD.28.2960.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "HasCauchySurfaceP.placeholder",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 139,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+          "PhysProof.LCQFT.canonicalEmbed",
+          "PhysProof.LCQFT.canonicalEmbed_incl",
+          "PhysProof.LCQFT.canonicalIncl",
+          "PhysProof.LCQFT.canonicalIncl_refl",
+          "PhysProof.LCQFT.canonicalIncl_trans",
+          "PhysProof.LCQFT.canonicalNet",
+          "PhysProof.LCQFT.canonical_covariance",
+          "PhysProof.LCQFT.causalSymmetryMorphism",
+          "PhysProof.LCQFT.causalSymmetryOnRegion",
+          "PhysProof.LCQFT.causalSymmetry_embed_comm",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal",
+          "PhysProof.LCQFT.instCausalOrderOnMinkowskiGlobHyp",
+          "PhysProof.LCQFT.instCausalOrderOnMinkowskiRegion",
+          "PhysProof.LCQFT.locMorphism_need_not_be_isometric",
+          "PhysProof.LCQFT.minkowskiGlobHyp",
+          "PhysProof.LCQFT.minkowskiGlobHyp_causal_order_is_minkowskiPrecedes",
+          "PhysProof.LCQFT.minkowskiGlobHyp_causallyPrecedes_iff",
+          "PhysProof.LCQFT.minkowskiRegion",
+          "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "PhysProof.LCQFT.minkowskiRegionEmbed_incl",
+          "PhysProof.LCQFT.minkowskiRegionIncl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_refl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_trans",
+          "PhysProof.LCQFT.spacelikeSeparatedRegions_locMorphism_separated",
+          "PhysProof.LCQFT.timelikeLine"
+        ],
+        "dependents_total": 26,
+        "dependents_source": "collectAxioms",
+        "justification": "Existence of a Cauchy surface for a globally hyperbolic spacetime. Geroch 1970. arXiv:gr-qc/9610046 (modern proof).",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "HauptvermutungHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "line": 151,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.HauptvermutungHolds.placeholder",
+          "PhysProof.Pregeometry.hauptvermutung"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Faithful-embedding hauptvermutung for causal sets (Bombelli-Sorkin uniqueness). arXiv:gr-qc/0601079.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "HolographicPrincipleHolds.placeholder",
+        "file": "PhysProof/Targets/HolographicEntropy.lean",
+        "line": 258,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder",
+          "PhysProof.HolographicEntropy.holographic_principle"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "'t Hooft 1993 / Susskind 1995. Information capacity of any bounded region of spacetime is bounded by its surface area in Planck units. arXiv:hep-th/9409089 (Susskind formulation).",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "IsGloballyHyperbolicP.placeholder",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 130,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+          "PhysProof.LCQFT.canonicalEmbed",
+          "PhysProof.LCQFT.canonicalEmbed_incl",
+          "PhysProof.LCQFT.canonicalIncl",
+          "PhysProof.LCQFT.canonicalIncl_refl",
+          "PhysProof.LCQFT.canonicalIncl_trans",
+          "PhysProof.LCQFT.canonicalNet",
+          "PhysProof.LCQFT.canonical_covariance",
+          "PhysProof.LCQFT.causalSymmetryMorphism",
+          "PhysProof.LCQFT.causalSymmetryOnRegion",
+          "PhysProof.LCQFT.causalSymmetry_embed_comm",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal",
+          "PhysProof.LCQFT.instCausalOrderOnMinkowskiGlobHyp",
+          "PhysProof.LCQFT.instCausalOrderOnMinkowskiRegion",
+          "PhysProof.LCQFT.locMorphism_need_not_be_isometric",
+          "PhysProof.LCQFT.minkowskiGlobHyp",
+          "PhysProof.LCQFT.minkowskiGlobHyp_causal_order_is_minkowskiPrecedes",
+          "PhysProof.LCQFT.minkowskiGlobHyp_causallyPrecedes_iff",
+          "PhysProof.LCQFT.minkowskiRegion",
+          "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "PhysProof.LCQFT.minkowskiRegionEmbed_incl",
+          "PhysProof.LCQFT.minkowskiRegionIncl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_refl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_trans",
+          "PhysProof.LCQFT.spacelikeSeparatedRegions_locMorphism_separated",
+          "PhysProof.LCQFT.timelikeLine"
+        ],
+        "dependents_total": 26,
+        "dependents_source": "collectAxioms",
+        "justification": "Global hyperbolicity predicate. Bernal-Sánchez 2003 modernized characterization. arXiv:gr-qc/0306108. Constructive QFT symmetry recovery",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "IsPerfectHaPPY.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "line": 208,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder",
+          "PhysProof.Pregeometry.haPPYCode_nonempty",
+          "PhysProof.Pregeometry.trivialHaPPYCode"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms",
+        "justification": "HaPPY tensor network as a perfect quantum-error-correcting code. Pastawski-Yoshida-Harlow-Preskill 2015 §III.B. arXiv:1503.06237. Pregeometry / causal-set foundational theorems",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+        "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+        "line": 528,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+          "PhysProof.Constructive.it_from_bit_handles_continuous_symmetries"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Wheeler \"It from bit\" claim that bit-based encoding can represent continuous spacetime symmetries (Lorentz, Poincaré). Pregeometric, treated as a research-direction claim. Grand unification — symmetry breaking and Pati-Salam",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "KleitmanRothschildHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "line": 203,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder",
+          "PhysProof.Pregeometry.kleitman_rothschild_statement"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Kleitman-Rothschild 1975. Random partial-order asymptotic structure: the typical n-element poset has 3 levels. doi:10.1090/S0002-9947-1975-0382146-9. Used in causal-set typicality analyses.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "LawWithoutLawHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+        "line": 243,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.LawWithoutLawHolds.placeholder",
+          "PhysProof.Pregeometry.law_without_law"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Wheeler \"law without law\" (1983): physical laws emerge from pregeometric structure. Treated as a Wheeler-tradition philosophical-physical claim, not a theorem. LCQFT auxiliary structure",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "MalamentTheoremHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+        "line": 176,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.MalamentTheoremHolds.placeholder",
+          "PhysProof.Pregeometry.malament_theorem"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Malament 1977. Causal structure on a chronological 4-manifold determines the metric up to conformal rescaling. doi:10.1063/1.523436",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "MeraEntanglementAreaLawHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "line": 279,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder",
+          "PhysProof.Pregeometry.mera_entanglement_area_law"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "MERA tensor network exhibits an entanglement-entropy area law. Vidal 2007. arXiv:cond-mat/0512165. Pregeometry / dimensional emergence",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "MontgomeryPairCorrelationHolds.placeholder",
+        "file": "PhysProof/Targets/RiemannHypothesis.lean",
+        "line": 1099,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder",
+          "PhysProof.RiemannHypothesis.montgomeryPairCorrelation"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Montgomery pair correlation conjecture (1973). Hypothetical pair-correlation function of Riemann zeros matches the GUE random matrix prediction. Open in number theory. (Montgomery, Proc. Symp. Pure Math. 24 (1973) 181.) Session 342 additions: L5 audit phase 2 — Wheeler/holographic/cosmology",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "MyrheimMeyer2dHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+        "line": 306,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.MyrheimMeyer2dHolds.placeholder",
+          "PhysProof.Pregeometry.myrheimMeyer_2d"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "2-dimensional case of the Myrheim-Meyer estimator. Direct specialization; closed form available.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "MyrheimMeyerDimensionHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+        "line": 296,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder",
+          "PhysProof.Pregeometry.myrheimMeyerDimension"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Myrheim 1978 / Meyer 1988. Dimension estimator for a causal-set sprinkling via interval-cardinality scaling. (Bombelli-Lee-Meyer-Sorkin 1987 §III.)",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "PageWoottersMechanismHolds.placeholder",
+        "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+        "line": 239,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder",
+          "PhysProof.WheelerDeWitt.page_wootters_mechanism"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Page-Wootters 1983 mechanism: time as entanglement between a clock subsystem and the rest. doi:10.1103/PhysRevD.27.2885.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "PatiSalamSpinIsomorphismHolds.placeholder",
+        "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+        "line": 642,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
+          "PhysProof.patiSalam_spin_isomorphism"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Pati-Salam 1974 SU(4)×SU(2)×SU(2) → SO(10) embedding via the Pati-Salam spin-isomorphism. doi:10.1103/PhysRevD.10.275.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "PregeometryThesisHolds.placeholder",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 133,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder",
+          "PhysProof.PregeometryTarget.pregeometry_thesis"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Wheeler 1989 pregeometry thesis: spacetime emerges from pre-geometric information-theoretic substrate. Frontier-research claim. Wheeler \"Information, Physics, Quantum: The Search for Links\" (1989), Proc. of the 3rd International Symposium on Foundations of Quantum Mechanics, Tokyo, pp. 354-368.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "PreservesOrientationM.placeholder",
+        "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+        "line": 179,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.LCQFT.IsometricLocMorphism.comp",
+          "PhysProof.LCQFT.IsometricLocMorphism.id",
+          "PhysProof.LCQFT.LocCovQFT",
+          "PhysProof.LCQFT.LocCovQFT.algebra",
+          "PhysProof.LCQFT.LocCovQFT.mk",
+          "PhysProof.LCQFT.LocCovQFT.push",
+          "PhysProof.LCQFT.LocCovQFT.push_comp",
+          "PhysProof.LCQFT.LocCovQFT.push_id",
+          "PhysProof.LCQFT.LocCovQFTTheory",
+          "PhysProof.LCQFT.LocCovQFTTheory.einsteinCausality",
+          "PhysProof.LCQFT.LocCovQFTTheory.mk",
+          "PhysProof.LCQFT.LocCovQFTTheory.timeSlice",
+          "PhysProof.LCQFT.LocCovQFTTheory.toLocCovQFT",
+          "PhysProof.LCQFT.LocMorphism.comp",
+          "PhysProof.LCQFT.LocMorphism.id",
+          "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+          "PhysProof.LCQFT.canonicalEmbed",
+          "PhysProof.LCQFT.canonicalEmbed_incl",
+          "PhysProof.LCQFT.canonicalIncl",
+          "PhysProof.LCQFT.canonicalIncl_refl",
+          "PhysProof.LCQFT.canonicalIncl_trans",
+          "PhysProof.LCQFT.canonicalNet",
+          "PhysProof.LCQFT.canonical_covariance",
+          "PhysProof.LCQFT.causalSymmetryMorphism",
+          "PhysProof.LCQFT.causalSymmetryOnRegion",
+          "PhysProof.LCQFT.causalSymmetry_embed_comm",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal",
+          "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
+          "PhysProof.LCQFT.locCovQFTTheory_nonempty",
+          "PhysProof.LCQFT.locMorphism_need_not_be_isometric",
+          "PhysProof.LCQFT.minkowskiRegionEmbed",
+          "PhysProof.LCQFT.minkowskiRegionEmbed_incl",
+          "PhysProof.LCQFT.minkowskiRegionIncl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_refl",
+          "PhysProof.LCQFT.minkowskiRegionIncl_trans",
+          "PhysProof.LCQFT.minkowski_recovers_poincare",
+          "PhysProof.LCQFT.minkowski_recovers_poincare_unconditional",
+          "PhysProof.LCQFT.push_comp_eq",
+          "PhysProof.LCQFT.push_id_eq",
+          "PhysProof.LCQFT.relative_cauchy_evolution",
+          "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
+          "PhysProof.LCQFT.spacelikeSeparatedRegions_locMorphism_separated",
+          "PhysProof.LCQFT.trivialLocCovQFTTheory"
+        ],
+        "dependents_total": 44,
+        "dependents_source": "collectAxioms",
+        "justification": "Orientation-preserving condition for LCQFT spacetime morphisms. Brunetti-Fredenhagen-Verch 2003 §2.1. arXiv:math-ph/0112041. Constructive QFT — bit-from-it bridge",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "ReggeParallelsWilsonHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+        "line": 422,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder",
+          "PhysProof.Pregeometry.regge_parallels_wilson"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Regge calculus action parallels the Wilson lattice action in the appropriate continuum limit. Regge 1961 + Wilson 1974 structural correspondence. Pregeometry / spin networks and spinfoams",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "RideoutSorkinClassificationHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+        "line": 303,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder",
+          "PhysProof.Pregeometry.rideoutSorkinClassification"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Rideout-Sorkin 1999. Classical sequential growth dynamics: classification of generic growth laws via general covariance + Bell causality. arXiv:gr-qc/9904062. Pregeometry / Regge calculus",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "Spin10SpinorAnomalyFreeHolds.placeholder",
+        "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+        "line": 362,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
+          "PhysProof.anomaly_cancels_spin10_spinor",
+          "PhysProof.grand_unified_proof_spin10",
+          "PhysProof.grand_unified_proof_spin10_unconditional"
+        ],
+        "dependents_total": 4,
+        "dependents_source": "collectAxioms",
+        "justification": "Anomaly safety of the Spin(10) chiral spinor: A(16) = 0 because so(10) admits no totally symmetric cubic invariant d^{abc} (SO(N) anomaly-safe for N ≠ 6). Georgi 1982 Ch. 29; Bilal arXiv:0802.0634 §5. Added s647 (audit): replaces the by-construction-true conjunct anomaly_spin10_spinor16.value = 0 in the Spin(10) capstones. Retirement: in-house Spin(2n) representation theory (chiral spinor weights + no cubic symmetric invariant), Physics/GUT/AnomalyCancellation.lean.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinNetworkFromTriangulationHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "line": 387,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder",
+          "PhysProof.Pregeometry.spinNetwork_from_triangulation"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Spin network from a triangulation: Penrose 1971 / Rovelli- Smolin 1995 construction. arXiv:gr-qc/9505006.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinNetworkHolonomyHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "line": 410,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder",
+          "PhysProof.Pregeometry.spinNetwork_holonomy"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Spin network holonomy structure: gauge-invariant Wilson loops on graphs (Rovelli-Smolin 1995 §3).",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinfoamBoundaryHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 251,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder",
+          "PhysProof.Pregeometry.spinfoamBoundary"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Spinfoam boundary structure: relation between spinfoam vertex amplitudes and spin-network boundary states. Rovelli \"Quantum Gravity\" 2004 §9.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinfoamCompositionHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 416,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder",
+          "PhysProof.Pregeometry.spinfoamComposition"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Spinfoam composition law: gluing of bulk simplices preserves vertex-amplitude factorization. Engle-Pereira-Rovelli 2007 §IV. arXiv:0708.1595.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinfoamCosmologicalConstantHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 392,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder",
+          "PhysProof.Pregeometry.spinfoam_cosmological_constant"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Quantum-deformed spinfoam vertex amplitude introduces a positive cosmological constant. Han 2011 / Fairbairn-Meusburger 2010. arXiv:1102.3819. Pregeometry / tensor networks",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinfoamPartitionFunctionHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 365,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder",
+          "PhysProof.Pregeometry.spinfoamPartitionFunction_exists"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Spinfoam partition function convergence on a bounded triangulation. Pre-asymptotic-safety result.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpinfoamReggeLimitHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+        "line": 334,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder",
+          "PhysProof.Pregeometry.spinfoamReggeLimit"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Regge classical limit of spinfoam amplitudes (Barrett-Steele 2003 stationary-phase argument). arXiv:gr-qc/0209023. Pregeometry / Causal sets and emergence",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SpontaneousDimensionalReductionHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+        "line": 175,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder",
+          "PhysProof.Pregeometry.spontaneous_dimensional_reduction"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "General-purpose dimensional-reduction-at-short-scales claim (Carlip 2017 review). arXiv:1009.1136.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "SprinklingExpectedCountHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+        "line": 236,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder",
+          "PhysProof.Pregeometry.sprinklingExpectedCount"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Poisson-sprinkling expected-count statement (Bombelli-Lee- Meyer-Sorkin 1987 + standard probabilistic content). arXiv:gr-qc/8704003.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "UniverseBitCountBoundHolds.placeholder",
+        "file": "PhysProof/Targets/PregeometryTarget.lean",
+        "line": 161,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder",
+          "PhysProof.PregeometryTarget.universe_bit_count_bound"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Lloyd 2002 \"Computational capacity of the universe.\" Total bits in the observable universe ~ 10^120 from holographic + Bekenstein bounds. arXiv:quant-ph/0110141. Constructor theory (Deutsch-Marletto)",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "VerlindeEntropicGravityHolds.placeholder",
+        "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+        "line": 732,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder",
+          "PhysProof.Jacobson.verlinde_entropic_gravity"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Verlinde 2010 \"On the origin of gravity and the laws of Newton.\" Gravity as an entropic force from holographic microstate counting. arXiv:1001.0785.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "VolumeOperatorSelfAdjointHolds.placeholder",
+        "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+        "line": 365,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder",
+          "PhysProof.Pregeometry.volumeOperator_selfAdjoint"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "LQG: volume operator on a spin network is self-adjoint (Ashtekar-Lewandowski 1998). arXiv:gr-qc/9711031. LCQFT global structure (these have Mathlib analogues but full LCQFT framework not yet in Mathlib)",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "WdwVsStoneHolds.placeholder",
+        "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+        "line": 229,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder",
+          "PhysProof.WheelerDeWitt.wdw_vs_stone"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Wheeler-DeWitt vs Stone's theorem comparison: WDW equation's timeless Hamiltonian constraint vs Stone-theorem-generated unitary time evolution. Treated as a research-direction comparison; no formal theorem. Pregeometry thesis (Wheeler 1989 \"Information, Physics, Quantum\")",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "WickTwoPointCompatible.placeholder",
+        "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+        "line": 197,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.WickTwoPointCompatible.placeholder"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms",
+        "justification": "Wick rotation two-point compatibility for Schwinger / Wightman bridge. Osterwalder-Schrader 1975 §3.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "WilsonActionClassicalLimitHolds.placeholder",
+        "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+        "line": 275,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder",
+          "PhysProof.Constructive.wilsonAction_classical_limit"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms",
+        "justification": "Wilson lattice action classical limit recovers Yang-Mills. Wilson 1974 / Glimm-Jaffe Quantum Physics §15.",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "bekenstein_constrains_causet_size",
+        "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+        "line": 350,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Physics extended (some references: bekenstein)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Pregeometry.bekenstein_constrains_causet_size"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "closedN'_through_adapter",
+        "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+        "line": 298,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Physics extended (some references: lean4lean)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "correspondence_falsifier_axiom_discharged_to_H2",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 440,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Physics extended (some references: classification)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+          "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "correspondence_falsifier_specified_to_H1",
+        "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+        "line": 392,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Unclassified axiom (default level 4)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+          "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "gribov_no_global_gauge_axiom",
+        "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+        "line": 695,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Unclassified axiom (default level 4)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.gribov_no_global_gauge",
+          "PhysProof.gribov_no_global_gauge_axiom"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "isType_through_adapter",
+        "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+        "line": 330,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Physics extended (some references: lean4lean)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "riemann_hypothesis_axiom",
+        "file": "PhysProof/Targets/RiemannHypothesis.lean",
+        "line": 944,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty",
+          "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom",
+          "PhysProof.RiemannHypothesis.riemann_hypothesis_axiom"
+        ],
+        "dependents_total": 3,
+        "dependents_source": "collectAxioms",
+        "justification": "RENAMED + RESTATED s919 (was",
+        "plan_source": "MathLibDebt.lean"
+      },
+      {
+        "name": "strong_qd_implies_approx_sbs",
+        "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+        "line": 505,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Unclassified axiom (default level 4)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "weakN_through_adapter",
+        "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+        "line": 314,
+        "level": 4,
+        "level_name": "Physics Extended",
+        "reason": "Physics extended (some references: lean4lean)",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter"
+        ],
+        "dependents_total": 1,
+        "dependents_source": "collectAxioms"
+      },
+      {
+        "name": "KillingFormNegativeDefinite.placeholder",
+        "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+        "line": 320,
+        "level": 5,
+        "level_name": "Placeholder",
+        "reason": "Name contains placeholder/stub",
+        "degenerate_statement": false,
+        "dependents": [
+          "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
+          "PhysProof.CompactSimpleLieGroup.killingForm_negative_definite"
+        ],
+        "dependents_total": 2,
+        "dependents_source": "collectAxioms"
+      }
+    ]
+  },
+  "state_identity": {
+    "git_hash": "5fe5cfcc4",
+    "build_status": "clean",
+    "publish": {
+      "nonce": "4c5c00c103c3427ba65a59599516b271",
+      "git_hash_full": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+      "physproof_tree": "540df68727f01979d0c1264ba7f173b1da9b8b12",
+      "physproof_root": "6017d1f79a0db876cc10cf2feaa42dc9d3f11f71",
+      "tree_dirty": false,
+      "source_dirty": false,
+      "seat": "legion-cachy",
+      "refresh_started_at": "2026-10-23T04:10:35.637094+00:00",
+      "refresh_finished_at": "2026-10-23T04:16:03.650519+00:00"
+    }
+  },
+  "axiom_pill": "107\naxioms",
+  "surface_receipt": {
+    "verified": true,
+    "checked_at": "2026-10-23T04:10:16.261450+00:00",
+    "revision": "5fe5cfcc43e751d43d10580ab1a38347986bc550",
+    "scope": "Local full wrapper build of scalar joint spectral construction and axiom retirement with landed Gemini validation sources; genuine incremental artifacts, not independent clean kernel replay",
+    "receipt": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/META/scalar-spectral-main-release-2026-10-22/full-build03-result.json"
+  },
+  "surface_dialog": "It from Bit: the checked result\n\nFor a finite spectrum of natural-number energy levels, PhysProof proves that its formal gap condition holds exactly when a concrete Brainfuck detector returns [1] on the specified encoding, given sufficient execution fuel.\n\nFinite spectrum\n→\nEncoding\n→\nDetector\n→\n[1] ⇔ gap\nTrust and encoding\n\nBuild checked The build guards pass for these sources: no unfinished proof or project axiom in the detector theorems’ dependency closure. Standard Lean foundations remain: propext, Classical.choice and Quot.sound.\n\nReceipt 2026-10-23T04:10:16.261450+00:00 · revision 5fe5cfcc43e7 · Local full wrapper build of scalar joint spectral construction and axiom retirement with landed Gemini validation sources; genuine incremental artifacts, not independent clean kernel replay · Build receipt ↗\n\nExact condition and a small example\n\nStatement and build guards ↗ · Short detector ↗\n\nOpen bridge to physics\n\nThe encoding and finite model matter. This result does not establish Wheeler’s philosophical thesis or solve the Yang–Mills problem. The constructive Yang–Mills endpoint still depends on a named, unproved axiom.\n\nOpen Yang–Mills endpoint ↗ · Follow the proof workshop →\n\nOther boundaries worth keeping clear",
+  "axiom_ledger_text": "Axiom Ledger — every assumption, stamped with trust107 named assumptionsEvery formal proof rests on axioms — statements assumed, not proved. PhysProof hides none of them: each is a named entry with a file, a line, a written reason, and a trust level from 0 (Lean’s own kernel) to 5 (bare placeholder). Retirement — an axiom becoming a proved theorem — is the win condition.Read this like a debt ledger: every entry is an IOU the library has signed, and the trust level says who the creditor is — borrowed from Mathlib’s missing shelves (level 2), from physics itself (levels 3–4), or from nobody yet (level 5, a bare promissory note). Where the metaphor leaks: kernel logic and the permanent-by-design admissions are not debts and are never meant to be repaid — and a large level-3 balance is not shame, it is the cost of doing physics at all.campaignYang–MillsHonest countThe honest-count discipline applied to assumptions instead of proofs: per the construction charter every entry is a build-queue item with a retirement plan — the AWARENESS capstone retired its four instance axioms to theorems in s314+s340, exactly the event this ledger exists to record.107axioms67physics extended47files62named IOUs (L4 idiom)3.40mean level (axioms)458/580pristine nodesThe trust ladder — click a rung for its full ledgerOne rung per trust level, deepest color = furthest from proved. The two empty rungs are empty by design — kernel axioms are Lean’s own and Mathlib results are imported, not re-assumed; an entry appearing there would be a classification bug worth reporting.L0 · Lean Kernel0Lean’s own core logic — propositional extensionality, Classical.choice, quotient construction. Trusted by the whole Lean ecosystem; tracked by #print axioms, not listed here as project debt. 0 — empty by design.L1 · Mathlib0Statements Mathlib already proves, axiomatized locally as a wiring shortcut. A plumbing gap, not a mathematical one. 0 — empty by design.▸L2 · Mathlib Debt26Standard textbook mathematics not yet formalized here or in Mathlib. Per the Yang–Mills construction charter these are in-house build-queue items — nothing waits on upstream.ArisesFromOrthogonalizingEvolutionAxiom in MathLibDebt infrastructure▸ Axioms/MathLibDebt.lean:1985IsDefEqLean kernel metatheory (proved in Lean4Lean, axiomatized here)▸ Foundations/Metatheory/Soundness.lean:180IsDefEq.closedN'Lean kernel metatheory (proved in Lean4Lean, axiomatized here)▸ Foundations/Metatheory/Soundness.lean:204IsDefEq.isTypeLean kernel metatheory (proved in Lean4Lean, axiomatized here)▸ Foundations/Metatheory/Soundness.lean:246IsDefEq.uniqLean kernel metatheory (proved in Lean4Lean, axiomatized here)▸ Foundations/Metatheory/Soundness.lean:280IsDefEq.weakNLean kernel metatheory (proved in Lean4Lean, axiomatized here)▸ Foundations/Metatheory/Soundness.lean:229LieAlgValued1FormIsSmooth.placeholderListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Geometry/FiberBundle/Connection.lean:182LieAlgValued2FormIsSmooth.placeholderListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Geometry/FiberBundle/Curvature.lean:270LieGroupRepIsSmooth.placeholderListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Algebra/LieGroup/Representations.lean:210baez_huerta_commutative_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/GUT/Spin10Model.lean:349borchers_wightman_hk_gap_transferListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/Axioms/HaagKastler.lean:805borchers_wightman_hk_netListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/Axioms/HaagKastler.lean:732clebschGordan_equivariant_iso_inhabited_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Algebra/LieGroup/SU2Irreps.lean:841constructive_yang_mills_existence_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Targets/YangMillsMassGap.lean:475cubitt_perez_wolf_encodingListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Targets/SpectralGapUndecidability.lean:714cubitt_perez_wolf_encoding_computableListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Targets/SpectralGapUndecidability.lean:737cubitt_perez_wolf_encoding_haltingListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Targets/SpectralGapUndecidability.lean:817freeScalarField_locality_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/FreeField/ScalarField.lean:2282margolus_levitin_action_lower_bound_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Axioms/MathLibDebt.lean:2106os_reconstruction_with_mass_gap_and_nontriviality_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/Axioms/Reconstruction.lean:1849spectralPVM_exists_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Analysis/SpectralTheory/PVMBridge.lean:561transferMatrix_spectral_square_root_existsListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/Constructive/TransferMatrix.lean:582typeCheck_soundLean kernel metatheory (proved in Lean4Lean, axiomatized here)▸ Foundations/Metatheory/Soundness.lean:334uniq_through_adapterListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Foundations/Metatheory/Lean4LeanAdapter.lean:281wightman_forward_tube_analyticity_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/Axioms/CPTTheorem.lean:795wightman_reconstruction_antiunitary_axiomListed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)▸ Physics/QFT/Axioms/CPTTheorem.lean:1284▸L3 · Physics Standard13Published physics postulates the community treats as foundational — the Wightman axioms of QFT, OS reconstruction, Killing–Cartan. Assuming these is doing physics, not dodging mathematics.E₈Type axiom for E₈ (Killing-Cartan classification)▸ Algebra/LieGroup/SOConnectivity.lean:3598OSHamiltonian_axiomPhysics standard: OS reconstruction (Glimm-Jaffe, Hille-Yosida)▸ Analysis/FunctionalIntegral/ReflectionPositivity.lean:555Spin10.instCompactSimpleLieGroupInstance axiom for Spin10 (Killing-Cartan classification)▸ Physics/GUT/Spin10Model.lean:182compact_simple_classificationPhysics standard: Killing-Cartan classification theorem▸ Algebra/LieGroup/CompactSimple.lean:854inclPS_Spin10GUT embedding (Baez-Huerta, standard representation theory)▸ Physics/GUT/Spin10Model.lean:291inclSU5_Spin10GUT embedding (Baez-Huerta, standard representation theory)▸ Physics/GUT/Spin10Model.lean:268instCompactSimpleLieGroupE₈Instance axiom for E₈ (Killing-Cartan classification)▸ Algebra/LieGroup/SOConnectivity.lean:3618instCompactSimpleLieGroupG₂Instance axiom for G₂ (Killing-Cartan classification)▸ Algebra/LieGroup/SOConnectivity.lean:3577instGroupE₈Instance axiom for E₈ (Killing-Cartan classification)▸ Algebra/LieGroup/SOConnectivity.lean:3610instTopologicalSpaceE₈Instance axiom for E₈ (Killing-Cartan classification)▸ Algebra/LieGroup/SOConnectivity.lean:3605mathlib_debt_limit_cluster_decompositionPhysics standard (references: glimm, jaffe)▸ Physics/QFT/Constructive/ThermodynamicLimit.lean:1311mathlib_debt_limit_temperednessPhysics standard (references: glimm, jaffe, reed)▸ Physics/QFT/Constructive/ThermodynamicLimit.lean:1364order_plus_number_eq_geometryPhysics standard (references: bekenstein, malament)▸ Foundations/Pregeometry/CausalSet.lean:314▸L4 · Physics Extended67Research-frontier physics assumptions beyond the standard canon, mostly named Holds.placeholder propositions standing in for hard constructions. The largest bucket — each entry an explicit, documented IOU.BDActionContinuumLimitHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/BenincasaDowkerAction.lean:312BarrettCraneAmplitudeHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:278BekensteinVerificationBoundHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/GrandUnification.lean:537BitCountDeterminesDimensionHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/DimensionalEmergence.lean:264BitsToGeometryHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/PregeometryTarget.lean:140BondIsBekenstein.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/TensorNetwork.lean:328BootstrapHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/PregeometryTarget.lean:156BoussoBoundHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/HolographicEntropy.lean:194CasiniBoundHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/HolographicEntropy.lean:228CausallyConvexM.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Axioms/LCQFT.lean:170CdtPhaseStructureHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/CausalDynamicalTriangulations.lean:298CdtSpectralDimensionReductionHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/CausalDynamicalTriangulations.lean:321CheegerMullerSchraderHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/ReggeCalculus.lean:403ConnesTraceFormulaHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/RiemannHypothesis.lean:1127ConstructorRetainsAbility.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/ConstructorTheory/Task.lean:253ContinuumLimitImpliesPoincareHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Constructive/SymmetryRecovery.lean:303EPRLAmplitudeHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:303ElitzurTheoremHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/GUT/SymmetryBreaking.lean:687EntanglementIsGeometryHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/HolographicEntropy.lean:281FmsMechanismHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/GUT/SymmetryBreaking.lean:712GeometryToGravityHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/PregeometryTarget.lean:145GravityToMatterHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/PregeometryTarget.lean:150HartleHawkingNoBoundaryHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/Quantum/WheelerDeWitt.lean:272HasCauchySurfaceP.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Axioms/LCQFT.lean:139HauptvermutungHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/FaithfulEmbedding.lean:151HolographicPrincipleHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/HolographicEntropy.lean:258IsGloballyHyperbolicP.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Axioms/LCQFT.lean:130IsPerfectHaPPY.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/TensorNetwork.lean:208ItFromBitHandlesContinuousSymmetriesHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Constructive/SymmetryRecovery.lean:528KleitmanRothschildHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/FaithfulEmbedding.lean:203LawWithoutLawHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/DimensionalEmergence.lean:243MalamentTheoremHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/FaithfulEmbedding.lean:176MeraEntanglementAreaLawHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/TensorNetwork.lean:279MontgomeryPairCorrelationHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/RiemannHypothesis.lean:1099MyrheimMeyer2dHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/Sprinkling.lean:306MyrheimMeyerDimensionHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/Sprinkling.lean:296PageWoottersMechanismHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/Quantum/WheelerDeWitt.lean:239PatiSalamSpinIsomorphismHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/GUT/PatiSalam.lean:642PregeometryThesisHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/PregeometryTarget.lean:133PreservesOrientationM.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Axioms/LCQFT.lean:179ReggeParallelsWilsonHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/ReggeCalculus.lean:422RideoutSorkinClassificationHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/ClassicalSequentialGrowth.lean:303Spin10SpinorAnomalyFreeHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/GUT/AnomalyCancellation.lean:362SpinNetworkFromTriangulationHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinNetwork.lean:387SpinNetworkHolonomyHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinNetwork.lean:410SpinfoamBoundaryHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:251SpinfoamCompositionHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:416SpinfoamCosmologicalConstantHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:392SpinfoamPartitionFunctionHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:365SpinfoamReggeLimitHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinfoamModel.lean:334SpontaneousDimensionalReductionHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/DimensionalEmergence.lean:175SprinklingExpectedCountHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/Sprinkling.lean:236UniverseBitCountBoundHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/PregeometryTarget.lean:161VerlindeEntropicGravityHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/Quantum/JacobsonDerivation.lean:732VolumeOperatorSelfAdjointHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Foundations/Pregeometry/SpinNetwork.lean:365WdwVsStoneHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/Quantum/WheelerDeWitt.lean:229WickTwoPointCompatible.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Constructive/WickRotation.lean:197WilsonActionClassicalLimitHolds.placeholderListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Physics/QFT/Constructive/SymmetryRecovery.lean:275bekenstein_constrains_causet_sizePhysics extended (some references: bekenstein)▸ Foundations/Pregeometry/CausalSet.lean:350closedN'_through_adapterPhysics extended (some references: lean4lean)▸ Foundations/Metatheory/Lean4LeanAdapter.lean:298correspondence_falsifier_axiom_discharged_to_H2Physics extended (some references: classification)▸ Foundations/Metatheory/SheafOfSorries.lean:440correspondence_falsifier_specified_to_H1Unclassified axiom (default level 4)▸ Foundations/Metatheory/SheafOfSorries.lean:392gribov_no_global_gauge_axiomUnclassified axiom (default level 4)▸ Geometry/FiberBundle/GaugeTransformation.lean:695isType_through_adapterPhysics extended (some references: lean4lean)▸ Foundations/Metatheory/Lean4LeanAdapter.lean:330riemann_hypothesis_axiomListed in PhysProof.Axioms.frontierResearchItems (frontier-research)▸ Targets/RiemannHypothesis.lean:944strong_qd_implies_approx_sbsUnclassified axiom (default level 4)▸ Foundations/QuantumDarwinism/SpectrumBroadcast.lean:505weakN_through_adapterPhysics extended (some references: lean4lean)▸ Foundations/Metatheory/Lean4LeanAdapter.lean:314▸L5 · Placeholder1Bare type-shells with the right signature and no content yet. The bucket that should shrink first.KillingFormNegativeDefinite.placeholderName contains placeholder/stub▸ Algebra/LieGroup/CompactSimple.lean:320Every entry is listed — no truncation. The previous ledger capped each level at 30 rows, which hid 51 of Physics Extended’s 81 entries; an assumption you cannot see is an assumption you cannot audit.Blast radius — what the assumptions actually touchA node’s trust grade is the worst level in its transitive import closure — one frontier axiom upstream grades every consumer downstream. The honest good news:458of 580 graph nodes import zero project axioms (kernel/Mathlib-pure)92nodes carry a physics-grade assumption (level 3+) somewhere upstreamTwo averages, two denominators (do not conflate): the mean over the 107 axioms themselves is 3.40; the mean node-trust over 580 graph nodes is 1.7 — lower, because 458 pristine nodes pull it down. This panel exists because a reader (this dashboard’s author, s724) mistook one for the other.Where they live — top filesSpinfoamModel.lean7Soundness.lean6PregeometryTarget.lean6SOConnectivity.lean5Spin10Model.lean4Lean4LeanAdapter.lean4HolographicEntropy.lean4LCQFT.lean4+ 39 more files carry the rest; the per-level ledger above links every one.Concentration is deliberate: ScalarField.lean alone holds 1 — the free-field Wightman construction is the deepest active dig site on the charter’s critical path.Retirement — the win conditionAn axiom retires when its statement is proved and the axiom keyword becomes theorem — honestly: the proof must not route through the axiom itself (circular discharge is a core-principle violation, and make axiom-discharge detects it). Good direction: axioms turning into theorems. Acceptable: the count rising with named, documented referents. Bad: the count rising without retirement plans — hidden debt, which this page exists to make visible.Open the discharge simulator — pick an axiom, see its retirement plan and projected unlocks →Formula / computationlevel(axiom) ∈ {0 kernel · 1 mathlib · 2 debt · 3 physics-std · 4 physics-ext · 5 placeholder}    trust(node) = max level over import closure# scripts/axiom-stratification.py# per-axiom: kernel set → L0; Mathlib match → L1; textbook-math → L2;# physics-canon keywords (Wightman, Killing–Cartan, …) → L3;# frontier / Holds.placeholder → L4; bare shell → L5# per-node: worst axiom level reachable through importsHonest scope — what this count is notThe headline is an inventory, not a badness score. Level-3 entries are the working postulates of mathematical physics — a library that refused them could not state quantum field theory at all. The 17 permanent admissions (In-Verse §8, Chiang, aware-sun) are sorrys, not axioms, and live in the honest-count buckets instead. And the ledger counts project axioms: Lean’s own kernel trio (propext, Classical.choice, Quot.sound) underlies everything and is audited by #print axioms, not by this page.Related metricsHonest proofsEmpirical validationDerived boundsReferencesscripts/axiom-stratification.py · the classifier + node-trust closure walkdocs/AXIOM-DISCHARGE-PROTOCOL.md · how to retire an axiom honestlyPhysProof/Mathlib/MathLibDebt.lean · the level-2 registry surfaced via #print axiomsdocs/YANG-MILLS-CONSTRUCTION.md · the charter that turns every entry into a build-queue item",
+  "atlas": {
+    "hash": "774d8b794802",
+    "gl": "webgl2",
+    "errors": [],
+    "nodes": 26448,
+    "hasInspector": true
+  },
+  "resource_error_scope": "Resource and console errors are retained for triage; required data, viewer and Atlas failures are hard assertions.",
+  "pass": true,
+  "finished_utc": "2026-10-23T04:20:56.057Z"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T03:47:41.390371+00:00",
+  "generated": "2026-10-23T04:15:44.835906+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -674,25 +674,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2148,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_spectralCondition_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2155,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2221,
+      "line": 2282,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -5265,8 +5249,6 @@
     "PhysProof.Constructive.mathlib_debt_limit_temperedness": [],
     "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [],
     "PhysProof.WickTwoPointCompatible.placeholder": [],
-    "PhysProof.freeScalarField_jointSpectralMeasure_axiom": [],
-    "PhysProof.freeScalarField_spectralCondition_axiom": [],
     "PhysProof.freeScalarField_locality_axiom": [],
     "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": [],
     "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": [],
@@ -5292,14 +5274,14 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 109,
+    "total_axioms": 107,
     "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 49,
-    "reachable_coverage_pct": 45.0,
+    "axioms_with_any_usage": 47,
+    "reachable_coverage_pct": 43.9,
     "dead_axioms": 60,
-    "reserved_axioms": 49,
+    "reserved_axioms": 47,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -5310,7 +5292,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 107,
+        "count": 105,
         "covered": 0
       },
       "placeholder": {
@@ -5725,8 +5707,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792726767.831707,
-    1792727007.7777362
+    1792728290.165276,
+    1792728612.1328967
   ],
-  "inputs_fingerprint": "5691fdb27a27e8d62ca0b0dc14bf9878ef5ccd64d544232ced365c0f28c9bb3b"
+  "inputs_fingerprint": "9ec6def928ba0a20f950535d2c6684d5cbf297932307d7a6f96ba9bdf2f53738"
 }
