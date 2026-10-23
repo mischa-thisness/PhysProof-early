@@ -1,0 +1,18 @@
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:370:0: PhysProof.PauliJordan.restrictionCLM (m : ℝ) (hm : 0 < m) : SchwartzSpace4 →L[ℝ] SchwartzMap Momentum ℂ
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:371:0: PhysProof.PauliJordan.distribution (m : ℝ) (hm : 0 < m) : SchwartzSpace4 →L[ℝ] ℝ
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:372:0: PhysProof.PauliJordan.distribution_correlation (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+  (distribution m hm) (correlation f g) = 2 * (inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)).im
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:373:0: PhysProof.PauliJordan.antisymmetric_inner_eq_integral (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4) :
+  inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g) -
+      inner ℂ (massShellRestriction m hm g) (massShellRestriction m hm f) =
+    ∫ (p : EuclideanSpace ℝ (Fin 3)),
+      (starRingEnd ℂ) (massShellRestrictionFn m hm f p) * massShellRestrictionFn m hm g p -
+        (starRingEnd ℂ) (massShellRestrictionFn m hm g p) * massShellRestrictionFn m hm f p ∂massShellMeasure m hm
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:414:0: 'PhysProof.PauliJordan.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:415:0: 'PhysProof.PauliJordan.distribution_lorentzPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:416:0: 'PhysProof.PauliJordan.distribution_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:417:0: 'PhysProof.PauliJordan.correlation_spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:418:0: 'PhysProof.PauliJordan.restriction_inner_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:419:0: 'PhysProof.PauliJordan.distribution_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordan.lean:420:0: 'PhysProof.PauliJordan.antisymmetric_inner_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8343 jobs).
