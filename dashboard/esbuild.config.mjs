@@ -4,6 +4,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+if (process.env.SKIP_PREBUILD === '1') {
+  // Local iteration switch only. scripts/deploy-dashboard.sh aborts when it is
+  // set, so a bundle built this way cannot reach the live Worker.
+  console.warn('[esbuild] SKIP_PREBUILD=1: paper regeneration and exact-hash gates SKIPPED — this bundle must not be deployed');
+}
 if (process.env.SKIP_PREBUILD !== '1') {
   // This paper has authored Markdown + interactive assets as canonical inputs.
   // Regenerate before bundling on every build/deploy; stale HTML must not ship.

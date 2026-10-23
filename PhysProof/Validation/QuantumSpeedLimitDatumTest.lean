@@ -22,7 +22,7 @@ contagion: 0
 /- PLAIN
 The Margolus-Levitin theorem sets a minimum energy-times-time cost for a quantum state to evolve to an orthogonal state under the specified spectral unitary model. This file asks whether a measurement can fit that model. If an interval contains a value below the proved floor, not every value in it can come from such an evolution. The theorem checks the implication; identifying a real experiment with the model remains separate.
 confidence: 84
-breaks: The trap image undersells that the escape hatch is the realization premise, not the floor: a sub-floor reading would first be read as "those values did not come from real state-flips", and only a physicist, not the kernel, can decide which horn to take.
+breaks: "Fit that model" hides two identification steps the kernel never checks: that the measured energy is the mean of a nonnegative spectral distribution, and that the measured duration is the first time the state becomes orthogonal. A sub-floor reading would first be read as a failure of one of those identifications, not of the proved floor, and only a physicist, not the kernel, can decide which.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="10" y1="56" x2="70" y2="56" stroke="var(--text2)"/>
   <line x1="10" y1="40" x2="70" y2="40" stroke="var(--green)" stroke-width="2.4" stroke-dasharray="5 3"/>

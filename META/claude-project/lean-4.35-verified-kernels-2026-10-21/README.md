@@ -3,7 +3,7 @@
 Companion to `../lean-4.35-verified-kernels-assessment-2026-10-21.md`. Worker investigation by Claude
 (Opus 5.5) in worktree `.claude/worktrees/affectionate-mestorf-67e2ea`; no session reserved.
 
-- `trial-patches/*.diff` — 104 audited trial patches (layer 1: 62, layer 2: 41, layer 2b:
+- `trial-patches/*.diff` — 104 trial patches, 103 with an audit record in `trial-port-results.json` (layer 1: 62, layer 2: 41, layer 2b, a two-line patch without one:
   GapCorrectnessStructureScanChecks), each `diff -u` against the file at `3aecebab5`, built against
   Lean/Mathlib v4.35.0. Evidence for pricing the port, not a landing: rebase onto current main
   before reuse. Not included: two import rewrites made directly in the trial

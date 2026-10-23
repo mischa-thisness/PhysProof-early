@@ -42,6 +42,14 @@ if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/de
     echo "  Fix: set minify: true, then re-run: make deploy"
     exit 1
 fi
+# The esbuild config honours SKIP_PREBUILD=1 for local iteration only: it skips
+# the paper regeneration and the exact-hash gates that fail the build closed
+# when a published edition is stale. A deploy must never run with it set.
+if [ "${SKIP_PREBUILD:-}" = "1" ]; then
+    echo "  ❌ ABORT: SKIP_PREBUILD=1 is set — the prebuild regeneration and hash gates would be skipped"
+    echo "  Fix: unset SKIP_PREBUILD, then re-run: make deploy"
+    exit 1
+fi
 
 # BEGIN WORKER ORDERING CHECK (2026-10-11)
 # The Worker upload below replaces the live dashboard code, and push-dashboard's

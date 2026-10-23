@@ -137,10 +137,10 @@ theorem piHbarHalfJouleSeconds_eq_planck_div_four :
 
 /-- **Rounding guard (s919): the constant does not exceed `π ℏ / 2 = h / 4`.**
     This is the load-bearing direction. The Margolus-Levitin bound is attained (the
-    two-level gate above), so a constant above `h / 4` makes
-    `margolus_levitin_action_lower_bound_axiom` false at every saturating evolution,
-    while a constant at or below it keeps the axiom a faithful (or weaker)
-    transcription. Until s919 the constant was `1.6566 × 10⁻³⁴` J·s, above `h / 4`,
+    two-level gate above), so a constant above `h / 4` would break
+    `pi_mul_reducedPlanck_div_two` and with it the proof of the (now) theorem
+    `margolus_levitin_action_lower_bound_axiom`, whose bound `twoLevel_action`
+    shows is attained exactly at `h / 4`. Until s919 the constant was `1.6566 × 10⁻³⁴` J·s, above `h / 4`,
     and this theorem would have been false. It is proved directly by `norm_num`,
     independently of the equality above, so rounding the coefficient up again breaks
     it even if the equality is edited too. -/

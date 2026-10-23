@@ -100,6 +100,24 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+// Inline SVG from the live feed (/api/events) and the catalog is untrusted
+// markup. Mirror the classic client's ppSanitizeSvg: DOMPurify's SVG profile
+// when the deferred library has loaded, otherwise a fail-closed strip of
+// active content (integrator fix-forward on physproof-argon-3d-2026-10-22).
+function sanitizeSvg(svg) {
+  if (!svg) return '';
+  if (typeof DOMPurify !== 'undefined') {
+    return DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] });
+  }
+  return String(svg)
+    .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
+    .replace(/<foreignobject[^]*?(<[/]foreignobject *>|$)/gi, '')
+    .replace(/<iframe[^]*?(<[/]iframe *>|$)/gi, '')
+    .replace(/<(embed|object)[^>]*>/gi, '')
+    .replace(/on[a-z]+ *=/gi, 'data-blocked=')
+    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2');
+}
+
 function fmtNum(n) {
   if (n == null || Number.isNaN(Number(n))) return '—';
   return Number(n).toLocaleString('en-US');
@@ -1631,7 +1649,7 @@ export async function bootPhysProofArgon() {
       const targetIdx = resolveEventTargetBody(ev);
       const b = appState.bodies[targetIdx];
       const svgHtml = ev.svg && ev.svg.includes('<svg')
-        ? `<div class="argon-ev-svg">${ev.svg}</div>`
+        ? `<div class="argon-ev-svg">${sanitizeSvg(ev.svg)}</div>`
         : '';
       const plgHtml = ev.analogy
         ? `<div class="argon-ev-plg">` +
@@ -1968,7 +1986,7 @@ export async function bootPhysProofArgon() {
         filtered.map((g) =>
           `<article class="argon-glossary-card" data-glossary-id="${esc(g.id)}">` +
             `<div class="agc-head">` +
-              (g.svg ? `<div class="agc-svg">${g.svg}</div>` : '') +
+              (g.svg ? `<div class="agc-svg">${sanitizeSvg(g.svg)}</div>` : '') +
               `<div class="agc-titles">` +
                 `<span class="agc-cat">${esc(g.catTitle)}</span>` +
                 `<h4>${esc(g.title)}</h4>` +
