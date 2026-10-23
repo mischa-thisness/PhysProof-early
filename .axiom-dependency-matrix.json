@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T19:15:47.101311+00:00",
+  "generated": "2026-10-23T21:15:30.500913+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -87,22 +87,6 @@
       "line": 561,
       "level": 2,
       "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1985,
-      "level": 1,
-      "level_label": "mathlib-debt",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2106,
-      "level": 1,
-      "level_label": "mathlib-debt",
       "experiments_depending": []
     },
     {
@@ -5176,8 +5160,6 @@
     "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom": [],
     "PhysProof.ReflPos.OSHamiltonian_axiom": [],
     "PhysProof.spectralPVM_exists_axiom": [],
-    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution": [],
-    "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter": [],
@@ -5274,21 +5256,21 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 107,
+    "total_axioms": 105,
     "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 47,
-    "reachable_coverage_pct": 43.9,
+    "axioms_with_any_usage": 45,
+    "reachable_coverage_pct": 42.9,
     "dead_axioms": 60,
-    "reserved_axioms": 47,
+    "reserved_axioms": 45,
     "by_level": {
       "kernel": {
         "count": 0,
         "covered": 0
       },
       "mathlib-debt": {
-        "count": 2,
+        "count": 0,
         "covered": 0
       },
       "physics": {
@@ -5707,8 +5689,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792782135.1020021,
-    1792782256.8287337
+    1792789775.3602006,
+    1792789974.328389
   ],
-  "inputs_fingerprint": "4cd79e1ccb75852a782821b28a842cba67125f718246c0a298b08e8ca79452c8"
+  "inputs_fingerprint": "369796892f2ff6697b14bf71155c580cd7545759d528f931429eafd1783a757e"
 }

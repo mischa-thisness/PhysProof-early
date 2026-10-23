@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T19:16:16.342005+00:00",
+  "generated": "2026-10-23T21:18:02.696267+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -3819,19 +3819,19 @@
       "name": "margolus_levitin_action_lower_bound",
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192margolus_levitin_action_lower_bound_axiom@L2",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: ArisesFromOrthogonalizingEvolution"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 72.2,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -15724,12 +15724,12 @@
       33,
       0,
       14,
-      19,
+      18,
       31,
-      343
+      344
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 61.73,
+    "mean": 61.77,
     "median": 85.0,
     "count_below_50": 303,
     "done_count_below_50": 262,
@@ -15787,8 +15787,8 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-23T14:36:50.398570+00:00",
-    "prev_mean": 61.73,
+    "prev_generated": "2026-10-23T21:07:31.975662+00:00",
+    "prev_mean": 61.77,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],

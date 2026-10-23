@@ -1,15 +1,6 @@
 {
-  "generated": "2026-10-23T19:14:16.262812+00:00",
+  "generated": "2026-10-23T21:14:12.647225+00:00",
   "axioms": [
-    {
-      "name": "ArisesFromOrthogonalizingEvolution",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1985,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Axiom in MathLibDebt infrastructure",
-      "degenerate_statement": false
-    },
     {
       "name": "IsDefEq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -158,15 +149,6 @@
       "name": "freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 2282,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "margolus_levitin_action_lower_bound_axiom",
-      "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 2106,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -2276,38 +2258,11 @@
       ]
     },
     {
-      "node_id": "landauer_ladder_test",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "ArisesFromOrthogonalizingEvolution",
-        "margolus_levitin_action_lower_bound_axiom"
-      ]
-    },
-    {
       "node_id": "lattice_gap",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "transferMatrix_spectral_square_root_exists"
-      ]
-    },
-    {
-      "node_id": "margolus_levitin_foundations",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "ArisesFromOrthogonalizingEvolution",
-        "margolus_levitin_action_lower_bound_axiom"
-      ]
-    },
-    {
-      "node_id": "mathlib_debt",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "ArisesFromOrthogonalizingEvolution",
-        "margolus_levitin_action_lower_bound_axiom"
       ]
     },
     {
@@ -2336,15 +2291,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "spectralPVM_exists_axiom"
-      ]
-    },
-    {
-      "node_id": "quantum_speed_limit_datum_test",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "ArisesFromOrthogonalizingEvolution",
-        "margolus_levitin_action_lower_bound_axiom"
       ]
     },
     {
@@ -2448,24 +2394,6 @@
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting"
-      ]
-    },
-    {
-      "node_id": "wheeler_catalogue",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "ArisesFromOrthogonalizingEvolution",
-        "margolus_levitin_action_lower_bound_axiom"
-      ]
-    },
-    {
-      "node_id": "wheeler_thermodynamics",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "ArisesFromOrthogonalizingEvolution",
-        "margolus_levitin_action_lower_bound_axiom"
       ]
     },
     {
@@ -3957,6 +3885,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "landauer_ladder_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "landauer_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4053,6 +3987,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "margolus_levitin_foundations",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "martin_lof_randomness",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4084,6 +4024,12 @@
     },
     {
       "node_id": "math2_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "mathlib_debt",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4635,6 +4581,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "quantum_speed_limit_datum_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "quantum_speed_limit_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5133,6 +5085,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "wheeler_catalogue",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "wheeler_discreteness",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5152,6 +5110,12 @@
     },
     {
       "node_id": "wheeler_simulation",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "wheeler_thermodynamics",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5218,18 +5182,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 107,
+    "total_axioms": 105,
     "by_level": {
-      "2": 26,
+      "2": 24,
       "3": 13,
       "4": 67,
       "5": 1
     },
-    "avg_trust_level": 1.7,
-    "avg_node_trust_level": 1.7,
-    "avg_axiom_level": 3.4,
+    "avg_trust_level": 1.69,
+    "avg_node_trust_level": 1.69,
+    "avg_axiom_level": 3.43,
     "nodes_total": 580,
-    "nodes_at_level_0_1": 458,
+    "nodes_at_level_0_1": 464,
     "nodes_at_level_3_plus": 92,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []
