@@ -48,6 +48,8 @@ noncomputable def events (V : NPVerifier) (n : ℕ) : ℕ :=
   (NPTableau.capacity V n + 1) +
     (NPTableau.horizon V n * (NPTableau.capacity V n + 1) + 1)
 
+attribute [local implicit_reducible] variableCount events width
+
 noncomputable def indexed (V : NPVerifier) (input : List Bool) :
     LocalCSP Bool (Fin (variableCount V input.length)) (Fin (events V input.length))
       (Fin (width V)) :=

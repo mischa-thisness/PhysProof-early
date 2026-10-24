@@ -97,6 +97,9 @@ import Mathlib.LinearAlgebra.Matrix.Gershgorin
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 
+-- Expose matrix function types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] Matrix
+
 namespace PhysProof
 
 /-! ### Eigenvalue computation infrastructure

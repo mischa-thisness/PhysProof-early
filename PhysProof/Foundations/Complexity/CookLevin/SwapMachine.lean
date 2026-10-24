@@ -44,6 +44,9 @@ def machine : Machine where
   initial := ((), none)
   code := code
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine cfg
+
 theorem startStep (bits : List Bool) :
     TM2.step code (cfg (some 0) bits [] [] [] []) = some (cfg (some 1) bits [] [] [false] [false]) := by
   change some (TM2.Cfg.mk _ _ _) = some (TM2.Cfg.mk _ _ _)
@@ -98,7 +101,7 @@ theorem headerTrace (n m : ℕ) (bits left output header : List Bool) :
       (cfg (some 1) (natBits n ++ bits) left output (natBits m) header)
       (cfg (some 2) bits left output (natBits (n + m)) header) := by
   induction n generalizing m with
-  | zero => simpa using Trace.cons (headerFalse bits left output (natBits m) header) (.refl _)
+  | zero => simpa [natBits] using Trace.cons (headerFalse bits left output (natBits m) header) (.refl _)
   | succ n ih =>
     simpa [natBits, List.replicate_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
       Trace.cons (headerTrue (natBits n ++ bits) left output (natBits m) header) (ih (m + 1))
@@ -129,7 +132,7 @@ theorem restoreLeft (left output right header : List Bool) :
   have h := BitTransfer.fromTapes (1 : Fin 5) 2 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (4 : Fin 8) (some 5) code rfl
     (cfg (some 4) [] left output right header).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -139,7 +142,7 @@ theorem restoreRight (left output right header : List Bool) :
   have h := BitTransfer.fromTapes (3 : Fin 5) 2 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (5 : Fin 8) (some 6) code rfl
     (cfg (some 5) [] left output right header).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -149,7 +152,7 @@ theorem reverseHeader (left output header : List Bool) :
   have h := BitTransfer.fromTapes (4 : Fin 5) 1 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (6 : Fin 8) (some 7) code rfl
     (cfg (some 6) [] left output [] header).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -159,7 +162,7 @@ theorem restoreHeader (left output : List Bool) :
   have h := BitTransfer.fromTapes (1 : Fin 5) 2 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (7 : Fin 8) (none) code rfl
     (cfg (some 7) [] left output [] []).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -168,13 +171,13 @@ theorem initialCfg_eq (bits : List Bool) :
     machine.initialCfg bits = cfg (some 0) bits [] [] [] [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg]
 
 theorem finalCfg_eq (bits : List Bool) :
     machine.finalCfg bits = cfg none [] [] bits [] [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg]
 
 theorem swapTrace (x y : List Bool) :
     Trace machine.step (3 * x.length + 4 * y.length + 10)
@@ -188,10 +191,10 @@ theorem swapTrace (x y : List Bool) :
   have h7 := restoreHeader (natBits y.length).reverse (y ++ x)
   simp only [Nat.add_zero, List.append_nil, List.reverse_reverse, List.length_reverse] at *
   have h := Trace.cons (startStep (pairBits (x,y)))
-    (by simpa only [pairBits, List.append_assoc] using
+    (by simpa only [pairBits, List.append_assoc, show natBits 0 = [false] from rfl] using
       h1.trans (h2.trans (h3.trans (h4.trans (h5.trans (h6.trans h7))))))
   rw [initialCfg_eq, finalCfg_eq]
-  convert h using 1
+  convert h using 1 <;> try rfl
   · simp [natBits]; omega
   · simp [pairBits, List.append_assoc]
 
