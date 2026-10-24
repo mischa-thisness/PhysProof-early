@@ -20,7 +20,7 @@ The session briefing (`make session`) runs the integrity checks in parallel wave
 | **#lint (all env_linters)** | `run-lint.sh` | ALL 19 Batteries+Mathlib `@[env_linter]` checks | `make lint` |
 | **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib`, heavy imports (>8), duplicates | `make imports` |
 | **Full axiom audit** | `axiom-audit.sh` | All PhysProof declarations for sorry in proof terms; false-done detection | `make axioms` |
-| **Environment replay** | `envcheck.sh` | Replays `.olean` files through `lean4checker` to detect env hacking | `make envcheck` / `make envcheck-force` |
+| **Environment replay** | `envcheck.sh` | Bundled LeanChecker replays safe, non-partial project declarations; imported environments remain trusted and project/native axioms are permitted | `make envcheck` / `make envcheck-force` |
 | **Proof metrics** | `proof-metrics.sh` | Proof term depth/complexity; detects bloat or suspicious shrinkage | `make proof-metrics` |
 | **Noncomputable audit** | `noncomputable-audit.py` | Classifies `noncomputable` by layer; flags Layer 1 violations | `make noncomputable` |
 | **Structure field audit** | `structure-field-audit.py` | `True` placeholder fields in structures | `make struct-fields` |
@@ -43,27 +43,39 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. The s247 run found 22, all of which had been counted as "done" — the finding that split *genuine* from *specified*. Live split: <!-- AUTO-STATE:counts:headline -->652 = 566 genuine + 21 specified + 65 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->. | `make conditional-form` |
 | **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> files in 7 domains. Rows include measurements, fitted inputs, computational results and exact references. | `make benchmark` |
 
-## Environment replay: reading the verdict (session 803)
+## Environment replay: reading the verdict
 
-The replay is the deepest gate here — a fresh kernel re-accepting every
-declaration — and also by far the most expensive. It must load the full
-transitive environment (Mathlib's ~7.9k oleans / 5.5 GB) to verify PhysProof's
-~370: measured s803 at ~360 s wall, **48 GB RSS + 10 GB swap**, which was two
-thirds of the entire `make loop-start` runtime. Never let it overlap a
-`lake build` or a worktree agent; two concurrent replays is an OOM, not a
-slowdown (`envcheck.sh` takes an flock to make that impossible).
+On Lean 4.36, the wrapper invokes the bundled `LeanChecker.replayFromImports`
+sequentially for every discovered project module, including orphan project
+artifacts and required private/server parts of split modules. It checks safe,
+non-partial declarations against trusted imported environments. Upstream replay
+skips unsafe and partial constants; existing project and native-evaluation axioms
+are permitted. `CLEAN` therefore records acceptance within that scope, not strict
+whole-project certification or proof that physical assumptions are true.
+The module census and completion list are retained in
+`.lake/envcheck-coverage.json`. Separate selected theorem checks rebuild their
+import closures and require acceptance from all six bundled checkers under a
+strict axiom policy; see [the verification contract](REPRODUCIBILITY.md#selected-theorem-verification-with-the-bundled-kernels).
+Older toolchains without the bundled checker use the pinned legacy helper.
 
-It therefore runs `--async` at session start and synchronously at close-out.
-Six verdicts, and only two of them mean verified:
+**Historical resource measurement.** The session-803 replay loaded the full
+transitive environment (Mathlib's ~7.9k oleans / 5.5 GB) to check PhysProof's
+then ~370 modules: ~360 s wall, **48 GB RSS + 10 GB swap**, about two thirds
+of that `make loop-start` runtime. These figures are not a measurement of the
+current bundled sequential adapter. Coordinate resource-intensive replays and
+builds; the replay lock serializes replay invocations, not other build jobs.
+
+Replay runs `--async` at session start and synchronously at close-out.
+Only `CLEAN` verdicts report success within the replay scope described above:
 
 | Verdict | Means | Classified |
 |---|---|---|
-| `CLEAN (N modules verified)` | fresh kernel accepted everything | PASS |
-| `CLEAN … [cached <ts>]` | the oleans are **byte-identical** to the run at `<ts>`; no kernel ran now | PASS `(cached)` |
-| `STARTED IN BACKGROUND` | oleans changed; a detached replay is running, verdict lands next session | **warning** |
+| `CLEAN (…)` | fresh replay accepted the covered safe, non-partial project declarations; imports remain trusted | PASS |
+| `CLEAN … [cached <ts>]` | the fingerprinted inputs match the completed run at `<ts>`; no kernel ran now | PASS `(cached)` |
+| `STARTED IN BACKGROUND` | inputs changed; a detached replay is running, with no completed verdict yet | **warning** |
 | `IN PROGRESS` | a replay is mid-flight | **warning** |
-| `TIMEOUT after Ns` | did not finish — **not** verified, and **not** broken either | **warning** |
-| `N ERRORS detected` | the kernel rejected something | **CRITICAL** |
+| `TIMEOUT after Ns` | did not finish — **not** verified, and **not** evidence of a rejected proof | **warning** |
+| `N ERRORS detected` or process failure | replay failed; a nonzero process exit remains failure even with no parsed diagnostic text | **failure**, never PASS |
 
 A timeout never populates the cache, so the next run starts over. Force a real
 replay with `make envcheck-force`; raise the bound with `ENVCHECK_TIMEOUT=`
