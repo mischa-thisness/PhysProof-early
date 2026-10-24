@@ -112,7 +112,7 @@ theorem continuous_unionWeight (P : Finset (Fin 4 → E × Bool)) (β : ℝ) (C 
     Continuous (unionWeight (N := N) P β C) := by
   unfold unionWeight
   apply continuous_const.mul
-  apply continuous_finset_prod
+  apply continuous_finsetProd
   intro p _
   have h₁ : Continuous (fun W : ConfigSpace N E × ConfigSpace N E =>
       activity β (plaqAction p W.1)) := by
@@ -154,7 +154,8 @@ theorem twoCopyJoint_isProbability (P : Finset (Fin 4 → E × Bool)) {β : ℝ}
 theorem unionJoint_isProbability (P : Finset (Fin 4 → E × Bool)) {β : ℝ} (hβ : 0 ≤ β) :
     IsProbabilityMeasure (unionJoint (N := N) P β) := by
   letI := twoCopyJoint_isProbability (N := N) P hβ
-  exact Measure.isProbabilityMeasure_map (measurable_unionProjection P).aemeasurable
+  unfold unionJoint
+  infer_instance
 
 /-- The exact configuration-pair marginal is the product of the two Wilson Gibbs laws. -/
 theorem unionJoint_fst (P : Finset (Fin 4 → E × Bool)) {β : ℝ} (hβ : 0 ≤ β) :
@@ -181,7 +182,7 @@ theorem unionJoint_pair_expansion (P : Finset (Fin 4 → E × Bool)) {β : ℝ} 
     unfold activatedJointUnnormalized
     infer_instance
   rw [unionJoint, twoCopyJoint, activatedJoint, Measure.prod_smul_left, Measure.prod_smul_right,
-    smul_smul, ← pow_two, Measure.map_smul]
+    smul_smul, ← pow_two, Measure.map_smul _ (measurable_unionProjection P).aemeasurable]
   unfold activatedJointUnnormalized
   rw [Measure.prod_sum, Measure.map_sum (measurable_unionProjection P).aemeasurable]
   congr 1
@@ -393,7 +394,7 @@ theorem unionJoint_rectangle_integral (P : Finset (Fin 4 → E × Bool)) {β : �
           activationWeight P β AB.1 W.1 * activationWeight P β AB.2 W.2 else 0)
           ∂configPairMeasure := by
       symm
-      apply lintegral_finset_sum
+      apply lintegral_finsetSum
       intro AB _
       by_cases hAB : unionActivation P AB.1 AB.2 ∈ D
       · simpa [hAB] using measurable_pairDensity (N := N) P β AB
@@ -431,7 +432,7 @@ theorem prod_unionActivity_le_activationBound (R : Finset (Fin 4 → E × Bool))
     (∏ p ∈ R, unionActivity β p U) ≤
       activationBound (2 * β) ^ R.card * ∏ p ∈ R, (1 + unionActivity β p U) := by
   calc _ ≤ ∏ p ∈ R, (activationBound (2 * β) * (1 + unionActivity β p U)) :=
-      Finset.prod_le_prod (fun p _ => unionActivity_nonneg hβ p U)
+      Finset.prod_le_prod₀ (fun p _ => unionActivity_nonneg hβ p U)
         (fun p _ => unionActivity_le_bound hβ p U)
     _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_const]
 
@@ -597,15 +598,8 @@ theorem unionJoint_prescribed_links (P R : Finset (Fin 4 → E × Bool))
   rw [unionJoint_rectangle_integral P hβ S hS,
     unionJoint_rectangle_integral P hβ S hS]
   simp only [Set.mem_univ, ↓reduceIte, Set.mem_setOf_eq]
-  convert mul_le_mul_right hint
-    ((ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ ^ 2) using 1
-  · congr 2
-    funext U
-    congr 1
-    apply Finset.sum_congr rfl
-    intro A _
-    split_ifs <;> rfl
-  · ring
+  simpa only [mul_assoc, mul_left_comm, mul_comm] using mul_le_mul_right hint
+    ((ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ ^ 2)
 
 open Classical in
 /-- The actual union-law bound for a finite set of distinct prescribed plaquettes. -/
@@ -650,7 +644,7 @@ theorem unionJoint_prescribed_cylinder_of_zero (P R B : Finset (Fin 4 → E × B
     (S : Set (ConfigSpace N E × ConfigSpace N E)) (hS : MeasurableSet S)
     (hz : unionJoint P β (S ×ˢ {A : Activation P | A.val \ R = B}) = 0) :
     unionJoint P β (S ×ˢ {A : Activation P | A.val \ R = B ∧ R ⊆ A.val}) = 0 := by
-  apply le_antisymm _ bot_le
+  apply le_antisymm _ zero_le
   simpa only [hz, mul_zero] using unionJoint_prescribed_cylinder P R B hR hB hβ S hS
 
 open Classical in
