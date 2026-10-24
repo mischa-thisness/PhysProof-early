@@ -1,0 +1,44 @@
+[
+  {
+    "command": [
+      "node",
+      "tests/glossary-generation.mjs"
+    ],
+    "exit_code": 0,
+    "log": "dependency-generation.log"
+  },
+  {
+    "command": [
+      "node",
+      "tests/glossary-tooltips.mjs"
+    ],
+    "exit_code": 0,
+    "log": "dependency-tooltips.log"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "dashboard/src/html/glossary.js"
+    ],
+    "exit_code": 0,
+    "log": "dependency-glossary-js-syntax.log"
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "dashboard/src/lib/glossary-index.js"
+    ],
+    "exit_code": 0,
+    "log": "dependency-index-js-syntax.log"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/check-glossary-semantic.py"
+    ],
+    "exit_code": 0,
+    "log": "dependency-semantic.log"
+  }
+]

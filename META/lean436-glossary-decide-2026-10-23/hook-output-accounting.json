@@ -1,0 +1,20 @@
+{
+  "base_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+  "attempts": [
+    {
+      "log": "source-commit.log",
+      "exit_code": 1,
+      "reason": "Gitleaks false positive on public base commit in revision_or_access_date; field changed to inspection date, source_revision and baseline_revision retained."
+    },
+    {
+      "log": "source-commit-02.log",
+      "exit_code": 1,
+      "reason": "Materials Technology paper prebuild rejects inherited changed GridAreaLaw source.",
+      "full_log": "full-prebuild-failure.log"
+    }
+  ],
+  "unowned_tracked_modifications": [],
+  "restored_paths": [],
+  "hooks_bypassed": false,
+  "note": "Normal hooks ran; no commit produced. Upstream license copied verbatim retains its original terminal blank line. Patch comparison now uses zero context; source snapshots remain byte-identical."
+}
