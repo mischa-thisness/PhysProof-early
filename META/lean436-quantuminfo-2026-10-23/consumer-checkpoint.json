@@ -1,0 +1,17 @@
+{
+  "status": "consumer_closure_pass_full_dependency_pending",
+  "dependency_revision": "82662e5809ce4745ac801c37e1073fac47aa6a43",
+  "signature": "G",
+  "public_https_readback": "refs/heads/codex/lean436-compat matches exact revision",
+  "build": "build-54-consumers.log",
+  "exit_code": 0,
+  "jobs": 18213,
+  "targets": "QuantumInfo.Finite.CPTPMap.Bundled QuantumInfo.Finite.CPTPMap.CPTP QuantumInfo.Finite.CPTPMap.Unbundled QuantumInfo.Finite.Entanglement QuantumInfo.Finite.Entropy.SSA QuantumInfo.Finite.Entropy.VonNeumann QuantumInfo.Finite.MState QuantumInfo.Finite.POVM QuantumInfo.Finite.Qubit.Basic",
+  "source_manifest": "build54-source-manifest.json",
+  "independent_review": "peer-review-through-build54.json",
+  "remaining": [
+    "FreeState/HypothesisTesting isolated helper",
+    "Full library and downstream SteinsLemma validation"
+  ],
+  "qualifier": "Incremental local wrapper elaboration only; not clean replay or strict kernel certificate. Existing admissions and DPI axiom remain."
+}
