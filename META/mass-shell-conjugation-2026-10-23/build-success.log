@@ -1,0 +1,29 @@
+ℹ [8344/8344] Built PhysProof.Physics.QFT.FreeField.MassShellConjugation (17s)
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:200:0: PhysProof.MassShellConjugation.involution (m : ℝ) (hm : 0 < m) : AntiunitaryInvolution (OneParticleSpace m hm)
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:201:0: PhysProof.MassShellConjugation.conjugate_coordinateTranslation (m : ℝ) (hm : 0 < m) (μ : Fin 4) (t : ℝ)
+  (u : OneParticleSpace m hm) :
+  (conjugate m hm) ((coordinateTranslation m hm μ t) u) = (coordinateTranslation m hm μ (-t)) ((conjugate m hm) u)
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:202:0: PhysProof.MassShellConjugation.conjugate_restriction (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (conjugate m hm) (massShellRestriction m hm f) = massShellRestriction m hm (PauliJordan.reflect f)
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:203:0: PhysProof.MassShellConjugation.compact_imaginary_control (m : ℝ) (hm : 0 < m) :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      h 0 = 1 ∧
+        have u := MemLp.toLp ⇑h ⋯;
+        u ≠ 0 ∧
+          (conjugate m hm) u = u ∧
+            Complex.I • u ≠ 0 ∧
+              (conjugate m hm) (Complex.I • u) = -(Complex.I • u) ∧ (conjugate m hm) (Complex.I • u) ≠ Complex.I • u
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:224:0: 'PhysProof.MassShellConjugation.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:225:0: 'PhysProof.MassShellConjugation.conjugate_translated_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:226:0: 'PhysProof.MassShellConjugation.compact_imaginary_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Build completed successfully (8344 jobs).
