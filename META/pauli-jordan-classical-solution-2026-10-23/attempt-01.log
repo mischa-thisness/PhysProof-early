@@ -1,0 +1,103 @@
+✖ [8348/8348] Building PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution (23s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:23:50: Application type mismatch: The argument
+  LinearIsometryEquiv.neg ℝ
+has type
+  ?m.53 ≃ₗᵢ[ℝ] ?m.53
+but is expected to have type
+  Momentum ≃L[ℝ] Momentum
+in the application
+  SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (LinearIsometryEquiv.neg ℝ)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:27:2: 'change' tactic failed, pattern
+  h (-(y - x)) = ?m.18
+is not definitionally equal to target
+  ((reflectedTranslation x) h) y = h (x - y)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:44:36: Unknown constant `ContinuousLinearMap.restrictScalars_apply`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:46:19: Application type mismatch: The argument
+  congrArg (fun z ↦ ↑(𝐞 (inner ℝ x p)) * z) hr
+has type
+  ↑(𝐞 (inner ℝ x p)) * 𝓕⁻ f p = ↑(𝐞 (inner ℝ x p)) * 𝓕⁻ (fun y ↦ ↑(h y)) (-p)
+but is expected to have type
+  𝐞 (((-innerₗ Momentum) (-x)) p) • 𝓕⁻ f p = ?m.126
+in the application
+  Eq.trans ht (congrArg (fun z ↦ ↑(𝐞 (inner ℝ x p)) * z) hr)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:49:4: No applicable extensionality theorem found for type
+  ℂ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:51:2: No goals to be solved
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:43:13: This simp argument is unused:
+  SchwartzMap.fourierInv_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵S̵c̵h̵w̵a̵r̵t̵z̵M̵a̵p̵.̵f̵o̵u̵r̵i̵e̵r̵I̵n̵v̵_̵c̵o̵e̵,̵ ̵s̵p̵a̵t̵i̵a̵l̵I̵n̵v̵e̵r̵s̵e̵F̵o̵u̵r̵i̵e̵r̵,̵[̲s̲p̲a̲t̲i̲a̲l̲I̲n̲v̲e̲r̲s̲e̲F̲o̲u̲r̲i̲e̲r̲,̲ ContinuousLinearMap.comp_apply,
+  ̲  ̲ ̲ ̲ContinuousLinearMap.restrictScalars_apply, fourierInvCLM_apply,
+  ̲  ̲ ̲ ̲SchwartzMap.postcompCLM_apply] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:45:4: This simp argument is unused:
+  fourierInvCLM_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [SchwartzMap.fourierInv_coe, spatialInverseFourier,
+  ̵  ̵ ̵ ̵ContinuousLinearMap.comp_apply,
+  ̲  ̲ ̲ ̲ContinuousLinearMap.restrictScalars_apply,
+  ̵  ̵ ̵ ̵f̵o̵u̵r̵i̵e̵r̵I̵n̵v̵C̵L̵M̵_̵a̵p̵p̵l̵y̵,̵ ̵SchwartzMap.postcompCLM_apply] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:45:25: This simp argument is unused:
+  SchwartzMap.postcompCLM_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [SchwartzMap.fourierInv_coe, spatialInverseFourier, ContinuousLinearMap.comp_apply,
+  ̲  ̲ ̲ ̲ContinuousLinearMap.restrictScalars_apply, f̵o̵u̵r̵i̵e̵r̵I̵n̵v̵C̵L̵M̵_̵a̵p̵p̵l̵y̵,̵ ̵S̵c̵h̵w̵a̵r̵t̵z̵M̵a̵p̵.̵p̵o̵s̵t̵c̵o̵m̵p̵C̵L̵M̵_̵a̵p̵p̵l̵y̵]̵f̲o̲u̲r̲i̲e̲r̲I̲n̲v̲C̲L̲M̲_̲a̲p̲p̲l̲y̲]̲ at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:70:4: failed to synthesize instance of type class
+  HAdd (ℝ × Momentum →L[ℝ] ℝ × Momentum →L[ℝ] ℝ) (ℝ × Momentum →L⋆[ℝ] ℝ × Momentum →L[ℝ] ℝ) ?m.134
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:75:0: Not a definitional equality: the left-hand side
+  (classicalPairing q) z
+is not definitionally equal to the right-hand side
+  -(q.1 * z.1 + inner ℝ q.2 z.2)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:76:61: Type mismatch
+  rfl
+has type
+  ?m.25 = ?m.25
+but is expected to have type
+  (classicalPairing q) z = -(q.1 * z.1 + inner ℝ q.2 z.2)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:102:49: Application type mismatch: The argument
+  LinearIsometryEquiv.neg ℝ
+has type
+  ?m.39 ≃ₗᵢ[ℝ] ?m.39
+but is expected to have type
+  Momentum ≃L[ℝ] Momentum
+in the application
+  SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (LinearIsometryEquiv.neg ℝ)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:123:2: Type mismatch
+  VectorFourier.contDiff_fourierIntegral classicalPairing fun n x ↦ classicalAmplitude_moment_integrable m hm h n
+has type
+  ContDiff ℝ (↑?m.28)
+    (VectorFourier.fourierIntegral 𝐞 (classicalShellMeasure m hm) classicalPairing.toLinearMap₁₂ (classicalAmplitude h))
+but is expected to have type
+  ContDiff ℝ ⊤ (classicalFourier m hm h)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:147:55: Invalid field `coe_circle`: The environment does not contain `Continuous.coe_circle`, so it is not possible to project the field `coe_circle` from an expression
+  Continuous.comp Real.continuous_fourierChar
+    (Continuous.neg (ContinuousLinearMap.continuous (classicalPairing.flip (t, x))))
+of type
+  Continuous (⇑𝐞 ∘ fun x_1 ↦ -(classicalPairing.flip (t, x)) x_1)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:165:67: Invalid field `const_mul`: The environment does not contain `Exists.const_mul`, so it is not possible to project the field `const_mul` from an expression
+  ContDiff.comp (ContinuousLinearMap.contDiff Complex.imCLM) (contDiff_classicalFourier m hm h)
+of type
+  ∃ p,
+    HasFTaylorSeriesUpTo ⊤ (⇑Complex.imCLM ∘ classicalFourier m hm h) p ∧
+      ∀ (i : ℕ), AnalyticOnNhd ℝ (fun x ↦ p x i) Set.univ
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:179:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalAmplitude_moment_integrable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:180:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.contDiff_classicalFourier' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:181:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_timeKernel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:182:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.contDiff_classicalSolution' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:183:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.hasDerivAt_classicalSolution_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution
+error: build failed
