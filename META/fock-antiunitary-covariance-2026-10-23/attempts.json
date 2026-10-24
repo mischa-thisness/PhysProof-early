@@ -1,0 +1,28 @@
+{
+  "task": "fock-antiunitary-covariance-2026-10-23",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "recorded_at": "2026-10-24T02:58:09.558873+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "10fa8b3872b0ecdd5226b9a87a81e1605380aa91bd24ba12b3a63d3e06696446",
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/attempt-01.lean",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/attempt-01.log",
+      "raw_log_sha256": "b42709897d2dc644182d76ccec7574b5039c3b19844087ef6176c2c77487af9d",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-antiunitary-covariance-2026-10-23/attempt-01-diagnostics.log",
+      "outcome": "Field/domain laws compiled; compact control failed on named-space alias rewrites and its guard rejected generated sorryAx."
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/attempt-02.lean",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/attempt-02.log",
+      "raw_log_sha256": "f728216007acdc2ddc02df5593474806522eb39b46e5c376799c36532bc73d5f",
+      "exit_code": 0,
+      "compact_diagnostics": "META/fock-antiunitary-covariance-2026-10-23/build-success.log",
+      "outcome": "Complete leaf including compact nonzero control passed; all 14 guards and three printed closures standard-only."
+    }
+  ]
+}
