@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-bounded-law-2026-10-23",
+  "author": "Codex Poisson bounded law worker",
+  "session": 1015,
+  "base_commit": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+  "base_reason": "Coordinator approved exact reviewed locally-finite predecessor; it supplies the actual shell sampling model and matching private cache. All predecessor sources are unchanged.",
+  "dependency_tasks": [
+    "poisson-minkowski-locally-finite-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-bounded-law-2026-10-23",
+  "validated_at": "2026-10-24T02:47:33.843574+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+  "source_sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb",
+  "source_git_blob": "c37f00100efdece59523a5f19b701a9d5dc00e93",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson bounded law worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-bounded-law-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
+  "exit_code": 0,
+  "jobs": 8316,
+  "new_module_seconds": 23,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "bounded_count_integrable",
+    "bounded_volume_partition",
+    "shell_regional_rate",
+    "bounded_family_charFun",
+    "bounded_count_family_law",
+    "bounded_counts_iIndepFun",
+    "countingMeasureLaw_bounded_family",
+    "expected_bounded_count",
+    "countingMeasureLaw_bounded_integrable",
+    "annulus_lower_shell_pos",
+    "annulus_upper_shell_pos",
+    "three_annuli_one_pos",
+    "zero_density_three_annuli",
+    "origin_zero_count"
+  ],
+  "printed_axioms": {
+    "bounded_count_family_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bounded_counts_iIndepFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_bounded_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_annuli_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "origin_zero_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/build-01.log",
+      "log_sha256": "4afadb7549955cd77d5f25b3eb285893dded4fadf286af2e76f6cd93cef6ba3e",
+      "source_sha256": null,
+      "source_snapshot": null,
+      "source_note": "Input snapshot was not retained; diagnostic log is preserved. No successful validation is attributed to this input."
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/build-02.log",
+      "log_sha256": "255ea322cbb0b926e50741b53b15886c095b76a86558434bb792563cf8d2e74e",
+      "source_sha256": "e9a4c91a7f48539fd194de33c24f6455d1fe68d46b8f26ef5410aaf08f225c54",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/attempt-sources/build-02.lean",
+      "source_note": "Reconstructed by reversing the single subsequent unfolding change."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/build-03.log",
+      "log_sha256": "78abcc241021c620b4bf65146ec201e78c31ccbbda59a1806321772e8975a6fe",
+      "source_sha256": "56675c5d12c61bd782c2d6d72a9fd27f333ab6ea6098c8592180206b9f9b0428",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/attempt-sources/build-03.lean",
+      "source_note": "Exact input snapshot."
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/build-04.log",
+      "log_sha256": "4cd76e83543da83d48b4b69b3b2262e7c236557cfbfc40b3dd92caf2ad24f7b8",
+      "source_sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/attempt-sources/build-04.lean",
+      "source_note": "Exact input snapshot."
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb",
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build using a private exact-source predecessor cache.",
+    "Not a full project build or independent multi-kernel replay.",
+    "No main integration or public deployment performed by this worker.",
+    "Codex transcript reading coverage remains unverified by the Claude-specific reading verifier.",
+    "No global unbounded-region law, partition independence, Lorentz covariance, simplicity or opaque-axiom retirement claimed."
+  ]
+}
