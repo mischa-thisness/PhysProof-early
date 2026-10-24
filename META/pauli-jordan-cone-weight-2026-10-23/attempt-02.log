@@ -1,0 +1,71 @@
+✖ [8351/8351] Building PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight (45s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:159:4: Unknown constant `ContinuousLinearMap.fst_apply`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:159:35: Unknown constant `ContinuousLinearMap.snd_apply`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:161:2: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:146:56: unsolved goals
+T ε : ℝ
+x₀ : Momentum
+v z : ClassicalParameter
+hfst : HasFDerivAt (fun y ↦ y.1) (ContinuousLinearMap.fst ℝ ℝ Momentum) z
+hsnd : HasFDerivAt (fun y ↦ y.2) (ContinuousLinearMap.snd ℝ ℝ Momentum) z
+ht :
+  HasFDerivAt (fun x ↦ (((fun x ↦ T) - fun y ↦ y.1) x + ε) ^ 2)
+    ((2 • (((fun x ↦ T) - fun y ↦ y.1) z + ε) ^ (2 - 1)) • (0 - ContinuousLinearMap.fst ℝ ℝ Momentum)) z
+hx : HasFDerivAt (fun x ↦ ‖x.2 - x₀‖ ^ 2) (2 • ((innerSL ℝ) (z.2 - x₀)).comp (ContinuousLinearMap.snd ℝ ℝ Momentum)) z
+hd :
+  HasFDerivAt (coneArgument T ε x₀)
+    ((2 • (((fun x ↦ T) - fun y ↦ y.1) z + ε) ^ (2 - 1)) • (0 - ContinuousLinearMap.fst ℝ ℝ Momentum) -
+      2 • ((innerSL ℝ) (z.2 - x₀)).comp (ContinuousLinearMap.snd ℝ ℝ Momentum))
+    z
+⊢ ((fun x ↦ T) - fun y ↦ y.1) z * (-ContinuousLinearMap.fst ℝ ℝ Momentum) v * 2 +
+        ε * (-ContinuousLinearMap.fst ℝ ℝ Momentum) v * 2 -
+      ⟪z.2 - x₀, (ContinuousLinearMap.snd ℝ ℝ Momentum) v⟫ * 2 =
+    -(ε * v.1 * 2) - T * v.1 * 2 + z.1 * v.1 * 2 - ⟪z.2 - x₀, v.2⟫ * 2
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:158:36: This simp argument is unused:
+  ContinuousLinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.z̵e̵r̵o̵_̵a̵p̵p̵l̵y̵,̵
+  ̵ ̵ ̵ ̵ ̵C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵fst_apply, ContinuousLinearMap.snd_apply,
+      innerSL_apply_apply, smul_eq_mul, zero_sub, Nat.cast_ofNat, pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:160:48: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply,
+  ̵  ̵ ̵ ̵ContinuousLinearMap.fst_apply,
+  ̲  ̲ ̲ ̲ContinuousLinearMap.snd_apply,
+  ̵  ̵ ̵ ̵innerSL_apply_apply, smul_eq_mul, zero_sub, N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵ ̵pow_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:160:64: This simp argument is unused:
+  pow_one
+
+Hint: Omit it from the simp argument list.
+  simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply,
+  ̵  ̵ ̵ ̵ContinuousLinearMap.fst_apply,
+  ̲  ̲ ̲ ̲ContinuousLinearMap.snd_apply,
+  ̵  ̵ ̵ ̵innerSL_apply_apply, smul_eq_mul, zero_sub, Nat.cast_ofNat,̵ ̵p̵o̵w̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:224:0: PhysProof.PauliJordan.coneWeight_speed_bound (T ε : ℝ) (hε : 0 < ε) (x₀ : Momentum) (t : ℝ) (ht : t ∈ Set.Icc 0 T)
+  (x : Momentum) :
+  jointDerivative (coneWeight T ε x₀) timeDirection (t, x) + ‖weightSpatialGradient (coneWeight T ε x₀) (t, x)‖ ≤ 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:225:0: PhysProof.PauliJordan.coneWeight_tip_pos (T ε : ℝ) (hT : 0 ≤ T) (hε : 0 < ε) (x₀ : Momentum) :
+  0 < coneWeight T ε x₀ (T, x₀)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:229:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.jointDerivative_coneWeight' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:230:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coneWeight_speed_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight
+error: build failed

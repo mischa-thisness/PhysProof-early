@@ -1,0 +1,14 @@
+ℹ [8352/8352] Built PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation (6.0s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:201:0: PhysProof.PauliJordan.localEnergy_initial (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (x : Momentum) :
+  localEnergy m hm h (0, x) = (2 * Real.pi * h x) ^ 2 / 2
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:202:0: PhysProof.PauliJordan.timeKernel_neg (m : ℝ) (hm : 0 < m) (t : ℝ) (h : SpatialSchwartz) :
+  (timeKernel m hm (-t)) h = -(timeKernel m hm t) h
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:203:0: PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ)
+  (x₀ : Momentum) (hzero : ∀ y ∈ Metric.closedBall x₀ |t|, h y = 0) : classicalSolution m hm h t x₀ = 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:221:0: 'PhysProof.PauliJordan.localEnergy_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:222:0: 'PhysProof.PauliJordan.timeKernel_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:223:0: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:224:0: 'PhysProof.PauliJordan.finitePropagation_compact_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8352 jobs).

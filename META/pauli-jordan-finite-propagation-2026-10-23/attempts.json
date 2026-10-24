@@ -1,0 +1,38 @@
+{
+  "task": "pauli-jordan-finite-propagation-2026-10-23",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "recorded_at": "2026-10-24T02:03:05.202683+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "b7c579317ba105b1583689c7fbcae60b1138b0bb417ecb0bb0a15d9ee5c9f17e",
+      "source_snapshot_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/attempt-01.lean",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/attempt-01.log",
+      "raw_log_sha256": "512b8d717faed536b59bfabfc499406b8490c80d235751e3cf893409531abe6b",
+      "exit_code": 1,
+      "compact_diagnostics": "META/pauli-jordan-finite-propagation-2026-10-23/attempt-01.log",
+      "outcome": "Initial spatial-jet simplifier/refolding mismatch; zero-function evaluation in the integral proof; inferred joint continuity hit elaboration heartbeat bound. Direct Fourier oddness already standard-only."
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "fc4233ca7d1349bdbe354e2e97cea029bfc4a04797babaa1cbce4bf4b11a9524",
+      "source_snapshot_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/attempt-02.lean",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/attempt-02.log",
+      "raw_log_sha256": "c72368f2dc619fad6e72428c06ee36a1cfa09a6647944b95098ad5b9129f7099",
+      "exit_code": 1,
+      "compact_diagnostics": "META/pauli-jordan-finite-propagation-2026-10-23/attempt-02.log",
+      "outcome": "All substantive arguments and the nonzero compact control elaborated; remaining initial spatial-jet error was the fderiv_const versus fderiv_const_apply API."
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+      "source_snapshot_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/attempt-03.lean",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/attempt-03.log",
+      "raw_log_sha256": "d0e4816f22bc40787e58654795fcd93cf4015ab7261aa3709ba6be7da5ec3082",
+      "exit_code": 0,
+      "compact_diagnostics": "META/pauli-jordan-finite-propagation-2026-10-23/build-success.log",
+      "outcome": "Final pass. Eleven pure-kernel guards and four printed closures standard-only; no new warnings."
+    }
+  ]
+}
