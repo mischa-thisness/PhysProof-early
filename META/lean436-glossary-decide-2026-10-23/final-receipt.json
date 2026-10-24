@@ -1,0 +1,65 @@
+{
+  "task": "lean436-glossary-decide-2026-10-23",
+  "owner": "Codex glossary kernel wording worker",
+  "branch": "codex/lean436-glossary-decide-2026-10-23",
+  "session_id": null,
+  "source_commit": "ff018e2088cf6a181a572d2b86b6a287a7c2b76b",
+  "source_commit_signature": "G",
+  "dependency_revision": "45c70394f5b070ba54dafa242340964b0e32a1ea",
+  "dependency_ancestors": [
+    "5f91241f9d0a57df30a5faef747b3d055d30cff5",
+    "c4f363fd4e596ac9f328811181ceb0377f5b7b0a"
+  ],
+  "authored_entry_changes": [
+    "tactic-decide"
+  ],
+  "other_authored_entries_unchanged": 630,
+  "historical_october11_receipt_unchanged": true,
+  "computed_review_warnings": {
+    "stale_reviews": 303,
+    "inherited_stale_labels": 267,
+    "newly_stale_labels": 36,
+    "existing_warning_text_changes": 9,
+    "unrelated_metadata_changes": 45
+  },
+  "source_commit_paths_all_owned": true,
+  "strict_coverage": {
+    "exit_code": 1,
+    "mapping_gaps": 36,
+    "stale_reviews": 303,
+    "mapping_and_stale_id_sets_equal_dependency_baseline": true,
+    "claim": "Full glossary source certification remains incomplete."
+  },
+  "normal_signed_commit": {
+    "exit_code": 0,
+    "bypasses": [],
+    "log": "source-commit-03.log"
+  },
+  "incidental_output_accounting": "dependency-hook-output-accounting.json",
+  "targeted_validation": "dependency-validation.json",
+  "normal_prebuild_smoke": {
+    "command": [
+      "node",
+      "tests/dashboard-smoke.js"
+    ],
+    "exit_code": 0,
+    "scope": "Full bundle created by normal commit prebuild; transient unified-validation output was accounted and restored in source tree.",
+    "log": "normal-prebuild-smoke.log"
+  },
+  "post_hook_generation_check": {
+    "exit_code": 0,
+    "log": "post-hook-generation-check.log"
+  },
+  "source_input_hashes": {
+    "dashboard/src/data/glossary-entries.json": "a7b96b9c24d577ef6de4b579864559b6217ae393e3d4b6068ca0fe952882e5fc",
+    "dashboard/src/html/glossary.js": "3881f296aaa798c8f7579fbc7044a339fdf295d400249731412bb4013e41868f",
+    "dashboard/src/lib/glossary-index.js": "6b36bcc211026c890ec43995cfb18d00e1f1c4f56182ea3216786c979871c8b0",
+    "docs/generated/dashboard-glossary.md": "c6d0d66a7a62f2ca6efd46d7ea64ccc921a933da90ab2a5ddc6e3cf169b2ffd6"
+  },
+  "limitations": [
+    "Single-entry primary source review, no other glossary recertification.",
+    "No Lean build or independent kernel replay performed by this worker.",
+    "Checkpoint scope ends at the recorded reviewed dependencies; later GridEdgeCircuit edits require a new paper source review and glossary regeneration by the integrator.",
+    "Worker branch submission is separate from canonical integration, SourceHut publication, deployment, and public readback."
+  ]
+}

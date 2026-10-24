@@ -1,0 +1,81 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:43PM INF 0 commits scanned.
+7:43PM INF scanned ~5952362 bytes (5.95 MB) in 6.33s
+7:43PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,742,335 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/lean436-glossary-decide-2026-10-23 ff018e208] docs: refresh decide glossary trust boundary for Lean 4.36
+ 55 files changed, 132874 insertions(+), 114 deletions(-)
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/baseline-bundle.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/baseline-coverage-comparison.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/baseline-review-freshness.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/baseline-smoke.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/coverage.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/coverage.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dashboard-js-validation.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-baseline-coverage.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-baseline-review-freshness.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-coverage-comparison.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-coverage-execution.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-coverage.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-coverage.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-dashboard-js-validation.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-generation.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-glossary-js-syntax.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-index-js-syntax.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-integration.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-local-bundle.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-local-reader-checks.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-pre-hook-baseline.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-scope-check.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-semantic.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-smoke.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-targeted-checks.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-tooltips.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/dependency-validation.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/entry-change.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/final-bundle.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/final-smoke-after-receipt-format.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/final-smoke.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/full-prebuild-failure.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/generation-after-receipt-format.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/generation.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/hook-output-accounting.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/installed-toolchains.txt
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/native-source-comparison.diff
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/pre-hook-baseline.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/report.md
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/scope-check.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/semantic.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/source-commit-02.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/source-commit.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/sources/LEAN-LICENSE
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.30.0-rc1/Lean/Meta/Native.lean.txt
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Elab/Tactic/Decide.lean.txt
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Meta/Native.lean.txt
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/syntax.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/tactic-decide-review.json
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/tooltips.log
+ create mode 100644 META/lean436-glossary-decide-2026-10-23/validation.json
