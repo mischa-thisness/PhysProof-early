@@ -1,0 +1,31 @@
+{
+  "reviewer": "/root/kernel_semantics",
+  "reviewed_at": "2026-10-24T03:19:04.938240+00:00",
+  "scope": "Independent read-only whole-file exact-diff review and coordinator receipt binding; no reviewer Lean build",
+  "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+  "baseline_commit": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+  "baseline_sha256": "179d16151a4c7164618fdcbf6ecc2cd089e3ac6f722394b5ba71c32706beb314",
+  "reviewed_sha256": "6505c0e96735eb0019ef9ece2c5b8b033d81bc0af21fff2239d7fe16a2c5b412",
+  "diff_sha256": "bc48d3a9dd38c7ed9fc67a81c242c73a62101bb62ee15afe2f4831c0d4d1141b",
+  "exact_whole_file_comparison": "Current file equals baseline with exactly one deletion of dsimp after constructor in hydrogen_mass_input, plus removal of trailing EOF blank line. No other source bytes differ after trailing whitespace normalization.",
+  "source_review_result": "No blockers. constructor already unfolds the conjunction-shaped massRatioBox target; linarith closes the same interval inequalities from unchanged hl/hu. Removing the now-no-progress dsimp changes only proof elaboration.",
+  "preservation": "Every theorem header, numeric bound, measurement/model input, data definition, import, option, axiom/admission, native check and guard is byte-identical outside that proof-line simplification. EOF blank-line removal is nonsemantic.",
+  "source_diff_check": "passed",
+  "coordinator_build": {
+    "receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build63-hydrogen-recoil-command.json",
+    "receipt_sha256": "3e998b26440564fe59bc4c1ec0fe9dd6814236bb80fa4e7eafd3c81d0df44fd4",
+    "log": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build63-hydrogen-recoil.log",
+    "log_sha256": "3786237bdab10ac818ffc23fd465c72ba592c6151521bf44594e56eca632c23f",
+    "exit_code": 0,
+    "jobs": 18225,
+    "elapsed_seconds": 35.915,
+    "head_before": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+    "head_after": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+    "inputs_unchanged": true,
+    "reviewed_hash_matches_before_after_and_current": true
+  },
+  "limits": [
+    "No new empirical calibration or literature audit was performed",
+    "Cached target compilation and source review are separate from full-project success and strict selected kernel certification"
+  ]
+}
