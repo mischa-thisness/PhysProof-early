@@ -1,0 +1,200 @@
+{
+  "at": "2026-10-24T03:25:16.445100+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "session": 1016,
+  "reviews": [
+    {
+      "task": "fock-antiunitary-translations-2026-10-23",
+      "head": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+      "base": "923ec5698060235f5b7c64826e684ae2f50024e9",
+      "source": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean",
+      "source_sha256": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+      "signature": "G",
+      "remote_tip_matches": true,
+      "registry_submitted": true,
+      "changed_paths": [
+        "META/fock-antiunitary-translations-2026-10-23/attempt-01-diagnostics.log",
+        "META/fock-antiunitary-translations-2026-10-23/attempt-02-diagnostics.log",
+        "META/fock-antiunitary-translations-2026-10-23/attempts.json",
+        "META/fock-antiunitary-translations-2026-10-23/build-success.log",
+        "META/fock-antiunitary-translations-2026-10-23/honesty-checks.json",
+        "META/fock-antiunitary-translations-2026-10-23/next-step.md",
+        "META/fock-antiunitary-translations-2026-10-23/reflection.md",
+        "META/fock-antiunitary-translations-2026-10-23/validation.json",
+        "META/fock-antiunitary-translations-2026-10-23/validation.md",
+        "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean"
+      ],
+      "evidence": [
+        {
+          "blob": "3995493d6e8b223b77962554429f1e23f4924e98",
+          "head": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+          "path": "META/fock-antiunitary-translations-2026-10-23/validation.md",
+          "sha256": "ad16f8ea0594037ab208b603bf8bbdc9b062dfafd14ecf33e3b4a8dd5e579111"
+        }
+      ],
+      "predecessor_source_files_unchanged": 2237,
+      "checked_raw_logs": [
+        {
+          "path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-01.log",
+          "sha256": "7160ef366b8097ad81328cd9199cc5cb3289f4ba314276a5293d128786c8c2bc",
+          "exit_code": 1,
+          "source_sha256": "da66595463a907419de8f2dfb9f69b5e1f427b1972d8fe8deb2ba5b9b472a8ab",
+          "bytes": 467357,
+          "compiler_panic_logged": false
+        },
+        {
+          "path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-02.log",
+          "sha256": "aa6826c9b2d9c06869dd95b2fa13815d719be757bfe3e642851dc8316ce639ed",
+          "exit_code": 0,
+          "source_sha256": "5841ae587bccbe0ca5b006ad7d3873f283be178845cae2a774b1e25651c22a51",
+          "bytes": 461411,
+          "compiler_panic_logged": false
+        },
+        {
+          "path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-03.log",
+          "sha256": "24a38f72e6d3e1cc28efd1660bb7f3035b088323fe8eacd79f2e3c51198107e7",
+          "exit_code": 0,
+          "source_sha256": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+          "bytes": 461411,
+          "compiler_panic_logged": false
+        }
+      ],
+      "final_printed_closures": {
+        "PhysProof.FockAntiunitary.conjugate_oneParticle_translation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.FockAntiunitary.massShell_translation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.FockAntiunitary.spatial_translation_nonidentity_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "full_source_reviewed": true,
+      "review": "Explicit positive 2*pi mass-shell phases earn the real-test translation identity. Dense restriction span and completed Fock lift prove reversal. Weak mixing and isometric one-particle embedding give actual nonidentity. Equality with the private historical representation remains source-inspection evidence only.",
+      "status": "Reviewed fixed worker submission; not in the frozen 946 module candidate and not yet canonical."
+    },
+    {
+      "task": "poisson-minkowski-lorentz-law-2026-10-23",
+      "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+      "base": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+      "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "source_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82",
+      "signature": "G",
+      "remote_tip_matches": true,
+      "registry_submitted": true,
+      "changed_paths": [
+        "META/poisson-minkowski-lorentz-law-2026-10-23/cache.json",
+        "META/poisson-minkowski-lorentz-law-2026-10-23/claim.json",
+        "META/poisson-minkowski-lorentz-law-2026-10-23/failed-attempts.txt",
+        "META/poisson-minkowski-lorentz-law-2026-10-23/honesty.json",
+        "META/poisson-minkowski-lorentz-law-2026-10-23/report.md",
+        "META/poisson-minkowski-lorentz-law-2026-10-23/validation-output.txt",
+        "META/poisson-minkowski-lorentz-law-2026-10-23/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean"
+      ],
+      "evidence": [
+        {
+          "blob": "95f70f29c4b9cf9a0d0bbb80cefacf48e6379953",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/cache.json",
+          "sha256": "62eedfe06b1b5aa8ddcbbed4fe3182ba931e348e0131b3a1119bbb737173e7b2"
+        },
+        {
+          "blob": "d72c11a8e38579e73d245450c139020f63804bff",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/claim.json",
+          "sha256": "127d1614838c0815a8458bc98b10add7c6dea4ff92af5b26634ffcead8f57ac7"
+        },
+        {
+          "blob": "b7133ec6f537b109a1d74988e101b413340cbfa4",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/failed-attempts.txt",
+          "sha256": "0faaa4cbbd19a4530200de07d6635c8d5f533a491e2c55ee4e533fbf5a2f5b16"
+        },
+        {
+          "blob": "32622eb311f4ab261b2d642c37aba0342e0c4314",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/honesty.json",
+          "sha256": "0b64e40f7e00e3bb620682ba6ec4598f230eca24457ea1ac3b006e2e423e8877"
+        },
+        {
+          "blob": "740594bb3509dd424be565ee41a3a957ecf1e831",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/report.md",
+          "sha256": "90193e960eb14786f1ebe4079f8b8d20f6e85c7b721b61517bb8ab9be3075209"
+        },
+        {
+          "blob": "b1611938751c139c5cc746e9117dc21c69ae1369",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/validation-output.txt",
+          "sha256": "a92016b886a57b9f82af9d5e163fbb728e6898b198ca27ac5de43c8ff6e826d5"
+        },
+        {
+          "blob": "7eba0c9cd2548d3e73db247e92fe15bd2ea12f59",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/validation.json",
+          "sha256": "66b52254943480defdce0b72797bdeb952dacb162fad6f21980157a3f6bba704"
+        }
+      ],
+      "predecessor_source_files_unchanged": 2234,
+      "checked_raw_logs": [
+        {
+          "path": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/build-01.log",
+          "sha256": "63b26e5da8787939e991fd86589b411c5b2cde783d5d6bb9e664c408c3e4cda5",
+          "exit_code": 1,
+          "source_sha256": "4c420410c9abeb878b0a233003a2c8ff1db1a2bcdbc76d071dcc543414bd5a38",
+          "bytes": 314547,
+          "compiler_panic_logged": false
+        },
+        {
+          "path": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/build-02.log",
+          "sha256": "de3e8eab59ae79f2393a02c85621cc3ced9099a37d71b34f8b0dcfdd85d3e759",
+          "exit_code": 0,
+          "source_sha256": "7204ccf33c1bbb66042f062e18cb9174128591ec594f5c0951c097bcf136b43f",
+          "bytes": 306801,
+          "compiler_panic_logged": false
+        },
+        {
+          "path": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/build-03.log",
+          "sha256": "49786a8ad956e401a9652252e9d99adc2326ba3effb136451f3aef6d04b66944",
+          "exit_code": 0,
+          "source_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82",
+          "bytes": 306384,
+          "compiler_panic_logged": false
+        }
+      ],
+      "final_printed_closures": {
+        "PhysProof.PoissonMinkowskiLorentzLaw.boundedEvaluations_comap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.PoissonMinkowskiLorentzLaw.measureLaw_ext_of_bounded_restrictions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.PoissonMinkowskiLorentzLaw.countingMeasureLaw_lorentz": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.PoissonMinkowskiLorentzLaw.countingMeasureLaw_ne_dirac_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "full_source_reviewed": true,
+      "review": "ENNReal bounded evaluations recover the Giry sigma algebra on arbitrary measures. Finite joint evaluations, via full bounded restriction laws, determine probability laws and earn whole-space Lorentz invariance. Infinite-atom negative control, zero-density law and positive-density nonzero moved-cube controls checked. No finiteness of total spacetime mass or marginal-law shortcut.",
+      "status": "Reviewed fixed worker submission; not in the frozen 946 module candidate and not yet canonical."
+    }
+  ]
+}
