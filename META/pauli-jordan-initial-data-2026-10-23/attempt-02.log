@@ -1,0 +1,31 @@
+✖ [8345/8345] Building PhysProof.Physics.QFT.FreeField.PauliJordanInitialData (9.1s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:134:2: Type mismatch: After simplification, term
+  hi
+ has type
+  True
+but is expected to have type
+  ∫ (p : Momentum), (spatialInverseFourier h) p = ↑(h 0)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:144:52: unsolved goals
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+G : Momentum → ℂ := fun p ↦ (1 / (2 * onShellEnergy m hm p)) • (spatialInverseFourier h) p
+p : Momentum
+⊢ (1 / 2 = ((starRingEnd ℂ) 2)⁻¹ ∨ √(‖p‖ ^ 2 + m ^ 2) = 0) ∨ (spatialInverseFourier h) p = 0
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:189:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:189:6: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:229:0: PhysProof.PauliJordan.timeKernel (m : ℝ) (hm : 0 < m) (t : ℝ) : SpatialSchwartz →L[ℝ] ℝ
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:230:0: PhysProof.PauliJordan.hasDerivAt_timeKernel_zero (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
+  HasDerivAt (fun t ↦ (timeKernel m hm t) h) (2 * Real.pi * h 0) 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:234:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.timeKernel_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:236:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.hasDerivAt_timeKernel_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:238:0: 'PhysProof.PauliJordan.timeKernel_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:239:0: 'PhysProof.PauliJordan.hasDerivAt_timeKernel_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanInitialData
+error: build failed
