@@ -64,3 +64,9 @@ These are local tooling and package-target results. They do not certify the
 selected PhysProof theorem closures, rebuild Mathlib, establish a full combined
 build, or claim integration/publication. The coordinator must retry selected
 certification from the exact integrated tooling commit in a new output tree.
+
+Independent review: `/root/kernel_semantics` reviewed runner SHA-256
+`b9528af66b3f48188242a840e4cfc9121556e80a2eaed9896fb66adbd59c74c9`, the
+source/trace read-only boundary, path/collision controls, the end-to-end mutation
+regression and the actual pinned probe03 receipts. The reviewer reported no
+remaining source-review blockers and kept full selected certification pending.
