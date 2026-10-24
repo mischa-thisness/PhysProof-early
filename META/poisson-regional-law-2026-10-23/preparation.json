@@ -1,0 +1,38 @@
+{
+  "task": "poisson-regional-law-2026-10-23",
+  "author": "Codex Poisson regional law worker",
+  "session": null,
+  "base_commit": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "base_reason": "Fresh fetched origin/main, parent-authorized successor to integrated PoissonSpatial construction.",
+  "branch": "codex/poisson-regional-law-2026-10-23",
+  "worktree": "/home/mischa/.codex/worktrees/poisson-regional-law/PhysProof",
+  "private_lake": true,
+  "cache_seed": "cp -a --reflink=always from completed /home/mischa/.codex/worktrees/poisson-spatial-law/PhysProof/.lake",
+  "scope": [
+    "META/poisson-regional-law-2026-10-23",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean"
+  ],
+  "build_authorization": "Parent explicitly lifted targeted-build hold; LEAN_NUM_THREADS=2, LAKE_NO_EMIT=1, PHYSPROOF_SESSION_ID unset.",
+  "docs_routing": "proof, parallel, coordination, architecture for exact module path",
+  "instruction_hashes": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "35fcf9d16aef61f2a97e42f0b61b8db4300d5be31142c8a7448abb51dbdce5a0",
+    "docs/WITNESS-DEPTH.md": "caf6a9aa100d7a9ef3fd35888ae37d3215187d2294703fa45b621fc04c389b9d",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "c1b91ba14ee031471e73252d3240154a390725ac07f4d58471cdbd951b0884a9",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+    "docs/PARALLEL-SESSIONS.md": "465a9104ebde3c43e51c5a951bdba8326589811beed0932f73bb6b4c53c93fb0"
+  },
+  "instruction_changes_since_predecessor": [
+    "docs/AUDIT-PROTOCOL.md",
+    "docs/WITNESS-DEPTH.md"
+  ],
+  "reading_evidence_limit": "Core and routed manuals had been read during predecessor task; this successor repeated routing and inspected relevant provisions. Hashes identify the versions and are not themselves proof of reading. Some repeated combined tool outputs were truncated.",
+  "changed_manual_followup": "AUDIT-PROTOCOL.md and WITNESS-DEPTH.md changed from the initial predecessor receipt; both reread completely in this successor after hash comparison."
+}
