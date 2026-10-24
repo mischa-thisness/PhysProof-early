@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820; scale=360/460=0.78; body14=10.9px
+ (26,37,385,22,"One total, independent counts")
+ (26,68,330,15,"Three equally likely locations")
+ (350,94,75,12,"PROVED")
+ (119,143,240,21,"N ~ Poisson(3)")
+ (80,207,320,16,"Place N independent positions")
+ (65,296,160,20,"Location A")
+ (65,329,160,17,"Poisson(1)")
+ (65,406,160,20,"Location B")
+ (65,439,160,17,"Poisson(1)")
+ (65,516,160,20,"Location C")
+ (65,549,160,17,"Poisson(1)")
+ (26,603,400,16,"One count at each location has")
+ (26,627,400,16,"positive probability.")
+ (26,668,400,17,"The Poisson choice of total makes")
+ (26,693,400,17,"the three counts independent.")
+ (26,731,400,14,"Before conditioning on N; repeated")
+ (26,753,400,14,"positions retain their multiplicity.")
+ (26,795,400,13,"countingMeasure_iIndepFun ↗")
+-->
+<title id="title">One Poisson total becomes independent regional counts</title>
+<desc id="desc">The three displayed locations each receive one count in a positive-probability event. Their full count distributions are mutually independent Poisson laws of mean one.</desc>
+<rect width="460" height="820" rx="18" fill="#0c1826"/>
+<g font-family="sans-serif" fill="#ecf3fa">
+<text x="26" y="37" font-size="22">One total, independent counts</text>
+<text x="26" y="68" font-size="15" fill="#b9cddd">Three equally likely locations</text>
+<rect x="335" y="76" width="100" height="27" rx="13" fill="#174c3c"/>
+<text x="350" y="94" font-size="12" fill="#b9ffe2">PROVED</text>
+<rect x="66" y="113" width="328" height="110" rx="12" fill="#132b40" stroke="#7fadd2"/>
+<text x="119" y="143" font-size="21">N ~ Poisson(3)</text>
+<g fill="#f1ca72"><circle cx="176" cy="171" r="8"/><circle cx="230" cy="171" r="8"/><circle cx="284" cy="171" r="8"/></g>
+<text x="80" y="207" font-size="16">Place N independent positions</text>
+<path d="M230 226v26m-7-9 7 9 7-9" fill="none" stroke="#b9cddd" stroke-width="2"/>
+<g fill="#142b30" stroke="#70dcb2"><rect x="40" y="267" width="380" height="82" rx="12"/><rect x="40" y="377" width="380" height="82" rx="12"/><rect x="40" y="487" width="380" height="82" rx="12"/></g>
+<text x="65" y="296" font-size="20">Location A</text><text x="65" y="329" font-size="17">Poisson(1)</text>
+<text x="65" y="406" font-size="20">Location B</text><text x="65" y="439" font-size="17">Poisson(1)</text>
+<text x="65" y="516" font-size="20">Location C</text><text x="65" y="549" font-size="17">Poisson(1)</text>
+<g fill="#f1ca72"><circle cx="351" cy="307" r="12"/><circle cx="351" cy="417" r="12"/><circle cx="351" cy="527" r="12"/></g>
+<text x="26" y="603" font-size="16">One count at each location has</text><text x="26" y="627" font-size="16">positive probability.</text>
+<path d="M26 644H434" stroke="#45617b"/>
+<text x="26" y="668" font-size="17">The Poisson choice of total makes</text><text x="26" y="693" font-size="17">the three counts independent.</text>
+<text x="26" y="731" font-size="14" fill="#b9cddd">Before conditioning on N; repeated</text><text x="26" y="753" font-size="14" fill="#b9cddd">positions retain their multiplicity.</text>
+<text x="26" y="795" font-size="13" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean" data-lean-line="156">countingMeasure_iIndepFun ↗</text>
+</g>
+</svg>
