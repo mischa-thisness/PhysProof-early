@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-24T02:27:32.412630+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "session": 1015,
+  "task": "g2-compact-simple-construction-2026-10-23",
+  "sha": "146ee861bca4993f8664f95a62abad8539e65f3d",
+  "base": "154a5fd8df411ab5c17928178ef88c381f484d9d",
+  "signature": "G",
+  "remote_verified": true,
+  "registry_state": "submitted",
+  "evidence": [
+    {
+      "blob": "560472cb7b371070decd564518d065d7ade28e67",
+      "head": "146ee861bca4993f8664f95a62abad8539e65f3d",
+      "path": "META/g2-compact-simple-construction-2026-10-23/validation.json",
+      "sha256": "d6e8be3f74616a0eb4b156cd3944ed7f92f6dce93707ecaf5c4384553c33d1f9"
+    }
+  ],
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean",
+    "sha256": "0f8ec235d208b445f2a7ac3c7d1ecb05d6aaf86be5603c6bd46fe97ddaf4e1be",
+    "lines": 66
+  },
+  "review": "Complete source, receipt and unapplied patch read. Seven explicit concrete fields construct original CompactSimpleLieGroup G2 type; no global duplicate instance. Explicit generic center-finiteness use and actual trivial-center proof, noncommuting controls. Three pure and three named exclusion guards. All16 prior source hashes verified against submitted commit. Review-only replacement patch has same name/type and retains existing instance attribute.",
+  "validation_grade": "local targeted build and standard-only declaration closures, not independent clean replay or canonical full integration",
+  "axioms_retired": 0,
+  "foreign_scope_preserved": "lean436-fourth-geometry-followers-2026-10-23 owns SOConnectivity; patch not applied or compiled as replacement.",
+  "disposition": "Reviewed later-batch leaf; not part of frozen eight-source batch, not integrated or published."
+}
