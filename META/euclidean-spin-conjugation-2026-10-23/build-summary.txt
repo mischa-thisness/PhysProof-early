@@ -1,0 +1,10 @@
+ℹ [2183/2183] Built PhysProof.Algebra.LieGroup.EuclideanSpinConjugation (9.9s)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:243:0: PhysProof.EuclideanSpin.vectorAction (n : ℕ) : Spin n →* (Fin n → ℝ) ≃ₗ[ℝ] Fin n → ℝ
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:244:0: PhysProof.EuclideanSpin.vectorAction_preserves_quadratic {n : ℕ} (g : Spin n) (v : Fin n → ℝ) :
+  (quadraticForm n) (((vectorAction n) g) v) = (quadraticForm n) v
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:245:0: PhysProof.EuclideanSpin.continuous_vectorAction (n : ℕ) : Continuous fun z ↦ ((vectorAction n) z.1) z.2
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:246:0: PhysProof.EuclideanSpin.spin10_not_commutative : ¬∀ (g h : Spin 10), g * h = h * g
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:271:0: 'PhysProof.EuclideanSpin.vectorAction_preserves_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:272:0: 'PhysProof.EuclideanSpin.continuous_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:273:0: 'PhysProof.EuclideanSpin.spin10_not_commutative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2183 jobs).
