@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24T00:01:04.633845+00:00",
+  "generated": "2026-10-24T01:45:56.146069+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -3441,6 +3441,18 @@
       "proof_preview": "N) (E := E)) := by   letI : IsProbabilityMeasure (configPairMeasure (N := N) (E := E)) := by     unfold configPairMeasure     infer_instance   obtain \u27e8C, D, hC,"
     },
     {
+      "name": "integrable_regional_character",
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+      "line": 81,
+      "unused": [
+        "hf"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply (integrable_const (1 : \u211d)).mono' (by fun_prop)   exact Filter.Eventually.of_forall fun \u03c9 => by     rw [\u2190 Complex.ofReal_mul, Complex.norm_exp_ofReal_"
+    },
+    {
       "name": "integral_diagMeasure_gramSqrt",
       "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
       "line": 516,
@@ -5578,10 +5590,10 @@
     }
   ],
   "stats": {
-    "total_findings": 452,
+    "total_findings": 453,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 437,
+    "low_confidence": 438,
     "high_confidence_3plus": 3
   }
 }

@@ -1,54 +1,7 @@
 {
-  "generated": "2026-10-23T17:57:43.172354",
-  "previous_snapshot": "2026-10-23T17:04:57.703531",
-  "total_findings": 4,
-  "by_severity": {
-    "medium": 4
-  },
-  "findings": [
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration spectralPVM_exists was removed",
-      "name": "spectralPVM_exists",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 576,
-      "old_sig": "private theorem spectralPVM_exists (T : BoundedSelfAdjoint H) : \u2203 (E : ProjectionValuedMeasure H), \u2200 (x : H), Filter.Tendsto (fun n : \u2115 => (E.stepApprox (fun t : \u211d => (t : \u2102)) n) x) Filter.atTop (nhds",
-      "new_sig": "(removed)"
-    },
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration spectralPVM was removed",
-      "name": "spectralPVM",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 588,
-      "old_sig": "noncomputable def spectralPVM (T : BoundedSelfAdjoint H) : ProjectionValuedMeasure H",
-      "new_sig": "(removed)"
-    },
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration constructSpectralPVM was removed",
-      "name": "constructSpectralPVM",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 343,
-      "old_sig": "private def constructSpectralPVM (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : ProjectionValuedMeasure H",
-      "new_sig": "(removed)"
-    },
-    {
-      "type": "declaration_removed",
-      "pattern": "removed",
-      "severity": "medium",
-      "description": "Declaration constructSpectralPVM_domain_scalarMeasure_axiom_yields_false was removed",
-      "name": "constructSpectralPVM_domain_scalarMeasure_axiom_yields_false",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 969,
-      "old_sig": "theorem constructSpectralPVM_domain_scalarMeasure_axiom_yields_false (h : \u2200 (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint), (T.domain : Set H) = {x : H | BddAbove (Set.range (fun n : \u2115 => Finset.su",
-      "new_sig": "(removed)"
-    }
-  ]
+  "generated": "2026-10-23T19:41:08.062624",
+  "previous_snapshot": "2026-10-23T18:23:14.833971",
+  "total_findings": 0,
+  "by_severity": {},
+  "findings": []
 }

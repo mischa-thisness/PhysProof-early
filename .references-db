@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T17:57:40.275164",
+  "generated": "2026-10-23T19:41:05.458613",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -9580,6 +9580,38 @@
         "text": "First draw how many drops fall, then choose that many positions independently.\nThis file proves that a marked part of the space gets the expected share of\nthe drops. It checks that the count is an actual finite sum and has a finite\naverage. Repeated positions are still counted separately.\n\nregions, and Lorentz covariance, which this finite sampling model does not prove.",
         "confidence": 95,
         "breaks": "A causal-set sprinkling needs distinct spacetime points, compatible",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": {
+      "plain": {
+        "text": "Each sampled point contributes one unit of measure at its position. Adding these\ncontributions gives a finite counting measure, and reading its value on a region\nrecovers the number of sampled points there. The measure itself is random and\nmeasurable, and its disjoint-region counts have the proved product Poisson law.\n\nand a Lorentz-invariant infinite-spacetime process remain separate obligations.",
+        "confidence": 95,
+        "breaks": "Repeated positions retain their multiplicity. Distinct-point sampling",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": {
+      "plain": {
+        "text": "Divide the space into finitely many disjoint regions. The random counts in all\nof them have a product probability law: knowing any collection of these counts\ndoes not change the distribution of the others. A three-location example checks\nthe genuinely joint statement and has positive probability of one point in each.\n\ndoes not construct a Lorentz-invariant process on an infinite spacetime.",
+        "confidence": 95,
+        "breaks": "This finite sampling model still allows repeated spatial positions and",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": {
+      "plain": {
+        "text": "A random Poisson number of drops is placed independently. The counts in two\nseparate patches behave like two independently generated Poisson counts, even\nthough both come from the same original batch. The calculation averages over\nthe batch size before reaching that conclusion.\n\nLorentz-invariant process on an unbounded spacetime.",
+        "confidence": 95,
+        "breaks": "Drops can share a location; the theorem does not construct a",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": {
+      "plain": {
+        "text": "First choose a random Poisson number of drops, then place each independently.\nKeeping only drops in a marked patch gives another Poisson count, with rate\nscaled by the probability of landing in that patch. The theorem identifies\nevery count probability, not only the average. A fair two-location example\nchecks a patch that is neither empty nor the whole space.\n\nand a Lorentz-invariant process require additional constructions.",
+        "confidence": 95,
+        "breaks": "Repeated locations are counted separately; distinct spacetime points",
         "svg": null
       }
     },
@@ -25230,7 +25262,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 527,
+    "files_with_plain": 531,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,
