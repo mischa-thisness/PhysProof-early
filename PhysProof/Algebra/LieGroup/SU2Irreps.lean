@@ -1000,7 +1000,7 @@ on the target state `k.succ`. -/
 theorem raisingNormSq_castSucc_eq_loweringNormSq_succ
     (j : SpinLabel) (k : Fin j) :
     raisingNormSq j k.castSucc = loweringNormSq j k.succ := by
-  rw [raisingNormSq_eq, loweringNormSq_eq]
+  unfold raisingNormSq loweringNormSq casimirEigenvalue magneticWeight twiceWeight
   simp only [Fin.val_succ, Fin.val_castSucc]
   push_cast
   ring

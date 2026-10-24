@@ -151,7 +151,6 @@ In the spinfoam context:
 - Vertices correspond to 4-simplices (spacetime atoms)
 - Edges correspond to tetrahedra (spatial boundaries between 4-simplices)
 - Faces correspond to triangles (where surfaces intersect the triangulation) -/
-@[nolint checkUnivs]
 structure TwoComplex where
   /-- The set of vertices -/
   Vertices : Type*
