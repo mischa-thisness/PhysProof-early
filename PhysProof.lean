@@ -150,6 +150,11 @@ import PhysProof.Algebra.LieGroup.OctonionImaginaryAction
 import PhysProof.Algebra.LieGroup.OctonionInvariantQuaternion
 import PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements
 import PhysProof.Algebra.LieGroup.OctonionQuaternionCommutator
+import PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter
+import PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy
+import PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup
+import PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple
+import PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction
 import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Algebra.LieGroup.SU2Irreps
@@ -422,6 +427,12 @@ import PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution
 import PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution
 import PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy
 import PhysProof.Physics.QFT.FreeField.PauliJordanLocalizedEnergy
+import PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight
+import PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation
+import PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport
+import PhysProof.Physics.QFT.FreeField.FreeScalarLocality
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite
 import PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction
 import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 
@@ -684,6 +695,7 @@ import PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence
 import PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure
 import PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision
 import PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace
+import PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction
 import PhysProof.Foundations.Pregeometry.SpinNetwork
 import PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations
 import PhysProof.Foundations.Pregeometry.SpinfoamModel
