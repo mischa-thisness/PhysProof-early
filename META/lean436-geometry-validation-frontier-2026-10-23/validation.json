@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "base_commit": "ee1f7aaab52fc007110bdce54236a446a5582677",
+  "build": {
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview",
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/lake-build.sh",
+      "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+      "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+      "PhysProof.Physics.CondensedMatter.TorsionalEnergy"
+    ],
+    "environment": {
+      "ELAN_TOOLCHAIN": "leanprover/lean4:v4.36.0-rc1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "PHYSPROOF_AGENT": "Codex kernel verification worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-geometry-validation-frontier-2026-10-23"
+    },
+    "exit_code": 0,
+    "jobs": 18139,
+    "log": "META/lean436-geometry-validation-frontier-2026-10-23/build04.log",
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "sources": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+      "sha256": "253bf67ba7d27377a9afb5905a42dd90b26a9e3006f906b82ab513af289c33c1",
+      "declaration_headers_compared": 140,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_lines_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "copied_incoming_source_matches_base": true,
+      "build_overlay_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "sha256": "8d6460d8755d774363c9d04a578f923094224cc07ae71162147725b74c1f3774",
+      "declaration_headers_compared": 70,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_lines_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 1,
+        "opaque": 1,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "copied_incoming_source_matches_base": true,
+      "build_overlay_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalEnergy.lean",
+      "sha256": "284c5b4b0e4367b9c7e42a3591117a98e4cec97b543bd919f4ab8e36075d90cd",
+      "declaration_headers_compared": 16,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_lines_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "copied_incoming_source_matches_base": true,
+      "build_overlay_matches_owned_source": true
+    }
+  ],
+  "metrology_excluded_due_to_owner_claim": "s1011-val-metrology-w33",
+  "dependency": {
+    "source": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof/.lake/downstream-preview/PhysProof/Topology/TwoChartSimplyConnected.lean",
+    "path": "PhysProof/Topology/TwoChartSimplyConnected.lean",
+    "sha256": "2ec3ce223dedd5d98d2c137a74c7f5b7f3009cab58216aecdd35ef10790f6415",
+    "authorized_by": "root explicit message; build12-preview10.log confirms target Built3.2s",
+    "use": "private validation preview only; no dependency-source change in worker commit",
+    "metrology_excluded": "active Gemini claim s1011-val-metrology-w33"
+  },
+  "evidence_hashes": {
+    "META/lean436-geometry-validation-frontier-2026-10-23/build01-launch.log": "e52585fea33c8097e709635b7d70ce0e02f311e27fb751294728c50ce63085d9",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build01.log": "e52585fea33c8097e709635b7d70ce0e02f311e27fb751294728c50ce63085d9",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build01.log.target": "dd87fd207f1fec70a692d4433e4d4ae476caf1a9e07aa0e64e74d99c3b71587b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build02-launch.log": "f2c39c26ba926f854a7a94880d349689daf97abb43929386c1dc99f7ffd0e7be",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build02.log": "f2c39c26ba926f854a7a94880d349689daf97abb43929386c1dc99f7ffd0e7be",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build02.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build02.log.target": "dd87fd207f1fec70a692d4433e4d4ae476caf1a9e07aa0e64e74d99c3b71587b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build03-launch.log": "54ab814f7ca341ec8ec4feca56e34784040eb7af9fe3a101f48d77b8e3846bd5",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build03.log": "54ab814f7ca341ec8ec4feca56e34784040eb7af9fe3a101f48d77b8e3846bd5",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build03.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build03.log.target": "dd87fd207f1fec70a692d4433e4d4ae476caf1a9e07aa0e64e74d99c3b71587b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build04-launch.log": "ad11711de1e9e797d5bf1ce611416f6998e8d347270b1a21e4935fb6b8ef5ca0",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build04.log": "ad11711de1e9e797d5bf1ce611416f6998e8d347270b1a21e4935fb6b8ef5ca0",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build04.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/lean436-geometry-validation-frontier-2026-10-23/build04.log.target": "dd87fd207f1fec70a692d4433e4d4ae476caf1a9e07aa0e64e74d99c3b71587b",
+    "META/lean436-geometry-validation-frontier-2026-10-23/preservation.json": "99cf9ee92b5666d93f780d7d141537fd6b206d31f9ea44b828a95064aea50258",
+    "META/lean436-geometry-validation-frontier-2026-10-23/preview-source-manifest.json": "a54df7a1ef9c219a305acde58deb20c92221c2e64f3456dc9a3fa51eb292f374",
+    "META/lean436-geometry-validation-frontier-2026-10-23/report.md": "1df7d092729a459e8723f97db4d8ef5b277f995eba6caecfdb18134f2d19e72c",
+    "META/lean436-geometry-validation-frontier-2026-10-23/tested-lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+    "META/lean436-geometry-validation-frontier-2026-10-23/tested-lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "META/lean436-geometry-validation-frontier-2026-10-23/tested-lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "META/lean436-geometry-validation-frontier-2026-10-23/two-chart-validation-only.patch": "6faf91a706daa35c68d5a0527020771bc3e159d397428c116c246704563d8f66",
+    "META/lean436-geometry-validation-frontier-2026-10-23/validation-dependency.json": "599479f9a9671e6eb23a0c20fcd430add56211ae2097f2a1ba9f78e44a168a3d"
+  }
+}

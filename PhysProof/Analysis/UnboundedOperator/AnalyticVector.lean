@@ -2925,7 +2925,8 @@ lemma AnalyticOrbit.tendsto_norm_expOrbit_sub_partialSum
       Filter.atTop (nhds 0) := by
     have := (o.tendsto_partialSum_expOrbit t ht).const_sub (o.expOrbit t)
     simpa using this
-  simpa using (continuous_norm.tendsto _).comp h_diff
+  simpa only [Function.comp_def, norm_zero] using
+    (continuous_norm.tendsto (0 : H)).comp h_diff
 
 /-- **The k-th derivative function `kthExpOrbit k` is continuous at every
     `t` inside the `1/2^(k+1)`-radius ball** (s453, iter 3).
@@ -5727,7 +5728,7 @@ lemma AnalyticOrbit.summable_inner_orbit_prod {g : ℕ → H}
     sum (from `inner_tsum_tsum`) into an anti-diagonal-indexed sum, the
     form the binomial collapse (`expCoeff_natAntidiagonal_sum`) evaluates.
     General in `F` — no orbit structure — built on
-    `Finset.sigmaAntidiagonalEquivProd`.
+    `Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd`.
 
     **Proof.** `Summable.tsum_prod` folds the iterated sum into the
     genuine `ℕ × ℕ` tsum; `sigmaAntidiagonalEquivProd` (which sends
@@ -5740,10 +5741,10 @@ lemma AnalyticOrbit.summable_inner_orbit_prod {g : ℕ → H}
     regrouping). -/
 lemma tsum_tsum_eq_tsum_sum_antidiagonal_complex {F : ℕ × ℕ → ℂ} (hF : Summable F) :
     ∑' n : ℕ, ∑' m : ℕ, F (n, m) = ∑' k : ℕ, ∑ p ∈ Finset.antidiagonal k, F p := by
-  rw [← hF.tsum_prod, ← Finset.sigmaAntidiagonalEquivProd.tsum_eq F]
+  rw [← hF.tsum_prod, ← Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq F]
   have hsig : Summable
-      (fun q : Σ k : ℕ, Finset.antidiagonal k => F (Finset.sigmaAntidiagonalEquivProd q)) :=
-    Finset.sigmaAntidiagonalEquivProd.summable_iff.mpr hF
+      (fun q : Σ k : ℕ, Finset.antidiagonal k => F (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd q)) :=
+    Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.summable_iff.mpr hF
   rw [hsig.tsum_sigma]
   refine tsum_congr fun k => ?_
   rw [tsum_fintype]
@@ -6146,10 +6147,10 @@ lemma expCoeff_add_antidiagonal (s t : ℂ) (n : ℕ) :
     regrouping). -/
 lemma tsum_tsum_eq_tsum_sum_antidiagonal_vec {F : ℕ × ℕ → H} (hF : Summable F) :
     ∑' n : ℕ, ∑' m : ℕ, F (n, m) = ∑' k : ℕ, ∑ p ∈ Finset.antidiagonal k, F p := by
-  rw [← hF.tsum_prod, ← Finset.sigmaAntidiagonalEquivProd.tsum_eq F]
+  rw [← hF.tsum_prod, ← Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.tsum_eq F]
   have hsig : Summable
-      (fun q : Σ k : ℕ, Finset.antidiagonal k => F (Finset.sigmaAntidiagonalEquivProd q)) :=
-    Finset.sigmaAntidiagonalEquivProd.summable_iff.mpr hF
+      (fun q : Σ k : ℕ, Finset.antidiagonal k => F (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd q)) :=
+    Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.summable_iff.mpr hF
   rw [hsig.tsum_sigma]
   refine tsum_congr fun k => ?_
   rw [tsum_fintype]
@@ -6208,7 +6209,7 @@ lemma expCoeff_add_antidiagonal_real (a b : ℝ) (n : ℕ) :
 
     **Proof.** Rewrite the summand to the all-real, nonneg form
     `(‖s‖ᵖ¹/p₁!)·(‖t‖ᵖ²/p₂!)·‖seq(p₁+p₂)‖`. Transport along
-    `Finset.sigmaAntidiagonalEquivProd` and apply `summable_sigma_of_nonneg`:
+    `Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd` and apply `summable_sigma_of_nonneg`:
     the per-fiber sums are finite (`antidiagonal n` is a `Fintype`), and the
     outer fiber sum collapses — on `antidiagonal n` the index sum is `n`, so
     `‖seq(p₁+p₂)‖ = ‖seq n‖` is constant and factors out, leaving
@@ -6238,15 +6239,15 @@ lemma AnalyticOrbit.summable_norm_pair_orbit {T : UnboundedOperator H} {x : H}
     ‖s‖ ^ p.1 / (Nat.factorial p.1 : ℝ) * (‖t‖ ^ p.2 / (Nat.factorial p.2 : ℝ))
       * ‖o.seq (p.1 + p.2)‖ with hg
   -- Step 2: it suffices to prove summability of `g ∘ e` over the sigma type
-  -- (`Finset.sigmaAntidiagonalEquivProd : (Σ n, antidiagonal n) ≃ ℕ × ℕ`,
+  -- (`Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd : (Σ n, antidiagonal n) ≃ ℕ × ℕ`,
   -- sending `⟨n, p⟩ ↦ ↑p`); transport back via `.summable_iff.mp`.
-  refine Finset.sigmaAntidiagonalEquivProd.summable_iff.mp ?_
+  refine Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.summable_iff.mp ?_
   -- Normalize the composition `g ∘ ⇑e` into an explicit lambda so we can name it.
   change Summable (fun q : (Σ n : ℕ, Finset.antidiagonal n) =>
-    g (Finset.sigmaAntidiagonalEquivProd q))
+    g (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd q))
   -- Step 3: summable_sigma_of_nonneg.
   set G : (Σ n : ℕ, Finset.antidiagonal n) → ℝ :=
-    fun q => g (Finset.sigmaAntidiagonalEquivProd q) with hGdef
+    fun q => g (Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd q) with hGdef
   have hGnonneg : ∀ q, 0 ≤ G q := by
     intro q
     rw [hGdef, hg]
@@ -7287,7 +7288,8 @@ def ofExtension {T S : UnboundedOperator H} (hST : S.IsExtensionOf T) {x : H}
 /-- **Dense analytic vectors pass to extensions** (via `ofExtension`). -/
 lemma hasDenseAnalyticVectors_of_extension {T S : UnboundedOperator H}
     (hST : S.IsExtensionOf T) (hd : HasDenseAnalyticVectors T) : HasDenseAnalyticVectors S :=
-  hd.mono (fun _ hx => ⟨ofExtension hST hx.some⟩)
+  Dense.mono (s₁ := analyticVectorSet T) (s₂ := analyticVectorSet S)
+    (fun x hx => ⟨ofExtension hST (show AnalyticVector T x from hx).some⟩) hd
 
 /-- **Uniform-radius `k`-fold shift summability.** Every tail orbit `n ↦ seq (n+k)`
     converges at radius `r/2`, for every `k`. Proof: `‖seq m‖ ≤ S·m!/rᵐ` with `S` the

@@ -22,7 +22,7 @@ breaks: Ideal conservative dynamics, positive separation and specified force; no
 -/
 
 import PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion
-import Mathlib.Analysis.ODE.PicardLindelof
+import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.Order.IntermediateValue
 
@@ -148,7 +148,7 @@ theorem energy_derivative (I k b z : ℝ) (F q v : ℝ → ℝ) (t : ℝ)
     HasDerivAt (fun s => energy I k b z F (q s) (v s)) 0 t := by
   have hk := ((hd.2.pow 2).const_mul I).div_const 2
   have hp := (potential_derivative k b z (q t) F hF hz hg).comp t hd.1
-  convert hk.add hp using 1
+  convert hk.add hp using 1 <;> try rfl
   field_simp [hI]
   ring
 

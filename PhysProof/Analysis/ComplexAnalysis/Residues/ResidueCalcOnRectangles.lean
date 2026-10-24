@@ -640,7 +640,7 @@ lemma simplePole_sub_residue_isBigO_one {f : ℂ → ℂ} {p : ℂ}
       hcont.norm.isBoundedUnder_le.isBigO_one ℂ
     have hbig_ne : dslope g p =O[nhdsWithin p {p}ᶜ] (1 : ℂ → ℂ) :=
       IsBigO.mono hbig inf_le_left
-    simpa [slope] using hbig_ne.congr' (dslope_eventuallyEq_slope_nhdsNE (f := g) (a := p)) .rfl
+    convert hbig_ne.congr' (dslope_eventuallyEq_slope_nhdsNE (f := g) (a := p)) .rfl using 1 <;> rfl
   refine hdslope.congr' ?_ .rfl
   filter_upwards [hg_eq, self_mem_nhdsWithin] with z hz hz_ne
   simp [hz, hres, div_eq_mul_inv, sub_eq_add_neg]; ring
@@ -748,10 +748,10 @@ private lemma rectangleIntegral'_toMeromorphicNFOn_eq {f : ℂ → ℂ} {z w : �
   have h_eq : {s : ℂ | f s = fNF s} ∈ Filter.codiscreteWithin R := by
     simpa [Filter.EventuallyEq, Filter.Eventually, fNF] using
       (toMeromorphicNFOn_eqOn_codiscrete (f := f) (U := R) f_mero)
-  have hbot := HIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_left_im z w)
-  have htop := HIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_right_im z w)
-  have hright := VIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_right_re z w)
-  have hleft := VIntegral_congr_codiscreteWithin h_eq (by simpa [R] using mapsTo_rectangle_left_re z w)
+  have hbot := HIntegral_congr_codiscreteWithin h_eq (by simpa [R, MapsTo] using mapsTo_rectangle_left_im z w)
+  have htop := HIntegral_congr_codiscreteWithin h_eq (by simpa [R, MapsTo] using mapsTo_rectangle_right_im z w)
+  have hright := VIntegral_congr_codiscreteWithin h_eq (by simpa [R, MapsTo] using mapsTo_rectangle_right_re z w)
+  have hleft := VIntegral_congr_codiscreteWithin h_eq (by simpa [R, MapsTo] using mapsTo_rectangle_left_re z w)
   unfold RectangleIntegral'; congr 1; unfold RectangleIntegral
   rw [hbot, htop, hright, hleft]
 
@@ -794,7 +794,7 @@ private lemma meromorphicOrderAt_sub_principalPart_nonneg
   let rest : ℂ → ℂ := fun z ↦ ∑ q ∈ polesFin.erase p, residue f q / (z - q)
   have hrest_cont : ContinuousAt rest p := by
     dsimp [rest]
-    refine tendsto_finset_sum _ (fun q hq ↦ ?_)
+    refine tendsto_finsetSum _ (fun q hq ↦ ?_)
     have hpq : p - q ≠ 0 := sub_ne_zero.mpr (Finset.mem_erase.mp hq).1.symm
     have h_cont : ContinuousAt (fun z : ℂ ↦ residue f q / (z - q)) p := by
       fun_prop (disch := exact hpq)
@@ -881,7 +881,7 @@ private lemma principalPart_borderIntegrable {f : ℂ → ℂ} {z w : ℂ}
   let fNF := toMeromorphicNFOn f R
   let principalPart := fun s ↦ ∑ p ∈ polesFin, residue fNF p / (s - p)
   refine ContinuousOn.rectangleBorder_integrable ?_
-  refine continuousOn_finset_sum _ ?_
+  refine continuousOn_finsetSum _ ?_
   intro p hp s hs
   have hsp : s ≠ p := fun hsp => Set.disjoint_right.mp f_no_poles_boundary
     ((by simpa [polesFin, poles] using hp : p ∈ poles).2) (hsp ▸ hs)
@@ -913,7 +913,7 @@ private lemma sum_div_rectangleBorderIntegrable {z w : ℂ} {S : Finset ℂ}
     (hS_disjoint : Disjoint (RectangleBorder z w) S) (c : ℂ → ℂ) :
     RectangleBorderIntegrable (fun s ↦ ∑ p ∈ S, c p / (s - p)) z w := by
   refine ContinuousOn.rectangleBorder_integrable ?_
-  refine continuousOn_finset_sum _ ?_
+  refine continuousOn_finsetSum _ ?_
   intro p hp s hs
   have hsp : s ≠ p := fun hsp => Set.disjoint_right.mp hS_disjoint hp (hsp ▸ hs)
   have : ContinuousAt (fun z : ℂ ↦ c p / (z - p)) s := by
