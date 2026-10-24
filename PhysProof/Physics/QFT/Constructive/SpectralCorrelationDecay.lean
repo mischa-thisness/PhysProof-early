@@ -443,7 +443,6 @@ theorem proj_eq_zero (S : Set ℝ) (hS : MeasurableSet S)
   apply basis.repr.injective
   ext i
   simp [pvm, diagProj_repr_apply, indSymbol_apply_notMem (h i), OrthogonalProjection.zero]
-  rfl
 
 theorem nonnegative_support :
     pvm.proj (Iio 0) measurableSet_Iio = OrthogonalProjection.zero := by
