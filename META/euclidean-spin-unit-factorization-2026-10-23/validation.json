@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "investigation": "euclidean-spin-unit-factorization-2026-10-23",
+  "agent": "Codex Euclidean spin factorization worker",
+  "session_id": 1015,
+  "created_at": "2026-10-24T03:08:35.961723+00:00",
+  "base": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+  "base_reason": "Explicitly approved dependency on fixed reflection-lifts submission; no frozen-release or canonical source changes.",
+  "dependency": "euclidean-spin-reflection-lifts-2026-10-23",
+  "branch": "codex/euclidean-spin-unit-factorization-2026-10-23",
+  "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean",
+    "sha256": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+    "lines": 296
+  },
+  "preserved_source_sha256": {
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean": "076a4fcdc3c9df17dce6238917c63da39f3819175c0581f555e732ecb75d543a",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+    "PhysProof/Physics/GUT/Spin10Model.lean": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean": "f02a0cdf61a4dd07f97ba84dec20d25bcd2f52ef9247cff91d93633233d8d6d5"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Euclidean spin factorization worker",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin-unit-factorization-2026-10-23",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private writable reflink of submitted reflection-lifts worktree .lake; cached artifacts reused",
+    "cache_path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof/.lake",
+    "mathlib_cache_path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof/.lake/packages/mathlib/.lake",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
+    "final_build": 2,
+    "exit_code": 0,
+    "jobs": 8278,
+    "leaf_seconds": 10,
+    "leaf_warnings": [],
+    "inherited_warning_count": 184,
+    "inherited_warning_files": {
+      "PhysProof/Topology/SphereCover.lean": 7,
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": 39,
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": 138
+    },
+    "pure_kernel_guards": [
+      "PhysProof.EuclideanSpin.lipschitz_normalized_word",
+      "PhysProof.EuclideanSpin.spin_even_unit_word",
+      "PhysProof.EuclideanSpin.mem_spin_iff_even_unit_word",
+      "PhysProof.EuclideanSpin.odd_unit_word_not_spin",
+      "PhysProof.EuclideanSpin.spin_zero_eq_one",
+      "PhysProof.EuclideanSpin.spin_one_minusOne_word",
+      "PhysProof.EuclideanSpin.vectorAction_pair_det",
+      "PhysProof.EuclideanSpin.vectorAction_det_eq_one",
+      "PhysProof.EuclideanSpin.three_axis_volume_not_spin",
+      "PhysProof.EuclideanSpin.halfTurn_determinant_control"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.EuclideanSpin.mem_spin_iff_even_unit_word": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.EuclideanSpin.vectorAction_det_eq_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": [
+      "Every actual Spin 0 element equals one",
+      "Spin 1 minusOne is nonidentity and equals an explicit two-unit-vector word",
+      "Every odd unit word is excluded from Spin",
+      "The three-axis volume word is concretely excluded",
+      "A coordinate half-turn has determinant one and nonidentity action"
+    ],
+    "grade": "Local targeted build and standard-only declaration closures; no independent clean replay, canonical integration or publication"
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.EuclideanSpin",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/spin-factorization-build-01.log",
+      "sha256": "71eb53b835767241f5ca2b24250ada86d24d5c770952502acafb65da43a439d1",
+      "bytes": 1659044,
+      "exit_code": 1,
+      "source_sha256": "07faeffb68fd95956c89dcd90a9404c90cae948c033400ad6ea9c5b52a9e3efe",
+      "compiler_panic_logged": false
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/spin-factorization-build-02.log",
+      "sha256": "15a8c0172f6aa8c9025917c07c647a86cd19c407fd3daea435a0a79412d759cc",
+      "bytes": 1658706,
+      "exit_code": 0,
+      "source_sha256": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+      "compiler_panic_logged": false
+    }
+  ],
+  "failed_source_snapshots": [
+    {
+      "path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/spin-factorization-source-01.lean",
+      "sha256": "07faeffb68fd95956c89dcd90a9404c90cae948c033400ad6ea9c5b52a9e3efe"
+    }
+  ],
+  "attempts": [
+    {
+      "build": 1,
+      "result": "failed",
+      "finding": "Main factorization iff and dimension controls elaborated with standard-only closure. Odd-word control used nonexistent Odd.not_even convenience lemma; replaced by explicit parity witnesses and omega."
+    },
+    {
+      "build": 2,
+      "result": "passed",
+      "finding": "Final 296-line source adds actual reflection-pair determinant bridge and even-word determinant induction; all ten guards and boundary/odd-volume/half-turn controls passed, no leaf warnings or compiler panic."
+    }
+  ],
+  "remaining_work": [
+    "Classify full vector-action kernel with dimension constraints",
+    "Bundle the earned determinant-one action and lift theorem into a surjective Spin-to-SO homomorphism",
+    "Earn local covering or alternative compactness/connectedness construction",
+    "Actual Spin10 compact-simple axiom remains unchanged",
+    "Coordinator fixed-SHA review and integration build"
+  ],
+  "axioms_retired": 0,
+  "existing_statements_changed": false,
+  "compiler_or_kernel_options_relaxed": false
+}
