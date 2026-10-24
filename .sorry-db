@@ -1,16 +1,16 @@
 {
-  "generated": "2026-10-23T17:04:16.462811",
+  "generated": "2026-10-23T17:57:57.845754",
   "stats": {
     "total": 9,
     "open": 8,
     "orphaned": 1,
     "total_sorry_tokens": 9,
-    "done": 652,
+    "done": 650,
     "done_historical": 823,
     "provenance_census": {
-      "present": 669,
+      "present": 667,
       "axiomatized": 2,
-      "vanished": 132,
+      "vanished": 134,
       "missing": 23,
       "unverifiable": 0
     },
@@ -94,7 +94,7 @@
         "done_tokens": 4
       }
     },
-    "done_scanner_raw": 666,
+    "done_scanner_raw": 664,
     "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
@@ -4808,7 +4808,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-13T00:00:00",
       "last_attempt_notes": "[session 9] [success] was open, 2 sorry tokens \u2192 0",
-      "line": 256,
+      "line": 243,
       "missing_typeclasses": [],
       "name": "theorem spectrum_real",
       "reference": "[Reed & Simon Vol. I, Thm VII.3](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -4844,7 +4844,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T15:34:09.658371",
       "last_attempt_notes": "",
-      "line": 270,
+      "line": 257,
       "missing_typeclasses": [],
       "name": "theorem spectrum_bounded",
       "reference": "[Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)",
@@ -4891,8 +4891,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "axiom_discharged",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -4963,8 +4963,8 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "genuine",
-      "provenance": "present"
+      "proof_kind": "stale",
+      "provenance": "vanished"
     },
     {
       "attempt_history": [
@@ -5006,7 +5006,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 78] [success] (from journal)",
-      "line": 1154,
+      "line": 986,
       "missing_typeclasses": [],
       "name": "theorem gramResolvent_comm_resolventAtI",
       "reference": "",
@@ -5053,7 +5053,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] CRITICAL PATH!",
-      "line": 1555,
+      "line": 1387,
       "missing_typeclasses": [],
       "name": "theorem gramSqrt_maps_to_domain",
       "reference": "Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.2",
@@ -5100,7 +5100,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 82] [success] (from journal)",
-      "line": 1664,
+      "line": 1496,
       "missing_typeclasses": [],
       "name": "def boundedTransformClm",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -5147,7 +5147,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 79] [success] (from journal)",
-      "line": 1930,
+      "line": 1762,
       "missing_typeclasses": [],
       "name": "theorem boundedTransformClm_isSelfAdjoint",
       "reference": "Schm\u00fcdgen, Prop. 10.2",
@@ -5183,7 +5183,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:23:33.943213",
       "last_attempt_notes": "",
-      "line": 2015,
+      "line": 1847,
       "missing_typeclasses": [],
       "name": "def boundedTransform",
       "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)",
@@ -8320,7 +8320,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1090,
+      "line": 1054,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8368,7 +8368,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1263,
+      "line": 1227,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8528,6 +8528,54 @@
       "last_attempt_session": 780
     },
     {
+      "attempt_history": [
+        {
+          "reason": "",
+          "result": "success",
+          "session": 131,
+          "source": "backfill",
+          "strategy": "(from journal)",
+          "timestamp": "2026-04-02T00:00:00"
+        }
+      ],
+      "attempts": 1,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
+      "difficulty": "unknown",
+      "downgrade_strategy": "",
+      "dummy_model_candidate": null,
+      "estimated_lines": 0,
+      "external_tracker_url": "",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "is_axiom_candidate": false,
+      "kind": "theorem",
+      "known_elaborator_errors": "",
+      "last_attempt": "2026-04-02T00:00:00",
+      "last_attempt_notes": "[session 131] [success] (from journal)",
+      "line": 1814,
+      "missing_typeclasses": [],
+      "name": "theorem stepApprox_prodInd_eventually_eq",
+      "reference": "",
+      "required_mathlib_imports": [],
+      "sorry_count": 0,
+      "statement_typechecks": true,
+      "status": "done",
+      "strategy": "",
+      "tags": [],
+      "universe_polymorphism": [],
+      "proof_kind": "genuine",
+      "provenance": "present"
+    },
+    {
       "attempts": 0,
       "blocked_by": [
         "spectral_measure"
@@ -8564,54 +8612,6 @@
       "universe_polymorphism": [],
       "proof_kind": "stale",
       "provenance": "vanished"
-    },
-    {
-      "attempt_history": [
-        {
-          "reason": "",
-          "result": "success",
-          "session": 131,
-          "source": "backfill",
-          "strategy": "(from journal)",
-          "timestamp": "2026-04-02T00:00:00"
-        }
-      ],
-      "attempts": 1,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "hilbert_schmidt",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "decl_name": "stepApprox_prodInd_eventually_eq",
-      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
-      "difficulty": "unknown",
-      "downgrade_strategy": "",
-      "dummy_model_candidate": null,
-      "estimated_lines": 0,
-      "external_tracker_url": "",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "is_axiom_candidate": false,
-      "kind": "theorem",
-      "known_elaborator_errors": "",
-      "last_attempt": "2026-04-02T00:00:00",
-      "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 1850,
-      "missing_typeclasses": [],
-      "name": "theorem stepApprox_prodInd_eventually_eq",
-      "reference": "",
-      "required_mathlib_imports": [],
-      "sorry_count": 0,
-      "statement_typechecks": true,
-      "status": "done",
-      "strategy": "",
-      "tags": [],
-      "universe_polymorphism": [],
-      "proof_kind": "genuine",
-      "provenance": "present"
     },
     {
       "attempt_history": [
@@ -41540,7 +41540,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "body": "# PVM Bridge: Connecting CFC to Projection-Valued Measures\n\nThis file bridges the gap between Mathlib's Continuous Functional Calculus\n(CFC) for C*-algebras and the projection-valued measures (PVMs) needed\nfor the spectral theorem for unbounded self-adjoint operators.\n\n## Main definitions\n\n* `PhysProof.BoundedSelfAdjoint` -- bounded self-adjoint operators\n* `PhysProof.spectralPVM` -- PVM for a bounded self-adjoint operator\n* `PhysProof.bounded_spectral_theorem` -- DELETED s797 (prop-2026-08-02-004);\n  superseded by the proved `RMKSpectral.boundedBorelPVM_tie` (s746). Tombstone below.\n* `PhysProof.boundedTransform` -- B = T(I + T^2)^{-1/2}, reduces unbounded to bounded\n\n## Connection to Yang-Mills\n\nThe spectral theorem is the mathematical foundation of the mass gap: the\nHamiltonian H of a QFT is a self-adjoint operator, and the mass gap is\nthe infimum of its positive spectrum. The PVM E gives H = integral lambda dE(lambda),\nand the mass gap Delta > 0 means E((0, Delta)) = 0. This file provides\nthe bounded base case; the unbounded spectral theorem (SpectralTheorem.lean)\nlifts it via the bounded transform to handle physical Hamiltonians.\n\n## Strategy\n\nThe unbounded spectral theorem (in SpectralTheorem.lean) uses the\nbounded transform: for self-adjoint T, define B = T(I + T^2)^{-1/2},\nwhich is a bounded self-adjoint operator with norm(B) <= 1. Apply THIS\nfile's bounded spectral theorem to B, then lift back to T.",
+      "body": "# PVM Bridge: Connecting CFC to Projection-Valued Measures\n\nThis file bridges the gap between Mathlib's Continuous Functional Calculus\n(CFC) for C*-algebras and the projection-valued measures (PVMs) needed\nfor the spectral theorem for unbounded self-adjoint operators.\n\n## Main definitions\n\n* `PhysProof.BoundedSelfAdjoint` -- bounded self-adjoint operators\n* The legacy all-sets `spectralPVM` choice constructor is retired; see the tombstone below.\n* `PhysProof.bounded_spectral_theorem` -- DELETED s797 (prop-2026-08-02-004);\n  superseded by the proved `RMKSpectral.boundedBorelPVM_tie` (s746). Tombstone below.\n* `PhysProof.boundedTransform` -- B = T(I + T^2)^{-1/2}, reduces unbounded to bounded\n\n## Connection to Yang-Mills\n\nThe spectral theorem is the mathematical foundation of the mass gap: the\nHamiltonian H of a QFT is a self-adjoint operator, and the mass gap is\nthe infimum of its positive spectrum. The PVM E gives H = integral lambda dE(lambda),\nand the mass gap Delta > 0 means E((0, Delta)) = 0. This file provides the\nbounded-transform construction; the Borel spectral program constructs the\nrepresenting measure and lifts it to physical Hamiltonians in\n`BoundedTransformLift.lean` and `SpectralUniqueness.lean`.\n\n## Strategy\n\nFor self-adjoint T, define B = T(I + T^2)^{-1/2}, a bounded self-adjoint\noperator with norm(B) <= 1. The constructed Borel PVM for B comes from\n`RMKSpectralConstruction.lean`; the Borel lifting program then recovers T.\nThe historical all-sets constructor in this file was superseded, not proved.",
       "id": "pvm_bridge",
       "label": "PVM Bridge",
       "phase": 1,
@@ -41553,8 +41553,8 @@
       ],
       "milestone": true,
       "desc": "Bridge between Mathlib CFC and projection-valued measures for the unbounded spectral theorem",
-      "relevance": "Mathlib has CFC for C*-algebras but NOT projection-valued measures. This builds PVMs directly and shows CFC-compatible bounded operators admit a PVM, creating the base case for the unbounded spectral theorem via bounded transform.",
-      "diffRationale": "Spectral-PVM existence carried by the in-house axiom spectralPVM_exists_axiom (Mathlib-debt; statement corrected s647 \u2014 the pre-647 scalarMeasure-univ form was inconsistent, asserting T = I for every bounded self-adjoint T). boundedTransform pipeline fully proved. Retiring the axiom means building the PVM-from-CFC construction (Riesz-Markov), 500-1500 lines estimated. PR #36520 (compact self-adjoint spectral theorem) opened March 2026 may help.",
+      "relevance": "Constructs bounded self-adjoint operators and the bounded transform using CFC. The genuine Borel spectral PVM and its strong convergence theorem are constructed in RMKSpectralConstruction.lean; the obsolete all-sets witness is retired here.",
+      "diffRationale": "The bounded-transform construction is proved. The obsolete all-sets spectral witness was removed with its historical consumer; the genuine Borel spectral existence and strong convergence theorems are in RMKSpectralConstruction.lean.",
       "ref": "Reed & Simon Vol. I, Ch. VII",
       "url": "https://en.wikipedia.org/wiki/Projection-valued_measure",
       "integrity": "100",
@@ -41618,7 +41618,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -43334,7 +43334,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralGeneralCaseAudit.lean",
-      "body": "# Spectral general-case axiom certificates (Stage 0)\n\nBuild-gated pins for the supersession program: what is already clean, what\nstill carries the axiom pair, and the positive controls that keep the string\npins honest.",
+      "body": "# Spectral general-case axiom certificates (Stage 0)\n\nBuild-gated pins for the supersession program: pure constructions, retained\nrefutations, and historical controls documenting the retired axiom chain.",
       "id": "spectral_general_case_audit",
       "label": "Spectral general-case axiom certificate",
       "phase": 1,
@@ -43343,7 +43343,7 @@
       "blockedBy": [
         "borel_pvm"
       ],
-      "desc": "Build-gated Stage-0 certificates (s736) \u2014 PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: \u00a711 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and \u00a712 added \u2014 the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq. s797: the axiom-backed front theorems deleted with tombstones (prop-2026-08-02-004) \u2014 spectral_theorem_axiom controls flipped from assert-uses to absence, the spectralPVM_exists_axiom control re-homed to spectralPVM (that axiom survives: live consumer chain found at the fresh grep).",
+      "desc": "Build-gated Stage-0 certificates (s736) \u2014 PVMBridge pipeline + D5 layer pinned clean of the spectral axiom pair, the BorelPVM layer pinned clean of all four PVM axioms, positive controls against rename-rot. s771: \u00a711 flipped from defect-exhibits to repair-exhibits (transport now costs the tie; certified pvm pins its operator) and \u00a712 added \u2014 the Stage-2 supersession control pins for constructSpectralPVM_domain_scalarMeasure_axiom vs mem_domain_iff_integrable_sq. s797: the axiom-backed front theorems deleted with tombstones (prop-2026-08-02-004) \u2014 spectral_theorem_axiom controls flipped from assert-uses to absence, the spectralPVM_exists_axiom control initially re-homed to spectralPVM. The final witness-chain removal replaces that control with the pure universal refutation and a whole-root absence guard.",
       "relevance": "The general-case program supersedes the all-sets spectral axiom pair (not provable in ZFC as quantified, s733 \u00a70) with theorems over BorelPVM. These pins record which foundations are already clean \u2014 a regression breaks the build instead of passing silently. Placed at bank time, BEFORE Stage 1, per the ST-A7 template.",
       "ref": "META/spectral-general-case-program-2026-07-23.md, PVMBridge.lean, BorelPVM.lean, PhysProof/Util/AssertNotAxiom.lean",
       "integrity": "100",
@@ -49236,6 +49236,40 @@
         }
       ],
       "axiom_count": 3,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonCount.lean",
+      "id": "poisson_region_count",
+      "label": "Poisson Region Counts",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Poisson regional counts have mean and variance equal to density times volume.",
+      "relevance": "Supplies the regional count law; spatial placement and Lorentz invariance remain open.",
+      "diffRationale": "Proves moments using the mass recurrence, with integrability and nondegeneracy.",
+      "ref": "Mathlib ProbabilityTheory.poissonMeasure",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Poisson/Basic.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+      "id": "finite_spatial_poisson_sampling",
+      "label": "Finite Spatial Poisson Sampling",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Poisson many independent spatial samples give expected subregion count equal to intensity.",
+      "relevance": "Constructs actual random positions; noncollision and Lorentz covariance remain open.",
+      "diffRationale": "Uses product measures, measurable finite counts, domination, and Fubini.",
+      "ref": "Mathlib Measure.infinitePi and ProbabilityTheory.poissonMeasure",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProductMeasure.html",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
