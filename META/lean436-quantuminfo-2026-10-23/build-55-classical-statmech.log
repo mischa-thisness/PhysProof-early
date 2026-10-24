@@ -1,0 +1,139 @@
+⚠ [4183/4756] Replayed ClassicalInfo.Prob
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.Convex.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Data.NNReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Data.EReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Tactic.Finiteness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Topology.UnitInterval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean:9:0: 'Mathlib.Data.NNReal.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.NNReal.Basic
+warning: ClassicalInfo/Prob.lean:48:29: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: ClassicalInfo/Prob.lean:467:13: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ClassicalInfo/Prob.lean:467:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: ClassicalInfo/Prob.lean:503:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [4184/4756] Ran ClassicalInfo.Prob:irArts
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.Convex.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Data.NNReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Data.EReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Tactic.Finiteness` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Prob.lean: imports `Mathlib.Topology.UnitInterval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4209/4756] Replayed ClassicalInfo.Distribution
+warning: ClassicalInfo/Distribution.lean: imports `Mathlib.Analysis.Convex.Combination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Distribution.lean:44:10: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: ClassicalInfo/Distribution.lean:112:6: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: ClassicalInfo/Distribution.lean:294:0: Definition `map_congr_eq_congr_map` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [4210/4756] Ran ClassicalInfo.Distribution:irArts
+warning: ClassicalInfo/Distribution.lean: imports `Mathlib.Analysis.Convex.Combination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4579/4756] Replayed ClassicalInfo.ForMathlib.Analysis.SpecialFunctions.Log.NegMulLog
+warning: ClassicalInfo/ForMathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4580/4756] Ran ClassicalInfo.ForMathlib.Analysis.SpecialFunctions.Log.NegMulLog:irArts
+warning: ClassicalInfo/ForMathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4585/4756] Replayed ClassicalInfo.Entropy
+warning: ClassicalInfo/Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Entropy.lean:28:0: Definition `H₁_zero_eq_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: ClassicalInfo/Entropy.lean:33:0: Definition `H₁_one_eq_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: ClassicalInfo/Entropy.lean:88:2: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+⚠ [4586/4756] Ran ClassicalInfo.Entropy:irArts
+warning: ClassicalInfo/Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ClassicalInfo/Entropy.lean: imports `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4592/4756] Replayed StatMech.Hamiltonian
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Fintype.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/Hamiltonian.lean:7:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [4593/4756] Ran StatMech.Hamiltonian:irArts
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Fintype.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5530/5548] Replayed StatMech.ThermoQuantities
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.L1` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Measure.Haar.OfBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean:8:0: 'Mathlib.Data.Real.StarOrdered' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Star.Real
+warning: StatMech/ThermoQuantities.lean:88:8: declaration uses `sorry`
+warning: StatMech/ThermoQuantities.lean:128:8: declaration uses `sorry`
+⚠ [5531/5548] Ran StatMech.ThermoQuantities:irArts
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.L1` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Measure.Haar.OfBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5831/5835] Replayed StatMech.IdealGas
+warning: StatMech/IdealGas.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/IdealGas.lean:85:28: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:91:15: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:135:10: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:142:10: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:154:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [5832/5835] Ran StatMech.IdealGas:irArts
+warning: StatMech/IdealGas.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (5835 jobs).
