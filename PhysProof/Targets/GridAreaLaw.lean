@@ -23,7 +23,7 @@ open GridQuantumState
 /-- The open square grid, with both directions of each nearest-neighbour edge. -/
 def grid (L : ℕ) : SimpleGraph (Vertex L) where
   Adj v w := ForwardAdjacent v w ∨ ForwardAdjacent w v
-  symm := fun _ _ h => h.symm
+  symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨by
     intro v
     simp only [ForwardAdjacent]

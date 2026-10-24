@@ -266,10 +266,9 @@ theorem courant_fischer_min_max_base
       calc (⨅ x : { x : H // x ≠ 0 }, T.rayleighQuotient (x : H))
           ≤ T.rayleighQuotient (v : H) := ciInf_le hbddBelow_rhs ⟨(v : H), hvH_ne⟩
         _ ≤ _ := le_ciSup_of_le hbdd_inner ⟨v, hvH_ne⟩ le_rfl
-  -- Close: `convert hMathlib using 2` consumes hInfEq via unification
-  -- (the ℝ-equality goal aligns to Mathlib's iInf form because
-  -- `T.rayleighQuotient x = RCLike.re ⟪Tx, x⟫ / ‖x‖²` definitionally).
-  convert hMathlib using 2
+  -- Rewrite the established equality before applying Mathlib's eigenvalue theorem.
+  rw [hInfEq]
+  exact hMathlib
 
 /-- **Sub-helper for the inductive step.** If `v₀` is an eigenvector
 of the self-adjoint operator `T` (i.e., `T v₀ = μ • v₀` for some

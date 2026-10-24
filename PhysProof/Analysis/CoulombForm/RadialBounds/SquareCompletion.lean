@@ -121,21 +121,21 @@ lemma square_completion_bound {ι : Type*} [Fintype ι]
     _ ≤ ∫ x, ∑ i, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 := by
       apply integral_mono
         ((hV.mul hq).integrable_of_hasCompactSupport hcq.mul_left)
-        (integrable_finset_sum _ fun i _ => idb i)
+        (integrable_finsetSum _ fun i _ => idb i)
       intro x
       simpa only [Finset.sum_mul, Pi.mul_apply] using
         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
     _ = ∑ i, ∫ x, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 :=
-      integral_finset_sum _ fun i _ => idb i
+      integral_finsetSum _ fun i _ => idb i
     _ ≤ ∑ i, ((∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
         (∫ x, (b i x) ^ 2 * ‖f x‖ ^ 2)) := Finset.sum_le_sum fun i _ => hbound i
     _ = (∑ i, ∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
         ∫ x, ∑ i, (b i x) ^ 2 * ‖f x‖ ^ 2 := by
-      rw [Finset.sum_add_distrib, integral_finset_sum _ fun i _ => ib i]
+      rw [Finset.sum_add_distrib, integral_finsetSum _ fun i _ => ib i]
     _ ≤ _ := by
       apply add_le_add (le_refl _)
       rw [← integral_const_mul]
-      apply integral_mono (integrable_finset_sum _ fun i _ => ib i) (iq.const_mul C)
+      apply integral_mono (integrable_finsetSum _ fun i _ => ib i) (iq.const_mul C)
       intro x
       simpa only [Finset.sum_mul, Pi.mul_apply] using
         mul_le_mul_of_nonneg_right (hbnd x) (sq_nonneg ‖f x‖)
@@ -221,21 +221,21 @@ lemma square_completion_bound_of_memLp {ι : Type*} [Fintype ι]
     linarith
   calc
     _ ≤ ∫ x, ∑ i, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 := by
-      apply integral_mono hVq (integrable_finset_sum _ fun i _ => idb i)
+      apply integral_mono hVq (integrable_finsetSum _ fun i _ => idb i)
       intro x
       simpa only [Finset.sum_mul, Pi.mul_apply] using
         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
     _ = ∑ i, ∫ x, fderiv ℝ (b i) x (v i) * ‖f x‖ ^ 2 :=
-      integral_finset_sum _ fun i _ => idb i
+      integral_finsetSum _ fun i _ => idb i
     _ ≤ ∑ i, ((∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
         (∫ x, (b i x) ^ 2 * ‖f x‖ ^ 2)) := Finset.sum_le_sum fun i _ => hbound i
     _ = (∑ i, ∫ x, ‖fderiv ℝ f x (v i)‖ ^ 2) +
         ∫ x, ∑ i, (b i x) ^ 2 * ‖f x‖ ^ 2 := by
-      rw [Finset.sum_add_distrib, integral_finset_sum _ fun i _ => ib i]
+      rw [Finset.sum_add_distrib, integral_finsetSum _ fun i _ => ib i]
     _ ≤ _ := by
       apply add_le_add (le_refl _)
       rw [← integral_const_mul]
-      apply integral_mono (integrable_finset_sum _ fun i _ => ib i) (iq.const_mul C)
+      apply integral_mono (integrable_finsetSum _ fun i _ => ib i) (iq.const_mul C)
       intro x
       simpa only [Finset.sum_mul, Pi.mul_apply] using
         mul_le_mul_of_nonneg_right (hbnd x) (sq_nonneg ‖f x‖)

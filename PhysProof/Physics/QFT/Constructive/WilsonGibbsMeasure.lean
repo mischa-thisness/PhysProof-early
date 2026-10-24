@@ -155,7 +155,7 @@ theorem continuous_edgeFactor (eb : E × Bool) :
   unfold edgeFactor
   by_cases h : eb.2
   · simpa [h] using (continuous_apply eb.1)
-  · simpa [h] using (continuous_apply eb.1).inv
+  · simpa [h] using (continuous_apply (A := fun _ : E => GaugeGroup N) eb.1).fun_inv
 
 /-- **The plaquette holonomy**: the literal ordered product of the four
 oriented edge factors — order written out because `SU(N)` does not
@@ -189,7 +189,7 @@ omit [Fintype E] in
 theorem continuous_wilsonGibbsAction (P : Finset (Fin 4 → E × Bool)) :
     Continuous (wilsonGibbsAction (N := N) (E := E) P) := by
   unfold wilsonGibbsAction
-  refine continuous_finset_sum _ fun p _ => ?_
+  refine continuous_finsetSum _ fun p _ => ?_
   refine Continuous.sub continuous_const (Continuous.mul continuous_const ?_)
   exact Complex.continuous_re.comp
     ((continuous_subtype_val.comp (continuous_plaqHolonomy p)).matrix_trace)

@@ -14,9 +14,9 @@ maxHeartbeats = 500000
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.30.0-rc1"
+rev = "v4.36.0-rc1"
 
-# Public compatibility fork; exact revision and Lean/Mathlib pins are unchanged.
+# Public compatibility fork; pinned alongside the Lean/Mathlib migration.
 # See docs/REPRODUCIBILITY.md for a credential-free checkout verification.
 [[require]]
 name = "quantumInfo"

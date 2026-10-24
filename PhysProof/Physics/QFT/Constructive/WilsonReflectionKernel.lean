@@ -72,7 +72,7 @@ theorem integrable_pairing [IsFiniteMeasure μ] [IsFiniteMeasure ν]
   apply Integrable.mono' (integrable_const (|C| * (|F| * |G|)))
     ((hc.comp measurable_fst).mul (hfm.mul hgm)).aestronglyMeasurable
   exact Filter.Eventually.of_forall fun p => by
-    simp only [Real.norm_eq_abs, abs_mul]
+    simp only [Pi.mul_apply, Function.comp_apply, Real.norm_eq_abs, abs_mul]
     exact mul_le_mul
       ((hC p.1).trans (le_abs_self C))
       (mul_le_mul ((hF p.1 p.2.1).trans (le_abs_self F))

@@ -168,9 +168,10 @@ def basisCode (n : ℕ) : Code n where
 theorem basisCode_error (n : ℕ) : averageError (basisCode n) = 0 := by
   have hdiag (a : Fin (2^n)) : (basisProjection a * basisProjection a).trace.re = 1 := by
     simp [basisProjection, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal]
-  simp only [averageError, basisCode, hdiag, Finset.sum_const, Finset.card_univ,
+  change 1 - (∑ a : Fin (2 ^ n),
+    (basisProjection a * basisProjection a).trace.re) / (2 ^ n : ℕ) = 0
+  simp only [hdiag, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     nsmul_eq_mul, mul_one]
-  erw [Fintype.card_fin]
   rw [div_self (by positivity), sub_self]
 
 theorem basisCode_rate {n : ℕ} (hn : 0 < n) :

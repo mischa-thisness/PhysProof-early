@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-24T00:37:50.917927+00:00",
+  "event": "lake update quantumInfo was accidentally invoked in the root worktree instead of the private preview while diagnostic build06 was running. It rewrote the manifest and checked out older inherited transitive dependency revisions.",
+  "root_manifest_temporary_sha256": "d2f873feaa32edf2776c01b438eacd7b0d0fc5ab09ab92292a034db7fd24cbda",
+  "root_manifest_restored_sha256": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+  "repaired_dependencies": [
+    {
+      "package": "plausible",
+      "temporary_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "restored_rev": "c2d7840c65673533e15b499f25beecdc6227f7d8"
+    },
+    {
+      "package": "LeanSearchClient",
+      "temporary_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "restored_rev": "9d39f9bb0c30aa2f6200808805ff16e6ce950890"
+    },
+    {
+      "package": "importGraph",
+      "temporary_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "restored_rev": "b3cc36c295aa5e3e3c0197b09a6556298e710447"
+    },
+    {
+      "package": "proofwidgets",
+      "temporary_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "restored_rev": "17137fad38a2cc782ff00b323a13c3a991d085ab"
+    },
+    {
+      "package": "aesop",
+      "temporary_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "restored_rev": "cbdde3aa2665915fb286c48bcd4cdf885c629511"
+    },
+    {
+      "package": "Qq",
+      "temporary_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "restored_rev": "6d26f8bb4b2bb78f929ad160feac508866821316"
+    },
+    {
+      "package": "batteries",
+      "temporary_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "restored_rev": "4453b52d2468f4c346a8711d728c0742e7483c9b"
+    },
+    {
+      "package": "Cli",
+      "temporary_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "restored_rev": "34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49"
+    }
+  ],
+  "effect_on_evidence": "Build06 is diagnostic only and will not be accepted as a frozen-input or final build. Its pending computation remains running. A later full wrapper build on the final composed sources and immutable source-bound certificate are required.",
+  "root_source_edit": "No project Lean source was modified by this update."
+}
