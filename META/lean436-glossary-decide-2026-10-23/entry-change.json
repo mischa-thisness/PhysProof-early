@@ -1,0 +1,97 @@
+{
+  "id": "tactic-decide",
+  "before": {
+    "id": "tactic-decide",
+    "title": "decide / native_decide",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The tactic decide proves a decidable proposition by reducing its decision procedure and supplying a proof checked by Lean’s kernel. native_decide uses compiled evaluation.</p>\n<p>In the project’s Lean 4.30.0-rc1 toolchain, native evaluation adds an axiom recording the successful Boolean computation. Inspect the exact declaration’s axiom closure when assessing that additional trust dependency.</p>\n<p>The distinction is between checking the computation inside the proof checker and accepting the result of an external computation as a new assumption.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Decide.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Elab/Tactic/Decide.lean",
+        "https://github.com/leanprover/lean4/blob/v4.30.0-rc1/src/Lean/Meta/Native.lean"
+      ],
+      "scope": "Replaced unrelated historical Brainfuck aside with the actual pinned implementation boundary.",
+      "schema_version": 2,
+      "content_sha256": "11407dd1e4879862e8f8283f77fccee2b379a53b3e0caf788864a2e23b00f9c8",
+      "receipt": {
+        "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/tactic-decide.json",
+        "sha256": "042f864770aead5a94d05c0a41977735b97bfa2db3eff383cf58fe8c798ee502"
+      },
+      "source_snapshots": []
+    },
+    "match_terms": [
+      "decide tactic"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Full definition, scope, example, analogy and visible illustration labels compared with the cited sources; Replaced unrelated historical Brainfuck aside with the actual pinned implementation boundary."
+    }
+  },
+  "after": {
+    "id": "tactic-decide",
+    "title": "decide / native_decide",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Ordinary decide proves a decidable proposition by reducing its decision procedure and supplying a proof checked by Lean’s kernel. native_decide uses compiled evaluation.</p>\n<p>In the project’s Lean 4.36.0-rc1 toolchain, native_decide compiles and evaluates a closed Boolean expression. When the result is true, Lean adds a generated axiom asserting that the expression equals true.</p>\n<p>The kernel checks the proof built from that axiom; it does not replay the native computation. The proof therefore also trusts the compiler and native evaluator. Inspect the exact declaration’s axiom closure to identify that additional trust dependency.</p>",
+    "review": {
+      "date": "2026-10-23",
+      "source_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+      "source": "https://github.com/leanprover/lean4/blob/c9afcddf514a6772bd4d649f7cfc04eff0b9f15e/src/Lean/Elab/Tactic/Decide.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/c9afcddf514a6772bd4d649f7cfc04eff0b9f15e/src/Lean/Meta/Native.lean",
+        "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Elab/Tactic/Decide.lean.txt",
+        "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Meta/Native.lean.txt",
+        "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.30.0-rc1/Lean/Meta/Native.lean.txt",
+        "lean-toolchain"
+      ],
+      "scope": "Only decide / native_decide: renewed against installed Lean 4.36.0-rc1 source; the generated-axiom trust mechanism is unchanged from the inspected 4.30.0-rc1 source.",
+      "schema_version": 2,
+      "content_sha256": "91b1d6f9ebaa8aeb1a60d8ca2ea95c202598c4abf54a1a3e1f433a71b655dcd6",
+      "receipt": {
+        "path": "META/lean436-glossary-decide-2026-10-23/tactic-decide-review.json",
+        "sha256": "c10576ed7558ce03d6223b98a331721a2ba13b8d0706369eb323dea9b3556726"
+      },
+      "source_snapshots": [
+        {
+          "path": "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Elab/Tactic/Decide.lean.txt",
+          "sha256": "6773f54ca73ee7405a91c5ffb3b827db4ecdbb22b28a494cf5e2fe8ac224c4b3"
+        },
+        {
+          "path": "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Meta/Native.lean.txt",
+          "sha256": "e1d0c6b5be42f492810a12281fc0d8ff4c981e421397c3ec00e165a255ed09c1"
+        },
+        {
+          "path": "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.30.0-rc1/Lean/Meta/Native.lean.txt",
+          "sha256": "397554d3596406078d060a4f69c9acc9cb31c73a6a1e8fc7cab98c79672ae70e"
+        },
+        {
+          "path": "lean-toolchain",
+          "sha256": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+        }
+      ]
+    },
+    "match_terms": [
+      "decide tactic"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-23",
+      "scope": "Only decide / native_decide: definition and trust qualifications checked against the installed pinned implementation; no other glossary entry recertified."
+    }
+  }
+}

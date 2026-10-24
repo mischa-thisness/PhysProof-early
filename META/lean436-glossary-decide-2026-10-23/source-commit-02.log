@@ -1,0 +1,39 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:30PM INF 0 commits scanned.
+7:30PM INF scanned ~3369066 bytes (3.37 MB) in 8.84s
+7:30PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,742,335 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+
+❌ COMMIT BLOCKED: dashboard esbuild build failed:
+
+       raise ValueError('Reviewed source changed: '+a['file'])
+   ValueError: Reviewed source changed: PhysProof/Targets/GridAreaLaw.lean
+   node:internal/errors:999
+     const err = new Error(message);
+   Error: Command failed: python3 /home/mischa/.codex/worktrees/lean436-glossary-decide/PhysProof/Papers/materials-technology/build.py
+       at genericNodeError (node:internal/errors:999:15)
+       at wrappedFn (node:internal/errors:544:14)
+       at checkExecSyncError (node:child_process:988:11)
+
+   Full log: /tmp/dash-build-precommit.sRWrtm.log
+   Bypass (NOT recommended): SKIP_DASHBOARD_CHECK=1 git commit ...

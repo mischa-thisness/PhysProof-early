@@ -1,0 +1,26 @@
+{
+  "dependency_revision": "45c70394f5b070ba54dafa242340964b0e32a1ea",
+  "source_commit": "ff018e2088cf6a181a572d2b86b6a287a7c2b76b",
+  "normal_commit_exit_code": 0,
+  "normal_hook_bypasses": [],
+  "incidental_generated_tracked_changes": [
+    {
+      "path": "dashboard/src/data/unified-validation.json",
+      "before_sha256": "fdfb7d63364a213dc846b0a758f6ebc8da3bade6ca06c465cd811b480d16d74a",
+      "after_sha256": "b33229e35a84ebcb41290a092109c6e59d12ee9cf148a0391628b047d2a3c577",
+      "before_bytes": 2825403,
+      "after_bytes": 2824671,
+      "baseline_clean": true,
+      "restored_from": "45c70394f5b070ba54dafa242340964b0e32a1ea"
+    }
+  ],
+  "restored_paths": [
+    "dashboard/src/data/unified-validation.json"
+  ],
+  "unowned_staged_paths": [],
+  "exact_patch": "dependency-hook-incidental.patch.gz",
+  "patch_sha256": "825ad467d4b4eebb3f39f8745a1cb1b30e3864577575bd5a230718a394c2bca2",
+  "compressed_patch_sha256": "e04c62c9f676e8478611ef9583959b55e9502077162fee10c46eb545e3e83488",
+  "source_commit_log": "source-commit-03.log",
+  "note": "Only the normal-hook-generated unified validation data was restored after exact accounting. No pre-existing foreign dirty data was present or restored."
+}
