@@ -367,7 +367,7 @@ theorem gapSearch_with_tiny (spectra : Finset FiniteSpectrum) (fuel : Nat)
   have h := search_preserves (gapProblem spectra fuel) tinyGapDetector rest hstart
   simp only [search, List.foldl_cons, gap_accepts_tiny spectra fuel hfuel]
   exact ⟨(gap_passes_iff spectra fuel _).mp h.1,
-    by simpa only [gapProblem, flatCount_tinyGapDetector] using h.2⟩
+    by simpa only [gapProblem, search, flatCount_tinyGapDetector] using h.2⟩
 
 /-- Domain broadening fails: any tape domain including `[2,1]` rejects
 unrestricted equivalence at every common fuel at least 1250. -/
