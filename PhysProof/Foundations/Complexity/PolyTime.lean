@@ -426,10 +426,10 @@ theorem constTrue_iter (l : List Bool) :
       (some ⟨some (), false, inStacks l⟩) = some ⟨none, false, outStacks⟩ := by
   induction l with
   | nil =>
-    rw [Function.iterate_succ_apply, flip_bind_some, constTrue_step_nil]
+    erw [Function.iterate_succ_apply, flip_bind_some, constTrue_step_nil]
     rfl
   | cons b l ih =>
-    rw [List.length_cons, Function.iterate_succ_apply, flip_bind_some, constTrue_step_cons]
+    erw [List.length_cons, Function.iterate_succ_apply, flip_bind_some, constTrue_step_cons]
     exact ih
 
 /-- Mathlib's initial configuration `Turing.initList` on input `l` is the
@@ -459,9 +459,8 @@ theorem haltList_constTrue :
 theorem map_refl_invFun_in (x : List Bool) :
     (List.map (Equiv.refl Bool).invFun x :
       List (constTrueMachine.Γ constTrueMachine.k₀)) = x := by
-  induction x with
-  | nil => rfl
-  | cons b l ih => rw [List.map_cons, ih]; rfl
+  change (List.map (id : Bool → Bool) x : List Bool) = x
+  exact List.map_id x
 
 /-- **The identity output alphabet, read at the output stack's element type.**
     The output-side twin of `map_refl_invFun_in`, for the single symbol `[true]`. -/

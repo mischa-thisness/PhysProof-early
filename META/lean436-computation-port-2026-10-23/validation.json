@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "base_commit": "de16dac79e3876c1a6b91b47fc38c55fcdfcf0ad",
+  "paths": {
+    "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean": {
+      "preserved_assertions": 4,
+      "sha256": "4a6a027cdb59a83ee3afcc526ae0645cf4ec1d4922a9c55f6f8c619ffad0e61a"
+    },
+    "PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean": {
+      "preserved_assertions": 4,
+      "sha256": "c7ed26cf3aa29d48e29f06f6c29bbeec2d9f2cb5fd7405944ebe344f40bb7a8c"
+    },
+    "PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean": {
+      "preserved_assertions": 3,
+      "sha256": "5cd9204697559871dc5431651b5225173681f0cd8f015266d9cf1cecc4f00044"
+    },
+    "PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean": {
+      "preserved_assertions": 2,
+      "sha256": "1ae0e2d32cd7c76e75106ea5ca1ebc4134f3a53da4ef7d73f3ed626acae07762"
+    },
+    "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean": {
+      "preserved_assertions": 0,
+      "sha256": "6b75e152b2d1f443fac7b00881e2a397e6192c06e5bf89ef8ace1cd7783e8def"
+    },
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean": {
+      "preserved_assertions": 2,
+      "sha256": "7c365c61af493126c50144bdb8a1ed30f9c07b358e3e2c7e755e2ba82598d126"
+    },
+    "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean": {
+      "preserved_assertions": 2,
+      "sha256": "4b0abdc89ab3df215bf6b69b51c9075af370169088f9f0580fd95c95843775e9"
+    },
+    "PhysProof/Foundations/Complexity/FiniteAlphabet.lean": {
+      "preserved_assertions": 6,
+      "sha256": "8719a7cc10ec51ee456d13e2f65167648b7931d9aa428039acadb31503ec6ba4"
+    },
+    "PhysProof/Foundations/Complexity/FiniteComposition.lean": {
+      "preserved_assertions": 1,
+      "sha256": "0ae511ef53b0501c93c15d2273a55056293410c6a5576db73bf10d222e37c4a0"
+    },
+    "PhysProof/Foundations/Complexity/PolyTime.lean": {
+      "preserved_assertions": 44,
+      "sha256": "5ae67fd881f24c3e6673c1fe5371a887479018e95359d6c33c475feb9cd1438f"
+    },
+    "PhysProof/Foundations/Complexity/RandomSAT.lean": {
+      "preserved_assertions": 56,
+      "sha256": "895f9c9c544d15410ea942ba8259bbe4bc80fea0542b72d9c7c3b2e1ff0a7f3e"
+    },
+    "PhysProof/Foundations/Computability/CounterUniversality/RecursiveEnumeration.lean": {
+      "preserved_assertions": 0,
+      "sha256": "16cd3d41f8c48583e5ed0f1b747547269c7ea0d8cac2b7330260390e77c4abe6"
+    },
+    "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean": {
+      "preserved_assertions": 6,
+      "sha256": "e1b6585d2bb7ea9dec4c012e5e0d32d1a50dd5e378b06c7cf848f48d837d55e3"
+    },
+    "PhysProof/Foundations/ComputableAnalysis/EncodedIntegerRational.lean": {
+      "preserved_assertions": 23,
+      "sha256": "92adae1a9826ad93a5d71ef34aec129d78026be011c2aa087213045a5a036e12"
+    }
+  },
+  "effective_config_sha256": {
+    "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d"
+  },
+  "cache_reuse": {
+    "source": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof/.lake",
+    "method": "private cp --reflink=auto -a; no shared writable symlinks",
+    "project_artifact_files_copied": 2605,
+    "excluded_project_artifacts": "GapCorrectnessStructureNative*, *.log, *.tmp, *.lock and log/logs directories"
+  },
+  "validation": {
+    "combined14_build_exit": 0,
+    "toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "preserved_declarations_and_statements": true,
+    "new_sorry_or_axioms": false,
+    "global_transparency_compatibility_options": false,
+    "full_project_build": false,
+    "strict_multikernel_certificate": false,
+    "final_build_log": "build07-all14.log",
+    "final_build_jobs": 6607
+  },
+  "log_sha256": {
+    "build01.log": "a6c1ad826e1bdfea32f2010dffc43aad8d914973e25d33d6c92383b76fd50326",
+    "build02.log": "aff35d4b4796f422522e381bd02ba243cf81cfc573970b28c62ddca3dbb3297a",
+    "build03.log": "fd8e69a43cece0716794ff47eede1702f0c18f66789e16bbe7303e3f80e7884a",
+    "build04.log": "a2bc49be577c444e78794e9110fe696519329e0ac092cfdcaadbaff331d7b9af",
+    "build05.log": "00029f0880ef3e1b38480db8e3d40f1ad54f77cc53fe61a778b1b2ce234d009f",
+    "build06-all14.log": "3c80985906b70a6ef1561ea49a15f0781c17c4055bbb4df6a5a9c3151c032d77",
+    "build07-all14.log": "3d1a31a339fdd40793d8b95aa1571a80b003a83194d4443bed2999de239a232d"
+  }
+}

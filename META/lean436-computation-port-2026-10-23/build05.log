@@ -1,0 +1,160 @@
+⚠ [6306/6337] Replayed PhysProof.Foundations.Complexity.CookLevin.Model
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6307/6337] Ran PhysProof.Foundations.Complexity.CookLevin.Model:irArts
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6320/6337] Replayed PhysProof.Foundations.Complexity.FiniteMachineTrace
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:12:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.Complexity.Binary`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:20: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:37: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:43:35: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:76:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n x =>
+    simpa only [Polynomial.eval_monomial] using
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [6321/6337] Ran PhysProof.Foundations.Complexity.FiniteMachineTrace:irArts
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6324/6337] Replayed PhysProof.Foundations.Complexity.CookLevin.Encoding
+warning: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}
+  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :
+  x = y ∧ u = v
+⚠ [6326/6337] Replayed PhysProof.Foundations.Complexity.CookLevin.CertificatePadding
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:41:6: `rcases h with ⟨rfl, rfl⟩`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:42:6: `rw [readHeader_sound bits n rest he]`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:100:0: PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope (bound : ℕ) (accepts : List Bool → Prop) :
+  (∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔
+    ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate
+⚠ [6328/6337] Replayed PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives
+warning: PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin.Machines`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [6330/6337] Replayed PhysProof.Foundations.Complexity.CookLevin.StackMachines
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:9:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin.Machines`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:189:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:215:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:216:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:240:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean:374:0: PhysProof.CookLevin.Machines.MachineCopy.copyInTime {K Λ σ β : Type} [DecidableEq K] (source destination scratch : K)
+  (sourceDestination : source ≠ destination) (sourceScratch : source ≠ scratch)
+  (destinationScratch : destination ≠ scratch) (fallback : β) (firstLabel secondLabel : Λ) (exit : Option Λ)
+  (program : Λ → TM2.Stmt (MachineCopy.Alphabet β) Λ (σ × Option β))
+  (atFirst : program firstLabel = MachineTransfer.loopAt source scratch id fallback firstLabel (some secondLabel))
+  (atSecond : program secondLabel = MachineCopy.forkLoop scratch source destination fallback secondLabel exit)
+  (base : K → List β) (scratchEmpty : base scratch = []) (ambient : σ) (register : Option β) :
+  StateTransition.EvalsToInTime (TM2.step program) { l := some firstLabel, var := (ambient, register), stk := base }
+    (some
+      { l := exit, var := (ambient, none), stk := Function.update base destination (base source ++ base destination) })
+    (2 * ((base source).length + 1))
+⚠ [6331/6337] Built PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine (10s)
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:316:0: PhysProof.CookLevin.Machines.FrameValidityMachine.validTrace (word rest : List Bool) :
+  Trace machine.step ((pairBits (word, rest)).length + 3) (initList machine (pairBits (word, rest)))
+    (haltList machine [true])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:317:0: PhysProof.CookLevin.Machines.FrameValidityMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 3,
+    Trace machine.step steps (initList machine bits) (haltList machine [(unpairBits bits).isSome])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:318:0: PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id (fun b ↦ [b]) fun bits ↦ (unpairBits bits).isSome
+ℹ [6334/6337] Built PhysProof.Foundations.Complexity.CookLevin.PaddingMachine (10s)
+info: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:298:0: PhysProof.CookLevin.Machines.PaddingMachine.paddingTrace (bound : ℕ) (certificate : List Bool) :
+  Trace machine.step (bound + 3 * certificate.length + (bound - certificate.length) + 5)
+    (initList machine (inputBits (bound, certificate))) (haltList machine (CertificatePadding.pad bound certificate))
+info: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:299:0: PhysProof.CookLevin.Machines.PaddingMachine.computableInPolyTime :
+  TM2ComputableInPolyTime inputBits id fun p ↦ CertificatePadding.pad p.1 p.2
+⚠ [6336/6337] Built PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine (2.6s)
+warning: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:180:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :
+  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))
+    (cfg none certificate [] word [])
+Build completed successfully (6337 jobs).

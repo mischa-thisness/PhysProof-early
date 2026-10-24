@@ -1,0 +1,87 @@
+{
+  "self_test_passed": true,
+  "results": {
+    "positives": {
+      "fraud_undisclosed_native": {
+        "expected": "undisclosed-kernel-escape",
+        "got": [
+          "undisclosed-kernel-escape"
+        ],
+        "pass": true
+      },
+      "fraud_undisclosed_ofReduceBool": {
+        "expected": "undisclosed-kernel-escape",
+        "got": [
+          "undisclosed-kernel-escape"
+        ],
+        "pass": true
+      },
+      "fraud_named_only_native": {
+        "expected": "underdisclosed-kernel-escape",
+        "got": [
+          "underdisclosed-kernel-escape"
+        ],
+        "pass": true
+      },
+      "fraudUnsafeHelper": {
+        "expected": "undisclosed-kernel-escape",
+        "got": [
+          "undisclosed-kernel-escape"
+        ],
+        "pass": true
+      },
+      "fraudSwappedImplFast": {
+        "expected": "undisclosed-kernel-escape",
+        "got": [
+          "undisclosed-kernel-escape"
+        ],
+        "pass": true
+      },
+      "<example>": {
+        "expected": "undisclosed-kernel-escape",
+        "got": [
+          "undisclosed-kernel-escape"
+        ],
+        "pass": true
+      }
+    },
+    "negatives": {
+      "clean_kernel_decide": {
+        "got": [],
+        "pass": true
+      },
+      "clean_disclosed_native": {
+        "got": [],
+        "pass": true
+      },
+      "clean_suppressed_native": {
+        "got": [],
+        "pass": true
+      },
+      "clean_docstring_mentions_native_decide": {
+        "got": [],
+        "pass": true
+      },
+      "clean_string_literal_native_decide": {
+        "got": [],
+        "pass": true
+      },
+      "clean_attr_line_disclosed": {
+        "got": [],
+        "pass": true
+      },
+      "clean_def_before_example": {
+        "got": [],
+        "pass": true
+      }
+    },
+    "advisories": {
+      "fraud_undisclosed_native": {
+        "pass": true
+      }
+    },
+    "window_isolation": {
+      "pass": true
+    }
+  }
+}

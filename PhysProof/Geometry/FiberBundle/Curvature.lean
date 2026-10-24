@@ -2291,6 +2291,8 @@ theorem gellMannMatrix_I_smul_skewHermitian (a : Fin 8) :
     (ext i j; fin_cases i <;> fin_cases j <;>
       simp [gellMannMatrix, Matrix.conjTranspose_apply])
 
+attribute [local instance] LieRing.ofAssociativeRing
+
 /-- **The `3 × 3` complex matrices form a Lie algebra over ℝ** under the
     commutator `⁅A, B⁆ = A * B - B * A`. The Jacobi identity is inherited from
     Mathlib's `LieAlgebra.ofAssociativeAlgebra` — no `8⁴`-case exhaustion. This
@@ -2637,7 +2639,7 @@ theorem gellMann_satisfiesJacobi : SatisfiesJacobi gellMann := by
                        + gellMann a p i * gellMann p j k
                        + gellMann a p j * gellMann p k i) : ℝ) : ℂ) = 0 := by
     push_cast
-    convert hC using 1
+    simpa only [jacSumC] using hC
   exact_mod_cast hReal
 
 /-- **`su(3)` as a valid structure-constant table** — the Gell-Mann table
