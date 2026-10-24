@@ -1,0 +1,26 @@
+[
+  {
+    "case": "missing-private",
+    "exit_code": 1,
+    "expected_diagnostic": "missing module part",
+    "passed": true
+  },
+  {
+    "case": "missing-server",
+    "exit_code": 1,
+    "expected_diagnostic": "missing module part",
+    "passed": true
+  },
+  {
+    "case": "missing-server-private",
+    "exit_code": 1,
+    "expected_diagnostic": "missing module part",
+    "passed": true
+  },
+  {
+    "case": "corrupt-unused-private-proof-with-local-checker-shadow",
+    "exit_code": 1,
+    "expected_diagnostic": "while replaying declaration",
+    "passed": true
+  }
+]

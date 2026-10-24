@@ -45,6 +45,31 @@ theorem ref3 : True := Fixture.foo._native.bv_decide.ax_2
 """
         self.assertEqual([s["kind"] for s in sites(source)], ["native_axiom"] * 3)
 
+    def test_mixed_and_direct_literal_configuration_items(self):
+        forms = [
+            "decide (native := true)",
+            "decide +revert (config := { native := true })",
+            "decide (config := { revert := true }) +native",
+            "decide (revert := (true)) (native := true)",
+            "decide (native := (true))",
+            "decide (config := { native := (true) })",
+            "decide (config := ({ native := true }))",
+            "decide\n  (revert := true)\n  (config := { native := true })",
+        ]
+        for form in forms:
+            with self.subTest(form=form):
+                actual = sites("theorem configured : 1 = 1 := by " + form + "\n")
+                self.assertEqual([(s["decl"], s["kind"], s["line"]) for s in actual],
+                                 [("configured", "native_decide", 1)])
+
+    def test_false_and_unrelated_items_do_not_request_native(self):
+        for form in ["decide (native := false)", "decide (native := ((false)))", "decide -native +kernel",
+                     "decide (config := { native := false }) +revert",
+                     "decide (revert := true)"]:
+            with self.subTest(form=form):
+                self.assertEqual(sites("theorem pure : 1 = 1 := by " + form), [])
+        self.assertEqual(sites("theorem pure : 1 = 1 := by decide\ndef later := true + native"), [])
+
     def test_plain_decide_prose_and_strings_are_negative_controls(self):
         source = '''/- Outer /- nested -/ `native_decide` and `bv_decide` -/
 theorem pure : 1 = 1 := by decide

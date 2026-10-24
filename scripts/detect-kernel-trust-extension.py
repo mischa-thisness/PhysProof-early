@@ -278,12 +278,65 @@ ATTR_ONLY_LINE_RE = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t]*)+$")
 # ---------------------------------------------------------------------------
 # Names in printed axiom sets must not be counted as tactic calls. A native
 # declaration can have a private prefix and a fresh-name numeric suffix.
-NATIVE_DECIDE_PATTERN = (
-    r"(?<![\w.'])native_decide(?![\w.'])"
-    r"|(?<![\w.'])decide\b(?:\s+[+-][A-Za-z_]\w*)*\s+\+native\b"
-    r"|(?<![\w.'])decide\s*\(\s*config\s*:=\s*\{"
-    r"[^{}]*\bnative\s*:=\s*true\b[^{}]*\}\s*\)"
-)
+NATIVE_DECIDE_PATTERN = r"(?<![\w.'])native_decide(?![\w.'])"
+DECIDE_PATTERN = re.compile(r"(?<![\w.'])decide(?![\w.'])")
+
+
+def strip_outer_parens(value):
+    """Remove only balanced parentheses enclosing the entire expression."""
+    while value.startswith("(") and value.endswith(")"):
+        depth = 0
+        for index, char in enumerate(value):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+            if depth == 0 and index < len(value) - 1:
+                return value
+        if depth:
+            return value
+        value = value[1:-1].strip()
+    return value
+
+
+def decide_native_sites(code):
+    """Recognize literal native requests across Lean's mixed optConfig items.
+
+    Balanced item boundaries keep nested term parentheses from ending a config
+    early. Computed configurations are not evaluated; even a later override can
+    make a reported literal request avoid native evaluation in the final proof.
+    """
+    for match in DECIDE_PATTERN.finditer(code):
+        pos = match.end()
+        native = False
+        while True:
+            pos += len(code[pos:]) - len(code[pos:].lstrip())
+            flag = re.match(r"([+-])([A-Za-z_]\w*)", code[pos:])
+            if flag:
+                native |= flag.groups() == ("+", "native")
+                pos += flag.end()
+                continue
+            item = re.match(r"\(\s*([A-Za-z_]\w*)\s*:=", code[pos:])
+            if item is None:
+                break
+            end, depth = pos + item.end(), 1
+            while end < len(code) and depth:
+                if code[end] == "(":
+                    depth += 1
+                elif code[end] == ")":
+                    depth -= 1
+                end += 1
+            if depth:
+                break
+            value = strip_outer_parens(code[pos + item.end():end - 1].strip())
+            native |= item[1] == "native" and value == "true"
+            native |= (item[1] == "config" and value.startswith("{") and value.endswith("}")
+                       and re.search(r"\bnative\s*:=\s*(?:\(\s*)*true\b", value) is not None)
+            pos = end
+        if native:
+            yield match.start(), code[match.start():pos].rstrip()
+
+
 GENERATED_NATIVE_AXIOM_PATTERN = (
     r"(?<![\w.'])[\w][\w.']*\._native\.[\w.']+\.ax(?:_\d+)*(?![\w.'])"
 )
@@ -764,6 +817,9 @@ def scan_file(fp, root, raw, code, prose):
         for match in spec["pattern"].finditer(code):
             lineno = code.count("\n", 0, match.start()) + 1
             matches_by_line.setdefault(lineno, {}).setdefault(kind, match.group(0))
+    for start, syntax in decide_native_sites(code):
+        lineno = code.count("\n", 0, start) + 1
+        matches_by_line.setdefault(lineno, {}).setdefault("native_decide", syntax)
     sites = []
     for lineno, line in enumerate(code_lines, 1):
         matched = list(matches_by_line.get(lineno, {}).items())

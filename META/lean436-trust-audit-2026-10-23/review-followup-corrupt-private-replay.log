@@ -1,0 +1,11 @@
+============================================================
+  Environment Replay (lean4checker)
+============================================================
+
+  !! ERRORS DETECTED (2):
+
+    error: bundled replay helper failed (exit 1)
+    {"caption":"","data":"{\"replayed\":\"PhysProof\"}\n","endPos":{"column":5,"line":71},"fileName":"/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/scripts/EnvcheckCoverage.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":71},"severity":"information"}
+    {"caption":"","data":"while replaying declaration '_private.PhysProof.Corrupt.0.brokenPrivate':\n(kernel) declaration type mismatch, '_private.PhysProof.Corrupt.0.brokenPrivate' has type\n  Prop\nbut it is expected to have type\n  False","endPos":{"column":5,"line":71},"fileName":"/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/scripts/EnvcheckCoverage.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":71},"severity":"error"}
+
+Replaying PhysProof environment through bundled kernel checker (timeout 120s)...

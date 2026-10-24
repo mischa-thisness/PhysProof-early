@@ -8,7 +8,8 @@
 # Prefer the bundled LeanChecker.replayFromImports implementation, invoked by
 # a small adapter for bounded exact-module replay including private module data
 # and orphan project artifacts. Imported environments are trusted; project/native
-# axioms are permitted. This is not strict multi-kernel certification.
+# axioms are permitted; unsafe/partial constants are skipped by upstream replay.
+# This is not strict multi-kernel certification.
 # Older toolchains without leanchecker retain the pinned helper fallback.
 #
 # ── Cost, and the three guards added in s803 ─────────────────────────
@@ -162,7 +163,7 @@ def metadata(path):
 def walk_error(error):
     raise error
 
-record(["envcheck-fingerprint-v4-bundled-coverage", sys.argv[2], sys.argv[3]])
+record(["envcheck-fingerprint-v5-bundled-complete-parts", sys.argv[2], sys.argv[3]])
 record(["checker_revision", sys.argv[4]])
 checker = Path(sys.argv[1])
 def file_hash(path):
@@ -180,7 +181,7 @@ if sys.argv[3] == "bundled":
     for path in sorted(runtime.glob("*.so*")) + sorted(runtime.glob("*.dylib")):
         record(["runtime", str(path.resolve()), file_hash(path)])
     for module in ["LeanChecker", "Lean/Replay"]:
-        for suffix in [".olean", ".olean.server", ".olean.private", ".ir"]:
+        for suffix in [".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"]:
             path = runtime / (module + suffix)
             if path.is_file():
                 record(["checker_library", str(path.resolve()), file_hash(path)])
@@ -443,6 +444,18 @@ import subprocess
 import sys
 
 checker, lean, helper, input_fingerprint = sys.argv[1:]
+toolchain_lib = Path(lean).resolve().parent.parent / "lib/lean"
+checker_libraries = {}
+for name in ["LeanChecker", "Lean/Replay"]:
+    path = toolchain_lib / (name + ".olean")
+    checker_libraries[name] = {"path": str(path.resolve()),
+                               "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+# Lean normally puts LEAN_PATH before its built-in library. Keep every bundled
+# helper import ahead of project/dependency paths, including during elaboration
+# of the adapter, before its own runtime identity checks can execute.
+helper_env = {**os.environ,
+              "LEAN_PATH": os.pathsep.join([str(toolchain_lib), os.environ.get("LEAN_PATH", "")]),
+              "PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB": str(toolchain_lib)}
 root = Path(".lake/build/lib/lean").resolve()
 paths = [root / "PhysProof.olean", *sorted((root / "PhysProof").rglob("*.olean"))]
 if not paths[0].is_file():
@@ -463,7 +476,7 @@ def invoke_helper(action):
     if module_list.read_text() != module_list_text:
         raise SystemExit("error: replay module list changed before helper invocation")
     result = subprocess.run([lean, "--json", helper], text=True, capture_output=True,
-                            env={**os.environ, "PHYSPROOF_ENVCHECK_ACTION": action,
+                            env={**helper_env, "PHYSPROOF_ENVCHECK_ACTION": action,
                                  "PHYSPROOF_ENVCHECK_MODULE_LIST": str(module_list.resolve())})
     if module_list.read_text() != module_list_text:
         raise SystemExit("error: replay module list changed during helper invocation")
@@ -482,10 +495,23 @@ def invoke_helper(action):
 headers = invoke_helper("headers")
 graph = {}
 all_imports = {}
+module_parts = {}
 for row in headers:
     name = row["module"]
     if name not in modules or name in graph or Path(row["path"]).resolve() != modules[name]:
         raise SystemExit(f"error: duplicate, unknown or shadowed module header: {name}")
+    is_module = row.get("is_module")
+    if type(is_module) is not bool:
+        raise SystemExit(f"error: missing module-system flag for {name}")
+    expected_parts = [modules[name]]
+    if is_module:
+        expected_parts += [Path(str(modules[name]) + suffix) for suffix in [".server", ".private"]]
+    parts = row.get("parts")
+    if not isinstance(parts, list) or not all(isinstance(path, str) for path in parts):
+        raise SystemExit(f"error: invalid module parts for {name}")
+    if [Path(path).resolve() for path in parts] != expected_parts or not all(path.is_file() for path in expected_parts):
+        raise SystemExit(f"error: incomplete or mismatched module parts for {name}")
+    module_parts[name] = {"is_module": is_module, "parts": [str(path) for path in expected_parts]}
     imports = row["imports"]
     if not isinstance(imports, list) or not all(isinstance(i, str) for i in imports):
         raise SystemExit(f"error: invalid imports for {name}")
@@ -500,14 +526,16 @@ receipt = {"schema_version": 1, "mode": "bundled-project-module-replay",
            "input_fingerprint": input_fingerprint, "modules": sorted(modules),
            "module_list_sha256": module_list_hash, "actions": ["headers", "replay"],
            "covered_module_count": len(modules), "compiled_imports": all_imports,
+           "module_parts": module_parts, "checker_libraries": checker_libraries,
            "completed_modules": [], "completed": False, "workers": 1,
            "checker_path": str(Path(checker).resolve()),
            "checker_sha256": hashlib.sha256(Path(checker).read_bytes()).hexdigest(),
            "checker_entrypoint": "LeanChecker.replayFromImports",
            "adapter_path": str(Path(helper).resolve()),
            "adapter_sha256": hashlib.sha256(Path(helper).read_bytes()).hexdigest(),
-           "claim": "Project declarations replayed against trusted imported environments; "
-                    "project/native axioms permitted; not strict multi-kernel certification"}
+           "claim": "Safe non-partial project declarations replayed against trusted imported environments; "
+                    "unsafe/partial constants skipped; project/native axioms permitted; "
+                    "not strict multi-kernel certification"}
 receipt_path = Path(".lake/envcheck-coverage.json")
 def save():
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
@@ -618,10 +646,11 @@ echo "============================================================"
 echo ""
 
 if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
-    echo "  CLEAN — selected project declarations accepted by Lean's kernel."
+    echo "  CLEAN — selected safe non-partial project declarations accepted by Lean's kernel."
     echo "  $DECL_COUNT"
     if [ "$CHECKER_MODE" = bundled ]; then
         echo "  Imported environments remain trusted; project/native axioms are permitted."
+        echo "  Upstream replay skips unsafe and partial constants."
         echo "  Coverage receipt: .lake/envcheck-coverage.json (not strict multi-kernel certification)."
     fi
     if $TREE_MOVED; then
