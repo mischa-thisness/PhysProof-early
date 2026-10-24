@@ -1,0 +1,307 @@
+{
+  "reviewer": "/root/kernel_semantics/scalarfield_lean436",
+  "review_type": "independent source review; parent build receipt separately inspected",
+  "recorded_at": "2026-10-24T02:23:32.191477+00:00",
+  "reviewed_root": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "reviewed_base": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+  "root_head_after_review": "cd36bf5504bd495661f5f549bf323a9ec52e9e35",
+  "root_head_advanced_during_review_but_reviewed_base_blobs_unchanged": true,
+  "result": "No actionable source-review blockers",
+  "source_files": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/PathReparameterization.lean",
+      "before_sha256": "0c3f4eb7278155c5b9bcbb6946fcbda41a83697ef12cd9f429614e681b99b4fa",
+      "after_sha256": "e60c637d31f57a45761768ba3c341770c498de484ea26925024bcd3f0d30e5df",
+      "matches_root_build50_inputs": true,
+      "base_blob_unchanged_at_later_root_head": true,
+      "declarations": 17,
+      "theorem_lemma_examples": 12,
+      "guard_count": 9,
+      "pure_kernel_guards": 9,
+      "no_sorry_guards": 0,
+      "header_changes": [],
+      "controls_unchanged_excluding_intentional_nolint_removal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "opaque": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "opaque": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "declared_axiom_names": [],
+      "exception_registration_changes": [],
+      "other_nonproof_declarations": 5,
+      "other_nonproof_declarations_unchanged": true
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/NormedBaseFrame.lean",
+      "before_sha256": "7609c031ecba5886e0fa79c5f05b6c1f8b4b676afe34b3e16f6ce5d7579756a6",
+      "after_sha256": "42cac4aade1b5df5616a50bac15ec07d8511b7150773d8f53e8c1d6761aa5f29",
+      "matches_root_build50_inputs": true,
+      "base_blob_unchanged_at_later_root_head": true,
+      "declarations": 27,
+      "theorem_lemma_examples": 18,
+      "guard_count": 13,
+      "pure_kernel_guards": 13,
+      "no_sorry_guards": 0,
+      "header_changes": [],
+      "controls_unchanged_excluding_intentional_nolint_removal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "opaque": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "opaque": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "declared_axiom_names": [],
+      "exception_registration_changes": [],
+      "other_nonproof_declarations": 9,
+      "other_nonproof_declarations_unchanged": true
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "before_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "after_sha256": "6f25902d8bf274da95fe8d40c0519a937a451c3d1e13374c716a6cdd652f04bc",
+      "matches_root_build50_inputs": true,
+      "base_blob_unchanged_at_later_root_head": true,
+      "declarations": 109,
+      "theorem_lemma_examples": 86,
+      "guard_count": 48,
+      "pure_kernel_guards": 33,
+      "no_sorry_guards": 15,
+      "header_changes": [
+        {
+          "index": 85,
+          "old_kind": "instance",
+          "new_kind": "def",
+          "name": "instCompactSimpleLieGroupSU",
+          "old_header": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n)",
+          "new_header": "def instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n)"
+        },
+        {
+          "index": 91,
+          "old_kind": "instance",
+          "new_kind": "def",
+          "name": "SOSimple",
+          "old_header": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n)",
+          "new_header": "def SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n)"
+        }
+      ],
+      "controls_unchanged_excluding_intentional_nolint_removal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 5,
+        "unsafe": 0,
+        "opaque": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 5,
+        "unsafe": 0,
+        "opaque": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "declared_axiom_names": [
+        "instCompactSimpleLieGroupG\u2082",
+        "E\u2088",
+        "instTopologicalSpaceE\u2088",
+        "instGroupE\u2088",
+        "instCompactSimpleLieGroupE\u2088"
+      ],
+      "exception_registration_changes": [
+        {
+          "name": "instCompactSimpleLieGroupSU",
+          "exact_name_type_body_preserved_after_kind_normalization": true,
+          "intentional_api_change": "Remove automatic instance registration and corresponding nolint impossibleInstance suppression; bounds remain explicit."
+        },
+        {
+          "name": "SOSimple",
+          "exact_name_type_body_preserved_after_kind_normalization": true,
+          "intentional_api_change": "Remove automatic instance registration and corresponding nolint impossibleInstance suppression; bounds remain explicit."
+        }
+      ],
+      "other_nonproof_declarations": 21,
+      "other_nonproof_declarations_unchanged": true
+    }
+  ],
+  "named_executable_callers": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3548,
+      "code": "SOSimple 5 (by omega) (by decide)",
+      "file_sha256": "6f25902d8bf274da95fe8d40c0519a937a451c3d1e13374c716a6cdd652f04bc",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3552,
+      "code": "SOSimple 6 (by omega) (by decide)",
+      "file_sha256": "6f25902d8bf274da95fe8d40c0519a937a451c3d1e13374c716a6cdd652f04bc",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3664,
+      "code": "instCompactSimpleLieGroupSU 3 (by omega)",
+      "file_sha256": "6f25902d8bf274da95fe8d40c0519a937a451c3d1e13374c716a6cdd652f04bc",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 713,
+      "code": "apply (instCompactSimpleLieGroupSU 5 (by decide)).non_abelian",
+      "file_sha256": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 740,
+      "code": "rcases (instCompactSimpleLieGroupSU 5 (by decide)).simple",
+      "file_sha256": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 763,
+      "code": "(instCompactSimpleLieGroupSU 5 (by decide)).noSmallSubgroups",
+      "file_sha256": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Targets/GrandUnification.lean",
+      "line": 215,
+      "code": "have hna := (instCompactSimpleLieGroupSU n hn).non_abelian",
+      "file_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Targets/GrandUnification.lean",
+      "line": 221,
+      "code": "have hsimple := (instCompactSimpleLieGroupSU n hn).simple",
+      "file_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+      "matches_root_build50_input": true
+    },
+    {
+      "path": "PhysProof/Targets/GrandUnification.lean",
+      "line": 259,
+      "code": "have hns := (instCompactSimpleLieGroupSU n hn).noSmallSubgroups",
+      "file_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+      "matches_root_build50_input": true
+    }
+  ],
+  "named_executable_caller_count": 9,
+  "installed_source_references": [
+    {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/src/lean/Lean/Meta/Instances.lean",
+      "lines": [
+        238,
+        269
+      ],
+      "claim": "checkImpossibleInstance rejects non-instance explicit arguments absent from the return type and instance-implicit argument dependencies.",
+      "sha256": "783fae34860bb910864a376e64cb7c7fc8bebecc126130f851324bcb005d930f"
+    },
+    {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/src/lean/Lean/Meta/Instances.lean",
+      "lines": [
+        284,
+        305
+      ],
+      "claim": "addInstance invokes the core check before registering the declaration; nolint impossibleInstance does not bypass this check.",
+      "sha256": "783fae34860bb910864a376e64cb7c7fc8bebecc126130f851324bcb005d930f"
+    },
+    {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/src/lean/Lean/Meta/Instances.lean",
+      "lines": [
+        343,
+        350
+      ],
+      "claim": "The builtin instance attribute invokes addInstance.",
+      "sha256": "783fae34860bb910864a376e64cb7c7fc8bebecc126130f851324bcb005d930f"
+    },
+    {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/src/lean/Lean/Elab/MutualDef.lean",
+      "lines": [
+        1228,
+        1234
+      ],
+      "claim": "The ordinary instance command automatically sets instanceReducible only for non-Prop data instances.",
+      "sha256": "4a7931aa49ff563b97d5a062bb3e8202c56f411cec97b456e5ffe734e6afbce8"
+    },
+    {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/src/lean/Lean/ReducibilityAttrs.lean",
+      "lines": [
+        82,
+        91
+      ],
+      "claim": "Absent a reducibility override, getReducibilityStatusCore defaults to semireducible.",
+      "sha256": "fd4056f6a6209e14e8013f64e8e513e896bf9e0c02111c3df26b284989847803"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "lines": [
+        237,
+        269
+      ],
+      "claim": "CompactSimpleLieGroup is Prop-valued; the data-instance-only reducibility rule does not apply to these constructors.",
+      "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+    }
+  ],
+  "build_attribution": {
+    "executor": "root combined-worktree agent; not this reviewer",
+    "scope": "cached local wrapper build",
+    "receipt_path": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build50-geometry-followers-command.json",
+    "receipt_sha256": "ab0b81017ce99a272714485efa6d8198af50c7f8bc91b2520e97d3482222bcf7",
+    "log_path": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build50-geometry-followers.log",
+    "log_sha256": "bbd8fb642620fa3eda4e55f42acfc471cd08940ce744491f95723fdd85fabeb3",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Geometry.FiberBundle.PathReparameterization",
+      "PhysProof.Geometry.FiberBundle.NormedBaseFrame",
+      "PhysProof.Algebra.LieGroup.SOConnectivity"
+    ],
+    "head_before": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+    "head_after": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+    "exit_code": 0,
+    "jobs": 18209,
+    "elapsed_seconds": 131.121,
+    "inputs_unchanged": true,
+    "hashed_inputs": 913,
+    "all_three_reviewed_hashes_match_before_and_after_inputs": true
+  },
+  "limits": [
+    "No build or proof probe was launched by the independent reviewer.",
+    "This source review checks changed proofs, declaration interfaces, preserved local assumptions, guards, and explicit caller sites. It does not recompute transitive axiom closures or perform independent verified-kernel replay.",
+    "Root build50 covers the three listed targets; full downstream integration/build and publication remain separate."
+  ],
+  "prior_worker_source_submission": "f5e0c1e5d5717e2ea0c8e1e1091bb74a5e0772c1",
+  "followup_scope": "Evidence-only append within existing owned META; prior SignDefect source and submission evidence are unchanged.",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1"
+}
