@@ -8,6 +8,7 @@ import random
 import struct
 import sys
 import unittest
+from unittest.mock import patch
 import zlib
 
 SCRIPTS = Path(__file__).resolve().parents[1]
@@ -135,6 +136,67 @@ class AtlasCompressionTests(unittest.TestCase):
 
     def test_existing_transport_budget_is_preserved(self):
         self.assertEqual(atlas.GZ_BUDGET, 768 * 1024)
+
+    def test_optional_tool_absent_never_runs_a_subprocess(self):
+        with patch.object(atlas.os.path, "isfile", return_value=False), \
+                patch.object(atlas.subprocess, "run") as run:
+            self.assertIsNone(atlas._optional_zopfli_gzip(self.fixture))
+            run.assert_not_called()
+
+    def optional_result(self, packed, returncode=0):
+        result = atlas.subprocess.CompletedProcess([], returncode, packed)
+        with patch.object(atlas.os.path, "isfile", return_value=True), \
+                patch.object(atlas.os, "access", return_value=True), \
+                patch.object(atlas.subprocess, "run", return_value=result) as run:
+            actual = atlas._optional_zopfli_gzip(self.fixture)
+            self.assertEqual(run.call_args.kwargs["input"], self.fixture)
+            self.assertEqual(run.call_args.kwargs["timeout"], 120)
+            return actual
+
+    def test_optional_tool_normalizes_header_and_preserves_payload(self):
+        packed = gzip.compress(self.fixture, mtime=123)
+        actual = self.optional_result(packed)
+        self.assertIsNotNone(actual)
+        self.assertEqual(gzip.decompress(actual), self.fixture)
+        self.assertEqual(actual[4:8], b"\0" * 4)
+        self.assertEqual(actual[9], 255)
+
+    def test_optional_tool_rejects_failures_corruption_and_extra_members(self):
+        packed = gzip.compress(self.fixture, mtime=0)
+        broken_crc = bytearray(packed)
+        broken_crc[-8] ^= 1
+        cases = [b"not gzip", packed[:-1], bytes(broken_crc), packed + b"trailing",
+                 packed + gzip.compress(b""), gzip.compress(b"wrong payload")]
+        for candidate in cases:
+            with self.subTest(candidate_length=len(candidate)):
+                self.assertIsNone(self.optional_result(candidate))
+        self.assertIsNone(self.optional_result(packed, returncode=1))
+
+    def test_optional_tool_timeout_retains_fallback(self):
+        with patch.object(atlas.os.path, "isfile", return_value=True), \
+                patch.object(atlas.os, "access", return_value=True), \
+                patch.object(atlas.subprocess, "run",
+                             side_effect=atlas.subprocess.TimeoutExpired("zopfli", 120)):
+            self.assertIsNone(atlas._optional_zopfli_gzip(self.fixture))
+
+    def test_optional_candidate_only_runs_when_valid_payload_exceeds_budget(self):
+        with patch.object(atlas, "_optional_zopfli_gzip", return_value=None) as fallback:
+            baseline = atlas.compress_atlas_gzip(self.fixture)
+            fallback.assert_not_called()
+            with patch.object(atlas, "GZ_BUDGET", len(baseline) - 1):
+                self.assertEqual(atlas.compress_atlas_gzip(self.fixture), baseline)
+                fallback.assert_called_once_with(self.fixture)
+            fallback.reset_mock()
+            with patch.object(atlas, "GZ_BUDGET", 0):
+                atlas.compress_atlas_gzip(b"not a PATL graph")
+                fallback.assert_not_called()
+
+    def test_larger_optional_candidate_never_replaces_existing_output(self):
+        with patch.object(atlas, "_optional_zopfli_gzip", return_value=None):
+            baseline = atlas.compress_atlas_gzip(self.fixture)
+        with patch.object(atlas, "GZ_BUDGET", 0), \
+                patch.object(atlas, "_optional_zopfli_gzip", return_value=baseline + b"x"):
+            self.assertEqual(atlas.compress_atlas_gzip(self.fixture), baseline)
 
 
 if __name__ == "__main__":
