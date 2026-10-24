@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "author": "Codex Poisson regional law worker",
+  "task": "poisson-regional-law-2026-10-23",
+  "session": null,
+  "base_commit": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "branch": "codex/poisson-regional-law-2026-10-23",
+  "validated_at": "2026-10-24T00:07:23.832906+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+  "source_sha256": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+  "source_git_blob": "daae67fc4601228f36eaa8bca7ec18227421a39a",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex Poisson regional law worker' PHYSPROOF_INVESTIGATION_ID=poisson-regional-law-2026-10-23 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+  "exit_code": 0,
+  "jobs": 2836,
+  "new_module_seconds": 3.6,
+  "output_excerpt": "META/poisson-regional-law-2026-10-23/validated-output.log",
+  "raw_log": "/home/mischa/.codex/poisson-regional-attempts/build-06.log",
+  "raw_log_sha256": "4cdc81a895b81fd1ff5cf6727f44476b9f666c4fdcb904c6619c85d781d086f7",
+  "pure_kernel_assertions": [
+    "integrable_poisson_power",
+    "integral_poisson_power",
+    "integrable_regional_character",
+    "charFun_count_fixed_size",
+    "charFun_countIn",
+    "charFun_poisson_count",
+    "countIn_law",
+    "fairBoolean_count_law"
+  ],
+  "printed_axioms": {
+    "countIn_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fairBoolean_count_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/poisson-regional-attempts/build-01.log",
+      "sha256": "0b3efd0d1623761cc7b87d40e62dca32df20e6c6a478948edb86a0fe67c2604c"
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/poisson-regional-attempts/build-02.log",
+      "sha256": "b384a0d9c914764009921b836781c63e7134d48c92193eb01a3f99bdb830cb35"
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/poisson-regional-attempts/build-03.log",
+      "sha256": "9567c1c450db6f19ea60958d1d5a078b6fca8cce51de93fdf2f1408f38b263ca"
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/poisson-regional-attempts/build-04.log",
+      "sha256": "b550258fdfae11c15575916cff7e305833c8a8df76854bcf8c9f84bb25513c2d"
+    },
+    {
+      "build": 5,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/poisson-regional-attempts/build-05.log",
+      "sha256": "ad68757bf2712032a1c214fdfcfb3cac8b252fbd1a4b70238ae26524fb6cf517"
+    },
+    {
+      "build": 6,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/poisson-regional-attempts/build-06.log",
+      "sha256": "4cdc81a895b81fd1ff5cf6727f44476b9f666c4fdcb904c6619c85d781d086f7"
+    }
+  ],
+  "limits": [
+    "Targeted incremental build using a private reflink cache, not independent clean replay.",
+    "No existing declaration or opaque sprinkling proposition changed; zero existing axioms retired.",
+    "Multiplicity retained; disjoint-region independence, atomless noncollision, full point-process consistency and Lorentz covariance remain separate.",
+    "Worker submission does not establish integration or publication. Registry submission binds committed receipt to exact HEAD."
+  ]
+}

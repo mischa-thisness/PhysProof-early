@@ -1,0 +1,11 @@
+{
+  "command": "bash scripts/check-imports.sh --gate",
+  "exit_code": 1,
+  "result": "Pre-existing global baseline failure: 57 whole-Mathlib imports versus baseline50. New module imports are narrow.",
+  "base_commit": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "base_nuclear_files": 57,
+  "current_nuclear_files": 57,
+  "new_nuclear_files": [],
+  "removed_nuclear_files": [],
+  "method": "Compared git grep at exact base to current source file list; lists identical."
+}
