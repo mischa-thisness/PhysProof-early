@@ -1,0 +1,76 @@
+[
+  {
+    "at": "2026-10-24T01:54:41.010650+00:00",
+    "task": "pauli-jordan-cone-weight-2026-10-23",
+    "sha": "dbf82e9c000f5e95e807d6edcb7e047cd6db6fcf",
+    "base": "7b292e7f21adc73441b90dc7ae5661c14ac0e7c0",
+    "path": "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean",
+    "source_sha256": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "source_lines": 319,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "bf079af29a61c9fed9398c6712c8f4a28da8bd38",
+        "head": "dbf82e9c000f5e95e807d6edcb7e047cd6db6fcf",
+        "path": "META/pauli-jordan-cone-weight-2026-10-23/validation.md",
+        "sha256": "21d56d3d8de306bd941713378dd02a55bb976e6747b56a6815424a322ca86d28"
+      }
+    ],
+    "changed_paths": [
+      "META/pauli-jordan-cone-weight-2026-10-23/attempt-01.log",
+      "META/pauli-jordan-cone-weight-2026-10-23/attempt-02.log",
+      "META/pauli-jordan-cone-weight-2026-10-23/attempt-03.log",
+      "META/pauli-jordan-cone-weight-2026-10-23/attempt-04.log",
+      "META/pauli-jordan-cone-weight-2026-10-23/attempts.json",
+      "META/pauli-jordan-cone-weight-2026-10-23/build-success.log",
+      "META/pauli-jordan-cone-weight-2026-10-23/honesty-checks.json",
+      "META/pauli-jordan-cone-weight-2026-10-23/next-step.md",
+      "META/pauli-jordan-cone-weight-2026-10-23/reflection.md",
+      "META/pauli-jordan-cone-weight-2026-10-23/report.md",
+      "META/pauli-jordan-cone-weight-2026-10-23/validation.json",
+      "META/pauli-jordan-cone-weight-2026-10-23/validation.md",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean"
+    ],
+    "review": "Full source read. Actual compact cone weight, initial topological support bound, positive tip, closed transition boundary derivative, and interval-only localized-energy monotonicity earned. Positive initial-energy control; no causal-support claim or axiom retirement. Eleven pure-kernel guards in targeted worker build.",
+    "disposition": "Reviewed for later batch. Not part of frozen eight-leaf candidate and not canonical or published."
+  },
+  {
+    "at": "2026-10-24T01:54:41.319312+00:00",
+    "task": "poisson-spatial-restriction-2026-10-23",
+    "sha": "d8e250dfbd3b48772714daadf37d8cc756ae7210",
+    "base": "7125261bbfc05207274f00123350a66ab59fd46f",
+    "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+    "source_sha256": "31c2ff8350da93caf40ed11f5f21d90b7da589a42835f27e287f69c29cb7c57b",
+    "source_lines": 319,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "21be90d56e3583e30977d35261e99169b9f57e86",
+        "head": "d8e250dfbd3b48772714daadf37d8cc756ae7210",
+        "path": "META/poisson-spatial-restriction-2026-10-23/validation.json",
+        "sha256": "575e819caaad447822c1b9e02bdce601fa0bc096979eb919be0605d4f07b530b"
+      },
+      {
+        "blob": "593d30eed7bf3925b5f1dd3e55d05e1fe40d736b",
+        "head": "d8e250dfbd3b48772714daadf37d8cc756ae7210",
+        "path": "META/poisson-spatial-restriction-2026-10-23/report.md",
+        "sha256": "d8e3d83a82e1c4b5a506dd847fc2d86e77f7efd07ced6854ea9fd4d921622348"
+      }
+    ],
+    "changed_paths": [
+      "META/poisson-spatial-restriction-2026-10-23/claim.json",
+      "META/poisson-spatial-restriction-2026-10-23/honesty.json",
+      "META/poisson-spatial-restriction-2026-10-23/preparation.json",
+      "META/poisson-spatial-restriction-2026-10-23/report.md",
+      "META/poisson-spatial-restriction-2026-10-23/validated-output.log",
+      "META/poisson-spatial-restriction-2026-10-23/validation.json",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean"
+    ],
+    "review": "Full source and report read. Actual Giry evaluation comap identity and finite projective-law uniqueness; Boolean fibers refine overlapping regions. Positive-mass restriction equals conditional-placement construction, null region gives Dirac zero, zero intensity explicitly included. No measurable-image, topology, atomlessness or infinite-volume assumption. Positive Fin3 and nonempty-null controls earned. Ten pure-kernel guards in targeted worker build.",
+    "disposition": "Reviewed for later batch. Not part of frozen eight-leaf candidate and not canonical or published."
+  }
+]
