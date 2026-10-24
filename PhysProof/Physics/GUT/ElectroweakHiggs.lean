@@ -545,7 +545,7 @@ theorem weinbergRotation_diagonalizes_gaugeMassSqMatrix
   simp only [Matrix.mul_apply, Fin.sum_univ_four, Matrix.transpose_apply]
   fin_cases i <;> fin_cases j <;>
     simp only [weinbergRotation, gaugeMassSqMatrix, physicalGaugeMassSqMatrix,
-      hz_sq, wMass, photonMass, cosWeinberg, sinWeinberg]
+      hz_sq, wMass, photonMass, cosWeinberg, sinWeinberg, Fin.reduceFinMk]
   · ring
   · ring
   · ring
