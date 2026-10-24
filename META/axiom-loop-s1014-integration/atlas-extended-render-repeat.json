@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "tests/atlas-render.mjs",
+    "--data",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-eleven-v2",
+    "--out",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-eleven-v2-render-retry"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 349.038,
+  "at": "2026-10-24T01:40:30.230364+00:00",
+  "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-eleven-v2-render-retry1014.log",
+  "log_sha256": "889a3da2bb48e63540f8eb33b9c212918e3f05328ac3278e18401100be82692d",
+  "reason": "One unchanged-harness repeat after same-graph v1 control passed95/96 (one soft); original v2 empirical animation timed out. No assertion or timeout modified.",
+  "verdict": "95/96 checks passed; one soft animation-pixel-change check, no hard failures",
+  "comparison": "Same-graph v1 control passed95/96 with the same soft check. First v2 Runtime.callFunctionOn timeout retained in atlas-extended-render-timeout.json. Repeat changed neither source, payload, assertions nor protocol timeout. The timeout did not reproduce; its cause is not established.",
+  "publication": "Local renderer evidence only; normal canonical report regeneration, deployment and public readback still required."
+}
