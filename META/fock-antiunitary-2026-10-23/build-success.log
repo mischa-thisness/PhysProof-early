@@ -1,0 +1,13 @@
+ℹ [8345/8345] Built PhysProof.Physics.QFT.FreeField.FockAntiunitary (29s)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:196:0: PhysProof.FockAntiunitary.lift.{u_1} (H : Type u_1) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (Θ : AntiunitaryInvolution H) : BoseFockSpace H →L⋆[ℂ] BoseFockSpace H
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:197:0: PhysProof.FockAntiunitary.involution.{u_1} (H : Type u_1) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (Θ : AntiunitaryInvolution H) : AntiunitaryInvolution (BoseFockSpace H)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:198:0: PhysProof.FockAntiunitary.massShell (m : ℝ) (hm : 0 < m) : AntiunitaryInvolution (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:199:0: PhysProof.FockAntiunitary.massShell_pureFock (m : ℝ) (hm : 0 < m) (n : ℕ) (v : Fin n → OneParticleSpace m hm) :
+  (massShell m hm).toFun ((pureFock (OneParticleSpace m hm) n) v) =
+    (pureFock (OneParticleSpace m hm) n) fun i ↦ (MassShellConjugation.conjugate m hm) (v i)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:226:0: 'PhysProof.FockAntiunitary.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:227:0: 'PhysProof.FockAntiunitary.massShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean:228:0: 'PhysProof.FockAntiunitary.imaginary_vacuum_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8345 jobs).

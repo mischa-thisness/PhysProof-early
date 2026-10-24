@@ -1,0 +1,59 @@
+{
+  "recorded_at": "2026-10-24T02:51:26.511102+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "fock-antiunitary-2026-10-23",
+  "base_commit": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+  "dependency_task": "mass-shell-conjugation-2026-10-23",
+  "dependency_reason": "Reviewed exact predecessor supplies the constructed one-particle antiunitary for actual mass-shell specialization; all predecessors remain unchanged.",
+  "branch": "codex/fock-antiunitary-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-2026-10-23",
+  "module": "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean",
+  "source_sha256": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+  "source_lines": 230,
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=fock-antiunitary-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/fock-antiunitary-attempts/attempt-01.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FockAntiunitary",
+  "exit_code": 0,
+  "jobs": 8345,
+  "new_module_seconds": 29,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Extend.lean": "44806ff5a517fde5af1d232e9e57e6bfc5aa007dea4ebf36d7bea6779ebdb375",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Finsupp/Defs.lean": "426555287cadea427db46f434f2427413a3069f543392fbabfda474ad97429a1"
+  },
+  "raw_log_path": "/home/mischa/.codex/fock-antiunitary-attempts/attempt-01.log",
+  "raw_log_sha256": "18f6833c59c432fa863f648dcb37c8702eabf159e4c1831909d608930f90e9cd",
+  "compact_diagnostics": "META/fock-antiunitary-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 12,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "involution",
+    "massShell",
+    "imaginary_vacuum_control"
+  ],
+  "olean_sha256": "f10fc4cca9e8efc10c66849c03708c783efb8c9b291a8fc3f5d029c60db4a119",
+  "cache_reuse": "Private writable reflink from the validated mass-shell-conjugation worktree .lake. Dependencies replayed unchanged; only this leaf compiled.",
+  "worktree_creation": "Normal isolated Git worktree at confirmed-absent non-/tmp path; app attachment inventory did not respond and was canceled without a mutation.",
+  "warnings": [
+    "No new-leaf warnings, elaboration options or heartbeat increases. Dependency warnings replayed unchanged."
+  ],
+  "limits": [
+    "Targeted incremental wrapper result, not full-project build or independent kernel replay.",
+    "No particle-sector or unbounded-field-domain preservation assertion yet.",
+    "No generic CPT, Borchers or OS claim and no axiom retirement.",
+    "No predecessor edits, canonical emission, lifecycle, integration, main push or publication."
+  ]
+}
