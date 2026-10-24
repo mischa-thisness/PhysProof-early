@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-24T03:13:39.662665+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "session": 1016,
+  "task": "euclidean-spin-unit-factorization-2026-10-23",
+  "fixed_commit": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean",
+  "source_sha256": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+  "base": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+  "signature": "G",
+  "remote_tip_matches": true,
+  "registry_submitted": true,
+  "full_source_reviewed": true,
+  "receipt_evidence": [
+    {
+      "blob": "b94fffd65e5f9fbcdd3ecc8177956c74cb10db0d",
+      "head": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+      "path": "META/euclidean-spin-unit-factorization-2026-10-23/validation.json",
+      "sha256": "1e8005c29ee1d7209f5b407592e665515ec87911611209c1f093fd2425896a15"
+    }
+  ],
+  "checked_logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/spin-factorization-build-01.log",
+      "sha256": "71eb53b835767241f5ca2b24250ada86d24d5c770952502acafb65da43a439d1",
+      "bytes": 1659044,
+      "exit_code": 1,
+      "source_sha256": "07faeffb68fd95956c89dcd90a9404c90cae948c033400ad6ea9c5b52a9e3efe",
+      "compiler_panic_logged": false
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/spin-factorization-build-02.log",
+      "sha256": "15a8c0172f6aa8c9025917c07c647a86cd19c407fd3daea435a0a79412d759cc",
+      "bytes": 1658706,
+      "exit_code": 0,
+      "source_sha256": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+      "compiler_panic_logged": false
+    }
+  ],
+  "review": "Positive generator normalization extends via genuine subgroup closure. Grade involution earns even parity; unitary star equation removes scale. Exact reflection-pair determinant and two-step induction prove determinant one for all Spin. Reverse membership, Spin0, Spin1, odd-volume and moved-half-turn controls checked. No full-kernel or topology claims.",
+  "status": "Reviewed fixed worker submission; outside the frozen946module combined candidate, no canonical adoption or publication."
+}
