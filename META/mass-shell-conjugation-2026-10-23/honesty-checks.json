@@ -1,0 +1,41 @@
+{
+  "task": "mass-shell-conjugation-2026-10-23",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 0,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/conditional-form.json",
+      "raw_json_sha256": "3277d505f24ba47ab6ec4b55076a65f07fea8cf50548ee6b171aa7e1b8c96091"
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 0,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/axiom-discharge.json",
+      "raw_json_sha256": "37e136a78558bcc9672c0f0459f618c43a5503eeadb3e1f82014ce969a8aa5cf"
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 0,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "fc7b0a3544aa20990d9909932da79320ee665d639186515d322d689666a6b627"
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 6,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "ac34e42f4da54ce007e79045f43c9493ede8b3a135687644cd92b4370f870fe8"
+    }
+  ]
+}
