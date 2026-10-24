@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "147ae465-0c4c-4883-8c6c-70024f0dd5fc",
+  "kind": "decision",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1013",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "decision_id": "s1013-octonion-connected-stabilizer",
+  "text": "Can the pointwise stabilizer of the standard quaternion subalgebra be identified homeomorphically with the unit-quaternion sphere, using the actual Cayley-Dickson multiplication and intrinsic norm preservation? This would prove a connected fiber; connectedness of the full automorphism group still needs its orbit/transitivity argument.",
+  "status": "open",
+  "falsifier": "The proposed (a,b) to (a,q*b) family fails multiplication preservation in the current convention, or the converse stabilizer classification cannot recover q from g(0,1).",
+  "evidence": [
+    {
+      "label": "Concrete norm and compactness construction",
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean"
+    },
+    {
+      "label": "Explicit automorphisms and multiplication convention",
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean"
+    }
+  ],
+  "recorded_at": "2026-10-23T23:41:35.721408Z"
+}

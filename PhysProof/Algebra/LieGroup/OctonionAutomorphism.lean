@@ -186,6 +186,85 @@ theorem gradingAut_ne_one : gradingAut ≠ 1 := by
   change (-1 : ℝ) = 1 at hc
   norm_num at hc
 
+/-- The cyclic rotation of the three quaternion imaginary axes. This sends
+`i` to `j`, `j` to `k`, and `k` to `i`. -/
+def quaternionCycle : Quaternion ℝ ≃ₗ[ℝ] Quaternion ℝ where
+  toFun q := ⟨q.re, q.imK, q.imI, q.imJ⟩
+  invFun q := ⟨q.re, q.imJ, q.imK, q.imI⟩
+  left_inv q := by ext <;> rfl
+  right_inv q := by ext <;> rfl
+  map_add' q r := by ext <;> rfl
+  map_smul' r q := by ext <;> rfl
+
+/-- The half-turn about the quaternion `i` axis fixes `i` and negates `j,k`. -/
+def quaternionHalfTurn : Quaternion ℝ ≃ₗ[ℝ] Quaternion ℝ where
+  toFun q := ⟨q.re, q.imI, -q.imJ, -q.imK⟩
+  invFun q := ⟨q.re, q.imI, -q.imJ, -q.imK⟩
+  left_inv q := by ext <;> simp
+  right_inv q := by ext <;> simp
+  map_add' q r := by ext <;> simp <;> ring
+  map_smul' r q := by ext <;> simp
+
+theorem quaternionCycle_mul (q r : Quaternion ℝ) :
+    quaternionCycle (q * r) = quaternionCycle q * quaternionCycle r := by
+  ext <;> simp [quaternionCycle] <;> ring
+
+theorem quaternionHalfTurn_mul (q r : Quaternion ℝ) :
+    quaternionHalfTurn (q * r) = quaternionHalfTurn q * quaternionHalfTurn r := by
+  ext <;> simp [quaternionHalfTurn] <;> ring
+
+theorem quaternionCycle_star (q : Quaternion ℝ) :
+    quaternionCycle (star q) = star (quaternionCycle q) := by
+  ext <;> simp [quaternionCycle]
+
+theorem quaternionHalfTurn_star (q : Quaternion ℝ) :
+    quaternionHalfTurn (star q) = star (quaternionHalfTurn q) := by
+  ext <;> simp [quaternionHalfTurn]
+
+/-- A real linear quaternion automorphism that preserves conjugation acts
+componentwise on the Cayley–Dickson construction, hence on the real octonions. -/
+def ofQuaternionAutomorphism (f : Quaternion ℝ ≃ₗ[ℝ] Quaternion ℝ)
+    (hmul : ∀ q r, f (q * r) = f q * f r)
+    (hstar : ∀ q, f (star q) = star (f q)) : Aut :=
+  ofLinearEquiv (f.prodCongr f) (by
+    intro x y
+    apply Prod.ext <;> simp [mul, hmul, hstar])
+
+/-- The cyclic imaginary-axis rotation, acting on both octonion components. -/
+def cycleAut : Aut :=
+  ofQuaternionAutomorphism quaternionCycle quaternionCycle_mul quaternionCycle_star
+
+/-- The quaternion half-turn, acting on both octonion components. -/
+def halfTurnAut : Aut :=
+  ofQuaternionAutomorphism quaternionHalfTurn quaternionHalfTurn_mul quaternionHalfTurn_star
+
+@[simp] theorem equiv_mul_apply (g h : Aut) (x : Space) :
+    equiv (g * h) x = equiv g (equiv h x) := rfl
+
+/-- These two genuine octonion automorphisms do not commute: on `(i,0)` their
+compositions give `(j,0)` and `(-j,0)`. No compactness or simplicity is assumed. -/
+theorem cycleAut_halfTurnAut_ne : cycleAut * halfTurnAut ≠ halfTurnAut * cycleAut := by
+  intro h
+  have hc := congrArg (fun g : Aut => (equiv g (⟨0, 1, 0, 0⟩, 0)).1.imJ) h
+  change (1 : ℝ) = -1 at hc
+  norm_num at hc
+
+/-- The concrete automorphism group of the real octonions is nonabelian.
+This discharges the nonabelian component needed for compact G₂ independently
+of `instCompactSimpleLieGroupG₂`. -/
+theorem not_commutative : ¬ ∀ (g h : Aut), g * h = h * g := by
+  intro h
+  exact cycleAut_halfTurnAut_ne (h cycleAut halfTurnAut)
+
+#check quaternionCycle_mul
+#check ofQuaternionAutomorphism
+#check not_commutative
+
+example : equiv cycleAut (⟨0, 1, 0, 0⟩, 0) = (⟨0, 0, 1, 0⟩, 0) := rfl
+example : equiv halfTurnAut (⟨0, 0, 1, 0⟩, 0) = (⟨0, 0, -1, 0⟩, 0) := by
+  change (quaternionHalfTurn ⟨0, 0, 1, 0⟩, quaternionHalfTurn 0) = _
+  ext <;> simp [quaternionHalfTurn]
+
 /-- The topology is the subspace topology from invertible endomorphisms. -/
 instance instT2SpaceAut : T2Space Aut := inferInstance
 
@@ -208,3 +287,9 @@ assert_pure_kernel PhysProof.Octonion.not_associative
 assert_pure_kernel PhysProof.Octonion.gradingAut_ne_one
 assert_pure_kernel PhysProof.Octonion.instT2SpaceAut
 assert_pure_kernel PhysProof.Octonion.instIsTopologicalGroupAut
+assert_pure_kernel PhysProof.Octonion.quaternionCycle_mul
+assert_pure_kernel PhysProof.Octonion.quaternionHalfTurn_mul
+assert_pure_kernel PhysProof.Octonion.ofQuaternionAutomorphism
+assert_pure_kernel PhysProof.Octonion.cycleAut_halfTurnAut_ne
+assert_pure_kernel PhysProof.Octonion.not_commutative
+#print axioms PhysProof.Octonion.not_commutative

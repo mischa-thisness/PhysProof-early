@@ -1,0 +1,58 @@
+✖ [8344/8344] Building PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation (7.5s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:50:43: unsolved goals
+m : ℝ
+hm : 0 < m
+μ : Fin 4
+f : SchwartzSpace4
+p : Momentum
+hg : Function.HasTemperateGrowth fun x ↦ inner ℝ x (EuclideanSpace.single μ 1)
+⊢ -(2 * (↑Real.pi * Complex.I)) *
+      inner ℝ (massShellEmbed m hm p) (EuclideanSpace.single μ 1) • (𝓕⁻ (toComplexSchwartz f)) (massShellEmbed m hm p) =
+    -(2 * (↑Real.pi * Complex.I)) *
+      (↑((massShellEmbed m hm p).ofLp μ) * (𝓕⁻ (toComplexSchwartz f)) (massShellEmbed m hm p))
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:58:4: This simp argument is unused:
+  EuclideanSpace.inner_single_right
+
+Hint: Omit it from the simp argument list.
+  simp only [SchwartzMap.smul_apply, SchwartzMap.smulLeftCLM_apply_apply hg, E̵u̵c̵l̵i̵d̵e̵a̵n̵S̵p̵a̵c̵e̵.̵i̵n̵n̵e̵r̵_̵s̵i̵n̵g̵l̵e̵_̵r̵i̵g̵h̵t̵,̵ ̵conj_trivial, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:58:39: This simp argument is unused:
+  conj_trivial
+
+Hint: Omit it from the simp argument list.
+  simp only [SchwartzMap.smul_apply, SchwartzMap.smulLeftCLM_apply_apply hg,
+      EuclideanSpace.inner_single_right, c̵onj̵_̵t̵r̵i̵v̵i̵a̵l̵,̵ ̵o̵n̵e_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:58:53: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [SchwartzMap.smul_apply, SchwartzMap.smulLeftCLM_apply_apply hg,
+      EuclideanSpace.inner_single_right, conj_trivial,̵ ̵o̵n̵e̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:59:13: This simp argument is unused:
+  RCLike.real_smul_eq_coe_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵R̵C̵L̵i̵k̵e̵.̵r̵e̵a̵l̵_̵s̵m̵u̵l̵_̵e̵q̵_̵c̵o̵e̵_̵s̵m̵u̵l̵,̵ ̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵[̲s̲m̲u̲l̲_̲e̲q̲_̲m̲u̲l̲,̲ mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:127:0: PhysProof.PauliJordan.coordinateDeriv (μ : Fin 4) : SchwartzSpace4 →L[ℝ] SchwartzSpace4
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:128:0: PhysProof.PauliJordan.kleinGordon (m : ℝ) : SchwartzSpace4 →L[ℝ] SchwartzSpace4
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:129:0: PhysProof.PauliJordan.distribution_kleinGordon (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (distribution m hm) ((kleinGordon m) f) = 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:142:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_coordinateDeriv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:143:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_coordinateDeriv_twice' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:146:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_kleinGordon' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:147:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_kleinGordon' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:148:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_kleinGordon' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:150:0: 'PhysProof.PauliJordan.restriction_coordinateDeriv' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:151:0: 'PhysProof.PauliJordan.restriction_kleinGordon' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean:152:0: 'PhysProof.PauliJordan.distribution_kleinGordon' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation
+error: build failed

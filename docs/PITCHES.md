@@ -33,14 +33,14 @@ would have written.
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> <!-- AUTO-STATE:axioms -->107 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
+> <!-- AUTO-STATE:axioms -->105 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
 > retired its four instance-specific axioms to stub-witness
 > theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across <!-- AUTO-STATE:session -->1012<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->1013<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -112,7 +112,7 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> <!-- AUTO-STATE:session -->1012<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> <!-- AUTO-STATE:session -->1013<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
 > library, a public dashboard, and <!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers --> companion papers
 > (beginning with *The Participatory Proof* [AWARENESS], *The In-Verse
 > Elephant* [in reply to Curt Jaimungal], *Validation as Proof*
@@ -125,13 +125,13 @@ about it" framings.
 > have probably seen:
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->652 = 565 genuine + 21 specified + 66 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->652 = 566 genuine + 21 specified + 65 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck attackable targets and <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions
 > (do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. <!-- AUTO-STATE:axioms -->107 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->105 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.

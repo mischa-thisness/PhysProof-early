@@ -1,0 +1,9 @@
+{
+  "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean": [
+    "error: PhysProof/Foundations/ComputableAnalysis/SturmCount.lean:461:71: failed to synthesize\n  Decidable (\u2200 (i j : Fin 3), !![-1, 0, -2; 0, -2, 0; -2, 0, 1] i j = !![-1, 0, -2; 0, -2, 0; -2, 0, 1] j i)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+    "error: PhysProof/Foundations/ComputableAnalysis/SturmCount.lean:484:61: failed to synthesize\n  Decidable (\u2200 (i j : Fin 2), Abad i j = Abad j i)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+  ],
+  "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean": [
+    "error: PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:1158:4: `simp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    Matrix.PosSemidef.isHermitian ((LinearMap.posSemidef_toMatrix_iff b).mpr (DensityOperator.isPositive \u03c1))\n  has type\n    ((LinearMap.toMatrix b.toBasis b.toBasis) \u03c1.op).IsHermitian\n  but is expected to have type\n    (LinearMap.toMatrix b.toBasis b.toBasis) \u03c1.op \u2208 selfAdjoint (Matrix \u03b9 \u03b9 \u2102)\n  in the application\n    \u27e8(LinearMap.toMatrix b.toBasis b.toBasis) \u03c1.op, \u22ef\u27e9"
+  ]
+}

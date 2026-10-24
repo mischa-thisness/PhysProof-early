@@ -1155,7 +1155,7 @@ noncomputable def toMState {H ι : Type*} [NormedAddCommGroup H] [InnerProductSp
   nonneg :=
     HermitianMat.zero_le_iff.mpr ((LinearMap.posSemidef_toMatrix_iff b).mpr ρ.isPositive)
   tr := by
-    simp only [HermitianMat.trace_eq_re_trace, HermitianMat.mat_mk]
+    change (Matrix.trace (LinearMap.toMatrix b.toBasis b.toBasis ρ.op)).re = 1
     have h : Matrix.trace (LinearMap.toMatrix b.toBasis b.toBasis ρ.op) =
         LinearMap.trace ℂ _ ρ.op :=
       (LinearMap.trace_eq_matrix_trace ℂ b.toBasis ρ.op).symm

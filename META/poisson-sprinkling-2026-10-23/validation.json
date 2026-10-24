@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "author": "Codex Poisson count worker",
+  "session": 1013,
+  "task": "poisson-sprinkling-2026-10-23",
+  "base_commit": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "branch": "codex/poisson-sprinkling-count-2026-10-23",
+  "validated_at": "2026-10-23T23:18:27.603250+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonCount.lean",
+  "source_sha256": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 LAKE_BUILD_LOG=META/poisson-sprinkling-2026-10-23/build-02.log bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonCount",
+  "exit_code": 0,
+  "dependency_jobs": 2488,
+  "new_module_seconds": 7.9,
+  "build_log": "META/poisson-sprinkling-2026-10-23/build-02.log",
+  "build_log_sha256": "6853fd17926f5948e90feacb00b3bc850af2450496c0ebedd820d1557984827c",
+  "pure_kernel_assertions": [
+    "hasSum_firstMoment",
+    "integrable_count",
+    "integral_count",
+    "hasSum_secondMoment",
+    "integrable_centeredSquare",
+    "integral_centeredSquare",
+    "expected_count",
+    "expected_count_of_map_eq",
+    "count_integrable_of_map_eq",
+    "expected_count_add_volume",
+    "count_variance",
+    "probability_count_pos",
+    "regionCountLaw_ne_dirac",
+    "zero_volume_empty"
+  ],
+  "printed_axioms": {
+    "expected_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "count_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "probability_count_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_changed_after_success": false,
+  "initial_failed_build": {
+    "exit_code": 1,
+    "diagnosis": "Second factorial-moment simplification rewrote natural casts before applying the recurrence; norm-of-square simplification needed abs_sq. Repaired without changing theorem statements.",
+    "logs": [
+      {
+        "path": "/home/mischa/.codex/worktrees/poisson-sprinkling-count/validation-logs/build-01.log",
+        "sha256": "8a728576f787e6306409e3ec9edbc79bfb6cc3eae1a5b8d6c22150a1eb4a8377"
+      },
+      {
+        "path": "/home/mischa/.codex/worktrees/poisson-sprinkling-count/validation-logs/build-01.log.target",
+        "sha256": "ddca7985d8a5b5064978409881a1c272e917e030761ad36cf7c98cfb9ea92254"
+      },
+      {
+        "path": "/home/mischa/.codex/worktrees/poisson-sprinkling-count/validation-logs/build-01.log.exit",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      }
+    ]
+  },
+  "limits": [
+    "Targeted incremental wrapper build in a private writable .lake seeded by reflink; not a clean rebuild or independent kernel replay.",
+    "No existing axiom retired. Existing opaque sprinkling predicate and axiom unchanged.",
+    "No spatial sampling, independent increments, noncollision, infinite-spacetime process, or Lorentz covariance claimed.",
+    "Integration and publication pending. Registry submission binds this receipt to its committed blob and exact submitted HEAD."
+  ],
+  "build_log_normalization": "Trailing whitespace removed from tracked compiler output; original bytes preserved locally.",
+  "raw_success_log": {
+    "path": "/home/mischa/.codex/worktrees/poisson-sprinkling-count/validation-logs/build-02.log",
+    "sha256": "556e755898cb1c65f281b9d029e62140f283935fc6207c3725b1438d0e793b2c"
+  }
+}
