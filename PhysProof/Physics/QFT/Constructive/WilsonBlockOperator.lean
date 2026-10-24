@@ -163,8 +163,9 @@ theorem norm_sq_decomposition (P : Finset (Fin 4 → E × Bool)) (B : Finset E)
     ‖f‖ ^ 2 = ‖blockOperator P B β f‖ ^ 2 + ‖f - blockOperator P B β f‖ ^ 2 := by
   letI : Fact (outsideSigma (N := N) B ≤
     (inferInstance : MeasurableSpace (ConfigSpace N E))) := ⟨outsideSigma_le B⟩
-  simpa only [Submodule.starProjection_orthogonal_val] using
-    Submodule.norm_sq_eq_add_norm_sq_starProjection f (outsideSubspace P B β)
+  have h := Submodule.norm_sq_eq_add_norm_sq_starProjection f (outsideSubspace P B β)
+  simp only [Submodule.starProjection_orthogonal_val] at h
+  convert h using 1 <;> rfl
 
 /-- Equality in the contraction bound occurs exactly for fixed observables. -/
 theorem norm_blockOperator_eq_iff (P : Finset (Fin 4 → E × Bool)) (B : Finset E)
@@ -190,9 +191,10 @@ theorem integral_blockOperator (P : Finset (Fin 4 → E × Bool)) (B : Finset E)
     (β : ℝ) (f : State (N := N) P β) :
     (∫ U, blockOperator P B β f U ∂wilsonGibbs P β) = ∫ U, f U ∂wilsonGibbs P β := by
   letI := wilsonGibbs_isProbability (N := N) P β
-  simpa only [setIntegral_univ] using
-    integral_condExpL2_eq (𝕜 := ℝ) (outsideSigma_le B) f MeasurableSet.univ
-      (measure_ne_top (wilsonGibbs P β) Set.univ)
+  have h := integral_condExpL2_eq (𝕜 := ℝ) (outsideSigma_le B) f MeasurableSet.univ
+    (measure_ne_top (wilsonGibbs P β) Set.univ)
+  simp only [setIntegral_univ] at h
+  convert h using 1 <;> rfl
 
 /-- An empty block is exactly the identity on the whole L2 space. -/
 theorem blockOperator_empty (P : Finset (Fin 4 → E × Bool)) (β : ℝ) :
