@@ -194,8 +194,8 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
 | Axioms | <!-- AUTO-STATE:axioms -->104 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 13 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.68<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
 | Benchmark rows | <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains; these are recorded benchmark annotations, not a count of independently confirmed theories) |
-| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->586<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
-| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->826<!-- /AUTO-STATE:heartbeats --> |
+| Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->591<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
+| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->827<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->1015<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
 | Build status | Consult an exact-commit receipt; this table does not certify the current checkout |

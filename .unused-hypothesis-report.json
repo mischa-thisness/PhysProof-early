@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24T01:45:56.146069+00:00",
+  "generated": "2026-10-24T02:53:27.430315+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1525,6 +1525,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold tooth   have h1 : relu x = x := relu_eq_of_pos (by linarith)   have h2 : relu (x - 1/2) = x - 1/2 := relu_eq_of_pos (by linarith)   have h3 : relu ("
+    },
+    {
+      "name": "unitQuaternion_exists_product_re",
+      "file": "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+      "line": 102,
+      "unused": [
+        "ha",
+        "hx"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let b := Real.sqrt (1 - a ^ 2)   have hbpos : 0 < b := Real.sqrt_pos.mpr (by linarith)   have hb2 : b ^ 2 = 1 - a ^ 2 := Real.sq_sqrt (by linarith)   have "
     },
     {
       "name": "universal_approximation_scalar_unconditional",
@@ -5590,10 +5603,10 @@
     }
   ],
   "stats": {
-    "total_findings": 453,
+    "total_findings": 454,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 438,
+    "low_confidence": 439,
     "high_confidence_3plus": 3
   }
 }
