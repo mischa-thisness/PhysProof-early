@@ -170,7 +170,7 @@ theorem stable_finset_sup (Q : BorelPVM4 H) (K : Submodule ℂ H)
   induction s using Finset.induction_on with
   | empty => exact stable_empty Q K
   | @insert i s hi ih =>
-    simpa only [Finset.sup_insert] using stable_union Q K (hf i) ih
+    simpa only [Finset.sup_insert, Set.sup_eq_union] using stable_union Q K (hf i) ih
 
 theorem stable_iUnion_disjoint (Q : BorelPVM4 H) (K : Submodule ℂ H)
     (hK : IsClosed (K : Set H)) (f : ℕ → Set (Fin 4 → ℝ))
