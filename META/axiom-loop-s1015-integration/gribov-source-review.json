@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-24T02:25:29.434850+00:00",
+  "author": "Codex axiom loop integrator",
+  "session": 1015,
+  "review_grade": "Read-only source and attempt-history audit; no compiler run, no new theorem, no axiom retirement.",
+  "target": "gribov_no_global_gauge_axiom",
+  "source": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+  "source_sha256": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c",
+  "source_commit": "11dc0019ac614eeaeb4700d4d08a9ad541f4fcdd",
+  "observations": [
+    "The target retains the opaque GribovAdmissibleTopology premise; its body is not a constructed Sobolev/gauge-orbit condition.",
+    "The existing gribov_hypothesis_is_necessary theorem builds a continuous selector for the discrete topology. It refutes the older arbitrary-topology statement, not the current statement with opaque admissibility.",
+    "No source occurrence outside this file supplies an admissibility witness. Nonvacuity of the opaque premise is therefore not established by this source audit.",
+    "The named target has no matching attempt-log entry. No stub or attempt history was fabricated."
+  ],
+  "source_occurrences": [
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:658:opaque GribovAdmissibleTopology",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:697:    (h\u03c4 : GribovAdmissibleTopology \u03c4)",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:701:/-- **The `GribovAdmissibleTopology` hypothesis is necessary, not decorative.**",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:749:    2. A topology \u03c4 on the connection space, AND `GribovAdmissibleTopology \u03c4` --",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:770:    (h\u03c4 : GribovAdmissibleTopology \u03c4)"
+  ],
+  "next_work": "Construct the relevant connection/gauge orbit topology and prove a concrete admissible nontrivial-bundle instance with a genuine obstruction. An actual content-bearing replacement for the opaque predicate needs a specification review; do not define it as the desired no-section conclusion or use the discrete-topology counterexample to close the current axiom.",
+  "limits": "Source text alone does not verify all analytical hypotheses of the intended Singer theorem. No external literature verification or current-statement counterexample is claimed."
+}
