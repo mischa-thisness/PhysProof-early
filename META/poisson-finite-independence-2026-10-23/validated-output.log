@@ -1,0 +1,13 @@
+ℹ [2840/2840] Built PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence (9.6s)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean:189:0: PhysProof.Pregeometry.PoissonSpatial.countIn_iIndepFun_of_pairwise_disjoint.{u_1, u_2} {ι : Type u_1} {X : Type u_2}
+  [MeasurableSpace X] [Finite ι] (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ] (A : ι → Set X)
+  (hA : ∀ (i : ι), MeasurableSet (A i)) (hdisj : Pairwise fun i j ↦ Disjoint (A i) (A j)) :
+  iIndepFun (fun i ↦ countIn (A i)) (spatialLaw r μ)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean:208:0: PhysProof.Pregeometry.PoissonSpatial.uniformThreePlacement : Measure (Fin 3)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countIn_iIndepFun_of_pairwise_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean:252:0: 'PhysProof.Pregeometry.PoissonSpatial.uniformThree_all_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2840 jobs).

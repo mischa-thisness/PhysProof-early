@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task": "poisson-finite-independence-2026-10-23",
+  "author": "Codex Poisson finite independence worker",
+  "session": 1014,
+  "base_commit": "d45b25d273be70980489e4a156262084da5906ec",
+  "dependency_task": [
+    "poisson-spatial-independence-2026-10-23"
+  ],
+  "branch": "codex/poisson-finite-independence-2026-10-23",
+  "validated_at": "2026-10-24T00:31:17.724099+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+  "source_sha256": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+  "source_git_blob": "4e02d4aafaf572dab8decb806b159181642a5915",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson finite independence worker' PHYSPROOF_INVESTIGATION_ID=poisson-finite-independence-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
+  "exit_code": 0,
+  "jobs": 2840,
+  "new_module_seconds": 9.6,
+  "new_module_warnings": 0,
+  "output_excerpt": "META/poisson-finite-independence-2026-10-23/validated-output.log",
+  "raw_log": "/home/mischa/.codex/poisson-finite-independence-attempts/build-02.log",
+  "raw_log_sha256": "354ca3d9652f8ebf93b84e6c5916b9189230fec5d6c96b93bfff146b7a364964",
+  "pure_kernel_assertions": [
+    "charFunDual_disjoint_indicator_family",
+    "charFunDual_count_family_fixed_size",
+    "charFunDual_countIn_family",
+    "countIn_iIndepFun_of_pairwise_disjoint",
+    "countIn_family_law_of_pairwise_disjoint",
+    "uniformThree_counts_law",
+    "uniformThree_all_one_pos"
+  ],
+  "printed_axioms": {
+    "countIn_iIndepFun_of_pairwise_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "uniformThree_all_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/poisson-finite-independence-attempts/build-01.log",
+      "sha256": "e9b6f8d8a3d03aa231b6419bb6ffc965362f5d43713e04c6dbf29235b3bfbc04",
+      "note": "First proof passed with three hygiene warnings; final proof retains its mathematical scope and removes them."
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/poisson-finite-independence-attempts/build-02.log",
+      "sha256": "354ca3d9652f8ebf93b84e6c5916b9189230fec5d6c96b93bfff146b7a364964",
+      "note": "Final source, no new-module warnings."
+    }
+  ],
+  "limits": [
+    "Targeted incremental local build from private reflink cache, not independent clean replay.",
+    "No existing axiom retired; all predecessor statements and source files unchanged.",
+    "Finite-family disjoint-region mutual independence and joint law proved. Noncollision, random finite counting measure bundling, infinite-volume consistency and Lorentz covariance remain separate.",
+    "No root-import edit, full integration build, lifecycle or publication performed. Registry submission binds receipts to exact signed HEAD."
+  ]
+}
