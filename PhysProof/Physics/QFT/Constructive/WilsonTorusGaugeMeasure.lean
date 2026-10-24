@@ -37,7 +37,7 @@ theorem suHaar_right_invariant (N : ℕ) : (suHaar N).IsMulRightInvariant := by
   constructor
   intro g
   letI : IsProbabilityMeasure ((suHaar N).map (fun x => x * g)) :=
-    Measure.isProbabilityMeasure_map (measurable_mul_const g).aemeasurable
+    inferInstance
   exact Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _
 
 /-- The actual site gauge transformation, with inverse given by inverse site gauges. -/
@@ -88,7 +88,7 @@ theorem measurePreserving_siteGauge_wilsonGibbs [NeZero L]
       (measurePreserving_siteGauge_haar g).setLIntegral_comp_preimage hs hρ
   refine ⟨measurable_siteGauge g, ?_⟩
   unfold wilsonGibbs gibbsMeasure
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ (measurable_siteGauge g).aemeasurable]
   exact congrArg (fun μ => (ENNReal.ofReal (partitionZ (configMeasure N (Edge d L))
     (wilsonGibbsAction (torusPlaquettes d L)) β))⁻¹ • μ) hmap
 
