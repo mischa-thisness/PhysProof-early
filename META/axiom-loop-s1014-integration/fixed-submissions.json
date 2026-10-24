@@ -1,0 +1,252 @@
+{
+  "reviewed_at": "2026-10-24T00:27:37.130529+00:00",
+  "integrator_session": 1014,
+  "canonical_base": "3a251cd2ac81530b2d959829aa8f207b2f134be1",
+  "submissions": [
+    {
+      "task": "octonion-stabilizer-2026-10-23",
+      "head": "f9282165a85830021a93f40a1e0d924117854a89",
+      "base": "ab84b1e3680cb8d0ddee9e1df47c9da3c3837482",
+      "branch": "codex/octonion-stabilizer-2026-10-23",
+      "worker_session_id": null,
+      "dependencies": [],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "remote_matches": true,
+      "changed_paths": [
+        "A\tMETA/octonion-stabilizer-2026-10-23/build-summary.txt",
+        "A\tMETA/octonion-stabilizer-2026-10-23/diagnostics.txt",
+        "A\tMETA/octonion-stabilizer-2026-10-23/preparation.json",
+        "A\tMETA/octonion-stabilizer-2026-10-23/report.md",
+        "A\tMETA/octonion-stabilizer-2026-10-23/validation.json",
+        "A\tPhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf"
+      },
+      "evidence": [
+        {
+          "blob": "bc3f15be96a3b7dbf4e0c0a6cb39c6d3e54a3140",
+          "head": "f9282165a85830021a93f40a1e0d924117854a89",
+          "path": "META/octonion-stabilizer-2026-10-23/validation.json",
+          "sha256": "cf877b3aa635984f9aca544f6498b2d65a02e79fea84bdbe366b02967d68455e"
+        },
+        {
+          "blob": "1fdf58c1e5e93bc7360d308dd24bae8749cbc9bc",
+          "head": "f9282165a85830021a93f40a1e0d924117854a89",
+          "path": "META/octonion-stabilizer-2026-10-23/report.md",
+          "sha256": "f2c7de235ca099fc1055cc9e7850f6254e63ffb51aa4a80f98f24ef610808ed8"
+        },
+        {
+          "blob": "4a133ca3d83dc0a753d882a0901241646433023f",
+          "head": "f9282165a85830021a93f40a1e0d924117854a89",
+          "path": "META/octonion-stabilizer-2026-10-23/build-summary.txt",
+          "sha256": "c19080f3a09a5c20d3042c862043402050f687ce7cf9a0d845089da2459248c2"
+        },
+        {
+          "blob": "ce2fe109e053561e6b2f60396e676252ae4ab72d",
+          "head": "f9282165a85830021a93f40a1e0d924117854a89",
+          "path": "META/octonion-stabilizer-2026-10-23/diagnostics.txt",
+          "sha256": "8365e5d8a9002f8b08b6c7d7d86794e29dbe4e395b7b9b4ebb4fe821162313c0"
+        }
+      ],
+      "review": "Parent read complete Lean leaf source; no blocker; preserve original obligations. Atlas final diff and actual client roundtrip checked."
+    },
+    {
+      "task": "octonion-connected-2026-10-23",
+      "head": "619e8672f6fc53c242532cc5d6f78758492800cb",
+      "base": "f9282165a85830021a93f40a1e0d924117854a89",
+      "branch": "codex/octonion-connected-2026-10-23",
+      "worker_session_id": null,
+      "dependencies": [
+        "octonion-stabilizer-2026-10-23"
+      ],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "remote_matches": true,
+      "changed_paths": [
+        "A\tMETA/octonion-connected-2026-10-23/build-summary.txt",
+        "A\tMETA/octonion-connected-2026-10-23/diagnostics.txt",
+        "A\tMETA/octonion-connected-2026-10-23/report.md",
+        "A\tMETA/octonion-connected-2026-10-23/validation.json",
+        "A\tPhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611"
+      },
+      "evidence": [
+        {
+          "blob": "6bee35d24e8fcb2cd7f7057fdb1db19fbdc0e2a9",
+          "head": "619e8672f6fc53c242532cc5d6f78758492800cb",
+          "path": "META/octonion-connected-2026-10-23/validation.json",
+          "sha256": "465a1df411603c0ef09b919ba69231706c883fc962b2499dbc5027ebe0168995"
+        }
+      ],
+      "review": "Parent read complete Lean leaf source; no blocker; preserve original obligations. Atlas final diff and actual client roundtrip checked."
+    },
+    {
+      "task": "poisson-regional-law-2026-10-23",
+      "head": "aa8ce3465bbcb0d98afc07ec2bad7ee16acd6822",
+      "base": "d51a094084613af61f0ade24dea61fe793e8312c",
+      "branch": "codex/poisson-regional-law-2026-10-23",
+      "worker_session_id": null,
+      "dependencies": [],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "remote_matches": true,
+      "changed_paths": [
+        "A\tMETA/poisson-regional-law-2026-10-23/claim.json",
+        "A\tMETA/poisson-regional-law-2026-10-23/import-gate.json",
+        "A\tMETA/poisson-regional-law-2026-10-23/preparation.json",
+        "A\tMETA/poisson-regional-law-2026-10-23/report.md",
+        "A\tMETA/poisson-regional-law-2026-10-23/scoped-honesty.json",
+        "A\tMETA/poisson-regional-law-2026-10-23/validated-output.log",
+        "A\tMETA/poisson-regional-law-2026-10-23/validation.json",
+        "A\tPhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069"
+      },
+      "evidence": [
+        {
+          "blob": "7812e634dbc4a7f33e20e06a144201cfbbc54f57",
+          "head": "aa8ce3465bbcb0d98afc07ec2bad7ee16acd6822",
+          "path": "META/poisson-regional-law-2026-10-23/validation.json",
+          "sha256": "d57070481f9d7b8e54c8a658875d5017fce0b4f77629751555b9db2444a52a6e"
+        },
+        {
+          "blob": "e248cefff001e0fed6e51c5b9f2ccbde07accbea",
+          "head": "aa8ce3465bbcb0d98afc07ec2bad7ee16acd6822",
+          "path": "META/poisson-regional-law-2026-10-23/report.md",
+          "sha256": "d1268676c3067e2d836590b8975b2c710cf8918e74fa347e506ecc392834ea1f"
+        },
+        {
+          "blob": "5fe6a3489f7e69d0a509c7a48017c8f92d5a3892",
+          "head": "aa8ce3465bbcb0d98afc07ec2bad7ee16acd6822",
+          "path": "META/poisson-regional-law-2026-10-23/scoped-honesty.json",
+          "sha256": "85aa1c640ea1ce6026b8efd41b7a93413b3326d69b0df3b4a3e4c427cc3e0814"
+        },
+        {
+          "blob": "bfeecffebc3d1c4e2430b1406513e3b96b1cdb92",
+          "head": "aa8ce3465bbcb0d98afc07ec2bad7ee16acd6822",
+          "path": "META/poisson-regional-law-2026-10-23/import-gate.json",
+          "sha256": "bf1fe0e2d8905f656def75dd65d68cf9a301c4dea6c141c6253928bd137e12d7"
+        }
+      ],
+      "review": "Parent read complete Lean leaf source; no blocker; preserve original obligations. Atlas final diff and actual client roundtrip checked."
+    },
+    {
+      "task": "poisson-spatial-independence-2026-10-23",
+      "head": "d45b25d273be70980489e4a156262084da5906ec",
+      "base": "aa8ce3465bbcb0d98afc07ec2bad7ee16acd6822",
+      "branch": "codex/poisson-spatial-independence-2026-10-23",
+      "worker_session_id": null,
+      "dependencies": [
+        "poisson-regional-law-2026-10-23"
+      ],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "remote_matches": true,
+      "changed_paths": [
+        "A\tMETA/poisson-spatial-independence-2026-10-23/claim.json",
+        "A\tMETA/poisson-spatial-independence-2026-10-23/preparation.json",
+        "A\tMETA/poisson-spatial-independence-2026-10-23/report.md",
+        "A\tMETA/poisson-spatial-independence-2026-10-23/scoped-honesty.json",
+        "A\tMETA/poisson-spatial-independence-2026-10-23/validated-output.log",
+        "A\tMETA/poisson-spatial-independence-2026-10-23/validation.json",
+        "A\tPhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794"
+      },
+      "evidence": [
+        {
+          "blob": "8415cfeca3dfe621f9c693f35f5780f4d0f2a29c",
+          "head": "d45b25d273be70980489e4a156262084da5906ec",
+          "path": "META/poisson-spatial-independence-2026-10-23/validation.json",
+          "sha256": "fb085f4312c420785b1489c5faa9c857130c33f92863da140bf331eccae4adfb"
+        },
+        {
+          "blob": "9929e8901400925d8af38643847155e84173821f",
+          "head": "d45b25d273be70980489e4a156262084da5906ec",
+          "path": "META/poisson-spatial-independence-2026-10-23/report.md",
+          "sha256": "1031b84ddf7db93b050ea9f58256eec35dba8d6d1e11c6691283c4bf1c3961bd"
+        },
+        {
+          "blob": "9909023bb97ef5ffdf01c104a3d11f6e74a4e0c5",
+          "head": "d45b25d273be70980489e4a156262084da5906ec",
+          "path": "META/poisson-spatial-independence-2026-10-23/scoped-honesty.json",
+          "sha256": "26f57ce681c951dbb78b14b736bf13e6d060b09cfcdc424ed40c0b9e17451252"
+        }
+      ],
+      "review": "Parent read complete Lean leaf source; no blocker; preserve original obligations. Atlas final diff and actual client roundtrip checked."
+    },
+    {
+      "task": "pauli-jordan-initial-data-2026-10-23",
+      "head": "54ab5693169c5868210f6b4f1359f63f7a483995",
+      "base": "d51a094084613af61f0ade24dea61fe793e8312c",
+      "branch": "codex/pauli-jordan-initial-data-2026-10-23",
+      "worker_session_id": null,
+      "dependencies": [],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "remote_matches": true,
+      "changed_paths": [
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/attempt-01.log",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/attempt-02.log",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/attempts.json",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/build-success.log",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/honesty-checks.json",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/reflection.md",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/report.md",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/validation.json",
+        "A\tMETA/pauli-jordan-initial-data-2026-10-23/validation.md",
+        "A\tPhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean"
+      ],
+      "source_sha256": {
+        "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387"
+      },
+      "evidence": [
+        {
+          "blob": "c7ee9b12d3551a8ae318d3fecf4281233af78485",
+          "head": "54ab5693169c5868210f6b4f1359f63f7a483995",
+          "path": "META/pauli-jordan-initial-data-2026-10-23/validation.md",
+          "sha256": "b0b209b60636f6b5b8dc203ed6e3fb09ecdcddf971a40399495a909af6e6263d"
+        }
+      ],
+      "review": "Parent read complete Lean leaf source; no blocker; preserve original obligations. Atlas final diff and actual client roundtrip checked."
+    },
+    {
+      "task": "atlas-zopfli-compression-2026-10-23",
+      "head": "9e9ad872baedf560f32ee3cd6be80a1beeed4988",
+      "base": "d51a094084613af61f0ade24dea61fe793e8312c",
+      "branch": "codex/atlas-zopfli-compression-2026-10-23",
+      "worker_session_id": "1013",
+      "dependencies": [],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "remote_matches": true,
+      "changed_paths": [
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/current-payload-probe.json",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/format-roundtrip.log",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/full-builder-report.json",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/full-builder.log",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/report.md",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/retained-binary-probe.json",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/unit-tests-timeout-bound.log",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/unit-tests.log",
+        "A\tMETA/atlas-zopfli-compression-2026-10-23/validation.json",
+        "A\tdocs/ATLAS-COMPRESSION.md",
+        "M\tscripts/build-proof-atlas.py",
+        "A\tscripts/requirements-atlas-compression.txt",
+        "M\tscripts/tests/test_atlas_compression.py"
+      ],
+      "source_sha256": {
+        "scripts/build-proof-atlas.py": "fd6f17c87abad9abb67846216957e094bfd402a728992b39180c57081c55bfe9"
+      },
+      "evidence": [
+        {
+          "blob": "85d37b63fa6fd418ed2911c546d344fb47d9b7f6",
+          "head": "9e9ad872baedf560f32ee3cd6be80a1beeed4988",
+          "path": "META/atlas-zopfli-compression-2026-10-23/validation.json",
+          "sha256": "3f6f34099862f256b88924fd1487d26b15e7e805a182623c5b32ed789b349db9"
+        }
+      ],
+      "review": "Parent read complete Lean leaf source; no blocker; preserve original obligations. Atlas final diff and actual client roundtrip checked."
+    }
+  ]
+}
