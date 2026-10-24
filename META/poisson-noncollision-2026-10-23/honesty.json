@@ -1,0 +1,207 @@
+{
+  "honesty-axiom-discharge": {
+    "result": {
+      "generated": "2026-10-24T01:18:02.684850+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "raw_log_sha256": "3d71fb45b68ee2be41f1297a7855d4f80d9fc40138672883a55ac551909f7b67"
+  },
+  "honesty-conclusion-defeq-axiom": {
+    "result": {
+      "stats": {
+        "scanned_theorems": 7,
+        "axioms_known": 0
+      },
+      "findings": []
+    },
+    "raw_log_sha256": "7d1959b11a1f3f384db4ccd1efbf5b1d24223e3529e8f28780d7a55074581d2a"
+  },
+  "honesty-conditional-form": {
+    "result": {
+      "generated": "2026-10-24T01:18:02.617694+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 7,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "raw_log_sha256": "353eb2057be5303e12228ddff111ed944bd5376d79709c93a4424681fbcdbca5"
+  },
+  "honesty-conjunct-dependence": {
+    "result": {
+      "generated": "2026-10-24T01:18:03.211481+00:00",
+      "root": "/home/mischa/.codex/worktrees/poisson-noncollision/honesty-input",
+      "reading_guide": {
+        "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
+        "absence_note": "A conjunct with no independence witness is UNAUDITED, not redundant. Absence of a countermodel is not evidence of dependence.",
+        "gate_policy": "Advisory only. --gate fails closed on an empty scan and never on findings."
+      },
+      "predicates": [],
+      "theorem_conjunctions": [],
+      "instance_duplicates": [],
+      "stats": {
+        "files_scanned": 1,
+        "declarations_scanned": 7,
+        "predicates_with_arity_ge_3": 0,
+        "arity_earned": 0,
+        "arity_partially_earned": 0,
+        "arity_unaudited": 0,
+        "predicates_with_suspicious_pairs": 0,
+        "theorem_conjunctions_seen": 0,
+        "theorem_conjunctions_flagged": 0,
+        "instance_duplicate_components": 0,
+        "total_findings": 0
+      }
+    },
+    "raw_log_sha256": "7db7e5b125d4955f99b72178e850c7a56ebb7604e099a4e771be350063b896ba"
+  },
+  "honesty-construction-tautology": {
+    "result": {
+      "generated": "2026-10-24T01:18:02.890007+00:00",
+      "root": "/home/mischa/.codex/worktrees/poisson-noncollision/honesty-input",
+      "undisclosed": [],
+      "disclosed": [],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 8,
+        "definitional_closures": 0,
+        "excluded_unfolding_lemma": 0,
+        "excluded_interface_lemma": 0,
+        "excluded_numeric_or_nonlocal": 0,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {},
+        "interface_lemma_examples": [],
+        "undisclosed_count": 0,
+        "disclosed_count": 0,
+        "total_findings": 0,
+        "disclosed_ratio": null,
+        "undisclosed_high": 0,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": []
+      }
+    },
+    "raw_log_sha256": "15eeec4baeb55c2b8d74fbe8edc8384fe81b74f4cbcc432b6e00020bcba5beda"
+  },
+  "honesty-exfalso-vacuous": {
+    "result": {
+      "generated": "2026-10-24T01:18:02.749715+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "raw_log_sha256": "2bd03a50a23de2b624db6052b39e927baddc50df97648902d243a565f8fd5449"
+  },
+  "honesty-orphan-premise": {
+    "result": {
+      "generated": "2026-10-24T01:18:03.064421+00:00",
+      "root": "/home/mischa/.codex/worktrees/poisson-noncollision/honesty-input",
+      "findings": [],
+      "orphan_symbols": [],
+      "skipped_external": {
+        "distinct_symbols": 5,
+        "total_occurrences": 17,
+        "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+        "top": [
+          [
+            "Measure",
+            5
+          ],
+          [
+            "IsProbabilityMeasure",
+            5
+          ],
+          [
+            "NoAtoms",
+            5
+          ],
+          [
+            "Injective",
+            1
+          ],
+          [
+            "X",
+            1
+          ]
+        ]
+      },
+      "data_alias_premises": {
+        "distinct_symbols": 0,
+        "total_occurrences": 0,
+        "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+        "top": []
+      },
+      "placeholder_only_symbols": {
+        "count": 0,
+        "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+        "symbols": []
+      },
+      "stats": {
+        "files_scanned": 1,
+        "declarations_parsed": 8,
+        "prop_valued_defs": 0,
+        "prop_def_unfoldings": 0,
+        "definition_sites": 0,
+        "producer_symbols": 1,
+        "theorems_with_premises": 6,
+        "suppressed_declarations": 0,
+        "data_alias_premises_skipped": 0,
+        "placeholder_only_symbols": 0,
+        "sorry_db_loaded": true,
+        "findings_total": 0,
+        "by_tier": {},
+        "by_severity": {},
+        "closed_unreachable": 0,
+        "done_and_unreachable": 0
+      }
+    },
+    "raw_log_sha256": "127c5e7d471c51441201a45155142a19002d388604145b2f24d6531d1c5aba7d"
+  },
+  "honesty-phantom-enforcement": {
+    "result": {
+      "generated": "2026-10-24T01:18:02.956774+00:00",
+      "root": "../honesty-input",
+      "findings": [],
+      "decorative_type_formers": [],
+      "stats": {
+        "files_scanned": 1,
+        "type_formers_found": 0,
+        "decorative_type_formers": 0,
+        "enforcement_claims_found": 0,
+        "claims_corroborated_by_rigid_type": 0,
+        "claims_unresolvable": 0,
+        "parse_failures": 0,
+        "parse_failures_typelike": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "informational": 0
+      }
+    },
+    "raw_log_sha256": "a48a30832810f994dfc7e1eaf17e2258ec4efc5cd919ca2eed5cc2e3c59969d0"
+  },
+  "honesty-unused-hypothesis": {
+    "result": {
+      "generated": "2026-10-24T01:18:02.810569+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "raw_log_sha256": "f92a26caf2764094f912d55ca3b510de1c5c8d6376ef464f8e471a752b964419"
+  }
+}
