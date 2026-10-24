@@ -1,0 +1,86 @@
+diff --git a/PhysProof/Algebra/LieGroup/SU2Irreps.lean b/PhysProof/Algebra/LieGroup/SU2Irreps.lean
+index 67bd89929..171e50262 100644
+--- a/PhysProof/Algebra/LieGroup/SU2Irreps.lean
++++ b/PhysProof/Algebra/LieGroup/SU2Irreps.lean
+@@ -1000,7 +1000,7 @@ on the target state `k.succ`. -/
+ theorem raisingNormSq_castSucc_eq_loweringNormSq_succ
+     (j : SpinLabel) (k : Fin j) :
+     raisingNormSq j k.castSucc = loweringNormSq j k.succ := by
+-  rw [raisingNormSq_eq, loweringNormSq_eq]
++  unfold raisingNormSq loweringNormSq casimirEigenvalue magneticWeight twiceWeight
+   simp only [Fin.val_succ, Fin.val_castSucc]
+   push_cast
+   ring
+diff --git a/PhysProof/Physics/GUT/StandardModelGroup.lean b/PhysProof/Physics/GUT/StandardModelGroup.lean
+index 6a21bac24..17933d2b1 100644
+--- a/PhysProof/Physics/GUT/StandardModelGroup.lean
++++ b/PhysProof/Physics/GUT/StandardModelGroup.lean
+@@ -216,7 +216,7 @@ def smKernelGenerator : StandardModelGroup := by
+     constructor
+     · -- Unitarity: (-I)* · (-I) = I · I = I
+       rw [Matrix.mem_unitaryGroup_iff']
+-      simp [star_neg, star_one]; exact neg_neg _
++      simp [star_neg, star_one]
+     · -- det(-I₂) = (-1)² = 1
+       simp [Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
+ 
+@@ -408,7 +408,12 @@ inductive SMFieldType where
+   | leptonDoubletL  -- (ν_L, e_L): (1, 2, -1/2)
+   | electronR       -- e_R: (1, 1, -1)
+   | neutrinoR       -- ν_R: (1, 1, 0) [right-handed neutrino, for SO(10)]
+-  deriving DecidableEq, Fintype
++  deriving DecidableEq
++
++-- Mathlib's enum Fintype generator needs to unfold List-to-Multiset nodup
++-- in its completeness proof. Keep this compatibility setting at the derivation.
++set_option backward.isDefEq.respectTransparency false in
++deriving instance Fintype for SMFieldType
+ 
+ /-- The weak hypercharge Y of each Standard Model field.
+ 
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean b/PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean
+index 6fe52fa4c..397df8ef2 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean
+@@ -361,12 +361,23 @@ theorem axisTwoPoint_translate {N d L : ℕ} [NeZero L] (x : Site d L) (π : Dir
+       (plaqObservable (plaqTuple (axisPlaq x π μ n))) (wilsonGibbs (torusPlaquettes d L) β) =
+     covariance (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)))
+       (plaqObservable (plaqTuple (axisPlaq 0 π μ n))) (wilsonGibbs (torusPlaquettes d L) β) := by
+-  rw [← covariance_spatialConfig (Equiv.refl _) x β
+-    (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)))
+-    (plaqObservable (plaqTuple (axisPlaq 0 π μ n)))]
+-  congr 1 <;> funext U <;>
++  have hleft :
++      (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)) ∘
++        spatialConfig (Equiv.refl _) x) = plaqObservable (plaqTuple (x, π)) := by
++    funext U
++    simp only [Function.comp_apply, plaqObservable_spatialConfig, affinePlaquette_refl,
++      affineSite_refl_zero]
++  have hright :
++      (plaqObservable (N := N) (plaqTuple (axisPlaq 0 π μ n)) ∘
++        spatialConfig (Equiv.refl _) x) = plaqObservable (plaqTuple (axisPlaq x π μ n)) := by
++    funext U
+     simp only [Function.comp_apply, plaqObservable_spatialConfig, affinePlaquette_refl, axisPlaq,
+-      affineSite_refl_zero, affineSite_refl_shiftBy_zero]
++      affineSite_refl_shiftBy_zero]
++  have h := covariance_spatialConfig (Equiv.refl _) x β
++    (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)))
++    (plaqObservable (plaqTuple (axisPlaq 0 π μ n)))
++  rw [hleft, hright] at h
++  exact h
+ 
+ /-! ## The degenerate separation `n = 0` -/
+ 
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean b/PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean
+index 542101624..bd6500a82 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean
+@@ -543,7 +543,7 @@ example (x : Site 4 4) (μ ν : Fin 4) : (rectangleEdges x μ ν 1 1).card ≤ 4
+   card_rectangleEdges_le x μ ν 1 1
+ 
+ /-- The engine's `SeparatedAt … 0` is trivially true: the exponent collapses. -/
+-example (S T : Finset (Edge 4 4)) : SeparatedAt S T 0 := fun _ _ _ _ => zero_le _
++example (S T : Finset (Edge 4 4)) : SeparatedAt S T 0 := fun _ _ _ _ => bot_le
+ 
+ /-- The `2 × 1` support is `rectangleEdges` by definition. -/
+ example : walkEdges fourRectangleA = rectangleEdges (![0, 0, 0, 0] : Site 4 4) 0 1 2 1 := rfl
