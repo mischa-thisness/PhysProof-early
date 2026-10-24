@@ -1,0 +1,118 @@
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:56:9: Function expected at
+  (MassShellConjugation.conjugate m hm) ((lorentzPullback m hm Λ) u)
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:103:68: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (FourierTransformInv.fourierInv (toComplexSchwartz ?q)) ?z
+in the target expression
+  Complex.exp (↑(2 * Real.pi * inner ℝ (WithLp.toLp 2 (0, A).1) (massShellEmbed m hm p)) * Complex.I) *
+      FourierTransformInv.fourierInv (fun x ↦ ↑(f x))
+        (WithLp.toLp 2 ((↑(sl2c_to_lorentz (0, A).2)).transpose.mulVec (massShellEmbed m hm p).ofLp)) =
+    ((fun p ↦ (FourierTransformInv.fourierInv (toComplexSchwartz f)) (massShellEmbed m hm p)) ∘
+        lorentzShellMap m (sl2c_to_lorentz A))
+      p
+
+case h
+m : ℝ
+hm : 0 < m
+A : SL2C
+f : SchwartzSpace4
+φ : PauliJordan.Momentum → PauliJordan.Momentum := lorentzShellMap m (sl2c_to_lorentz A)
+hφ : MeasurePreserving (lorentzShellMap m (sl2c_to_lorentz A)) (massShellMeasure m hm) (massShellMeasure m hm)
+u : ↥(Lp ℂ 2 (massShellMeasure m hm)) := massShellRestriction m hm f
+v : ↥(Lp ℂ 2 (massShellMeasure m hm)) := massShellRestriction m hm (poincareActTestFn (0, A) f)
+hu : ↑↑u =ᶠ[ae (massShellMeasure m hm)] massShellRestrictionFn m hm f
+hv : ↑↑v =ᶠ[ae (massShellMeasure m hm)] massShellRestrictionFn m hm (poincareActTestFn (0, A) f)
+p : EuclideanSpace ℝ (Fin 3)
+hvp : ↑↑v p = massShellRestrictionFn m hm (poincareActTestFn (0, A) f) p
+hpp :
+  ↑↑((Lp.compMeasurePreserving (lorentzShellMap m (sl2c_to_lorentz A)) hφ) u) p =
+    (↑↑u ∘ lorentzShellMap m (sl2c_to_lorentz A)) p
+hup :
+  (↑↑u ∘ lorentzShellMap m (sl2c_to_lorentz A)) p =
+    (massShellRestrictionFn m hm f ∘ lorentzShellMap m (sl2c_to_lorentz A)) p
+hFourier :
+  ∀ (q : SchwartzSpace4) (z : EuclideanSpace ℝ (Fin 4)),
+    (FourierTransformInv.fourierInv (toComplexSchwartz q)) z = FourierTransformInv.fourierInv (fun x ↦ ↑(q x)) z
+⊢ Complex.exp (↑(2 * Real.pi * inner ℝ (WithLp.toLp 2 (0, A).1) (massShellEmbed m hm p)) * Complex.I) *
+      FourierTransformInv.fourierInv (fun x ↦ ↑(f x))
+        (WithLp.toLp 2 ((↑(sl2c_to_lorentz (0, A).2)).transpose.mulVec (massShellEmbed m hm p).ofLp)) =
+    ((fun p ↦ (FourierTransformInv.fourierInv (toComplexSchwartz f)) (massShellEmbed m hm p)) ∘
+        lorentzShellMap m (sl2c_to_lorentz A))
+      p
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:125:4: 'change' tactic failed, pattern
+  (a + lorentzAction (sl2c_to_lorentz 1) 0, 1 * A) = (a, A)
+is not definitionally equal to target
+  ((a, A).1, 1) * (0, (a, A).2) = (a, A)
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:127:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (g.1, 1) * (0, g.2)
+in the target expression
+  massShellRestriction m hm (poincareActTestFn ((g.1, 1) * (0, g.2)) f) =
+    massShellRestriction m hm (poincareActTestFn g f)
+
+m : ℝ
+hm : 0 < m
+g : PoincareCover
+f : SchwartzSpace4
+hg : (g.1, 1) * (0, g.2) = g
+⊢ massShellRestriction m hm (poincareActTestFn ((g.1, 1) * (0, g.2)) f) =
+    massShellRestriction m hm (poincareActTestFn g f)
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:160:35: unsolved goals
+case h.«1»
+⊢ ![17 / 8, 0, 0, 15 / 8] 2 = 0
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:177:59: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:192:4: unsolved goals
+hm : 0 < 8
+b : ContDiffBump 0 := { rIn := 1, rOut := 2, rIn_pos := ⋯, rIn_lt_rOut := ⋯ }
+h : SchwartzMap PauliJordan.Momentum ℂ := (SchwartzMap.postcompCLM Complex.ofRealCLM) (⋯.toSchwartzMap ⋯)
+hh : ∀ (p : PauliJordan.Momentum), h p = ↑(↑b p)
+h0 : h 0 = 1
+⊢ 2 ≤ √(![0, 0, 15] 2 ^ 2)
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:168:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:235:0: PhysProof.FockAntiunitary.conjugate_lorentzPullback (m : ℝ) (hm : 0 < m) (Λ : RestrictedLorentzGroup)
+  (u : OneParticleSpace m hm) :
+  (MassShellConjugation.conjugate m hm) ((lorentzPullback m hm Λ) u) =
+    (lorentzPullback m hm Λ) ((MassShellConjugation.conjugate m hm) u)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:236:0: PhysProof.FockAntiunitary.poincareOneParticle_restriction (m : ℝ) (hm : 0 < m) (g : PoincareCover)
+  (f : SchwartzSpace4) :
+  (poincareOneParticle m hm g) (massShellRestriction m hm f) = massShellRestriction m hm (poincareActTestFn g f)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:237:0: PhysProof.FockAntiunitary.massShell_poincare (m : ℝ) (hm : 0 < m) (g : PoincareCover) (x : ScalarFockSpace m hm) :
+  (massShell m hm).toFun ((poincare m hm g) x) = (poincare m hm (-g.1, g.2)) ((massShell m hm).toFun x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:238:0: PhysProof.FockAntiunitary.lorentz_nonidentity_control :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      h 0 = 1 ∧
+        have u := MemLp.toLp ⇑h ⋯;
+        have x := (oneParticleEmbedding (OneParticleSpace 8 ⋯)) u;
+        u ≠ 0 ∧
+          x ≠ 0 ∧
+            ‖x‖ = ‖u‖ ∧
+              x ∈ scalarFPDomain 8 ⋯ ∧
+                (lorentzPullback 8 ⋯ PoincareFourierAction.rationalBoost) u ≠ u ∧
+                  (secondQuantization (OneParticleSpace 8 ⋯) (lorentzPullback 8 ⋯ PoincareFourierAction.rationalBoost))
+                      x ≠
+                    x
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:247:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.conjugate_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:249:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.lorentzPullback_restriction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:251:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.poincareOneParticle_restriction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:252:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.conjugate_poincareOneParticle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:254:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.massShell_poincare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:255:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.massShell_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:256:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.rationalBoost_shell_rest' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:259:0: 'PhysProof.FockAntiunitary.poincareOneParticle_restriction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:260:0: 'PhysProof.FockAntiunitary.massShell_poincare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:261:0: 'PhysProof.FockAntiunitary.lorentz_nonidentity_control' does not depend on any axioms
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FockAntiunitaryPoincare
+error: build failed

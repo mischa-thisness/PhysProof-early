@@ -1,0 +1,29 @@
+ℹ [8348/8348] Built PhysProof.Physics.QFT.FreeField.FockAntiunitaryPoincare (26s)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:287:0: PhysProof.FockAntiunitary.conjugate_lorentzPullback (m : ℝ) (hm : 0 < m) (Λ : RestrictedLorentzGroup)
+  (u : OneParticleSpace m hm) :
+  (MassShellConjugation.conjugate m hm) ((lorentzPullback m hm Λ) u) =
+    (lorentzPullback m hm Λ) ((MassShellConjugation.conjugate m hm) u)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:288:0: PhysProof.FockAntiunitary.poincareOneParticle_restriction (m : ℝ) (hm : 0 < m) (g : PoincareCover)
+  (f : SchwartzSpace4) :
+  (poincareOneParticle m hm g) (massShellRestriction m hm f) = massShellRestriction m hm (poincareActTestFn g f)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:289:0: PhysProof.FockAntiunitary.massShell_poincare (m : ℝ) (hm : 0 < m) (g : PoincareCover) (x : ScalarFockSpace m hm) :
+  (massShell m hm).toFun ((poincare m hm g) x) = (poincare m hm (-g.1, g.2)) ((massShell m hm).toFun x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:290:0: PhysProof.FockAntiunitary.lorentz_nonidentity_control :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      h 0 = 1 ∧
+        have u := MemLp.toLp ⇑h ⋯;
+        have x := (oneParticleEmbedding (OneParticleSpace 8 eight_pos)) u;
+        u ≠ 0 ∧
+          x ≠ 0 ∧
+            ‖x‖ = ‖u‖ ∧
+              x ∈ scalarFPDomain 8 eight_pos ∧
+                (lorentzPullback 8 eight_pos PoincareFourierAction.rationalBoost) u ≠ u ∧
+                  (secondQuantization (OneParticleSpace 8 eight_pos)
+                        (lorentzPullback 8 eight_pos PoincareFourierAction.rationalBoost))
+                      x ≠
+                    x
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:315:0: 'PhysProof.FockAntiunitary.poincareOneParticle_restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:316:0: 'PhysProof.FockAntiunitary.massShell_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean:317:0: 'PhysProof.FockAntiunitary.lorentz_nonidentity_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8348 jobs).
