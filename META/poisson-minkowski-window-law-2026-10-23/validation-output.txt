@@ -1,0 +1,12 @@
+ℹ [8317/8317] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw (11s)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:61:0: PhysProof.PoissonMinkowskiWindowLaw.sampleWindow (W : Set Spacetime) (hW : MeasurableSet W)
+  (hbW : Bornology.IsBounded W) (ω : Sample) : FiniteMeasure Spacetime
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:88:0: PhysProof.PoissonMinkowskiWindowLaw.sampleWindowLaw (ρ : ℝ≥0) (W : Set Spacetime) (hW : MeasurableSet W)
+  (hbW : Bornology.IsBounded W) : Measure (FiniteMeasure Spacetime)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:261:0: 'PhysProof.PoissonMinkowskiWindowLaw.sampleWindowLaw_eq_windowLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:262:0: 'PhysProof.PoissonMinkowskiWindowLaw.sampleWindowLaw_of_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:263:0: 'PhysProof.PoissonMinkowskiWindowLaw.sampleWindowLaw_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:264:0: 'PhysProof.PoissonMinkowskiWindowLaw.rationalBoost_cube_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8317 jobs).

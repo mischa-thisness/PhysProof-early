@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-window-law-2026-10-23",
+  "author": "Codex Poisson window law worker",
+  "session": 1015,
+  "base_commit": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+  "base_reason": "Coordinator explicitly approved the exact reviewed bounded-law predecessor. Its finite joint count theorem and earlier Giry adapter are used without changing any predecessor.",
+  "dependency_tasks": [
+    "poisson-minkowski-bounded-law-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-window-law-2026-10-23",
+  "validated_at": "2026-10-24T02:58:55.692951+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean",
+  "source_sha256": "9a6f5bec654546069df0c7f51c23b5ff314e9dfdb84f4ee8b5e2093ccf37bdc6",
+  "source_git_blob": "df836745dee3ae9798b9dd784024f2cc2a949dcd",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson window law worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-window-law-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw",
+  "exit_code": 0,
+  "jobs": 8317,
+  "new_module_seconds": 11,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "sampleWindow_measurable",
+    "countingMeasureLaw_restrict_bounded",
+    "window_regional_rate",
+    "sampleWindowLaw_eq_windowLaw",
+    "sampleWindowLaw_eq_dirac_of_zero_mean",
+    "sampleWindowLaw_of_null",
+    "sampleWindowLaw_zero_density",
+    "sampleWindowLaw_lorentz",
+    "cross_shell_window_one_pos",
+    "rationalBoost_cube_law",
+    "rationalBoost_cube_one_pos",
+    "origin_window_dirac"
+  ],
+  "printed_axioms": {
+    "sampleWindowLaw_eq_windowLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sampleWindowLaw_of_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sampleWindowLaw_lorentz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rationalBoost_cube_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/build-01.log",
+      "log_sha256": "813da6d8ebbed796b9135b2ec48eaff8c314564463003a08b10b540467ba69f4",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/attempt-sources/build-01.lean",
+      "source_sha256": "3d166ce0309ab273e689901210527d85ba8b413b89434a74df168137d45a94c0"
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/build-02.log",
+      "log_sha256": "b769bb31c3a8ff700b5761b1aa323eaf4c8df4a69721779527e1d825684785d8",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/attempt-sources/build-02.lean",
+      "source_sha256": "9a6f5bec654546069df0c7f51c23b5ff314e9dfdb84f4ee8b5e2093ccf37bdc6"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "9a6f5bec654546069df0c7f51c23b5ff314e9dfdb84f4ee8b5e2093ccf37bdc6",
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build using a private exact-source predecessor cache.",
+    "Not a full project build or independent multi-kernel replay.",
+    "No canonical lifecycle, main integration or public deployment performed by this worker.",
+    "Codex transcript reading coverage remains unverified by the Claude-specific reading verifier.",
+    "No whole-space law determination, global Lorentz invariance, fixed-window invariance, simplicity or opaque-axiom retirement claimed."
+  ]
+}
