@@ -140,7 +140,7 @@ private lemma skew_add_smul_injective {m : ℕ} (X : Matrix (Fin m) (Fin m) ℝ)
     rw [hv]; exact dotProduct_zero v
   rw [add_mulVec, one_mulVec, dotProduct_add] at h1
   have hsm : (t • X).mulVec v = t • (X.mulVec v) := by
-    ext i; simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, smul_apply,
+    ext i; simp only [mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply,
       Finset.mul_sum, mul_assoc]
   rw [hsm, dotProduct_smul, skew_dotProduct_self_zero X hX v, smul_zero, add_zero] at h1
   funext i
@@ -369,7 +369,7 @@ private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] at this
     rw [Fin.sum_univ_succ] at this
     simp only [hcol, Fin.succ_ne_zero, ite_false, zero_mul, zero_add] at this
-    convert this using 1 <;> simp [Fin.succ_inj]
+    convert this using 1 <;> first | rfl | simp [Fin.succ_inj]
   -- det B = 1
   have hBdet : B.det = 1 := by
     have hCeq : C.val = blockEmbedMatrix B := by
@@ -378,7 +378,7 @@ private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (
       · simp [hrow]
       · simp [hrow, Fin.succ_ne_zero]
       · simp [hcol, Fin.succ_ne_zero]
-      · simp [B]
+      · rfl
     have := C.prop.2; rw [hCeq, blockEmbedMatrix_det] at this; exact this
   exact ⟨⟨B, hBorth, hBdet⟩,
     Subtype.ext (by
@@ -387,7 +387,7 @@ private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (
       · simp [blockEmbedSO, hrow]
       · simp [blockEmbedSO, hrow, Fin.succ_ne_zero]
       · simp [blockEmbedSO, hcol, Fin.succ_ne_zero]
-      · simp [blockEmbedSO, B])⟩
+      · rfl)⟩
 
 /-!
 ### Givens column elimination
@@ -3222,7 +3222,7 @@ private lemma matrix_noSmallSubgroups_real (m : ℕ) :
       (ContinuousLinearEquiv.refl ℝ (Matrix (Fin m) (Fin m) ℝ) :
         Matrix (Fin m) (Fin m) ℝ →L[ℝ] Matrix (Fin m) (Fin m) ℝ)
       (0 : Matrix (Fin m) (Fin m) ℝ) := by
-    convert @hasStrictFDerivAt_exp_zero ℝ (Matrix (Fin m) (Fin m) ℝ) _ _ _ _
+    convert @hasStrictFDerivAt_exp_zero ℝ (Matrix (Fin m) (Fin m) ℝ) _ _ _ _ <;> rfl
   -- By the IFT, exp is a local homeomorphism near 0.
   let e := hexp.toOpenPartialHomeomorph NormedSpace.exp
   -- e.source is open, contains 0; exp is injective on e.source.
@@ -3328,7 +3328,7 @@ private lemma matrix_noSmallSubgroups_complex (m : ℕ) :
       (ContinuousLinearEquiv.refl ℂ (Matrix (Fin m) (Fin m) ℂ) :
         Matrix (Fin m) (Fin m) ℂ →L[ℂ] Matrix (Fin m) (Fin m) ℂ)
       (0 : Matrix (Fin m) (Fin m) ℂ) := by
-    convert @hasStrictFDerivAt_exp_zero ℂ (Matrix (Fin m) (Fin m) ℂ) _ _ _ _
+    convert @hasStrictFDerivAt_exp_zero ℂ (Matrix (Fin m) (Fin m) ℂ) _ _ _ _ <;> rfl
   let e := hexp.toOpenPartialHomeomorph NormedSpace.exp
   have h0_src : (0 : Matrix (Fin m) (Fin m) ℂ) ∈ e.source :=
     hexp.mem_toOpenPartialHomeomorph_source
@@ -3422,14 +3422,15 @@ private lemma su_noSmallSubgroups (n : ℕ) :
     have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
       intro k
       have hk_sub := hH_sub (H.pow_mem hg_mem k)
-      rw [Set.mem_preimage, hval_pow] at hk_sub
+      change (g ^ k).val ∈ U_mat at hk_sub
+      rw [hval_pow] at hk_sub
       exact hk_sub
     exact Subtype.ext (hU_triv g.val hpow)
   · intro h; rw [h]; exact H.one_mem
 
 /-- SU(n) is a compact simple Lie group for n >= 2. -/
-@[nolint impossibleInstance] -- hn : 2 ≤ n not inferrable from return type; applied explicitly
-instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
+-- The explicit bound is supplied by callers; it is not synthesizable as an instance.
+def instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
     CompactSimpleLieGroup (SpecialUnitaryGroup n) where
   topGroup := instIsTopologicalGroupSU n
   compact := inferInstance
@@ -3511,14 +3512,15 @@ private lemma so_noSmallSubgroups (n : ℕ) :
     have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
       intro k
       have hk_sub := hH_sub (H.pow_mem hg_mem k)
-      rw [Set.mem_preimage, hval_pow] at hk_sub
+      change (g ^ k).val ∈ U_mat at hk_sub
+      rw [hval_pow] at hk_sub
       exact hk_sub
     exact Subtype.ext (hU_triv g.val hpow)
   · intro h; rw [h]; exact H.one_mem
 
 /-- SO(n) is a compact simple Lie group for n >= 3 (and n /= 4). -/
-@[nolint impossibleInstance] -- hn, h4 not inferrable from return type; applied explicitly
-instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
+-- The explicit bounds are supplied by callers; they are not synthesizable as an instance.
+def SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     CompactSimpleLieGroup (SpecialOrthogonalGroup n) where
   topGroup := instIsTopologicalGroupSO n
   compact := inferInstance

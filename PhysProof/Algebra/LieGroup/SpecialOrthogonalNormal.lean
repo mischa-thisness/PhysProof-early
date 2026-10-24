@@ -100,7 +100,8 @@ theorem lineCommutator_eq (f : E ≃ₗᵢ[ℝ] E) (v : E) :
     simp
   ext x
   have h := Submodule.reflection_map_apply f (ℝ ∙ v) ((ℝ ∙ v).reflection x)
-  simpa only [hm] using h.symm
+  simp only [hm] at h
+  convert h.symm using 1 <;> rfl
 
 /-- Moving the line makes the line-reflection commutator nonidentity. -/
 theorem lineCommutator_ne_one (f : E ≃ₗᵢ[ℝ] E) (v : E)

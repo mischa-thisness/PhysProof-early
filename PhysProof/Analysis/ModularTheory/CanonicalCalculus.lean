@@ -150,7 +150,7 @@ variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
 
 lemma norm_apply_le_of_star_mul_self_le (a b : H →L[ℂ] H) (hab : star a*a ≤ star b*b) (x : H) :
     ‖a x‖ ≤ ‖b x‖ := by
-  have hh := ((ContinuousLinearMap.nonneg_iff_isPositive _).mp (sub_nonneg.mpr hab)).re_inner_nonneg_right x
+  have hh := (ContinuousLinearMap.nonneg_iff_isPositive.mp (sub_nonneg.mpr hab)).re_inner_nonneg_right x
   change 0 ≤ (inner ℂ x (star b (b x)-star a (a x))).re at hh
   simp only [inner_sub_right,Complex.sub_re,ContinuousLinearMap.star_eq_adjoint,
     ContinuousLinearMap.adjoint_inner_right] at hh
@@ -257,7 +257,7 @@ lemma logCalculusOp_mul (S : CyclicSeparatingData H) (f g : BoundedContinuousFun
   rw [← S.intervalCalculus_weight,← map_mul,← map_mul,weightedPullback_mul,mul_comm]
 
 lemma K_selfAdjoint (S : CyclicSeparatingData H) : IsSelfAdjoint S.K :=
-  ((ContinuousLinearMap.nonneg_iff_isPositive _).mp S.K_positive).isSelfAdjoint
+  (ContinuousLinearMap.nonneg_iff_isPositive.mp S.K_positive).isSelfAdjoint
 
 lemma logCalculusOp_star (S : CyclicSeparatingData H) (f : BoundedContinuousFunction ℝ ℂ) :
     S.logCalculusOp (star f)=star (S.logCalculusOp f) := by

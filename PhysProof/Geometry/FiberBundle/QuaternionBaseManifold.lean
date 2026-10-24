@@ -88,7 +88,8 @@ theorem unique_horizontal (P : OpenBaseConnection E (Quaternion ℝ))
     simp only [SmoothPlanarConnection.IsUnitaryTangent, star_neg, star_mul, P.anti x hx v]
     noncomm_ring
   have h := existsUnique_tangent g _ ht
-  simpa only [connectionForm_apply, ambientForm_eq_zero_iff, dInclude] using h
+  simp only [connectionForm_apply, ambientForm_eq_zero_iff]
+  convert h using 1 <;> rfl
 
 def totalInclude : Total E → Ambient E := Prod.map id ((↑) : QuaternionSphere → Quaternion ℝ)
 
@@ -264,7 +265,8 @@ theorem exists_horizontal {a b : ℝ} (P : OpenBaseConnection E (Quaternion ℝ)
   let k := sphereExtend (Icc a b) g hs
   have hk (t : ℝ) (ht : t ∈ Icc a b) : HasDerivWithinAt (fun r => (k r : Quaternion ℝ))
       (-(P.form (γ.pos t) (γ.vel t) * (k t : Quaternion ℝ))) (Icc a b) t := by
-    simpa only [k, coe_sphereExtend hs ht] using sphereExtend_derivative hs ht (hd t ht)
+    simpa only [k, coe_sphereExtend hs ht, OpenBaseConnection.along] using
+      sphereExtend_derivative hs ht (hd t ht)
   refine ⟨k, ?_, fun t ht => ⟨?_, ?_⟩⟩
   · apply Subtype.ext
     exact (coe_sphereExtend hs ⟨le_rfl, hab.le⟩).trans h0
