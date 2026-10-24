@@ -636,7 +636,7 @@ private noncomputable def dyadicVal (n k : ℕ) : ℝ :=
 /-- The `k`-th dyadic cell at level `n`, restricted above the gap `Δ`:
 `[val_k, val_k + 2⁻ⁿ) ∩ [Δ, ∞)`. A vector fixed by `E([Δ,∞))` sees only
 these restricted cells in its step approximations. Local helper. -/
-private def gapCell (Δ : ℝ) (n k : ℕ) : Set ℝ :=
+private noncomputable def gapCell (Δ : ℝ) (n k : ℕ) : Set ℝ :=
   Set.Ico (dyadicVal n k) (dyadicVal n k + 1 / (2 : ℝ) ^ n) ∩ Set.Ici Δ
 
 /-- On a nonempty gap-restricted cell the Laplace kernel is controlled by
@@ -1318,7 +1318,7 @@ private noncomputable def dyadicValB (n k : ℕ) : ℝ :=
 
 /-- The `k`-th dyadic cell at level `n`, restricted above the gap `Δ`. Local
 helper; the Borel twin of the all-sets `gapCell`. -/
-private def gapCellB (Δ : ℝ) (n k : ℕ) : Set ℝ :=
+private noncomputable def gapCellB (Δ : ℝ) (n k : ℕ) : Set ℝ :=
   Set.Ico (dyadicValB n k) (dyadicValB n k + 1 / (2 : ℝ) ^ n) ∩ Set.Ici Δ
 
 private theorem gapCellB_measurable (Δ : ℝ) (n k : ℕ) :
