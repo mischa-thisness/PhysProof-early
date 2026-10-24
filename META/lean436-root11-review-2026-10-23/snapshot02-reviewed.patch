@@ -1,0 +1,277 @@
+diff --git a/PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean b/PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean
+index 1fee239cd..0f22ce2f7 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean
+@@ -30,8 +30,9 @@ theorem matrixHom_orthogonal {n : ℕ} (e : Vec n ≃ₗᵢ[ℝ] Vec n) :
+     matrixHom n e * (matrixHom n e).transpose = 1 := by
+   have h := e.toMatrix_mem_unitaryGroup (EuclideanSpace.basisFun (Fin n) ℝ)
+     (EuclideanSpace.basisFun (Fin n) ℝ)
+-  simpa only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose,
+-    Matrix.conjTranspose_eq_transpose_of_trivial] using h
++  simp only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose,
++    Matrix.conjTranspose_eq_transpose_of_trivial] at h
++  convert h using 1 <;> rfl
+ 
+ /-- A concrete orthogonal matrix acts by a Euclidean linear isometry. -/
+ def isometryOfOrthogonal {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+@@ -172,7 +173,7 @@ theorem exists_even_reflection_factorization {n : ℕ} (A : SpecialOrthogonalGro
+   have hp : A.val = (l.map reflectionMatrix).prod := by
+     have h := congrArg (matrixHom n) he
+     simpa only [matrixHom_isometryOfOrthogonal, map_list_prod, List.map_map,
+-      Function.comp_def, reflectionMatrix] using h
++      Function.comp_def] using h
+   let t := l.filter fun v => v ≠ 0
+   have ht : ∀ v ∈ t, v ≠ 0 := by
+     intro v hv
+diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean b/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean
+index 6f1f0f853..37cd7b40f 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean
+@@ -32,7 +32,7 @@ def coordinatePair {n : ℕ} (j : Fin n) : Fin 2 ↪ Fin (n + 1) where
+ @[simp] theorem coordinatePair_one {n : ℕ} (j : Fin n) : coordinatePair j 1 = j.succ := rfl
+ 
+ theorem mul_star_of_norm_one (z : ℂ) (hz : ‖z‖ = 1) : z * star z = 1 := by
+-  simpa only [hz, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) z
++  simpa only [hz, one_pow, RCLike.ofReal_one, starRingEnd_apply] using RCLike.mul_conj (K := ℂ) z
+ 
+ /-- The two-dimensional determinant-one diagonal phase matrix. -/
+ def phaseTwo (z : ℂ) (hz : ‖z‖ = 1) : SU 2 :=
+@@ -167,8 +167,8 @@ theorem phaseProduct_complexPhase_ne_one :
+     phaseProduct complexPhaseCoordinates complexPhaseCoordinates_norm ≠ 1 := by
+   intro h
+   have he := congrArg (fun A : SU 3 => A.val 1 1) h
+-  dsimp only at he
+   rw [phaseProduct_complexPhase] at he
++  change Complex.I = (1 : Matrix (Fin 3) (Fin 3) ℂ) 1 1 at he
+   have hi : Complex.I = 1 := by simpa using he
+   have him := congrArg Complex.im hi
+   norm_num at him
+diff --git a/PhysProof/Analysis/ModularTheory/FourierLocalization.lean b/PhysProof/Analysis/ModularTheory/FourierLocalization.lean
+index 809944a1e..9d8aaeb38 100644
+--- a/PhysProof/Analysis/ModularTheory/FourierLocalization.lean
++++ b/PhysProof/Analysis/ModularTheory/FourierLocalization.lean
+@@ -174,7 +174,6 @@ lemma bump0_fourier (u : ℝ) :
+     (bump0 u : ℂ) = ∫ t, baseKernel t * Complex.exp (((t * u : ℝ) : ℂ) * Complex.I) := by
+   have hi := congrArg (fun f : SchwartzMap ℝ ℂ => f (u / (2 * Real.pi)))
+     (FourierPair.fourierInv_fourier_eq (F := SchwartzMap ℝ ℂ) bumpSchwartz)
+-  dsimp only at hi
+   rw [SchwartzMap.fourierInv_coe, Real.fourierInv_eq'] at hi
+   rw [bumpSchwartz_apply] at hi
+   have hpi : 2 * Real.pi ≠ 0 := by positivity
+diff --git a/PhysProof/Foundations/Complexity/QMAGateAction.lean b/PhysProof/Foundations/Complexity/QMAGateAction.lean
+index 6e983cc16..2a633eb32 100644
+--- a/PhysProof/Foundations/Complexity/QMAGateAction.lean
++++ b/PhysProof/Foundations/Complexity/QMAGateAction.lean
+@@ -96,6 +96,7 @@ theorem controlledNot_basis (work : ℕ) (control target : Fin (work + 1))
+   rw [qmaBasisVector, Matrix.mulVec_single_one]
+   funext s
+   simp [qmaGateMatrix, qubit_val, Matrix.col_apply, qmaBasisVector, Pi.single_apply]
++  rfl
+ 
+ #check sourceTensor_at_basis
+ #check hadamard_basis
+diff --git a/PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean b/PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean
+index 93f4ef1b1..30aca6da5 100644
+--- a/PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean
++++ b/PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean
+@@ -88,8 +88,10 @@ theorem exists_horizontal [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [Continuous
+     (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (P.along γ t)) hab C
+     (fun t ht => (ContinuousLinearMap.opNorm_mul_apply_le ℝ 𝔸 _).trans
+       (by exact_mod_cast hC t ht))
+-    (fun x => by simpa only [ContinuousLinearMap.mul_apply'] using
+-      ((P.along_continuousOn γ h).mul continuousOn_const).neg) (z : 𝔸)
++    (fun x => by
++      convert ((P.along_continuousOn γ h).mul
++        (continuousOn_const : ContinuousOn (fun _ : ℝ => x) (Icc a b))).neg using 1 <;> rfl)
++    (z : 𝔸)
+   have hg : P.Horizontal γ g := fun t ht => by
+     simpa only [ContinuousLinearMap.mul_apply'] using hgd t ht
+   exact ⟨g, hg0, hg, matrixLift_mem_unitary_Icc _ g C hC
+@@ -165,7 +167,9 @@ def path : BaseIntervalPath Base 0 1 where
+   pos := fun t i => t ^ (i.val + 1)
+   vel := fun t i => (i.val + 1 : ℝ) * t ^ i.val
+   deriv := fun t _ => hasDerivWithinAt_pi.mpr fun i => by
+-    simpa using ((hasDerivAt_id t).pow (i.val + 1)).hasDerivWithinAt
++    have h := ((hasDerivAt_id t).pow (i.val + 1)).hasDerivWithinAt (s := Icc 0 1)
++    simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, id_eq, mul_one] at h
++    convert h using 1 <;> rfl
+   cont_vel := by fun_prop
+ 
+ theorem path_each_coordinate_moves (i : Fin 4) : path.pos 0 i ≠ path.pos 1 i := by
+diff --git a/PhysProof/Geometry/FiberBundle/OpenFrameChange.lean b/PhysProof/Geometry/FiberBundle/OpenFrameChange.lean
+index 471fb2b5d..4b638bc04 100644
+--- a/PhysProof/Geometry/FiberBundle/OpenFrameChange.lean
++++ b/PhysProof/Geometry/FiberBundle/OpenFrameChange.lean
+@@ -49,10 +49,11 @@ theorem horizontal (u : OpenFrameChange P Q) (γ : IntervalPath a b)
+   have cancel (w : 𝔸) : star (u.val (γ.pos t)) * (u.val (γ.pos t) * w) = w := by
+     rw [← mul_assoc, Unitary.star_mul_self_of_mem (u.mem_unitary _ hx), one_mul]
+   convert hd using 1
+-  change -(Q.form (γ.pos t) (γ.vel t) * (u.val (γ.pos t) * g t)) = _
+-  rw [u.law _ hx]
+-  simp only [sub_mul, mul_assoc, cancel, OpenPlanarConnection.along, Function.comp_apply]
+-  noncomm_ring
++  · rfl
++  · change -(Q.form (γ.pos t) (γ.vel t) * (u.val (γ.pos t) * g t)) = _
++    rw [u.law _ hx]
++    simp only [sub_mul, mul_assoc, cancel, OpenPlanarConnection.along, Function.comp_apply]
++    noncomm_ring
+ 
+ /-- The new initial fibre coordinate represents the same point in the other frame. -/
+ def start (u : OpenFrameChange P Q) (γ : IntervalPath a b) (hab : a ≤ b)
+diff --git a/PhysProof/Physics/QFT/Axioms/HaagKastler.lean b/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+index d7a3d7a86..7b275fba3 100644
+--- a/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
++++ b/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+@@ -230,6 +230,7 @@ def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
+ 
+ /-! ### Net of algebras -/
+ 
++set_option linter.checkUnivs false in
+ /-- A local algebra net: a covariant functor from open subsets of Minkowski
+ space to C*-algebras, with injective star-homomorphisms on inclusions and
+ embeddings into a global quasilocal algebra.
+@@ -247,7 +248,7 @@ carries the global structure of the theory.
+ This is the fundamental data of algebraic quantum field theory (AQFT).
+ 
+ Reference: Haag, Local Quantum Physics, Ch. III.1. -/
+-@[nolint checkUnivs] -- w, x only appear together (algebra : Type w, representation : Type x)
++-- w, x only appear together (algebra : Type w, representation : Type x).
+ structure LocalAlgebraNet.{w, x} where
+   /-- The C*-algebra associated to each open region. -/
+   algebra : Set MinkowskiSpace → Type w
+@@ -280,11 +281,12 @@ SO⁺(1,3) covering map, we extract the Lorentz transformation via
+ `sl2c_to_lorentz` and translate.
+ 
+ Reference: Haag, Local Quantum Physics, Ch. III.2. -/
+-def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
++noncomputable def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
+     Set MinkowskiSpace :=
+   let (a, A) := g
+   (fun x => lorentzAction (sl2c_to_lorentz A) x + a) '' O
+ 
++set_option linter.checkUnivs false in
+ /-- A quantum field theory satisfying the Haag-Kastler axioms (AQFT).
+ 
+ The Haag-Kastler axioms package five requirements on a local algebra net:
+@@ -307,7 +309,7 @@ appear) and superselection sectors (via inequivalent representations of
+ the net, studied by Doplicher-Haag-Roberts).
+ 
+ Reference: Haag, Local Quantum Physics, Ch. III. -/
+-@[nolint checkUnivs] -- inherits universe structure from LocalAlgebraNet
++-- Inherits universe structure from LocalAlgebraNet.
+ structure HKTheory.{w, x} where
+   /-- The local algebra net. -/
+   net : LocalAlgebraNet.{w, x}
+diff --git a/PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean b/PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean
+index 02559f8d4..12c4e1c35 100644
+--- a/PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean
++++ b/PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean
+@@ -139,7 +139,10 @@ def localReadout : POVM Pair Pair where
+   nonneg o := HermitianMat.zero_le_iff.mpr (Matrix.posSemidef_conjTranspose_mul_self _)
+   normalized := by
+     apply HermitianMat.ext
+-    simpa only [HermitianMat.mat_finset_sum, HermitianMat.mat_one] using joint_complete
++    change HermitianMat.mat (∑ o, (⟨(jointK o)ᴴ * jointK o,
++      (Matrix.posSemidef_conjTranspose_mul_self _).1⟩ : HermitianMat Pair ℂ)) = _
++    rw [HermitianMat.mat_finset_sum]
++    exact joint_complete
+ 
+ /-- Branch trace and the constructed POVM agree for every density. -/
+ theorem sequential_probability (o : Pair) (ρ : MState Pair) :
+@@ -154,7 +157,7 @@ theorem sequential_probability (o : Pair) (ρ : MState Pair) :
+ def agreement (D : ProbDistribution Pair) : ProbDistribution Qubit :=
+   ProbDistribution.mk'
+     (fun b => if b = 0 then (D (0,0) : ℝ) + D (1,1) else (D (0,1) : ℝ) + D (1,0))
+-    (by intro b; dsimp only; split_ifs <;> exact add_nonneg Prob.zero_le_coe Prob.zero_le_coe)
++    (by intro b; split_ifs <;> exact add_nonneg Prob.zero_le_coe Prob.zero_le_coe)
+     (by
+       have h := D.normalized
+       simp only [Fintype.sum_prod_type, Fin.sum_univ_two] at h
+diff --git a/PhysProof/Physics/Quantum/CoulombRelativeBound.lean b/PhysProof/Physics/Quantum/CoulombRelativeBound.lean
+index f56d71e83..67da0fbf3 100644
+--- a/PhysProof/Physics/Quantum/CoulombRelativeBound.lean
++++ b/PhysProof/Physics/Quantum/CoulombRelativeBound.lean
+@@ -47,7 +47,7 @@ theorem schwartz_kinetic_energy (f : SchwartzMap Space ℂ) :
+     change _ = -inner ℂ (f.toLp 2 volume)
+       ((∂_{EuclideanSpace.single a (1 : ℝ)}
+         (∂_{EuclideanSpace.single a (1 : ℝ)} f) : SchwartzMap Space ℂ).toLp 2 volume)
+-    simpa only [SchwartzMap.inner_toL2_toL2_eq, RCLike.inner_apply'] using
++    simpa only [SchwartzMap.inner_toL2_toL2_eq, RCLike.inner_apply', starRingEnd_apply] using
+       schwartz_gradient_energy f (EuclideanSpace.single a (1 : ℝ))
+   have hc :
+       ((∑ a : Fin 3, ∫ x, ‖(∂_{EuclideanSpace.single a (1 : ℝ)} f) x‖ ^ 2 : ℝ) : ℂ) =
+diff --git a/PhysProof/Physics/Quantum/GridEdgeCircuit.lean b/PhysProof/Physics/Quantum/GridEdgeCircuit.lean
+index f18cd7e66..f5ed9d437 100644
+--- a/PhysProof/Physics/Quantum/GridEdgeCircuit.lean
++++ b/PhysProof/Physics/Quantum/GridEdgeCircuit.lean
+@@ -97,7 +97,7 @@ example (c : Configuration 2 2) :
+   let g : EdgeGate 2 2 := ⟨bellGridEdge, bellEdgeGate⟩
+   have h := entropy_edge_circuit_product_le [g] {(0, 1)} c
+   simpa [g, EdgeGate.toLocalGate, bellLocalGate, edgeCrossingCount,
+-    EdgeGate.Crosses, bellGridEdge] using h
++    EdgeGate.Crosses, EdgeSites, bellGridEdge, bellEdge] using h
+ 
+ #check EdgeGate
+ #check edgeCrossingCount
+diff --git a/PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean b/PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean
+index f4f95896b..907c6dab2 100644
+--- a/PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean
++++ b/PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean
+@@ -162,7 +162,7 @@ theorem inputDensity_valid : inputDensity.PosSemidef ∧ inputDensity.trace.re =
+   · exact Matrix.PosSemidef.outer_self_conj input
+   · have h := pure_branch_trace (1 : Op) input
+     simpa only [Matrix.one_mul, Matrix.conjTranspose_one, Matrix.mul_one,
+-      Matrix.one_mulVec, input_normalized] using h
++      Matrix.one_mulVec, input_normalized, inputDensity] using h
+ 
+ /-- The full eight-outcome law is nonnegative and normalized before postselection. -/
+ theorem instrument_distribution (φ δ : ℝ) :
+diff --git a/PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean b/PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean
+index 9c5d43166..b622b9a03 100644
+--- a/PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean
++++ b/PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean
+@@ -122,7 +122,7 @@ def jointReadout : POVM (Fin 2 × Fin 2) (Fin 2 × Fin 2) where
+     ext ⟨i,j⟩ ⟨k,l⟩
+     fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
+       norm_num [Fintype.sum_prod_type, Fin.sum_univ_two, rankOne, analysisVector,
+-        Matrix.vecMulVec, Complex.real_smul, -HermitianMat.mat_apply]
++        Matrix.vecMulVec, Complex.real_smul, HermitianMat.mat_smul, HermitianMat.mat, Matrix.smul_apply, -HermitianMat.mat_apply]
+ 
+ /-- A balanced recombiner readout on the path density itself. -/
+ def portReadout : POVM (Fin 2) (Fin 2) where
+@@ -135,7 +135,7 @@ def portReadout : POVM (Fin 2) (Fin 2) where
+     ext i j
+     fin_cases i <;> fin_cases j <;>
+       norm_num [Fin.sum_univ_two, rankOne, Matrix.vecMulVec, Complex.real_smul,
+-        -HermitianMat.mat_apply]
++        HermitianMat.mat_smul, HermitianMat.mat, Matrix.smul_apply, -HermitianMat.mat_apply]
+ 
+ lemma control_path_matrix (i j : Fin 2) :
+     coherentControl.traceRight.M.mat i j = if i = j then 1/2 else 7/50 := by
+@@ -153,7 +153,7 @@ theorem control_port_probability (o : Fin 2) :
+     control_path_matrix]
+   fin_cases o <;>
+     norm_num [portReadout, rankOne, Matrix.vecMulVec, Complex.real_smul,
+-      -HermitianMat.mat_apply]
++      HermitianMat.mat_smul, HermitianMat.mat, Matrix.smul_apply, -HermitianMat.mat_apply]
+ 
+ /-- The predecessor's norm-derived port formula now uses the channel's actual records. -/
+ theorem partial_fringe (α β : ℝ) :
+@@ -189,7 +189,7 @@ theorem coherent_joint_probability (o : Fin 2 × Fin 2) :
+   rcases o with ⟨i,j⟩
+   fin_cases i <;> fin_cases j <;>
+     norm_num [jointReadout, rankOne, analysisVector, controlAmplitude,
+-      Matrix.vecMulVec, Complex.real_smul, -HermitianMat.mat_apply]
++      Matrix.vecMulVec, Complex.real_smul, HermitianMat.mat_smul, HermitianMat.mat, Matrix.smul_apply, -HermitianMat.mat_apply]
+ 
+ /-- The specified classical flag removes exactly these joint coherences. -/
+ theorem classical_joint_probability (o : Fin 2 × Fin 2) :
+@@ -201,7 +201,7 @@ theorem classical_joint_probability (o : Fin 2 × Fin 2) :
+   rcases o with ⟨i,j⟩
+   fin_cases i <;> fin_cases j <;>
+     norm_num [jointReadout, rankOne, analysisVector, controlAmplitude,
+-      Matrix.vecMulVec, Complex.real_smul, -HermitianMat.mat_apply]
++      Matrix.vecMulVec, Complex.real_smul, HermitianMat.mat_smul, HermitianMat.mat, Matrix.smul_apply, -HermitianMat.mat_apply]
+ 
+ /-- Both distributions are populated: no outcome was postselected or discarded. -/
+ theorem populated_joint_control (o : Fin 2 × Fin 2) :
