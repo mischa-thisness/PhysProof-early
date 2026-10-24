@@ -1,0 +1,28 @@
+ℹ [8346/8346] Built PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance (16s)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:238:0: PhysProof.FockAntiunitary.sector.{u_1} (H : Type u_1) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (Θ : AntiunitaryInvolution H) (n : ℕ) : BosonNParticleSpace H n →L⋆[ℂ] BosonNParticleSpace H n
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:239:0: PhysProof.FockAntiunitary.lift_mem_finiteParticle_iff.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (Θ : AntiunitaryInvolution H) (x : BoseFockSpace H) :
+  (lift H Θ) x ∈ finiteParticle H ↔ x ∈ finiteParticle H
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:240:0: PhysProof.FockAntiunitary.massShell_segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) {x : ScalarFockSpace m hm}
+  (hx : x ∈ scalarFPDomain m hm) :
+  (massShell m hm).toFun (segalFieldFn m hm f x) = segalFieldFn m hm (PauliJordan.reflect f) ((massShell m hm).toFun x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:241:0: PhysProof.FockAntiunitary.compact_oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      h 0 = 1 ∧
+        have u := MeasureTheory.MemLp.toLp ⇑h ⋯;
+        have x := (pureFock (OneParticleSpace m hm) 1) fun x ↦ u;
+        u ≠ 0 ∧
+          ‖x‖ = ‖u‖ ∧
+            x ≠ 0 ∧
+              x ∈ scalarFPDomain m hm ∧
+                (massShell m hm).toFun x = x ∧
+                  Complex.I • x ≠ 0 ∧
+                    Complex.I • x ∈ scalarFPDomain m hm ∧
+                      (massShell m hm).toFun (Complex.I • x) = -(Complex.I • x) ∧
+                        (massShell m hm).toFun (Complex.I • x) ≠ Complex.I • x
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:264:0: 'PhysProof.FockAntiunitary.lift_segalField' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:265:0: 'PhysProof.FockAntiunitary.massShell_segalFieldFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:266:0: 'PhysProof.FockAntiunitary.compact_oneParticle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8346 jobs).
