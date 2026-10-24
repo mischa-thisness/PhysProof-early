@@ -39,8 +39,12 @@ theorem continuous_replaceBlock (B : Finset E) :
   apply continuous_pi
   intro e
   by_cases he : e ∈ B
-  · simpa [replaceBlock, swapBlock, he] using (continuous_apply e).comp continuous_snd
-  · simpa [replaceBlock, swapBlock, he] using (continuous_apply e).comp continuous_fst
+  · simpa [replaceBlock, swapBlock, he] using
+      (show Continuous (fun W : ConfigSpace N E × ConfigSpace N E => W.2 e) from
+        (continuous_apply e).comp continuous_snd)
+  · simpa [replaceBlock, swapBlock, he] using
+      (show Continuous (fun W : ConfigSpace N E × ConfigSpace N E => W.1 e) from
+        (continuous_apply e).comp continuous_fst)
 
 theorem measurable_replaceBlock (B : Finset E) :
     Measurable (fun W : ConfigSpace N E × ConfigSpace N E => replaceBlock B W.1 W.2) :=
