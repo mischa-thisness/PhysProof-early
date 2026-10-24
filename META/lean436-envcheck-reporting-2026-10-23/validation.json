@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "base": "89f602a2db8649954d213fb27f89a7e55cd3f26a",
+  "dependency": "lean436-envcheck-2026-10-23",
+  "scope": "Reporting and classifier only; replay selection, checker semantics, locking, fingerprint and timeout behavior unchanged",
+  "source_sha256": {
+    "scripts/envcheck.sh": "e5d1bf4083622cafabdda86725d7925e24bdba1ac1e90f94cab7f5598e4e5da5",
+    "scripts/integrity-summary.py": "694f9c24fcf323cf2666ae1f8da7f2716318cac23cf3a41fbfbf77928d7744b0",
+    "tests/envcheck-wrapper-regression.sh": "966e2addbb669505656cbbbce0bdb454cbf1cba1b2a269202ed4c216c68a6255",
+    "tests/lean436-envcheck-regression.py": "a00848451f93faa1dd4e8ac1d21fffb44014f130b848d6f4cfcc90b0f9da49b1"
+  },
+  "checks": {
+    "bundled_regression": {
+      "command": "python3 tests/lean436-envcheck-regression.py",
+      "exit_code": 0,
+      "tests": 18,
+      "log": "bundled-tests.log"
+    },
+    "legacy_regression": {
+      "command": "bash tests/envcheck-wrapper-regression.sh",
+      "exit_code": 0,
+      "checks": 49,
+      "log": "legacy-tests.log"
+    },
+    "maintenance": {
+      "command": "python3 tests/test-repository-maintenance.py",
+      "exit_code": 0,
+      "tests": 16,
+      "log": "maintenance-tests.log"
+    },
+    "syntax": {
+      "command": "bash -n scripts/envcheck.sh tests/envcheck-wrapper-regression.sh; python3 -m py_compile scripts/integrity-summary.py tests/lean436-envcheck-regression.py",
+      "exit_code": 0
+    },
+    "baseline_negative": {
+      "exit_code": 1,
+      "expected": 1,
+      "failed_tests": 3,
+      "failed_assertions": 4,
+      "log": "baseline-control.log"
+    }
+  },
+  "limitations": [
+    "Offline fake checker regression suite; not a real project replay or strict six-kernel certificate.",
+    "Current source branch is the exact inherited envcheck submission; integration with final upgrade remains coordinator-owned."
+  ],
+  "scan_isolation": {
+    "runtime_wrapper_unchanged": true,
+    "copied_input_hashes_checked": 906,
+    "unchanged_before_after_handoff": true,
+    "scan_branch_restored": true
+  },
+  "recorded_at": "2026-10-24T02:08:46.306593+00:00",
+  "independent_review": {
+    "reviewer": "/root/kernel_semantics/kernel_sidecar_fix",
+    "result": "no remaining blockers",
+    "reviewed_source_sha256": {
+      "scripts/envcheck.sh": "e5d1bf4083622cafabdda86725d7925e24bdba1ac1e90f94cab7f5598e4e5da5",
+      "scripts/integrity-summary.py": "694f9c24fcf323cf2666ae1f8da7f2716318cac23cf3a41fbfbf77928d7744b0",
+      "tests/envcheck-wrapper-regression.sh": "966e2addbb669505656cbbbce0bdb454cbf1cba1b2a269202ed4c216c68a6255",
+      "tests/lean436-envcheck-regression.py": "a00848451f93faa1dd4e8ac1d21fffb44014f130b848d6f4cfcc90b0f9da49b1"
+    },
+    "dynamic_control": {
+      "moving_artifact_summary_classification": "warning",
+      "cache_exists": false
+    },
+    "scope": "Read-only source review and bounded fake-checker fixture; no real whole-project replay"
+  },
+  "log_sha256": {
+    "bundled-tests.log": "a8db4ba758f9d753a3afcf894fdfacfea1d291580e90c5306542b7e43e3dc30f",
+    "legacy-tests.log": "e966fb3d7c58d6f29eccade13253c488713c0fda17f5e7c6c2f6f396ccaec53a",
+    "maintenance-tests.log": "9ad28c4e48981efc5e87b6b211e1de291bf23c541c5dabd64ce8c7ec1ccddb0b",
+    "baseline-control.log": "09e8e45c3c8643060468186171677429497e90abe5977400027b437510d300d0"
+  }
+}
