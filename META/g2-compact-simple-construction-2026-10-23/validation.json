@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "investigation": "g2-compact-simple-construction-2026-10-23",
+  "agent": "Codex G2 compact simple construction worker",
+  "session_id": 1014,
+  "created_at": "2026-10-24T02:25:08.299663+00:00",
+  "base": "154a5fd8df411ab5c17928178ef88c381f484d9d",
+  "base_reason": "Parent reviewed exact actual Aut simplicity and authorized the seven-field original-type G2 construction; a fresh foreign SOConnectivity claim required this separate non-instance leaf.",
+  "dependency_task": "octonion-automorphism-simple-2026-10-23",
+  "branch": "codex/g2-compact-simple-construction-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/g2-compact-simple-construction-2026-10-23",
+  "worktree_creation": "App explicit thread/read timeout; verified no creation; coordinator-authorized Git fallback at confirmed-absent path.",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean",
+    "sha256": "0f8ec235d208b445f2a7ac3c7d1ecb05d6aaf86be5603c6bd46fe97ddaf4e1be",
+    "lines": 66
+  },
+  "preserved_source_sha256": {
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean": "3d4d25e4dabbd7e9b9c22248c754d8fb151c1ae792564b30be31453720cfbfad",
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5",
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean": "9eb0dd9a6136bf2f64ea826b17f43b701cc5305e358c56b2f5963e41e52ab96f",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean": "2ec20704c2afbea82833ba399a33d2e287bbc12089439d48e58224069eff5f63",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean": "7660c7dbf9b4fb85e828b219877af8b98e8e9a4f6beefe9a1e919e48db6d7350",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean": "66f594f926886802aca4fe39964b8b7fc20cbdab6d7ae5a59840400863d59ebb",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex G2 compact simple construction worker",
+    "PHYSPROOF_INVESTIGATION_ID": "g2-compact-simple-construction-2026-10-23",
+    "PHYSPROOF_SESSION_ID": "1014",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private writable reflink from reviewed simplicity worktree; dependencies reused",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
+    "exit_code": 0,
+    "jobs": 8305,
+    "leaf_seconds": 34,
+    "new_leaf_warnings": [],
+    "dependency_warning_count_by_file": {
+      "PhysProof/Algebra/LieGroup/CompactSimple.lean": 70,
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": 39,
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": 170,
+      "PhysProof/Algebra/LieGroup/SU2Sphere.lean": 22,
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": 138,
+      "PhysProof/Geometry/FiberBundle/Connection.lean": 9,
+      "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean": 10,
+      "PhysProof/Topology/SphereCover.lean": 7
+    },
+    "pure_kernel_guards": [
+      "PhysProof.G₂_compactSimple_constructed",
+      "PhysProof.G₂_center_finite_constructed",
+      "PhysProof.G₂_center_eq_bot_constructed"
+    ],
+    "old_axiom_exclusion_guards": {
+      "G₂_compactSimple_constructed": "PhysProof.instCompactSimpleLieGroupG₂",
+      "G₂_center_finite_constructed": "PhysProof.instCompactSimpleLieGroupG₂",
+      "G₂_center_eq_bot_constructed": "PhysProof.instCompactSimpleLieGroupG₂"
+    },
+    "printed_axiom_closures": {
+      "PhysProof.G₂_compactSimple_constructed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.G₂_center_finite_constructed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.G₂_center_eq_bot_constructed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": [
+      "Actual cycle and half-turn are noncommuting G2 elements",
+      "Actual grading is nonidentity and outside the proved trivial G2 center",
+      "Generic center-finiteness theorem receives constructed witness explicitly"
+    ],
+    "grade": "local targeted build and standard-only declaration closures, not independent clean replay or canonical full integration"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/g2-compact-simple-build-01.log",
+      "sha256": "c26a15eebae2e07d2781fce34c3560c93e5387d259273a09d30c7e8c3b1454a1",
+      "bytes": 1911249,
+      "exit_code": 0,
+      "source_sha256": "0f8ec235d208b445f2a7ac3c7d1ecb05d6aaf86be5603c6bd46fe97ddaf4e1be"
+    }
+  ],
+  "attempts": [
+    {
+      "build": 1,
+      "result": "passed",
+      "finding": "Original G2 aliases accepted all explicit fields. All three standard-only and three named-axiom exclusion guards passed; controls and generic center-finiteness succeeded."
+    }
+  ],
+  "review_only_patch": {
+    "path": "META/g2-compact-simple-construction-2026-10-23/SOConnectivity-replacement.review-only.patch",
+    "sha256": "8f11d5253bcfe5e8e8c234a3f54bb28566f41858b4f78edc8fecea528b92dc5e",
+    "git_apply_check_exit": 0,
+    "applied": false,
+    "compiled_as_replacement": false,
+    "original_type": "CompactSimpleLieGroup G₂",
+    "same_name_and_type": true,
+    "instance_attribute_preserved": true,
+    "other_axiom_region_identical": true,
+    "acyclic_integration_import": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple",
+    "foreign_active_claim": "lean436-fourth-geometry-followers-2026-10-23"
+  },
+  "remaining_work": [
+    "Owner/integrator resolve SOConnectivity claim before applying the reviewed exact-signature replacement",
+    "Compile and guard actual replacement, then combined full build, root wiring and canonical release gates"
+  ],
+  "axioms_retired": 0,
+  "existing_statements_changed": false,
+  "global_instance_added": false,
+  "packaging_note": "Blank patch context lines normalized so the tracked review patch itself passes git diff --check; git apply --check still passes. Lean source unchanged."
+}

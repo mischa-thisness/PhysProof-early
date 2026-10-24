@@ -1,0 +1,51 @@
+Build 01 failed; build 02 passed the final source.
+
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:49:2: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.133 = ?m.133
+with the goal
+  (x.1, ↑u * (↑q * x.2)) = (x.1, ↑r * (↑u * x.2))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.133.2 = ?m.133.2 → ?m.133 = ?m.133
+
+case a.heq
+q u r : UnitQuaternion
+h : ↑u * ↑q * star ↑u = ↑r
+hu : star ↑u * ↑u = 1
+hmul : ↑u * ↑q = ↑r * ↑u
+x : Space
+⊢ (x.1, ↑u * (↑q * x.2)) = (x.1, ↑r * (↑u * x.2))
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:131:2: 'change' tactic failed, pattern
+  a * a - b * (-b * t) - 0 * (-b * √(1 - t ^ 2)) - 0 * 0 = (↑x).re
+is not definitionally equal to target
+  (↑⟨v, hv⟩ * ↑⟨w, hw⟩).re = (↑x).re
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:156:0: PhysProof.Octonion.quaternionFixerRealPart (g : ↥quaternionSubalgebraFixer) : ℝ
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:202:0: PhysProof.Octonion.unitQuaternion_exists_product_re (a : ℝ) (ha : a ^ 2 < 1) (x : UnitQuaternion)
+  (hx : 2 * a ^ 2 - 1 < (↑x).re) : ∃ p r, (↑p).re = a ∧ (↑r).re = a ∧ (↑p * ↑r).re = (↑x).re
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:203:0: PhysProof.Octonion.quaternionFixer_normal_contains_neighborhood (M : Subgroup ↥quaternionSubalgebraFixer) [M.Normal]
+  (q : UnitQuaternion) (hq : quaternionFixerEquiv q ∈ M)
+  (hnc : quaternionFixerEquiv q ∉ Subgroup.center ↥quaternionSubalgebraFixer) :
+  {g | 2 * (↑q).re ^ 2 - 1 < quaternionFixerRealPart g} ∈ 𝓝 1 ∧
+    {g | 2 * (↑q).re ^ 2 - 1 < quaternionFixerRealPart g} ⊆ ↑M
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:204:0: PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top (M : Subgroup ↥quaternionSubalgebraFixer) [M.Normal]
+  (hM : ∃ g ∈ M, g ∉ Subgroup.center ↥quaternionSubalgebraFixer) : M = ⊤
+warning: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:226:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:231:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionFixerEquiv_conj' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:232:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionFixer_normal_mem_of_re_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:234:0: assert_pure_kernel failed: 'PhysProof.Octonion.unitQuaternion_exists_product_re' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:235:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionFixer_normal_contains_re_region' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:236:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionFixer_normal_contains_neighborhood' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:237:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:238:0: 'PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup
+error: build failed

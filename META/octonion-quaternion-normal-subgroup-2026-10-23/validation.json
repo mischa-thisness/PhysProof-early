@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "investigation": "octonion-quaternion-normal-subgroup-2026-10-23",
+  "agent": "Codex octonion quaternion normal subgroup worker",
+  "session_id": 1014,
+  "created_at": "2026-10-24T02:03:01.323916+00:00",
+  "base": "94701ac36017a9c3624ea143e7f45349981221d8",
+  "base_reason": "Parent reviewed the complete fixed conjugacy source and authorized the exact dependent normal-fixer neighborhood theorem, keeping Aut assembly separate.",
+  "dependency_task": "octonion-quaternion-conjugacy-2026-10-23",
+  "branch": "codex/octonion-quaternion-normal-subgroup-2026-10-23",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+    "sha256": "66f594f926886802aca4fe39964b8b7fc20cbdab6d7ae5a59840400863d59ebb",
+    "lines": 255
+  },
+  "preserved_predecessor_sha256": {
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5",
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean": "9eb0dd9a6136bf2f64ea826b17f43b701cc5305e358c56b2f5963e41e52ab96f",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean": "2ec20704c2afbea82833ba399a33d2e287bbc12089439d48e58224069eff5f63",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean": "7660c7dbf9b4fb85e828b219877af8b98e8e9a4f6beefe9a1e919e48db6d7350",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex octonion quaternion normal subgroup worker",
+    "PHYSPROOF_INVESTIGATION_ID": "octonion-quaternion-normal-subgroup-2026-10-23",
+    "PHYSPROOF_SESSION_ID": "1014",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private writable reflink copy of reviewed conjugacy worktree; dependencies reused",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup",
+    "exit_code": 0,
+    "jobs": 2838,
+    "leaf_seconds": 13,
+    "warnings": [],
+    "pure_kernel_guards": [
+      "PhysProof.Octonion.quaternionFixerEquiv_conj",
+      "PhysProof.Octonion.quaternionFixer_normal_mem_of_re_eq",
+      "PhysProof.Octonion.quaternionFixer_noncentral_re_sq_lt_one",
+      "PhysProof.Octonion.unitQuaternion_exists_product_re",
+      "PhysProof.Octonion.quaternionFixer_normal_contains_re_region",
+      "PhysProof.Octonion.quaternionFixer_normal_contains_neighborhood",
+      "PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top",
+      "PhysProof.Octonion.quaternionFixer_has_noncentral"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": [
+      "Actual I parameter is noncentral; whole fixer subgroup meets the full theorem hypothesis",
+      "Two actual real-part-zero unit factors have a product with real part one",
+      "The proper center contains nonidentity grading, so nonidentity alone does not suffice"
+    ],
+    "grade": "local targeted build and standard-only guards; not independent clean replay, canonical full build, integration or publication"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-normal-subgroup/quaternion-normal-subgroup-build-01.log",
+      "sha256": "02dbd7752b60b8000acff6608c1fb26151e587c3e1e74cefd38e292d9e783fab",
+      "bytes": 1219953,
+      "exit_code": 1,
+      "source_sha256": "f0fce1dbd85040bd2dc672dddbc21bb53c032b174a96c3e454d72b67f4e9e40c"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-normal-subgroup/quaternion-normal-subgroup-build-02.log",
+      "sha256": "afaff0cfc429e84ea5de8c648af8fe6a82316d9f064c5735735870c886263336",
+      "bytes": 1216824,
+      "exit_code": 0,
+      "source_sha256": "66f594f926886802aca4fe39964b8b7fc20cbdab6d7ae5a59840400863d59ebb"
+    }
+  ],
+  "attempts": [
+    {
+      "build": 1,
+      "result": "failed",
+      "finding": "Prod.ext needed separate first-coordinate proof; product real part needed Quaternion.re_mul expansion. Two long-line style warnings. Incomplete declarations failed guards."
+    },
+    {
+      "build": 2,
+      "result": "passed",
+      "finding": "Full source with explicit product threshold, genuine neighborhood, normal-subgroup endpoint and strengthened controls passed eight guards without warnings."
+    }
+  ],
+  "remaining_work": [
+    "Separate actual Aut assembly: apply fixer normal-subgroup result to N.subgroupOf F using the proved noncentral intersection, then normal generation",
+    "Inspect exact compact-simple G2 instance fields and imports before any same-signature retirement",
+    "Coordinator review, root import and full build before integration"
+  ],
+  "axioms_retired": 0,
+  "existing_statements_changed": false
+}
