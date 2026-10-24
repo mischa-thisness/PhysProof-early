@@ -1,0 +1,71 @@
+[
+  {
+    "task": "atlas-byte-plane-2026-10-23",
+    "owner": "Codex Atlas byte-plane worker",
+    "worktree": "/home/mischa/.codex/worktrees/atlas-byte-plane/PhysProof",
+    "base": "2e4545d27373fca8d018acd380424536c2c359f5",
+    "branch": "codex/atlas-byte-plane-2026-10-23",
+    "scopes": [
+      "META/atlas-byte-plane-2026-10-23",
+      "dashboard/src/atlas/data/format.js",
+      "docs/ATLAS-COMPRESSION.md",
+      "scripts/atlas_format.py",
+      "scripts/build-proof-atlas.py",
+      "scripts/tests/test_atlas_compression.py",
+      "tests/atlas-format-roundtrip.mjs"
+    ],
+    "dependencies": [],
+    "session_id": "1014",
+    "state": "active",
+    "created_at": "2026-10-24T00:46:45.810581+00:00",
+    "heartbeat_at": "2026-10-24T00:46:45.810592+00:00",
+    "expires_at": 1792804605.8105955,
+    "history": [],
+    "evidence": []
+  },
+  {
+    "task": "atlas-byte-plane-compat-2026-10-23",
+    "owner": "Codex Atlas byte-plane worker",
+    "worktree": "/home/mischa/.codex/worktrees/atlas-byte-plane/PhysProof",
+    "base": "2e4545d27373fca8d018acd380424536c2c359f5",
+    "branch": "codex/atlas-byte-plane-2026-10-23",
+    "scopes": [
+      "dashboard/src/api/atlas.js",
+      "dashboard/src/atlas/shell.js",
+      "scripts/atlas_legacy_retention.py",
+      "scripts/deploy-dashboard.sh",
+      "scripts/tests/test_atlas_legacy_retention.py",
+      "tests/atlas-api-compat.mjs",
+      "tests/atlas-render.mjs",
+      "tests/deploy-atlas-freshness.sh",
+      "tests/test-atlas-bundle-identity.py"
+    ],
+    "dependencies": [],
+    "session_id": "1014",
+    "state": "active",
+    "created_at": "2026-10-24T00:52:46.263555+00:00",
+    "heartbeat_at": "2026-10-24T00:52:46.263574+00:00",
+    "expires_at": 1792804966.2635784,
+    "history": [],
+    "evidence": []
+  },
+  {
+    "task": "atlas-byte-plane-readback-2026-10-23",
+    "owner": "Codex Atlas byte-plane worker",
+    "worktree": "/home/mischa/.codex/worktrees/atlas-byte-plane/PhysProof",
+    "base": "2e4545d27373fca8d018acd380424536c2c359f5",
+    "branch": "codex/atlas-byte-plane-2026-10-23",
+    "scopes": [
+      "scripts/check-atlas-publication.py",
+      "tests/test-atlas-publication.py"
+    ],
+    "dependencies": [],
+    "session_id": "1014",
+    "state": "active",
+    "created_at": "2026-10-24T00:54:07.891288+00:00",
+    "heartbeat_at": "2026-10-24T00:54:07.891300+00:00",
+    "expires_at": 1792805047.8913045,
+    "history": [],
+    "evidence": []
+  }
+]

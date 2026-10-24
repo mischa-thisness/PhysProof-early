@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proof Atlas binary contract ("PATL" v1) — Python mirror + writer.
+"""Proof Atlas binary contract ("PATL" v1/v2) — Python mirror, reader and writer.
 
 MIRROR of dashboard/src/atlas/data/format.js. The two must agree exactly;
 tests/atlas-format-roundtrip.mjs compares `contract_snapshot()` with the JS
@@ -14,9 +14,9 @@ Usage as a library:
     blob = w.finish()          # bytes; header + table + aligned sections
     hash12 = w.hash            # 12-hex sha256 of blob
 
-`python3 scripts/atlas_format.py --write-fixture DIR [--empirical]` writes a small
+`python3 scripts/atlas_format.py --write-fixture DIR [--empirical] [--version 1|2]` writes a small
 deterministic 2-module fixture (atlas-<hash>.bin + manifest.json) for the
-round-trip test (`--empirical` adds the optional EMP* sections + manifest.validation);
+round-trip test (default v1; `--empirical` adds the optional EMP* sections + manifest.validation);
 `--snapshot` prints the contract as JSON.
 """
 from __future__ import annotations
@@ -30,10 +30,15 @@ import sys
 import zlib
 
 MAGIC = b"PATL"
-VERSION = 1
+VERSION = 2
+SUPPORTED_VERSIONS = (1, 2)
+ENCODING = {"RAW": 0, "ROW_BYTE_PLANE": 1}
+ROW_BYTE_PLANE_SECTIONS = ("EOFF", "NAME", "POLR", "SOFF", "STRO")
 HEADER_LEN = 16
 TABLE_ROW = 24
 MANIFEST_SCHEMA = "proof-atlas-v1"
+MANIFEST_PATH = "/api/atlas/manifest/v2"
+MANIFEST_KEY = "atlas:manifest:v2"
 
 DTYPE = {"u8": 0, "u16": 1, "u32": 2, "f32": 3, "i16": 4}
 _STRUCT = {"u8": "B", "u16": "H", "u32": "I", "f32": "f", "i16": "h"}
@@ -114,9 +119,12 @@ NONE_U8, NONE_U16 = 255, 65535
 def contract_snapshot():
     secs = {t: {"dtype": DTYPE[v[0]], "cols": v[1], "required": v[2], "group": v[3]} for t, v in SECTIONS.items()}
     return {"magic": MAGIC.decode(), "version": VERSION, "headerLen": HEADER_LEN, "tableRow": TABLE_ROW,
+            "supportedVersions": list(SUPPORTED_VERSIONS), "encoding": ENCODING,
+            "rowBytePlaneSections": list(ROW_BYTE_PLANE_SECTIONS),
             "sections": secs, "STATUS": STATUS, "KIND": KIND, "TRUST": TRUST, "FLAG": FLAG,
             "EMP_ROLE": EMP_ROLE, "EMP_KLASS": EMP_KLASS, "EMPQ": EMPQ, "EMPX": EMPX,
-            "WORLD": WORLD, "manifestSchema": MANIFEST_SCHEMA}
+            "WORLD": WORLD, "manifestSchema": MANIFEST_SCHEMA,
+            "manifestPath": MANIFEST_PATH, "manifestKey": MANIFEST_KEY}
 
 
 def quant_polar(r, theta, r_max=WORLD["R_MAX"]):
@@ -154,8 +162,93 @@ class StringTable:
         return b"".join(blobs), offs
 
 
+def row_byte_plane(data, width, *, inverse=False):
+    """Transpose rows of bytes, without interpreting or rounding any numeric value.
+
+    A row has `dtype_size * cols` bytes. Encoded byte j*n+i is logical byte
+    i*width+j, so POLR separates r-low/r-high/theta-low/theta-high.
+    """
+    if width <= 0 or len(data) % width:
+        raise ValueError("invalid byte-plane row width")
+    n = len(data) // width
+    if not inverse:
+        return b"".join(data[j::width] for j in range(width))
+    decoded = bytearray(len(data))
+    for j in range(width):
+        decoded[j::width] = data[j * n:(j + 1) * n]
+    return bytes(decoded)
+
+
+def atlas_directory(blob):
+    """Validate the entire directory before decoding or allocating section arrays.
+
+    Both versions retain the same section sizes and 8-byte alignment. The v1
+    row's reserved u16 must be zero; v2 uses it for an explicit encoding code.
+    Unknown tags remain readable, but unknown encodings never do.
+    """
+    if len(blob) < HEADER_LEN:
+        raise ValueError("too short")
+    if blob[:4] != MAGIC:
+        raise ValueError("bad magic")
+    version, header_len, count, reserved = struct.unpack_from("<HHII", blob, 4)
+    if version not in SUPPORTED_VERSIONS:
+        raise ValueError("unsupported version %d" % version)
+    if header_len != HEADER_LEN or reserved or header_len + count * TABLE_ROW > len(blob):
+        raise ValueError("bad header")
+    previous_end = header_len + count * TABLE_ROW
+    seen, rows = set(), []
+    sizes = tuple(_SIZE.values())
+    for i in range(count):
+        tag, dtype, cols, encoding, n, off, length, crc = struct.unpack_from(
+            "<4sBBHIIII", blob, header_len + i * TABLE_ROW)
+        tag = tag.rstrip(b"\0").decode("ascii")
+        if not tag or tag in seen:
+            raise ValueError("empty or duplicate section " + tag)
+        if dtype >= len(sizes) or not cols:
+            raise ValueError("bad dtype/columns for " + tag)
+        if encoding not in ENCODING.values() or (version == 1 and encoding):
+            raise ValueError("unsupported encoding for " + tag)
+        spec = SECTIONS.get(tag)
+        if spec and (dtype != DTYPE[spec[0]] or cols != spec[1]):
+            raise ValueError("section schema mismatch " + tag)
+        if off < previous_end or off + length > len(blob):
+            raise ValueError("section out of bounds/overlapping " + tag)
+        if off % 8:
+            raise ValueError("section misaligned " + tag)
+        if length != n * cols * sizes[dtype]:
+            raise ValueError("section length mismatch " + tag)
+        rows.append((tag, dtype, cols, encoding, n, off, length, crc))
+        seen.add(tag)
+        previous_end = off + length
+    if any(spec[2] and tag not in seen for tag, spec in SECTIONS.items()):
+        raise ValueError("missing required section")
+    return version, rows
+
+
+def decode_section(blob, row):
+    """Decode a validated directory row and verify its logical (unshuffled) CRC."""
+    tag, dtype, cols, encoding, _n, off, length, crc = row
+    data = blob[off:off + length]
+    if encoding == ENCODING["ROW_BYTE_PLANE"]:
+        data = row_byte_plane(data, tuple(_SIZE.values())[dtype] * cols, inverse=True)
+    if zlib.crc32(data) & 0xFFFFFFFF != crc:
+        raise ValueError("crc mismatch " + tag)
+    return data
+
+
+def parse_atlas_bin(blob):
+    """Return version, exact logical section bytes, and (dtype, cols, count) metadata."""
+    version, rows = atlas_directory(blob)
+    sections = {row[0]: decode_section(blob, row) for row in rows}
+    meta = {row[0]: (row[1], row[2], row[4]) for row in rows}
+    return version, sections, meta
+
+
 class AtlasWriter:
-    def __init__(self):
+    def __init__(self, version=VERSION):
+        if version not in SUPPORTED_VERSIONS:
+            raise ValueError("unsupported version %d" % version)
+        self.version = version
         self._secs = []  # (tag, dtype, cols, count, bytes)
         self.hash = None
 
@@ -182,6 +275,8 @@ class AtlasWriter:
         self._secs.append((tag, "u8", 1, len(raw), bytes(raw)))
 
     def finish(self):
+        if len({s[0] for s in self._secs}) != len(self._secs):
+            raise ValueError("duplicate sections")
         missing = [t for t, v in SECTIONS.items() if v[2] and t not in {s[0] for s in self._secs}]
         if missing:
             raise ValueError("missing required sections: %s" % ", ".join(missing))
@@ -196,13 +291,14 @@ class AtlasWriter:
             pad = (-cur) % 8
             payload += b"\0" * pad
             cur += pad
-            rows.append((tag, dtype, cols, n, cur, len(data), zlib.crc32(data) & 0xFFFFFFFF))
-            payload += data
+            encoding = ENCODING["ROW_BYTE_PLANE"] if self.version == 2 and tag in ROW_BYTE_PLANE_SECTIONS else ENCODING["RAW"]
+            rows.append((tag, dtype, cols, encoding, n, cur, len(data), zlib.crc32(data) & 0xFFFFFFFF))
+            payload += row_byte_plane(data, _SIZE[dtype] * cols) if encoding else data
         head = bytearray()
         head += MAGIC
-        head += struct.pack("<HHII", VERSION, HEADER_LEN, len(self._secs), 0)
-        for tag, dtype, cols, n, o, ln, crc in rows:
-            head += struct.pack("<4sBBHIIII", tag.encode("ascii").ljust(4, b"\0"), DTYPE[dtype], cols, 0, n, o, ln, crc)
+        head += struct.pack("<HHII", self.version, HEADER_LEN, len(self._secs), 0)
+        for tag, dtype, cols, encoding, n, o, ln, crc in rows:
+            head += struct.pack("<4sBBHIIII", tag.encode("ascii").ljust(4, b"\0"), DTYPE[dtype], cols, encoding, n, o, ln, crc)
         head += b"\0" * (base - len(head))
         blob = bytes(head) + bytes(payload)
         self.hash = hashlib.sha256(blob).hexdigest()[:12]
@@ -210,7 +306,7 @@ class AtlasWriter:
 
 
 # ------------------------------------------------------------------ fixture
-def write_fixture(out_dir, empirical=False):
+def write_fixture(out_dir, empirical=False, version=1):
     """Deterministic 2-module, 2-region toy atlas exercising every section.
 
     `empirical=True` additionally writes the four OPTIONAL EMP* node sections and a
@@ -305,7 +401,7 @@ def write_fixture(out_dir, empirical=False):
     RANG = [rang[0][0], rang[0][1], rang[1][0], rang[1][1]]; RCNT = [4, 3]; ROFF = [0, 1, 2]
     strb, stro = st.encode()
 
-    w = AtlasWriter()
+    w = AtlasWriter(version=version)
     w.add("POLR", "u16", 2, POLR); w.add("DPTH", "u8", 1, DPTH); w.add("HGHT", "u8", 1, HGHT)
     w.add("REGN", "u8", 1, REGN); w.add("CLUS", "u16", 1, CLUS); w.add("MODL", "u16", 1, MODL)
     w.add("KIND", "u8", 1, KINDs); w.add("STAT", "u8", 1, STAT); w.add("TRST", "u8", 1, TRST); w.add("FLAG", "u8", 1, FLG)
@@ -342,7 +438,7 @@ def write_fixture(out_dir, empirical=False):
     with open(os.path.join(out_dir, bin_name), "wb") as f:
         f.write(blob)
     manifest = {
-        "schema": MANIFEST_SCHEMA, "version": VERSION, "generated": "fixture", "hash": w.hash,
+        "schema": MANIFEST_SCHEMA, "version": version, "generated": "fixture", "hash": w.hash,
         "bin": {"url": "/api/atlas/bin/" + w.hash, "bytes": len(blob)},
         "counts": {"nodes": N, "decls": n_decl, "stars": n_star, "plates": n_plate, "modules": len(modules),
                    "clusters": len(clusters), "regions": len(regions), "edges": len(ETGT), "starEdges": len(STGT),
@@ -399,7 +495,8 @@ if __name__ == "__main__":
         print(json.dumps(contract_snapshot(), sort_keys=True))
     elif "--write-fixture" in sys.argv:
         out = sys.argv[sys.argv.index("--write-fixture") + 1]
-        h, n = write_fixture(out, empirical=("--empirical" in sys.argv))
+        version = int(sys.argv[sys.argv.index("--version") + 1]) if "--version" in sys.argv else 1
+        h, n = write_fixture(out, empirical=("--empirical" in sys.argv), version=version)
         print("fixture %s (%d bytes) -> %s" % (h, n, out))
     else:
         print(__doc__)

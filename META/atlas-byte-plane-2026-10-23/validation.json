@@ -1,0 +1,122 @@
+{
+  "task": "atlas-byte-plane-2026-10-23",
+  "session": 1014,
+  "base": "2e4545d27373fca8d018acd380424536c2c359f5",
+  "branch": "codex/atlas-byte-plane-2026-10-23",
+  "grade": "Local infrastructure validation against exact source hashes and frozen complete payload; no Lean compile, canonical regeneration or deployment.",
+  "source_sha256": {
+    "META/atlas-byte-plane-2026-10-23/validate-frozen.py": "9e99c16ce188d106b62bbe4fbf09e67077e06d34f2d2553d91d9e930bb09eb60",
+    "dashboard/src/api/atlas.js": "25968900223875be03ddaa09ca9ec256559d13f30f08efdb44f16f807f2a600a",
+    "dashboard/src/atlas/data/format.js": "42ef7860f05eb324ad2af8d12fd0d0aa001bf7aadb870285fc7431fd8a18bc43",
+    "dashboard/src/atlas/shell.js": "13b237dc4319c7ec22f60bec454bc41d89dea265c407b3a1ae50dc142a364520",
+    "docs/ATLAS-COMPRESSION.md": "1ead8a2fa419b215c08a25e0a152f5f907bc7665e2afbea910f866d20eb37090",
+    "scripts/atlas_format.py": "951c1551d6255bd31065e2ec10f4939e860c8aeb68e4a9e598aff48d94bc8a81",
+    "scripts/atlas_legacy_retention.py": "7d1a63596232d112071cbc50eef0944b4df3a60934262340e1dfa4353fb2900d",
+    "scripts/build-proof-atlas.py": "f9a7620e43daed79b95ee6747ff1e17399ae0a992398c530f20f0272a0f8fe26",
+    "scripts/check-atlas-publication.py": "488bb2d1dd067251c3e18538248e0a0f158a2ecc1ca67ece11e30e3638cb7b34",
+    "scripts/deploy-dashboard.sh": "de53dcd20d5b30208c1e8de3de13e4fdd94247ef20656b06e93978c63ed5d131",
+    "scripts/tests/test_atlas_compression.py": "2c3c09cd5ace363b9c7acd5ea9399db8c34343729037bc4f28f80bda633f62d1",
+    "scripts/tests/test_atlas_legacy_retention.py": "1811e391e27917abde8fe5cfa6763b484d647c78b6e3272e67a529f9c729d326",
+    "tests/atlas-api-compat.mjs": "9098527588b5a5d96cd033c1987dba284d5951d74fd5e8416a60299edf8cd25b",
+    "tests/atlas-format-roundtrip.mjs": "68546d462bca7424ad6eebc77ce341d22b65c716ae2ece2414eec73fa3a02c71",
+    "tests/atlas-render.mjs": "10cdb02a853118d3e6700d6a85ff3a07c411e14c9dda1fa433678c284dd0d75e",
+    "tests/deploy-atlas-freshness.sh": "8ed09d1e41dfcb05ebd0e5961f3f075fe29af365e4e9be981b5fcd0e0fc38535",
+    "tests/test-atlas-bundle-identity.py": "ff38e40e9b6f60c14864ddfc5acf125b64ab95e72c5fa9c349e435c8696489d4",
+    "tests/test-atlas-publication.py": "79417d1a4566b77aa7de04a75ae81a7e118f5bd6aef34f27c9001b768630fa73"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/roundtrip-final.log",
+      "sha256": "41b1469c5b15a0545d75ae0a201a8f60d9afe9d4a575f256a70f32facb56849b",
+      "result": "pass",
+      "summary": "Cross-language fixtures and full frozen graph, every logical byte, numeric element and string; entire v1 reconstructed."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/compression-final.log",
+      "sha256": "5b3997a14f1a8d3f15125746de00f83f2aaaf2489765d9300979893b7865a49f",
+      "result": "pass",
+      "summary": "17 tests including full-blob compression, repeatability and unchanged budget."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/retention-tests.log",
+      "sha256": "6044b17bb0a0718b2f18789734f67db653188b316ef2391a15817004d464824a",
+      "result": "pass",
+      "summary": "12 offline retention tests including TTL metadata and key-list 404 bounded JSON."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/api-regressions.log",
+      "sha256": "94f215a1ce8e591b4393da9c9b60003fa07d4829b49cf300bbdbe34602d1ca64",
+      "result": "pass",
+      "summary": "Version-separated endpoints, wrong/unknown version rejection and v2 preload."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/deploy-regressions.log",
+      "sha256": "0b34ba57a6e41ff56e092f7f1e6ad1da30e80f1f460eea7bc6d525a6b4ac606f",
+      "result": "pass",
+      "summary": "Actual extracted deployment blocks: retention, blobs, v2 manifest, Worker ordering; failure gates."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/publication-tests.log",
+      "sha256": "cc718b21446252eca6d64c0ea016867e731b6cbaaa1878cf46a0b480a8538fab",
+      "result": "pass",
+      "summary": "26 tests, including retained v1 and explicit v2 endpoint selection."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/bundle-tests.log",
+      "sha256": "2883683acc18ad75a5bc59a202565af534679f56218db3d1a66368e72cb40c45",
+      "result": "pass",
+      "summary": "4 content-addressed identity tests."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/atlas-build-final.log",
+      "sha256": "343e5b4d990a1eceaab9828aee101a8a329498b6322ba959450a937779c8418f",
+      "result": "pass",
+      "summary": "Normal npm run build; client hash cdd57943c70a."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/smoke-final.log",
+      "sha256": "d9e09df2c3bf5d01e5491be73603fa12a5ce98e53245f140ed98ef41fe47ecff",
+      "result": "pass",
+      "summary": "Required dashboard smoke: all hard assertions passed, one soft warning."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/frozen-reproduction.log",
+      "sha256": "46aae5afac0ca55520374f75e09ea7df85fdead3ce19d27de68e27a136dbfd14",
+      "result": "pass",
+      "summary": "Committed helper independently reproduces exact v2 encoding and gzip size."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/render-final.log",
+      "sha256": "30da6d75b9065e72268a882a320f18c80aaa9a449160dcebc8fc3006dfb3dde3",
+      "result": "fixture-limited",
+      "summary": "72/85, ten soft warnings, three hard failures identical to v1 control."
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/render-v1-control.log",
+      "sha256": "33081761f2b3630fa5024cb18ae18245c4491095947f9468a95a0dc64366faa7",
+      "result": "fixture-limited",
+      "summary": "72/85, ten soft warnings, same three hard failures as v2."
+    }
+  ],
+  "syntax": "Python py_compile, node --check for changed JS, bash -n, and git diff --check passed.",
+  "commands": [
+    "PHYSPROOF_ATLAS_REFERENCE_BLOB=<frozen-v1> PHYSPROOF_ATLAS_COMPRESSION_BLOB=<converted-v2> node tests/atlas-format-roundtrip.mjs",
+    "PHYSPROOF_ATLAS_COMPRESSION_BLOB=<converted-v2> python3 scripts/tests/test_atlas_compression.py",
+    "python3 scripts/tests/test_atlas_legacy_retention.py -v",
+    "node tests/atlas-api-compat.mjs",
+    "bash tests/deploy-atlas-freshness.sh",
+    "python3 tests/test-atlas-publication.py",
+    "python3 tests/test-atlas-bundle-identity.py",
+    "npm run build (cwd dashboard)",
+    "node tests/dashboard-smoke.js (required local smoke)",
+    "python3 META/atlas-byte-plane-2026-10-23/validate-frozen.py <frozen-v1> <private-output-directory>"
+  ],
+  "limitations": [
+    "Frozen input predates the coordinator current bc45795d8 source freeze. Root must regenerate and verify the full current graph after integration.",
+    "Optional full renderer on the tiny fixture has three identical v1/v2 failures: production chapter row count, empirical ledger source fields, and an eight-stop empirical-anchor pathway absent from toy data. Assertions unchanged.",
+    "Baseline smoke before npm build failed because no built distribution existed; after normal build both baseline and final required smoke passed.",
+    "No live KV operations or deployment performed. Retention/TTL/order checks are offline regressions; root must retain and verify live v1 bytes, publish v2, and perform full public readback.",
+    "New source freshness, Worker/KV propagation and cached historic JavaScript availability are distinct from binary fidelity.",
+    "No theorem statements or admissions changed; no axiom retirement is claimed."
+  ]
+}
