@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "base_commit": "ab94a03db66ee2fb7fb51638690cfefea3c5ee90",
+  "build": {
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview",
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/lake-build.sh",
+      "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts",
+      "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+      "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint"
+    ],
+    "env": {
+      "ELAN_TOOLCHAIN": "leanprover/lean4:v4.36.0-rc1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "PHYSPROOF_AGENT": "Codex kernel verification worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-analysis-frontier-2026-10-23"
+    },
+    "exit_code": 0,
+    "jobs": 7427,
+    "log": "META/lean436-analysis-frontier-2026-10-23/build04.log",
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "sources": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean",
+      "sha256": "f5afbb3bf55911926102eaf3c30183df0ab6b71ecf44c3d4fa1691d4132c947a",
+      "declaration_headers_compared": 26,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_lines_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "copied_incoming_source_matches_base": true,
+      "build_overlay_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "sha256": "d6c77a90dc91f145fe40780dfc40362f5109a06cd5d29d32809d73c00098a4c6",
+      "declaration_headers_compared": 212,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_lines_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "copied_incoming_source_matches_base": true,
+      "build_overlay_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean",
+      "sha256": "56285c3b1e7bfb84973f7864ae0b1917eee003e83fa5f6856cc550a96d028bbb",
+      "declaration_headers_compared": 7,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_lines_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "copied_incoming_source_matches_base": true,
+      "build_overlay_matches_owned_source": true
+    }
+  ],
+  "new_backward_options": false,
+  "heartbeat_limits_changed": false,
+  "evidence_hashes": {
+    "META/lean436-analysis-frontier-2026-10-23/build01.log": "100ffa7a0b3c562340808d0de4c43305a655ad14899dc693c10e87c7f0332606",
+    "META/lean436-analysis-frontier-2026-10-23/build01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-analysis-frontier-2026-10-23/build01.log.target": "340102314e0ce79d6ad5d493d77222fad69d84e4e4a2b4621a798f3f70624854",
+    "META/lean436-analysis-frontier-2026-10-23/build02-aborted.json": "a480a411877a7ff44702f02b43aa82b9b606194ded2308e3c838032267cef822",
+    "META/lean436-analysis-frontier-2026-10-23/build02-launch.log": "fbef037752ebb88c695e13cfc02f88aa25e4aafea6eb484f41bdb52cd92bd0aa",
+    "META/lean436-analysis-frontier-2026-10-23/build02.log": "fbef037752ebb88c695e13cfc02f88aa25e4aafea6eb484f41bdb52cd92bd0aa",
+    "META/lean436-analysis-frontier-2026-10-23/build02.log.target": "5abfd63e98acaf2259bd75a54f69bf011e13bf6bbc3ef1efa8d1c7b10052d49a",
+    "META/lean436-analysis-frontier-2026-10-23/build03-launch.log": "456bdd84aa7ca55b5bacf45f7941d562766ebd3d354d0e59cf9209191eb99a3a",
+    "META/lean436-analysis-frontier-2026-10-23/build03.log": "456bdd84aa7ca55b5bacf45f7941d562766ebd3d354d0e59cf9209191eb99a3a",
+    "META/lean436-analysis-frontier-2026-10-23/build03.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-analysis-frontier-2026-10-23/build03.log.target": "340102314e0ce79d6ad5d493d77222fad69d84e4e4a2b4621a798f3f70624854",
+    "META/lean436-analysis-frontier-2026-10-23/build04-launch.log": "26083eb96c321934f33ac870f555c1cf63d16fdd61bb5d869172dadc7f6ea3f0",
+    "META/lean436-analysis-frontier-2026-10-23/build04.log": "26083eb96c321934f33ac870f555c1cf63d16fdd61bb5d869172dadc7f6ea3f0",
+    "META/lean436-analysis-frontier-2026-10-23/build04.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/lean436-analysis-frontier-2026-10-23/build04.log.target": "340102314e0ce79d6ad5d493d77222fad69d84e4e4a2b4621a798f3f70624854",
+    "META/lean436-analysis-frontier-2026-10-23/preservation.json": "cc1898c92ade8891e003338f30ea6a4c42f979545a970b7a3a8aa3c8125bfbb0",
+    "META/lean436-analysis-frontier-2026-10-23/preview-inputs.json": "218e27e57adac89c6b850d562c73ff5216ba936550836082ec42207757d53ce2",
+    "META/lean436-analysis-frontier-2026-10-23/report.md": "30cf5b6865f0289eaeeac5f720493806281f8463e8364c8f4b24babd362b97c3",
+    "META/lean436-analysis-frontier-2026-10-23/tested-lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+    "META/lean436-analysis-frontier-2026-10-23/tested-lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "META/lean436-analysis-frontier-2026-10-23/tested-lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+  }
+}
