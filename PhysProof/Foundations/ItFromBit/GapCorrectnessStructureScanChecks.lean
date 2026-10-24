@@ -548,8 +548,8 @@ private theorem bfExecOne_noInput_preserves_inputBuf
   | output => simp [bfExecOne] at hexec; rw [← hexec.2]
   | input => exact absurd hInstr (by simp [BFInstruction.noInput])
   | loop body =>
-    simp only [bfExecOne, BFState.current] at hexec
-    split at hexec <;> simp at hexec <;> rw [← hexec.2]
+    cases hzero : s.current == 0 <;>
+      simp [bfExecOne, hzero] at hexec <;> rw [← hexec.2]
 
 /-- Running a no-input program preserves inputBuf. -/
 theorem bfRun_noInput_preserves_inputBuf
@@ -630,10 +630,10 @@ theorem scanBodyPrefix_run (c8 c9 c10 counter : UInt8) (v : UInt8)
   apply BFState.eq_of_all_eq
   · -- tape: nested writes at 12, 13 over mkBitmapScanState
     funext j
-    simp only [BFState.write, BFState.current, mkBitmapScanState]
+    simp only [BFState.write, BFState.current, mkBitmapScanState, beq_iff_eq]
     -- The computed tape has writes at 12, 13 wrapping the original;
     -- the expected tape has a flat if-chain. Both agree pointwise.
-    split_ifs <;> simp_all [beq_iff_eq]
+    split_ifs <;> simp_all
   · -- pointer = 12
     simp [BFState.write, mkBitmapScanState]
   · -- inputBuf = rest
