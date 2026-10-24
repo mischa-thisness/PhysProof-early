@@ -78,6 +78,19 @@ run_expect() {
     fi
     checks=$((checks + 1))
 }
+classify_expect() {
+    python3 - "$REPO/scripts/integrity-summary.py" "$1" <<'PY'
+import importlib.util
+from pathlib import Path
+import sys
+spec = importlib.util.spec_from_file_location("integrity_summary", sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+actual = module.classify(Path("report").read_text())
+assert actual == sys.argv[2], (actual, Path("report").read_text())
+PY
+    checks=$((checks + 1))
+}
 export FAKE_MODE=clean
 # A malformed pin fails before replay; an unexpected checkout must attempt
 # installation rather than accepting the old binary/toolchain stamp.
@@ -147,16 +160,34 @@ grep -q 'fixture failure' report
 run_expect 1
 grep -q cached report
 run_expect 0 --summary
-grep -q 'ERRORS detected' report
+grep -q 'FAILED (process exit 1;' report
+classify_expect critical
 run_expect 1 --async
 grep -q cached report
 run_expect 0 --summary --async
-grep -q 'ERRORS detected' report
+grep -q 'FAILED (process exit 1;' report
+classify_expect critical
 run_expect 0 --summary --force
 
 export FAKE_MODE=silent
 run_expect 1 --force
 grep -q 'fixture process stopped' report
+grep -q 'FAILED (process exit 3; 0 diagnosed errors)' report
+! grep -q 'ERRORS DETECTED (0' report
+run_expect 0 --summary --force
+grep -q 'FAILED (process exit 3; 0 diagnosed errors)' report
+classify_expect critical
+before=$(wc -l < checker-calls | tr -d ' ')
+run_expect 0 --summary
+grep -q cached report
+grep -q 'FAILED (process exit 3; 0 diagnosed errors)' report
+classify_expect critical
+run_expect 0 --summary --async
+grep -q cached report
+classify_expect critical
+run_expect 1
+grep -q cached report
+[ "$(wc -l < checker-calls | tr -d ' ')" = "$before" ]
 export FAKE_MODE=text_error
 run_expect 1 --force
 
@@ -167,6 +198,7 @@ grep -q 'NOT a verdict' report
 [ ! -f .envcheck-result ]
 run_expect 0 --summary --force
 grep -q 'NOT a verdict' report
+classify_expect warning
 [ ! -f .envcheck-result ]
 
 export FAKE_MODE=timeout

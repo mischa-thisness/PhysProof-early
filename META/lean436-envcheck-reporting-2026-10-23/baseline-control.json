@@ -1,0 +1,15 @@
+{
+  "base": "89f602a2db8649954d213fb27f89a7e55cd3f26a",
+  "command": [
+    "python3",
+    "/home/mischa/.codex/worktrees/lean436-envcheck-reporting/PhysProof/META/lean436-envcheck-reporting-2026-10-23/baseline-control/tests/lean436-envcheck-regression.py",
+    "BundledReplayTests.test_clean_summary_and_cache_retain_replay_scope",
+    "BundledReplayTests.test_silent_process_failure_never_passes_summary_or_cache",
+    "BundledReplayTests.test_classifier_rejects_legacy_zero_error_failure_text"
+  ],
+  "exit_code": 1,
+  "expected": 1,
+  "failed_tests": 3,
+  "failed_assertions": 4,
+  "purpose": "New regression controls reject old scope-loss and silent failure behavior"
+}
