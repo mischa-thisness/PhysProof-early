@@ -1,0 +1,29 @@
+[
+  {
+    "command": [
+      "node",
+      "esbuild.config.mjs"
+    ],
+    "cwd": "dashboard",
+    "exit_code": 0,
+    "log": "dependency-local-bundle.log"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/validate-dashboard-js.js"
+    ],
+    "cwd": ".",
+    "exit_code": 0,
+    "log": "dependency-dashboard-js-validation.log"
+  },
+  {
+    "command": [
+      "node",
+      "tests/dashboard-smoke.js"
+    ],
+    "cwd": ".",
+    "exit_code": 0,
+    "log": "dependency-smoke.log"
+  }
+]

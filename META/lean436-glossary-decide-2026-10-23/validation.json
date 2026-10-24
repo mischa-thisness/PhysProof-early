@@ -1,0 +1,93 @@
+{
+  "task": "lean436-glossary-decide-2026-10-23",
+  "author": "Codex glossary kernel wording worker",
+  "base_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+  "branch": "codex/lean436-glossary-decide-2026-10-23",
+  "evidence_grade": "installed primary source inspection and local generated-reader regressions",
+  "session_id": null,
+  "input_sha256": {
+    "dashboard/src/data/glossary-entries.json": "a7b96b9c24d577ef6de4b579864559b6217ae393e3d4b6068ca0fe952882e5fc",
+    "dashboard/src/html/glossary.js": "d751eb8a5fc334b12968e1ffbdb9a37d99ac607cc0885c583efa40bf99a841e2",
+    "dashboard/src/lib/glossary-index.js": "6b36bcc211026c890ec43995cfb18d00e1f1c4f56182ea3216786c979871c8b0",
+    "docs/generated/dashboard-glossary.md": "ddc8d73c93fd0d00a934925d2515605bde994e5e2ae6694229a2a81350a6edd8"
+  },
+  "checks": [
+    {
+      "command": "SKIP_PREBUILD=1 node esbuild.config.mjs (cwd dashboard)",
+      "exit_code": 0,
+      "log": "baseline-bundle.log",
+      "scope": "Local baseline bundle; unrelated prebuild generators and publication checks explicitly skipped."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (before edit)",
+      "exit_code": 0,
+      "log": "baseline-smoke.log",
+      "result": "All hard assertions passed; one existing D3 fallback soft warning."
+    },
+    {
+      "command": "node tests/glossary-generation.mjs",
+      "exit_code": 0,
+      "log": "generation.log",
+      "result": "631 definitions, embedded/popup consistency, preserved scope, pictographs, executable scripts, deterministic build-glossary.py --check."
+    },
+    {
+      "command": "node tests/glossary-tooltips.mjs",
+      "exit_code": 0,
+      "log": "tooltips.log"
+    },
+    {
+      "command": "node --check dashboard/src/html/glossary.js && node --check dashboard/src/lib/glossary-index.js",
+      "exit_code": 0,
+      "log": "syntax.log"
+    },
+    {
+      "command": "python3 scripts/check-glossary-semantic.py",
+      "exit_code": 0,
+      "log": "semantic.log"
+    },
+    {
+      "command": "SKIP_PREBUILD=1 node esbuild.config.mjs (cwd dashboard)",
+      "exit_code": 0,
+      "log": "final-bundle.log",
+      "scope": "Local final bundle; unrelated prebuild generators and publication checks explicitly skipped."
+    },
+    {
+      "command": "node scripts/validate-dashboard-js.js",
+      "exit_code": 0,
+      "log": "dashboard-js-validation.log"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (after edit)",
+      "exit_code": 0,
+      "log": "final-smoke.log",
+      "result": "All hard assertions passed; one existing D3 fallback soft warning."
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --gate --require-reviewed --corpus --output META/lean436-glossary-decide-2026-10-23/coverage.json",
+      "exit_code": 1,
+      "log": "coverage.log",
+      "result": "36 pre-existing new-module-review findings;299 stale reviews. Exact baseline error and stale-ID sets unchanged; target entry current and evidence-bound."
+    },
+    {
+      "command": "node tests/glossary-generation.mjs (after receipt date-field adjustment)",
+      "exit_code": 0,
+      "log": "generation-after-receipt-format.log"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (after receipt date-field adjustment and local rebundle)",
+      "exit_code": 0,
+      "log": "final-smoke-after-receipt-format.log",
+      "result": "All hard assertions passed; same D3 fallback soft warning."
+    }
+  ],
+  "scope_receipt": "scope-check.json",
+  "baseline_comparison": "baseline-coverage-comparison.json",
+  "limitations": [
+    "No Lean source edits, new theorem proof, full Lean compilation or independent kernel replay in this glossary worker.",
+    "Only tactic-decide source review renewed; remaining630 authored entries and Oct11 historical receipt unchanged.",
+    "Strict full-corpus glossary coverage is not green; retained failures need a separate review scope.",
+    "Local bundle/smoke is not publication validation; main, integration, deployment and public readback remain integrator-owned."
+  ],
+  "commit_status": "Blocked by normal dashboard prebuild: inherited Materials Technology source review is stale for PhysProof/Targets/GridAreaLaw.lean.",
+  "hook_accounting": "hook-output-accounting.json"
+}
