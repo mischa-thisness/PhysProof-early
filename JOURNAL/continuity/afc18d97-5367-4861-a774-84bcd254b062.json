@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "afc18d97-5367-4861-a774-84bcd254b062",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1014",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "kind": "decision",
+  "decision_id": "s1014-octonion-invariant-quaternion",
+  "text": "Can the seven-dimensional actual action and a complex eigenline in the complement of1,I produce an invariant quaternion subalgebra for every octonion automorphism, then a conjugate preserving standard H? The later normal-subgroup proof must explicitly handle nonidentity order-three elements centralizing the fixer.",
+  "status": "open",
+  "falsifier": "The purported complex action fails to commute with left multiplication by I, or the normal-subgroup argument incorrectly treats the order-three commuting case as impossible without a small-neighborhood argument.",
+  "evidence": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+      "label": "Actual generation and center"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+      "label": "Power-neighborhood construction"
+    }
+  ],
+  "recorded_at": "2026-10-24T00:56:24.916078Z"
+}

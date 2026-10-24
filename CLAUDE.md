@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-23T16:59:17-06:00 -->
+<!-- Last updated: 2026-10-23T18:04:11-06:00 -->
 
 ## Current Project State
 
@@ -28,8 +28,8 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 652 — 566 genuine · 65 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 823 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
+- Done: 650 — 565 genuine · 64 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 823 — 159 excluded as stale: 134 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8
 - Blocked: 0
@@ -50,10 +50,19 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1012 sessions
+       1013 sessions
 
 ### Next Priority
-`JOURNAL/session-1012.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
+From `JOURNAL/session-1013.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-No open decision is recorded for session 1012 in `JOURNAL/continuity/`.
+Complete the concrete G₂ prerequisites, then attack connectedness and
+simplicity using the actual octonion action. In the free field, prove causal
+support with explicit initial-data and boundary control; a wave equation by
+itself is insufficient. For sprinkling, establish the subregion Poisson law
+and disjoint-region independence before building compatible infinite regions.
+Keep the OS repair decision in force: specify reflection positivity,
+clustering, and nondegenerate mass-gap controls before migrating consumers.
+
+Open decisions recorded for session 1013 (`JOURNAL/continuity/`):
+- `s1013-octonion-connected-stabilizer` (open, Codex axiom loop integrator): Can the pointwise stabilizer of the standard quaternion subalgebra be identified homeomorphically with the unit-quaternion sphere, using the actual Cayley-Dickson multiplication and intrinsic norm preservation? This would prove a connected fiber; connectedness of the full automorphism group still…
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

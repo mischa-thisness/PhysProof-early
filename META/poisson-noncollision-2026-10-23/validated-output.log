@@ -1,0 +1,15 @@
+ℹ [2856/2856] Built PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision (6.5s)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean:138:0: PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_noCollisions.{u_1} {X : Type u_1} [MeasurableSpace X]
+  [MeasurableEq X] (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ] [NoAtoms μ] :
+  ∀ᵐ (ω : ℕ × (ℕ → X)) ∂spatialLaw r μ, Function.Injective fun i ↦ ω.2 ↑i
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean:139:0: PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple.{u_1} {X : Type u_1} [MeasurableSpace X] [MeasurableEq X]
+  (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ] [NoAtoms μ] :
+  ∀ᵐ (ω : ℕ × (ℕ → X)) ∂spatialLaw r μ, ∀ (x : X), (sampleCountingMeasure ω) {x} ≤ 1
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean:153:0: 'PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_noCollisions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean:154:0: 'PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean:155:0: 'PhysProof.Pregeometry.PoissonSpatial.unitInterval_two_distinct_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2856 jobs).

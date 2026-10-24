@@ -1,0 +1,4 @@
+Attempt 1: Octonion.mul_add shadowed the associative quaternion lemma at two sites; changed references to _root_.mul_add. Quaternion projection congrArg terms changed to typed lambdas. Error-generated sorryAx correctly rejected by guards.
+Attempt 2: Algebra-only build passed, 2328 jobs; classification closure was standard axioms only.
+Attempt 3: Homeomorphism compiled, but rewriting the sphere-set equality needed an explicit set-valued change from the predicate. Dependent path-connected guards rejected error-generated sorryAx.
+Attempt 4: Full bounded leaf passed, 2346 jobs, no warnings, seven pure-kernel guards passed.

@@ -1,0 +1,34 @@
+{
+  "conditional-form": {
+    "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scope_findings_count": 0,
+    "module_findings": [],
+    "raw_log_path": "/home/mischa/.codex/pauli-jordan-initial-data-attempts/conditional-form.json",
+    "raw_log_sha256": "b95d2890204a08dcd7712d4a5fdd3d853abc5dbb73479181e9fd3b49eb651e24"
+  },
+  "axiom-discharge": {
+    "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scope_findings_count": 0,
+    "module_findings": [],
+    "raw_log_path": "/home/mischa/.codex/pauli-jordan-initial-data-attempts/axiom-discharge.json",
+    "raw_log_sha256": "4704867146b98fe7b53a0a5932b27096b77de049deff47211170fe286d496887"
+  },
+  "exfalso": {
+    "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scope_findings_count": 0,
+    "module_findings": [],
+    "raw_log_path": "/home/mischa/.codex/pauli-jordan-initial-data-attempts/exfalso.json",
+    "raw_log_sha256": "0f251dc553e2aae7f78fbe223e32470245e03e368f81be1507638c535a353648"
+  },
+  "unused-hypothesis": {
+    "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "scope_findings_count": 6,
+    "module_findings": [],
+    "raw_log_path": "/home/mischa/.codex/pauli-jordan-initial-data-attempts/unused-hypothesis.json",
+    "raw_log_sha256": "f4a3d4633fcf7e95d81bbc21840c6d024bdaf6db4c4331a173dd874fb73d0744"
+  }
+}

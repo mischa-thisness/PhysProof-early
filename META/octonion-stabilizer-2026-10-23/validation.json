@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "investigation": "octonion-stabilizer-2026-10-23",
+  "agent": "Codex octonion stabilizer worker",
+  "session_id": null,
+  "created_at": "2026-10-24T00:03:23.882388+00:00",
+  "base": "ab84b1e3680cb8d0ddee9e1df47c9da3c3837482",
+  "branch": "codex/octonion-stabilizer-2026-10-23",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "sha256": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf"
+  },
+  "environment": {
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_INVESTIGATION_ID": "octonion-stabilizer-2026-10-23",
+    "PHYSPROOF_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private reflink copy; dependencies reused",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer",
+    "exit_code": 0,
+    "jobs": 2346,
+    "leaf_seconds": 6.4,
+    "warnings": [],
+    "pure_kernel_guards": [
+      "PhysProof.Octonion.unitQuaternionAut",
+      "PhysProof.Octonion.mem_quaternionSubalgebraFixer_iff",
+      "PhysProof.Octonion.quaternionFixerEquiv",
+      "PhysProof.Octonion.quaternionFixerHomeomorph",
+      "PhysProof.Octonion.instPathConnectedSpaceQuaternionFixer",
+      "PhysProof.Octonion.quaternionFixer_connected",
+      "PhysProof.Octonion.joined_one_gradingAut"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.Octonion.mem_quaternionSubalgebraFixer_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Octonion.quaternionFixer_connected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Octonion.joined_one_gradingAut": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "grade": "local targeted build and project pure-kernel axiom checks; not clean external replay or canonical full build"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-stabilizer/octonion-stabilizer-build-01.log",
+      "sha256": "1f5e42b4c9aae5867e3e6be53d8d0f552526b9a162ed11dabc480e8f61f18b49",
+      "bytes": 1137087,
+      "exit_code": 1
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-stabilizer/octonion-stabilizer-build-02.log",
+      "sha256": "869b59bc234e24c29f1d079281267416721d516486b859cd09cf52396339ee28",
+      "bytes": 1134916,
+      "exit_code": 0
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-stabilizer/octonion-stabilizer-build-03.log",
+      "sha256": "0be91bf2afb41d446427c1fe8d24b7e9dd495c7006f5cdf2cdd887e828236393",
+      "bytes": 1137953,
+      "exit_code": 1
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-stabilizer/octonion-stabilizer-build-04.log",
+      "sha256": "5192ffab40e939a9779926eb1da03391b3682c352f906843714dda451d225608",
+      "bytes": 1136702,
+      "exit_code": 0
+    }
+  ],
+  "scope": [
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "META/octonion-stabilizer-2026-10-23"
+  ],
+  "existing_declarations": "unchanged",
+  "axioms_retired": 0,
+  "remaining": "Full Octonion.Aut connectedness and simplicity remain open; this proves its quaternion pointwise stabilizer is path connected."
+}

@@ -1,0 +1,155 @@
+✖ [8345/8345] Building PhysProof.Physics.QFT.FreeField.PauliJordanInitialData (13s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:102:57: unsolved goals
+case e_f.h
+m : ℝ
+hm : 0 < m
+g : Momentum → ℂ
+p : EuclideanSpace ℝ (Fin 3)
+⊢ (1 / (2 * onShellEnergy m hm p)) • g p = (1 / (2 * onShellEnergy m hm p)) • g p
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:131:5: typeclass instance problem is stuck
+  FourierInvPair (SchwartzMap Momentum ℂ) ?m.29
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, third, and fourth type arguments to `FourierInvPair` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:143:52: unsolved goals
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+G : Momentum → ℂ := fun p ↦ (1 / (2 * onShellEnergy m hm p)) • (spatialInverseFourier h) p
+p : Momentum
+⊢ (2 = (starRingEnd ℂ) 2 ∨ √(‖p‖ ^ 2 + m ^ 2) = 0) ∨ (spatialInverseFourier h) p = 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:166:4: Type mismatch
+  Continuous.aestronglyMeasurable
+    (Continuous.comp Complex.continuous_ofReal
+      (Continuous.div continuous_const
+        (Continuous.mul continuous_const (ContDiff.continuous (onShellEnergy_contDiff m hm))) fun p ↦
+        ne_of_gt (mul_pos two_pos (onShellEnergy_pos m hm p))))
+has type
+  AEStronglyMeasurable (Complex.ofReal ∘ ((fun x ↦ ?m.94) / ((fun x ↦ 2) * onShellEnergy m hm))) ?m.148
+but is expected to have type
+  AEStronglyMeasurable (fun x ↦ 1 / (2 * ↑(onShellEnergy m hm x))) volume
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:170:4: Type mismatch: After simplification, term
+  massShellDensity_le m hm p
+ has type
+  1 / (2 * onShellEnergy m hm p) ≤ 1 / (2 * m)
+but is expected to have type
+  ‖1 / (2 * ↑(onShellEnergy m hm p))‖ ≤ ?m.79
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:161:50: unsolved goals
+m : ℝ
+hm : 0 < m
+g : SchwartzMap Momentum ℂ
+t : ℝ
+hphase : Integrable (fun p ↦ timePhase m hm t p * g p) volume
+⊢ ℝ
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:182:4: Tactic `rfl` failed: The left-hand side
+  ↑Real.pi * Complex.I * timePhase m hm t p * g p
+is not definitionally equal to the right-hand side
+  1 / (2 * ↑(onShellEnergy m hm p)) *
+    (Complex.exp (↑(2 * Real.pi * id t * onShellEnergy m hm p) * Complex.I) *
+        (↑(2 * Real.pi * 1 * onShellEnergy m hm p) * Complex.I) *
+      g p)
+
+case h.e'_9
+m : ℝ
+hm : 0 < m
+g : SchwartzMap Momentum ℂ
+t : ℝ
+p : Momentum
+hd :
+  HasDerivAt (fun x ↦ Complex.exp (↑(2 * Real.pi * id x * onShellEnergy m hm p) * Complex.I))
+    (Complex.exp (↑(2 * Real.pi * id t * onShellEnergy m hm p) * Complex.I) *
+      (↑(2 * Real.pi * 1 * onShellEnergy m hm p) * Complex.I))
+    t
+hd' :
+  HasDerivAt
+    (fun y ↦
+      1 / (2 * ↑(onShellEnergy m hm p)) *
+        (Complex.exp (↑(2 * Real.pi * id y * onShellEnergy m hm p) * Complex.I) * g p))
+    (1 / (2 * ↑(onShellEnergy m hm p)) *
+      (Complex.exp (↑(2 * Real.pi * id t * onShellEnergy m hm p) * Complex.I) *
+          (↑(2 * Real.pi * 1 * onShellEnergy m hm p) * Complex.I) *
+        g p))
+    t
+⊢ ↑Real.pi * Complex.I * timePhase m hm t p * g p =
+    1 / (2 * ↑(onShellEnergy m hm p)) *
+      (Complex.exp (↑(2 * Real.pi * id t * onShellEnergy m hm p) * Complex.I) *
+          (↑(2 * Real.pi * 1 * onShellEnergy m hm p) * Complex.I) *
+        g p)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:183:2: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:205:46: unsolved goals
+m : ℝ
+hm : 0 < m
+g : SchwartzMap Momentum ℂ
+F' : ℝ → Momentum → ℂ := fun t p ↦ ↑Real.pi * Complex.I * timePhase m hm t p * g p
+p : Momentum
+t : ℝ
+x✝ : t ∈ Set.univ
+⊢ |Real.pi| * ‖g p‖ ≤ Real.pi * ‖g p‖
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:210:46: unsolved goals
+m : ℝ
+hm : 0 < m
+g : SchwartzMap Momentum ℂ
+F' : ℝ → Momentum → ℂ := fun t p ↦ ↑Real.pi * Complex.I * timePhase m hm t p * g p
+hderiv :
+  Integrable (F' 0) volume ∧
+    HasDerivAt (fun n ↦ ∫ (a : Momentum), densityTimeIntegrand m hm g n a) (∫ (a : Momentum), F' 0 a) 0
+t : ℝ
+⊢ ∫ (p : EuclideanSpace ℝ (Fin 3)), ↑1 / (2 * ↑(onShellEnergy m hm p)) * (timePhase m hm t p * g p) =
+    ∫ (p : Momentum), 1 / (2 * ↑(onShellEnergy m hm p)) * (timePhase m hm t p * g p)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:216:91: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:216:88: unsolved goals
+m : ℝ
+hm : 0 < m
+g : SchwartzMap Momentum ℂ
+F' : ℝ → Momentum → ℂ := fun t p ↦ ↑Real.pi * Complex.I * timePhase m hm t p * g p
+heq : ∀ (t : ℝ), (timePhaseIntegral m hm t) g = ∫ (p : Momentum), densityTimeIntegrand m hm g t p
+hderiv :
+  Integrable (fun p ↦ ↑Real.pi * Complex.I * g p) volume ∧
+    HasDerivAt (fun n ↦ ∫ (a : Momentum), densityTimeIntegrand m hm g n a)
+      (∫ (p : Momentum), ↑Real.pi * Complex.I * g p) 0
+⊢ ∫ (p : Momentum), ↑Real.pi * Complex.I * g p = ↑Real.pi * Complex.I * ∫ (p : Momentum), g p
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:206:16: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  simp [F', n̵o̵r̵m̵_̵m̵u̵l̵,̵ ̵Real.pi_pos.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:206:26: This simp argument is unused:
+  Real.pi_pos.le
+
+Hint: Omit it from the simp argument list.
+  simp [F', norm_mul,̵ ̵R̵e̵a̵l̵.̵p̵i̵_̵p̵o̵s̵.̵l̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:215:42: This simp argument is unused:
+  integral_const_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [F', timePhase_zero, mul_one,̵ ̵i̵n̵t̵e̵g̵r̵a̵l̵_̵c̵o̵n̵s̵t̵_̵m̵u̵l̵] at hderiv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:225:2: Type mismatch: After simplification, term
+  hd
+ has type
+  HasDerivAt (fun y ↦ 2 * ((timePhaseIntegral m hm y) (spatialInverseFourier h)).im) (2 * (Real.pi * h 0)) 0
+but is expected to have type
+  HasDerivAt (fun t ↦ 2 * ((timePhaseIntegral m hm t) (spatialInverseFourier h)).im) (2 * Real.pi * h 0) 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:227:0: PhysProof.PauliJordan.timeKernel (m : ℝ) (hm : 0 < m) (t : ℝ) : SpatialSchwartz →L[ℝ] ℝ
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:228:0: PhysProof.PauliJordan.hasDerivAt_timeKernel_zero (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
+  HasDerivAt (fun t ↦ (timeKernel m hm t) h) (2 * Real.pi * h 0) 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:232:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.timeKernel_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:233:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.hasDerivAt_timePhaseIntegral_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:234:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.hasDerivAt_timeKernel_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:236:0: 'PhysProof.PauliJordan.timeKernel_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:237:0: 'PhysProof.PauliJordan.hasDerivAt_timeKernel_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanInitialData
+error: build failed

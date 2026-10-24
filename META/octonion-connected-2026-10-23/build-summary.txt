@@ -1,0 +1,10 @@
+ℹ [2347/2347] Built PhysProof.Algebra.LieGroup.OctonionAutomorphismConnected (4.8s)
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean:230:0: PhysProof.Octonion.exists_map_to_I (x : Space) (hx : x.1.re = 0) (hn : normSq x = 1) :
+  ∃ g, Joined 1 g ∧ (equiv g) x = axisI
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean:231:0: PhysProof.Octonion.exists_fixI_map_to_J (x : Space) (hx : x.1.re = 0) (hI : x.1.imI = 0) (hn : normSq x = 1) :
+  ∃ g, Joined 1 g ∧ (equiv g) axisI = axisI ∧ (equiv g) x = axisJ
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean:232:0: PhysProof.Octonion.joined_one_aut (g : Aut) : Joined 1 g
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean:233:0: PhysProof.Octonion.aut_connected : ConnectedSpace Aut
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean:247:0: 'PhysProof.Octonion.joined_one_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean:248:0: 'PhysProof.Octonion.aut_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2347 jobs).

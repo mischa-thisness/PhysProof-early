@@ -1,0 +1,83 @@
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:75:86: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:77:32: Unknown constant `ContinuousLinearMap.coe_toLinearMap`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:77:2: Type mismatch: After simplification, term
+  ContinuousMultilinearMap.norm_compContinuous_linearIsometry_le (iteratedFDeriv ℝ n ⇑F (t, x)) fun x ↦ spatialInclusion
+ has type
+  ‖(iteratedFDeriv ℝ n ⇑F (t, x)).compContinuousLinearMap fun i ↦
+        { toLinearMap := ↑(ContinuousLinearMap.inr ℝ ℝ Momentum),
+            norm_map' := spatialInclusion._proof_1 }.toContinuousLinearMap‖ ≤
+    ‖iteratedFDeriv ℝ n ⇑F (t, x)‖
+but is expected to have type
+  ‖(iteratedFDeriv ℝ n (⇑F)
+            ((t, 0) +
+              { toLinearMap := ↑(ContinuousLinearMap.inr ℝ ℝ Momentum),
+                    norm_map' := spatialInclusion._proof_1 }.toContinuousLinearMap
+                x)).compContinuousLinearMap
+        fun x ↦
+        { toLinearMap := ↑(ContinuousLinearMap.inr ℝ ℝ Momentum),
+            norm_map' := spatialInclusion._proof_1 }.toContinuousLinearMap‖ ≤
+    ‖iteratedFDeriv ℝ n ⇑F (t, x)‖
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:235:48: unsolved goals
+m : ℝ
+hm : 0 < m
+t : ℝ
+x p : Momentum
+⊢ inner ℝ t (onShellEnergy m hm p) = t * onShellEnergy m hm p
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:237:4: This simp argument is unused:
+  RCLike.inner_apply
+
+Hint: Omit it from the simp argument list.
+  simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellCoordinates, massShellEmbed, R̵C̵L̵i̵k̵e̵.̵i̵n̵n̵e̵r̵_̵a̵p̵p̵l̵y̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:237:24: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellCoordinates, massShellEmbed,
+      RCLike.inner_apply,̵ ̵m̵u̵l̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:268:6: Unknown identifier `volume_eq_prod`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:244:61: unsolved goals
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+p : Momentum
+H : ℝ × Momentum → ℂ :=
+  fun z ↦ Complex.exp (↑(2 * Real.pi * (z.1 * onShellEnergy m hm p + inner ℝ z.2 p)) * Complex.I) * ↑((splitTest f) z)
+hphase : Continuous fun z ↦ Complex.exp (↑(2 * Real.pi * (z.1 * onShellEnergy m hm p + inner ℝ z.2 p)) * Complex.I)
+hF : Integrable (fun z ↦ ↑((splitTest f) z)) volume
+hH : Integrable H volume
+hsplit : massShellRestrictionFn m hm f p = ∫ (z : ℝ × Momentum), H z
+⊢ ∫ (z : ℝ × Momentum), H z = ∫ (t : ℝ), oscillatorySlice m hm (splitTest f) (t, p)
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:281:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:307:0: PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le (F : SplitSchwartz) (t : ℝ) (k n : ℕ) :
+  (1 + t ^ 2) * (SchwartzMap.seminorm ℝ k n) ((sliceProduct t) F) ≤
+    (SchwartzMap.seminorm ℝ k n) F + (SchwartzMap.seminorm ℝ (k + 2) n) F
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:308:0: PhysProof.PauliJordan.oscillatorySlice_integrable (m : ℝ) (hm : 0 < m) (F : SplitSchwartz) :
+  Integrable (oscillatorySlice m hm F) (volume.prod (massShellMeasure m hm))
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:309:0: PhysProof.PauliJordan.distribution_eq_integral_timeKernel (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (distribution m hm) f = ∫ (t : ℝ), (timeKernel m hm t) (spatialSlice f t)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:316:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:317:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.exists_spatialInverseFourier_slice_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:318:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.oscillatorySlice_integrable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:319:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.integrable_timeKernel_spatialSlice' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:321:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_eq_integral_oscillatorySlice' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:322:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_eq_integral_timePhaseIntegral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:323:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:325:0: 'PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:326:0: 'PhysProof.PauliJordan.oscillatorySlice_integrable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:327:0: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing
+error: build failed
