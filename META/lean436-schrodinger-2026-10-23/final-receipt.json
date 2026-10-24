@@ -1,0 +1,53 @@
+{
+  "status": "Worker targeted-build submission; pending canonical integration and full-project validation.",
+  "base": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "branch": "codex/lean436-schrodinger-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-schrodinger",
+  "owned_sources": [
+    {
+      "path": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "sha256": "336fa8dbd6196acb766fdca9d91b8d23bc7b99214b61c3660c4176acdb8d5bc8",
+      "declaration_headers_preserved": 13,
+      "computational_declarations_preserved": 4,
+      "assert_pure_kernel_preserved": 0,
+      "assert_no_sorry_preserved": 6,
+      "option_lines_preserved": [
+        "set_option synthInstance.maxHeartbeats 320000"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "repairs": [
+    "Normalize the existing smul_smulRight_apply_eq_mul goal explicitly to operator multiplication by the real unit scalar; close by one_smul.",
+    "Transport the derivative value via HasDerivAt.congr_deriv with the existing helper equality, avoiding the now-failing implicit rewrite."
+  ],
+  "preservation": "Only two existing private lemma proof bodies changed. Named headers, complete computational declaration segments, guards, options, imports, physical scope and numerical values unchanged. No new declarations, options, admissions, axioms, native proofs or unsafe code.",
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-schrodinger/scripts/lake-build.sh",
+      "PhysProof.Physics.Quantum.SchrodingerEquation"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-schrodinger/.lake/schrodinger-preview",
+    "exit_code": 0,
+    "jobs": 18269,
+    "elapsed_seconds": 83.51,
+    "inputs_unchanged": true,
+    "receipt": "build01-command.json",
+    "source_preservation": "source-preservation.json",
+    "closure": "closure-audit.json",
+    "packages": "package-revisions.json"
+  },
+  "limitations": [
+    "Incremental module-target wrapper build, not an independent clean full-project build or external verified-kernel replay.",
+    "Source/config overlay is exact signed e403 base plus the owned proof edit; all other 79 modules in the 80-module PhysProof import closure match that base.",
+    "Materials source-review updates remain on hold per coordinator instruction.",
+    "Submission does not establish integration or publication."
+  ]
+}
