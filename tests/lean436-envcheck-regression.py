@@ -21,7 +21,7 @@ class BundledReplayTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="physproof-bundled-replay-")
         self.root = Path(self.temp.name)
-        for directory in ["bin", "toolchain/bin", "scripts", "PhysProof", ".lake/packages",
+        for directory in ["bin", "toolchain/bin", "toolchain/lib/lean/Lean", "scripts", "PhysProof", ".lake/packages",
                           ".lake/build/lib/lean/PhysProof"]:
             (self.root / directory).mkdir(parents=True, exist_ok=True)
         for name in ["envcheck.sh", "EnvcheckCoverage.lean"]:
@@ -32,6 +32,10 @@ class BundledReplayTests(unittest.TestCase):
             source = self.root / (name.replace(".", "/") + ".lean")
             source.write_text("-- fixture\n")
             self.artifact(name).write_text("fixture artifact\n")
+            for suffix in [".server", ".private"]:
+                Path(str(self.artifact(name)) + suffix).write_text("fixture module part\n")
+        for name in ["LeanChecker.olean", "Lean/Replay.olean", "Lean/Replay.ir.sig"]:
+            (self.root / "toolchain/lib/lean" / name).write_text("trusted checker library\n")
         executable(self.root / "bin/elan", "#!/usr/bin/env python3\nfrom pathlib import Path\nprint(Path('toolchain/bin/lean').resolve())\n")
         executable(self.root / "bin/lake", """#!/usr/bin/env python3
 import os, sys
@@ -42,6 +46,8 @@ os.execvp(sys.argv[2], sys.argv[2:])
 import json, os, sys, time
 from pathlib import Path
 assert sys.argv[1] == '--json'
+assert Path(os.environ['LEAN_PATH'].split(os.pathsep)[0]).resolve() == Path('toolchain/lib/lean').resolve()
+assert Path(os.environ['PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB']).resolve() == Path('toolchain/lib/lean').resolve()
 mode = os.environ.get('FIXTURE_MODE', 'clean')
 action = os.environ['PHYSPROOF_ENVCHECK_ACTION']
 names = Path(os.environ['PHYSPROOF_ENVCHECK_MODULE_LIST']).read_text().splitlines()
@@ -76,7 +82,11 @@ for name in names:
     if mode == 'missing_header' and name == 'PhysProof.B': continue
     path = Path('.lake/build/lib/lean') / (name.replace('.', '/') + '.olean')
     if mode == 'shadowed' and name == 'PhysProof.B': path = Path('other.olean')
-    row = {'module': name, 'path': str(path.resolve()), 'imports': graph[name]}
+    parts = [str(path.resolve()) + suffix for suffix in ['', '.server', '.private']]
+    if mode == 'legacy': parts = parts[:1]
+    if mode == 'missing_part_census': parts = parts[:-1]
+    row = {'module': name, 'path': str(path.resolve()), 'imports': graph[name],
+           'is_module': mode != 'legacy', 'parts': parts}
     rows.append(row)
     if mode == 'duplicate' and name == 'PhysProof.B': rows.append(row)
 print(json.dumps({'severity': 'information', 'data': '\\n'.join(map(json.dumps, rows))}))
@@ -119,6 +129,8 @@ exit 99
         self.assertEqual(receipt["completed_modules"], self.modules)
         self.assertEqual(receipt["workers"], 1)
         self.assertIn("trusted imported environments", receipt["claim"])
+        self.assertIn("unsafe/partial constants skipped", receipt["claim"])
+        self.assertEqual(len(receipt["module_parts"]["PhysProof.B"]["parts"]), 3)
         self.assertEqual([json.loads(line) for line in (self.root / "calls.jsonl").read_text().splitlines()],
                          [self.modules])
         self.assertIn("cached", self.run_wrapper(force=False))
@@ -137,6 +149,43 @@ exit 99
             handle.write("\n-- fixture change\n")
         self.assertNotIn("cached", self.run_wrapper(force=False))
 
+    def test_private_proof_and_checker_ir_changes_invalidate_cache(self):
+        for path in [Path(str(self.artifact("PhysProof.B")) + ".private"),
+                     self.root / "toolchain/lib/lean/Lean/Replay.ir.sig"]:
+            with self.subTest(path=path):
+                self.run_wrapper()
+                old = path.stat()
+                path.write_text(path.read_text().upper())
+                os.utime(path, ns=(old.st_atime_ns, old.st_mtime_ns))
+                self.assertNotIn("cached", self.run_wrapper(force=False))
+
+    def test_toolchain_library_precedes_inherited_shadow_path(self):
+        shadow = self.root / "shadow"
+        shadow.mkdir()
+        (shadow / "LeanChecker.olean").write_text("untrusted shadow")
+        self.run_wrapper(LEAN_PATH=str(shadow))
+        receipt = json.loads((self.root / ".lake/envcheck-coverage.json").read_text())
+        self.assertEqual(receipt["checker_libraries"]["LeanChecker"]["path"],
+                         str(self.root / "toolchain/lib/lean/LeanChecker.olean"))
+
+    def test_missing_module_parts_cannot_pass(self):
+        for suffix in [".private", ".server"]:
+            with self.subTest(suffix=suffix):
+                path = Path(str(self.artifact("PhysProof.B")) + suffix)
+                original = path.read_bytes()
+                path.unlink()
+                self.assertIn("incomplete or mismatched module parts", self.run_wrapper(expected=1))
+                path.write_bytes(original)
+
+    def test_legacy_modules_need_only_the_single_artifact(self):
+        for name in self.modules:
+            for suffix in [".server", ".private"]:
+                Path(str(self.artifact(name)) + suffix).unlink()
+        self.run_wrapper("legacy")
+        receipt = json.loads((self.root / ".lake/envcheck-coverage.json").read_text())
+        self.assertTrue(all(not row["is_module"] and len(row["parts"]) == 1
+                            for row in receipt["module_parts"].values()))
+
     def test_missing_compiled_module_cannot_pass(self):
         self.artifact("PhysProof.C").unlink()
         self.assertIn("missing compiled project module PhysProof.C", self.run_wrapper(expected=1))
@@ -148,7 +197,7 @@ exit 99
         self.assertIn("source newer", self.run_wrapper(expected=1))
 
     def test_bad_coverage_cannot_pass(self):
-        for mode in ["missing_header", "shadowed", "duplicate", "corrupt"]:
+        for mode in ["missing_header", "shadowed", "duplicate", "corrupt", "missing_part_census"]:
             with self.subTest(mode=mode):
                 self.assertNotIn("Environment replay: CLEAN", self.run_wrapper(mode, expected=1))
 
