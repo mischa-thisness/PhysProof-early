@@ -71,6 +71,13 @@ source_review_updates=[
         'reviewed':'2026-10-23',
         'scope':'Lean 4.36 compatibility only: four derivative proofs use explicit definitional conversions. All declaration headers, quantum-state and observable definitions, Mandelstam-Tamm statements, guards and options are unchanged. The bounded, self-adjoint, time-independent Hamiltonian scope and lack of independent laboratory confirmation remain unchanged.',
     },
+    {
+        'file':'PhysProof/Physics/Quantum/GridEdgeCircuit.lean',
+        'previous_revision':full_revision,
+        'revision':'b39ee34c44d445a109ff535c854bdd04e3283d76',
+        'reviewed':'2026-10-23',
+        'scope':'Lean 4.36 compatibility only: an anonymous Bell-edge example explicitly unfolds EdgeSites and bellEdge during simplification. All named declarations, gate data, circuit entropy statements and proofs, guards and options are unchanged. The preparation-model assumptions and the open general area-law boundary are unchanged.',
+    },
 ]
 effective_source_reviews=dict(source_reviews)
 for review in source_review_updates:
