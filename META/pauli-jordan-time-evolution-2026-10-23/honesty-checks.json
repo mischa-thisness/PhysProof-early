@@ -1,0 +1,34 @@
+[
+  {
+    "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "module_findings": [],
+    "directory_findings": 0,
+    "raw_output": "/home/mischa/.codex/pauli-jordan-time-evolution-attempts/conditional-form.json",
+    "raw_sha256": "c21af59380cbd404aef3d2ce49a341d0ef124cd8281d9d04b4dfb6bbd3a040a6"
+  },
+  {
+    "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "module_findings": [],
+    "directory_findings": 0,
+    "raw_output": "/home/mischa/.codex/pauli-jordan-time-evolution-attempts/axiom-discharge.json",
+    "raw_sha256": "c7e3e7cf3da5edd22713f05f97d5cdc43f4b63c6bf4d077af8dfa4f1832fc4c4"
+  },
+  {
+    "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "module_findings": [],
+    "directory_findings": 0,
+    "raw_output": "/home/mischa/.codex/pauli-jordan-time-evolution-attempts/exfalso-vacuous.json",
+    "raw_sha256": "9b9079c1f52252671a4e31f6b67fda35a44c3ba398220c01450604e909b0399b"
+  },
+  {
+    "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "module_findings": [],
+    "directory_findings": 6,
+    "raw_output": "/home/mischa/.codex/pauli-jordan-time-evolution-attempts/unused-hypothesis.json",
+    "raw_sha256": "d9aa9ad33aaec1a717a13ad94b64686ccd393b164178e203f7724cfeff41e560"
+  }
+]
