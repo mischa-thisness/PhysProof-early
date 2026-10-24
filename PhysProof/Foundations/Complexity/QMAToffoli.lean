@@ -234,8 +234,9 @@ theorem toffoli_basis (work witness : ℕ) (w : Fin 3 → Fin (work + 1))
     (hw : Function.Injective w) (s : SourceSpinBasis (work + 1)) :
     qmaCircuitMatrix ⟨work, witness, qmaToffoliGates (w 0).val (w 1).val (w 2).val⟩ *ᵥ
         qmaBasisVector s = qmaBasisVector (qmaToffoliMap work w s) := by
-  simpa only [paintThree_original, qmaToffoliMap] using
-    toffoli_paintThree_basis s w hw (fun i => s (w i))
+  have h := toffoli_paintThree_basis s w hw (fun i => s (w i))
+  simp only [paintThree_original] at h
+  convert h using 1 <;> rfl
 
 /-- The actual 33-gate word is the exact Toffoli permutation matrix on arbitrary
 distinct wires, with every phase and spectator coordinate preserved. -/
@@ -251,8 +252,8 @@ theorem toffoli_implements (work witness : ℕ) (w : Fin 3 → Fin (work + 1))
   change _ *ᵥ qmaBasisVector s = _
   rw [toffoli_basis work witness w hw]
   funext t
-  simp [qmaBasisVector, Matrix.mulVec_single_one, Matrix.col_apply,
-    Pi.single_apply, qmaToffoliPermutation]
+  simp [qmaBasisVector, Pi.single_apply, qmaToffoliPermutation, Matrix.mulVec, dotProduct]
+  rfl
 
 theorem toffoli_wellFormed (work witness : ℕ) (hwitness : witness ≤ work)
     (w : Fin 3 → Fin (work + 1)) (hw : Function.Injective w) :
