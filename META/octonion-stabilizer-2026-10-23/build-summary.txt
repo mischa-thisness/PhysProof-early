@@ -1,0 +1,12 @@
+ℹ [2346/2346] Built PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer (6.4s)
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:253:0: PhysProof.Octonion.unitQuaternionAut (q : UnitQuaternion) : Aut
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:254:0: PhysProof.Octonion.mem_quaternionSubalgebraFixer_iff (g : Aut) :
+  g ∈ quaternionSubalgebraFixer ↔ ∃ q, g = unitQuaternionAut q
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:255:0: PhysProof.Octonion.quaternionFixerEquiv : UnitQuaternion ≃ ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:256:0: PhysProof.Octonion.quaternionFixerHomeomorph : UnitQuaternion ≃ₜ ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:257:0: PhysProof.Octonion.quaternionFixer_connected : ConnectedSpace ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:258:0: PhysProof.Octonion.joined_one_gradingAut : Joined 1 gradingAut
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:275:0: 'PhysProof.Octonion.mem_quaternionSubalgebraFixer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:276:0: 'PhysProof.Octonion.quaternionFixer_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:277:0: 'PhysProof.Octonion.joined_one_gradingAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2346 jobs).
