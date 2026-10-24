@@ -366,8 +366,9 @@ theorem L2_quot_tendsto (σ : ℝ)
     intro t
     rw [← L2_norm_sq_eq_integral _ _ (hae t), Real.sqrt_sq (norm_nonneg _)]
   simp_rw [hsq]
-  have := (Real.continuous_sqrt.tendsto 0).comp (integral_Qm_tendsto m hm σ F)
-  simpa using this
+  have hsqrt := (Real.continuous_sqrt.tendsto 0).comp (integral_Qm_tendsto m hm σ F)
+  rw [Real.sqrt_zero] at hsqrt
+  exact hsqrt
 
 /-- Pointwise form of the one-particle expectation integrand:
 `⟨K(p), G(p)⟩ = r_σ(p) ‖G(p)‖²` almost everywhere. -/
@@ -471,7 +472,7 @@ theorem inner_oneP (a b : h) :
   have hΦ : Memℓp (fun n => match n with
       | 0 => (0 : BosonNParticleSpace h 0)
       | k + 1 => creationH h a k ((vacuum h).1 k)) 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge (by positivity)
     apply (Set.finite_singleton 1).subset
     intro k hk
     simp only [Set.mem_setOf_eq, Ne] at hk
@@ -482,7 +483,7 @@ theorem inner_oneP (a b : h) :
         change creationH h a (k + 1) ((vacuum h).1 (k + 1)) = 0
         rw [vacuum_succ_zero]; exact map_zero _) hk
   have hΨ : Memℓp (fun n => annihilationH h a n ((oneP b).1 (n + 1))) 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge (by positivity)
     apply (Set.finite_singleton 0).subset
     intro k hk
     simp only [Set.mem_setOf_eq, Ne] at hk
@@ -492,13 +493,15 @@ theorem inner_oneP (a b : h) :
   have hadj := creation_adjoint h a (vacuum h) (oneP b) hΦ hΨ
   have hccr := ccr_vacuum h a b
   rw [vacuum_annihilation, creation_zero, sub_zero] at hccr
-  have hvv : @inner ℂ (BoseFockSpace h) _ (vacuum h) (vacuum h) = 1 := by
-    rw [inner_self_eq_norm_sq_to_K, vacuum_norm]; simp
+  have hvv : @inner ℂ (BoseFockSpace h) _ (vacuum h) (vacuum h) = 1 :=
+    vacuum_inner_self (h := h)
   calc @inner ℂ (BoseFockSpace h) _ (oneP a) (oneP b)
       = @inner ℂ (BoseFockSpace h) _ (vacuum h) (annihilation h a (oneP b)) := hadj
     _ = @inner ℂ (BoseFockSpace h) _ (vacuum h) ((@inner ℂ h _ a b) • vacuum h) := by
         rw [← hccr]; rfl
-    _ = @inner ℂ h _ a b := by rw [inner_smul_right, hvv, mul_one]
+    _ = @inner ℂ h _ a b :=
+      (inner_smul_right (𝕜 := ℂ) _ _ _).trans
+        ((congrArg (fun z : ℂ => inner ℂ a b * z) hvv).trans (mul_one _))
 
 /-- `oneP` preserves norms of difference-quotient expressions. -/
 theorem norm_oneP_quot (c : ℂ) (a b k : h) :
@@ -506,8 +509,21 @@ theorem norm_oneP_quot (c : ℂ) (a b k : h) :
   have hX : @inner ℂ (BoseFockSpace h) _ (c • (oneP a - oneP b) - oneP k)
       (c • (oneP a - oneP b) - oneP k) =
       @inner ℂ h _ (c • (a - b) - k) (c • (a - b) - k) := by
-    simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, inner_oneP]
-  rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), norm_eq_sqrt_re_inner (𝕜 := ℂ), hX]
+    have hexpand {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+        (x y z : E) :
+        inner ℂ (c • (x - y) - z) (c • (x - y) - z) =
+          (starRingEnd ℂ) c *
+              (c * (inner ℂ x x - inner ℂ x y) - c * (inner ℂ y x - inner ℂ y y)) -
+            (starRingEnd ℂ) c * (inner ℂ x z - inner ℂ y z) -
+            (c * (inner ℂ z x - inner ℂ z y) - inner ℂ z z) := by
+      simp only [inner_sub_left (𝕜 := ℂ), inner_sub_right (𝕜 := ℂ),
+        inner_smul_left (𝕜 := ℂ), inner_smul_right (𝕜 := ℂ)]
+    have hF := hexpand (oneP a) (oneP b) (oneP k)
+    simp only [inner_oneP] at hF
+    exact hF.trans (hexpand a b k).symm
+  exact (norm_eq_sqrt_re_inner (𝕜 := ℂ) _).trans
+    ((congrArg (fun z : ℂ => Real.sqrt z.re) hX).trans
+      (norm_eq_sqrt_re_inner (𝕜 := ℂ) _).symm)
 
 end Fock
 
@@ -544,7 +560,7 @@ theorem stone_oneParticle (σ : ℝ)
     exact hU t
   have hlim : Tendsto (fun t : ℝ => ((t : ℂ) * Complex.I)⁻¹ • ((G.U t).toClm ψ - ψ))
       (𝓝[≠] 0) (𝓝 (oneP kL)) := by
-    rw [tendsto_iff_norm_sub_tendsto_zero]
+    refine tendsto_iff_norm_sub_tendsto_zero.mpr ?_
     refine (L2_quot_tendsto m hm σ RS hshift f).congr (fun t => ?_)
     rw [hUψ t]
     exact (norm_oneP_quot _ _ _ _).symm
@@ -738,7 +754,10 @@ theorem fwdShellL2_nonzero : ∃ f : SchwartzSpace4, fwdShellL2 m hm f ≠ 0 := 
       Complex.I * (FourierTransform.fourier b) (massShellEmbed m hm 0) =
       h (massShellEmbed m hm 0) := by
     have := congr_fun (congr_arg SchwartzMap.toFun hFg) (massShellEmbed m hm 0)
-    simpa [smul_eq_mul] using this
+    change (FourierTransform.fourier a) (massShellEmbed m hm 0) +
+      Complex.I • (FourierTransform.fourier b) (massShellEmbed m hm 0) =
+      h (massShellEmbed m hm 0) at this
+    simpa only [smul_eq_mul] using this
   by_cases hre : (FourierTransform.fourier a) (massShellEmbed m hm 0) = 0
   · have him : (FourierTransform.fourier b) (massShellEmbed m hm 0) ≠ 0 := fun h0 =>
       hh (by rw [← heval, hre, h0, mul_zero, zero_add])
