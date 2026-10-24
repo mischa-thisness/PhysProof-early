@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/kernel_semantics",
+  "reviewed_at": "2026-10-24T01:54:56.123236+00:00",
+  "comparison_commit": "b39ee34c44d445a109ff535c854bdd04e3283d76",
+  "scope": "Read-only source review of six frozen build45 inputs; no build or kernel replay performed by reviewer",
+  "outcome": "No mathematical statement, model, computational definition, or trust-boundary blockers found",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+      "before_sha256": "a71899822979c3421c01365f5df7a90176368809d3ae74950bef6bc1c112caea",
+      "after_sha256": "eb1961394f0ded124ff4a5a2f8342dd9f05994b5acaef7e4654892fa290cce8d",
+      "declaration_headers": 38,
+      "headers_equal": true,
+      "controls_equal": true,
+      "computational_declarations": 10,
+      "computational_declarations_equal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      }
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean",
+      "before_sha256": "c927cd22866dd0a5e24944cbcbfbf62ac2518de2afa63d714748c72fac8b146a",
+      "after_sha256": "594304eeaf9e0419dc2527e71706578212cbc3982d55345ecf7233d5ef8f7dc4",
+      "declaration_headers": 27,
+      "headers_equal": true,
+      "controls_equal": true,
+      "computational_declarations": 4,
+      "computational_declarations_equal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+      "before_sha256": "c5c89a436d955699c502cb3c4efc12c32d763c8db7b44d5a2d9cc09f6ec21965",
+      "after_sha256": "1d03b0408782112595ca67d383f904b823269c55602df4606392462a0c6869da",
+      "declaration_headers": 29,
+      "headers_equal": true,
+      "controls_equal": true,
+      "computational_declarations": 5,
+      "computational_declarations_equal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      }
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+      "before_sha256": "5a1707d6825ae11144a34b51a10e2938d6a7613a1ed4ea16e79898d8e63a38c1",
+      "after_sha256": "1c5223ea8b7c18c154aeb6b18a6e35eb59ef5a58e4548bec3242b07619d09f91",
+      "declaration_headers": 17,
+      "headers_equal": true,
+      "controls_equal": true,
+      "computational_declarations": 8,
+      "computational_declarations_equal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      }
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean",
+      "before_sha256": "cd0af775282629f17135025edcd2c6b57febf8258d711d9a733e69670147e7f8",
+      "after_sha256": "280880167ce5acc458db3e19edce7a2367f9c933d4bb5d91c0854b0e112f425c",
+      "declaration_headers": 14,
+      "headers_equal": true,
+      "controls_equal": true,
+      "computational_declarations": 3,
+      "computational_declarations_equal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "before_sha256": "b70475401518990c1fc07c7131105798723d056399332edd3b55696ef447d017",
+      "after_sha256": "b3709912237ab09e319ce61813709c158f6621bbc48e4283a94d4edc93c4b3b5",
+      "declaration_headers": 36,
+      "headers_equal": true,
+      "controls_equal": true,
+      "computational_declarations": 14,
+      "computational_declarations_equal": true,
+      "tokens_before": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "tokens_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      }
+    }
+  ],
+  "details": [
+    "CanonicalGraph selects the same positivity equivalence with its current implicit argument.",
+    "SpecialOrthogonalSubspace transports the same orthogonal-complement identity via equality transitivity.",
+    "QMAToffoli preserves circuit and permutation definitions; exact basis witness conversion and expanded matrix multiplication prove existing statements.",
+    "ChartedPathTransport uses the same zero-length transport theorem and coordinate inverse; restrict unfolding preserves the original interval path.",
+    "QuaternionSphereCurve only exposes chart and along/onDomain aliases; derivative and horizontal-lift statements are unchanged.",
+    "CausalMixin composes the same functorial push equalities. The removed explicit causalSymmetry_embed_comm rewrite states rfl, so the middle morphisms are definitionally equal."
+  ]
+}
