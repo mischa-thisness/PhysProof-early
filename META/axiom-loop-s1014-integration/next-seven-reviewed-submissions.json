@@ -1,0 +1,208 @@
+{
+  "at": "2026-10-24T01:35:56.062735+00:00",
+  "integrator": "Codex axiom loop integrator",
+  "state": "Reviewed fixed submissions; held for next integration batch. Not yet imported, full-built together, landed, or published.",
+  "preserved_scope": "All seven complete sources read by integrator. Original axioms remain unchanged. Actual-sample integrability and noncollision requirements explicit; commutator path does not yet prove noncentrality or simplicity. Local energy does not yet prove finite propagation.",
+  "submissions": [
+    {
+      "task": "octonion-invariant-quaternion-2026-10-23",
+      "sha": "8d3e80a25bd00b6292c9501231c36dde54f1d976",
+      "base": "2efd79cd77fbe4bc8f725ef44ca63016d7110b00",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+      "source_sha256": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546",
+      "source_lines": 232,
+      "changed_paths": [
+        "META/octonion-invariant-quaternion-2026-10-23/build-summary.txt",
+        "META/octonion-invariant-quaternion-2026-10-23/diagnostics.txt",
+        "META/octonion-invariant-quaternion-2026-10-23/report.md",
+        "META/octonion-invariant-quaternion-2026-10-23/validation.json",
+        "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/octonion-invariant-quaternion-2026-10-23/validation.json",
+          "sha256": "b29c7dacfb439fa7b046204a6bd951d60aca256b88ef536c9f4ca740b494e99c",
+          "blob": "1949c390a7ab615d60be8f1fb878983160753f33"
+        }
+      ]
+    },
+    {
+      "task": "octonion-normal-subgroup-elements-2026-10-23",
+      "sha": "0a89101e4f7ef436fcd790fb429a7240fc9bdab7",
+      "base": "8d3e80a25bd00b6292c9501231c36dde54f1d976",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+      "source_sha256": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e",
+      "source_lines": 130,
+      "changed_paths": [
+        "META/octonion-normal-subgroup-elements-2026-10-23/build-summary.txt",
+        "META/octonion-normal-subgroup-elements-2026-10-23/diagnostics.txt",
+        "META/octonion-normal-subgroup-elements-2026-10-23/report.md",
+        "META/octonion-normal-subgroup-elements-2026-10-23/validation.json",
+        "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/octonion-normal-subgroup-elements-2026-10-23/validation.json",
+          "sha256": "b17514fceb69368f09909d5b0f3f5593dc261f188d4c44dd11e91fcc83501d2e",
+          "blob": "aa9a569c86cd6b88f0cb7ab77a4fce60b8faf6d5"
+        }
+      ]
+    },
+    {
+      "task": "octonion-quaternion-commutator-2026-10-23",
+      "sha": "43168d8f9268aeb2546d1a5edb0db265bf237da4",
+      "base": "0a89101e4f7ef436fcd790fb429a7240fc9bdab7",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+      "source_sha256": "9eb0dd9a6136bf2f64ea826b17f43b701cc5305e358c56b2f5963e41e52ab96f",
+      "source_lines": 346,
+      "changed_paths": [
+        "META/octonion-quaternion-commutator-2026-10-23/build-summary.txt",
+        "META/octonion-quaternion-commutator-2026-10-23/diagnostics.txt",
+        "META/octonion-quaternion-commutator-2026-10-23/report.md",
+        "META/octonion-quaternion-commutator-2026-10-23/validation.json",
+        "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/octonion-quaternion-commutator-2026-10-23/validation.json",
+          "sha256": "aef21666d40482571a1b13a7da4bbd6c924c60e835fdd53eb3332af959ad7880",
+          "blob": "0d43ab0edba3d471b5bb700aab7faa69e31e29e5"
+        }
+      ]
+    },
+    {
+      "task": "pauli-jordan-classical-solution-2026-10-23",
+      "sha": "f8c257231834a930f699f2344ab8ba0028fb9507",
+      "base": "8f69c207178541394bc60b98ba3f64e620066156",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+      "source_sha256": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+      "source_lines": 367,
+      "changed_paths": [
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-01.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-02.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-03.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-04.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-05.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-06.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempts.json",
+        "META/pauli-jordan-classical-solution-2026-10-23/build-success.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/honesty-checks.json",
+        "META/pauli-jordan-classical-solution-2026-10-23/reflection.md",
+        "META/pauli-jordan-classical-solution-2026-10-23/report.md",
+        "META/pauli-jordan-classical-solution-2026-10-23/validation.json",
+        "META/pauli-jordan-classical-solution-2026-10-23/validation.md",
+        "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/pauli-jordan-classical-solution-2026-10-23/validation.md",
+          "sha256": "851f93f19f1281d9ce6f22507300d8c9ad3c44a35d324566e65d9223b506a9cc",
+          "blob": "b7b4b052e0587c8f40e4d060ffca6a92e3721d91"
+        }
+      ]
+    },
+    {
+      "task": "pauli-jordan-local-energy-2026-10-23",
+      "sha": "03f70888abf5c881c3c94108a11ddd549e09954f",
+      "base": "f8c257231834a930f699f2344ab8ba0028fb9507",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean",
+      "source_sha256": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+      "source_lines": 332,
+      "changed_paths": [
+        "META/pauli-jordan-local-energy-2026-10-23/attempt-01.log",
+        "META/pauli-jordan-local-energy-2026-10-23/attempt-02.log",
+        "META/pauli-jordan-local-energy-2026-10-23/attempt-03.log",
+        "META/pauli-jordan-local-energy-2026-10-23/attempt-04.log",
+        "META/pauli-jordan-local-energy-2026-10-23/attempt-05.log",
+        "META/pauli-jordan-local-energy-2026-10-23/attempts.json",
+        "META/pauli-jordan-local-energy-2026-10-23/build-success.log",
+        "META/pauli-jordan-local-energy-2026-10-23/honesty-checks.json",
+        "META/pauli-jordan-local-energy-2026-10-23/next-step.md",
+        "META/pauli-jordan-local-energy-2026-10-23/reflection.md",
+        "META/pauli-jordan-local-energy-2026-10-23/report.md",
+        "META/pauli-jordan-local-energy-2026-10-23/validation.json",
+        "META/pauli-jordan-local-energy-2026-10-23/validation.md",
+        "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/pauli-jordan-local-energy-2026-10-23/validation.md",
+          "sha256": "61db4002ae33f3292d0842bfeb71b0d9fc5181c3192ec0422d36303925464cd0",
+          "blob": "ad9f6689f53f743413cc8b46f4bc623b24850484"
+        }
+      ]
+    },
+    {
+      "task": "poisson-noncollision-2026-10-23",
+      "sha": "4c86817d2cbc9c7dbc8973ab39ff4a4b7a376029",
+      "base": "5a596f93d1aa4e1102098f280af3a4716b40e082",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+      "source_sha256": "6561dec4f2fe9050ffeb44c07c2a74d92706959b275b18a24c8eb08d833d5c16",
+      "source_lines": 157,
+      "changed_paths": [
+        "META/poisson-noncollision-2026-10-23/claim.json",
+        "META/poisson-noncollision-2026-10-23/honesty.json",
+        "META/poisson-noncollision-2026-10-23/preparation.json",
+        "META/poisson-noncollision-2026-10-23/report.md",
+        "META/poisson-noncollision-2026-10-23/validated-output.log",
+        "META/poisson-noncollision-2026-10-23/validation.json",
+        "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/poisson-noncollision-2026-10-23/validation.json",
+          "sha256": "1c6b96b34a0c711e13445d397e8d70e660a1a9fd0938a6e764919ba0f128b1b4",
+          "blob": "84c1e87a77028e852077cb7d92785c95c2a70935"
+        },
+        {
+          "path": "META/poisson-noncollision-2026-10-23/report.md",
+          "sha256": "ce4f1a1617bc48df37c3c17cfc7b503dfd42b39f0dd3ff735540a33f7c201ae8",
+          "blob": "533e60b4bbbdf2f3115e186cf80bee07721518de"
+        }
+      ]
+    },
+    {
+      "task": "poisson-laplace-functional-2026-10-23",
+      "sha": "7125261bbfc05207274f00123350a66ab59fd46f",
+      "base": "c332684cabaa8fb18b0743239875f0e4e4008603",
+      "signature": "G",
+      "registry_state": "submitted",
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+      "source_sha256": "d4b6c7d9828c3b13890ddedd22457cc1d52dad93edbeeee4459cceb31b441446",
+      "source_lines": 258,
+      "changed_paths": [
+        "META/poisson-laplace-functional-2026-10-23/claim.json",
+        "META/poisson-laplace-functional-2026-10-23/honesty.json",
+        "META/poisson-laplace-functional-2026-10-23/preparation.json",
+        "META/poisson-laplace-functional-2026-10-23/report.md",
+        "META/poisson-laplace-functional-2026-10-23/validated-output.log",
+        "META/poisson-laplace-functional-2026-10-23/validation.json",
+        "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean"
+      ],
+      "evidence": [
+        {
+          "path": "META/poisson-laplace-functional-2026-10-23/validation.json",
+          "sha256": "0990c1fa315de1cf59ec64f1a9b4a41100ed16f8e8f903122d8637df586ea4b0",
+          "blob": "488c6f5e33e07bf2e53767ea40cc2ffa19fdbe3c"
+        },
+        {
+          "path": "META/poisson-laplace-functional-2026-10-23/report.md",
+          "sha256": "8d1b22798c626f7f72a656b2253f7227db5bc89ffb05d1bb20b31f60839763b2",
+          "blob": "4dcb3686811da110e0d978f2a4de227e5ed26fa2"
+        }
+      ]
+    }
+  ]
+}
