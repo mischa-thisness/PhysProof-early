@@ -41,6 +41,7 @@ theorem effect_identification (o : Pair) : localReadout.mats o = jointReadout.ma
   apply HermitianMat.ext
   change (jointK o)ᴴ * jointK o = _
   rw [joint_square]
+  simp only [jointReadout, HermitianMat.mat_smul]
   ext ⟨i,j⟩ ⟨k,l⟩
   rcases o with ⟨a,b⟩
   fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
@@ -110,13 +111,19 @@ def recordZReadout : POVM Pair Pair where
     (Matrix.posSemidef_diagonal_iff.mpr (by intro i; split_ifs <;> norm_num))
   normalized := by
     apply HermitianMat.ext
-    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one]
+    refine (HermitianMat.mat_finset_sum
+      (fun o : Pair => (⟨Matrix.diagonal (fun i => if i = o then 1 else 0),
+        (Matrix.posSemidef_diagonal_iff.mpr
+          (by intro i; split_ifs <;> norm_num)).1⟩ : HermitianMat Pair ℂ))
+      Finset.univ).trans ?_
+    change (∑ o : Pair, Matrix.diagonal (fun i => if i = o then (1 : ℂ) else 0)) = 1
     ext i j
     simp [Matrix.sum_apply, Matrix.diagonal_apply, Matrix.one_apply]
 
 /-- The basis control also consists of local tensor-factor projectors. -/
 theorem recordZ_local_effect (o : Pair) :
     (recordZReadout.mats o).mat = zProjector o.1 ⊗ₖ zProjector o.2 := by
+  change Matrix.diagonal (fun i => if i = o then (1 : ℂ) else 0) = _
   ext ⟨i,j⟩ ⟨k,l⟩
   rcases o with ⟨a,b⟩
   fin_cases a <;> fin_cases b <;> fin_cases i <;> fin_cases j <;>
@@ -128,6 +135,8 @@ theorem recordZ_probability (ρ : MState Pair) (o : Pair) :
     (recordZReadout.measure ρ o : ℝ) = (ρ.M.mat o o).re := by
   change ⟪recordZReadout.mats o, ρ.M⟫ = _
   rw [HermitianMat.inner_eq_re_trace]
+  change (Matrix.trace (Matrix.diagonal (fun i => if i = o then (1 : ℂ) else 0) *
+    ρ.M.mat)).re = _
   simp [recordZReadout, Matrix.trace, Matrix.mul_apply, Matrix.diagonal_apply,
     -HermitianMat.mat_apply]
 

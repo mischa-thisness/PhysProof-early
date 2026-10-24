@@ -1,0 +1,60 @@
+{
+  "review": "Owner source-diff review plus repository nested comment/string stripper and canonical named-declaration matcher. Headers, non-theorem declaration segments, guard lines and options compared. For recordZReadout, the normalized proof field is excluded from computational comparison; its mats data and nonneg proof are compared exactly. Manual diff confirms all edits are confined to theorem/proof-field bodies.",
+  "base": "b39ee34c44d445a109ff535c854bdd04e3283d76",
+  "files": [
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "sha256": "1abde7f2723f1717adec8fcad0056f17dedac20317bf0023a87b95188147fa20",
+      "declaration_headers_preserved": 28,
+      "computational_declarations_preserved": 8,
+      "assert_pure_kernel_preserved": 9,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmLocalDetectionBridge.lean",
+      "sha256": "1e5b2f417011b4d54bf938cc8cb5fb29dc55b196a7275cf88da2f1457eb97fcd",
+      "declaration_headers_preserved": 32,
+      "computational_declarations_preserved": 3,
+      "assert_pure_kernel_preserved": 31,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "sha256": "cb0fd2dafdc87cdf6e43c739dd77278471f7e39cf4a22c1095157ba6fcd933c5",
+      "declaration_headers_preserved": 12,
+      "computational_declarations_preserved": 5,
+      "assert_pure_kernel_preserved": 7,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ]
+}
