@@ -1,0 +1,35 @@
+{
+  "task": "lean436-materials-review-2026-10-23",
+  "followup": "Scoped GridCircuitBoundary source review after stabilized Lean 4.36 proof migration",
+  "prior_submission": "2958e7257c7488b570631722cd1ab5f368db9bc3",
+  "original_migration_submission": "c4f363fd4e596ac9f328811181ceb0377f5b7b0a",
+  "reviewed_source_commit": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+  "source_signature": "G",
+  "source_file": "PhysProof/Targets/GridCircuitBoundary.lean",
+  "source_sha256": "cb0fd2dafdc87cdf6e43c739dd77278471f7e39cf4a22c1095157ba6fcd933c5",
+  "previous_review_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+  "review": "Only crossingCount_le_edge_uses gains an explicit equality of Boolean/propositional crossing filters by endpoint-membership cases. Every type header, computational body, other proof, guard, option and application assumption remains byte-unchanged.",
+  "scope": [
+    "Papers/materials-technology/build.py",
+    "Papers/materials-technology/index.html",
+    "Papers/materials-technology/paper.md",
+    "Papers/materials-technology/claim-audit.json",
+    "META/lean436-materials-review-2026-10-23/circuit-followup"
+  ],
+  "commands": [
+    "python3 Papers/materials-technology/build.py",
+    "python3 META/lean436-materials-review-2026-10-23/circuit-followup/validate.py"
+  ],
+  "validation_sha256": "32fa1667dd514d23bc9e3eb399aaaabb236e927f6b8b0e149b16113fdb5d01bd",
+  "canonical_source_observation": {
+    "observed_combined_commit": "cd36bf5504bd495661f5f549bf323a9ec52e9e35",
+    "signature": "G",
+    "all_14_source_files_match_signed_review_commit": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+    "root_checkout_not_modified": true,
+    "scope": "Source equivalence only; broader migration build remains pending."
+  },
+  "history": "Original source_reviews, all four preceding source_review_updates and c4f/2958 META receipts preserved byte-for-byte. One scoped update appended. All application claims and numerical transcriptions preserved.",
+  "evidence_grade": "Source/generator/syntax validation linked to author cached quantum-three build02 (18,300 jobs). No new Lean build, independent kernel replay, dashboard browser smoke or publication.",
+  "pending": "Broader migration/full-project validation is not yet complete. This review depends only on the signed unchanged anchor bytes and the passing scoped target build, not on an uncompleted broad pass. No unrelated claim is recertified.",
+  "registry": "Same owner-reserved materials task renewed on its recorded branch/worktree; fast-forwarded through signed f040 predecessor; no canonical integrate/release."
+}

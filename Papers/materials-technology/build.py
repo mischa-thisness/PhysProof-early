@@ -78,6 +78,13 @@ source_review_updates=[
         'reviewed':'2026-10-23',
         'scope':'Lean 4.36 compatibility only: an anonymous Bell-edge example explicitly unfolds EdgeSites and bellEdge during simplification. All named declarations, gate data, circuit entropy statements and proofs, guards and options are unchanged. The preparation-model assumptions and the open general area-law boundary are unchanged.',
     },
+    {
+        'file':'PhysProof/Targets/GridCircuitBoundary.lean',
+        'previous_revision':full_revision,
+        'revision':'f040cd0d240adde98bf16cb9a00ff8dced2fda2e',
+        'reviewed':'2026-10-23',
+        'scope':'Lean 4.36 compatibility only: the edge-crossing count proof explicitly identifies Boolean and propositional crossing filters by endpoint-membership cases. All declaration headers, circuit and boundary definitions, entropy bounds, edge-use hypotheses, guards and options are unchanged. The finite circuit preparation assumptions and the open general gap-only area-law boundary remain unchanged; no engineering or empirical claim is added.',
+    },
 ]
 effective_source_reviews=dict(source_reviews)
 for review in source_review_updates:
