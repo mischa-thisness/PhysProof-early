@@ -1,0 +1,102 @@
+{
+  "id": "tactic-decide",
+  "author": "Codex glossary kernel wording worker",
+  "recorded_at": "2026-10-24T01:25:15.840345+00:00",
+  "entry": {
+    "id": "tactic-decide",
+    "title": "decide / native_decide",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Ordinary decide proves a decidable proposition by reducing its decision procedure and supplying a proof checked by Lean’s kernel. native_decide uses compiled evaluation.</p>\n<p>In the project’s Lean 4.36.0-rc1 toolchain, native_decide compiles and evaluates a closed Boolean expression. When the result is true, Lean adds a generated axiom asserting that the expression equals true.</p>\n<p>The kernel checks the proof built from that axiom; it does not replay the native computation. The proof therefore also trusts the compiler and native evaluator. Inspect the exact declaration’s axiom closure to identify that additional trust dependency.</p>",
+    "review": {
+      "date": "2026-10-23",
+      "source_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+      "source": "https://github.com/leanprover/lean4/blob/c9afcddf514a6772bd4d649f7cfc04eff0b9f15e/src/Lean/Elab/Tactic/Decide.lean",
+      "sources": [
+        "https://github.com/leanprover/lean4/blob/c9afcddf514a6772bd4d649f7cfc04eff0b9f15e/src/Lean/Meta/Native.lean",
+        "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Elab/Tactic/Decide.lean.txt",
+        "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Meta/Native.lean.txt",
+        "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.30.0-rc1/Lean/Meta/Native.lean.txt",
+        "lean-toolchain"
+      ],
+      "scope": "Only decide / native_decide: renewed against installed Lean 4.36.0-rc1 source; the generated-axiom trust mechanism is unchanged from the inspected 4.30.0-rc1 source."
+    },
+    "match_terms": [
+      "decide tactic"
+    ],
+    "source_references": [
+      "docs/REPRODUCIBILITY.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-23",
+      "scope": "Only decide / native_decide: definition and trust qualifications checked against the installed pinned implementation; no other glossary entry recertified."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/c9afcddf514a6772bd4d649f7cfc04eff0b9f15e/src/Lean/Elab/Tactic/Decide.lean",
+        "revision_or_access_date": "Installed leanprover/lean4 v4.36.0-rc1, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e; inspected 2026-10-23 America/Denver",
+        "sha256_if_local": "6773f54ca73ee7405a91c5ffb3b827db4ecdbb22b28a494cf5e2fe8ac224c4b3",
+        "lines_or_sections": "elabNativeDecideCore; evalDecideCore.doElab; evalDecideCore.doKernel; evalNativeDecide",
+        "supports": "Ordinary decide constructs of_decide_eq_true from a reduction-checked reflexivity proof; native_decide selects the nativeEqTrue path.",
+        "access_method": "Installed toolchain source; exact bytes retained in the corresponding repository snapshot. No live web fetch claimed."
+      },
+      {
+        "path_or_url": "https://github.com/leanprover/lean4/blob/c9afcddf514a6772bd4d649f7cfc04eff0b9f15e/src/Lean/Meta/Native.lean",
+        "revision_or_access_date": "Installed leanprover/lean4 v4.36.0-rc1, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e; inspected 2026-10-23 America/Denver",
+        "sha256_if_local": "e1d0c6b5be42f492810a12281fc0d8ff4c981e421397c3ec00e165a255ed09c1",
+        "lines_or_sections": "nativeEqTrue: closed Bool validation, addAndCompile, evalConst, Declaration.axiomDecl, addDecl",
+        "supports": "Native evaluation compiles and evaluates a closed Bool, and successful evaluation adds an axiom asserting equality to true.",
+        "access_method": "Installed toolchain source; exact bytes retained in the corresponding repository snapshot. No live web fetch claimed."
+      },
+      {
+        "path_or_url": "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Elab/Tactic/Decide.lean.txt",
+        "revision_or_access_date": "Installed v4.36.0-rc1, c9afcddf514a6772bd4d649f7cfc04eff0b9f15e",
+        "sha256_if_local": "6773f54ca73ee7405a91c5ffb3b827db4ecdbb22b28a494cf5e2fe8ac224c4b3",
+        "lines_or_sections": "elabNativeDecideCore; evalDecideCore.doElab; evalDecideCore.doKernel; evalNativeDecide",
+        "supports": "Ordinary decide constructs of_decide_eq_true from a reduction-checked reflexivity proof; native_decide selects the nativeEqTrue path."
+      },
+      {
+        "path_or_url": "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.36.0-rc1/Lean/Meta/Native.lean.txt",
+        "revision_or_access_date": "Installed v4.36.0-rc1, c9afcddf514a6772bd4d649f7cfc04eff0b9f15e",
+        "sha256_if_local": "e1d0c6b5be42f492810a12281fc0d8ff4c981e421397c3ec00e165a255ed09c1",
+        "lines_or_sections": "nativeEqTrue: closed Bool validation, addAndCompile, evalConst, Declaration.axiomDecl, addDecl",
+        "supports": "Native evaluation compiles and evaluates a closed Bool, and successful evaluation adds an axiom asserting equality to true."
+      },
+      {
+        "path_or_url": "META/lean436-glossary-decide-2026-10-23/sources/lean4-v4.30.0-rc1/Lean/Meta/Native.lean.txt",
+        "revision_or_access_date": "Installed v4.30.0-rc1, 714601baf118066cbf3f282361339c6d06665b2a",
+        "sha256_if_local": "397554d3596406078d060a4f69c9acc9cb31c73a6a1e8fc7cab98c79672ae70e",
+        "lines_or_sections": "nativeEqTrue; entire file compared with installed 4.36.0-rc1",
+        "supports": "The old native-evaluation implementation has identical code; only two comment spellings differ."
+      },
+      {
+        "path_or_url": "lean-toolchain",
+        "revision_or_access_date": "2026-10-23 inspection of the recorded project base revision",
+        "sha256_if_local": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+        "lines_or_sections": "line 1",
+        "supports": "The reviewed project revision pins leanprover/lean4:v4.36.0-rc1."
+      }
+    ],
+    "findings": [
+      "Ordinary decide and decide +kernel return kernel-checked proof terms.",
+      "native_decide selects nativeEqTrue, compiles and evaluates a closed Boolean, and adds a generated axiom when that Boolean evaluates to true.",
+      "The kernel checks use of the added axiom, without replaying the native computation; the compiler and native evaluator remain extra trust dependencies.",
+      "Comparing the installed 4.30.0-rc1 and 4.36.0-rc1 Native.lean files shows only evalutes-to-evaluates spelling corrections in two comments. This update does not claim a new native-evaluation trust mechanism.",
+      "Review covers this one glossary entry. Compilation, strict kernel replay, other glossary entries, integration and publication were not established by source inspection."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "rationale": "Replace the stale current-toolchain reference and describe the same generated-axiom trust boundary against installed Lean 4.36.0-rc1 primary source.",
+    "baseline_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+    "source_revision": "5c79255e03100e7eae9dbfc7bcc2299566e06fc8",
+    "lean_source_revision": "c9afcddf514a6772bd4d649f7cfc04eff0b9f15e",
+    "historical_receipt": {
+      "path": "META/glossary-source-verification-2026-10-11/batches/project/entries/tactic-decide.json",
+      "sha256": "042f864770aead5a94d05c0a41977735b97bfa2db3eff383cf58fe8c798ee502"
+    }
+  }
+}
