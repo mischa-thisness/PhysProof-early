@@ -1,0 +1,112 @@
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:44:2: Type mismatch: After simplification, term
+  h
+ has type
+  Function.HasTemperateGrowth (Prod.mk 0 + fun x ↦ (t, 0))
+but is expected to have type
+  Function.HasTemperateGrowth fun x ↦ (t, x)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:72:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ ?m.161 ((fun z ↦ F ((t, 0) + z)) ∘ ⇑spatialInclusion.toContinuousLinearMap) x
+in the target expression
+  ‖iteratedFDeriv ℝ n ((fun z ↦ F ((t, 0) + z)) ∘ ⇑spatialInclusion) x‖ ≤ ‖iteratedFDeriv ℝ n ⇑F (t, x)‖
+
+F : SplitSchwartz
+t : ℝ
+n : ℕ
+x : Momentum
+hs : ContDiff ℝ ∞ fun z ↦ F ((t, 0) + z)
+hfun : ⇑((sliceProduct t) F) = (fun z ↦ F ((t, 0) + z)) ∘ ⇑spatialInclusion
+⊢ ‖iteratedFDeriv ℝ n ((fun z ↦ F ((t, 0) + z)) ∘ ⇑spatialInclusion) x‖ ≤ ‖iteratedFDeriv ℝ n ⇑F (t, x)‖
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:136:6: Application type mismatch: The argument
+  Finset.single_le_sum (fun j x ↦ add_nonneg (apply_nonneg (?m.421 j) (?m.422 j)) (apply_nonneg (?m.441 j) (?m.442 j)))
+    hi
+has type
+  (?m.421 i) (?m.422 i) + (?m.441 i) (?m.442 i) ≤ ∑ x ∈ s, ((?m.421 x) (?m.422 x) + (?m.441 x) (?m.442 x))
+but is expected to have type
+  (SchwartzMap.seminorm ℝ i.1 i.2) F + (SchwartzMap.seminorm ℝ (i.1 + 2) i.2) F ≤ B
+in the application
+  LE.le.trans (weighted_sliceProduct_seminorm_le F t i.1 i.2)
+    (Finset.single_le_sum
+      (fun j x ↦ add_nonneg (apply_nonneg (?m.421 j) (?m.422 j)) (apply_nonneg (?m.441 j) (?m.442 j))) hi)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:218:2: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:235:21: Unknown constant `Real.inner_eq_mul`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:233:48: unsolved goals
+m : ℝ
+hm : 0 < m
+t : ℝ
+x p : Momentum
+⊢ inner ℝ t (onShellEnergy m hm p) = t * onShellEnergy m hm p
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:235:4: This simp argument is unused:
+  real_inner_comm
+
+Hint: Omit it from the simp argument list.
+  simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellCoordinates, massShellEmbed,
+      r̵e̵a̵l̵_̵i̵n̵n̵e̵r̵_̵c̵o̵m̵m̵,̵ ̵Real.inner_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:250:4: failed to synthesize instance of type class
+  volume.HasTemperateGrowth
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:263:14: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (z : ℝ × Momentum), H z ∂volume.prod volume
+in the target expression
+  ∫ (z : ℝ × Momentum), H z = ∫ (t : ℝ), oscillatorySlice m hm (splitTest f) (t, p)
+
+case refine_2
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+p : Momentum
+H : ℝ × Momentum → ℂ :=
+  fun z ↦ Complex.exp (↑(2 * Real.pi * (z.1 * onShellEnergy m hm p + inner ℝ z.2 p)) * Complex.I) * ↑((splitTest f) z)
+hphase : Continuous fun z ↦ Complex.exp (↑(2 * Real.pi * (z.1 * onShellEnergy m hm p + inner ℝ z.2 p)) * Complex.I)
+hH : Integrable H volume
+hsplit : massShellRestrictionFn m hm f p = ∫ (z : ℝ × Momentum), H z
+⊢ ∫ (z : ℝ × Momentum), H z = ∫ (t : ℝ), oscillatorySlice m hm (splitTest f) (t, p)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:282:32: Application type mismatch: The argument
+  oscillatorySlice_integrable m hm (splitTest f)
+has type
+  Integrable (oscillatorySlice m hm (splitTest f)) (volume.prod (massShellMeasure m hm))
+but is expected to have type
+  Integrable (Function.uncurry ?m.33) (Measure.prod ?m.27 ?m.28)
+in the application
+  integral_integral_swap (oscillatorySlice_integrable m hm (splitTest f))
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:291:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Complex.imCLM (∫ (x : ℝ), ∫ (y : Momentum), oscillatorySlice m hm (splitTest f) (x, y) ∂massShellMeasure m hm)
+in the target expression
+  2 * (∫ (t : ℝ), (timePhaseIntegral m hm t) (spatialInverseFourier (spatialSlice f t))).im =
+    ∫ (t : ℝ), (timeKernel m hm t) (spatialSlice f t)
+
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+h : Integrable (fun x ↦ ∫ (y : Momentum), oscillatorySlice m hm (splitTest f) (x, y) ∂massShellMeasure m hm) volume
+⊢ 2 * (∫ (t : ℝ), (timePhaseIntegral m hm t) (spatialInverseFourier (spatialSlice f t))).im =
+    ∫ (t : ℝ), (timeKernel m hm t) (spatialSlice f t)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:294:0: PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le (F : SplitSchwartz) (t : ℝ) (k n : ℕ) :
+  (1 + t ^ 2) * (SchwartzMap.seminorm ℝ k n) ((sliceProduct t) F) ≤
+    (SchwartzMap.seminorm ℝ k n) F + (SchwartzMap.seminorm ℝ (k + 2) n) F
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:295:0: PhysProof.PauliJordan.oscillatorySlice_integrable (m : ℝ) (hm : 0 < m) (F : SplitSchwartz) :
+  Integrable (oscillatorySlice m hm F) (volume.prod (massShellMeasure m hm))
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:296:0: PhysProof.PauliJordan.distribution_eq_integral_timeKernel (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (distribution m hm) f = ∫ (t : ℝ), (timeKernel m hm t) (spatialSlice f t)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:303:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:304:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.exists_spatialInverseFourier_slice_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:305:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.oscillatorySlice_integrable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:306:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.integrable_timeKernel_spatialSlice' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:308:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_eq_integral_oscillatorySlice' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:309:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_eq_integral_timePhaseIntegral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:310:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:312:0: 'PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:313:0: 'PhysProof.PauliJordan.oscillatorySlice_integrable' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:314:0: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing
+error: build failed

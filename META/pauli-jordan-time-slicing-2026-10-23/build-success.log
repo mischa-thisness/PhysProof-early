@@ -1,0 +1,16 @@
+⚠ [8346/8346] Built PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing (22s)
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:239:2: 'simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellCoordinates, massShellEmbed]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:240:2: 'change onShellEnergy m hm p * t = t * onShellEnergy m hm p' uses '⊢'!
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:316:0: PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le (F : SplitSchwartz) (t : ℝ) (k n : ℕ) :
+  (1 + t ^ 2) * (SchwartzMap.seminorm ℝ k n) ((sliceProduct t) F) ≤
+    (SchwartzMap.seminorm ℝ k n) F + (SchwartzMap.seminorm ℝ (k + 2) n) F
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:317:0: PhysProof.PauliJordan.oscillatorySlice_integrable (m : ℝ) (hm : 0 < m) (F : SplitSchwartz) :
+  Integrable (oscillatorySlice m hm F) (volume.prod (massShellMeasure m hm))
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:318:0: PhysProof.PauliJordan.distribution_eq_integral_timeKernel (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (distribution m hm) f = ∫ (t : ℝ), (timeKernel m hm t) (spatialSlice f t)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:334:0: 'PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:335:0: 'PhysProof.PauliJordan.oscillatorySlice_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:336:0: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8346 jobs).
