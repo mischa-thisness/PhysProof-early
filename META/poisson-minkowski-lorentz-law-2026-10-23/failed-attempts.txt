@@ -1,0 +1,75 @@
+Build 01 failed during elaboration. Exact attempted source and full log hashes/paths are in validation.json. No mathematical statement was weakened. Repairs: explicit actual Giry codomain (avoids local comap instance inference); explicit transformed window image; beta-reduced atom evaluation; explicit restriction hypotheses; countable-domain cast measurability; typed real-evaluation measurability.
+
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:85:4: Tactic `apply` failed: could not unify the conclusion of `@Measure.measurable_of_measurable_coe`
+  @Measurable ?β (Measure ?α) ?mβ Measure.instMeasurableSpace ?f
+with the goal
+  @Measurable (Measure Spacetime) (Measure Spacetime) m m id
+
+Note: The full type of `@Measure.measurable_of_measurable_coe` is
+  ∀ {α : Type ?u.6480.359} {β : Type ?u.6480.358} {mα : MeasurableSpace α} {mβ : MeasurableSpace β} (f : β → Measure α),
+    (∀ (s : Set α), MeasurableSet s → Measurable fun b ↦ (f b) s) → Measurable f
+
+m : MeasurableSpace (Measure Spacetime) := MeasurableSpace.comap boundedEvaluations inferInstance
+hE : Measurable boundedEvaluations
+⊢ Measurable id
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:95:2: Type mismatch: After simplification, term
+  Measurable.comap_le hi
+ has type
+  m ≤ m
+but is expected to have type
+  Measure.instMeasurableSpace ≤ MeasurableSpace.comap boundedEvaluations MeasurableSpace.pi
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:167:4: Type mismatch: After simplification, term
+  sampleWindowLaw_lorentz ρ Λ V hV hbV
+ has type
+  Measure.map (fun ν ↦ ν.map ⇑(lorentzEuclidean Λ)) (sampleWindowLaw ρ V hV hbV) =
+    sampleWindowLaw ρ (⇑(lorentzEuclidean Λ) '' V) ⋯ ⋯
+but is expected to have type
+  Measure.map (fun ν ↦ ν.map ⇑T) (sampleWindowLaw ρ V hV hbV) = sampleWindowLaw ρ W hW hbW
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:191:0: PhysProof.PoissonMinkowskiLorentzLaw.infiniteAtom : Measure Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:204:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  infiniteAtom {0}
+in the target expression
+  (fun ν ↦ ν {0}) infiniteAtom = (fun ν ↦ ν {0}) 0
+
+h : infiniteAtom = 0
+h' : (fun ν ↦ ν {0}) infiniteAtom = (fun ν ↦ ν {0}) 0
+⊢ False
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:213:68: unsolved goals
+case h.hW
+hc : Measurable fun ν ↦ ↑ν
+W : Set Spacetime
+hW : MeasurableSet W
+hbW : Bornology.IsBounded W
+⊢ MeasurableSet W
+
+case h.hbW
+hc : Measurable fun ν ↦ ↑ν
+W : Set Spacetime
+hW : MeasurableSet W
+hbW : Bornology.IsBounded W
+⊢ Bornology.IsBounded W
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:232:41: Application type mismatch: The argument
+  measurable_natCast
+has type
+  ∀ (n : ℕ), Measurable ↑n
+but is expected to have type
+  Measurable ?m.87
+in the application
+  @Measure.map_apply ?m.82 ?m.83 ?m.84 ?m.85 ?m.86 ?m.87 measurable_natCast
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:225:66: unsolved goals
+ρ : ℝ≥0
+hρ : 0 < ρ
+hm : Measurable fun ν ↦ ν.real unitCube
+⊢ 0 < ((Measure.map (fun n ↦ ↑n) (poissonMeasure ρ)) {1}).toReal
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean:243:9: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map (fun x ↦ (x unitCube).toReal) (Measure.dirac ?a)
+in the target expression
+  0 < (Measure.map (fun ν ↦ ν.real unitCube) (Measure.dirac 0)).real {1}
+
+ρ : ℝ≥0
+hρ : 0 < ρ
+h : countingMeasureLaw ρ = Measure.dirac 0
+hp : 0 < (Measure.map (fun ν ↦ ν.real unitCube) (Measure.dirac 0)).real {1}
+⊢ False
+
+Build 02 passed all guards, with two unnecessarySimpa warnings. Build 03 replaced those with simp at the contradiction hypotheses and passed with zero new-module warnings.
