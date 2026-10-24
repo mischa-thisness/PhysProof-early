@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-10-24T02:43:24.704422+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "mass-shell-conjugation-2026-10-23",
+  "base_commit": "18c9308b94c185cfc12c19f281cb486ba2b11313",
+  "dependency_task": "free-scalar-locality-2026-10-23",
+  "dependency_reason": "Reviewed exact predecessor supplies actual Fourier-reflection and control context; fixed prior submission remains unchanged.",
+  "branch": "codex/mass-shell-conjugation-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/mass-shell-conjugation-2026-10-23",
+  "module": "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean",
+  "source_sha256": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+  "source_lines": 228,
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=mass-shell-conjugation-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-03.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.MassShellConjugation",
+  "exit_code": 0,
+  "jobs": 8344,
+  "new_module_seconds": 17,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c"
+  },
+  "raw_log_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-03.log",
+  "raw_log_sha256": "d2f9af4e115a174dbfeec3d07bed8a2bd3f0dca3e9c8b3e5e3bcd73ff78a06a5",
+  "compact_diagnostics": "META/mass-shell-conjugation-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 13,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "involution",
+    "conjugate_translated_restriction",
+    "compact_imaginary_control"
+  ],
+  "olean_sha256": "8d3c1745669361112d0d74975eb361c8fcf1c683ffa1aeac8e9c7ca312da76f3",
+  "cache_reuse": "Private writable reflink from validated free-scalar-locality worktree .lake. Dependencies replayed unchanged; only the new leaf compiled.",
+  "worktree_creation": "Normal isolated git worktree at confirmed-absent non-/tmp path at the exact reviewed dependency.",
+  "warnings": [
+    "No new-leaf warnings, options or heartbeat increases. Dependency warnings replayed unchanged."
+  ],
+  "limits": [
+    "Targeted incremental Lean wrapper validation, not full-project build or independent kernel replay.",
+    "Concrete one-particle antiunitary, not generic CPT reconstruction or a Borchers net.",
+    "Original ScalarField and all predecessors preserved; no existing axiom declaration retired.",
+    "No canonical emission, lifecycle, integration, main push or publication."
+  ]
+}

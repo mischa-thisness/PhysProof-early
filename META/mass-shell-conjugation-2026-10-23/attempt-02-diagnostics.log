@@ -1,0 +1,151 @@
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:32:21: Function expected at
+  u
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:31:4: Application type mismatch: The argument
+  (conjugate m hm) u
+has type
+  OneParticleSpace m hm
+but is expected to have type
+  EuclideanSpace ℝ (Fin 3) → ?m.26
+in the application
+  (ae (massShellMeasure m hm)).EventuallyEq ((conjugate m hm) u)
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:38:18: Unknown identifier `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:39:8: Invalid field notation: Type of
+  hp
+is not known; cannot resolve field `trans`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `_root_.trans`
+  • `AddCon.trans`
+  • `AddConstEquiv.trans`
+  • `AddEquiv.trans`
+  • `AffineEquiv.trans`
+  • `AffineIsometryEquiv.trans`
+  • `AlgEquiv.trans`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:49:42: Unknown identifier `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:49:18: Unknown identifier `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:44:48: unsolved goals
+case h
+m : ℝ
+hm : 0 < m
+u v : OneParticleSpace m hm
+p : EuclideanSpace ℝ (Fin 3)
+hu : p ∈ ?m.70
+hv : p ∈ ?m.63
+⊢ (starRingEnd ℂ) (↑↑((conjugate m hm) u) p) * ↑↑((conjugate m hm) v) p = ↑↑u p * (starRingEnd ℂ) (↑↑v p)
+
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:50:8: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:50:12: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:55:2: 'change star (star (u : Lp ℂ 2 (massShellMeasure m hm))) = u' tactic does nothing
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:90:4: Unknown identifier `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:87:18: Unknown identifier `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:85:64: unsolved goals
+case h
+m : ℝ
+hm : 0 < m
+ω : PauliJordan.Momentum → ℝ
+hω : Measurable ω
+t : ℝ
+u : OneParticleSpace m hm
+p : EuclideanSpace ℝ (Fin 3)
+h1 : p ∈ ?m.67
+h2 : ↑↑((UnboundedOperator.phaseL2 ω hω t) u) p = UnboundedOperator.phaseSymbol ω t p * ↑↑u p
+h3 :
+
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:91:13: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:91:17: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:91:25: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:91:29: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:91:38: This simp argument is unused:
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:104:10: Function expected at
+  u
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:101:4: Application type mismatch: The argument
+  (coordinateTranslation m hm μ t) u
+has type
+  OneParticleSpace m hm
+but is expected to have type
+  EuclideanSpace ℝ (Fin 3) → ℂ
+in the application
+  (ae (massShellMeasure m hm)).EventuallyEq ((coordinateTranslation m hm μ t) u)
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:125:18: Unknown identifier `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:128:9: Function expected at
+  massShellRestriction m hm f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:147:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:196:0: PhysProof.MassShellConjugation.involution (m : ℝ) (hm : 0 < m) : AntiunitaryInvolution (OneParticleSpace m hm)
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:197:0: PhysProof.MassShellConjugation.conjugate_coordinateTranslation (m : ℝ) (hm : 0 < m) (μ : Fin 4) (t : ℝ)
+  (u : OneParticleSpace m hm) :
+  (conjugate m hm) ((coordinateTranslation m hm μ t) u) = (coordinateTranslation m hm μ (-t)) ((conjugate m hm) u)
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:198:0: PhysProof.MassShellConjugation.conjugate_restriction (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (conjugate m hm) (massShellRestriction m hm f) = massShellRestriction m hm (PauliJordan.reflect f)
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:199:0: PhysProof.MassShellConjugation.compact_imaginary_control (m : ℝ) (hm : 0 < m) :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      h 0 = 1 ∧
+        have u := MemLp.toLp ⇑h ⋯;
+        u ≠ 0 ∧
+          (conjugate m hm) u = u ∧
+            Complex.I • u ≠ 0 ∧
+              (conjugate m hm) (Complex.I • u) = -(Complex.I • u) ∧ (conjugate m hm) (Complex.I • u) ≠ Complex.I • u
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:207:19: Unknown constant `conjugate_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:208:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_inner' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:209:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_conjugate' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:210:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.involution' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:211:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_norm' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:212:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_phaseL2' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:213:19: Unknown constant `coordinateTranslation_coeFn`
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:215:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_coordinateTranslation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:216:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_restriction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:217:0: assert_pure_kernel failed: 'PhysProof.MassShellConjugation.conjugate_translated_restriction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:220:0: 'PhysProof.MassShellConjugation.involution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:221:0: 'PhysProof.MassShellConjugation.conjugate_translated_restriction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+info: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:222:0: 'PhysProof.MassShellConjugation.compact_imaginary_control' does not depend on any axioms
