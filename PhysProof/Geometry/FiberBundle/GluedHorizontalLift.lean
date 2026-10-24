@@ -140,7 +140,7 @@ theorem IsHorizontal.reverse {f : (t : Icc a b) → F (γ.pos t)}
     constructor <;> linarith [ht.1, ht.2]
   refine ⟨fun t => g (a + b - t), ?_, ?_⟩
   · intro t ht
-    simpa only [Function.comp_apply, neg_one_smul, OpenPlanarConnection.along,
+    simpa only [q, Function.comp_def, neg_one_smul, OpenPlanarConnection.along,
       IntervalPath.restrict, IntervalPath.reverse, map_neg, neg_mul, neg_neg] using
       (hg _ (hmaps ht)).scomp t
         ((hasDerivWithinAt_id t (Icc c d)).const_sub (a + b)) hmaps

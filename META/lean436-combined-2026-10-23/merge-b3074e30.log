@@ -1,0 +1,29 @@
+Merge made by the 'ort' strategy.
+ .../kernel-tests.log                               |  25 +
+ .../maintenance-tests.log                          |   6 +
+ .../probe-proofwidgets.py                          |  79 +++
+ .../probe01-generated-hash.log                     |   3 +
+ .../probe01-read-only-control.log                  |  32 +
+ .../probe02-generated-hash.log                     | 182 ++++++
+ .../probe02-read-only-control.log                  |  38 ++
+ .../probe03-generated-hash.log                     | 182 ++++++
+ .../probe03-read-only-control.log                  |  38 ++
+ .../proofwidgets-receipt.json                      | 671 +++++++++++++++++++++
+ META/lean436-kernel-sidecars-2026-10-23/report.md  |  72 +++
+ .../validation.json                                |  38 ++
+ docs/REPRODUCIBILITY.md                            |  13 +-
+ scripts/verify-kernels.py                          |  88 ++-
+ tests/test-verify-kernels.py                       | 121 ++++
+ 15 files changed, 1584 insertions(+), 4 deletions(-)
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/kernel-tests.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/maintenance-tests.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe-proofwidgets.py
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe01-generated-hash.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe01-read-only-control.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe02-generated-hash.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe02-read-only-control.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe03-generated-hash.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/probe03-read-only-control.log
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/proofwidgets-receipt.json
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/report.md
+ create mode 100644 META/lean436-kernel-sidecars-2026-10-23/validation.json
