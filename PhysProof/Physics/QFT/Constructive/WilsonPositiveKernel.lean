@@ -55,7 +55,7 @@ theorem abs_monomial_le {φ : I → X → ℝ} {R : ℝ}
   rw [Finset.abs_prod]
   calc
     (∏ j : Fin n, |φ (s j) x|) ≤ ∏ _j : Fin n, R :=
-      Finset.prod_le_prod (fun _ _ => abs_nonneg _) (fun j _ => hφ (s j) x)
+      Finset.prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun j _ => hφ (s j) x)
     _ = R ^ n := by simp
 
 /-- The feature pairing is jointly measurable. -/
@@ -95,6 +95,7 @@ theorem integrable_weighted_monomial (μ : Measure X) [IsFiniteMeasure μ]
   apply integrable_of_abs_le μ (hf.mul (measurable_monomial hφm s))
     (M := |M| * R ^ n)
   intro x
+  change |f x * monomial φ s x| ≤ |M| * R ^ n
   rw [abs_mul]
   exact mul_le_mul ((hM x).trans (le_abs_self M)) (abs_monomial_le hφ s x)
     (abs_nonneg _) (abs_nonneg _)
@@ -155,6 +156,8 @@ theorem integrable_exp_dotKernel (μ : Measure X) [IsFiniteMeasure μ]
       (((measurable_dotKernel hφm).const_mul t).exp))
     (M := |M| ^ 2 * Real.exp (|t| * ((Fintype.card I : ℝ) * |R| ^ 2)))
   intro p
+  change |f p.1 * f p.2 * Real.exp (t * dotKernel φ p.1 p.2)| ≤
+    |M| ^ 2 * Real.exp (|t| * ((Fintype.card I : ℝ) * |R| ^ 2))
   rw [abs_mul, abs_mul, abs_of_pos (Real.exp_pos _)]
   apply mul_le_mul
   · rw [pow_two]

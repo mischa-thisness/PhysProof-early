@@ -59,6 +59,7 @@ theorem integrable_scalarPairing (μ : Measure X) [IsFiniteMeasure μ]
     ((hK.1.mul (hf.1.comp measurable_fst)).mul (hg.1.comp measurable_snd))
     (M := |B| * |M| * |R|)
   intro p
+  change |K p * f p.1 * g p.2| ≤ |B| * |M| * |R|
   simp only [abs_mul]
   exact mul_le_mul
     (mul_le_mul ((hB p).trans (le_abs_self B)) ((hM p.1).trans (le_abs_self M))
