@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "investigation": "octonion-quaternion-conjugacy-2026-10-23",
+  "agent": "Codex octonion quaternion conjugacy worker",
+  "session_id": 1014,
+  "created_at": "2026-10-24T01:53:54.399352+00:00",
+  "base": "491df3d10554b1c0fb339f210f5c69d8d759650b",
+  "base_reason": "Parent reviewed the center successor and authorized exact submitted center SHA as the dependent checkout for the bounded actual unit-quaternion conjugator leaf.",
+  "dependency_task": "octonion-quaternion-fixer-center-2026-10-23",
+  "branch": "codex/octonion-quaternion-conjugacy-2026-10-23",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean",
+    "sha256": "2ec20704c2afbea82833ba399a33d2e287bbc12089439d48e58224069eff5f63",
+    "lines": 133,
+    "imports": [
+      "PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer"
+    ]
+  },
+  "preserved_predecessor_sha256": {
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5",
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean": "9eb0dd9a6136bf2f64ea826b17f43b701cc5305e358c56b2f5963e41e52ab96f",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean": "7660c7dbf9b4fb85e828b219877af8b98e8e9a4f6beefe9a1e919e48db6d7350",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex octonion quaternion conjugacy worker",
+    "PHYSPROOF_INVESTIGATION_ID": "octonion-quaternion-conjugacy-2026-10-23",
+    "PHYSPROOF_SESSION_ID": "1014",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private writable reflink copy of reviewed center worktree; dependencies reused",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy",
+    "exit_code": 0,
+    "jobs": 2347,
+    "leaf_seconds": 10,
+    "warnings": [],
+    "pure_kernel_guards": [
+      "PhysProof.Octonion.normalizedUnitQuaternion",
+      "PhysProof.Octonion.unitQuaternion_conjugator_of_intertwiner",
+      "PhysProof.Octonion.unitQuaternion_exists_conjugate_star",
+      "PhysProof.Octonion.unitQuaternion_exists_conjugator_of_re_eq"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.Octonion.unitQuaternion_exists_conjugator_of_re_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": [
+      "Scalar unit +1 conjugate to itself",
+      "Scalar unit -1 conjugate to itself",
+      "Distinct noncentral units I and J conjugate",
+      "Exceptional conjugate-star case K to -K including zero I/J coordinates",
+      "Negative control: unit +1 cannot be conjugated to -1"
+    ],
+    "grade": "local targeted elaboration and standard-only guards; not independent clean replay, canonical full build, integration or publication"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-conjugacy/quaternion-conjugacy-build-01.log",
+      "sha256": "b6390baabede0b47c96a01565651ed8489d13e31e604555efc3ceb4827a650e8",
+      "bytes": 1140348,
+      "exit_code": 1,
+      "source_sha256": "085b50c946d0e8a587ad2178fbaa401668e6c67fbbb48bf29477530522262599"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-conjugacy/quaternion-conjugacy-build-02.log",
+      "sha256": "2401ce2248036d6d6728ed75922c7dbd41a20338b4bca1799c34b7b677fe9c58",
+      "bytes": 1140602,
+      "exit_code": 1,
+      "source_sha256": "eebfad9e14c3b6bc5f3e2922668749cdf5cf405d10daa9a21cbfe9a4df299514"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-quaternion-conjugacy/quaternion-conjugacy-build-03.log",
+      "sha256": "103c8d70c69c5a9ad010f99bb54eb42fa6804ced6eb24e62c7a1a86ca548554d",
+      "bytes": 1139741,
+      "exit_code": 0,
+      "source_sha256": "2ec20704c2afbea82833ba399a33d2e287bbc12089439d48e58224069eff5f63"
+    }
+  ],
+  "attempts": [
+    {
+      "build": 1,
+      "result": "failed",
+      "finding": "All four main guards passed; K-to-negative-K control needed an explicit star equality."
+    },
+    {
+      "build": 2,
+      "result": "failed",
+      "finding": "All four main guards passed; star K=-K required simplification of negative zero, and added negative control needed root-qualified mul_one."
+    },
+    {
+      "build": 3,
+      "result": "passed",
+      "finding": "Final source and all five controls passed, with four standard-only guards and no warnings."
+    }
+  ],
+  "remaining_work": [
+    "Transport quaternion product/inverse/conjugation to the concrete fixer parametrization",
+    "Prove products of two equal-real conjugacy-class elements cover an explicit real-part identity neighborhood",
+    "Deduce normal fixer subgroup containing a noncentral element is all of F using actual F connectedness",
+    "Apply previously proved noncentral intersection and normal generation only after fixer containment is earned",
+    "Coordinator review, root import and full build before integration"
+  ],
+  "axioms_retired": 0,
+  "existing_statements_changed": false
+}

@@ -1,0 +1,13 @@
+ℹ [2838/2838] Built PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup (13s)
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:158:0: PhysProof.Octonion.quaternionFixerRealPart (g : ↥quaternionSubalgebraFixer) : ℝ
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:204:0: PhysProof.Octonion.unitQuaternion_exists_product_re (a : ℝ) (ha : a ^ 2 < 1) (x : UnitQuaternion)
+  (hx : 2 * a ^ 2 - 1 < (↑x).re) : ∃ p r, (↑p).re = a ∧ (↑r).re = a ∧ (↑p * ↑r).re = (↑x).re
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:205:0: PhysProof.Octonion.quaternionFixer_normal_contains_neighborhood (M : Subgroup ↥quaternionSubalgebraFixer) [M.Normal]
+  (q : UnitQuaternion) (hq : quaternionFixerEquiv q ∈ M)
+  (hnc : quaternionFixerEquiv q ∉ Subgroup.center ↥quaternionSubalgebraFixer) :
+  {g | 2 * (↑q).re ^ 2 - 1 < quaternionFixerRealPart g} ∈ 𝓝 1 ∧
+    {g | 2 * (↑q).re ^ 2 - 1 < quaternionFixerRealPart g} ⊆ ↑M
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:206:0: PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top (M : Subgroup ↥quaternionSubalgebraFixer) [M.Normal]
+  (hM : ∃ g ∈ M, g ∉ Subgroup.center ↥quaternionSubalgebraFixer) : M = ⊤
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean:255:0: 'PhysProof.Octonion.quaternionFixer_normal_noncentral_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2838 jobs).
