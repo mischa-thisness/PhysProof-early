@@ -1,0 +1,16 @@
+{
+  "reviewer": "/root/kernel_semantics/kernel_sidecar_fix",
+  "recorded_at": "2026-10-24T03:03:15.860157+00:00",
+  "review_kind": "Independent source-only follow-up; no collector/build execution or writes",
+  "collector_sha256": "31dfb031455875af7edc9dc599a1f1227d3fdaa6a0d1c8560f519b5a94bcf712",
+  "prior_review": "independent-collector-review.json",
+  "new_scope": "Exact parsed configuration comparison except the two approved outside-closure QuantumInfo revisions and matching inputRev values",
+  "initial_followup_finding": "Python dict equality conflated boolean and integer values, permitting type changes in the proposed parsed equality comparison",
+  "resolution": "Canonical json.dumps with sort_keys, fixed separators and allow_nan=False preserves bool/int distinction, rejects non-finite numbers and compares all unnormalized fields",
+  "final_result": "No remaining blocker in configuration-comparison follow-up",
+  "separate_execution_evidence": "collector-config-controls.json",
+  "limits": [
+    "Full Scan target still pending at review time",
+    "Source review is separate from parent-executed mutation controls and actual compilation"
+  ]
+}
