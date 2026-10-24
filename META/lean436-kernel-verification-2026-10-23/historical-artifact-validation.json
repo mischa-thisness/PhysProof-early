@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "evidence_grade": "Tooling controls and small real fixture, not full project certification",
+  "runner_sha256": "81488f367e4af3ef0f852700454c8808aa1d403940a142827e681e7dc9ef6efb",
+  "unit_tests": 28,
+  "maintenance_tests": 16,
+  "real_fixture": {
+    "passed": true,
+    "threads": 6,
+    "omitted_compiled_inputs": {
+      ".": {
+        "META/old.ilean": "97f4d01eed03aebf22548489b0a3c2eb4c3dedd6b468301018eb20da34cf996f",
+        "META/old.olean": "befd4a51d285566f6aa73385ae310fd3d129a6b3318ed68339b0c68feba55f71"
+      }
+    },
+    "widget_inputs_retained": true,
+    "original_source_unchanged": true
+  },
+  "files": {
+    "historical-artifact-evidence.tar.gz": "0dc7045ba4dd3e923d867c577a31134b97a95661f259676fce46584eaf7ffbd2",
+    "historical-artifact-followup.md": "1806d1db201265bcf1ec54386d5d972088525d4ace317dd6284fdf91da9e164c",
+    "historical-artifact-tests.log": "261ac96e084d44fcca3c9db02d3f50e5d3fc098cd11aefb0bbc3c4025e0b8e57",
+    "historical-maintenance-tests.log": "af0a2b3b342cb52706e60a6b95dfbad119417ffcf2265d009a81770830a2d1bd"
+  }
+}
