@@ -1,0 +1,30 @@
+Build 1 failed elaboration; this is not a proof certificate.
+
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:67:40: unsolved goals
+W : Set Spacetime
+hW : MeasurableSet W
+hbW : Bornology.IsBounded W
+ω : Sample
+B : Set Spacetime
+hB : MeasurableSet B
+⊢ (↑⟨(sampleMeasure ω).restrict W, ⋯⟩ B).toReal = ((sampleMeasure ω) (B ∩ W)).toReal
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:102:4: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map Subtype.val (Measure.map (sampleWindow W hW hbW) ?m.43)
+in the target expression
+  Measure.map ((fun ν ↦ ν.restrict W) ∘ sampleMeasure) (samplingLaw ρ) =
+    Measure.map (fun ν ↦ ↑ν) (Measure.map (sampleWindow W hW hbW) (samplingLaw ρ))
+
+ρ : ℝ≥0
+W : Set Spacetime
+hW : MeasurableSet W
+hbW : Bornology.IsBounded W
+⊢ Measure.map ((fun ν ↦ ν.restrict W) ∘ sampleMeasure) (samplingLaw ρ) =
+    Measure.map (fun ν ↦ ↑ν) (Measure.map (sampleWindow W hW hbW) (samplingLaw ρ))
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean:187:4: Type mismatch
+  Measure.map_zero
+has type
+  ∀ (f : ?m.78 → ?m.79), Measure.map f 0 = 0
+but is expected to have type
+  ↑(FiniteMeasure.map 0 ⇑(lorentzEuclidean Λ)) = ↑0
+
+Repairs: explicit underlying restricted-measure evaluation; a typed measurable coercion for Measure.map_map; the explicit function argument to Measure.map_zero. No statement or mathematical premise changed. Final target and all standard-only guards pass. Exact first and second source snapshots and raw log hashes are recorded in validation.json.
