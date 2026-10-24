@@ -268,12 +268,14 @@ theorem integral_covarianceIntegrand {β : ℝ} (hβ : 0 ≤ β)
       F W.1 * G W.1) (μ.prod μ) := by
     apply (bounded_memLp ((hF.comp measurable_fst).mul (hG.comp measurable_fst))
       (M := MF * MG) (fun W => ?_) 1).integrable le_rfl
+    change |F W.1 * G W.1| ≤ MF * MG
     rw [abs_mul]
     exact mul_le_mul (hFb _) (hGb _) (abs_nonneg _) hMF
   have hcross : Integrable (fun W : ConfigSpace N (Edge d L) × ConfigSpace N (Edge d L) =>
       G W.1 * F W.2) (μ.prod μ) := by
     apply (bounded_memLp ((hG.comp measurable_fst).mul (hF.comp measurable_snd))
       (M := MG * MF) (fun W => ?_) 1).integrable le_rfl
+    change |G W.1 * F W.2| ≤ MG * MF
     rw [abs_mul]
     exact mul_le_mul (hGb _) (hFb _) (abs_nonneg _) hMG
   calc
