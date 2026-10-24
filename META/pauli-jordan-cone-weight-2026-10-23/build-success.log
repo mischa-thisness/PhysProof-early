@@ -1,0 +1,10 @@
+ℹ [8351/8351] Built PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight (7.8s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:297:0: PhysProof.PauliJordan.coneWeight_speed_bound (T ε : ℝ) (hε : 0 < ε) (x₀ : Momentum) (t : ℝ) (ht : t ∈ Set.Icc 0 T)
+  (x : Momentum) :
+  jointDerivative (coneWeight T ε x₀) timeDirection (t, x) + ‖weightSpatialGradient (coneWeight T ε x₀) (t, x)‖ ≤ 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:298:0: PhysProof.PauliJordan.coneLocalizedEnergy_antitoneOn (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (T ε : ℝ) (hT : 0 ≤ T)
+  (hε : 0 < ε) (x₀ : Momentum) : AntitoneOn (localizedEnergy m hm h (coneWeight T ε x₀)) (Set.Icc 0 T)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:315:0: 'PhysProof.PauliJordan.coneWeight_speed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:316:0: 'PhysProof.PauliJordan.coneLocalizedEnergy_antitoneOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:317:0: 'PhysProof.PauliJordan.coneLocalizedEnergy_compact_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8351 jobs).

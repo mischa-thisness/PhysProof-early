@@ -1,0 +1,152 @@
+✖ [8351/8351] Building PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight (34s)
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:61:2: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun z ↦ (T - z.1 + ε) ^ 2 - ‖z.2 - x₀‖ ^ 2`
+
+Issues:
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x2 ↦ ‖x2‖`
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x ↦ ‖x.2 - x₀‖`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:89:10: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  hz
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:89:2: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  intro z hz
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:90:2: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  have hp := mul_ne_zero_iff.mp hz
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:91:2: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  have hb := mul_ne_zero_iff.mp hp.1
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:92:2: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  have htlo : -2 < z.1 :=
+    by
+    have : 0 < z.1 + 2 := lt_of_not_ge (fun h => hb.1 (Real.smoothTransition.zero_of_nonpos h))
+    linarith
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:96:2: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  have hthi : z.1 < T + 2 :=
+    by
+    have : 0 < T + 2 - z.1 := lt_of_not_ge (fun h => hb.2 (Real.smoothTransition.zero_of_nonpos h))
+    linarith
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:100:2: The following tactic starts with 3 goals and ends with 3 goals, 2 of which are not operated on.
+  have hq : 0 < coneArgument T ε x₀ z := lt_of_not_ge (fun h => hp.2 (Real.smoothTransition.zero_of_nonpos h))
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:116:26: Unknown identifier `isClosed_closedBall`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:143:43: Application type mismatch: The argument
+  hasFDerivAt_fst
+has type
+  HasFDerivAt Prod.fst (ContinuousLinearMap.fst ?m.71 ?m.73 ?m.76) ?m.79
+but is expected to have type
+  HasFDerivAt ?m.67 ?m.69 z
+in the application
+  HasFDerivAt.sub (hasFDerivAt_const T z) hasFDerivAt_fst
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:185:28: Unknown identifier `inner_zero`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:186:2: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:183:85: unsolved goals
+T ε t : ℝ
+x₀ x : Momentum
+ht : t ∈ Set.Icc 0 T
+⊢ -(deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * T * 2) +
+          deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * t * 2 -
+        deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * ε * 2 -
+      deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * ⟪x - x₀, 0⟫ * 2 =
+    -(deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * T * 2) +
+        deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * t * 2 -
+      deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * ε * 2
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:185:40: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [timeDirection, inner_zero, m̵u̵l̵_̵z̵e̵r̵o̵,̵ ̵sub_zero, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:185:50: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [timeDirection, inner_zero, mul_zero, s̵u̵b̵_̵z̵e̵r̵o̵,̵ ̵mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:196:2: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:190:84: unsolved goals
+case h
+T ε t : ℝ
+x₀ x : Momentum
+ht : t ∈ Set.Icc 0 T
+i : Fin 3
+⊢ -(deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * ⟪x - x₀, EuclideanSpace.single i 1⟫ * 2) =
+    -(deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) * (x - x₀).ofLp i * 2)
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:194:49: This simp argument is unused:
+  EuclideanSpace.inner_single_right
+
+Hint: Omit it from the simp argument list.
+  simp only [spaceDirection, mul_zero, zero_sub, E̵u̵c̵l̵i̵d̵e̵a̵n̵S̵p̵a̵c̵e̵.̵i̵n̵n̵e̵r̵_̵s̵i̵n̵g̵l̵e̵_̵r̵i̵g̵h̵t̵,̵RCLike.conj_to_real, one_mul, PiLp.smul_apply,
+  ̲  ̲ ̲ ̲smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:195:4: This simp argument is unused:
+  RCLike.conj_to_real
+
+Hint: Omit it from the simp argument list.
+  simp only [spaceDirection, mul_zero, zero_sub, EuclideanSpace.inner_single_right, R̵C̵L̵i̵k̵e̵.̵c̵o̵n̵j̵_̵t̵o̵_̵r̵e̵a̵l̵,̵ ̵one_mul,
+  ̲  ̲ ̲ ̲PiLp.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:195:25: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [spaceDirection, mul_zero, zero_sub, EuclideanSpace.inner_single_right,
+      RCLike.conj_to_real, o̵n̵e̵_̵m̵u̵l̵,̵ ̵PiLp.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:204:51: Unknown identifier `abs_ofNat`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:202:64: unsolved goals
+T ε : ℝ
+hε : 0 < ε
+x₀ : Momentum
+t : ℝ
+ht : t ∈ Set.Icc 0 T
+x : Momentum
+⊢ -2 * (T - t + ε) * deriv Real.smoothTransition (coneArgument T ε x₀ (t, x)) +
+      |2| * |deriv Real.smoothTransition (coneArgument T ε x₀ (t, x))| * ‖x - x₀‖ ≤
+    0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:215:0: PhysProof.PauliJordan.coneWeight_speed_bound (T ε : ℝ) (hε : 0 < ε) (x₀ : Momentum) (t : ℝ) (ht : t ∈ Set.Icc 0 T)
+  (x : Momentum) :
+  jointDerivative (coneWeight T ε x₀) timeDirection (t, x) + ‖weightSpatialGradient (coneWeight T ε x₀) (t, x)‖ ≤ 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:216:0: PhysProof.PauliJordan.coneWeight_tip_pos (T ε : ℝ) (hT : 0 ≤ T) (hε : 0 < ε) (x₀ : Momentum) :
+  0 < coneWeight T ε x₀ (T, x₀)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:218:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coneWeight_initial_tsupport' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:220:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.jointDerivative_coneWeight' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:221:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coneWeight_speed_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight
+error: build failed

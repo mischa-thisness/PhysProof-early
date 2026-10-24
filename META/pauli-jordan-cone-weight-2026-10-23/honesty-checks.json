@@ -1,0 +1,52 @@
+{
+  "source_sha256": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+  "recorded_at": "2026-10-24T01:50:10.446276+00:00",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/conditional-form.json",
+      "raw_json_sha256": "eed0661099cf623de039917b1d0cddb880faf583d237d33a2a9e64417d90c25c",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/axiom-discharge.json",
+      "raw_json_sha256": "59ed932fecadb538c583d44fc293ebafb5124743d49207b90c525db6b14f01e3",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "62a79b0d9745c2e1fb307b325e7b8ad8dbb2d02bfbb78f0bd3f71834ab64feb9",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 6,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "6dc98d9fbfe4a128e5012b379759cfe53a692b39d0797d4ba0555f55a1bf238b",
+      "note": "Six preexisting low-confidence findings in other files."
+    }
+  ],
+  "earlier_heuristic_scan": {
+    "raw_json_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/unused-hypothesis-before-explicit-arithmetic.json",
+    "raw_json_sha256": "e1af5f8d5756bf55be59f8afad4ff675681bff9aa5e081e5987c328b1e8034a2",
+    "own_findings_count": 6,
+    "disposition": "Low-confidence scanner missed linarith/positivity use of hypotheses. Arithmetic proof inputs were made explicit without changing statements; final kernel guards and scanner rerun passed."
+  }
+}
