@@ -1,0 +1,112 @@
+{
+  "status": "Independent source review found no weakening; exact hashes bound to passing root build65",
+  "reviewer": "Codex upgrade_surface worker",
+  "base": "313fa34f7597c0f6667aa07c68a3831653e282de",
+  "files": [
+    {
+      "path": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+      "baseline_sha256": "091428eb3e552dd3b72742358de199f451c1c49d5fdb320414dbd77394aec789",
+      "reviewed_sha256": "44e2efdde6bc2f7e120b55b1b20505c51d706690014b8574704a82210bb301bb",
+      "headers_preserved": 42,
+      "complete_non_theorem_segments_preserved": 12,
+      "guards_preserved": 5,
+      "options": [
+        "set_option autoImplicit false",
+        "set_option maxHeartbeats 400000 in",
+        "set_option maxHeartbeats 400000 in",
+        "set_option maxHeartbeats 800000 in",
+        "set_option maxHeartbeats 800000 in",
+        "set_option maxHeartbeats 800000 in",
+        "set_option maxHeartbeats 800000 in",
+        "set_option maxHeartbeats 800000 in",
+        "set_option maxHeartbeats 800000 in",
+        "set_option maxHeartbeats 800000 in"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "exact_whole_file_proof_transform_verified": true
+    },
+    {
+      "path": "PhysProof/Targets/NeuralVerification.lean",
+      "baseline_sha256": "2dc6f636261fddbd9fc12e1f1b10b018b8bcba5d03d2ec9a45d309cba3feaab6",
+      "reviewed_sha256": "0a4b135ac74e26dc433131f8a3d9a91a1bead2ebf6a11de26c2ed54097b010b3",
+      "headers_preserved": 46,
+      "complete_non_theorem_segments_preserved": 21,
+      "guards_preserved": 6,
+      "options": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "exact_whole_file_proof_transform_verified": true
+    },
+    {
+      "path": "PhysProof/Targets/YangMillsMassGap.lean",
+      "baseline_sha256": "dbd666a7cb98b8d8c6ff6c5757fa31ee3506e08e80bd1c2f0c785ec01798e82f",
+      "reviewed_sha256": "095e4fdaadfbc9b17af350fd79bb95b3307e3120dd916c6d6c8d5a92d243615b",
+      "headers_preserved": 13,
+      "complete_non_theorem_segments_preserved": 4,
+      "guards_preserved": 8,
+      "options": [],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 1,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "exact_whole_file_proof_transform_verified": true
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/QDBiseparableBridge.lean",
+      "baseline_sha256": "45fb9246485f166656bb66764a1845e473c8ae50716d180ce8a0d632a175426b",
+      "reviewed_sha256": "ff3292aa9bb77973921acc1ab5e1cc3bd2c859a5dfd788d578a726370a89478c",
+      "headers_preserved": 39,
+      "complete_non_theorem_segments_preserved": 5,
+      "guards_preserved": 32,
+      "options": [
+        "set_option autoImplicit false",
+        "set_option relaxedAutoImplicit false",
+        "set_option linter.style.longLine false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "exact_whole_file_proof_transform_verified": true
+    }
+  ],
+  "manual_review": [
+    "BandGap uses the current toLpLin application lemma for the same Euclidean matrix map and unchanged eigenvector equality.",
+    "NeuralVerification renames the finite-sum continuity lemma twice; neural-network weights, dimensions, ReLU and bound statements are unchanged.",
+    "YangMillsMassGap removes only a no-progress simp invocation; the contradiction witness, unbounded-action premise and linarith argument remain unchanged.",
+    "QDBiseparableBridge removes already-reduced Fin.succ equalities after the same norm_num step; product state, half angles, assignments and all boolean case splits remain unchanged."
+  ],
+  "findings": [],
+  "build_binding": {
+    "receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build65-band-neural-yangmills-qd-command.json",
+    "receipt_sha256": "a1e778d34b0d587768d533dc8564464a197a1223bd071d7398a712f1ba4496fc",
+    "log_sha256": "c41468312552162fcea98bac869ee506194dc7bcd80b07b7a540cef10b4dc452",
+    "exit_code": 0,
+    "jobs": 18480,
+    "elapsed_seconds": 31.467,
+    "inputs_unchanged": true
+  },
+  "limitations": [
+    "No root writes or builds by reviewer. Existing root build is cached local evidence, not clean rebuild or strict multi-kernel certification.",
+    "Source was reviewed at frozen passing bytes; integrator must bind those hashes to its final signed source commit."
+  ]
+}
