@@ -145,6 +145,7 @@ import PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm
 import PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS
 import PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer
 import PhysProof.Algebra.LieGroup.OctonionAutomorphismConnected
+import PhysProof.Algebra.LieGroup.OctonionAutomorphismGeneration
 import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Algebra.LieGroup.SU2Irreps
@@ -412,6 +413,7 @@ import PhysProof.Physics.QFT.FreeField.ScalarField
 import PhysProof.Physics.QFT.FreeField.PauliJordan
 import PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation
 import PhysProof.Physics.QFT.FreeField.PauliJordanInitialData
+import PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing
 import PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction
 import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 
@@ -670,6 +672,8 @@ import PhysProof.Foundations.Pregeometry.PoissonCount
 import PhysProof.Foundations.Pregeometry.PoissonSpatial
 import PhysProof.Foundations.Pregeometry.PoissonSpatialLaw
 import PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence
+import PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence
+import PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure
 import PhysProof.Foundations.Pregeometry.SpinNetwork
 import PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations
 import PhysProof.Foundations.Pregeometry.SpinfoamModel
