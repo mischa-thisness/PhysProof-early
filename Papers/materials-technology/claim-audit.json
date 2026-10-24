@@ -24,6 +24,29 @@
       "scope": "Appended pure-kernel *_matches_derived companion theorems; all existing Landauer ladder declarations, intervals, and proofs are byte-unchanged."
     }
   },
+  "source_review_updates": [
+    {
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "previous_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "revision": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+      "reviewed": "2026-10-23",
+      "scope": "Lean 4.36 compatibility only: the graph symmetry proof is packaged in the new Symmetric structure. The adjacency relation, boundary, UniformAreaLaw statement and existing open admission are unchanged. The guide still distinguishes the proved circuit bound from the open general gap-only area law."
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "previous_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "revision": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+      "reviewed": "2026-10-23",
+      "scope": "Lean 4.36 compatibility only: explicit definitional conversions replace simplification in regularity and derivative proofs. All declaration headers, mode definitions, ODE and boundary hypotheses, guards and options are unchanged. No device-level prediction or laboratory validation is added."
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "previous_revision": "5218f5a8c61abfd987aa64125819a5d1102e9ed6",
+      "revision": "3d2b506fc8e7c8040150e55483bb263f3e513832",
+      "reviewed": "2026-10-23",
+      "scope": "Lean 4.36 compatibility only: four derivative proofs use explicit definitional conversions. All declaration headers, quantum-state and observable definitions, Mandelstam-Tamm statements, guards and options are unchanged. The bounded, self-adjoint, time-independent Hamiltonian scope and lack of independent laboratory confirmation remain unchanged."
+    }
+  ],
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
   "cases": [
     {
@@ -60,9 +83,9 @@
           "file": "PhysProof/Targets/GridAreaLaw.lean",
           "declaration": "uniform_area_law_unconditional",
           "line": 60,
-          "sha256": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+          "sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
           "href": "/?file=PhysProof%2FTargets%2FGridAreaLaw.lean#L60",
-          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+          "source_revision": "3d2b506fc8e7c8040150e55483bb263f3e513832"
         }
       ],
       "reference": "https://arxiv.org/abs/0808.3773",
@@ -215,10 +238,10 @@
         {
           "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
           "declaration": "dirichlet_mode_wavenumber_ge",
-          "line": 223,
-          "sha256": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L223",
-          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+          "line": 224,
+          "sha256": "3d7e348d0847e8d83801b5cfeb4314c6f0bc2aa61fc810ce837b55257102eec7",
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L224",
+          "source_revision": "3d2b506fc8e7c8040150e55483bb263f3e513832"
         }
       ],
       "reference": null,
@@ -227,9 +250,9 @@
         "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
         "declaration": "dirichlet_mode_quantized",
         "line": 112,
-        "sha256": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
+        "sha256": "3d7e348d0847e8d83801b5cfeb4314c6f0bc2aa61fc810ce837b55257102eec7",
         "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L112",
-        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+        "source_revision": "3d2b506fc8e7c8040150e55483bb263f3e513832"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
@@ -250,10 +273,10 @@
         {
           "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
           "declaration": "survivalProbability_ge_cosSq",
-          "line": 1263,
-          "sha256": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
-          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1263",
-          "source_revision": "5218f5a8c61abfd987aa64125819a5d1102e9ed6"
+          "line": 1264,
+          "sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+          "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1264",
+          "source_revision": "3d2b506fc8e7c8040150e55483bb263f3e513832"
         },
         {
           "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
@@ -269,10 +292,10 @@
       "anchor": {
         "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
         "declaration": "orthogonalization_time_bound",
-        "line": 1286,
-        "sha256": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
-        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1286",
-        "source_revision": "5218f5a8c61abfd987aa64125819a5d1102e9ed6"
+        "line": 1287,
+        "sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+        "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1287",
+        "source_revision": "3d2b506fc8e7c8040150e55483bb263f3e513832"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     }
