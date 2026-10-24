@@ -1,0 +1,28 @@
+{
+  "source_commit": "eaf905e28c19e55a1837d4acb3965119ff335de5",
+  "source_commit_signature": "G",
+  "branch": "codex/handoff/kernel/lean436-envcheck-reporting",
+  "remote_readback": "eaf905e28c19e55a1837d4acb3965119ff335de5",
+  "normal_hooks_passed": true,
+  "owned_paths": [
+    "scripts/envcheck.sh",
+    "scripts/integrity-summary.py",
+    "tests/envcheck-wrapper-regression.sh",
+    "tests/lean436-envcheck-regression.py",
+    "META/lean436-envcheck-reporting-2026-10-23"
+  ],
+  "source_sha256": {
+    "scripts/envcheck.sh": "e5d1bf4083622cafabdda86725d7925e24bdba1ac1e90f94cab7f5598e4e5da5",
+    "scripts/integrity-summary.py": "694f9c24fcf323cf2666ae1f8da7f2716318cac23cf3a41fbfbf77928d7744b0",
+    "tests/envcheck-wrapper-regression.sh": "966e2addbb669505656cbbbce0bdb454cbf1cba1b2a269202ed4c216c68a6255",
+    "tests/lean436-envcheck-regression.py": "a00848451f93faa1dd4e8ac1d21fffb44014f130b848d6f4cfcc90b0f9da49b1"
+  },
+  "validation_receipt_sha256": "7374f60f1b7e14ccd86cddc5dcd3d05167ec5260d37c5ac52bcb496947aceb44",
+  "counts": {
+    "bundled_tests": 18,
+    "legacy_checks": 49,
+    "maintenance_tests": 16
+  },
+  "scope": "Report/classification regression fix; no real project replay claimed",
+  "recorded_at": "2026-10-24T02:11:15.929719+00:00"
+}
