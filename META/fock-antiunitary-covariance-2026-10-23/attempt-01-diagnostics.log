@@ -1,0 +1,62 @@
+✖ [8346/8346] Building PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance (17s)
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:219:4: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:223:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (massShell m hm).toFun (?c • ?x)
+in the target expression
+  (massShell m hm).toFun (Complex.I • x) = -(Complex.I • x)
+
+m : ℝ
+hm : 0 < m
+h : SchwartzMap PauliJordan.Momentum ℂ
+hc : HasCompactSupport ⇑h
+h0 : h 0 = 1
+hu : MeasureTheory.MemLp.toLp ⇑h ⋯ ≠ 0
+hfix : (MassShellConjugation.conjugate m hm) (MeasureTheory.MemLp.toLp ⇑h ⋯) = MeasureTheory.MemLp.toLp ⇑h ⋯
+right✝ :
+  Complex.I • MeasureTheory.MemLp.toLp ⇑h ⋯ ≠ 0 ∧
+    (MassShellConjugation.conjugate m hm) (Complex.I • MeasureTheory.MemLp.toLp ⇑h ⋯) =
+        -(Complex.I • MeasureTheory.MemLp.toLp ⇑h ⋯) ∧
+      (MassShellConjugation.conjugate m hm) (Complex.I • MeasureTheory.MemLp.toLp ⇑h ⋯) ≠
+        Complex.I • MeasureTheory.MemLp.toLp ⇑h ⋯
+u : OneParticleSpace m hm := MeasureTheory.MemLp.toLp ⇑h ⋯
+x : BoseFockSpace (OneParticleSpace m hm) := (pureFock (OneParticleSpace m hm) 1) fun x ↦ u
+hn : ‖x‖ = ‖u‖
+hx : x ≠ 0
+hmem : x ∈ scalarFPDomain m hm
+hfixed : (massShell m hm).toFun x = x
+hI : Complex.I • x ≠ 0
+⊢ (massShell m hm).toFun (Complex.I • x) = -(Complex.I • x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:234:0: PhysProof.FockAntiunitary.sector.{u_1} (H : Type u_1) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (Θ : AntiunitaryInvolution H) (n : ℕ) : BosonNParticleSpace H n →L⋆[ℂ] BosonNParticleSpace H n
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:235:0: PhysProof.FockAntiunitary.lift_mem_finiteParticle_iff.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (Θ : AntiunitaryInvolution H) (x : BoseFockSpace H) :
+  (lift H Θ) x ∈ finiteParticle H ↔ x ∈ finiteParticle H
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:236:0: PhysProof.FockAntiunitary.massShell_segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) {x : ScalarFockSpace m hm}
+  (hx : x ∈ scalarFPDomain m hm) :
+  (massShell m hm).toFun (segalFieldFn m hm f x) = segalFieldFn m hm (PauliJordan.reflect f) ((massShell m hm).toFun x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:237:0: PhysProof.FockAntiunitary.compact_oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      h 0 = 1 ∧
+        have u := MeasureTheory.MemLp.toLp ⇑h ⋯;
+        have x := (pureFock (OneParticleSpace m hm) 1) fun x ↦ u;
+        u ≠ 0 ∧
+          ‖x‖ = ‖u‖ ∧
+            x ≠ 0 ∧
+              x ∈ scalarFPDomain m hm ∧
+                (massShell m hm).toFun x = x ∧
+                  Complex.I • x ≠ 0 ∧
+                    Complex.I • x ∈ scalarFPDomain m hm ∧
+                      (massShell m hm).toFun (Complex.I • x) = -(Complex.I • x) ∧
+                        (massShell m hm).toFun (Complex.I • x) ≠ Complex.I • x
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:258:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.compact_oneParticle_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:260:0: 'PhysProof.FockAntiunitary.lift_segalField' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:261:0: 'PhysProof.FockAntiunitary.massShell_segalFieldFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean:262:0: 'PhysProof.FockAntiunitary.compact_oneParticle_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance
+error: build failed

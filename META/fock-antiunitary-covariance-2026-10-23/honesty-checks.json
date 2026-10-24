@@ -1,0 +1,41 @@
+{
+  "task": "fock-antiunitary-covariance-2026-10-23",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 0,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/conditional-form.json",
+      "raw_json_sha256": "15abfd8e7a7408d249eda1d17b47673d622ffc81248f5d872a2a948f903f5031"
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 0,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/axiom-discharge.json",
+      "raw_json_sha256": "4993d65c382da857e1824db9929ffc196cf595d728693d30f0267a41364ae6f4"
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 0,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "010b8cac224accc81f048f9ae504dfe398b7c300c57488b3bd6743837cef379b"
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "directory_findings": 6,
+      "owned_leaf_findings": [],
+      "raw_json_path": "/home/mischa/.codex/fock-antiunitary-covariance-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "dd49b895d1140e2f53f66958196d9bf5b5bdc1ba366d632f85cdb5e6edf836b6"
+    }
+  ]
+}
