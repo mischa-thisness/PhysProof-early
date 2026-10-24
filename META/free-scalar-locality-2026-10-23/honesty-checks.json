@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-10-24T02:29:28.520405+00:00",
+  "source_sha256": "2942538faa324b788a27dc09223cb11b4680b10ace6f1d75d3957353ad660915",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/free-scalar-locality-attempts/conditional-form.json",
+      "raw_json_sha256": "6ff1f844fb54e64ca6d5a32f73ebc7c718ef49a1076d2096ac192fb43e855dc4"
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/free-scalar-locality-attempts/axiom-discharge.json",
+      "raw_json_sha256": "7e0f2b767f3b1fb3ccf076ae7df52c7a6276335cd6fbf2b60aa05d264731eae4"
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/free-scalar-locality-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "25d8823d365c6703eaf6b866206b84cb8abe61601b7282d41185d4c99947e842"
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 6,
+      "raw_json_path": "/home/mischa/.codex/free-scalar-locality-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "5c7ee29ae1e44c2f5b956fddd490bd8d554bdbd5343dd86a3ed2aee0760008d5"
+    }
+  ]
+}

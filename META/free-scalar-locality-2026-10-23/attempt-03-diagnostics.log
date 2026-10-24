@@ -1,0 +1,33 @@
+✖ [8354/8354] Building PhysProof.Physics.QFT.FreeField.FreeScalarLocality (27s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean -o /home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocality.olean -i /home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocality.ilean -c /home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarLocality.c --setup /home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarLocality.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:34:0: PhysProof.freeScalarField_locality_constructed (m : ℝ) (hm : 0 < m) (_α _β : Unit) (f g : SchwartzSpace4) :
+  (∀ (x y : EuclideanSpace ℝ (Fin 4)),
+      f.toFun x ≠ 0 →
+        g.toFun y ≠ 0 →
+          lorentzInner ((WithLp.equiv 2 (Fin 4 → ℝ)) x - (WithLp.equiv 2 (Fin 4 → ℝ)) y)
+              ((WithLp.equiv 2 (Fin 4 → ℝ)) x - (WithLp.equiv 2 (Fin 4 → ℝ)) y) >
+            0) →
+    ∀ x ∈ scalarFPDomain m hm, segalFieldFn m hm f (segalFieldFn m hm g x) = segalFieldFn m hm g (segalFieldFn m hm f x)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:95:6: Type mismatch: After simplification, term
+  hs
+ has type
+  (x.ofLp 0 - y.ofLp 0) ^ 2 < 2 ^ 2
+but is expected to have type
+  (x.ofLp 0 - y.ofLp 0) ^ 2 < 4
+info: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:114:0: PhysProof.freeScalarField_locality_compact_control (m : ℝ) (hm : 0 < m) :
+  ∃ f g,
+    HasCompactSupport ⇑f ∧
+      HasCompactSupport ⇑g ∧
+        f 0 = 1 ∧
+          g (EuclideanSpace.single 1 4) = 1 ∧
+            (∀ (x y : PauliJordan.Position), f x ≠ 0 → g y ≠ 0 → lorentzInner (x.ofLp - y.ofLp) (x.ofLp - y.ofLp) > 0) ∧
+              BoseFockSpace.vacuum (OneParticleSpace m hm) ≠ 0 ∧
+                segalFieldFn m hm f (segalFieldFn m hm g (BoseFockSpace.vacuum (OneParticleSpace m hm))) =
+                  segalFieldFn m hm g (segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:117:0: assert_pure_kernel failed: 'PhysProof.freeScalarField_locality_compact_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:118:0: 'PhysProof.freeScalarField_locality_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:119:0: 'PhysProof.freeScalarField_locality_compact_control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarLocality
+error: build failed

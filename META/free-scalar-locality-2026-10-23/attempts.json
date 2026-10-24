@@ -1,0 +1,58 @@
+{
+  "task": "free-scalar-locality-2026-10-23",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "recorded_at": "2026-10-24T02:29:28.520405+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "7cf43c64e2683cb4ee86cca8d077778bc85d4561dbb8004ebc019c7ce8958174",
+      "source_snapshot_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-01.lean",
+      "raw_log_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-01.log",
+      "raw_log_sha256": "7309e7a1ebaa41bbf53d91d15f48a4c3cf946bff849f21019873149786286eb8",
+      "exit_code": 0,
+      "compact_diagnostics": "META/free-scalar-locality-2026-10-23/attempt-01-diagnostics.log",
+      "outcome": "Initial exact corollary passed with standard-only closure."
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "25bffceab5965b791321cfdd93bf65a9b4ee1358618562353eec26c324e44bd4",
+      "source_snapshot_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-02.lean",
+      "raw_log_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-02.log",
+      "raw_log_sha256": "14133643c7b1db1c1e91493eb17da6e6d3aa1a440d4233da30ddcfc2c0c0a507",
+      "exit_code": 1,
+      "compact_diagnostics": "META/free-scalar-locality-2026-10-23/attempt-02-diagnostics.log",
+      "outcome": "New compact-control geometry failed to normalize 2^2 to4; guards correctly rejected error-generated sorryAx."
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "47a595f195b198359eaf2259ba613ee42b56f59638cf0e61d96aa109446f30d8",
+      "source_snapshot_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-03.lean",
+      "raw_log_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-03.log",
+      "raw_log_sha256": "49a476a226d5b23cecea919b91ec608e1bd81e1233aa389003572b864723692e",
+      "exit_code": 1,
+      "compact_diagnostics": "META/free-scalar-locality-2026-10-23/attempt-03-diagnostics.log",
+      "outcome": "Simp alone did not normalize numeral power; same source-local error."
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "47477b8913023928add7da868ff57a83a859137917f947a0e2e66340e7cec70f",
+      "source_snapshot_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-04.lean",
+      "raw_log_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-04.log",
+      "raw_log_sha256": "b1f5f2e2d89df94d517626331666c33c79e3451da82f2856055a414459abed4f",
+      "exit_code": 1,
+      "compact_diagnostics": "META/free-scalar-locality-2026-10-23/attempt-04-diagnostics.log",
+      "outcome": "Indentation error in the numeral-normalization repair; downstream guards rejected error-generated sorryAx."
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "2942538faa324b788a27dc09223cb11b4680b10ace6f1d75d3957353ad660915",
+      "source_snapshot_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-05.lean",
+      "raw_log_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-05.log",
+      "raw_log_sha256": "8a7fd583c645e80ad483248790388ab7e47df7652020c47e8665ff4f63c48b12",
+      "exit_code": 0,
+      "compact_diagnostics": "META/free-scalar-locality-2026-10-23/build-success.log",
+      "outcome": "Exact theorem plus concrete compact-control example passed; two guards and closures standard-only."
+    }
+  ]
+}
