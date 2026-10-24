@@ -661,7 +661,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 half-open interval `[m/2ⁿ, m/2ⁿ + 1/2ⁿ)`. Written to match the summand of
 `stepApprox` syntactically, so `stepApprox_congr_pvm` is a `Finset.sum_congr`
 away. -/
-def dyadicCell (n : ℕ) (m : ℤ) : Set ℝ :=
+noncomputable def dyadicCell (n : ℕ) (m : ℤ) : Set ℝ :=
   Set.Ico ((m : ℝ) / (2 ^ n : ℕ)) ((m : ℝ) / (2 ^ n : ℕ) + 1 / (2 ^ n : ℕ))
 
 /-- **The whole grid is countable.** This is the quantitative form of the
@@ -826,7 +826,7 @@ Lebesgue-like case has every singleton mapped to `0` on both sides — which is
 exactly why the residue is set-theoretic and not analytic. -/
 
 /-- The level-`n` dyadic cell that contains `t`. -/
-def dyadicCellAt (n : ℕ) (t : ℝ) : Set ℝ := dyadicCell n ⌊t * (2 ^ n : ℕ)⌋
+noncomputable def dyadicCellAt (n : ℕ) (t : ℝ) : Set ℝ := dyadicCell n ⌊t * (2 ^ n : ℕ)⌋
 
 theorem mem_dyadicCellAt (n : ℕ) (t : ℝ) : t ∈ dyadicCellAt n t := by
   have hN : (0 : ℝ) < ((2 ^ n : ℕ) : ℝ) := by positivity
@@ -871,7 +871,7 @@ theorem iInter_dyadicCellAt (t : ℝ) : (⋂ n, dyadicCellAt n t) = {t} := by
     exact mem_dyadicCellAt n _
 
 /-- The decreasing chain of finite intersections of the cells containing `t`. -/
-def dyadicChain (t : ℝ) : ℕ → Set ℝ
+noncomputable def dyadicChain (t : ℝ) : ℕ → Set ℝ
   | 0 => dyadicCellAt 0 t
   | (n + 1) => dyadicChain t n ∩ dyadicCellAt (n + 1) t
 
