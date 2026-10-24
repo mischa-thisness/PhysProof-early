@@ -1,0 +1,11 @@
+ℹ [2347/2347] Built PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy (10s)
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:28:0: PhysProof.Octonion.normalizedUnitQuaternion (s : ℍ) (hs : s ≠ 0) : UnitQuaternion
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:90:0: PhysProof.Octonion.unitQuaternion_conjugator_of_intertwiner (q r s : ℍ) (hs : s ≠ 0) (h : s * q = r * s) :
+  ∃ u, ↑u * q * star ↑u = r
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:91:0: PhysProof.Octonion.unitQuaternion_exists_conjugate_star (q : ℍ) : ∃ u, ↑u * q * star ↑u = star q
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:92:0: PhysProof.Octonion.unitQuaternion_exists_conjugator_of_re_eq (q r : UnitQuaternion) (hre : (↑q).re = (↑r).re) :
+  ∃ u, ↑u * ↑q * star ↑u = ↑r
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:133:0: 'PhysProof.Octonion.unitQuaternion_exists_conjugator_of_re_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2347 jobs).

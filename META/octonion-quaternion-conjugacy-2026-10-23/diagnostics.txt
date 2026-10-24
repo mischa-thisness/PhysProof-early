@@ -1,0 +1,43 @@
+Build 01 failed only in controls; main guards passed.
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:116:2: Type mismatch: After simplification, term
+  unitQuaternion_exists_conjugate_star k
+ has type
+  ∃ a,
+    Quaternion.normSq a = 1 ∧
+      a * { re := 0, imI := 0, imJ := 0, imK := 1 } * star a = star { re := 0, imI := 0, imJ := 0, imK := 1 }
+but is expected to have type
+  ∃ a,
+    Quaternion.normSq a = 1 ∧
+      a * { re := 0, imI := 0, imJ := 0, imK := 1 } * star a = -{ re := 0, imI := 0, imJ := 0, imK := 1 }
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:124:0: 'PhysProof.Octonion.unitQuaternion_exists_conjugator_of_re_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy
+error: build failed
+
+Build 02 failed only in controls; main guards passed.
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:116:38: Tactic `rfl` failed: The left-hand side
+  (star k).re
+is not definitionally equal to the right-hand side
+  (-k).re
+
+case a
+k : ℍ := ⋯
+⊢ (star k).re = (-k).re
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:123:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mul ?x one
+in the target expression
+  ↑u * 1 * star ↑u = -1
+
+u : UnitQuaternion
+hu : ↑u * 1 * star ↑u = -1
+⊢ False
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean:133:0: 'PhysProof.Octonion.unitQuaternion_exists_conjugator_of_re_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy
+error: build failed
