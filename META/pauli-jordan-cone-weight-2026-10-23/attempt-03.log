@@ -1,0 +1,33 @@
+✖ [8351/8351] Building PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight (10s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:244:2: Type mismatch
+  add_le_add_left hb ?m.115
+has type
+  ⟪weightSpatialGradient φ z, localFlux m hm h z⟫ + ?m.115 ≤ ‖weightSpatialGradient φ z‖ * localEnergy m hm h z + ?m.115
+but is expected to have type
+  jointDerivative φ timeDirection z * localEnergy m hm h z + ⟪weightSpatialGradient φ z, localFlux m hm h z⟫ ≤
+    jointDerivative φ timeDirection z * localEnergy m hm h z + ‖weightSpatialGradient φ z‖ * localEnergy m hm h z
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:267:35: Application type mismatch: The argument
+  convex_Icc
+has type
+  ∀ (r s : ?m.45), Convex ?m.44 (Set.Icc r s)
+but is expected to have type
+  Convex ℝ ?m.43
+in the application
+  @antitoneOn_of_deriv_nonpos ?m.43 convex_Icc
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:297:0: PhysProof.PauliJordan.coneWeight_speed_bound (T ε : ℝ) (hε : 0 < ε) (x₀ : Momentum) (t : ℝ) (ht : t ∈ Set.Icc 0 T)
+  (x : Momentum) :
+  jointDerivative (coneWeight T ε x₀) timeDirection (t, x) + ‖weightSpatialGradient (coneWeight T ε x₀) (t, x)‖ ≤ 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:298:0: PhysProof.PauliJordan.coneLocalizedEnergy_antitoneOn (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (T ε : ℝ) (hT : 0 ≤ T)
+  (hε : 0 < ε) (x₀ : Momentum) : AntitoneOn (localizedEnergy m hm h (coneWeight T ε x₀)) (Set.Icc 0 T)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:311:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.localizedEnergyRate_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:312:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coneLocalizedEnergy_antitoneOn' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:315:0: 'PhysProof.PauliJordan.coneWeight_speed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:316:0: 'PhysProof.PauliJordan.coneLocalizedEnergy_antitoneOn' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean:317:0: 'PhysProof.PauliJordan.coneLocalizedEnergy_compact_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight
+error: build failed

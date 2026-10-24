@@ -1,0 +1,42 @@
+✖ [8352/8352] Building PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation (13s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:32:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ?m.46 (Function.const ?m.48 ?c)
+in the target expression
+  (fderiv ℝ (fun x ↦ 0) x) (EuclideanSpace.single i 1) = jointDerivative (energyField m hm h) (spaceDirection i) (0, x)
+
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+x : Momentum
+i : Fin 3
+hs :
+  (fderiv ℝ (fun x ↦ 0) x) (EuclideanSpace.single i 1) = jointDerivative (energyField m hm h) (spaceDirection i) (0, x)
+hz : (fun y ↦ energyField m hm h (0, y)) = fun x ↦ 0
+⊢ fieldJet m hm h (spaceDirection i) (0, x) = 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:201:0: PhysProof.PauliJordan.localEnergy_initial (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (x : Momentum) :
+  localEnergy m hm h (0, x) = (2 * Real.pi * h x) ^ 2 / 2
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:202:0: PhysProof.PauliJordan.timeKernel_neg (m : ℝ) (hm : 0 < m) (t : ℝ) (h : SpatialSchwartz) :
+  (timeKernel m hm (-t)) h = -(timeKernel m hm t) h
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:203:0: PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ)
+  (x₀ : Momentum) (hzero : ∀ y ∈ Metric.closedBall x₀ |t|, h y = 0) : classicalSolution m hm h t x₀ = 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:208:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.fieldJet_spatial_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:210:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.localEnergy_initial' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:211:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coneLocalizedEnergy_initial_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:213:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_margin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:214:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:217:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:219:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.finitePropagation_compact_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:221:0: 'PhysProof.PauliJordan.localEnergy_initial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:222:0: 'PhysProof.PauliJordan.timeKernel_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:223:0: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:224:0: 'PhysProof.PauliJordan.finitePropagation_compact_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation
+error: build failed
