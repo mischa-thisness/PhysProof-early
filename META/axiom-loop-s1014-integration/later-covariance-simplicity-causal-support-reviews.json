@@ -1,0 +1,145 @@
+[
+  {
+    "at": "2026-10-24T02:19:15.041749+00:00",
+    "task": "poisson-minkowski-covariance-2026-10-23",
+    "sha": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+    "base": "d8e250dfbd3b48772714daadf37d8cc756ae7210",
+    "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+    "source_sha256": "2d4a983b399d76d3558fbaeabac5f8595d2cb63edfb57c799eb9cf88d21f6c64",
+    "source_lines": 284,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "c5ccd3475b2aaaa8f3860e02620b5e754af81c2d",
+        "head": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+        "path": "META/poisson-minkowski-covariance-2026-10-23/report.md",
+        "sha256": "301671fa263ce1bf10cc953f624b2627ab6714e44d4a6cc85f37df72c92d1128"
+      },
+      {
+        "blob": "728d7d025b03a83ad5c1bebf93acbced524ef6cd",
+        "head": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+        "path": "META/poisson-minkowski-covariance-2026-10-23/validation.json",
+        "sha256": "03d1744a10a6676a7da78fd0ec963fdde9f51ec5f3823f18c39ce41cd7a92b0b"
+      },
+      {
+        "blob": "118f1f006e4dca336e0986cf0ceaaa2fed29e2da",
+        "head": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+        "path": "META/poisson-minkowski-covariance-2026-10-23/honesty.json",
+        "sha256": "5b9b8a8d5fb7af5eac192193af31adf90550024d28acedeb430a7cc691905177"
+      },
+      {
+        "blob": "1367e8003cc61fd9ceed85110ce9c4176d2482fb",
+        "head": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+        "path": "META/poisson-minkowski-covariance-2026-10-23/cache-isolation.json",
+        "sha256": "b1bbe67d34fc1645569959bf6bf60248775db36a3bc01921b4b2acf68865575d"
+      },
+      {
+        "blob": "52bb8634fed39e82e5c1c83f727b6094172bec31",
+        "head": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+        "path": "META/poisson-minkowski-covariance-2026-10-23/validated-output.log",
+        "sha256": "33163db6ac871130f4a85e73e9bdca3845ad69e8f1c59d97954e5ab9c5f41b1b"
+      }
+    ],
+    "preserved_input_hashes_checked": [
+      "PhysProof/Foundations/Pregeometry/PoissonCount.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+      "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+      "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean",
+      "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean"
+    ],
+    "validation_receipt": "META/poisson-minkowski-covariance-2026-10-23/validation.json",
+    "validation_receipt_sha256": "03d1744a10a6676a7da78fd0ec963fdde9f51ec5f3823f18c39ce41cd7a92b0b",
+    "grade": "Source review and fixed submission verification. Worker targeted incremental standard-only checks; no new combined build, canonical integration or publication.",
+    "review": "Actual Giry measure law transport and actual Lorentz-preserved volume yield finite-window covariance; positive finite measure hypotheses are explicit, zero density included; moved unit cube and positive one-point controls. No infinite-volume result assumed."
+  },
+  {
+    "at": "2026-10-24T02:19:15.652882+00:00",
+    "task": "octonion-automorphism-simple-2026-10-23",
+    "sha": "154a5fd8df411ab5c17928178ef88c381f484d9d",
+    "base": "0533bdd42b92fb03c80c1a9de5ed8f8fb858a964",
+    "source": "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+    "source_sha256": "3d4d25e4dabbd7e9b9c22248c754d8fb151c1ae792564b30be31453720cfbfad",
+    "source_lines": 71,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "aa5af423b5c0db7bdb2778c9f4e2bda61cb41897",
+        "head": "154a5fd8df411ab5c17928178ef88c381f484d9d",
+        "path": "META/octonion-automorphism-simple-2026-10-23/validation.json",
+        "sha256": "150c847835faa1f5ce9845af3c5e8710bce951acf81563b159f52201e829eec8"
+      }
+    ],
+    "preserved_input_hashes_checked": [
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+      "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+      "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+      "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+      "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+      "PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean",
+      "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean",
+      "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+      "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean"
+    ],
+    "validation_receipt": "META/octonion-automorphism-simple-2026-10-23/validation.json",
+    "validation_receipt_sha256": "150c847835faa1f5ce9845af3c5e8710bce951acf81563b159f52201e829eec8",
+    "grade": "Source review and fixed submission verification. Worker targeted incremental standard-only checks; no new combined build, canonical integration or publication.",
+    "review": "Read complete71-line assembly: actual noncentral intersection in subgroupOf, earned normal-fixer theorem, actual normal generation. Full top subgroup and proper bottom controls. Two standard-only closures. New foreign SOConnectivity claim blocks direct original axiom replacement; current construction source itself is independent of SOConnectivity."
+  },
+  {
+    "at": "2026-10-24T02:19:16.273354+00:00",
+    "task": "pauli-jordan-causal-support-2026-10-23",
+    "sha": "0198ef822e4d342eac2392f60fd96636f5d8dc6b",
+    "base": "5202ce9e2fe6cdf6081acedc9d3977b4845dd7f4",
+    "source": "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean",
+    "source_sha256": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "source_lines": 171,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "b5b6d31853bc61161f66b426cbf16e301c692021",
+        "head": "0198ef822e4d342eac2392f60fd96636f5d8dc6b",
+        "path": "META/pauli-jordan-causal-support-2026-10-23/validation.md",
+        "sha256": "a667a72231c4c2882fe13fb3b2452df3065a51f83e68b8c8ed16a93950f388b7"
+      }
+    ],
+    "preserved_input_hashes_checked": [
+      "lean-toolchain",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "PhysProof/Physics/QFT/FreeField/PauliJordan.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean",
+      "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+      "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "PhysProof/Foundations/Convention.lean"
+    ],
+    "validation_receipt": "META/pauli-jordan-causal-support-2026-10-23/validation.json",
+    "validation_receipt_sha256": "cb7179934d0820600667fe03d67fb6cd416790c6031d7c194d5c40b37741ef5c",
+    "grade": "Source review and fixed submission verification. Worker targeted incremental standard-only checks; no new combined build, canonical integration or publication.",
+    "review": "Read full source: reflected translation involution and actual finite propagation earn time support; explicit Lorentz coordinate identity plus actual time slicing earn arbitrary spacelike support; original hsep earns imaginary pairing zero. Nonzero spacelike bump and separately nonzero time kernel controls. Nine guards. Original ScalarField remains foreign-owned and axiomatized."
+  }
+]
