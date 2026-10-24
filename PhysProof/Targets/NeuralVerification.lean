@@ -315,12 +315,12 @@ theorem reluMLP_continuous {n m k : ℕ}
   apply continuous_pi
   intro i
   apply Continuous.add
-  · apply continuous_finset_sum
+  · apply continuous_finsetSum
     intro j _
     apply Continuous.const_mul
     apply relu_continuous.comp
     apply Continuous.add
-    · apply continuous_finset_sum
+    · apply continuous_finsetSum
       intro l _
       exact (continuous_apply l).const_mul _
     · exact continuous_const
