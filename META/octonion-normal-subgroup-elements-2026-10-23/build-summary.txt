@@ -1,0 +1,9 @@
+ℹ [2833/2833] Built PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements (8.7s)
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:91:0: PhysProof.Octonion.exists_cube_root_free_neighborhood : ∃ U ∈ 𝓝 1, ∀ g ∈ U, g ^ 3 = 1 → g = 1
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:92:0: PhysProof.Octonion.exists_small_not_cube_root (N : Subgroup Aut) [ConnectedSpace ↥N] (hN : N ≠ ⊥) {W : Set Aut}
+  (hW : W ∈ 𝓝 1) : ∃ g ∈ N, g ∈ W ∧ g ^ 3 ≠ 1
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:93:0: PhysProof.Octonion.exists_quaternion_preserving_not_cube (N : Subgroup Aut) [N.Normal] [ConnectedSpace ↥N]
+  (hN : N ≠ ⊥) : ∃ g ∈ N, g ^ 3 ≠ 1 ∧ (equiv g) axisI = axisI ∧ ∀ (x : Space), ((equiv g) x).2 = 0 ↔ x.2 = 0
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:129:0: 'PhysProof.Octonion.exists_cube_root_free_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:130:0: 'PhysProof.Octonion.exists_quaternion_preserving_not_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2833 jobs).
