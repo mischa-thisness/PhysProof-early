@@ -149,14 +149,14 @@ noncomputable def sinShear (c : 𝔸) (hc : star c = -c) : PlanarConnectionC1 �
   bd₁ := by
     intro s t
     rw [nnnorm_smul]
-    apply mul_le_of_le_one_left (zero_le _)
+    apply mul_le_of_le_one_left zero_le
     rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one]
     exact Real.abs_sin_le_one t
   bd₂ := by intro _ _; simp
   cont₁ := by
     have : Continuous fun p : ℝ × ℝ => Real.sin p.2 • c :=
       (Real.continuous_sin.comp continuous_snd).smul continuous_const
-    simpa [Function.uncurry] using this
+    convert this using 1 <;> rfl
   cont₂ := continuous_const
   anti₁ := by
     intro s t
@@ -170,7 +170,7 @@ noncomputable def sinShear (c : 𝔸) (hc : star c = -c) : PlanarConnectionC1 �
   contd₂A₁ := by
     have : Continuous fun p : ℝ × ℝ => Real.cos p.2 • c :=
       (Real.continuous_cos.comp continuous_snd).smul continuous_const
-    simpa [Function.uncurry] using this
+    convert this using 1 <;> rfl
 
 /-- **The non-degeneracy witness: the sine shear's field strength at the
 origin is `−c`** — nonzero for `c ≠ 0`, and produced entirely by the

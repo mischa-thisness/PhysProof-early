@@ -149,7 +149,8 @@ theorem matrixLift_mem_unitary_Icc
         ((hasDerivAt_id u).add_const lo).hasDerivWithinAt
       have h3 := h1.scomp u h2 (fun v hv => by
         simp only [mem_Ici] at hv ⊢; linarith)
-      simpa using h3)
+      simp only [Function.comp_def, one_smul] at h3
+      convert h3 using 1 <;> rfl)
     (by simpa using h0)
   intro s hs
   have hu : s - lo ∈ Icc (0 : ℝ) T := by constructor <;> linarith [hs.1, hs.2]

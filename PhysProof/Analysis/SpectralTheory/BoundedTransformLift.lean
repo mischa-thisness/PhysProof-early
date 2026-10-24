@@ -250,14 +250,14 @@ theorem specProj_one_eq_zero :
     RMKSpectral.specProj (boundedTransform T hsa) ({1} : Set ℝ) = 0 := by
   refine RMKSpectral.specProj_singleton_eq_zero_of_no_eigenvector _ 1
     (fun y hy => boundedTransformClm_eq_self_imp_zero hsa ?_)
-  simpa using hy
+  simpa [boundedTransform] using hy
 
 /-- `E_B({−1}) = 0` — `−1` is not an eigenvalue of the bounded transform. -/
 theorem specProj_neg_one_eq_zero :
     RMKSpectral.specProj (boundedTransform T hsa) ({-1} : Set ℝ) = 0 := by
   refine RMKSpectral.specProj_singleton_eq_zero_of_no_eigenvector _ (-1)
     (fun y hy => boundedTransformClm_eq_neg_self_imp_zero hsa ?_)
-  simpa using hy
+  simpa [boundedTransform] using hy
 
 /-- **The junk set carries no spectral mass**: `E_B({t : 1 ≤ |t|}) = 0`.
 
@@ -454,7 +454,7 @@ theorem diagMeasure_gramSqrt (x : H) (g : C_c(ℝ, ℝ)) :
     RMKSpectral.diagMeasure_compl_spectrum B x
   have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
     rw [MeasureTheory.ae_iff]
-    simpa [Set.compl_setOf] using hnull
+    convert hnull using 1 <;> rfl
   filter_upwards [hae] with t ht
   have habs : |t| ≤ 1 := abs_le_one_of_mem_spectrum_boundedTransform hsa ht
   have hrad : 0 ≤ 1 - t * t := by nlinarith [abs_le.mp habs]
@@ -503,7 +503,7 @@ theorem diagMeasure_gramSqrt_withDensity (x : H) :
     RMKSpectral.diagMeasure_compl_spectrum B x
   have hae : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
     rw [MeasureTheory.ae_iff]
-    simpa [Set.compl_setOf] using hnull
+    convert hnull using 1 <;> rfl
   filter_upwards [hae] with t ht
   have habs : |t| ≤ 1 := abs_le_one_of_mem_spectrum_boundedTransform hsa ht
   have hrad : 0 ≤ 1 - t * t := by nlinarith [abs_le.mp habs]
@@ -586,7 +586,7 @@ theorem energy_identity_on_range (y : H) :
   refine MeasureTheory.integral_congr_ae ?_
   have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B y), t ∈ spectrum ℝ B.toClm := by
     rw [MeasureTheory.ae_iff]
-    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B y
+    convert RMKSpectral.diagMeasure_compl_spectrum B y using 1 <;> rfl
   filter_upwards [haesp] with t ht
   have hcut : RMKSpectral.cutoff B t = 1 := RMKSpectral.cutoff_eqOn_spectrum B t ht
   have hval : ((ContinuousMap.id ℝ * ContinuousMap.id ℝ) • RMKSpectral.cutoff B) t
@@ -785,7 +785,7 @@ theorem norm_cfcApply_truncGram_sq (T : UnboundedOperator H)
   refine MeasureTheory.integral_congr_ae ?_
   have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
     rw [MeasureTheory.ae_iff]
-    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B x
+    convert RMKSpectral.diagMeasure_compl_spectrum B x using 1 <;> rfl
   filter_upwards [haesp] with t ht
   have hcut : RMKSpectral.cutoff B t = 1 := RMKSpectral.cutoff_eqOn_spectrum B t ht
   have hval : ((f * f) • RMKSpectral.cutoff B) t
@@ -1004,7 +1004,7 @@ theorem norm_cfcApply_sq (x : H) (g : ℝ → ℝ) (hg : Continuous g) :
   refine MeasureTheory.integral_congr_ae ?_
   have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B x), t ∈ spectrum ℝ B.toClm := by
     rw [MeasureTheory.ae_iff]
-    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B x
+    convert RMKSpectral.diagMeasure_compl_spectrum B x using 1 <;> rfl
   filter_upwards [haesp] with t ht
   have hcut : RMKSpectral.cutoff B t = 1 := RMKSpectral.cutoff_eqOn_spectrum B t ht
   have hval : ((f * f) • RMKSpectral.cutoff B) t
@@ -1173,8 +1173,8 @@ theorem norm_gramSqrt_cfcApply_truncGram_sub_sq (x : H) (n : ℕ) :
     rw [B.cfcApply_sub _ _ hcomp.continuousOn continuousOn_const,
       ContinuousLinearMap.sub_apply, B.cfcApply_one,
       ContinuousLinearMap.one_apply]
-  rw [gramSqrt_cfcApply_truncGram T hsa x n, hdiff,
-    norm_cfcApply_sq T hsa x _ (hcomp.sub continuous_const)]
+  rw [gramSqrt_cfcApply_truncGram T hsa x n, hdiff]
+  exact norm_cfcApply_sq T hsa x _ (hcomp.sub continuous_const)
 
 /-- **The defect integral vanishes.** Every point of the open window is
 eventually exact (§8), the window carries full measure (§3), and on it the
@@ -1600,7 +1600,7 @@ theorem re_inner_gramSqrt_boundedTransform (y : H) :
   have haesp : ∀ᵐ t ∂(RMKSpectral.diagMeasure B' y),
       t ∈ spectrum ℝ B'.toClm := by
     rw [MeasureTheory.ae_iff]
-    simpa [Set.compl_setOf] using RMKSpectral.diagMeasure_compl_spectrum B' y
+    convert RMKSpectral.diagMeasure_compl_spectrum B' y using 1 <;> rfl
   refine MeasureTheory.integral_congr_ae ?_
   filter_upwards [haesp] with t ht
   have hcut : RMKSpectral.cutoff B' t = 1 :=
