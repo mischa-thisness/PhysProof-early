@@ -1,0 +1,17 @@
+# ScalarJointSpectralGap Lean 4.36 compatibility submission
+
+Author: Codex ScalarField compatibility worker. Investigation: `lean436-scalar-joint-gap-port-2026-10-23`; no session or lifecycle ownership.
+
+`PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap` passes on `leanprover/lean4:v4.36.0-rc1`: 18,247 Lake jobs, exit 0, 22.14 seconds. All 912 Lean/config inputs stayed stable during the final run. All eight existing `assert_pure_kernel` guards pass, and the gap theorem prints only `propext`, `Classical.choice`, and `Quot.sound` as its axioms.
+
+The reviewed parent commit is `71174b7b648c2a111abb3ee9d7536d10ed3ff4b8`, containing the previously submitted ScalarField port and its signed ScalarJoint prerequisite. Parent explicitly authorized reuse of the worker's isolated checkout and private preview on the successor branch `codex/lean436-scalar-joint-gap-port-2026-10-23`. The new atomic claim owns only `PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean` and this META directory. The earlier ScalarField branch and registry submission remain preserved.
+
+The fresh unchanged baseline reproduced one direct rewrite failure at line 119, plus the consequent guard failure from unsuccessful elaboration. Lean 4.36's rewrite matching did not identify the zero-particle sector type with its completed-space representation. The fix applies the same `DirectSumBorelPVM.directSum_single` equality with explicit sector family and index, then composes the original zero-projection proof. The final step exposes the definitionally zero sector value and applies the existing `lp.single_zero` theorem. No theorem conclusion, vacuum, threshold, nonzero hypothesis, or physical assumption changes.
+
+All nine declaration headers, eight guards, imports, namespace/option/attribute controls, and zero admission/axiom/native tokens are unchanged. The original source hash is `09aa2f290138e23a4f78866a00498fd15c598cf821f079664ff0136b1723f281`; the validated source hash is `171f415aa283ce616677e31e8d807758d0c473d1033992d65eb87412962699a6`. Independent reviewer `/root/kernel_semantics` reviewed both candidates and the final step, finding no source-review blockers. The failed intermediate run and its review are retained as historical evidence.
+
+The absolute owned `scripts/lake-build.sh` ran from the private `.lake/scalarfield-preview`, with explicit Lean 4.36, `LAKE_NO_EMIT=1`, and no session ID. This reuses the previously authorized frozen trust build21 cache copy; its original provenance receipt remains in `META/lean436-scalarfield-port-2026-10-23/seed-receipt.json`. All 69 project modules in this target's transitive import closure match the owned worker sources exactly. All 10 package checkouts were rechecked clean at their manifest revisions. No other seat or shared cache was modified.
+
+Evidence: [validation.json](validation.json), [build03-port-receipt.json](build03-port-receipt.json), [build03-port.log](build03-port.log), [preservation.json](preservation.json), [project-import-closure.json](project-import-closure.json), [dependency-pins.json](dependency-pins.json), and [final-source-review.json](final-source-review.json).
+
+This establishes incremental local target compilation and the existing pure-kernel guard results. It does not establish a clean full-root build, canonical integration, independent verified-kernel replay, or publication; the parent integrator retains those stages.
