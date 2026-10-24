@@ -1,0 +1,26 @@
+{
+  "source_commit": "61ca103332ff80a90506d3b914e86c0985eed010",
+  "full_builder_report_sha256": "53f6e532eb60e68a8bb96dcd57149923d6441b333caa7d5efcbba5a05265db21",
+  "stage1": {
+    "censusRebuilt": true,
+    "declIndexRebuilt": true,
+    "gitHead": "61ca103332ff80a90506d3b914e86c0985eed010",
+    "ileanMaxMtime": 1792802001.9978356,
+    "leanFiles": 913,
+    "leanMaxMtime": 1792801669.393492,
+    "missingIleans": [],
+    "rootModuleChecked": true,
+    "staleIleans": []
+  },
+  "stage10": {
+    "binBytes": 3395068,
+    "binGzBytes": 789245,
+    "privateNamesMangledForUniqueness": 21,
+    "stringBytes": 1512104,
+    "strings": 29470
+  },
+  "status": "Budget failure after source/census freshness passed",
+  "limit": 786432,
+  "over_by": 2813,
+  "clarification": "The earlier preflight receipt looked for report.bytes, which is absent on a size-gate failure. The actual sizes are in stage10 and the raw log."
+}
