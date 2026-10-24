@@ -1,0 +1,50 @@
+[
+  {
+    "commit": "d612623fc395b06b823b3e4a12d03fe2f21617cf",
+    "signature": "G",
+    "targets": [
+      "SpectralGeneralCaseAudit",
+      "FockCyclicity"
+    ],
+    "logs": [
+      "build07-spectral-audit.log",
+      "build08-fock-cyclic.log"
+    ]
+  },
+  {
+    "commit": "d3fff597f61ecfbe120b1193d84f6c631d217cb8",
+    "signature": "G",
+    "targets": [
+      "BorelPVM4SubspaceInvariance",
+      "FockIsometricIntertwiner"
+    ],
+    "logs": [
+      "build10-followers.log",
+      "build12-intertwiner.log"
+    ],
+    "note": "build10 showed Borel passing while Intertwiner failed; build12 verified final Intertwiner."
+  },
+  {
+    "commit": "78feb4b8f12d405d2a49a4e7b657aa0b48fd238b",
+    "signature": "G",
+    "targets": [
+      "FockStrongContinuity",
+      "FockWeakMixing"
+    ],
+    "logs": [
+      "build15-fock-followers.log"
+    ],
+    "scope": "Source checkpoints; combined original-frontier closure still awaiting SecondQuantization."
+  },
+  {
+    "commit": "6ac9bbdbf3594843aa30d36b91a80686c84138a5",
+    "signature": "G",
+    "targets": [
+      "StonesTheorem"
+    ],
+    "logs": [
+      "build17-stones.log"
+    ],
+    "scope": "Targeted6369-job pass; no new options; combined frontier pending SecondQuantization."
+  }
+]
