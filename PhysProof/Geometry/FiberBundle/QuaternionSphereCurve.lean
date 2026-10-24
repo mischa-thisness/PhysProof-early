@@ -41,7 +41,7 @@ theorem mdifferentiableWithinAt_of_coe {g : ℝ → QuaternionSphere}
     have h : DifferentiableAt ℝ U (stereoToFun (-(v : Quaternion ℝ)) (g t)) :=
       (U.contDiff.differentiable (show (1 : WithTop ℕ∞) ≠ 0 by norm_num)).differentiableAt
     have hc := (h.comp _ (hs.differentiableAt (by decide))).comp_differentiableWithinAt t hg
-    convert hc.mdifferentiableWithinAt using 1
+    convert hc.mdifferentiableWithinAt using 1 <;> rfl
 
 /-- The inclusion of the actual manifold velocity is the proved ambient velocity. -/
 theorem dInclude_mfderivWithin {g : ℝ → QuaternionSphere} {s : Set ℝ} {t : ℝ}
@@ -176,7 +176,8 @@ theorem exists_horizontal {a b : ℝ} (P : SmoothPlanarConnection (Quaternion �
   let k := sphereExtend (Icc a b) g hs
   have hk (t : ℝ) (ht : t ∈ Icc a b) : HasDerivWithinAt (fun r => (k r : Quaternion ℝ))
       (-(P.baseForm (γ.pos t) (γ.vel t) * (k t : Quaternion ℝ))) (Icc a b) t := by
-    simpa only [k, coe_sphereExtend hs ht] using sphereExtend_derivative hs ht (hd t ht)
+    simpa only [k, coe_sphereExtend hs ht, OpenPlanarConnection.along,
+      SmoothPlanarConnection.onDomain] using sphereExtend_derivative hs ht (hd t ht)
   refine ⟨k, ?_, fun t ht => ⟨?_, ?_⟩⟩
   · apply Subtype.ext
     exact (coe_sphereExtend hs ⟨le_rfl, hab.le⟩).trans h0

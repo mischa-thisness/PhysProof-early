@@ -85,8 +85,10 @@ theorem map_bijective [CompleteSpace 𝔸] (p : B.Piece γ c d) : Function.Bijec
 /-- A zero-length chart window is the identity on its actual fibre. -/
 theorem map_refl [CompleteSpace 𝔸] (p : B.Piece γ c c) (z : F (γ.pos c)) : p.map z = z := by
   unfold map
-  rw [OpenPlanarConnection.transport_refl]
-  exact (B.coord p.chart (γ.pos c)).symm_apply_apply z
+  exact (congrArg (B.coord p.chart (γ.pos c)).symm
+    (OpenPlanarConnection.transport_refl (B.connection p.chart)
+      (γ.restrict p.subset) p.contains (B.coord p.chart (γ.pos c) z))).trans
+    ((B.coord p.chart (γ.pos c)).symm_apply_apply z)
 
 /-- On an overlap, separately solved chart ODEs give the same final fibre point.
 This is the local law used by finite assembly, proved from actual derivatives. -/
@@ -106,7 +108,7 @@ theorem map_unique [CompleteSpace 𝔸] (p q : B.Piece γ c d) (z : F (γ.pos c)
   have h := (B.change p.chart q.chart).transport (γ.restrict p.subset)
     p.ordered p.contains q.contains (B.coord p.chart (γ.pos c) z)
   rw [hstart] at h
-  simpa only [map, Equiv.apply_symm_apply] using h.symm
+  simpa only [map, Equiv.apply_symm_apply, IntervalPath.restrict] using h.symm
 
 /-- Splitting inside one chart preserves the fibre map; intermediate coordinate
 conversion cancels, and the ODE split theorem supplies the substantive equality. -/
