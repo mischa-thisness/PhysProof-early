@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.4"
+__version__ = "1.1.5"
 
 import argparse
 import bisect
@@ -202,6 +202,41 @@ def _patl_section_starts(blob: bytes) -> tuple[int, ...]:
     return tuple(sorted({off for off in starts if 0 < off < len(blob)}))
 
 
+def _optional_zopfli_gzip(blob: bytes) -> bytes | None:
+    """Try the optional isolated compressor; accept only one lossless gzip member.
+
+    Installation is explicit (docs/ATLAS-COMPRESSION.md). Never download tools
+    during a build, and retain the existing candidate if this tool is absent,
+    times out, fails, or returns corrupt output.
+    """
+    python = os.environ.get("PHYSPROOF_ATLAS_ZOPFLI_PYTHON") or os.path.join(
+        ROOT, ".venv", "atlas-compression", "bin", "python")
+    if not os.path.isfile(python) or not os.access(python, os.X_OK):
+        return None
+    program = (
+        "import sys,zopfli.gzip; "
+        "sys.stdout.buffer.write(zopfli.gzip.compress(sys.stdin.buffer.read(), "
+        "numiterations=50, blocksplittingmax=0))"
+    )
+    try:
+        proc = subprocess.run([python, "-c", program], input=blob,
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              check=False, timeout=120)
+        packed = proc.stdout
+        if proc.returncode or len(packed) < 18 or packed[:4] != b"\x1f\x8b\x08\x00":
+            log("Optional Zopfli returned no valid gzip stream; retaining existing candidate")
+            return None
+        decoder = zlib.decompressobj(wbits=31)
+        raw = decoder.decompress(packed) + decoder.flush()
+        if not decoder.eof or decoder.unused_data or raw != blob:
+            log("Optional Zopfli failed exact single-member roundtrip; retaining existing candidate")
+            return None
+        return packed[:4] + b"\0" * 4 + packed[8:9] + b"\xff" + packed[10:]
+    except (OSError, subprocess.TimeoutExpired, zlib.error) as exc:
+        log("Optional Zopfli unavailable (%s); retaining existing candidate" % type(exc).__name__)
+        return None
+
+
 def compress_atlas_gzip(blob: bytes) -> bytes:
     """Losslessly pack the full PATL payload without changing its byte budget.
 
@@ -252,6 +287,13 @@ def compress_atlas_gzip(blob: bytes) -> bytes:
                             best = candidate
                 except Exception:
                     pass
+        # Extra optimal parsing is needed only when ordinary candidates miss
+        # the unchanged transport budget. Unlimited block splitting matters
+        # for the graph's many different numeric and UTF-8 columns.
+        if len(best) > GZ_BUDGET:
+            candidate = _optional_zopfli_gzip(blob)
+            if candidate is not None and len(candidate) < len(best):
+                best = candidate
     return best[:9] + b"\xff" + best[10:]
 
 S_MIN = 4.0          # minimum node spacing (world units)

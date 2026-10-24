@@ -1,0 +1,47 @@
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:239:2: 'simp [PiLp.inner_apply, Fin.sum_univ_succ, massShellCoordinates, massShellEmbed]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:240:2: 'change onShellEnergy m hm p * t = t * onShellEnergy m hm p' uses '⊢'!
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:277:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  timePhase m hm t p *
+    ∫ (a : Momentum), Complex.exp (↑(2 * Real.pi * inner ℝ a p) * Complex.I) * ↑((splitTest f) (t, a)) ∂?m.516
+in the target expression
+  ∫ (y : Momentum), H (t, y) =
+    timePhase m hm (t, p).1 (t, p).2 *
+      ∫ (x : Momentum), Complex.exp (↑(2 * Real.pi * inner ℝ x p) * Complex.I) * ↑((splitTest f) (t, x))
+
+case h.h
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+p : Momentum
+H : ℝ × Momentum → ℂ :=
+  fun z ↦ Complex.exp (↑(2 * Real.pi * (z.1 * onShellEnergy m hm p + inner ℝ z.2 p)) * Complex.I) * ↑((splitTest f) z)
+hphase : Continuous fun z ↦ Complex.exp (↑(2 * Real.pi * (z.1 * onShellEnergy m hm p + inner ℝ z.2 p)) * Complex.I)
+hF : Integrable (fun z ↦ ↑((splitTest f) z)) volume
+hH : Integrable H (volume.prod volume)
+hsplit : massShellRestrictionFn m hm f p = ∫ (z : ℝ × Momentum), H z
+t : ℝ
+⊢ ∫ (y : Momentum), H (t, y) =
+    timePhase m hm (t, p).1 (t, p).2 *
+      ∫ (x : Momentum), Complex.exp (↑(2 * Real.pi * inner ℝ x p) * Complex.I) * ↑((splitTest f) (t, x))
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:315:0: PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le (F : SplitSchwartz) (t : ℝ) (k n : ℕ) :
+  (1 + t ^ 2) * (SchwartzMap.seminorm ℝ k n) ((sliceProduct t) F) ≤
+    (SchwartzMap.seminorm ℝ k n) F + (SchwartzMap.seminorm ℝ (k + 2) n) F
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:316:0: PhysProof.PauliJordan.oscillatorySlice_integrable (m : ℝ) (hm : 0 < m) (F : SplitSchwartz) :
+  Integrable (oscillatorySlice m hm F) (volume.prod (massShellMeasure m hm))
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:317:0: PhysProof.PauliJordan.distribution_eq_integral_timeKernel (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+  (distribution m hm) f = ∫ (t : ℝ), (timeKernel m hm t) (spatialSlice f t)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:329:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.restriction_eq_integral_oscillatorySlice' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:330:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.positiveFrequency_eq_integral_timePhaseIntegral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:331:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:333:0: 'PhysProof.PauliJordan.weighted_sliceProduct_seminorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:334:0: 'PhysProof.PauliJordan.oscillatorySlice_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean:335:0: 'PhysProof.PauliJordan.distribution_eq_integral_timeKernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing
+error: build failed

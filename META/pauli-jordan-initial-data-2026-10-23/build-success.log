@@ -1,0 +1,8 @@
+ℹ [8345/8345] Built PhysProof.Physics.QFT.FreeField.PauliJordanInitialData (8.8s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:253:0: PhysProof.PauliJordan.timeKernel (m : ℝ) (hm : 0 < m) (t : ℝ) : SpatialSchwartz →L[ℝ] ℝ
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:254:0: PhysProof.PauliJordan.hasDerivAt_timeKernel_zero (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
+  HasDerivAt (fun t ↦ (timeKernel m hm t) h) (2 * Real.pi * h 0) 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:268:0: 'PhysProof.PauliJordan.timeKernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:269:0: 'PhysProof.PauliJordan.hasDerivAt_timeKernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:270:0: 'PhysProof.PauliJordan.timeKernel_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8345 jobs).

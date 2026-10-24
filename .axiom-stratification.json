@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T23:04:54.030356+00:00",
+  "generated": "2026-10-23T23:58:59.464812+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -158,15 +158,6 @@
       "name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1849,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "spectralPVM_exists_axiom",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 561,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -1069,7 +1060,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1094,7 +1084,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1345,7 +1334,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1370,7 +1358,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1395,7 +1382,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1420,7 +1406,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1477,7 +1462,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1550,7 +1534,6 @@
         "cubitt_perez_wolf_encoding_halting",
         "gribov_no_global_gauge_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -1624,7 +1607,6 @@
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
-        "spectralPVM_exists_axiom",
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
@@ -2283,14 +2265,6 @@
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting"
-      ]
-    },
-    {
-      "node_id": "pvm_bridge",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "spectralPVM_exists_axiom"
       ]
     },
     {
@@ -3459,6 +3433,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "finite_spatial_poisson_sampling",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "fock",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4377,6 +4357,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "poisson_region_count",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "poly_time",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4420,6 +4406,12 @@
     },
     {
       "node_id": "proof_pipeline",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "pvm_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5182,18 +5174,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 105,
+    "total_axioms": 104,
     "by_level": {
-      "2": 24,
+      "2": 23,
       "3": 13,
       "4": 67,
       "5": 1
     },
     "avg_trust_level": 1.69,
     "avg_node_trust_level": 1.69,
-    "avg_axiom_level": 3.43,
-    "nodes_total": 580,
-    "nodes_at_level_0_1": 464,
+    "avg_axiom_level": 3.44,
+    "nodes_total": 582,
+    "nodes_at_level_0_1": 467,
     "nodes_at_level_3_plus": 92,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []

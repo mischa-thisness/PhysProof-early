@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "3ec0cd36-4e6a-41e3-9cd8-3269d7c4fcd2",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1014",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "kind": "decision",
+  "decision_id": "s1014-poisson-noncollision-and-consistency",
+  "text": "Establish almost-sure noncollision under explicit zero-singleton-mass and measurable-diagonal hypotheses, then construct compatible finite-region laws on increasing spacetime regions. Keep multiplicity valid in the current general measurable model.",
+  "status": "open",
+  "falsifier": "A placement measure with atoms produces collisions, or a proposed restriction law changes the underlying intensity measure or silently assumes a geometric measure missing from the current manifold structure.",
+  "evidence": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+      "label": "Actual finite counting-measure law"
+    },
+    {
+      "path": "META/poisson-counting-measure-2026-10-23/report.md",
+      "label": "Scope and missing hypotheses"
+    }
+  ],
+  "recorded_at": "2026-10-24T00:56:25.107337Z"
+}

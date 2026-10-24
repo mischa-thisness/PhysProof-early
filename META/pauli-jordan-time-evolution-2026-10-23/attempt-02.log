@@ -1,0 +1,46 @@
+✖ [8347/8347] Building PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution (41s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean -o /home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.olean -i /home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.ilean -c /home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.c --setup /home/mischa/.codex/worktrees/pauli-jordan-time-evolution/PhysProof/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.setup.json --json
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:194:13: unsolved goals
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+p : Momentum
+hnorm : ‖p‖ ^ 2 = ∑ i, p.ofLp i ^ 2
+hdisp : onShellEnergy m hm p ^ 2 = p.ofLp 0 ^ 2 + p.ofLp 1 ^ 2 + p.ofLp 2 ^ 2 + m ^ 2
+hdispC : ↑(onShellEnergy m hm p) ^ 2 = ↑(p.ofLp 0) ^ 2 + ↑(p.ofLp 1) ^ 2 + ↑(p.ofLp 2) ^ 2 + ↑m ^ 2
+⊢ -(↑Real.pi ^ 2 * ↑(p.ofLp 0) ^ 2 * (spatialInverseFourier h) p * 4) -
+          ↑Real.pi ^ 2 * ↑(p.ofLp 1) ^ 2 * (spatialInverseFourier h) p * 4 -
+        ↑Real.pi ^ 2 * ↑(p.ofLp 2) ^ 2 * (spatialInverseFourier h) p * 4 -
+      ↑Real.pi ^ 2 * ↑m ^ 2 * (spatialInverseFourier h) p * 4 =
+    -(↑Real.pi ^ 2 * ↑(p.ofLp 0) ^ 2 * (spatialInverseFourier h) p * 4) +
+          -(↑Real.pi ^ 2 * ↑(p.ofLp 1) ^ 2 * (spatialInverseFourier h) p * 4) +
+        -(↑Real.pi ^ 2 * ↑(p.ofLp 2) ^ 2 * (spatialInverseFourier h) p * 4) -
+      (Real.pi ^ 2 * m ^ 2 * 4) • (spatialInverseFourier h) p
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:188:4: This simp argument is unused:
+  Complex.real_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [timeMultiplier_apply, spatialGenerator, ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply, map_sub, map_smul,
+      spatialLaplacian_eq_sum, Fin.sum_univ_three, map_add, SchwartzMap.sub_apply,
+      SchwartzMap.add_apply, SchwartzMap.smul_apply, spatialInverseFourier_coordinateDeriv,̵
+  ̵ ̵ ̵ ̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵r̵e̵a̵l̵_̵s̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:240:0: PhysProof.PauliJordan.hasDerivAt_timeKernel (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ) :
+  HasDerivAt (fun s ↦ (timeKernel m hm s) h) ((timeVelocity m hm t) h) t
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:241:0: PhysProof.PauliJordan.hasDerivAt_timeVelocity_spatialGenerator (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ) :
+  HasDerivAt (fun s ↦ (timeVelocity m hm s) h) ((timeKernel m hm t) ((spatialGenerator m) h)) t
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:254:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.timeMultiplier_twice_spatialInverseFourier' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:255:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.timeAcceleration_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:256:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.hasDerivAt_timeVelocity_spatialGenerator' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:261:0: 'PhysProof.PauliJordan.hasDerivAt_timeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:262:0: 'PhysProof.PauliJordan.hasDerivAt_timeVelocity_spatialGenerator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:263:0: 'PhysProof.PauliJordan.timeVelocity_zero_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution
+error: build failed

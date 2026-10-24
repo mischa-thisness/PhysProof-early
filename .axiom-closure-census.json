@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-23T21:25:32.798099+00:00",
- "lean_max_mtime": 1792790398.2494233,
- "scanned": 41900,
- "pure": 41418,
- "impure_count": 482,
+ "generated": "2026-10-24T00:03:34.201813+00:00",
+ "lean_max_mtime": 1792799450.1273105,
+ "scanned": 42029,
+ "pure": 41552,
+ "impure_count": 477,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2079,12 +2079,6 @@
     "PhysProof.compact_simple_classification"
    ]
   },
-  "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom_yields_false": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
-   ]
-  },
   "PhysProof.constructive_yang_mills_existence_axiom": {
    "module": "PhysProof.Targets.YangMillsMassGap",
    "axioms": [
@@ -2822,12 +2816,6 @@
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
    ]
   },
-  "PhysProof.spectralPVM": {
-   "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
-   ]
-  },
   "PhysProof.spectral_gap_halting_reduction_unconditional": {
    "module": "PhysProof.Targets.SpectralGapUndecidability",
    "axioms": [
@@ -2986,24 +2974,6 @@
    "module": "PhysProof.Algebra.LieGroup.Representations",
    "axioms": [
     "PhysProof.LieGroupRepIsSmooth.placeholder"
-   ]
-  },
-  "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists": {
-   "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
-   ]
-  },
-  "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom": {
-   "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
-   ]
-  },
-  "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM": {
-   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-   "axioms": [
-    "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom"
    ]
   },
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_nonzero_tail": {
@@ -4040,13 +4010,6 @@
    "PhysProof.jost_cpt_theorem",
    "PhysProof.wightman_reconstruction_antiunitary_axiom"
   ],
-  "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom": [
-   "PhysProof.constructSpectralPVM_domain_scalarMeasure_axiom_yields_false",
-   "PhysProof.spectralPVM",
-   "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists",
-   "_private.PhysProof.Analysis.SpectralTheory.PVMBridge.0.PhysProof.spectralPVM_exists_axiom",
-   "_private.PhysProof.Analysis.UnboundedOperator.SpectralTheorem.0.PhysProof.constructSpectralPVM"
-  ],
   "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [
    "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
    "PhysProof.ConstructorTheory.classicalMedium",
@@ -4459,7 +4422,15 @@
    "impure": 0
   },
   "PhysProof.Algebra.LieGroup.OctonionAutomorphism": {
-   "pure": 47,
+   "pure": 61,
+   "impure": 0
+  },
+  "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS": {
+   "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm": {
+   "pure": 11,
    "impure": 0
   },
   "PhysProof.Algebra.LieGroup.Representations": {
@@ -4896,7 +4867,7 @@
   },
   "PhysProof.Analysis.SpectralTheory.PVMBridge": {
    "pure": 110,
-   "impure": 3
+   "impure": 0
   },
   "PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction": {
    "pure": 221,
@@ -5100,7 +5071,7 @@
   },
   "PhysProof.Analysis.UnboundedOperator.SpectralTheorem": {
    "pure": 76,
-   "impure": 2
+   "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.Spectrum": {
    "pure": 31,
@@ -5949,6 +5920,14 @@
   "PhysProof.Foundations.Pregeometry.FaithfulEmbedding": {
    "pure": 68,
    "impure": 6
+  },
+  "PhysProof.Foundations.Pregeometry.PoissonCount": {
+   "pure": 22,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Pregeometry.PoissonSpatial": {
+   "pure": 29,
+   "impure": 0
   },
   "PhysProof.Foundations.Pregeometry.ReggeCalculus": {
    "pure": 58,
@@ -6910,6 +6889,14 @@
    "pure": 34,
    "impure": 0
   },
+  "PhysProof.Physics.QFT.FreeField.PauliJordan": {
+   "pure": 45,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation": {
+   "pure": 11,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": {
    "pure": 11,
    "impure": 0
@@ -6923,7 +6910,7 @@
    "impure": 6
   },
   "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect": {
-   "pure": 61,
+   "pure": 60,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction": {
@@ -8023,5 +8010,5 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1792790582.1620448
+ "olean_max_mtime": 1792799471.1550205
 }

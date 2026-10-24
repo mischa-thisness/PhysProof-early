@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "task": "poisson-noncollision-2026-10-23",
+  "author": "Codex Poisson noncollision worker",
+  "session": 1014,
+  "base_commit": "5a596f93d1aa4e1102098f280af3a4716b40e082",
+  "dependency_task": [
+    "poisson-counting-measure-2026-10-23"
+  ],
+  "branch": "codex/poisson-noncollision-2026-10-23",
+  "validated_at": "2026-10-24T01:19:01.789135+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+  "source_sha256": "6561dec4f2fe9050ffeb44c07c2a74d92706959b275b18a24c8eb08d833d5c16",
+  "source_git_blob": "23ee08647a343747910b278c3fb1819cee18495d",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "mathlib_head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson noncollision worker' PHYSPROOF_INVESTIGATION_ID=poisson-noncollision-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+  "exit_code": 0,
+  "jobs": 2856,
+  "new_module_seconds": 6.5,
+  "new_module_warnings": 0,
+  "raw_log": "/home/mischa/.codex/worktrees/poisson-noncollision/build-03.log",
+  "raw_log_sha256": "091322eeb1c6e5c7481d191d0fe988a40b4ef743d69d7f32ad608f7be2573e43",
+  "pure_kernel_assertions": [
+    "positions_ae_ne",
+    "placementLaw_ae_injective",
+    "spatialLaw_ae_noCollisions",
+    "sampleCountingMeasure_singleton_le_one_of_injective",
+    "spatialLaw_ae_simple",
+    "probability_two_distinct",
+    "unitInterval_two_distinct_pos"
+  ],
+  "printed_axioms": {
+    "spatialLaw_ae_noCollisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spatialLaw_ae_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unitInterval_two_distinct_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069"
+  },
+  "honesty_scans": {
+    "count": 9,
+    "scope": "one new source file, copied byte-for-byte into private external scan directory",
+    "findings": 0,
+    "receipt": "META/poisson-noncollision-2026-10-23/honesty.json"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-noncollision/build-01.log",
+      "sha256": "364398c3111f102cfc5793c9fc8572a3c984a1bfe872687ada8e8e15aa86a927",
+      "note": "Pair map predicate needed explicit type; event-set equality needed proposition extensionality."
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-noncollision/build-02.log",
+      "sha256": "f59025bf15469d61287fd464627b94d443ba410bd36ce881604f611afd745eca",
+      "note": "All noncollision and simplicity proofs passed; event equality still needed propext."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-noncollision/build-03.log",
+      "sha256": "091322eeb1c6e5c7481d191d0fe988a40b4ef743d69d7f32ad608f7be2573e43",
+      "note": "Final source passes all seven standard-only guards with no warnings."
+    }
+  ],
+  "limits": [
+    "Targeted incremental local build from private reflink cache, not independent clean replay.",
+    "MeasurableEq X, probability \u03bc, and NoAtoms \u03bc are explicit; no atomless conclusion for atomic placement.",
+    "Global simplicity is proved on the actual sample space, not by an unproved measurable-predicate pushforward on arbitrary FiniteMeasure X.",
+    "No existing axiom retired; six predecessor sources preserved. Infinite-volume consistency, Lorentz covariance and geometric measure bridge remain separate.",
+    "No root import edit, global lifecycle, full integration build or publication. Submission is held for a later integration batch."
+  ]
+}

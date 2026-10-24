@@ -1,0 +1,11 @@
+ℹ [8347/8347] Built PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution (10s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:252:0: PhysProof.PauliJordan.hasDerivAt_timeKernel (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ) :
+  HasDerivAt (fun s ↦ (timeKernel m hm s) h) ((timeVelocity m hm t) h) t
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:253:0: PhysProof.PauliJordan.hasDerivAt_timeVelocity_spatialGenerator (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ) :
+  HasDerivAt (fun s ↦ (timeVelocity m hm s) h) ((timeKernel m hm t) ((spatialGenerator m) h)) t
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:274:0: 'PhysProof.PauliJordan.hasDerivAt_timeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:275:0: 'PhysProof.PauliJordan.hasDerivAt_timeVelocity_spatialGenerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean:276:0: 'PhysProof.PauliJordan.timeVelocity_zero_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8347 jobs).

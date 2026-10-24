@@ -1,0 +1,3 @@
+Attempt1: Quaternion normalization compiled. Exchange linearity needed ring for negated-coordinate additive commutativity; fixing-I evaluation needed an explicit zero-quaternion reflexivity step.
+Attempt2: Actual normalization algebra elaborated. Four residual simp/elaboration issues: unitQuaternionAut axis lemma expanded too early; congrArg projection needed explicit beta-reduced change before rewriting; normSq preservation needed explicit rewriting before unfolding the norm definition at two sites.
+Attempt3: Full leaf passed2347 jobs in4.8 seconds, no warnings. All8 pure-kernel guards passed; joined_one_aut and aut_connected print only standard axioms.

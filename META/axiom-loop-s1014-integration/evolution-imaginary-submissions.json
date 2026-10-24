@@ -1,0 +1,64 @@
+{
+  "reviewed_at": "2026-10-24T00:53:55.124510+00:00",
+  "submissions": [
+    {
+      "task": "octonion-imaginary-action-2026-10-23",
+      "head": "2efd79cd77fbe4bc8f725ef44ca63016d7110b00",
+      "base": "49e5d5ad80fba15a5c1fc8b685326c6282f23193",
+      "branch": "codex/octonion-imaginary-action-2026-10-23",
+      "session_id": "1014",
+      "dependencies": [
+        "octonion-generation-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "fc3babefbd159828308160369178445fc1a00069",
+          "head": "2efd79cd77fbe4bc8f725ef44ca63016d7110b00",
+          "path": "META/octonion-imaginary-action-2026-10-23/validation.json",
+          "sha256": "0dd73389931198b4ec98e82b6d1d1e305cf954b99ca6be971bf52bd2f6cb7323"
+        }
+      ],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "changed_paths": [
+        "A\tMETA/octonion-imaginary-action-2026-10-23/build-summary.txt",
+        "A\tMETA/octonion-imaginary-action-2026-10-23/diagnostics.txt",
+        "A\tMETA/octonion-imaginary-action-2026-10-23/report.md",
+        "A\tMETA/octonion-imaginary-action-2026-10-23/validation.json",
+        "A\tPhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean"
+      ],
+      "source_review": "Integrator read entire fixed new Lean leaf; no changed predecessor statement, no circular import, meaningful controls retained; targeted standard-only closure reviewed."
+    },
+    {
+      "task": "pauli-jordan-time-evolution-2026-10-23",
+      "head": "8f69c207178541394bc60b98ba3f64e620066156",
+      "base": "ea2d7a8e1ca639421caa136d865b08b27a2df34f",
+      "branch": "codex/pauli-jordan-time-evolution-2026-10-23",
+      "session_id": "1014",
+      "dependencies": [
+        "pauli-jordan-time-slicing-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "69961e1ef6f343acc4f70966dadf7372855fa24d",
+          "head": "8f69c207178541394bc60b98ba3f64e620066156",
+          "path": "META/pauli-jordan-time-evolution-2026-10-23/validation.md",
+          "sha256": "e8ab51addbf602f2a610ecc8a369650b27d725bd9e29b9e9d694682cd1bd246c"
+        }
+      ],
+      "signature": "G BF1D15B97643FB92777EABF40603BC876BB7E4B0",
+      "changed_paths": [
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/attempt-01.log",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/attempt-02.log",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/attempts.json",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/build-success.log",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/honesty-checks.json",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/reflection.md",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/report.md",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/validation.json",
+        "A\tMETA/pauli-jordan-time-evolution-2026-10-23/validation.md",
+        "A\tPhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean"
+      ],
+      "source_review": "Integrator read entire fixed new Lean leaf; no changed predecessor statement, no circular import, meaningful controls retained; targeted standard-only closure reviewed."
+    }
+  ]
+}

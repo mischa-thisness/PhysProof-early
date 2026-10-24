@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-24T00:33:22.000183+00:00",
+  "source_commit": "61ca103332ff80a90506d3b914e86c0985eed010",
+  "verified_full_build": {
+    "command": "bash scripts/lake-build.sh",
+    "stage": "private incremental combined full build",
+    "started": "2026-10-24T00:29:44.389289+00:00",
+    "seconds": 111.14,
+    "exit_code": 0,
+    "source_commit": "61ca103332ff80a90506d3b914e86c0985eed010",
+    "source_listing_sha256": "2f5e27d98d6845df71bd84511a2c2632711e58262f8a9fdeda9376e744c9e2fa",
+    "source_stable": true,
+    "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/combined-full1014.log",
+    "log_sha256": "89771800ddc38dac09394083ef7d6b52a1e3b14e843db30793d3090b2b237dc1",
+    "lean_threads": 2,
+    "independent_clean_replay": false
+  },
+  "count": 804,
+  "method": "Re-materialize byte-identical cached ilean files with cp --reflink=always after source-stable full wrapper success; no recompilation claim. New worktree checkout mtimes had exceeded cached artifact mtimes.",
+  "file_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/integration1014-cache-materialization-files.json",
+  "file_receipt_sha256": "e64ab1e785049fe3953e63c0d37f5c80e59d1b1ab1bff0774faa049db0929274",
+  "independent_replay": false
+}

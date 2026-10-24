@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-10-24T00:14:15.402798+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": null,
+  "task": "pauli-jordan-initial-data-2026-10-23",
+  "base_commit": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "branch": "codex/pauli-jordan-initial-data-2026-10-23",
+  "worktree": "/home/mischa/.codex/worktrees/pauli-jordan-initial-data/PhysProof",
+  "module": "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+  "source_sha256": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+  "command": "env -u PHYSPROOF_SESSION_ID PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=pauli-jordan-initial-data-2026-10-23 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 LEAN_NUM_THREADS=2 LAKE_BUILD_LOG=/home/mischa/.codex/pauli-jordan-initial-data-attempts/attempt-03.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PauliJordanInitialData",
+  "exit_code": 0,
+  "jobs": 8345,
+  "new_module_seconds": 8.8,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a"
+  },
+  "raw_log_path": "/home/mischa/.codex/pauli-jordan-initial-data-attempts/attempt-03.log",
+  "raw_log_sha256": "e22fc6e19bd55c644273655b6072e5c99d2424fd8e60a352c3d38e44da6520b0",
+  "compact_diagnostics": "META/pauli-jordan-initial-data-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 9,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "timeKernel_zero",
+    "hasDerivAt_timeKernel_zero",
+    "timeKernel_nonzero"
+  ],
+  "olean_sha256": "de498f16782bcbdfee047089bf4f7fdf4a6048feff5d8231975a7c56e362c63c",
+  "limits": [
+    "Targeted incremental wrapper build with private writable cache. No full-project build or independent kernel replay claimed.",
+    "No original axiom retired. Testwise initial conditions do not alone prove causal support or identify the time integral with the existing 4D distribution.",
+    "Session unassigned; no canonical emission, lifecycle, main integration, or publication performed by worker."
+  ]
+}

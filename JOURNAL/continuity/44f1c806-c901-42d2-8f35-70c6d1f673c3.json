@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "44f1c806-c901-42d2-8f35-70c6d1f673c3",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1014",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "kind": "decision",
+  "decision_id": "s1014-pauli-jordan-classical-solution",
+  "text": "Can the actual reflected translation h(x-y) identify the time kernel with a jointly smooth classical Klein-Gordon solution, using the pushforward mass-shell Fourier integral and proved weighted moments, with initial velocity2πh(x)? This would make the finite-propagation step available without assuming classical regularity.",
+  "status": "open",
+  "falsifier": "The reflection or positive-phase Fourier normalization gives different initial data, or the required moments do not follow for arbitrary Schwartz tests.",
+  "evidence": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+      "label": "Established initial data"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean",
+      "label": "Actual distribution/time-slice identity"
+    }
+  ],
+  "recorded_at": "2026-10-24T00:56:24.693803Z"
+}
