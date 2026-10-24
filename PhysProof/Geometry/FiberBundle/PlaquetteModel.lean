@@ -208,7 +208,7 @@ theorem sqUB_small {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ ε : ℝ, 0 ≤ ε → ε ≤ δ → ‖P.sqU ε + P.sqB ε‖ ≤ η * ε := by
   have hcont : Continuous (Function.uncurry (fun a t => P.A₁ t a)) := by
     have h := P.cont₁.comp continuous_swap
-    simpa [Function.uncurry, Function.comp] using h
+    convert h using 1 <;> rfl
   obtain ⟨δ, hδ, hcon⟩ :=
     edge_concentrates (g := fun a t => P.A₁ t a) hcont (half_pos hη)
   refine ⟨δ, hδ, fun ε hε0 hεδ => ?_⟩
@@ -231,19 +231,19 @@ theorem sq_firstOrder_sum (ε : ℝ) :
   have c1 : Continuous fun σ : ℝ => P.A₁ σ ε := by
     have h := P.cont₁.comp
       (continuous_id.prodMk (continuous_const : Continuous fun _ : ℝ => ε))
-    simpa [Function.uncurry] using h
+    convert h using 1 <;> rfl
   have c2 : Continuous fun σ : ℝ => P.A₁ σ 0 := by
     have h := P.cont₁.comp
       (continuous_id.prodMk (continuous_const : Continuous fun _ : ℝ => (0 : ℝ)))
-    simpa [Function.uncurry] using h
+    convert h using 1 <;> rfl
   have c3 : Continuous fun τ : ℝ => P.A₂ ε τ := by
     have h := P.cont₂.comp
       ((continuous_const : Continuous fun _ : ℝ => ε).prodMk continuous_id)
-    simpa [Function.uncurry] using h
+    convert h using 1 <;> rfl
   have c4 : Continuous fun τ : ℝ => P.A₂ 0 τ := by
     have h := P.cont₂.comp
       ((continuous_const : Continuous fun _ : ℝ => (0 : ℝ)).prodMk continuous_id)
-    simpa [Function.uncurry] using h
+    convert h using 1 <;> rfl
   rw [PlanarConnection.firstOrderTerm,
     intervalIntegral.integral_sub (c1.intervalIntegrable 0 ε)
       (c2.intervalIntegrable 0 ε),

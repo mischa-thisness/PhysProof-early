@@ -198,7 +198,7 @@ theorem isWalk_reverseWalk {d L : ℕ} {l : List (Edge d L × Bool)}
   | cons e t ih =>
       have ht : IsWalk (reverseWalk t) b (edgeTgt e) := ih h.2
       have hlast : IsWalk [((e.1, !e.2) : Edge d L × Bool)] (edgeTgt e) a :=
-        ⟨by simp, by simpa using h.1⟩
+        ⟨by simp, by simpa only [IsWalk, edgeTgt_flip] using h.1⟩
       simpa [reverseWalk, List.reverse_append] using isWalk_append ht hlast
 
 /-- A straight run of `n` links from `x` in direction `μ`, all forward. -/

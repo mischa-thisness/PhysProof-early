@@ -76,7 +76,7 @@ theorem continuous_activationWeight (P : Finset (Fin 4 → E × Bool))
     Continuous (activationWeight (N := N) P β A) := by
   unfold activationWeight
   apply continuous_const.mul
-  apply continuous_finset_prod
+  apply continuous_finsetProd
   intro p _
   unfold activity
   exact (Real.continuous_exp.comp
@@ -150,7 +150,8 @@ theorem activatedJointUnnormalized_fst (P : Finset (Fin 4 → E × Bool))
 theorem activatedJoint_fst (P : Finset (Fin 4 → E × Bool))
     {β : ℝ} (hβ : 0 ≤ β) :
     (activatedJoint (N := N) P β).map Prod.fst = wilsonGibbs P β := by
-  rw [activatedJoint, Measure.map_smul, activatedJointUnnormalized_fst P hβ]
+  rw [activatedJoint, Measure.map_smul _ measurable_fst.aemeasurable,
+    activatedJointUnnormalized_fst P hβ]
   rfl
 
 /-- The unnormalized joint mass is the positive Wilson partition function. -/
@@ -160,7 +161,6 @@ theorem activatedJointUnnormalized_univ (P : Finset (Fin 4 → E × Bool))
       ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β) := by
   have hm := congrArg (fun μ : Measure (ConfigSpace N E) => μ Set.univ)
     (activatedJointUnnormalized_fst (N := N) P hβ)
-  dsimp only at hm
   rw [Measure.map_apply measurable_fst MeasurableSet.univ, Set.preimage_univ] at hm
   rw [hm, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ]
   exact (ofReal_integral_eq_lintegral_ofReal
@@ -221,6 +221,7 @@ theorem activationWeight_zero (P : Finset (Fin 4 → E × Bool))
   classical
   by_cases h : A = emptyActivation P
   · subst A
+    rw [if_pos rfl]
     simp [activationWeight, emptyActivation]
   · have hne : A.val ≠ ∅ := by
       intro he

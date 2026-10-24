@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-10-24T01:31:14.575902+00:00",
+  "authorization": "Direct user reply in this upgrade chat: Recover both reservations and apply the three fixes. Recovery limited to s1011-val-metrology-w33 and s1011-val-casimir-w33; no canonical integrator takeover.",
+  "tasks": [
+    {
+      "task": "s1011-val-casimir-w33",
+      "state": "active",
+      "owner": "Gemini 4 Argon",
+      "stale": true,
+      "worktree": "/home/mischa/projects/PhysProof/.worktrees/s1011-val-casimir-w33",
+      "branch": "gemini/s1011-val-casimir-w33",
+      "scopes": [
+        "PhysProof/Validation/CognitiveArchitectureTest.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+        "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean"
+      ],
+      "base": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "worktree_exists": false,
+      "local_branch_exists": false
+    },
+    {
+      "task": "s1011-val-metrology-w33",
+      "state": "active",
+      "owner": "Gemini 4 Argon",
+      "stale": true,
+      "worktree": "/home/mischa/projects/PhysProof/.worktrees/s1011-val-metrology-w33",
+      "branch": "gemini/s1011-val-metrology-w33",
+      "scopes": [
+        "PhysProof/Validation/LandauerTest.lean",
+        "PhysProof/Validation/LanguageOfThoughtTest.lean",
+        "PhysProof/Validation/Math2Test.lean",
+        "PhysProof/Validation/MetrologyConfidenceBridge.lean",
+        "PhysProof/Validation/MetrologyDetectionBridge.lean",
+        "PhysProof/Validation/MetrologyEstimatorBridge.lean",
+        "PhysProof/Validation/MetrologyOptimalPhaseBridge.lean",
+        "PhysProof/Validation/MetrologySensitivityBridge.lean"
+      ],
+      "base": "5237f6af1082f681ca98496b706cb9910ca02af7",
+      "worktree_exists": false,
+      "local_branch_exists": false
+    }
+  ],
+  "action": "release only these unavailable-owner reservations; preserve history and all Git objects; claim only four necessary upgrade paths",
+  "additional_upgrade_dependency": "CasimirPotentialBridge has a passing one-line compatibility fix under the same recovered Casimir reservation; included under the user-approved Lean upgrade scope."
+}

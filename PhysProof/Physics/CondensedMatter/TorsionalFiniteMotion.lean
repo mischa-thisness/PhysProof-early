@@ -137,16 +137,17 @@ theorem quadratic_force_derivative (F0 g q z s : ℝ) :
   have h := (((hasDerivAt_id s).sub_const z).const_mul g).const_add F0
   have hq := ((((hasDerivAt_id s).sub_const z).pow 2).const_mul q).div_const 2
   convert h.add hq using 1
-  simp
-  ring
+  · rfl
+  · simp
+    ring
 
 theorem quadratic_curvature (F0 g q z s : ℝ) :
     deriv (deriv (quadraticForce F0 g q z)) s = q := by
   have he : deriv (quadraticForce F0 g q z) = fun t => g+q*(t-z) :=
     funext (fun t => (quadratic_force_derivative F0 g q z t).deriv)
   rw [he]
-  convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1
-  simp
+  convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1 <;>
+    first | rfl | simp
 
 theorem quadratic_regularity (F0 g q z : ℝ) : ContDiff ℝ 2 (quadraticForce F0 g q z) := by
   unfold quadraticForce

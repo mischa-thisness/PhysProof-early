@@ -104,10 +104,10 @@ lemma integrated_potential_stability {N M : ℕ} {Z : ℝ} (hZ : 0 ≤ Z) (hM : 
     · simpa only [h, ite_true] using hrep i j h.ne'
     · simp only [h, ite_false]; exact integrable_zero _ ℝ volume
   have hp := integral_mono_ae
-    (((integrable_finset_sum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ))).sub
+    (((integrable_finsetSum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ))).sub
       (hf.norm.integrable_sq.const_mul (2 * Z ^ 2 * M)))
-    (((integrable_finset_sum _ fun i _ => hnu i).const_mul (-Z)).add
-      (integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ => hpair i j))
+    (((integrable_finsetSum _ fun i _ => hnu i).const_mul (-Z)).add
+      (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hpair i j))
     (show ∀ᵐ x : Configuration N,
       -(1 / 8 : ℝ) * (∑ i, ‖f x‖ ^ 2 / ‖x i‖ ^ 2) - 2 * Z ^ 2 * M * ‖f x‖ ^ 2 ≤
         -Z * (∑ i, ‖f x‖ ^ 2 / ‖x i‖) +
@@ -120,14 +120,14 @@ lemma integrated_potential_stability {N M : ℕ} {Z : ℝ} (hZ : 0 ≤ Z) (hM : 
       simpa only [Finset.mul_sum, div_eq_mul_inv, one_mul, mul_assoc, mul_left_comm, mul_comm] using hh)
   simp only [Pi.sub_apply, Pi.add_apply] at hp
   rw [integral_sub
-    ((integrable_finset_sum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ)))
+    ((integrable_finsetSum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ)))
     (hf.norm.integrable_sq.const_mul (2 * Z ^ 2 * M)),
-    integral_add ((integrable_finset_sum _ fun i _ => hnu i).const_mul (-Z))
-    (integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ => hpair i j)] at hp
+    integral_add ((integrable_finsetSum _ fun i _ => hnu i).const_mul (-Z))
+    (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hpair i j)] at hp
   simp only [integral_const_mul] at hp
-  rw [integral_finset_sum _ (fun i _ => hH i), integral_finset_sum _ (fun i _ => hnu i),
-    integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun j _ => hpair i j)] at hp
-  simp_rw [integral_finset_sum _ (fun j _ => hpair _ j)] at hp
+  rw [integral_finsetSum _ (fun i _ => hH i), integral_finsetSum _ (fun i _ => hnu i),
+    integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ => hpair i j)] at hp
+  simp_rw [integral_finsetSum _ (fun j _ => hpair _ j)] at hp
   have he : (∑ i : Fin N, ∑ j : Fin N,
       ∫ x, if j < i then ‖f x‖ ^ 2 / ‖x i - x j‖ else 0) =
       ∑ i : Fin N, ∑ j : Fin N,

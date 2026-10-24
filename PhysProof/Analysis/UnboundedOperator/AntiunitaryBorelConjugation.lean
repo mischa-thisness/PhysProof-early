@@ -129,9 +129,10 @@ def conjBorelPVM (E : BorelPVM H) : BorelPVM H where
     have hcont := (Θ.continuous.tendsto _).comp h
     simp only [Function.comp_def] at hcont
     convert hcont using 1
-    funext n
-    rw [Θ.map_sum]
-    rfl
+    · funext n
+      rw [Θ.map_sum]
+      rfl
+    · rfl
 
 @[simp] theorem conjBorelPVM_proj (E : BorelPVM H) (S : Set ℝ)
     (hS : MeasurableSet S) :

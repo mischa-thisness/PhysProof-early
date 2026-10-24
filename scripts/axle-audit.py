@@ -22,8 +22,8 @@ env that can't elaborate the file ⇒ a clear message and exit 0, no files writt
 
 IMPORTANT: under a stock Mathlib-only env, PhysProof modules (which `import PhysProof/...`)
 will usually NOT elaborate, so extract_decls returns no documents — that's expected; real
-audit value needs the Track-A custom env (set AXLE_ENV=physproof-4.30). Mathlib-only leaves
-work today.
+audit value needs a custom environment matching the project pins and source (set AXLE_ENV
+to its configured name). Check available environments before using Mathlib-only leaves.
 
 Usage:
     python3 scripts/axle-audit.py FILE.lean [FILE2.lean ...]      # write .axle-audit.json

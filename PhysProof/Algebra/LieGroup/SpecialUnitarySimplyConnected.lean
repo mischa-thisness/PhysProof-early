@@ -27,7 +27,8 @@ private instance unique_one : Unique (SU 1) where
     fin_cases i
     fin_cases j
     have hd : U.val.det = 1 := U.prop.2
-    simpa only [Matrix.det_fin_one, Matrix.one_apply_eq] using hd
+    change U.val 0 0 = 1
+    simpa only [Matrix.det_fin_one] using hd
 
 /-- SU(n+1) is simply connected, including the singleton base case SU(1). -/
 theorem simplyConnected_succ (n : ℕ) : SimplyConnectedSpace (SU (n + 1)) := by

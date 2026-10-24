@@ -142,11 +142,11 @@ lemma indSymbol_mul (lam : ι → ℝ) (S T : Set ℝ) (i : ι) :
   · rw [indSymbol_apply_mem hS, indSymbol_apply_mem hT,
       indSymbol_apply_mem (Set.mem_inter hS hT)]; ring
   · rw [indSymbol_apply_mem hS, indSymbol_apply_notMem hT,
-      indSymbol_apply_notMem (fun h => hT h.2)]; ring
+      indSymbol_apply_notMem (S := S ∩ T) (fun h => hT h.2)]; ring
   · rw [indSymbol_apply_notMem hS, indSymbol_apply_mem hT,
-      indSymbol_apply_notMem (fun h => hS h.1)]; ring
+      indSymbol_apply_notMem (S := S ∩ T) (fun h => hS h.1)]; ring
   · rw [indSymbol_apply_notMem hS, indSymbol_apply_notMem hT,
-      indSymbol_apply_notMem (fun h => hS h.1)]; ring
+      indSymbol_apply_notMem (S := S ∩ T) (fun h => hS h.1)]; ring
 
 /-- Additivity of the indicator symbol on a disjoint union. -/
 lemma indSymbol_union_disjoint (lam : ι → ℝ) {S T : Set ℝ}
@@ -159,19 +159,19 @@ lemma indSymbol_union_disjoint (lam : ι → ℝ) {S T : Set ℝ}
   · by_cases hT : lam i ∈ T
     · rw [indSymbol_apply_mem (Set.mem_union_right _ hT),
         indSymbol_apply_notMem hS, indSymbol_apply_mem hT, zero_add]
-    · rw [indSymbol_apply_notMem (fun h => h.elim hS hT),
+    · rw [indSymbol_apply_notMem (S := S ∪ T) (fun h => h.elim hS hT),
         indSymbol_apply_notMem hS, indSymbol_apply_notMem hT, add_zero]
 
 /-- Subtractivity on a set difference (for `T ⊆ S`). -/
 lemma indSymbol_diff (lam : ι → ℝ) {S T : Set ℝ} (hTS : T ⊆ S) (i : ι) :
     indSymbol lam (S \ T) i = indSymbol lam S i - indSymbol lam T i := by
   by_cases hT : lam i ∈ T
-  · rw [indSymbol_apply_notMem (fun h => h.2 hT),
+  · rw [indSymbol_apply_notMem (S := S \ T) (fun h => h.2 hT),
       indSymbol_apply_mem (hTS hT), indSymbol_apply_mem hT, sub_self]
   · by_cases hS : lam i ∈ S
     · rw [indSymbol_apply_mem ((Set.mem_diff _).mpr ⟨hS, hT⟩),
         indSymbol_apply_mem hS, indSymbol_apply_notMem hT, sub_zero]
-    · rw [indSymbol_apply_notMem (fun h => hS h.1),
+    · rw [indSymbol_apply_notMem (S := S \ T) (fun h => hS h.1),
         indSymbol_apply_notMem hS, indSymbol_apply_notMem hT, sub_zero]
 
 /-! ### Coordinatewise extensionality and algebra of `diagOnBasis` -/
