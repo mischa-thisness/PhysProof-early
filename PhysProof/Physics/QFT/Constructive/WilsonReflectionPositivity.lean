@@ -207,7 +207,7 @@ def positiveAction (ν : Fin 4) (U : ConfigSpace N (Edge 4 4)) : ℝ :=
 theorem continuous_boundaryAction (ν : Fin 4) :
     Continuous (boundaryAction (N := N) ν) := by
   unfold boundaryAction
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   by_cases h : BoundaryPlaq ν p
   · simpa [h] using continuous_plaqAction (N := N) (plaqTuple p)
@@ -216,7 +216,7 @@ theorem continuous_boundaryAction (ν : Fin 4) :
 theorem continuous_positiveAction (ν : Fin 4) :
     Continuous (positiveAction (N := N) ν) := by
   unfold positiveAction
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   by_cases h : PositivePlaq ν p
   · simpa [h] using continuous_plaqAction (N := N) (plaqTuple p)
@@ -294,7 +294,9 @@ def orientEquiv (ν : Fin 4) (i : SplitEdge ν) : GaugeGroup N ≃ᵐ GaugeGroup
     · change Measurable (fun g : GaugeGroup N => if i.1.2 = ν then g⁻¹ else g)
       by_cases h : i.1.2 = ν
       · simpa only [if_pos h] using (measurable_inv : Measurable (Inv.inv : GaugeGroup N → _))
-      · simpa only [if_neg h] using (measurable_id : Measurable (id : GaugeGroup N → _))
+      · simp only [if_neg h]
+        change Measurable (id : GaugeGroup N → _)
+        exact measurable_id
   measurable_invFun := by
     rcases i with i | (i | i)
     · exact measurable_id
@@ -302,7 +304,9 @@ def orientEquiv (ν : Fin 4) (i : SplitEdge ν) : GaugeGroup N ≃ᵐ GaugeGroup
     · change Measurable (fun g : GaugeGroup N => if i.1.2 = ν then g⁻¹ else g)
       by_cases h : i.1.2 = ν
       · simpa only [if_pos h] using (measurable_inv : Measurable (Inv.inv : GaugeGroup N → _))
-      · simpa only [if_neg h] using (measurable_id : Measurable (id : GaugeGroup N → _))
+      · simp only [if_neg h]
+        change Measurable (id : GaugeGroup N → _)
+        exact measurable_id
 
 /-- Three independent link families, with the reflected half already oriented
 in the convention of `reflectConfig`. -/
@@ -337,8 +341,9 @@ theorem measurePreserving_splitConfig (ν : Fin 4) :
       by_cases h : i.1.2 = ν
       · simpa only [if_pos h] using
           Measure.measurePreserving_inv (suHaar N)
-      · simpa only [if_neg h] using
-          MeasurePreserving.id (suHaar N)
+      · simp only [if_neg h]
+        change MeasurePreserving (id : GaugeGroup N → _) (suHaar N) (suHaar N)
+        exact MeasurePreserving.id (suHaar N)
   have h1 := (measurePreserving_piCongrLeft
     (fun _ : Edge 4 4 => suHaar N) (splitEdgeEquiv ν)).symm
   have h2 := measurePreserving_pi (fun _ : SplitEdge ν => suHaar N)
@@ -474,7 +479,7 @@ theorem scalar_reflection_positive (ν : Fin 4) (β : ℝ)
     (fun U => Real.exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) U) *
       (F U * F (reflectConfig ν U)))
   rw [← htransport]
-  simpa only [← hid] using hpos
+  simpa only [← hid, glue, μ, η] using hpos
 
 /-- The reflected product is genuinely integrable under the normalized law. -/
 theorem integrable_reflected_pairing (ν : Fin 4) (β : ℝ)
@@ -487,7 +492,7 @@ theorem integrable_reflected_pairing (ν : Fin 4) (β : ℝ)
   apply Integrable.mono' (integrable_const (|M| * |M|))
     (hF.mul (hF.comp (measurable_reflectConfig ν))).aestronglyMeasurable
   exact Filter.Eventually.of_forall fun U => by
-    simp only [Real.norm_eq_abs, abs_mul]
+    simp only [Pi.mul_apply, Function.comp_apply, Real.norm_eq_abs, abs_mul]
     exact mul_le_mul ((hM _).trans (le_abs_self M)) ((hM _).trans (le_abs_self M))
       (abs_nonneg _) (abs_nonneg _)
 
