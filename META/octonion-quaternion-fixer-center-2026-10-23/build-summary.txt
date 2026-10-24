@@ -1,0 +1,11 @@
+ℹ [2835/2835] Built PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter (13s)
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:24:0: PhysProof.Octonion.quaternionFixerGrading : ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:134:0: PhysProof.Octonion.quaternionFixer_mem_center_iff (g : ↥quaternionSubalgebraFixer) :
+  g ∈ Subgroup.center ↥quaternionSubalgebraFixer ↔ g = 1 ∨ g = quaternionFixerGrading
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:135:0: PhysProof.Octonion.exists_noncentral_of_joined_ne_one (N : Subgroup Aut) (k : ↥(N ⊓ quaternionSubalgebraFixer))
+  (hk : k ≠ 1) (hp : Joined 1 k) : ∃ f, ↑f ∈ N ∧ f ∉ Subgroup.center ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:136:0: PhysProof.Octonion.exists_noncentral_quaternion_inter (N : Subgroup Aut) [N.Normal] [ConnectedSpace ↥N] (hN : N ≠ ⊥) :
+  ∃ f, ↑f ∈ N ∧ f ∉ Subgroup.center ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:182:0: 'PhysProof.Octonion.quaternionFixer_mem_center_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:183:0: 'PhysProof.Octonion.exists_noncentral_quaternion_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2835 jobs).

@@ -1,0 +1,52 @@
+Build 01 failed; these diagnostics are preserved. Build 02 passed the final source.
+
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:62:31: Unknown constant `Quaternion.imJ`
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:64:31: Unknown constant `Quaternion.imK`
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:66:31: Unknown constant `Quaternion.imK`
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:73:4: unsolved goals
+case mp.inl.h.a.heq
+g : ↥quaternionSubalgebraFixer
+hg : g ∈ Subgroup.center ↥quaternionSubalgebraFixer
+q : UnitQuaternion
+hq : ↑g = unitQuaternionAut q
+hcomm : ∀ (r : UnitQuaternion), ↑r * ↑q = ↑q * ↑r
+i : ℍ := { re := 0, imI := 1, imJ := 0, imK := 0 }
+j : ℍ := { re := 0, imI := 0, imJ := 1, imK := 0 }
+hi : ↑⟨i, ⋯⟩ * ↑q = ↑q * ↑⟨i, ⋯⟩
+hj : ↑⟨j, ⋯⟩ * ↑q = ↑q * ↑⟨j, ⋯⟩
+hiJ : -(↑q).imK = (↑q).imK
+hiK : (↑q).imJ = -(↑q).imJ
+hjK : -(↑q).imI = (↑q).imI
+hI : (↑q).imI = 0
+hJ : (↑q).imJ = 0
+hK : (↑q).imK = 0
+hr✝ : (↑q).re ^ 2 = 1
+hr : (↑q).re = 1
+hval : ↑q = 1
+x : Space
+⊢ x = (equiv 1) x
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:113:5: Function expected at
+  Set.finite_insert
+but this term has type
+  (insert ?m.148 ?m.147).Finite ↔ Set.Finite ?m.147
+
+Note: Expected a function because this term is being applied to the argument
+  1
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:133:0: PhysProof.Octonion.quaternionFixer_mem_center_iff (g : ↥quaternionSubalgebraFixer) :
+  g ∈ Subgroup.center ↥quaternionSubalgebraFixer ↔ g = 1 ∨ g = quaternionFixerGrading
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:134:0: PhysProof.Octonion.exists_noncentral_of_joined_ne_one (N : Subgroup Aut) (k : ↥(N ⊓ quaternionSubalgebraFixer))
+  (hk : k ≠ 1) (hp : Joined 1 k) : ∃ f, ↑f ∈ N ∧ f ∉ Subgroup.center ↥quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:135:0: PhysProof.Octonion.exists_noncentral_quaternion_inter (N : Subgroup Aut) [N.Normal] [ConnectedSpace ↥N] (hN : N ≠ ⊥) :
+  ∃ f, ↑f ∈ N ∧ f ∉ Subgroup.center ↥quaternionSubalgebraFixer
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:178:0: assert_pure_kernel failed: 'PhysProof.Octonion.quaternionFixer_mem_center_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:179:0: assert_pure_kernel failed: 'PhysProof.Octonion.exists_noncentral_of_joined_ne_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:180:0: assert_pure_kernel failed: 'PhysProof.Octonion.exists_noncentral_quaternion_inter' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:181:0: 'PhysProof.Octonion.quaternionFixer_mem_center_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean:182:0: 'PhysProof.Octonion.exists_noncentral_quaternion_inter' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter
+error: build failed
