@@ -1,0 +1,11 @@
+ℹ [2837/2837] Built PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence (4.2s)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean:181:0: PhysProof.Pregeometry.PoissonSpatial.countIn_indepFun_of_disjoint.{u_1} {X : Type u_1} [MeasurableSpace X] (r : ℝ≥0)
+  (μ : Measure X) [IsProbabilityMeasure μ] (A B : Set X) (hA : MeasurableSet A) (hB : MeasurableSet B)
+  (hAB : Disjoint A B) : countIn A ⟂ᵢ[spatialLaw r μ] countIn B
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean:233:0: 'PhysProof.Pregeometry.PoissonSpatial.countIn_indepFun_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean:234:0: 'PhysProof.Pregeometry.PoissonSpatial.fairBoolean_both_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2837 jobs).
