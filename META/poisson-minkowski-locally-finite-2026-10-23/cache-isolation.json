@@ -1,0 +1,17 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/poisson-minkowski-covariance/PhysProof",
+  "donor_commit": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+  "method": "cp -a --reflink=always; private writable .lake",
+  "checks": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.olean",
+      "distinct_inodes": true,
+      "bytes_equal": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Probability/ProductMeasure.lean",
+      "distinct_inodes": true,
+      "bytes_equal": true
+    }
+  ]
+}
