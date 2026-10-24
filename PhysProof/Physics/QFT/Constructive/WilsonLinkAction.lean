@@ -115,7 +115,7 @@ def crossingAction (ν : Fin 4) (U : ConfigSpace N (Edge 4 4)) : ℝ :=
 theorem continuous_positiveAction (ν : Fin 4) :
     Continuous (positiveAction (N := N) ν) := by
   unfold positiveAction
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   by_cases h : PositivePlaq ν p
   · simpa [h] using continuous_plaqAction (N := N) (plaqTuple p)
@@ -124,7 +124,7 @@ theorem continuous_positiveAction (ν : Fin 4) :
 theorem continuous_crossingAction (ν : Fin 4) :
     Continuous (crossingAction (N := N) ν) := by
   unfold crossingAction
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro p _
   by_cases h : CrossingPlaq ν p
   · simpa [h] using continuous_plaqAction (N := N) (plaqTuple p)
