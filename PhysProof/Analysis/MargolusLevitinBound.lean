@@ -28,9 +28,8 @@ theorem mul_cos_le_sin_of_nonneg {x : ℝ} (hx : 0 ≤ x) (hxpi : x ≤ Real.pi)
     · fun_prop
     · intro y hy
       convert ((Real.hasDerivAt_sin y).sub
-        ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))).hasDerivWithinAt using 1
-      simp only [id_eq]
-      ring
+        ((hasDerivAt_id y).mul (Real.hasDerivAt_cos y))).hasDerivWithinAt using 1 <;>
+        first | rfl | (simp only [id_eq]; ring)
     · intro y hy
       have hy' := interior_subset hy
       have hs := Real.sin_nonneg_of_mem_Icc hy'

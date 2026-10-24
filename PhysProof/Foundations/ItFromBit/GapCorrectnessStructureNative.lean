@@ -530,9 +530,9 @@ theorem bfExecOne_preserves_noInput
     | loop body =>
       simp only [BFInstruction.noInput] at hInstr
       simp only [bfExecOne, BFState.current] at hexec
-      split at hexec
-      · simp at hexec; exact hexec.1 ▸ hRest
-      · simp at hexec
+      by_cases hzero : s.tape s.pointer == 0
+      · simp [hzero] at hexec; exact hexec.1 ▸ hRest
+      · simp [hzero] at hexec
         rw [← hexec.1]
         intro i hi
         simp only [List.mem_append] at hi

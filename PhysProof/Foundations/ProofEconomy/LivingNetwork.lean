@@ -257,7 +257,8 @@ theorem retraction_iff {deps : R → Set R} {A : Set R} {x r : R}
 theorem supported_diff_iff {deps : R → Set R} {A : Set R} {x r : R} :
     Supported deps (A \ {x}) r ↔
       Supported deps A r ∧ ¬ Relation.ReflTransGen (DependsOn deps) r x :=
-  ⟨fun h => ⟨h.mono (fun _ hy => hy.1), fun hdep => retraction_kills_dependents hdep h⟩,
+  ⟨fun h => ⟨h.mono (fun y (hy : y ∈ A \ {x}) => hy.1),
+      fun hdep => retraction_kills_dependents hdep h⟩,
    fun h => supported_after_retraction h.1 h.2⟩
 
 /-- Support implies accessibility: there is no infinite descending chain of

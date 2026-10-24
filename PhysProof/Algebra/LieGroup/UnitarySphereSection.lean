@@ -248,7 +248,8 @@ theorem continuous_northSectionFun (n : ℕ) : Continuous (northSectionFun n) :=
   apply Continuous.matrix_diagonal
   apply continuous_pi; intro i
   by_cases hi : i = (1 : Fin (n + 2))
-  · simpa [correction, hi] using (continuous_reflection (n + 1)).matrix_det.star
+  · simpa only [correction, hi, ite_true] using
+      (continuous_reflection (n + 1)).matrix_det.fun_star
   · simpa [correction, hi] using
       (continuous_const : Continuous (fun _ : northBase (n + 1) => (1 : ℂ)))
 

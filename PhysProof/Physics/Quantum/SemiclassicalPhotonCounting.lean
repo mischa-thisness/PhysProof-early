@@ -151,13 +151,13 @@ theorem PoissonMixture.countWeight_hasSum {n : ℕ} (m : PoissonMixture n) :
     HasSum m.countWeight 1 := by
   have h := hasSum_sum (s := Finset.univ)
     (fun i _ => (poissonWeight_hasSum (m.rate i)).mul_left (m.weight i))
-  simpa [PoissonMixture.countWeight, m.weight_sum] using h
+  convert h using 1 <;> first | rfl | simp [m.weight_sum]
 
 theorem PoissonMixture.first_hasSum {n : ℕ} (m : PoissonMixture n) :
     HasSum (fun k : ℕ => (k : ℝ) * m.countWeight k) m.mean := by
   have h := hasSum_sum (s := Finset.univ)
     (fun i _ => (poissonWeight_first_hasSum (m.rate i)).mul_left (m.weight i))
-  convert h using 1
+  convert h using 1 <;> try rfl
   funext k
   simp only [PoissonMixture.countWeight, Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -168,7 +168,7 @@ theorem PoissonMixture.second_hasSum {n : ℕ} (m : PoissonMixture n) :
     HasSum (fun k : ℕ => (k : ℝ) * ((k : ℝ) - 1) * m.countWeight k) m.second := by
   have h := hasSum_sum (s := Finset.univ)
     (fun i _ => (poissonWeight_second_hasSum (m.rate i)).mul_left (m.weight i))
-  convert h using 1
+  convert h using 1 <;> try rfl
   funext k
   simp only [PoissonMixture.countWeight, Finset.mul_sum]
   apply Finset.sum_congr rfl
@@ -319,7 +319,7 @@ theorem thresholdWeight_nonneg (rate : ℝ) (hr : 0 ≤ rate) (k : ℕ) :
 theorem thresholdWeight_hasSum (rate : ℝ) : HasSum (thresholdWeight rate) 1 := by
   have h := (hasSum_ite_eq 0 (Real.exp (-rate))).add
     (hasSum_ite_eq 1 (1 - Real.exp (-rate)))
-  simpa [thresholdWeight] using h
+  convert h using 1 <;> first | rfl | simp
 
 /-- The binary weights aggregate zero and all positive counts of the same Poisson law. -/
 theorem thresholdWeight_from_poisson (rate : ℝ) :

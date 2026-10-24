@@ -109,12 +109,12 @@ theorem path_induction_open_cover {ι : Type*} (U : ι → Set X)
 
 /-- Compatibility with Mathlib's categorical multiplication convention. -/
 theorem fundamentalGroup_mul_def (b : X) (p q : FundamentalGroup X b) :
-    p * q = q.trans p := rfl
+    p * q = FundamentalGroup.fromPath (q.toPath.trans p.toPath) := rfl
 
 def basedPathClass (b : X) (s : ∀ a : X, Path b a)
     {a c : X} (p : Path a c) : FundamentalGroup X b :=
-  (Path.Homotopic.Quotient.mk (s a)).trans
-    ((Path.Homotopic.Quotient.mk p).trans (Path.Homotopic.Quotient.mk (s c)).symm)
+  FundamentalGroup.fromPath ((Path.Homotopic.Quotient.mk (s a)).trans
+    ((Path.Homotopic.Quotient.mk p).trans (Path.Homotopic.Quotient.mk (s c)).symm))
 
 @[simp] theorem basedPathClass_refl (b : X) (s : ∀ a : X, Path b a) (a : X) :
     basedPathClass b s (Path.refl a) = 1 := by
@@ -125,7 +125,10 @@ def basedPathClass (b : X) (s : ∀ a : X, Path b a)
 theorem basedPathClass_trans (b : X) (s : ∀ a : X, Path b a)
     {a c d : X} (p : Path a c) (q : Path c d) :
     basedPathClass b s (p.trans q) = basedPathClass b s q * basedPathClass b s p := by
-  simp only [basedPathClass, fundamentalGroup_mul_def, Path.Homotopic.Quotient.mk_trans]
+  apply CategoryTheory.End.ext
+  simp only [basedPathClass, fundamentalGroup_mul_def, FundamentalGroup.fromPath,
+    FundamentalGroup.fromArrow, FundamentalGroup.toPath, FundamentalGroup.toArrow,
+    Path.Homotopic.Quotient.mk_trans]
   simp only [Path.Homotopic.Quotient.trans_assoc,
     ← Path.Homotopic.Quotient.trans_assoc (Path.Homotopic.Quotient.mk (s c)).symm,
     Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.refl_trans]
@@ -138,7 +141,7 @@ theorem basedPathClass_homotopic (b : X) (s : ∀ a : X, Path b a)
 
 theorem basedPathClass_loop (b : X) (s : ∀ a : X, Path b a)
     (hs : (s b).Homotopic (Path.refl b)) (p : Path b b) :
-    basedPathClass b s p = Path.Homotopic.Quotient.mk p := by
+    basedPathClass b s p = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) := by
   have hh : Path.Homotopic.Quotient.mk (s b) = Path.Homotopic.Quotient.refl b :=
     Quotient.sound hs
   simp only [basedPathClass, hh, Path.Homotopic.Quotient.refl_trans]
@@ -153,7 +156,9 @@ theorem subgroup_eq_top_of_open_cover {ι : Type*} (U : ι → Set X)
     H = ⊤ := by
   apply top_unique
   intro g _
+  rcases g with ⟨g⟩
   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
+  change FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) ∈ H
   rw [← basedPathClass_loop b s hs p]
   apply path_induction_open_cover U hU hcover (fun p => basedPathClass b s p ∈ H)
     (fun a => by rw [basedPathClass_refl]; exact H.one_mem)
@@ -291,6 +296,7 @@ theorem fundamentalGroupMap_surjective_of_open_cover
       exact replaceable_of_simplyConnected U (V i) (hUV i) r spoke p hi
         (hspV i a (hi p.source_mem_range)) (hspV i c (hi p.target_mem_range))
   intro g
+  rcases g with ⟨g⟩
   obtain ⟨p, rfl⟩ := Path.Homotopic.Quotient.mk_surjective g
   obtain ⟨q, hq, hh⟩ := hp p
   let p' := ((spoke (b : X)).symm.trans q).trans (spoke (b : X))
@@ -298,7 +304,8 @@ theorem fundamentalGroupMap_surjective_of_open_cover
     have hs := hspU b b.property
     simpa only [p', Path.trans_range, Path.symm_range] using
       union_subset (union_subset hs hq) hs
-  refine ⟨Path.Homotopic.Quotient.mk (pathIn p' hp'), ?_⟩
+  refine ⟨FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (pathIn p' hp')), ?_⟩
+  apply CategoryTheory.End.ext
   change Path.Homotopic.Quotient.mk ((pathIn p' hp').map continuous_subtype_val) =
     Path.Homotopic.Quotient.mk p
   rw [pathIn_map]

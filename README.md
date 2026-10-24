@@ -199,7 +199,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Development sessions | <!-- AUTO-STATE:session -->1012<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
 | Build status | Consult an exact-commit receipt; this table does not certify the current checkout |
-| Lean / Mathlib | v4.30.0-rc1 |
+| Lean / Mathlib | v4.36.0-rc1 |
 
 ## Conceptual architecture
 

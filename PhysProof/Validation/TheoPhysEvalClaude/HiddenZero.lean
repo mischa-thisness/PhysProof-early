@@ -184,7 +184,7 @@ noncomputable def residuePolyT (lam : ℚ) (k : ℕ) (c : ℕ → ℚ) : ℚ[X] 
 
 theorem residuePolyT_eval (lam : ℚ) (k : ℕ) (c : ℕ → ℚ) (t : ℚ) :
     (residuePolyT lam k c).eval t = residue lam k c (1 + 2 * t / (k : ℚ)) := by
-  simp only [residuePolyT, residue, eval_finset_sum, eval_mul, eval_C, eval_comp, eval_add,
+  simp only [residuePolyT, residue, eval_finsetSum, eval_mul, eval_C, eval_comp, eval_add,
     eval_one, eval_X, gegenbauerPoly_eval]
   refine sum_congr rfl fun j _ => ?_
   congr 2

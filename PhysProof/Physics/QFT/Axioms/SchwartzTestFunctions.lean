@@ -289,6 +289,7 @@ def blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n)) (x : Configuration n) :
   rw [blockPermConfig_coord]
   apply congrArg (WithLp.equiv 2 (Fin (4 * n) → ℝ) x)
   ext
+  change 4 * ((i : ℕ) / 4) + (i : ℕ) % 4 = (i : ℕ)
   simp [Nat.div_add_mod]
 
 theorem blockPermConfig_symm_apply (n : ℕ) (σ : Equiv.Perm (Fin n))

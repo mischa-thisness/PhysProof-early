@@ -648,7 +648,8 @@ theorem survivalAmplitude_hasDerivAt (H_op : Observable H) (ψ : QuantumState H)
       ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))) t :=
     timeEvolution_hasDerivAt_apply H_op ψ t
   have h := hf.inner ℂ hg
-  simpa only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero] using h
+  convert h using 1 <;>
+    first | rfl | simp only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero]
 
 /-- The **initial slope** of the survival amplitude is `-i⟨H⟩`: `A'(0) = -i·⟨H⟩_ψ`.
 A corollary of `survivalAmplitude_hasDerivAt` at `t = 0` with the reality of
@@ -859,7 +860,7 @@ theorem survivalProbability_hasDerivAt (H_op : Observable H) (ψ : QuantumState 
       (2 * inner (𝕜 := ℝ) (survivalAmplitude H_op ψ t)
         (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op t ψ.1)))) t := by
   have h := (survivalAmplitude_hasDerivAt H_op ψ t).norm_sq
-  simpa [survivalProbability] using h
+  convert h using 1 <;> rfl
 
 /-- **Mandelstam–Tamm rate inequality** (the analytic heart): the survival
 probability changes no faster than the energy spread allows,
@@ -1002,7 +1003,7 @@ theorem survivalAngle_hasDerivAt_lobe (H_op : Observable H) (ψ : QuantumState H
   have h1mP_pos : 0 < 1 - P t := by linarith
   have hs1mP_pos : 0 < Real.sqrt (1 - P t) := Real.sqrt_pos.mpr h1mP_pos
   refine ⟨-(1 / Real.sqrt (1 - (Real.sqrt (P t)) ^ 2)) * (D / (2 * Real.sqrt (P t))), ?_, ?_⟩
-  · simpa [Function.comp] using hcomp
+  · convert hcomp using 1 <;> rfl
   · rw [hsq]
     have hbound : |D| ≤ 2 * stdDev H_op ψ * Real.sqrt (P t * (1 - P t)) := by
       have := survivalProbability_deriv_abs_le H_op ψ t
@@ -1053,7 +1054,7 @@ theorem sqrt_one_sub_survivalProbability_le (H_op : Observable H) (ψ : QuantumS
     have hbound : |D| ≤ 2 * ΔE * Real.sqrt (P s * (1 - P s)) :=
       survivalProbability_deriv_abs_le H_op ψ s
     have h1mP_d : HasDerivAt (fun u => 1 - P u) (-D) s := by
-      simpa using (hasDerivAt_const s (1:ℝ)).sub hP_d
+      convert (hasDerivAt_const s (1:ℝ)).sub hP_d using 1 <;> first | rfl | simp
     have hg_d : HasDerivAt g (-D / (2 * Real.sqrt (1 - P s))) s :=
       h1mP_d.sqrt (ne_of_gt h1mP_pos)
     refine ⟨-D / (2 * Real.sqrt (1 - P s)), hg_d, ?_⟩

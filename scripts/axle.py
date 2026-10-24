@@ -16,10 +16,11 @@ authoritative (see META/axle-integration-proposal-2026-06-08.md). This client is
 Config (env, or `.env` fallback — same convention as sync-annotations.py):
     AXLE_API_KEY   required to call tools (POST /api/v1/<tool>); absent ⇒ disabled.
     AXLE_API_URL   default https://axle.axiommath.ai
-    AXLE_ENV       default stock env (lean-4.29.0). NOTE: stock is Mathlib-only and
-                   tops out at 4.29.0; PhysProof is v4.30.0-rc1 + own lib, so stock
-                   only elaborates Mathlib-only leaves until a custom env is baked
-                   (Track A). `environments` is UNAUTHENTICATED and works with no key.
+    AXLE_ENV       default stock env (lean-4.29.0). Stock is Mathlib-only and may
+                   differ from PhysProof's lean-toolchain pin; query `environments`
+                   before choosing an environment. Checking project imports needs
+                   a matching custom environment (Track A). `environments` is
+                   UNAUTHENTICATED and works with no key.
 
 CLI:
     python3 scripts/axle.py environments                      # GET /v1/environments (no key needed)

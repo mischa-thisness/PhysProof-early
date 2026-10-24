@@ -127,7 +127,7 @@ theorem overlap_le [Nonempty α] (θ : α → ℝ) (r : ℝ)
   let i : α := Classical.choice inferInstance
   calc
     overlap θ ≤ ∏ j ∈ ({i} : Finset α), Real.cos (θ j) :=
-      Finset.prod_le_prod_of_subset_of_le_one (Finset.subset_univ _)
+      Finset.prod_le_prod_of_subset_of_le_one₀ (Finset.subset_univ _)
         (fun j _ => h0 j) (fun j _ _ => (hr j).trans hr1)
     _ = Real.cos (θ i) := by simp
     _ ≤ r := hr i

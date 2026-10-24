@@ -785,7 +785,6 @@ theorem reward_negative_while_models_differ :
     push_cast; linarith
   · intro h
     have := congrArg (fun d => d.prob 0) h
-    simp only at this
     rw [e0] at this
     have e1' : (awayLearner 1).prob 0 = 1 / 4 := by simpa using e1
     rw [e1'] at this; norm_num at this

@@ -358,6 +358,7 @@ theorem hingeArea_vertex {mesh : SimplicialMesh 2}
   change hingeArea h = 1
   unfold hingeArea simplexVolume
   conv_lhs => rw [show h.hingeVertices.card = 1 from hc]
+  rfl
 
 -- `hingeArea_vertex` instantiated on the s904 witness: the theorem is not
 -- vacuous, a concrete `Hinge 2 _` exists and its area is the conventional 1.

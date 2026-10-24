@@ -720,7 +720,7 @@ theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg]
   simp only [covariantDerivative, fieldStrength]
   -- == Part 1: Smoothness infrastructure ==
   have hAi : ∀ i, ContDiff ℝ ⊤ (fun y => A.toFun y i) := fun i =>
-    (contDiff_apply ℝ gAlg i).comp A.smooth
+    (contDiff_apply ℝ (fun _ : Fin 4 => gAlg) i).comp A.smooth
   have hfAi : ∀ i, ContDiff ℝ ⊤ (fderiv ℝ (fun y => A.toFun y i)) := fun i =>
     (hAi i).fderiv_right le_top
   -- == Part 2: fderiv expansion of field-strength components ==
