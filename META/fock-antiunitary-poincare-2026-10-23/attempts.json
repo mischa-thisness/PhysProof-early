@@ -1,0 +1,48 @@
+{
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "fock-antiunitary-poincare-2026-10-23",
+  "recorded_at": "2026-10-24T03:24:52.862824+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-01.lean",
+      "source_sha256": "d24b09ef2af9bb941a0413dfbf08e410a7d331144baad822ed479a2de91184b3",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-01.log",
+      "raw_log_sha256": "8cd381140b8922e92142683e2116b8bade9f269556cecdbf640e77a3d83eccb0",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-antiunitary-poincare-2026-10-23/attempt-01-diagnostics.log",
+      "outcome": "Failed on L2 representative coercion, hidden composition, semidirect-product elaboration and numeric simplification; control elaboration hit default heartbeat limit."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-02.lean",
+      "source_sha256": "12732540741f0aa46ebd652f9a4ab7fb5d64269d6a0ddb9b83d12c7313a202f0",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-02.log",
+      "raw_log_sha256": "7022cb34ece4aba0814eede3135599298955bad7ca36c5def459e8895a44bdbe",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-antiunitary-poincare-2026-10-23/attempt-02-diagnostics.log",
+      "outcome": "Main substantive statements and control elaborated, but module failed on a nonexistent unnecessary simp lemma name."
+    },
+    {
+      "attempt": 3,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-03.lean",
+      "source_sha256": "7d4e072e1e669771b0b86173e9f482b948746f49fdf24d18802e4a5799fec01d",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-03.log",
+      "raw_log_sha256": "b1181824faa44c702f8c07215d89f8ede74f554b32907cb0bfdf684d9f4e1804",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-antiunitary-poincare-2026-10-23/attempt-03-diagnostics.log",
+      "outcome": "Compatibility/control passed; added Fock group laws failed only on named-space alias equalities and their guards rejected generated sorryAx."
+    },
+    {
+      "attempt": 4,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-04.lean",
+      "source_sha256": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-poincare-attempts/attempt-04.log",
+      "raw_log_sha256": "55f3f2624a462854bd8bdd94c4c2cb11e1ab9cf64f530f44ecd7f2177b23131b",
+      "exit_code": 0,
+      "compact_diagnostics": "META/fock-antiunitary-poincare-2026-10-23/build-success.log",
+      "outcome": "Complete final module passed, including all group laws and the genuine compact-bump control."
+    }
+  ]
+}
