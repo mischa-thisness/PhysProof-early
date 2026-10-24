@@ -1,0 +1,19 @@
+{
+  "base": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "source_sha256": {
+    "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean": "620d3ca63c9ea2416e732a29616272ce335bb0c28525b34a7e101bc11e5a7f6c",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "ab3168766b650668dd0d1f85ce702c471002b82dace87f9b4680cd13d71392ca",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean": "3beeecd67a05a1bf066df882e3276cc0431944e1f32c9ee99f6437455376dbf9",
+    "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean": "c2978c4afa13bf16e1dad0a6481586f55f342470b47cd2a715c3937045b63f69"
+  },
+  "changes_confined_to_existing_theorem_proof_bodies": true,
+  "computational_definitions_unchanged": true,
+  "headers": 159,
+  "guards": 129,
+  "existing_sorry_tokens": 1,
+  "new_sorry_tokens": 0,
+  "existing_axiom_declarations_unchanged": true,
+  "options_unchanged": true,
+  "imports_unchanged": true,
+  "review": "Lattice lower bound uses kernel decide for cyclicDist (0 : ZMod 8) 4 = 4; reconstruction removes a no-progress simplification; block continuity instantiates existing projection composition proofs; partitionZ derivative exposes the same integral-valued function."
+}
