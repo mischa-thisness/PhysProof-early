@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-10-24T00:06:20.309185+00:00",
+  "reviewer": "/root/upgrade_surface/qi_final_review",
+  "mode": "read-only source and receipt inspection; no edits or builds",
+  "baseline": "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+  "checkpoint": "73b6ad21a94bc9606459ea8fe5039ae83432c17a",
+  "extra_scope": "Sole uncommitted SteinsLemma spectrum-nonempty API replacement",
+  "excluded": "Separate Relative helper clone",
+  "blocking_findings": [],
+  "findings": [
+    "Ensemble, MatrixMap, CPTP/Dual, POVM, VonNeumann, Qubit, and StatMech preserve original mathematical statements. Matrix constructors retain same entries; purification/measurement use explicit congruence; thermodynamic changes only proof/API elaboration.",
+    "Mathlib explicitly aliases LinearMapClass.linearMap to LinearMap.ofClass; changed Dual spelling preserves its operator.",
+    "Independent comment/string-stripped census over83trackedLean files remains62sorry/1axiom/0native_decide at both revisions. No added sorry/axiom/native_decide/unsafe/set_option/backward option lines in migration diff.",
+    "Hermitian logarithm theorem renames preserve propositions and automation; migration note correctly discloses them.",
+    "Build47 target receipt reportsStatMech+8consumers, exit0,18212jobs. Build45 compiledLimSupInf whileoverallcommandfailedelsewhere; migration note accurately distinguishesmodule success.",
+    "git diff --check passes. Migrationnote correctly labels partial scope; no full-library/kernel success asserted."
+  ],
+  "required_continuation": [
+    "Relative helper completion and independent validation",
+    "Entanglement and downstreamresource modules",
+    "Complete registered-library build",
+    "Separate kernel checks handled by parent"
+  ]
+}

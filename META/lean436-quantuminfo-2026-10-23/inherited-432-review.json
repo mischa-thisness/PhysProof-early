@@ -1,0 +1,16 @@
+{
+  "recorded_at": "2026-10-23T23:08:15.310518+00:00",
+  "author": "Codex QuantumInfo migration worker",
+  "investigation": "lean436-quantuminfo-2026-10-23",
+  "original_pin": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "inherited_commit": "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+  "reason": "Public fork already contains signed compatibility migration through Lean4.32.2; reuse preserves history rather than repeating fixes.",
+  "source_review": [
+    "Diff introduces no sorry or axiom declaration. Two old sorry bodies in SteinsLemma were replaced by proofs.",
+    "MState.nonempty retains the same mathematical proposition; changes from an uninferable instance to an explicit theorem, and callers supply local instances.",
+    "ciSup_sup_eq and ciInf_inf_eq duplicate declarations were removed because Mathlib supplies the same names and signatures; verify against target Mathlib source.",
+    "zpow_neg_one adds an explicit integer type annotation to preserve the intended negative exponent.",
+    "Prior green claim covered only historical PhysProof import closure; some formerly excluded files are now PhysProof dependencies and will be built."
+  ],
+  "validation": "Source/history inspection only at this stage. No 4.36 build yet."
+}
