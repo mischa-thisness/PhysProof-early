@@ -41,6 +41,9 @@ def machine : Machine where
   initial := ((), none)
   code := code
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine cfg
+
 theorem startStep (word : List Bool) :
     TM2.step code (cfg (some 0) word [] [] []) = some (cfg (some 1) word [] [] [false]) := by
   change some (TM2.Cfg.mk _ _ _) = some (TM2.Cfg.mk _ _ _)
@@ -102,7 +105,7 @@ theorem reverseWord (word output header : List Bool) :
   have h := BitTransfer.fromTapes (0 : Fin 4) 1 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (3 : Fin 7) (some 4) code rfl
     (cfg (some 3) word [] output header).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -112,7 +115,7 @@ theorem appendWord (scratch output header : List Bool) :
   have h := BitTransfer.fromTapes (1 : Fin 4) 2 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (4 : Fin 7) (some 5) code rfl
     (cfg (some 4) [] scratch output header).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -122,7 +125,7 @@ theorem reverseHeader (output header : List Bool) :
   have h := BitTransfer.fromTapes (3 : Fin 4) 1 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (5 : Fin 7) (some 6) code rfl
     (cfg (some 5) [] [] output header).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -132,7 +135,7 @@ theorem restoreHeader (scratch output : List Bool) :
   have h := BitTransfer.fromTapes (1 : Fin 4) 2 (by decide)
     (Equiv.refl Bool) (Equiv.refl Bool) (6 : Fin 7) (none) code rfl
     (cfg (some 6) [] scratch output []).stk ()
-  convert h using 1
+  convert h using 1 <;> try rfl
   apply cfg_ext <;> try rfl
   funext k
   fin_cases k <;> simp [cfg, MachineTransfer.tapesAt]
@@ -141,13 +144,13 @@ theorem initialCfg_eq (bits : List Bool) :
     machine.initialCfg bits = cfg (some 0) bits [] [] [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg]
 
 theorem finalCfg_eq (bits : List Bool) :
     machine.finalCfg bits = cfg none [] [] bits [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg]
 
 theorem duplicateTrace (word : List Bool) :
     Trace machine.step (6 * word.length + 9)
@@ -162,7 +165,7 @@ theorem duplicateTrace (word : List Bool) :
   have h := Trace.cons (startStep word)
     (h1.trans (h2.trans (h3.trans (h4.trans (h5.trans h6)))))
   rw [initialCfg_eq, finalCfg_eq]
-  convert h using 1
+  convert h using 1 <;> try rfl
   · simp [natBits]; omega
   · simp [pairBits, List.append_assoc]
 
