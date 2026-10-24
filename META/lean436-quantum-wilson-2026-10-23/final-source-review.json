@@ -1,0 +1,27 @@
+{
+  "reviewer": "/root/upgrade_surface/qi_final_review",
+  "base_commit": "eb9a18d5ca966d773dbf852a0cfb208b3f87b110",
+  "source_sha256": {
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean": "1a0e66e03dae92fca4ac08bcde41d36550151c32ee9ab763e3cfcde3322892d9",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean": "133df564ddfc02eb1c3e00d37ff1639619246418438d2eb9ac011b7ac399ef8b",
+    "PhysProof/Physics/Quantum/CoulombDomain.lean": "8420e0c8650e8cea23394b843d8e5214605237f3e41ad6e7006019013f3d46a0",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean": "03db29f5dfbabdd63868c58e44e3671282e88c9e9789226e1cd056e215e2c956",
+    "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "0ca86ff8c20652c5824efdd327d96c189d3d263ee852221f695b4a88af160210",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+    "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "bd3c8fb7a085724243bf425529b787b14c4f531cf5e5baba7687239c22ff1415"
+  },
+  "declaration_headers_preserved": 185,
+  "assert_no_sorry_preserved": 7,
+  "assert_pure_kernel_preserved": 98,
+  "new_options": 0,
+  "code_tokens_baseline_and_final": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0
+  },
+  "computational_content": "All computational content is unchanged. reducedMState changes only its trace proof; its matrix and positivity fields are unchanged. All other edits are theorem/lemma proof bodies.",
+  "mathematical_review": "Wilson product normalization only reassociates/commutes ENNReal factors; no cancellation, division or positivity premise added. Zero-mass uses existing domination plus nonnegativity. HOM unfolds its original normalization premise; Grid trace change is definitional. Pauli entry normalization retains scalar weight, indices and conjugation order.",
+  "review_method": "Exact reverse-delta source comparison plus declaration/header and guard census. Final Wilson Nat.cast_id delta independently reviewed."
+}

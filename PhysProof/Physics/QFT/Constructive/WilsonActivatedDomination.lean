@@ -111,7 +111,7 @@ theorem activatedJoint_single_plaquette (P : Finset (Fin 4 → E × Bool))
     ENNReal.ofReal_add (activationWeight_nonneg P hβ A _)
       (activationWeight_nonneg P hβ (insertActivation P p hp A) _)] at hpoint
   have hint := lintegral_mono (μ := (configMeasure N E).restrict S) hpoint
-  rw [lintegral_const_mul _ ((measurable_activationDensity P β A).add
+  rw [lintegral_const_mul _ ((measurable_activationDensity P β A).fun_add
       (measurable_activationDensity P β (insertActivation P p hp A))),
     lintegral_add_left (measurable_activationDensity P β A)] at hint
   simp only [activatedJoint_fiber P β S hS]
@@ -160,7 +160,7 @@ theorem prod_activity_le_activationBound (R : Finset (Fin 4 → E × Bool))
     (∏ p ∈ R, activity β (plaqAction p U)) ≤
       activationBound β ^ R.card * ∏ p ∈ R, (1 + activity β (plaqAction p U)) := by
   calc _ ≤ ∏ p ∈ R, (activationBound β * (1 + activity β (plaqAction p U))) :=
-      Finset.prod_le_prod (fun p _ => activity_plaqAction_nonneg hβ p U)
+      Finset.prod_le_prod₀ (fun p _ => activity_plaqAction_nonneg hβ p U)
         (fun p _ => activity_le_activationBound hβ p U)
     _ = _ := by rw [Finset.prod_mul_distrib, Finset.prod_const]
 
@@ -233,7 +233,7 @@ theorem activatedJoint_rectangle_integral (P : Finset (Fin 4 → E × Bool))
     · exact le_rfl
   simp_rw [ENNReal.ofReal_sum_of_nonneg (fun A _ => hn _ A)]
   simp_rw [apply_ite ENNReal.ofReal, ENNReal.ofReal_zero]
-  rw [lintegral_finset_sum _ (fun A _ => ?_)]
+  rw [lintegral_finsetSum _ (fun A _ => ?_)]
   · apply Finset.sum_congr rfl
     intro A _
     by_cases hA : A ∈ T <;> simp [hA]
@@ -406,15 +406,9 @@ theorem activatedJoint_prescribed_links (P R : Finset (Fin 4 → E × Bool))
   rw [activatedJoint_rectangle_integral P hβ S hS,
     activatedJoint_rectangle_integral P hβ S hS]
   simp only [Set.mem_univ, ↓reduceIte, Set.mem_setOf_eq]
-  convert mul_le_mul_right hint
-    ((ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹) using 1
-  · congr 2
-    funext U
-    congr 1
-    apply Finset.sum_congr rfl
-    intro A _
-    split_ifs <;> rfl
-  · ring
+  simpa only [mul_assoc, mul_left_comm, mul_comm] using
+    mul_le_mul_right hint
+      ((ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹)
 
 open Classical in
 /-- Actual joint-law bound for prescribed activation of a finite set of distinct plaquettes. -/
@@ -439,8 +433,9 @@ theorem activatedJoint_prescribed_cylinder_of_zero (P R B : Finset (Fin 4 → E 
     (S : Set (ConfigSpace N E)) (hS : MeasurableSet S)
     (hz : activatedJoint P β (S ×ˢ {A : Activation P | A.val \ R = B}) = 0) :
     activatedJoint P β (S ×ˢ {A : Activation P | A.val \ R = B ∧ R ⊆ A.val}) = 0 := by
-  apply le_antisymm _ bot_le
-  simpa only [hz, mul_zero] using activatedJoint_prescribed_cylinder P R B hR hB hβ S hS
+  have hle := activatedJoint_prescribed_cylinder P R B hR hB hβ S hS
+  rw [hz, mul_zero] at hle
+  exact hle.antisymm zero_le
 
 open Classical in
 /-- At zero coupling every nonempty prescribed activation event has mass zero. -/
