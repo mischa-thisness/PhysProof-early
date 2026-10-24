@@ -97,7 +97,7 @@ example (c : Configuration 2 2) :
   let g : EdgeGate 2 2 := ⟨bellGridEdge, bellEdgeGate⟩
   have h := entropy_edge_circuit_product_le [g] {(0, 1)} c
   simpa [g, EdgeGate.toLocalGate, bellLocalGate, edgeCrossingCount,
-    EdgeGate.Crosses, bellGridEdge] using h
+    EdgeGate.Crosses, EdgeSites, bellGridEdge, bellEdge] using h
 
 #check EdgeGate
 #check edgeCrossingCount

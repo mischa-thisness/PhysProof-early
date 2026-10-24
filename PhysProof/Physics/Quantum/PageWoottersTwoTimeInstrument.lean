@@ -162,7 +162,7 @@ theorem inputDensity_valid : inputDensity.PosSemidef ∧ inputDensity.trace.re =
   · exact Matrix.PosSemidef.outer_self_conj input
   · have h := pure_branch_trace (1 : Op) input
     simpa only [Matrix.one_mul, Matrix.conjTranspose_one, Matrix.mul_one,
-      Matrix.one_mulVec, input_normalized] using h
+      Matrix.one_mulVec, input_normalized, inputDensity] using h
 
 /-- The full eight-outcome law is nonnegative and normalized before postselection. -/
 theorem instrument_distribution (φ δ : ℝ) :
