@@ -612,9 +612,17 @@ DECL_COUNT=$(echo "$REPLAY_OUT" | grep -oE '[0-9]+ (declarations|modules)' | hea
 DECL_COUNT=${DECL_COUNT:-"? declarations"}
 
 if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
-    VERDICT="Environment replay: CLEAN ($DECL_COUNT verified)"
+    if [ "$CHECKER_MODE" = bundled ]; then
+        VERDICT="Environment replay: CLEAN ($DECL_COUNT covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted)"
+    else
+        VERDICT="Environment replay: CLEAN ($DECL_COUNT verified)"
+    fi
+elif [ "$REPLAY_EXIT" -ne 0 ]; then
+    # Process failure is not a count of rejected declarations. Preserve the
+    # actual exit even when the checker produced no recognizable diagnostics.
+    VERDICT="Environment replay: FAILED (process exit $REPLAY_EXIT; $ERROR_COUNT diagnosed errors) — NOT verified"
 else
-    VERDICT="Environment replay: $ERROR_COUNT ERRORS detected"
+    VERDICT="Environment replay: $ERROR_COUNT ERRORS detected (process exit 0)"
 fi
 
 # An error count stands on its own — the checker really did reject something,
@@ -660,7 +668,10 @@ if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
         echo "     was NOT cached. Re-run on a quiet tree: make envcheck-force"
     fi
 else
-    echo "  !! ERRORS DETECTED ($ERROR_COUNT):"
+    echo "  !! $VERDICT"
+    if [ "$ERROR_COUNT" -gt 0 ]; then
+        echo "  !! ERRORS DETECTED ($ERROR_COUNT diagnostic lines):"
+    fi
     echo ""
     { echo "$REPLAY_OUT" | grep -E -A2 "$REPLAY_ERROR_RE" | sed 's/^/    /'; } || true
     # Fail loudly rather than silently when the alternation somehow still

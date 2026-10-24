@@ -1,0 +1,18 @@
+{
+  "clean_fresh": {
+    "stdout": "Environment replay: CLEAN (4 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted)\n",
+    "classify": "pass"
+  },
+  "clean_cached": {
+    "stdout": "Environment replay: CLEAN (4 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted) [cached 2026-10-24T02:08:45Z \u2014 oleans unchanged since]\n",
+    "classify": "pass"
+  },
+  "silent_failure_fresh": {
+    "stdout": "Environment replay: FAILED (process exit 3; 0 diagnosed errors) \u2014 NOT verified\n",
+    "classify": "critical"
+  },
+  "silent_failure_cached": {
+    "stdout": "Environment replay: FAILED (process exit 3; 0 diagnosed errors) \u2014 NOT verified [cached 2026-10-24T02:08:46Z \u2014 oleans unchanged since]\n",
+    "classify": "critical"
+  }
+}

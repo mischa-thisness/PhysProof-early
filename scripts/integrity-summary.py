@@ -92,6 +92,7 @@ CRITICAL_PATTERNS = [
 # before the clean patterns so a "not verified" can never be read as clean.
 NOT_VERIFIED_PATTERNS = [
     r'\bNOT verified\b',
+    r'\bNOT a verdict\b',
     r'\bTIMEOUT\b',
     r'\bIN PROGRESS\b',
     r'\bSTARTED IN BACKGROUND\b',
@@ -125,6 +126,12 @@ def classify(output):
         return 'skip'
 
     lower = text.lower()
+
+    # Replay process failures must outrank the generic short-failure skip.
+    # The old wrapper also emitted "0 ERRORS detected" after a silent nonzero
+    # exit. That is a failed replay verdict, not evidence of a clean check.
+    if re.search(r'Environment replay: (?:FAILED\b|[0-9]+ ERRORS\b)', text, re.IGNORECASE):
+        return 'critical'
 
     # Skip markers
     if 'skipped' in lower or ('failed' in lower and len(text) < 100):
