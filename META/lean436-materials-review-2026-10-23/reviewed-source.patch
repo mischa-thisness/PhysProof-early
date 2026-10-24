@@ -1,0 +1,107 @@
+diff --git a/PhysProof/Physics/Quantum/DirichletBox.lean b/PhysProof/Physics/Quantum/DirichletBox.lean
+index 06ced9248..bcbd39be8 100644
+--- a/PhysProof/Physics/Quantum/DirichletBox.lean
++++ b/PhysProof/Physics/Quantum/DirichletBox.lean
+@@ -116,7 +116,7 @@ theorem dirichlet_mode_quantized (L k : ℝ) (hL : 0 < L) (f : ℝ → ℝ)
+   -- regularity
+   have hf1 : Differentiable ℝ f := hf.differentiable (by norm_num)
+   have hf2 : Differentiable ℝ (deriv f) := by
+-    have h := (contDiff_succ_iff_deriv (n := 1)).mp (by simpa using hf)
++    have h := (contDiff_succ_iff_deriv (n := 1)).mp (by convert hf using 1 <;> norm_num)
+     exact h.2.2.differentiable (by norm_num)
+   have hdf : ∀ x, HasDerivAt f (deriv f x) x := fun x => (hf1 x).hasDerivAt
+   have hddf : ∀ x, HasDerivAt (deriv f) (-(k ^ 2) * f x) x := by
+@@ -124,11 +124,11 @@ theorem dirichlet_mode_quantized (L k : ℝ) (hL : 0 < L) (f : ℝ → ℝ)
+   have hsin : ∀ x, HasDerivAt (fun x => Real.sin (k * x)) (Real.cos (k * x) * k) x := by
+     intro x
+     have := (Real.hasDerivAt_sin (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    convert this using 1 <;> first | rfl | simp
+   have hcos : ∀ x, HasDerivAt (fun x => Real.cos (k * x)) (-Real.sin (k * x) * k) x := by
+     intro x
+     have := (Real.hasDerivAt_cos (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    convert this using 1 <;> first | rfl | simp
+   -- invariant A
+   set A : ℝ → ℝ := fun x => deriv f x * Real.cos (k * x) + k * f x * Real.sin (k * x) with hA
+   have hAd : ∀ x, HasDerivAt A 0 x := by
+@@ -176,7 +176,8 @@ theorem dirichlet_mode_quantized (L k : ℝ) (hL : 0 < L) (f : ℝ → ℝ)
+       intro x
+       have h := (hdf x).sub ((hasDerivAt_id x).const_mul (deriv f 0))
+       convert h using 1
+-      rw [hconst x]; simp
++      · rfl
++      · rw [hconst x]; simp
+     have hlin : ∀ x, f x = deriv f 0 * x := by
+       intro x
+       have := const_of_hasDerivAt_zero C hCd x
+@@ -275,11 +276,11 @@ theorem sin_deriv2 (k x : ℝ) :
+   have h1 : deriv (fun x => Real.sin (k * x)) = fun x => k * Real.cos (k * x) := by
+     funext y
+     have := (Real.hasDerivAt_sin (k * y)).comp y ((hasDerivAt_id y).const_mul k)
+-    simpa [mul_comm] using this.deriv
++    convert this.deriv using 1 <;> first | rfl | ring
+   rw [h1]
+   have h2 : HasDerivAt (fun x => Real.cos (k * x)) (-Real.sin (k * x) * k) x := by
+     have := (Real.hasDerivAt_cos (k * x)).comp x ((hasDerivAt_id x).const_mul k)
+-    simpa using this
++    convert this using 1 <;> first | rfl | simp
+   rw [(h2.const_mul k).deriv]; ring
+ 
+ /-- The `(n+1)`-th sine mode of `[0, L]`, `sin((n+1)πx/L)`: an EXISTENCE
+
+diff --git a/PhysProof/Physics/Quantum/HilbertSpaceQM.lean b/PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+index fef3dac0c..182c9c353 100644
+--- a/PhysProof/Physics/Quantum/HilbertSpaceQM.lean
++++ b/PhysProof/Physics/Quantum/HilbertSpaceQM.lean
+@@ -648,7 +648,8 @@ theorem survivalAmplitude_hasDerivAt (H_op : Observable H) (ψ : QuantumState H)
+       ((-Complex.I) • (H_op.op (timeEvolution H_op t ψ.1))) t :=
+     timeEvolution_hasDerivAt_apply H_op ψ t
+   have h := hf.inner ℂ hg
+-  simpa only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero] using h
++  convert h using 1 <;>
++    first | rfl | simp only [survivalAmplitude, inner_smul_right, inner_zero_left, add_zero]
+ 
+ /-- The **initial slope** of the survival amplitude is `-i⟨H⟩`: `A'(0) = -i·⟨H⟩_ψ`.
+ A corollary of `survivalAmplitude_hasDerivAt` at `t = 0` with the reality of
+@@ -859,7 +860,7 @@ theorem survivalProbability_hasDerivAt (H_op : Observable H) (ψ : QuantumState
+       (2 * inner (𝕜 := ℝ) (survivalAmplitude H_op ψ t)
+         (-Complex.I * inner (𝕜 := ℂ) ψ.1 (H_op.op (timeEvolution H_op t ψ.1)))) t := by
+   have h := (survivalAmplitude_hasDerivAt H_op ψ t).norm_sq
+-  simpa [survivalProbability] using h
++  convert h using 1 <;> rfl
+ 
+ /-- **Mandelstam–Tamm rate inequality** (the analytic heart): the survival
+ probability changes no faster than the energy spread allows,
+@@ -1002,7 +1003,7 @@ theorem survivalAngle_hasDerivAt_lobe (H_op : Observable H) (ψ : QuantumState H
+   have h1mP_pos : 0 < 1 - P t := by linarith
+   have hs1mP_pos : 0 < Real.sqrt (1 - P t) := Real.sqrt_pos.mpr h1mP_pos
+   refine ⟨-(1 / Real.sqrt (1 - (Real.sqrt (P t)) ^ 2)) * (D / (2 * Real.sqrt (P t))), ?_, ?_⟩
+-  · simpa [Function.comp] using hcomp
++  · convert hcomp using 1 <;> rfl
+   · rw [hsq]
+     have hbound : |D| ≤ 2 * stdDev H_op ψ * Real.sqrt (P t * (1 - P t)) := by
+       have := survivalProbability_deriv_abs_le H_op ψ t
+@@ -1053,7 +1054,7 @@ theorem sqrt_one_sub_survivalProbability_le (H_op : Observable H) (ψ : QuantumS
+     have hbound : |D| ≤ 2 * ΔE * Real.sqrt (P s * (1 - P s)) :=
+       survivalProbability_deriv_abs_le H_op ψ s
+     have h1mP_d : HasDerivAt (fun u => 1 - P u) (-D) s := by
+-      simpa using (hasDerivAt_const s (1:ℝ)).sub hP_d
++      convert (hasDerivAt_const s (1:ℝ)).sub hP_d using 1 <;> first | rfl | simp
+     have hg_d : HasDerivAt g (-D / (2 * Real.sqrt (1 - P s))) s :=
+       h1mP_d.sqrt (ne_of_gt h1mP_pos)
+     refine ⟨-D / (2 * Real.sqrt (1 - P s)), hg_d, ?_⟩
+
+diff --git a/PhysProof/Targets/GridAreaLaw.lean b/PhysProof/Targets/GridAreaLaw.lean
+index 820505526..f20de73e5 100644
+--- a/PhysProof/Targets/GridAreaLaw.lean
++++ b/PhysProof/Targets/GridAreaLaw.lean
+@@ -23,7 +23,7 @@ open GridQuantumState
+ /-- The open square grid, with both directions of each nearest-neighbour edge. -/
+ def grid (L : ℕ) : SimpleGraph (Vertex L) where
+   Adj v w := ForwardAdjacent v w ∨ ForwardAdjacent w v
+-  symm := fun _ _ h => h.symm
++  symm := ⟨fun _ _ h => h.symm⟩
+   loopless := ⟨by
+     intro v
+     simp only [ForwardAdjacent]
