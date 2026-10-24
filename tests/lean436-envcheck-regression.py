@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline process-boundary controls for bundled checker coverage and failure handling."""
 
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,9 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("integrity_summary", REPO / "scripts/integrity-summary.py")
+INTEGRITY = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(INTEGRITY)
 
 
 def executable(path, text):
@@ -40,6 +44,9 @@ class BundledReplayTests(unittest.TestCase):
         executable(self.root / "bin/lake", """#!/usr/bin/env python3
 import os, sys
 assert sys.argv[1] == 'env'
+if os.environ.get('FIXTURE_MODE') == 'silent_process':
+    print('fixture process stopped')
+    sys.exit(3)
 os.execvp(sys.argv[2], sys.argv[2:])
 """)
         executable(self.root / "toolchain/bin/lean", """#!/usr/bin/env python3
@@ -106,12 +113,14 @@ exit 99
     def artifact(self, name):
         return self.root / ".lake/build/lib/lean" / (name.replace(".", "/") + ".olean")
 
-    def run_wrapper(self, mode="clean", expected=0, force=True, **extra_env):
-        result = subprocess.run(["bash", "scripts/envcheck.sh", *(["--force"] if force else [])],
+    def run_wrapper(self, mode="clean", expected=0, force=True, summary=False, **extra_env):
+        result = subprocess.run(["bash", "scripts/envcheck.sh", *(["--force"] if force else []),
+                                 *(["--summary"] if summary else [])],
                                 cwd=self.root, env={**self.env, "FIXTURE_MODE": mode, **extra_env},
                                 text=True, capture_output=True, timeout=15)
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
-        return result.stdout + result.stderr
+        # Summary consumers classify the verdict on stdout, not progress stderr.
+        return result.stdout if summary else result.stdout + result.stderr
 
     def test_unknown_flags_fail_before_replay(self):
         result = subprocess.run(["bash", "scripts/envcheck.sh", "--unknown"],
@@ -206,6 +215,35 @@ exit 99
             with self.subTest(mode=mode):
                 self.assertIn("ERRORS DETECTED", self.run_wrapper(mode, expected=1))
 
+    def test_clean_summary_and_cache_retain_replay_scope(self):
+        for force in [True, False]:
+            with self.subTest(force=force):
+                output = self.run_wrapper(force=force, summary=True)
+                self.assertIn("Environment replay: CLEAN (4 modules covered;", output)
+                self.assertIn("selected safe non-partial project declarations replayed", output)
+                self.assertIn("imports trusted; project/native axioms permitted", output)
+                self.assertEqual(INTEGRITY.classify(output), "pass")
+                self.assertEqual("cached" in output, not force)
+        self.assertEqual(len((self.root / "calls.jsonl").read_text().splitlines()), 1)
+
+    def test_silent_process_failure_never_passes_summary_or_cache(self):
+        normal = self.run_wrapper("silent_process", expected=1)
+        self.assertIn("process exit 3; 0 diagnosed errors", normal)
+        self.assertNotIn("ERRORS DETECTED (0", normal)
+        for force in [True, False]:
+            with self.subTest(force=force):
+                output = self.run_wrapper("silent_process", force=force, summary=True)
+                self.assertIn("Environment replay: FAILED (process exit 3; 0 diagnosed errors)", output)
+                self.assertIn("NOT verified", output)
+                self.assertEqual(INTEGRITY.classify(output), "critical")
+                self.assertEqual("cached" in output, not force)
+        self.run_wrapper("clean", expected=1, force=False)
+        self.assertFalse((self.root / "calls.jsonl").exists())
+
+    def test_classifier_rejects_legacy_zero_error_failure_text(self):
+        self.assertEqual(INTEGRITY.classify("Environment replay: 0 ERRORS detected"), "critical")
+        self.assertEqual(INTEGRITY.classify("Environment replay: FAILED (process exit 3)"), "critical")
+
     def test_timeouts_never_cache_a_verdict(self):
         self.assertIn("TIMEOUT", self.run_wrapper("timeout", expected=1))
         self.assertFalse((self.root / ".envcheck-result").exists())
@@ -214,6 +252,10 @@ exit 99
 
     def test_moving_artifacts_never_cache_a_verdict(self):
         self.assertIn("NOT a verdict", self.run_wrapper("moved", expected=1))
+        self.assertFalse((self.root / ".envcheck-result").exists())
+        output = self.run_wrapper("moved", summary=True)
+        self.assertIn("NOT a verdict", output)
+        self.assertEqual(INTEGRITY.classify(output), "warning")
         self.assertFalse((self.root / ".envcheck-result").exists())
 
     def test_changed_module_list_or_missing_acknowledgements_cannot_pass(self):
