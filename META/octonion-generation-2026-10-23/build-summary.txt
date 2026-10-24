@@ -1,0 +1,12 @@
+[2348/2348] Built PhysProof.Algebra.LieGroup.OctonionAutomorphismGeneration (6.5s)
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean:203:0: PhysProof.Octonion.exists_sixFactor_decomposition (g : Aut) :
+  ∃ q₁ q₂ q₃ q₄ q₅ q₆,
+    g =
+      (rotateIJ q₃ * (rotateFixingI q₂ * unitQuaternionAut q₁))⁻¹ * (rotateFixingI q₅ * unitQuaternionAut q₄)⁻¹ *
+        unitQuaternionAut q₆
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean:204:0: PhysProof.Octonion.normalClosure_quaternionFixer_eq_top : Subgroup.normalClosure ↑quaternionSubalgebraFixer = ⊤
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean:205:0: PhysProof.Octonion.center_aut_eq_bot : Subgroup.center Aut = ⊥
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean:241:0: 'PhysProof.Octonion.exists_sixFactor_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean:242:0: 'PhysProof.Octonion.normalClosure_quaternionFixer_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean:243:0: 'PhysProof.Octonion.center_aut_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2348 jobs).
