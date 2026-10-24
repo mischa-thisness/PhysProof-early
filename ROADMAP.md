@@ -4,7 +4,7 @@ Forward-looking view. For session-by-session state, see [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Current state (session <!-- AUTO-STATE:session -->1013<!-- /AUTO-STATE:session -->)
+## Current state (session <!-- AUTO-STATE:session -->1014<!-- /AUTO-STATE:session -->)
 
 Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
 they track the live source-of-truth files rather than a snapshot. This block
@@ -14,11 +14,11 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Honest done: <!-- AUTO-STATE:counts:headline -->650 = 565 genuine + 21 specified + 64 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->866<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
-**Axioms: <!-- AUTO-STATE:axioms -->104 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 13 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.69<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in measured axiom closures of registered validation witnesses (checked receipt reuse permitted; proof dependence is distinct from experimental confirmation, and unregistered rows remain unmeasured).
+**Axioms: <!-- AUTO-STATE:axioms -->104 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 13 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.68<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in measured axiom closures of registered validation witnesses (checked receipt reuse permitted; proof dependence is distinct from experimental confirmation, and unregistered rows remain unmeasured).
 
 **Validation benchmark rows: <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->908<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->566439<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->582<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->919<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->569263<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->586<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
@@ -140,11 +140,11 @@ repository will construct, not a ticket waiting on someone else.
 
 1. **In-house debt axioms (L2, currently <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 13 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->).** Tracked in `PhysProof/Axioms/MathLibDebt.lean` and inventoried in [docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md) — read that document as the build queue its charter banner says it is.
 2. **The L5 placeholder.** One axiom sits at L5: `KillingFormNegativeDefinite.placeholder` (`PhysProof/Algebra/LieGroup/CompactSimple.lean`). It exists *because* s648 removed a degenerate-witness fake proof and replaced it with an honest named debt axiom — the level went 0 → 1 as the tree got more honest. It matches the `opaque P : Prop; axiom P.placeholder : P` shape that `axiom-stratification.py`'s ledgers exempt, but was never registered in `frontierResearchItems` or `mathlibDebtItems`. Whether it is L2 (Knapp Cor. IV.4.29, textbook) or L4 (blocked on our own placeholder `LieAlgebraOf` type) is an open classification call.
-3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->1.69<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
+3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->1.68<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
 
 ## Open items from session 917 (milestone checklist)
 
-> **Dated milestone checklist (captured at session 917, 2026-10-06; current project state is session <!-- AUTO-STATE:session -->1013<!-- /AUTO-STATE:session -->).** The 22 items below record the action list from the session-917 close-out and the 2026-10-05 two-seat merge, with their `JOURNAL/continuity/` decision IDs preserved so `/roadmap` can join each entry against its live resolution status. For live continuity records across all sessions up to <!-- AUTO-STATE:session -->1013<!-- /AUTO-STATE:session -->, consult `JOURNAL/continuity/decisions.jsonl` (`python3 scripts/session-record.py status`) and `.session-continuity.json`.
+> **Dated milestone checklist (captured at session 917, 2026-10-06; current project state is session <!-- AUTO-STATE:session -->1014<!-- /AUTO-STATE:session -->).** The 22 items below record the action list from the session-917 close-out and the 2026-10-05 two-seat merge, with their `JOURNAL/continuity/` decision IDs preserved so `/roadmap` can join each entry against its live resolution status. For live continuity records across all sessions up to <!-- AUTO-STATE:session -->1014<!-- /AUTO-STATE:session -->, consult `JOURNAL/continuity/decisions.jsonl` (`python3 scripts/session-record.py status`) and `.session-continuity.json`.
 
 Each item has a decision record in `JOURNAL/continuity/`, and the session
 briefing lists it under "Recorded decisions". When an item is done, add a

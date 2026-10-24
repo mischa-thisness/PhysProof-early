@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T21:26:22.662145+00:00",
+  "generated": "2026-10-24T00:06:16.073957+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1556,6 +1556,8 @@
     "PhysProof.Algebra.LieGroup.EuclideanSpin": "kernel-pure",
     "PhysProof.Algebra.LieGroup.MatrixLieGroup": "kernel-pure",
     "PhysProof.Algebra.LieGroup.OctonionAutomorphism": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm": "kernel-pure",
     "PhysProof.Algebra.LieGroup.Representations": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SOConnectivity": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SU2Irreps": "kernel-pure",
@@ -1932,6 +1934,8 @@
     "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth": "kernel-pure",
     "PhysProof.Foundations.Pregeometry.DimensionalEmergence": "kernel-pure",
     "PhysProof.Foundations.Pregeometry.FaithfulEmbedding": "kernel-pure",
+    "PhysProof.Foundations.Pregeometry.PoissonCount": "kernel-pure",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatial": "kernel-pure",
     "PhysProof.Foundations.Pregeometry.ReggeCalculus": "kernel-pure",
     "PhysProof.Foundations.Pregeometry.SpinNetwork": "kernel-pure",
     "PhysProof.Foundations.Pregeometry.SpinfoamModel": "kernel-pure",
@@ -2175,6 +2179,8 @@
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.MassShellSpectrum": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PauliJordan": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
@@ -2456,9 +2462,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 902,
-    "modules": 902,
-    "import_edges": 2020,
+    "files_scanned": 908,
+    "modules": 908,
+    "import_edges": 2029,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2477,12 +2483,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 819,
+      "kernel-pure": 825,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 90.8,
+      "kernel-pure": 90.9,
       "compiler-trusted-direct": 0.7,
       "compiler-trusted-transitive": 8.5
     },
