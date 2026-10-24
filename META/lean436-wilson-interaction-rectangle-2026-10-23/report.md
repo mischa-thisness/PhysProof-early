@@ -1,0 +1,9 @@
+# Wilson interaction and rectangle compatibility
+
+Both complete selected targets pass: **7,375 jobs, exit 0, all 22 recorded source/pin hashes unchanged**. The exact wrapper command, runtime controls, timestamps and input identities are in build-receipt.json. The isolated branch was fast-forwarded from reviewed 8e42c9d1349f50be6de5322e0ed2d253b1f03c1b to reviewed signed eabea5e3fc8216bd6639b0f24c7e11c2f51c6212 before claiming or editing these two files. Only existing private artifacts were reused; no files or caches from the coordinator's active build were copied or mutated.
+
+WilsonLinkInteraction now rewrites the existing μ≠ν hypothesis in glue_negative_internal before simplifying the tangent-edge representation. This selects the same non-inverting branch in both original square proofs. WilsonLinkRectangle supplies the already specified positive internal-link set explicitly to loopHolonomy_eq_of_eqOn; the locality hypothesis and staple-support proof are unchanged. All three hunks are theorem-proof changes.
+
+Preservation checks retain **45 lexical declaration headers, 39 assertion guards, all options and admission counts**. All six complete computational declaration segments are textually unchanged (five in Interaction, one in Rectangle), with exact hashes in data-preservation.json. No hypotheses, conclusions, definitions, resource limits or guards were weakened, and no admissions were added.
+
+Validation used the absolute local lake-build.sh wrapper with LAKE_NO_EMIT=1, LAKE_QUIET=1, LEAN_NUM_THREADS=2 and CPUs2,3. This is local incremental compilation with privately reused artifacts, not a clean whole-project rebuild, ordinary environment replay or strict multi-kernel certification. No global lifecycle, canonical integration, catalogue regeneration or public deployment was performed. Normal hooks and signing apply.

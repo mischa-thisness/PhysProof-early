@@ -60,9 +60,10 @@ theorem square_one (ν : Fin 4) (p : BoundarySite ν) (hp : p.1 ν = 1)
   have hq : (boundaryShift ν p μ hμ).1 ν = 1 := by
     simpa [boundaryShift, shift, shiftBy, Ne.symm hμ] using hp
   have hnegative : glue ν X Y (back p.1 ν, μ) = internal Y (tangentEdge ν p μ hμ) := by
+    have hg := glue_negative_internal ν X Y (tangentEdge ν p μ hμ)
+    rw [if_neg (show (tangentEdge ν p μ hμ).1.2 ≠ ν from hμ)] at hg
     simpa only [tangentEdge, linkReflectEdge, if_neg hμ,
-      linkReflectSite_plane_one ν p.1 hp] using
-      glue_negative_internal ν X Y (tangentEdge ν p μ hμ)
+      linkReflectSite_plane_one ν p.1 hp] using hg
   unfold squareHolonomy
   rw [shift_back, glue_cross_one ν X Y p hp,
     ← back_shift_comm ν p.1 μ hμ]
@@ -81,9 +82,10 @@ theorem square_two (ν : Fin 4) (p : BoundarySite ν) (hp : p.1 ν = 2)
   have hq : (boundaryShift ν p μ hμ).1 ν = 2 := by
     simpa [boundaryShift, shift, shiftBy, Ne.symm hμ] using hp
   have hnegative : glue ν X Y (shift p.1 ν, μ) = internal Y (tangentEdge ν p μ hμ) := by
+    have hg := glue_negative_internal ν X Y (tangentEdge ν p μ hμ)
+    rw [if_neg (show (tangentEdge ν p μ hμ).1.2 ≠ ν from hμ)] at hg
     simpa only [tangentEdge, linkReflectEdge, if_neg hμ,
-      linkReflectSite_plane_two ν p.1 hp] using
-      glue_negative_internal ν X Y (tangentEdge ν p μ hμ)
+      linkReflectSite_plane_two ν p.1 hp] using hg
   unfold squareHolonomy
   rw [glue_cross_two ν X Y p hp, hnegative]
   rw [show glue ν X Y (shift p.1 μ, ν) =
