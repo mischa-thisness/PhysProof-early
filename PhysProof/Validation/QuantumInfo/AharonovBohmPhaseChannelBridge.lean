@@ -118,7 +118,7 @@ def jointReadout : POVM (Fin 2 × Fin 2) (Fin 2 × Fin 2) where
     (HermitianMat.zero_le_iff.mpr (Matrix.PosSemidef.outer_self_conj _))
   normalized := by
     apply HermitianMat.ext
-    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one]
+    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one, HermitianMat.mat_smul]
     ext ⟨i,j⟩ ⟨k,l⟩
     fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
       norm_num [Fintype.sum_prod_type, Fin.sum_univ_two, rankOne, analysisVector,
@@ -131,7 +131,7 @@ def portReadout : POVM (Fin 2) (Fin 2) where
     (HermitianMat.zero_le_iff.mpr (Matrix.PosSemidef.outer_self_conj _))
   normalized := by
     apply HermitianMat.ext
-    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one]
+    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one, HermitianMat.mat_smul]
     ext i j
     fin_cases i <;> fin_cases j <;>
       norm_num [Fin.sum_univ_two, rankOne, Matrix.vecMulVec, Complex.real_smul,
@@ -149,6 +149,7 @@ theorem control_port_probability (o : Fin 2) :
       if o = 0 then 16/25 else 9/25 := by
   change ⟪portReadout.mats o, coherentControl.traceRight.M⟫ = _
   rw [HermitianMat.inner_eq_re_trace]
+  simp only [portReadout, jointReadout, HermitianMat.mat_smul]
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_two,
     control_path_matrix]
   fin_cases o <;>
@@ -184,6 +185,7 @@ theorem coherent_joint_probability (o : Fin 2 × Fin 2) :
       if o.1 = o.2 then 49/100 else 1/100 := by
   change ⟪jointReadout.mats o, coherentControl.M⟫ = _
   rw [HermitianMat.inner_eq_re_trace]
+  simp only [portReadout, jointReadout, HermitianMat.mat_smul]
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
     Fin.sum_univ_two, coherentControl_matrix]
   rcases o with ⟨i,j⟩
@@ -196,6 +198,7 @@ theorem classical_joint_probability (o : Fin 2 × Fin 2) :
     (jointReadout.measure classicalControl o : ℝ) = 1/4 := by
   change ⟪jointReadout.mats o, classicalControl.M⟫ = _
   rw [HermitianMat.inner_eq_re_trace]
+  simp only [portReadout, jointReadout, HermitianMat.mat_smul]
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fintype.sum_prod_type,
     Fin.sum_univ_two, classicalControl_matrix]
   rcases o with ⟨i,j⟩

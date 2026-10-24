@@ -49,10 +49,11 @@ theorem horizontal (u : OpenFrameChange P Q) (γ : IntervalPath a b)
   have cancel (w : 𝔸) : star (u.val (γ.pos t)) * (u.val (γ.pos t) * w) = w := by
     rw [← mul_assoc, Unitary.star_mul_self_of_mem (u.mem_unitary _ hx), one_mul]
   convert hd using 1
-  change -(Q.form (γ.pos t) (γ.vel t) * (u.val (γ.pos t) * g t)) = _
-  rw [u.law _ hx]
-  simp only [sub_mul, mul_assoc, cancel, OpenPlanarConnection.along, Function.comp_apply]
-  noncomm_ring
+  · rfl
+  · change -(Q.form (γ.pos t) (γ.vel t) * (u.val (γ.pos t) * g t)) = _
+    rw [u.law _ hx]
+    simp only [sub_mul, mul_assoc, cancel, OpenPlanarConnection.along, Function.comp_apply]
+    noncomm_ring
 
 /-- The new initial fibre coordinate represents the same point in the other frame. -/
 def start (u : OpenFrameChange P Q) (γ : IntervalPath a b) (hab : a ≤ b)

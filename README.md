@@ -486,7 +486,8 @@ PhysProof uses an automated integrity system: `make integrity` runs <!-- AUTO-ST
 | **Import hygiene** | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates |
 | **Full axiom audit** | `Expr.hasSorry` on ALL 8000+ declarations; cross-references sorry-db to detect **false-done** entries |
 | **Noncomputable audit** | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics); flags Layer 1 violations |
-| **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) ([Lean4Lean](https://arxiv.org/abs/2403.14064)'s executable) replays all `.olean` files through the verified kernel |
+| **Environment replay** | The bundled LeanChecker replays safe, nonpartial project declarations, including split private module data. Imports remain trusted; existing project and native axioms are permitted. [Scope and receipts](docs/REPRODUCIBILITY.md) |
+| **Selected strict kernel checks** | A fresh source rebuild exports explicitly named theorem dependency closures for all six bundled checkers. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. [Manifest and verification](docs/REPRODUCIBILITY.md#selected-theorem-verification-with-the-bundled-kernels) |
 | **Proof metrics** | Proof term depth/complexity tracking across sessions; detects proof bloat or suspicious shrinkage |
 | **Structure field audit** | `True` placeholder fields in structures that silently weaken downstream theorems |
 | **Tautology audit** | Proofs that typecheck but prove nothing: `rfl` tautologies, hypothesis-restating, trivial existences |
@@ -506,16 +507,16 @@ python3 scripts/release-audit.py --pillar yang-mills      # one of: awareness, b
 python3 scripts/release-audit.py --version 4.0.0          # full release-gate verdict
 ```
 
-This is the reproducibility path readers of the papers should use. The `lake build` path below reproduces the **Lean source** from scratch and is a separate, ~30-minute operation.
+This is the reproducibility path readers of the papers should use. The build path below checks the **Lean source** and is a separate operation; its duration depends on the machine, dependency caches, and native evaluation checks.
 
 ## Building
 
 ```bash
 git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
-# Lean-QuantumInfo must be adjacent (local path dependency)
-git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
-lake exe cache get   # download pre-built Mathlib (~5 GB)
-lake build           # build everything (~8557 jobs)
+# Lean 4.36.0-rc1 and both Mathlib and QuantumInfo revisions are pinned in this checkout.
+# Lake fetches the public QuantumInfo compatibility fork; no sibling checkout is needed.
+lake exe cache get   # download available pre-built Mathlib artifacts
+LAKE_NO_EMIT=1 bash scripts/lake-build.sh   # build through the project wrapper
 make integrity       # run every standalone proof integrity check
 
 # For dashboard/live feed development (optional):

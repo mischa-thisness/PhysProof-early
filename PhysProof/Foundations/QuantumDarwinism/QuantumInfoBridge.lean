@@ -240,7 +240,7 @@ noncomputable def densityOperator_equiv_MState
       nonneg := HermitianMat.zero_le_iff.mpr hpsd
       tr := by
         -- HermitianMat trace for ℂ equals Matrix trace (via trace_eq_trace_rc)
-        simp only [HermitianMat.trace_eq_re_trace, HermitianMat.mat_mk]
+        change (Matrix.trace M).re = 1
         -- Matrix trace equals LinearMap trace via the basis
         have h : Matrix.trace M = LinearMap.trace ℂ _ ρ.op :=
           (LinearMap.trace_eq_matrix_trace ℂ b.toBasis ρ.op).symm

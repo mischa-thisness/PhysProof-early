@@ -240,7 +240,7 @@ private theorem hasDerivAt_ofReal_mul {x : ℝ} (ψ : ℝ → ℂ)
   have h1 : HasDerivAt (fun (y : ℝ) => (↑y : ℂ)) 1 x := by
     have := Complex.ofRealCLM.hasDerivAt (x := x)
     rwa [show Complex.ofRealCLM 1 = (1 : ℂ) from rfl] at this
-  simpa [one_mul] using h1.mul hψ.hasDerivAt
+  convert h1.mul hψ.hasDerivAt using 1 <;> first | rfl | simp
 
 /-- The position-momentum commutation relation: [x̂, p̂]ψ(x) = iψ(x).
     This is the fundamental CCR in position representation. -/

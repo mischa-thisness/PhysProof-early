@@ -294,7 +294,7 @@ theorem card_plaqsThrough_le_two_mul {d L : ℕ} [NeZero L] (e : Edge d L) :
 are distinct and share a link. -/
 def plaqGraph (d L : ℕ) : SimpleGraph (TorusPlaq d L) where
   Adj p q := p ≠ q ∧ ∃ e, e ∈ plaqEdges p ∧ e ∈ plaqEdges q
-  symm := fun _ _ ⟨hne, e, hp, hq⟩ => ⟨hne.symm, e, hq, hp⟩
+  symm := ⟨fun _ _ ⟨hne, e, hp, hq⟩ => ⟨hne.symm, e, hq, hp⟩⟩
   loopless := ⟨fun _ ⟨hne, _⟩ => hne rfl⟩
 
 instance (d L : ℕ) : DecidableRel (plaqGraph d L).Adj := fun p q =>

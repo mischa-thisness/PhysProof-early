@@ -738,7 +738,7 @@ private def SU2_to_SO3 : SpecialUnitaryGroup 2 →* SpecialOrthogonalGroup 3 whe
 private def negIdentitySU2 : SpecialUnitaryGroup 2 :=
   ⟨-1, by
     constructor
-    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]; exact neg_neg _
+    · simp [Matrix.conjTranspose_neg, Matrix.conjTranspose_one]
     · simp [Matrix.det_neg, Fintype.card_fin]⟩
 
 /-- -I ≠ I in SU(2). -/

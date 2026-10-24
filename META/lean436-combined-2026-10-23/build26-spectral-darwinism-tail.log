@@ -1,0 +1,60 @@
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:409:19: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:399:4: `simp [Finset.card_univ, Fintype.card_fin] at h1` is a flexible tactic modifying `h1`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:399:4: Try this:
+  [apply] simp only [ge_iff_le] at h1
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:400:4: `calc
+  (1 - δ) * setup.system_entropy ≤ 1 * setup.system_entropy := by
+    apply mul_le_mul_of_nonneg_right (by linarith) (le_of_lt hsys)
+  _ = setup.system_entropy := (one_mul _)
+  _ ≤ (N : ℝ) * η := hNη
+  _ ≤ fragmentMutualInfo setup Finset.univ := h1`
+uses `h1`, which was modified by the flexible tactic `simp` on line 399!
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:534:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:561:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:581:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:523:37: missing space in the source
+
+This part of the code
+  '(1/2) *'
+should be written as
+  '(1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:658:0: QDarwinismSetup : ℕ → Type (max (u_1 + 1) (u_2 + 1))
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:659:0: @fragmentMutualInfo : {N : ℕ} → QDarwinismSetup N → Finset (Fin N) → ℝ
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:660:0: @fragmentMutualInfo_nonneg : ∀ {N : ℕ} (setup : QDarwinismSetup N) (F : Finset (Fin N)), 0 ≤ fragmentMutualInfo setup F
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:661:0: @minSufficientFraction : {N : ℕ} → QDarwinismSetup N → ℝ → ℝ
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:662:0: @redundancy : {N : ℕ} → QDarwinismSetup N → ℝ → ℝ
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:663:0: @HasQuantumDarwinism : {N : ℕ} → QDarwinismSetup N → ℝ → ℝ → Prop
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:664:0: @PureGlobalState : {N : ℕ} → QDarwinismSetup N → Prop
+info: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:665:0: @complementary_redundancy : ∀ {N : ℕ} (setup : QDarwinismSetup N) (F : Finset (Fin N)),
+  PureGlobalState setup → fragmentMutualInfo setup F + fragmentMutualInfo setup Fᶜ = 2 * setup.system_entropy
+⚠ [18294/18294] Ran PhysProof.Foundations.QuantumDarwinism.Redundancy:irArts
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/QuantumDarwinism/Redundancy.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18294 jobs).

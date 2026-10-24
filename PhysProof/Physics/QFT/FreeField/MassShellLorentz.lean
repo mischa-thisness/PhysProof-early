@@ -261,7 +261,7 @@ private theorem energy_hasFDerivAt (m : ℝ) (hm : 0 < m) (p : Momentum) :
     HasFDerivAt (energy m) ((energy m p)⁻¹ • innerSL ℝ p) p := by
   have h := ((hasStrictFDerivAt_norm_sq p).hasFDerivAt.add_const (m ^ 2)).sqrt
     (by positivity : ‖p‖ ^ 2 + m ^ 2 ≠ 0)
-  convert h using 1
+  convert h using 1 <;> try rfl
   ext x
   simp only [energy, ContinuousLinearMap.smul_apply, smul_eq_mul]
   field_simp
@@ -373,6 +373,7 @@ private def rationalBoost : RestrictedLorentzGroup :=
 private theorem rationalBoost_rest :
     shellMap 3 rationalBoost 0 = WithLp.toLp 2 ![4, 0, 0] := by
   ext i
+  change (rationalBoost.val *ᵥ WithLp.ofLp (shell 3 0)) i.succ = ![4, 0, 0] i
   fin_cases i <;>
     norm_num [shellMap_apply, rationalBoost, Matrix.mulVec, dotProduct,
       Fin.sum_univ_succ, shell, energy, Matrix.cons_val_succ, Matrix.cons_val_zero,

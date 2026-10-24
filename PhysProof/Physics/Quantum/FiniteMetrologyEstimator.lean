@@ -160,7 +160,7 @@ theorem count_constant (b : Bool) : ∀ n, count n (constantSample n b) = n*(if 
   | zero => simp [count]
   | succ n ih =>
     simp only [count, constantSample, ih, Nat.cast_add, Nat.cast_one]
-    split_ifs <;> ring
+    cases b <;> norm_num <;> ring
 
 def correlatedMSE (p : ℝ) (n : ℕ) (estimator : Sample n → ℝ) (truth : ℝ) : ℝ :=
   ∑ b : Bool, bitWeight p b * (estimator (constantSample n b)-truth)^2

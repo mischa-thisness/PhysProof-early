@@ -4,7 +4,7 @@
 # the unauthenticated env probe and reports the gap, exit 0.
 #
 # Steps (from META/axle-integration-proposal-2026-06-08.md §8 Phase 0):
-#   D  env probe        — confirm 4.30 absent + closest stock match (no key needed)
+#   D  env probe        — report available environments against the project pin (no key needed)
 #   B  control check    — `import Mathlib` + trivial theorem ⇒ okay=true   (auth/env/round-trip)
 #   C  disprove         — a known-FALSE stmt ⇒ counterexample; a TRUE one ⇒ inconclusive
 #   A  Track-B feasibility — extract_decls + sorry2lemma on a real target file; which
@@ -28,8 +28,8 @@ if ! python3 -c "import sys; sys.path.insert(0,'scripts'); import axle; sys.exit
   echo "NO AXLE_API_KEY → tool steps (B/C/A) skipped. Set it in .env (free key:"
   echo "https://axle.axiommath.ai/app/console) and re-run for the full smoke test."
   echo ""
-  echo "Phase 0 partial result: env probe OK; stock tops at lean-4.29.0; 4.30 absent →"
-  echo "custom env (Track A) needed for the real library. See META/axle-custom-env-request-2026-06-08.md."
+  echo "Phase 0 partial result: tool steps skipped; see the environment probe result above."
+  echo "Project imports require an environment matching the toolchain, dependencies, and source."
   exit 0
 fi
 

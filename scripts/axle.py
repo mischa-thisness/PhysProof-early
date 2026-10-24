@@ -328,7 +328,14 @@ def main(argv=None):
         if r.get("ok"):
             names = [e.get("name") for e in r.get("items", [])]
             print(f"environments ({len(names)}): {names}")
-            print(f"4.30 present? {'YES' if any('4.30' in (n or '') for n in names) else 'NO — custom env needed for PhysProof (Track A)'}")
+            project_toolchain = (PROJECT_ROOT / "lean-toolchain").read_text().strip()
+            project_version = project_toolchain.rsplit(":", 1)[-1].removeprefix("v")
+            matches = [e.get("name") for e in r.get("items", [])
+                       if str(e.get("lean_toolchain") or "").rsplit(":", 1)[-1]
+                       .removeprefix("v") == project_version]
+            print(f"Project toolchain: {project_toolchain}")
+            print(f"Matching toolchain environments: {matches or 'none reported'}")
+            print("Toolchain equality alone does not establish matching dependencies or project imports.")
         else:
             print(f"environments probe fail-soft: {r}")
         print(f"permitted_sorries (permanent-by-design): {permitted_sorries_for()}")
