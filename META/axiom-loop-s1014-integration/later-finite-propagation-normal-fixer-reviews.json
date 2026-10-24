@@ -1,0 +1,46 @@
+[
+  {
+    "at": "2026-10-24T02:05:30.070235+00:00",
+    "task": "pauli-jordan-finite-propagation-2026-10-23",
+    "sha": "5202ce9e2fe6cdf6081acedc9d3977b4845dd7f4",
+    "base": "dbf82e9c000f5e95e807d6edcb7e047cd6db6fcf",
+    "source": "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean",
+    "source_sha256": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "source_lines": 226,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "7f492e63c7b51b0557f0f944c8aca3c457e554f8",
+        "head": "5202ce9e2fe6cdf6081acedc9d3977b4845dd7f4",
+        "path": "META/pauli-jordan-finite-propagation-2026-10-23/validation.md",
+        "sha256": "3715414671945f1afebafab6ded6c87407c3bbb498dbcb98240b18a4d7c8ad52"
+      }
+    ],
+    "review": "Full source read. Exact initial energy uses actual zero spatial jet; actual compact weighted energy plus tip positivity gives positive-margin propagation. Continuity from below reaches exact closed ball; explicit Fourier conjugation and momentum reflection earn negative time. Arbitrary real Schwartz data, positive mass and all real times. Nonzero compact control has nonzero initial velocity. Eleven standard-only guards; no locality axiom retirement.",
+    "disposition": "Later-batch candidate only. Not imported or full-built together, not canonical or published."
+  },
+  {
+    "at": "2026-10-24T02:05:30.253566+00:00",
+    "task": "octonion-quaternion-normal-subgroup-2026-10-23",
+    "sha": "0533bdd42b92fb03c80c1a9de5ed8f8fb858a964",
+    "base": "94701ac36017a9c3624ea143e7f45349981221d8",
+    "source": "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+    "source_sha256": "66f594f926886802aca4fe39964b8b7fc20cbdab6d7ae5a59840400863d59ebb",
+    "source_lines": 255,
+    "signature": "G",
+    "remote_verified": true,
+    "registry_state": "submitted",
+    "evidence": [
+      {
+        "blob": "b5b4651b0709709d8dbde85afa17288d573e8eaa",
+        "head": "0533bdd42b92fb03c80c1a9de5ed8f8fb858a964",
+        "path": "META/octonion-quaternion-normal-subgroup-2026-10-23/validation.json",
+        "sha256": "0212638eb69adf9be6bb278ef0dd4893135fc30ce23139c82580d7a614975f37"
+      }
+    ],
+    "review": "Full255-line source read. Actual fixer conjugation transport, explicit product real-part construction with all unit-norm and strict threshold inequalities, actual identity-neighborhood containment and resulting openness. Ambient fixer connectedness gives whole subgroup. No openness, closedness or connectedness premise on subgroup. Noncentral I and proper nonidentity center controls. Eight standard-only guards; full Aut assembly remains separate.",
+    "disposition": "Later-batch candidate only. Not imported or full-built together, not canonical or published."
+  }
+]
