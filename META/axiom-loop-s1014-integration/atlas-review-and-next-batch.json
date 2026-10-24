@@ -1,0 +1,60 @@
+{
+  "at": "2026-10-24T01:12:39.410896+00:00",
+  "session": 1014,
+  "author": "Codex axiom loop integrator",
+  "frozen_lean_source": "bc45795d8edf8c62efdedb692b1096ca53f725a3",
+  "atlas_merge": "d71e9a9c625077a0b301030789d53bbdd788a868",
+  "atlas_fixed_submission": "c7120abe858d2fad3ae33cdc956fd2f56a775318",
+  "review": [
+    "Final codec and retention helper fully read, final deployment ordering diff read. All 18 final source hashes and 12 log hashes matched worker evidence.",
+    "The final existing upload loop gates Worker on preservation, v2 blob success and v2 manifest success. Old manifest is never overwritten. Exact-key listing must show no expiration.",
+    "Merged targeted regression tests, normal dashboard build and all hard smoke assertions passed. One soft warning.",
+    "Lean source/root/config objects equal the eleven-leaf full-build objects. No Lean theorem changes in this Atlas merge."
+  ],
+  "pending": [
+    "Fresh complete 919-module Atlas generation and production-data rendering.",
+    "Canonical integration, live preservation/deployment and full public readback.",
+    "Independent canonical replay running separately; no success claimed."
+  ],
+  "next_batch": [
+    {
+      "fixed_submission": "8d3e80a25bd00b6292c9501231c36dde54f1d976",
+      "base": "2efd79cd77fbe4bc8f725ef44ca63016d7110b00",
+      "source": "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+      "sha256": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546",
+      "review": "Root read complete source and evidence. Original sources preserved. The principal endpoint is constructed from genuine premises; theorem-level guards are standard-only.",
+      "state": "submitted; held for next batch, not integrated",
+      "changed_paths": [
+        "META/octonion-invariant-quaternion-2026-10-23/build-summary.txt",
+        "META/octonion-invariant-quaternion-2026-10-23/diagnostics.txt",
+        "META/octonion-invariant-quaternion-2026-10-23/report.md",
+        "META/octonion-invariant-quaternion-2026-10-23/validation.json",
+        "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean"
+      ]
+    },
+    {
+      "fixed_submission": "f8c257231834a930f699f2344ab8ba0028fb9507",
+      "base": "8f69c207178541394bc60b98ba3f64e620066156",
+      "source": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+      "sha256": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+      "review": "Root read complete source and evidence. Original sources preserved. The principal endpoint is constructed from genuine premises; theorem-level guards are standard-only.",
+      "state": "submitted; held for next batch, not integrated",
+      "changed_paths": [
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-01.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-02.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-03.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-04.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-05.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempt-06.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/attempts.json",
+        "META/pauli-jordan-classical-solution-2026-10-23/build-success.log",
+        "META/pauli-jordan-classical-solution-2026-10-23/honesty-checks.json",
+        "META/pauli-jordan-classical-solution-2026-10-23/reflection.md",
+        "META/pauli-jordan-classical-solution-2026-10-23/report.md",
+        "META/pauli-jordan-classical-solution-2026-10-23/validation.json",
+        "META/pauli-jordan-classical-solution-2026-10-23/validation.md",
+        "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean"
+      ]
+    }
+  ]
+}

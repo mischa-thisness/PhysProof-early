@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-10-24T01:12:11.120406+00:00",
+  "head": "d71e9a9c625077a0b301030789d53bbdd788a868",
+  "lean_tree": "164ee444663ea2f3f8d1a9f745f474e49b7fb18c",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/tests/test_atlas_legacy_retention.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.709,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-0.log",
+      "sha256": "fa5e0edc9aec83fc340a50d683afd761316bfd99c82ab1d06c50e47b6471cd28"
+    },
+    {
+      "command": [
+        "node",
+        "tests/atlas-api-compat.mjs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.138,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-1.log",
+      "sha256": "24483a07404c61f5e1b0d4ca2d5aa64f7df6d23a7ab508e4dc2a8fc82664afa4"
+    },
+    {
+      "command": [
+        "bash",
+        "tests/deploy-atlas-freshness.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.198,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-2.log",
+      "sha256": "0b34ba57a6e41ff56e092f7f1e6ad1da30e80f1f460eea7bc6d525a6b4ac606f"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-atlas-publication.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.374,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-3.log",
+      "sha256": "a72a247f3e1ad350329eda56c7407b218c68f292f1bcda945a68ec97ea936156"
+    },
+    {
+      "command": [
+        "python3",
+        "tests/test-atlas-bundle-identity.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.519,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-4.log",
+      "sha256": "dbdd9674448a06e1b0c30ab882947d9cb7fc864e7d7c138852e5ad3f9de059a5"
+    },
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "dashboard",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 72.728,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-5.log",
+      "sha256": "d362c7c7f74535358216f44db3b3ca575fa411985507d0c45ac3f475eb6592fb"
+    },
+    {
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 17.072,
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-integration1014-test-6.log",
+      "sha256": "5cf23d69fce3096fdbb367667367276c7af0a8d77fe3c0d7201af42e8d92df01"
+    }
+  ]
+}
