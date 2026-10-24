@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T16:59:48.535122",
+  "generated": "2026-10-23T18:16:01.395939",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 902,
+    "files_audited": 908,
     "files_with_findings": 15,
-    "files_clean": 887,
+    "files_clean": 893,
     "integrity_avg": 98
   },
   "findings": [
@@ -17,7 +17,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1901,
+      "line": 1865,
       "declaration": "polyFun"
     },
     {
@@ -2100,6 +2100,22 @@
       "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
       "id": "causal_embedding",
       "label": "Faithful Embedding",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonCount.lean",
+      "id": "poisson_region_count",
+      "label": "Poisson Region Counts",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+      "id": "finite_spatial_poisson_sampling",
+      "label": "Finite Spatial Poisson Sampling",
       "phase": 6,
       "integrity": 100,
       "findings": 0

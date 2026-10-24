@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T21:26:21.252351+00:00",
+  "generated": "2026-10-24T00:06:13.779447+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5460,12 +5460,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 316,
-    "total_occurrences": 13465,
+    "total_occurrences": 13537,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1131
+        1134
       ],
       [
         "Finset",
@@ -5477,7 +5477,7 @@
       ],
       [
         "Set",
-        649
+        661
       ],
       [
         "Measurable",
@@ -5517,19 +5517,19 @@
       ],
       [
         "MeasurableSet",
-        286
-      ],
-      [
-        "TopologicalSpace",
-        254
+        295
       ],
       [
         "Measure",
-        252
+        266
+      ],
+      [
+        "TopologicalSpace",
+        255
       ],
       [
         "CompleteSpace",
-        234
+        236
       ],
       [
         "DecidableEq",
@@ -5537,11 +5537,11 @@
       ],
       [
         "NeZero",
-        185
+        187
       ],
       [
         "Continuous",
-        177
+        178
       ],
       [
         "Bool",
@@ -5549,7 +5549,7 @@
       ],
       [
         "Group",
-        126
+        127
       ],
       [
         "Option",
@@ -5581,13 +5581,13 @@
       ],
       [
         "IsFiniteMeasure",
-        89
+        91
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 180,
-    "total_occurrences": 5163,
+    "distinct_symbols": 181,
+    "total_occurrences": 5238,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5613,6 +5613,10 @@
       [
         "K",
         136
+      ],
+      [
+        "SchwartzSpace4",
+        113
       ],
       [
         "F",
@@ -5647,11 +5651,11 @@
         79
       ],
       [
-        "SchwartzSpace4",
-        75
+        "SpecialUnitaryGroup",
+        66
       ],
       [
-        "SpecialUnitaryGroup",
+        "Space",
         66
       ],
       [
@@ -5661,10 +5665,6 @@
       [
         "QuaternionSphere",
         58
-      ],
-      [
-        "Space",
-        57
       ],
       [
         "unitary",
@@ -5683,6 +5683,10 @@
         51
       ],
       [
+        "Momentum",
+        47
+      ],
+      [
         "positiveTimeSubmodule",
         42
       ],
@@ -5696,10 +5700,6 @@
       ],
       [
         "Spacetime",
-        40
-      ],
-      [
-        "Momentum",
         40
       ],
       [
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 902,
-    "declarations_parsed": 28828,
+    "files_scanned": 908,
+    "declarations_parsed": 28956,
     "prop_valued_defs": 133,
     "prop_def_unfoldings": 153,
-    "definition_sites": 6219,
-    "producer_symbols": 1804,
-    "theorems_with_premises": 10898,
+    "definition_sites": 6236,
+    "producer_symbols": 1806,
+    "theorems_with_premises": 10971,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5163,
+    "data_alias_premises_skipped": 5238,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,
