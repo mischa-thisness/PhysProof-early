@@ -1,0 +1,34 @@
+{
+  "reviewer": "/root/kernel_semantics/scalarfield_lean436",
+  "recorded_at": "2026-10-24T02:54:22.294040+00:00",
+  "record_source": "Attributed direct reviewer messages; initial variants have since been replaced by coordinator",
+  "review_kind": "Independent read-only source review, no rebuild or root edits",
+  "initial_root_head": "7c2f12ab24fdfbced147918021c9816b91385cfc",
+  "observed_later_root_head": "098e3959af015a4c1dae567c4226cd6eb08b82e7",
+  "initial_reviewed_hashes": {
+    "SU2Irreps.lean": "485a44cfd7a175eccf78a57d2c096fde139d13ddf6a787e7400d89968f05ee9a",
+    "StandardModelGroup.lean": "b925095c4b6caf009564e0791edb05850a8169a4e7529ddc423abdfe9b228e47",
+    "WilsonAxisTwoPoint.lean": "a06ab46ae3ad2c669d0d9177fbfb09e35b6126814cdd82f8514c4c76f13eff37",
+    "WilsonLoopClustering.lean": "139a230d5dda0770162dc86715ce23f767c70f08ddb7fac04709034c807edce7"
+  },
+  "initial_diff_hashes": {
+    "SU2Irreps.lean": "f24883e0d28241bf48ab4fc9993e668c257ee261c6c79b46686440ce046de613",
+    "StandardModelGroup.lean": "012d08f0ad418e11f0d251adcd8de4416f330f7fe5c597f977e0a445aaeaff02",
+    "WilsonAxisTwoPoint.lean": "c8cdfc8aeaa58e42a2714daf60636c9a6ec4b8f7655a5c3e0804e70423388aae",
+    "WilsonLoopClustering.lean": "342817a5dd75f7da252e087f199177ad1bfe6f7cb7f43522b1eb5695871fd285"
+  },
+  "stable_findings": {
+    "SU2Irreps": "143 headers/168 guards and existing opaque/axiom unchanged; explicit unfolds use exact ladder/Casimir/magnetic formulas of the prior proof.",
+    "StandardModelGroup": "27 headers/1 guard and six nullary constructors/order unchanged; same DecidableEq and Fintype derivation inputs, smKernelGenerator data unchanged. Local compatibility option alters elaborator unification only and is explicitly disclosed. Fintype generator enumList uses unchanged indVal.ctors order; no kernel-rule/admission change."
+  },
+  "actionable_findings": [
+    "WilsonLoopClustering SeparatedAt inequality is over Nat infinity, so Nat.zero_le is the wrong target; bot_le matches the existing statement. Parent accepted diagnosis and build56 subsequently confirmed the type failure.",
+    "WilsonAxisTwoPoint initial convert/congr1 variant timed out under parent build56; final repair review pending."
+  ],
+  "unimplemented_option_free_alternative": "DeriveFintype generator could explicitly bridge enumList_nodup to Multiset.Nodup using Multiset.coe_nodup.mpr. Source-reasoned only, not compiled or required; manual construction would need preserve generated helper API.",
+  "limits": [
+    "No full build result is attributed to this reviewer",
+    "Initial failed variants preserved by hash; no success claim for Axis/Loop",
+    "Coordinator build56 failure remains separate evidence and build57 successor review will supersede only the current-variant conclusion"
+  ]
+}
