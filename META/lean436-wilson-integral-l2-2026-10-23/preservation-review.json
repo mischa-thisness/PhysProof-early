@@ -1,0 +1,33 @@
+{
+  "base": "ebc8a2fcc0d871fd84399707c6574c987a87da84",
+  "validation_dependency_head": "31db2b4019ffeab2c3294a68108b5bc7e7422584",
+  "owned_paths": [
+    "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+    "PhysProof/Algebra/LieGroup/Representations.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean"
+  ],
+  "claim_tasks": [
+    "lean436-wilson-integral-l2-2026-10-23",
+    "lean436-integral-finsetsum-consumers-2026-10-23",
+    "lean436-torus-symmetry-2026-10-23",
+    "lean436-rectangle-audit-2026-10-23"
+  ],
+  "assessment": "Proof compatibility only; no new options, imports, axioms, sorry terms or guard changes.",
+  "details": [
+    "Seven occurrences in six files rename integral_finset_sum to integral_finsetSum; the current theorem retains the explicit finset and per-index integrability premise.",
+    "WilsonBlockL2 variance_decomposition changes hr to the explicit pointwise lambda representation before the existing linarith step; variance, heatBath, hypotheses and conclusion unchanged.",
+    "WilsonTorusSymmetry spatialConfigEquiv changes only two measurable proof fields to Measurable.of_eval. Its toFun, invFun, inverse proofs and all underlying data definitions remain unchanged.",
+    "WilsonTorusSymmetry Haar preservation uses the existing piCongrLeft_apply_apply equality with an explicit constant fibre family; this avoids the old dependent transport simplification.",
+    "WilsonTorusSymmetry Measure.map_smul now receives the already proved measurable map as an explicit AEMeasurable premise.",
+    "The 31db dependency checkpoint is a coordinator-reviewed signed predecessor. The eight owned source blobs are byte-identical at ebc and31db before these edits. No parent worktree was edited.",
+    "Representations proof fields expose natural/integer scalar coordinates (including explicit zero casts); nsmul/zsmul data functions remain byte-identical. PiLp.single_apply and integrable_finsetSum replace removed names; the intertwiner proof explicitly presents the unchanged linear-map function.",
+    "WilsonRectangleAudit uses integral_congr_ae instead of general congruence. Its original 500000 heartbeat bound remains; the module and pure-kernel guards pass."
+  ],
+  "limitations": "Lexical header/token audit plus manual diff review and local incremental compilation, not a fresh source build or independent multi-kernel replay."
+}

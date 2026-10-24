@@ -113,7 +113,7 @@ theorem integral_dotKernel_pow (μ : Measure X) [IsFiniteMeasure μ]
     intro s _
     ring
   simp_rw [heq]
-  rw [integral_finset_sum]
+  rw [integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro s _
     rw [integral_prod_mul (fun x => f x * monomial φ s x)

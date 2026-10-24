@@ -108,8 +108,8 @@ def spatialConfigEquiv (σ : Equiv.Perm (Fin d)) (t : Site d L) :
     funext e
     change U ((affineEdge σ t).symm (affineEdge σ t e)) = U e
     rw [Equiv.symm_apply_apply]
-  measurable_toFun := measurable_pi_lambda _ fun e => measurable_pi_apply _
-  measurable_invFun := measurable_pi_lambda _ fun e => measurable_pi_apply _
+  measurable_toFun := Measurable.of_eval fun e => measurable_pi_apply _
+  measurable_invFun := Measurable.of_eval fun e => measurable_pi_apply _
 
 @[simp] theorem spatialConfigEquiv_apply (σ : Equiv.Perm (Fin d)) (t : Site d L)
     (U : ConfigSpace N (Edge d L)) : spatialConfigEquiv σ t U = spatialConfig σ t U := rfl
@@ -128,7 +128,9 @@ theorem measurePreserving_spatialConfig_haar [NeZero L]
       (affineEdge σ t).symm : ConfigSpace N (Edge d L) → ConfigSpace N (Edge d L)) =
       spatialConfig σ t := by
     funext U e
-    simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft_apply, spatialConfig]
+    simpa only [Equiv.symm_apply_apply, spatialConfig] using
+      MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ : Edge d L => GaugeGroup N)
+        (affineEdge σ t).symm U (affineEdge σ t e)
   simpa only [heq] using h
 
 /-- The actual normalized real matrix trace. -/
@@ -211,7 +213,7 @@ theorem measurePreserving_spatialConfig_wilsonGibbs [NeZero L]
       (measurePreserving_spatialConfig_haar σ t).setLIntegral_comp_preimage hs hρ
   refine ⟨measurable_spatialConfig σ t, ?_⟩
   unfold wilsonGibbs gibbsMeasure
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ (measurable_spatialConfig σ t).aemeasurable]
   exact congrArg (fun μ => (ENNReal.ofReal (partitionZ (configMeasure N (Edge d L))
     (wilsonGibbsAction (torusPlaquettes d L)) β))⁻¹ • μ) hmap
 

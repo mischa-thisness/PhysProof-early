@@ -121,8 +121,8 @@ theorem wilsonW_one_one_pos {β : ℝ} (hβ : 0 < β) (x : Site 4 4) (μ ν : Fi
         ![((x, μ), true), ((shift x μ, ν), true), ((shift x ν, μ), false), ((x, ν), false)] =
         plaqExpectation (N := 2) (torusPlaquettes 4 4) β (plaqTuple (x, ⟨(ν, μ), h⟩)) := by
       unfold plaqExpectation
-      congr 1
-      funext U
+      apply MeasureTheory.integral_congr_ae
+      filter_upwards [] with U
       change WilsonTorusSymmetry.normalizedTrace (WilsonTorusSymmetry.squareHolonomy U x μ ν) =
         WilsonTorusSymmetry.normalizedTrace (WilsonTorusSymmetry.squareHolonomy U x ν μ)
       rw [WilsonTorusSymmetry.squareHolonomy_swap U x μ ν, WilsonTorusSymmetry.normalizedTrace_inv]
