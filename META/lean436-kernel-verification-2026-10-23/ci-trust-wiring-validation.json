@@ -1,0 +1,27 @@
+{
+  "source_commit": "fb322cc2f86a5745e4ace403d9d28f1e49416bb3",
+  "snapshot_files": [
+    "scripts/envcheck.sh",
+    "scripts/EnvcheckCoverage.lean",
+    "scripts/detect-kernel-trust-extension.py",
+    "scripts/_lean_decl_re.py",
+    "tests/lean436-envcheck-regression.py",
+    "tests/lean436-trust-scan.py"
+  ],
+  "results": [
+    {
+      "test": "lean436-envcheck-regression.py",
+      "exit_code": 0,
+      "log": "META/lean436-kernel-verification-2026-10-23/ci-lean436-envcheck-regression.py.log",
+      "sha256": "2b82dad1b3b192aa239986a6e24d17fc75fdfb54d6a4e35239198b7212a04e9a"
+    },
+    {
+      "test": "lean436-trust-scan.py",
+      "exit_code": 0,
+      "log": "META/lean436-kernel-verification-2026-10-23/ci-lean436-trust-scan.py.log",
+      "sha256": "d03ce458f2a6cd2b4f27522f3aacad03ce1872c028853507c3ad02ca621bdcad"
+    }
+  ],
+  "maintenance_tests": 17,
+  "scope": "Offline regression-suite execution and checkout-plan wiring; no Lean build or replay"
+}

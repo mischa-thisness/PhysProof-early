@@ -118,6 +118,23 @@ class EvidenceTests(unittest.TestCase):
         self.assertLess(list(commands).index("catalogue-scan"), list(commands).index("catalogue-classification"))
         self.assertLess(list(commands).index("catalogue-classification"), list(commands).index("integrity"))
 
+    def test_offline_trust_regressions_run_in_every_checkout_plan(self):
+        expected = {
+            "replay-wrapper-tests": ["bash", "tests/envcheck-wrapper-regression.sh"],
+            "bundled-replay-wrapper-tests": ["python3", "tests/lean436-envcheck-regression.py"],
+            "native-trust-scanner-tests": ["python3", "tests/lean436-trust-scan.py"],
+        }
+        for bootstrap in (False, True):
+            for selected in (False, True):
+                with self.subTest(bootstrap=bootstrap, selected=selected):
+                    steps = verify.planned_steps(
+                        bootstrap,
+                        Path("selected.json") if selected else None,
+                        Path("receipt") if selected else None,
+                    )
+                    for name, command in expected.items():
+                        self.assertEqual([args for step, args in steps if step == name], [command])
+
 
 
 class RepairRoutingTests(unittest.TestCase):

@@ -115,6 +115,9 @@ def planned_steps(bootstrap=True, kernel_manifest=None, kernel_output=None):
         ("integrity", ["make", "integrity"]),
         ("tooling-tests", ["python3", "tests/test-repository-maintenance.py"]),
         ("replay-wrapper-tests", ["bash", "tests/envcheck-wrapper-regression.sh"]),
+        # These offline process/source controls also run on legacy toolchains.
+        ("bundled-replay-wrapper-tests", ["python3", "tests/lean436-envcheck-regression.py"]),
+        ("native-trust-scanner-tests", ["python3", "tests/lean436-trust-scan.py"]),
         ("kernel-wrapper-tests", ["python3", "tests/test-verify-kernels.py"]),
         ("docs-verifier", ["python3", "scripts/verify-docs-read.py", "--self-test"]),
         ("state-policy", ["python3", "scripts/repo_state.py", "--check"]),
