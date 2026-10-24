@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "task": "poisson-laplace-functional-2026-10-23",
+  "author": "Codex Poisson Laplace worker",
+  "session": 1014,
+  "base_commit": "c332684cabaa8fb18b0743239875f0e4e4008603",
+  "dependency_task": [
+    "poisson-counting-measure-2026-10-23"
+  ],
+  "branch": "codex/poisson-laplace-functional-2026-10-23",
+  "validated_at": "2026-10-24T01:30:50.096739+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+  "source_sha256": "d4b6c7d9828c3b13890ddedd22457cc1d52dad93edbeeee4459cceb31b441446",
+  "source_git_blob": "b09c194a544d21f5b6bfc1722b874ee2124e9edc",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson Laplace worker' PHYSPROOF_INVESTIGATION_ID=poisson-laplace-functional-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+  "exit_code": 0,
+  "jobs": 2854,
+  "new_module_seconds": 11,
+  "new_module_warnings": 0,
+  "output_excerpt": "META/poisson-laplace-functional-2026-10-23/validated-output.log",
+  "raw_log": "/home/mischa/.codex/worktrees/poisson-laplace/build-04.log",
+  "raw_log_sha256": "73b8a58ee1a94b3156c0bb21adbe82d5707224cf89da11a99b441ca3f795f413",
+  "pure_kernel_assertions": [
+    "sampleCountingMeasure_integrable",
+    "sampleCountingMeasure_integral",
+    "finiteMeasure_integral_measurable",
+    "laplaceObservable_integrable",
+    "sampleLaplace_integrable",
+    "sampleLaplace_fixed_size",
+    "integral_poisson_real_power",
+    "countingMeasureLaw_laplace",
+    "countingMeasureLaw_laplace_bounds",
+    "countingMeasureLaw_laplace_const_strict"
+  ],
+  "printed_axioms": {
+    "sampleCountingMeasure_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_laplace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_laplace_const_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "honesty": "Nine scoped scanners; zero findings. External-symbol and heuristic limits retained in honesty.json.",
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-laplace/build-01.log",
+      "sha256": "bfad224bdb026e88f838251dd0e69602a0b3308577ed26896937ca63bc5557c7",
+      "note": "First compile: elaboration of Giry subtype, coordinate map and real/complex coercions; strict-control expression needed unfolding."
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-laplace/build-02.log",
+      "sha256": "ae4e2860197486679ca68b116a7f073c04a7477a0fee1fbc2c7465d2df3529a6",
+      "note": "Second compile: remaining explicit coordinate-map domain and complex real-part elaboration."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-laplace/build-03.log",
+      "sha256": "193fff671dda92765048415a284ed74cd382b600471436b00845d628d3e41ff1",
+      "note": "Passed full intended Laplace formula and nine standard-only guards before adding general expectation bound."
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-laplace/build-04.log",
+      "sha256": "73b8a58ee1a94b3156c0bb21adbe82d5707224cf89da11a99b441ca3f795f413",
+      "note": "Final source including general expectation bound and tenth pure-kernel guard; no new-module warnings."
+    }
+  ],
+  "limits": [
+    "Targeted incremental local wrapper build from private reflink cache, not independent clean kernel replay.",
+    "All actual finite samples integrate the mark. The Giry-space totalized integral and nonintegrable fallback are explicit; no sample computation uses that fallback.",
+    "No topology, measurable diagonal, atomlessness, bounded-mark assumption, or integrability under placement required.",
+    "No law equality/uniqueness or restriction/infinite-volume consistency, Lorentz covariance, or geometric volume adapter supplied. No existing axiom retired.",
+    "All six predecessor sources unchanged. No root-import edit, global lifecycle, full integration build or publication. Registry submission binds these receipts to signed fixed HEAD."
+  ]
+}

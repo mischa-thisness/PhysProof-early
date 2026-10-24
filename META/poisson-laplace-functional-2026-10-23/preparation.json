@@ -1,0 +1,38 @@
+{
+  "task": "poisson-laplace-functional-2026-10-23",
+  "author": "Codex Poisson Laplace worker",
+  "session": 1014,
+  "base_commit": "c332684cabaa8fb18b0743239875f0e4e4008603",
+  "base_reason": "Coordinator explicitly approved reviewed counting-measure predecessor c332684cabaa8fb18b0743239875f0e4e4008603 for this dependent successor and private-cache reuse.",
+  "dependency_task": [
+    "poisson-counting-measure-2026-10-23"
+  ],
+  "branch": "codex/poisson-laplace-functional-2026-10-23",
+  "worktree": "/home/mischa/.codex/worktrees/poisson-laplace/PhysProof",
+  "scopes": [
+    "META/poisson-laplace-functional-2026-10-23",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean"
+  ],
+  "private_lake": true,
+  "cache_seed": "cp -a --reflink=always from reviewed counting-measure private worktree; separate directories and inodes.",
+  "build_authorization": "Assigned session1014; one targeted wrapper with threads2 and LAKE_NO_EMIT=1.",
+  "instruction_hashes": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "35fcf9d16aef61f2a97e42f0b61b8db4300d5be31142c8a7448abb51dbdce5a0",
+    "docs/WITNESS-DEPTH.md": "caf6a9aa100d7a9ef3fd35888ae37d3215187d2294703fa45b621fc04c389b9d",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "c1b91ba14ee031471e73252d3240154a390725ac07f4d58471cdbd951b0884a9",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+    "docs/PARALLEL-SESSIONS.md": "465a9104ebde3c43e51c5a951bdba8326589811beed0932f73bb6b4c53c93fb0"
+  },
+  "instruction_changes_since_reviewed_predecessor": [],
+  "reading_evidence": "Routed core/proof/coordination/architecture manuals actually read in preceding scoped leaves and refreshed there; unchanged hashes identify versions, not independent reading evidence.",
+  "statement_check": "Finite real marks integrable under finite Dirac sums; exponential nonnegative marks bounded by1. Giry integral measurability explicitly totalized outside integrability but every sample independently proved integrable. Actual iid product and Poisson averaging, no conclusion as premise.",
+  "source_limits": "Only finite real-valued measurable nonnegative marks. No law uniqueness or infinite-volume consistency claim. All predecessor and opaqueSprinkling sources unchanged."
+}
