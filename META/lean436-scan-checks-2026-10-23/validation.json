@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "task": "lean436-scan-checks-2026-10-23",
+  "base_commit": "a1d06480e13dea3567d1dcbd09f6568e8ef533b6",
+  "scope": "Extracted two-proof local diagnostic only; no full ScanChecks/native evaluation success claimed",
+  "full_target_passed": false,
+  "probe": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "--dir",
+      ".lake/analysis-frontier-preview",
+      "ScanProofProbe"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof",
+    "environment": {
+      "ELAN_TOOLCHAIN": "leanprover/lean4:v4.36.0-rc1",
+      "PHYSPROOF_AGENT": "Codex kernel verification worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-scan-checks-2026-10-23",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_LOCK_WAIT": "60"
+    },
+    "exit_code": 0,
+    "jobs": 1802,
+    "probe_module_seconds": 14,
+    "log": "META/lean436-scan-checks-2026-10-23/probe02.log",
+    "log_sha256": "459d4e6bc71aec36795bbfc00253900acbceb122768dabcfe5f7bb618635a7ab",
+    "probe_sha256": "5e109cfedae565a2e0513d1bde9fb2e0c770bbf9a81385219f9914648bbad17a",
+    "both_assert_no_sorry_passed": true,
+    "cached_prerequisites": true,
+    "prerequisite_source_sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9"
+  },
+  "preservation": {
+    "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+    "base_source_sha256": "af1c5073432f98e9469ab0f761684307f3abba2b0605d5541adecd34120356c6",
+    "source_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+    "declaration_headers_compared": 53,
+    "declaration_headers_equal": true,
+    "scope_options_guards_equal": true,
+    "admission_and_trust_tokens_before_after": {
+      "sorry": [
+        0,
+        0
+      ],
+      "admit": [
+        0,
+        0
+      ],
+      "axiom": [
+        0,
+        0
+      ],
+      "opaque": [
+        0,
+        0
+      ],
+      "unsafe": [
+        0,
+        0
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "native_decide": [
+        19,
+        19
+      ]
+    },
+    "native_check_declarations_and_bodies_unchanged": true,
+    "source_diff_check_passed": true
+  },
+  "source_snapshot_timing": "after probe; no before/after stability claim for this diagnostic",
+  "raw_log_whitespace_preserved": true
+}
