@@ -631,7 +631,7 @@ theorem timeTranslateOnPositiveTime_comp (τ₁ τ₂ : ℝ) (hτ₁ : 0 ≤ τ�
   -- Need: timeTranslateTestFn (-τ₁) (timeTranslateTestFn (-τ₂) f) x
   --     = timeTranslateTestFn (-(τ₁ + τ₂)) f x
   have := congr_fun (timeTranslateTestFn_comp (-τ₁) (-τ₂) f) x
-  simp only [neg_add_rev] at this
+
   -- this : timeTranslateTestFn (-τ₁) (timeTranslateTestFn (-τ₂) f) x
   --      = timeTranslateTestFn (-τ₂ + -τ₁) f x
   rw [this]

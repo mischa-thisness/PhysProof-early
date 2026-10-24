@@ -393,7 +393,9 @@ theorem siteDistSup_origin_four : siteDistSup originSite8 fourSite8 = 4 := by
   · apply siteDistSup_le
     intro i
     fin_cases i <;> decide
-  · simpa [originSite8, fourSite8] using cyclicDist_le_siteDistSup originSite8 fourSite8 0
+  · have hdist : cyclicDist (0 : ZMod 8) 4 = 4 := by decide
+    simpa [originSite8, fourSite8, hdist] using
+      cyclicDist_le_siteDistSup originSite8 fourSite8 0
 
 /-- **The bridge at `n = 1`**: the two links are `SeparatedAt … 1`, i.e. every
 plaquette touching the origin link is at graph distance at least `1` from

@@ -1,0 +1,24 @@
+{
+  "task": "lean436-wilson-reconstruction-2026-10-23",
+  "base": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean",
+      "sha256": "2236dd61bd28fbd9362eea6e2d17c33945a64bb76b1674656585d3e24d74ce27"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "sha256": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
+      "sha256": "cbf66b6697a07ede9bec2c0273b0f65e2423171bf8bb249b95feb27ae5458ba4"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean",
+      "sha256": "328233af953d22544d6ce793736c4907615a51778f33b833801364d857d12fbe",
+      "task": "lean436-gibbs-response-2026-10-23"
+    }
+  ],
+  "reason": "Coordinator-approved reviewed combined predecessor, isolated existing worker; no borrowed tracked sources"
+}
