@@ -213,6 +213,7 @@ theorem displacedObservable_one : displacedObservable 1 = 1 := plaqObservable_on
 /-- Flipping the first actual link changes the origin trace from 1 to -1. -/
 theorem originObservable_centerFlip :
     originObservable (centerFlip (originSquare.1, (0 : Fin 2))) = -1 := by
+  unfold originObservable
   have h := plaqObservable_centerFlip_mul (originSquare.1, (0 : Fin 2))
     (plaqTuple originSquare) rfl (by decide) (by decide) (by decide)
     (1 : ConfigSpace 2 (Edge 2 4))
@@ -221,6 +222,7 @@ theorem originObservable_centerFlip :
 /-- The displaced observable also attains -1 at an explicit configuration. -/
 theorem displacedObservable_centerFlip :
     displacedObservable (centerFlip (displacedSquare.1, (0 : Fin 2))) = -1 := by
+  unfold displacedObservable
   have h := plaqObservable_centerFlip_mul (displacedSquare.1, (0 : Fin 2))
     (plaqTuple displacedSquare) rfl (by decide) (by decide) (by decide)
     (1 : ConfigSpace 2 (Edge 2 4))

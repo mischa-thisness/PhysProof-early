@@ -769,9 +769,9 @@ theorem schwinger_limit_reflection_positivity
       c i * c j * family.schwingerAtVolume L 2 (integrand i j) with hSatL_def
   -- The finite-volume sum tends to Sinf
   have htendsSum : Filter.Tendsto SatL Filter.atTop (nhds Sinf) := by
-    refine tendsto_finset_sum Finset.univ ?_
+    refine tendsto_finsetSum Finset.univ ?_
     intro i _
-    refine tendsto_finset_sum Finset.univ ?_
+    refine tendsto_finsetSum Finset.univ ?_
     intro j _
     exact (schwinger_limit_tendsto d family m C hm hC hdec 2
       (integrand i j)).const_mul (c i * c j)
