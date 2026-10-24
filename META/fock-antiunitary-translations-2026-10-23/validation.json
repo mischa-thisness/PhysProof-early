@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-10-24T03:12:12.184596+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "fock-antiunitary-translations-2026-10-23",
+  "base_commit": "923ec5698060235f5b7c64826e684ae2f50024e9",
+  "dependency_task": "fock-antiunitary-covariance-2026-10-23",
+  "dependency_reason": "Reviewed exact predecessor supplies the completed antiunitary, genuine sector/domain preservation and reflected real-test Segal law; all predecessor sources remain unchanged.",
+  "branch": "codex/fock-antiunitary-translations-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-translations-2026-10-23",
+  "module": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean",
+  "source_sha256": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+  "source_lines": 224,
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=fock-antiunitary-translations-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-03.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations",
+  "exit_code": 0,
+  "jobs": 8347,
+  "new_module_seconds": 19,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c"
+  },
+  "raw_log_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-03.log",
+  "raw_log_sha256": "24a38f72e6d3e1cc28efd1660bb7f3035b088323fe8eacd79f2e3c51198107e7",
+  "compact_diagnostics": "META/fock-antiunitary-translations-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 11,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "conjugate_oneParticle_translation",
+    "massShell_translation",
+    "spatial_translation_nonidentity_control"
+  ],
+  "olean_sha256": "ded1f52d2630744c70959fc66248bde3753cd60622bdbb596e639f04d5cf826b",
+  "cache_reuse": "Private writable reflink from validated covariance worktree .lake. Dependencies replayed unchanged; only the new leaf compiled.",
+  "worktree_creation": "Normal isolated Git worktree at a confirmed-absent non-/tmp path and exact reviewed dependency.",
+  "warnings": [
+    "No new-leaf warnings, admissions, axioms, elaboration options or heartbeat increases. Dependency warnings replayed unchanged."
+  ],
+  "limits": [
+    "Targeted incremental wrapper validation, not full-project build or independent kernel replay.",
+    "Explicit phase and second-quantized translation operators. Agreement with private ScalarField representation is source-inspection evidence only; no formal bridge is claimed.",
+    "No generic CPT, Jost reconstruction, Borchers or OS result; no existing axiom declaration removed.",
+    "No canonical lifecycle, emission, root imports, integration, main push or publication."
+  ]
+}

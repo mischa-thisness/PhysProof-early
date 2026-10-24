@@ -1,0 +1,38 @@
+{
+  "task": "fock-antiunitary-translations-2026-10-23",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "recorded_at": "2026-10-24T03:12:12.184596+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-01.lean",
+      "source_sha256": "da66595463a907419de8f2dfb9f69b5e1f427b1972d8fe8deb2ba5b9b472a8ab",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-01.log",
+      "raw_log_sha256": "7160ef366b8097ad81328cd9199cc5cb3289f4ba314276a5293d128786c8c2bc",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-antiunitary-translations-2026-10-23/attempt-01-diagnostics.log",
+      "outcome": "Failed: one reflection algebra goal and inaccessible private ScalarField API; guards rejected error-generated sorryAx."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-02.lean",
+      "source_sha256": "5841ae587bccbe0ca5b006ad7d3873f283be178845cae2a774b1e25651c22a51",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-02.log",
+      "raw_log_sha256": "aa6826c9b2d9c06869dd95b2fa13815d719be757bfe3e642851dc8316ce639ed",
+      "exit_code": 0,
+      "compact_diagnostics": "META/fock-antiunitary-translations-2026-10-23/attempt-02-diagnostics.log",
+      "outcome": "Passed: explicit public phase construction and all substantive proofs; 11 standard-only guards."
+    },
+    {
+      "attempt": 3,
+      "source_snapshot_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-03.lean",
+      "source_sha256": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+      "raw_log_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/attempt-03.log",
+      "raw_log_sha256": "24a38f72e6d3e1cc28efd1660bb7f3035b088323fe8eacd79f2e3c51198107e7",
+      "exit_code": 0,
+      "compact_diagnostics": "META/fock-antiunitary-translations-2026-10-23/build-success.log",
+      "outcome": "Passed: final documentation clarifies private-representation boundary; same proofs, 11 guards and three standard-only printed closures."
+    }
+  ]
+}
