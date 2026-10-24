@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-24T02:17:11.856088+00:00",
+  "claim": "Source correspondence for four selected exports only; no new certification run and no whole-project claim.",
+  "correspondence_script_sha256": "87232d232a8ccc495e78ecc74087705699a0260b60b8f6ed42a92ff9a008a00f",
+  "certificate": {
+    "original_commit": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+    "output": "/home/mischa/.codex/verification/lean436-selected-e4036e6-2026-10-24",
+    "passed": false,
+    "status": "pending: no completed receipt",
+    "type_export_identity": null
+  },
+  "comparison_commit": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+  "comparison_tree": "48790f01f4cecf978757a17d662d1470ea41d5c5",
+  "comparison_status": "M PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean\n M PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean\n M PhysProof/Analysis/ModularTheory/CanonicalPolar.lean\n M PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean\n M PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean\n M PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean\n?? META/lean436-combined-2026-10-23/build46-broad-frontier-command.json\n?? META/lean436-combined-2026-10-23/build46-broad-frontier.log\n?? META/lean436-combined-2026-10-23/build46-direct-errors.json\n?? META/lean436-combined-2026-10-23/build46.targets.json\n?? META/lean436-combined-2026-10-23/build47-six-followers-command.json\n?? META/lean436-combined-2026-10-23/build47-six-followers.log\n?? META/lean436-combined-2026-10-23/build47.targets.json\n?? META/lean436-combined-2026-10-23/build48-six-followers-command.json\n?? META/lean436-combined-2026-10-23/build48-six-followers.log\n?? META/lean436-combined-2026-10-23/build49-broad-frontier-command.json\n?? META/lean436-combined-2026-10-23/build49-broad-frontier.log\n?? META/lean436-combined-2026-10-23/build49-direct-errors.json\n?? META/lean436-combined-2026-10-23/dependencies-after-sidecar-merge.json\n?? META/lean436-combined-2026-10-23/merge-0fb93d93.log\n?? META/lean436-combined-2026-10-23/merge-5933657b.log\n?? META/lean436-combined-2026-10-23/merge-715e0f4d.log\n?? META/lean436-combined-2026-10-23/merge-7e15ff67.log\n?? META/lean436-combined-2026-10-23/merge-82772a5c.log\n?? META/lean436-combined-2026-10-23/merge-92d917fd.log\n?? META/lean436-combined-2026-10-23/merge-9e367ab0.log\n?? META/lean436-combined-2026-10-23/merge-ae00f022.log\n?? META/lean436-combined-2026-10-23/merge-b3074e30.log\n?? META/lean436-combined-2026-10-23/merge-f5e0c1e5.log\n?? META/lean436-combined-2026-10-23/merge-results10.json\n?? META/lean436-combined-2026-10-23/merge-results11.json\n?? META/lean436-combined-2026-10-23/merge-results12.json\n?? META/lean436-combined-2026-10-23/merge-results13.json\n?? META/lean436-combined-2026-10-23/merge-results14.json\n?? META/lean436-combined-2026-10-23/merge-results9.json\n?? META/lean436-combined-2026-10-23/selected5f-failed-rebuild.log\n?? META/lean436-combined-2026-10-23/selected5f-failed-receipt.json",
+  "manifest": {
+    "schema_version": 1,
+    "modules": [
+      "PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "PhysProof.Algebra.LieGroup.UnitarySphereSection"
+    ],
+    "theorems": [
+      "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+      "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+      "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+      "PhysProof.SpecialUnitarySphere.firstColumn_surjective"
+    ]
+  },
+  "project_import_closure": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean",
+      "sha256": "b9c3960a2313bfc54d68ae689c6951cb537f8a4010f7920425de47cd76e4c2aa",
+      "imports": [
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Group.BallSphere",
+        "Mathlib.Topology.Instances.Matrix",
+        "Mathlib.Tactic",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+      "sha256": "39cd670963a53c9798402ddfe3a63d15c70419cf91317de8330565dd38b3341c",
+      "imports": [
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.Tactic",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+      "sha256": "153f0eea3a6647d97ebd74164330347db34ff68c68b8b8a67d78514705be5220",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Complex.RealDeriv",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "imports": [
+        "Lean.Elab.Command",
+        "Lean.Util.CollectAxioms"
+      ]
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "sha256": "8fd8961ccd606a7a10ced4e00b1192306b0e5ad790347fa54c6877086c46c882",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Prod",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Analysis.ODE.ExistUnique",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic",
+        "Mathlib.Util.AssertNoSorry",
+        "PhysProof.Util.AssertPureKernel"
+      ]
+    }
+  ],
+  "configuration": [
+    {
+      "path": "verification/selected-theorems.json",
+      "sha256": "6c7f24c7afd8367b4c710c66837d61a813f70c5ffce7354a086456bdc010187d"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "71a16acd766dd13ed22967dbe397d1eaa562684049c334a585cbd61a951d5277"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "f4de0d8ccf6a3076f2b355de9b8b02717fc4309584c82f81d09bbb591b37455e"
+    },
+    {
+      "path": "scripts/verify-kernels.py",
+      "sha256": "b9528af66b3f48188242a840e4cfc9121556e80a2eaed9896fb66adbd59c74c9"
+    },
+    {
+      "path": "scripts/verify-checkout.py",
+      "sha256": "30728c5ce4d131aeea0e910a21416f53eba7583112a540e13111d75dc72fb5c1"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    {
+      "path": "scripts/build-status.py",
+      "sha256": "4fcb4fc8004770923fb6c9e307daddd7bd5353fceba4c2105f06162cc2268384"
+    },
+    {
+      "path": "Makefile",
+      "sha256": "489fd6d5e503e6a3813d5c1f40cef85855d76787b3c21330f395c8bf15ff7526"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "quantumInfo",
+      "revision": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+      "tree": "48bb46f4097449fbd8da3e5dcddaa1becb815bdb",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "mathlib",
+      "revision": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "tree": "e9015c7215d73bd38ce36c124269a410fd5c224a",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "plausible",
+      "revision": "c2d7840c65673533e15b499f25beecdc6227f7d8",
+      "tree": "dd8457ee3d6c723d5f97c1efccf00fa3be51f22f",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "9d39f9bb0c30aa2f6200808805ff16e6ce950890",
+      "tree": "f688171f4a2c61b258bae9629fa6c81fa79ec07d",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "importGraph",
+      "revision": "b3cc36c295aa5e3e3c0197b09a6556298e710447",
+      "tree": "2502c240499fc455b1865f97c5a1ea202358e03a",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "17137fad38a2cc782ff00b323a13c3a991d085ab",
+      "tree": "0b3c2aed2bcff9a4a85afb3647d59d2b7e5e887b",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "aesop",
+      "revision": "cbdde3aa2665915fb286c48bcd4cdf885c629511",
+      "tree": "1b2b325e8709d9923a864108bd99f1441baab02b",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "Qq",
+      "revision": "6d26f8bb4b2bb78f929ad160feac508866821316",
+      "tree": "b43efb36c0cf2c3bc5cc6d858d908cb119911c9f",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "batteries",
+      "revision": "4453b52d2468f4c346a8711d728c0742e7483c9b",
+      "tree": "4d122c6812da6e97bffd173a58d5b2f849b13388",
+      "status": "",
+      "both_sources_clean": true
+    },
+    {
+      "name": "Cli",
+      "revision": "34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49",
+      "tree": "d3f3693d9d16b1ed6ccbc71de3e2fd4217729c8a",
+      "status": "",
+      "both_sources_clean": true
+    }
+  ],
+  "installed_binaries": [
+    {
+      "name": "lean",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean",
+      "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+    },
+    {
+      "name": "lake",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lake",
+      "sha256": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2"
+    },
+    {
+      "name": "leanexport",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport",
+      "sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5"
+    },
+    {
+      "name": "leanchecker-paranoid",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanchecker-paranoid",
+      "sha256": "a53ba2f4ce2445d77ef7b1434df8aca1d63c6320ea13a0399135ba709c091917"
+    },
+    {
+      "name": "lean4lean",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean4lean",
+      "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+    },
+    {
+      "name": "nanoda_bin",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/nanoda_bin",
+      "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+    },
+    {
+      "name": "con-leche",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/con-leche",
+      "sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193"
+    },
+    {
+      "name": "con-ron",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/con-ron",
+      "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+    },
+    {
+      "name": "leanchecker",
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanchecker",
+      "sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798"
+    }
+  ],
+  "selected_source_headers": [
+    {
+      "theorem": "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+      "source": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "source_header": "theorem a3a_exact_answer : analyticAlpha (3 / 4) (1 / 4) 2 = 7 / 19",
+      "meaning": "Source declaration header only; not an exported type-DAG identity"
+    },
+    {
+      "theorem": "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+      "source": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+      "source_header": "theorem action_bound {\u03b9 : Type*} [Fintype \u03b9] (p E : \u03b9 \u2192 \u211d)\n    (hp : \u2200 i, 0 \u2264 p i) (hE : \u2200 i, 0 \u2264 E i) (hn : \u2211 i, p i = 1)\n    {hbar t : \u211d} (hhbar : 0 < hbar) (ht : 0 \u2264 t)\n    (horth : overlap p E hbar t = 0) :\n    Real.pi * hbar / 2 \u2264 meanEnergy p E * t",
+      "meaning": "Source declaration header only; not an exported type-DAG identity"
+    },
+    {
+      "theorem": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+      "source": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+      "source_header": "theorem capacity_eq_one : capacity = 1",
+      "meaning": "Source declaration header only; not an exported type-DAG identity"
+    },
+    {
+      "theorem": "PhysProof.SpecialUnitarySphere.firstColumn_surjective",
+      "source": "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean",
+      "source_header": "theorem firstColumn_surjective (n : \u2115) : Function.Surjective (firstColumn (n + 1))",
+      "meaning": "Source declaration header only; not an exported type-DAG identity"
+    }
+  ],
+  "all_relevant_inputs_identical": true,
+  "limitations": [
+    "Original certificate remains bound to e403; this receipt only relates unchanged selected inputs to the comparison commit.",
+    "Source headers are not type-DAG identities. Exact declaration/type-DAG records are included only when the retained certificate export exists.",
+    "The full installed runtime/library trust snapshot remains in the original certificate; this comparison additionally checks installed checker/compiler binaries.",
+    "Unrelated project sources and environment-reporting scripts may differ. No whole-project acceptance or build is inferred."
+  ]
+}
