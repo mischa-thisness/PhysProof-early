@@ -1,0 +1,46 @@
+{
+  "source_sha256": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+  "recorded_at": "2026-10-24T01:25:17.455570+00:00",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/conditional-form.json",
+      "raw_json_sha256": "20e2609ee2c406efaf45b035a6b27cb7de4ebc78d990634038ac6b147eae23d5",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/axiom-discharge.json",
+      "raw_json_sha256": "4e24a7f877c4a4bcc56f62733292250884a00cb97b5bcaf3a4463ff5a94d72e4",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "e698501bd078c63514608a43c28dcfbe75db0849e0a45c9f2df87e965862185f",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 6,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "bebefa7502400e47deeda09ec8ccce06d74efa7f8e8fb83a6bf4bf34657bec9c",
+      "note": "Six preexisting low-confidence findings in other files."
+    }
+  ]
+}
