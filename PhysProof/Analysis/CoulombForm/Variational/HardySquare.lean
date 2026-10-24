@@ -53,12 +53,12 @@ lemma square_completion_potential_bound {ι : Type*} [Fintype ι]
     ring
   calc
     _ ≤ ∫ x, ∑ i, (fderiv ℝ (b i) x (v i) - (b i x) ^ 2) * ‖f x‖ ^ 2 := by
-      apply integral_mono hVq (integrable_finset_sum _ fun i _ => isub i)
+      apply integral_mono hVq (integrable_finsetSum _ fun i _ => isub i)
       intro x
       simpa only [Finset.sum_mul] using
         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
     _ = ∑ i, ∫ x, (fderiv ℝ (b i) x (v i) - (b i x) ^ 2) * ‖f x‖ ^ 2 :=
-      integral_finset_sum _ fun i _ => isub i
+      integral_finsetSum _ fun i _ => isub i
     _ ≤ _ := by
       apply Finset.sum_le_sum
       intro i _

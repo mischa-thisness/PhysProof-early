@@ -1,0 +1,396 @@
+--- a/PhysProof/Analysis/Measure/MinlosConcentration.lean
++++ b/PhysProof/Analysis/Measure/MinlosConcentration.lean
+@@ -318,7 +318,7 @@
+     ∫ y : Fin k → ℝ, exp (I * ↑(∑ j, v j * y j))
+       ∂(ν.map (fun ω j => ω (e j))) = Φ (∑ j, v j • e j) := by
+   have hg : Measurable (fun ω : E → ℝ => (fun j => ω (e j) : Fin k → ℝ)) :=
+-    measurable_pi_lambda _ (fun j => measurable_pi_apply (e j))
++    measurable_pi_iff.mpr (fun j => measurable_pi_apply (e j))
+   rw [integral_map hg.aemeasurable (Continuous.aestronglyMeasurable (by fun_prop))]
+   exact h_cf_joint k v e
+ 
+@@ -847,10 +847,10 @@
+   let toLp := MeasurableEquiv.toLp (p := 2) (X := Fin (n + 1) → ℝ)
+   let eval_z : (E → ℝ) → V := fun ω => toLp (fun j => ω (z j))
+   have h_meas_z : Measurable eval_z :=
+-    toLp.measurable.comp (measurable_pi_lambda _ (fun j => measurable_pi_apply (z j)))
++    toLp.measurable.comp (measurable_pi_iff.mpr (fun j => measurable_pi_apply (z j)))
+   let μ := ν.map eval_z
+   haveI h_prob : IsProbabilityMeasure μ :=
+-    Measure.isProbabilityMeasure_map h_meas_z.aemeasurable
++    inferInstance
+   let μ' : ProbabilityMeasure V := ⟨μ, h_prob⟩
+   -- Step 1: Coordinate access: (eval_z ω) i = ω (z i)
+   have h_coord : ∀ (ω : E → ℝ) (i : Fin (n + 1)), (eval_z ω) i = ω (z i) := by
+@@ -1280,10 +1280,10 @@
+     let toLp := MeasurableEquiv.toLp (p := 2) (X := Fin (k + 1) → ℝ)
+     let eval_e : (E → ℝ) → V := fun ω => toLp (fun j => ω (e j))
+     have h_meas_e : Measurable eval_e :=
+-      toLp.measurable.comp (measurable_pi_lambda _ (fun j => measurable_pi_apply (e j)))
++      toLp.measurable.comp (measurable_pi_iff.mpr (fun j => measurable_pi_apply (e j)))
+     let μ := ν.map eval_e
+     haveI h_prob : IsProbabilityMeasure μ :=
+-      Measure.isProbabilityMeasure_map h_meas_e.aemeasurable
++      inferInstance
+     let μ' : ProbabilityMeasure V := ⟨μ, h_prob⟩
+     have h_coord : ∀ (ω : E → ℝ) (i : Fin (k + 1)), (eval_e ω) i = ω (e i) := fun _ _ => rfl
+     have h_inner_V : ∀ (ω : E → ℝ) (v : V),
+--- a/PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean
+@@ -7,7 +7,7 @@
+ blockedBy: spectral_measure
+ desc: Bridge lemmas linking scalarPVMMeasure with Mathlib's lintegral; base cases for indicator and simple-function integration
+ relevance: The existing PVM integration machinery (integralBounded, stepApprox) is stated in terms of projection-valued norms. Mathlib's ext_of_forall_integral_eq_of_IsFiniteMeasure is the finishing step for measure uniqueness — but it needs the PVM side rewritten as ∫⁻ f d(scalarPVMMeasure). This file provides the base cases (indicator, simple functions) needed to bridge the two languages.
+-diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finset_sum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
++diffRationale: Direct application of Mathlib's lintegral_indicator_one and lintegral_finsetSum. The only subtlety is the (fun _ => 1) vs Pi.one_def reconciliation, handled by simp.
+ links:
+   - Westra 2008: Spectral Theorem for self-adjoint operators via PVM integration | https://arxiv.org/abs/0807.3437 | paper
+   - Colbrook-Horning-Townsend 2020: Computing spectral measures of self-adjoint operators | https://arxiv.org/abs/2006.01766 | paper
+@@ -160,7 +160,7 @@
+ 
+ This is the linearity step that extends the indicator base case
+ (`lintegral_indicator_scalarPVMMeasure`) to finite simple functions. The proof
+-is direct: apply `lintegral_finset_sum` to pull the sum outside the integral,
++is direct: apply `lintegral_finsetSum` to pull the sum outside the integral,
+ then `lintegral_const_mul` to pull each constant outside, then the indicator
+ base case on each term.
+ 
+@@ -174,7 +174,7 @@
+       c k * Set.indicator (Set.Ico (a k) (a (k+1))) (fun _ => (1 : ℝ≥0∞)) t)
+       ∂(scalarPVMMeasure E x)) =
+     (Finset.range n).sum (fun k => c k * scalarPVMMeasure E x (Set.Ico (a k) (a (k+1)))) := by
+-  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finset_sum`.
++  -- Step 1: Interchange ∫⁻ and the finite sum via `lintegral_finsetSum`.
+   -- We need each summand `fun t => c k * indicator _ _ t` measurable.
+   have hmeas : ∀ k ∈ Finset.range n,
+       Measurable (fun t => c k * Set.indicator (Set.Ico (a k) (a (k+1)))
+@@ -182,7 +182,7 @@
+     intro k _
+     refine Measurable.const_mul ?_ (c k)
+     exact (measurable_indicator_const_iff (1 : ℝ≥0∞)).mpr measurableSet_Ico
+-  rw [lintegral_finset_sum (Finset.range n) hmeas]
++  rw [lintegral_finsetSum (Finset.range n) hmeas]
+   -- Step 2: For each k, pull `c k` outside via `lintegral_const_mul`.
+   refine Finset.sum_congr rfl (fun k _ => ?_)
+   have hind_meas : Measurable fun t =>
+--- a/PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean
++++ b/PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean
+@@ -1703,9 +1703,6 @@
+         ((hintC.restrict (s := S)).smul_measure ENNReal.ofReal_ne_top)
+         (hintC.restrict (s := Sᶜ)),
+       integral_smul_measure, ENNReal.toReal_ofReal (mul_self_nonneg _)]
+-    -- +- the two sides differ only in the `SMul ℝ ℂ` instance path
+-    -- +- (NormedSpace-derived vs elaborator default); definitionally equal
+-    with_unfolding_all rfl
+   have hn2 : ‖(2 : ℂ)‖ * ‖(2 : ℂ)‖ = (4 : ℝ) := by norm_num
+   have hn0 : ‖(0 : ℂ)‖ * ‖(0 : ℂ)‖ = (0 : ℝ) := by norm_num
+   have hn3 : ‖(1 - Complex.I)‖ * ‖(1 - Complex.I)‖ = (2 : ℝ) := by
+@@ -1828,7 +1825,7 @@
+   have hsum_eq : ∀ n, pvmSumB E f n x x = ∫ t, g n t ∂μ := by
+     intro n
+     simp only [hg_def]
+-    rw [MeasureTheory.integral_finset_sum _ (fun k _ =>
++    rw [MeasureTheory.integral_finsetSum _ (fun k _ =>
+       (MeasureTheory.integrable_const _).indicator measurableSet_Ico)]
+     simp only [pvmSumB]
+     apply Finset.sum_congr rfl
+--- a/PhysProof/Analysis/ModularTheory/StrongIntegrals.lean
++++ b/PhysProof/Analysis/ModularTheory/StrongIntegrals.lean
+@@ -111,7 +111,7 @@
+       simp [Ne.symm hy]
+     · intro hn
+       exact (hn (q.mem_range_self x)).elim
+-  rw [he,integral_finset_sum]
++  rw [he,integral_finsetSum]
+   · apply Finset.sum_congr rfl
+     intro y _
+     rw [integral_indicator (q.measurableSet_preimage _),setIntegral_const]
+@@ -167,7 +167,6 @@
+   simp_rw [hs] at hp
+   convert hp using 1
+   simp only [Finset.smul_sum, Complex.real_smul, mul_assoc]
+-  congr 1
+ 
+ end BoundedRecovery
+ 
+--- a/PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean
++++ b/PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean
+@@ -142,11 +142,11 @@
+   · rw [indSymbol_apply_mem hS, indSymbol_apply_mem hT,
+       indSymbol_apply_mem (Set.mem_inter hS hT)]; ring
+   · rw [indSymbol_apply_mem hS, indSymbol_apply_notMem hT,
+-      indSymbol_apply_notMem (fun h => hT h.2)]; ring
++      indSymbol_apply_notMem (S := S ∩ T) (fun h => hT h.2)]; ring
+   · rw [indSymbol_apply_notMem hS, indSymbol_apply_mem hT,
+-      indSymbol_apply_notMem (fun h => hS h.1)]; ring
++      indSymbol_apply_notMem (S := S ∩ T) (fun h => hS h.1)]; ring
+   · rw [indSymbol_apply_notMem hS, indSymbol_apply_notMem hT,
+-      indSymbol_apply_notMem (fun h => hS h.1)]; ring
++      indSymbol_apply_notMem (S := S ∩ T) (fun h => hS h.1)]; ring
+ 
+ /-- Additivity of the indicator symbol on a disjoint union. -/
+ lemma indSymbol_union_disjoint (lam : ι → ℝ) {S T : Set ℝ}
+@@ -159,19 +159,19 @@
+   · by_cases hT : lam i ∈ T
+     · rw [indSymbol_apply_mem (Set.mem_union_right _ hT),
+         indSymbol_apply_notMem hS, indSymbol_apply_mem hT, zero_add]
+-    · rw [indSymbol_apply_notMem (fun h => h.elim hS hT),
++    · rw [indSymbol_apply_notMem (S := S ∪ T) (fun h => h.elim hS hT),
+         indSymbol_apply_notMem hS, indSymbol_apply_notMem hT, add_zero]
+ 
+ /-- Subtractivity on a set difference (for `T ⊆ S`). -/
+ lemma indSymbol_diff (lam : ι → ℝ) {S T : Set ℝ} (hTS : T ⊆ S) (i : ι) :
+     indSymbol lam (S \ T) i = indSymbol lam S i - indSymbol lam T i := by
+   by_cases hT : lam i ∈ T
+-  · rw [indSymbol_apply_notMem (fun h => h.2 hT),
++  · rw [indSymbol_apply_notMem (S := S \ T) (fun h => h.2 hT),
+       indSymbol_apply_mem (hTS hT), indSymbol_apply_mem hT, sub_self]
+   · by_cases hS : lam i ∈ S
+     · rw [indSymbol_apply_mem ((Set.mem_diff _).mpr ⟨hS, hT⟩),
+         indSymbol_apply_mem hS, indSymbol_apply_notMem hT, sub_zero]
+-    · rw [indSymbol_apply_notMem (fun h => hS h.1),
++    · rw [indSymbol_apply_notMem (S := S \ T) (fun h => hS h.1),
+         indSymbol_apply_notMem hS, indSymbol_apply_notMem hT, sub_zero]
+ 
+ /-! ### Coordinatewise extensionality and algebra of `diagOnBasis` -/
+--- a/PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean
++++ b/PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean
+@@ -322,7 +322,7 @@
+     calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
+     _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
+     _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
+-  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
++  exact absurd (le_antisymm hle0 zero_le) hK_pos.ne'
+ 
+ instance diagMeasure_isFiniteMeasure [Nontrivial H] (v : H) :
+     IsFiniteMeasure (diagMeasure T v) := by
+@@ -2149,6 +2149,7 @@
+     IsPiSystem { S : Set ℝ | ∃ l u : ℝ, l ≤ u ∧ Set.Icc l u = S } := by
+   have h := isPiSystem_Icc (α := ℝ) (ι := ℝ) (ι' := ℝ) id id
+   convert h using 2
++  rfl
+ 
+ /-- **Stage A** — with `U` a closed bounded interval, the composition law
+ extends from intervals `S` to all Borel `S`. The predicate is routed through
+@@ -2772,7 +2773,7 @@
+           ((specProj T (⋃ i, f i)) y))) := by
+       have := ((innerSL ℂ ((T.cfcApply ⇑g).toClm x)).continuous.tendsto
+         ((specProj T (⋃ i, f i)) y)).comp hstrong
+-      simpa only [Function.comp_def, innerSL_apply, map_sum] using this
++      simpa only [Function.comp_def, innerSL_apply_apply, map_sum] using this
+     have hsum : ∀ v : H, HasSum (fun i => ∫ s in f i, g s ∂(diagMeasure T v))
+         (∫ s in ⋃ i, f i, g s ∂(diagMeasure T v)) := by
+       intro v
+@@ -3224,7 +3225,7 @@
+         c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t) ∂(diagMeasure T v)
+       = ∑ k ∈ Finset.range (2 * n * 2 ^ n),
+           c k * diagMass T v (gridCell n k) := by
+-  rw [integral_finset_sum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
++  rw [integral_finsetSum _ (fun k _ => integrable_grid_indicator T v n k (c k))]
+   refine Finset.sum_congr rfl (fun k _ => ?_)
+   have hrw : (fun t => c k * (gridCell n k).indicator (fun _ => (1 : ℝ)) t)
+       = (gridCell n k).indicator (fun _ => c k) := by
+@@ -3257,7 +3258,7 @@
+     rw [symbol_mul_indicator]
+     exact (integrable_of_bdd T hm hb v).indicator (gridCell_measurable n k)
+   simp only [gridSymbol_mul n φ]
+-  rw [integral_finset_sum _ hint]
++  rw [integral_finsetSum _ hint]
+   exact Finset.sum_congr rfl (fun k _ => integral_const_mul _ _)
+ 
+ 
+@@ -3277,21 +3278,21 @@
+       (diagMeasure T x) :=
+     integrable_of_bdd T ((measurable_gridSymbol n).mul (measurable_gridSymbol n))
+       (C := (n : ℝ) * n) (fun t => by
+-        rw [Real.norm_eq_abs, abs_mul]
++        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+         exact mul_le_mul (abs_gridSymbol_le n t) (abs_gridSymbol_le n t)
+           (abs_nonneg _) hn0) x
+   have hcross : Integrable (fun t => gridSymbol n t * idCut T t)
+       (diagMeasure T x) :=
+     integrable_of_bdd T ((measurable_gridSymbol n).mul hidm)
+       (C := (n : ℝ) * (specRadius T + 1)) (fun t => by
+-        rw [Real.norm_eq_abs, abs_mul]
++        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+         have h2 : |idCut T t| ≤ specRadius T + 1 := by
+           have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
+         exact mul_le_mul (abs_gridSymbol_le n t) h2 (abs_nonneg _) hn0) x
+   have hidsq : Integrable (fun t => idCut T t * idCut T t) (diagMeasure T x) :=
+     integrable_of_bdd T (hidm.mul hidm)
+       (C := (specRadius T + 1) * (specRadius T + 1)) (fun t => by
+-        rw [Real.norm_eq_abs, abs_mul]
++        rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+         have h2 : |idCut T t| ≤ specRadius T + 1 := by
+           have := idCut_bdd T t; rwa [Real.norm_eq_abs] at this
+         exact mul_le_mul h2 h2 (abs_nonneg _) hr0) x
+@@ -3480,7 +3481,7 @@
+     calc diagMeasure T v K = RealRMK.rieszMeasure (diagPLM T v) K := rfl
+     _ ≤ ENNReal.ofReal (diagPLM T v gc) := hcontent
+     _ = 0 := by rw [hzero, ENNReal.ofReal_zero]
+-  exact absurd (le_antisymm hle0 (zero_le _)) hK_pos.ne'
++  exact absurd (le_antisymm hle0 zero_le) hK_pos.ne'
+ 
+ /-- No mass off the spectrum. -/
+ theorem diagMass_eq_zero_of_disjoint_spectrum (v : H) {S : Set ℝ}
+--- a/PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean
++++ b/PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean
+@@ -302,7 +302,7 @@
+     have h := E.proj_iUnion_disjoint f hf (Θ.toFun x)
+     have hcont := (Θ.continuous.tendsto _).comp h
+     simp only [Function.comp_def] at hcont
+-    convert hcont using 1
++    convert hcont using 1 <;> try rfl
+     funext n
+     rw [Θ.map_sum]
+     rfl
+--- a/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean
+@@ -3360,7 +3360,6 @@
+   have hone : ((diracPVM (1 / 3)).proj {(1 : ℝ) / 3}).toClm (1 : ℂ) = 1 :=
+     diracPVM_proj_mem (Set.mem_singleton _) 1
+   have := congrArg (fun T : ℂ →L[ℂ] ℂ => T (1 : ℂ)) hkey
+-  simp only at this
+   rw [hzero, hone] at this
+   exact zero_ne_one this
+ 
+--- a/PhysProof/Topology/TwoChartSimplyConnected.lean
++++ b/PhysProof/Topology/TwoChartSimplyConnected.lean
+@@ -65,13 +65,14 @@
+     (by simpa only [iUnion_const] using hcover)
+     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
+     (fun _ => hUV) (fun _ => inferInstance) b
+-  obtain ⟨q, hq⟩ := hs (Path.Homotopic.Quotient.mk p)
++  obtain ⟨q, hq⟩ := hs (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+   have hq' : q = 1 := by
+-    change q = Path.Homotopic.Quotient.refl b
++    apply CategoryTheory.End.ext
+     exact @Subsingleton.elim (Path.Homotopic.Quotient b b) _ _ _
++  have hp : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1 := by
++    rw [← hq, hq', map_one]
+   apply Path.Homotopic.Quotient.eq.mp
+-  rw [← hq, hq', map_one]
+-  rfl
++  exact congrArg FundamentalGroup.toPath hp
+ 
+ /-- A two-open-cover form of the simply connected van Kampen criterion.
+ The intersection hypothesis includes nonemptiness. -/
+--- a/PhysProof/Analysis/Hermitian/FiniteGapMesh.lean
++++ b/PhysProof/Analysis/Hermitian/FiniteGapMesh.lean
+@@ -225,8 +225,10 @@
+   classical
+   rw [ComplexJacobiCount.count_eq_card_eigenvalues₀_lt hA t hminors]
+   let e := (Fin.castOrderIso (Fintype.card_fin n).symm).toEquiv
+-  simpa only [orderedEigenvalues, Finset.sum_boole] using
+-    (Equiv.sum_comp e (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)).symm
++  have h := (Equiv.sum_comp e (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0)).symm
++  simp only [Finset.sum_boole, Nat.cast_id] at h
++  convert h using 1
++  rfl
+ 
+ /-- Coercing a mesh point exposes its integer numerator and positive denominator. -/
+ @[simp] theorem meshPoint_cast (n B k : ℕ) :
+--- a/PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean
+@@ -294,7 +294,7 @@
+ are distinct and share a link. -/
+ def plaqGraph (d L : ℕ) : SimpleGraph (TorusPlaq d L) where
+   Adj p q := p ≠ q ∧ ∃ e, e ∈ plaqEdges p ∧ e ∈ plaqEdges q
+-  symm := fun _ _ ⟨hne, e, hp, hq⟩ => ⟨hne.symm, e, hq, hp⟩
++  symm := ⟨fun _ _ ⟨hne, e, hp, hq⟩ => ⟨hne.symm, e, hq, hp⟩⟩
+   loopless := ⟨fun _ ⟨hne, _⟩ => hne rfl⟩
+ 
+ instance (d L : ℕ) : DecidableRel (plaqGraph d L).Adj := fun p q =>
+--- a/PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean
++++ b/PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean
+@@ -172,7 +172,7 @@
+     (Filter.Eventually.of_forall fun U => by
+       rw [Real.norm_eq_abs]; exact abs_loopObservable_le_one l U)
+   rw [Real.norm_eq_abs] at h
+-  simpa [probReal_univ] using h
++  simpa [loopExpectation, probReal_univ] using h
+ 
+ /-! ## `W : ℕ → ℕ → ℝ`, the shape `creutzRatio` consumes -/
+ 
+--- a/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean
+@@ -76,7 +76,7 @@
+     Continuous (activationWeight (N := N) P β A) := by
+   unfold activationWeight
+   apply continuous_const.mul
+-  apply continuous_finset_prod
++  apply continuous_finsetProd
+   intro p _
+   unfold activity
+   exact (Real.continuous_exp.comp
+@@ -150,7 +150,8 @@
+ theorem activatedJoint_fst (P : Finset (Fin 4 → E × Bool))
+     {β : ℝ} (hβ : 0 ≤ β) :
+     (activatedJoint (N := N) P β).map Prod.fst = wilsonGibbs P β := by
+-  rw [activatedJoint, Measure.map_smul, activatedJointUnnormalized_fst P hβ]
++  rw [activatedJoint, Measure.map_smul _ measurable_fst.aemeasurable,
++    activatedJointUnnormalized_fst P hβ]
+   rfl
+ 
+ /-- The unnormalized joint mass is the positive Wilson partition function. -/
+@@ -160,7 +161,6 @@
+       ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β) := by
+   have hm := congrArg (fun μ : Measure (ConfigSpace N E) => μ Set.univ)
+     (activatedJointUnnormalized_fst (N := N) P hβ)
+-  dsimp only at hm
+   rw [Measure.map_apply measurable_fst MeasurableSet.univ, Set.preimage_univ] at hm
+   rw [hm, withDensity_apply _ MeasurableSet.univ, setLIntegral_univ]
+   exact (ofReal_integral_eq_lintegral_ofReal
+@@ -221,6 +221,7 @@
+   classical
+   by_cases h : A = emptyActivation P
+   · subst A
++    rw [if_pos rfl]
+     simp [activationWeight, emptyActivation]
+   · have hne : A.val ≠ ∅ := by
+       intro he
+--- a/PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean
++++ b/PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean
+@@ -104,10 +104,10 @@
+     · simpa only [h, ite_true] using hrep i j h.ne'
+     · simp only [h, ite_false]; exact integrable_zero _ ℝ volume
+   have hp := integral_mono_ae
+-    (((integrable_finset_sum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ))).sub
++    (((integrable_finsetSum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ))).sub
+       (hf.norm.integrable_sq.const_mul (2 * Z ^ 2 * M)))
+-    (((integrable_finset_sum _ fun i _ => hnu i).const_mul (-Z)).add
+-      (integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ => hpair i j))
++    (((integrable_finsetSum _ fun i _ => hnu i).const_mul (-Z)).add
++      (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hpair i j))
+     (show ∀ᵐ x : Configuration N,
+       -(1 / 8 : ℝ) * (∑ i, ‖f x‖ ^ 2 / ‖x i‖ ^ 2) - 2 * Z ^ 2 * M * ‖f x‖ ^ 2 ≤
+         -Z * (∑ i, ‖f x‖ ^ 2 / ‖x i‖) +
+@@ -120,14 +120,14 @@
+       simpa only [Finset.mul_sum, div_eq_mul_inv, one_mul, mul_assoc, mul_left_comm, mul_comm] using hh)
+   simp only [Pi.sub_apply, Pi.add_apply] at hp
+   rw [integral_sub
+-    ((integrable_finset_sum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ)))
++    ((integrable_finsetSum _ fun i _ => hH i).const_mul (-(1 / 8 : ℝ)))
+     (hf.norm.integrable_sq.const_mul (2 * Z ^ 2 * M)),
+-    integral_add ((integrable_finset_sum _ fun i _ => hnu i).const_mul (-Z))
+-    (integrable_finset_sum _ fun i _ => integrable_finset_sum _ fun j _ => hpair i j)] at hp
++    integral_add ((integrable_finsetSum _ fun i _ => hnu i).const_mul (-Z))
++    (integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hpair i j)] at hp
+   simp only [integral_const_mul] at hp
+-  rw [integral_finset_sum _ (fun i _ => hH i), integral_finset_sum _ (fun i _ => hnu i),
+-    integral_finset_sum _ (fun i _ => integrable_finset_sum _ fun j _ => hpair i j)] at hp
+-  simp_rw [integral_finset_sum _ (fun j _ => hpair _ j)] at hp
++  rw [integral_finsetSum _ (fun i _ => hH i), integral_finsetSum _ (fun i _ => hnu i),
++    integral_finsetSum _ (fun i _ => integrable_finsetSum _ fun j _ => hpair i j)] at hp
++  simp_rw [integral_finsetSum _ (fun j _ => hpair _ j)] at hp
+   have he : (∑ i : Fin N, ∑ j : Fin N,
+       ∫ x, if j < i then ‖f x‖ ^ 2 / ‖x i - x j‖ else 0) =
+       ∑ i : Fin N, ∑ j : Fin N,
+--- a/PhysProof/Physics/Quantum/CoulombAction.lean
++++ b/PhysProof/Physics/Quantum/CoulombAction.lean
+@@ -1,4 +1,4 @@
+-import Mathlib.Analysis.Distribution.SchwartzSpace
++import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+ import PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
+ import PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
+ import PhysProof.Analysis.UnboundedOperator.Adjoint

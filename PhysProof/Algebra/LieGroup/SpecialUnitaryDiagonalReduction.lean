@@ -36,7 +36,7 @@ theorem unitary_conj_eq_specialUnitary_conj {n : ℕ} (hn : 0 < n)
       (Nat.ne_of_gt hn)).mp
     rw [← norm_pow, hc, norm_inv, unitary_det_norm_one, inv_one, one_pow]
   have hcu : c * star c = 1 := by
-    simpa only [hcn, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) c
+    simpa only [starRingEnd_apply, hcn, one_pow, RCLike.ofReal_one] using RCLike.mul_conj (K := ℂ) c
   have hVd : V.val.det ≠ 0 := by
     intro h
     have := unitary_det_norm_one V
@@ -104,6 +104,7 @@ theorem exists_diagonal_mem_of_noncentral {n : ℕ} (hn : 0 < n)
     rw [hall j i]
     exact mul_comm _ _
   apply hAc
+  change A ∈ Subgroup.center (SU n)
   have h := Subgroup.Normal.conj_mem
     (inferInstance : (Subgroup.center (SU n)).Normal) D hDc W
   simpa only [D, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h

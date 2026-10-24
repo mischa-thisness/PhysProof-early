@@ -99,7 +99,8 @@ private theorem hasSum_product {f g : ℕ → ℝ} {a b : ℝ}
 
 /-- The joint distribution over all count pairs is normalized. -/
 theorem jointWeight_hasSum (s b : CountLaw) : HasSum (jointWeight s b) 1 := by
-  simpa [jointWeight] using hasSum_product s.normalized b.normalized s.nonneg b.nonneg
+  convert hasSum_product s.normalized b.normalized s.nonneg b.nonneg using 1 <;>
+    first | rfl | simp
 
 /-- Mean of the actual summed count on the product probability space. -/
 theorem independent_first_hasSum (s b : CountLaw) :

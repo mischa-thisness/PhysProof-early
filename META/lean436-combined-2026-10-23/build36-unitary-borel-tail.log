@@ -1,0 +1,60 @@
+info: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:320:0: @AntiunitaryInvolution.spectralMeasureB_conjProj_fixed : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (Θ : AntiunitaryInvolution H) [Nontrivial H]
+  {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasureB T hsa),
+  Θ.Commutes T → ∀ (S : Set ℝ) (hS : MeasurableSet S), Θ.conjProj (E.pvm.proj S hS) = E.pvm.proj S hS
+info: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:321:0: @AntiunitaryInvolution.commutes_generator : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (Θ : AntiunitaryInvolution H)
+  (G : StronglyContUnitaryGroup H),
+  (∀ (t : ℝ) (v : H), Θ.toFun ((G.U t).toClm v) = (G.U (-t)).toClm (Θ.toFun v)) → Θ.Commutes G.generator
+warning: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6375/6377] Ran PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation:irArts
+warning: PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6376/6377] Built PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation (8.3s)
+warning: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean:188:16: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+info: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean:387:0: @conjBorelPVM : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → (H ≃ₗᵢ[ℂ] H) → BorelPVM H → BorelPVM H
+info: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean:388:0: @representsBW_conjBorelPVM : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (V : H ≃ₗᵢ[ℂ] H) {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : BorelPVM H},
+  BoundedTransformLift.RepresentsBW T hsa E → Commutes V T → BoundedTransformLift.RepresentsBW T hsa (conjBorelPVM V E)
+info: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean:389:0: @generator_intertwines : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (A : H →L[ℂ] H) (G : StronglyContUnitaryGroup H),
+  (∀ (t : ℝ), Commute A (G.U t).toClm) →
+    ∀ (x : H) (hx : x ∈ G.generator.domain),
+      ∃ (hx' : A x ∈ G.generator.domain), G.generator.toFun ⟨A x, hx'⟩ = A (G.generator.toFun ⟨x, hx⟩)
+info: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean:390:0: @commuting_groups_spectral_projection : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] [Nontrivial H] (G K : StronglyContUnitaryGroup H),
+  (∀ (s t : ℝ), Commute (G.U s).toClm (K.U t).toClm) →
+    ∀ (E : SpectralMeasureB G.generator ⋯) (t : ℝ) (S : Set ℝ) (hS : MeasurableSet S),
+      Commute (K.U t).toClm (E.pvm.proj S hS).toClm
+info: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean:391:0: @commuting_groups_spectral_projections : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] [Nontrivial H] (G K : StronglyContUnitaryGroup H),
+  (∀ (s t : ℝ), Commute (G.U s).toClm (K.U t).toClm) →
+    ∀ (E : SpectralMeasureB G.generator ⋯) (F : SpectralMeasureB K.generator ⋯) (S T : Set ℝ) (hS : MeasurableSet S)
+      (hT : MeasurableSet T), Commute (E.pvm.proj S hS).toClm (F.pvm.proj T hT).toClm
+⚠ [6377/6377] Ran PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation:irArts
+warning: PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (6377 jobs).

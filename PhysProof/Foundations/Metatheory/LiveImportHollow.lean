@@ -184,6 +184,9 @@ open PhysProof.CategoryTheory.CechSet
 -- The fragment: 11 live modules, 13 live direct-import edges
 -- ─────────────────────────────────────────────────────────────────
 
+-- The enum deriving handler must unfold the List-to-Multiset coercion
+-- in its generated completeness proof on Lean 4.36.
+set_option backward.isDefEq.respectTransparency false in
 /-- The 11 modules of the live fragment: the union of the full
     transitive-import down-sets of the three roots (s879 export).
     Constructor ↦ full module name:

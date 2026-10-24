@@ -1,4 +1,4 @@
-import Mathlib.Analysis.Distribution.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
 import PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
 import PhysProof.Analysis.UnboundedOperator.Adjoint

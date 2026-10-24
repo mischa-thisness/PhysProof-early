@@ -3360,7 +3360,6 @@ theorem stepApproxLimit_not_indicatorCalculus
   have hone : ((diracPVM (1 / 3)).proj {(1 : ℝ) / 3}).toClm (1 : ℂ) = 1 :=
     diracPVM_proj_mem (Set.mem_singleton _) 1
   have := congrArg (fun T : ℂ →L[ℂ] ℂ => T (1 : ℂ)) hkey
-  simp only at this
   rw [hzero, hone] at this
   exact zero_ne_one this
 

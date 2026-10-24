@@ -193,7 +193,8 @@ theorem fourierInv_translate {V : Type*} [NormedAddCommGroup V] [InnerProductSpa
         FourierTransform.fourierInv f ξ := by
   have hshift := congrFun (VectorFourier.fourierIntegral_comp_add_right Real.fourierChar
     (volume : Measure V) (-innerₗ V) f (-a)) ξ
-  change VectorFourier.fourierIntegral _ _ _ _ _ = _
+  change VectorFourier.fourierIntegral _ _ _ _ _ =
+    _ * VectorFourier.fourierIntegral _ _ _ f ξ
   simpa only [Function.comp_def, sub_eq_add_neg, LinearMap.neg_apply, innerₗ_apply_apply,
     inner_neg_left, neg_neg, Circle.smul_def, Real.fourierChar_apply, smul_eq_mul,
     mul_comm Complex.I] using hshift
