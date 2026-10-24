@@ -1,0 +1,223 @@
+{
+  "observed_at_utc": "2026-10-24T01:32:11.977142+00:00",
+  "source_log": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof/META/lean436-upgrade-2026-10-23/build38-preview-frontier.log",
+  "observed_log_sha256": "de1c3b09fc87824207fc3e08fe6808ee36e00fa2f3b4dece8075806283c793cc",
+  "build_exit_at_observation": null,
+  "direct_errors_observed": {
+    "PhysProof/Analysis/ModularTheory/FourierLocalization.lean": [
+      {
+        "line": 177,
+        "column": 2,
+        "message": "`dsimp` made no progress"
+      }
+    ],
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean": [
+      {
+        "line": 35,
+        "column": 2,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 170,
+        "column": 2,
+        "message": "`dsimp` made no progress"
+      }
+    ],
+    "PhysProof/Foundations/Complexity/QMAGateAction.lean": [
+      {
+        "line": 94,
+        "column": 65,
+        "message": "unsolved goals"
+      }
+    ],
+    "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean": [
+      {
+        "line": 91,
+        "column": 17,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 168,
+        "column": 4,
+        "message": "Type mismatch: After simplification, term"
+      }
+    ],
+    "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean": [
+      {
+        "line": 52,
+        "column": 2,
+        "message": "'change' tactic failed, pattern"
+      }
+    ],
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": [
+      {
+        "line": 250,
+        "column": 9,
+        "message": "linter 'checkUnivs' not found"
+      },
+      {
+        "line": 283,
+        "column": 4,
+        "message": "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'sl2c_to_lorentz', which is 'noncomputable'"
+      },
+      {
+        "line": 310,
+        "column": 9,
+        "message": "linter 'checkUnivs' not found"
+      }
+    ],
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": [
+      {
+        "line": 41,
+        "column": 54,
+        "message": "Application type mismatch: The argument"
+      },
+      {
+        "line": 44,
+        "column": 2,
+        "message": "Type mismatch: After simplification, term"
+      }
+    ],
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean": [
+      {
+        "line": 219,
+        "column": 2,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 227,
+        "column": 2,
+        "message": "Type mismatch: After simplification, term"
+      }
+    ],
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectionBound.lean": [
+      {
+        "line": 232,
+        "column": 6,
+        "message": "Type mismatch: After simplification, term"
+      }
+    ],
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean": [
+      {
+        "line": 52,
+        "column": 6,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 53,
+        "column": 6,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 57,
+        "column": 6,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 58,
+        "column": 6,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 227,
+        "column": 2,
+        "message": "No goals to be solved"
+      },
+      {
+        "line": 249,
+        "column": 10,
+        "message": "Unknown identifier `continuous_finset_sum`"
+      },
+      {
+        "line": 250,
+        "column": 10,
+        "message": "No goals to be solved"
+      }
+    ],
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": [
+      {
+        "line": 107,
+        "column": 4,
+        "message": "Type mismatch: After simplification, term"
+      },
+      {
+        "line": 187,
+        "column": 32,
+        "message": "unsolved goals"
+      }
+    ],
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean": [
+      {
+        "line": 772,
+        "column": 11,
+        "message": "Unknown identifier `tendsto_finset_sum`"
+      },
+      {
+        "line": 773,
+        "column": 10,
+        "message": "No goals to be solved"
+      }
+    ],
+    "PhysProof/Physics/Quantum/CoulombRelativeBound.lean": [
+      {
+        "line": 50,
+        "column": 4,
+        "message": "Type mismatch: After simplification, term"
+      }
+    ]
+  },
+  "ownership": "Read-only snapshot; no source claims acquired.",
+  "guard_cascades_observed": {
+    "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean": [
+      {
+        "line": 257,
+        "column": 0,
+        "message": "square_observables_nonconstant contains sorry"
+      }
+    ],
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedSwap.lean": [
+      {
+        "line": 432,
+        "column": 0,
+        "message": "unionJoint_swapBlock_restrict contains sorry"
+      },
+      {
+        "line": 433,
+        "column": 0,
+        "message": "measurePreserving_swapUnionBlock_closed contains sorry"
+      },
+      {
+        "line": 434,
+        "column": 0,
+        "message": "unionJoint_swapBlock_zero contains sorry"
+      },
+      {
+        "line": 435,
+        "column": 0,
+        "message": "unionJoint_swapBlock_empty contains sorry"
+      }
+    ],
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean": [
+      {
+        "line": 1591,
+        "column": 0,
+        "message": "constructInfiniteVolumeLimit contains sorry"
+      },
+      {
+        "line": 1592,
+        "column": 0,
+        "message": "thermodynamic_limit_exists_unconditional contains sorry"
+      },
+      {
+        "line": 1593,
+        "column": 0,
+        "message": "thermodynamic_limit_preserves_OS_unconditional contains sorry"
+      },
+      {
+        "line": 1594,
+        "column": 0,
+        "message": "thermodynamic_limit_preserves_gap_unconditional contains sorry"
+      }
+    ]
+  }
+}
