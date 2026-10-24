@@ -146,6 +146,7 @@ import PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS
 import PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer
 import PhysProof.Algebra.LieGroup.OctonionAutomorphismConnected
 import PhysProof.Algebra.LieGroup.OctonionAutomorphismGeneration
+import PhysProof.Algebra.LieGroup.OctonionImaginaryAction
 import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Algebra.LieGroup.SU2Irreps
@@ -414,6 +415,7 @@ import PhysProof.Physics.QFT.FreeField.PauliJordan
 import PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation
 import PhysProof.Physics.QFT.FreeField.PauliJordanInitialData
 import PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing
+import PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution
 import PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction
 import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 
