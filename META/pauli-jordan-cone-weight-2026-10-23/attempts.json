@@ -1,0 +1,62 @@
+{
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "task": "pauli-jordan-cone-weight-2026-10-23",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "615b4fd6f5afdcf251043cd56e9411574288abc9305fee49c5821b0dab91cfd3",
+      "exit_code": 1,
+      "description": "Compact support and positive tip passed; norm-squared smoothness, derivative projection APIs, and inner-product normalization needed repair.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-01.log",
+      "raw_log_sha256": "744c6cbf997f95e8460411515bbd33baa54b37b1d0c812d23de0c8a26bfc7439",
+      "compact_diagnostics": "attempt-01.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-01.wrapper.log",
+      "wrapper_log_sha256": "744c6cbf997f95e8460411515bbd33baa54b37b1d0c812d23de0c8a26bfc7439"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "a11bda6c5ad8ee6f59fd9312038d0c18083c78ba801407b1ea417deaaf9724ec",
+      "exit_code": 1,
+      "description": "Support and boundary statements passed; quadratic derivative still needed actual projection-coercion simplification.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-02.log",
+      "raw_log_sha256": "11c4ebf9b4e3f703aa7d07412a1192cfdbaba4b48ee6334ac033059516aea36c",
+      "compact_diagnostics": "attempt-02.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-02.wrapper.log",
+      "wrapper_log_sha256": "11c4ebf9b4e3f703aa7d07412a1192cfdbaba4b48ee6334ac033059516aea36c"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "6ce0257677d6765bf4876ec54606399b3b5492ea3e3d207e6e68c0d4f1ecd0a5",
+      "exit_code": 1,
+      "description": "Actual cone differential inequality and positive energy control passed; rate comparison and interval convexity needed term-level repairs.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-03.log",
+      "raw_log_sha256": "6e0e6270054328d8f2d2f42b7bca77ec74312278048301f81970387fa448b454",
+      "compact_diagnostics": "attempt-03.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-03.wrapper.log",
+      "wrapper_log_sha256": "6e0e6270054328d8f2d2f42b7bca77ec74312278048301f81970387fa448b454"
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "fddf7d27f1b0898bddba8dce107560baa464bd5a38374c7e02cd2355ee14aa10",
+      "exit_code": 0,
+      "description": "All eleven guards passed, with one unused-tactic warning. Heuristic unused-hypothesis scan missed arithmetic tactic context use.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-04.log",
+      "raw_log_sha256": "c5771ca716f80f13208f062b1ed860fcd1944b36bd7c8b4a3335ba5fd94ef77b",
+      "compact_diagnostics": "attempt-04.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-04.wrapper.log",
+      "wrapper_log_sha256": "c5771ca716f80f13208f062b1ed860fcd1944b36bd7c8b4a3335ba5fd94ef77b"
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+      "exit_code": 0,
+      "description": "Removed the unused tactic and made arithmetic hypothesis use explicit; final check passed with no new warnings.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-05.log",
+      "raw_log_sha256": "c00ce75e4e6407f067c16d004bcf8e34c1532bfa58c5b4aad2743470f20e22e7",
+      "compact_diagnostics": "build-success.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-cone-weight-attempts/attempt-05.wrapper.log",
+      "wrapper_log_sha256": "c00ce75e4e6407f067c16d004bcf8e34c1532bfa58c5b4aad2743470f20e22e7"
+    }
+  ]
+}
