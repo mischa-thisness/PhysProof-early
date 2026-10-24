@@ -1,0 +1,5 @@
+# Independent prerequisite review
+
+Read-only review of the helper's frozen EvenTorusReflection source, SHA25635b096c985df97d6be96643f826ec82b6d3d2e68bc62ab03d08b6bb3e0aa4b12, against its signed base ec6d2f75f84faf9af6b1af5d4fb473c88abc5828 found only proof changes: two continuity lemma renames; explicit identity-function goals in two measurable fields and the measure-preserving proof; explicit unfolding of glueEven and the two local measures at the transported integral; and Pi multiplication/composition normalization for the original integrability bound. The functions, orientations, measure definitions and theorem hypotheses/conclusions are unchanged. The helper's compilation evidence remains separate; the subsequent aggregate receipt must bind the actual imported signed source bytes.
+
+The independent review of our earlier three-module checkpoint6336 is retained in signed88cb8276ed92521c8bc71a4afc7f336fbe65ccd2 at META/lean436-wilson-block-operator-2026-10-23/trust-three-source-review.json (SHA256d39d5c9803a18513c2684f209c32f6d4aecf7e87f3ca94dec6bb4b66d42acd96). No duplication or substituted authorship is intended.

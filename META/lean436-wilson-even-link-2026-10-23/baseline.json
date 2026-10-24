@@ -1,0 +1,32 @@
+{
+  "task": "lean436-wilson-even-link-2026-10-23",
+  "base": "8d38112d3952845f2330850c791ad0485a7f84b6",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+      "sha256": "a7c7d3ab612343198e939c5f30709f694ab880f575fd0772370c6953552bb2b7"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+      "sha256": "d0c784f1c1eac9ddaaae2a302052614914df50a75aa0d4c1e254d2c72f5707bb"
+    }
+  ],
+  "validation_targets": [
+    "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "PhysProof.Algebra.LieGroup.Representations",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+    "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+    "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+    "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+    "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection",
+    "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+    "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
+    "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
+    "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+    "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection"
+  ],
+  "validation_dependency_head": "b0c3570e9094fda1d3097d665582e8924f09e650"
+}
