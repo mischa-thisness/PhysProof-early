@@ -1,0 +1,17 @@
+ℹ [8353/8353] Built PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport (18s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:141:0: PhysProof.PauliJordan.timeKernel_eq_zero_of_closedBall (m : ℝ) (hm : 0 < m) (t : ℝ) (h : SpatialSchwartz)
+  (hzero : ∀ y ∈ Metric.closedBall 0 |t|, h y = 0) : (timeKernel m hm t) h = 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:142:0: PhysProof.PauliJordan.distribution_eq_zero_of_spacelike (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+  (hspace : ∀ (z : Position), f z ≠ 0 → lorentzInner z.ofLp z.ofLp > 0) : (distribution m hm) f = 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:143:0: PhysProof.PauliJordan.im_massShell_inner_eq_zero_of_spacelike (m : ℝ) (hm : 0 < m) (f g : SchwartzSpace4)
+  (hsep : ∀ (x y : Position), f x ≠ 0 → g y ≠ 0 → lorentzInner (x.ofLp - y.ofLp) (x.ofLp - y.ofLp) > 0) :
+  (inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)).im = 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:166:0: 'PhysProof.PauliJordan.timeKernel_eq_zero_of_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:167:0: 'PhysProof.PauliJordan.distribution_eq_zero_of_spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:168:0: 'PhysProof.PauliJordan.im_massShell_inner_eq_zero_of_spacelike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean:169:0: 'PhysProof.PauliJordan.distribution_spacelike_compact_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8353 jobs).
