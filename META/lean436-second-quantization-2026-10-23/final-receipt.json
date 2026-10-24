@@ -1,0 +1,66 @@
+{
+  "task": "lean436-second-quantization-2026-10-23",
+  "base_commit": "d3fff597f61ecfbe120b1193d84f6c631d217cb8",
+  "prerequisite_successor": "78feb4b8f12d405d2a49a4e7b657aa0b48fd238b",
+  "branch": "codex/lean436-second-quantization-2026-10-23",
+  "owned_source": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+  "source_sha256": "f57d5013d86cfe3027f059912324090d411da03c8efeabe9248b714351ccd609",
+  "pins": {
+    "lean": "leanprover/lean4:v4.36.0-rc1",
+    "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+    "quantumInfo": "abd2e3686654ea4790e44209f53e0404e7414c1e"
+  },
+  "changes": [
+    "Inner-product expansion proved over a generic local inner-product space and instantiated at the original Fock carrier.",
+    "Norm equality transports the original inner equality through real part and square root.",
+    "One-particle quarter-turn contradiction composes explicit inner equalities before scalar arithmetic.",
+    "Two-particle control reduces the original two-term annihilation sum without unfolding the Fock carrier."
+  ],
+  "preservation": {
+    "original_declaration_headers": 31,
+    "assert_pure_kernel": 20,
+    "computational_definitions_unchanged": true,
+    "new_options": 0,
+    "code_tokens_baseline_and_final": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "set_option": 0
+    },
+    "reviewer": "/root/upgrade_surface/qi_final_review"
+  },
+  "build": {
+    "wrapper": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-second-quantization/scripts/lake-build.sh",
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-second-quantization/.lake/second-quantization-preview",
+    "target": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization",
+    "environment": {
+      "LEAN_NUM_THREADS": "4",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "PHYSPROOF_AGENT": "Codex second quantization compatibility worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-second-quantization-2026-10-23"
+    },
+    "exit_code": 0,
+    "jobs": 18149,
+    "log": "build04.log",
+    "log_sha256": "2f4d40d1ae24d08dc3afdbff7b0e7aec5a4b5194436ee3e2f07f8f1d9c83a9e8",
+    "source_hash_equal_before_after": true,
+    "all_other_baseline_inputs_unchanged": 911,
+    "warnings": "Existing Mathlib module-system import and style warnings remain."
+  },
+  "input_provenance": {
+    "frozen_seed_worktree": "/home/mischa/.codex/worktrees/lean436-quantum-wilson/PhysProof",
+    "frozen_seed_commit": "8a8562659b26aea8f4494fca875920eb0d5e74d1",
+    "frozen_seed_preview": ".lake/quantum-wilson-preview",
+    "source_manifest": "baseline-inputs.json",
+    "exact_prerequisite_blobs": "prerequisite-blobs.json",
+    "final_input_manifest": "final-input-delta.json",
+    "package_revision_receipt": "package-revisions.json",
+    "private_package_heads_match_all_10_manifest_revisions": true
+  },
+  "setup_failure": "build01 accidentally ran at the branch root with old pins; stopped with exit143 during private package resolution before target elaboration. All writes remained in this isolated checkout. Correct build02 and later use private4.36 preview.",
+  "evidence_grade": "Incremental local target elaboration plus existing axiom guards in the private combined preview; not a full-project build, clean build, external-kernel replay, integration or publication.",
+  "remaining_work": "Parent integrates exact source commit with combined migration and runs final validation/replay."
+}
