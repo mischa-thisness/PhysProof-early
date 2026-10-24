@@ -44,18 +44,22 @@ theorem swapBlock_involutive (B : Finset E) : Function.Involutive (swapBlock (N 
 /-- Every component of the fixed-block exchange is a coordinate projection. -/
 theorem measurable_swapBlock (B : Finset E) : Measurable (swapBlock (N := N) B) := by
   classical
+  have hfst (e : E) : Measurable (fun W : ConfigSpace N E × ConfigSpace N E => W.1 e) :=
+    (measurable_pi_apply e).comp measurable_fst
+  have hsnd (e : E) : Measurable (fun W : ConfigSpace N E × ConfigSpace N E => W.2 e) :=
+    (measurable_pi_apply e).comp measurable_snd
   unfold swapBlock
   apply Measurable.prodMk
-  · apply measurable_pi_lambda
+  · apply measurable_pi_iff.mpr
     intro e
     by_cases he : e ∈ B
-    · simpa only [he, ↓reduceIte] using (measurable_pi_apply e).comp measurable_snd
-    · simpa only [he, ↓reduceIte] using (measurable_pi_apply e).comp measurable_fst
-  · apply measurable_pi_lambda
+    · simpa only [he, ↓reduceIte] using hsnd e
+    · simpa only [he, ↓reduceIte] using hfst e
+  · apply measurable_pi_iff.mpr
     intro e
     by_cases he : e ∈ B
-    · simpa only [he, ↓reduceIte] using (measurable_pi_apply e).comp measurable_fst
-    · simpa only [he, ↓reduceIte] using (measurable_pi_apply e).comp measurable_snd
+    · simpa only [he, ↓reduceIte] using hfst e
+    · simpa only [he, ↓reduceIte] using hsnd e
 
 /-- No links are changed by an empty block. -/
 theorem swapBlock_empty (W : ConfigSpace N E × ConfigSpace N E) : swapBlock ∅ W = W := by
@@ -224,7 +228,6 @@ theorem unionJoint_closed_rectangle (P : Finset (Fin 4 → E × Bool)) (B : Fins
   apply Finset.sum_congr rfl
   intro C _
   simp only [Set.mem_setOf_eq]
-  split_ifs <;> rfl
 
 /-- The actual union law restricted to closed marks is invariant under the fixed
 block exchange. No invariance of the unrestricted law is assumed. -/
@@ -246,10 +249,10 @@ theorem unionJoint_swapBlock_restrict (P : Finset (Fin 4 → E × Bool)) (B : Fi
   have hf : Measurable f := by
     apply Measurable.ennreal_ofReal
     apply Continuous.measurable
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro C _
     by_cases hC : C ∈ D ∧ BlockClosed B C
-    · simpa only [hC, ↓reduceIte] using continuous_unionWeight (N := N) P β C
+    · simpa only [hC, and_self, ↓reduceIte] using continuous_unionWeight (N := N) P β C
     · simp only [hC, ↓reduceIte]
       exact continuous_const
   have hinv (W : ConfigSpace N E × ConfigSpace N E) : f (swapBlock B W) = f W := by
