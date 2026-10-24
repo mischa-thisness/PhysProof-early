@@ -1,0 +1,7 @@
+ℹ [8277/8277] Built PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts (15s)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean:196:0: PhysProof.EuclideanSpin.reflectionPairLift {n : ℕ} (v w : Vec n) (hv : v ≠ 0) (hw : w ≠ 0) : Spin n
+info: PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean:197:0: PhysProof.EuclideanSpin.exists_spin_lift_specialOrthogonal {n : ℕ} (A : SpecialOrthogonalGroup n) :
+  ∃ g, ∀ (x : Fin n → ℝ), ((vectorAction n) g) x = (↑A).mulVec x
+info: PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean:216:0: 'PhysProof.EuclideanSpin.exists_spin_lift_specialOrthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean:217:0: 'PhysProof.EuclideanSpin.coordinate_halfTurn_lift_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8277 jobs).
