@@ -104,7 +104,7 @@ theorem stepAux_succ (source destination : K) (distinct : source ≠ destination
       (unaryTapes source destination base (a + 1) b sourceSuffix destinationSuffix) =
       ⟨some loopLabel, (ambient, some true),
         unaryTapes source destination base a (b + 1) sourceSuffix destinationSuffix⟩ := by
-  simpa only [unaryTapes, encodeWord, List.replicate_succ, List.cons_append] using
+  simpa only [unaryTapes, encodeWord, natBits, List.replicate_succ, List.cons_append] using
     stepAux_true source destination distinct loopLabel exit base
       (encodeWord a ++ sourceSuffix) (encodeWord b ++ destinationSuffix) ambient register
 
@@ -115,7 +115,7 @@ theorem stepAux_zero (source destination : K) (distinct : source ≠ destination
       (unaryTapes source destination base 0 b sourceSuffix destinationSuffix) =
       ⟨exit, (ambient, none),
         unaryTapes source destination base 0 b sourceSuffix destinationSuffix⟩ := by
-  simpa only [unaryTapes, encodeWord, List.replicate_zero, List.nil_append,
+  simpa only [unaryTapes, encodeWord, natBits, List.replicate_zero, List.nil_append,
     List.singleton_append] using
     stepAux_false source destination distinct loopLabel exit base sourceSuffix
       (encodeWord b ++ destinationSuffix) ambient register

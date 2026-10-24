@@ -337,7 +337,7 @@ theorem matrixLift_mul_star_conserved
       (fun t _ => mem_univ _) (by simpa using h0)
     · -- Lipschitz bound for the conjugation field
       exact (lipschitzWith_conjugationField (A t)).lipschitzOnWith.weaken
-        (mul_le_mul_left' (hC t ht) 2)
+        (mul_le_mul_right (hC t ht) 2)
     · -- u' = -(A·u) + u·A from the product rule + anti-Hermiticity
       have h := (hg' t ht).mul ((hg' t ht).star)
       show HasDerivWithinAt (fun τ => g τ * star (g τ))
@@ -376,9 +376,9 @@ theorem matrixLift_mem_unitary
       HasDerivWithinAt g (-(A t * g t)) (Ici t) t)
     (h0 : g 0 ∈ unitary 𝔸) :
     ∀ t ∈ Icc (0 : ℝ) T, g t ∈ unitary 𝔸 := by
-  obtain ⟨h0l, h0r⟩ := unitary.mem_iff.mp h0
+  obtain ⟨h0l, h0r⟩ := Unitary.mem_iff.mp h0
   intro t ht
-  exact unitary.mem_iff.mpr
+  exact Unitary.mem_iff.mpr
     ⟨matrixLift_star_mul_conserved A T g hanti hg hg' h0l t ht,
      matrixLift_mul_star_conserved A T g C hC hanti hg hg' h0r t ht⟩
 
@@ -607,7 +607,7 @@ arbitrary map, which is the second half of what "principal connection" buys
 (the first half being that it is the SAME map for every point). -/
 theorem mul_left_bijective_of_mem_unitary [StarRing 𝔸] (u : 𝔸) (hu : u ∈ unitary 𝔸) :
     Function.Bijective (fun a : 𝔸 => u * a) := by
-  obtain ⟨hl, hr⟩ := unitary.mem_iff.mp hu
+  obtain ⟨hl, hr⟩ := Unitary.mem_iff.mp hu
   refine Function.bijective_iff_has_inverse.mpr ⟨fun b => star u * b, ?_, ?_⟩
   · intro a
     show star u * (u * a) = a
@@ -798,16 +798,16 @@ NAMED norm — Mathlib's row-sum operator norm
 the instance that makes `Matrix m m ℂ` a `NormedRing` in the first place and
 therefore the one a caller of `matrixLift_exists` is already using.
 
-Three facts were measured rather than assumed, and two of the three answers
-were better than the price quoted in the grade note:
+The bridge uses the following facts about this norm:
 
 * **The entry bound is not in Mathlib** but is five lines from
   `linfty_opNNNorm_def`: `‖M i j‖₊ ≤ ∑_j' ‖M i j'‖₊ ≤ sup_i ∑_j' ‖M i j'‖₊`.
   (`linfty_opNNNorm_def` states the norm as a `Finset.sup`, not a `ciSup` —
   `Finset.le_sup`, not `le_ciSup`.)
-* **`ContinuousStar`, `StarModule ℝ`, `NormedAlgebra ℝ` all resolve** at this
-  norm with no help. The grade note expected to have to build `ContinuousStar`;
-  it did not.
+* **`StarModule ℝ` and `NormedAlgebra ℝ` resolve** at this norm. Lean 4.36
+  needs the `ContinuousStar` proof registered with the topology projected from
+  `Matrix.linftyOpNormedRing`; the local instance below makes that topology
+  explicit while keeping the existing operator norm.
 * **`CompleteSpace` does NOT resolve, and neither does `FiniteDimensional ℝ`** —
   because `Matrix m m ℂ` is a `def` over `m → m → ℂ` and instance search does
   not cross that barrier. `inferInstanceAs` crosses it in one line, and
@@ -828,6 +828,12 @@ local instance instFiniteDimensionalRealMatrix :
     FiniteDimensional ℝ (Matrix m m ℂ) :=
   inferInstanceAs (Module.Finite ℝ (m → m → ℂ))
 
+local instance : @ContinuousStar (Matrix m m ℂ)
+    ((Matrix.linftyOpNormedRing (n := m) (α := ℂ)).toMetricSpace.toPseudoMetricSpace.toUniformSpace
+    ).toTopologicalSpace _ := by
+  constructor
+  exact continuous_id.matrix_conjTranspose
+
 /-- **The entry bound for the row-sum operator norm.** Every entry of a
 matrix is bounded by its `linfty_op` norm: the entry is one summand of its
 own row sum, and the norm is the supremum of the row sums. Not in Mathlib. -/
@@ -835,7 +841,7 @@ theorem linftyOp_nnnorm_entry_le (M : Matrix m m ℂ) (i j : m) :
     ‖M i j‖₊ ≤ ‖M‖₊ := by
   rw [Matrix.linfty_opNNNorm_def]
   refine le_trans ?_ (Finset.le_sup (f := fun i => ∑ j, ‖M i j‖₊) (Finset.mem_univ i))
-  exact Finset.single_le_sum (f := fun j => ‖M i j‖₊) (fun _ _ => zero_le _)
+  exact Finset.single_le_sum (f := fun j => ‖M i j‖₊) (fun _ _ => zero_le)
     (Finset.mem_univ j)
 
 /-- Entry extraction as a continuous `ℝ`-linear map, with operator norm at
@@ -844,7 +850,8 @@ through: composing a curve with a continuous linear map differentiates
 termwise. -/
 noncomputable def entryL (i j : m) : Matrix m m ℂ →L[ℝ] ℂ :=
   LinearMap.mkContinuous (Matrix.entryLinearMap ℝ ℂ i j) 1 (fun M => by
-    simpa using (linftyOp_nnnorm_entry_le M i j : (‖M i j‖₊ : ℝ) ≤ (‖M‖₊ : ℝ)))
+    rw [one_mul]
+    convert NNReal.coe_le_coe.mpr (linftyOp_nnnorm_entry_le M i j) using 1 <;> rfl)
 
 @[simp] theorem entryL_apply (i j : m) (M : Matrix m m ℂ) : entryL i j M = M i j := rfl
 
@@ -991,7 +998,8 @@ example : ∀ t ∈ Icc (0 : ℝ) 1,
   · intro t _; simp
   · exact continuousOn_const
   · intro t _
-    simpa using hasDerivWithinAt_const t (Ici t) (1 : Matrix (Fin 2) (Fin 2) ℂ)
+    convert hasDerivWithinAt_const t (Ici t) (1 : Matrix (Fin 2) (Fin 2) ℂ) using 1 <;>
+      first | rfl | simp
   · exact Matrix.mem_specialUnitaryGroup_iff.mpr ⟨(unitary _).one_mem, by simp⟩
 
 end SUBridge
@@ -1052,7 +1060,7 @@ theorem matrixLift_reverse
   have haff : HasDerivWithinAt (fun σ : ℝ => T - σ) (-1) (Icc (0 : ℝ) T) s := by
     simpa using (hasDerivWithinAt_id s (Icc (0 : ℝ) T)).const_sub T
   have h := (hg (T - s) hmem).scomp s haff hmaps
-  simpa [Function.comp, neg_mul] using h
+  convert h using 1 <;> simp [Function.comp_def, neg_mul]
 
 omit [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] in
 /-- **Reversal is an involution.** Reflecting twice is the identity — the way
@@ -1129,8 +1137,8 @@ example (N : 𝔸) (hN : N * N = 0) (T : ℝ) :
   refine matrixLift_reverse (fun _ => N) T (fun t => (1 : 𝔸) - t • N) ?_
   intro t _
   have h : HasDerivWithinAt (fun t : ℝ => (1 : 𝔸) - t • N) (-N) (Icc (0 : ℝ) T) t := by
-    simpa using (hasDerivWithinAt_const t (Icc (0 : ℝ) T) (1 : 𝔸)).sub
-      ((hasDerivWithinAt_id t (Icc (0 : ℝ) T)).smul_const N)
+    convert (hasDerivWithinAt_const t (Icc (0 : ℝ) T) (1 : 𝔸)).sub
+      ((hasDerivWithinAt_id t (Icc (0 : ℝ) T)).smul_const N) using 1 <;> first | rfl | simp
   have heq : -(N * ((1 : 𝔸) - t • N)) = -N := by
     rw [mul_sub, mul_one, mul_smul_comm, hN, smul_zero, sub_zero]
   rwa [heq]
@@ -1277,7 +1285,7 @@ theorem matrixLift_concat
     have hcomp : HasDerivWithinAt (fun τ => g₂ (τ - T₁))
         (-(A₂ (t - T₁) * g₂ (t - T₁))) (Ici t) t := by
       have := (h₂ (t - T₁) hmem).scomp t hshift hmaps
-      simpa [Function.comp] using this
+      convert this using 1 <;> simp [Function.comp_def]
     have hmul := hcomp.mul_const (g₁ T₁)
     have hval : concatLift g₁ g₂ T₁ t = g₂ (t - T₁) * g₁ T₁ := hEq Set.self_mem_Ici
     have hcoeff : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by
@@ -1307,8 +1315,8 @@ example (N : 𝔸) (hN : N * N = 0) (T₁ T₂ : ℝ) :
   refine matrixLift_concat (fun _ => N) (fun _ => 0) T₁ T₂ _ _ rfl ?_ ?_
   · intro t _
     have h : HasDerivWithinAt (fun t : ℝ => (1 : 𝔸) - t • N) (-N) (Ici t) t := by
-      simpa using (hasDerivWithinAt_const t (Ici t) (1 : 𝔸)).sub
-        ((hasDerivWithinAt_id t (Ici t)).smul_const N)
+      convert (hasDerivWithinAt_const t (Ici t) (1 : 𝔸)).sub
+        ((hasDerivWithinAt_id t (Ici t)).smul_const N) using 1 <;> first | rfl | simp
     have heq : -(N * ((1 : 𝔸) - t • N)) = -N := by
       rw [mul_sub, mul_one, mul_smul_comm, hN, smul_zero, sub_zero]
     rwa [heq]
@@ -1445,7 +1453,8 @@ theorem matrixLift_concat_Icc
       simpa using (hasDerivWithinAt_id t (Set.Icc T₁ (T₁ + T₂))).sub_const T₁
     have hcomp : HasDerivWithinAt (fun u => g₂ (u - T₁))
         (-(A₂ (t - T₁) * g₂ (t - T₁))) (Set.Icc T₁ (T₁ + T₂)) t := by
-      simpa [Function.comp] using (h₂ (t - T₁) hmem).scomp t hshift hmaps
+      convert (h₂ (t - T₁) hmem).scomp t hshift hmaps using 1 <;>
+        simp [Function.comp_def]
     have hmul := hcomp.mul_const (g₁ T₁)
     have hc : concatCoeff A₁ A₂ T₁ t = A₂ (t - T₁) := by
       simp [concatCoeff, not_lt.mpr htlo]

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "base_commit": "a1386fddfc45ea6d05658a2470c226073400942d",
+  "paths": {
+    "PhysProof/Geometry/FiberBundle/Curvature.lean": {
+      "preserved_assertions": 89,
+      "sha256": "32f885455c80c7a402cf961be30d1887feac753f6d050ff8815df1758fe355f8"
+    },
+    "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean": {
+      "preserved_assertions": 99,
+      "sha256": "47987713ba488393b6d7b1be4c918e9eadbd6ee76ec783711ba46bfbc5ac27d7"
+    },
+    "PhysProof/Analysis/Measure/MinlosSupport.lean": {
+      "preserved_assertions": 14,
+      "sha256": "12eab952dcc011cd4a4cf236c5d905a3af9299c4a003dec59e9c6136f8e92626"
+    },
+    "PhysProof/Analysis/Measure/CylindricalExtension.lean": {
+      "preserved_assertions": 595,
+      "sha256": "c3f59f416bfeabdb734a55bf02f5b67e027c82c002348433e4dd3ae67467ed47"
+    },
+    "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean": {
+      "preserved_assertions": 13,
+      "sha256": "c35a4d0e4221ae4c860b9c13bdab7ffbdc9aafcf8a0dbb984ec4a24e32b218cb"
+    },
+    "PhysProof/Physics/Classical/Hamiltonian.lean": {
+      "preserved_assertions": 7,
+      "sha256": "95936245a6e94d193613253a46b986e82a0e268a5c541873da954ffb92569e5e"
+    }
+  },
+  "effective_config_sha256": {
+    "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d"
+  },
+  "validation_dependency_sources": [
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "sha256": "c946719f3c8b0639deb1b3600d7c245c979f2d02c262f8cb086fe988c653cf27"
+    },
+    {
+      "path": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "sha256": "4fc3697475749c5a46d340a44e209c47809f7e81cb85d90075b05e62e533d0bd"
+    },
+    {
+      "path": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "sha256": "1eda614be6060a5c17084747fe9f2a404f0df00c8900d352edc45c7b49ec93fb"
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "sha256": "d56fa193a00cdbd83bde7b416f9de8f09b06f4868493278be269c0449590ca47"
+    }
+  ],
+  "validation": {
+    "combined6_build_exit": 0,
+    "inputs_unchanged": true,
+    "toolchain": "leanprover/lean4:v4.36.0-rc1",
+    "preserved_declarations_and_statements": true,
+    "new_sorry_or_axioms": false,
+    "global_transparency_compatibility_options": false,
+    "full_project_build": false,
+    "strict_multikernel_certificate": false
+  },
+  "cache_reuse": {
+    "source": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof/.lake",
+    "method": "private cp --reflink=auto -a; no shared writable symlinks",
+    "project_artifact_files_copied": 2605,
+    "excluded_project_artifacts": "GapCorrectnessStructureNative*, *.log, *.tmp, *.lock and log/logs directories"
+  },
+  "log_sha256": {
+    "build01-console.log": "647f8acce22c896e0378f540600333edea9f37f7fcac9dddecc20244a1c4bcf7",
+    "build01-six.log": "647f8acce22c896e0378f540600333edea9f37f7fcac9dddecc20244a1c4bcf7",
+    "build02-console.log": "fc4f4e7d26d7844e4c447ecd23cd302d1daa59bb98bb8f736d0c8397830e474d",
+    "build02-six.log": "fc4f4e7d26d7844e4c447ecd23cd302d1daa59bb98bb8f736d0c8397830e474d",
+    "build03-console.log": "2d4ad50eb7609bb4fdbe96bb6f59cb8ec4353b2c7273e8bd56c862344213e34d",
+    "build03-matrix.log": "2d4ad50eb7609bb4fdbe96bb6f59cb8ec4353b2c7273e8bd56c862344213e34d",
+    "build04-console.log": "7d1117e6b471149809e169ef1585d1f47f87ac17af2fbf23539aca210a7695a5",
+    "build04-matrix.log": "7d1117e6b471149809e169ef1585d1f47f87ac17af2fbf23539aca210a7695a5",
+    "build05-console.log": "b230e6485cfcc7ed6a41f983e9f69b2bc1d34b8c8cbcbdaa65398d2fefe74bb3",
+    "build05-matrix.log": "b230e6485cfcc7ed6a41f983e9f69b2bc1d34b8c8cbcbdaa65398d2fefe74bb3",
+    "build06-console.log": "4fbdce6ddfcfd0e826ba211fa9edf7ee8de9acdfe88cfa64418488e233385522",
+    "build06-all6.log": "4fbdce6ddfcfd0e826ba211fa9edf7ee8de9acdfe88cfa64418488e233385522"
+  },
+  "assertions_preserved_total": 817
+}

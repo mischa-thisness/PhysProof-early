@@ -1,0 +1,21 @@
+✔ [2/11] Built Lean4Checker.Lean (381ms)
+✖ [4/11] Building Lean4Checker.Replay (529ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/lean4checker-audit/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/lean4checker-audit/Lean4Checker/Replay.lean -o /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/lean4checker-audit/.lake/build/lib/lean/Lean4Checker/Replay.olean -i /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/lean4checker-audit/.lake/build/lib/lean/Lean4Checker/Replay.ilean -c /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/lean4checker-audit/.lake/build/ir/Lean4Checker/Replay.c --setup /home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/lean4checker-audit/.lake/build/ir/Lean4Checker/Replay.setup.json --json
+error: Lean4Checker/Replay.lean:65:34: Application type mismatch: The argument
+  d
+has type
+  Declaration
+but is expected to have type
+  USize
+in the application
+  __do_lift✝.env.addDeclCore 0 d
+error: Lean4Checker/Replay.lean:66:4: Type mismatch
+  Except.ok env
+has type
+  Except ?m.11 ?m.10
+but is expected to have type
+  Declaration → Except Kernel.Exception Kernel.Environment
+✔ [9/11] Built Lean4Checker.Lean:c.o (155ms)
+Some required targets logged failures:
+- Lean4Checker.Replay
+error: build failed

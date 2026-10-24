@@ -431,8 +431,8 @@ theorem ComputableReal.toReal_add (x y : ComputableReal) :
   -- Show these CauSeqs are equivalent (difference → 0)
   unfold ComputableReal.toReal ComputableReal.add
   simp only
-  rw [← Real.mk_add]
-  rw [Real.mk_eq]
+  erw [← Real.mk_add]
+  erw [Real.mk_eq]
   -- Goal: CauSeq equivalence: the sum-of-subsequences ≈ the componentwise sum
   -- f ≈ g ↔ ∀ ε > 0, ∃ i, ∀ j ≥ i, |f j - g j| < ε
   intro ε hε
@@ -477,7 +477,7 @@ theorem ComputableReal.toReal_neg (x : ComputableReal) :
   unfold ComputableReal.toReal ComputableReal.neg
   simp only
   -- Goal: Real.mk ⟨fun n => -x.approx n, _⟩ = -Real.mk ⟨x.approx, _⟩
-  rw [← Real.mk_neg]
+  erw [← Real.mk_neg]
   congr 1
 
 /-- toReal sends computableFromRat q to (q : ℝ). -/

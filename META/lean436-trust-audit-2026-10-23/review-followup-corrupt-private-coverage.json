@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "mode": "bundled-project-module-replay",
+  "input_fingerprint": "8b421a1800c89d34b6b0b388e26a07eb36bdec2821443df30d51d005bada685a",
+  "modules": [
+    "PhysProof",
+    "PhysProof.Corrupt",
+    "PhysProof.Included",
+    "PhysProof.Legacy",
+    "PhysProof.Orphan"
+  ],
+  "module_list_sha256": "91b244488524070b21a6a4d0a3f1e062db299b4e116a563a2c2227be756ed6bc",
+  "actions": [
+    "headers",
+    "replay"
+  ],
+  "covered_module_count": 5,
+  "compiled_imports": {
+    "PhysProof": [
+      "PhysProof.Included"
+    ],
+    "PhysProof.Corrupt": [
+      "Init",
+      "Lean.Elab.Term"
+    ],
+    "PhysProof.Included": [
+      "Init.Prelude"
+    ],
+    "PhysProof.Legacy": [
+      "Init"
+    ],
+    "PhysProof.Orphan": [
+      "Init.Prelude"
+    ]
+  },
+  "module_parts": {
+    "PhysProof": {
+      "is_module": true,
+      "parts": [
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof.olean",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof.olean.server",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof.olean.private"
+      ]
+    },
+    "PhysProof.Corrupt": {
+      "is_module": true,
+      "parts": [
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Corrupt.olean",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Corrupt.olean.server",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Corrupt.olean.private"
+      ]
+    },
+    "PhysProof.Included": {
+      "is_module": true,
+      "parts": [
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Included.olean",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Included.olean.server",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Included.olean.private"
+      ]
+    },
+    "PhysProof.Legacy": {
+      "is_module": false,
+      "parts": [
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Legacy.olean"
+      ]
+    },
+    "PhysProof.Orphan": {
+      "is_module": true,
+      "parts": [
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Orphan.olean",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Orphan.olean.server",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/.lake/build/lib/lean/PhysProof/Orphan.olean.private"
+      ]
+    }
+  },
+  "checker_libraries": {
+    "LeanChecker": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/LeanChecker.olean",
+      "sha256": "eeb70cf0756b044547488f9ed739b100bcca9e6592db048c64e093abb11cbce8"
+    },
+    "Lean/Replay": {
+      "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/Lean/Replay.olean",
+      "sha256": "17fae0899f6b8047a08e3caf1fc000d653c1b0973296e9e9b4dfdd3962808176"
+    }
+  },
+  "completed_modules": [],
+  "completed": false,
+  "workers": 1,
+  "checker_path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanchecker",
+  "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "checker_entrypoint": "LeanChecker.replayFromImports",
+  "adapter_path": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-trust-audit-2026-10-23/review-followup-fixture/scripts/EnvcheckCoverage.lean",
+  "adapter_sha256": "928013ba65497ea535c941c798a706a7babbfdd1342f13a1bb1e053c7635789f",
+  "claim": "Safe non-partial project declarations replayed against trusted imported environments; unsafe/partial constants skipped; project/native axioms permitted; not strict multi-kernel certification"
+}

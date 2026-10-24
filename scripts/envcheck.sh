@@ -1,12 +1,16 @@
 #!/bin/bash
-# envcheck.sh — Environment replay via lean4checker
+# envcheck.sh — Environment replay via the toolchain's Lean kernel
 #
 # Replays the PhysProof environment through a fresh kernel to detect
 # environment hacking (metaprogramming that corrupts the Environment).
 # See: https://github.com/leanprover/lean4checker
 #
-# lean4checker is an external tool — this script builds it from source
-# if not present, matching the project's Lean toolchain version.
+# Prefer the bundled LeanChecker.replayFromImports implementation, invoked by
+# a small adapter for bounded exact-module replay including private module data
+# and orphan project artifacts. Imported environments are trusted; project/native
+# axioms are permitted; unsafe/partial constants are skipped by upstream replay.
+# This is not strict multi-kernel certification.
+# Older toolchains without leanchecker retain the pinned helper fallback.
 #
 # ── Cost, and the three guards added in s803 ─────────────────────────
 # The replay must load the FULL transitive environment (Mathlib's ~7.9k
@@ -53,16 +57,26 @@ for arg in "$@"; do
         --async)   ASYNC_MODE=true ;;
         --force)   FORCE=true ;;
         --fingerprint) FINGERPRINT_MODE=true ;;
+        *) echo "ERROR: unknown envcheck argument: $arg" >&2; exit 2 ;;
     esac
 done
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CHECKER_MODE=legacy
 CHECKER_DIR=".lake/lean4checker"
 CHECKER_BIN="$CHECKER_DIR/.lake/build/bin/lean4checker"
 TOOLCHAIN=$(cat lean-toolchain 2>/dev/null || echo "unknown")
-CHECKER_REV=$(cat scripts/lean4checker-revision)
-if ! [[ "$CHECKER_REV" =~ ^[0-9a-f]{40}$ ]]; then
-    echo "ERROR: invalid lean4checker revision pin" >&2
-    exit 1
+LEAN_BIN=$(elan which lean 2>/dev/null || true)
+if [ -n "$LEAN_BIN" ] && [ -x "$(dirname "$LEAN_BIN")/leanchecker" ]; then
+    CHECKER_MODE=bundled
+    CHECKER_BIN="$(dirname "$LEAN_BIN")/leanchecker"
+    CHECKER_REV="bundled:$TOOLCHAIN"
+else
+    CHECKER_REV=$(cat scripts/lean4checker-revision)
+    if ! [[ "$CHECKER_REV" =~ ^[0-9a-f]{40}$ ]]; then
+        echo "ERROR: invalid lean4checker revision pin" >&2
+        exit 1
+    fi
 fi
 STAMP_FILE=".lean4checker-stamp"
 
@@ -108,7 +122,7 @@ install_checker() {
     echo "$TOOLCHAIN" > "$CHECKER_DIR/lean-toolchain"
 
     # Build lean4checker
-    (cd "$CHECKER_DIR" && lake build 2>&1 | tail -5 | sed 's/^/  /') >&2
+    (cd "$CHECKER_DIR" && LAKE_NO_EMIT=1 bash "$SCRIPT_DIR/lake-build.sh" lean4checker 2>&1 | tail -5 | sed 's/^/  /') >&2
 
     if [ -f "$CHECKER_BIN" ]; then
         echo "$TOOLCHAIN" > "$STAMP_FILE"
@@ -131,7 +145,7 @@ install_checker() {
 # parts as well as exported declarations. The version tag invalidates older
 # fingerprints that silently omitted dependencies or private proof bodies.
 compute_fingerprint() {
-    python3 - "$CHECKER_BIN" "$TOOLCHAIN" <<'PY'
+    python3 - "$CHECKER_BIN" "$TOOLCHAIN" "$CHECKER_MODE" "$CHECKER_REV" "$LEAN_BIN" "$SCRIPT_DIR" <<'PY'
 import hashlib
 import json
 import os
@@ -149,10 +163,35 @@ def metadata(path):
 def walk_error(error):
     raise error
 
-record(["envcheck-fingerprint-v3-pinned-checker", sys.argv[2]])
-record(["checker_revision", Path("scripts/lean4checker-revision").read_text().strip()])
+record(["envcheck-fingerprint-v5-bundled-complete-parts", sys.argv[2], sys.argv[3]])
+record(["checker_revision", sys.argv[4]])
 checker = Path(sys.argv[1])
-record(["checker", metadata(checker) if checker.exists() else "missing"])
+def file_hash(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+record(["checker", str(checker.resolve()), file_hash(checker) if checker.exists() else "missing"])
+if sys.argv[3] == "bundled":
+    lean = Path(sys.argv[5])
+    record(["lean", str(lean.resolve()), file_hash(lean)])
+    # The executables dynamically load the kernel/runtime from these libraries.
+    runtime = lean.parent.parent / "lib" / "lean"
+    for path in sorted(runtime.glob("*.so*")) + sorted(runtime.glob("*.dylib")):
+        record(["runtime", str(path.resolve()), file_hash(path)])
+    for module in ["LeanChecker", "Lean/Replay"]:
+        for suffix in [".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"]:
+            path = runtime / (module + suffix)
+            if path.is_file():
+                record(["checker_library", str(path.resolve()), file_hash(path)])
+    for path in sorted(runtime.rglob("*.olean*")):
+        record(["toolchain_import", str(path), metadata(path)])
+for path in [Path("lean-toolchain"), Path("lakefile.toml"), Path("lake-manifest.json"),
+             Path(sys.argv[6]) / "envcheck.sh", Path(sys.argv[6]) / "EnvcheckCoverage.lean",
+             Path("PhysProof.lean"), *sorted(Path("PhysProof").rglob("*.lean"))]:
+    if path.is_file():
+        record(["input", str(path), file_hash(path)])
 for root, content in [(Path(".lake/build/lib/lean"), True), (Path(".lake/packages"), False)]:
     if not root.is_dir():
         raise FileNotFoundError(f"Cannot fingerprint missing artifact directory: {root}")
@@ -175,11 +214,7 @@ for root, content in [(Path(".lake/build/lib/lean"), True), (Path(".lake/package
     record([str(root), len(files)])
     for path in sorted(files):
         if content:
-            file_hash = hashlib.sha256()
-            with path.open("rb") as handle:
-                for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-                    file_hash.update(chunk)
-            record([str(path), file_hash.hexdigest()])
+            record([str(path), file_hash(path)])
         else:
             record([str(path), metadata(path)])
 print(digest.hexdigest())
@@ -293,7 +328,9 @@ fi
 
 # Check if we need to (re)install
 NEED_INSTALL=false
-if [ "$(git -C "$CHECKER_DIR" rev-parse HEAD 2>/dev/null || true)" != "$CHECKER_REV" ]; then
+if [ "$CHECKER_MODE" = bundled ]; then
+    : # Binary identity comes from the resolved toolchain and its content hash.
+elif [ "$(git -C "$CHECKER_DIR" rev-parse HEAD 2>/dev/null || true)" != "$CHECKER_REV" ]; then
     NEED_INSTALL=true
 elif [ ! -f "$CHECKER_BIN" ]; then
     NEED_INSTALL=true
@@ -376,7 +413,7 @@ if ! flock -n 9; then
 fi
 
 # ── Run environment replay ──────────────────────────────────────────
-echo "Replaying PhysProof environment through lean4checker (timeout ${ENVCHECK_TIMEOUT}s, workers ${ENVCHECK_WORKERS})..." >&2
+echo "Replaying PhysProof environment through $CHECKER_MODE kernel checker (timeout ${ENVCHECK_TIMEOUT}s)..." >&2
 
 # lean4checker checks all .olean files in the search path
 # We point it at PhysProof modules specifically
@@ -393,10 +430,132 @@ REPLAY_EXIT=0
 # the holder for the "IN PROGRESS" message. Liveness is the lock, never this.
 echo $$ > "$PID_FILE"
 trap 'rm -f "$PID_FILE"' EXIT
+REPLAY_COMMAND=(lake env "$CHECKER_BIN" "--num-workers=$ENVCHECK_WORKERS" PhysProof)
+if [ "$CHECKER_MODE" = bundled ]; then
+    # Bundled leanchecker ignores unknown flags, including --num-workers. Its
+    # namespace mode launches a task for every module. Invoke the bundled
+    # replayFromImports function sequentially through the small adapter.
+    BUNDLED_REPLAY_PY=$(cat <<'PY'
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+checker, lean, helper, input_fingerprint = sys.argv[1:]
+toolchain_lib = Path(lean).resolve().parent.parent / "lib/lean"
+checker_libraries = {}
+for name in ["LeanChecker", "Lean/Replay"]:
+    path = toolchain_lib / (name + ".olean")
+    checker_libraries[name] = {"path": str(path.resolve()),
+                               "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+# Lean normally puts LEAN_PATH before its built-in library. Keep every bundled
+# helper import ahead of project/dependency paths, including during elaboration
+# of the adapter, before its own runtime identity checks can execute.
+helper_env = {**os.environ,
+              "LEAN_PATH": os.pathsep.join([str(toolchain_lib), os.environ.get("LEAN_PATH", "")]),
+              "PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB": str(toolchain_lib)}
+root = Path(".lake/build/lib/lean").resolve()
+paths = [root / "PhysProof.olean", *sorted((root / "PhysProof").rglob("*.olean"))]
+if not paths[0].is_file():
+    raise SystemExit("error: missing compiled root module PhysProof")
+modules = {str(p.relative_to(root)).removesuffix(".olean").replace(os.sep, "."): p
+           for p in paths}
+for source in [Path("PhysProof.lean"), *Path("PhysProof").rglob("*.lean")]:
+    module = str(source).removesuffix(".lean").replace(os.sep, ".")
+    if module not in modules:
+        raise SystemExit(f"error: missing compiled project module {module}; build before replay")
+    if source.exists() and source.stat().st_mtime_ns > modules[module].stat().st_mtime_ns:
+        raise SystemExit(f"error: source newer than compiled module {module}; build before replay")
+module_list = Path(".lake/envcheck-modules.txt")
+module_list_text = "".join(name + "\n" for name in sorted(modules))
+module_list.write_text(module_list_text)
+module_list_hash = hashlib.sha256(module_list_text.encode()).hexdigest()
+def invoke_helper(action):
+    if module_list.read_text() != module_list_text:
+        raise SystemExit("error: replay module list changed before helper invocation")
+    result = subprocess.run([lean, "--json", helper], text=True, capture_output=True,
+                            env={**helper_env, "PHYSPROOF_ENVCHECK_ACTION": action,
+                                 "PHYSPROOF_ENVCHECK_MODULE_LIST": str(module_list.resolve())})
+    if module_list.read_text() != module_list_text:
+        raise SystemExit("error: replay module list changed during helper invocation")
+    if result.returncode:
+        print(f"error: bundled {action} helper failed (exit {result.returncode})")
+        print(result.stdout, end="")
+        print(result.stderr, end="", file=sys.stderr)
+        raise SystemExit(result.returncode)
+    rows = []
+    for line in result.stdout.splitlines():
+        envelope = json.loads(line)
+        if envelope.get("severity") != "information":
+            raise SystemExit("error: unexpected Lean helper diagnostic: " + line)
+        rows.extend(json.loads(data) for data in envelope["data"].splitlines())
+    return rows
+headers = invoke_helper("headers")
+graph = {}
+all_imports = {}
+module_parts = {}
+for row in headers:
+    name = row["module"]
+    if name not in modules or name in graph or Path(row["path"]).resolve() != modules[name]:
+        raise SystemExit(f"error: duplicate, unknown or shadowed module header: {name}")
+    is_module = row.get("is_module")
+    if type(is_module) is not bool:
+        raise SystemExit(f"error: missing module-system flag for {name}")
+    expected_parts = [modules[name]]
+    if is_module:
+        expected_parts += [Path(str(modules[name]) + suffix) for suffix in [".server", ".private"]]
+    parts = row.get("parts")
+    if not isinstance(parts, list) or not all(isinstance(path, str) for path in parts):
+        raise SystemExit(f"error: invalid module parts for {name}")
+    if [Path(path).resolve() for path in parts] != expected_parts or not all(path.is_file() for path in expected_parts):
+        raise SystemExit(f"error: incomplete or mismatched module parts for {name}")
+    module_parts[name] = {"is_module": is_module, "parts": [str(path) for path in expected_parts]}
+    imports = row["imports"]
+    if not isinstance(imports, list) or not all(isinstance(i, str) for i in imports):
+        raise SystemExit(f"error: invalid imports for {name}")
+    missing = [i for i in imports if (i == "PhysProof" or i.startswith("PhysProof.")) and i not in modules]
+    if missing:
+        raise SystemExit(f"error: missing project import artifacts: {missing}")
+    graph[name] = set(imports) & modules.keys()
+    all_imports[name] = imports
+if graph.keys() != modules.keys():
+    raise SystemExit("error: compiled header census did not cover every project artifact")
+receipt = {"schema_version": 1, "mode": "bundled-project-module-replay",
+           "input_fingerprint": input_fingerprint, "modules": sorted(modules),
+           "module_list_sha256": module_list_hash, "actions": ["headers", "replay"],
+           "covered_module_count": len(modules), "compiled_imports": all_imports,
+           "module_parts": module_parts, "checker_libraries": checker_libraries,
+           "completed_modules": [], "completed": False, "workers": 1,
+           "checker_path": str(Path(checker).resolve()),
+           "checker_sha256": hashlib.sha256(Path(checker).read_bytes()).hexdigest(),
+           "checker_entrypoint": "LeanChecker.replayFromImports",
+           "adapter_path": str(Path(helper).resolve()),
+           "adapter_sha256": hashlib.sha256(Path(helper).read_bytes()).hexdigest(),
+           "claim": "Safe non-partial project declarations replayed against trusted imported environments; "
+                    "unsafe/partial constants skipped; project/native axioms permitted; "
+                    "not strict multi-kernel certification"}
+receipt_path = Path(".lake/envcheck-coverage.json")
+def save():
+    receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
+save()
+print(f"Coverage: {len(modules)} modules selected for sequential project replay", flush=True)
+replayed = invoke_helper("replay")
+if replayed != [{"replayed": name} for name in sorted(modules)]:
+    raise SystemExit("error: replay acknowledgements did not match the exact module census")
+receipt["completed_modules"] = sorted(modules)
+receipt["completed"] = True
+save()
+print(f"Completed replay: {len(modules)} modules covered; imports trusted", flush=True)
+PY
+)
+    REPLAY_COMMAND=(lake env python3 -c "$BUNDLED_REPLAY_PY" "$CHECKER_BIN" "$LEAN_BIN" "$SCRIPT_DIR/EnvcheckCoverage.lean" "$FP")
+fi
 if [ "$ENVCHECK_TIMEOUT" != "0" ] && command -v timeout >/dev/null 2>&1; then
-    REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" lake env "$CHECKER_BIN" "--num-workers=$ENVCHECK_WORKERS" PhysProof 2>&1) || REPLAY_EXIT=$?
+    REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" "${REPLAY_COMMAND[@]}" 2>&1) || REPLAY_EXIT=$?
 else
-    REPLAY_OUT=$(lake env "$CHECKER_BIN" "--num-workers=$ENVCHECK_WORKERS" PhysProof 2>&1) || REPLAY_EXIT=$?
+    REPLAY_OUT=$("${REPLAY_COMMAND[@]}" 2>&1) || REPLAY_EXIT=$?
 fi
 
 # A timeout is NOT a result. Report it as unverified, cache nothing, and let
@@ -487,8 +646,13 @@ echo "============================================================"
 echo ""
 
 if [ "$REPLAY_EXIT" -eq 0 ] && [ "$ERROR_COUNT" -eq 0 ]; then
-    echo "  CLEAN — all declarations accepted by fresh kernel."
+    echo "  CLEAN — selected safe non-partial project declarations accepted by Lean's kernel."
     echo "  $DECL_COUNT"
+    if [ "$CHECKER_MODE" = bundled ]; then
+        echo "  Imported environments remain trusted; project/native axioms are permitted."
+        echo "  Upstream replay skips unsafe and partial constants."
+        echo "  Coverage receipt: .lake/envcheck-coverage.json (not strict multi-kernel certification)."
+    fi
     if $TREE_MOVED; then
         echo ""
         echo "  !! ...but the artifacts changed while the replay was running, so"
