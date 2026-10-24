@@ -493,9 +493,12 @@ if [ -z "$CF_ANALYTICS_TOKEN" ]; then
     echo "  ⚠ No Analytics API Token available — analytics page will not work"
 fi
 
-# ── Deploy worker ──
-worker_ordering_check "before the Worker upload"
-echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
+# The v1 manifest is frozen at its existing complete bundle. Pin that bundle
+# before any new Worker or v2 manifest publication; a failed preservation is a
+# deployment blocker, not permission to strand cached v1-only clients.
+# BEGIN LEGACY ATLAS RETENTION
+echo "-> Preserving the existing v1 Atlas bundle without expiration..."
+# END LEGACY ATLAS RETENTION
 
 # Write auth headers to temp file to avoid exposing the credential in ps aux
 # Create with restrictive permissions from the start (no race window)
@@ -507,6 +510,16 @@ else
     echo "  ⚠ DEPRECATED: authenticating with the legacy Global API Key — create a scoped token (Workers Scripts:Edit + Workers KV Storage:Edit) and provide it as CF_API_TOKEN"
     printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
 fi
+
+# BEGIN LEGACY ATLAS RETENTION GATE
+if ! python3 "$PROJECT_DIR/scripts/atlas_legacy_retention.py" \
+    --account-id "$ACCOUNT_ID" --namespace-id "$KV_NAMESPACE_ID" \
+    --headers-file "$CF_HEADERS_FILE" > "$ATLAS_DIR/legacy-retention.json"; then
+    echo "  ❌ Legacy Atlas preservation failed — no Worker or v2 manifest uploaded."
+    exit 1
+fi
+cat "$ATLAS_DIR/legacy-retention.json"
+# END LEGACY ATLAS RETENTION GATE
 
 # Preflight (s902): a 7 MB multipart PUT with a token the account refuses does
 # not come back as a 403 — Cloudflare closes the stream early and `curl -sf`
@@ -524,6 +537,91 @@ if ! echo "$PREFLIGHT" | python3 -c "import json,sys; d=json.load(sys.stdin); sy
     echo "  If it came from the cache file, update or delete it so 1Password is re-read: $CRED_FILE"
     exit 1
 fi
+kv_put_file() {
+    local key="$1"
+    local file="$2"
+    # Optional 3rd arg: expiration TTL in seconds (KV drops the key after it).
+    # Used for the content-hashed Proof Atlas blobs so old hashes age out
+    # instead of accumulating one set per deploy; never below 24 h (the HTML
+    # is cached up to 1 h and the manifest swr up to 1 h).
+    local ttl_qs=""
+    if [ -n "${3:-}" ]; then ttl_qs="?expiration_ttl=$3"; fi
+    curl -sf ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}${ttl_qs}" \
+        -H @"$CF_HEADERS_FILE" \
+        -H "Content-Type: application/octet-stream" \
+        --data-binary "@${file}" >/dev/null 2>&1
+}
+
+# Count individual PUT failures. The Atlas gate below makes any failure fatal
+# before Worker upload; later supporting-data syncs continue to post-deploy
+# verification so one failed optional item does not suppress the remaining checks.
+KV_FAIL=0
+kv_put() {
+    kv_put_file "$1" "$2" "${3:-}" || { echo "  ⚠ KV put failed: $1"; KV_FAIL=$((KV_FAIL + 1)); }
+}
+
+# Sync the Proof Atlas (/atlas) — the declaration-level GPU graph payload.
+# scripts/build-proof-atlas.py reads the .ilean files Lean already wrote plus
+# the honesty databases and emits .proof-atlas/ (gitignored): a content-hashed
+# gzipped binary (atlas:bin:<hash>), per-continent detail shards
+# (atlas:detail:<hash>:d<k>) and LAST the v2 manifest (atlas:manifest:v2) so a client
+# never sees a manifest pointing at blobs that are not there yet. Wrapped
+# after strict source preflight above; a failed upload keeps the previous
+# complete atlas and blocks the Worker upload. Hashed blobs carry
+# a 180-day TTL (kv-manifest.txt
+# lists them; the manifest key has none). Contract: dashboard/src/atlas/data/format.js.
+# BEGIN ATLAS V2 PUBLICATION GATE
+echo "-> Syncing Proof Atlas before the Worker switch..."
+ATLAS_MANIFEST_UPLOADED=0
+ATLAS_FAILS_BEFORE=$KV_FAIL
+if [ -s "$ATLAS_DIR/manifest.json" ]; then
+    if [ -s "$ATLAS_DIR/kv-manifest.txt" ] && [ -s "$ATLAS_DIR/manifest.json" ]; then
+        ATLAS_PUTS=0
+        # Gate the manifest on the blobs actually landing (2026-08-24, heartbeat
+        # 615): writing blobs-first only protects against dying EARLY — it does
+        # nothing when a blob put fails transiently and the manifest put then
+        # succeeds, which produced exactly the dangling atlas:bin pointer the
+        # ordering was designed to prevent (hash a9a882f1050a, ~1 h outage).
+        # If any blob put failed, keep the PREVIOUS manifest: clients stay on
+        # the old, complete atlas, and the next deploy re-puts everything.
+        while IFS=$'\t' read -r akey afile; do
+            [ -z "$akey" ] && continue
+            case "$akey" in
+                atlas:manifest)
+                    echo "   ❌ Refusing to replace the retained v1 Atlas manifest."
+                    exit 1 ;;
+                atlas:manifest:v2)
+                    if [ "$KV_FAIL" -gt "$ATLAS_FAILS_BEFORE" ]; then
+                        echo "   ⚠ atlas manifest NOT updated — $((KV_FAIL - ATLAS_FAILS_BEFORE)) blob put(s) failed; keeping the previous manifest so no client sees a dangling pointer (blobs retry next deploy)"
+                    else
+                        kv_put "$akey" "$ATLAS_DIR/$afile"
+                        if [ "$KV_FAIL" -eq "$ATLAS_FAILS_BEFORE" ]; then ATLAS_MANIFEST_UPLOADED=1; fi
+                    fi ;;
+                *)              kv_put "$akey" "$ATLAS_DIR/$afile" 15552000 ;;
+            esac
+            ATLAS_PUTS=$((ATLAS_PUTS + 1))
+        done < "$ATLAS_DIR/kv-manifest.txt"
+        echo "   atlas: $ATLAS_PUTS KV puts (hash $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hash"])' "$ATLAS_DIR/manifest.json" 2>/dev/null))"
+    else
+        echo "   ⚠ .proof-atlas/kv-manifest.txt or manifest.json missing — atlas not synced"
+        KV_FAIL=$((KV_FAIL + 1))
+    fi
+else
+    echo "   ⚠ preflight atlas missing — keeping the previously published atlas"
+    KV_FAIL=$((KV_FAIL + 1))
+fi
+
+if [ "$KV_FAIL" -gt "$ATLAS_FAILS_BEFORE" ] || [ "$ATLAS_MANIFEST_UPLOADED" -ne 1 ]; then
+    echo "  ❌ Complete v2 Atlas was not published — Worker upload blocked."
+    exit 1
+fi
+# END ATLAS V2 PUBLICATION GATE
+
+# ── Deploy worker only after complete v2 data exists ──
+worker_ordering_check "before the Worker upload"
+echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
+
 # CF_UPLOAD_CURL_EXTRA (s902): extra curl flags for the large uploads, e.g.
 # "--http1.1 --limit-rate 400k" in .env on a link that resets a 7 MB burst
 # (the Mac satellite: exit 56/92 at 0 bytes unpaced, 200 OK paced). Empty by
@@ -565,32 +663,6 @@ else
 fi
 
 # ── Sync supporting data to KV ──
-
-kv_put_file() {
-    local key="$1"
-    local file="$2"
-    # Optional 3rd arg: expiration TTL in seconds (KV drops the key after it).
-    # Used for the content-hashed Proof Atlas blobs so old hashes age out
-    # instead of accumulating one set per deploy; never below 24 h (the HTML
-    # is cached up to 1 h and the manifest swr up to 1 h).
-    local ttl_qs=""
-    if [ -n "${3:-}" ]; then ttl_qs="?expiration_ttl=$3"; fi
-    curl -sf ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
-        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}${ttl_qs}" \
-        -H @"$CF_HEADERS_FILE" \
-        -H "Content-Type: application/octet-stream" \
-        --data-binary "@${file}" >/dev/null 2>&1
-}
-
-# Per-file KV put failures are warned + counted, never fatal: the worker is
-# already deployed at this point, and a single transient Cloudflare 5xx must
-# not abort the rest of the sync and the post-deploy verification below —
-# under `set -e` a bare kv_put_file would kill the whole script with its
-# diagnostics already discarded (curl output goes to /dev/null).
-KV_FAIL=0
-kv_put() {
-    kv_put_file "$1" "$2" "${3:-}" || { echo "  ⚠ KV put failed: $1"; KV_FAIL=$((KV_FAIL + 1)); }
-}
 
 # Sync CLAUDE.md (the worker reads the "claude-md" key for /api/claude-md).
 # Reference docs are deliberately NOT synced here: the worker's /api/doc
@@ -690,51 +762,6 @@ if python3 "$PROJECT_DIR/scripts/build-decl-index.py"; then
     fi
 else
     echo "   ⚠ decl-index build failed — keeping the previously synced index"
-fi
-
-# Sync the Proof Atlas (/atlas) — the declaration-level GPU graph payload.
-# scripts/build-proof-atlas.py reads the .ilean files Lean already wrote plus
-# the honesty databases and emits .proof-atlas/ (gitignored): a content-hashed
-# gzipped binary (atlas:bin:<hash>), per-continent detail shards
-# (atlas:detail:<hash>:d<k>) and LAST the manifest (atlas:manifest) so a client
-# never sees a manifest pointing at blobs that are not there yet. Wrapped
-# after strict source preflight above; a failed upload keeps the previous
-# complete atlas but makes deployment fail verification. Hashed blobs carry
-# a 180-day TTL (kv-manifest.txt
-# lists them; the manifest key has none). Contract: dashboard/src/atlas/data/format.js.
-echo "-> Syncing Proof Atlas..."
-if [ -s "$ATLAS_DIR/manifest.json" ]; then
-    if [ -s "$ATLAS_DIR/kv-manifest.txt" ] && [ -s "$ATLAS_DIR/manifest.json" ]; then
-        ATLAS_PUTS=0
-        # Gate the manifest on the blobs actually landing (2026-08-24, heartbeat
-        # 615): writing blobs-first only protects against dying EARLY — it does
-        # nothing when a blob put fails transiently and the manifest put then
-        # succeeds, which produced exactly the dangling atlas:bin pointer the
-        # ordering was designed to prevent (hash a9a882f1050a, ~1 h outage).
-        # If any blob put failed, keep the PREVIOUS manifest: clients stay on
-        # the old, complete atlas, and the next deploy re-puts everything.
-        ATLAS_FAILS_BEFORE=$KV_FAIL
-        while IFS=$'\t' read -r akey afile; do
-            [ -z "$akey" ] && continue
-            case "$akey" in
-                atlas:manifest)
-                    if [ "$KV_FAIL" -gt "$ATLAS_FAILS_BEFORE" ]; then
-                        echo "   ⚠ atlas manifest NOT updated — $((KV_FAIL - ATLAS_FAILS_BEFORE)) blob put(s) failed; keeping the previous manifest so no client sees a dangling pointer (blobs retry next deploy)"
-                    else
-                        kv_put "$akey" "$ATLAS_DIR/$afile"
-                    fi ;;
-                *)              kv_put "$akey" "$ATLAS_DIR/$afile" 15552000 ;;
-            esac
-            ATLAS_PUTS=$((ATLAS_PUTS + 1))
-        done < "$ATLAS_DIR/kv-manifest.txt"
-        echo "   atlas: $ATLAS_PUTS KV puts (hash $(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hash"])' "$ATLAS_DIR/manifest.json" 2>/dev/null))"
-    else
-        echo "   ⚠ .proof-atlas/kv-manifest.txt or manifest.json missing — atlas not synced"
-        KV_FAIL=$((KV_FAIL + 1))
-    fi
-else
-    echo "   ⚠ preflight atlas missing — keeping the previously published atlas"
-    KV_FAIL=$((KV_FAIL + 1))
 fi
 
 # Sync papers from .papers-db to KV (paper:<path> keys)
@@ -971,7 +998,7 @@ PROBE_COUNT=0
 # s920 (header freshness, design L2): the header also reads intelligence,
 # progress, roadmap, session continuity and universe metrics, each from its own
 # route; a dispatch or shape regression on any of them blanks header pills.
-for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml" "/api/atlas/manifest:json" \
+for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml" "/api/atlas/manifest/v2:json" \
             "/api/intelligence:jsonobj" "/api/progress:jsonobj" "/api/roadmap:jsonobj" \
             "/api/session-continuity:jsonobj" "/api/universe-metrics:jsonobj"; do
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
@@ -983,7 +1010,7 @@ done
 # application/octet-stream) and under the 768 KB budget. Only probed when the
 # manifest matches the exact preflight payload; an old or missing atlas is
 # not a successful deployment of the current source.
-ATLAS_HASH=$(curl -s --max-time 15 "https://${DOMAIN}/api/atlas/manifest" 2>/dev/null | python3 -c 'import json,sys
+ATLAS_HASH=$(curl -s --max-time 15 "https://${DOMAIN}/api/atlas/manifest/v2" 2>/dev/null | python3 -c 'import json,sys
 try:
     m=json.load(sys.stdin); print(m.get("hash","") if m.get("published",True) else "")
 except Exception: print("")' 2>/dev/null)

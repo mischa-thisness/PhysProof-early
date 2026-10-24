@@ -63,12 +63,12 @@ class Publication(unittest.TestCase):
             def do_GET(self):
                 path = self.path.split('?')[0]
                 case.requests.append((self.command, self.path, dict(self.headers)))
-                if path == '/api/atlas/manifest':
+                if path in ('/api/atlas/manifest', '/api/atlas/manifest/v2'):
                     case.manifest_reads += 1
                 if case.delay:
                     time.sleep(case.delay)
                 status, headers, data = case.routes.get(path, (404, {}, b'absent'))
-                if case.final_manifest is not None and case.manifest_reads > 1 and path == '/api/atlas/manifest':
+                if case.final_manifest is not None and case.manifest_reads > 1 and path in ('/api/atlas/manifest', '/api/atlas/manifest/v2'):
                     data = check.canonical(case.final_manifest)
                 self.send_response(status)
                 for key, value in headers.items():
@@ -110,6 +110,23 @@ class Publication(unittest.TestCase):
         self.assertEqual(len(manifests), 2)
         self.assertNotEqual(manifests[0][1], manifests[1][1])
         self.assertTrue(all(x[2]['Cache-Control'] == 'no-cache, no-store' for x in self.requests))
+
+    def test_v2_reference_uses_only_explicit_v2_manifest_endpoint(self):
+        self.manifest['version'] = 2
+        data = check.canonical(self.manifest)
+        (self.directory / 'manifest.json').write_bytes(data)
+        self.routes['/api/atlas/manifest/v2'] = (200, {}, data)
+        self.routes['/api/atlas/manifest'] = (200, {}, b'legacy endpoint must not be read')
+        self.probe('verified')
+        paths = [r[1].split('?')[0] for r in self.requests]
+        self.assertEqual(paths.count('/api/atlas/manifest/v2'), 2)
+        self.assertNotIn('/api/atlas/manifest', paths)
+
+    def test_unknown_reference_version_rejected_before_network(self):
+        self.manifest['version'] = 3
+        (self.directory / 'manifest.json').write_bytes(check.canonical(self.manifest))
+        self.probe('invalid_reference')
+        self.assertEqual(self.requests, [])
 
     def test_identity_and_gzipped_json_responses(self):
         self.routes[self.bin_path] = (200, {}, self.binary)

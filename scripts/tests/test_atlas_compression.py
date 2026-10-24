@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 import struct
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 import zlib
@@ -96,7 +97,7 @@ class AtlasCompressionTests(unittest.TestCase):
         cases = {
             "short_header": b"PATL",
             "truncated_table": self.fixture[:header + 5],
-            "unsupported_version": change(4, "<H", 2),
+            "unsupported_version": change(4, "<H", 3),
             "wrong_header_size": change(6, "<H", 8),
             "excessive_count": change(8, "<I", 0xFFFFFFFF),
             "empty_directory": change(8, "<I", 0),
@@ -197,6 +198,77 @@ class AtlasCompressionTests(unittest.TestCase):
         with patch.object(atlas, "GZ_BUDGET", 0), \
                 patch.object(atlas, "_optional_zopfli_gzip", return_value=baseline + b"x"):
             self.assertEqual(atlas.compress_atlas_gzip(self.fixture), baseline)
+
+
+class AtlasFormatTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory(prefix="atlas-format-")
+        cls.blobs = {}
+        for version in (1, 2):
+            out = Path(cls.tmp.name) / str(version)
+            h, _ = atlas.AF.write_fixture(out, empirical=True, version=version)
+            cls.blobs[version] = (out / ("atlas-%s.bin" % h)).read_bytes()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_five_sections_only_and_every_logical_byte_preserved(self):
+        _, old, old_meta = atlas.AF.parse_atlas_bin(self.blobs[1])
+        version, new, new_meta = atlas.AF.parse_atlas_bin(self.blobs[2])
+        self.assertEqual(version, 2)
+        self.assertEqual(old, new)
+        self.assertEqual(old_meta, new_meta)
+        _, rows = atlas.AF.atlas_directory(self.blobs[2])
+        self.assertEqual({r[0] for r in rows if r[3]}, set(atlas.AF.ROW_BYTE_PLANE_SECTIONS))
+        self.assertTrue(atlas._patl_section_starts(self.blobs[2]))
+        for row in rows:
+            self.assertEqual(zlib.crc32(new[row[0]]) & 0xffffffff, row[7])
+        for version in (1, 2):
+            h = __import__('hashlib').sha256(self.blobs[version]).hexdigest()[:12]
+            values, metadata = atlas.read_atlas_bin(Path(self.tmp.name) / str(version) / ("atlas-%s.bin" % h))
+            if version == 1:
+                previous = (values, metadata)
+            else:
+                self.assertEqual(previous, (values, metadata))
+            self.assertEqual(gzip.decompress(atlas.compress_atlas_gzip(self.blobs[version])), self.blobs[version])
+
+    def test_arbitrary_bits_and_empty_singleton_rows_are_reversible(self):
+        rng = random.Random(1014)
+        for width in (1, 2, 4, 8, 12):
+            for count in (0, 1, 2, 257):
+                with self.subTest(width=width, count=count):
+                    raw = rng.randbytes(width * count)
+                    encoded = atlas.AF.row_byte_plane(raw, width)
+                    self.assertEqual(encoded, bytes(raw[i * width + j] for j in range(width) for i in range(count)))
+                    self.assertEqual(atlas.AF.row_byte_plane(encoded, width, inverse=True), raw)
+        for width, raw in ((0, b""), (3, b"1234")):
+            with self.assertRaises(ValueError):
+                atlas.AF.row_byte_plane(raw, width)
+
+    def test_v2_rejects_unknown_encoding_corruption_and_huge_lengths(self):
+        blob = self.blobs[2]
+        _, rows = atlas.AF.atlas_directory(blob)
+        first = rows[0]
+        cases = []
+        for off, fmt, value in ((4, "<H", 3), (12, "<I", 1), (22, "<H", 2),
+                                (24, "<I", 0xffffffff), (28, "<I", 0),
+                                (32, "<I", 0xffffffff), (40 + 12, "<I", first[5])):
+            corrupt = bytearray(blob)
+            struct.pack_into(fmt, corrupt, off, value)
+            cases.append(bytes(corrupt))
+        corrupt = bytearray(blob)
+        corrupt[first[5]] ^= 1
+        cases += [bytes(corrupt), blob[:8], blob[:-1]]
+        for corrupt in cases:
+            with self.subTest(header=corrupt[:40]):
+                with self.assertRaises(ValueError):
+                    atlas.AF.parse_atlas_bin(corrupt)
+        # A raw-v2 graph is valid too; changing the version alone must not imply shuffling.
+        raw_v2 = bytearray(self.blobs[1])
+        struct.pack_into("<H", raw_v2, 4, 2)
+        self.assertEqual(atlas.AF.parse_atlas_bin(raw_v2)[1:], atlas.AF.parse_atlas_bin(self.blobs[1])[1:])
 
 
 if __name__ == "__main__":

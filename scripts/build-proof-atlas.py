@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.1.5"
+__version__ = "1.2.0"
 
 import argparse
 import bisect
@@ -123,7 +123,7 @@ def _patl_section_gzip(blob: bytes, memory_level: int = 9) -> bytes | None:
     if len(blob) < 16 or blob[:4] != b"PATL":
         return None
     version, header_len, count, _pad = struct.unpack_from("<HHII", blob, 4)
-    if version != 1 or header_len + count * 24 > len(blob):
+    if version not in AF.SUPPORTED_VERSIONS or header_len + count * 24 > len(blob):
         return None
     c = zlib.compressobj(level=9, wbits=31, memLevel=memory_level)
     out = []
@@ -165,41 +165,16 @@ def _patl_section_starts(blob: bytes) -> tuple[int, ...]:
     This only selects compression boundaries, never changes or repairs input.
     Unknown formats retain the existing whole-buffer compression path.
     """
-    if len(blob) < AF.HEADER_LEN or blob[:4] != AF.MAGIC:
-        return ()
-    version, header_len, count, reserved = struct.unpack_from("<HHII", blob, 4)
-    if (version != AF.VERSION or header_len != AF.HEADER_LEN or reserved
-            or not 0 < count <= len(AF.SECTIONS)):
-        return ()
-    previous_end = header_len + count * AF.TABLE_ROW
-    if previous_end > len(blob):
-        return ()
-    seen, starts = set(), []
-    sizes = {"u8": 1, "u16": 2, "u32": 4, "f32": 4, "i16": 2}
-    for i in range(count):
-        tag, dtype, cols, pad, n, off, length, crc = struct.unpack_from(
-            "<4sBBHIIII", blob, header_len + i * AF.TABLE_ROW)
-        try:
-            name = tag.rstrip(b"\0").decode("ascii")
-        except UnicodeDecodeError:
+    try:
+        _version, rows = AF.atlas_directory(blob)
+        if (not rows or rows[-1][5] + rows[-1][6] != len(blob)
+                or any(row[0] not in AF.SECTIONS for row in rows)):
             return ()
-        spec = AF.SECTIONS.get(name)
-        if spec is None or name in seen or pad:
-            return ()
-        expected_dtype, expected_cols, _, _ = spec
-        if (dtype != AF.DTYPE[expected_dtype] or cols != expected_cols
-                or length != n * cols * sizes[expected_dtype]
-                or off < previous_end or off % 8 or off + length > len(blob)):
-            return ()
-        if zlib.crc32(blob[off:off + length]) & 0xFFFFFFFF != crc:
-            return ()
-        seen.add(name)
-        starts.append(off)
-        previous_end = off + length
-    if (previous_end != len(blob)
-            or any(spec[2] and tag not in seen for tag, spec in AF.SECTIONS.items())):
+        for row in rows:
+            AF.decode_section(blob, row)  # CRC covers logical bytes in either version.
+    except ValueError:
         return ()
-    return tuple(sorted({off for off in starts if 0 < off < len(blob)}))
+    return tuple(sorted({row[5] for row in rows if 0 < row[5] < len(blob)}))
 
 
 def _optional_zopfli_gzip(blob: bytes) -> bytes | None:
@@ -3246,7 +3221,7 @@ def stage10_write(A, regions_json):
         f.write("%s\t%s\n" % ("atlas:bin:" + h, "atlas-%s.bin.gz" % h))
         for ri in range(R):
             f.write("%s\t%s\n" % ("atlas:detail:%s:d%d" % (h, ri), "detail-%s-d%d.json" % (h, ri)))
-        f.write("%s\t%s\n" % ("atlas:manifest", "manifest.json"))
+        f.write("%s\t%s\n" % (AF.MANIFEST_KEY, "manifest.json"))
     with open(os.path.join(out, "inputs.sha"), "w") as f:
         f.write(A.inputs_sha + "\n")
     A.manifest = manifest
@@ -3273,32 +3248,15 @@ def write_report(A):
 
 # ================================================================ reader (self-test) + summary
 def read_atlas_bin(path):
-    """Minimal Python mirror of format.js parseAtlasBin (magic/version/crc/bounds)."""
-    import struct
+    """Read either PATL version through the shared validated logical-byte decoder."""
     with open(path, "rb") as f:
         buf = f.read()
-    if buf[:4] != AF.MAGIC:
-        raise ValueError("bad magic")
-    version, header_len, count, _pad = struct.unpack_from("<HHII", buf, 4)
-    if version != AF.VERSION:
-        raise ValueError("bad version %d" % version)
-    secs, meta = {}, {}
+    _version, sections, meta = AF.parse_atlas_bin(buf)
+    secs = {}
     fmt = {0: "B", 1: "H", 2: "I", 3: "f", 4: "h"}
-    size = {0: 1, 1: 2, 2: 4, 3: 4, 4: 2}
-    for i in range(count):
-        o = header_len + i * AF.TABLE_ROW
-        tag, dtype, cols, _p, n, off, ln, crc = struct.unpack_from("<4sBBHIIII", buf, o)
-        tag = tag.rstrip(b"\0").decode()
-        if off + ln > len(buf) or ln != n * cols * size[dtype] or off % size[dtype]:
-            raise ValueError("bad section %s" % tag)
-        data = buf[off:off + ln]
-        if (zlib.crc32(data) & 0xFFFFFFFF) != crc:
-            raise ValueError("crc mismatch %s" % tag)
+    for tag, data in sections.items():
+        dtype, cols, n = meta[tag]
         secs[tag] = list(struct.unpack("<%d%s" % (n * cols, fmt[dtype]), data)) if dtype != 0 else list(data)
-        meta[tag] = (dtype, cols, n)
-    for tag, spec in AF.SECTIONS.items():
-        if spec[2] and tag not in secs:
-            raise ValueError("missing section " + tag)
     return secs, meta
 
 
@@ -3552,7 +3510,7 @@ def check_invariants(A):
     # kv-manifest ends with the manifest
     with open(os.path.join(out, "kv-manifest.txt")) as f:
         lines = [l for l in f.read().split("\n") if l]
-    ok(lines[-1].startswith("atlas:manifest\t"), "kv-manifest last line = manifest")
+    ok(lines[-1].startswith(AF.MANIFEST_KEY + "\t"), "kv-manifest last line = versioned manifest")
     ok(all(os.path.exists(os.path.join(out, l.split("\t")[1])) for l in lines), "kv-manifest files exist")
     return fails
 

@@ -16,6 +16,7 @@ import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, ATLAS_DESIGN_CSS } from '../styles/design-system.js';
 import { WORKSPACE_CSS } from './workspace-style.js';
 import { VALIDATION_CSS } from './ui/validation.js';
+import { ROUTES } from './data/format.js';
 
 // The 5-line theme bootstrap, copied VERBATIM from html/shell.js so the two
 // pages agree on the localStorage key and the pre-paint attribute.
@@ -644,7 +645,7 @@ export function buildAtlasHtml(opts) {
   // the fetch preloads: these are same-origin fetch() reuses, and a
   // credentials-mode mismatch makes the browser silently fetch twice.
   const preloads = '<link rel="preload" href="' + scriptSrc + '" as="script">\n'
-    + '<link rel="preload" href="/api/atlas/manifest" as="fetch">\n'
+    + '<link rel="preload" href="' + ROUTES.manifest + '" as="fetch">\n'
     + (opts.binHash ? '<link rel="preload" href="/api/atlas/bin/' + opts.binHash + '" as="fetch">\n' : '');
   return '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
     + '<meta charset="utf-8">\n'

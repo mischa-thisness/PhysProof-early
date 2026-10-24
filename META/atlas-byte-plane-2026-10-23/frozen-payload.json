@@ -1,0 +1,40 @@
+{
+  "input": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-combined1014-payload.bin",
+  "input_sha256": "22bd245dffe0f5b25d10e7f12dc3f6f2ca5b67726e5cdedad7d0ab8eae02a198",
+  "raw_bytes": 3395068,
+  "v2_sha256": "52c28fca4094762b4b52630e980621357ed37f0fb2642f6b4816a67e897f6489",
+  "v2_bytes": 3395068,
+  "gzip_sha256": "6726fb0e5edf02e4f359e99096e39d967553857e21edd9a45fe5fb0e46d55ffb",
+  "gzip_bytes": 698210,
+  "gzip_budget": 786432,
+  "headroom": 88222,
+  "sections": 53,
+  "nodes": 27521,
+  "edges": 110669,
+  "star_edges": 157725,
+  "strings": 29470,
+  "numeric_elements": 977416,
+  "v1_reconstruction_byte_identical": true,
+  "all_logical_sections_equal": true,
+  "gzip_roundtrip": true,
+  "outputs": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/atlas-byte-plane-validation",
+  "verification_grade": "Exact frozen payload transformation and local encoding/decoding; not current-source regeneration or publication.",
+  "comparison_log": {
+    "path": "/home/mischa/.codex/worktrees/atlas-byte-plane/roundtrip-final.log",
+    "sha256": "41b1469c5b15a0545d75ae0a201a8f60d9afe9d4a575f256a70f32facb56849b"
+  },
+  "initial_source_sha256": {
+    "scripts/atlas_format.py": "ce04c3511fa766be70e8f569d4d23ae3e06ab8066a367b2056869eb9242e6af8",
+    "scripts/build-proof-atlas.py": "0dcb2a477322088ef49ff397adab63599eddd447b4333e41a7d771fa71967c47",
+    "dashboard/src/atlas/data/format.js": "565d50eb4c277721b53bfd11fd72a65db869cc44e97dd520ed5b7960f77208e5"
+  },
+  "final_reproduction": {
+    "source_sha256": {
+      "scripts/atlas_format.py": "951c1551d6255bd31065e2ec10f4939e860c8aeb68e4a9e598aff48d94bc8a81",
+      "scripts/build-proof-atlas.py": "f9a7620e43daed79b95ee6747ff1e17399ae0a992398c530f20f0272a0f8fe26",
+      "dashboard/src/atlas/data/format.js": "42ef7860f05eb324ad2af8d12fd0d0aa001bf7aadb870285fc7431fd8a18bc43",
+      "META/atlas-byte-plane-2026-10-23/validate-frozen.py": "9e99c16ce188d106b62bbe4fbf09e67077e06d34f2d2553d91d9e930bb09eb60"
+    },
+    "log_sha256": "46aae5afac0ca55520374f75e09ea7df85fdead3ce19d27de68e27a136dbfd14"
+  }
+}
