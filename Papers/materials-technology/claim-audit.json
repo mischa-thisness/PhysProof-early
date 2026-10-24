@@ -45,6 +45,13 @@
       "revision": "3d2b506fc8e7c8040150e55483bb263f3e513832",
       "reviewed": "2026-10-23",
       "scope": "Lean 4.36 compatibility only: four derivative proofs use explicit definitional conversions. All declaration headers, quantum-state and observable definitions, Mandelstam-Tamm statements, guards and options are unchanged. The bounded, self-adjoint, time-independent Hamiltonian scope and lack of independent laboratory confirmation remain unchanged."
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+      "previous_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "revision": "b39ee34c44d445a109ff535c854bdd04e3283d76",
+      "reviewed": "2026-10-23",
+      "scope": "Lean 4.36 compatibility only: an anonymous Bell-edge example explicitly unfolds EdgeSites and bellEdge during simplification. All named declarations, gate data, circuit entropy statements and proofs, guards and options are unchanged. The preparation-model assumptions and the open general area-law boundary are unchanged."
     }
   ],
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
@@ -67,9 +74,9 @@
           "file": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
           "declaration": "entropy_edge_circuit_product_le",
           "line": 87,
-          "sha256": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
+          "sha256": "50d567b7d6af9da71808f6c802108af345387fd8fdb7e4d223f885847f346e19",
           "href": "/?file=PhysProof%2FPhysics%2FQuantum%2FGridEdgeCircuit.lean#L87",
-          "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+          "source_revision": "b39ee34c44d445a109ff535c854bdd04e3283d76"
         },
         {
           "file": "PhysProof/Physics/Quantum/GridBellGate.lean",
