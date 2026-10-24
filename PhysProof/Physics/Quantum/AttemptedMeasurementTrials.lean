@@ -48,15 +48,17 @@ instance sampleDecidableEq : (n : ℕ) → DecidableEq (Sample n)
   | n+1 => letI := sampleDecidableEq n; inferInstanceAs (DecidableEq (Option Bool × Sample n))
 
 theorem sum_sample_zero (f : Sample 0 → ℝ) : (∑ s, f s) = f () := by
-  change (∑ s : Unit, f s) = f ()
-  simp
+  exact Fintype.sum_unique (ι := Unit) f
 
 theorem sum_sample_succ (n : ℕ) (f : Sample (n + 1) → ℝ) :
     (∑ s, f s) = (∑ s : Sample n, f (none,s)) +
       (∑ s : Sample n, f (some true,s)) + (∑ s : Sample n, f (some false,s)) := by
-  change (∑ s : Option Bool × Sample n, f s) = _
-  rw [Fintype.sum_prod_type, Fintype.sum_option, Fintype.sum_bool]
-  ring
+  have hsum (g : Option Bool × Sample n → ℝ) :
+      (∑ s, g s) = (∑ s : Sample n, g (none, s)) +
+        (∑ s : Sample n, g (some true, s)) + (∑ s : Sample n, g (some false, s)) := by
+    rw [Fintype.sum_prod_type, Fintype.sum_option, Fintype.sum_bool]
+    ring
+  exact hsum f
 
 def attempts (D : ProbDistribution (Option Bool)) : (n : ℕ) → ProbDistribution (Sample n)
   | 0 => ProbDistribution.constant ()
@@ -150,16 +152,31 @@ theorem cleanMass_zero (D : ProbDistribution (Option Bool)) (k : ℕ) :
 
 theorem countMass_succ_zero (D : ProbDistribution (Option Bool)) (n : ℕ) :
     countMass D (n+1) 0 = (D none : ℝ) * countMass D n 0 := by
+  classical
   unfold countMass eventMass
   rw [attempt_sum]
   simp [retainedCount]
+  apply Or.inl
+  apply Finset.sum_congr rfl
+  intro s _
+  change (attempts D n s : ℝ) *
+      (@ite ℝ (retainedCount s = 0) (Classical.propDecidable _) 1 0) =
+    if retainedCount s = 0 then (attempts D n s : ℝ) else 0
+  split_ifs <;> simp
 
 theorem cleanMass_succ_zero (D : ProbDistribution (Option Bool)) (n : ℕ) :
     cleanMass D (n+1) 0 = (D none : ℝ) * cleanMass D n 0 := by
+  classical
   unfold cleanMass eventMass
   rw [attempt_sum]
   simp [retainedCount, noRetainedFalse]
-  exact Or.inl rfl
+  apply Or.inl
+  apply Finset.sum_congr rfl
+  intro s _
+  change (attempts D n s : ℝ) *
+      (@ite ℝ (retainedCount s = 0 ∧ noRetainedFalse s) (Classical.propDecidable _) 1 0) =
+    if retainedCount s = 0 ∧ noRetainedFalse s then (attempts D n s : ℝ) else 0
+  split_ifs <;> simp
 
 theorem countMass_succ (D : ProbDistribution (Option Bool)) (n k : ℕ) :
     countMass D (n+1) (k+1) =
