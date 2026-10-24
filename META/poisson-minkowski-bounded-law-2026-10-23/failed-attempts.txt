@@ -1,0 +1,63 @@
+Build 1: failed elaboration, not a certificate.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean:128:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  charFunDual (Measure.map (fun ω ↦ ∑ i ∈ Finset.range N, (V i ∘ fun f ↦ f i) ω) (samplingLaw ρ))
+in the target expression
+  charFunDual (Measure.map (fun ω ↦ ∑ n ∈ Finset.range N, V n (ω n)) (samplingLaw ρ)) L =
+    Complex.exp (∑ i, ↑↑ρ * ↑(ℙ.real (A i)) * (Complex.exp (↑(L (Pi.single i 1)) * Complex.I) - 1))
+
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+ρ : ℝ≥0
+A : ι → Set Spacetime
+hA : ∀ (i : ι), MeasurableSet (A i)
+hb : ∀ (i : ι), Bornology.IsBounded (A i)
+hd : Pairwise fun i j ↦ Disjoint (A i) (A j)
+L : StrongDual ℝ (ι → ℝ)
+N : ℕ
+hN : ∀ x ∈ ⋃ i, A i, ‖x‖ < ↑N
+hcut : ∀ (i : ι), ∀ x ∈ A i, ‖x‖ < ↑N
+V : (n : ℕ) → ShellSample n → ι → ℝ := fun n s i ↦ countIn (Subtype.val ⁻¹' A i) s
+hm : ∀ (n : ℕ), Measurable (V n)
+hi : iIndepFun (fun n ω ↦ V n (ω n)) (samplingLaw ρ)
+he : (fun ω i ↦ (sampleMeasure ω).real (A i)) = fun ω ↦ ∑ n ∈ Finset.range N, V n (ω n)
+⊢ charFunDual (Measure.map (fun ω ↦ ∑ n ∈ Finset.range N, V n (ω n)) (samplingLaw ρ)) L =
+    Complex.exp (∑ i, ↑↑ρ * ↑(ℙ.real (A i)) * (Complex.exp (↑(L (Pi.single i 1)) * Complex.I) - 1))
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean:173:5: failed to synthesize instance of type class
+  ∀ (i : ι), IsProbabilityMeasure (Measure.map (fun n ↦ ↑n) (poissonMeasure (ρ * (ℙ (A i)).toNNReal)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean:169:83: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+ρ : ℝ≥0
+A : ι → Set Spacetime
+hA : ∀ (i : ι), MeasurableSet (A i)
+hb : ∀ (i : ι), Bornology.IsBounded (A i)
+hd : Pairwise fun i j ↦ Disjoint (A i) (A j)
+i : ι
+h :
+  Measure.map ((fun f ↦ f i) ∘ fun c i ↦ (sampleMeasure c).real (A i)) (samplingLaw ρ) =
+    Measure.map (Function.eval i)
+      (Measure.pi fun i ↦ Measure.map (fun n ↦ ↑n) (poissonMeasure (ρ * (ℙ (A i)).toNNReal)))
+⊢ ∀ (i : ι), IsProbabilityMeasure (Measure.map (fun n ↦ ↑n) (poissonMeasure (ρ * (ℙ (A i)).toNNReal)))
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean:195:4: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map (fun c i ↦ (c (A i)).toReal) (Measure.map sampleMeasure ?m.47)
+in the target expression
+  Measure.map (fun ν i ↦ ν.real (A i)) (Measure.map sampleMeasure (samplingLaw ρ)) =
+    Measure.pi fun i ↦ Measure.map (fun n ↦ ↑n) (poissonMeasure (ρ * (ℙ (A i)).toNNReal))
+
+ι : Type u_1
+inst✝ : Fintype ι
+ρ : ℝ≥0
+A : ι → Set Spacetime
+hA : ∀ (i : ι), MeasurableSet (A i)
+hb : ∀ (i : ι), Bornology.IsBounded (A i)
+hd : Pairwise fun i j ↦ Disjoint (A i) (A j)
+⊢ Measure.map (fun ν i ↦ ν.real (A i)) (Measure.map sampleMeasure (samplingLaw ρ)) =
+    Measure.pi fun i ↦ Measure.map (fun n ↦ ↑n) (poissonMeasure (ρ * (ℙ (A i)).toNNReal))
+
+Build 2: failed elaboration, not a certificate.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean:138:19: `simp` made no progress
+
+Repairs: explicit composition simplification; explicit mapped probability instances; typed measurable measure evaluation; unfolding the local shell-vector abbreviation before rewriting. All final guards pass. A low-confidence unused-premise heuristic on implicit linarith context was resolved by explicit linarith only [ha, hab]; final scoped scans have zero findings.
