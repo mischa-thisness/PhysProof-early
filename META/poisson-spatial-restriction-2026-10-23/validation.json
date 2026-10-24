@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "task": "poisson-spatial-restriction-2026-10-23",
+  "author": "Codex Poisson restriction worker",
+  "session": 1014,
+  "base_commit": "7125261bbfc05207274f00123350a66ab59fd46f",
+  "dependency_task": [
+    "poisson-laplace-functional-2026-10-23"
+  ],
+  "branch": "codex/poisson-spatial-restriction-2026-10-23",
+  "validated_at": "2026-10-24T01:50:05.259673+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+  "source_sha256": "31c2ff8350da93caf40ed11f5f21d90b7da589a42835f27e287f69c29cb7c57b",
+  "source_git_blob": "70974d8824833980559964a02c4b80ed56f326f2",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson restriction worker' PHYSPROOF_INVESTIGATION_ID=poisson-spatial-restriction-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction",
+  "exit_code": 0,
+  "jobs": 2860,
+  "new_module_seconds": 2.6,
+  "new_module_warnings": 0,
+  "output_excerpt": "META/poisson-spatial-restriction-2026-10-23/validated-output.log",
+  "raw_log": "/home/mischa/.codex/worktrees/poisson-restriction/build-08.log",
+  "raw_log_sha256": "85f439aca7f5505a9a8f7241092780f18e7fb0e5187603c7c40d249c9fd64a57",
+  "pure_kernel_assertions": [
+    "finiteMeasureEvaluations_comap",
+    "finiteMeasureLaw_ext",
+    "finiteMeasureLaw_ext_disjoint",
+    "finiteMeasure_restrict_measurable",
+    "conditional_regional_rate",
+    "countingMeasureLaw_restrict_of_nonzero",
+    "countingMeasureLaw_restrict_of_null",
+    "uniformThree_restriction_law",
+    "uniformThree_restriction_one_pos",
+    "dirac_true_restriction_false"
+  ],
+  "printed_axioms": {
+    "finiteMeasureLaw_ext_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_restrict_of_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_restrict_of_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "uniformThree_restriction_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dirac_true_restriction_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "honesty": "Nine scoped scanners; no findings. Full heuristic/external-symbol limitations retained in honesty.json.",
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean": "d4b6c7d9828c3b13890ddedd22457cc1d52dad93edbeeee4459cceb31b441446"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-01.log",
+      "sha256": "a14cb9b7fffc787599a2aee0c7ddb6b26cbce2b09f1a72eabaafbd049a60a90e",
+      "note": "Initial elaboration: annotate finite-measure lambda domains, Giry sigma-algebra type and null-law coercions."
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-02.log",
+      "sha256": "674f31d3774da8b7991b94257dff2558d5ad3d079335673894087caf5bd804a7",
+      "note": "Remaining Giry codomain instance, measurable-set comap rewrite, and one lambda annotation."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-03.log",
+      "sha256": "7b6e3cbcf33a07d67d2769d7a2533f191fdad360dc802d7107cc5ca018d5b073",
+      "note": "Full core adapter and both restriction laws passed standard-only guards before controls were added."
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-04.log",
+      "sha256": "b74f6bbf0d62c7d73f02c840e20897d58f49075d99fcee727ba6f00c8383c117",
+      "note": "Control-only ENNReal rational subtraction and rate coercion arithmetic."
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-05.log",
+      "sha256": "d3483f733c0eda7786f871ee2e563f8834e2ddec9aa68e21005c51b32732cf38",
+      "note": "Control-only coe division rewrite was not definitional."
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-06.log",
+      "sha256": "db4066fc9280d07ee3cf3c3267dd3f6c8d88d13ca5289c128b93df474154b625",
+      "note": "Control-only NNReal truncated subtraction arithmetic needed real coercion."
+    },
+    {
+      "build": 7,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-07.log",
+      "sha256": "f7066b185bb17cfd9a4f4ac254cadd27897d7a7bfbb1dc4e764478a048969da3",
+      "note": "Control-only NNReal one-third bound needed explicit real coercion."
+    },
+    {
+      "build": 8,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-restriction/build-08.log",
+      "sha256": "85f439aca7f5505a9a8f7241092780f18e7fb0e5187603c7c40d249c9fd64a57",
+      "note": "Final source: both law branches, general adapter, positive Fin3 and nonempty-null controls; no warnings."
+    }
+  ],
+  "limits": [
+    "Targeted incremental local wrapper build from private reflink cache, not an independent clean kernel replay.",
+    "Actual Giry law equality for restriction of the constructed finite random measure. Only measurable-space, probability-placement and measurable-region assumptions; separate nonzero/null branches, zero intensity included.",
+    "No measurable-image/embedding assumption, no countable generation, topology, measurable diagonal or atomlessness.",
+    "No infinite-volume construction, covariance, geometric-volume measure adapter, or existing axiom retirement.",
+    "All seven predecessor sources unchanged; no noncollision dependency. No root-import edit, global lifecycle, full integration build or publication. Registry submission binds receipts to signed fixed HEAD."
+  ]
+}

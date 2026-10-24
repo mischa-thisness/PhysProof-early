@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-covariance-2026-10-23",
+  "author": "Codex Poisson Minkowski covariance worker",
+  "session": 1014,
+  "base_commit": "d8e250dfbd3b48772714daadf37d8cc756ae7210",
+  "base_reason": "Explicitly reviewed restriction predecessor supplies genuine Giry finite-measure law determination, without modifying any predecessor. Coordinator approved this dependent base.",
+  "dependency_task": [
+    "poisson-spatial-restriction-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-covariance-2026-10-23",
+  "validated_at": "2026-10-24T02:11:54.579375+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+  "source_sha256": "2d4a983b399d76d3558fbaeabac5f8595d2cb63edfb57c799eb9cf88d21f6c64",
+  "source_git_blob": "35f01ac774ca7fb52c0e5710a948b0c526376894",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson Minkowski covariance worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-covariance-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+  "exit_code": 0,
+  "jobs": 8314,
+  "new_module_seconds": 19,
+  "new_module_warnings": 0,
+  "output_excerpt": "META/poisson-minkowski-covariance-2026-10-23/validated-output.log",
+  "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-covariance/build-04.log",
+  "raw_log_sha256": "72bbc24822c9b9510b0b186cd6577bd956b53a355b64d9056ef61b12acfbfced",
+  "pure_kernel_assertions": [
+    "Pregeometry.PoissonSpatial.countingMeasureLaw_map",
+    "lorentz_window_volume",
+    "lorentz_window_placement_map",
+    "windowLaw_lorentz",
+    "unitCube_volume",
+    "rationalBoost_moves_unitCube",
+    "windowLaw_one_pos",
+    "rationalBoost_unitCube_law",
+    "rationalBoost_unitCube_one_pos"
+  ],
+  "printed_axioms": {
+    "Pregeometry.PoissonSpatial.countingMeasureLaw_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "windowLaw_lorentz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rationalBoost_moves_unitCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rationalBoost_unitCube_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean": "d4b6c7d9828c3b13890ddedd22457cc1d52dad93edbeeee4459cceb31b441446",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean": "31c2ff8350da93caf40ed11f5f21d90b7da589a42835f27e287f69c29cb7c57b",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f"
+  },
+  "cache_evidence": "META/poisson-minkowski-covariance-2026-10-23/cache-isolation.json",
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 143,
+      "log": "/home/mischa/.codex/worktrees/poisson-minkowski-covariance/build-01.log",
+      "sha256": "64f12d3a2df2feeaa43888cd6137902e7197a28d006965a5d6aad6abedfad153",
+      "note": "Stopped owned target after unexpected PVMBridge dependency rebuild (completed in 40s); new source had not elaborated. Coordinator then authorized exact matching stable physics cache reuse."
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/worktrees/poisson-minkowski-covariance/build-02.log",
+      "sha256": "6753b30366b29d7640190a6e1704cd69b4dea31082d6e4f0f15e4d5ac507ac34",
+      "note": "First source elaboration: product-law preimage rates, homeomorphism coercion, explicit finite-window probability instances, dependent law congruence, current toLp API, and explicit control theorem signature."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-minkowski-covariance/build-03.log",
+      "sha256": "f251e14530ab07e0ac59a719e75879cc03ad77bab5d413a065269cd69b0b9185",
+      "note": "Full repaired source and all controls passed. No hypothesis/conclusion weakening; all nine pure-kernel guards passed."
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/worktrees/poisson-minkowski-covariance/build-04.log",
+      "sha256": "72bbc24822c9b9510b0b186cd6577bd956b53a355b64d9056ef61b12acfbfced",
+      "note": "Coordinator reviewed full source without mathematical objection; corrected dashboard dependency id to finite_spatial_poisson_restriction, then revalidated exact final source. Nine guards passed, zero new-module warnings."
+    }
+  ],
+  "validation_grade": "targeted incremental private-cache build; no full integration build, independent clean kernel replay, canonical lifecycle or publication",
+  "scope_honesty": "Nine scoped scanners report no findings; their heuristic and skipped-external-symbol limitations retained in honesty.json."
+}
