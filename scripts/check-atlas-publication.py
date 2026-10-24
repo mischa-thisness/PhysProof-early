@@ -95,7 +95,7 @@ def manifest_contract(m):
     if m.get('published') is False:
         raise Failure('missing', 'Atlas manifest is not published')
     require(m.get('schema') == 'proof-atlas-v1' and type(m.get('version')) is int
-            and m['version'] == 1, 'unsupported manifest schema/version')
+            and m['version'] in (1, 2), 'unsupported manifest schema/version')
     h = m.get('hash')
     require(isinstance(h, str) and re.fullmatch('[0-9a-f]{12}', h), 'invalid bundle hash')
     counts = m.get('counts')
@@ -277,7 +277,7 @@ def verify(directory, url, timeout=10, budget=90):
     def issue(path, status, message):
         receipt['issues'].append({'status': status, 'asset': path, 'message': message})
 
-    path = '/api/atlas/manifest'
+    path = '/api/atlas/manifest' + ('/v2' if expected['version'] == 2 else '')
     raw = get(path, MAX_MANIFEST, fresh=True)
     if raw is None:
         return finish(receipt)

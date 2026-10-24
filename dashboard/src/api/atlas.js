@@ -5,6 +5,8 @@
 //   GET /api/atlas/manifest            KV atlas:manifest (JSON). When absent →
 //                                      200 {"published":false} so Layer-4
 //                                      probes and the client never see a 404.
+//   GET /api/atlas/manifest/v2         KV atlas:manifest:v2; only v2 clients
+//                                      request this. The old endpoint stays v1.
 //   GET /api/atlas/bin/<12hex>         KV atlas:bin:<h> — a PRE-GZIPPED PATL
 //                                      blob. Cloudflare does not compress
 //                                      application/octet-stream, so we serve
@@ -17,7 +19,7 @@
 // Hashed blobs are immutable (a new build = a new hash); only the manifest
 // changes in place, so it carries a short max-age + content ETag.
 import { corsHeaders } from './cors.js';
-import { KV_KEYS, HASH_RE } from '../atlas/data/format.js';
+import { KV_KEYS, ROUTES, HASH_RE } from '../atlas/data/format.js';
 
 function hashString(s) {
   var h = 2166136261;
@@ -43,9 +45,10 @@ export async function handleAtlasApi(request, env, path, url) {
     return jsonError('method not allowed', 405);
   }
 
-  if (path === '/api/atlas/manifest') {
+  if (path === ROUTES.legacyManifest || path === ROUTES.manifest) {
+    const legacy = path === ROUTES.legacyManifest;
     var text = null;
-    try { text = await env.PHYSPROOF.get(KV_KEYS.manifest, 'text'); } catch (e) { text = null; }
+    try { text = await env.PHYSPROOF.get(legacy ? KV_KEYS.legacyManifest : KV_KEYS.manifest, 'text'); } catch (e) { text = null; }
     if (!text) {
       return new Response(JSON.stringify({ published: false }), {
         headers: {
@@ -56,6 +59,13 @@ export async function handleAtlasApi(request, env, path, url) {
         },
       });
     }
+    // A wrongly populated key must not hand a new encoding to an older client.
+    try {
+      const manifest = JSON.parse(text);
+      if (manifest.schema !== 'proof-atlas-v1' || manifest.version !== (legacy ? 1 : 2)) {
+        return jsonError('atlas manifest version mismatch', 503);
+      }
+    } catch (e) { return jsonError('invalid atlas manifest', 503); }
     var etag = '"atlas' + text.length + '-' + Math.abs(hashString(text)).toString(16) + '"';
     var headers = {
       ...corsHeaders,
