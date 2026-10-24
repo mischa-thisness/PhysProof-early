@@ -869,9 +869,12 @@ import PhysProof.Foundations.Metatheory.TheoPhysEvalGemini
 import PhysProof.Validation.TheoPhysEvalClaudeTest
 import PhysProof.Interactive.Explore
 import PhysProof.Algebra.LieGroup.EuclideanSpinConjugation
+import PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts
 import PhysProof.Physics.QFT.FreeField.MassShellConjugation
 import PhysProof.Physics.QFT.FreeField.FockAntiunitary
+import PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
