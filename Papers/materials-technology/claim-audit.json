@@ -52,6 +52,13 @@
       "revision": "b39ee34c44d445a109ff535c854bdd04e3283d76",
       "reviewed": "2026-10-23",
       "scope": "Lean 4.36 compatibility only: an anonymous Bell-edge example explicitly unfolds EdgeSites and bellEdge during simplification. All named declarations, gate data, circuit entropy statements and proofs, guards and options are unchanged. The preparation-model assumptions and the open general area-law boundary are unchanged."
+    },
+    {
+      "file": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "previous_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "revision": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+      "reviewed": "2026-10-23",
+      "scope": "Lean 4.36 compatibility only: the edge-crossing count proof explicitly identifies Boolean and propositional crossing filters by endpoint-membership cases. All declaration headers, circuit and boundary definitions, entropy bounds, edge-use hypotheses, guards and options are unchanged. The finite circuit preparation assumptions and the open general gap-only area-law boundary remain unchanged; no engineering or empirical claim is added."
     }
   ],
   "scope": "Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.",
@@ -100,10 +107,10 @@
       "anchor": {
         "file": "PhysProof/Targets/GridCircuitBoundary.lean",
         "declaration": "entropy_edge_circuit_le_boundary",
-        "line": 139,
-        "sha256": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
-        "href": "/?file=PhysProof%2FTargets%2FGridCircuitBoundary.lean#L139",
-        "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167"
+        "line": 144,
+        "sha256": "cb0fd2dafdc87cdf6e43c739dd77278471f7e39cf4a22c1095157ba6fcd933c5",
+        "href": "/?file=PhysProof%2FTargets%2FGridCircuitBoundary.lean#L144",
+        "source_revision": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e"
       },
       "application_status": "Proposed application of the inspected model; not a demonstrated engineering outcome"
     },
