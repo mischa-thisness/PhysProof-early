@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-10-24T01:25:17.455570+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "task": "pauli-jordan-local-energy-2026-10-23",
+  "base_commit": "f8c257231834a930f699f2344ab8ba0028fb9507",
+  "dependency_task": "pauli-jordan-classical-solution-2026-10-23",
+  "branch": "codex/pauli-jordan-local-energy-2026-10-23",
+  "worktree": "/home/mischa/.codex/worktrees/pauli-jordan-local-energy/PhysProof",
+  "module": "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean",
+  "source_sha256": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=pauli-jordan-local-energy-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LAKE_QUIET=1 LEAN_NUM_THREADS=2 LAKE_BUILD_LOG=/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-06.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy",
+  "exit_code": 0,
+  "jobs": 8349,
+  "new_module_seconds": 13,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a"
+  },
+  "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-06.log",
+  "raw_log_sha256": "710f190d1209dc701f8b16807e6dc0a56afc3a887f6778caba91b6d06cfb2856",
+  "compact_diagnostics": "META/pauli-jordan-local-energy-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 8,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "localEnergy_conservation_spacetime",
+    "norm_localFlux_le_energy",
+    "localEnergy_compact_positive"
+  ],
+  "olean_sha256": "2c6c1a7d78419d1f244eb251e408b86198e0c520854c71e70de16f040fc3eaa7",
+  "scalar_scope": "Existing real SpatialSchwartz and real classicalSolution. Parent explicitly corrected the initial complex-scalar assumption before source writing; no complexification or coercion.",
+  "cache_reuse": "Private writable reflink copy from validated pauli-jordan-classical-solution worktree. All dependency jobs replayed; only the new leaf compiled in these attempts.",
+  "limits": [
+    "Targeted incremental wrapper build, not a full-project build or independent exact-commit kernel replay.",
+    "No original axiom retired. Local energy conservation and the speed-one flux bound do not alone prove localized energy monotonicity, finite propagation, causal support, or the Schwartz boundary approximation.",
+    "Real-valued tests only, matching the original classical field. No complex-field energy claim.",
+    "No canonical emission, lifecycle, main integration, or publication performed."
+  ],
+  "warnings": [
+    "No warnings in this new leaf on the final check. Existing dependency warnings replayed unchanged."
+  ]
+}
