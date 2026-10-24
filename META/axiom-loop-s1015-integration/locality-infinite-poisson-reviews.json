@@ -1,0 +1,73 @@
+{
+  "reviews": [
+    {
+      "at": "2026-10-24T02:36:33.469892+00:00",
+      "task": "free-scalar-locality-2026-10-23",
+      "sha": "18c9308b94c185cfc12c19f281cb486ba2b11313",
+      "base": "0198ef822e4d342eac2392f60fd96636f5d8dc6b",
+      "source": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
+      "source_sha256": "2942538faa324b788a27dc09223cb11b4680b10ace6f1d75d3957353ad660915",
+      "source_lines": 121,
+      "signature": "G",
+      "remote_verified": true,
+      "registry_state": "submitted",
+      "evidence": [
+        {
+          "blob": "646757690a067502b10a143b54e7f1246ecd9375",
+          "head": "18c9308b94c185cfc12c19f281cb486ba2b11313",
+          "path": "META/free-scalar-locality-2026-10-23/validation.md",
+          "sha256": "a7928c57e652f0de7934c48c56435cd3e6a4100553cff9779876379365857697"
+        }
+      ],
+      "grade": "Root complete source/report review; worker incremental targeted standard-only checks; combined build pending.",
+      "review": "Exact original locality statement via pure CCR iff and actual causal pairing; explicit nonzero separated compact bumps and nonzero finite-particle vacuum control. Old axiom remains declared; acyclic extraction and owner handoff pending."
+    },
+    {
+      "at": "2026-10-24T02:36:33.772695+00:00",
+      "task": "poisson-minkowski-locally-finite-2026-10-23",
+      "sha": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+      "base": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+      "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "source_sha256": "b3f4d2c8c11b12a3e85adc5b317e0b942c5fc8bcc8469fadcdd4b20c593a7b6a",
+      "source_lines": 385,
+      "signature": "G",
+      "remote_verified": true,
+      "registry_state": "submitted",
+      "evidence": [
+        {
+          "blob": "53ed47c2c08adf37bf511f2a5c69f134e6d3c48b",
+          "head": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+          "path": "META/poisson-minkowski-locally-finite-2026-10-23/report.md",
+          "sha256": "cd034541acad4f579057ec790345164477a712cdb54803ae27ca7ee6b418f49d"
+        },
+        {
+          "blob": "3823aa7bcc0cc2875091db859a189ac739f0961b",
+          "head": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+          "path": "META/poisson-minkowski-locally-finite-2026-10-23/validation.json",
+          "sha256": "83ed25495bb83c6df7cb798e6208434f8693f17b8cd93713ceae587dbd680877"
+        },
+        {
+          "blob": "b661c74b9c2707f3cc0fd63b034694a120b82403",
+          "head": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+          "path": "META/poisson-minkowski-locally-finite-2026-10-23/validated-output.log",
+          "sha256": "462d4780d7b626c51cd917bf729788fdf08c3424310a3a7fb9a022fbc1239055"
+        },
+        {
+          "blob": "79d2390e9dcec7e846d3b5d9e2d3fe3914c54f0e",
+          "head": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+          "path": "META/poisson-minkowski-locally-finite-2026-10-23/honesty.json",
+          "sha256": "baed7eae3d846ffb069dc39d738a4365ef8ed7f2720025d60ec617f049500fbf"
+        },
+        {
+          "blob": "4b76ca63eabf891b5b955ea45fe35c4ed598ff23",
+          "head": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+          "path": "META/poisson-minkowski-locally-finite-2026-10-23/cache-isolation.json",
+          "sha256": "30ebe122d9447b84fe26e7eed90db236ad60923a4068b30bc6e313df14be2193"
+        }
+      ],
+      "grade": "Root complete source/report review; worker incremental targeted standard-only checks; combined build pending.",
+      "review": "Actual positive finite shell subtype volumes and independent infinite product. Measurable countable Dirac measure sum has pointwise local finiteness and natural compact counts. Finite cutoff earns integrability before expectations under both laws. Positive two-shell event; no global covariance/simplicity/arbitrary-region law claimed."
+    }
+  ],
+  "receipt_verification_attempt": "First adapter expected top-level raw_log; locally-finite receipt stores logs by attempt, so it stopped before any commit or source merge. Re-read actual schema and verified every attempted log in this successful retry."
+}
