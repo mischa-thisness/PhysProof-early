@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-24T00:34:38.544460+00:00",
+  "source_commit": "61ca103332ff80a90506d3b914e86c0985eed010",
+  "bundle_command": "cd dashboard && npm run build",
+  "bundle_exit": 0,
+  "smoke_command": "node tests/dashboard-smoke.js",
+  "smoke_exit": 0,
+  "result": "All hard assertions passed; one soft D3 fallback warning. Local smoke, not livepublication.",
+  "logs": {
+    "dashboard-bundle1014.log": "4f29e1bbb9e3e8da88208555a01192d897f43a073304aaf31576e2561d9eb51b",
+    "dashboard-smoke1014.log": "5cf23d69fce3096fdbb367667367276c7af0a8d77fe3c0d7201af42e8d92df01"
+  }
+}

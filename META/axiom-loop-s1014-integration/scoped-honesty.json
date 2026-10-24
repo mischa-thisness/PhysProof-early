@@ -1,0 +1,59 @@
+{
+  "at": "2026-10-24T00:33:57.097033+00:00",
+  "method": "Existing lexical detector functions scoped to five new modules; all source axioms supplied to discharge detector. Embedded Lean guards check dependency closure. Neither method alone proves physical adequacy.",
+  "files": {
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": {
+      "sha256": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+      "conditional_form": [],
+      "axiom_discharge": [],
+      "exfalso": [],
+      "unused_hypothesis": []
+    },
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": {
+      "sha256": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf",
+      "conditional_form": [],
+      "axiom_discharge": [],
+      "exfalso": [],
+      "unused_hypothesis": []
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": {
+      "sha256": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+      "conditional_form": [],
+      "axiom_discharge": [],
+      "exfalso": [],
+      "unused_hypothesis": []
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": {
+      "sha256": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+      "conditional_form": [],
+      "axiom_discharge": [],
+      "exfalso": [],
+      "unused_hypothesis": [
+        {
+          "name": "integrable_regional_character",
+          "unused": [
+            "hf"
+          ],
+          "confidence": "low"
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": {
+      "sha256": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+      "conditional_form": [],
+      "axiom_discharge": [],
+      "exfalso": [],
+      "unused_hypothesis": []
+    }
+  },
+  "reviewed_findings": [
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+      "theorem": "integrable_regional_character",
+      "kind": "unused_hypothesis",
+      "hypothesis": "hf",
+      "detector_confidence": "low",
+      "disposition": "Implicit-context tactic false positive: line84 fun_prop consumes measurable-f context to prove strong measurability for integrable_const.mono\u2032. Hypothesis retained; no statement weakening. This is source review of the compiled proof, not a standalone mutation experiment."
+    }
+  ]
+}
