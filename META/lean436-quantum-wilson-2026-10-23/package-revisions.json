@@ -1,0 +1,65 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "revision": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+      "checkout_revision": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+      "url": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
+    },
+    {
+      "name": "mathlib",
+      "revision": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "checkout_revision": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+      "url": "https://github.com/leanprover-community/mathlib4"
+    },
+    {
+      "name": "plausible",
+      "revision": "c2d7840c65673533e15b499f25beecdc6227f7d8",
+      "checkout_revision": "c2d7840c65673533e15b499f25beecdc6227f7d8",
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "9d39f9bb0c30aa2f6200808805ff16e6ce950890",
+      "checkout_revision": "9d39f9bb0c30aa2f6200808805ff16e6ce950890",
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "revision": "b3cc36c295aa5e3e3c0197b09a6556298e710447",
+      "checkout_revision": "b3cc36c295aa5e3e3c0197b09a6556298e710447",
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "17137fad38a2cc782ff00b323a13c3a991d085ab",
+      "checkout_revision": "17137fad38a2cc782ff00b323a13c3a991d085ab",
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "aesop",
+      "revision": "cbdde3aa2665915fb286c48bcd4cdf885c629511",
+      "checkout_revision": "cbdde3aa2665915fb286c48bcd4cdf885c629511",
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "Qq",
+      "revision": "6d26f8bb4b2bb78f929ad160feac508866821316",
+      "checkout_revision": "6d26f8bb4b2bb78f929ad160feac508866821316",
+      "url": "https://github.com/leanprover-community/quote4"
+    },
+    {
+      "name": "batteries",
+      "revision": "4453b52d2468f4c346a8711d728c0742e7483c9b",
+      "checkout_revision": "4453b52d2468f4c346a8711d728c0742e7483c9b",
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "revision": "34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49",
+      "checkout_revision": "34d2efffcb6dc8d5f3537cf6a7f88bfaa999ec49",
+      "url": "https://github.com/leanprover/lean4-cli"
+    }
+  ]
+}

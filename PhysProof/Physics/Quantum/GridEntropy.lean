@@ -65,7 +65,7 @@ def reducedMState (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) 
   M := ⟨reducedDensity Ω A, reducedDensity_isHermitian Ω A⟩
   nonneg := HermitianMat.zero_le_iff.mpr (reducedDensity_posSemidef Ω A)
   tr := by
-    rw [HermitianMat.trace_eq_re_trace]
+    change (reducedDensity Ω A).trace.re = 1
     simpa [hΩ] using reducedDensity_trace_re Ω A
 
 @[simp] theorem reducedMState_matrix (Ω : State L q) (hΩ : ‖Ω‖ = 1)
