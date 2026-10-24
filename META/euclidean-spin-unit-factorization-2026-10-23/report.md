@@ -1,0 +1,35 @@
+# Actual Spin elements are even unit-vector words and act with determinant one
+
+`mem_spin_iff_even_unit_word` characterizes membership in the existing positive Euclidean Clifford spin group exactly as a finite product of an even number of quadratic unit vectors. `vectorAction_det_eq_one` then proves determinant one for the action of every actual Spin element. The word characterization is derived from Mathlib's algebraic Lipschitz closure and the existing Spin grading and unitarity fields; neither factorization nor image membership is an assumed premise. All existing sources and theorem statements remain unchanged. No axiom declaration is retired by this leaf alone.
+
+The final 296-line source passed the targeted wrapper build: 8,278 jobs, with the leaf taking 10 seconds. All ten standard-only guards passed, and both headline theorems print exactly `[propext, Classical.choice, Quot.sound]`. There are no warnings in the leaf or compiler panics; 184 inherited dependency warnings are counted by file in the receipt. The source SHA-256 is `8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c`. This is a local targeted build with a private writable dependency cache, not an independent clean kernel replay, canonical integration or publication.
+
+## Construction
+
+An invertible embedded vector cannot be zero. Normalize it using its actual Euclidean norm, obtaining a positive real scale and a quadratic unit vector. `embedded_unit_normalization` proves this equality inside the Clifford algebra. `lipschitz_normalized_word` applies Mathlib's `Subgroup.closure_induction''` to the actual Lipschitz definition. A generator contributes its normalized vector; an inverse generator uses the same self-inverse unit vector with reciprocal positive scale. Identity contributes the empty word. Multiplication concatenates words and multiplies their positive scales. Thus the closure gives a finite word with positive scale, without any topological closedness inference.
+
+For a Spin element g=rW, Mathlib's `involute_prod_map_ι` computes the grade involution of W as (-1)^length times W. The actual `spinGroup.involute_eq` identity fixes g. Since g is invertible and hence nonzero, cancellation forces (-1)^length=1 and therefore even length. Separately, `star_vectorWord_mul` computes the star-norm of a unit word as (-1)^length by induction. The genuine Spin equation star(g)*g=1 now forces r*r=1; the earned r>0 yields r=1. This proves the forward characterization. Two-step induction using the existing `pair_mem_spin` proves the converse for every even unit word.
+
+For determinant one, `unit_vector_euclidean_norm` identifies each quadratic unit vector with a Euclidean norm-one vector. The already proved normalized reflection-pair lift is therefore exactly its original Clifford pair. `reflectionPairLift_action` identifies that pair's actual vector action with its concrete SO matrix. `LinearMap.det_toLin'` transfers the matrix determinant to the action. Two-step induction on the earned even word and `LinearMap.det_comp` then prove determinant one for every actual Spin element. No continuity, connectedness, covering or kernel classification is used in this argument.
+
+## Controls and boundaries
+
+`spin_zero_eq_one` uses the absence of dimension-zero unit vectors to force the normalized list to be empty, proving that the actual Spin 0 carrier is trivial. In dimension one, `spin_one_minusOne_word` preserves the genuine nonidentity element minusOne and identifies it with the explicit two-vector word e0,-e0. The proof does not incorrectly treat Spin 1 as a subsingleton.
+
+`odd_unit_word_not_spin` excludes every odd-length unit-vector word using its star-norm. `three_axis_volume_not_spin` instantiates this on the three coordinate axes. This prevents an odd-dimensional central volume word from being silently included in Spin merely because it centralizes vectors in the full Clifford algebra. The leaf does not claim that centrality alone classifies the kernel. `halfTurn_determinant_control` exhibits an actual Spin 2 element whose determinant is one, whose action reverses its first axis, and whose action is nonidentity.
+
+The sole direct import is EuclideanSpinReflectionLifts. The full PhysProof closure has 15 modules including this leaf, excluding SOConnectivity and Spin10Model. Seven original sources, including all Spin and reflection predecessors plus SOConnectivity and Spin10Model, are byte-identical to the exact dependency base and hash-bound in the receipt.
+
+## Ownership and validation history
+
+The coordinator explicitly approved task `euclidean-spin-unit-factorization-2026-10-23` in assigned session 1015 at reviewed dependency base `c024eb8b1c5c7be2e38d6081b50172a9cf169260`. Fresh live-seat and registry checks found no overlapping source claim. The managed worktree is `/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof`, branch `codex/euclidean-spin-unit-factorization-2026-10-23`. The atomic claim covers only the new leaf and this META directory. The private writable `.lake` was reflinked from the fixed reflection-lift worktree; all compiler attempts used the project wrapper with two threads, explicit worker identity, assigned session 1015 and `LAKE_NO_EMIT=1`.
+
+Build 01 elaborated the factorization characterization and dimension-zero/dimension-one controls with a standard-only headline closure. Its only proof failure was an unavailable `Odd.not_even` convenience lemma in the negative control; the guard correctly rejected that incomplete declaration. Build 02 replaced the helper with explicit even/odd witnesses and arithmetic, added the determinant proof and further controls, and passed the final 296-line source. No compiler or kernel options or linter suppressions were changed. The failed source and complete logs remain private and hash-bound in `validation.json`; `diagnostics.txt` and `build-summary.txt` retain compact actual output.
+
+The task does not edit main, root imports, global lifecycle, shared catalogues, foreign Lean 4.36 work or the frozen canonical release. A signed fixed worker submission is distinct from integration and publication.
+
+## Remaining work and reflection
+
+The complete vector-action kernel remains unclassified. The earned determinant-one property and preceding lift theorem now support a future bundled surjective homomorphism to SO, but this leaf does not define or claim that bundled map. Local covering properties and compactness, connectedness, no small subgroups and simplicity of actual Spin(10) remain separate obligations. Its compact-simple axiom is untouched.
+
+Authored reflection: positivity of the extracted scale is what makes the normalization argument work uniformly, including dimension zero. Grading gives parity; unitarity gives scale one; neither substitutes for the other in this proof. In plain language, every actual spin symmetry can now be broken into an even number of unit-vector factors, so its visible vector motion preserves orientation. This does not yet identify every invisible motion. Confidence in that explanation: 98/100.
