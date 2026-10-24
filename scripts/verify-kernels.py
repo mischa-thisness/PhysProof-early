@@ -29,6 +29,12 @@ CHECKERS = {
     "nanoda": "nanoda_bin", "con-leche": "con-leche", "con-ron": "con-ron",
     "Lean default": "leanchecker",
 }
+# Reviewed source-output exception: Lake hashes this retained, tracked target even
+# when its tracked trace is current. Re-review the target rule on a pin change.
+SOURCE_HASH_SIDECARS = {
+    "proofwidgets": ("17137fad38a2cc782ff00b323a13c3a991d085ab",
+                     ("widget/package-lock.json",)),
+}
 NAME = re.compile(r"(?:[^\W\d]|_)(?:\w|')*(?:\.(?:[^\W\d]|_)(?:\w|')*)*\Z")
 
 
@@ -138,9 +144,71 @@ def copy_sources(source, destination, snapshot):
     return omitted
 
 
+def regular_private_path(root, rel):
+    """Require a literal in-tree path with no symlink aliases, including parents."""
+    path = Path(rel)
+    if (not rel or path.is_absolute() or path.as_posix() != rel
+            or ".." in path.parts or "\\" in rel):
+        raise ValueError(f"Invalid generated sidecar path: {rel}")
+    current = root
+    for part in path.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError(f"Symlink in generated sidecar path: {rel}")
+    return current
+
+
+def prepare_source_hashes(private, dependency_rows, receipt):
+    """Create only reviewed empty hash sidecars; never trust a previous hash."""
+    rows = receipt["generated_source_hashes"] = []
+    for dependency in dependency_rows:
+        policy = SOURCE_HASH_SIDECARS.get(dependency["name"])
+        if policy is None:
+            continue
+        revision, targets = policy
+        directory = dependency["directory"]
+        if dependency["revision"] != revision or directory != f".lake/packages/{dependency['name']}":
+            raise ValueError(f"Unreviewed source hash sidecar dependency: {dependency['name']}")
+        snapshot = receipt["dependency_sources"][directory]
+        for target in targets:
+            sidecar = target + ".hash"
+            rel = f"{directory}/{sidecar}"
+            path = regular_private_path(private, rel)
+            if sidecar in snapshot["files"] or path.exists():
+                raise ValueError(f"Source/hash collision for generated sidecar: {rel}")
+            inputs = {}
+            for source in (target, target + ".trace"):
+                source_path = regular_private_path(private, f"{directory}/{source}")
+                expected = snapshot["files"].get(source)
+                if (not isinstance(expected, str) or not source_path.is_file()
+                        or sha(source_path) != expected):
+                    raise ValueError(f"Unverified source target/trace for generated sidecar: {source}")
+                inputs[source] = expected
+            # The parent is already present and remains read-only in the sandbox.
+            # Empty is not a valid Lake Hash, so fetchFileHash recomputes it.
+            with path.open("xb"):
+                pass
+            rows.append({"dependency": dependency["name"], "revision": revision,
+                         "source_inputs": inputs, "path": rel,
+                         "mount": {"source": str(path), "destination": str(path),
+                                   "writable_during": "rebuild only"},
+                         "initial_sha256": sha(path)})
+    return rows
+
+
+def source_hash_snapshot(private, rows):
+    hashes = {}
+    for row in rows:
+        path = regular_private_path(private, row["path"])
+        if not path.is_file() or path.stat().st_nlink != 1:
+            raise ValueError(f"Invalid generated hash sidecar: {row['path']}")
+        hashes[row["path"]] = sha(path)
+    return hashes
+
+
 @contextlib.contextmanager
 def private_sources(root, output, snapshot, dependency_rows, receipt):
-    # Keep no cached .olean, Lake configuration, .hash, .trace or package archive.
+    # Keep no project/dependency build caches. Tracked source traces are inputs.
     # Retained for inspection; CI archives should exclude this potentially large tree.
     private = output / "rebuild"
     private.mkdir()
@@ -171,6 +239,7 @@ def private_sources(root, output, snapshot, dependency_rows, receipt):
     shutil.copy2(overrides, output / "packages.json")
     receipt["package_overrides"] = {"file": "packages.json", "sha256": sha(overrides),
                                     "purpose": "Map verified pinned dependencies to copied sources without Git metadata"}
+    prepare_source_hashes(private, dependency_rows, receipt)
     yield private
 
 
@@ -228,7 +297,7 @@ def clean_env(prefix, bwrap, threads=2):
             "LAKE_ARTIFACT_CACHE": "false", "LAKE_NO_CACHE": "1", "LEAN_NUM_THREADS": str(threads)}
 
 
-def sandbox(root, prefix, bwrap, command, writable_lake=False, package_dirs=(), threads=2):
+def sandbox(root, prefix, bwrap, command, writable_lake=False, package_dirs=(), threads=2, writable_files=()):
     args = [str(bwrap), "--ro-bind", "/", "/", "--tmpfs", "/home", "--tmpfs", "/root",
             "--tmpfs", "/run", "--tmpfs", "/var", "--tmpfs", "/tmp", "--dir", "/tmp/home",
             "--dev", "/dev", "--proc", "/proc", "--clearenv",
@@ -238,6 +307,13 @@ def sandbox(root, prefix, bwrap, command, writable_lake=False, package_dirs=(), 
                  "--ro-bind", str(root / ".lake/packages"), str(root / ".lake/packages")]
         for rel in package_dirs:
             args += ["--bind", str(root / rel / ".lake"), str(root / rel / ".lake")]
+        for rel in writable_files:
+            path = regular_private_path(root, rel)
+            if not path.is_file() or path.stat().st_nlink != 1:
+                raise ValueError(f"Invalid writable hash sidecar: {rel}")
+            args += ["--bind", str(path), str(path)]
+    elif writable_files:
+        raise ValueError("Generated source hashes may be writable only during rebuild")
     env = clean_env(prefix, bwrap, threads) | {"HOME": "/tmp/home", "LAKE_NO_LOCK": "1",
           "LAKE_NO_EMIT": "1", "LAKE_QUIET": "1", "LAKE_BUILD_LOG": "/tmp/rebuild.log"}
     for key, value in env.items():
@@ -351,7 +427,8 @@ def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=F
                 commands = [
                     ("rebuild", sandbox(private, prefix, bins["bwrap"],
                         ["/bin/bash", "scripts/lake-build.sh", "--offline", "--no-cache", "--packages=.kernel-packages.json", *data["modules"]],
-                        True, receipt["dependency_sources"], threads), False),
+                        True, receipt["dependency_sources"], threads,
+                        [row["path"] for row in receipt.get("generated_source_hashes", [])]), False),
                     ("export", sandbox(private, prefix, bins["bwrap"],
                         [str(bins["lake"]), "--offline", "--packages=.kernel-packages.json", "env", str(bins["leanexport"]), *data["modules"], "--", *data["theorems"]], threads=threads), True),
                     ("paranoid", [str(bins["lake"]), "check", "--paranoid", f"--from-export={output / 'selected.ndjson'}"], False),
@@ -359,6 +436,9 @@ def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=F
                 for name, command, exporting in commands:
                     row = run_stage(name, command, private, output, env, timeout, export=exporting)
                     receipt["steps"].append(row)
+                    if name == "rebuild":
+                        receipt["generated_source_hashes_after_rebuild"] = source_hash_snapshot(
+                            private, receipt.get("generated_source_hashes", []))
                     if row["exit_code"] != 0:
                         raise ValueError(f"{name} failed (exit {row['exit_code']}); see {row['log']}")
                     if name == "rebuild":
@@ -369,6 +449,8 @@ def verify(root, manifest, output, timeout=7200, lock_timeout=600, allow_dirty=F
                             raise ValueError("Export metadata does not match the selected Lean version and commit")
                     else:
                         receipt["checker_acceptance"] = checker_verdict(output / "paranoid.log")
+                if source_hash_snapshot(private, receipt.get("generated_source_hashes", [])) != receipt["generated_source_hashes_after_rebuild"]:
+                    raise ValueError("Generated source hashes changed during export/checking")
                 if sha(output / "selected.ndjson") != receipt["export"]["sha256"]:
                     raise ValueError("Export changed while checking")
                 if artifact_snapshot(private) != receipt["artifacts_before"]:
