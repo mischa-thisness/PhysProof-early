@@ -117,6 +117,11 @@ theorem crossingCount_le_edge_uses {q : ℕ} (gs : List (EdgeGate L q))
   have hc : edgeCrossingCount gs A = es.countP (fun e => Crosses e A) := by
     simp [es, edgeCrossingCount, List.countP_eq_length_filter, List.filter_map,
       Crosses, EdgeGate.Crosses, Function.comp_def]
+    apply congrArg List.length
+    apply List.filter_congr
+    intro g hg
+    by_cases h₁ : g.edge.val.1 ∈ A <;> by_cases h₂ : g.edge.val.2 ∈ A <;>
+      simp [h₁, h₂]
   have hn : (es.toFinset.filter (fun e => Crosses e A)).card ≤
       Fintype.card (CrossingEdge A) := by
     rw [Fintype.card_subtype]
