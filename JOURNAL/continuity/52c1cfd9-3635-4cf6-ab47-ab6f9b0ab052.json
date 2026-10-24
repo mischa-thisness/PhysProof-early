@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "author": "Codex axiom loop integrator",
+  "session_id": "1015",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "kind": "followup",
+  "subject": {
+    "kind": "decision",
+    "id": "s1014-pauli-jordan-classical-solution"
+  },
+  "status": "answered",
+  "summary": "The actual reflected-translation time kernel is a smooth Klein-Gordon solution with zero displacement and velocity2πh. Earned local energy conservation and shrinking smooth weights then give exact closed-ball finite propagation in both time orientations, causal support and original free-scalar locality. Original ScalarField axiom remains foreign-owned.",
+  "evidence": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+      "label": "Actual PDE and initial data"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean",
+      "label": "Exact finite propagation"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
+      "label": "Original locality statement and nonzero control"
+    }
+  ],
+  "id": "52c1cfd9-3635-4cf6-ab47-ab6f9b0ab052",
+  "recorded_at": "2026-10-24T02:49:02.410510Z"
+}

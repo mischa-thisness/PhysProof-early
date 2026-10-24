@@ -186,8 +186,8 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | <!-- AUTO-STATE:lean-files -->919<!-- /AUTO-STATE:lean-files --> |
-| Lines of Lean | <!-- AUTO-STATE:lean-loc -->569263<!-- /AUTO-STATE:lean-loc --> |
+| Lean source files | <!-- AUTO-STATE:lean-files -->939<!-- /AUTO-STATE:lean-files --> |
+| Lines of Lean | <!-- AUTO-STATE:lean-loc -->573901<!-- /AUTO-STATE:lean-loc --> |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->9<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->650 = 565 genuine + 21 specified + 64 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |

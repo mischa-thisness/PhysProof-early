@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "author": "Codex axiom loop integrator",
+  "session_id": "1015",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "kind": "followup",
+  "subject": {
+    "kind": "decision",
+    "id": "s1014-poisson-noncollision-and-consistency"
+  },
+  "status": "answered",
+  "summary": "Finite sample noncollision is proved under explicit atomless/diagonal premises, and actual finite-measure laws restrict consistently including null regions. A countable shell product now gives a locally finite random measure with compact expectation. The infinite bounded-region joint law and global covariance are separate open steps.",
+  "evidence": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+      "label": "Noncollision"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+      "label": "Actual restriction law"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "label": "Infinite local-finite construction"
+    }
+  ],
+  "id": "19ae5260-81c7-42cb-b48f-a1752afe1376",
+  "recorded_at": "2026-10-24T02:49:02.536134Z"
+}
