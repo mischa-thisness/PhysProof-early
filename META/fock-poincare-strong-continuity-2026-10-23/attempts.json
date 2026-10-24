@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2026-10-24T03:40:56.046001+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "fock-poincare-strong-continuity-2026-10-23",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_snapshot_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-01.lean",
+      "source_sha256": "3d410d5f80d5084ae7a5b3b3e98117ae9c63718f710a12786dd6310713c94cc3",
+      "raw_log_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-01.log",
+      "raw_log_sha256": "160a6a33d34f115b771173d5b7fce5e77b9807ce074449a08475e51b62e06c99",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-poincare-strong-continuity-2026-10-23/attempt-01-diagnostics.log",
+      "outcome": "Failed because the named Lorentz/Poincare types had no registered topology instances, with cascading phase type inference errors."
+    },
+    {
+      "attempt": 2,
+      "source_snapshot_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-02.lean",
+      "source_sha256": "0a19af4f0b83119d7fe06811bc1929f53b0e803eb8e2ecde9f4dc10bc220e6a0",
+      "raw_log_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-02.log",
+      "raw_log_sha256": "e0f540c37b88b91d16088f1eb517c426c61098bb9e3a19bfe31866d960fc9c9f",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-poincare-strong-continuity-2026-10-23/attempt-02-diagnostics.log",
+      "outcome": "Canonical topologies and shell/Lorentz proofs passed; phaseSymbol required explicit reduction and the composed Poincare expression exceeded the existing elaboration heartbeat limit."
+    },
+    {
+      "attempt": 3,
+      "source_snapshot_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-03.lean",
+      "source_sha256": "5ce563bb3cad59d0a7b4aa238b6836788a9a492c9713808d201d680c72d07f1f",
+      "raw_log_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-03.log",
+      "raw_log_sha256": "ee86be835f2c66f26d631da59e8fb6cf6d37b7137e69aab3acba494a2df5f731",
+      "exit_code": 1,
+      "compact_diagnostics": "META/fock-poincare-strong-continuity-2026-10-23/attempt-03-diagnostics.log",
+      "outcome": "Phase, Lorentz/Fock and controls elaborated; only the composed Poincare continuity proof still exceeded the existing elaboration heartbeat limit."
+    },
+    {
+      "attempt": 4,
+      "source_snapshot_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-04.lean",
+      "source_sha256": "8fa5f312a84a4550d47d0fa3b2feec4dd8bca895a6fc6a151aff1b57cf6efa31",
+      "raw_log_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-04.log",
+      "raw_log_sha256": "6b5656512ed8509e5449d851610ae71053eea428d96f4ac43817ce6e96a436d2",
+      "exit_code": 0,
+      "compact_diagnostics": "META/fock-poincare-strong-continuity-2026-10-23/build-success.log",
+      "outcome": "Complete final module passed after introducing a typed pair map and simplifying explicit function composition. No limits or statements changed."
+    }
+  ]
+}
