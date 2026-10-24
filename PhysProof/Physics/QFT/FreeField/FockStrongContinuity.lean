@@ -67,8 +67,8 @@ theorem continuous_orbit_pureSpan_of_covariance
   | zero =>
     simpa only [map_zero] using
       (continuous_const : Continuous (fun _ : α => (0 : BoseFockSpace h)))
-  | add x y _ _ hx hy => simpa only [map_add] using hx.add hy
-  | smul c x _ hx => simpa only [map_smul] using hx.const_smul c
+  | add x y _ _ hx hy => simpa only [map_add] using hx.fun_add hy
+  | smul c x _ hx => simpa only [map_smul] using hx.fun_const_smul c
 
 /-- Strong continuity of the actual completed Fock implementers follows from
     continuous one-particle orbits on a complex-total set. Isometry of each
