@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-10-24T03:12:12.184596+00:00",
+  "source_sha256": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+  "checks": {
+    "conditional-form": {
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_leaf_findings": [],
+      "directory_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/conditional-form.json",
+      "raw_result_sha256": "f7d06767f6046860b95b1dbc67da3fdb079528c5d056ecf6d9b85614971cab19"
+    },
+    "axiom-discharge": {
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_leaf_findings": [],
+      "directory_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/axiom-discharge.json",
+      "raw_result_sha256": "dddb955610c907b65c9cfb5370f018b6ad340b3b4f38ff25f20fbf79e08cd674"
+    },
+    "exfalso-vacuous": {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_leaf_findings": [],
+      "directory_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/exfalso-vacuous.json",
+      "raw_result_sha256": "a6bf6e57fb38d66f69f4ca442b8e1f1efa003d7735f8e204e4296ae88aa50055"
+    },
+    "unused-hypothesis": {
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_leaf_findings": [],
+      "directory_findings": 6,
+      "raw_result_path": "/home/mischa/.codex/fock-antiunitary-translations-attempts/unused-hypothesis.json",
+      "raw_result_sha256": "1a4fa47cbe47ddc66acf87773feb731fefc77265d8c4fe4e6b753701ea4c46f1"
+    }
+  },
+  "note": "Six low-confidence unused-hypothesis findings are preexisting in other leaves; no finding in the owned source."
+}
