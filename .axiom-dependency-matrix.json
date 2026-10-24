@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T21:27:36.111120+00:00",
+  "generated": "2026-10-24T00:00:52.699904+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -77,14 +77,6 @@
       "name": "PhysProof.ReflPos.OSHamiltonian_axiom",
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
       "line": 555,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.spectralPVM_exists_axiom",
-      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 561,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -5159,7 +5151,6 @@
     "PhysProof.instCompactSimpleLieGroupE\u2088": [],
     "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom": [],
     "PhysProof.ReflPos.OSHamiltonian_axiom": [],
-    "PhysProof.spectralPVM_exists_axiom": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter": [],
@@ -5256,14 +5247,14 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 105,
+    "total_axioms": 104,
     "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 45,
-    "reachable_coverage_pct": 42.9,
+    "axioms_with_any_usage": 44,
+    "reachable_coverage_pct": 42.3,
     "dead_axioms": 60,
-    "reserved_axioms": 45,
+    "reserved_axioms": 44,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -5274,7 +5265,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 105,
+        "count": 104,
         "covered": 0
       },
       "placeholder": {
@@ -5689,8 +5680,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792790398.2494233,
-    1792790582.1620448
+    1792799450.1273105,
+    1792799471.1550205
   ],
-  "inputs_fingerprint": "fbdce459362d85d1f4a4c96bc735e0ab0aae13661442b426f50ff1ff4f8231df"
+  "inputs_fingerprint": "f1803dfbacd19978e0daff77c1221d308eadb079e2b618c4b6fa4b613be2ffc9"
 }
