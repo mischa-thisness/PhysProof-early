@@ -1,0 +1,98 @@
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:86:2: `simp` made no progress
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:104:0: PhysProof.PoissonMinkowskiCovariance.windowLaw (ρ : ℝ≥0) (A : Set Spacetime) (h0 : ℙ A ≠ 0) (hfin : ℙ A ≠ ∞) :
+  Measure (FiniteMeasure Spacetime)
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:140:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map ⇑(lorentzEuclidean Λ) ℙ
+in the target expression
+  (Measure.map ⇑(lorentzEuclidean Λ).toHomeomorph.toMeasurableEquiv ℙ).restrict (⇑(lorentzEuclidean Λ) '' A) =
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:140:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.map ⇑(lorentzEuclidean Λ) ℙ
+in the target expression
+  (Measure.map ⇑(lorentzEuclidean Λ).toHomeomorph.toMeasurableEquiv ℙ).restrict (⇑(lorentzEuclidean Λ) '' A) =
+    Measure.map (⇑(lorentzEuclidean Λ).toHomeomorph.toMeasurableEquiv)
+      (ℙ.restrict (⇑(lorentzEuclidean Λ).toHomeomorph.toMeasurableEquiv ⁻¹' (⇑(lorentzEuclidean Λ) '' A)))
+
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:161:6: failed to synthesize instance of type class
+  IsProbabilityMeasure ℙ[|A]
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:162:4: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦
+    countingMeasureLaw (ρ * (ℙ A).toNNReal) _a =
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:162:4: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦
+    countingMeasureLaw (ρ * (ℙ A).toNNReal) _a =
+      countingMeasureLaw (ρ * (ℙ (⇑(lorentzEuclidean Λ) '' A)).toNNReal) ℙ[|⇑(lorentzEuclidean Λ) '' A]
+Error: Application type mismatch: The argument
+  Measure.isProbabilityMeasure_map (Measurable.aemeasurable (lorentzEuclidean_measurePreserving Λ).measurable)
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:198:4: linarith failed to find a contradiction
+x : Spacetime := !₂[1, 0, 0, 0]
+hx : x ∈ unitCube
+y : Fin 4 → ℝ
+hy : y ∈ Set.Icc 0 1
+heq : (EuclideanSpace.measurableEquiv (Fin 4)).symm y = (lorentzEuclidean rationalBoost) x
+hcoord : ((EuclideanSpace.measurableEquiv (Fin 4)).symm y).ofLp 0 = 17 / 8
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:208:6: failed to synthesize instance of type class
+  IsProbabilityMeasure ℙ[|A]
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:209:2: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:217:34: unexpected token ':='; expected ':'
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:241:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:209:2: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:217:34: unexpected token ':='; expected ':'
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:241:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:243:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.lorentz_window_placement_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:244:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:246:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_moves_unitCube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:217:34: unexpected token ':='; expected ':'
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:241:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:243:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.lorentz_window_placement_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:244:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:246:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_moves_unitCube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:241:0: assert_pure_kernel failed: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:243:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.lorentz_window_placement_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:244:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:246:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_moves_unitCube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on axioms: [propext,
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:243:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.lorentz_window_placement_map' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:244:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:246:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_moves_unitCube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on axioms: [propext,
+ sorryAx,
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:244:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:246:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_moves_unitCube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:246:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_moves_unitCube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:247:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:252:0: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on axioms: [propext,
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:249:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCovariance.rationalBoost_unitCube_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:251:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_map' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean:252:0: 'PhysProof.PoissonMinkowskiCovariance.windowLaw_lorentz' depends on axioms: [propext,
+ sorryAx,

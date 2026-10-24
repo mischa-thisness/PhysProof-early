@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-locally-finite-2026-10-23",
+  "author": "Codex Poisson locally finite worker",
+  "session": 1014,
+  "base_commit": "5d371c799340a85c3dee97712aaad9a555e2a1ca",
+  "base_reason": "Coordinator approved the exact reviewed covariance predecessor; it supplies the validated finite-volume law and stable private cache. All predecessor sources are preserved.",
+  "dependency_tasks": [
+    "poisson-minkowski-covariance-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-locally-finite-2026-10-23",
+  "validated_at": "2026-10-24T02:31:48.963002+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+  "source_sha256": "b3f4d2c8c11b12a3e85adc5b317e0b942c5fc8bcc8469fadcdd4b20c593a7b6a",
+  "source_git_blob": "23d1ce97d941be551780d4a457230f352296b69a",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson locally finite worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-locally-finite-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
+  "exit_code": 0,
+  "jobs": 8315,
+  "new_module_seconds": 48,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "shell_volume_pos",
+    "shell_cover",
+    "shells_independent",
+    "sampleMeasure_measurable",
+    "sampleMeasure_isLocallyFinite",
+    "sampleMeasure_compact_count",
+    "compact_count_integrable",
+    "expected_compact_count",
+    "countingMeasureLaw_compact_integrable",
+    "countingMeasureLaw_expected_compact",
+    "two_shells_one_pos"
+  ],
+  "printed_axioms": {
+    "sampleMeasure_isLocallyFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sampleMeasure_compact_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_compact_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "two_shells_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean": "d4b6c7d9828c3b13890ddedd22457cc1d52dad93edbeeee4459cceb31b441446",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean": "31c2ff8350da93caf40ed11f5f21d90b7da589a42835f27e287f69c29cb7c57b",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean": "2d4a983b399d76d3558fbaeabac5f8595d2cb63edfb57c799eb9cf88d21f6c64"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-locally-finite/build-01.log",
+      "sha256": "86ae98d456bcad52670918cc00c217b4f546cb93fbff7c79293f7ebb83292db3",
+      "note": "First geometric/model elaboration; only two wrong namespace qualifiers for comap_subtype_coe_apply failed."
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-locally-finite/build-02.log",
+      "sha256": "928f9a0ff2c476605dcfdbe770609aaf44a76c71c0a8c679dc7e1d66b0c499e1",
+      "note": "Full endpoints: finite sum iff API, explicit implicit-set binder, natural-cast simplification order, integral map observable and ENNReal positivity repairs needed. The compact expectation was already standard-only."
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-locally-finite/build-03.log",
+      "sha256": "ba896469a8dc4f7dee8d2c4f479061f1768d057f444a664611c0d6801afb87c8",
+      "note": "All endpoints, positive control and eleven standard-only guards passed; no new module warnings."
+    }
+  ],
+  "cache_evidence": "META/poisson-minkowski-locally-finite-2026-10-23/cache-isolation.json",
+  "validation_grade": "targeted incremental private-cache build; not a clean independent replay, full integration build, lifecycle or publication",
+  "scope_honesty": "Nine source-scoped heuristic scanners report zero findings; external-symbol and data-alias exclusions remain explicitly reported in honesty.json."
+}
