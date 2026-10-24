@@ -425,6 +425,10 @@ theorem tendsto_clampIntegrals_diagOpMax (lam : ℕ → ℝ) (x : DiagH)
     funext k
     simp only [lp.coeFn_sub, Pi.sub_apply, mulLp_apply, smul_eq_mul, hy₀,
       maxImage_apply, hχ]
+    change (lam k : ℂ) * x k - clampId N (lam k) * x k =
+      (if (N : ℝ) < |lam k| then
+        ((lam k : ℂ) - clampId N (lam k)) * ((lam k : ℂ))⁻¹ else 0) *
+        ((lam k : ℂ) * x k)
     rcases le_or_gt |lam k| (N : ℝ) with hle | hlt
     · -- inside the window: the clamp is exact, both sides vanish
       rw [clampId_of_abs_le N hle, if_neg (not_lt.mpr hle)]

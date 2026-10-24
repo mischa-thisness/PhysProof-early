@@ -105,7 +105,7 @@ theorem local_band_shift_bound (E : BorelPVM H) (r ε : ℝ) (hε : 0 < ε) (x :
   let g : ℝ → ℂ := fun t => (r : ℂ) • i t
   have hi : Measurable i := measurable_const.indicator measurableSet_Ioo
   have hf : Measurable f := hi.mul idℂ_measurable
-  have hg : Measurable g := measurable_const.smul hi
+  have hg : Measurable g := measurable_const.fun_smul hi
   have hib : ∀ t, ‖i t‖ ≤ 1 := by
     intro t
     by_cases ht : t ∈ S <;> simp [i, ht]

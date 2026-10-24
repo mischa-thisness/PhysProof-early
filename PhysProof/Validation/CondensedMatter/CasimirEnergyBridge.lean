@@ -51,7 +51,7 @@ theorem synthetic_potential (x : ℝ) :
   have hp (s : ℝ) : HasDerivAt (fun y : ℝ => -3*y^2/2-y^3/3)
       (torque 4 1 1 syntheticForce s) s := by
     convert ((((hasDerivAt_id s).pow 2).const_mul (-3)).div_const 2).sub
-      (((hasDerivAt_id s).pow 3).div_const 3) using 1
+      (((hasDerivAt_id s).pow 3).div_const 3) using 1 <;> try rfl
     rw [synthetic_torque]
     simp only [id_eq]
     ring

@@ -101,9 +101,10 @@ def conjBorelPVM (V : H ≃ₗᵢ[ℂ] H) (E : BorelPVM H) : BorelPVM H where
     have hc := (V.continuous.tendsto _).comp h
     simp only [Function.comp_def] at hc
     convert hc using 1
-    funext n
-    simp only [map_sum]
-    rfl
+    · funext n
+      simp only [map_sum]
+      rfl
+    · rfl
 
 @[simp] theorem conjBorelPVM_proj (V : H ≃ₗᵢ[ℂ] H) (E : BorelPVM H)
     (S : Set ℝ) (hS : MeasurableSet S) :

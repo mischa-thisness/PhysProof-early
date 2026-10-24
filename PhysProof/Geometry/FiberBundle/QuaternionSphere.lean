@@ -150,7 +150,8 @@ theorem unique_horizontal (P : SmoothPlanarConnection (Quaternion ℝ))
   have heq (w : TangentSpace (𝓡 3) g) : connectionForm P x g (v, w) = 0 ↔
       dInclude g w = -(P.baseForm x v * (g : Quaternion ℝ)) :=
     P.form_eq_zero_iff x v (unitaryEquiv.symm g) (dInclude g w)
-  simpa only [heq] using horizontal_tangent P x v g
+  simp only [heq]
+  convert horizontal_tangent P x v g using 1 <;> rfl
 
 /-- A skew quaternion generates a genuine vertical tangent and the connection
 form recovers that generator on this tangent. -/

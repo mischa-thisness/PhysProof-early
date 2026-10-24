@@ -89,8 +89,9 @@ def compress (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
     have h := J.toContinuousLinearMap.adjoint.continuous.tendsto
       ((E.proj (⋃ i, f i) (MeasurableSet.iUnion hf)).toClm (J x))
         |>.comp (E.proj_iUnion_disjoint f hf hd (J x))
-    simpa only [compressProjection, compressCLM, ContinuousLinearMap.comp_apply,
-      Function.comp_def, map_sum] using h
+    simp only [Function.comp_def, map_sum] at h
+    simp only [compressProjection, compressCLM, ContinuousLinearMap.comp_apply]
+    convert h using 1 <;> rfl
 
 /-- Exact operator intertwining on every measurable set. -/
 theorem compress_intertwine (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)

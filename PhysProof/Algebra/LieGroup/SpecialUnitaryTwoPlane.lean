@@ -24,7 +24,7 @@ abbrev Complement (e : Fin 2 ↪ Fin n) := {i : Fin n // i ∉ range e}
 
 /-- Put the chosen pair first, followed by all complementary coordinates. -/
 def indexEquiv (e : Fin 2 ↪ Fin n) : Fin 2 ⊕ Complement e ≃ Fin n :=
-  (e.toEquivRange.sumCongr (Equiv.refl _)).trans (Equiv.sumCompl (range e))
+  (e.toEquivRange.sumCongr (Equiv.refl _)).trans (Equiv.Set.sumCompl (range e))
 
 @[simp] theorem indexEquiv_inl (e : Fin 2 ↪ Fin n) (i : Fin 2) :
     indexEquiv e (Sum.inl i) = e i := rfl
@@ -119,7 +119,7 @@ theorem liftMatrix_apply_of_not_mem_range (e : Fin 2 ↪ Fin n)
       have hij : i ≠ e j := fun h => hi ⟨j, h.symm⟩
       simpa [i', hij] using liftMatrix_apply_complement_image e A i' j
   | inr j =>
-      simpa [i', Subtype.ext_iff] using liftMatrix_apply_complement e A i' j
+      convert liftMatrix_apply_complement e A i' j using 1 <;> simp [i', Subtype.ext_iff] <;> rfl
 
 /-- An untouched column is the corresponding column of the identity. -/
 theorem liftMatrix_apply_of_not_mem_range_right (e : Fin 2 ↪ Fin n)
@@ -132,7 +132,7 @@ theorem liftMatrix_apply_of_not_mem_range_right (e : Fin 2 ↪ Fin n)
       have hij : e i ≠ j := fun h => hj ⟨i, h⟩
       simpa [j', hij] using liftMatrix_apply_image_complement e A i j'
   | inr i =>
-      simpa [j', Subtype.ext_iff] using liftMatrix_apply_complement e A i j'
+      convert liftMatrix_apply_complement e A i j' using 1 <;> simp [j', Subtype.ext_iff] <;> rfl
 
 @[simp] theorem embed_apply_of_not_mem_range (e : Fin 2 ↪ Fin n)
     (A : SpecialUnitaryGroup 2) {i : Fin n} (hi : i ∉ range e) (j : Fin n) :
@@ -241,6 +241,7 @@ def unitaryConjugate (V : Matrix.unitaryGroup (Fin 2) ℂ)
     constructor
     · have h := (Matrix.unitaryGroup (Fin 2) ℂ).mul_mem
         ((Matrix.unitaryGroup (Fin 2) ℂ).mul_mem V.property hA) V⁻¹.property
+      rw [← Unitary.star_eq_inv V, Unitary.coe_star] at h
       simpa only [Matrix.mem_unitaryGroup_iff, Matrix.star_eq_conjTranspose] using h
     · have hV := congrArg Matrix.det (Matrix.mem_unitaryGroup_iff.mp V.property)
       simpa only [Matrix.det_mul, Matrix.det_one, A.property.2, mul_one] using hV⟩
@@ -296,7 +297,8 @@ theorem noncentral_comap_of_diagonal
       ext i j
       by_cases hij : i = j
       · subst j
-        simpa only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq] using hf (e i)
+        simp only [Matrix.diagonal_apply_eq, Matrix.one_apply_eq]
+        exact hf (e i)
       · simp [hij]⟩
   let C : SpecialUnitaryGroup 2 := unitaryConjugate L rotation * rotation⁻¹
   have hcomm : embed e C = D * embed e rotation * D⁻¹ * (embed e rotation)⁻¹ := by

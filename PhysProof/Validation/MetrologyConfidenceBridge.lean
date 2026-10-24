@@ -183,9 +183,9 @@ theorem met_conf_s991_branch_endpoint_inversion_and_fringe_span_matches_derived 
     inversePhase (273 / 800) = Real.pi / 8 ∧
     detectorProbability (Real.pi / 8) - detectorProbability (-Real.pi / 8) = 123 / 400 := by
   have hneg : (-Real.pi / 8) ∈ phaseBranch := by
-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+    constructor <;> linarith [Real.pi_pos]
   have hpos : (Real.pi / 8) ∈ phaseBranch := by
-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+    constructor <;> linarith [Real.pi_pos]
   have hend := met_conf_s987_branch_injectivity_and_fringe_endpoints_matches_derived
   refine ⟨hneg, hpos, ?_, ?_, ?_⟩
   · rw [← hend.2.2.1]
@@ -204,7 +204,7 @@ theorem met_conf_s991_central_coverage_500_and_tail_bound_matches_derived :
       (fun s => (1 / 10 : ℝ) < |frequency 500 s - detectorProbability 0|) ≤ 1 / 20 ∧
     meanSquareError (detectorProbability 0) 16 (frequency 16) (detectorProbability 0) = 39 / 4096 := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+    constructor <;> linarith [Real.pi_pos]
   have hp0 : 0 ≤ detectorProbability 0 := by rw [central_calibration.1]; norm_num
   have hp1 : detectorProbability 0 ≤ 1 := by rw [central_calibration.1]; norm_num
   refine ⟨h0, ?_, ?_, ?_⟩
@@ -242,7 +242,7 @@ theorem met_conf_s995_thousand_trial_coverage_and_midpoint_fringe_matches_derive
     inversePhase (423 / 1600) = Real.pi / 24 ∧
     TestablePrediction.isConsistent (alpha := NagataSensitivityTest) := by
   have hpi24 : (Real.pi / 24) ∈ phaseBranch := by
-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+    constructor <;> linarith [Real.pi_pos]
   have hp_pi24 : detectorProbability (Real.pi / 24) = 423 / 1600 := by
     rw [nominal_fringe (Real.pi / 24),
         show 4 * (Real.pi / 24) = Real.pi / 6 by ring,
@@ -267,7 +267,7 @@ theorem met_conf_s999_negative_midpoint_branch_inversion_and_sample16_exclusion_
     (-Real.pi / 8) ∉ confidenceSet detectorProbability phaseBranch 16 (1 / 10) (1 / 100) sample16 ∧
     TestablePrediction.isConsistent (alpha := NagataVisibilityTest) := by
   have hneg24 : (-Real.pi / 24) ∈ phaseBranch := by
-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+    constructor <;> linarith [Real.pi_pos]
   have hp_neg24 : detectorProbability (-Real.pi / 24) = 177 / 1600 := by
     rw [nominal_fringe (-Real.pi / 24),
         show 4 * (-Real.pi / 24) = -(Real.pi / 6) by ring,
@@ -431,7 +431,7 @@ theorem met_conf_s1011_cov_5000_matches_derived :
 example : (19/20 : ℝ) ≤ eventMass (3/16) 500
     (fun s => (0 : ℝ) ∈ confidenceSet detectorProbability phaseBranch 500 (1/10) (1/100) s) := by
   have h0 : (0 : ℝ) ∈ phaseBranch := by
-    constructor <;> dsimp [phaseBranch] <;> linarith [Real.pi_pos]
+    constructor <;> linarith [Real.pi_pos]
   simpa only [central_calibration.1] using exact_model_coverage_500 0 h0
 
 example : inversePhase (3/16) = 0 := by norm_num [inversePhase]

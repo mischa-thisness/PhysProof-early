@@ -175,9 +175,8 @@ theorem ofLinearPMap_isSelfAdjoint {f : H →ₗ.[ℂ] H} (hd : Dense (f.domain 
     have hxfd : (↑x : H) ∈ f.adjoint.domain := by rw [hdomeq]; exact x.property
     have hfa := LinearPMap.adjoint_isFormalAdjoint hd ⟨↑x, hxfd⟩ ⟨v, hv⟩
     have hval : f.adjoint ⟨↑x, hxfd⟩ = f.toFun x := by
-      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property),
-        LinearPMap.toFun_eq_coe]
-      congr
+      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property)]
+      rfl
     rw [← hspec]
     show @inner ℂ H _ (↑x : H) (f.toFun ⟨v, hv⟩) = @inner ℂ H _ (f.toFun x) (↑v)
     rw [LinearPMap.toFun_eq_coe, ← hfa, hval]

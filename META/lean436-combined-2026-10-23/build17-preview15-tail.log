@@ -1,0 +1,60 @@
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean:124:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean:129:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [8057/8087] Ran PhysProof.Analysis.CoulombForm.Variational.Electrostatic:irArts
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean: imports `Mathlib.Analysis.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean: imports `Mathlib.Data.Fin.Tuple.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8058/8087] Replayed PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Calculus.LineDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Normed.Lp.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean:13:0: 'Mathlib.Data.Real.StarOrdered' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Star.Real
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean:21:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean:120:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8059/8087] Ran PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability:irArts
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Calculus.LineDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Analysis.Normed.Lp.MeasurableSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [8086/8087] Replayed PhysProof.Physics.Quantum.CoulombAction
+warning: PhysProof/Physics/Quantum/CoulombAction.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/Quantum/CoulombAction.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/Quantum/CoulombAction.lean:32:0: PhysProof.HydrogenForm.coulombAction (Z : ℝ) (φ : SchwartzMap Space ℂ) (x : Space) : ℂ
+info: PhysProof/Physics/Quantum/CoulombAction.lean:33:0: PhysProof.HydrogenForm.RealizesCoulomb (Z : ℝ) (T : UnboundedOperator ↥CoulombHilbert) : Prop
+⚠ [8087/8087] Ran PhysProof.Physics.Quantum.CoulombAction:irArts
+warning: PhysProof/Physics/Quantum/CoulombAction.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (8087 jobs).
