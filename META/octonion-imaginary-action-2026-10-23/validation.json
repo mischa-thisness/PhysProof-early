@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "investigation": "octonion-imaginary-action-2026-10-23",
+  "agent": "Codex octonion imaginary action worker",
+  "session_id": 1014,
+  "created_at": "2026-10-24T00:48:58.301417+00:00",
+  "base": "49e5d5ad80fba15a5c1fc8b685326c6282f23193",
+  "base_reason": "Parent reviewed the generation submission and explicitly authorized this dependent checkout for the next concrete fixed-vector construction.",
+  "dependency_task": "octonion-generation-2026-10-23",
+  "branch": "codex/octonion-imaginary-action-2026-10-23",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+    "sha256": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5"
+  },
+  "preserved_predecessor_sha256": {
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b"
+  },
+  "environment": {
+    "PHYSPROOF_SESSION_ID": "1014",
+    "PHYSPROOF_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private reflink copy; dependencies reused",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionImaginaryAction",
+    "exit_code": 0,
+    "jobs": 2362,
+    "leaf_seconds": 4.5,
+    "warnings": [],
+    "pure_kernel_guards": [
+      "PhysProof.Octonion.imaginaryAction",
+      "PhysProof.Octonion.imaginaryMatrix_det_eq_one",
+      "PhysProof.Octonion.imaginaryMatrix_det_sub_one_eq_zero",
+      "PhysProof.Octonion.exists_fixed_imaginary_coordinates",
+      "PhysProof.Octonion.exists_fixed_unit_imaginary",
+      "PhysProof.Octonion.exists_conjugate_fix_axisI"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.Octonion.imaginaryMatrix_det_eq_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Octonion.exists_fixed_unit_imaginary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Octonion.exists_conjugate_fix_axisI": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "grade": "local targeted build and project pure-kernel axiom guards; not clean external replay or canonical full build"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-imaginary-action/octonion-imaginary-build-01.log",
+      "sha256": "cf22037b32f6d71e8bd38e3a5dc4fcb6609ddcfbaeb66df293f68400ac8b6c44",
+      "bytes": 1153343,
+      "exit_code": 1
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-imaginary-action/octonion-imaginary-build-02.log",
+      "sha256": "8487bed806e121276e136692a56824dcb12f5f34bd0408365fbd53d8a2eb5160",
+      "bytes": 1149692,
+      "exit_code": 1
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-imaginary-action/octonion-imaginary-build-03.log",
+      "sha256": "7883ec73135d005109c8a8b5d87e8ee39c5550a9643ec94d1b3fd4d1c19faf9b",
+      "bytes": 1147595,
+      "exit_code": 0
+    }
+  ],
+  "scope": [
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+    "META/octonion-imaginary-action-2026-10-23"
+  ],
+  "existing_declarations": "unchanged",
+  "axioms_retired": 0,
+  "remaining": "The invariant quaternion subalgebra, setwise stabilizer classification and simplicity bridge remain unproved; no such premise is assumed."
+}
