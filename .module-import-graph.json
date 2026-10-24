@@ -1,16 +1,24 @@
 {
-  "generated": "2026-10-24T01:45:47.813811+00:00",
+  "generated": "2026-10-24T02:53:17.171277+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
     "PhysProof.Algebra.LieGroup.EuclideanSpin",
+    "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
     "PhysProof.Algebra.LieGroup.MatrixLieGroup",
     "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
     "PhysProof.Algebra.LieGroup.OctonionAutomorphismConnected",
     "PhysProof.Algebra.LieGroup.OctonionAutomorphismGeneration",
     "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
     "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple",
     "PhysProof.Algebra.LieGroup.OctonionImaginaryAction",
+    "PhysProof.Algebra.LieGroup.OctonionInvariantQuaternion",
+    "PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements",
+    "PhysProof.Algebra.LieGroup.OctonionQuaternionCommutator",
+    "PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy",
+    "PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter",
+    "PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup",
     "PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer",
     "PhysProof.Algebra.LieGroup.Representations",
     "PhysProof.Algebra.LieGroup.SOConnectivity",
@@ -393,7 +401,10 @@
     "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
     "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
     "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
     "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction",
     "PhysProof.Foundations.Pregeometry.ReggeCalculus",
     "PhysProof.Foundations.Pregeometry.SpinNetwork",
     "PhysProof.Foundations.Pregeometry.SpinfoamModel",
@@ -635,15 +646,24 @@
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
     "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
     "PhysProof.Physics.QFT.FreeField.PauliJordan",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation",
     "PhysProof.Physics.QFT.FreeField.PauliJordanInitialData",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy",
+    "PhysProof.Physics.QFT.FreeField.PauliJordanLocalizedEnergy",
     "PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution",
     "PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing",
     "PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation",
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
@@ -952,6 +972,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
+      "to": "PhysProof.Algebra.LieGroup.SOConnectivity"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
+      "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
       "to": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected"
     },
@@ -976,8 +1004,44 @@
       "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphism"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple",
+      "to": "PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.OctonionImaginaryAction",
       "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphismGeneration"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionInvariantQuaternion",
+      "to": "PhysProof.Algebra.LieGroup.OctonionImaginaryAction"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements",
+      "to": "PhysProof.Algebra.LieGroup.OctonionInvariantQuaternion"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements",
+      "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionQuaternionCommutator",
+      "to": "PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy",
+      "to": "PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter",
+      "to": "PhysProof.Algebra.LieGroup.OctonionQuaternionCommutator"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup",
+      "to": "PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup",
+      "to": "PhysProof.Algebra.LieGroup.OctonionQuaternionConjugacy"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer",
@@ -3936,8 +4000,20 @@
       "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw"
     },
     {
+      "from": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+      "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+    },
+    {
       "from": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
       "to": "PhysProof.Foundations.Pregeometry.PoissonSpatial"
+    },
+    {
+      "from": "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+      "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+    },
+    {
+      "from": "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction",
+      "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace"
     },
     {
       "from": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
@@ -5968,6 +6044,10 @@
       "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
       "to": "PhysProof.Physics.QFT.Axioms.PoincareGroup"
     },
@@ -5996,8 +6076,32 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalizedEnergy"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.PauliJordanInitialData",
       "to": "PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalizedEnergy",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution",
@@ -6022,6 +6126,18 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
       "to": "PhysProof.Physics.QFT.FreeField.PoincareActionLaw"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+      "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+      "to": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -9085,29 +9201,29 @@
     }
   ],
   "stats": {
-    "node_count": 919,
-    "edge_count": 2040,
-    "external_count": 511,
-    "total_bytes": 30251164,
-    "avg_bytes_per_module": 32917.5,
+    "node_count": 939,
+    "edge_count": 2064,
+    "external_count": 523,
+    "total_bytes": 30480602,
+    "avg_bytes_per_module": 32460.7,
     "root_count": 157,
     "leaf_count": 58,
     "max_fan_in": 345,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 29,
+      "Algebra": 37,
       "Analysis": 151,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 233,
+      "Foundations": 236,
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 248,
+      "Physics": 257,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -9442,8 +9558,7 @@
     ]
   },
   "roots": [
-    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
-    "PhysProof.Algebra.LieGroup.OctonionImaginaryAction",
+    "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Measure.Cylindrical",
@@ -9504,7 +9619,7 @@
     "PhysProof.Foundations.Metatheory.TaoMath2",
     "PhysProof.Foundations.Metatheory.TegmarkIPAM",
     "PhysProof.Foundations.Metatheory.TheoPhysEvalGemini",
-    "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
     "PhysProof.Foundations.Pregeometry.Triangle",
     "PhysProof.Foundations.Probability.MartinLofRandomness",
     "PhysProof.Foundations.ProofEconomy.LiveRoad",
@@ -9554,7 +9669,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
-    "PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",

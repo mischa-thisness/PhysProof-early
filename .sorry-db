@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T19:41:29.845045",
+  "generated": "2026-10-23T20:52:19.346869",
   "stats": {
     "total": 9,
     "open": 8,
@@ -49325,6 +49325,23 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+      "id": "finite_spatial_poisson_laplace",
+      "label": "Finite Spatial Poisson Laplace Functional",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "The constructed random finite counting measure has the Poisson Laplace functional.",
+      "relevance": "Supplies measurable-mark transforms needed for finite-volume consistency.",
+      "diffRationale": "Establishes genuine sample integrability and Giry measurability before averaging.",
+      "ref": "Mathlib independence integration and Giry measurable lintegral",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Integration.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
       "id": "poisson_spatial_regional_law",
       "label": "Poisson Subregion Distribution",
@@ -49337,6 +49354,40 @@
       "diffRationale": "Computes characteristic functions with explicit integrability and uses uniqueness.",
       "ref": "Mathlib Measure.ext_of_charFun and iIndepFun.charFun_map_fun_finset_sum_eq_prod",
       "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/CharacteristicFunction.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+      "id": "finite_spatial_poisson_noncollision",
+      "label": "Finite Spatial Poisson Noncollision",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Atomless placement makes the constructed finite Poisson sample almost surely simple.",
+      "relevance": "Proves distinct retained positions without changing the sampling model.",
+      "diffRationale": "Combines measurable-diagonal Fubini with independent pairs and countable null unions.",
+      "ref": "Mathlib MeasurableEq, NoAtoms, and product measures",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Prod.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+      "id": "finite_spatial_poisson_restriction",
+      "label": "Finite Spatial Poisson Restriction Law",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Restricting the actual random finite measure gives the normalized regional Poisson law.",
+      "relevance": "Establishes finite-region consistency of the constructed spatial law.",
+      "diffRationale": "Proves Giry law determination and finite disjoint refinement before comparing laws.",
+      "ref": "Mathlib projective-limit uniqueness and Giry measurable evaluations",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Constructions/Projective.html",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -56521,6 +56572,41 @@
           "type": "paper"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+      "id": "poisson_minkowski_covariance",
+      "label": "Poisson window Lorentz covariance",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "finite_spatial_poisson_restriction"
+      ],
+      "desc": "The finite counting-measure law transports between Lorentz-related spacetime windows.",
+      "relevance": "Connects Poisson laws to four-volume and proper orthochronous Lorentz transformations.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "id": "poisson_minkowski_locally_finite",
+      "label": "Locally Finite Minkowski Poisson Sampling",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_covariance"
+      ],
+      "desc": "Independent finite-volume shell samples form a measurable locally finite counting measure.",
+      "relevance": "Constructs an infinite-volume random measure with the actual compact-region intensity.",
+      "diffRationale": "Proves a disjoint geometric partition, pointwise local finiteness and integrability.",
+      "ref": "Mathlib infinitePi and locally finite measures",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProductMeasure.html",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
