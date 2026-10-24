@@ -1,0 +1,68 @@
+[
+  {
+    "line": 511,
+    "column": 58,
+    "kind": "direct",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:511:58: unsolved goals\nh : Type\ninst\u271d\u00b2 : NormedAddCommGroup h\ninst\u271d\u00b9 : InnerProductSpace \u2102 h\ninst\u271d : CompleteSpace h\nc : \u2102\na b k : h\n\u22a2 inner \u2102 (c \u2022 (oneP a - oneP b) - oneP k) (c \u2022 (oneP a - oneP b) - oneP k) =\n    (starRingEnd \u2102) c * (c * (inner \u2102 a a - inner \u2102 a b) - c * (inner \u2102 b a - inner \u2102 b b)) -\n        (starRingEnd \u2102) c * (inner \u2102 a k - inner \u2102 b k) -\n      (c * (inner \u2102 k a - inner \u2102 k b) - inner \u2102 k k)"
+  },
+  {
+    "line": 1049,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1049:0: norm_oneP_quot contains sorry"
+  },
+  {
+    "line": 1050,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1050:0: stone_oneParticle contains sorry"
+  },
+  {
+    "line": 1051,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1051:0: pre_s919_free_scalar_axioms_inconsistent contains sorry"
+  },
+  {
+    "line": 1052,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1052:0: repaired_oneParticle_energy_ge contains sorry"
+  },
+  {
+    "line": 1053,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1053:0: repaired_oneParticle_energy_pos contains sorry"
+  },
+  {
+    "line": 1055,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1055:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.norm_oneP_quot' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1056,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1056:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1057,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1057:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1058,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1058:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+    "line": 1059,
+    "column": 0,
+    "kind": "guard cascade",
+    "message": "error: PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean:1059:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\nSome required targets logged failures:\n- PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect"
+  }
+]
