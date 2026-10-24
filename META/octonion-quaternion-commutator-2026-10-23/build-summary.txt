@@ -1,0 +1,19 @@
+ℹ [2834/2834] Built PhysProof.Algebra.LieGroup.OctonionQuaternionCommutator (26s)
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:99:0: PhysProof.Octonion.realIQuaternion (c s : ℝ) : ℍ
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:299:0: PhysProof.Octonion.centralizer_quaternionFixer_action (g : Aut)
+  (hg : ∀ (q : UnitQuaternion), Commute g (unitQuaternionAut q)) :
+  ∃ q, ∀ (a b : ℍ), (equiv g) (a, b) = (star ↑q * a * ↑q, b * ↑q)
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:300:0: PhysProof.Octonion.cube_eq_one_of_fixI_commute_fixers (g : Aut) (hI : (equiv g) axisI = axisI)
+  (hg : ∀ (q : UnitQuaternion), Commute g (unitQuaternionAut q))
+  (hp : ∀ (q : UnitQuaternion), Commute (quaternionExchangeAut * g * quaternionExchangeAut⁻¹) (unitQuaternionAut q)) :
+  g ^ 3 = 1
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:301:0: PhysProof.Octonion.quaternion_commutator_mem_inter (N : Subgroup Aut) [N.Normal] (g : Aut) (hg : g ∈ N)
+  (hH : ∀ (x : Space), ((equiv g) x).2 = 0 ↔ x.2 = 0) (h : Aut) (hh : h ∈ quaternionSubalgebraFixer) :
+  ⁅g, h⁆ ∈ N ⊓ quaternionSubalgebraFixer
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:302:0: PhysProof.Octonion.joined_quaternion_commutator (N : Subgroup Aut) [N.Normal] (g : Aut) (hg : g ∈ N)
+  (hH : ∀ (x : Space), ((equiv g) x).2 = 0 ↔ x.2 = 0) (h : ↥quaternionSubalgebraFixer) : Joined 1 ⟨⁅g, ↑h⁆, ⋯⟩
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:303:0: PhysProof.Octonion.exists_joined_ne_one_quaternion_inter (N : Subgroup Aut) [N.Normal] [ConnectedSpace ↥N]
+  (hN : N ≠ ⊥) : ∃ k, k ≠ 1 ∧ Joined 1 k
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:345:0: 'PhysProof.Octonion.cube_eq_one_of_fixI_commute_fixers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean:346:0: 'PhysProof.Octonion.exists_joined_ne_one_quaternion_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2834 jobs).
