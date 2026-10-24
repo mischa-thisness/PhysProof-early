@@ -1,0 +1,9 @@
+ℹ [2362/2362] Built PhysProof.Algebra.LieGroup.OctonionImaginaryAction (4.5s)
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:217:0: PhysProof.Octonion.imaginaryAction (g : Aut) : ImaginaryCoordinates ≃ₗᵢ[ℝ] ImaginaryCoordinates
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:218:0: PhysProof.Octonion.imaginaryMatrix_det_eq_one (g : Aut) : (imaginaryMatrix g).det = 1
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:219:0: PhysProof.Octonion.exists_fixed_unit_imaginary (g : Aut) : ∃ x, x.1.re = 0 ∧ normSq x = 1 ∧ (equiv g) x = x
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:220:0: PhysProof.Octonion.exists_conjugate_fix_axisI (g : Aut) : ∃ a, (equiv (a * g * a⁻¹)) axisI = axisI
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:238:0: 'PhysProof.Octonion.imaginaryMatrix_det_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:239:0: 'PhysProof.Octonion.exists_fixed_unit_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean:240:0: 'PhysProof.Octonion.exists_conjugate_fix_axisI' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2362 jobs).
