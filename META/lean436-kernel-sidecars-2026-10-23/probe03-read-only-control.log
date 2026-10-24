@@ -1,0 +1,38 @@
+python3: can't open file '/home/mischa/.codex/worktrees/lean436-kernel-sidecars/proofwidgets-probe03/read-only-control/rebuild/scripts/build-status.py': [Errno 2] No such file or directory
+✔ [0/6] Ran job computation
+✔ [1/6] Ran widgetPackageJson
+✖ [2/6] Replaying proofwidgets/widgetPackageLock
+trace: /Users/wjn/ProofWidgets4/widget> npm install
+trace: stdout:
+added 6 packages, and audited 364 packages in 5s
+
+67 packages are looking for funding
+  run `npm fund` for details
+
+10 vulnerabilities (4 moderate, 6 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+trace: stderr:
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+error: read-only file system (error code: 30)
+  file: /home/mischa/.codex/worktrees/lean436-kernel-sidecars/proofwidgets-probe03/read-only-control/rebuild/.lake/packages/proofwidgets/widget/package-lock.json.hash
+✔ [3/6] Ran widgetJsSrcs
+✔ [4/6] Ran widgetRollupConfig
+✔ [5/6] Ran widgetTsconfig
+✔ [6/6] Ran proofwidgets/widgetJsAll
+Some required targets logged failures:
+- proofwidgets/widgetPackageLock
+error: build failed
+python3: can't open file '/home/mischa/.codex/worktrees/lean436-kernel-sidecars/proofwidgets-probe03/read-only-control/rebuild/scripts/build-status.py': [Errno 2] No such file or directory

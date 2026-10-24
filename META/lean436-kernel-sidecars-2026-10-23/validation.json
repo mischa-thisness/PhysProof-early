@@ -1,0 +1,38 @@
+{
+  "task": "lean436-kernel-sidecars-2026-10-23",
+  "author": "Codex kernel sidecar worker",
+  "agent_path": "/root/kernel_semantics/kernel_sidecar_fix",
+  "base": "5f91241f9d0a57df30a5faef747b3d055d30cff5",
+  "handoff_base": "3eb832acb31a75649c4d15cae6faa6b2e329dc0a",
+  "recorded_at": "2026-10-24T01:57:55.979479+00:00",
+  "commands": [
+    {
+      "command": "python3 tests/test-verify-kernels.py",
+      "exit": 0,
+      "tests": 33,
+      "log": "kernel-tests.log"
+    },
+    {
+      "command": "python3 tests/test-repository-maintenance.py",
+      "exit": 0,
+      "tests": 17,
+      "log": "maintenance-tests.log"
+    },
+    {
+      "command": "python3 -m py_compile scripts/verify-kernels.py tests/test-verify-kernels.py META/lean436-kernel-sidecars-2026-10-23/probe-proofwidgets.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 META/lean436-kernel-sidecars-2026-10-23/probe-proofwidgets.py --package-source /home/mischa/.codex/worktrees/lean436-combined/PhysProof/.lake/packages/proofwidgets --output /home/mischa/.codex/worktrees/lean436-kernel-sidecars/proofwidgets-probe03",
+      "exit": 0,
+      "receipt": "proofwidgets-receipt.json"
+    }
+  ],
+  "scope": "Tooling repair, sandbox controls, pinned ProofWidgets target replay. Full selected theorem certification remains pending coordinator retry.",
+  "files": {
+    "scripts/verify-kernels.py": "b9528af66b3f48188242a840e4cfc9121556e80a2eaed9896fb66adbd59c74c9",
+    "tests/test-verify-kernels.py": "2b090b6211a559bd979da47db7916f7f2e63f3edb3cc071dc53b31bb269b0995",
+    "docs/REPRODUCIBILITY.md": "dfaf1b1a3154a32c7e2864940c66596a0d0f5a48294dbde9377c1ee4fa60373c",
+    "META/lean436-kernel-sidecars-2026-10-23/probe-proofwidgets.py": "64d4dc07ddd32ce7fa2e523314625e380028411f7b89f17eb016dcbd99a328de"
+  }
+}

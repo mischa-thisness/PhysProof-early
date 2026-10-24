@@ -107,7 +107,18 @@ recorded `--packages` mapping from each verified pinned revision to its copied
 source directory, so it does not need copied Git metadata or network access.
 The original manifest bytes are preserved. The sandbox disables
 network access and the artifact cache, gives the build two Lean threads by default, mounts
-source files read-only and permits writes only to fresh `.lake` directories.
+source files read-only and permits writes to fresh `.lake` directories. One
+reviewed exception is ProofWidgets revision
+`17137fad38a2cc782ff00b323a13c3a991d085ab`'s
+`widget/package-lock.json.hash`: Lake computes this adjacent hash even when the
+tracked lockfile and its tracked trace are current. The runner creates an empty
+hash file and makes only that file writable during rebuilding. Its parent,
+lockfile and trace stay read-only; no previous hash is reused. A changed pin,
+source/hash collision or symlink path fails closed. The receipt records the
+mapping, source/trace hashes, initial empty hash and generated hash. The hash
+becomes read-only for export and must remain unchanged afterward. Tracked trace
+logs can replay historical npm output; that output alone does not show npm ran
+in this verification. A stale trace requiring a source rewrite still fails.
 This rebuilds the selected modules' complete import closure, which can be much
 larger than the named theorem closure. Mathlib-heavy selections can take a long
 time; a timeout fails instead of falling back to cached artifacts.
