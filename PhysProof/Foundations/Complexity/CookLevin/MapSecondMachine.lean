@@ -70,6 +70,9 @@ def machine : Machine where
   initial := (M.initial, none)
   code := code M
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine cfg
+
 theorem startStep (bits : List Bool) :
     TM2.step (code M) (cfg M (some (.inr 0)) (fun _ => []) bits [] []) =
       some (cfg M (some (.inr 1)) (fun _ => []) bits [] [false]) := by
@@ -154,7 +157,7 @@ theorem transferInput (word saved : List Bool) :
   have hfirst : Trace (TM2.step (code M)) (word.length + 1)
       (cfg M (some (.inr 3)) (fun _ => []) word saved [])
       (cfg M (some (.inr 4)) (fun _ => []) [] saved word.reverse) := by
-    convert first using 1
+    convert first using 1 <;> try rfl
     apply cfg_ext <;> try rfl
     funext k
     cases k with
@@ -166,7 +169,7 @@ theorem transferInput (word saved : List Bool) :
   have hsecond : Trace (TM2.step (code M)) (word.length + 1)
       (cfg M (some (.inr 4)) (fun _ => []) [] saved word.reverse)
       (cfg M (some (.inl M.main)) (M.initialCfg word).stk [] saved []) := by
-    convert second using 1
+    convert second using 1 <;> try rfl
     · simp [cfg, extras]
     · apply cfg_ext <;> try rfl
       funext k
@@ -199,7 +202,7 @@ theorem transferOutput (output saved : List Bool) :
   have hfirst : Trace (TM2.step (code M)) (output.length + 1)
       (cfg M (some (.inr 5)) (M.finalCfg output).stk [] saved [])
       (cfg M (some (.inr 6)) (fun _ => []) [] saved output.reverse) := by
-    convert first using 1
+    convert first using 1 <;> try rfl
     · simp [cfg, Machine.finalCfg, Machine.single]
     · apply cfg_ext <;> try rfl
       funext k
@@ -219,7 +222,7 @@ theorem transferOutput (output saved : List Bool) :
   have hsecond : Trace (TM2.step (code M)) (output.length + 1)
       (cfg M (some (.inr 6)) (fun _ => []) [] saved output.reverse)
       (cfg M (some (.inr 7)) (fun _ => []) output saved []) := by
-    convert second using 1
+    convert second using 1 <;> try rfl
     · simp [cfg, extras]
     · apply cfg_ext <;> try rfl
       funext k
@@ -233,7 +236,7 @@ theorem transferOutput (output saved : List Bool) :
   have hthird : Trace (TM2.step (code M)) (saved.length + 1)
       (cfg M (some (.inr 7)) (fun _ => []) output saved [])
       (cfg M none (fun _ => []) (saved.reverse ++ output) [] []) := by
-    convert third using 1
+    convert third using 1 <;> try rfl
     apply cfg_ext <;> try rfl
     funext k
     cases k with
@@ -249,7 +252,7 @@ theorem initialCfg_eq (bits : List Bool) :
   cases k with
   | inl k => simp [Machine.initialCfg, Machine.single, machine, cfg, MachineEmbedding.tapes]
   | inr k => fin_cases k <;>
-      simp [Machine.initialCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes] <;> exact List.map_id bits
+      simp [Machine.initialCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes]
 
 theorem finalCfg_eq (bits : List Bool) :
     (machine M).finalCfg bits = cfg M none (fun _ => []) bits [] [] := by
@@ -258,7 +261,7 @@ theorem finalCfg_eq (bits : List Bool) :
   cases k with
   | inl k => simp [Machine.finalCfg, Machine.single, machine, cfg, MachineEmbedding.tapes]
   | inr k => fin_cases k <;>
-      simp [Machine.finalCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes] <;> exact List.map_id bits
+      simp [Machine.finalCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes]
 
 /-- The exact overhead depends on both the source input and its actual output.
 The first framed word is retained byte-for-byte, including all false bits. -/
@@ -278,10 +281,10 @@ theorem run {n : ℕ} {word output : List Bool}
     simp [saved]
   rw [taken] at take
   have all := Trace.cons (startStep M (pairBits (question, word)))
-    (by simpa only [pairBits, List.append_assoc] using
+    (by simpa only [pairBits, List.append_assoc, show natBits 0 = [false] from rfl] using
       header.trans (take.trans (input.trans (source.trans outputTrace))))
   rw [initialCfg_eq, finalCfg_eq]
-  convert all using 1
+  convert all using 1 <;> try rfl
   · simp [saved, natBits]; omega
   · simp [saved, pairBits, List.append_assoc]
 
