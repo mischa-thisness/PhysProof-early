@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-10-24T03:40:56.046001+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "fock-poincare-strong-continuity-2026-10-23",
+  "base_commit": "48562cdca6731656a387d843a68b9c77c78e9522",
+  "dependency_task": "fock-antiunitary-poincare-2026-10-23",
+  "dependency_reason": "Reviewed exact predecessor supplies the explicit actual Lorentz/phase Poincare operators, group laws and compact-bump nonidentity control. This leaf proves their strong continuity.",
+  "branch": "codex/fock-poincare-strong-continuity-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-poincare-strong-continuity-2026-10-23",
+  "module": "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+  "source_sha256": "8fa5f312a84a4550d47d0fa3b2feec4dd8bca895a6fc6a151aff1b57cf6efa31",
+  "source_lines": 233,
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=fock-poincare-strong-continuity-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-04.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity",
+  "exit_code": 0,
+  "jobs": 8349,
+  "new_module_seconds": 25,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/ContinuousCompMeasurePreserving.lean": "7fbd567b4d4a5bfd8c93534ea1040af47ff8a0608a3a03fd5358ef6210e97e8e",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Matrix.lean": "7bac71c72cc08f53da3672ef89f2812818e15085063bb09e253b1c3478ded306",
+    ".lake/packages/mathlib/Mathlib/Topology/EMetricSpace/Lipschitz.lean": "7ffb65dbde066d445090598d454f2694d93603a6f72c7c87372bad3fdcc40411"
+  },
+  "raw_log_path": "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-04.log",
+  "raw_log_sha256": "6b5656512ed8509e5449d851610ae71053eea428d96f4ac43817ce6e96a436d2",
+  "compact_diagnostics": "META/fock-poincare-strong-continuity-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 14,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "continuous_lorentzPullback",
+    "continuous_poincare",
+    "continuous_moved_vector_control"
+  ],
+  "olean_sha256": "de16386ade1cf8a953e2b8a7c0562ec84f200866ac501d4ff1dd113cc3f37a0e",
+  "cache_reuse": "Private writable reflink from the validated fixed Poincare worktree .lake; dependencies replayed unchanged, only new leaf compiled.",
+  "worktree_creation": "Normal isolated Git worktree at a confirmed-absent non-/tmp path, reviewed exact dependency base, atomic exact-path claim.",
+  "warnings": [
+    "No new-leaf warnings, admissions, new axioms, options or heartbeat increases; dependency warnings replayed unchanged."
+  ],
+  "limits": [
+    "Targeted incremental wrapper validation, not full-project build or independent kernel replay.",
+    "Explicit public Poincare family only; equality with private historical ScalarField representation remains source-inspected, not proved.",
+    "No CPT witness packaging, generic reconstruction, Jost/Borchers/OS claim or axiom retirement.",
+    "No canonical lifecycle, emission, root import, main integration or publication."
+  ]
+}

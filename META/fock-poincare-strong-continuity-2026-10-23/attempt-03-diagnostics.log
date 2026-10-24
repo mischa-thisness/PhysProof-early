@@ -1,0 +1,21 @@
+✖ [8349/8349] Building PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity (46s)
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:127:8: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:217:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_poincareOneParticle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:218:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_poincare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:222:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:223:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_moved_vector_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:225:0: continuous_poincare : ∀ (m : ℝ) (hm : 0 < m) (x : ScalarFockSpace m hm), Continuous fun g ↦ (poincare m hm g) x
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:226:0: 'PhysProof.FockAntiunitary.continuous_lorentzPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:227:0: 'PhysProof.FockAntiunitary.continuous_poincare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:228:0: 'PhysProof.FockAntiunitary.continuous_moved_vector_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity
+error: build failed
