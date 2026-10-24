@@ -1,0 +1,38 @@
+{
+  "task": "mass-shell-conjugation-2026-10-23",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "recorded_at": "2026-10-24T02:43:24.704422+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "422eebd910aed5b89de30dd4560bbeeb9d9b30647ea9becc0e20869aac43722c",
+      "source_snapshot_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-01.lean",
+      "raw_log_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-01.log",
+      "raw_log_sha256": "df0216abbd91b327727589b2181c36afba485e751c18b973e3a2d0497f432bc3",
+      "exit_code": 1,
+      "compact_diagnostics": "META/mass-shell-conjugation-2026-10-23/attempt-01-diagnostics.log",
+      "outcome": "Initial check failed on missing OneParticleSpace function coercions, inner-product type elaboration, involution rewriting and control elaboration timeout; guards rejected generated sorryAx."
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "7961ffb87a36a352b79068de0c76bcb0b4d3c83569ff123a9a5122a2a5b9c508",
+      "source_snapshot_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-02.lean",
+      "raw_log_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-02.log",
+      "raw_log_sha256": "022a94371d420a8cfd961073522a148a00b7fdca65b56f502a4b35efb9e029d9",
+      "exit_code": 1,
+      "compact_diagnostics": "META/mass-shell-conjugation-2026-10-23/attempt-02-diagnostics.log",
+      "outcome": "Explicit Lp ascriptions still did not expose a function coercion; control elaboration also timed out. No successful closure inferred from failed-declaration diagnostics."
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+      "source_snapshot_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-03.lean",
+      "raw_log_path": "/home/mischa/.codex/mass-shell-conjugation-attempts/attempt-03.log",
+      "raw_log_sha256": "d2f9af4e115a174dbfeec3d07bed8a2bd3f0dca3e9c8b3e5e3bcd73ff78a06a5",
+      "exit_code": 0,
+      "compact_diagnostics": "META/mass-shell-conjugation-2026-10-23/build-success.log",
+      "outcome": "Local instance exposing exactly the existing Lp representative fixed elaboration; all declarations, 13 guards and three printed standard-only closures passed."
+    }
+  ]
+}
