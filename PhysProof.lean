@@ -868,6 +868,10 @@ import PhysProof.Foundations.Metatheory.SchmidhuberCompiled
 import PhysProof.Foundations.Metatheory.TheoPhysEvalGemini
 import PhysProof.Validation.TheoPhysEvalClaudeTest
 import PhysProof.Interactive.Explore
+import PhysProof.Algebra.LieGroup.EuclideanSpinConjugation
+import PhysProof.Physics.QFT.FreeField.MassShellConjugation
+import PhysProof.Physics.QFT.FreeField.FockAntiunitary
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
