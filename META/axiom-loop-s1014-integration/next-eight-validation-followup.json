@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-24T01:45:46.887387+00:00",
+  "source_commit": "d81a9e42a01db9c4878697c8485828fe4de8ec6e",
+  "full_jobs": 9245,
+  "root_linters": {
+    "errors": 0,
+    "declarations": 29496,
+    "generated": 27403,
+    "linters": 6
+  },
+  "added_sources": [
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean"
+  ],
+  "named_pure_kernel_guards": 62,
+  "new_source_warnings": [],
+  "scoped_detector_findings": 0,
+  "prior_source_axioms": 104,
+  "original_source_preservation": "All preexisting PhysProof/*.lean files unchanged; root only adds eight imports. Comment/string-aware source census identities equal the prior104-row ledger.",
+  "dashboard_validation": "No UI source changed since normal build, required smoke and full extended v2 render passed. Fresh927-module Atlas and canonical release remain separate.",
+  "independent_clean_replay": false,
+  "publication": "This is a private full-build candidate; canonical919-module lifecycle release is still in progress. New source not landed or published."
+}
