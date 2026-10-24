@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-24T02:49:03.310919+00:00",
+  "source_commit": "fbe1f2c7511074e41c0fd372aac84e7ffc9342e2",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/journal-quality.py",
+        "--content-gate",
+        "JOURNAL/session-1015.md"
+      ],
+      "exit_code": 0,
+      "output": "Journal content gate: no mechanical content defects detected\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/smoke-session-svg.py",
+        "JOURNAL/session-1015.svg",
+        "--strict",
+        "--require-twin",
+        "--require-sketch"
+      ],
+      "exit_code": 0,
+      "output": "smoke-session-svg: 1 SVG(s) clean\n"
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/smoke-session-svg.py",
+        "JOURNAL/session-1015.mobile.svg",
+        "--strict",
+        "--require-sketch"
+      ],
+      "exit_code": 0,
+      "output": "smoke-session-svg: 1 SVG(s) clean\n"
+    }
+  ],
+  "continuity_records": [
+    "JOURNAL/continuity/9f91c97f-abfc-4979-a1d3-b2eb1f79901b.json",
+    "JOURNAL/continuity/52c1cfd9-3635-4cf6-ab47-ab6f9b0ab052.json",
+    "JOURNAL/continuity/8c97753a-64e9-4ab2-8aa2-318f14cd1db0.json",
+    "JOURNAL/continuity/19ae5260-81c7-42cb-b48f-a1752afe1376.json"
+  ],
+  "visual_inspection": "Both rsvg-convert PNG renders inspected; readable, unclipped, mathematics matches finite-propagation theorem. Desktop and mobile each strict smoke clean.",
+  "earlier_authoring_repairs": "Journal initially lacked required plain-language heading and own-line confidence; both corrected before committing. System Python has no cairosvg; installed rsvg-convert rendered both successfully.",
+  "files": {
+    "JOURNAL/session-1015.md": "29c183182658d4a723b61f9e6bbbe852cd722f568f0e7800ce613836779597c4",
+    "JOURNAL/session-1015.svg": "d3f9659e245e2fa41354f464f0457b44a53786151efb43214f2c0d2b97afff58",
+    "JOURNAL/session-1015.mobile.svg": "0d47569ee434361b20029b4be64ba3b9d9d96d2952b68a5c44f54e5de70e5ac8",
+    "JOURNAL/continuity/9f91c97f-abfc-4979-a1d3-b2eb1f79901b.json": "8d68273b60f1d5cc751ca9374d9c44f631f11ce95ad0143a982f0e7252a47f8d",
+    "JOURNAL/continuity/52c1cfd9-3635-4cf6-ab47-ab6f9b0ab052.json": "9517d5795431223b340468d188656b70c98d4cac03906658f079f5a4014bf767",
+    "JOURNAL/continuity/8c97753a-64e9-4ab2-8aa2-318f14cd1db0.json": "ea32ad70e79184f42fe19c19eba20decdd8a02bb357dd50e23aabe8cee385506",
+    "JOURNAL/continuity/19ae5260-81c7-42cb-b48f-a1752afe1376.json": "8dc6ba59219730a307a19592a9a0ff0beea52b41d4538aab1565aec60febc7b7"
+  }
+}
