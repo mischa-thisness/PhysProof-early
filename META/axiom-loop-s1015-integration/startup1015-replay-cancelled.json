@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-24T02:29:49.824002+00:00",
+  "source_commit": "14d68d617d65292b80419f59101f86fe93489347",
+  "session": 1015,
+  "processes": [
+    {
+      "pid": 1472359,
+      "ppid": 1273,
+      "pgid": 1472359,
+      "sid": 1472359,
+      "starttime": "60490954",
+      "command": "bash scripts/envcheck.sh "
+    },
+    {
+      "pid": 1472648,
+      "ppid": 1472359,
+      "pgid": 1472359,
+      "sid": 1472359,
+      "starttime": "60491140",
+      "command": "bash scripts/envcheck.sh "
+    },
+    {
+      "pid": 1472649,
+      "ppid": 1472648,
+      "pgid": 1472649,
+      "sid": 1472359,
+      "starttime": "60491140",
+      "command": "timeout -k 30 900 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof "
+    },
+    {
+      "pid": 1472650,
+      "ppid": 1472649,
+      "pgid": 1472649,
+      "sid": 1472359,
+      "starttime": "60491141",
+      "command": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof "
+    },
+    {
+      "pid": 1472781,
+      "ppid": 1472650,
+      "pgid": 1472649,
+      "sid": 1472359,
+      "starttime": "60491276",
+      "command": ".lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof "
+    }
+  ],
+  "reason": "Normal startup automatically launched a second900-second replay of unchanged919-module source after the prior frozen1800-second attempt timed out. Cancelled only this owned detached replay before source transition to avoid a mixed-artifact run and free resources.",
+  "action": "SIGTERM to verified own process groups1472359 and1472649; all listed processes exited or zombie.",
+  "result": "CANCELLED; no independent verification result.",
+  "prior_cache_sha256": "f18c51e4b7ccf5768b6738d87be6d30d48a047f275b32be8c5d1ba0ad2de2676",
+  "prior_cache_unchanged": true,
+  "prior_cache_scope": "Historical2026-10-17 762-module receipt, not current evidence.",
+  "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/startup1015-replay-cancelled.log",
+  "log_sha256": "44a2fa57f353212afbed2f93c267511fdb0d56f8b4ccc7447f593a7dacefac67",
+  "foreign_processes_touched": false
+}
