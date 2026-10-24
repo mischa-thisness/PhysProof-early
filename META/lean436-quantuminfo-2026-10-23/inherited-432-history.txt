@@ -1,0 +1,20 @@
+38b8b753fe860adff08b7a22e5fdcd1230594c49 G 4.32: fork reaches the DESTINATION toolchain -- PhysProof's closure green on v4.32.2
+f970ef4fb77b6952bde4d6711ebfc1979383ea22 G 4.31: SSA.lean GREEN -- PhysProof's whole import closure now builds on v4.31.0
+dbcd46de3d268f0ab52ea038f9b564083f359f2b G 4.31: correct the record -- SteinsLemma WIP was swept into b2bc153 by a broad 'git add -A', contrary to the stated intent to leave it unstaged. Nothing lost; provenance misattributed. Flagged, not rewritten.
+41d63c2b3be7fc7710cc4660e605719643aedd62 G 4.31: correct a stale doc claim -- Schatten is fixed; SSA is the remaining file
+e17d0d89cc6fc7e7543aeaf32ddbdfb4e769a1d3 G 4.31: add START HERE resume note -- SSA's 27 errors enumerated, patterns and traps up front, and the post-SSA re-pin steps
+0ac4d6f8c7c34cfce1e235eb274934757b446707 G 4.31: SSA.lean 40 -> 27 via a root-cause synthInstance budget bump
+b65b4dc06aec2cbe5a793b40fbabcf123235f9b9 G 4.31: Dual.lean and VonNeumann.lean green (5 convert artifacts)
+850652929e5d286d89e2aac60634e136be790bd1 G 4.31: Unitary, Unbundled, Bundled, CPTP all green
+5ec1a3bdb515d5c794d7bde7184e7b1fc8134a92 G 4.31: MState.lean GREEN (13 -> 0)
+b2bc15319229a324f85ab92468b99aeadbcd90ee G 4.31: Schatten.lean GREEN -- trace_young proved directly
+50dd4408e26876ee8f2ad4a7b9f0c756a4c48d5c G 4.31: Schatten last error fully diagnosed; index-set metavariables landed
+e8f9cfc5cf31959a21de01088c8fccd5befefcce G 4.31: Schatten last error -- two more approaches ruled out and recorded
+1bffe05702ecb8f11849c1047f1b9853b0cce78f G 4.31: schattenNorm_hermitian_pow FIXED -- fork down to ONE error
+a716aa4b60f6d11bf8dbf804223b292e2070eb01 G WIP 4.31 cont: remove the masking `| skip`; verified it was dead
+67437863b03cab28c670107741339181af9abef9 G WIP 4.31 cont: Schatten instance-Iff solved; fork still 2 errors, both localised
+958c3bd220b63818a84d02da6851e8707b157d6a G WIP 4.31 cont: Schatten 5 -> 2 errors; whole fork now 2 errors in ONE file
+678c7c32611853d9af28218a7ee79b919b74c34f G WIP 4.31 cont: Proj, LogExp, Rpow green -- the root cause is POSITIONAL TACTICS
+7dd21b541f65d7634596d97545127713622c6fb8 G WIP 4.31 cont: CFC.lean GREEN; fork down to ONE error (Proj.lean:108)
+c7f7b2499fc54196a941d6fc451a46a5e77b1837 G WIP 4.31 cont: CFC.lean 4 -> 1 error; fork is now ONE error from green
+dcc7fb3d843c9dd04d62b1313c927fbd9fadd772 G WIP: Lean v4.30.0-rc1 -> v4.31.0 migration (13 modules green, CFC.lean remaining)

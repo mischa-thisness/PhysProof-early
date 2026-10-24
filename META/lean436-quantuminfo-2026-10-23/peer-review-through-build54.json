@@ -1,0 +1,48 @@
+{
+  "reviewer": "Codex isolated read-only qi_final_review agent",
+  "findings": "No blocking source findings",
+  "range_general": [
+    "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+    "73b6ad21a94bc9606459ea8fe5039ae83432c17a"
+  ],
+  "relative_range": [
+    "2b9906ee0242a1bb9d83829c81b7b9cd7de8a39a",
+    "e573585dd61399f7c99920372e5b790a003fb600"
+  ],
+  "relative": {
+    "original_headers_unchanged": 119,
+    "private_helper": "rfl matrix coercion helper with local simp registration",
+    "automation_exception": "Two gcongr attributes become gcongr only, preserving gcongr and suppressing automatic grw registration as required by newer Mathlib",
+    "admissions_unchanged": true
+  },
+  "dpi_range": [
+    "3c7cf815a54393129f81d06807597d99f7b6942d",
+    "e8d7ddfc3e673b7d538f46b2b0af9f35fdf63900"
+  ],
+  "dpi": {
+    "original_headers_unchanged": 34,
+    "sorry": 3,
+    "axiom": 1,
+    "changes": "Three proof elaboration repairs"
+  },
+  "current_base": "e8d7ddfc3e673b7d538f46b2b0af9f35fdf63900",
+  "working_files": {
+    "QuantumInfo/Finite/Entanglement.lean": {
+      "original_headers_unchanged": 19,
+      "sha256": "9db2ed79c3e58562ba5836de4383c42b9119b975e19dad7e52b44a1e941e2b62",
+      "sorry": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "new_options_or_attributes": false
+    },
+    "QuantumInfo/Finite/Pinching.lean": {
+      "original_headers_unchanged": 24,
+      "sha256": "6516de0388f666d64e7db44dc924af7b9711a03a6129fcbe7c40da086979b507",
+      "sorry": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "new_options_or_attributes": false
+    }
+  },
+  "qualifier": "Independent source inspection only; reviewer ran no builds."
+}

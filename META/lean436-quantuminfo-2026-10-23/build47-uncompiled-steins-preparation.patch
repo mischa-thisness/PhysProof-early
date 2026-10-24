@@ -1,0 +1,15 @@
+diff --git a/QuantumInfo/Finite/ResourceTheory/SteinsLemma.lean b/QuantumInfo/Finite/ResourceTheory/SteinsLemma.lean
+index a8ca0ce..6358e75 100644
+--- a/QuantumInfo/Finite/ResourceTheory/SteinsLemma.lean
++++ b/QuantumInfo/Finite/ResourceTheory/SteinsLemma.lean
+@@ -1821,8 +1821,8 @@ private theorem Lemma7 (ρ : MState (H i)) {ε : Prob} (hε : 0 < ε ∧ ε < 1)
+ 
+   have hdpos n : 0 < Fintype.card (spectrum ℝ (σ'' ρ ε m σ n).m) := by
+     rw [Fintype.card_pos_iff, Set.nonempty_coe_sort]
+-    apply IsSelfAdjoint.spectrum_nonempty
+-    exact (σ'' ρ ε m σ n).M.H
++    exact ContinuousFunctionalCalculus.spectrum_nonempty (σ'' ρ ε m σ n).m
++      (σ'' ρ ε m σ n).M.H
+ 
+   -- Eq. (S60)
+   have qRel_ent_bound n : 𝐃(ρ ⊗ᵣ^[n]‖ℰ n (ρ ⊗ᵣ^[n])) ≤ ENNReal.ofReal (Real.log (n + 1)) := calc
