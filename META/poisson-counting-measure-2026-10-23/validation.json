@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "task": "poisson-counting-measure-2026-10-23",
+  "author": "Codex Poisson counting measure worker",
+  "session": 1014,
+  "base_commit": "615e0aafafe7f41c8695982a613b6eb5756de3e3",
+  "dependency_task": [
+    "poisson-finite-independence-2026-10-23"
+  ],
+  "branch": "codex/poisson-counting-measure-2026-10-23",
+  "validated_at": "2026-10-24T00:37:55.512578+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean",
+  "source_sha256": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+  "source_git_blob": "eae81d8a5606a1aa4f86a094dde84ba7613c7f16",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson counting measure worker' PHYSPROOF_INVESTIGATION_ID=poisson-counting-measure-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
+  "exit_code": 0,
+  "jobs": 2851,
+  "new_module_seconds": 2.5,
+  "new_module_warnings": 0,
+  "output_excerpt": "META/poisson-counting-measure-2026-10-23/validated-output.log",
+  "raw_log": "/home/mischa/.codex/poisson-counting-measure-attempts/build-02.log",
+  "raw_log_sha256": "891d1b31eac76c6718e39f0f0cbdee293e12cdb064c9c45193f0f0971e0206ec",
+  "pure_kernel_assertions": [
+    "sampleCountingMeasure_eval",
+    "sampleCountingMeasure_total_mass",
+    "sampleFiniteMeasure_measurable",
+    "countingMeasure_region_law",
+    "countingMeasure_family_law",
+    "countingMeasure_iIndepFun",
+    "uniformThree_countingMeasure_all_one_pos"
+  ],
+  "printed_axioms": {
+    "sampleFiniteMeasure_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasure_family_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "uniformThree_countingMeasure_all_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependency_source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "1696d2cb65260e808f79cba68680ef01f92cb3ffe93ef2ffd5266e4b42de2d00",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "856f4eb4cfa77aef5e29525f7d0c1d35c947ffb22812c0561c2e317c26259794",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "9515140320d443a9dee873ce00bb491795b72d8f76ff5598e0b2d9d125591069",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c"
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "log": "/home/mischa/.codex/poisson-counting-measure-attempts/build-01.log",
+      "sha256": "e9e8a5fee7d63eb4023fc367ade014b65970c3bb277d9beb96c18a27485c162a",
+      "note": "Explicit FiniteMeasure lambda domain annotations missing in law statements; construction/measurability proofs passed. Final repair preserves all intended hypotheses/conclusions."
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "log": "/home/mischa/.codex/poisson-counting-measure-attempts/build-02.log",
+      "sha256": "891d1b31eac76c6718e39f0f0cbdee293e12cdb064c9c45193f0f0971e0206ec",
+      "note": "Final source; all proofs passed and no new-module warnings."
+    }
+  ],
+  "limits": [
+    "Targeted incremental local build from private reflink cache, not independent clean replay.",
+    "Actual measurable finite counting measure constructed with multiplicities, and its finite joint law transferred. No atomlessness or noncollision assumed.",
+    "No existing axiom retired; all five predecessor sources unchanged. Infinite-volume consistency, Lorentz covariance and geometric measure bridge remain separate.",
+    "No root-import edit, full integration build, lifecycle or publication performed. Registry submission binds receipts to exact signed HEAD."
+  ]
+}

@@ -1,0 +1,17 @@
+ℹ [2851/2851] Built PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure (2.5s)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean:58:0: PhysProof.Pregeometry.PoissonSpatial.sampleCountingMeasure.{u_1} {X : Type u_1} [MeasurableSpace X] (ω : ℕ × (ℕ → X)) :
+  Measure X
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean:69:0: PhysProof.Pregeometry.PoissonSpatial.sampleFiniteMeasure.{u_1} {X : Type u_1} [MeasurableSpace X] (ω : ℕ × (ℕ → X)) :
+  FiniteMeasure X
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean:124:0: PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw.{u_1} {X : Type u_1} [MeasurableSpace X] (r : ℝ≥0)
+  (μ : Measure X) [IsProbabilityMeasure μ] : Measure (FiniteMeasure X)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean:198:0: 'PhysProof.Pregeometry.PoissonSpatial.sampleFiniteMeasure_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean:199:0: 'PhysProof.Pregeometry.PoissonSpatial.countingMeasure_family_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean:200:0: 'PhysProof.Pregeometry.PoissonSpatial.uniformThree_countingMeasure_all_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2851 jobs).
