@@ -1,0 +1,66 @@
+{
+  "reviewer": "Codex upgrade_surface worker, independent of trust_audit_port author",
+  "base": "ad49c0e6797f827e5cde13965a2617496838b796",
+  "reviewed_signed_source_commit": "6336d65ef3587191886fb7857700deec0940db2b",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+      "reviewed_sha256": "59f73dd965e2c7e660e85533964e5d2ace259cc67d034f69184ce48bfda4ba4a",
+      "declaration_headers_preserved": 36,
+      "non_theorem_segments_preserved": 7,
+      "guards_preserved": 39,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "trust_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "reviewed_sha256": "eeee05da918f88ba4d5d74b1115009fd68f6333a553fff1ce2c06c204da40ab8",
+      "declaration_headers_preserved": 22,
+      "non_theorem_segments_preserved": 3,
+      "guards_preserved": 22,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "trust_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+      "reviewed_sha256": "a27e81c7778fc4101f42998ad5ac6cb6171bbf762f9ebaab165f121a640e8d39",
+      "declaration_headers_preserved": 21,
+      "non_theorem_segments_preserved": 5,
+      "guards_preserved": 21,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "trust_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "findings": [],
+  "conclusion": "No statement, computational data, guard, option or trust weakening found. All edits are confined to proof bodies.",
+  "manual_review": [
+    "WilsonLinkReflection: Measurable.of_eval reduces to the same coordinate-wise measurability obligations; the inverse case explicitly composes measurable_inv with evaluation of the unchanged reflected edge. The original reflection map, dimension/side parameters, inversion convention and inverse case split are unchanged.",
+    "WilsonPositiveKernel: Finset.prod_le_prod\u2080 retains the explicit nonnegativity and pointwise-bound premises used by the former theorem. Two change lines expose the exact same scalar product expressions before applying existing bounds; no bound is widened. Monomial/kernel definitions and feature hypotheses unchanged.",
+    "WilsonPositivePairing: change exposes the same three-factor scalar product and the same |B|*|M|*|R| bound. Kernel, observable hypotheses and pairing definition unchanged."
+  ],
+  "validation_scope": "Read-only review of exact signed Git blobs plus full diff/context and source census. Worker build evidence and 12-target aggregate remain separately owned by trust_audit_port; this receipt does not claim a new build or independent kernel replay."
+}
