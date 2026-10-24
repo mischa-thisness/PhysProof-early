@@ -1,0 +1,2160 @@
+⚠ [7202/7427] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.Products
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:37:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎open scoped BigOperators in⏎⏎lemma neg_log_one_sub_eq_tsum {z : ℂ} (hz : ‖z‖ < 1) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:312:71: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:312:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7203/7427] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.Products:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7204/7427] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Distribution.TemperateGrowth` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Calculus.LogDerivUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:16:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:105:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:143:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:158:34: `Set.Finite.diff` has been deprecated: Use `Set.Finite.sdiff` instead
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:347:89: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:350:73: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:350:77: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:356:39: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:350:77: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:347:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:356:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:470:31: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:470:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:549:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                     ↓
+  ⏎    have : Fintype S := hS.fintype⏎⏎    let e : S ≃ Fin n :=⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [7205/7427] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Distribution.TemperateGrowth` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Calculus.LogDerivUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7206/7427] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:15:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:85:80: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:85:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:402:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:456:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:402:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:456:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:523:62: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:523:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:538:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:631:20: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+⚠ [7207/7427] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7216/7427] Replayed PhysProof.Analysis.UnboundedOperator.Basic
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Topology.Algebra.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:145:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `noncomputable section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:2:0: * `id: unbounded_ba`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:2:0: * `id: unbounded_basic`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:4:0: * `phase: 1
+difficulty: hard
+blocks: adjoint, semigroup
+blockedBy:
+desc: Linear operators not defined on the full Hilbert space; foundation of quantum mechanics
+relevance: Every physically meaningful quantum observable (position, momentum, Hamiltonian) is an unbounded operator. The Yang-Mills Hamiltonian H is unbounded and its spectral properties (mass gap = inf of positive spectrum) cannot even be stated without a rigorous unbounded operator theory.
+diffRationale: Mathlib has LinearPMap (partial linear maps) and basic adjoint theory, but no dedicated unbounded operator library with closed operators, cores, or graph norms. Domain management creates pervasive dependent-type challenges with no existing solution to build on. All 0 sorrys resolved.
+ref: Reed & Simon Vol. I, Ch. VIII
+url: https://en.wikipedia.org/wiki/Unbounded_operator
+links:
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Closed operator (Wikipedia) | https://en.wikipedia.org/wiki/Closed_operator | wiki
+  - Hellinger-Toeplitz theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hellinger%E2%80%93Toeplitz_theorem | wiki
+  - Mathlib: InnerProductSpace.LinearPMap | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
+  - Mathlib: LinearPMap (partial linear maps) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html | mathlib
+  - Mathlib: InnerProductSpace.Basic | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Basic.html | mathlib
+  - nLab: unbounded operator | https://ncatlab.org/nlab/show/unbounded+operator | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Ibort-Marmo-Perez-Pardo 2014: Self-adjoint extensions and symmetries in quantum mechanics | https://arxiv.org/abs/1402.5537 | paper
+  - Goldbring 2024: Short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2407.16136 | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
+---
+# Unbounded Linear Operators on Hilbert Spaces
+
+This file defines unbounded linear operators on Hilbert spaces and their
+basic properties. Unlike bounded (continuous) operators which are defined
+on the entire space, unbounded operators are defined only on a dense
+subspace (their domain).
+
+## Main definitions
+
+* `PhysProof.UnboundedOperator` — an unbounded linear operator consisting
+  of a dense domain submodule and a linear map from that domain into the
+  ambient Hilbert space.
+* `PhysProof.UnboundedOperator.graph` — the graph of an unbounded operator
+  as a submodule of H x H.
+* `PhysProof.UnboundedOperator.IsClosed` — an operator is closed if its
+  graph is closed in H x H.
+* `PhysProof.UnboundedOperator.IsClosable` — an operator is closable if
+  the closure of its graph is itself a graph of an operator.
+* `PhysProof.UnboundedOperator.IsCore` — a subspace is a core for an
+  operator if restricting and then closing recovers the full operator.
+* `PhysProof.UnboundedOperator.IsExtensionOf` — T extends S when S's graph
+  is contained in T's graph.
+* `PhysProof.UnboundedOperator.restrict` — restriction of T to a dense
+  submodule of its domain.
+* `PhysProof.UnboundedOperator.ofContinuousLinearMap` — embeds a bounded
+  operator as an unbounded operator with domain = top.
+
+## Connection to Yang-Mills
+
+Unbounded operators are the starting point for the entire Yang-Mills mass gap
+formalization. The Yang-Mills Hamiltonian H is an unbounded self-adjoint
+operator, and the mass gap is defined as the infimum of its positive spectrum.
+Without a rigorous unbounded operator library -- including closed operators,cores, and graph topology -- none of the spectral theory (Phases 1C-1E) can
+even be stated.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:4:0: * `phase: 1
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:14:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:9:159: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:9:116: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:3:0: * `label: Unbounded Operators`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:165:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:166:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:263:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:94:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:106:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7217/7427] Ran PhysProof.Analysis.UnboundedOperator.Basic:irArts
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Topology.Algebra.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7218/7427] Replayed PhysProof.Analysis.UnboundedOperator.Adjoint
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:161:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `noncomputable section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:2:0: * `id: adjoint`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:2:0: * `id: adjoint`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:4:0: * `phase: 1
+difficulty: hard
+blocks: spectrum
+blockedBy: unbounded_basic
+desc: Self-adjointness ensures real eigenvalues and spectral decomposition; symmetric ≠ self-adjoint for unbounded ops
+relevance: Self-adjointness of the Hamiltonian is the fundamental requirement for both the spectral theorem (needed to define the mass gap) and Stone's theorem (needed for unitary time evolution). The distinction between symmetric and self-adjoint is critical: only self-adjoint operators generate unitary groups and have unique spectral decompositions.
+diffRationale: Mathlib has LinearPMap.adjoint and IsFormalAdjoint with basic properties, but proving self-adjointness requires the Riesz representation theorem applied to adjoint domains, and the symmetric-vs-self-adjoint distinction creates subtle domain equality proofs notoriously difficult in dependent type theory. All 0 sorrys resolved.
+ref: Reed & Simon Vol. II, Ch. X
+url: https://en.wikipedia.org/wiki/Self-adjoint_operator
+links:
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Unbounded operator (Wikipedia) | https://en.wikipedia.org/wiki/Unbounded_operator | wiki
+  - Hellinger-Toeplitz theorem (Wikipedia) | https://en.wikipedia.org/wiki/Hellinger%E2%80%93Toeplitz_theorem | wiki
+  - Mathlib: InnerProductSpace.LinearPMap (adjoint) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/LinearPMap.html | mathlib
+  - Mathlib: InnerProductSpace.Projection.Submodule | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.html | mathlib
+  - Mathlib: Normed.Operator.Banach | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Normed/Operator/Banach.html | mathlib
+  - nLab: self-adjoint operator | https://ncatlab.org/nlab/show/self-adjoint+operator | edu
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Goldbring 2024: A short nonstandard proof of the Spectral Theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2407.16136 | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
+---
+# Adjoint of an Unbounded Operator
+
+This file defines the adjoint of a densely defined unbounded operator on
+a Hilbert space and the key notions of symmetric, self-adjoint, and
+essentially self-adjoint operators.
+
+## Main definitions
+
+* `PhysProof.UnboundedOperator.adjointDomain` — the domain D(T*) of the adjoint.
+* `PhysProof.UnboundedOperator.adjoint` — the adjoint operator T* (requires closability).
+* `PhysProof.UnboundedOperator.IsSymmetric` — T ⊆ T* (symmetric operator).
+* `PhysProof.UnboundedOperator.IsSelfAdjoint` — T = T* (self-adjoint operator).
+* `PhysProof.UnboundedOperator.IsEssSelfAdjoint` — closure of T is self-adjoint.
+
+## Key results
+
+* `IsSelfAdjoint.isSymmetric` — every self-adjoint operator is symmetric.
+* `IsSelfAdjoint.isClosable` — every self-adjoint operator is closable.
+* `IsSelfAdjoint.isClosed` — every self-adjoint operator is closed.
+* `adjoint_isClosed` — the adjoint of a closable operator is closed.
+* `hellinger_toeplitz` — an everywhere-defined symmetric operator is bounded.
+* `le_adjoint_adjoint` — T is contained in T** for any closable T.
+
+## Important note
+
+The distinction between symmetric and self-adjoint is critical for unbounded
+operators. Symmetric means ⟨Tx, y⟩ = ⟨x, Ty⟩ for x, y in D(T), which is
+equivalent to T ⊆ T*. Self-adjoint means T = T*, which requires D(T) = D(T*).
+Only self-adjoint operators have a spectral decomposition and generate
+unitary groups (Stone's theorem).
+
+The `adjoint` function requires a closability hypothesis because D(T*) is
+dense if and only if T is closable (Reed & Simon Vol I, Theorem VIII.1).
+
+## Connection to Yang-Mills
+
+Self-adjointness of the Yang-Mills Hamiltonian is the single most important
+analytic property needed for the mass gap problem. Without it, the spectral
+theorem does not apply, Stone's theorem does not give unitary time evolution,and the mass gap cannot be defined. Proving self-adjointness of interacting
+quantum field theory Hamiltonians is one of the major open challenges in
+constructive QFT.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:4:0: * `phase: 1
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:14:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:8:47: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:9:195: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:3:0: * `label: Adjoint & Self-Adjoint`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:269:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:211:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:333:0: @IsSymmetric : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:334:0: @IsSelfAdjoint : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:425:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:474:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:482:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:622:0: @UnboundedOperator.hellinger_toeplitz : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (f : H →ₗ[ℂ] H), (∀ (x y : H), ⟪f x, y⟫_ℂ = ⟪x, f y⟫_ℂ) → ∃ C, ∀ (x : H), ‖f x‖ ≤ C * ‖x‖
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:623:0: @UnboundedOperator.IsSelfAdjoint.isClosed : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.IsClosed
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:103:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:115:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7219/7427] Ran PhysProof.Analysis.UnboundedOperator.Adjoint:irArts
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Analysis.Normed.Operator.Banach` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7230/7427] Replayed PhysProof.Analysis.UnboundedOperator.Closure
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean: imports `Mathlib.LinearAlgebra.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean: imports `Mathlib.Topology.Algebra.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:84:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:4:0: * `# The closure of a closable unbounded operator (s591)
+
+`Basic.lean` defines the *predicates* `IsClosed`, `IsClosable`, `IsCore` and
+`IsExtensionOf`, but never constructs the closure `T̄` of a closable operator as
+an `UnboundedOperator` — so the honest full-spectrum statement
+`σ(T̄) = closure σₚ(T)` (the s588 deferral) had no `T̄` to talk about. This module
+builds it.
+
+The construction reuses Mathlib's graph machinery rather than re-deriving the
+single-valued-graph-to-linear-map step by hand:
+
+* the closed graph is the topological closure `T.graph.topologicalClosure`
+  (a submodule of `H × H`, closed by `Submodule.isClosed_topologicalClosure`);
+* `T.IsClosable` is *exactly* the single-valuedness hypothesis that
+  `Submodule.toLinearPMap` needs — `(0, y)` in the closed graph forces `y = 0`;
+* `Submodule.toLinearPMap` then produces a `LinearPMap` whose graph is the closed
+  graph (`toLinearPMap_graph_eq`), which `ofLinearPMap` bridges to an
+  `UnboundedOperator` once we check the projected domain is dense (it contains the
+  dense `T.domain`).
+
+The payoff theorems: `closure_graph` (the closure's graph IS the topological
+closure of `T`'s graph), `closure_isClosed` (`T̄` is a closed operator), and
+`closure_isExtension` (`T̄` extends `T`). No axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.1 (closed and
+  closable operators, the closure `T̄`).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:4:0: * `# The clo`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:16:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:6:6: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:31:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:123:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:181:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:158:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/Closure.lean:329:0: @ofLinearPMap_adjointDomain_eq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (f : H →ₗ.[ℂ] H) (hd : Dense ↑f.domain),
+  ↑(ofLinearPMap f hd).adjointDomain = ↑f.adjoint.domain
+info: PhysProof/Analysis/UnboundedOperator/Closure.lean:330:0: @ofLinearPMap_adjoint_choose_eq : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (f : H →ₗ.[ℂ] H) (hd : Dense ↑f.domain) (y : H)
+  (hy : y ∈ (ofLinearPMap f hd).adjointDomain) (hy' : y ∈ f.adjoint.domain), Exists.choose ⋯ = ↑f.adjoint ⟨y, hy'⟩
+info: PhysProof/Analysis/UnboundedOperator/Closure.lean:331:0: @ofLinearPMap_isSelfAdjoint : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {f : H →ₗ.[ℂ] H} (hd : Dense ↑f.domain),
+  _root_.IsSelfAdjoint f → (ofLinearPMap f hd).IsSelfAdjoint
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:41:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:42:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7231/7427] Ran PhysProof.Analysis.UnboundedOperator.Closure:irArts
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean: imports `Mathlib.LinearAlgebra.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Closure.lean: imports `Mathlib.Topology.Algebra.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7232/7427] Replayed PhysProof.Analysis.UnboundedOperator.Spectrum
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Topology.Algebra.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:151:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `noncomputable section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:2:0: * `id: spectrum`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:2:0: * `id: spectrum`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:4:0: * `phase: 1
+difficulty: medium
+blocks: pvm_bridge
+blockedBy: adjoint
+desc: Resolvent set and spectral decomposition for unbounded operators
+relevance: The mass gap is defined spectrally: Δ > 0 means the Hamiltonian's spectrum is {0} ∪ [Δ, ∞). The resolvent set, spectral decomposition into point/continuous/residual spectrum, and reality of the spectrum for self-adjoint operators are all prerequisites for the millennium problem statement.
+diffRationale: 0 sorrys — fully proved (the former bounded-inverse sorry in spectrum_eq_union was closed via closed_bijective_boundedInverse). Mathlib already has spectrum and resolventSet for Banach algebras with key results (resolvent set is open, spectrum is nonempty); extending to unbounded operators required defining the resolvent via (T - λ)⁻¹ as a bounded operator.
+ref: Reed & Simon Vol. I, Thm VII.11
+url: https://en.wikipedia.org/wiki/Spectrum_(functional_analysis)
+links:
+  - Spectrum — functional analysis (Wikipedia) | https://en.wikipedia.org/wiki/Spectrum_(functional_analysis) | wiki
+  - Resolvent formalism (Wikipedia) | https://en.wikipedia.org/wiki/Resolvent_formalism | wiki
+  - Self-adjoint operator (Wikipedia) | https://en.wikipedia.org/wiki/Self-adjoint_operator | wiki
+  - Mathlib: Spectrum.Basic (resolventSet, spectrum) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html | mathlib
+  - Mathlib: InnerProductSpace.Spectrum | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Spectrum.html | mathlib
+  - Mathlib: InnerProductSpace.Rayleigh | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Rayleigh.html | mathlib
+  - Mathlib: InnerProductSpace.Projection.Submodule | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/InnerProductSpace/Projection/Submodule.html | mathlib
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I | https://doi.org/10.1016/B978-0-12-585001-8.X5001-6 | source
+  - Kato, *Perturbation Theory for Linear Operators* | https://doi.org/10.1007/978-3-642-66282-9 | source
+  - Goldbring 2021: A nonstandard proof of the spectral theorem for unbounded self-adjoint operators | https://arxiv.org/abs/2104.01949 | paper
+  - Leinfelder 2017: A second look at A Geometric Proof of the Spectral Theorem for Unbounded Self-Adjoint Operators | https://arxiv.org/abs/1712.07988 | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
+---
+# Spectrum and Resolvent for Unbounded Operators
+
+This file defines the resolvent set, resolvent operator, and spectrum
+for unbounded operators on a Hilbert space, along with the decomposition
+into point, continuous, and residual spectrum.
+
+## Main definitions
+
+* `PhysProof.UnboundedOperator.shiftByScalar` — the shifted operator (T - zI)
+  restricted to the domain of T.
+* `PhysProof.UnboundedOperator.resolventSet` — the resolvent set ρ(T).
+* `PhysProof.UnboundedOperator.resolvent` — the resolvent operator R(z, T).
+* `PhysProof.UnboundedOperator.spectrum` — the spectrum σ(T) = ℂ \ ρ(T).
+* `PhysProof.UnboundedOperator.pointSpectrum` — eigenvalues of T.
+* `PhysProof.UnboundedOperator.continuousSpectrum` — continuous spectrum.
+* `PhysProof.UnboundedOperator.residualSpectrum` — residual spectrum.
+
+## Key results
+
+* `spectrum_eq_union` — σ(T) = σ_p(T) ∪ σ_c(T) ∪ σ_r(T).
+* `IsSymmetric.inner_apply_self_conj` — ⟨Tx, x⟩ is real for symmetric T.
+* `IsSymmetric.norm_shiftByScalar_le` — |Im(z)| ‖x‖ ≤ ‖(T-z)x‖ for symmetric T.
+* `spectrum_real` — the spectrum of a self-adjoint operator is real.
+* `resolvent_identity` — the first resolvent identity R(z) - R(w) = (z-w) R(z) R(w).
+* `residualSpectrum_empty_of_isSelfAdjoint` — self-adjoint operators have
+  empty residual spectrum.
+* `resolventSet_isOpen` — the resolvent set is open (via Neumann series).
+
+## Connection to Yang-Mills
+
+The mass gap is a spectral property: it asserts that the spectrum of the
+Yang-Mills Hamiltonian H has the form σ(H) = {0} ∪ [Δ, ∞) with Δ > 0.
+The resolvent R(z, H) = (H - zI)⁻¹ is the main analytic tool for studying
+this spectrum -- the resolvent identity and its norm estimates control how
+the spectrum can be approximated and computed.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:4:0: * `phase: 1
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:14:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:8:19: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:9:101: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:3:0: * `label: Spectrum`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:306:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:318:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:320:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:348:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:458:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:590:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:655:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:696:0: @spectrum_real : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.spectrum ⊆ {z | z.im = 0}
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:697:0: @resolventSet : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:698:0: @spectrum : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:715:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:715:44: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:718:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:749:0: @resolvent_identity : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {z w : ℂ} (hz : z ∈ T.resolventSet) (hw : w ∈ T.resolventSet),
+  T.resolvent z hz - T.resolvent w hw = (z - w) • T.resolvent z hz ∘SL T.resolvent w hw
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:755:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:821:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:756:2: Try this: intro _hz_not_eigen hdense_neg
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:884:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:885:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:908:15: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:910:15: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:919:17: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:919:48: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:920:16: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:964:22: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:966:33: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:966:64: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:96:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean:106:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7233/7427] Ran PhysProof.Analysis.UnboundedOperator.Spectrum:irArts
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Topology.Algebra.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/Spectrum.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7244/7427] Replayed PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Analysis.Normed.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:79:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open scoped ENNReal`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:4:0: * `# The bounded multiplication operator on `lp E 2` (s605)
+
+`DiagonalOperatorSpectrum.lean` (s601) built `mulℓ2`: multiplication of an
+`ℓ²(ℕ, ℂ)` vector by a *bounded scalar sequence* is a bounded operator. That is the
+constant-family case `E = fun _ : ℕ => ℂ` of a general fact, which this module
+isolates as reusable infrastructure: for *any* family `E : ι → Type` of normed
+`ℂ`-spaces, the **sector-scaling** operator
+
+    (mulLp c x) i = c i • x i                       (c : ι → ℂ bounded by M)
+
+on the Hilbert sum `lp E 2` is a `ContinuousLinearMap` with operator norm `≤ M`.
+
+This is the form a general bounded "diagonal" operator on a Hilbert sum takes — the
+abstraction underlying both the s588→s604 `ℓ²(ℕ)` arc (`E = fun _ => ℂ`) and the
+eventual bosonic Fock number operator (`E i` = the `i`-particle sector, currently
+blocked on the sorry'd `Sym[ℂ]^n` sector norms). It depends only on Mathlib's `lp`
+machinery — no PhysProof imports — so the diagonal-operator development can later be
+refactored to instantiate it.
+
+Charter Layer 1. No axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators are bounded with `‖M_f‖ = ‖f‖_∞`).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:4:0: * `# The bou`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:12:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:17:72: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:6:25: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:28:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:67:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7245/7427] Ran PhysProof.Analysis.UnboundedOperator.BoundedMultiplication:irArts
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Analysis.Normed.Lp.lpSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Analysis.Normed.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7246/7427] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean: imports `Mathlib.Analysis.InnerProductSpace.l2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:84:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open scoped ENNReal`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:4:0: * `# The abstract diagonal operator on a Hilbert basis (s605)
+
+The s588→s604 arc built a worked self-adjoint operator with a proved spectral gap on
+the concrete space `ℓ²(ℕ, ℂ)`. This module lifts the *bounded* part of that picture to
+the abstract setting it really lives in: a separable (indeed arbitrary-index) Hilbert
+space `H` equipped with a `HilbertBasis ι ℂ H`.
+
+Given a bounded scalar sequence `c : ι → ℂ` (`‖c i‖ ≤ M`), the **abstract diagonal
+operator** `diagOnBasis b c M hM : H →L[ℂ] H` is the bounded operator that, read in the
+basis coordinates `b.repr`, multiplies the `i`-th coordinate by `c i`:
+
+    b.repr (diagOnBasis b c M hM x) i = c i * b.repr x i.
+
+It is constructed by transporting the `lp`-level multiplication operator `mulLp`
+(`BoundedMultiplication.lean`) across the isometric isomorphism `b.repr : H ≃ₗᵢ ℓ²(ι, ℂ)`:
+
+    diagOnBasis b c M hM := b.repr.symm ∘ mulLp c M hM ∘ b.repr.
+
+Because `b.repr` and its inverse are isometries, the operator norm bound `‖·‖ ≤ M`
+transports verbatim. This is the coordinate-free shape a general bounded "diagonal"
+operator takes — every bounded operator diagonal w.r.t. an orthonormal basis is the
+basis-transport of a bounded `mulLp`, and conversely.
+
+Charter Layer 1 (finish the unbounded-operator spectral theorem — bounded layer). No
+axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators; the basis-diagonalised form of a bounded normal operator).
+* Conway, *A Course in Functional Analysis*, IX.2 (diagonalisable operators).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:4:0: * `# The abs`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:15:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:22:16: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:7:29: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:34:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:138:0: @diagOnBasis : {ι : Type u_3} →
+  [Nonempty ι] →
+    {H : Type u_4} →
+      [inst : NormedAddCommGroup H] →
+        [inst_1 : InnerProductSpace ℂ H] →
+          HilbertBasis ι ℂ H → (c : ι → ℂ) → (M : ℝ) → (∀ (i : ι), ‖c i‖ ≤ M) → H →L[ℂ] H
+info: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:139:0: @diagOnBasis_norm_le : ∀ {ι : Type u_3} [inst : Nonempty ι] {H : Type u_4} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  ‖diagOnBasis b c M hM‖ ≤ M
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:43:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7247/7427] Ran PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis:irArts
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean: imports `Mathlib.Analysis.InnerProductSpace.l2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7268/7427] Replayed PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean: imports `Mathlib.Analysis.Normed.Algebra.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:89:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open scoped ENNReal`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:4:0: * `# The spectrum of the abstract diagonal operator on a Hilbert basis (s606)
+
+The s588→s604 arc computed the spectrum of the *unbounded* maximal multiplication
+operator `D_max` (a `LinearPMap`) on `ℓ²(ℕ, ℂ)`: `σ(D_max) = closure {λₖ}`. The s605
+module `DiagonalOnHilbertBasis.lean` lifted the *bounded* picture to a Hilbert basis,building `diagOnBasis b c M hM : H →L H` (norm `≤ M`) — but deferred its spectrum.
+
+This module closes that gap for the **bounded** operator, in the Banach-algebra sense
+(`spectrum ℂ` of a `ContinuousLinearMap`, an element of the Banach algebra `H →L[ℂ] H`).
+Two results:
+
+1. **`mulLp_spectrum`** — for the bounded sector-scaling operator `mulLp c` on
+   `ℓ²(ι, ℂ)`, `σ(mulLp c) = closure (Set.range c)`. This is the *essential range* of
+   the symbol; under counting measure (a discrete index `ι`) the essential range is the
+   topological closure of the actual range, since every index carries positive mass.
+   - `⊇`: each `c i` is an eigenvalue (eigenvector `lp.single 2 i 1`), eigenvalues lie
+     in the spectrum, and the spectrum is closed.
+   - `⊆`: for `z ∉ closure (range c)`, `(z - c i)` is uniformly bounded below by
+     `infDist z (range c) > 0`, so `mulLp (fun i => (z - c i)⁻¹)` is a bounded two-sided
+     inverse of `z·1 - mulLp c` — the s602 resolvent argument, recast for the bounded
+     operator's algebra.
+
+2. **`diagOnBasis_spectrum`** — transports (1) across the isometry `b.repr`:
+   `σ(diagOnBasis b c M hM) = closure (Set.range c)`. The transport is conjugation by the
+   continuous-linear *equiv* `b.repr`; since Mathlib carries `LinearEquiv.conj` only for
+   bare `Module.End` (not continuous endomorphisms), we hand-roll the (elementary)
+   `IsUnit`-conjugation transport on `H →L[ℂ] H`.
+
+Charter Layer 1 (the unbounded-operator spectral theorem — bounded layer, spectrum).
+No axiom, no sorry — the spectrum is read off the diagonal, as in s602 (no Nelson).
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators; spectrum = essential range of the symbol).
+* Conway, *A Course in Functional Analysis*, IX.2 (diagonalisable operators).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:4:0: * `# The spe`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:15:78: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:20:20: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:7:74: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:39:1: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:106:18: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:107:29: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:151:6: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:193:8: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:193:39: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:195:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:200:8: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:200:39: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:202:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+info: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:215:0: @mulLp_spectrum : ∀ {ι : Type u_2} [inst : Nonempty ι] (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  spectrum ℂ (mulLp c M hM) = closure (Set.range c)
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:234:15: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:235:6: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:237:10: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:237:56: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:240:15: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:241:6: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:243:10: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:243:56: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:268:13: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+info: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:303:0: @diagOnBasis_spectrum : ∀ {ι : Type u_2} [inst : Nonempty ι] {H : Type u_3} [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℂ H] (b : HilbertBasis ι ℂ H) (c : ι → ℂ) (M : ℝ) (hM : ∀ (i : ι), ‖c i‖ ≤ M),
+  spectrum ℂ (diagOnBasis b c M hM) = closure (Set.range c)
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean:81:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7269/7427] Ran PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis:irArts
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean: imports `Mathlib.Analysis.Normed.Algebra.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7420/7427] Replayed PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.LpSpace.Indicator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.EssSup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.Analysis.Normed.Algebra.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:105:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open MeasureTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:4:0: * `# The continuous-symbol multiplication operator on `L²(μ)` (s612)
+
+The s588→s607 arc built the *discrete* diagonal operator: multiplication of an
+`ℓ²(ι, ℂ)` vector by a bounded scalar sequence (`mulLp` in
+`BoundedMultiplication.lean`), with spectrum `closure (Set.range c)` — the
+*essential range under counting measure*, where every index carries positive
+mass so the essential range collapses to the topological closure of the range
+(`DiagonalSpectrumOnHilbertBasis.lean`, s606).
+
+This module builds the **continuum sibling**: for a measure `μ` and an
+essentially-bounded symbol `φ : α → ℂ`, the multiplication operator
+
+    (mulL2 φ ψ) x = φ x * ψ x                       (‖φ x‖ ≤ M  a.e.)
+
+on `L²(μ) = MeasureTheory.Lp ℂ 2 μ` is a `ContinuousLinearMap` of operator
+norm `≤ M`, and its spectrum is the **essential range** of the symbol,
+    σ(mulL2 φ) = essRange φ μ.
+
+For a *non-atomic* measure this is a genuine **continuum**: a real continuous
+symbol on an interval has `essRange = φ([a,b])`, a closed interval, and the
+point spectrum is empty (no eigenvectors — level sets are null). Choosing `φ`
+valued a.e. in `{0} ∪ [Δ, ∞)` gives `σ = {0} ∪ [Δ, M]` — the literal
+`{0} ∪ [Δ, ∞)` mass-gap *band* that the discrete diagonal operator, whose
+spectrum is a discrete set plus limit points, structurally cannot reach.
+
+## The open question this resolves (carried s606→s609)
+
+*Does the `essRange = closure (Set.range)` identity that collapses cleanly under
+counting measure survive the move to Lebesgue / non-atomic measure?* **No, in
+general — and the correct invariant is the essential range.** Under counting
+measure every singleton has positive mass, so `essRange φ = closure (range c)`
+exactly (and `mulLp` could use a *per-index* `infDist` and an *exact*
+eigenvector `lp.single`). Under a non-atomic measure a value attained on a null
+set is invisible, so `essRange φ` (the support of the pushforward `φ_*μ`) can be
+strictly smaller than `closure (range φ)`. The spectrum tracks `essRange`. The
+proof technique sharpens accordingly: the per-index `infDist` becomes an
+**a.e. lower bound** (the resolvent direction), and the exact eigenvector
+becomes an **approximate eigenvector** — a normalised indicator of a
+positive-measure near-level-set (the symbol-in-spectrum direction).
+
+Charter Layer 1 (the unbounded-operator spectral theorem — bounded multiplication
+layer, continuum spectrum). No axiom, target no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VII.3 (multiplication
+  operators: `‖M_f‖ = ‖f‖_∞`, `σ(M_f) = essRange f`).
+* Conway, *A Course in Functional Analysis*, IX.2 (the multiplication operator as
+  the model self-adjoint operator with absolutely continuous spectrum).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:4:0: * `# The con`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:16:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:13:63: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:8:22: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:53:1: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:206:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:243:12: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:244:23: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:266:8: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:298:8: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:298:39: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:305:8: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:305:39: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:377:0: @mulL2_spectrum : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ} [IsFiniteMeasure μ]
+  (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M), spectrum ℂ (mulL2 hφ hM hM0) = essRange φ μ
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:455:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:461:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:585:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:614:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:637:0: @mulL2_adjoint : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ} (hφ : Measurable φ)
+  (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M), ContinuousLinearMap.adjoint (mulL2 hφ hM hM0) = mulL2 ⋯ ⋯ hM0
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:638:0: @mulL2_isSelfAdjoint : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ}
+  (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M),
+  (∀ᵐ (x : α) ∂μ, star (φ x) = φ x) → IsSelfAdjoint (mulL2 hφ hM hM0)
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:639:0: @mulL2_le_opNorm_of_lt : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ}
+  [IsFiniteMeasure μ] (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) {a : ℝ},
+  0 ≤ a → μ {x | a < ‖φ x‖} ≠ 0 → a ≤ ‖mulL2 hφ hM hM0‖
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:640:0: @mulL2_opNorm_eq : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ} [IsFiniteMeasure μ]
+  (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M),
+  (∀ (ε : ℝ), 0 < ε → μ {x | M - ε < ‖φ x‖} ≠ 0) → ‖mulL2 hφ hM hM0‖ = M
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:641:0: @mulL2_no_eigenvector : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ}
+  (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) {z : ℂ},
+  μ {x | φ x = z} = 0 → ∀ {ψ : ↥(Lp ℂ 2 μ)}, ψ ≠ 0 → (mulL2 hφ hM hM0) ψ ≠ z • ψ
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:642:0: @essRange_isClosed : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ}, IsClosed (essRange φ μ)
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:643:0: @mulL2_spectrum_isClosed : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ}
+  [IsFiniteMeasure μ] (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M),
+  IsClosed (spectrum ℂ (mulL2 hφ hM hM0))
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:644:0: @essRange_subset_closedBall : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ},
+  (∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) → essRange φ μ ⊆ Metric.closedBall 0 M
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:645:0: @essRange_isCompact : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ},
+  (∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) → IsCompact (essRange φ μ)
+info: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:646:0: @mulL2_spectrum_isCompact : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {M : ℝ}
+  [IsFiniteMeasure μ] (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M),
+  IsCompact (spectrum ℂ (mulL2 hφ hM hM0))
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:87:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean:92:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7421/7427] Ran PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2:irArts
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.L2Space` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.LpSpace.Indicator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.MeasureTheory.Function.EssSup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.Analysis.Normed.Algebra.Spectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7422/7427] Replayed PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:72:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open MeasureTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:4:0: * `# The unbounded multiplication operator on `L²(μ)` — domain + operator (s621, s628)
+
+The bounded multiplication operator (`ContinuousMultiplicationOnL2.lean`) requires an a.e.
+bound `‖φ x‖ ≤ M`. Charter Layer 1 ("finish the unbounded-operator spectral theorem") needs the
+**unbounded** case: `φ` measurable but not essentially bounded, so `f ↦ φ · f` is only densely
+defined, on the domain
+
+    D_φ = { f ∈ L²(μ) | φ · f ∈ L²(μ) }.
+
+This module carries that multi-session build through two stages. First (s621–s627) the
+foundational structure of the domain: `D_φ` is a `ℂ`-subspace of `L²(μ)`, the *whole* space exactly
+in the bounded case (recovering `ContinuousMultiplicationOnL2`), antitone in the symbol's magnitude,and — the headline — **dense**. Then (s628) the operator itself, `unbdMulOp φ`, packaged as a
+densely-defined `LinearPMap` with action `f ↦ φ · f`. Closability, self-adjointness (for real `φ`),and the spectrum of the unbounded operator follow in later modules.
+
+Charter Layer 1 (the unbounded-operator spectral theorem — unbounded multiplication layer).
+No axiom, no sorry.
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (the maximal multiplication
+  operator: `D(M_f) = {ψ | f·ψ ∈ L²}`, self-adjoint, the canonical unbounded self-adjoint operator).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:4:0: * `# The unb`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:11:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:6:66: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:26:0: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:167:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:215:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:274:49: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:277:46: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:413:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:438:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:444:0: @unbdMulDomain : {α : Type u_2} → [inst : MeasurableSpace α] → {μ : Measure α} → (α → ℂ) → Submodule ℂ ↥(Lp ℂ 2 μ)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:445:0: @mem_unbdMulDomain : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} {f : ↥(Lp ℂ 2 μ)},
+  f ∈ unbdMulDomain φ ↔ MemLp (fun x ↦ φ x * ↑↑f x) 2 μ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:446:0: @unbdMulDomain_eq_top_of_aebdd : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {M : ℝ} {φ : α → ℂ},
+  Measurable φ → (∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) → unbdMulDomain φ = ⊤
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:447:0: @unbdMulDomain_congr : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ ψ : α → ℂ},
+  φ =ᵐ[μ] ψ → unbdMulDomain φ = unbdMulDomain ψ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:448:0: @mem_unbdMulDomain_of_ae_le_mul : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → ∀ (g : ↥(Lp ℂ 2 μ)) {C : ℝ}, (∀ᵐ (x : α) ∂μ, ‖φ x * ↑↑g x‖ ≤ C * ‖↑↑g x‖) → g ∈ unbdMulDomain φ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:449:0: @measurableSet_normLe : ∀ {α : Type u_2} [inst : MeasurableSpace α] {φ : α → ℂ},
+  Measurable φ → ∀ (c : ℝ), MeasurableSet {x | ‖φ x‖ ≤ c}
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:450:0: @truncIndicator_tendsto : ∀ {α : Type u_2} (φ g : α → ℂ) (x : α),
+  Filter.Tendsto (fun n ↦ {y | ‖φ y‖ ≤ ↑n}.indicator g x) Filter.atTop (nhds (g x))
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:451:0: @eLpNorm_indicator_normGt_tendsto_zero : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ →
+    ∀ {g : α → ℂ},
+      MemLp g 2 μ → Filter.Tendsto (fun n ↦ eLpNorm ({x | ↑n < ‖φ x‖}.indicator g) 2 μ) Filter.atTop (nhds 0)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:452:0: @unbdMulDomain_dense : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → Dense ↑(unbdMulDomain φ)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:453:0: @unbdMulDomain_conj : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → (unbdMulDomain fun x ↦ (starRingEnd ℂ) (φ x)) = unbdMulDomain φ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:454:0: @unbdMulOp : {α : Type u_2} → [inst : MeasurableSpace α] → {μ : Measure α} → (α → ℂ) → ↥(Lp ℂ 2 μ) →ₗ.[ℂ] ↥(Lp ℂ 2 μ)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:455:0: @unbdMulOp_domain : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  (unbdMulOp φ).domain = unbdMulDomain φ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:456:0: @unbdMulOp_coeFn : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ} (g : ↥(unbdMulOp φ).domain),
+  ↑↑(↑(unbdMulOp φ) g) =ᵐ[μ] fun x ↦ φ x * ↑↑↑g x
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:457:0: @unbdMulOp_denselyDefined : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → Dense ↑(unbdMulOp φ).domain
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:458:0: @unbdMulOp_symmetric : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) →
+    ∀ (f g : ↥(unbdMulOp φ).domain), ⟪↑(unbdMulOp φ) f, ↑g⟫_ℂ = ⟪↑f, ↑(unbdMulOp φ) g⟫_ℂ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:459:0: @unbdMulOp_domain_eq_top_of_aebdd : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {M : ℝ} {φ : α → ℂ},
+  Measurable φ → (∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) → (unbdMulOp φ).domain = ⊤
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:460:0: @unbdMulOp_eq_mulL2 : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {M : ℝ} {φ : α → ℂ}
+  (hφ : Measurable φ) (hM : ∀ᵐ (x : α) ∂μ, ‖φ x‖ ≤ M) (hM0 : 0 ≤ M) (f : ↥(Lp ℂ 2 μ)) (hf : f ∈ unbdMulDomain φ),
+  ↑(unbdMulOp φ) ⟨f, hf⟩ = (mulL2 hφ hM hM0) f
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:461:0: @unbdMulOp_isFormalAdjoint_self : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) → (unbdMulOp φ).IsFormalAdjoint (unbdMulOp φ)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:462:0: @unbdMulOp_le_adjoint : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) → unbdMulOp φ ≤ (unbdMulOp φ).adjoint
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:463:0: @unbdMulOp_isFormalAdjoint_conj : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  (unbdMulOp φ).IsFormalAdjoint (unbdMulOp fun x ↦ (starRingEnd ℂ) (φ x))
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:464:0: @unbdMulOp_conj_le_adjoint : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → (unbdMulOp fun x ↦ (starRingEnd ℂ) (φ x)) ≤ (unbdMulOp φ).adjoint
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:35:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:58:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7423/7427] Ran PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2:irArts
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean: imports `Mathlib.Analysis.InnerProductSpace.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7424/7427] Replayed PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:70:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `open MeasureTheory`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:2:34: * `ased under Apache 2.0.`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:4:0: * `# Self-adjointness of the maximal multiplication operator (s633)
+
+The hard half of charter Layer 1's spectral programme. `UnboundedMultiplicationOnL2.lean` built the
+maximal multiplication operator `M_φ` as a densely-defined `LinearPMap`, proved it symmetric, and
+established the *easy half* of the adjoint characterisation: `M_{φ̄} ≤ M_φ†`
+(`unbdMulOp_conj_le_adjoint`). This module closes the **hard half** `M_φ† ≤ M_{φ̄}`, hence
+`M_φ† = M_{φ̄}`, hence `M_φ` is **self-adjoint** for a real symbol.
+
+The crux is purely a *domain* inclusion `D(M_φ†) ⊆ D_{φ̄}`: once `g ∈ D(M_φ†) ⟹ φ̄·g ∈ L²`, the
+action agreement `M_φ† g = M_{φ̄} g` is free from the easy half. And `g ∈ D(M_φ†)` means
+(`adjointDomain`) that `x ↦ ⟪g, M_φ x⟫` is continuous on `D_φ`, i.e. bounded by `C‖x‖`. Testing
+against the bounded truncations `x_n = 1_{‖φ‖≤n}·φ̄·g ∈ D_φ` gives `‖1_{‖φ‖≤n}·φ·g‖² = ⟪g, M_φ x_n⟫
+≤ C‖x_n‖`, so `‖1_{‖φ‖≤n}·φ·g‖ ≤ C` uniformly; monotone convergence then yields `φ·g ∈ L²`.
+
+Charter Layer 1 — the unbounded-operator spectral theorem (self-adjointness of the maximal
+multiplication operator, Reed-Simon I, VIII.3).
+
+## References
+* Reed-Simon, *Methods of Modern Mathematical Physics I*, VIII.3 (the maximal multiplication
+  operator is self-adjoint).`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:4:0: * `# Self-ad`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:23:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:6:53: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:24:2: * ``:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:176:22: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:240:10: `Submodule.coe_norm` has been deprecated: use `norm_coe`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:276:53: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_conj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:276:63: This simp argument is unused:
+  Complex.norm_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:307:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:314:0: @eLpNorm_le_of_eLpNorm_indicator_le : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {f : α → ℂ}
+  {S : ℕ → Set α},
+  (∀ (n : ℕ), MeasurableSet (S n)) →
+    Monotone S →
+      ⋃ n, S n = Set.univ →
+        AEStronglyMeasurable f μ → ∀ {C : ℝ≥0∞}, (∀ (n : ℕ), eLpNorm ((S n).indicator f) 2 μ ≤ C) → eLpNorm f 2 μ ≤ C
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:315:0: @memLp_smul_of_mem_adjoint_domain : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → ∀ g ∈ (unbdMulOp φ).adjoint.domain, MemLp (fun a ↦ φ a * ↑↑g a) 2 μ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:316:0: @unbdMulOp_congr : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ ψ : α → ℂ},
+  φ =ᵐ[μ] ψ → unbdMulOp φ = unbdMulOp ψ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:317:0: @unbdMulOp_adjoint_le_conj : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → (unbdMulOp φ).adjoint ≤ unbdMulOp fun x ↦ (starRingEnd ℂ) (φ x)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:318:0: @unbdMulOp_adjoint_eq_conj : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → (unbdMulOp φ).adjoint = unbdMulOp fun x ↦ (starRingEnd ℂ) (φ x)
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:319:0: @unbdMulOp_conj_eq_self : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) → (unbdMulOp fun x ↦ (starRingEnd ℂ) (φ x)) = unbdMulOp φ
+info: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:320:0: @unbdMulOp_isSelfAdjoint : ∀ {α : Type u_2} [inst : MeasurableSpace α] {μ : Measure α} {φ : α → ℂ},
+  Measurable φ → (∀ᵐ (x : α) ∂μ, (starRingEnd ℂ) (φ x) = φ x) → IsSelfAdjoint (unbdMulOp φ)
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:33:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:35:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:57:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:58:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7426/7427] Built PhysProof.Analysis.UnboundedOperator.AnalyticVector (11s)
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Normed.Group.FunctionSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.LinearAlgebra.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Normed.Operator.Extend` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2:0: * `id: analytic_vec`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2:0: * `id: analytic_vector`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:4:0: * `phase: 1
+difficulty: hard
+blocks: stones_thm
+blockedBy: adjoint
+desc: Nelson's analytic-vector criterion for essential self-adjointness; standard route to verify the Wightman positivity-of-energy axiom for symmetric Hamiltonians defined on a dense core
+relevance: Nelson's theorem is the textbook route to upgrade a symmetric operator on a convenient dense core (e.g. C₀^∞, smooth compactly-supported states) to an essentially self-adjoint operator. Without this lift, Stone's theorem does not give unitary time evolution and the spectral theorem cannot be invoked to define the mass gap. The Wightman positivity-of-energy axiom is verified by exhibiting a dense set of analytic vectors for the Hamiltonian and applying this theorem.
+diffRationale: Mathlib has bounded power series (formalAddSeries, HasFPowerSeriesAt) but no notion of an analytic vector for an unbounded operator. The recursion T^n x cannot be expressed without iterated-domain bookkeeping, which Mathlib's LinearPMap does not carry. PhysProof builds the abstract orbit-data version of analytic vectors directly on UnboundedOperator's `domain : Submodule ℂ H` + `toFun`. Nelson's theorem was a principled named axiom from s422; s918 proved it (about 430 lines, the deficiency route on the closure), so the file is now axiom-free.
+ref: Reed & Simon Vol. II, Thm X.39 (Nelson 1959)
+url: https://en.wikipedia.org/wiki/Analytic_vector
+links:
+  - Analytic vector (Wikipedia) | https://en.wikipedia.org/wiki/Analytic_vector | wiki
+  - Stone's theorem on one-parameter unitary groups | https://en.wikipedia.org/wiki/Stone%27s_theorem_on_one-parameter_unitary_groups | wiki
+  - Reed & Simon, *Methods of Modern Mathematical Physics* Vol. II | https://doi.org/10.1016/B978-0-12-585002-5.X5001-8 | source
+  - Nelson, *Analytic vectors*, Annals of Mathematics 70 (1959), 572-615 | https://doi.org/10.2307/1970331 | source
+  - Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space* | https://doi.org/10.1007/978-94-007-4753-1 | source
+  - Flato Simon Snellman Sternheimer 1972: Simple facts about analytic vectors and integrability | https://www.numdam.org/item/ASENS_1972_4_5_3_423_0/ | paper
+  - Goodman 1969: Analytic and entire vectors for representations of Lie groups | https://doi.org/10.1090/S0002-9947-1969-0238988-9 | paper
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-05-07
+---
+# Analytic Vectors and Nelson's Theorem
+
+This file scaffolds the analytic-vector criterion for essential self-adjointness
+of a symmetric unbounded operator (Nelson 1959, Reed–Simon Vol II Theorem X.39).
+
+## Main definitions
+
+* `PhysProof.UnboundedOperator.AnalyticOrbit T x` — abstract orbit data
+  realising x as the head of an iterated sequence under T with bounded power
+  series. The structure carries the sequence (seq n), domain witnesses, step relations, and a positive radius of convergence.
+* `PhysProof.UnboundedOperator.AnalyticVector T x` — `x` admits an
+  `AnalyticOrbit` for `T`.
+* `PhysProof.UnboundedOperator.HasDenseAnalyticVectors T` — the analytic
+  vectors of T are dense in H.
+
+## Key result
+
+* `nelson_analytic_vector_ess_self_adjoint_axiom` — every symmetric
+  operator with a dense set of analytic vectors is essentially self-adjoint.
+  A theorem since s918 (an axiom from s422 to s918; the name is kept), proved
+  in the final section by the deficiency route on the closure from the three
+  kernel axioms alone.
+
+## Connection to Yang-Mills
+
+Self-adjointness of the Yang-Mills Hamiltonian H_YM is the single most
+important analytic property needed to define the mass gap. Nelson's theorem
+is the canonical route to discharge essential self-adjointness from a dense
+core of analytic vectors — typically the C₀^∞ (smooth compactly-supported)
+states under the lattice approximation and the Schwartz space S(ℝ⁴) under the
+continuum action. Both routes feed into the Layer-9 Wightman-axiom verification.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:4:0: * `phase: 1
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:14:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:9:268: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:9:111: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3:0: * `label: Analytic Vectors & Nelson's Theorem`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:742:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:779:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:842:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1562:29: Variable name `hr_nn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr_nn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1792:8: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1798:8: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1795:8: `simp` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1795:8: Try this:
+  [apply] simp only [zero_tsub, mul_zero, CharP.cast_eq_zero, zero_div, pow_zero, mul_one, Nat.factorial_zero,
+    Nat.cast_one, div_one, zero_mul]
+info: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1796:8: `positivity`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 1795!
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1801:8: `simp` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1801:8: Try this:
+  [apply] simp only [tsub_self, mul_zero, CharP.cast_eq_zero, zero_div, Nat.one_le_ofNat, Nat.sub_eq_zero_of_le,
+    pow_zero, mul_one, Nat.factorial_one, Nat.cast_one, div_one, zero_mul, pow_one]
+info: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1802:8: `positivity`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 1801!
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1933:6: `simp` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1933:6: Try this:
+  [apply] simp only [CharP.cast_eq_zero, zero_tsub, pow_zero, mul_one, Nat.factorial_zero, Nat.cast_one, div_one,
+    zero_mul, ge_iff_le]
+info: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1934:6: `positivity`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 1933!
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2067:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2073:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2113:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2294:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3148:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3182:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3242:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3555:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3587:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:4512:8: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [norm_smul, o.seq_zero, mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:5438:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:5437:20: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:5556:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.AnalyticOrbit.inner_x_tsum`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:5710:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.AnalyticOrbit.summable_inner_orbit_prod`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:5746:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:5812:61: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6035:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6148:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.tsum_tsum_eq_tsum_sum_antidiagonal_vec`:
+  [InnerProductSpace ℂ H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℂ H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6152:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6708:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6735:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6899:32: This simp argument is unused:
+  Nat.succ_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7045:21: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7039:0: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.norm_pow_apply_le`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7062:19: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7219:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7226:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7554:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7427/7427] Ran PhysProof.Analysis.UnboundedOperator.AnalyticVector:irArts
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Normed.Group.FunctionSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.LinearAlgebra.LinearPMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.Normed.Operator.Extend` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (7427 jobs).

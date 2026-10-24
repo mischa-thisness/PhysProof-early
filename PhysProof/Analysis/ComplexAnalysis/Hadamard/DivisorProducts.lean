@@ -82,8 +82,7 @@ theorem differentiable_divisorPartialProduct (m : ℕ) (f : ℂ → ℂ)
   have hΦ : ∀ p ∈ s, Differentiable ℂ (Φ p) := by
     intro p _hp
     exact differentiable_weierstrassFactor_divisorZeroIndex₀ m p
-  simpa [divisorPartialProduct, Φ] using
-    (Differentiable.fun_finset_prod (𝕜 := ℂ) (f := Φ) (u := s) hΦ)
+  convert (Differentiable.fun_finsetProd (𝕜 := ℂ) (f := Φ) (u := s) hΦ) using 1 <;> rfl
 
 theorem analyticAt_divisorPartialProduct (m : ℕ) (f : ℂ → ℂ)
     (s : Finset (divisorZeroIndex₀ f (Set.univ : Set ℂ))) (z₀ : ℂ) :
@@ -129,7 +128,7 @@ theorem differentiable_divisorComplementPartialProduct
     ext z
     simp [Φ, divisorComplementPartialProduct]
   have : Differentiable ℂ (fun z : ℂ => ∏ p ∈ s, Φ p z) := by
-    simpa using (Differentiable.fun_finset_prod (𝕜 := ℂ) (f := Φ) (u := s) hΦ)
+    simpa using (Differentiable.fun_finsetProd (𝕜 := ℂ) (f := Φ) (u := s) hΦ)
   simpa [hEq] using this
 
 noncomputable def divisorComplementCanonicalProduct
@@ -233,7 +232,7 @@ theorem hasProdUniformlyOn_divisorComplementCanonicalProduct_univ
       have hcontE : Continuous (fun z : ℂ => weierstrassFactor m z) :=
         (differentiable_weierstrassFactor m).continuous
       have hdiv : Continuous fun z : ℂ => z / divisorZeroIndex₀Val p := by
-        simpa [div_eq_mul_inv] using (continuous_id.mul continuous_const)
+        exact continuous_id.div_const _
       have hcont : Continuous fun z : ℂ => weierstrassFactor m (z / divisorZeroIndex₀Val p) :=
         hcontE.comp hdiv
       have : ContinuousOn (fun z : ℂ => weierstrassFactor m (z / divisorZeroIndex₀Val p) - 1) K :=
@@ -400,7 +399,7 @@ theorem analyticOrderAt_finset_prod_weierstrassFactor_divisorZeroIndex₀
         exact (differentiable_weierstrassFactor_divisorZeroIndex₀ m p).analyticAt z₀
       have han_rest : AnalyticAt ℂ (fun z : ℂ => ∏ q ∈ s, weierstrassFactor m
           (z / divisorZeroIndex₀Val q)) z₀ := by
-        simpa [divisorPartialProduct] using analyticAt_divisorPartialProduct m f s z₀
+        convert analyticAt_divisorPartialProduct m f s z₀ using 1 <;> rfl
       let fac : ℂ → ℂ := fun z : ℂ => weierstrassFactor m (z / divisorZeroIndex₀Val p)
       let rest : ℂ → ℂ := fun z : ℂ => ∏ q ∈ s, weierstrassFactor m (z / divisorZeroIndex₀Val q)
       have hmul :
@@ -454,7 +453,7 @@ theorem analyticOrderAt_finset_prod_weierstrassFactor_divisorZeroIndex₀
         simp [hEq, Finset.filter_insert]
       have han_rest : AnalyticAt ℂ (fun z : ℂ => ∏ q ∈ s, weierstrassFactor m
           (z / divisorZeroIndex₀Val q)) z₀ := by
-        simpa [divisorPartialProduct] using analyticAt_divisorPartialProduct m f s z₀
+        convert analyticAt_divisorPartialProduct m f s z₀ using 1 <;> rfl
       let fac : ℂ → ℂ := fun z : ℂ => weierstrassFactor m (z / divisorZeroIndex₀Val p)
       let rest : ℂ → ℂ := fun z : ℂ => ∏ q ∈ s, weierstrassFactor m (z / divisorZeroIndex₀Val q)
       have hmul :
@@ -521,7 +520,7 @@ theorem exists_analyticAt_eq_pow_smul_of_partialProduct_contains_fiber
           fun z : ℂ => (z - z₀) ^ (divisorZeroIndex₀FiberFinset (f := f) z₀).card • g z := by
   let F : ℂ → ℂ := fun z : ℂ => ∏ p ∈ s, weierstrassFactor m (z / divisorZeroIndex₀Val p)
   have hF_ana : AnalyticAt ℂ F z₀ := by
-    simpa [F, divisorPartialProduct] using analyticAt_divisorPartialProduct m f s z₀
+    convert analyticAt_divisorPartialProduct m f s z₀ using 1 <;> rfl
   have hOrder :
       analyticOrderAt F z₀ =
         ((divisorZeroIndex₀FiberFinset (f := f) z₀).card : ℕ∞) := by
@@ -558,7 +557,7 @@ theorem tendstoLocallyUniformlyOn_divisorPartialProduct_univ
         (divisorCanonicalProduct m f (Set.univ : Set ℂ))
         (Set.univ : Set ℂ) :=
     hasProdLocallyUniformlyOn_divisorCanonicalProduct_univ (m := m) (f := f) h_sum
-  simpa [HasProdLocallyUniformlyOn, divisorPartialProduct] using hprod
+  exact hprod
 
 theorem tendstoUniformlyOn_divisorPartialProduct_div_pow_sub
     (m : ℕ) (f : ℂ → ℂ)
