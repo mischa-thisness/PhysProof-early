@@ -46,13 +46,45 @@ source_reviews={
         'scope':'Appended pure-kernel *_matches_derived companion theorems; all existing Landauer ladder declarations, intervals, and proofs are byte-unchanged.',
     },
 }
+# Append scoped reviews without replacing the original review records above.
+# These commits were inspected against each file's preceding reviewed revision;
+# regenerating this page must never silently approve a new source hash.
+source_review_updates=[
+    {
+        'file':'PhysProof/Targets/GridAreaLaw.lean',
+        'previous_revision':full_revision,
+        'revision':'3d2b506fc8e7c8040150e55483bb263f3e513832',
+        'reviewed':'2026-10-23',
+        'scope':'Lean 4.36 compatibility only: the graph symmetry proof is packaged in the new Symmetric structure. The adjacency relation, boundary, UniformAreaLaw statement and existing open admission are unchanged. The guide still distinguishes the proved circuit bound from the open general gap-only area law.',
+    },
+    {
+        'file':'PhysProof/Physics/Quantum/DirichletBox.lean',
+        'previous_revision':full_revision,
+        'revision':'3d2b506fc8e7c8040150e55483bb263f3e513832',
+        'reviewed':'2026-10-23',
+        'scope':'Lean 4.36 compatibility only: explicit definitional conversions replace simplification in regularity and derivative proofs. All declaration headers, mode definitions, ODE and boundary hypotheses, guards and options are unchanged. No device-level prediction or laboratory validation is added.',
+    },
+    {
+        'file':'PhysProof/Physics/Quantum/HilbertSpaceQM.lean',
+        'previous_revision':'5218f5a8c61abfd987aa64125819a5d1102e9ed6',
+        'revision':'3d2b506fc8e7c8040150e55483bb263f3e513832',
+        'reviewed':'2026-10-23',
+        'scope':'Lean 4.36 compatibility only: four derivative proofs use explicit definitional conversions. All declaration headers, quantum-state and observable definitions, Mandelstam-Tamm statements, guards and options are unchanged. The bounded, self-adjoint, time-independent Hamiltonian scope and lack of independent laboratory confirmation remain unchanged.',
+    },
+]
+effective_source_reviews=dict(source_reviews)
+for review in source_review_updates:
+    previous=effective_source_reviews.get(review['file'],{}).get('revision',full_revision)
+    if previous!=review['previous_revision']:
+        raise ValueError('Source review history mismatch: '+review['file'])
+    effective_source_reviews[review['file']]=review
 cards=[]
 audit=[]
 for case in data['cases']:
     anchor=link(case['file'],case['declaration'])
     supports=[link(x['file'],x['declaration']) for x in case['support']]
     for a in [anchor]+supports:
-        reviewed_revision=source_reviews.get(a['file'],{}).get('revision',full_revision)
+        reviewed_revision=effective_source_reviews.get(a['file'],{}).get('revision',full_revision)
         committed=subprocess.check_output(['git','show',reviewed_revision+':'+a['file']],cwd=ROOT)
         if hashlib.sha256(committed).hexdigest()!=a['sha256']:
             raise ValueError('Reviewed source changed: '+a['file'])
@@ -79,13 +111,13 @@ for i,(m,name) in enumerate(zip(data['chsh'],names,strict=True)):
     rows.append(f'<div class="mp-chart-row">{label}<div class="mp-track" aria-hidden="true"><span class="mp-interval" id="mp-bar-{i}" style="left:{pos(v-u):.6f}%;width:{pos(v+u)-pos(v-u):.6f}%"></span><span class="mp-point" id="mp-point-{i}" style="left:{pos(v):.6f}%"></span></div></div>')
     table.append(f'<tr><td>{label}</td><td>{v:g}</td><td>{u:g}</td><td id="mp-interval-{i}">[{v-u:.4f}, {v+u:.4f}]</td></tr>')
 html=(HERE/'template.html').read_text()
-source_refreshes=' '.join(f'{escape(Path(file).name)} was re-reviewed on {escape(review["reviewed"])} at <code>{escape(review["revision"])}</code>; the application claims are unchanged.' for file,review in source_reviews.items())
+source_refreshes=' '.join(f'{escape(Path(file).name)} was re-reviewed on {escape(review["reviewed"])} at <code>{escape(review["revision"])}</code>; the application claims are unchanged.' for file,review in list(source_reviews.items())+[(review['file'],review) for review in source_review_updates])
 for token,value in {'CASE_CARDS':'\n'.join(cards),'CHSH_ROWS':'\n'.join(rows),'CHSH_TABLE':'\n'.join(table),'CHSH_JSON':json.dumps(data['chsh'],separators=(',',':')),'SOURCE_REVISION':full_revision,'SOURCE_REFRESHES':source_refreshes}.items():
     placeholder='<!--'+token+'-->'
     assert html.count(placeholder)==1, token
     html=html.replace(placeholder,value)
 (HERE/'index.html').write_text(html)
-(HERE/'claim-audit.json').write_text(json.dumps({'title':data['title'],'reviewed':data['reviewed'],'source_revision':full_revision,'source_reviews':source_reviews,'scope':'Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.','cases':audit,'chsh':data['chsh'],'chsh_source_hashes':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in chsh_sources}},indent=2)+'\n')
+(HERE/'claim-audit.json').write_text(json.dumps({'title':data['title'],'reviewed':data['reviewed'],'source_revision':full_revision,'source_reviews':source_reviews,'source_review_updates':source_review_updates,'scope':'Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.','cases':audit,'chsh':data['chsh'],'chsh_source_hashes':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in chsh_sources}},indent=2)+'\n')
 class TextEdition(HTMLParser):
     def __init__(self): super().__init__(); self.out=[]; self.skip=0; self.href=[]; self.started=False; self.heading=False
     def handle_starttag(self,tag,attrs):
