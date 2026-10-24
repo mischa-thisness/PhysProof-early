@@ -1,0 +1,102 @@
+✖ [8349/8349] Building PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy (28s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:221:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y ↦
+    1 / 2 *
+      (fieldJet m hm h timeDirection y ^ 2 +
+          (fieldJet m hm h (spaceDirection 0) y ^ 2 + fieldJet m hm h (spaceDirection 1) y ^ 2 +
+            fieldJet m hm h (spaceDirection 2) y ^ 2) +
+        (2 * Real.pi * m) ^ 2 * energyField m hm h y ^ 2)
+in the target expression
+  HasFDerivAt
+    (fun y ↦
+      1 / 2 *
+        ((fun x ↦ fieldJet m hm h timeDirection x ^ 2) +
+              (((fun x ↦ fieldJet m hm h (spaceDirection 0) x ^ 2) + fun x ↦ fieldJet m hm h (spaceDirection 1) x ^ 2) +
+                fun x ↦ fieldJet m hm h (spaceDirection 2) x ^ 2) +
+            fun y ↦ (2 * Real.pi * m) ^ 2 * energyField m hm h y ^ 2)
+          y)
+    ((1 / 2) •
+      ((2 • fieldJet m hm h timeDirection z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h timeDirection) z +
+          ((2 • fieldJet m hm h (spaceDirection 0) z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h (spaceDirection 0)) z +
+              (2 • fieldJet m hm h (spaceDirection 1) z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h (spaceDirection 1)) z +
+            (2 • fieldJet m hm h (spaceDirection 2) z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h (spaceDirection 2)) z) +
+        (2 * Real.pi * m) ^ 2 • (2 • energyField m hm h z ^ (2 - 1)) • fderiv ℝ (energyField m hm h) z))
+    z
+
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+z v : ClassicalParameter
+hj : ∀ (w : ClassicalParameter), HasFDerivAt (fieldJet m hm h w) (fderiv ℝ (fieldJet m hm h w) z) z
+hu : HasFDerivAt (energyField m hm h) (fderiv ℝ (energyField m hm h) z) z
+he :
+  HasFDerivAt
+    (fun y ↦
+      1 / 2 *
+        ((fun x ↦ fieldJet m hm h timeDirection x ^ 2) +
+              (((fun x ↦ fieldJet m hm h (spaceDirection 0) x ^ 2) + fun x ↦ fieldJet m hm h (spaceDirection 1) x ^ 2) +
+                fun x ↦ fieldJet m hm h (spaceDirection 2) x ^ 2) +
+            fun y ↦ (2 * Real.pi * m) ^ 2 * energyField m hm h y ^ 2)
+          y)
+    ((1 / 2) •
+      ((2 • fieldJet m hm h timeDirection z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h timeDirection) z +
+          ((2 • fieldJet m hm h (spaceDirection 0) z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h (spaceDirection 0)) z +
+              (2 • fieldJet m hm h (spaceDirection 1) z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h (spaceDirection 1)) z +
+            (2 • fieldJet m hm h (spaceDirection 2) z ^ (2 - 1)) • fderiv ℝ (fieldJet m hm h (spaceDirection 2)) z) +
+        (2 * Real.pi * m) ^ 2 • (2 • energyField m hm h z ^ (2 - 1)) • fderiv ℝ (energyField m hm h) z))
+    z
+hf :
+  (fun y ↦
+      1 / 2 *
+        (fieldJet m hm h timeDirection y ^ 2 +
+            (fieldJet m hm h (spaceDirection 0) y ^ 2 + fieldJet m hm h (spaceDirection 1) y ^ 2 +
+              fieldJet m hm h (spaceDirection 2) y ^ 2) +
+          (2 * Real.pi * m) ^ 2 * energyField m hm h y ^ 2)) =
+    localEnergy m hm h
+⊢ (fderiv ℝ (localEnergy m hm h) z) v =
+    fieldJet m hm h timeDirection z * fieldHessian m hm h z v timeDirection +
+        ∑ i, fieldJet m hm h (spaceDirection i) z * fieldHessian m hm h z v (spaceDirection i) +
+      (2 * Real.pi * m) ^ 2 * energyField m hm h z * fieldJet m hm h v z
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:238:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (-fieldJet m hm h timeDirection * fieldJet m hm h (spaceDirection i)) z
+in the target expression
+  (fderiv ℝ (fun y ↦ -fieldJet m hm h timeDirection y * fieldJet m hm h (spaceDirection i) y) z) v =
+    -fieldHessian m hm h z v timeDirection * fieldJet m hm h (spaceDirection i) z -
+      fieldJet m hm h timeDirection z * fieldHessian m hm h z v (spaceDirection i)
+
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+z v : ClassicalParameter
+i : Fin 3
+hd :
+  HasFDerivAt (-fieldJet m hm h timeDirection * fieldJet m hm h (spaceDirection i))
+    ((-fieldJet m hm h timeDirection) z • fderiv ℝ (fieldJet m hm h (spaceDirection i)) z +
+      fieldJet m hm h (spaceDirection i) z • -fderiv ℝ (fieldJet m hm h timeDirection) z)
+    z
+⊢ (fderiv ℝ (fun y ↦ -fieldJet m hm h timeDirection y * fieldJet m hm h (spaceDirection i) y) z) v =
+    -fieldHessian m hm h z v timeDirection * fieldJet m hm h (spaceDirection i) z -
+      fieldJet m hm h timeDirection z * fieldHessian m hm h z v (spaceDirection i)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:267:2: Type mismatch
+  HasFDerivAt.comp_hasDerivAt t ?m.52 (HasDerivAt.prodMk (hasDerivAt_id t) (hasDerivAt_const t x))
+has type
+  HasDerivAt (?m.50 ∘ fun x_1 ↦ (id x_1, x)) (?m.51 (1, 0)) t
+but is expected to have type
+  HasDerivAt (fun s ↦ classicalSolution m hm h s x) (fieldJet m hm h timeDirection (t, x)) t
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:281:0: PhysProof.PauliJordan.localEnergy_conservation (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (z : ClassicalParameter) :
+  (fderiv ℝ (localEnergy m hm h) z) timeDirection +
+      ∑ i, (fderiv ℝ (fun y ↦ (localFlux m hm h y).ofLp i) z) (spaceDirection i) =
+    0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:282:0: PhysProof.PauliJordan.norm_localFlux_le_energy (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (z : ClassicalParameter) :
+  ‖localFlux m hm h z‖ ≤ localEnergy m hm h z
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:292:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.fderiv_localEnergy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:293:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.fderiv_localFlux_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:294:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.localEnergy_conservation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:295:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.localEnergy_compact_positive' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:297:0: 'PhysProof.PauliJordan.localEnergy_conservation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:298:0: 'PhysProof.PauliJordan.norm_localFlux_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:299:0: 'PhysProof.PauliJordan.localEnergy_compact_positive' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy
+error: build failed

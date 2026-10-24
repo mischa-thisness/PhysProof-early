@@ -1,0 +1,40 @@
+✖ [8348/8348] Building PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution (23s)
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:54:57: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [f, reflectedTranslation_apply, sub_eq_add_neg,̵ ̵a̵d̵d̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:76:4: failed to synthesize instance of type class
+  HAdd (ℝ × Momentum →L[ℝ] ℝ × Momentum →L[ℝ] ℝ) (ℝ × Momentum →L⋆[ℝ] ℝ × Momentum →L[ℝ] ℝ) ?m.156
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:81:0: Not a definitional equality: the left-hand side
+  (classicalPairing q) z
+is not definitionally equal to the right-hand side
+  -(q.1 * z.1 + inner ℝ q.2 z.2)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:82:61: Type mismatch
+  rfl
+has type
+  ?m.25 = ?m.25
+but is expected to have type
+  (classicalPairing q) z = -(q.1 * z.1 + inner ℝ q.2 z.2)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:117:2: Type mismatch: After simplification, term
+  hi
+ has type
+  Integrable (fun a ↦ onShellEnergy m hm a ^ n * ‖g a‖) (massShellMeasure m hm)
+but is expected to have type
+  Integrable (((fun b ↦ ‖b‖ ^ n) * fun x ↦ ‖classicalAmplitude h x‖) ∘ classicalShell m hm) (massShellMeasure m hm)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:185:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalAmplitude_moment_integrable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:186:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.contDiff_classicalFourier' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:187:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_timeKernel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:188:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.contDiff_classicalSolution' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:189:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.hasDerivAt_classicalSolution_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution
+error: build failed

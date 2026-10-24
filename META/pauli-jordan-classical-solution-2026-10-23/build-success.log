@@ -1,0 +1,11 @@
+ℹ [8348/8348] Built PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution (12s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:342:0: PhysProof.PauliJordan.contDiff_classicalSolution (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
+  ContDiff ℝ ∞ fun z ↦ classicalSolution m hm h z.1 z.2
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:343:0: PhysProof.PauliJordan.classicalSolution_kleinGordon (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ) (x : Momentum) :
+  deriv (deriv fun s ↦ classicalSolution m hm h s x) t - Δ (fun y ↦ classicalSolution m hm h t y) x +
+      (2 * Real.pi * m) ^ 2 * classicalSolution m hm h t x =
+    0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:363:0: 'PhysProof.PauliJordan.contDiff_classicalSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:364:0: 'PhysProof.PauliJordan.classicalSolution_kleinGordon' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:365:0: 'PhysProof.PauliJordan.classicalSolution_compact_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8348 jobs).

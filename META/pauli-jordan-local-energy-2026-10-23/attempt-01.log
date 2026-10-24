@@ -1,0 +1,27 @@
+✖ [8349/8349] Building PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy (19s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:95:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fieldHessian m hm h (t, x) (1, 0) (1, 0)
+in the target expression
+  fieldHessian m hm h (t, x) timeDirection timeDirection = deriv (deriv fun s ↦ classicalSolution m hm h s x) t
+
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+t : ℝ
+x : Momentum
+ht : ((fderiv ℝ (fderiv ℝ fun y ↦ classicalSolution m hm h y x) t) 1) 1 = fieldHessian m hm h (t, x) (1, 0) (1, 0)
+⊢ fieldHessian m hm h (t, x) timeDirection timeDirection = deriv (deriv fun s ↦ classicalSolution m hm h s x) t
+warning: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:94:17: This simp argument is unused:
+  timeDirection
+
+Hint: Omit it from the simp argument list.
+  simp only [ContinuousLinearMap.inl_apply, Prod.mk_add_mk, zero_add, add_zero,
+  ̵  ̵ ̵ ̵energyField,̵ ̵t̵i̵m̵e̵D̵i̵r̵e̵c̵t̵i̵o̵n̵] at ht
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:152:28: Unknown constant `WithLp.toLp_apply`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean:175:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.fieldHessian_kleinGordon' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy
+error: build failed

@@ -1,0 +1,73 @@
+{
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "task": "pauli-jordan-local-energy-2026-10-23",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "a08a1ac7372d850f845c518854d8d11cb8e586206c2208e110a61992b3ac6e00",
+      "exit_code": 1,
+      "description": "First complete source: affine time Hessian normalization and a nonexistent WithLp helper failed.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-01.log",
+      "raw_log_sha256": "3c340dba0d4d0989271e7141a0373ceccd60d18b18eb36d453570d083e6ab10b",
+      "compact_diagnostics": "attempt-01.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-01.wrapper.log",
+      "wrapper_log_sha256": "3c340dba0d4d0989271e7141a0373ceccd60d18b18eb36d453570d083e6ab10b"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "4e37508082ac80ec94a2a3c6857e64a3579a522b638db4ef8c114518a749e632",
+      "exit_code": 1,
+      "description": "Hessian bridges fixed; derivative proofs exposed Pi.add/Pi.mul normalization and derivative-composition elaboration.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-02.log",
+      "raw_log_sha256": "95ebab3c92ce153f433e50e933744c897aa7480611975a5238a11f6e4b493228",
+      "compact_diagnostics": "attempt-02.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-02.wrapper.log",
+      "wrapper_log_sha256": "95ebab3c92ce153f433e50e933744c897aa7480611975a5238a11f6e4b493228"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "1b52b9e09e1b68b1d97cea95439bf411c785b3d70ea32dcb05e9c984ee8be4c1",
+      "exit_code": 1,
+      "description": "Energy derivative and ordinary-coordinate bridge passed; flux derivative still needed an explicit function expression.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-03.log",
+      "raw_log_sha256": "a1602e5249975bf874e506f836a0ecd76e51c6b0329d4b76fec83cb692d5795b",
+      "compact_diagnostics": "attempt-03.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-03.wrapper.log",
+      "wrapper_log_sha256": "a1602e5249975bf874e506f836a0ecd76e51c6b0329d4b76fec83cb692d5795b"
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "da37488aa12f1dec962e0537095af1c164235483005dd93acf71bbf4e5edd459",
+      "exit_code": 1,
+      "description": "Explicit flux function worked; ring normalization still needed Pi.neg_apply.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-04.log",
+      "raw_log_sha256": "7528528205fac21e5892ceb8d76d489f505b12c71f1b64ad75d1889e1a552887",
+      "compact_diagnostics": "attempt-04.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-04.wrapper.log",
+      "wrapper_log_sha256": "7528528205fac21e5892ceb8d76d489f505b12c71f1b64ad75d1889e1a552887"
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "44fe0ff79d0089c987c1aca7c42b4cb6d9c845b92c9c937edcf239071f2b086f",
+      "exit_code": 0,
+      "description": "All eight guards passed; only a long-line style warning remained.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-05.log",
+      "raw_log_sha256": "ef2daf8cfc748eab4c4c93dcae8d8df1860ddefaf5e687fca78648816b0a6c9f",
+      "compact_diagnostics": "attempt-05.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-05.wrapper.log",
+      "wrapper_log_sha256": "ef2daf8cfc748eab4c4c93dcae8d8df1860ddefaf5e687fca78648816b0a6c9f"
+    },
+    {
+      "attempt": 6,
+      "source_sha256": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+      "exit_code": 0,
+      "description": "Final style repair; all eight guards passed with no warnings in this leaf.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-06.log",
+      "raw_log_sha256": "710f190d1209dc701f8b16807e6dc0a56afc3a887f6778caba91b6d06cfb2856",
+      "compact_diagnostics": "build-success.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-local-energy-attempts/attempt-06.wrapper.log",
+      "wrapper_log_sha256": "710f190d1209dc701f8b16807e6dc0a56afc3a887f6778caba91b6d06cfb2856"
+    }
+  ]
+}
