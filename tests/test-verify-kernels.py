@@ -4,6 +4,7 @@ import contextlib
 import importlib.util
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -113,6 +114,10 @@ class ReceiptTests(unittest.TestCase):
         overrides = root / ".kernel-packages.json"
         overrides.write_text("{}")
         receipt["package_overrides"] = {"sha256": verify.sha(overrides)}
+        sidecar = root / ".generated.hash"
+        sidecar.write_text("")
+        receipt["generated_source_hashes"] = [{"path": sidecar.name,
+                                               "initial_sha256": verify.sha(sidecar)}]
         yield root
 
     def stage(self, name, command, root, output, env, timeout, export=False):
@@ -146,6 +151,8 @@ class ReceiptTests(unittest.TestCase):
                 self.binary.write_text("changed")
             if self.mode == "mutated-private-source":
                 self.source_file.write_text("different theorem")
+            if self.mode == "mutated-sidecar":
+                (root / ".generated.hash").write_text("forged hash after rebuilding")
             if self.mode == "mutated-manifest":
                 self.manifest.write_text("{}")
         else:
@@ -183,6 +190,11 @@ class ReceiptTests(unittest.TestCase):
 
     def test_private_source_mutation_fails(self):
         self.assertFalse(self.run_case("mutated-private-source")["passed"])
+
+    def test_generated_sidecar_mutation_after_rebuild_fails(self):
+        row = self.run_case("mutated-sidecar")
+        self.assertFalse(row["passed"])
+        self.assertIn("Generated source hashes changed", row["errors"][0])
 
     def test_runtime_mutation_fails(self):
         self.mocks[4].side_effect = [{"runtime": "old"}, {"runtime": "new"}]
@@ -278,6 +290,115 @@ class PrivateRebuildTests(unittest.TestCase):
                     self.assertEqual(verify.sha(root / name), snapshot["files"][name])
                 for name in retained:
                     self.assertEqual(verify.sha(private / name), snapshot["files"][name])
+
+
+class SourceHashSidecarTests(unittest.TestCase):
+    directory = ".lake/packages/proofwidgets"
+    target = "widget/package-lock.json"
+
+    def fixture(self, root):
+        package = root / self.directory
+        (package / "widget").mkdir(parents=True)
+        (package / ".lake").mkdir()
+        files = {}
+        for name in (self.target, self.target + ".trace"):
+            (package / name).write_text("tracked source bytes")
+            files[name] = verify.sha(package / name)
+        rows = [{"name": "proofwidgets", "directory": self.directory,
+                 "revision": verify.SOURCE_HASH_SIDECARS["proofwidgets"][0]}]
+        receipt = {"dependency_sources": {self.directory: {"files": files}}}
+        return package, rows, receipt
+
+    def test_fresh_empty_hash_and_source_bindings(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            package, dependencies, receipt = self.fixture(root)
+            rows = verify.prepare_source_hashes(root, dependencies, receipt)
+            self.assertEqual((package / (self.target + ".hash")).read_bytes(), b"")
+            self.assertEqual(rows[0]["source_inputs"], receipt["dependency_sources"][self.directory]["files"])
+            self.assertEqual(verify.source_hash_snapshot(root, rows),
+                             {rows[0]["path"]: rows[0]["initial_sha256"]})
+            with self.assertRaisesRegex(ValueError, "collision"):
+                verify.prepare_source_hashes(root, dependencies, receipt)
+
+    def test_source_hash_collisions_unreviewed_pin_and_changed_source_fail(self):
+        for mode in ("tracked-hash", "existing-hash", "pin", "changed-source", "missing-trace"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                package, dependencies, receipt = self.fixture(root)
+                if mode == "tracked-hash":
+                    receipt["dependency_sources"][self.directory]["files"][self.target + ".hash"] = None
+                elif mode == "existing-hash":
+                    (package / (self.target + ".hash")).write_text("forged stale hash")
+                elif mode == "pin":
+                    dependencies[0]["revision"] = "f" * 40
+                elif mode == "changed-source":
+                    (package / self.target).write_text("different bytes")
+                else:
+                    (package / (self.target + ".trace")).unlink()
+                with self.assertRaises(ValueError):
+                    verify.prepare_source_hashes(root, dependencies, receipt)
+
+    def test_path_escape_symlinks_and_hardlinks_fail(self):
+        for mode in ("parent-link", "target-link", "hash-link", "escape", "absolute", "alias", "hardlink"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                package, dependencies, receipt = self.fixture(root)
+                if mode == "parent-link":
+                    (package / "widget").rename(package / "actual")
+                    (package / "widget").symlink_to("actual", target_is_directory=True)
+                elif mode == "target-link":
+                    (package / self.target).unlink()
+                    (package / self.target).symlink_to("package-lock.json.trace")
+                elif mode == "hash-link":
+                    (package / (self.target + ".hash")).symlink_to("absent")
+                elif mode == "hardlink":
+                    rows = verify.prepare_source_hashes(root, dependencies, receipt)
+                    os.link(package / (self.target + ".hash"), package / "alias")
+                    with self.assertRaises(ValueError):
+                        verify.source_hash_snapshot(root, rows)
+                    continue
+                else:
+                    target = {"escape": "../escape", "absolute": "/absolute", "alias": "widget/./package-lock.json"}[mode]
+                    with patch.object(verify, "SOURCE_HASH_SIDECARS", {"proofwidgets": (dependencies[0]["revision"], (target,))}):
+                        with self.assertRaises(ValueError):
+                            verify.prepare_source_hashes(root, dependencies, receipt)
+                    continue
+                with self.assertRaises(ValueError):
+                    verify.prepare_source_hashes(root, dependencies, receipt)
+
+    @unittest.skipUnless(shutil.which("bwrap"), "bubblewrap is required for real sandbox control")
+    def test_real_sandbox_allows_only_generated_hash_and_export_cannot_write(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            package, dependencies, receipt = self.fixture(root)
+            rows = verify.prepare_source_hashes(root, dependencies, receipt)
+            paths = [rows[0]["path"]]
+            code = """from pathlib import Path
+import errno
+paths = %r
+for name in paths:
+    try:
+        Path(name).write_text('forbidden')
+    except OSError as exc:
+        assert exc.errno in (errno.EROFS, errno.EACCES), (name, exc)
+    else:
+        raise AssertionError('source became writable: ' + name)
+Path(%r).write_text('new computed hash')
+""" % ([str(package / self.target), str(package / (self.target + ".trace")), str(package / "widget/new-file")],
+           str(package / (self.target + ".hash")))
+            cmd = verify.sandbox(root, Path("/usr"), Path(shutil.which("bwrap")),
+                                 ["/usr/bin/python3", "-c", code], True, [self.directory], writable_files=paths)
+            result = subprocess.run(cmd, text=True, capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((package / (self.target + ".hash")).read_text(), "new computed hash")
+            cmd = verify.sandbox(root, Path("/usr"), Path(shutil.which("bwrap")),
+                                 ["/usr/bin/python3", "-c", "from pathlib import Path; Path(%r).write_text('bad')" % str(package / (self.target + ".hash"))])
+            result = subprocess.run(cmd, text=True, capture_output=True, timeout=20)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Read-only file system", result.stderr)
+            with self.assertRaises(ValueError):
+                verify.sandbox(root, Path("/usr"), Path(shutil.which("bwrap")), ["true"], writable_files=paths)
 
 
 class ProcessTests(unittest.TestCase):
