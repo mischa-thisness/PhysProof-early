@@ -1,0 +1,34 @@
+{
+  "at": "2026-10-24T02:43:16.691575+00:00",
+  "source_commit": "ada4760e35bd6e37802a22c4356ff7fad1cca96d",
+  "source_objects": {
+    "PhysProof": "f80e21edd9296ed58e8fdb9b0789f259577bb5c1",
+    "PhysProof.lean": "7bc2fa32f65f75dd806d6af40ad2c4142f2fe1fc",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "modules": 939,
+  "source_axioms": 104,
+  "new_leaves": 12,
+  "guard_lines": 84,
+  "full_build": {
+    "receipt": "next-twelve-full1015.json",
+    "jobs": 9257,
+    "root_linters": 6,
+    "linter_errors": 0,
+    "declarations": 29650,
+    "automatically_generated_declarations": 27452
+  },
+  "source_audit": "next-twelve-scoped-honesty.json",
+  "heuristic_review": {
+    "file": "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+    "theorem": "unitQuaternion_exists_product_re",
+    "finding": "Low-confidence unused hypothesis flags ha and hx retained in raw scoped detector output.",
+    "disposition": "False positive by source inspection: ha enters local sqrt positivity/square via linarith; hx enters strict lower bound htlo via nlinarith, which consume context implicitly. The original mathematical hypotheses are preserved."
+  },
+  "warning": "One preexisting root long-line style warning for the unchanged Riemann equivalence guard; verified present in predecessor. No linter option disabled.",
+  "dashboard_validation": "No UI source changed since normal build, required smoke and extended v2 render passed. New939-module Atlas bytes and canonical publication remain pending.",
+  "independent_replay": "No new independent replay. Existing timeout and cancelled startup attempt remain recorded separately.",
+  "scope": "The exact G2 and locality constructions are proved leaves; their original foreign-owned axioms remain. No existing statement weakened and no new axiom/sorry added."
+}
