@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-lorentz-law-2026-10-23",
+  "author": "Codex Poisson Lorentz law worker",
+  "session": 1015,
+  "base_commit": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+  "base_reason": "Coordinator explicitly approved the exact fixed reviewed window-law predecessor. Its full bounded-window covariance and earlier independent Poisson construction are used without altering any predecessor.",
+  "dependency_tasks": [
+    "poisson-minkowski-window-law-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-lorentz-law-2026-10-23",
+  "validated_at": "2026-10-24T03:15:26.487746+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+  "source_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82",
+  "source_git_blob": "b2174c43f8a7fe0525580e905a3042a319282a7b",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson Lorentz law worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-lorentz-law-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw",
+  "exit_code": 0,
+  "jobs": 8318,
+  "new_module_seconds": 16,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "measure_eq_iSup_bounded",
+    "boundedEvaluations_comap",
+    "measureLaw_ext_bounded",
+    "measureLaw_ext_of_bounded_restrictions",
+    "countingMeasureLaw_lorentz",
+    "infiniteAtom_singleton",
+    "infiniteAtom_real_evaluations",
+    "infiniteAtom_ne_zero",
+    "countingMeasureLaw_zero",
+    "countingMeasureLaw_one_pos",
+    "countingMeasureLaw_ne_dirac_zero",
+    "rationalBoost_law"
+  ],
+  "printed_axioms": {
+    "boundedEvaluations_comap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measureLaw_ext_of_bounded_restrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_lorentz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_ne_dirac_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/build-01.log",
+      "log_sha256": "63b26e5da8787939e991fd86589b411c5b2cde783d5d6bb9e664c408c3e4cda5",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/attempt-sources/build-01.lean",
+      "source_sha256": "4c420410c9abeb878b0a233003a2c8ff1db1a2bcdbc76d071dcc543414bd5a38"
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/build-02.log",
+      "log_sha256": "de3e8eab59ae79f2393a02c85621cc3ced9099a37d71b34f8b0dcfdd85d3e759",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/attempt-sources/build-02.lean",
+      "source_sha256": "7204ccf33c1bbb66042f062e18cb9174128591ec594f5c0951c097bcf136b43f"
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/build-03.log",
+      "log_sha256": "49786a8ad956e401a9652252e9d99adc2326ba3effb136451f3aef6d04b66944",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/attempt-sources/build-03.lean",
+      "source_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82",
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build using private reflinked exact-source predecessor cache; 2234 tracked Lean/config files compared byte-for-byte.",
+    "Not a full-project build, independent clean replay or multi-kernel replay.",
+    "No canonical lifecycle, main integration or public deployment performed by this worker.",
+    "Codex transcript reading coverage remains unverified by the Claude-specific reading verifier.",
+    "Global law invariance is for the existing RestrictedLorentzGroup. Translation covariance, partition independence, global simplicity and opaque sprinkling axiom retirement are not claimed."
+  ]
+}
