@@ -157,7 +157,7 @@ theorem integrable_matrixPairing {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
       (μ.prod μ) := by
   simp_rw [weighted_trace_eq_sum]
   apply Integrable.const_mul
-  apply integrable_finset_sum
+  apply integrable_finsetSum
   intro k _
   exact integrable_scalarPairing μ hK
     (boundedMeasurable_realEntry F hF k) (boundedMeasurable_realEntry G hG k)
@@ -172,7 +172,7 @@ theorem matrixPairing_eq_sum {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
   simp_rw [weighted_trace_eq_sum]
   rw [integral_const_mul]
   congr 1
-  exact integral_finset_sum _ fun k _ => integrable_scalarPairing μ hK
+  exact integral_finsetSum _ fun k _ => integrable_scalarPairing μ hK
     (boundedMeasurable_realEntry F hF k) (boundedMeasurable_realEntry G hG k)
 
 /-- Scalar positivity implies matrix self-pairing positivity. This is an
