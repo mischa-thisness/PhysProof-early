@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-10-24T02:02:24.416688+00:00",
+  "canonical_base": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "reviewed_combined_head": "3b4689feb9481c8857517f3276a31a1314606a8f",
+  "observed_input_hashes": {
+    "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "lakefile.toml": "71a16acd766dd13ed22967dbe397d1eaa562684049c334a585cbd61a951d5277",
+    "lake-manifest.json": "f4de0d8ccf6a3076f2b355de9b8b02717fc4309584c82f81d09bbb591b37455e",
+    "scripts/envcheck.sh": "3321ea115a011815841c42c6935b177705822baa775c64952db285c005635ff8",
+    "scripts/EnvcheckCoverage.lean": "928013ba65497ea535c941c798a706a7babbfdd1342f13a1bb1e053c7635789f",
+    "scripts/integrity-summary.py": "4a89d0eb2da98abb3e7dea6007ebb586c7eb1523dcd7aa7abb80871f15b59977",
+    "docs/REPRODUCIBILITY.md": "dfaf1b1a3154a32c7e2864940c66596a0d0f5a48294dbde9377c1ee4fa60373c"
+  },
+  "dependency_check": "All 10 installed dependency checkouts matched manifest revisions, were clean, and used Lean 4.36.0-rc1; Mathlib and QuantumInfo nested manifests agreed.",
+  "source_scan": {
+    "changed_lean_files": 236,
+    "admission_token_delta_files": 0,
+    "assertion_command_delta_files": 0,
+    "added_scoped_transparency_options": 49,
+    "added_scoped_checkUnivs_options": 2,
+    "limits": "Lexical scope audit and targeted manual review, not a kernel equivalence proof; known header/namespace/representation exceptions retained."
+  },
+  "actionable_findings": [
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "line": 48,
+      "finding": "Live manual incorrectly described every declaration/everything as accepted; corrected in this task."
+    },
+    {
+      "path": "scripts/envcheck.sh",
+      "line": 615,
+      "finding": "CLEAN summary/cache omitted project-only scope; handed to kernel worker."
+    },
+    {
+      "path": "scripts/envcheck.sh",
+      "line": 617,
+      "finding": "Nonzero exit without parsed diagnostics produced 0 ERRORS detected; integrity classifier returned pass; handed to kernel worker with root authorization."
+    }
+  ],
+  "classifier_reproduction": {
+    "input": "Environment replay: 0 ERRORS detected",
+    "result": "pass",
+    "method": "Executed only existing classifier function and pattern constants from parsed Python AST, read-only."
+  }
+}
