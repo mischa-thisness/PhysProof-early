@@ -1,0 +1,58 @@
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:27:68: unsolved goals
+case h.h.e_6.h.h
+a : MinkowskiSpace
+f : SchwartzSpace4
+x : EuclideanSpace ℝ (Fin 4)
+i : Fin 4
+⊢ -x.ofLp i - a i = -a i + -x.ofLp i
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:37:41: Unknown identifier `scalarOneParticlePoincare`
+
+Note: It is not possible to treat `scalarOneParticlePoincare` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:38:6: Unknown identifier `scalarOneParticlePoincare`
+
+Note: It is not possible to treat `scalarOneParticlePoincare` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:40:5: Unknown identifier `scalarOneParticlePoincare`
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:38:88: unsolved goals
+m : ℝ
+hm : 0 < m
+a : MinkowskiSpace
+u : OneParticleSpace m hm
+⊢ (MassShellConjugation.conjugate m hm) sorry = sorry
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:81:46: Unknown identifier `scalarOneParticlePoincare`
+warning: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:84:8: declaration uses `sorry`
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:94:52: Unknown identifier `scalarOneParticlePoincare`
+
+Note: It is not possible to treat `scalarOneParticlePoincare` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:96:27: Unknown identifier `scalarOneParticlePoincare`
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:110:6: Unknown identifier `scalarOneParticlePoincare`
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:118:12: Unknown identifier `scalarOneParticlePoincare_restriction`
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:141:0: PhysProof.FockAntiunitary.reflect_translation (a : MinkowskiSpace) (f : SchwartzSpace4) :
+  PauliJordan.reflect (poincareActTestFn (a, 1) f) = poincareActTestFn (-a, 1) (PauliJordan.reflect f)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:142:0: PhysProof.FockAntiunitary.conjugate_oneParticle_translation (m : ℝ) (hm : 0 < m) (a : MinkowskiSpace)
+  (u : OneParticleSpace m hm) : (MassShellConjugation.conjugate m hm) sorry = sorry
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:143:0: PhysProof.FockAntiunitary.massShell_translation (m : ℝ) (hm : 0 < m) (a : MinkowskiSpace) (x : ScalarFockSpace m hm) :
+  (massShell m hm).toFun ((translation m hm a) x) = (translation m hm (-a)) ((massShell m hm).toFun x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:144:0: PhysProof.FockAntiunitary.spatial_translation_nonidentity_control (m : ℝ) (hm : 0 < m) :
+  ∃ f t,
+    have u := massShellRestriction m hm f;
+    have x := (oneParticleEmbedding (OneParticleSpace m hm)) u;
+    u ≠ 0 ∧ x ≠ 0 ∧ ‖x‖ = ‖u‖ ∧ x ∈ scalarFPDomain m hm ∧ (translation m hm (Pi.single 1 t)) x ≠ x
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:151:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.reflect_translation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:152:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.conjugate_oneParticle_translation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:154:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.translation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:155:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.massShell_translation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:156:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.translation_oneParticle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:157:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.spatial_translation_nonidentity_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:159:0: 'PhysProof.FockAntiunitary.conjugate_oneParticle_translation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:160:0: 'PhysProof.FockAntiunitary.massShell_translation' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:161:0: 'PhysProof.FockAntiunitary.spatial_translation_nonidentity_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations
+error: build failed

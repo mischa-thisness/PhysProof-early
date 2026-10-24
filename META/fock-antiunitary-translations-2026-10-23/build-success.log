@@ -1,0 +1,20 @@
+ℹ [8347/8347] Built PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations (19s)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:198:0: PhysProof.FockAntiunitary.reflect_translation (a : MinkowskiSpace) (f : SchwartzSpace4) :
+  PauliJordan.reflect (poincareActTestFn (a, 1) f) = poincareActTestFn (-a, 1) (PauliJordan.reflect f)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:199:0: PhysProof.FockAntiunitary.conjugate_oneParticle_translation (m : ℝ) (hm : 0 < m) (a : MinkowskiSpace)
+  (u : OneParticleSpace m hm) :
+  (MassShellConjugation.conjugate m hm) ((oneParticleTranslation m hm a) u) =
+    (oneParticleTranslation m hm (-a)) ((MassShellConjugation.conjugate m hm) u)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:200:0: PhysProof.FockAntiunitary.massShell_translation (m : ℝ) (hm : 0 < m) (a : MinkowskiSpace) (x : ScalarFockSpace m hm) :
+  (massShell m hm).toFun ((translation m hm a) x) = (translation m hm (-a)) ((massShell m hm).toFun x)
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:201:0: PhysProof.FockAntiunitary.spatial_translation_nonidentity_control (m : ℝ) (hm : 0 < m) :
+  ∃ f t,
+    have u := massShellRestriction m hm f;
+    have x := (oneParticleEmbedding (OneParticleSpace m hm)) u;
+    u ≠ 0 ∧ x ≠ 0 ∧ ‖x‖ = ‖u‖ ∧ x ∈ scalarFPDomain m hm ∧ (translation m hm (Pi.single 1 t)) x ≠ x
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:220:0: 'PhysProof.FockAntiunitary.conjugate_oneParticle_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:221:0: 'PhysProof.FockAntiunitary.massShell_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean:222:0: 'PhysProof.FockAntiunitary.spatial_translation_nonidentity_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8347 jobs).
