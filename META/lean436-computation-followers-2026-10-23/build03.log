@@ -1,0 +1,1106 @@
+⚠ [6305/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.Model
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6306/6365] Ran PhysProof.Foundations.Complexity.CookLevin.Model:irArts
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/Model.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6319/6365] Replayed PhysProof.Foundations.Complexity.FiniteMachineTrace
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:12:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.Complexity.Binary`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:20: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:37: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:43:35: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:76:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n x =>
+    simpa only [Polynomial.eval_monomial] using
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [6320/6365] Ran PhysProof.Foundations.Complexity.FiniteMachineTrace:irArts
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Algebra.Polynomial.Eval.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Computability.TuringMachine.Config` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6323/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.Encoding
+warning: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}
+  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :
+  x = y ∧ u = v
+⚠ [6325/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives
+warning: PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin.Machines`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+ℹ [6327/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.BitTransfer
+info: PhysProof/Foundations/Complexity/CookLevin/BitTransfer.lean:78:0: PhysProof.CookLevin.Machines.BitTransfer.fromTapes {K Λ σ : Type} {Γ : K → Type} [DecidableEq K] (src dst : K)
+  (hne : src ≠ dst) (ea : Γ src ≃ Bool) (eb : Γ dst ≃ Bool) (label : Λ) (target : Option Λ)
+  (code : Λ → TM2.Stmt Γ Λ (σ × Option Bool)) (hcode : code label = loop src dst ea eb label target)
+  (base : (k : K) → List (Γ k)) (s : σ) :
+  Trace (TM2.step code) ((base src).length + 1) { l := some label, var := (s, none), stk := base }
+    { l := target, var := (s, none),
+      stk := tapesAt src dst base [] (List.map (fun a ↦ eb.symm (ea a)) (base src).reverse ++ base dst) }
+⚠ [6329/6365] Replayed PhysProof.Foundations.Complexity.FiniteComposition
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:11:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:437:4: `simp [boundaryCfg, transferCfg, twoStacks, Machine.single, source, target,
+      sourceAlphabet, targetAlphabet, auxiliary]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/FiniteComposition.lean:439:4: `exact ⟨fun _ => rfl, fun _ => rfl⟩`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 437!
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:438:54: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:552:61: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:587:1: 'theorem output_length (M : Machine) {s t : List Bool} {n : ℕ} (h : Trace M.step n (M.initialCfg s) (M.finalCfg t)) :
+    t.length ≤ s.length + n * M.growth := by
+  simpa only [initial_volume, final_volume] using
+    M.trace_volume h' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:651:1: 'theorem length_bound (P : PolyProgram ea eb f) (a : α) : (eb (f a)).length ≤ P.sizeBound.eval (ea a).length :=
+  by
+  obtain ⟨n, hn, ht⟩ := P.outputs a
+  have hl := P.machine.output_length ht
+  simp only [sizeBound, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_C]
+  exact
+    hl.trans
+      (Nat.add_le_add_left (Nat.mul_le_mul_right _ hn)
+        _)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:676:1: 'def congr (P : PolyProgram ea eb f) (f' : α → β) (h : ∀ a, f a = f' a) : PolyProgram ea eb f'
+    where
+  machine := P.machine
+  time := P.time
+  outputs
+    a := by rw [← h a];
+    exact P.outputs a' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6330/6365] Ran PhysProof.Foundations.Complexity.FiniteComposition:irArts
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6331/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.CertificatePadding
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:41:6: `rcases h with ⟨rfl, rfl⟩`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: `simp [unpairBits, he, hn] at h` is a flexible tactic modifying `h`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:42:6: `rw [readHeader_sound bits n rest he]`
+uses `h`, which was modified by the flexible tactic `simp` on line 40!
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:100:0: PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope (bound : ℕ) (accepts : List Bool → Prop) :
+  (∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔
+    ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate
+⚠ [6333/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:316:0: PhysProof.CookLevin.Machines.FrameValidityMachine.validTrace (word rest : List Bool) :
+  Trace machine.step ((pairBits (word, rest)).length + 3) (initList machine (pairBits (word, rest)))
+    (haltList machine [true])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:317:0: PhysProof.CookLevin.Machines.FrameValidityMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 3,
+    Trace machine.step steps (initList machine bits) (haltList machine [(unpairBits bits).isSome])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:318:0: PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id (fun b ↦ [b]) fun bits ↦ (unpairBits bits).isSome
+⚠ [6335/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:200:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:220:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:230:0: PhysProof.CookLevin.Machines.MachineComposition.embeddedExecution {K E Λ Λextra σ τ : Type} {Γ : K → Type}
+  {Δ : E → Type} [DecidableEq K] [DecidableEq E] (haltTarget : Option (Λ ⊕ Λextra)) (extraState : τ)
+  (extraTapes : (e : E) → List (Δ e)) (source : Λ → Turing.TM2.Stmt Γ Λ σ)
+  (extra : Λextra → Turing.TM2.Stmt (MachineEmbedding.Alphabet Γ Δ) (Λ ⊕ Λextra) (σ × τ))
+  {start finish : Turing.TM2.Cfg Γ Λ σ} {budget : ℕ}
+  (execution : StateTransition.EvalsToInTime (Turing.TM2.step source) start (some finish) budget) :
+  StateTransition.EvalsToInTime (Turing.TM2.step (MachineEmbedding.program haltTarget source extra))
+    (MachineEmbedding.configuration haltTarget extraState extraTapes start)
+    (some (MachineEmbedding.configuration haltTarget extraState extraTapes finish)) budget
+ℹ [6337/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean:108:0: PhysProof.CookLevin.MarkerEnvelope.recovered_question (p : Polynomial ℕ) (x w y envelope : List Bool)
+  (hw : w.length = Polynomial.eval x.length (witnessPolynomial p)) (hs : unpack (x ++ w) = some (y, envelope))
+  (he : envelope.length = 2 * Polynomial.eval y.length p + 1) : x = y
+⚠ [6339/6365] Replayed PhysProof.Foundations.Complexity.CookLevin.StackDSL
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:134:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:209:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:223:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6341/6365] Built PhysProof.Foundations.Complexity.CookLevin.SwapMachine (13s)
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:58:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:93:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:117:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:131:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:141:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:151:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:161:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:218:0: PhysProof.CookLevin.Machines.SwapMachine.computable : TM2ComputableInPolyTime pairBits pairBits Prod.swap
+ℹ [6342/6365] Built PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine (13s)
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:309:0: PhysProof.CookLevin.Machines.MarkerParserMachine.computable : TM2ComputableInPolyTime id outputBits unpack
+⚠ [6343/6365] Built PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine (5.6s)
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:124:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:134:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:181:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:182:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:184:0: PhysProof.CookLevin.Machines.DuplicateMachine.computable : TM2ComputableInPolyTime id pairBits fun word ↦ (word, word)
+⚠ [6348/6381] Built PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine (6.1s)
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:185:39: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:185:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:193:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:246:54: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:246:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:319:0: PhysProof.CookLevin.Machines.MapSecondMachine.run (M : Machine) {n : ℕ} {word output : List Bool}
+  (h : Trace M.step n (M.initialCfg word) (M.finalCfg output)) (question : List Bool) :
+  Trace (machine M).step (n + 4 * question.length + 2 * word.length + 2 * output.length + 9)
+    ((machine M).initialCfg (pairBits (question, word))) ((machine M).finalCfg (pairBits (question, output)))
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:320:0: PhysProof.CookLevin.Machines.MapSecondMachine.computable {α β : Type} {ea : α → List Bool} {eb : β → List Bool}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) :
+  TM2ComputableInPolyTime (pairEncoding ea) (pairEncoding eb) fun p ↦ (p.1, f p.2)
+⚠ [6350/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.StackDSLOps
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:93:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:102:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:128:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:128:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:217:66: missing space in the source
+
+This part of the code
+  '(n-i) true)'
+should be written as
+  '(n - i)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:218:72: missing space in the source
+
+This part of the code
+  '(n-(i+1))'
+should be written as
+  '(n - (i'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:218:75: missing space in the source
+
+This part of the code
+  '(n-(i+1)) true))'
+should be written as
+  '(i + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:219:25: missing space in the source
+
+This part of the code
+  '(i+1)))'
+should be written as
+  '(i + 1)))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:255:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:267:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6352/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.BoundedExpr
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean:154:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean:161:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean:188:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6354/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.ExprCompiler
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:63:101: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:63:1: 'theorem flag (h : L.Ready s x a) (b : Bool) : L.Ready (s.flag b) x a :=
+  ⟨h.input_eq, h.args_eq, h.clean⟩' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:65:1: 'theorem temp (h : L.Ready s x a) (j d : Nat) (hjd : j < d) : (L.temp j d hjd).Ready s x a
+    where
+  input_eq := h.input_eq
+  args_eq := h.args_eq
+  clean := by intro k hk; apply h.clean; change L.fresh + d ≤ k at hk;
+    omega' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:65:54: missing space in the source
+
+This part of the code
+  'j<d) :'
+should be written as
+  'j < d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:70:1: 'theorem put (h : L.Ready s x a) (k : Nat) (v : List Bool) (hk : k < L.fresh) (hki : L.input ≠ k)
+    (hka : ∀ i, L.args i ≠ k) : L.Ready (s.put k v) x a
+    where
+  input_eq := by simpa [hki] using h.input_eq
+  args_eq := by intro i; simpa [hka i] using h.args_eq i
+  clean := by intro j hj; rw [Store.put_tape_other _ (by omega)];
+    exact h.clean j hj' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:70:66: missing space in the source
+
+This part of the code
+  'k<L.fresh)'
+should be written as
+  'k < L.fresh)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:76:1: 'theorem output (h : L.Ready s x a) (v : List Bool) : L.Ready (s.put L.output v) x a :=
+  h.put L.output v L.output_lt L.input_ne
+    L.args_ne' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:79:1: 'theorem temp_put (h : L.Ready s x a) (j d k : Nat) (hjd : j < d) (hkd : k < d) (v : List Bool) :
+    (L.temp j d hjd).Ready (s.put (L.fresh + k) v) x a :=
+  by
+  apply (h.temp j d hjd).put (L.fresh + k) v
+  · change L.fresh + k < L.fresh + d; omega
+  · change L.input ≠ L.fresh + k; have := L.input_lt; omega
+  · intro i; change L.args i ≠ L.fresh + k; have := L.args_lt i;
+    omega' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:79:60: missing space in the source
+
+This part of the code
+  'j<d) (hkd'
+should be written as
+  'j < d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:79:72: missing space in the source
+
+This part of the code
+  'k<d) (v'
+should be written as
+  'k < d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:117:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:131:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:154:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:201:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:220:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:223:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:225:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:303:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:244:55: missing space in the source
+
+This part of the code
+  '(r+1)}
+'
+should be written as
+  '(r + 1)}'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:336:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:343:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:361:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean:366:29: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6356/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.OutputCompiler
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:91:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:107:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:110:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:120:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:142:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:178:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:186:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:199:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:213:26: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:273:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean:217:58: missing space in the source
+
+This part of the code
+  '(r+1)}
+'
+should be written as
+  '(r + 1)}'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [6358/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.BoundedMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedMachine.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedMachine.lean:192:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/BoundedMachine.lean:200:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6360/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.ExprDefinability
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:123:49: missing space in the source
+
+This part of the code
+  '(r+1) →'
+should be written as
+  '(r + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:168:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:177:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:183:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:246:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:255:45: missing space in the source
+
+This part of the code
+  'a=g x a)'
+should be written as
+  'a = g'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:272:8: `bind` does not use the following hypothesis in its type:
+  • [Fintype A] (#5)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:284:8: `map` does not use the following hypothesis in its type:
+  • [Fintype A] (#5)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:287:8: `toDef` does not use the following hypothesis in its type:
+  • [Fintype A] (#4)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:329:8: `pair` does not use the following hypotheses in its type:
+  • [Fintype A] (#5)
+  • [Fintype B] (#6)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:334:8: `pi` does not use the following hypotheses in its type:
+  • [Fintype I] (#3)
+  • [(i : I) → Fintype (F i)] (#5)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:356:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:387:8: `all` does not use the following hypothesis in its type:
+  • [Fintype I] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:397:8: `exists_fin` does not use the following hypothesis in its type:
+  • [Fintype I] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:401:8: `eq` does not use the following hypothesis in its type:
+  • [Fintype A] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:406:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:409:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:412:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:417:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean:433:8: `select` does not use the following hypothesis in its type:
+  • [Fintype A] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [6362/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.OutputDefinability
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:10:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.CookLevin`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:13:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:25:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:50:47: missing space in the source
+
+This part of the code
+  'a=g x a)'
+should be written as
+  'a = g'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:83:28: missing space in the source
+
+This part of the code
+  '(r+1) →'
+should be written as
+  '(r + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean:109:8: `finiteBind` does not use the following hypothesis in its type:
+  • [Fintype I] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [6366/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.NPTableau
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean: imports `Mathlib.Data.Nat.SuccPred` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:10:0: 'Mathlib.Data.Nat.SuccPred' has been deprecated: please replace this import by
+
+import Mathlib.Order.SuccPred.Nat
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:78:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:82:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:113:21: missing space in the source
+
+This part of the code
+  '(r+1) j'
+should be written as
+  '(r + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:117:21: missing space in the source
+
+This part of the code
+  '(r+1) j'
+should be written as
+  '(r + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:134:21: missing space in the source
+
+This part of the code
+  '(r+1) j'
+should be written as
+  '(r + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:186:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:198:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:279:15: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:335:17: missing space in the source
+
+This part of the code
+  'H*programRadius'
+should be written as
+  'H * programRadius'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:336:19: missing space in the source
+
+This part of the code
+  '(H+1) →'
+should be written as
+  '(H + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:364:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                          ↓
+  ⏎omit [DecidableEq K] in⏎⏎theorem iterate_partial_some {α : Type} (f : α → Option α) (n : ℕ) (a b : α)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:472:49: missing space in the source
+
+This part of the code
+  '(S+1)) :'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:479:39: missing space in the source
+
+This part of the code
+  '(S+1))
+'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:486:23: missing space in the source
+
+This part of the code
+  '(S+1)) (a'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:494:27: missing space in the source
+
+This part of the code
+  '(S+1)) :'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:508:27: missing space in the source
+
+This part of the code
+  '(S+1)) :'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:603:50: missing space in the source
+
+This part of the code
+  '(i+1) ='
+should be written as
+  '(i + 1)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:644:38: missing space in the source
+
+This part of the code
+  '(S+1)) :'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:649:23: missing space in the source
+
+This part of the code
+  '(S+1)) (a'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:656:61: missing space in the source
+
+This part of the code
+  '(H+1)) (i'
+should be written as
+  '(H + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:664:71: missing space in the source
+
+This part of the code
+  '(S+1)) :'
+should be written as
+  '(S + 1))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:679:31: missing space in the source
+
+This part of the code
+  'pref.length+C ≤ S)'
+should be written as
+  'pref.length + C'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:743:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:726:51: missing space in the source
+
+This part of the code
+  'pref.length+C ≤ S)'
+should be written as
+  'pref.length + C'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:853:33: missing space in the source
+
+This part of the code
+  'pref.length+C+H*programRadius'
+should be written as
+  'pref.length + C'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:942:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:967:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:989:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean:991:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6367/6381] Ran PhysProof.Foundations.Complexity.CookLevin.NPTableau:irArts
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean: imports `Mathlib.Computability.TuringMachine.Computable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean: imports `Mathlib.Data.Nat.SuccPred` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6368/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.PortChecks
+warning: PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean:20:0: PhysProof.CookLevin.tableau_satisfiable_iff (tm : Turing.FinTM2) (pref : List (tm.Γ tm.k₀)) (C H S : ℕ)
+  (hS : pref.length + C + H * programRadius tm.m ≤ S) (hpos : 0 < S) (out : tm.Γ tm.k₁) :
+  (tableau tm pref C H S out).Satisfiable ↔
+    ∃ cert, cert.length ≤ C ∧ (((cfgNext tm.m)^[H] (Turing.initList tm (pref ++ cert))).stk tm.k₁)[0]? = some out
+info: PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean:21:0: PhysProof.CookLevin.NPTableau.tests_satisfiable_iff (V : NPVerifier) (input : List Bool) :
+  (NPTableau.tests V input).Satisfiable ↔ V.Accepts input
+ℹ [6370/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.CNFExpansion
+info: PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean:177:0: PhysProof.CookLevin.CNFExpansion.satisfiable_iff {I : Type} {m k : ℕ} (C : LocalCSP Bool I (Fin m) (Fin k)) :
+  (compile C).Satisfiable ↔ C.Satisfiable
+ℹ [6372/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.CNFSerialization
+info: PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean:157:0: PhysProof.CookLevin.CNFSerialization.compile_length_le {n m k : ℕ} (C : LocalCSP Bool (Fin n) (Fin m) (Fin k)) :
+  (encode (numberVariables (compile C))).length ≤ m * 2 ^ k * (k * (n + 2) + 2) + 1
+⚠ [6374/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean:51:22: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CNFSerialization.encodeClause, CNFSerialization.encodeList, clause, List.flatMap_map, natBits]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean:59:22: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CNFSerialization.encode, CNFSerialization.encodeList, formula, List.flatMap_map, natBits]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean:112:0: inputClause.computation.outputsFun : (a : List Bool) →
+  Turing.TM2OutputsInTime inputClause.computation.tm (List.map inputClause.computation.inputAlphabet.invFun (id a))
+    (some (List.map inputClause.computation.outputAlphabet.invFun (CNFSerialization.encode (inputClause.formula a))))
+    (Polynomial.eval (id a).length inputClause.computation.time)
+info: PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean:113:0: inputUnits.computation.outputsFun : (a : List Bool) →
+  Turing.TM2OutputsInTime inputUnits.computation.tm (List.map inputUnits.computation.inputAlphabet.invFun (id a))
+    (some (List.map inputUnits.computation.outputAlphabet.invFun (CNFSerialization.encode (inputUnits.formula a))))
+    (Polynomial.eval (id a).length inputUnits.computation.time)
+⚠ [6376/6381] Replayed PhysProof.Foundations.Complexity.CookLevin.CSPWriter
+warning: PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean:8:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean:56:62: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [CNFSerialization.encodeClause, CNFSerialization.encodeList, CNFSerialization.encodeLiteral, clause,
+    List.flatMap_map, natBits]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean:120:0: PhysProof.CookLevin.CSPWriter.Family.computation {k : ℕ} (F : Family k) :
+  Turing.TM2ComputableInPolyTime id CNFSerialization.encode F.formula
+info: PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean:146:0: (zeroSlots
+      false).computation.outputsFun : (a : List Bool) →
+  Turing.TM2OutputsInTime (zeroSlots false).computation.tm
+    (List.map (zeroSlots false).computation.inputAlphabet.invFun (id a))
+    (some
+      (List.map (zeroSlots false).computation.outputAlphabet.invFun
+        (CNFSerialization.encode ((zeroSlots false).formula a))))
+    (Polynomial.eval (id a).length (zeroSlots false).computation.time)
+info: PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean:147:0: (zeroSlots
+      true).computation.outputsFun : (a : List Bool) →
+  Turing.TM2OutputsInTime (zeroSlots true).computation.tm
+    (List.map (zeroSlots true).computation.inputAlphabet.invFun (id a))
+    (some
+      (List.map (zeroSlots true).computation.outputAlphabet.invFun
+        (CNFSerialization.encode ((zeroSlots true).formula a))))
+    (Polynomial.eval (id a).length (zeroSlots true).computation.time)
+⚠ [6378/6381] Built PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine (8.2s)
+warning: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:442:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.validTrace (word rest : List Bool) :
+  Trace machine.step (3 * word.length + rest.length + 4) (initList machine (pairBits (word, rest)))
+    (haltList machine (outputBits (some word)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:443:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 4,
+    Trace machine.step steps (initList machine bits) (haltList machine (outputBits (CertificatePadding.decode bits)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:444:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id outputBits CertificatePadding.decode
+⚠ [6380/6381] Built PhysProof.Foundations.Complexity.CookLevin.TableauIndexing (7.9s)
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:9:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `noncomputable section`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:10:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:57:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:83:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:92:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean:125:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (6381 jobs).

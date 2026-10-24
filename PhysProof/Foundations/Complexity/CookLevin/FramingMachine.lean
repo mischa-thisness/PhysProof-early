@@ -39,6 +39,9 @@ def stripHeaderMachine : FinTM2 where
       (.branch id (.load (fun _ => false) (.goto (fun _ => ())))
         (.load (fun _ => false) .halt)))
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] stripHeaderMachine FinTM2.Cfg
+
 theorem stripHeader_step_true (rest : List Bool) :
     stripHeaderMachine.step (initList stripHeaderMachine (true :: rest)) =
       some (initList stripHeaderMachine rest) := by
@@ -109,7 +112,7 @@ noncomputable def framedOriginalVerifier (V : Complexity.DecisionProblem)
     toTM2ComputableAux := c.toTM2ComputableAux
     time := c.time
     outputsFun := fun p => by
-      simpa only [Function.comp_apply, stripHeader_pairBits] using c.outputsFun (pairBits p) }
+      simpa only [Function.comp_apply, stripHeader_pairBits, id_eq] using c.outputsFun (pairBits p) }
 
 
 /-- Original NP has a finite-alphabet framed verifier when its exact-length

@@ -83,6 +83,9 @@ def machine : FinTM2 where
           (.push true (fun _ => true) (.load (fun _ => none) (.goto fun _ => true)))
           (.load (fun _ => none) .halt))
 
+-- Expose bundled configuration types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine FinTM2.Cfg
+
 def scanCfg (input output : List Bool) : machine.Cfg :=
   ⟨some true, none, fun (k : Bool) => if k then output else input⟩
 
