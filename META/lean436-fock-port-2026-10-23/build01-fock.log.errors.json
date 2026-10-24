@@ -1,0 +1,4 @@
+[
+  "error: PhysProof/Physics/QFT/FreeField/FockSpace.lean:9208:2: `simp` made no progress\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    (SymmetricPower.tprod \u2102) v\n  has type\n    Sym[\u2102] (Fin n)h\n  but is expected to have type\n    BosonNParticleSpaceAlg h n\n  in the application\n    \u2191((SymmetricPower.tprod \u2102) v)\n",
+  "error: PhysProof/Physics/QFT/FreeField/FockSpace.lean:9211:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.inner_pureTensor' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n"
+]
