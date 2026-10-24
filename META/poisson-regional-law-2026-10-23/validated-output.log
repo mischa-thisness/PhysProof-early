@@ -1,0 +1,7 @@
+ℹ [2836/2836] Built PhysProof.Foundations.Pregeometry.PoissonSpatialLaw (3.6s)
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean:197:0: PhysProof.Pregeometry.PoissonSpatial.countIn_law.{u_1} {X : Type u_1} [MeasurableSpace X] (r : ℝ≥0) (μ : Measure X)
+  [IsProbabilityMeasure μ] (A : Set X) (hA : MeasurableSet A) :
+  Measure.map (countIn A) (spatialLaw r μ) = Measure.map (fun n ↦ ↑n) (poissonMeasure (r * (μ A).toNNReal))
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean:233:0: 'PhysProof.Pregeometry.PoissonSpatial.countIn_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean:234:0: 'PhysProof.Pregeometry.PoissonSpatial.fairBoolean_count_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2836 jobs).
