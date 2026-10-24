@@ -26,7 +26,7 @@ theorem hydrogen_mass_input {rho : ℝ} (hr : rho ∈ proton_electron_mass_ratio
     CoulombFiniteMass.massRatioBox rho := by
   rcases hr with ⟨hl, hu⟩
   norm_num [Measurement.interval, proton_electron_mass_ratio] at hl hu
-  constructor <;> dsimp [CoulombFiniteMass.massRatioBox] <;> linarith
+  constructor <;> linarith
 
 theorem hydrogen_finite_mass_prediction_in_band {x rho nu12 : ℝ}
     (hx : CoulombDirac.couplingBox x) (hr : CoulombFiniteMass.massRatioBox rho)
@@ -766,4 +766,3 @@ assert_pure_kernel hrecoil_w30_experimental_cascade_sum_and_difference_remainder
 assert_pure_kernel hrecoil_w34_dirac_casc_matches_derived
 assert_pure_kernel hrecoil_w34_bohr_casc_matches_derived
 end PhysProof
-
