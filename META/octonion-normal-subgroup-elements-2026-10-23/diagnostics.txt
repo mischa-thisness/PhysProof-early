@@ -1,0 +1,24 @@
+Build 01: final conjugation rewrite failed; source contained no sorry token.
+error: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:88:2: Type mismatch: After simplification, term
+  hh
+ has type
+  a⁻¹ * ((a * (g * a⁻¹)) ^ 3 * a) = 1
+but is expected to have type
+  g ^ 3 = 1
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:90:0: PhysProof.Octonion.exists_cube_root_free_neighborhood : ∃ U ∈ 𝓝 1, ∀ g ∈ U, g ^ 3 = 1 → g = 1
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:91:0: PhysProof.Octonion.exists_small_not_cube_root (N : Subgroup Aut) [ConnectedSpace ↥N] (hN : N ≠ ⊥) {W : Set Aut}
+  (hW : W ∈ 𝓝 1) : ∃ g ∈ N, g ∈ W ∧ g ^ 3 ≠ 1
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:92:0: PhysProof.Octonion.exists_quaternion_preserving_not_cube (N : Subgroup Aut) [N.Normal] [ConnectedSpace ↥N]
+  (hN : N ≠ ⊥) : ∃ g ∈ N, g ^ 3 ≠ 1 ∧ (equiv g) axisI = axisI ∧ ∀ (x : Space), ((equiv g) x).2 = 0 ↔ x.2 = 0
+error: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:127:0: assert_pure_kernel failed: 'PhysProof.Octonion.exists_quaternion_preserving_not_cube' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:128:0: 'PhysProof.Octonion.exists_cube_root_free_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean:129:0: 'PhysProof.Octonion.exists_quaternion_preserving_not_cube' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements
+error: build failed
+
+Build 02: explicit conj_pow rewrite; all guards and controls passed with no warnings.

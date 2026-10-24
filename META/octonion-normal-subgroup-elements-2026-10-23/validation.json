@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "investigation": "octonion-normal-subgroup-elements-2026-10-23",
+  "agent": "Codex octonion normal subgroup elements worker",
+  "session_id": 1014,
+  "created_at": "2026-10-24T01:14:55.661822+00:00",
+  "base": "8d3e80a25bd00b6292c9501231c36dde54f1d976",
+  "base_reason": "Parent reviewed the submitted invariant-quaternion predecessor and explicitly authorized this dependent construction before canonical integration.",
+  "dependency_task": "octonion-invariant-quaternion-2026-10-23",
+  "branch": "codex/octonion-normal-subgroup-elements-2026-10-23",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+    "sha256": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e",
+    "lines": 130
+  },
+  "preserved_predecessor_sha256": {
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean": "337e084de8afcaedbf03e87b4aee9fd578c7b2266f275a6861d3f4f41ac2faaf",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b",
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5",
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex octonion normal subgroup elements worker",
+    "PHYSPROOF_INVESTIGATION_ID": "octonion-normal-subgroup-elements-2026-10-23",
+    "PHYSPROOF_SESSION_ID": "1014",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cache": "private writable reflink copy; dependencies reused",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements",
+    "exit_code": 0,
+    "jobs": 2833,
+    "leaf_seconds": 8.7,
+    "warnings": [],
+    "pure_kernel_guards": [
+      "PhysProof.Octonion.exists_cube_root_free_neighborhood",
+      "PhysProof.Octonion.exists_small_not_cube_root",
+      "PhysProof.Octonion.exists_quaternion_preserving_not_cube"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.Octonion.exists_cube_root_free_neighborhood": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Octonion.exists_quaternion_preserving_not_cube": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "controls": [
+      "Selection in concrete nontrivial connected quaternion fixer for any ambient identity neighborhood",
+      "Normal-subgroup endpoint instantiated on the whole concrete automorphism group",
+      "Bottom subgroup has no element whose cube differs from one"
+    ],
+    "grade": "local targeted build and standard-only project axiom guards; not independent clean replay, canonical full build, integration or publication"
+  },
+  "logs": [
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-normal-subgroup-elements/normal-subgroup-build-01.log",
+      "sha256": "3e37ca68521a345c91d040c3e2ef9eadd576b090842be6e5357cd999306824ac",
+      "bytes": 1202802,
+      "exit_code": 1,
+      "source_sha256": "6daa66bb5ea30cca72d289510276e41dfb8ca34ff75d5592db61fb84094aa7db"
+    },
+    {
+      "path": "/home/mischa/.codex/worktrees/octonion-normal-subgroup-elements/normal-subgroup-build-02.log",
+      "sha256": "ad811300afd2171579b6450a141f0b98775c8f1687848531113a4f90fa99aaea",
+      "bytes": 1202208,
+      "exit_code": 0,
+      "source_sha256": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e"
+    }
+  ],
+  "attempts": [
+    {
+      "build": 1,
+      "result": "failed",
+      "finding": "Neighborhood exclusion, connected selection and controls checked. Final conjugation proof failed because simp reassociated before conj_pow matched; guard rejected elaboration sorryAx."
+    },
+    {
+      "build": 2,
+      "result": "passed",
+      "repair": "Rewrite conj_pow explicitly before conjugating back and simplifying associativity."
+    }
+  ],
+  "remaining_work": [
+    "Actual quaternion-fixer commutator and order-three centralizer classification",
+    "Actual normal-subgroup classification for the unit-quaternion fixer",
+    "Canonical integration with root import and full build in next batch"
+  ],
+  "axioms_retired": 0,
+  "existing_statements_changed": false
+}
