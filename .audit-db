@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T08:36:05.188434",
+  "generated": "2026-10-23T16:59:48.535122",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 899,
+    "files_audited": 902,
     "files_with_findings": 15,
-    "files_clean": 884,
+    "files_clean": 887,
     "integrity_avg": 98
   },
   "findings": [
@@ -1621,7 +1621,7 @@
     {
       "file": "PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean",
       "id": "margolus_levitin_foundations",
-      "label": "Margolus-Levitin Bound (Structural)",
+      "label": "Margolus-Levitin Bound (Spectral Construction)",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -5378,7 +5378,7 @@
     {
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
       "id": "quantum_speed_limit_datum_test",
-      "label": "Margolus-Levitin Falsifier Chain \u2014 the axiom made refutable in form",
+      "label": "Margolus-Levitin Falsifier Chain \u2014 spectral realization test",
       "phase": 10,
       "integrity": 100,
       "findings": 0,

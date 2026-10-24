@@ -141,6 +141,8 @@ import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.SU2Sphere
 import PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm
+import PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS
 import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Algebra.LieGroup.SU2Irreps
@@ -405,6 +407,8 @@ import PhysProof.Physics.CondensedMatter.TorsionalLocalPotential
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.FreeField.ScalarField
+import PhysProof.Physics.QFT.FreeField.PauliJordan
+import PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation
 import PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction
 import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 
@@ -659,6 +663,8 @@ import PhysProof.Foundations.Pregeometry.DimensionalEmergence
 import PhysProof.Foundations.Pregeometry.BenincasaDowkerAction
 import PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth
 import PhysProof.Foundations.Pregeometry.Sprinkling
+import PhysProof.Foundations.Pregeometry.PoissonCount
+import PhysProof.Foundations.Pregeometry.PoissonSpatial
 import PhysProof.Foundations.Pregeometry.SpinNetwork
 import PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations
 import PhysProof.Foundations.Pregeometry.SpinfoamModel
@@ -1458,3 +1464,7 @@ assert_axiom_retired "PhysProof.instT2SpaceE₈"
 -- Known exceptions are suppressed with @[nolint linterName] at their definition site.
 -- Files using @[nolint sorryInDef/barePropField] must import PhysProof.Linter.
 #lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof
+
+-- Session 1013: user-approved final removal of the legacy all-sets spectral chain.
+-- This guards deletion, not a proof of its former all-sets assertion.
+assert_axiom_retired "PhysProof.spectralPVM_exists_axiom"

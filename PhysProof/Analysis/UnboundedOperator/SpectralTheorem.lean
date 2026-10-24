@@ -331,18 +331,10 @@ private def pushforwardPVM (E_B : ProjectionValuedMeasure H) :
         simp only [Function.onFun] at h
         rw [h.inter_eq, Set.preimage_empty]) x
 
-/-- Construction of the spectral PVM for an unbounded self-adjoint operator T.
-
-This constructs E_T from the bounded transform:
-1. Form B = T(I + T²)^{-1/2} (bounded self-adjoint, proved in PVMBridge)
-2. Get E_B = spectralPVM(B) (PVM for bounded B, axiom-backed in PVMBridge;
-   axiom statement corrected s647 — the pre-647 form was inconsistent)
-3. Push forward: E_T(S) = E_B(ψ⁻¹(S)) where ψ(λ) = λ/√(1+λ²)
-
-The resulting E_T is the unique spectral measure for T. -/
-private def constructSpectralPVM (T : UnboundedOperator H)
-    (hsa : T.IsSelfAdjoint) : ProjectionValuedMeasure H :=
-  pushforwardPVM (spectralPVM (boundedTransform T hsa))
+/- The private `constructSpectralPVM` formerly selected an all-sets spectral
+witness and pushed it forward through the bounded-transform function.
+It was used only by the specialized historical refutation removed below;
+no spectral theorem depends on this constructor. -/
 
 -- ============================================================
 -- Helper lemmas for constructSpectralPVM_domain_eq and _inner_eq
@@ -819,10 +811,10 @@ delete now, accept the holes. Deleted with it, having no other consumer:
   gone there is no inconsistency left to export, which is the point.
 
 **What survives, and is the honest record:**
-`domain_secondMoment_characterisation_yields_false` (the universal refutation)
-and `constructSpectralPVM_domain_scalarMeasure_axiom_yields_false` (the same
-refutation with the characterisation taken as a hypothesis, so it still names
-what was wrong without asserting it).
+`domain_secondMoment_characterisation_yields_false` (the universal refutation).
+The specialized `constructSpectralPVM_domain_scalarMeasure_axiom_yields_false`
+survived the 2026-09-07 deletion, but is removed by the final witness-chain
+retirement; the universal theorem preserves the stronger statement unchanged.
 
 **The true statement lives elsewhere.** The mathematical content the axiom was
 reaching for is a theorem at its honest home:
@@ -834,8 +826,8 @@ deletion is its last step. Do not restate the integer-grid surface here. -/
 
 /-! ### The right-hand side collapses (session 806)
 
-The axiom above characterises `D(T)` as an integer-grid second-moment set
-against `constructSpectralPVM T hsa`. That PVM is a ψ-pushforward, with
+The deleted axiom characterized `D(T)` as an integer-grid second-moment set
+against the former `constructSpectralPVM T hsa`. That PVM was a ψ-pushforward, with
 `ψ = invBoundedTransformFun`, and **ψ maps all of `ℝ` into `(-1, 1)`**. So of
 the integer bands `[k, k+1)` the pushforward can charge, every one with
 `k ∉ {-1, 0}` has empty preimage; `k = 0` is annihilated by its own
@@ -946,41 +938,12 @@ assert_no_sorry psi_abs_lt_one
 assert_no_sorry preimage_band_empty
 assert_no_sorry pushforward_secondMoment_set_eq_univ
 
-/-- **The axiom, plus any self-adjoint operator with a proper domain, is
-    inconsistent (session 807).**
-
-    Hypothesis form, matching `weighted_stepFun_L2_convergence_general_yields_false`
-    and `integralBounded_indicatorBdd_tendsto_axiom_yields_false`.
-
-    The s806 note recorded the reduction of `constructSpectralPVM` to the
-    ψ-pushforward as an open question, because closing the composite by `exact`
-    exhausted `whnf` heartbeats. That was a fact about the ROUTE, not about the
-    reduction: `pushforwardPVM` defines `proj := fun S => E_B.proj (ψ ⁻¹' S)`,
-    so the identity is `rfl` *pointwise* — forcing it at the level of the whole
-    structure, proofs included, is what was expensive. Corrected here.
-
-    What remains before this yields `False` outright is only the
-    instantiation: a concrete self-adjoint `T₀` with `(T₀.domain : Set H) ≠
-    Set.univ`. That exists — `diagOpMax (fun k => (k:ℝ))` at
-    `DiagonalOperatorMaximal.lean`, self-adjoint for every `lam` and proper by
-    `maxDomain_natCast_ne_top` (s807) — but it lives in `DiagH`, downstream of
-    this module, so the composition belongs in a file importing both rather
-    than here. -/
-theorem constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
-    (h : ∀ (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint),
-      (T.domain : Set H) =
-      {x : H | BddAbove (Set.range (fun n : ℕ =>
-        Finset.sum (Finset.Icc (-(n : ℤ)) n) (fun k =>
-          (k : ℝ) ^ 2 * Complex.re (@inner ℂ H _
-            x (((constructSpectralPVM T hsa).proj
-              (Set.Ico (k : ℝ) ((k : ℝ) + 1))).toClm x)))))})
-    (T₀ : UnboundedOperator H) (hsa₀ : T₀.IsSelfAdjoint)
-    (hproper : (T₀.domain : Set H) ≠ Set.univ) : False := by
-  refine hproper ?_
-  rw [h T₀ hsa₀]
-  exact pushforward_secondMoment_set_eq_univ (spectralPVM (boundedTransform T₀ hsa₀))
-
-assert_no_sorry constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
+/- The specialized refutation
+`constructSpectralPVM_domain_scalarMeasure_axiom_yields_false` is retired
+with its axiom-backed witness. The immediately following theorem is stronger:
+it quantifies over every PVM assignment and is preserved verbatim. This
+removal is included in the 2026-10-23 approval request, not inferred from
+the earlier approval to delete private axioms. -/
 
 /-- **The domain characterisation is refuted for EVERY choice of spectral PVM
     (session 808) — which is what pins the fault on it.**
@@ -995,8 +958,9 @@ assert_no_sorry constructSpectralPVM_domain_scalarMeasure_axiom_yields_false
     nothing here is `spectralPVM`, nothing is `constructSpectralPVM`, and the
     proof works for an arbitrary `E`, because the collapse
     (`pushforward_secondMoment_set_eq_univ`) holds for every projection-valued
-    measure whatsoever. Instantiating `E := fun T hsa => spectralPVM
-    (boundedTransform T hsa)` recovers the theorem above.
+    measure whatsoever. Historically, instantiating
+    `E := fun T hsa => spectralPVM (boundedTransform T hsa)` recovered the
+    specialized theorem now retired with that witness.
 
     So the domain characterisation is false *whatever* the spectral PVM turns
     out to be. `spectralPVM_exists_axiom` appears in the s808 closure only
@@ -1029,7 +993,7 @@ hypothesis and discharged it against
 `constructSpectralPVM_domain_scalarMeasure_axiom`, exporting the inconsistency
 publicly so a downstream module could instantiate it at a concrete operator
 (`diagOpMax (fun k : ℕ => (k : ℝ))`, s807). The axiom is gone, so the premise
-is gone. The two theorems above keep the refutation itself on the record. -/
+is gone. The universal theorem above keeps the refutation itself on the record. -/
 
 end SecondMomentCollapse
 
@@ -1125,8 +1089,9 @@ theorem resolventFun_bdd {z : ℂ} (hz : z.im ≠ 0) :
 theorem resolventFun_continuous {z : ℂ} (hz : z.im ≠ 0) : Continuous (resolventFun z) := by
   show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
   apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
-  intro t; simp only [sub_ne_zero]
-  exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+  intro t
+  change (t : ℂ) - z ≠ 0
+  exact sub_ne_zero.mpr (ne_of_apply_ne Complex.im (by simpa using hz.symm))
 
 /-- The resolvent function is measurable when Im(z) != 0. -/
 theorem resolventFun_measurable {z : ℂ} (hz : z.im ≠ 0) : Measurable (resolventFun z) :=
@@ -1582,7 +1547,7 @@ private lemma integral_bochnerStepFun_eq_sum
     apply Integrable.const_mul
     refine Integrable.indicator ?_ (riemannIco_measurable n k)
     exact integrable_const 1
-  rw [MeasureTheory.integral_finset_sum _ hint_each]
+  rw [MeasureTheory.integral_finsetSum _ hint_each]
   apply Finset.sum_congr rfl
   intro k _
   -- Goal: ∫ t, g val_k * indicator (I_k) 1 t dμ = g val_k * (‖E(I_k)x‖²)

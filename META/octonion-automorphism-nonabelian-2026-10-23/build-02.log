@@ -1,0 +1,10 @@
+ℹ [2326/2326] Built PhysProof.Algebra.LieGroup.OctonionAutomorphism (21s)
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:259:0: PhysProof.Octonion.quaternionCycle_mul (q r : ℍ) : quaternionCycle (q * r) = quaternionCycle q * quaternionCycle r
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:260:0: PhysProof.Octonion.ofQuaternionAutomorphism (f : ℍ ≃ₗ[ℝ] ℍ) (hmul : ∀ (q r : ℍ), f (q * r) = f q * f r)
+  (hstar : ∀ (q : ℍ), f (star q) = star (f q)) : Aut
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:261:0: PhysProof.Octonion.not_commutative : ¬∀ (g h : Aut), g * h = h * g
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:273:0: PhysProof.Octonion.finrank_space : Module.finrank ℝ Space = 8
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:274:0: PhysProof.Octonion.normSq_mul (x y : Space) : normSq (mul x y) = normSq x * normSq y
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:275:0: PhysProof.Octonion.automorphismSubgroup : Subgroup (Space →L[ℝ] Space)ˣ
+info: PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean:295:0: 'PhysProof.Octonion.not_commutative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2326 jobs).
