@@ -1,0 +1,52 @@
+{
+  "status": "Submitted worker compilation-annotation port; pending canonical integration/full-project validation.",
+  "base": "f040cd0d240adde98bf16cb9a00ff8dced2fda2e",
+  "branch": "codex/lean436-wick-rotation-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wick-rotation",
+  "owned_sources": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "sha256": "b90feef8f74e0d4546d7211c5b2cfc3217386836a2764de8c3a838712edcca2c",
+      "declaration_headers_preserved": 47,
+      "computational_declarations_preserved": 12,
+      "assert_pure_kernel_preserved": 21,
+      "assert_no_sorry_preserved": 15,
+      "option_lines_preserved": [],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 1,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "allowed_compile_annotations": [
+    "PhysProof.ProjectionValuedMeasure.gapCell: private def becomes private noncomputable def",
+    "PhysProof.BorelPVM.gapCellB: private def becomes private noncomputable def"
+  ],
+  "assessment": "The gap-cell set predicates use real dyadic endpoints supplied by dyadicVal/dyadicValB, already explicitly noncomputable. Declaration-local noncomputable annotations correctly propagate this code-generation limitation. Replacing the real grid representation constructively is unnecessary for this compatibility repair and would change the requested mathematical implementation scope. No global section/option was introduced.",
+  "preservation": "Removing exactly the two new annotation tokens reconstructs the complete original source byte for byte. All 47 named mathematical signatures, all 12 non-theorem declaration bodies, all proof bodies, 36 guards, comments, numerical values and physical scope are unchanged. Existing WickTwoPointCompatible.placeholder axiom retained; no new axioms or admissions.",
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wick-rotation/scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.Constructive.WickRotation"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wick-rotation/.lake/wick-preview",
+    "exit_code": 0,
+    "jobs": 18279,
+    "elapsed_seconds": 71.93,
+    "inputs_unchanged": true,
+    "build_receipt": "build01-command.json",
+    "source_audit": "source-preservation.json",
+    "closure_audit": "closure-audit.json",
+    "package_revisions": "package-revisions.json"
+  },
+  "limitations": [
+    "Incremental module-target build, not an independent clean full-project build or external kernel replay.",
+    "All other 84 modules of the 85-module project import closure match signed f040 exactly.",
+    "The file retains its preexisting explicit axiom; a successful build does not imply strict acceptance of every declaration in the file.",
+    "Submission does not establish canonical integration or publication."
+  ]
+}
