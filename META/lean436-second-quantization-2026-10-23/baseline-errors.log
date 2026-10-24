@@ -1,0 +1,83 @@
+error: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:35:55: unsolved goals
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+T : h →ₗᵢ[ℂ] h
+a b : TensorIndex h →₀ ℂ
+⊢ inner ℂ (∑ x ∈ a.support, a x • (pureFock h x.fst) fun j ↦ T (x.snd j))
+      (∑ x ∈ b.support, b x • (pureFock h x.fst) fun j ↦ T (x.snd j)) =
+    inner ℂ (∑ x ∈ a.support, a x • (pureFock h x.fst) x.snd) (∑ x ∈ b.support, b x • (pureFock h x.fst) x.snd)
+warning: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:38:4: This simp argument is unused:
+  sum_inner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum, inner_sum,
+    inner_smul_left, inner_smul_right, FockIsometricIntertwiner.inner_pureFock_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:38:15: This simp argument is unused:
+  inner_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum, sum_inner,
+    inner_smul_left, inner_smul_right, FockIsometricIntertwiner.inner_pureFock_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:38:26: This simp argument is unused:
+  inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum, sum_inner, inner_sum,
+    inner_smul_right, FockIsometricIntertwiner.inner_pureFock_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:38:43: This simp argument is unused:
+  inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum, sum_inner, inner_sum,
+    inner_smul_left, FockIsometricIntertwiner.inner_pureFock_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:39:4: This simp argument is unused:
+  FockIsometricIntertwiner.inner_pureFock_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum, sum_inner, inner_sum,
+    inner_smul_left, inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:43:58: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℂ ((tensorTarget ?h ?T) ?a) ((tensorTarget ?h ?T) ?b)
+in the target expression
+  √(RCLike.re (inner ℂ ((tensorTarget h T) a) ((tensorTarget h T) a))) =
+    √(RCLike.re (inner ℂ ((tensorSource h) a) ((tensorSource h) a)))
+
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+T : h →ₗᵢ[ℂ] h
+a : TensorIndex h →₀ ℂ
+⊢ √(RCLike.re (inner ℂ ((tensorTarget h T) a) ((tensorTarget h T) a))) =
+    √(RCLike.re (inner ℂ ((tensorSource h) a) ((tensorSource h) a)))
+error: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:306:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.162 ?x (?r • ?y)
+in the target expression
+  inner ℂ x (Complex.I • x) = inner ℂ x x
+
+x : BoseFockSpace ℂ := (pureFock ℂ 1) fun x ↦ 1
+hn : ‖x‖ = 1
+ha : (secondQuantization ℂ (scalarPhaseIsometry ℂ Complex.I Complex.norm_I)) x = Complex.I • x
+he :
+  (secondQuantization ℂ (scalarPhaseIsometry ℂ Complex.I Complex.norm_I)) ((pureFock ℂ 1) fun x ↦ 1) =
+    (pureFock ℂ 1) fun x ↦ 1
+hi : inner ℂ x (Complex.I • x) = inner ℂ x x
+⊢ False
+error: PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean:328:6: Type mismatch: After simplification, term
+  Eq.symm ha
+ has type
+  1 • lp.single 2 1 ↑(⨂ₛ[ℂ] (i : Fin 1), 1) + 1 • lp.single 2 1 ↑(⨂ₛ[ℂ] (i : Fin 1), 1) = 0
+but is expected to have type
+  2 • lp.single 2 1 ↑(⨂ₛ[ℂ] (x : Fin 1), 1) = 0
