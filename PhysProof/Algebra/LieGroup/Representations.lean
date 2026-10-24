@@ -499,12 +499,29 @@ instance lieAlgebraOfAddCommGroup
     simp [lieAlg_sub_coords, lieAlg_add_coords, lieAlg_neg_coords,
       sub_eq_add_neg]
   nsmul := fun k a => ⟨fun n => (k : ℝ) * a.coords n⟩
-  nsmul_zero a := by ext n; simp [lieAlg_zero_coords]
-  nsmul_succ k a := by ext n; simp [lieAlg_add_coords]; ring
+  nsmul_zero a := by
+    ext n
+    change ((0 : ℕ) : ℝ) * a.coords n = 0
+    simp
+  nsmul_succ k a := by
+    ext n
+    change ((k + 1 : ℕ) : ℝ) * a.coords n = (k : ℝ) * a.coords n + a.coords n
+    push_cast
+    ring
   zsmul := fun k a => ⟨fun n => (k : ℝ) * a.coords n⟩
-  zsmul_zero' a := by ext n; simp [lieAlg_zero_coords]
-  zsmul_succ' k a := by ext n; simp [lieAlg_add_coords]; ring
-  zsmul_neg' k a := by ext n; simp [lieAlg_neg_coords]; ring
+  zsmul_zero' a := by
+    ext n
+    change ((0 : ℤ) : ℝ) * a.coords n = 0
+    simp
+  zsmul_succ' k a := by
+    ext n
+    change ((k + 1 : ℕ) : ℝ) * a.coords n = (k : ℝ) * a.coords n + a.coords n
+    push_cast
+    ring
+  zsmul_neg' k a := by
+    ext n
+    change (Int.negSucc k : ℝ) * a.coords n = -(((k + 1 : ℕ) : ℝ) * a.coords n)
+    simp only [Int.cast_negSucc, neg_mul]
 
 -- ---------------------------------------------------------------
 -- Module ℝ  (pointwise real scalar multiplication)
@@ -881,7 +898,7 @@ private theorem rotationMatrix_apply_basis_j {n : ℕ} (j k : Fin n) (hjk : j �
   -- Only x = j is nonzero in single j 1
   rw [Finset.sum_eq_single j]
   · -- Main term: M(i, j) * 1
-    simp only [EuclideanSpace.single_apply, ite_true, mul_one, Pi.neg_apply,
+    simp only [PiLp.single_apply, ite_true, mul_one, Pi.neg_apply,
       mkRotationSU, Matrix.of_apply]
     -- Now need to compute M(i, j) and compare to -(single k 1)(i)
     -- M(i, j): first branch i=j∧j=k is false (hjk). Second: i=k∧j=j is i=k.
@@ -889,16 +906,16 @@ private theorem rotationMatrix_apply_basis_j {n : ℕ} (j k : Fin n) (hjk : j �
     by_cases hij : i = j
     · subst hij
       -- M(j, j) = 0 (no branch matches), -(single k 1)(j) = 0 since j ≠ k
-      simp [hjk, hjk.symm, EuclideanSpace.single_apply]
+      simp [hjk, hjk.symm, PiLp.single_apply]
     · by_cases hik : i = k
       · subst hik
         -- M(k, j): second branch k=k∧j=j is true, so M(k,j) = -1
         -- -(single k 1)(k) = -1
-        simp [hjk.symm, EuclideanSpace.single_apply]
+        simp [hjk.symm, PiLp.single_apply]
       · -- M(i, j) = 0, -(single k 1)(i) = 0 since i ≠ k
-        simp [hij, hik, hjk, EuclideanSpace.single_apply]
+        simp [hij, hik, hjk, PiLp.single_apply]
   · intro b _ hbj
-    simp [EuclideanSpace.single_apply, hbj]
+    simp [PiLp.single_apply, hbj]
   · intro; exact absurd (Finset.mem_univ j) (by assumption)
 
 /-! #### Main irreducibility proof -/
@@ -941,7 +958,7 @@ private theorem suAction_span_basis (n : ℕ) (hn : 1 ≤ n)
     have : EuclideanSpace.single 0 (1 : ℂ) = (v 0)⁻¹ • v := by
       ext i
       fin_cases i
-      simp [EuclideanSpace.single_apply, Pi.smul_apply, inv_mul_cancel₀ hvj]
+      simp [PiLp.single_apply, Pi.smul_apply, inv_mul_cancel₀ hvj]
     rw [this]
     exact W.smul_mem _ hv
   · -- n ≥ 1, so n + 1 ≥ 2. Pick k ≠ j.
@@ -991,11 +1008,11 @@ private theorem suAction_span_basis (n : ℕ) (hn : 1 ≤ n)
     · -- v - D·v = 2*v_j * e_j (since v_k₀ = 0)
       have hvDv_eq : v - (fundamentalRepSU (n+1)).ρ D v = (2 * v j) • EuclideanSpace.single j 1 := by
         ext m; rw [hvDv_comp m]
-        simp only [Pi.smul_apply, EuclideanSpace.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+        simp only [Pi.smul_apply, PiLp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
         split_ifs with h1 h2
-        · subst h1; simp [EuclideanSpace.single_apply]
-        · simp [EuclideanSpace.single_apply, hvk, h1]
-        · simp [EuclideanSpace.single_apply, h1, h2]
+        · subst h1; simp [PiLp.single_apply]
+        · simp [PiLp.single_apply, hvk, h1]
+        · simp [PiLp.single_apply, h1, h2]
       rw [hvDv_eq] at hvDv
       have h2vj : 2 * v j ≠ 0 := by
         intro h; simp at h; exact hvj h
@@ -1043,7 +1060,7 @@ private theorem suAction_span_basis (n : ℕ) (hn : 1 ≤ n)
       have hcomb : (1 + Complex.I) • u₁ - (2 : ℂ) • u₂ = (4 * Complex.I * v j) • EuclideanSpace.single j 1 := by
         apply PiLp.ext; intro m
         simp only [WithLp.ofLp_sub, WithLp.ofLp_smul, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-          EuclideanSpace.single_apply, mul_ite, mul_one, mul_zero]
+          PiLp.single_apply, mul_ite, mul_one, mul_zero]
         rw [hvDv_comp m, hu2_comp m]
         split_ifs <;> ring
       have hcomb_mem : (1 + Complex.I) • u₁ - (2 : ℂ) • u₂ ∈ W :=
@@ -1309,9 +1326,8 @@ theorem intertwiner_eq_zero_of_inequiv
   · exfalso
     apply hineq
     refine ⟨LinearEquiv.ofBijective f ⟨hinj, hsurj⟩, fun g v => ?_⟩
-    simpa only [LinearEquiv.ofBijective_apply, LinearMap.coe_comp,
-      LinearMap.comp_apply, Function.comp_apply] using
-      LinearMap.congr_fun (hf_equiv g) v
+    change f (ρ.ρ g v) = σ.ρ g (f v)
+    exact LinearMap.congr_fun (hf_equiv g) v
 
 /-- **Character orthogonality (inequivalent case).**
 
@@ -1418,12 +1434,12 @@ theorem character_orthogonality
   simp_rw [show (fun g => (character G V ρ g) * starRingEnd ℂ (character G W σ g)) =
     (fun g => ∑ i, ∑ j, @inner ℂ V _ (bV i) (ρ.ρ g (bV i)) *
       @inner ℂ W _ (σ.ρ g (bW j)) (bW j)) from funext hprod]
-  rw [MeasureTheory.integral_finset_sum _ (fun i _ =>
-    MeasureTheory.integrable_finset_sum _ (fun j _ =>
+  rw [MeasureTheory.integral_finsetSum _ (fun i _ =>
+    MeasureTheory.integrable_finsetSum _ (fun j _ =>
       hint_of_cont (hcont_coeff (bV i) (bV i) (bW j) (bW j))))]
   -- Step 6: Each outer sum term integrates to zero
   apply Finset.sum_eq_zero; intro i _
-  rw [MeasureTheory.integral_finset_sum _ (fun j _ =>
+  rw [MeasureTheory.integral_finsetSum _ (fun j _ =>
     hint_of_cont (hcont_coeff (bV i) (bV i) (bW j) (bW j)))]
   -- Step 7: Each matrix coefficient integral ∫ ⟪e, ρ(g)(e)⟫·⟪σ(g)(f), f⟫ dμ = 0
   apply Finset.sum_eq_zero; intro j _
