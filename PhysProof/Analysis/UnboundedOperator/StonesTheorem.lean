@@ -1670,7 +1670,7 @@ theorem integrable_sq_of_bddAbove_clampIntegrals
   have hmeas : ∀ N : ℕ, Measurable
       (fun s : ℝ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) := fun N =>
     (((clampId_continuous N).norm.pow 2).measurable).ennreal_ofReal
-  have hfatou := MeasureTheory.lintegral_liminf_le
+  have hfatou := MeasureTheory.lintegral_liminf_le (u := Filter.atTop)
     (μ := BorelPVM.scalarPVMMeasureB E.toBorelPVM x) hmeas
   have hliminf_pt : (fun s : ℝ => Filter.liminf
       (fun N : ℕ => ENNReal.ofReal (‖clampId N s‖ ^ 2)) Filter.atTop)
@@ -1796,7 +1796,7 @@ theorem stone_quotient_L2_convergence
       have hg : Continuous (fun z : ℂ => ‖z - (s : ℂ)‖ ^ 2) :=
         ((continuous_id.sub continuous_const).norm.pow 2)
       have h3 := (hg.tendsto ((s : ℂ))).comp (stoneQuotFun_tendsto s)
-      simpa using h3)
+      simpa [Function.comp_def] using h3)
   simpa using h
 
 /-- **The difference quotient of the spectral group is the calculus of the
@@ -3256,7 +3256,7 @@ theorem stoneGroupB_diffQuot_eq_offDiagOpB (E : BorelPVM H) (t : ℝ) (x : H) :
   have hms : Measurable fun s => expFun t s - 1 := (expFun_measurable t).sub measurable_const
   have hbs : ∀ s, ‖expFun t s - 1‖ ≤ 2 := expFun_sub_one_norm_le t
   have hmc : Measurable fun s => ((t : ℂ) * Complex.I)⁻¹ • (expFun t s - 1) := by
-    simpa only [smul_eq_mul] using measurable_const.mul hms
+    simpa only [smul_eq_mul] using measurable_const.fun_mul hms
   have hbc : ∀ s, ‖((t : ℂ) * Complex.I)⁻¹ • (expFun t s - 1)‖
       ≤ 2 * ‖((t : ℂ) * Complex.I)⁻¹‖ := fun s => by
     rw [norm_smul, mul_comm]
@@ -3311,7 +3311,7 @@ theorem stoneQuotFun_L2_tendsto (μ : Measure ℝ)
       have hg : Continuous (fun z : ℂ => ‖z - idℂ s‖ ^ 2) :=
         ((continuous_id.sub continuous_const).norm.pow 2)
       have h3 := (hg.tendsto (idℂ s)).comp (stoneQuotFun_tendsto s)
-      simpa [idℂ] using h3)
+      simpa [Function.comp_def, idℂ] using h3)
   simpa using h
 
 /-- The second moment of `μ_x` is finite exactly on `D_id`. -/
@@ -3850,6 +3850,8 @@ theorem hasDerivAt_apply (G : StronglyContUnitaryGroup H)
     rw [smul_smul, mul_inv_rev, ← mul_assoc, mul_inv_cancel₀ Complex.I_ne_zero, one_mul]
     rw [← Complex.ofReal_inv, Complex.coe_smul]
   simp_rw [heq]
+  change Filter.Tendsto _ _
+    (nhds ((G.U t).toClm (Complex.I • G.generator.toFun x))) at hlim
   simpa only [Function.comp_def, map_smul] using hlim
 
 /-- The orbit derivative is `i A (U(t)x)`, with domain invariance providing the
@@ -4167,11 +4169,17 @@ theorem unitaryGroup_quotient_eq (E : BorelPVM H) (t : ℝ) (x : H) :
     simpa only [expFun_norm, norm_one, one_add_one_eq_two] using norm_sub_le (expFun t s) (1 : ℂ)
   have hq : offDiagOpB E (stoneQuotFun t) (stoneQuotFun_continuous t).measurable
       (stoneQuotFun_bdd t).choose_spec = ((t : ℂ) * Complex.I)⁻¹ • (expOp E t - 1) := by
-    change offDiagOpB E (fun s => ((t : ℂ) * Complex.I)⁻¹ • (expFun t s - 1)) _ _ = _
-    rw [offDiagOpB_const_smul E _ _ ((expFun_measurable t).sub measurable_const) hd _ _]
-    rw [offDiagOpB_sub E _ _ (expFun_measurable t) (fun s => (expFun_norm t s).le)
-      measurable_const (fun _ => le_rfl) _ hd, offDiagOpB_one]
-    rfl
+    calc
+      _ = ((t : ℂ) * Complex.I)⁻¹ •
+          offDiagOpB E (fun s => expFun t s - 1)
+            ((expFun_measurable t).fun_sub measurable_const) hd :=
+        offDiagOpB_const_smul E (((t : ℂ) * Complex.I)⁻¹) (fun s => expFun t s - 1)
+          ((expFun_measurable t).fun_sub measurable_const) hd
+          (stoneQuotFun_continuous t).measurable (stoneQuotFun_bdd t).choose_spec
+      _ = _ := by
+        rw [offDiagOpB_sub E _ _ (expFun_measurable t) (fun s => (expFun_norm t s).le)
+          measurable_const (fun _ => le_rfl) _ hd, offDiagOpB_one]
+        rfl
   rw [hq]
   rfl
 
