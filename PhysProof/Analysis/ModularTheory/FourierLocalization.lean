@@ -174,7 +174,6 @@ lemma bump0_fourier (u : ℝ) :
     (bump0 u : ℂ) = ∫ t, baseKernel t * Complex.exp (((t * u : ℝ) : ℂ) * Complex.I) := by
   have hi := congrArg (fun f : SchwartzMap ℝ ℂ => f (u / (2 * Real.pi)))
     (FourierPair.fourierInv_fourier_eq (F := SchwartzMap ℝ ℂ) bumpSchwartz)
-  dsimp only at hi
   rw [SchwartzMap.fourierInv_coe, Real.fourierInv_eq'] at hi
   rw [bumpSchwartz_apply] at hi
   have hpi : 2 * Real.pi ≠ 0 := by positivity
