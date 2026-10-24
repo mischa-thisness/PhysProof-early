@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24T00:06:13.779447+00:00",
+  "generated": "2026-10-24T01:51:54.311747+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5460,12 +5460,12 @@
   ],
   "skipped_external": {
     "distinct_symbols": 316,
-    "total_occurrences": 13537,
+    "total_occurrences": 13678,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1134
+        1137
       ],
       [
         "Finset",
@@ -5477,11 +5477,11 @@
       ],
       [
         "Set",
-        661
+        682
       ],
       [
         "Measurable",
-        547
+        548
       ],
       [
         "E",
@@ -5489,7 +5489,7 @@
       ],
       [
         "Fintype",
-        387
+        388
       ],
       [
         "NormedAddCommGroup",
@@ -5517,11 +5517,11 @@
       ],
       [
         "MeasurableSet",
-        295
+        321
       ],
       [
         "Measure",
-        266
+        289
       ],
       [
         "TopologicalSpace",
@@ -5533,7 +5533,7 @@
       ],
       [
         "DecidableEq",
-        207
+        209
       ],
       [
         "NeZero",
@@ -5580,14 +5580,14 @@
         95
       ],
       [
-        "IsFiniteMeasure",
-        91
+        "IsProbabilityMeasure",
+        93
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 181,
-    "total_occurrences": 5238,
+    "distinct_symbols": 185,
+    "total_occurrences": 5345,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5616,7 +5616,7 @@
       ],
       [
         "SchwartzSpace4",
-        113
+        119
       ],
       [
         "F",
@@ -5639,6 +5639,10 @@
         90
       ],
       [
+        "Space",
+        84
+      ],
+      [
         "GaugeGroup",
         82
       ],
@@ -5655,11 +5659,11 @@
         66
       ],
       [
-        "Space",
-        66
+        "S2",
+        64
       ],
       [
-        "S2",
+        "Momentum",
         64
       ],
       [
@@ -5681,10 +5685,6 @@
       [
         "G",
         51
-      ],
-      [
-        "Momentum",
-        47
       ],
       [
         "positiveTimeSubmodule",
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 908,
-    "declarations_parsed": 28956,
+    "files_scanned": 919,
+    "declarations_parsed": 29179,
     "prop_valued_defs": 133,
     "prop_def_unfoldings": 153,
-    "definition_sites": 6236,
-    "producer_symbols": 1806,
-    "theorems_with_premises": 10971,
+    "definition_sites": 6280,
+    "producer_symbols": 1808,
+    "theorems_with_premises": 11094,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5238,
+    "data_alias_premises_skipped": 5345,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,
