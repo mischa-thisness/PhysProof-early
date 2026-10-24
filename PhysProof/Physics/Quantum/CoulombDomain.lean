@@ -85,7 +85,7 @@ theorem coulomb_second_derivative_memLp (f : SchwartzMap Space ℂ) (v : Space) 
 theorem coulombAction_memLp (Z : ℝ) (f : SchwartzMap Space ℂ) :
     MemLp (coulombAction Z f) 2 := by
   apply MemLp.sub
-  · exact (memLp_finset_sum _ (fun a _ => coulomb_second_derivative_memLp f _)).const_mul _
+  · exact (memLp_finsetSum _ (fun a _ => coulomb_second_derivative_memLp f _)).const_mul _
   · exact coulombPotential_memLp Z f
 
 #check schwartz_hardy

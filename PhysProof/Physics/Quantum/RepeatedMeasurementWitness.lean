@@ -71,7 +71,9 @@ theorem trials_normalized (D : ProbDistribution Bool) (n : ℕ) :
 theorem constant_probability (D : ProbDistribution Bool) (b : Bool) (n : ℕ) :
     (trials D n (constantSample n b) : ℝ) = (D b : ℝ)^n := by
   induction n with
-  | zero => simp [trials, constantSample]
+  | zero =>
+    change ((ProbDistribution.constant () : ProbDistribution Unit) () : ℝ) = 1
+    simp
   | succ n ih =>
     change (D b : ℝ) * (trials D n (constantSample n b) : ℝ) = (D b : ℝ)^(n+1)
     rw [ih, pow_succ]
