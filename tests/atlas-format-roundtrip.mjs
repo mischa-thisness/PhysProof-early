@@ -8,11 +8,12 @@
 //   node tests/atlas-format-roundtrip.mjs            # fixture only
 //   node tests/atlas-format-roundtrip.mjs .proof-atlas
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseAtlasBin, contractSnapshot, makeStringTable, SECTIONS, STATUS, KIND, EMP_ROLE } from '../dashboard/src/atlas/data/format.js';
+import { parseAtlasBin, contractSnapshot, makeStringTable, SECTIONS, STATUS, KIND, EMP_ROLE, crc32, ROW_BYTE_PLANE_SECTIONS, AtlasFormatError } from '../dashboard/src/atlas/data/format.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let fails = 0;
@@ -67,7 +68,7 @@ function validate(dir, label) {
   for (let i = nDecl; i < N; i++) if (!(S.STAT[i] === STATUS.BEDROCK_STAR || S.STAT[i] === STATUS.BEDROCK_PLATE)) { statOk = false; break; } ok(statOk, label + ': bedrock rows flagged as star/plate');
   return parsed;
 }
-validate(join(ROOT, 'tests/fixtures/atlas'), 'fixture');
+const legacy = validate(join(ROOT, 'tests/fixtures/atlas'), 'fixture');
 
 // 3. byte stability
 const tmp = mkdtempSync(join(tmpdir(), 'atlas-fixture-'));
@@ -99,7 +100,149 @@ if (pe) {
 const fixtureNoEmp = parseAtlasBin((() => { const b = readFileSync(join(ROOT, 'tests/fixtures/atlas', readdirSync(join(ROOT, 'tests/fixtures/atlas')).find(f => f.startsWith('atlas-')))); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); })());
 ok(!fixtureNoEmp.sections.EMPR, 'committed fixture carries no EMP* sections (byte-identical to before s888)');
 
-// 4. optional real artefact
+// 4. V2 must recover every logical byte, value and string from the v1 fixtures.
+const asBuffer = a => Buffer.from(a.buffer, a.byteOffset, a.byteLength);
+const asArrayBuffer = b => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+function compareAll(a, b, label) {
+  ok(JSON.stringify(a.meta) === JSON.stringify(b.meta), label + ': every section type/shape unchanged');
+  let bytes = true, values = true, elements = 0;
+  for (const tag of Object.keys(a.sections)) {
+    const x = a.sections[tag], y = b.sections[tag];
+    if (!y || !asBuffer(x).equals(asBuffer(y))) bytes = false;
+    if (!y || x.length !== y.length) { values = false; continue; }
+    for (let i = 0; i < x.length; i++) if (!Object.is(x[i], y[i])) values = false;
+    if (tag !== 'STRB') elements += x.length;
+  }
+  ok(bytes, label + ': every decoded section byte unchanged');
+  ok(values, label + ': all numeric elements unchanged (' + elements + ')');
+  const sa = makeStringTable(a.sections), sb = makeStringTable(b.sections);
+  let strings = true;
+  for (let i = 0; i < a.sections.STRO.length - 1; i++) if (sa(i) !== sb(i)) strings = false;
+  ok(strings, label + ': every string unchanged (' + (a.sections.STRO.length - 1) + ')');
+}
+function pythonAgrees(blob, parsed, label) {
+  const program = `import sys,json,hashlib
+sys.path.insert(0,sys.argv[1])
+import atlas_format as a
+v,s,m=a.parse_atlas_bin(sys.stdin.buffer.read())
+print(json.dumps({t:hashlib.sha256(b).hexdigest() for t,b in s.items()}))`;
+  const digests = JSON.parse(execFileSync('python3', ['-c', program, join(ROOT, 'scripts')], { input: blob }));
+  const jsDigests = Object.fromEntries(Object.entries(parsed.sections).map(([t, a]) => [t, createHash('sha256').update(asBuffer(a)).digest('hex')]));
+  ok(JSON.stringify(digests) === JSON.stringify(jsDigests), label + ': Python/JS logical CRC-validated bytes agree in every section');
+}
+let v2Blob;
+for (const empirical of [false, true]) {
+  const dir = mkdtempSync(join(tmpdir(), 'atlas-fixture-v2-'));
+  execFileSync('python3', [join(ROOT, 'scripts/atlas_format.py'), '--write-fixture', dir, '--version', '2', ...(empirical ? ['--empirical'] : [])]);
+  const parsed = validate(dir, 'v2 ' + (empirical ? 'empirical' : 'plain'));
+  const man = JSON.parse(readFileSync(join(dir, 'manifest.json')));
+  const blob = readFileSync(join(dir, 'atlas-' + man.hash + '.bin'));
+  ok(man.version === 2 && parsed.version === 2, 'explicit v2 manifest/container version');
+  compareAll(empirical ? pe : legacy, parsed, 'v1/v2 fixture');
+  pythonAgrees(blob, parsed, 'v2 fixture');
+  const shuffled = [];
+  for (let i = 0; i < blob.readUInt32LE(8); i++) {
+    const off = 16 + i * 24;
+    if (blob.readUInt16LE(off + 6)) shuffled.push(blob.toString('ascii', off, off + 4).replace(/\0+$/, ''));
+  }
+  ok(JSON.stringify(shuffled.sort()) === JSON.stringify(ROW_BYTE_PLANE_SECTIONS), 'exactly five sections use row byte planes');
+  v2Blob = blob;
+}
+
+// CRCs describe logical bytes, and malformed headers/directories must fail
+// before allocating sections from untrusted counts. Validate both languages.
+function rejected(blob, label, code) {
+  let error;
+  try { parseAtlasBin(asArrayBuffer(blob)); } catch (e) { error = e; }
+  ok(error instanceof AtlasFormatError && (!code || error.code === code), label + ': JS rejects malformed PATL');
+  const program = `import sys
+sys.path.insert(0,sys.argv[1])
+import atlas_format as a
+try: a.parse_atlas_bin(sys.stdin.buffer.read())
+except ValueError: sys.exit(0)
+sys.exit(1)`;
+  let rejectedPy = true;
+  try { execFileSync('python3', ['-c', program, join(ROOT, 'scripts')], { input: blob }); } catch { rejectedPy = false; }
+  ok(rejectedPy, label + ': Python rejects malformed PATL');
+}
+function changed(edit) { const b = Buffer.from(v2Blob); edit(b); return b; }
+rejected(v2Blob.subarray(0, 8), 'truncated header', 'short');
+rejected(v2Blob.subarray(0, 25), 'truncated table', 'header');
+rejected(changed(b => b.writeUInt16LE(3, 4)), 'unknown version', 'version');
+rejected(changed(b => b.writeUInt32LE(0xffffffff, 8)), 'excessive section count', 'header');
+rejected(changed(b => b.writeUInt32LE(1, 12)), 'nonzero reserved header', 'header');
+rejected(changed(b => b.writeUInt16LE(2, 22)), 'unknown encoding', 'encoding');
+rejected(changed(b => b.writeUInt16LE(1, 4)), 'v1 forbids byte-plane flag', 'encoding');
+rejected(changed(b => b.writeUInt32LE(0xffffffff, 24)), 'excessive row count', 'length');
+rejected(changed(b => b.writeUInt32LE(0, 28)), 'section inside table', 'bounds');
+rejected(changed(b => b.writeUInt32LE(0xffffffff, 32)), 'excessive section length', 'bounds');
+rejected(changed(b => b.writeUInt32LE(b.readUInt32LE(28), 52)), 'overlapping sections', 'bounds');
+rejected(changed(b => b.copy(b, 40, 16, 20)), 'duplicate tag', 'tag');
+rejected(changed(b => { b[b.readUInt32LE(28)] ^= 1; }), 'corrupt encoded bytes', 'crc');
+rejected(changed(b => { b[36] ^= 1; }), 'corrupt logical CRC', 'crc');
+rejected(v2Blob.subarray(0, v2Blob.length - 1), 'truncated payload', 'bounds');
+
+// Unknown optional tags remain readable; zero/one-row encoded sections do not
+// divide by zero, lose byte positions, or allocate from the wrong row count.
+const future = changed(b => {
+  for (let i = 0; i < b.readUInt32LE(8); i++) {
+    const o = 16 + i * 24;
+    if (b.toString('ascii', o, o + 4) === 'EMPR') b.write('NEXT', o, 'ascii');
+  }
+});
+const futureParsed = parseAtlasBin(asArrayBuffer(future));
+ok(!!futureParsed.sections.NEXT && !futureParsed.sections.EMPR, 'unknown optional tag accepted');
+pythonAgrees(future, futureParsed, 'unknown optional tag');
+for (const n of [0, 1]) {
+  const logical = Buffer.from([0x34, 0x12, 0x78, 0x56].slice(0, 4 * n));
+  const small = changed(b => {
+    b.writeUInt32LE(n, 24); b.writeUInt32LE(logical.length, 32);
+    b.writeUInt32LE(crc32(logical), 36); logical.copy(b, b.readUInt32LE(28));
+  });
+  const parsed = parseAtlasBin(asArrayBuffer(small));
+  ok(asBuffer(parsed.sections.POLR).equals(logical), n + '-row byte-plane section preserved');
+  pythonAgrees(small, parsed, n + '-row byte-plane section');
+}
+
+// Exercise generic v2 row decoding on floating-point bit patterns, including a
+// NaN payload and negative zero. A numeric read/repack would risk losing bits.
+const special = Buffer.from(v2Blob);
+for (let i = 0; i < special.readUInt32LE(8); i++) {
+  const o = 16 + i * 24;
+  if (special.toString('ascii', o, o + 4) !== 'CANG') continue;
+  const off = special.readUInt32LE(o + 12), len = special.readUInt32LE(o + 16);
+  const logical = Buffer.alloc(len);
+  [0x7fc01234, 0x80000000, 0x7f800000, 0xff800000].forEach((bits, i) => logical.writeUInt32LE(bits, i * 4));
+  const width = 8, n = len / width;
+  for (let j = 0; j < width; j++) for (let k = 0; k < n; k++) special[off + j * n + k] = logical[k * width + j];
+  special.writeUInt16LE(1, o + 6);
+  special.writeUInt32LE(crc32(logical), o + 20);
+  const parsed = parseAtlasBin(asArrayBuffer(special));
+  ok(asBuffer(parsed.sections.CANG).equals(logical), 'float row decoding preserves NaN payload / negative zero / infinities');
+  pythonAgrees(special, parsed, 'floating-point bit patterns');
+}
+
+// Optional frozen full graph: compare all fields, then reconstruct the ENTIRE
+// v1 container from v2 decoded bytes (including retained padding and directory).
+if (process.env.PHYSPROOF_ATLAS_REFERENCE_BLOB && process.env.PHYSPROOF_ATLAS_COMPRESSION_BLOB) {
+  const old = readFileSync(process.env.PHYSPROOF_ATLAS_REFERENCE_BLOB);
+  const encoded = readFileSync(process.env.PHYSPROOF_ATLAS_COMPRESSION_BLOB);
+  const a = parseAtlasBin(asArrayBuffer(old)), b = parseAtlasBin(asArrayBuffer(encoded));
+  compareAll(a, b, 'full graph v1/v2');
+  pythonAgrees(encoded, b, 'full graph v2');
+  const restored = Buffer.from(encoded);
+  restored.writeUInt16LE(1, 4);
+  for (let i = 0; i < restored.readUInt32LE(8); i++) {
+    const o = 16 + i * 24;
+    const tag = restored.toString('ascii', o, o + 4).replace(/\0+$/, '');
+    restored.writeUInt16LE(0, o + 6);
+    asBuffer(b.sections[tag]).copy(restored, restored.readUInt32LE(o + 12));
+  }
+  ok(restored.equals(old), 'full graph: entire v1 container reconstructed byte-for-byte');
+}
+
+// 5. optional real artefact
+
 const extra = process.argv[2];
 if (extra) validate(extra, 'artefact ' + extra);
 

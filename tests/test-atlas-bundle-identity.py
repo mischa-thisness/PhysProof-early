@@ -87,7 +87,8 @@ class BundleIdentity(unittest.TestCase):
         atlas.read_atlas_bin(str(out / ("atlas-" + first["hash"] + ".bin")))
         self.assertEqual(shard["hash"], first["hash"])
         lines = (out / "kv-manifest.txt").read_text().splitlines()
-        self.assertEqual(lines[-1], "atlas:manifest\tmanifest.json")
+        self.assertEqual(first['version'], 2)
+        self.assertEqual(lines[-1], "atlas:manifest:v2\tmanifest.json")
         for line in lines:
             _, filename = line.split("\t")
             self.assertTrue((out / filename).is_file())

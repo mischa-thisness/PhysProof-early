@@ -1,4 +1,4 @@
-// Proof Atlas — binary contract ("PATL" v1) and shared enums.
+// Proof Atlas — binary contract ("PATL" v1/v2) and shared enums.
 //
 // THIS FILE IS THE CONTRACT between scripts/build-proof-atlas.py (producer,
 // via scripts/atlas_format.py which mirrors these tables) and the browser
@@ -7,13 +7,17 @@
 //
 // Container layout (little-endian):
 //   0   'PATL'            4 bytes magic
-//   4   u16 version       (=1)
+//   4   u16 version       (1 or 2)
 //   6   u16 headerLen     (=16)
 //   8   u32 sectionCount
 //   12  u32 reserved      (0)
 //   16  table             sectionCount × 24 bytes:
-//         tag char[4] | dtype u8 | cols u8 | pad u16 | count u32 | byteOffset u32 | byteLength u32 | crc32 u32
+//         tag char[4] | dtype u8 | cols u8 | encoding u16 | count u32 | byteOffset u32 | byteLength u32 | crc32 u32
 //   ... sections, each 8-byte aligned, at their byteOffset (absolute).
+// v1 requires encoding=0 (raw). v2 also accepts 1 (row byte planes): with
+// n rows of width dtypeSize*cols bytes, encoded[j*n+i] = logical[i*width+j].
+// The CRC always covers logical bytes, after reversing the byte permutation.
+// No numeric values, including floating-point bits, change in this encoding.
 //
 // A reader must tolerate unknown tags (skip) and missing optional tags — the
 // EMP* sections (s888) are the first optional ones; parseAtlasBin stores them
@@ -21,7 +25,10 @@
 // dtype codes: 0 u8, 1 u16, 2 u32, 3 f32, 4 i16.
 
 export const MAGIC = 'PATL';
-export const VERSION = 1;
+export const VERSION = 2;
+export const SUPPORTED_VERSIONS = [1, 2];
+export const ENCODING = { RAW: 0, ROW_BYTE_PLANE: 1 };
+export const ROW_BYTE_PLANE_SECTIONS = ['EOFF', 'NAME', 'POLR', 'SOFF', 'STRO'];
 export const HEADER_LEN = 16;
 export const TABLE_ROW = 24;
 
@@ -150,12 +157,14 @@ export const NONE_U8 = 255, NONE_U16 = 65535;
 
 // Serving contract.
 export const ROUTES = {
-  manifest: '/api/atlas/manifest',
+  manifest: '/api/atlas/manifest/v2',
+  legacyManifest: '/api/atlas/manifest',
   bin: (hash) => '/api/atlas/bin/' + hash,
   detail: (hash, k) => '/api/atlas/detail/' + hash + '/' + k,
 };
 export const KV_KEYS = {
-  manifest: 'atlas:manifest',
+  manifest: 'atlas:manifest:v2',
+  legacyManifest: 'atlas:manifest',
   bin: (hash) => 'atlas:bin:' + hash,
   detail: (hash, k) => 'atlas:detail:' + hash + ':' + k,
 };
@@ -187,39 +196,61 @@ export class AtlasFormatError extends Error {
 // Throws AtlasFormatError on bad magic / version / bounds / crc.
 export function parseAtlasBin(buffer, opts) {
   opts = opts || {};
-  const dv = new DataView(buffer);
   if (buffer.byteLength < HEADER_LEN) throw new AtlasFormatError('too short', 'short');
+  const dv = new DataView(buffer);
   const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
   if (magic !== MAGIC) throw new AtlasFormatError('bad magic ' + JSON.stringify(magic), 'magic');
   const version = dv.getUint16(4, true);
-  if (version !== VERSION) throw new AtlasFormatError('unsupported version ' + version, 'version');
+  if (!SUPPORTED_VERSIONS.includes(version)) throw new AtlasFormatError('unsupported version ' + version, 'version');
   const headerLen = dv.getUint16(6, true);
   const count = dv.getUint32(8, true);
-  if (headerLen < HEADER_LEN || headerLen + count * TABLE_ROW > buffer.byteLength) {
+  if (headerLen !== HEADER_LEN || dv.getUint32(12, true) !== 0 || headerLen + count * TABLE_ROW > buffer.byteLength) {
     throw new AtlasFormatError('bad header', 'header');
   }
-  const sections = {}, meta = {};
+  // Check every directory row before allocating decoded arrays. Lengths are
+  // bounded by the supplied buffer, including for unknown optional tags.
+  const rows = [], seen = new Set();
+  let previousEnd = headerLen + count * TABLE_ROW;
   const u8all = new Uint8Array(buffer);
   for (let i = 0; i < count; i++) {
     const o = headerLen + i * TABLE_ROW;
     const tag = String.fromCharCode(dv.getUint8(o), dv.getUint8(o + 1), dv.getUint8(o + 2), dv.getUint8(o + 3)).replace(/\0+$/, '');
+    if (!tag || /[^\x00-\x7f]/.test(tag) || seen.has(tag)) throw new AtlasFormatError('bad or duplicate section ' + tag, 'tag');
     const dtype = dv.getUint8(o + 4), cols = dv.getUint8(o + 5);
+    const encoding = dv.getUint16(o + 6, true);
     const n = dv.getUint32(o + 8, true);
     const off = dv.getUint32(o + 12, true), len = dv.getUint32(o + 16, true);
     const crc = dv.getUint32(o + 20, true);
     if (dtype >= DTYPE_CTOR.length) throw new AtlasFormatError('bad dtype for ' + tag, 'dtype');
-    if (off + len > buffer.byteLength) throw new AtlasFormatError('section ' + tag + ' out of bounds', 'bounds');
-    if (len !== n * cols * DTYPE_SIZE[dtype]) throw new AtlasFormatError('section ' + tag + ' length mismatch', 'length');
-    if (off % DTYPE_SIZE[dtype] !== 0) throw new AtlasFormatError('section ' + tag + ' misaligned', 'align');
-    if (!opts.skipCrc) {
-      const got = crc32(u8all.subarray(off, off + len));
-      if (got !== crc) throw new AtlasFormatError('section ' + tag + ' crc mismatch', 'crc');
-    }
-    sections[tag] = new DTYPE_CTOR[dtype](buffer, off, n * cols);
-    meta[tag] = { dtype, cols, count: n };
+    if (encoding !== ENCODING.RAW && (version === 1 || encoding !== ENCODING.ROW_BYTE_PLANE)) throw new AtlasFormatError('unsupported encoding for ' + tag, 'encoding');
+    const spec = SECTIONS[tag];
+    if (spec && (dtype !== DTYPE[spec[0]] || cols !== spec[1])) throw new AtlasFormatError('section schema mismatch ' + tag, 'schema');
+    if (off < previousEnd || off + len > buffer.byteLength) throw new AtlasFormatError('section ' + tag + ' out of bounds/overlapping', 'bounds');
+    if (!cols || len !== n * cols * DTYPE_SIZE[dtype]) throw new AtlasFormatError('section ' + tag + ' length mismatch', 'length');
+    if (off % 8 !== 0) throw new AtlasFormatError('section ' + tag + ' misaligned', 'align');
+    rows.push({ tag, dtype, cols, encoding, n, off, len, crc });
+    seen.add(tag);
+    previousEnd = off + len;
   }
   for (const tag of Object.keys(SECTIONS)) {
-    if (SECTIONS[tag][2] && !sections[tag]) throw new AtlasFormatError('missing required section ' + tag, 'missing');
+    if (SECTIONS[tag][2] && !seen.has(tag)) throw new AtlasFormatError('missing required section ' + tag, 'missing');
+  }
+  const sections = {}, meta = {};
+  for (const { tag, dtype, cols, encoding, n, off, len, crc } of rows) {
+    let bytes = u8all.subarray(off, off + len);
+    if (encoding === ENCODING.ROW_BYTE_PLANE) {
+      const decoded = new Uint8Array(len), width = DTYPE_SIZE[dtype] * cols;
+      for (let j = 0; j < width; j++) {
+        for (let i = 0; i < n; i++) decoded[i * width + j] = bytes[j * n + i];
+      }
+      bytes = decoded;
+    }
+    if (!opts.skipCrc) {
+      const got = crc32(bytes);
+      if (got !== crc) throw new AtlasFormatError('section ' + tag + ' crc mismatch', 'crc');
+    }
+    sections[tag] = new DTYPE_CTOR[dtype](bytes.buffer, bytes.byteOffset, n * cols);
+    meta[tag] = { dtype, cols, count: n };
   }
   return { version, sections, meta };
 }
@@ -252,5 +283,7 @@ export function contractSnapshot() {
   const secs = {};
   for (const [tag, v] of Object.entries(SECTIONS)) secs[tag] = { dtype: DTYPE[v[0]], cols: v[1], required: v[2], group: v[3] };
   return { magic: MAGIC, version: VERSION, headerLen: HEADER_LEN, tableRow: TABLE_ROW,
-    sections: secs, STATUS, KIND, TRUST, FLAG, EMP_ROLE, EMP_KLASS, EMPQ, EMPX, WORLD, manifestSchema: MANIFEST_SCHEMA };
+    supportedVersions: SUPPORTED_VERSIONS, encoding: ENCODING, rowBytePlaneSections: ROW_BYTE_PLANE_SECTIONS,
+    sections: secs, STATUS, KIND, TRUST, FLAG, EMP_ROLE, EMP_KLASS, EMPQ, EMPX, WORLD, manifestSchema: MANIFEST_SCHEMA,
+    manifestPath: ROUTES.manifest, manifestKey: KV_KEYS.manifest };
 }

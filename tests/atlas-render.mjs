@@ -14,7 +14,7 @@
 // into a temp dir, build the HTML with buildAtlasHtml({scriptSrc}), launch
 // puppeteer on a fake origin (https://physproof.test) and serve everything
 // from disk through request interception — /atlas, the script,
-// /api/atlas/manifest, /api/atlas/bin/<h> (raw .bin, no encoding),
+// /api/atlas/manifest/v2, /api/atlas/bin/<h> (raw .bin, no encoding),
 // /api/atlas/detail/<h>/<k>, /api/decl-index, /api/file. Two GL flag sets are
 // tried and the one that yields a webgl2 context is reported. Then the page is
 // relaunched with WebGL disabled to assert the DOM fallback.
@@ -83,7 +83,7 @@ console.log(`bundled in ${Date.now() - t0} ms: ${js.length} chars js, ${html.len
 check('html has doctype + script tag', html.startsWith('<!DOCTYPE html>') && html.includes('src="/atlas/atlas.dev.js"'));
 check('html preloads the boot chain (script + manifest' + (hasData ? ' + bin' : '') + ')',
   html.includes('rel="preload" href="/atlas/atlas.dev.js" as="script"')
-  && html.includes('rel="preload" href="/api/atlas/manifest" as="fetch"')
+  && html.includes('rel="preload" href="/api/atlas/manifest/v2" as="fetch"')
   && (!hasData || html.includes('rel="preload" href="/api/atlas/bin/' + manifest.hash + '" as="fetch"')),
   (html.match(/rel="preload"[^>]*/g) || []).length + ' preload links');
 
@@ -101,7 +101,7 @@ function intercept(page) {
       const p = url.pathname;
       if (p === '/atlas' || p === '/atlas/') return req.respond({ status: 200, contentType: 'text/html; charset=utf-8', body: html });
       if (p === '/atlas/atlas.dev.js') return req.respond({ status: 200, contentType: 'application/javascript; charset=utf-8', body: js });
-      if (p === '/api/atlas/manifest') return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(manifest) });
+      if (p === '/api/atlas/manifest/v2') return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(manifest) });
       let m = p.match(/^\/api\/atlas\/bin\/([0-9a-f]{12})$/);
       if (m) {
         const f = path.join(DATA, 'atlas-' + m[1] + '.bin');
