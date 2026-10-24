@@ -108,11 +108,11 @@ def linkReflectConfig (ν : Fin d) (U : ConfigSpace N (Edge d L)) :
 
 theorem measurable_linkReflectConfig (ν : Fin d) :
     Measurable (linkReflectConfig (N := N) (L := L) ν) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro e
   by_cases h : e.2 = ν
-  · simpa only [linkReflectConfig, if_pos h] using
-      (measurable_pi_apply (linkReflectEdge ν e)).inv
+  · simp only [linkReflectConfig, if_pos h]
+    exact measurable_inv.comp (measurable_pi_apply (linkReflectEdge ν e))
   · simpa only [linkReflectConfig, if_neg h] using
       measurable_pi_apply (linkReflectEdge ν e)
 

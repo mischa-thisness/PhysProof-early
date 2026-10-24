@@ -1,0 +1,1471 @@
+⚠ [4277/4595] Replayed PhysProof.Analysis.Matrix.UnitaryGroupCompact
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.LinearAlgebra.UnitaryGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Analysis.Complex.Norm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Analysis.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Data.Complex.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:41:0: 'Mathlib.Data.Complex.BigOperators' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Complex.BigOperators
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:45:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:106:2: Try this: intro U hU k _ i _
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:152:0: norm_entry_le_one : ∀ (n : ℕ) {U : Matrix (Fin n) (Fin n) ℂ}, U ∈ unitaryGroup (Fin n) ℂ → ∀ (k i : Fin n), ‖U k i‖ ≤ 1
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:153:0: isClosed_unitaryGroup : ∀ (n : ℕ), IsClosed ↑(unitaryGroup (Fin n) ℂ)
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:154:0: isCompact_unitaryGroup : ∀ (n : ℕ), IsCompact ↑(unitaryGroup (Fin n) ℂ)
+info: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:155:0: isCompact_specialUnitaryGroup : ∀ (n : ℕ), IsCompact ↑(specialUnitaryGroup (Fin n) ℂ)
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4278/4595] Ran PhysProof.Analysis.Matrix.UnitaryGroupCompact:irArts
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.LinearAlgebra.UnitaryGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Analysis.Complex.Norm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Analysis.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Data.Complex.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/Matrix/UnitaryGroupCompact.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4409/4595] Replayed PhysProof.Mathlib.MatrixMeasurableSpace
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:35:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:52:9: `matrixSecondCountable` does not use the following hypotheses in its type:
+  • [Fintype m] (#3)
+  • [Fintype n] (#4)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4410/4595] Ran PhysProof.Mathlib.MatrixMeasurableSpace:irArts
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean: imports `Mathlib.MeasureTheory.Constructions.BorelSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Mathlib/MatrixMeasurableSpace.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4565/4595] Replayed PhysProof.Physics.QFT.Constructive.WilsonConfiguration
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:39:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:124:0: GaugeGroup : (N : ℕ) → Submonoid (Matrix (Fin N) (Fin N) ℂ)
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:125:0: suHaar : (N : ℕ) → Measure ↥(GaugeGroup N)
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:126:0: suHaar_univ : ∀ (N : ℕ), (suHaar N) Set.univ = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:127:0: configMeasure : (N : ℕ) → (E : Type u_1) → [Fintype E] → Measure (ConfigSpace N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:128:0: configMeasure_univ : ∀ (N : ℕ) (E : Type u_1) [inst : Fintype E], (configMeasure N E) Set.univ = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:129:0: su2_lattice_anchor : (configMeasure 2 (Fin 8)) Set.univ = 1
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [4566/4595] Ran PhysProof.Physics.QFT.Constructive.WilsonConfiguration:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5247/5861] Replayed PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.MeasureTheory.Function.L1Space.Integrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:46:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:63:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.exists_abs_le`:
+  [Nonempty X]
+  [MeasurableSpace X]
+  [BorelSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [MeasurableSpace X] [BorelSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:235:0: @exists_abs_le : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X] [inst_3 : MeasurableSpace X]
+  [BorelSpace X] (S : X → ℝ), Continuous S → ∃ M, 0 ≤ M ∧ ∀ (x : X), |S x| ≤ M
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:236:0: @gibbsDensity_integrable : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), Integrable (fun x ↦ Real.exp (-β * S x)) μ
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:237:0: @partitionZ : {X : Type u_1} → [inst : MeasurableSpace X] → Measure X → (X → ℝ) → ℝ → ℝ
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:238:0: @partitionZ_pos : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), 0 < partitionZ μ S β
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:239:0: @gibbsMeasure : {X : Type u_1} → [inst : MeasurableSpace X] → Measure X → (X → ℝ) → ℝ → Measure X
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:240:0: @gibbsMeasure_isProbability : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), IsProbabilityMeasure (gibbsMeasure μ S β)
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:241:0: @wilsonGibbsAction : {N : ℕ} → {E : Type u_1} → Finset (Fin 4 → E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:242:0: @wilsonGibbs : {N : ℕ} → {E : Type u_1} → [Fintype E] → Finset (Fin 4 → E × Bool) → ℝ → Measure (ConfigSpace N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:243:0: @wilsonGibbs_isProbability : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  IsProbabilityMeasure (wilsonGibbs P β)
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:244:0: su2_wilsonGibbs_anchor : ∀ (β : ℝ), IsProbabilityMeasure (wilsonGibbs {anchorPlaquette} β)
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5248/5861] Ran PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.MeasureTheory.Function.L1Space.Integrable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5249/5861] Replayed PhysProof.Physics.QFT.Constructive.PlaquetteExpectation
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:48:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:81:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.continuous_plaqObservable`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:81:8: `continuous_plaqObservable` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:91:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.abs_plaqObservable_le_one`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:91:8: `abs_plaqObservable_le_one` does not use the following hypothesis in its type:
+  • [Fintype E] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:111:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:130:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:164:0: @abs_re_trace_le : ∀ {N : ℕ} (g : ↥(GaugeGroup N)), |(↑g).trace.re| ≤ ↑N
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:165:0: @plaqObservable : {N : ℕ} → {E : Type u_2} → (Fin 4 → E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:166:0: @plaqExpectation : {N : ℕ} → {E : Type u_2} → [Fintype E] → Finset (Fin 4 → E × Bool) → ℝ → (Fin 4 → E × Bool) → ℝ
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:167:0: @abs_plaqExpectation_le_one : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (p : Fin 4 → E × Bool), |plaqExpectation P β p| ≤ 1
+info: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:168:0: su2_plaqExpectation_anchor : ∀ (β : ℝ), |plaqExpectation {anchorPlaquette} β anchorPlaquette| ≤ 1
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5255/5861] Replayed PhysProof.Physics.QFT.Constructive.HaarPointExpectation
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean: imports `Mathlib.MeasureTheory.Group.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:41:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:106:0: automatically included section variable(s) unused in theorem `PhysProof.WilsonGibbs.plaqObservable_centerFlip_mul`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:115:22: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [centerFlip]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:120:24: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [centerFlip, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:133:10: This simp argument is unused:
+  neg_one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:106:8: `plaqObservable_centerFlip_mul` does not use the following hypothesis in its type:
+  • [Fintype E] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:139:8: `plaqExpectation_haar_zero` does not use the following hypothesis in its type:
+  • [DecidableEq E] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:170:0: @gibbsMeasure_zero : ∀ {X : Type u_2} [inst : MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  gibbsMeasure μ S 0 = μ
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:171:0: @wilsonGibbs_zero : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)),
+  wilsonGibbs P 0 = configMeasure N E
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:172:0: negOneSU2 : ↥(GaugeGroup 2)
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:173:0: @plaqObservable_centerFlip_mul : ∀ {E : Type u_2} [Fintype E] [inst : DecidableEq E] (e₀ : E) (p : Fin 4 → E × Bool),
+  p 0 = (e₀, true) →
+    (p 1).1 ≠ e₀ →
+      (p 2).1 ≠ e₀ → (p 3).1 ≠ e₀ → ∀ (U : ConfigSpace 2 E), plaqObservable p (centerFlip e₀ * U) = -plaqObservable p U
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:174:0: @plaqExpectation_haar_zero : ∀ {E : Type u_2} [inst : Fintype E] [DecidableEq E] (P : Finset (Fin 4 → E × Bool))
+  (e₀ : E) (p : Fin 4 → E × Bool),
+  p 0 = (e₀, true) → (p 1).1 ≠ e₀ → (p 2).1 ≠ e₀ → (p 3).1 ≠ e₀ → plaqExpectation P 0 p = 0
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:175:0: su2_haar_point_anchor : plaqExpectation {anchorPlaquette} 0 anchorPlaquette = 0
+info: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:176:0: haar_point_refutes_positivity : ¬0 < plaqExpectation {anchorPlaquette} 0 anchorPlaquette
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [5256/5861] Ran PhysProof.Physics.QFT.Constructive.HaarPointExpectation:irArts
+warning: PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean: imports `Mathlib.MeasureTheory.Group.Integral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6687/6809] Replayed PhysProof.Physics.QFT.Constructive.ActivatedPlaquette
+warning: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:68:0: PhysProof.ActivatedPlaquette.weight_split (β s : ℝ) : Real.exp (-β * s) = Real.exp (-2 * β) * (1 + activity β s)
+info: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:69:0: PhysProof.ActivatedPlaquette.degree_weight_lt_one {β degree : ℝ} (hd : 0 < degree) (hβ : β < 1 / (2 * degree)) :
+  degree * (1 - Real.exp (-2 * β)) < 1
+⚠ [6688/6809] Ran PhysProof.Physics.QFT.Constructive.ActivatedPlaquette:irArts
+warning: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean: imports `Mathlib.Analysis.SpecialFunctions.Exp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6689/6809] Replayed PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:71:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:403:0: @plaqAction : {N : ℕ} → {E : Type u_1} → (Fin 4 → E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:404:0: @plaqAction_nonneg : ∀ {N : ℕ} {E : Type u_1} (p : Fin 4 → E × Bool) (U : ConfigSpace N E), 0 ≤ plaqAction p U
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:405:0: @plaqAction_le_two : ∀ {N : ℕ} {E : Type u_1} (p : Fin 4 → E × Bool) (U : ConfigSpace N E), plaqAction p U ≤ 2
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:406:0: @wilsonGibbsAction_eq_sum_plaqAction : ∀ {N : ℕ} {E : Type u_1} (P : Finset (Fin 4 → E × Bool)) (U : ConfigSpace N E),
+  wilsonGibbsAction P U = ∑ p ∈ P, plaqAction p U
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:407:0: @exp_neg_wilsonGibbsAction_eq_prod : ∀ {N : ℕ} {E : Type u_1} (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (U : ConfigSpace N E),
+  Real.exp (-β * wilsonGibbsAction P U) = Real.exp (-2 * β) ^ P.card * ∏ p ∈ P, (1 + activity β (plaqAction p U))
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:408:0: @wilsonGibbs_eq_activatedDensity : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  wilsonGibbs P β =
+    (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ •
+      (configMeasure N E).withDensity fun U ↦
+        ENNReal.ofReal (Real.exp (-2 * β) ^ P.card * ∏ p ∈ P, (1 + activity β (plaqAction p U)))
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:409:0: @plaqAction_activation_bounds : ∀ {N : ℕ} {E : Type u_1} {β : ℝ},
+  0 ≤ β →
+    ∀ (p : Fin 4 → E × Bool) (U : ConfigSpace N E),
+      0 ≤ activity β (plaqAction p U) ∧
+        0 ≤ activationProbability β (plaqAction p U) ∧
+          activationProbability β (plaqAction p U) ≤ 1 - Real.exp (-2 * β) ∧ 1 - Real.exp (-2 * β) ≤ 2 * β
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:410:0: su2_anchor_activation_extremes : ∀ (β : ℝ),
+  activationProbability β (plaqAction anchorPlaquette 1) = 1 - Real.exp (-2 * β) ∧
+    activity β (plaqAction anchorPlaquette (centerFlip 0)) = 0
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6690/6809] Ran PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6691/6809] Replayed PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:63:0: @Activation : {E : Type u_2} → Finset (Fin 4 → E × Bool) → Type u_2
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:64:0: @activationWeight : {N : ℕ} → {E : Type u_2} → (P : Finset (Fin 4 → E × Bool)) → ℝ → Activation P → ConfigSpace N E → ℝ
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:200:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:203:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:224:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:242:38: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:295:0: @activatedJoint_fst : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) {β : ℝ},
+  0 ≤ β → Measure.map Prod.fst (activatedJoint P β) = wilsonGibbs P β
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:296:0: @activatedJoint_isProbability : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) {β : ℝ},
+  0 ≤ β → IsProbabilityMeasure (activatedJoint P β)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:297:0: @activatedJoint_rectangle : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (S : Set (ConfigSpace N E)),
+  MeasurableSet S →
+    ∀ (T : Set (Activation P)),
+      (activatedJoint P β) (S ×ˢ T) =
+        (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ *
+          ∑ A,
+            if A ∈ T then ∫⁻ (U : ConfigSpace N E) in S, ENNReal.ofReal (activationWeight P β A U) ∂configMeasure N E
+            else 0
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:298:0: @activatedJoint_fiber : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (S : Set (ConfigSpace N E)),
+  MeasurableSet S →
+    ∀ (A : Activation P),
+      (activatedJoint P β) (S ×ˢ {A}) =
+        (ENNReal.ofReal (partitionZ (configMeasure N E) (wilsonGibbsAction P) β))⁻¹ *
+          ∫⁻ (U : ConfigSpace N E) in S, ENNReal.ofReal (activationWeight P β A U) ∂configMeasure N E
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:299:0: @activatedJoint_zero : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)),
+  activatedJoint P 0 = Measure.map (fun U ↦ (U, emptyActivation P)) (configMeasure N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:300:0: @activatedJoint_empty : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (β : ℝ),
+  activatedJoint ∅ β = Measure.map (fun U ↦ (U, emptyActivation ∅)) (configMeasure N E)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:338:0: 'PhysProof.WilsonGibbs.activatedJoint_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:339:0: 'PhysProof.WilsonGibbs.activatedJoint_isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean:340:0: 'PhysProof.WilsonGibbs.activatedJoint_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6692/6809] Ran PhysProof.Physics.QFT.Constructive.WilsonActivatedMeasure:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean: imports `Mathlib.MeasureTheory.Measure.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6693/6809] Replayed PhysProof.Physics.QFT.Constructive.LatticeRectangle
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:82:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:301:4: This simp argument is unused:
+  Function.update_of_ne (show (0 : Fin 2) ≠ 1 by decide)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [edgeSrc, edgeTgt, shift, shiftBy] at h0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:300:2: `simp [edgeSrc, edgeTgt, shift, shiftBy,
+    Function.update_of_ne (show (0 : Fin 2) ≠ 1 by decide)] at h0` is a flexible tactic modifying `h0`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:302:2: `exact absurd h0 (by decide)`
+uses `h0`, which was modified by the flexible tactic `simp` on line 300!
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:405:0: Site : ℕ → ℕ → Type
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:406:0: Edge : ℕ → ℕ → Type
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:407:0: @rectangleLoop : {d L : ℕ} → Site d L → Fin d → Fin d → ℕ → ℕ → List (Edge d L × Bool)
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:408:0: @rectangleLoop_length : ∀ {d L : ℕ} (x : Site d L) (μ ν : Fin d) (I J : ℕ),
+  (rectangleLoop x μ ν I J).length = 2 * (I + J)
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:409:0: @loopHolonomy : {N : ℕ} → {E : Type u_1} → ConfigSpace N E → List (E × Bool) → ↥(GaugeGroup N)
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:410:0: @continuous_loopHolonomy : ∀ {N : ℕ} {E : Type u_1} (l : List (E × Bool)), Continuous fun U ↦ loopHolonomy U l
+info: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:411:0: @loopHolonomy_eq_plaqHolonomy : ∀ {N d L : ℕ} [NeZero L] (U : ConfigSpace N (Edge d L)) (x : Site d L) (μ ν : Fin d),
+  loopHolonomy U (rectangleLoop x μ ν 1 1) =
+    plaqHolonomy U ![((x, μ), true), ((shift x μ, ν), true), ((shift x ν, μ), false), ((x, ν), false)]
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6694/6809] Ran PhysProof.Physics.QFT.Constructive.LatticeRectangle:irArts
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6709/6809] Replayed PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Combinatorics.SimpleGraph.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Order.Interval.Finset.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:68:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:437:0: plaqTuple_injective : ∀ (d L : ℕ), Function.Injective plaqTuple
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:438:0: @loopHolonomy_eq_plaqHolonomy_plaqTuple : ∀ {N d L : ℕ} (U : ConfigSpace N (Edge d L)) (p : TorusPlaq d L),
+  loopHolonomy U (rectangleLoop p.1 (↑p.2).1 (↑p.2).2 1 1) = plaqHolonomy U (plaqTuple p)
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:439:0: card_torusPlaquettes_eq : ∀ (d L : ℕ) [inst : NeZero L], (torusPlaquettes d L).card = L ^ d * d.choose 2
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:440:0: torusWilsonGibbs_isProbability : ∀ (N d L : ℕ) [inst : NeZero L] (β : ℝ),
+  IsProbabilityMeasure (wilsonGibbs (torusPlaquettes d L) β)
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:441:0: @card_plaqsThrough_le : ∀ {d L : ℕ} [inst : NeZero L] (e : Edge d L), (plaqsThrough e).card ≤ 2 * (d - 1)
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:442:0: @degree_le : ∀ {d L : ℕ} [inst : NeZero L] (p : TorusPlaq d L), (plaqGraph d L).degree p ≤ 4 * (2 * (d - 1) - 1)
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:443:0: @degree_le_eight_mul : ∀ {d L : ℕ} [inst : NeZero L] (p : TorusPlaq d L), (plaqGraph d L).degree p ≤ 8 * d
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:444:0: @degree_weight_lt_one_of_lt : ∀ {d L : ℕ} [inst : NeZero L],
+  0 < d →
+    ∀ {β : ℝ}, β < 1 / (2 * (8 * ↑d)) → ∀ (p : TorusPlaq d L), ↑((plaqGraph d L).degree p) * (1 - Real.exp (-2 * β)) < 1
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6710/6809] Ran PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Combinatorics.SimpleGraph.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Order.Interval.Finset.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Algebra.BigOperators.Intervals` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6729/6809] Replayed PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean: imports `Mathlib.Combinatorics.SimpleGraph.Walk.Counting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean:5:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean:50:0: @walkCount : {V : Type u_2} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → ℕ → ℕ
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean:51:0: @pathCount : {V : Type u_2} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → V → ℕ → ℕ
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean:278:0: @torus_pathCount_le : ∀ {d L : ℕ} [inst : NeZero L] (p : TorusPlaq d L) (n : ℕ),
+  pathCount (plaqGraph d L) p n ≤ (4 * (2 * (d - 1) - 1)) ^ n
+info: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean:279:0: @torus_four_pathWeight_tail_le : ∀ {L : ℕ} [inst : NeZero L] (p : TorusPlaq 4 L) {β : ℝ},
+  0 ≤ β →
+    β < 1 / 80 →
+      ∀ (m : ℕ),
+        ∑' (k : ℕ), pathWeight (plaqGraph 4 L) p (doubledActivation β) (m + k) ≤
+          doubledActivation β * (20 * doubledActivation β) ^ m / (1 - 20 * doubledActivation β)
+⚠ [6730/6809] Ran PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean: imports `Mathlib.Combinatorics.SimpleGraph.Walk.Counting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6731/6809] Replayed PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:5:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:60:0: @LinkReach : {d L : ℕ} → [inst : NeZero L] → Activation (torusPlaquettes d L) → Edge d L → Edge d L → Prop
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:61:0: @Cluster : {d L : ℕ} → [inst : NeZero L] → Activation (torusPlaquettes d L) → Finset (Edge d L) → Set (Edge d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:62:0: @Connected : {d L : ℕ} →
+  [inst : NeZero L] → Activation (torusPlaquettes d L) → Finset (Edge d L) → Finset (Edge d L) → Prop
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:204:20: `SimpleGraph.Walk.support_toPath_subset` has been deprecated: Use `SimpleGraph.Walk.support_toPath_subset_support` instead
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:341:0: @connected_iff_active_path : ∀ {d L : ℕ} [inst : NeZero L] (C : Activation (torusPlaquettes d L))
+  (S T : Finset (Edge d L)),
+  Connected C S T ↔
+    (S ∩ T).Nonempty ∨
+      ∃ p ∈ touching S, ∃ q ∈ touching T, ∃ w, w.IsPath ∧ Finset.image plaqTuple w.support.toFinset ⊆ ↑C
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:342:0: @active_wholly_inside_or_disjoint : ∀ {d L : ℕ} [inst : NeZero L] (C : Activation (torusPlaquettes d L))
+  (S : Finset (Edge d L)) {p : TorusPlaq d L},
+  Active C p → ↑(plaqEdges p) ⊆ Cluster C S ∨ Disjoint (↑(plaqEdges p)) (Cluster C S)
+info: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean:343:0: @connected_disjoint_has_prescribed_path : ∀ {d L : ℕ} [inst : NeZero L] {C : Activation (torusPlaquettes d L)}
+  {S T : Finset (Edge d L)},
+  Disjoint S T →
+    Connected C S T →
+      ∃ p ∈ touching S,
+        ∃ q ∈ touching T,
+          ∃ w,
+            w.IsPath ∧
+              Finset.image plaqTuple w.support.toFinset ⊆ ↑C ∧
+                (Finset.image plaqTuple w.support.toFinset).card = w.length + 1
+⚠ [6732/6809] Ran PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonActivatedConnectivity.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6733/6809] Replayed PhysProof.Physics.QFT.Constructive.WilsonTorusGauge
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean: imports `Mathlib.Logic.Function.DependsOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:66:8: `measurable_pi_lambda` has been deprecated: Use `Measurable.of_eval` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵a̵s̵u̵r̵a̵b̵l̵e̵_̵p̵i̵_̵l̵a̵m̵b̵d̵a̵M̲e̲a̲s̲u̲r̲a̲b̲l̲e̲.̲o̲f̲_̲e̲v̲a̲l̲
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:248:0: @siteGauge : {N d L : ℕ} → (Site d L → ↥(GaugeGroup N)) → ConfigSpace N (Edge d L) → ConfigSpace N (Edge d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:249:0: @plaqHolonomy_siteGauge : ∀ {N d L : ℕ} (g : Site d L → ↥(GaugeGroup N)) (p : TorusPlaq d L)
+  (U : ConfigSpace N (Edge d L)),
+  plaqHolonomy (siteGauge g U) (plaqTuple p) = g p.1 * plaqHolonomy U (plaqTuple p) * (g p.1)⁻¹
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:250:0: @plaqObservable_siteGauge : ∀ {N d L : ℕ} (g : Site d L → ↥(GaugeGroup N)) (p : TorusPlaq d L)
+  (U : ConfigSpace N (Edge d L)), plaqObservable (plaqTuple p) (siteGauge g U) = plaqObservable (plaqTuple p) U
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:251:0: @wilsonGibbsAction_siteGauge : ∀ {N d L : ℕ} [inst : NeZero L] (g : Site d L → ↥(GaugeGroup N))
+  (U : ConfigSpace N (Edge d L)),
+  wilsonGibbsAction (torusPlaquettes d L) (siteGauge g U) = wilsonGibbsAction (torusPlaquettes d L) U
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:252:0: @plaqObservable_dependsOn : ∀ {N d L : ℕ} (p : TorusPlaq d L), DependsOn (plaqObservable (plaqTuple p)) ↑(plaqEdges p)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:288:0: 'PhysProof.WilsonTorusGauge.plaqHolonomy_siteGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:289:0: 'PhysProof.WilsonTorusGauge.plaqObservable_siteGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:290:0: 'PhysProof.WilsonTorusGauge.plaqObservable_dependsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean:291:0: 'PhysProof.WilsonTorusGauge.square_observables_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6734/6809] Ran PhysProof.Physics.QFT.Constructive.WilsonTorusGauge:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean: imports `Mathlib.Logic.Function.DependsOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6873/7179] Replayed PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:36:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:39:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:60:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:125:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:177:0: @siteGaugeEquiv : {N d L : ℕ} → (Site d L → ↥(GaugeGroup N)) → ConfigSpace N (Edge d L) ≃ᵐ ConfigSpace N (Edge d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:178:0: @measurePreserving_siteGauge_haar : ∀ {N d L : ℕ} [inst : NeZero L] (g : Site d L → ↥(GaugeGroup N)),
+  MeasurePreserving (siteGauge g) (configMeasure N (Edge d L)) (configMeasure N (Edge d L))
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:179:0: @measurePreserving_siteGauge_wilsonGibbs : ∀ {N d L : ℕ} [inst : NeZero L] (g : Site d L → ↥(GaugeGroup N)) (β : ℝ),
+  MeasurePreserving (siteGauge g) (wilsonGibbs (torusPlaquettes d L) β) (wilsonGibbs (torusPlaquettes d L) β)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:180:0: @bounded_integral_siteGauge : ∀ {N d L : ℕ} [inst : NeZero L] (g : Site d L → ↥(GaugeGroup N)) (β : ℝ)
+  (F : ConfigSpace N (Edge d L) → ℝ),
+  Measurable F →
+    ∀ (M : ℝ),
+      (∀ (U : ConfigSpace N (Edge d L)), |F U| ≤ M) →
+        Integrable F (wilsonGibbs (torusPlaquettes d L) β) ∧
+          Integrable (fun U ↦ F (siteGauge g U)) (wilsonGibbs (torusPlaquettes d L) β) ∧
+            ∫ (U : ConfigSpace N (Edge d L)), F (siteGauge g U) ∂wilsonGibbs (torusPlaquettes d L) β =
+              ∫ (U : ConfigSpace N (Edge d L)), F U ∂wilsonGibbs (torusPlaquettes d L) β
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:197:0: 'PhysProof.WilsonTorusGaugeMeasure.measurePreserving_siteGauge_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:198:0: 'PhysProof.WilsonTorusGaugeMeasure.measurePreserving_siteGauge_wilsonGibbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean:199:0: 'PhysProof.WilsonTorusGaugeMeasure.bounded_integral_siteGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [6874/7179] Ran PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6875/7179] Replayed PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:67:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:148:0: @integral_gibbsMeasure : ∀ {X : Type u_2} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S →
+    ∀ (β : ℝ) (g : X → ℝ),
+      ∫ (x : X), g x ∂gibbsMeasure μ S β = (partitionZ μ S β)⁻¹ * ∫ (x : X), Real.exp (-β * S x) * g x ∂μ
+info: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:149:0: @gibbs_expectation_pos_iff : ∀ {X : Type u_2} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S →
+    ∀ (β : ℝ) (g : X → ℝ), 0 < ∫ (x : X), g x ∂gibbsMeasure μ S β ↔ 0 < ∫ (x : X), Real.exp (-β * S x) * g x ∂μ
+info: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:150:0: @integral_wilsonGibbs : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (g : WilsonConfiguration.ConfigSpace N E → ℝ),
+  ∫ (U : WilsonConfiguration.ConfigSpace N E), g U ∂wilsonGibbs P β =
+    (partitionZ (WilsonConfiguration.configMeasure N E) (wilsonGibbsAction P) β)⁻¹ *
+      ∫ (U : WilsonConfiguration.ConfigSpace N E),
+        Real.exp (-β * wilsonGibbsAction P U) * g U ∂WilsonConfiguration.configMeasure N E
+info: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:151:0: @wilsonGibbs_expectation_pos_iff : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
+  (g : WilsonConfiguration.ConfigSpace N E → ℝ),
+  0 < ∫ (U : WilsonConfiguration.ConfigSpace N E), g U ∂wilsonGibbs P β ↔
+    0 <
+      ∫ (U : WilsonConfiguration.ConfigSpace N E),
+        Real.exp (-β * wilsonGibbsAction P U) * g U ∂WilsonConfiguration.configMeasure N E
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6876/7179] Ran PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral:irArts
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/GibbsDensityIntegral.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6879/7179] Replayed PhysProof.Linter
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6880/7179] Ran PhysProof.Linter:irArts
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6881/7179] Replayed PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.Topology.Algebra.Group.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:227:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.Constructive`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:2:0: * `id: lattice`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:2:0: * `id: lattice`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:4:0: * `phase: 4
+difficulty: hard
+blocks: wilson
+blockedBy:
+desc: Regularize gauge theory on a discrete spacetime lattice; preserves gauge invariance exactly
+relevance: The primary regularization scheme for non-perturbative Yang-Mills. Discretizing spacetime with spacing a provides a well-defined finite-dimensional approximation where the functional integral becomes an ordinary integral over compact group variables.
+diffRationale: Requires a lattice structure with link variables in compact Lie group G, parallel transport via path-ordered products, gauge transformations at vertices, and Wilson loops.
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-17
+ref: Wilson (1974)
+url: https://en.wikipedia.org/wiki/Lattice_gauge_theory
+links:
+  - Lattice gauge theory (Wikipedia) | https://en.wikipedia.org/wiki/Lattice_gauge_theory | wiki
+  - Wilson loop (Wikipedia) | https://en.wikipedia.org/wiki/Wilson_loop | wiki
+  - Kenneth G. Wilson (Wikipedia) | https://en.wikipedia.org/wiki/Kenneth_G._Wilson | wiki
+  - Confinement (Wikipedia) | https://en.wikipedia.org/wiki/Color_confinement | wiki
+  - Montvay & Munster, Quantum Fields on a Lattice | https://doi.org/10.1017/CBO9780511470783 | paper
+  - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
+  - Jaffe & Witten, Clay Problem Statement | https://www.claymath.org/millennium/yang-mills-the-maths-gap/ | paper
+  - CompactSpace (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Compactness/Compact.html | mathlib
+  - Haar measure (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Haar/Basic.html | mathlib
+---
+# Lattice Gauge Theory
+
+Lattice gauge theory is the primary non-perturbative approach to quantum
+field theory. Introduced by Kenneth Wilson in 1974, the key insight is that
+gauge theories can be discretized on a spacetime lattice while preserving
+exact gauge invariance at every stage -- unlike most other regularizations
+which break gauge symmetry and must restore it in the limit.
+
+The continuous spacetime R^d is replaced by a finite lattice Lambda = Z_L^d.
+The gauge field, which in the continuum is a Lie-algebra-valued 1-form A_mu(x),becomes a group element U_{x,mu} in G assigned to each oriented link
+(x, x + mu_hat). This is the parallel transporter along that link:
+U_{x,mu} ~ exp(i a g A_mu(x)) where a is the lattice spacing.
+
+The Wilson action is built from plaquettes -- elementary square faces of the
+lattice. The plaquette variable U_p = U_{x,mu} U_{x+mu,nu} U_{x+nu,mu}^{-1}
+U_{x,nu}^{-1} approximates the field strength, and the action
+S_W = beta sum_p (1 - (1/N) Re Tr U_p) reproduces the continuum Yang-Mills
+action S = (1/4g^2) integral |F|^2 as a -> 0.
+
+Wilson's area law criterion: if <W(C)> ~ exp(-sigma * Area(C)) for large
+loops C, the theory exhibits confinement with string tension sigma.
+
+## Main definitions
+
+* `LatticeSites` -- finite hypercubic lattice Lambda in Z^d
+* `LatticeLinkVar` -- oriented link (site, direction)
+* `GaugeConfig` -- assignment of group elements to links
+* `Plaquette` -- elementary square face of the lattice
+* `plaquetteVariable` -- ordered product U_p around a plaquette
+* `wilsonAction` -- S_W = beta sum_p (1 - (1/N) Re Tr U_p)
+* `wilsonLoop` -- Tr(product_{l in C} U_l) for a closed loop C
+* `LatticeMassGap` -- spectral gap of the transfer matrix`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:4:0: * `phase: 4
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:18:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:10:168: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:3:0: * `label: Lattice Gauge Theory`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:415:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.plaquetteVariable_gauge_transform`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:508:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.plaquetteVariable_trivialConfig`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:533:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonLoop_nil`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:542:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonLoop_singleton`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:568:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonAction_scale`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:580:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonAction_zero_coupling`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:592:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.wilsonLoop_foldl_append`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:655:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.polyakovLoop_trivialConfig`:
+  [TopologicalSpace G]
+  [CompactSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [CompactSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:67:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:81:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:93:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:94:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:118:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:119:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:141:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:163:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean:167:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6882/7179] Ran PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory:irArts
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.Topology.Algebra.Group.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6883/7179] Replayed PhysProof.Physics.QFT.Constructive.RectangleExpectation
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:77:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:152:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:168:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:227:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:261:0: @loopObservable : {N : ℕ} → {E : Type u_2} → List (E × Bool) → ConfigSpace N E → ℝ
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:262:0: @abs_loopObservable_le_one : ∀ {N : ℕ} {E : Type u_2} (l : List (E × Bool)) (U : ConfigSpace N E),
+  |loopObservable l U| ≤ 1
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:263:0: @loopExpectation : {N : ℕ} → {E : Type u_2} → [Fintype E] → Finset (Fin 4 → E × Bool) → ℝ → List (E × Bool) → ℝ
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:264:0: @wilsonW : {N : ℕ} →
+  {d L : ℕ} → [NeZero L] → Finset (Fin 4 → Edge d L × Bool) → ℝ → Site d L → Fin d → Fin d → ℕ → ℕ → ℝ
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:265:0: @wilsonW_one_one : ∀ {N d L : ℕ} [inst : NeZero L] (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L)
+  (μ ν : Fin d),
+  wilsonW P β x μ ν 1 1 =
+    plaqExpectation P β ![((x, μ), true), ((shift x μ, ν), true), ((shift x ν, μ), false), ((x, ν), false)]
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:266:0: @wilsonW_zero_zero : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N → ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d), wilsonW P β x μ ν 0 0 = 1
+info: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:267:0: anchorCreutzRatio : ℝ → ℕ → ℕ → ℝ
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6884/7179] Ran PhysProof.Physics.QFT.Constructive.RectangleExpectation:irArts
+warning: PhysProof/Physics/QFT/Constructive/RectangleExpectation.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6885/7179] Replayed PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:66:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:157:0: @loopHolonomy_one : ∀ {N : ℕ} {E : Type u_2} (l : List (E × Bool)), loopHolonomy 1 l = 1
+info: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:158:0: @loopObservable_one : ∀ {N : ℕ} {E : Type u_2}, 0 < N → ∀ (l : List (E × Bool)), loopObservable l 1 = 1
+info: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:159:0: @integral_pos_of_continuous_nonneg : ∀ {X : Type u_2} [inst : TopologicalSpace X] [inst_1 : MeasurableSpace X]
+  [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure] (h : X → ℝ),
+  Continuous h → 0 ≤ h → Integrable h μ → ∀ (x₀ : X), 0 < h x₀ → 0 < ∫ (x : X), h x ∂μ
+info: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:160:0: @integral_sq_exp_loopObservable_pos : ∀ {N : ℕ} {E : Type u_2} [inst : Fintype E],
+  0 < N →
+    ∀ (l : List (E × Bool)) (β : ℝ),
+      0 < ∫ (U : ConfigSpace N E), loopObservable l U ^ 2 * Real.exp (β * loopObservable l U) ∂configMeasure N E
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:15:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean:16:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [6886/7179] Ran PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate:irArts
+warning: PhysProof/Physics/QFT/Constructive/LoopObservableNondegenerate.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7288/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean: imports `Mathlib.Probability.Moments.Variance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:188:0: @variance_wilsonGibbs_pos_of_nonconstant : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool))
+  (β : ℝ) (F : ConfigSpace N E → ℝ), Continuous F → (∃ U V, F U ≠ F V) → 0 < Var[F; wilsonGibbs P β]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:189:0: originObservable_variance_pos : ∀ (β : ℝ), 0 < Var[originObservable; wilsonGibbs (torusPlaquettes 2 4) β]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:190:0: four_square_touching_disjoint : Disjoint (touching (plaqEdges fourOriginSquare))
+  (touching (plaqEdges fourDisplacedSquare))
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:191:0: fourOriginObservable_variance_pos : ∀ (β : ℝ), 0 < Var[fourOriginObservable; wilsonGibbs (torusPlaquettes 4 4) β]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:192:0: fourDisplacedObservable_variance_pos : ∀ (β : ℝ), 0 < Var[fourDisplacedObservable; wilsonGibbs (torusPlaquettes 4 4) β]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:221:0: 'PhysProof.WilsonTorusNondegenerate.variance_wilsonGibbs_pos_of_nonconstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:222:0: 'PhysProof.WilsonTorusNondegenerate.four_square_touching_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:223:0: 'PhysProof.WilsonTorusNondegenerate.fourOriginObservable_variance_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean:224:0: 'PhysProof.WilsonTorusNondegenerate.fourDisplacedObservable_variance_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [7289/7359] Ran PhysProof.Physics.QFT.Constructive.WilsonTorusNondegenerate:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusNondegenerate.lean: imports `Mathlib.Probability.Moments.Variance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7332/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:118:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:188:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:267:0: @hasDerivAt_weightedIntegral : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S →
+    ∀ (F : X → ℝ),
+      Measurable F →
+        ∀ {MF : ℝ},
+          0 ≤ MF →
+            (∀ (x : X), |F x| ≤ MF) →
+              ∀ (β : ℝ),
+                HasDerivAt (fun b ↦ ∫ (x : X), Real.exp (-b * S x) * F x ∂μ)
+                  (-∫ (x : X), Real.exp (-β * S x) * (F x * S x) ∂μ) β
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:268:0: @hasDerivAt_partitionZ : ∀ {X : Type u_1} [inst : TopologicalSpace X] [CompactSpace X] [Nonempty X]
+  [inst_3 : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (S : X → ℝ),
+  Continuous S → ∀ (β : ℝ), HasDerivAt (partitionZ μ S) (-∫ (x : X), Real.exp (-β * S x) * S x ∂μ) β
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:269:0: @hasDerivAt_wilsonGibbs : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool))
+  (F : ConfigSpace N E → ℝ),
+  Measurable F →
+    ∀ {MF : ℝ},
+      0 ≤ MF →
+        (∀ (U : ConfigSpace N E), |F U| ≤ MF) →
+          ∀ (β : ℝ),
+            HasDerivAt (fun b ↦ ∫ (U : ConfigSpace N E), F U ∂wilsonGibbs P b)
+              (-cov[F, wilsonGibbsAction P; wilsonGibbs P β]) β
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:270:0: @hasDerivAt_meanAction : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  HasDerivAt (fun b ↦ ∫ (U : ConfigSpace N E), wilsonGibbsAction P U ∂wilsonGibbs P b)
+    (-Var[wilsonGibbsAction P; wilsonGibbs P β]) β
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:271:0: fourAction_response_neg : ∀ (β : ℝ),
+  deriv
+      (fun b ↦
+        ∫ (U : ConfigSpace 2 (Edge 4 4)),
+          wilsonGibbsAction (torusPlaquettes 4 4) U ∂wilsonGibbs (torusPlaquettes 4 4) b)
+      β <
+    0
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:295:0: 'PhysProof.WilsonGibbsResponse.hasDerivAt_weightedIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:296:0: 'PhysProof.WilsonGibbsResponse.hasDerivAt_wilsonGibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:297:0: 'PhysProof.WilsonGibbsResponse.hasDerivAt_meanAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean:298:0: 'PhysProof.WilsonGibbsResponse.fourAction_response_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7333/7359] Ran PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Analysis.Calculus.ParametricIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Analysis.SpecialFunctions.ExpDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonGibbsResponse.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7346/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign
+warning: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:46:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:212:0: @meanAction_eq_card_sub_aggregate : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  ∫ (U : ConfigSpace N E), wilsonGibbsAction P U ∂wilsonGibbs P β = ↑P.card - aggregatePlaquetteExpectation P β
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:213:0: @hasDerivAt_aggregate : ∀ {N : ℕ} {E : Type u_1} [inst : Fintype E] (P : Finset (Fin 4 → E × Bool)) (β : ℝ),
+  HasDerivAt (aggregatePlaquetteExpectation P) Var[wilsonGibbsAction P; wilsonGibbs P β] β
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:214:0: four_plaqExpectation_zero : ∀ (P : Finset (Fin 4 → Edge 4 4 × Bool)) (p : TorusPlaq 4 4),
+  plaqExpectation P 0 (plaqTuple p) = 0
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:215:0: fullPlaquetteReading_strictMono : StrictMono fullPlaquetteReading
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:216:0: @exists_positive_full_plaquette : ∀ {β : ℝ}, 0 < β → ∃ p, 0 < plaqExpectation (torusPlaquettes 4 4) β (plaqTuple p)
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:236:0: 'PhysProof.WilsonFullPlaquetteSign.hasDerivAt_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:237:0: 'PhysProof.WilsonFullPlaquetteSign.fullPlaquetteReading_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean:238:0: 'PhysProof.WilsonFullPlaquetteSign.exists_positive_full_plaquette' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [7347/7359] Ran PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7348/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:178:27: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:179:27: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:264:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:400:0: @measurePreserving_spatialConfig_wilsonGibbs : ∀ {N d L : ℕ} [inst : NeZero L] (σ : Equiv.Perm (Fin d)) (t : Site d L)
+  (β : ℝ),
+  MeasurePreserving (spatialConfig σ t) (wilsonGibbs (torusPlaquettes d L) β) (wilsonGibbs (torusPlaquettes d L) β)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:401:0: @plaqExpectation_torus_eq : ∀ {N d L : ℕ} [inst : NeZero L] (β : ℝ) (p q : TorusPlaq d L),
+  plaqExpectation (torusPlaquettes d L) β (plaqTuple p) = plaqExpectation (torusPlaquettes d L) β (plaqTuple q)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:402:0: @four_plaqExpectation_pos : ∀ {β : ℝ},
+  0 < β → ∀ (p : TorusPlaq 4 4), 0 < plaqExpectation (torusPlaquettes 4 4) β (plaqTuple p)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:403:0: four_plaqExpectation_strictMono : ∀ (p : TorusPlaq 4 4),
+  StrictMono fun β ↦ plaqExpectation (torusPlaquettes 4 4) β (plaqTuple p)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:432:0: 'PhysProof.WilsonTorusSymmetry.measurePreserving_spatialConfig_wilsonGibbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:433:0: 'PhysProof.WilsonTorusSymmetry.plaqExpectation_torus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean:434:0: 'PhysProof.WilsonTorusSymmetry.four_plaqExpectation_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7349/7359] Ran PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7350/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit
+warning: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:61:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:163:0: @loopHolonomy_reverseWalk : ∀ {N d L : ℕ} (U : ConfigSpace N (Edge d L)) (l : List (Edge d L × Bool)),
+  loopHolonomy U (reverseWalk l) = (loopHolonomy U l)⁻¹
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:164:0: @forwardLeg_add : ∀ {d L : ℕ} (x : Site d L) (μ : Fin d) (a b : ℕ),
+  forwardLeg x μ (a + b) = forwardLeg x μ a ++ forwardLeg (shiftBy x μ a) μ b
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:165:0: @wilsonW_self : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N →
+    ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ : Fin d) (I J : ℕ), wilsonW P β x μ μ I J = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:166:0: @wilsonW_I_zero : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N →
+    ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d) (I : ℕ), wilsonW P β x μ ν I 0 = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:167:0: @wilsonW_zero_J : ∀ {N d L : ℕ} [inst : NeZero L],
+  0 < N →
+    ∀ (P : Finset (Fin 4 → Edge d L × Bool)) (β : ℝ) (x : Site d L) (μ ν : Fin d) (J : ℕ), wilsonW P β x μ ν 0 J = 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:168:0: @wilsonW_one_one_pos : ∀ {β : ℝ},
+  0 < β → ∀ (x : Site 4 4) (μ ν : Fin 4), μ ≠ ν → 0 < wilsonW (torusPlaquettes 4 4) β x μ ν 1 1
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:183:0: 'PhysProof.WilsonRectangleAudit.wilsonW_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:184:0: 'PhysProof.WilsonRectangleAudit.wilsonW_I_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:185:0: 'PhysProof.WilsonRectangleAudit.wilsonW_zero_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:186:0: 'PhysProof.WilsonRectangleAudit.wilsonW_one_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean:187:0: 'PhysProof.WilsonRectangleAudit.unit_square_haar_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7352/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonTorusReflection
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:136:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:138:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:151:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:152:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:153:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:156:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:163:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:174:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:175:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:428:0: @reflectConfigEquiv : {N d L : ℕ} → Fin d → ConfigSpace N (Edge d L) ≃ᵐ ConfigSpace N (Edge d L)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:429:0: @measurePreserving_reflectConfig_haar : ∀ {N d L : ℕ} [inst : NeZero L] (ν : Fin d),
+  MeasurePreserving (reflectConfig ν) (configMeasure N (Edge d L)) (configMeasure N (Edge d L))
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:430:0: @measurePreserving_reflectConfig_wilsonGibbs : ∀ {N d L : ℕ} [inst : NeZero L] (ν : Fin d) (β : ℝ),
+  MeasurePreserving (reflectConfig ν) (wilsonGibbs (torusPlaquettes d L) β) (wilsonGibbs (torusPlaquettes d L) β)
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:431:0: @loopHolonomy_reflectWalk : ∀ {N d L : ℕ} (ν : Fin d) (U : ConfigSpace N (Edge d L)) (l : List (Edge d L × Bool)),
+  loopHolonomy U (reflectWalk ν l) = loopHolonomy (reflectConfig ν U) l
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:485:0: 'PhysProof.WilsonTorusReflection.measurePreserving_reflectConfig_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:486:0: 'PhysProof.WilsonTorusReflection.measurePreserving_reflectConfig_wilsonGibbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:487:0: 'PhysProof.WilsonTorusReflection.loopHolonomy_reflectWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean:488:0: 'PhysProof.WilsonTorusReflection.reflection_moves_centerFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7354/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean: imports `Mathlib.Algebra.QuadraticDiscriminant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:111:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:300:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:305:0: PhysProof.WilsonReflectionPairing.normalizedTrace_mul_inv_entries {N : ℕ} (A B : ↥(GaugeGroup N)) :
+  normalizedTrace (A * B⁻¹) = 1 / ↑N * ∑ i, ∑ j, ((↑A i j).re * (↑B i j).re + (↑A i j).im * (↑B i j).im)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:306:0: PhysProof.WilsonReflectionPairing.matrixPairing_eq_sum {N d L : ℕ} [NeZero L] (ν : Fin d) (β : ℝ)
+  (F G : ConfigSpace N (Edge d L) → ↥(GaugeGroup N)) (hF : Measurable F) (hG : Measurable G) :
+  matrixPairing ν β F G = 1 / ↑N * ∑ k, scalarPairing ν β (fun U ↦ realEntry k (F U)) fun U ↦ realEntry k (G U)
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:307:0: PhysProof.WilsonReflectionPairing.matrixPairing_self_nonneg_of_scalar_RP {N d L : ℕ} [NeZero L] (ν : Fin d) (β : ℝ)
+  (S : Set (Edge d L)) (hRP : ScalarReflectionPositive ν β S) (F : ConfigSpace N (Edge d L) → ↥(GaugeGroup N))
+  (hF : Measurable F) (hFl : DependsOn F S) : 0 ≤ matrixPairing ν β F F
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:308:0: PhysProof.WilsonReflectionPairing.matrixPairing_sq_le_of_scalar_RP {N d L : ℕ} [NeZero L] (ν : Fin d) (β : ℝ)
+  (S : Set (Edge d L)) (hRP : ScalarReflectionPositive ν β S) (F G : ConfigSpace N (Edge d L) → ↥(GaugeGroup N))
+  (hF : Measurable F) (hG : Measurable G) (hFl : DependsOn F S) (hGl : DependsOn G S) :
+  matrixPairing ν β F G ^ 2 ≤ matrixPairing ν β F F * matrixPairing ν β G G
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:350:0: 'PhysProof.WilsonReflectionPairing.normalizedTrace_mul_inv_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:351:0: 'PhysProof.WilsonReflectionPairing.matrixPairing_self_nonneg_of_scalar_RP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:352:0: 'PhysProof.WilsonReflectionPairing.matrixPairing_sq_le_of_scalar_RP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean:353:0: 'PhysProof.WilsonReflectionPairing.trace_pairing_not_product_of_traces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [7355/7359] Ran PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean: imports `Mathlib.Algebra.QuadraticDiscriminant` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7356/7359] Replayed PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel
+warning: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:354:0: @integral_exp_dotKernel_nonneg : ∀ {X : Type u_3} {I : Type u_4} [inst : MeasurableSpace X] [inst_1 : Fintype I]
+  (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ {φ : I → X → ℝ},
+        (∀ (i : I), Measurable (φ i)) →
+          (∃ R, ∀ (i : I) (x : X), |φ i x| ≤ R) →
+            ∀ {t : ℝ}, 0 ≤ t → 0 ≤ ∫ (p : X × X), f p.1 * f p.2 * Real.exp (t * dotKernel φ p.1 p.2) ∂μ.prod μ
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:355:0: @integrable_exp_dotKernel : ∀ {X : Type u_3} {I : Type u_4} [inst : MeasurableSpace X] [inst_1 : Fintype I]
+  (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ {φ : I → X → ℝ},
+        (∀ (i : I), Measurable (φ i)) →
+          (∃ R, ∀ (i : I) (x : X), |φ i x| ≤ R) →
+            ∀ (t : ℝ), Integrable (fun p ↦ f p.1 * f p.2 * Real.exp (t * dotKernel φ p.1 p.2)) (μ.prod μ)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:356:0: @integral_exp_sum_normalizedTrace_nonneg : ∀ {X : Type u_3} [inst : MeasurableSpace X] {N : ℕ} {J : Type u_4}
+  [inst_1 : Fintype J] (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ (A : J → X → ↥(GaugeGroup N)),
+        (∀ (j : J), Measurable (A j)) →
+          ∀ {t : ℝ},
+            0 ≤ t →
+              0 ≤ ∫ (p : X × X), f p.1 * f p.2 * Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹)) ∂μ.prod μ
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:357:0: @integrable_exp_sum_normalizedTrace : ∀ {X : Type u_3} [inst : MeasurableSpace X] {N : ℕ} {J : Type u_4}
+  [inst_1 : Fintype J] (μ : Measure X) [IsFiniteMeasure μ] {f : X → ℝ},
+  Measurable f →
+    (∃ M, ∀ (x : X), |f x| ≤ M) →
+      ∀ (A : J → X → ↥(GaugeGroup N)),
+        (∀ (j : J), Measurable (A j)) →
+          ∀ (t : ℝ),
+            Integrable (fun p ↦ f p.1 * f p.2 * Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹))) (μ.prod μ)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:383:0: 'PhysProof.WilsonPositiveKernel.integrable_exp_dotKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:384:0: 'PhysProof.WilsonPositiveKernel.integral_exp_dotKernel_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:385:0: 'PhysProof.WilsonPositiveKernel.integral_exp_sum_normalizedTrace_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:386:0: 'PhysProof.WilsonPositiveKernel.integrable_exp_sum_normalizedTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:387:0: 'PhysProof.WilsonPositiveKernel.signFeature_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean:388:0: 'PhysProof.WilsonPositiveKernel.signFeature_integral_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7357/7359] Ran PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel:irArts
+warning: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean: imports `Mathlib.MeasureTheory.Integral.DominatedConvergence` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean: imports `Mathlib.Algebra.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [7358/7359] Built PhysProof.Physics.QFT.Constructive.WilsonPositivePairing (3.1s)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:270:0: @integrable_matrixPairing : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
+  {K : X × X → ℝ},
+  BoundedMeasurable K →
+    ∀ (F G : X → ↥(GaugeGroup N)),
+      Measurable F → Measurable G → Integrable (fun p ↦ K p * normalizedTrace (F p.1 * (G p.2)⁻¹)) (μ.prod μ)
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:271:0: @matrixPairing_self_nonneg : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
+  {K : X × X → ℝ},
+  BoundedMeasurable K → ScalarPositive μ K → ∀ (F : X → ↥(GaugeGroup N)), Measurable F → 0 ≤ matrixPairing μ K F F
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:272:0: @matrixPairing_sq_le : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} (μ : Measure X) [IsFiniteMeasure μ]
+  {K : X × X → ℝ},
+  BoundedMeasurable K →
+    (∀ (x y : X), K (x, y) = K (y, x)) →
+      ScalarPositive μ K →
+        ∀ (F G : X → ↥(GaugeGroup N)),
+          Measurable F → Measurable G → matrixPairing μ K F G ^ 2 ≤ matrixPairing μ K F F * matrixPairing μ K G G
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:273:0: @scalarPositive_exp_sum_normalizedTrace : ∀ {X : Type u_2} [inst : MeasurableSpace X] {N : ℕ} {J : Type u_3}
+  [inst_1 : Fintype J] (μ : Measure X) [IsFiniteMeasure μ] (A : J → X → ↥(GaugeGroup N)),
+  (∀ (j : J), Measurable (A j)) →
+    ∀ {t : ℝ}, 0 ≤ t → ScalarPositive μ fun p ↦ Real.exp (t * ∑ j, normalizedTrace (A j p.1 * (A j p.2)⁻¹))
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:298:0: 'PhysProof.WilsonPositivePairing.integrable_matrixPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:299:0: 'PhysProof.WilsonPositivePairing.matrixPairing_self_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:300:0: 'PhysProof.WilsonPositivePairing.matrixPairing_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:301:0: 'PhysProof.WilsonPositivePairing.scalarPositive_exp_sum_normalizedTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean:302:0: 'PhysProof.WilsonPositivePairing.twoPointSU2_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7359 jobs).
