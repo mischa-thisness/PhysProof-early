@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-10-24T01:45:40.482429+00:00",
+  "reviewer": "/root/upgrade_surface, independent of root author",
+  "scope": "Twelve-file build41 source snapshot versus 5f91241f9d0a57df30a5faef747b3d055d30cff5",
+  "status": "PASS for exact snapshot02 hashes only; awaiting final build receipt/source recheck",
+  "findings": {
+    "FourierLocalization": "Removes a dsimp step that no longer changes the Fourier inversion hypothesis. Bump kernel/function definitions and the Fourier identity are unchanged.",
+    "SpecialUnitaryTwoPlaneGeneration": "Normalizes complex conjugation via starRingEnd_apply and explicitly identifies a matrix entry before deriving I = 1. SU phase matrices and the nonidentity statement are unchanged.",
+    "QMAGateAction": "Adds rfl after simplification in controlledNot_basis. Gate matrices and basis transformation statement are unchanged.",
+    "NormedBaseTransport": "The horizontal existence proof supplies an explicitly typed constant continuity proof to the same ODE theorem. The path definition preserves pos and vel exactly and changes only the derivative proof.",
+    "OpenFrameChange": "Separates the definitional function equality from the derivative algebra equality in convert. Frame transformation law and horizontal transport claim are unchanged.",
+    "HaagKastler": "Two declaration-local linter.checkUnivs false options replace two obsolete nolint attributes, preserving the intended existing lint suppression without changing kernel checking. poincareActOnRegion is explicitly noncomputable because its existing body uses the noncomputable sl2c_to_lorentz; type and body are identical. This changes compiler eligibility metadata, not the mathematical function. The two existing axioms are preserved, so this is not a claim of axiom-free certification.",
+    "CoulombRelativeBound": "Adds starRingEnd_apply to normalize complex conjugation in the same kinetic/gradient energy identity.",
+    "PageWoottersTwoTimeInstrument": "Unfolds the existing inputDensity definition in its positivity/trace proof. Density matrix, state, branch probabilities and normalization claim are unchanged.",
+    "AharonovBohmLocalMeasurement": "localReadout retains its identical Kraus-square matrices and positivity fields; only normalization proof elaboration is made explicit through HermitianMat.mat. agreement retains the identical piecewise probability function and removes a redundant dsimp in its nonnegativity proof.",
+    "GridEdgeCircuit": "Only an anonymous concrete Bell-edge example gains explicit EdgeSites/bellEdge unfolding in simp. All named declarations, circuit entropy statements and their proofs, gate data and guards are unchanged. The material-paper whole-file source pin will require an explicitly reviewed refresh at a signed final source commit.",
+    "AharonovBohmPhaseChannelBridge": "Adds explicit Hermitian matrix/scalar action projections to five normalization/probability proofs. Joint and port POVM mats/nonnegative fields, rational controls, probability claims and physical/empirical scope remain unchanged.",
+    "SpecialOrthogonalReflections": "Makes the isometry-to-matrix orthogonality conversion explicit and avoids unnecessary reflectionMatrix unfolding in the factorization proof. Matrix construction, isometry, reflection data and even-factorization statement are unchanged."
+  },
+  "computational_definition_assessment": "All mathematical data and function bodies preserved. Changed structure proofs: NormedBaseTransport.path.deriv, localReadout.normalized, agreement nonnegativity, jointReadout.normalized, portReadout.normalized. poincareActOnRegion gains only noncomputable. No input definitions/outputs/physical premises weakened.",
+  "named_header_count": 316,
+  "guard_count": 156,
+  "new_transparency_options": 0,
+  "new_linter_options": 2,
+  "new_admissions_axioms_native_or_unsafe": 0,
+  "scanner_limit": "Declaration-segment comparison includes commands until the next named declaration: causalComplement is flagged due to the following local linter option, and entropy_edge_circuit_product_le due to its following anonymous example. Manual diff review separates these from actual definition/proof changes.",
+  "hash_manifest": "snapshot02-hashes.json",
+  "hash_manifest_sha256": "b246aef1ad62b16180bbf95910a79af63427cc89c15290cb39e15f3cbbb70a66",
+  "evidence_grade": "Independent source review, not a fresh Lean build or verified-kernel replay."
+}
