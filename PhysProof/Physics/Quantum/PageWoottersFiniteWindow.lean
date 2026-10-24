@@ -62,9 +62,8 @@ lemma average_cosine (a L n d : ℝ) (hn : n ≠ 0) :
     windowAverage a L (fun φ => Real.cos (n*φ+d)) = cosineWindow a L n d := by
   have hd (s : ℝ) : HasDerivAt (fun φ => Real.sin (n*φ+d)/n)
       (Real.cos (n*s+d)) s := by
-    convert ((((hasDerivAt_id s).const_mul n).add_const d).sin).div_const n using 1
-    simp
-    field_simp
+    convert ((((hasDerivAt_id s).const_mul n).add_const d).sin).div_const n using 1 <;>
+      simp [id_def, hn]
   rw [windowAverage,intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun s _ => hd s)
     ((by fun_prop : Continuous (fun φ => Real.cos (n*φ+d))).intervalIntegrable _ _)]
