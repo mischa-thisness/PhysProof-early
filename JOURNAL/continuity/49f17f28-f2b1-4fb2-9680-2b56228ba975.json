@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "49f17f28-f2b1-4fb2-9680-2b56228ba975",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1014",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "axiom-loop-2026-10-23"
+  },
+  "status": "open",
+  "summary": "The session1014 journal is a preserved nine-leaf checkpoint. Eleven proof leaves are now landed at c2ee98069f89020cd5bdf706776964c2a4f9baa7, with the same Lean tree as5a596f93. Full incremental wrapper build passed9237 jobs;104 source axioms remain. The independent replay timed out after1800 seconds on stable source and supplies no current certificate; the old762-module CLEAN cache is historical. Atlas v2 source and compatibility tests are landed. The full919-module graph fits699899 gzip bytes under786432, exact roundtrip passes, and26/26 workspace checks pass. The first extended render timed out; a same-graph v1 control passes95/96 (one soft), and an unchanged v2 repeat is pending. Canonical report regeneration and live release remain pending. Seven further fixed signed proof submissions have been reviewed and are held for the next integration batch.",
+  "evidence": [
+    {
+      "path": "META/axiom-loop-s1014-integration/canonical-eleven-build.json",
+      "label": "Source-bound canonical full build"
+    },
+    {
+      "path": "META/axiom-loop-s1014-integration/frozen-eleven-envcheck-timeout.json",
+      "label": "Unverified independent replay timeout"
+    },
+    {
+      "path": "META/axiom-loop-s1014-integration/atlas-current-graph.json",
+      "label": "Full graph and size receipt"
+    },
+    {
+      "path": "META/axiom-loop-s1014-integration/atlas-v1-control-render.json",
+      "label": "Same graph old-format renderer control"
+    },
+    {
+      "path": "META/axiom-loop-s1014-integration/next-seven-reviewed-submissions.json",
+      "label": "Reviewed next batch at fixed signed commits"
+    }
+  ],
+  "recorded_at": "2026-10-24T01:36:11.355971Z"
+}
