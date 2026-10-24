@@ -1,0 +1,71 @@
+--- a/PhysProof/Algebra/LieGroup/SOConnectivity.lean
++++ b/PhysProof/Algebra/LieGroup/SOConnectivity.lean
+@@ -78,7 +78,7 @@
+ import PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction
+ import PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal
+ import PhysProof.Algebra.LieGroup.SU2Sphere
+-import PhysProof.Algebra.LieGroup.OctonionAutomorphism
++import PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple
+ import Mathlib.Util.AssertNoSorry
+
+
+@@ -3554,8 +3554,8 @@
+ -/
+
+ /-- The exceptional group G₂, constructed as all real linear automorphisms of
+-    the Cayley–Dickson octonion algebra. The carrier no longer needs an axiom;
+-    the compact-simple Lie group property remains a separate obligation below. -/
++    the Cayley–Dickson octonion algebra. Its compact-simple structure is
++    constructed from these concrete automorphisms below. -/
+ def G₂ : Type := Octonion.Aut
+
+ /-- The canonical subspace topology from invertible continuous endomorphisms
+@@ -3570,25 +3570,28 @@
+
+ attribute [instance] instGroupG₂
+
+-/-- G2 is a compact simple Lie group. This follows from the Killing-Cartan
+-    classification: G₂ is the automorphism group of the octonions, a connected
+-    14-dimensional compact Lie group with no proper non-trivial closed normal
+-    subgroups. -/
+-axiom instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂
++/-- G₂ is compact simple by the concrete octonion automorphism construction:
++    norm preservation gives compactness, explicit quaternion families give
++    connectedness and simplicity, and the operator topology gives NSS. -/
++theorem instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂ where
++  topGroup := Octonion.instIsTopologicalGroupAut
++  compact := Octonion.instCompactSpaceAut
++  connected := Octonion.aut_connected
++  t2 := Octonion.instT2SpaceAut
++  non_abelian := Octonion.not_commutative
++  simple := fun N hN _ hconn => @Octonion.normal_connected_eq_bot_or_top N hN hconn
++  noSmallSubgroups := Octonion.noSmallSubgroups
+
+ attribute [instance] instCompactSimpleLieGroupG₂
+
+-/-- G₂ is Hausdorff by its concrete endomorphism topology, independently of
+-    the compact-simple property axiom. This declaration was already a theorem
+-    since s919; the present construction removes its remaining axiom dependency. -/
++/-- G₂ is Hausdorff by its concrete endomorphism topology. -/
+ instance instT2SpaceG₂ : T2Space G₂ := Octonion.instT2SpaceAut
+
+ /-- Composition and inversion are continuous in the concrete G₂ topology. -/
+ instance instIsTopologicalGroupG₂ : IsTopologicalGroup G₂ :=
+   Octonion.instIsTopologicalGroupAut
+
+-/-- A concrete nonidentity G₂ automorphism, independent of the remaining
+-    compact-simple Lie group axiom. -/
++/-- A concrete nonidentity G₂ automorphism. -/
+ theorem G₂_nontrivial : ∃ g : G₂, g ≠ 1 :=
+   ⟨Octonion.gradingAut, Octonion.gradingAut_ne_one⟩
+
+@@ -3712,6 +3715,9 @@
+ assert_pure_kernel G₂
+ assert_pure_kernel instTopologicalSpaceG₂
+ assert_pure_kernel instGroupG₂
++assert_pure_kernel instCompactSimpleLieGroupG₂
++assert_not_axiom instCompactSimpleLieGroupG₂ uses instCompactSimpleLieGroupG₂
++#print axioms instCompactSimpleLieGroupG₂
+ assert_pure_kernel instT2SpaceG₂
+ assert_pure_kernel instIsTopologicalGroupG₂
+ assert_pure_kernel G₂_nontrivial

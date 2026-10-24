@@ -1,0 +1,27 @@
+{
+  "status": "review-only unapplied; foreign active SOConnectivity claim respected",
+  "baseline_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+  "candidate_sha256": "00cab02ec90aee6c860fad0eb860ad9ca8a4b5efcd5104192eb2bdd8de2b5024",
+  "declaration_name": "instCompactSimpleLieGroupG₂",
+  "original_type": "CompactSimpleLieGroup G₂",
+  "candidate_type": "CompactSimpleLieGroup G₂",
+  "instance_attribute_preserved": true,
+  "baseline_axioms": [
+    "instCompactSimpleLieGroupG₂",
+    "E₈",
+    "instTopologicalSpaceE₈",
+    "instGroupE₈",
+    "instCompactSimpleLieGroupE₈"
+  ],
+  "candidate_axioms": [
+    "E₈",
+    "instTopologicalSpaceE₈",
+    "instGroupE₈",
+    "instCompactSimpleLieGroupE₈"
+  ],
+  "other_axiom_region_identical": true,
+  "actual_SOConnectivity_unchanged": true,
+  "foreign_claim": "lean436-fourth-geometry-followers-2026-10-23",
+  "integration_import": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple",
+  "forbidden_cyclic_import": "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction"
+}
