@@ -1,0 +1,62 @@
+--- ce1bd65848bcd2a4cd5fa207f2d1d87a8bffd3ca:PhysProof/Geometry/FiberBundle/NormedBaseAtlas.lean
++++ reviewed:PhysProof/Geometry/FiberBundle/NormedBaseAtlas.lean
+@@ -47,7 +47,7 @@
+   pos := fun t => γ.pos (a + b - t)
+   vel := fun t => -γ.vel (a + b - t)
+   deriv := fun t ht => by
+-    simpa only [Function.comp_apply, neg_one_smul] using
++    simpa only [Function.comp_def, neg_one_smul] using
+       (γ.deriv _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
+         ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
+         (IntervalPath.reverseTime_mapsTo a b)
+@@ -94,7 +94,7 @@
+     {g : ℝ → 𝔸} (hg : P.Horizontal γ g) :
+     P.Horizontal γ.reverse (fun t => g (a + b - t)) := by
+   intro t ht
+-  simpa only [Function.comp_apply, neg_one_smul, along_reverse, neg_mul, neg_neg] using
++  simpa only [Function.comp_def, neg_one_smul, along_reverse, neg_mul, neg_neg] using
+     (hg _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
+       ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
+       (IntervalPath.reverseTime_mapsTo a b)
+@@ -230,7 +230,7 @@
+   have hd := ((u.hasFDerivAt hx).comp_hasDerivWithinAt t (γ.deriv t ht)).mul (hg t ht)
+   have cancel (w : 𝔸) : star (u.val (γ.pos t)) * (u.val (γ.pos t) * w) = w := by
+     rw [← mul_assoc, Unitary.star_mul_self_of_mem (u.mem_unitary _ hx), one_mul]
+-  convert hd using 1
++  convert hd using 1 <;> try rfl
+   change -(Q.form (γ.pos t) (γ.vel t) * (u.val (γ.pos t) * g t)) = _
+   rw [u.law _ hx]
+   simp only [sub_mul, mul_assoc, cancel, OpenBaseConnection.along, Function.comp_apply]
+@@ -340,9 +340,10 @@
+ 
+ theorem map_refl [CompleteSpace 𝔸] (p : B.Piece γ c c) (z : F (γ.pos c)) :
+     p.map z = z := by
+-  unfold map
+-  rw [OpenBaseConnection.transport_refl]
+-  exact (B.coord p.chart (γ.pos c)).symm_apply_apply z
++  exact (congrArg (B.coord p.chart (γ.pos c)).symm
++    ((B.connection p.chart).transport_refl (γ.restrict p.subset) p.contains
++      (B.coord p.chart (γ.pos c) z))).trans
++        ((B.coord p.chart (γ.pos c)).symm_apply_apply z)
+ 
+ /-- On an overlap window `[c, d]`, two charts yield the same final fibre point. -/
+ theorem map_unique [CompleteSpace 𝔸] (p q : B.Piece γ c d) (z : F (γ.pos c)) :
+@@ -361,7 +362,8 @@
+   have h := (B.change p.chart q.chart).transport (γ.restrict p.subset)
+     p.ordered p.contains q.contains (B.coord p.chart (γ.pos c) z)
+   rw [hstart] at h
+-  simpa only [map, Equiv.apply_symm_apply] using h.symm
++  simp only [map, Equiv.apply_symm_apply]
++  convert h.symm using 1 <;> rfl
+ 
+ /-- Splitting a piece at an intermediate time `e ∈ [c, d]` preserves the fibre map. -/
+ theorem map_split [CompleteSpace 𝔸] (p : B.Piece γ c d)
+@@ -556,7 +558,7 @@
+     constructor <;> linarith [ht.1, ht.2]
+   refine ⟨fun t => g (a + b - t), ?_, ?_⟩
+   · intro t ht
+-    simpa only [Function.comp_apply, neg_one_smul, OpenBaseConnection.along,
++    simpa only [q, Function.comp_def, neg_one_smul, OpenBaseConnection.along,
+       BaseIntervalPath.restrict, BaseIntervalPath.reverse, map_neg, neg_mul, neg_neg] using
+       (hg _ (hmaps ht)).scomp t
+         ((hasDerivWithinAt_id t (Icc c d)).const_sub (a + b)) hmaps
