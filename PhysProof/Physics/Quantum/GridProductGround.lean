@@ -125,7 +125,7 @@ theorem mismatchEnergy_ge_one (c x : Configuration L q) (h : x ≠ c) :
     _ ≤ mismatchEnergy c x := by
       unfold mismatchEnergy
       exact Finset.single_le_sum (f := fun w => if x w = c w then (0 : ℝ) else 1)
-        (fun w _ => by dsimp only; split_ifs <;> norm_num) (Finset.mem_univ v)
+        (fun w _ => by split_ifs <;> norm_num) (Finset.mem_univ v)
 
 theorem asMap_productHamiltonian_apply (c : Configuration L q) (ψ : State L q)
     (x : Configuration L q) :

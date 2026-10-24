@@ -162,7 +162,7 @@ theorem coulombControl_center :
 theorem coulombControl_nonzero : schwartzEmbedding coulombControl ≠ 0 := by
   intro h
   have hf : coulombControl = 0 := (SchwartzMap.injective_toLp 2 volume)
-    (by simpa [schwartzEmbedding] using h)
+    (h.trans (map_zero schwartzEmbedding).symm)
   have hc := coulombControl_center
   rw [hf] at hc
   simp at hc

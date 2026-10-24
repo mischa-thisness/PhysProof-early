@@ -183,16 +183,9 @@ theorem record_amplitudes (R : PhaseLaw κ) (α β : ℝ) (ik : Fin 2 × κ) :
   fin_cases i
   · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, recordIsometry, kraus,
       pathPhase, pathState, recordA, recordB]
-    change (Real.sqrt (R.weight k) : ℂ) *
-      ((((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * phase α) =
-      (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * (phase α * (Real.sqrt (R.weight k) : ℂ))
     ring
   · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, recordIsometry, kraus,
       pathPhase, pathState, recordA, recordB]
-    change ((Real.sqrt (R.weight k) : ℂ) * phase (R.angle k)) *
-      ((((Real.sqrt 2)⁻¹ : ℝ) : ℂ) * phase β) =
-      (((Real.sqrt 2)⁻¹ : ℝ) : ℂ) *
-        (phase β * ((Real.sqrt (R.weight k) : ℂ) * phase (R.angle k)))
     ring
 
 /-- An explicit classical flag: different phase indices are separate Kraus outcomes. -/
