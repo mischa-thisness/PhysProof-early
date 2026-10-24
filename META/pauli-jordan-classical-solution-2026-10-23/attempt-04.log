@@ -1,0 +1,59 @@
+✖ [8348/8348] Building PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution (34s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:199:2: 'change' tactic failed, pattern
+  (fderiv ℝ (⇑((reflectedTranslation x) h)) y) (EuclideanSpace.single i 1) =
+    -(fderiv ℝ (⇑h) (x - y)) (EuclideanSpace.single i 1)
+is not definitionally equal to target
+  ((spatialCoordinateDeriv i) ((reflectedTranslation x) h)) y =
+    (-(reflectedTranslation x) ((spatialCoordinateDeriv i) h)) y
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:238:6: Unknown identifier `VectorFourier.fourierIntegral_continuousMultilinearMap_apply'`
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:233:89: unsolved goals
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+z : ClassicalParameter
+i : Fin 3
+⊢ (VectorFourier.fourierIntegral 𝐞 (classicalShellMeasure m hm) classicalPairing.toLinearMap₁₂
+        (fun v ↦ VectorFourier.fourierPowSMulRight classicalPairing (classicalAmplitude h) v 2) z)
+      ![(0, EuclideanSpace.single i 1), (0, EuclideanSpace.single i 1)] =
+    VectorFourier.fourierIntegral 𝐞 (classicalShellMeasure m hm) classicalPairing.toLinearMap₁₂
+      (classicalAmplitude ((spatialCoordinateDeriv i) ((spatialCoordinateDeriv i) h))) z
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:267:44: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:268:2: 'change' tactic failed, pattern
+  (iteratedFDeriv ℝ 2 (fun y ↦ classicalFourier m hm h (t, y)) x) ?m.202 =
+    (iteratedFDeriv ℝ 2 F (0, x)) ![(0, EuclideanSpace.single i 1), (0, EuclideanSpace.single i 1)]
+is not definitionally equal to target
+  (fun A ↦ A ![EuclideanSpace.single i 1, EuclideanSpace.single i 1]) (iteratedFDeriv ℝ 2 (F ∘ ⇑S) x) =
+    (fun A ↦ A ![EuclideanSpace.single i 1, EuclideanSpace.single i 1])
+      ((iteratedFDeriv ℝ 2 F (S x)).compContinuousLinearMap fun x ↦ S)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:282:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Δ ?m.19
+in the target expression
+  Δ (fun y ↦ classicalSolution m hm h t y) x = classicalSolution m hm (spatialLaplacian h) t x
+
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+t : ℝ
+x : Momentum
+⊢ Δ (fun y ↦ classicalSolution m hm h t y) x = classicalSolution m hm (spatialLaplacian h) t x
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:322:0: PhysProof.PauliJordan.contDiff_classicalSolution (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
+  ContDiff ℝ ∞ fun z ↦ classicalSolution m hm h z.1 z.2
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:323:0: PhysProof.PauliJordan.classicalSolution_kleinGordon (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ) (x : Momentum) :
+  deriv (deriv fun s ↦ classicalSolution m hm h s x) t - Δ (fun y ↦ classicalSolution m hm h t y) x +
+      (2 * Real.pi * m) ^ 2 * classicalSolution m hm h t x =
+    0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:335:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.spatialGenerator_reflectedTranslation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:336:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.deriv_deriv_classicalSolution' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:337:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalFourier_spatial_second' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:338:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.laplacian_classicalSolution' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:339:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_kleinGordon' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:342:0: 'PhysProof.PauliJordan.contDiff_classicalSolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:343:0: 'PhysProof.PauliJordan.classicalSolution_kleinGordon' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean:344:0: 'PhysProof.PauliJordan.classicalSolution_compact_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution
+error: build failed

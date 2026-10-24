@@ -1,0 +1,46 @@
+{
+  "source_sha256": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+  "recorded_at": "2026-10-24T01:36:13.313090+00:00",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/conditional-form.json",
+      "raw_json_sha256": "4b2dedb7083b329c82891f3314708a80a31f4a7ffb25179fe8d9f8db114aa4c4",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/axiom-discharge.json",
+      "raw_json_sha256": "86b171be17f7f4a8f0ae6ea8362338aabe6c23905566f5d322af7f8dd33005eb",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "c808509d9ad29008889e881f8c34d7cbc9800e27a63cb014e21eef1eccf33f4b",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 6,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "c8bb42ac73c60008f89045bd6f9b276a7567aecb29d64d56442b5757bced9d73",
+      "note": "Six preexisting low-confidence findings in other files."
+    }
+  ]
+}
