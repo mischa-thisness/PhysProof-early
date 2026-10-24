@@ -1,0 +1,19 @@
+{
+  "task": "lean436-wilson-link-positivity-tower-2026-10-23",
+  "base": "313fa34f7597c0f6667aa07c68a3831653e282de",
+  "base_reason": "Reviewed combined migration successor requested by the parent after complete build64 exposed these two modules.",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflectionPositivity.lean",
+      "sha256": "321809b1375dfcc2e1b9a1c953013980f571adc175c761dc52df19d868d61fee"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
+      "sha256": "203076b0b0ba7cade675f5f03956dd9535ded146eef476d5f74669b2604c5a89"
+    }
+  ],
+  "validation_targets": [
+    "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity",
+    "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower"
+  ]
+}
