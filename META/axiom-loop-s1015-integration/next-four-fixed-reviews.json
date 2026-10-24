@@ -1,0 +1,117 @@
+{
+  "at": "2026-10-24T02:54:10.077233+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "frozen_canonical_release": "bf3e152f93fc455f6ed5d799a81bad80bc5ab73e",
+  "reviews": [
+    {
+      "task": "euclidean-spin-conjugation-2026-10-23",
+      "head": "08eb74093025defb40b97674bad6460f3925478e",
+      "base": "14d68d617d65292b80419f59101f86fe93489347",
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+      "source_sha256": "076a4fcdc3c9df17dce6238917c63da39f3819175c0581f555e732ecb75d543a",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_state": "submitted",
+      "only_owned_new_paths": true,
+      "evidence": [
+        {
+          "path": "META/euclidean-spin-conjugation-2026-10-23/validation.json",
+          "sha256": "1b5286ef857c2e8913825e1a9f02dfbb7e66b3f81860ea78c0f7808468997307",
+          "blob": "866b6efa6607dac68d3655373e0c1dcdc14bca4a"
+        }
+      ],
+      "raw_logs_verified": 5,
+      "independent_source_review": "Actual Clifford vector action, exact intertwining, quadratic preservation and joint continuity; nonidentity scalar kernel control, coordinate reversal and commutator=-1. Earned Spin10 nonabelian field. No full kernel, image, covering or compactness claim.",
+      "grade": "Targeted incremental wrapper and standard-only guards; full private combination pending. Not independent replay, integration or public release."
+    },
+    {
+      "task": "mass-shell-conjugation-2026-10-23",
+      "head": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+      "base": "18c9308b94c185cfc12c19f281cb486ba2b11313",
+      "source": "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean",
+      "source_sha256": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_state": "submitted",
+      "only_owned_new_paths": true,
+      "evidence": [
+        {
+          "path": "META/mass-shell-conjugation-2026-10-23/validation.md",
+          "sha256": "c35765cf996d7c6b2193f3e530aaf840d53a6bf4e62ab67a4316a2f1d1264ce4",
+          "blob": "00352a198428e5bb44f38b8840408fced31b4fde"
+        }
+      ],
+      "raw_logs_verified": 1,
+      "independent_source_review": "Actual conjugate-linear L2 lift, AE identity, inner swap/involution and real-test reflection with existing2\u03c0phase translations. Nonzero compact imaginary-vector control uses open-positive measure, not singleton inference.",
+      "grade": "Targeted incremental wrapper and standard-only guards; full private combination pending. Not independent replay, integration or public release."
+    },
+    {
+      "task": "fock-antiunitary-2026-10-23",
+      "head": "cd3cafd11ec3d9a6b4134c4037de2cac7ee1ebc4",
+      "base": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+      "source": "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean",
+      "source_sha256": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_state": "submitted",
+      "only_owned_new_paths": true,
+      "evidence": [
+        {
+          "path": "META/fock-antiunitary-2026-10-23/validation.md",
+          "sha256": "0ae86a52df77025e7a2b4f7ab1ef7137afa3ebd08c8fbfa6d6b90de8869e357b",
+          "blob": "2b773fe06d4738a92d37e83fefeef6203cebdcc8"
+        }
+      ],
+      "raw_logs_verified": 1,
+      "independent_source_review": "Conjugated coefficients and all actual tensor factors, earned dense source and norm equality before semilinear extension; full completed antiunitarity/involution. Concrete mass-shell specialization and nonzero imaginary vacuum. Domain/sector/field covariance remain separate.",
+      "grade": "Targeted incremental wrapper and standard-only guards; full private combination pending. Not independent replay, integration or public release."
+    },
+    {
+      "task": "poisson-minkowski-bounded-law-2026-10-23",
+      "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+      "base": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+      "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "source_sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_state": "submitted",
+      "only_owned_new_paths": true,
+      "evidence": [
+        {
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/report.md",
+          "sha256": "d8cae7ff720bd75eb75dd12a6b0d80020eeb5ce0be65e5dafc3cdabd7a5da745",
+          "blob": "a87a216816fc37b88b53e4704220f7d9cca0016d"
+        },
+        {
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/validation.json",
+          "sha256": "edf45aba93b2811360237f4cc8583c2d77ca2c0ada7d4997d8c69550ee2e13db",
+          "blob": "08009009d437fbad69c617bb4431533873cadd9e"
+        },
+        {
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/validation-output.txt",
+          "sha256": "f9a339b771c9d31906c027488e23dae32053b295034deefc3b16d5a61c89e0da",
+          "blob": "8e42de45d96b0ea2a327b0e562a9e88f47ba823d"
+        },
+        {
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/honesty.json",
+          "sha256": "f1fccfc72f6f3e13e074f032d3b6e9cd975f0905a768b54c04291398b6b378a6",
+          "blob": "d79a775544fd7f2c99c5dde16d3ea4f222060c08"
+        },
+        {
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/cache.json",
+          "sha256": "694d399b4a601940f70fbded10d8bcc7576710c8d25b37187551350df788bc22",
+          "blob": "9b36d294599ccaa4dc42322ce432f7bca7bd8cf8"
+        },
+        {
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/failed-attempts.txt",
+          "sha256": "3e8809fcad671e4602ab02f36622c12719215badf01e45cb46c300f913a4d607",
+          "blob": "5fb71ba98b626808170291768dd54dbee2ff9e77"
+        }
+      ],
+      "raw_logs_verified": 4,
+      "independent_source_review": "Actual finite shell cutoff and independent shell-vector characteristic products prove all bounded disjoint finite-family count laws and independence. Integrability earned before means. Three positive annuli cross shell boundaries; null and zero-density controls. No global unbounded law or whole-measure invariance claim.",
+      "grade": "Targeted incremental wrapper and standard-only guards; full private combination pending. Not independent replay, integration or public release."
+    }
+  ],
+  "limitations": "Worker single-leaf detector inventories are scoped; combined axiom-name inventory and source census will be checked independently. Every original axiom and predecessor remains unchanged."
+}
