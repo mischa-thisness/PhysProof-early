@@ -1,0 +1,62 @@
+⚠ [1669/2109] Replayed StatMech.Hamiltonian
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Fintype.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/Hamiltonian.lean:7:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+⚠ [1670/2109] Ran StatMech.Hamiltonian:irArts
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Fintype.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/Hamiltonian.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5509/5771] Replayed StatMech.ThermoQuantities
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.L1` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Measure.Haar.OfBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean:8:0: 'Mathlib.Data.Real.StarOrdered' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Star.Real
+warning: StatMech/ThermoQuantities.lean:88:8: declaration uses `sorry`
+warning: StatMech/ThermoQuantities.lean:128:8: declaration uses `sorry`
+⚠ [5510/5771] Ran StatMech.ThermoQuantities:irArts
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Constructions.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.L1` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.MeasureTheory.Measure.Haar.OfBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: StatMech/ThermoQuantities.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [5814/5818] Building StatMech.IdealGas (8.7s)
+warning: StatMech/IdealGas.lean: imports `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/StatMech/IdealGas.lean -o /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/StatMech/IdealGas.olean -i /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/StatMech/IdealGas.ilean -c /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/StatMech/IdealGas.c --setup /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/StatMech/IdealGas.setup.json --json
+warning: StatMech/IdealGas.lean:85:28: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:91:15: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:135:10: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:142:10: `measurableSet_setOf` has been deprecated: Use `measurableSet_setOfPred` instead
+
+Hint: Replace the deprecated name:
+  measurableSet_setOfP̲r̲e̲d̲
+warning: StatMech/IdealGas.lean:154:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+error: StatMech/IdealGas.lean:178:15: Unknown constant `EuclideanSpace.volume_preserving_measurableEquiv`
+Some required targets logged failures:
+- StatMech.IdealGas
+error: build failed
