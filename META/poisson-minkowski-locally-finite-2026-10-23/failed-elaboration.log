@@ -1,0 +1,104 @@
+BUILD 1
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:92:19: Unknown constant `MeasureTheory.Measure.comap_subtype_coe_apply`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:91:80: unsolved goals
+n : ℕ
+⊢ (Measure.comap Subtype.val ℙ) univ = ℙ (shell n)
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:107:19: Unknown constant `MeasureTheory.Measure.comap_subtype_coe_apply`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:106:64: unsolved goals
+n : ℕ
+A : Set Spacetime
+⊢ (Measure.comap Subtype.val ℙ) (Subtype.val ⁻¹' A) = ℙ (A ∩ shell n)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:145:0: PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure (ω : Sample) : Measure Spacetime
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite
+error: build failed
+
+BUILD 2
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:198:8: Function expected at
+  ENNReal.sum_lt_top
+but this term has type
+  ∑ a ∈ ?m.23, ?m.24 a < ∞ ↔ ∀ a ∈ ?m.23, ?m.24 a < ∞
+
+Note: Expected a function because this term is being applied to the argument
+  (fun n _ => measure_lt_top (shellMeasure ω n) A)
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:202:49: Invalid field `measurableSet`: The environment does not contain `Function.measurableSet`, so it is not possible to project the field `measurableSet` from an expression
+  hK
+of type `Spacetime → Prop`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:202:66: Invalid field `isBounded`: The environment does not contain `Function.isBounded`, so it is not possible to project the field `isBounded` from an expression
+  hK
+of type `Spacetime → Prop`
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:215:9: `ENNReal.toReal_eq_toReal` has been deprecated: Use `ENNReal.toReal_eq_toReal_iff'` instead
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:219:2: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.76 ?m.73 = Finset.sum ?m.76 ?m.74
+with the goal
+  ∑ n ∈ Finset.range N, countIn (Subtype.val ⁻¹' K) (ω n) =
+    (∑ x ∈ Finset.range N, ↑{i ∈ Finset.range (ω x).1 | ↑((ω x).2 i) ∈ K}.card).toReal
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.76, ?m.73 x = ?m.74 x) → Finset.sum ?m.76 ?m.73 = Finset.sum ?m.76 ?m.74
+
+ω : Sample
+K : Set Spacetime
+hK : IsCompact K
+N : ℕ
+hN : ∀ x ∈ K, ‖x‖ < ↑N
+⊢ ∑ n ∈ Finset.range N, countIn (Subtype.val ⁻¹' K) (ω n) =
+    (∑ x ∈ Finset.range N, ↑{i ∈ Finset.range (ω x).1 | ↑((ω x).2 i) ∈ K}.card).toReal
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:218:13: This simp argument is unused:
+  ENNReal.toReal_natCast
+
+Hint: Omit it from the simp argument list.
+  simp only [̵E̵N̵N̵R̵e̵a̵l̵.̵t̵o̵R̵e̵a̵l̵_̵n̵a̵t̵C̵a̵s̵t̵,̵ ̵N̵a̵t̵.̵c̵a̵s̵t̵_̵s̵u̵m̵]̵[̲N̲a̲t̲.̲c̲a̲s̲t̲_̲s̲u̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:299:26: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (y : Measure Spacetime), (y K).toReal ∂Measure.map sampleMeasure ?m.28
+in the target expression
+  ∫ (ν : Measure Spacetime), ν.real K ∂Measure.map sampleMeasure (samplingLaw ρ) = ↑ρ * ℙ.real K
+
+ρ : ℝ≥0
+K : Set Spacetime
+hK : IsCompact K
+⊢ ∫ (ν : Measure Spacetime), ν.real K ∂Measure.map sampleMeasure (samplingLaw ρ) = ↑ρ * ℙ.real K
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:311:12: This simp argument is unused:
+  x.property
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵x̵.̵p̵r̵o̵p̵e̵r̵t̵y̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:348:10: failed to synthesize instance of type class
+  PosMulStrictMono ℝ≥0∞
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:344:31: This simp argument is unused:
+  Set.mem_pi
+
+Hint: Omit it from the simp argument list.
+  simp [sampleMeasure_shell,̵ ̵S̵e̵t̵.̵m̵e̵m̵_̵p̵i̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:360:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_isLocallyFinite' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:361:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_compact_count' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:364:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiLocallyFinite.countingMeasureLaw_expected_compact' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:365:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiLocallyFinite.two_shells_one_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:367:0: 'PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_isLocallyFinite' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:368:0: 'PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_compact_count' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:369:0: 'PhysProof.PoissonMinkowskiLocallyFinite.expected_compact_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean:370:0: 'PhysProof.PoissonMinkowskiLocallyFinite.two_shells_one_pos' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite
+error: build failed
