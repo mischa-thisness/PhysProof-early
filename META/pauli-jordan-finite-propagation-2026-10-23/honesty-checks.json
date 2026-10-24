@@ -1,0 +1,46 @@
+{
+  "recorded_at": "2026-10-24T02:03:05.202683+00:00",
+  "source_sha256": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+  "checks": [
+    {
+      "detector": "conditional-form",
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/conditional-form.json",
+      "raw_json_sha256": "0f5d1bef1c7622a4336d9196bb80db56da32875efd5e51d5bbfbb8fe54d9772f",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "axiom-discharge",
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/axiom-discharge.json",
+      "raw_json_sha256": "800366b9089c36738a32bf359d9b835431452885a4d93a7591f2d5e711f3acf1",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "exfalso-vacuous",
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 0,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/exfalso-vacuous.json",
+      "raw_json_sha256": "cc3cb76e0d792fd95801daf47d1fa529ddb4d6a0d07a68ed95f221d372b8433b",
+      "note": "No directory-wide findings."
+    },
+    {
+      "detector": "unused-hypothesis",
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "own_module_findings": [],
+      "directory_findings_count": 6,
+      "raw_json_path": "/home/mischa/.codex/pauli-jordan-finite-propagation-attempts/unused-hypothesis.json",
+      "raw_json_sha256": "afc344015c3e41924395ef0cad23c022d70fbf62929057b99c04ae8219f9d05e",
+      "note": "Six preexisting low-confidence findings elsewhere."
+    }
+  ]
+}

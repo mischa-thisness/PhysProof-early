@@ -1,0 +1,65 @@
+✖ [8352/8352] Building PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation (46s)
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:29:31: Invalid `←` modifier: `fieldJet` is a declaration name to be unfolded
+
+Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+                      or use the `←` simp modifier with an equational lemma for `fieldJet`.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:29:2: Type mismatch: After simplification, term
+  Eq.symm hs
+ has type
+  (fderiv ℝ (energyField m hm h) (0, x)) (spaceDirection i) = (fderiv ℝ (fun y ↦ 0) x) (EuclideanSpace.single i 1)
+but is expected to have type
+  fieldJet m hm h (spaceDirection i) (0, x) = 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:53:2: unsolved goals
+case pos
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+T ε : ℝ
+hT : 0 ≤ T
+hε : 0 < ε
+x₀ : Momentum
+hzero : ∀ y ∈ Metric.closedBall x₀ (T + ε), h y = 0
+y : Momentum
+hy : y ∈ Metric.closedBall x₀ (T + ε)
+⊢ 0 = 0 y
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:55:2: unsolved goals
+case neg
+m : ℝ
+hm : 0 < m
+h : SpatialSchwartz
+T ε : ℝ
+hT : 0 ≤ T
+hε : 0 < ε
+x₀ : Momentum
+hzero : ∀ y ∈ Metric.closedBall x₀ (T + ε), h y = 0
+y : Momentum
+hy : y ∉ Metric.closedBall x₀ (T + ε)
+hw : coneWeight T ε x₀ (0, y) = 0
+⊢ 0 = 0 y
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:96:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:159:8: (kernel) unknown constant 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall_nonneg'
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:171:0: PhysProof.PauliJordan.localEnergy_initial (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (x : Momentum) :
+  localEnergy m hm h (0, x) = (2 * Real.pi * h x) ^ 2 / 2
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:172:0: PhysProof.PauliJordan.timeKernel_neg (m : ℝ) (hm : 0 < m) (t : ℝ) (h : SpatialSchwartz) :
+  (timeKernel m hm (-t)) h = -(timeKernel m hm t) h
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:173:0: PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (t : ℝ)
+  (x₀ : Momentum) (hzero : ∀ y ∈ Metric.closedBall x₀ |t|, h y = 0) : classicalSolution m hm h t x₀ = 0
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:178:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.fieldJet_spatial_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:180:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.localEnergy_initial' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:181:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.coneLocalizedEnergy_initial_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:183:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_margin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:187:0: assert_pure_kernel failed: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall' depends on non-standard axiom(s) [PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:189:0: 'PhysProof.PauliJordan.localEnergy_initial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:190:0: 'PhysProof.PauliJordan.timeKernel_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean:191:0: 'PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ classicalSolution_eq_zero_of_initial_closedBall]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation
+error: build failed
