@@ -1,0 +1,21 @@
+{
+  "command": "bash scripts/lake-build.sh",
+  "stage": "private incremental combined full build after four successor imports",
+  "started": "2026-10-24T00:43:54.791913+00:00",
+  "seconds": 75.946,
+  "exit_code": 0,
+  "source_commit": "6eb844e211f7980de72590e7a84d73cf7ffc0cd8",
+  "source_listing_sha256": "6675842b8934def712ac50c1be2c699875472155b641d5c39ce667bc02d873bf",
+  "source_objects": {
+    "PhysProof": "f3b69aa3344ea0da3c0462a8054a903188c26954",
+    "PhysProof.lean": "1f80c39f7a248ccb9a9bc9f0957156e3006e56b0",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "source_stable": true,
+  "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/successor-full1014.log",
+  "log_sha256": "f2e2e5e68a7add06d0c98cc3846726420d003caa3f01c3491c00965273826806",
+  "lean_threads": 2,
+  "independent_clean_replay": false
+}
