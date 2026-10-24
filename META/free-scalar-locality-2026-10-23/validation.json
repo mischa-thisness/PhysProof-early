@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-10-24T02:29:28.520405+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "task": "free-scalar-locality-2026-10-23",
+  "base_commit": "0198ef822e4d342eac2392f60fd96636f5d8dc6b",
+  "dependency_task": "pauli-jordan-causal-support-2026-10-23",
+  "branch": "codex/free-scalar-locality-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-2026-10-23",
+  "module": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
+  "source_sha256": "2942538faa324b788a27dc09223cb11b4680b10ace6f1d75d3957353ad660915",
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=free-scalar-locality-2026-10-23 PHYSPROOF_SESSION_ID=1014 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/free-scalar-locality-attempts/attempt-05.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+  "exit_code": 0,
+  "jobs": 8354,
+  "new_module_seconds": 25,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1"
+  },
+  "raw_log_path": "/home/mischa/.codex/free-scalar-locality-attempts/attempt-05.log",
+  "raw_log_sha256": "8a7fd583c645e80ad483248790388ab7e47df7652020c47e8665ff4f63c48b12",
+  "compact_diagnostics": "META/free-scalar-locality-2026-10-23/build-success.log",
+  "pure_kernel_guard_count": 2,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "freeScalarField_locality_constructed",
+    "freeScalarField_locality_compact_control"
+  ],
+  "olean_sha256": "dbc91012ca5d92a454e0d5e39e484f4b841223368942b5f15cc9650a6c1ea003",
+  "cache_reuse": "Private writable reflink of validated causal-support worktree .lake. Dependencies replayed unchanged; only new leaf compiled.",
+  "worktree_creation": "Normal isolated git worktree at confirmed-absent non-/tmp path, exact reviewed dependency; no app attachment or fallback duplication.",
+  "warnings": [
+    "No new-leaf warnings, options, or heartbeat increases. Dependency warnings replayed unchanged."
+  ],
+  "limits": [
+    "Targeted incremental wrapper result, not full-project build or independent kernel replay.",
+    "Exact original locality statement proved; original axiom remains declared and constructor still uses it pending owner-coordinated acyclic extraction.",
+    "No canonical emission, lifecycle, integration, main push or publication.",
+    "Read-only next-road proposal does not retire CPT or Borchers axioms and changes no specification."
+  ]
+}

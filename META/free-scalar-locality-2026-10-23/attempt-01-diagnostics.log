@@ -1,0 +1,11 @@
+ℹ [8354/8354] Built PhysProof.Physics.QFT.FreeField.FreeScalarLocality (45s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:34:0: PhysProof.freeScalarField_locality_constructed (m : ℝ) (hm : 0 < m) (_α _β : Unit) (f g : SchwartzSpace4) :
+  (∀ (x y : EuclideanSpace ℝ (Fin 4)),
+      f.toFun x ≠ 0 →
+        g.toFun y ≠ 0 →
+          lorentzInner ((WithLp.equiv 2 (Fin 4 → ℝ)) x - (WithLp.equiv 2 (Fin 4 → ℝ)) y)
+              ((WithLp.equiv 2 (Fin 4 → ℝ)) x - (WithLp.equiv 2 (Fin 4 → ℝ)) y) >
+            0) →
+    ∀ x ∈ scalarFPDomain m hm, segalFieldFn m hm f (segalFieldFn m hm g x) = segalFieldFn m hm g (segalFieldFn m hm f x)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:47:0: 'PhysProof.freeScalarField_locality_constructed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8354 jobs).
