@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task": "lean436-smooth-frontier-2026-10-23",
+  "base_commit": "771338ee62167546e622f2ead29e35f38b90f3cc",
+  "build": {
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview",
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/lake-build.sh",
+      "PhysProof.Geometry.FiberBundle.BracketExtraction",
+      "PhysProof.Geometry.FiberBundle.CubicRateRefuted",
+      "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection"
+    ],
+    "environment": {
+      "ELAN_TOOLCHAIN": "leanprover/lean4:v4.36.0-rc1",
+      "PHYSPROOF_AGENT": "Codex kernel verification worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-smooth-frontier-2026-10-23",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_LOCK_WAIT": "60"
+    },
+    "exit_code": 0,
+    "jobs": 18145,
+    "log": "META/lean436-smooth-frontier-2026-10-23/build02.log",
+    "all_906_manifest_entries_unchanged": true,
+    "cached": true,
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "preservation": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+      "source_sha256": "4ac7b86642194d2e00cc61f111c027187b123bd01b6b0a80ea2b775a047589db",
+      "declaration_headers_compared": 4,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_namespaces_variables_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "assert_no_sorry": 4,
+      "assert_pure_kernel": 4,
+      "preview_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+      "source_sha256": "5cb604ddc44bc6a9d8d11f9a2ca364c72cf1c29ab1d8db14050f662a9eeec695",
+      "declaration_headers_compared": 26,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_namespaces_variables_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "assert_no_sorry": 7,
+      "assert_pure_kernel": 7,
+      "preview_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean",
+      "source_sha256": "8298178b5bbfeef38e45ee519a0e2d41f90e7c0c1728edf174c703e567e30c3b",
+      "declaration_headers_compared": 42,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_namespaces_variables_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "assert_no_sorry": 0,
+      "assert_pure_kernel": 27,
+      "preview_matches_owned_source": true
+    }
+  ],
+  "evidence_hashes": {
+    "META/lean436-smooth-frontier-2026-10-23/build01-launch.log": "0e6f766b9a3a0c37705a9d2416b4e966f4cee4a02ec590d19724247fb41f0688",
+    "META/lean436-smooth-frontier-2026-10-23/build01.log": "0e6f766b9a3a0c37705a9d2416b4e966f4cee4a02ec590d19724247fb41f0688",
+    "META/lean436-smooth-frontier-2026-10-23/build01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-smooth-frontier-2026-10-23/build01.log.target": "bceec39c0370c28dec5a080b92003026334b6d94cb6aa9baad69a2e6c4c04a75",
+    "META/lean436-smooth-frontier-2026-10-23/build02-launch.log": "d8ec45b2c02033a585c43004e98cc134daa7751c8c4e5822b4869929f3a2832a",
+    "META/lean436-smooth-frontier-2026-10-23/build02.log": "d8ec45b2c02033a585c43004e98cc134daa7751c8c4e5822b4869929f3a2832a",
+    "META/lean436-smooth-frontier-2026-10-23/build02.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/lean436-smooth-frontier-2026-10-23/build02.log.target": "bceec39c0370c28dec5a080b92003026334b6d94cb6aa9baad69a2e6c4c04a75",
+    "META/lean436-smooth-frontier-2026-10-23/preservation.json": "bfc1ab89beaf310dd313e4905dd51e43363cbe0d78568181be20841ae35f87f8",
+    "META/lean436-smooth-frontier-2026-10-23/preview-source-manifest.json": "4bf341c9522a0d24ab83f859910a0129fa6fc3d9684c5065071af1923d75a141",
+    "META/lean436-smooth-frontier-2026-10-23/report.md": "44de0257db7b08f75e19e988cb3792f939f8aaa891c866a8d47f6b07e1f23d01",
+    "META/lean436-smooth-frontier-2026-10-23/tested-lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+    "META/lean436-smooth-frontier-2026-10-23/tested-lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "META/lean436-smooth-frontier-2026-10-23/tested-lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4"
+  },
+  "source_diff_check_passed": true,
+  "raw_log_whitespace_preserved": true
+}

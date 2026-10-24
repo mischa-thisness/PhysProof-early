@@ -363,7 +363,10 @@ theorem comp_fderiv (v u : SmoothUnitaryFrame 𝔸) (x a : ℝ × ℝ) :
       fderiv ℝ v.val x a * u.val x + v.val x * fderiv ℝ u.val x a := by
   have h := congrArg (fun L : (ℝ × ℝ) →L[ℝ] 𝔸 => L a)
     ((v.hasFDerivAt x).mul' (u.hasFDerivAt x)).fderiv
-  simpa [comp, add_comm] using h
+  convert h using 1 <;> try rfl
+  change fderiv ℝ v.val x a * u.val x + v.val x * fderiv ℝ u.val x a =
+    v.val x * fderiv ℝ u.val x a + fderiv ℝ v.val x a * u.val x
+  exact add_comm _ _
 
 /-- The change-of-frame law composes in the same noncommutative order as the
 fibre coordinates. This is the local compatibility law for three frames. -/
@@ -444,7 +447,7 @@ theorem rotating_fderiv_origin :
   have h := (rotating.hasFDerivAt (0, 0)).comp_hasDerivAt (f := fun t : ℝ => (t, 0)) 0 hpath
   have h' : HasDerivAt (fun t : ℝ => rotating.val (t, 0)) quatI 0 := by
     convert ((Real.hasDerivAt_cos 0).smul_const (1 : Quaternion ℝ)).add
-      ((Real.hasDerivAt_sin 0).smul_const quatI) using 1
+      ((Real.hasDerivAt_sin 0).smul_const quatI) using 1 <;> try rfl
     simp
   exact h.unique h'
 
