@@ -38,9 +38,11 @@ def frequency (m : ℝ) (i : Fin 4) (p : MassShellLorentz.Momentum) : ℝ :=
 theorem measurable_frequency (m : ℝ) (i : Fin 4) : Measurable (frequency m i) := by
   have h := (measurable_pi_apply i).comp (MassShellSpectrum.measurable_totalMomentum m 1)
   have h' := h.comp (show Measurable (fun p : MassShellLorentz.Momentum =>
-    (fun _ : Fin 1 => p)) from measurable_pi_lambda _ (fun _ => measurable_id))
+    (fun _ : Fin 1 => p)) from measurable_pi_iff.mpr (fun _ => measurable_id))
   change Measurable (fun p : MassShellLorentz.Momentum =>
     ∑ _j : Fin 1, 2 * Real.pi * MassShellLorentz.shell m p i) at h'
+  change Measurable (fun p : MassShellLorentz.Momentum =>
+    2 * Real.pi * MassShellLorentz.shell m p i)
   simpa only [Fin.sum_univ_one] using h'
 
 /-- Coordinate n-particle frequencies are sums of the actual one-particle frequency. -/
