@@ -1,0 +1,14 @@
+ℹ [8350/8350] Built PhysProof.Physics.QFT.FreeField.PauliJordanLocalizedEnergy (22s)
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean:261:0: PhysProof.PauliJordan.hasDerivAt_localizedEnergy (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) {φ : ClassicalParameter → ℝ}
+  (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (t : ℝ) :
+  HasDerivAt (localizedEnergy m hm h φ) (∫ (x : Momentum), localizedEnergyRate m hm h φ (t, x)) t
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean:262:0: PhysProof.PauliJordan.localizedEnergy_compact_positive (m : ℝ) (hm : 0 < m) :
+  ∃ h,
+    HasCompactSupport ⇑h ∧
+      ∃ φ,
+        ContDiff ℝ ∞ φ ∧
+          HasCompactSupport φ ∧ (∀ (z : ClassicalParameter), 0 ≤ φ z) ∧ φ 0 = 1 ∧ 0 < localizedEnergy m hm h φ 0
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean:279:0: 'PhysProof.PauliJordan.hasDerivAt_localizedEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean:280:0: 'PhysProof.PauliJordan.integral_compact_spatial_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean:281:0: 'PhysProof.PauliJordan.localizedEnergy_compact_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8350 jobs).

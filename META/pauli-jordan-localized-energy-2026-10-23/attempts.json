@@ -1,0 +1,40 @@
+{
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1014,
+  "task": "pauli-jordan-localized-energy-2026-10-23",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "f1c5491536ab9283791522b5e6cabee89c58dadd7a58f781d5c6d87868a61904",
+      "exit_code": 1,
+      "description": "Initial compact-support and spatial integration-by-parts lemmas passed; differentiation-under-integral needed an explicit parameter function type.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/attempt-01.log",
+      "raw_log_sha256": "a4b077996a6124eb1be6cc05c66e54356e2cfa04ed04288ac8c5cbef1a487ae3",
+      "compact_diagnostics": "attempt-01.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/attempt-01.wrapper.log",
+      "wrapper_log_sha256": "a4b077996a6124eb1be6cc05c66e54356e2cfa04ed04288ac8c5cbef1a487ae3"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "e9531e0fd4dc21ffdf8ccadabd6244ae3e679a92607bd875cfa7699f0760f47b",
+      "exit_code": 1,
+      "description": "Actual weighted energy identity and all analytic bridges passed; positive witness needed its spatial evaluation point fixed explicitly.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/attempt-02.log",
+      "raw_log_sha256": "86524d99a906c50e45f65f1808bb53782e557b8a8d5cc1ef3526e38aa68a4961",
+      "compact_diagnostics": "attempt-02.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/attempt-02.wrapper.log",
+      "wrapper_log_sha256": "86524d99a906c50e45f65f1808bb53782e557b8a8d5cc1ef3526e38aa68a4961"
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+      "exit_code": 0,
+      "description": "Final positive-witness repair; eight guards passed and no warnings in the new leaf.",
+      "raw_log_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/attempt-03.log",
+      "raw_log_sha256": "b662b713b93306e2a2d9c9be699bb8e3985aeafa958cf482450bc29c5d835d09",
+      "compact_diagnostics": "build-success.log",
+      "wrapper_log_path": "/home/mischa/.codex/pauli-jordan-localized-energy-attempts/attempt-03.wrapper.log",
+      "wrapper_log_sha256": "b662b713b93306e2a2d9c9be699bb8e3985aeafa958cf482450bc29c5d835d09"
+    }
+  ]
+}
