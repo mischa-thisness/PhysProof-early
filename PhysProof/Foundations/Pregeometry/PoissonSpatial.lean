@@ -160,7 +160,7 @@ theorem expected_count_fixed_size (μ : Measure X) [IsProbabilityMeasure μ]
     (A : Set X) (hA : MeasurableSet A) (n : ℕ) :
     (∫ x : ℕ → X, countIn A (n, x) ∂placementLaw μ) = (n : ℝ) * μ.real A := by
   simp only [countIn]
-  rw [integral_finset_sum _ (fun i _ => position_indicator_integrable μ A hA i)]
+  rw [integral_finsetSum _ (fun i _ => position_indicator_integrable μ A hA i)]
   simp [expected_position_indicator μ A hA]
 
 /-- The constructed finite spatial law has the expected regional count. -/
