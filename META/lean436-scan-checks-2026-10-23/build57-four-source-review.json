@@ -1,0 +1,57 @@
+{
+  "reviewer": "/root/kernel_semantics/scalarfield_lean436",
+  "recorded_by": "/root/kernel_semantics",
+  "recorded_at": "2026-10-24T02:56:07.431451+00:00",
+  "review_kind": "Independent read-only source review; no reviewer builds or root writes. Recorder independently rechecked hashes and exact diffs.",
+  "baseline_commit": "7c2f12ab24fdfbced147918021c9816b91385cfc",
+  "root_head_at_recording": "098e3959af015a4c1dae567c4226cd6eb08b82e7",
+  "files": {
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean": {
+      "baseline_sha256": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e",
+      "reviewed_sha256": "485a44cfd7a175eccf78a57d2c096fde139d13ddf6a787e7400d89968f05ee9a",
+      "diff_sha256": "f24883e0d28241bf48ab4fc9993e668c257ee261c6c79b46686440ce046de613",
+      "preserved_header_count": 143,
+      "preserved_guard_count": 168
+    },
+    "PhysProof/Physics/GUT/StandardModelGroup.lean": {
+      "baseline_sha256": "cc6f4835b129c0460ddefc2798025c976dda2c982b14ffbbffc6be331a12b724",
+      "reviewed_sha256": "b925095c4b6caf009564e0791edb05850a8169a4e7529ddc423abdfe9b228e47",
+      "diff_sha256": "012d08f0ad418e11f0d251adcd8de4416f330f7fe5c597f977e0a445aaeaff02",
+      "preserved_header_count": 27,
+      "preserved_guard_count": 1
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonAxisTwoPoint.lean": {
+      "baseline_sha256": "1989fee520b444ab4821549223d3bfe2a0e077510f1bba71c8c3a3d637398372",
+      "reviewed_sha256": "7c3d58801d1c9521fa6a38147ba6e9f14570cffc3522d23ec0f01acf7e07d499",
+      "diff_sha256": "f72f0e4c27320e495a1d6a38b4cf201e187d52de0e85fcbb0a78a13fc6d07fb0",
+      "preserved_header_count": 34,
+      "preserved_guard_count": 54
+    },
+    "PhysProof/Physics/QFT/Constructive/WilsonLoopClustering.lean": {
+      "baseline_sha256": "3b9041427fc4069b2a7ad9697d7d69d77af2b2333d29cbd6fda428162d234c4d",
+      "reviewed_sha256": "1cf1a15698209b523ed6f8b53da2e6c65ca9468399949fd7c7a6ac765b0f36dd",
+      "diff_sha256": "bda0b52b5ce975e27ad9e14e994df91452e2ff5e726bb346a732d82fbe55c0a3",
+      "preserved_header_count": 42,
+      "preserved_guard_count": 63
+    }
+  },
+  "source_review_result": "No blockers in final build57 candidates",
+  "preserved_totals": {
+    "declaration_headers": 246,
+    "guards": 286
+  },
+  "findings": {
+    "SU2Irreps": "Exact original ladder/Casimir/magnetic definitions expanded; existing opaque type and axiom preserved.",
+    "StandardModelGroup": "Same six nullary constructors/order, field assignments and smKernelGenerator data. DecidableEq derivation separated from Fintype derivation; a scoped backward compatibility option changes elaborator unification only, not kernel rules. Generated enumList uses unchanged indVal.ctors order.",
+    "WilsonAxisTwoPoint": "hleft/hright establish exact two observable-function translations via the same spatialConfig/affinePlaquette/affineSite lemmas; rewriting existing covariance_spatialConfig witness preserves N,d,L,NeZero L,x,pi,mu,n,beta and measure/conclusion.",
+    "WilsonLoopClustering": "bot_le proves the exact SeparatedAt zero-distance inequality at Nat infinity; resolves initial Nat.zero_le type mismatch."
+  },
+  "scope_and_trust": "Imports/scope commands and all options unchanged except the disclosed local StandardModel Fintype derivation option. Admission and trust-token counts unchanged.",
+  "optional_unimplemented_refinement": "Explicit Multiset.coe_nodup.mpr bridge in generated Fintype instance might avoid the local elaboration option; source-reasoned only, not compiled, not required by this review.",
+  "prior_failed_variants": "build56-initial-four-source-review.json",
+  "validation": "Source-scoped git diff --check passed. Coordinator reports Axis build57 passed; full four-target build57 receipt pending and will be recorded separately.",
+  "limits": [
+    "Source preservation review is separate from compilation and six-kernel certification",
+    "No root checkout modification or reviewer build was performed"
+  ]
+}
