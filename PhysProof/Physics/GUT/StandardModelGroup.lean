@@ -216,7 +216,7 @@ def smKernelGenerator : StandardModelGroup := by
     constructor
     · -- Unitarity: (-I)* · (-I) = I · I = I
       rw [Matrix.mem_unitaryGroup_iff']
-      simp [star_neg, star_one]; exact neg_neg _
+      simp [star_neg, star_one]
     · -- det(-I₂) = (-1)² = 1
       simp [Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
 
@@ -408,7 +408,12 @@ inductive SMFieldType where
   | leptonDoubletL  -- (ν_L, e_L): (1, 2, -1/2)
   | electronR       -- e_R: (1, 1, -1)
   | neutrinoR       -- ν_R: (1, 1, 0) [right-handed neutrino, for SO(10)]
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+-- Mathlib's enum Fintype generator needs to unfold List-to-Multiset nodup
+-- in its completeness proof. Keep this compatibility setting at the derivation.
+set_option backward.isDefEq.respectTransparency false in
+deriving instance Fintype for SMFieldType
 
 /-- The weak hypercharge Y of each Standard Model field.
 

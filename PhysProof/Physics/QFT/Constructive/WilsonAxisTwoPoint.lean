@@ -361,12 +361,23 @@ theorem axisTwoPoint_translate {N d L : ℕ} [NeZero L] (x : Site d L) (π : Dir
       (plaqObservable (plaqTuple (axisPlaq x π μ n))) (wilsonGibbs (torusPlaquettes d L) β) =
     covariance (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)))
       (plaqObservable (plaqTuple (axisPlaq 0 π μ n))) (wilsonGibbs (torusPlaquettes d L) β) := by
-  rw [← covariance_spatialConfig (Equiv.refl _) x β
-    (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)))
-    (plaqObservable (plaqTuple (axisPlaq 0 π μ n)))]
-  congr 1 <;> funext U <;>
+  have hleft :
+      (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)) ∘
+        spatialConfig (Equiv.refl _) x) = plaqObservable (plaqTuple (x, π)) := by
+    funext U
+    simp only [Function.comp_apply, plaqObservable_spatialConfig, affinePlaquette_refl,
+      affineSite_refl_zero]
+  have hright :
+      (plaqObservable (N := N) (plaqTuple (axisPlaq 0 π μ n)) ∘
+        spatialConfig (Equiv.refl _) x) = plaqObservable (plaqTuple (axisPlaq x π μ n)) := by
+    funext U
     simp only [Function.comp_apply, plaqObservable_spatialConfig, affinePlaquette_refl, axisPlaq,
-      affineSite_refl_zero, affineSite_refl_shiftBy_zero]
+      affineSite_refl_shiftBy_zero]
+  have h := covariance_spatialConfig (Equiv.refl _) x β
+    (plaqObservable (N := N) (plaqTuple ((0 : Site d L), π)))
+    (plaqObservable (plaqTuple (axisPlaq 0 π μ n)))
+  rw [hleft, hright] at h
+  exact h
 
 /-! ## The degenerate separation `n = 0` -/
 
