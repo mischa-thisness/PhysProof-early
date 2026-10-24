@@ -1,0 +1,254 @@
+--- a/PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean
+@@ -104,6 +104,7 @@
+     ext i
+     have h := congrArg (fun g : SU (n + 1) => g.val i 0) (mul_inv_cancel_left a b)
+     change (∑ j, a.val i j * (a⁻¹ * b).val j 0) = b.val i 0 at h
++    change a.val i 0 = b.val i 0
+     simpa only [hab, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
+       Finset.mem_univ, if_true] using h
+ 
+--- a/PhysProof/Topology/SphereCover.lean
++++ b/PhysProof/Topology/SphereCover.lean
+@@ -130,15 +130,17 @@
+     (fun _ => isOpen_compl_singleton) (by simpa only [iUnion_const, isOpen_compl_singleton.interior_eq] using cap_cover v)
+     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
+     (fun _ => overlap_pathConnected n hd v) (fun _ => inferInstance) b
+-  obtain ⟨q,hq⟩ := hs (Path.Homotopic.Quotient.mk p)
++  obtain ⟨q,hq⟩ := hs (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
+   have hq' : q = 1 := by
+     have hu : Nonempty (Unique (Path.Homotopic.Quotient b b)) :=
+       (simply_connected_iff_unique_homotopic (Cap v)).mp inferInstance |>.2 b b
++    apply CategoryTheory.End.ext
+     exact @Subsingleton.elim (Path.Homotopic.Quotient b b)
+-      (@Unique.instSubsingleton _ hu.some) q (Path.Homotopic.Quotient.refl b)
++      (@Unique.instSubsingleton _ hu.some) q.toPath (Path.Homotopic.Quotient.refl b)
++  have hp : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1 := by
++    rw [← hq,hq',map_one]
+   apply Path.Homotopic.Quotient.eq.mp
+-  rw [← hq,hq',map_one]
+-  rfl
++  exact congrArg FundamentalGroup.toPath hp
+ end
+ 
+ open Set Metric Topology
+--- a/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
++++ b/PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean
+@@ -2521,7 +2521,7 @@
+         exact offDiagIntegral_add_left_of_bounded E x₁ x₂ y hf_meas hf_bdd
+       map_smul' := fun c x => by
+         ext y
+-        simpa [smul_eq_mul] using
++        simpa only [offDiagRightCLM_apply, smul_eq_mul] using
+           offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
+     (2 * C)
+     (fun x => by
+--- a/PhysProof/Physics/Quantum/HarmonicOscillator.lean
++++ b/PhysProof/Physics/Quantum/HarmonicOscillator.lean
+@@ -240,7 +240,7 @@
+   have h1 : HasDerivAt (fun (y : ℝ) => (↑y : ℂ)) 1 x := by
+     have := Complex.ofRealCLM.hasDerivAt (x := x)
+     rwa [show Complex.ofRealCLM 1 = (1 : ℂ) from rfl] at this
+-  simpa [one_mul] using h1.mul hψ.hasDerivAt
++  convert h1.mul hψ.hasDerivAt using 1 <;> first | rfl | simp
+ 
+ /-- The position-momentum commutation relation: [x̂, p̂]ψ(x) = iψ(x).
+     This is the fundamental CCR in position representation. -/
+--- a/PhysProof/Analysis/UnboundedOperator/Closure.lean
++++ b/PhysProof/Analysis/UnboundedOperator/Closure.lean
+@@ -175,9 +175,8 @@
+     have hxfd : (↑x : H) ∈ f.adjoint.domain := by rw [hdomeq]; exact x.property
+     have hfa := LinearPMap.adjoint_isFormalAdjoint hd ⟨↑x, hxfd⟩ ⟨v, hv⟩
+     have hval : f.adjoint ⟨↑x, hxfd⟩ = f.toFun x := by
+-      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property),
+-        LinearPMap.toFun_eq_coe]
+-      congr
++      rw [(LinearPMap.ext_iff.mp hsa).2 (x := (↑x : H)) (hf := hxfd) (hg := x.property)]
++      rfl
+     rw [← hspec]
+     show @inner ℂ H _ (↑x : H) (f.toFun ⟨v, hv⟩) = @inner ℂ H _ (f.toFun x) (↑v)
+     rw [LinearPMap.toFun_eq_coe, ← hfa, hval]
+--- a/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean
++++ b/PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean
+@@ -137,16 +137,17 @@
+   have h := (((hasDerivAt_id s).sub_const z).const_mul g).const_add F0
+   have hq := ((((hasDerivAt_id s).sub_const z).pow 2).const_mul q).div_const 2
+   convert h.add hq using 1
+-  simp
+-  ring
++  · rfl
++  · simp
++    ring
+ 
+ theorem quadratic_curvature (F0 g q z s : ℝ) :
+     deriv (deriv (quadraticForce F0 g q z)) s = q := by
+   have he : deriv (quadraticForce F0 g q z) = fun t => g+q*(t-z) :=
+     funext (fun t => (quadratic_force_derivative F0 g q z t).deriv)
+   rw [he]
+-  convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1
+-  simp
++  convert ((((hasDerivAt_id s).sub_const z).const_mul q).const_add g).deriv using 1 <;>
++    first | rfl | simp
+ 
+ theorem quadratic_regularity (F0 g q z : ℝ) : ContDiff ℝ 2 (quadraticForce F0 g q z) := by
+   unfold quadraticForce
+--- a/PhysProof/Physics/Quantum/PhotonCountingBackground.lean
++++ b/PhysProof/Physics/Quantum/PhotonCountingBackground.lean
+@@ -99,7 +99,8 @@
+ 
+ /-- The joint distribution over all count pairs is normalized. -/
+ theorem jointWeight_hasSum (s b : CountLaw) : HasSum (jointWeight s b) 1 := by
+-  simpa [jointWeight] using hasSum_product s.normalized b.normalized s.nonneg b.nonneg
++  convert hasSum_product s.normalized b.normalized s.nonneg b.nonneg using 1 <;>
++    first | rfl | simp
+ 
+ /-- Mean of the actual summed count on the product probability space. -/
+ theorem independent_first_hasSum (s b : CountLaw) :
+--- a/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean
++++ b/PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean
+@@ -183,7 +183,8 @@
+       = fun n : ℕ => (∫⁻ x, ({x | (n : ℝ) < ‖φ x‖}.indicator (fun y => ‖g y‖ₑ ^ (2 : ℝ))) x ∂μ)
+           ^ ((1 : ℝ) / 2) := by
+     funext n
+-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
++    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
++      (hg.aestronglyMeasurable.indicator (measurableSet_lt measurable_const hφ.norm))]
+     have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
+     rw [h2]
+     congr 1
+@@ -204,7 +205,7 @@
+       filter_upwards with x
+       by_cases hx : x ∈ {x | (n : ℝ) < ‖φ x‖}
+       · rw [Set.indicator_of_mem hx]
+-      · rw [Set.indicator_of_notMem hx]; exact zero_le _
++      · rw [Set.indicator_of_notMem hx]; exact zero_le
+     · exact (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num) (by norm_num)
+         hg.eLpNorm_lt_top).ne
+     · filter_upwards with x
+@@ -248,7 +249,7 @@
+   rw [mem_closure_iff_seq_limit]
+   have hex : ∀ n : ℕ, ∃ g : Lp ℂ 2 μ,
+       (g : α → ℂ) =ᵐ[μ] {x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ) := fun n =>
+-    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)) (Lp.memLp f)).toLp
++    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)).nullMeasurableSet (Lp.memLp f)).toLp
+         ({x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ)), MemLp.coeFn_toLp _⟩
+   choose g hgcoe using hex
+   have hgmem : ∀ n, g n ∈ unbdMulDomain (μ := μ) φ := by
+--- a/PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
++++ b/PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean
+@@ -193,7 +193,8 @@
+         FourierTransform.fourierInv f ξ := by
+   have hshift := congrFun (VectorFourier.fourierIntegral_comp_add_right Real.fourierChar
+     (volume : Measure V) (-innerₗ V) f (-a)) ξ
+-  change VectorFourier.fourierIntegral _ _ _ _ _ = _
++  change VectorFourier.fourierIntegral _ _ _ _ _ =
++    _ * VectorFourier.fourierIntegral _ _ _ f ξ
+   simpa only [Function.comp_def, sub_eq_add_neg, LinearMap.neg_apply, innerₗ_apply_apply,
+     inner_neg_left, neg_neg, Circle.smul_def, Real.fourierChar_apply, smul_eq_mul,
+     mul_comm Complex.I] using hshift
+--- a/PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
++++ b/PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean
+@@ -261,7 +261,7 @@
+     HasFDerivAt (energy m) ((energy m p)⁻¹ • innerSL ℝ p) p := by
+   have h := ((hasStrictFDerivAt_norm_sq p).hasFDerivAt.add_const (m ^ 2)).sqrt
+     (by positivity : ‖p‖ ^ 2 + m ^ 2 ≠ 0)
+-  convert h using 1
++  convert h using 1 <;> try rfl
+   ext x
+   simp only [energy, ContinuousLinearMap.smul_apply, smul_eq_mul]
+   field_simp
+@@ -373,6 +373,7 @@
+ private theorem rationalBoost_rest :
+     shellMap 3 rationalBoost 0 = WithLp.toLp 2 ![4, 0, 0] := by
+   ext i
++  change shellMap 3 rationalBoost 0 i = ![4, 0, 0] i
+   fin_cases i <;>
+     norm_num [shellMap_apply, rationalBoost, Matrix.mulVec, dotProduct,
+       Fin.sum_univ_succ, shell, energy, Matrix.cons_val_succ, Matrix.cons_val_zero,
+--- a/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean
++++ b/PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean
+@@ -160,7 +160,7 @@
+   | zero => simp [count]
+   | succ n ih =>
+     simp only [count, constantSample, ih, Nat.cast_add, Nat.cast_one]
+-    split_ifs <;> ring
++    cases b <;> norm_num <;> ring
+ 
+ def correlatedMSE (p : ℝ) (n : ℕ) (estimator : Sample n → ℝ) (truth : ℝ) : ℝ :=
+   ∑ b : Bool, bitWeight p b * (estimator (constantSample n b)-truth)^2
+--- a/PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean
++++ b/PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean
+@@ -221,7 +221,7 @@
+   classical
+   rw [count_eq_card_eigenvalues_lt hA t hminors]
+   let e : Fin (Fintype.card (Fin n)) ≃ Fin n := Fintype.equivOfCardEq (Fintype.card_fin _)
+-  simpa only [Matrix.IsHermitian.eigenvalues, e, Finset.sum_boole] using
++  simpa only [Matrix.IsHermitian.eigenvalues, e, Finset.sum_boole, Nat.cast_id] using
+     (Equiv.sum_comp e.symm (fun i => if hA.eigenvalues₀ i < t then (1 : ℕ) else 0))
+ 
+ /-- A Hermitian matrix whose off-diagonal entries are genuinely non-real. -/
+--- a/PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean
++++ b/PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean
+@@ -53,12 +53,12 @@
+     ring
+   calc
+     _ ≤ ∫ x, ∑ i, (fderiv ℝ (b i) x (v i) - (b i x) ^ 2) * ‖f x‖ ^ 2 := by
+-      apply integral_mono hVq (integrable_finset_sum _ fun i _ => isub i)
++      apply integral_mono hVq (integrable_finsetSum _ fun i _ => isub i)
+       intro x
+       simpa only [Finset.sum_mul] using
+         mul_le_mul_of_nonneg_right (hdiv x) (sq_nonneg ‖f x‖)
+     _ = ∑ i, ∫ x, (fderiv ℝ (b i) x (v i) - (b i x) ^ 2) * ‖f x‖ ^ 2 :=
+-      integral_finset_sum _ fun i _ => isub i
++      integral_finsetSum _ fun i _ => isub i
+     _ ≤ _ := by
+       apply Finset.sum_le_sum
+       intro i _
+--- a/PhysProof/Analysis/Hermitian/TensorDifference.lean
++++ b/PhysProof/Analysis/Hermitian/TensorDifference.lean
+@@ -76,8 +76,10 @@
+   apply isRoot_charpoly_tensorDifference
+       ((WithLp.ofLp_eq_zero 2).ne.mpr (hA.eigenvectorBasis.orthonormal.ne_zero i))
+       ((WithLp.ofLp_eq_zero 2).ne.mpr (hA.eigenvectorBasis.orthonormal.ne_zero j))
+-  · simpa only [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis i
+-  · simpa only [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis j
++  · rw [← RCLike.real_smul_eq_coe_smul]
++    exact hA.mulVec_eigenvectorBasis i
++  · rw [← RCLike.real_smul_eq_coe_smul]
++    exact hA.mulVec_eigenvectorBasis j
+ 
+ theorem charpoly_tensorDifference_ne_zero (A : Matrix n n ℂ) :
+     (tensorDifference A).charpoly ≠ 0 :=
+--- a/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean
++++ b/PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean
+@@ -134,6 +134,7 @@
+     (Filter.Eventually.of_forall fun U => by
+       rw [Real.norm_eq_abs]; exact abs_plaqObservable_le_one p U)
+   rw [Real.norm_eq_abs] at h
++  change |∫ U, plaqObservable p U ∂wilsonGibbs P β| ≤ 1
+   simpa [probReal_univ] using h
+ 
+ /-- Upper half of the two-sided bound. -/
+--- a/PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean
++++ b/PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean
+@@ -198,7 +198,7 @@
+   | cons e t ih =>
+       have ht : IsWalk (reverseWalk t) b (edgeTgt e) := ih h.2
+       have hlast : IsWalk [((e.1, !e.2) : Edge d L × Bool)] (edgeTgt e) a :=
+-        ⟨by simp, by simpa using h.1⟩
++        ⟨by simp, by simpa only [IsWalk, edgeTgt_flip] using h.1⟩
+       simpa [reverseWalk, List.reverse_append] using isWalk_append ht hlast
+ 
+ /-- A straight run of `n` links from `x` in direction `μ`, all forward. -/
+--- a/PhysProof/Foundations/Metatheory/LiveImportHollow.lean
++++ b/PhysProof/Foundations/Metatheory/LiveImportHollow.lean
+@@ -199,6 +199,9 @@
+     * `gapDetector`  = `PhysProof.Foundations.ItFromBit.GapDetector`
+     * `interpreter`  = `PhysProof.Foundations.ItFromBit.Interpreter`
+     * `wheelerBasic` = `PhysProof.Wheeler.Basic` -/
++-- The enum deriving handler must unfold the List-to-Multiset coercion
++-- in its generated completeness proof on Lean 4.36.
++set_option backward.isDefEq.respectTransparency false in
+ inductive LiveV
+   | cylindrical
+   | infoMedium
