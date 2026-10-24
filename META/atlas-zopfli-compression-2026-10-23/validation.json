@@ -1,0 +1,53 @@
+{
+  "schema": "atlas-compression-validation-v1",
+  "at": "2026-10-24T00:25:56.760152+00:00",
+  "task": "atlas-zopfli-compression-2026-10-23",
+  "session_id": 1013,
+  "base": "d51a094084613af61f0ade24dea61fe793e8312c",
+  "canonical_source_commit": "3a251cd2ac81530b2d959829aa8f207b2f134be1",
+  "source_sha256": {
+    "scripts/build-proof-atlas.py": "fd6f17c87abad9abb67846216957e094bfd402a728992b39180c57081c55bfe9",
+    "scripts/tests/test_atlas_compression.py": "083c8590907cd05d37694c561cd95039de5e5eee4f6f67f895daa19b3f145f1a",
+    "scripts/requirements-atlas-compression.txt": "7ca0d8d29a8dd2e05ad758a213cf41af3dd50a4fcd2cc6ee09de4f3d9cf8cbd6",
+    "docs/ATLAS-COMPRESSION.md": "cc0f5ed2beea0731eafae284323f03a6672a99d020b5c14c41af23e6812fbfc6"
+  },
+  "compressor": {
+    "package": "zopfli==0.2.3.post1",
+    "python": "3.12",
+    "numiterations": 50,
+    "blocksplittingmax": 0,
+    "timeout_seconds": 120,
+    "wheel_sha256": "9ba214f4f45bec195ee8559651154d3ac2932470b9d91c5715fc29c013349f8c"
+  },
+  "current_payload": {
+    "raw_bytes": 3383276,
+    "raw_sha256": "9088f2fc1307ada0c809d4315a3f8800a43de9712d66305d97fe14a9ccf65489",
+    "gzip_bytes": 786090,
+    "gzip_sha256": "a50a357c24438b6c6832b38db99f6f45af8d85b63aa4052afe81d9c7882228a9",
+    "unchanged_budget": 786432,
+    "headroom_bytes": 342,
+    "existing_compressors_bytes": 792140,
+    "nodes": 27425,
+    "roundtrip": "exact"
+  },
+  "validation": {
+    "py_compile": "pass",
+    "unit_tests": "14 pass, including real-payload roundtrip and repeatability at 50 iterations; before timeout-only increase from60 to120",
+    "timeout_followup": "14 pass, 1 full-blob test skipped; current120 bound",
+    "full_builder": "pass; current source, current120 bound; generated outputs private; canonical index/census regeneration forbidden",
+    "javascript_format_roundtrip": "ALL OK; actual full candidate and both fixtures"
+  },
+  "logs": {
+    "unit-tests.log": "843657ddf3302f775a106a2b37a9e7979d119acf295ce2e9cd8b434795e442f7",
+    "unit-tests-timeout-bound.log": "bf84f26bbd1faaa3e8194807e8932bfe177d91af5925aa98f59ee82bd77f1a23",
+    "format-roundtrip.log": "30ee18d33e363cc39d810c31d015a92ee83565ece732217e5a3c858ec46b2189",
+    "full-builder.log": "96fbf9dbe1384df34910d28a23bf03082c34bcc9b0b7f409b0dc36f196ae0b9a"
+  },
+  "limits": [
+    "Not integrated or published by this worker.",
+    "No independent Lean replay performed for this Python-only change.",
+    "342-byte current headroom is small; future larger graphs may fail unchanged gate.",
+    "Missing optional installation preserves existing fallback and may fail size gate.",
+    "Docstring coverage warning retained; no source graph entries removed."
+  ]
+}
