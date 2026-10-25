@@ -1,0 +1,171 @@
+{
+  "at": "2026-10-25T20:08:36.734074+00:00",
+  "task": "e8-finite-roots-2026-10-25",
+  "author": "Codex E8 finite roots construction",
+  "session": 1020,
+  "base": "f597f8d4eef0fc017821ac437dac200ac352aaf0",
+  "source": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+  "source_sha256": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+  "source_lines": 190,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.E8FiniteRoots"
+  ],
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "PHYSPROOF_SESSION_ID": "1020"
+  },
+  "exit_code": 0,
+  "jobs": 2015,
+  "seconds": 300.476,
+  "source_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+    "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1"
+  },
+  "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "attempts": [
+    {
+      "at": "2026-10-25T19:07:13.101476+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt01.lean",
+      "source_sha256": "ca353aa1a8fbe1ca7db82a7dc2145f2316933056f526621eefca3dae2c508427",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt01.log",
+      "log_sha256": "d8f7fd07908962db5ccc3f90fad2a2f39f73b68839eea65b001912f9bc0ebab0",
+      "seconds": 8.312,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt01.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt01.log.gz",
+      "raw_log_gzip_sha256": "a6dd8b485137329578574c863eb7b9da4dfabc8c78b81bb9962dfee8c9522d9f"
+    },
+    {
+      "at": "2026-10-25T19:12:13.736317+00:00",
+      "attempt": 2,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt02.lean",
+      "source_sha256": "577419edc9cf7d00ddc9d3f1f3f5dd26cf1eb15f0081a65fdb50717547f20f6d",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt02.log",
+      "log_sha256": "2b4d6ead2f2ca073c25c1f173839f0cc9935e34a43488863d8e8d2b223b868fe",
+      "seconds": 273.592,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt02.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt02.log.gz",
+      "raw_log_gzip_sha256": "3ec4689cd00344c35fe70b1c93a68ea1154dd0e3669230be9e9f14c5b5914fe3"
+    },
+    {
+      "at": "2026-10-25T19:31:50.857660+00:00",
+      "attempt": 3,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt03.lean",
+      "source_sha256": "cd5e4e8a958e810c121e84cd17c34639bccf4d2f6acd237f7af0598e67798fb5",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt03.log",
+      "log_sha256": "170a0dbbd88586d9eee905970922887837229154e8a1ca0b5a24eaec55a9e809",
+      "seconds": 871.744,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt03.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt03.log.gz",
+      "raw_log_gzip_sha256": "78a2992492c4c24a4ccf67ee2d4464e1a271e216c90ca29363b87a716b118f7d",
+      "interruption_receipt": "META/e8-finite-roots-2026-10-25/attempts/attempt03-interruption.json"
+    },
+    {
+      "at": "2026-10-25T19:49:11.213803+00:00",
+      "attempt": 4,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt04.lean",
+      "source_sha256": "a0f414896f0556fece917e126b2a3eaa72eb1fd2bb3c9c59cfdce6a1254aa1e1",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt04.log",
+      "log_sha256": "de8f8eb27ba1ff1ca2710e562f3b4cadca37f503975bdadb4b0c098183d7f685",
+      "seconds": 1030.14,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt04.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt04.log.gz",
+      "raw_log_gzip_sha256": "7bf97471778182f619e1f43a0a7c2d9618764d004d88784bc1376f8eab33a157",
+      "interruption_receipt": "META/e8-finite-roots-2026-10-25/attempts/attempt04-interruption.json"
+    },
+    {
+      "at": "2026-10-25T19:51:20.130422+00:00",
+      "attempt": 5,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt05.lean",
+      "source_sha256": "7e247dbb5f045edc1a53ea043f082256f34ab519a45f74c16ce88717be666b38",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt05.log",
+      "log_sha256": "6d8cf2bdc483c497a20fd41583014555a2cc4a1b1bdf26f6c78c466209bf70c8",
+      "seconds": 112.682,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt05.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt05.log.gz",
+      "raw_log_gzip_sha256": "a17bae33a4e8070d43832c13d7af8337e0eb07b54b81b6966f6224f203bd97f2",
+      "interruption_receipt": "META/e8-finite-roots-2026-10-25/attempts/attempt05-interruption.json"
+    },
+    {
+      "at": "2026-10-25T19:56:15.210934+00:00",
+      "attempt": 6,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt06.lean",
+      "source_sha256": "25db4aedc0b4b1b2d29acd17242c834bd32c182b3ffc3d709d61d1c5d010de49",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt06.log",
+      "log_sha256": "264cb1a61d30afe0a180245deb6d5433b6b26d077a4c2559e4da52a653a021f0",
+      "seconds": 295.009,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt06.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt06.log.gz",
+      "raw_log_gzip_sha256": "264db6592554244c640f53e28bb75d87a27d73628d2fc2bb9a1a9dbb0675c538"
+    },
+    {
+      "at": "2026-10-25T20:02:17.131481+00:00",
+      "attempt": 7,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt07.lean",
+      "source_sha256": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/attempt07.log",
+      "log_sha256": "280ed4796bb081437076cf6b77f8af3c128ef618a6e4de1483dca26b5480b422",
+      "seconds": 300.476,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-finite-roots-2026-10-25/attempts/attempt07.lean",
+      "raw_log_gzip": "META/e8-finite-roots-2026-10-25/attempts/attempt07.log.gz",
+      "raw_log_gzip_sha256": "acef7ae94eb70683948f3909a2e228882e4fe507f53e012458fbfd760f86b743"
+    }
+  ],
+  "strict_guards": [
+    "pair_count",
+    "half_count",
+    "families_disjoint",
+    "root_count",
+    "doubled_square",
+    "simple_mem",
+    "reflection_integral",
+    "reflection_closed",
+    "realize_injective",
+    "realize_dot",
+    "real_root_count",
+    "real_root_square",
+    "real_root_ne_zero",
+    "realize_simple",
+    "simple_real_mem",
+    "realize_reflect",
+    "real_reflection_closed",
+    "real_reflection_mem_iff",
+    "real_roots_span",
+    "two_family_control"
+  ],
+  "printed_axiom_closures": {
+    "root_count": "propext, Classical.choice, Quot.sound",
+    "real_reflection_mem_iff": "propext, Classical.choice, Quot.sound",
+    "real_roots_span": "propext, Classical.choice, Quot.sound"
+  },
+  "baseline_lean_inputs": {
+    "path": "META/e8-finite-roots-2026-10-25/baseline-lean-inputs.json",
+    "sha256": "9d20d2e76077b26e95351a15da5ff424c5160539c1baf8fdde770342d6a8b634",
+    "count": 2296,
+    "all_unchanged": true
+  },
+  "olean_sha256": "646590a4799eb903565c18bb2f2423f6fe087c432972d4d9d5cd1146dfe054e3",
+  "warning": "One nonblocking unnecessary <;> style warning at source line82 retained.",
+  "scope": "Explicit 240 real roots, normalization, nonzero squared length2, full span, and closure under eight actual simple reflections only.",
+  "limits": [
+    "Original axioms and existing sources unchanged.",
+    "Not closure under all 240 root reflections, not a RootPairing or full root system certificate.",
+    "No E8 Lie algebra construction, dimension248 or compact group identification.",
+    "Targeted cached wrapper with strict declaration guards; not an independent clean replay or integration/publication."
+  ]
+}
