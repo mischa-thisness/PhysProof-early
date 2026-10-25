@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T20:57:55.452679+00:00",
+  "generated": "2026-10-25T22:07:07.066918+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2600,6 +2600,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [unnormalized_norm_expansion]   unfold thermostatDenominator initialBeta particleAlpha particleBeta   field_simp   ring"
+    },
+    {
+      "name": "derivativeSymbol_bound",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+      "line": 71,
+      "unused": [
+        "hz"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_cases hx : x \u2208 Ici \u0394   \u00b7 have hx0 : 0 \u2264 x := h\u0394.trans hx     rw [derivativeSymbol, symbol, indicator_of_mem hx, one_mul,       norm_mul, norm_mul, Compl"
     },
     {
       "name": "det_surjective_onto_U1",
@@ -5230,6 +5242,30 @@
       "proof_preview": "by   set P := survivalProbability H_op \u03c8 with hPdef   set D := 2 * inner (\ud835\udd5c := \u211d) (survivalAmplitude H_op \u03c8 t)         (-Complex.I * inner (\ud835\udd5c := \u2102) \u03c8.1 (H_op.op"
     },
     {
+      "name": "symbol_bound",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+      "line": 46,
+      "unused": [
+        "hz"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   by_cases hx : x \u2208 Ici \u0394   \u00b7 rw [symbol, indicator_of_mem hx, one_mul, norm_exponential]     apply Real.exp_le_exp.mpr     have hx' : \u0394 \u2264 x := hx     nlinar"
+    },
+    {
+      "name": "symbol_le_one",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+      "line": 56,
+      "unused": [
+        "h\u0394"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "(symbol_bound \u0394 hz x).trans (Real.exp_le_one_iff.mpr (by nlinarith))"
+    },
+    {
       "name": "tangent_leg_internal",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
       "line": 107,
@@ -5627,10 +5663,10 @@
     }
   ],
   "stats": {
-    "total_findings": 456,
+    "total_findings": 459,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 441,
+    "low_confidence": 444,
     "high_confidence_3plus": 3
   }
 }
