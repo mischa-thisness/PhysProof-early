@@ -37,6 +37,12 @@ import PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing
 import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay
 import PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering
 
+-- Reviewed actual E8 roots, pointer dephasing and Lorentz covariance
+import PhysProof.Algebra.LieGroup.E8GeckKillingForm
+import PhysProof.Algebra.LieGroup.E8GeckRootIdentification
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing
+import PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
