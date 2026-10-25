@@ -1,0 +1,105 @@
+{
+  "at": "2026-10-25T18:17:01.498467+00:00",
+  "task": "e8-cartan-geometry-2026-10-25",
+  "author": "Codex E8 Cartan construction",
+  "session": 1019,
+  "base": "95d42795419cfcac28c9c22d696394fc322c2709",
+  "source": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+  "source_sha256": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+  "source_lines": 137,
+  "jobs": 1983,
+  "seconds": 19.42,
+  "exit_code": 0,
+  "source_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+    ".lake/packages/mathlib/Mathlib/Data/Matrix/Cartan.lean": "429fe8762957325fafce36940243524d92b51c7655d06c063afa69d9998da896",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean": "74c8ae228e460c007d34cfd2e3fc37403d9edf0d9fc3b3a30ec5cba721701685"
+  },
+  "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "attempts": [
+    {
+      "at": "2026-10-25T18:12:45.060201+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/attempt01.lean",
+      "source_sha256": "1f48e7028c6cc3bb672c23dda0ee563f80ad67691c6e13d86c0583c4145fd76c",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/attempt01.log",
+      "log_sha256": "825f837b22b4108b3824d58567b910f9c73257d12c7b6c23bbeeda3a1095f315",
+      "seconds": 52.767,
+      "exit_code": 1
+    },
+    {
+      "at": "2026-10-25T18:15:28.066398+00:00",
+      "attempt": 2,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/attempt02.lean",
+      "source_sha256": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/attempt02.log",
+      "log_sha256": "f35e99fce3a889bc6543b348c67a1ad6fb572d2235f8c1ffad8a2e3f6a7db091",
+      "seconds": 19.42,
+      "exit_code": 0
+    }
+  ],
+  "strict_guards": [
+    "pivots_pos",
+    "lower_triangular",
+    "lower_det",
+    "factorization",
+    "real_det",
+    "integer_det",
+    "integer_isUnit",
+    "positive_definite",
+    "quadratic_pos",
+    "mulVec_injective",
+    "diagonal_two",
+    "adjacent_control",
+    "orthogonal_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.E8CartanGeometry.factorization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.integer_det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.positive_definite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.quadratic_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scans_sha256": "e169eca7f1ddac279efa0edb21b177b89191df0a1578a606e57b48c90fd708d2",
+  "all_preexisting_tracked_lean_sources_unchanged": true,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "cache": "Private writable reflink of canonical978 cache; targeted incremental build. Historical replay trace paths are not current compilation locations.",
+  "limits": [
+    "Actual finite Cartan matrix geometry only; no finite-dimensional identification of Serre quotient, compact form or compact group.",
+    "Four original E8 declarations in SOConnectivity remain unchanged and are not imported.",
+    "Not a clean dependency bootstrap, independent-kernel replay, combined integration or publication."
+  ]
+}
