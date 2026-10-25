@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-25T21:47:52.707620+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-analytic-gluing-2026-10-25",
+  "fixed_head": "945f4905690175ad53d4b07a7fd2a851addbd133",
+  "base": "d2261a190c6d29a19b25af9e075931dc01698409",
+  "source": {
+    "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean": {
+      "sha256": "5df867da792ad96abbc800fd761829861f42bdc70e94de081c6c58fe99d83daa",
+      "lines": 220
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean": {
+      "sha256": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+      "lines": 178
+    }
+  },
+  "validation_sha256": "038aaa63a010406a63a8337e7659469ac3c02180b4359d20e405eef569610610",
+  "peer_review_sha256": "3e2f45ef24ae9a16d2bf676a133e30b6eacbe75bd2410d3871b4afcf7630d46f",
+  "external_peer_review_sha256": "67a40645e0fa478d46d2e39eb47874ef39f1de9882b85334f2ee026c05c834c4",
+  "raw_log_sha256": "57074a5b18e5b660e6e2fa327c8e0028388e1065d44808a296a11ce2371208b9",
+  "verification": {
+    "full_398_line_read": true,
+    "upstream_rectangle_Cauchy_Goursat_and_Morera_read": true,
+    "signature": "G",
+    "exact_origin_branch": true,
+    "clean_worktree": true,
+    "baseline_lean_files": 2254,
+    "input_hashes": 130,
+    "artifact_hashes": 6,
+    "attempts": 5,
+    "strict_guards": 27,
+    "printed_standard_only_closures": 8
+  },
+  "mathematical_review": "Rectangle subdivision earns cancellation on the actual shared real edge, then Morera gives analyticity. Actual local free-field branches match by locality on the earned coordinate-time collar. Positive variance and nonscalar controls instantiate the local algebras; no nonzero separated cross coefficient is claimed. Mismatched constant branches fail continuity as required.",
+  "verdict": "PASS",
+  "limitations": [
+    "No existing axiom removed, source edited, or statement weakened.",
+    "No nonzero separated cross coefficient or uniform HK spacelike exponential bound. The actual one-variable analytic gluing is earned.",
+    "Generic OS quotient reconstruction remains paused.",
+    "Incremental targeted wrapper build with private inherited artifacts, not clean cache-free replay.",
+    "Root owns integration, canonical full validation and publication."
+  ],
+  "batch": "Following frozen1014; not included in its build or publication."
+}
