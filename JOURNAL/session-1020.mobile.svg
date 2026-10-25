@@ -1,0 +1,53 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale=360/460 body=18 effective=14.1
+ (24,34,405,24,"Pairs can miss")
+ (24,66,405,24,"a shared rule")
+ (24,100,300,14,"STANDARD AXIOMS · FINITE MODEL")
+ (24,147,405,18,"Pointer branch S = 1")
+ (57,181,330,18,"E₁ E₂ E₃    probability")
+ (57,220,320,24,"1  1  1       ¼")
+ (57,258,320,24,"1  2  2       ¼")
+ (57,296,320,24,"2  1  2       ¼")
+ (57,334,320,24,"2  2  1       ¼")
+ (24,385,405,21,"Every pair is uniform")
+ (86,434,50,24,"11")
+ (202,434,50,24,"12")
+ (86,482,50,24,"21")
+ (202,482,50,24,"22")
+ (315,460,100,18,"each ¼")
+ (24,543,405,21,"The triple has 4 outcomes, not 8")
+ (24,582,405,19,"H(E₁,E₂,E₃) = 2 log 2")
+ (24,615,405,19,"Σ H(Eᵢ) = 3 log 2")
+ (24,672,405,18,"Every pair looks independent;")
+ (24,699,405,18,"the triple still obeys a shared rule.")
+ (24,747,405,18,"Full state: C = log 2 / 2 &gt; 0")
+ (24,781,410,14,"Exact finite broadcast criterion ↗")
+ (24,808,200,11,"SESSION 1020")
+-->
+<title id="title">Pairs can miss a shared rule</title>
+<desc id="desc">The four allowed records are uniform and have independent pairs. Their third entry is still constrained by the other two. This is the pointer-one branch of an actual finite diagonal density matrix, not a general quantum-state illustration.</desc>
+<rect width="460" height="820" rx="18" fill="#101c2b"/>
+<path d="M24 117H436M24 356H436M24 514H436M24 637H436M24 718H436" stroke="#3c526c"/>
+<g font-family="sans-serif" fill="#eef5fd">
+<text x="24" y="34" font-size="24">Pairs can miss</text><text x="24" y="66" font-size="24">a shared rule</text>
+<text x="24" y="100" font-size="14" fill="#9de0ca">STANDARD AXIOMS · FINITE MODEL</text>
+<text x="24" y="147" font-size="18" fill="#c7d7e9">Pointer branch S = 1</text>
+<text x="57" y="181" font-size="18" fill="#c7d7e9">E₁ E₂ E₃    probability</text>
+<g font-family="monospace" font-size="24" fill="#9de0ca">
+<text x="57" y="220">1  1  1       ¼</text><text x="57" y="258">1  2  2       ¼</text>
+<text x="57" y="296">2  1  2       ¼</text><text x="57" y="334">2  2  1       ¼</text>
+</g>
+<text x="24" y="385" font-size="21">Every pair is uniform</text>
+<path d="M66 403H273V498H66Z M171 403V498 M66 451H273" fill="#1d3d4d" stroke="#8bbdbd"/>
+<text x="86" y="434" font-size="24">11</text><text x="202" y="434" font-size="24">12</text>
+<text x="86" y="482" font-size="24">21</text><text x="202" y="482" font-size="24">22</text>
+<text x="315" y="460" font-size="18" fill="#9de0ca">each ¼</text>
+<text x="24" y="543" font-size="21" fill="#f4c782">The triple has 4 outcomes, not 8</text>
+<text x="24" y="582" font-size="19">H(E₁,E₂,E₃) = 2 log 2</text>
+<text x="24" y="615" font-size="19">Σ H(Eᵢ) = 3 log 2</text>
+<text x="24" y="672" font-size="18" data-principle="true">Every pair looks independent;</text>
+<text x="24" y="699" font-size="18">the triple still obeys a shared rule.</text>
+<text x="24" y="747" font-size="18" fill="#f4c782">Full state: C = log 2 / 2 &gt; 0</text>
+<text x="24" y="781" font-size="14" fill="#8fb4ff" data-lean-file="PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean" data-lean-line="353" style="cursor:pointer" text-decoration="underline">Exact finite broadcast criterion ↗</text>
+<text x="24" y="808" font-size="11" fill="#a3b4cb">SESSION 1020</text>
+</g></svg>
