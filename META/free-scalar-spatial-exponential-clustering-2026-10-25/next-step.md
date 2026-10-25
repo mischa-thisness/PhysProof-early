@@ -1,0 +1,7 @@
+# Read-only next-step candidate
+
+A useful successor would extend the spatial-translation estimate from the unit box to arbitrary fixed bounded spacetime regions O and V. Choose a common positive coordinate radius R containing both regions. For translation by L in the first spatial coordinate, |t| < L - 4R and L > 4R give the same strict Lorentz-square argument. Actual isotony and covariance then yield the original operator-norm prefactor multiplied by exp((2*pi*m)*4R), uniformly in L, and convergence to zero for every fixed pair of bounded local observables.
+
+This would earn a quantified bounded-region spatial-clustering endpoint without assuming a time collar. It still would not prove the existing all-pairs invariant-distance HK predicate: its arbitrary-pair premise need not supply the coordinate collar, and a single Lorentz transformation for an entire pair of regions requires separate geometry. Any attempt to close that original interface must explicitly address that gap rather than changing the interface or reusing the coordinate estimate under a stronger name.
+
+Positive control can reuse the present actual C in the unit box; translation preserves its positive variance and the star correlation remains nonzero at zero. The inherited rational countercontrol should remain visible. Further all-direction or general Lorentz-frame statements require their own exact scope, base and claim. No successor files have been written, and generic OS reconstruction stays paused.
