@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T11:58:46.980541",
+  "generated": "2026-10-25T12:54:55.924236",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -11422,6 +11422,22 @@
         "confidence": 72,
         "breaks": "The slips capture redundant, distinguishable records and the discord-above-zero floor, but hide that discord is built from von Neumann entropy plus a supremum over measurements, and that the SBS\u2194QD equivalence's converse is only an axiom, not proved here.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"40\" r=\"5\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"37\" y1=\"37\" x2=\"17\" y2=\"18\" stroke=\"var(--text2)\"/>\n  <line x1=\"43\" y1=\"37\" x2=\"62\" y2=\"18\" stroke=\"var(--text2)\"/>\n  <line x1=\"44\" y1=\"42\" x2=\"62\" y2=\"56\" stroke=\"var(--text2)\"/>\n  <rect x=\"6\" y=\"10\" width=\"16\" height=\"11\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"54\" y=\"10\" width=\"16\" height=\"11\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <rect x=\"54\" y=\"52\" width=\"16\" height=\"11\" rx=\"1.5\" stroke=\"var(--text2)\"/>\n  <line x1=\"9\" y1=\"15.5\" x2=\"19\" y2=\"15.5\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"57\" y1=\"15.5\" x2=\"67\" y2=\"15.5\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"57\" y1=\"57.5\" x2=\"67\" y2=\"57.5\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"8\" y1=\"70\" x2=\"24\" y2=\"70\" stroke=\"var(--green)\"/>\n  <line x1=\"16\" y1=\"70\" x2=\"16\" y2=\"56\" stroke=\"var(--amber)\" stroke-width=\"2.2\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean": {
+      "plain": {
+        "text": "After fixing the system value, no information shared across all three records\nmeans their actual joint state is the product of the three local states.\nDistinct system values must also leave distinguishable records. We prove both\nconditions exactly for diagonal finite states, including zero-weight branches.\n\nor prove an approximation rate. The old opaque proposition remains unchanged.",
+        "confidence": 98,
+        "breaks": "This does not optimize pointer bases, cover arbitrary noncommuting states,",
+        "svg": null
+      }
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean": {
+      "plain": {
+        "text": "Each of three records reveals the same system bit. Every pair looks independent\nonce that bit is known, but a parity rule still links all three records together.\nThe formal example uses actual finite quantum states and actual measurements.\n\noptimize over all SBS states or bases, or give meaning to an opaque proposition.",
+        "confidence": 98,
+        "breaks": "This is a displayed diagonal model and product reference. It does not",
+        "svg": null
       }
     },
     "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean": {
@@ -25390,7 +25406,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 547,
+    "files_with_plain": 549,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,

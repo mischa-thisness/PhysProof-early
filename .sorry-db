@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T11:59:02.908279",
+  "generated": "2026-10-25T12:55:13.545499",
   "stats": {
     "total": 9,
     "open": 8,
@@ -51058,6 +51058,46 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "id": "qd_spectrum_broadcast_diagonal_criterion",
+      "label": "Full Diagonal Independence Characterizes Fixed-Pointer SBS",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [
+        "qd_spectrum_broadcast"
+      ],
+      "blockedBy": [
+        "qd_spectrum_broadcast_independence_boundary"
+      ],
+      "desc": "Zero full conditional correlation earns actual product blocks, with orthogonal active records.",
+      "relevance": "Supplies a content-bearing exact finite diagonal SBS criterion for specification review.",
+      "diffRationale": "Support-sensitive Gibbs equality connects spectral entropy to actual matrix products.",
+      "ref": "Feller et al. (2021); Le and Olaya-Castro reply (2021)",
+      "url": "https://arxiv.org/abs/2101.09186",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "id": "qd_spectrum_broadcast_independence_boundary",
+      "label": "Pairwise Records Do Not Force Joint Independence",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [
+        "qd_spectrum_broadcast"
+      ],
+      "blockedBy": [],
+      "desc": "Perfect local records and independent conditional pairs coexist with a correlated triple.",
+      "relevance": "Makes the corrected joint-independence condition explicit for a future SBS specification.",
+      "diffRationale": "Partial traces, Born probabilities, entropy and distance use one actual joint state.",
+      "ref": "Feller et al. (2021); Le and Olaya-Castro reply (2021)",
+      "url": "https://arxiv.org/abs/2101.09186",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

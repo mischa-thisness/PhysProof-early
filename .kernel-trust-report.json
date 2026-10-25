@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T17:11:17.970766+00:00",
+  "generated": "2026-10-25T18:07:11.261570+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1559,6 +1559,7 @@
     "PhysProof.Algebra.LieGroup.EuclideanSpinCompact": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinConnected": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinCovering": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinNSS": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinSimple": "kernel-pure",
@@ -1592,9 +1593,12 @@
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration": "kernel-pure",
     "PhysProof.Algebra.LieGroup.UnitarySphereSection": "kernel-pure",
@@ -1937,6 +1941,7 @@
     "PhysProof.Foundations.Metatheory.HonestGaps": "kernel-pure",
     "PhysProof.Foundations.Metatheory.LanguageOfThought": "compiler-trusted-transitive",
     "PhysProof.Foundations.Metatheory.Lean4LeanAdapter": "kernel-pure",
+    "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary": "kernel-pure",
     "PhysProof.Foundations.Metatheory.LiveImportHollow": "kernel-pure",
     "PhysProof.Foundations.Metatheory.PvsNPCompiled": "kernel-pure",
     "PhysProof.Foundations.Metatheory.RevElephantTaxonomy": "kernel-pure",
@@ -2230,8 +2235,11 @@
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw": "kernel-pure",
@@ -2243,8 +2251,12 @@
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.SegalFieldBounds": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization": "kernel-pure",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": "kernel-pure",
@@ -2520,9 +2532,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 966,
-    "modules": 966,
-    "import_edges": 2106,
+    "files_scanned": 978,
+    "modules": 978,
+    "import_edges": 2124,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2541,14 +2553,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 883,
+      "kernel-pure": 895,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 91.4,
+      "kernel-pure": 91.5,
       "compiler-trusted-direct": 0.6,
-      "compiler-trusted-transitive": 8.0
+      "compiler-trusted-transitive": 7.9
     },
     "headline_anchors": 19,
     "headline_direct": 0,

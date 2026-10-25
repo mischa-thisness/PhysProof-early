@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-25T12:04:39-06:00 -->
+<!-- Last updated: 2026-10-25T13:00:59-06:00 -->
 
 ## Current Project State
 
@@ -50,14 +50,14 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1019 sessions
+       1020 sessions
 
 ### Next Priority
-From `JOURNAL/session-1019.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1020.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Publish the frozen 978 source. The quantum-independence witness has passed fixed-submission review outside this release: actual local measurements and pair products coexist with a nonproduct triple and positive multipartite conditional correlation. The exact GUT compatibility witness and the concrete vacuum functional on the generated global algebra are separate successor work. Then prioritize actual vacuum cyclicity and spectral positivity over further packaging of weak interface fields. Preserve the original specifications until their review conditions are met.
+Publish and verify the frozen 984 source. Then integrate the separately reviewed Spin isometries, global cyclicity and finite broadcast approximation with the next exact block-kernel and translation-spectrum constructions after their fixed-submission reviews. The translation comparison must identify the actual public evolution with the joint spectral measure, including the `2π` normalization, before claiming its positive-energy support or gap. Continue E8 through explicit root geometry rather than assuming a dimension theorem exists.
 
 - …(truncated — see the journal)
 
-No open decision is recorded for session 1019 in `JOURNAL/continuity/`.
+No open decision is recorded for session 1020 in `JOURNAL/continuity/`.
 55 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
