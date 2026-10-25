@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T14:54:58.343926",
+  "generated": "2026-10-25T16:04:21.918125",
   "stats": {
     "total": 9,
     "open": 8,
@@ -51195,6 +51195,46 @@
       "diffRationale": "Partial traces, Born probabilities, entropy and distance use one actual joint state.",
       "ref": "Feller et al. (2021); Le and Olaya-Castro reply (2021)",
       "url": "https://arxiv.org/abs/2101.09186",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "body": "# Quantum square-root approximation\n\nThe bound here is `sqrt C`, in natural-log units and the half-trace-norm\nconvention. The sharper quantum Pinsker bound `sqrt (C / 2)` is not claimed.\nThe original opaque Quantum Darwinism predicates remain unchanged.",
+      "id": "spectrum_broadcast_quantum_approximation",
+      "label": "Quantum square-root approximation",
+      "phase": 6,
+      "difficulty": "very-hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectrum_broadcast_quantum_criterion"
+      ],
+      "desc": "Actual quantum cq product reference and a dimension-free square-root correlation bound.",
+      "relevance": "Quantitative SBS with arbitrary quantum conditional states and singular supports.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "body": "# Quantum entropy and actual products\n\nThe original opaque Quantum Darwinism interfaces remain unchanged. The proofs\nhere use actual finite density matrices and retain zero eigenvalues explicitly.\nNeither admitted quantum DPI nor joint convexity is used.",
+      "id": "spectrum_broadcast_quantum_criterion",
+      "label": "Quantum entropy and product criterion",
+      "phase": 6,
+      "difficulty": "very-hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_quantum_record_nondisturbance"
+      ],
+      "desc": "Actual quantum relative entropy, marginal products and fixed-pointer SBS.",
+      "relevance": "Earns independence from entropy equality with singular supports retained.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
