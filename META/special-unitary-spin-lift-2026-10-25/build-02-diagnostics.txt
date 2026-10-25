@@ -1,0 +1,11 @@
+ℹ [8307/8307] Built PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift (7.5s)
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:159:0: PhysProof.SpecialUnitarySpinLift.spinLift (n : ℕ) : SU n →* Spin (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:160:0: PhysProof.SpecialUnitarySpinLift.spinLift_projection (n : ℕ) :
+  (toSpecialOrthogonal (n * 2)).comp (spinLift n) = realification n
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:182:0: 'PhysProof.SpecialUnitarySpinLift.spinLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:183:0: 'PhysProof.SpecialUnitarySpinLift.spinLift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:184:0: 'PhysProof.SpecialUnitarySpinLift.continuous_spinLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:185:0: 'PhysProof.SpecialUnitarySpinLift.spinLift_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:186:0: 'PhysProof.SpecialUnitarySpinLift.su5_sign_kernel_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:187:0: 'PhysProof.SpecialUnitarySpinLift.su5_phase_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8307 jobs).

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-spin-lift-2026-10-25",
+  "agent": "Codex special unitary Spin lift worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T17:33:25.814103+00:00",
+  "base": "6c460319a2b15ebf0fddf8f7cfa59faccee49d5a",
+  "base_reason": "Explicit coordinator-reviewed local-path-connectedness predecessor completes the hypotheses for the actual pointed covering lift. Fixed realification, covering and native SU simple connectivity remain unchanged.",
+  "dependency": "special-unitary-loc-path-connected-2026-10-25",
+  "branch": "codex/special-unitary-spin-lift-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/special-unitary-spin-lift/PhysProof",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "sha256": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+    "lines": 189
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2244,
+    "existing_PhysProof_lean_files": 931,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/baseline.json",
+    "baseline_sha256": "6e934e05c38ec11512676b9aab46db88a9f7211224ef95bd531b1c62402205ad",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+      "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean": "f600298f899b4b2d58ed5b2ee47e4f2f0d963400ef2fe8ad6c45b9f155709a9a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+      "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "PhysProof/Topology/TwoChartSimplyConnected.lean": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.CompactSimple",
+    "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinCovering",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+    "PhysProof.Algebra.LieGroup.SOConnectivity",
+    "PhysProof.Algebra.LieGroup.SU2Sphere",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Geometry.FiberBundle.Connection",
+    "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+    "PhysProof.Linter",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertNotAxiom",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "closure_limit": "Acyclic closure excludes GUT modules. Covering imports the fixed SOConnectivity environment with unrelated axioms; named strict guards certify standard-only proof dependencies for all claimed results. No ambient-environment purity claim.",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex special unitary Spin lift worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-spin-lift-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "cache": "Private writable cp -a --reflink=always copy of fixed local-path cache; distinct artifact inode and resolved-private-path checks passed. Cached replay traces retain producer paths; final compiler uses this private worktree."
+  },
+  "worktree_setup": {
+    "managed_operation": "e973351d-fc45-4fb1-afc0-36dbd15da307",
+    "result": "completed; registered",
+    "path": "/home/mischa/.codex/worktrees/special-unitary-spin-lift/PhysProof",
+    "base": "6c460319a2b15ebf0fddf8f7cfa59faccee49d5a",
+    "cache_source": "/home/mischa/.codex/worktrees/special-unitary-loc-path-connected/PhysProof/.lake"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
+    "attempt": 2,
+    "exit_code": 0,
+    "jobs": 8307,
+    "leaf_seconds": 7.5,
+    "leaf_warnings": [],
+    "inherited_warning_count": 465,
+    "pure_kernel_guards": [
+      "native_simplyConnected",
+      "existsUnique_pointedLift",
+      "pointedLift",
+      "pointedLift_mul",
+      "spinLift",
+      "spinLift_projection",
+      "continuous_spinLift",
+      "spinLift_injective",
+      "spinLift_unique",
+      "spinLift_vectorAction",
+      "rank_zero_control",
+      "rank_one_control",
+      "minusOne_not_mem_range",
+      "su5_phase_nonidentity",
+      "su5_phase_vectorAction",
+      "su5_halfTurn_nonidentity",
+      "su5_halfTurn_vectorAction",
+      "su5_sign_kernel_control"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.SpecialUnitarySpinLift.spinLift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitarySpinLift.spinLift_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitarySpinLift.continuous_spinLift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitarySpinLift.spinLift_vectorAction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitarySpinLift.su5_sign_kernel_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitarySpinLift.su5_phase_vectorAction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.source",
+    "source_snapshot_sha256": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+    "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.log",
+    "full_log_sha256": "933b8bfe6c1603da48a4e1848ac8a100071a835f05208af9ffd47e5c2c6828db",
+    "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.console",
+    "console_sha256": "933b8bfe6c1603da48a4e1848ac8a100071a835f05208af9ffd47e5c2c6828db",
+    "diagnostics_path": "META/special-unitary-spin-lift-2026-10-25/build-02-diagnostics.txt",
+    "diagnostics_sha256": "3a10e94b378a9dafc521b7521c7798fdbbb46588bc6adb42292d096a2451b4f1"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "explanation": "General pointed lift, homomorphism, injectivity, continuity, vector action and sign-kernel controls passed. Two concrete SU5 vector-action rewrites needed explicit n=5 to match dimension10.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-01.source",
+      "source_snapshot_sha256": "19cb3d51a3d6b490c6630bf8493b6208c73766b84253551680d0b21d45ad755f",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-01.log",
+      "full_log_sha256": "e5c45112b2ee7dfbaf93a6e6415a7e6b81e2468ff1c5e45a28402cc293b70c04",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-01.console",
+      "console_sha256": "e5c45112b2ee7dfbaf93a6e6415a7e6b81e2468ff1c5e45a28402cc293b70c04",
+      "diagnostics_path": "META/special-unitary-spin-lift-2026-10-25/build-01-diagnostics.txt",
+      "diagnostics_sha256": "d229c3d3d7ce7cb14a470d6879dfc403da49ed60b88bfb7de97c0a4194254ceb"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "explanation": "Explicit rank supplied to those two rewrites; all declarations and controls passed. No statement changes.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.source",
+      "source_snapshot_sha256": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.log",
+      "full_log_sha256": "933b8bfe6c1603da48a4e1848ac8a100071a835f05208af9ffd47e5c2c6828db",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.console",
+      "console_sha256": "933b8bfe6c1603da48a4e1848ac8a100071a835f05208af9ffd47e5c2c6828db",
+      "diagnostics_path": "META/special-unitary-spin-lift-2026-10-25/build-02-diagnostics.txt",
+      "diagnostics_sha256": "3a10e94b378a9dafc521b7521c7798fdbbb46588bc6adb42292d096a2451b4f1"
+    }
+  ],
+  "scoped_scans": [
+    {
+      "scanner": "conditional-form",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-conditional-form.log",
+      "log_sha256": "304374474ce89360fdd597edb3f6ea2481cf1b6fb9240c9f51329672f5e67629",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "axiom-discharge",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-axiom-discharge.log",
+      "log_sha256": "21e069f550b6e1c133a9f781a23fd3d1362d44b8e3f95eeaffd1d77a9cd1f37e",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-exfalso-vacuous.log",
+      "log_sha256": "9f9e604b451cee41e73f648c9631765ffa97dbba4acb7b162ff38c04d61cc33e",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-vacuous.log",
+      "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "construction-tautology",
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-construction-tautology.log",
+      "log_sha256": "e4620cf4c5be0880a02b786aa492c8907f31b5cfbdab5e1a71965f3a2e3e31ac",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "degenerate-witness",
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-degenerate-witness.log",
+      "log_sha256": "074fd731e417b13e5df2df7d3122337952d1a011bef9680fd73e90cddf61be60",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "conclusion-defeq-axiom",
+      "command": [
+        "python3",
+        "scripts/detect-conclusion-defeq-axiom.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--summary"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-conclusion-defeq-axiom.log",
+      "log_sha256": "f4b437e43aba0e3bce2f0e105bd274b748e84e30280cb766a1baaaf6b63ee567",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "orphan-premise",
+      "command": [
+        "python3",
+        "scripts/detect-orphan-premise.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-orphan-premise.log",
+      "log_sha256": "3af304bc9a10e9e90e3f46c9733d42e62df738afe133bc0eb39b89224980e441",
+      "reported_findings": 0
+    }
+  ],
+  "scanner_limits": "Exact one-file corpus. Degenerate-witness has registry_missing=true and sorry_db_loaded=false; orphan-premise records four external symbols. All eight scanners report zero scoped findings.",
+  "controls": [
+    "Rank0 singleton SU0 maps to identity in actual Spin0",
+    "Rank1 singleton SU1 maps to identity in Spin2",
+    "For any actual coordinate i:Fin(n*2), scalar minusOne i is outside the inclusion range",
+    "SU5 phase and its squared half-turn remain nonidentity and have the prescribed actual Clifford vector action",
+    "Spin10 scalar minus-one is a nonidentity vector-action kernel element but is outside the SU5 inclusion image"
+  ],
+  "scope": "Targeted local wrapper with reused dependency artifacts; not independent clean replay, full integration build, canonical landing or publication. No predecessor, original axiom, catalogue or root import changed. Actual faithful SU(n) to Spin(2n) homomorphism earned; GUT public-name retirement and compatibility with the retained SM/PS diagram remain separately reviewed work."
+}
