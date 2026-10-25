@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-diagonal-criterion-2026-10-25",
+  "author": "Codex diagonal SBS criterion worker",
+  "session": 1015,
+  "base_commit": "d2d308b4692166a874ab3b883bb35130e54bff93",
+  "base_reason": "Explicitly reviewed predecessor supplies the actual finite states, partial traces and independence boundary; original and foreign-owned sources preserved.",
+  "dependency_tasks": [
+    "spectrum-broadcast-independence-boundary-2026-10-25"
+  ],
+  "branch": "codex/spectrum-broadcast-diagonal-criterion-2026-10-25",
+  "validated_at": "2026-10-25T18:12:29.443822+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+  "source_sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+  "source_git_blob": "28b671909ff87631d6a67882c423f3fb8de041fc",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "command": "env PHYSPROOF_AGENT='Codex diagonal SBS criterion worker' PHYSPROOF_INVESTIGATION_ID=spectrum-broadcast-diagonal-criterion-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
+  "exit_code": 0,
+  "jobs": 8321,
+  "new_module_seconds": 19.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "gibbs_slack_support",
+    "kl_nonneg_support",
+    "kl_zero_iff_support",
+    "crossEntropy_eq_add_kl_support",
+    "marginalProduct_support",
+    "crossEntropy_marginalProduct",
+    "diagonal_correlation_eq_kl",
+    "diagonal_totalCorrelation_nonneg",
+    "diagonal_totalCorrelation_eq_zero_iff",
+    "conditionalCorrelation_nonneg",
+    "conditionalCorrelation_zero_iff",
+    "cq_blocks",
+    "cq_product_blocks_iff",
+    "diagonal_sbs_iff",
+    "parity_conditionalCorrelation_pos",
+    "reference_sbs",
+    "parity_not_sbs",
+    "zero_weight_control",
+    "indistinguishable_active_control",
+    "positive_reference_control",
+    "kl_support_essential"
+  ],
+  "printed_axioms": {
+    "kl_zero_iff_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "marginalProduct_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagonal_correlation_eq_kl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagonal_totalCorrelation_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditionalCorrelation_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagonal_sbs_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_reference_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_not_sbs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_weight_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "indistinguishable_active_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kl_support_essential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-01.log",
+      "log_sha256": "dc62c3584caa31ea91961dbf3fd05372e159df9455ece9182d21e6a31c0110dc",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-01.lean",
+      "source_sha256": "4faa610668a380ebbcb1fbbd9ff6ec4df67ca3666f7e1bd3daf73cc088efe3db",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:71:8: 'simp [hp] at he' is a flexible tactic modifying 'he'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:103:19: Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:97:0: `mass_le_push` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:108:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.push_expectation`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:107:0: `push_expectation` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:140:23: invalid `\u25b8` notation, failed to compute motive for the substitution",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:142:25: invalid `\u25b8` notation, failed to compute motive for the substitution",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:143:25: invalid `\u25b8` notation, failed to compute motive for the substitution",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:177:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:223:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.marginalProduct_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:224:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:225:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-02.log",
+      "log_sha256": "83678727edb46b00038d14fab6743c7e987ba398435ed6b49c12fb134b0098ff",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-02.lean",
+      "source_sha256": "b64a39d8dfb4e07f69573168e274373325ccb6ec7f9806391be021f91083cda0",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:97:76: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:109:62: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:158:64: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:181:37: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:227:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:228:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-03.log",
+      "log_sha256": "f9a8f52e543c1673f5deecf407f3e752be692d615ddcf3f9a5503b15ed5ffa2f",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-03.lean",
+      "source_sha256": "da07d892c9ade4c9e410952ecf384862373f0a47ebc222f6eeadf0686ccbea5a",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:158:64: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:181:37: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:231:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.conditionalCorrelation_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:231:0: `conditionalCorrelation_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:237:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.conditionalCorrelation_zero_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:236:0: `conditionalCorrelation_zero_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:357:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:358:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:359:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.conditionalCorrelation_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:361:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_sbs_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-04.log",
+      "log_sha256": "4fff5067f979a01f7c5db299dc7e2444837d89563c53d61a4f2e6f3258315b0c",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-04.lean",
+      "source_sha256": "ae19549f2293357a4c51a1090ab561cdc2273862280ce7becc5a0601f58810cc",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:183:2: No goals to be solved"
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-05.log",
+      "log_sha256": "185b054a18de405145c29c4ffd8dcfd8b2e6a7c3ec288bb78fc9f479d9340e4a",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-05.lean",
+      "source_sha256": "175b95e950abe021ae709f7f1548e580aef37992584dffe2786ed8ee6563f19f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:365:2: No goals to be solved",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:374:2: `simp` made no progress",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:413:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:459:81: unexpected token ':'; expected ')'",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:485:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.parity_conditionalCorrelation_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:486:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.reference_sbs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:487:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.parity_not_sbs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:488:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.zero_weight_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:489:19: Unknown constant `indistinguishable_active_control`"
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-06.log",
+      "log_sha256": "54db3b11a9ea7cf3d681de2109dc8aa678d1780c4fed7c7a0f2637daa4e36a1b",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-06.lean",
+      "source_sha256": "d4e8d5bc9fd0d578658646a2c3410aa9f4af7f5462acf7303fac1c5765fad2c8",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:471:55: This simp argument is unused:"
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/build-07.log",
+      "log_sha256": "693640eda48284d1e831fbc188fbd615cdd1c07ebcdc15c7bd7eea230ff0bbe2",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/attempt-sources/build-07.lean",
+      "source_sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+  "honesty_findings": {
+    "blocking": 0,
+    "conjunct_dependence_weak_advisories": 2
+  },
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "96f06783b95ebd54683d24e98027035b8de25c80fd6dc17bd022c75eccbc37ea",
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay unrelated admitted-declaration warnings; all named endpoints have standard-only actual closures.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Exact criterion covers finite diagonal conditional states on three fragments in the fixed pointer basis; no arbitrary-basis optimization or general noncommuting-state equivalence.",
+    "No optimized quantum-discord characterization or general quantitative approximation theorem is asserted.",
+    "The original StrongQDImpliesApproxSBS opaque proposition and every foreign definition remain unchanged; zero original axioms retired."
+  ]
+}
