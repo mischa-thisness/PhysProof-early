@@ -1,0 +1,45 @@
+{
+  "definition": "QuantumInfo qRelativeEnt is SandwichedRelRentropy at alpha=1. Its ENNReal.ofNNReal constructor embeds the general sandwichedRelRentropy_nonneg proof. The strict dependency traversal retains all branches of that proof, including alpha<1.",
+  "actual_compiled_axioms": {
+    "qRelativeEnt": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "qRelativeEnt_ker": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "qRelEntropy_self": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-06.log",
+  "raw_log_sha256": "82b543463c50e162925c56df05a700be2f5e8353b5fdb39ce9527ee883f98203",
+  "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-06.lean",
+  "source_snapshot_sha256": "0aa01274ef5aa73302cccf21d1487be089fc5fdbf3452eaae55b9fe64e048097",
+  "source_audited_route": [
+    "qRelativeEnt",
+    "SandwichedRelRentropy",
+    "sandwichedRelRentropy_nonneg",
+    "sandwiched_trace_of_lt_1",
+    "HermitianMat.trace_rpow_conj_le",
+    "schattenNorm_mul_le",
+    "singular-value majorization",
+    "exists_sorting_equiv swap sorry",
+    "exists_subset_prod_eq_sorted_prod swap sorry"
+  ],
+  "source_files": {
+    ".lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/Relative.lean": "db3c477a0219cb9b9238a0e749de79da3bfecac093e43257d122e173a17de23d",
+    ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Schatten.lean": "20941ea88fa6137eaf29afc2180d1766a0f49476f4326a73b828c0d3a0c3a525",
+    ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/Majorization.lean": "338c8b68697acf70e125b2d538e7e2e0d046a62486192fae18ed375f3466e886"
+  },
+  "new_definition": "umegakiEntropy rho sigma = if ker(sigma) <= ker(rho) then ENNReal.ofReal Tr[rho(log rho-log sigma)] else infinity. Nonnegativity is proved independently by actual normalized spectral couplings and support-safe finite KL. No admitted legacy equality bridge is exported.",
+  "semantic_boundary": "The exact supported trace and support mismatch infinity agree by definition-level mathematical comparison; this is not a strict Lean equality bridge to the admission-bearing upstream definition. Existing function and opaque original axioms remain unchanged."
+}

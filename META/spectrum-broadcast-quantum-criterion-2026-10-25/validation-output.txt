@@ -1,0 +1,46 @@
+[8326/8326] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion (11s)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:755:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mixed_noncommuting_entropy_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:756:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.three_mixed_sbs_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:757:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_exact_mutualInfo_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:758:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:759:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:760:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.identical_active_obstruction_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:761:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.singular_support_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:763:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.totalCorrelation_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:764:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff_perfect_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:766:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.umegakiEntropy_eq_zero_iff.{u_1} {d : Type u_1} [Fintype d]
+  [DecidableEq d] (ρ σ : MState d) : umegakiEntropy ρ σ = 0 ↔ ρ = σ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:767:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mutualInfo_zero_iff_product.{u_2, u_3} {a : Type u_2}
+  {b : Type u_3} [Fintype a] [Fintype b] [DecidableEq a] [DecidableEq b] (ρ : MState (a × b)) :
+  qMutualInfo ρ = 0 ↔ ρ = ρ.traceRight ⊗ᴹ ρ.traceLeft
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:768:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:769:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.umegakiEntropy_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:770:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.marginal_product_kernel_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:771:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mutualInfo_zero_iff_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8326 jobs).
