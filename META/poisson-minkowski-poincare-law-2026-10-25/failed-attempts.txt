@@ -1,0 +1,66 @@
+Build 01: exact source/log hashes in validation.json
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:197:77: unsolved goals
+x : Spacetime
+⊢ WithLp.toLp 2 1.1 + WithLp.toLp 2 ((↑1.2).mulVec x.ofLp) = x
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:198:29: This simp argument is unused:
+  RestrictedLorentzGroup.one_val
+
+Hint: Omit it from the simp argument list.
+  simp [poincarePoint_apply,̵ ̵R̵e̵s̵t̵r̵i̵c̵t̵e̵d̵L̵o̵r̵e̵n̵t̵z̵G̵r̵o̵u̵p̵.̵o̵n̵e̵_̵v̵a̵l̵]
+
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:198:29: This simp argument is unused:
+  RestrictedLorentzGroup.one_val
+
+Hint: Omit it from the simp argument list.
+  simp [poincarePoint_apply,̵ ̵R̵e̵s̵t̵r̵i̵c̵t̵e̵d̵L̵o̵r̵e̵n̵t̵z̵G̵r̵o̵u̵p̵.̵o̵n̵e̵_̵v̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:206:21: This simp argument is unused:
+  WithLp.ofLp_toLp
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:206:21: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [poincarePoint_apply, lorentzEuclidean_apply, WithLp.toLp_add,
+  ̵  ̵ ̵ ̵WithLp.ofLp_add,
+  ̲ W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵t̵o̵L̵p̵,̵  ̲ ̲lorentzAction,
+  ̵  ̵ ̵ ̵RestrictedLorentzGroup.mul_val, Matrix.mulVec_add, Matrix.mulVec_mulVec,
+  ̲  ̲ ̲ ̲add_assoc]
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:246:71: unsolved goals
+x : Spacetime
+⊢ WithLp.toLp 2 1.1 + WithLp.toLp 2 ((↑1.2).mulVec x.ofLp) = x
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw
+error: build failed
+
+Build 02: exact source/log hashes in validation.json
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:247:71: unsolved goals
+x : Spacetime
+⊢ WithLp.toLp 2 1.1 + WithLp.toLp 2 ((↑1.2).mulVec x.ofLp) = x
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:282:38: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [lorentzEuclidean_symm_apply, poincareInverseCoordinate,
+  ̵  ̵ ̵ ̵WithLp.ofLp_add,
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean:282:38: This simp argument is unused:
+  WithLp.ofLp_toLp
+
+Hint: Omit it from the simp argument list.
+  simp only [lorentzEuclidean_symm_apply, poincareInverseCoordinate,
+  ̵  ̵ ̵ ̵WithLp.ofLp_add,
+  ̲  ̲ ̲ ̲WithLp.ofLp_neg, W̵i̵t̵h̵L̵p̵.̵o̵f̵L̵p̵_̵t̵o̵L̵p̵,̵ ̵sub_eq_add_neg, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+Build03 passed. Build04 recompiles the final comment-only disclosure change.
