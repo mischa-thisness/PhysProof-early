@@ -674,7 +674,13 @@ EXTRA_WORKERS_FAILED=""
 for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
     [ -n "$EXTRA_WORKER" ] || continue
     echo "-> Deploying the same bundle to extra Worker $EXTRA_WORKER..."
-    EXTRA_RESPONSE=$(curl -s ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
+    # The `|| ...` after the command substitution is load-bearing: under
+    # `set -e` a curl transport failure (exit 7/28/56/92; the s902 comment above
+    # documents 56/92 on this very upload from the Mac satellite) would otherwise
+    # abort the script here, after the primary Worker is live and before the KV
+    # data sync and the verification layers. A transport failure must take the
+    # warning branch below like an HTTP-level failure does.
+    EXTRA_RESPONSE=$(curl -sS ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
         "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${EXTRA_WORKER}" \
         -H @"$CF_HEADERS_FILE" \
         -F "metadata=@-;type=application/json;filename=metadata.json" <<EXTRA_METADATA \
@@ -691,7 +697,7 @@ for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
   "compatibility_date": "2025-12-01"
 }
 EXTRA_METADATA
-)
+) || EXTRA_RESPONSE="{\"success\":false,\"errors\":[{\"message\":\"curl exit $?\"}]}"
     if echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
         echo "   ✅ $EXTRA_WORKER updated"
     else
@@ -857,13 +863,15 @@ fi
 # does not flip PROD_OK: a stale index is not a broken site.
 echo "-> Rebuilding the live search index..."
 SEARCH_INDEX_OK=true
-if python3 "$PROJECT_DIR/scripts/build-search-index.py" > /tmp/search-index-deploy.log 2>&1; then
-    grep -E 'Total chunks|Index built' /tmp/search-index-deploy.log | sed 's/^/   /' | tail -3
+SEARCH_INDEX_LOG=$(umask 077 && mktemp /tmp/search-index-deploy-XXXXXX)
+if python3 "$PROJECT_DIR/scripts/build-search-index.py" > "$SEARCH_INDEX_LOG" 2>&1; then
+    { grep -E 'Total chunks|Index built' "$SEARCH_INDEX_LOG" | sed 's/^/   /' | tail -3; } || true
 else
     SEARCH_INDEX_OK=false
     echo "  ⚠ search index rebuild failed (live index unchanged):"
-    tail -n 3 /tmp/search-index-deploy.log | sed 's/^/     /'
+    tail -n 3 "$SEARCH_INDEX_LOG" | sed 's/^/     /'
 fi
+rm -f "$SEARCH_INDEX_LOG"
 
 # ── Post-deploy verification (4 layers) ──
 #
@@ -1060,18 +1068,17 @@ for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:x
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
 done
-# Argon client on the primary host, and on every extra Worker that was updated
-# above: the shell must answer 200 and carry the sanitizer library tag, since
-# the stale second service served a bundle without it (2026-10-25). Reported,
-# not gating: the extra hostnames are optional infrastructure.
-for ARGON_PROBE_HOST in "https://${DOMAIN}" ${EXTRA_WORKERS_FAILED:+} ; do
-    ARGON_PROBE_BODY=$(curl -s --max-time 20 "${ARGON_PROBE_HOST}/argon" 2>/dev/null || echo "")
-    if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
-        echo "  ✅ Layer 4 (API): ${ARGON_PROBE_HOST}/argon → Argon shell with sanitizer tag"
-    else
-        echo "  ⚠ Layer 4 (API): ${ARGON_PROBE_HOST}/argon → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing"
-    fi
-done
+# Argon client on the primary host (/argon), then the root of every extra
+# Worker updated above: each must answer 200 with the Argon shell and the
+# sanitizer library tag, since the stale second service served a bundle without
+# it (2026-10-25). Reported, not gating: the extra hostnames are optional
+# infrastructure whose routing lives outside this script.
+ARGON_PROBE_BODY=$(curl -s --max-time 20 "https://${DOMAIN}/argon" 2>/dev/null || echo "")
+if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
+    echo "  ✅ Layer 4 (API): https://${DOMAIN}/argon → Argon shell with sanitizer tag"
+else
+    echo "  ⚠ Layer 4 (API): https://${DOMAIN}/argon → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing"
+fi
 for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
     [ -n "$EXTRA_WORKER" ] || continue
     case " $EXTRA_WORKERS_FAILED " in *" $EXTRA_WORKER "*) continue ;; esac

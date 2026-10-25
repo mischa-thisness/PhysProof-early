@@ -30,9 +30,27 @@ the live Worker directly except the two live-data refreshes recorded below, whic
   skipped instead of aborting the memory and docs backup (session 1016's close-out failed on exactly this:
   `secuirity-and-perfomance-audit-precious-wave.md`). The summary line names the stale-entry count.
 
+## Review fix-forwards (adversarial review of the branch, 2026-10-25)
+
+- The extra-Worker PUT is guarded: under the script's `set -euo pipefail`, a curl transport failure (exit
+  7/28/56/92; the s902 comment documents 56/92 on this very upload from the Mac satellite) would have aborted the
+  deploy after the primary Worker was live and before the KV data sync and verification; it now takes the warning
+  branch like an HTTP-level failure (`|| EXTRA_RESPONSE=…curl exit $?…`, `-sS`). Proved with a stubbed curl under
+  the same shell options.
+- The index-rebuild log uses `mktemp` and the summary grep cannot abort the deploy; the Argon probe loop no longer
+  carries a dead expansion.
+- Backup: partial staleness proceeds; a manifest whose EVERY listed plan is missing still fails before any
+  transfer, as `docs/DISASTER-RECOVERY.md` and `tests/test-backup-offsite.py` require, now with a message that
+  names the stale count instead of calling the manifest empty.
+- Builder: the single-key path goes through `encode_payload` again (its committed test is load-bearing); the 404
+  hint is printed only for the shard route and every non-2xx response body is printed; `shard_chunks` has
+  committed tests (`tests/search-index-upload.py`: empty, oversized single chunk, unicode, exact boundary, order
+  identity, explicit route).
+
 ## Verification (in the worktree)
 
-- `bash -n` on both shell scripts; `python3 -m py_compile` on the builder.
+- `bash -n` on both shell scripts; `python3 -m py_compile` on the builder; `python3 tests/search-index-upload.py`
+  (6 tests) passes.
 - Backup: with a local directory as the rclone remote and a manifest naming one missing plan, `--light` exits 0
   and reports "1 stale manifest entry skipped"; the real `--light` run against `gdrive:PhysProof-Backup` then
   succeeded (memory + 3 plans + 81 docs). The local manifest `~/.claude/projects/-home-mischa-projects-PhysProof/

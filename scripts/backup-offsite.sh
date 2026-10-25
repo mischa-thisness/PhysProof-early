@@ -89,7 +89,8 @@ preflight_light() {
         # A plan listed in the manifest that has since been deleted must not
         # stop the memory and docs backup (session 1016's close-out failed on
         # exactly this, 2026-10-25). Warn, count it, and keep going; the
-        # summary line below names the stale manifest entries.
+        # summary line below counts the stale manifest entries. A manifest
+        # whose every entry is missing still fails below (no partial copy).
         echo "backup-offsite: WARNING selected plan missing or unreadable, skipped: $PLANS_DIR/$plan (prune it from $PLANS_FILES)" >&2
         MISSING_PLANS=$((MISSING_PLANS + 1))
         continue
@@ -107,7 +108,13 @@ preflight_light() {
       count=$((count + 1))
     done < "$PLANS_FILES"
     if [ "$count" -eq 0 ]; then
-      echo "backup-offsite: project plans manifest is empty: $PLANS_FILES" >&2
+      # Partial staleness proceeds (warned above); a manifest with no present
+      # plan still fails before any transfer, per docs/DISASTER-RECOVERY.md.
+      if [ "$MISSING_PLANS" -gt 0 ]; then
+        echo "backup-offsite: no usable manifest entries ($MISSING_PLANS listed plan(s) missing): $PLANS_FILES" >&2
+      else
+        echo "backup-offsite: project plans manifest is empty: $PLANS_FILES" >&2
+      fi
       return 1
     fi
   fi
