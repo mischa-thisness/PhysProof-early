@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex /root/su4_kernel positive adjoint worker",
+  "reviewed_at": "2026-10-25T22:11:15.467554+00:00",
+  "outcome": "PASS",
+  "worktree": "/home/mischa/.codex/worktrees/e8-geck-real-structure/PhysProof",
+  "source_sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+  "receipt_sha256": "b7777b5167375c1451db3fca598fd11f87e3419dab5d0ead91749aa4f7ed1632",
+  "final_raw_sha256": "d23dc11ec4ab70ff6b5e35ae466a0f6a9519d94e9f3fcea9dffd26e49d098175",
+  "source_review": "Read all 265 lines and the full 137-line concrete E8 construction, plus previously reviewed full positive-Gram adjoint leaf and relevant Mathlib Cartan self-normalization, Geck Cartan-coordinate annihilation, irreducible-submodule and faithful-action APIs. A central actual element normalizes and lies in Cartan. Its module endomorphism kills a concrete nonzero Cartan-coordinate vector; irreducibility forces its kernel to be the whole module, and the actual faithful matrix action forces the element to vanish. Negative weighted adjoint is an involutive Lie automorphism. Symmetric/skew decomposition, zero intersection, uniqueness and both mixed/symmetric bracket controls have the correct signs. The actual e-f and h witnesses are nonzero by earned sl2 relations. No dimension248 or compact-real-form assertion is inferred.",
+  "evidence_review": {
+    "baseline_lean_unchanged": 2331,
+    "config_and_guard_hashes_verified_against_base": 5,
+    "mathematical_input_hashes": 6,
+    "compiler_artifact_hashes": 4,
+    "attempts_with_original_and_tracked_source_raw_gzip_verified": 5,
+    "strict_guards": 29,
+    "complete_standard_only_closures": 6,
+    "leaf_warnings": 0,
+    "inherited_warnings": 31,
+    "admission_warnings": 0,
+    "errors": 0,
+    "panic_count": 0,
+    "scans": 4,
+    "scan_adjudication": "One unused-hypothesis flag for hx in decomposition_unique is a lexical false positive: subst x consumes precisely hx. Other three scans report zero.",
+    "private_cache_distinct_seed_inode": true,
+    "cpu_limit_disclosure": "Final attempt omitted hard affinity; LEAN_NUM_THREADS=2 alone is not certified as a CPU pool cap. Receipt explicitly discloses this."
+  },
+  "findings": [],
+  "limits": [
+    "Read-only review; no builds or edits in worker lane.",
+    "Targeted private incremental build with historical dependency replay; not an independent clean kernel replay.",
+    "No original axioms, Lie algebra dimension, semisimplicity, compact form or compact group claimed by this package."
+  ]
+}

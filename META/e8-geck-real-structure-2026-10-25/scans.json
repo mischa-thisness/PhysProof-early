@@ -1,0 +1,76 @@
+{
+  "at": "2026-10-25T22:09:47.696690+00:00",
+  "source_sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "result": {
+        "generated": "2026-10-25T22:09:47.586470+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 22,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      },
+      "exit_code": 0
+    },
+    {
+      "scanner": "axiom-discharge",
+      "result": {
+        "generated": "2026-10-25T22:09:47.623151+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      },
+      "exit_code": 0
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "result": {
+        "generated": "2026-10-25T22:09:47.658018+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      },
+      "exit_code": 0
+    },
+    {
+      "scanner": "unused-hypothesis",
+      "result": {
+        "generated": "2026-10-25T22:09:47.692329+00:00",
+        "findings": [
+          {
+            "name": "decomposition_unique",
+            "file": "../../../task-artifacts/axiom-loop-2026-10-23/e8-real-structure/scan-input/PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+            "line": 182,
+            "unused": [
+              "hx"
+            ],
+            "total_hypotheses": 6,
+            "confidence": "high",
+            "self_annotated": false,
+            "proof_preview": "by   change dagger s = s at hs   change dagger k = -k at hk   subst x   constructor   \u00b7 dsimp [symmetricPart]     rw [dagger_add, hs, hk]     module   \u00b7 dsimp ["
+          }
+        ],
+        "stats": {
+          "total_findings": 1,
+          "findings_with_3plus": 0,
+          "high_confidence": 1,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      },
+      "exit_code": 0
+    }
+  ],
+  "scope": "Only the new leaf; static checks supplement source review and Lean.",
+  "adjudication": "unused-hypothesis flags hx in decomposition_unique because subst x uses hx implicitly. The equality is consumed to substitute x; this is a textual false positive, retained for review."
+}
