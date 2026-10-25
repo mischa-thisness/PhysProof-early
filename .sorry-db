@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T12:55:13.545499",
+  "generated": "2026-10-25T13:52:10.778622",
   "stats": {
     "total": 9,
     "open": 8,
@@ -51058,6 +51058,27 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+      "id": "qd_spectrum_broadcast_diagonal_approximation",
+      "label": "Quantitative Diagonal Spectrum Broadcast Approximation",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [
+        "qd_spectrum_broadcast"
+      ],
+      "blockedBy": [
+        "qd_spectrum_broadcast_diagonal_criterion"
+      ],
+      "desc": "Actual diagonal CQ states lie within sqrt(C/2) of their marginal-product reference.",
+      "relevance": "Full conditional correlation controls an explicit SBS approximation with exact records.",
+      "diffRationale": "Support-safe finite Pinsker and a direct matrix norm earn the natural-log constant.",
+      "ref": "Feller et al. (2021); Le and Olaya-Castro reply (2021)",
+      "url": "https://arxiv.org/abs/2101.09186",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

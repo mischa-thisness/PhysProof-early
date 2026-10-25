@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T18:07:11.261570+00:00",
+  "generated": "2026-10-25T19:03:38.898732+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1553,6 +1553,7 @@
   ],
   "module_tiers": {
     "PhysProof.Algebra.LieGroup.CompactSimple": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8CartanGeometry": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpin": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel": "kernel-pure",
@@ -2002,6 +2003,8 @@
     "PhysProof.Foundations.QuantumDarwinism.Redundancy": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.RegionCapacity": "compiler-trusted-transitive",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast": "compiler-trusted-transitive",
     "PhysProof.Foundations.ReversibleComputation": "kernel-pure",
     "PhysProof.Foundations.TrianglePattern": "kernel-pure",
@@ -2102,8 +2105,10 @@
     "PhysProof.Physics.GUT.AnomalyCancellation": "kernel-pure",
     "PhysProof.Physics.GUT.CouplingUnification": "kernel-pure",
     "PhysProof.Physics.GUT.ElectroweakHiggs": "kernel-pure",
+    "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary": "kernel-pure",
     "PhysProof.Physics.GUT.GeorgiGlashow": "kernel-pure",
     "PhysProof.Physics.GUT.PatiSalam": "kernel-pure",
+    "PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate": "kernel-pure",
     "PhysProof.Physics.GUT.Spin10Model": "compiler-trusted-transitive",
     "PhysProof.Physics.GUT.StandardModelGroup": "kernel-pure",
     "PhysProof.Physics.GUT.SymmetryBreaking": "kernel-pure",
@@ -2217,6 +2222,7 @@
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.MassShellConjugation": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.MassShellSpectrum": "kernel-pure",
@@ -2532,9 +2538,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 978,
-    "modules": 978,
-    "import_edges": 2124,
+    "files_scanned": 984,
+    "modules": 984,
+    "import_edges": 2135,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2553,14 +2559,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 895,
+      "kernel-pure": 901,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 91.5,
+      "kernel-pure": 91.6,
       "compiler-trusted-direct": 0.6,
-      "compiler-trusted-transitive": 7.9
+      "compiler-trusted-transitive": 7.8
     },
     "headline_anchors": 19,
     "headline_direct": 0,
