@@ -1,0 +1,56 @@
+{
+  "source_sha256": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "result": {
+        "generated": "2026-10-25T21:10:42.169090+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 13,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "scanner": "axiom-discharge",
+      "result": {
+        "generated": "2026-10-25T21:10:42.200651+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "result": {
+        "generated": "2026-10-25T21:10:42.235681+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "unused-hypothesis",
+      "result": {
+        "generated": "2026-10-25T21:10:42.265991+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      }
+    }
+  ]
+}
