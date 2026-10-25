@@ -1,0 +1,13 @@
+# A concrete matrix compact dual
+
+The real block matrix [[k,-p],[p,k]] is constructed from the actual split Geck algebra's skew and symmetric parts. Direct matrix multiplication earns the compact-dual bracket ([k,l]-[p,q], [k,q]+[p,l]). This defines an actual real matrix Lie subalgebra. The unique skew/symmetric decomposition supplies a real linear equivalence with the split algebra; the sign change is explicit, and no Lie equivalence is asserted.
+
+Testing a central block against each summand shows that both parts commute with the entire split algebra, so the previously proved zero center forces both parts to vanish. The doubled positive Gram matrix makes every compact block skew-adjoint. The generic positive-adjoint theorem then proves nondegenerate Killing form and semisimplicity. The trace-of-adjoint-squares formula gives a negative sum of squared brackets; equality forces centrality and hence the zero element. Thus every nonzero compact element has strictly negative Killing square.
+
+Actual Cartan and root generators supply nonzero elements and a nonzero bracket. The ordinary split Killing form is positive on h_i, while the compact Killing form is negative on its block image. This is a concrete control against conflating the two brackets or transferring split simplicity through the linear equivalence.
+
+Final attempt06 passed 3034 jobs in 25.131 seconds, with 33 public strict guards and seven complete printed closures using only propext, Classical.choice, and Quot.sound. No own warning, error, admission warning or PANIC occurs; 31 inherited style warnings remain. All six attempted source snapshots and complete raw logs are retained with deterministic gzip copies, including the four failed intermediate attempts and passing attempt05 with two style warnings. Eight scoped advisory scans found no findings; their missing headline/registry fields reflect the deliberately isolated scope.
+
+All 2377 prior tracked Lean files (including historical snapshots), four build/config files and the guard implementation match both the baseline and exact predecessor Git blobs. The receipt binds recursive PhysProof inputs, selected Mathlib APIs, eight compiler artifacts and ten clean manifest-pinned dependency repositories. All attempts used hard CPU affinity16-17, a private cache copied from the exact predecessor, the unchanged wrapper and LAKE_NO_EMIT=1. This is incremental target evidence, not a clean replay.
+
+No formal complexification isomorphism, dimension248 theorem, Lie simplicity theorem, compact group or original E8/GUT interface replacement is claimed by this leaf. Independent source/evidence review and signed submission remain pending at authorship. Integration and publication are separate.
