@@ -1,0 +1,12 @@
+ℹ [8310/8310] Built PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup (15s)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean:41:0: @segalSpectralPVMB : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] → [inst_2 : CompleteSpace h] → h → BorelPVM (BoseFockSpace h)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean:42:0: @segalUnitaryGroup : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] → [inst_2 : CompleteSpace h] → h → StronglyContUnitaryGroup (BoseFockSpace h)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean:170:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean:171:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_hasDerivAt_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean:172:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_zero_smearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean:173:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_moves_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8310 jobs).
