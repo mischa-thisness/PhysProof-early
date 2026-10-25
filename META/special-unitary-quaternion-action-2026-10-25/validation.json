@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-quaternion-action-2026-10-25",
+  "agent": "Codex SU2 quaternion action worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T19:08:17.852380+00:00",
+  "base": "e4724a647a8122bd19e076df2f57ca4d0b824e4e",
+  "base_reason": "Explicit reviewed block-inclusion predecessor for the next actual GUT construction; no predecessor modification. Covering/lift branch is separate and not needed by this leaf.",
+  "dependencies": [
+    "euclidean-spin-block-inclusion-2026-10-25"
+  ],
+  "branch": "codex/special-unitary-quaternion-action-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/special-unitary-quaternion-action/PhysProof",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "sha256": "531c7c44e44982ebd9e79d5eb89e843acd42a0b65cb314ed986732b85d90b67a",
+    "lines": 357
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2283,
+    "existing_PhysProof_lean_files": 970,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/baseline.json",
+    "baseline_sha256": "099702ec84b0251eca35e4926623f1ba598833b21264c49935faede96d940096",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean": "d6f2d4c789c2a52bfed2e14d733b1b9fb769eb56311be36c2d88d7b34259278a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Algebra/LieGroup/SU2Sphere.lean": "27788bdf84c6846935e5a5a223ea15fa629ae61f7ec546fdcb7b2206a01798da",
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+      "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "PhysProof/Topology/PresentationVanKampen.lean": "4ea6f1279e6574580862e491ec6b9e1857c5c7f43787ecba6f26abd44630fc74",
+      "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "PhysProof/Topology/TwoChartSimplyConnected.lean": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SU2Sphere",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex SU2 quaternion action worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-quaternion-action-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction"
+    ],
+    "final_attempt": 4,
+    "exit_code": 0,
+    "reported_jobs": 8276,
+    "pure_kernel_guards": 22,
+    "axiom_prints": 4,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_warnings": 0,
+    "inherited_warnings": 206,
+    "panic_count": 0,
+    "artifacts": {
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.olean": "eb5da24b1e16aea332f5a113d0f193b255f5e1c318a76deb8d80441dece41228",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.ilean": "54f33b817edf4baf0fadf7ba4f5b564169489f8f27f95f001e6f7d2efcfd5c56",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.c": "3fb7c4a97c347fba9685a5122474a39003a80419fd659df3474dc28cee2ba27a"
+    },
+    "scope": "Targeted incremental wrapper with private writable reflink cache; no full-root integration or independent clean replay claimed."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-01.source",
+      "source_sha256": "b0f2fdd04e9d6f1d5d0aed88ddf0c011fd34f6069d3fa67f8481a735b6f72234",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-01.log",
+      "log_sha256": "5c0a4ec70256512cdbbdc7aa1ebfbce1cb0866c17e90389490fef77d74011ac1",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-01.exit",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Initial algebraic source: namespace/coercion and matrix-composition elaboration errors; underconstrained continuity composition timed out; diagonal circle polynomial proof passed but closure guards correctly rejected dependencies on failed proofs."
+    },
+    {
+      "attempt": 2,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-02.source",
+      "source_sha256": "7a0ea66bfca44f437fd77f5203c5cc05e65e6f84ec90051340c17fe62cbc9c29",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-02.log",
+      "log_sha256": "7c5d583882ca5721c149baf4ce2ec5ff5847eb96ead7ff3a11fbf038eec898cc",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-02.exit",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "All algebraic and kernel errors repaired. Remaining continuity inference timeout; no mathematical statement change."
+    },
+    {
+      "attempt": 3,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-03.source",
+      "source_sha256": "2fc5c9ab9d2b910fc014f34c6d6a71829008c44bb732b3d8f5ee5ad3ca3aedb8",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-03.log",
+      "log_sha256": "369d255bc6f8b5378a02ab0e2d1f1ad0f62648abdee67d1a35424e006d572eaf",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-03.exit",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Explicit composition argument removed timeout and exposed wrong outer parameter name; new left-factor faithfulness/Pauli noncommutation controls needed beta reduction and typed native projection."
+    },
+    {
+      "attempt": 4,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-04.source",
+      "source_sha256": "531c7c44e44982ebd9e79d5eb89e843acd42a0b65cb314ed986732b85d90b67a",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-04.log",
+      "log_sha256": "fa1b5bfe1e15b38746467c7486a067516f67d0f04bf924fc4f8d090f4379c2a7",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-action-state/build-04.exit",
+      "exit_code": 0,
+      "panic_count": 0,
+      "note": "Final exact source passed all declarations, 22 strict guards and four standard-only closure prints."
+    }
+  ],
+  "scan_summary": {
+    "count": 8,
+    "findings": 0,
+    "scope": "A source-bound copy of the one leaf, not global catalogue state.",
+    "limitations": [
+      "Degenerate-witness registry absent in isolated scan root.",
+      "Conclusion-defeq scanner sees zero local axioms; kernel guards cover full theorem dependencies.",
+      "Orphan-premise scanner skips 3 external symbol classes and 9 data-alias premises."
+    ]
+  },
+  "remaining": [
+    "No SO4 surjectivity proved here.",
+    "No covering lift, SU2-product/Spin4 isomorphism, or Clifford sign correspondence inferred from vector kernel.",
+    "SU4/Spin6 real-form construction and full GUT commuting diagram remain separate.",
+    "Existing original maps and all axioms remain unchanged."
+  ]
+}
