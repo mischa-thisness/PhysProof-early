@@ -1,0 +1,160 @@
+conditional-form
+{
+  "generated": "2026-10-25T17:10:27.916555+00:00",
+  "conditional_form": [],
+  "tautological": [],
+  "stats": {
+    "total_theorems": 19,
+    "conditional_count": 0,
+    "tautological_count": 0,
+    "done_counted": 0,
+    "done_counted_undisclosed": 0,
+    "done_counted_allowlisted": 0
+  },
+  "undisclosed": [],
+  "allowlisted": [],
+  "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+}
+
+axiom-discharge
+{
+  "generated": "2026-10-25T17:10:27.913333+00:00",
+  "total_axioms": 0,
+  "total_findings": 0,
+  "findings": []
+}
+
+exfalso-vacuous
+{
+  "generated": "2026-10-25T17:10:27.910061+00:00",
+  "total_findings": 0,
+  "high_severity": 0,
+  "findings": []
+}
+
+vacuous
+{
+  "total": 0,
+  "by_severity": {},
+  "by_pattern": {},
+  "findings": []
+}
+
+construction-tautology
+{
+  "generated": "2026-10-25T17:10:27.962287+00:00",
+  "root": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+  "undisclosed": [],
+  "disclosed": [],
+  "stats": {
+    "files_scanned": 1,
+    "proof_decls_scanned": 21,
+    "definitional_closures": 0,
+    "excluded_unfolding_lemma": 0,
+    "excluded_interface_lemma": 0,
+    "excluded_numeric_or_nonlocal": 0,
+    "excluded_low_locality": 0,
+    "suppressed": 0,
+    "by_closer": {},
+    "interface_lemma_examples": [],
+    "undisclosed_count": 0,
+    "disclosed_count": 0,
+    "total_findings": 0,
+    "disclosed_ratio": null,
+    "undisclosed_high": 0,
+    "undisclosed_by_scope_module_disclosed": 0,
+    "top_files": []
+  }
+}
+
+degenerate-witness
+{
+  "generated": "2026-10-25T17:10:27.967664+00:00",
+  "root": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+  "registry": null,
+  "mode_a_findings": [],
+  "mode_b_findings": [],
+  "registry_violations": [],
+  "stats": {
+    "files_scanned": 1,
+    "done_theorems_scanned": 19,
+    "open_sorries_checked": 0,
+    "registry_entries": 0,
+    "registry_missing": true,
+    "sorry_db_loaded": false,
+    "stub_structures": [],
+    "stub_types_resolved": {},
+    "mode_a_count": 0,
+    "mode_b_count": 0,
+    "registry_violation_count": 0,
+    "mode_b_critical": 0
+  }
+}
+
+conclusion-defeq-axiom
+Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 19} theorems / 0 known axioms
+
+orphan-premise
+{
+  "generated": "2026-10-25T17:10:27.988691+00:00",
+  "root": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+  "findings": [],
+  "orphan_symbols": [],
+  "skipped_external": {
+    "distinct_symbols": 2,
+    "total_occurrences": 6,
+    "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+    "top": [
+      [
+        "Matrix",
+        4
+      ],
+      [
+        "Fin",
+        2
+      ]
+    ]
+  },
+  "data_alias_premises": {
+    "distinct_symbols": 3,
+    "total_occurrences": 10,
+    "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+    "top": [
+      [
+        "CVec",
+        5
+      ],
+      [
+        "SU",
+        4
+      ],
+      [
+        "RVec",
+        1
+      ]
+    ]
+  },
+  "placeholder_only_symbols": {
+    "count": 0,
+    "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+    "symbols": []
+  },
+  "stats": {
+    "files_scanned": 1,
+    "declarations_parsed": 35,
+    "prop_valued_defs": 0,
+    "prop_def_unfoldings": 0,
+    "definition_sites": 11,
+    "producer_symbols": 6,
+    "theorems_with_premises": 11,
+    "suppressed_declarations": 0,
+    "data_alias_premises_skipped": 10,
+    "placeholder_only_symbols": 0,
+    "sorry_db_loaded": true,
+    "findings_total": 0,
+    "by_tier": {},
+    "by_severity": {},
+    "closed_unreachable": 0,
+    "done_and_unreachable": 0
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-loc-path-connected-2026-10-25",
+  "agent": "Codex special unitary local path worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T17:23:29.956446+00:00",
+  "base": "2112b64c8e822dc286c77367760bb5af5ff6cdc4",
+  "base_reason": "Explicit coordinator-reviewed realification predecessor supplies native rank0/rank1 and SU5 nonidentity controls. All prior SU chart and sphere source is held fixed.",
+  "dependency": "special-unitary-realification-2026-10-25",
+  "branch": "codex/special-unitary-loc-path-connected-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/special-unitary-loc-path-connected/PhysProof",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+    "sha256": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+    "lines": 160
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2243,
+    "existing_PhysProof_lean_files": 930,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/baseline.json",
+    "baseline_sha256": "3e6a226a85f80367fb293963fa26d8ac80ef6a25d73b0550e984cf9329a202a2",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+      "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+      "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "PhysProof/Topology/TwoChartSimplyConnected.lean": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "closure_limit": "Acyclic closure excludes SOConnectivity, GUT modules and Spin modules. Named strict guards certify standard-only proof dependencies; no claim that every unrelated imported declaration is certified.",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex special unitary local path worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-loc-path-connected-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "cache": "Private writable cp -a --reflink=always copy of fixed realification cache; distinct artifact inode and resolved-private-path checks passed. Replayed dependency traces retain their producer paths; final compiler uses this private worktree."
+  },
+  "worktree_setup": {
+    "managed_operation": "8d39c062-c378-4564-872b-eee7742f3de8",
+    "result": "completed; registered",
+    "path": "/home/mischa/.codex/worktrees/special-unitary-loc-path-connected/PhysProof",
+    "base": "2112b64c8e822dc286c77367760bb5af5ff6cdc4",
+    "cache_source": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-2026-10-25/.lake"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+    "attempt": 1,
+    "exit_code": 0,
+    "jobs": 8276,
+    "leaf_seconds": 19,
+    "leaf_warnings": [],
+    "inherited_warning_count": 184,
+    "pure_kernel_guards": [
+      "locPathConnected_prod",
+      "locPathConnected_of_open_cover",
+      "northBase_locPathConnected",
+      "southBase_locPathConnected",
+      "locPathConnected_succ",
+      "locPathConnected",
+      "openPathConnectedNeighborhood",
+      "rank_zero_control",
+      "rank_one_control",
+      "su5_nonidentity_neighborhood_control"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.SpecialUnitaryLocPathConnected.locPathConnected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryLocPathConnected.openPathConnectedNeighborhood": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryLocPathConnected.su5_nonidentity_neighborhood_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/build-01.source",
+    "source_snapshot_sha256": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+    "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/build-01.log",
+    "full_log_sha256": "aeac3c799cccac9829fc8b4100cadf0624ff9591cc05616c2bac5ead78c8e453",
+    "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/build-01.console",
+    "console_sha256": "aeac3c799cccac9829fc8b4100cadf0624ff9591cc05616c2bac5ead78c8e453",
+    "diagnostics_path": "META/special-unitary-loc-path-connected-2026-10-25/build-01-diagnostics.txt",
+    "diagnostics_sha256": "293b1623cac6edc9f134266162d2c874798fd610823d1fcda7bb54a4155e820c"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "explanation": "The first complete candidate passed all targeted checks; no failed proof attempts or signature changes.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/build-01.source",
+      "source_snapshot_sha256": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/build-01.log",
+      "full_log_sha256": "aeac3c799cccac9829fc8b4100cadf0624ff9591cc05616c2bac5ead78c8e453",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/build-01.console",
+      "console_sha256": "aeac3c799cccac9829fc8b4100cadf0624ff9591cc05616c2bac5ead78c8e453",
+      "diagnostics_path": "META/special-unitary-loc-path-connected-2026-10-25/build-01-diagnostics.txt",
+      "diagnostics_sha256": "293b1623cac6edc9f134266162d2c874798fd610823d1fcda7bb54a4155e820c"
+    }
+  ],
+  "scoped_scans": [
+    {
+      "scanner": "conditional-form",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-conditional-form.log",
+      "log_sha256": "894a7c4a7fba75044ac20302ff414ab9d9f27b1de58a6da6f66b637a25eecbd2",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "axiom-discharge",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-axiom-discharge.log",
+      "log_sha256": "e90eebf855c05a9961cf1920f343d8331e6e8f964caf4ce2ade56f7f306c9af9",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-exfalso-vacuous.log",
+      "log_sha256": "a61153e2e34bebc95ee9dbd1c9ea894fbbc1d7d84dd5a78193b47868c9f4d43c",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-vacuous.log",
+      "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "construction-tautology",
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-construction-tautology.log",
+      "log_sha256": "107cb659eed0807647b68269730f0946450b7204e471f50d075dc6bac7671f5f",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "degenerate-witness",
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-degenerate-witness.log",
+      "log_sha256": "8aac6cdbd8e9b8dd57532559c3e9bba62940f0150d1ea11867e96e2ff7c249d7",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "conclusion-defeq-axiom",
+      "command": [
+        "python3",
+        "scripts/detect-conclusion-defeq-axiom.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--summary"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-conclusion-defeq-axiom.log",
+      "log_sha256": "456cec500f2853d67b3d2be7559a3815f4d37583c118bf66d2065bbe3611fb61",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "orphan-premise",
+      "command": [
+        "python3",
+        "scripts/detect-orphan-premise.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-loc-path-connected-state/scan-orphan-premise.log",
+      "log_sha256": "91dcbcba6631f71da38d434a519cc88c559dbcbf58a79df02b7c2656477350ec",
+      "reported_findings": 0
+    }
+  ],
+  "scanner_limits": "Exact one-file corpus. Degenerate-witness has registry_missing=true and sorry_db_loaded=false; orphan-premise records four external symbols. All eight scanners report zero scoped findings.",
+  "controls": [
+    "Rank0 actual empty matrix group is a singleton and locally path connected in its existing topology",
+    "Rank1 determinant-one forces singleton and local path connectedness",
+    "Native SU2 and SU5 instantiate the all-rank theorem",
+    "Actual nonidentity SU5 phase has an open path-connected neighborhood which excludes identity"
+  ],
+  "scope": "Targeted local wrapper with reused dependency artifacts; not independent clean replay, full integration build, canonical landing or publication. No predecessor, original axiom, catalogue or root import changed. The pointed Spin lift and multiplicativity remain separate successor work."
+}
