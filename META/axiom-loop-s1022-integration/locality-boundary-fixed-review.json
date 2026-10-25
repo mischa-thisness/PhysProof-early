@@ -1,0 +1,131 @@
+{
+  "at": "2026-10-25T21:11:31.717808+00:00",
+  "task": "free-scalar-locality-boundary-matching-2026-10-25",
+  "reviewed_commit": "d2261a190c6d29a19b25af9e075931dc01698409",
+  "receipt_sha256": "00ac7090efa6bef426f8ca0a64470003a625d0851271533f8820b637470a9d57",
+  "receipt_blob": "473e8725ec82b51a46e2c959bb2983c411f166fa",
+  "peer_review_sha256": "d087fc3e77552ca723197bbab1c4ad0ccab18fc4dde1891cbf1a2fd118cfbb97",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "hash_checks": {
+    "input_sha256": 127,
+    "compiler_artifact_sha256": 6,
+    "evidence_sha256": 7
+  },
+  "attempt_hashes_checked": 22,
+  "existing_lean_preserved": 2252,
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean": {
+      "sha256": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+      "lines": 185
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean": {
+      "sha256": "1cbeffa6da791bb4bc796c4b3af7b5b1e69c78753b8311a70d28cf80b1c9fc71",
+      "lines": 308
+    }
+  },
+  "root_source_review": "Read all493lines: positive compact cosine Fourier coefficient and open-positive shell measure prove nonzero actual L2 mode; centered local nonscalar observables with positive variances, reversed lower continuation, actual covariance/locality collar and rational negative control all hold at stated scope.",
+  "peer_review": {
+    "reviewer": "/root/su4_kernel",
+    "review_type": "Independent full read-only source and raw-evidence review",
+    "reported_at": "2026-10-25T21:07:44.207460+00:00",
+    "result": "PASS",
+    "edits_requested": [],
+    "reviewed_validation_sha256": "00ac7090efa6bef426f8ca0a64470003a625d0851271533f8820b637470a9d57",
+    "source_sha256": {
+      "FreeScalarCompactLocalMode.lean": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+      "FreeScalarLocalityBoundaryMatching.lean": "1cbeffa6da791bb4bc796c4b3af7b5b1e69c78753b8311a70d28cf80b1c9fc71"
+    },
+    "findings": [
+      "Read all 185+308 lines and relevant Fourier/open-positive shell measure, Segal off-diagonal, actual net covariance/locality/state APIs.",
+      "Cosine bump earns positive actual inverse-Fourier real part; continuity/open-positive measure upgrades to nonzero actual L\u00b2 shell restriction.",
+      "Centered actual bounded local observable and spatial translate both have positive variance and are nonscalar.",
+      "Lower analytic/continuous companion uses correct reversed public-action boundary and gap-bound exponent sign.",
+      "Actual collar and locality earn boundary match; rational (-,+,+,+) counterexample gives 1 then -11/16, scoped to the coordinate-time collar inference.",
+      "Verified 127 inputs, six artifacts, seven evidence files, 22 attempted source/log hashes and 2252 unchanged baseline Lean sources.",
+      "36 strict guards and ten complete standard-only prints, eight scans zero, zero own warnings/errors/PANIC.",
+      "1056 inherited warnings and Reconstruction admission disclosed; helper built in attempt04 then reused as disclosed.",
+      "Historical missing canonical 1015 capsule limitation is explicit.",
+      "No nonzero cross coefficient, gluing, HK or axiom-removal overclaim."
+    ],
+    "worker_validation_notes": [
+      "Git diff --cached --check passes for both Lean leaves and authored metadata. The byte-preserved raw final log retains eight inherited trailing-whitespace-only diagnostic lines; it is not normalized.",
+      "Historical outcome.json and validation.json retain their reviewed bytes; this additive peer-review record completes the pending-review status."
+    ]
+  },
+  "strict_guards": 36,
+  "printed_closures": {
+    "PhysProof.FreeScalarCompactLocalMode.inverseFourier_test_re_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarCompactLocalMode.massShell_test_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarCompactLocalMode.local_observable_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.analyticOnNhd_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.norm_lower_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.lower_boundary_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.local_boundary_match": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.boxes_time_collar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.local_pair_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarLocalityBoundaryMatching.lorentz_distance_does_not_supply_time_collar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "warnings": {
+    "own": [],
+    "inherited_count": 1056,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_headers": []
+  },
+  "session_record_check": {
+    "exit_code": 1,
+    "result": {
+      "ok": false,
+      "legacy": false,
+      "session_id": "1015",
+      "errors": [
+        "Missing authored session capsule for 1015"
+      ]
+    },
+    "explanation": "Historical dependency base lacks the canonical session 1015 authored capsule. This worker provides its attributed owned outcome.json; canonical continuity belongs to root."
+  },
+  "decision": "Accept fixed two-leaf construction for next batch after frozen1009. No nonzero cross coefficient, analytic gluing, uniform HK or original-axiom retirement asserted."
+}
