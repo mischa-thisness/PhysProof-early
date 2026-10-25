@@ -1,0 +1,118 @@
+Attempt 1; source 48d44b8facd00e4e86fa497eefead9e51d39929ed1b962692db5b5f56313f573; raw log 50c7ee0e6b5d6868384a3bf17b4e4d6ac55bab02ac8001dabb9488fbd202599f
+✖ [8379/8379] Building PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay (6.2s)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:59:9: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.23
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:104:30: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.23
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:135:2: Type mismatch: After simplification, term
+  h
+ has type
+  inner ℂ u
+        ((SpectralCorrelationDecay.laplaceOp ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) τ hτ)
+          v) -
+      inner ℂ u
+        ((((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))) v) =
+    inner ℂ (SpectralCorrelationDecay.centered ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) u)
+      ((SpectralCorrelationDecay.laplaceOp ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) τ hτ)
+        (SpectralCorrelationDecay.centered ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) v))
+but is expected to have type
+  inner ℂ u
+        ((SpectralCorrelationDecay.laplaceOp ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) τ hτ)
+          v) -
+      inner ℂ (vacuum (OneParticleSpace m hm)) v * inner ℂ u (vacuum (OneParticleSpace m hm)) =
+    inner ℂ (SpectralCorrelationDecay.centered ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) u)
+      ((SpectralCorrelationDecay.laplaceOp ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) τ hτ)
+        (SpectralCorrelationDecay.centered ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0) v))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:178:0: PhysProof.FreeScalarEuclideanDecay.evolution (m : ℝ) (hm : 0 < m) (τ : ℝ) (hτ : 0 ≤ τ) :
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:179:0: PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le (m : ℝ) (hm : 0 < m) (τ : ℝ) (hτ : 0 ≤ τ) :
+  ‖evolution m hm τ hτ - vacuumProjection m hm‖ ≤ Real.exp (-(2 * Real.pi * m) * τ)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:180:0: PhysProof.FreeScalarEuclideanDecay.norm_connected_le (m : ℝ) (hm : 0 < m) (u v : ScalarFockSpace m hm) (τ : ℝ)
+  (hτ : 0 ≤ τ) :
+  ‖connected m hm u v τ hτ‖ ≤ Real.exp (-(2 * Real.pi * m) * τ) * ‖(centered m hm) u‖ * ‖(centered m hm) v‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:181:0: PhysProof.FreeScalarEuclideanDecay.oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have Ψ := (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f);
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (centered m hm) Ψ = Ψ ∧ connected m hm Ψ Ψ 0 ⋯ ≠ 0 ∧ ∀ (τ : ℝ) (hτ : 0 < τ), ‖(evolution m hm τ ⋯) Ψ‖ < ‖Ψ‖
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:188:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.centered_eq_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:195:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.evolution_centered' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:197:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.norm_sub_vacuum_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:198:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:199:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.connected_eq_centered' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:200:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.norm_connected_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:201:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.oneParticle_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:202:0: 'PhysProof.FreeScalarEuclideanDecay.evolution_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:203:0: 'PhysProof.FreeScalarEuclideanDecay.evolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:204:0: 'PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:205:0: 'PhysProof.FreeScalarEuclideanDecay.norm_connected_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:206:0: 'PhysProof.FreeScalarEuclideanDecay.oneParticle_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay
+error: build failed
+
+Attempt 2; source 2d739aa1899d75e0bb81ed0f637feef7ccc0137b3d8eb9c59118907aaeea12b2; raw log 6057afea06d11d96666aa3f3636ed1d7c6eb738d7bed9db1aee39485ca975224
+✖ [8379/8379] Building PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay (5.3s)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:58:77: unsolved goals
+m : ℝ
+hm : 0 < m
+v : BoseFockSpace (OneParticleSpace m hm)
+⊢ v - (SpectralCorrelationDecay.zeroProjection ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0)) v =
+    v - (SpectralCorrelationDecay.zeroProjection ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0)) v
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:108:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:181:0: PhysProof.FreeScalarEuclideanDecay.evolution (m : ℝ) (hm : 0 < m) (τ : ℝ) (hτ : 0 ≤ τ) :
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:182:0: PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le (m : ℝ) (hm : 0 < m) (τ : ℝ) (hτ : 0 ≤ τ) :
+  ‖evolution m hm τ hτ - vacuumProjection m hm‖ ≤ Real.exp (-(2 * Real.pi * m) * τ)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:183:0: PhysProof.FreeScalarEuclideanDecay.norm_connected_le (m : ℝ) (hm : 0 < m) (u v : BoseFockSpace (OneParticleSpace m hm))
+  (τ : ℝ) (hτ : 0 ≤ τ) :
+  ‖connected m hm u v τ hτ‖ ≤ Real.exp (-(2 * Real.pi * m) * τ) * ‖(centered m hm) u‖ * ‖(centered m hm) v‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:184:0: PhysProof.FreeScalarEuclideanDecay.oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have Ψ := (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f);
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (centered m hm) Ψ = Ψ ∧ connected m hm Ψ Ψ 0 ⋯ ≠ 0 ∧ ∀ (τ : ℝ) (hτ : 0 < τ), ‖(evolution m hm τ ⋯) Ψ‖ < ‖Ψ‖
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:191:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.centered_eq_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:202:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.connected_eq_centered' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:203:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.norm_connected_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:204:0: assert_pure_kernel failed: 'PhysProof.FreeScalarEuclideanDecay.oneParticle_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:205:0: 'PhysProof.FreeScalarEuclideanDecay.evolution_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:206:0: 'PhysProof.FreeScalarEuclideanDecay.evolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:207:0: 'PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:208:0: 'PhysProof.FreeScalarEuclideanDecay.norm_connected_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:209:0: 'PhysProof.FreeScalarEuclideanDecay.oneParticle_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay
+error: build failed

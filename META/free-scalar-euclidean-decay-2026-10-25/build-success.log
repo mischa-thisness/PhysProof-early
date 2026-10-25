@@ -1,0 +1,23 @@
+ℹ [8379/8379] Built PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay (9.6s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:184:0: PhysProof.FreeScalarEuclideanDecay.evolution (m : ℝ) (hm : 0 < m) (τ : ℝ) (hτ : 0 ≤ τ) :
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:185:0: PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le (m : ℝ) (hm : 0 < m) (τ : ℝ) (hτ : 0 ≤ τ) :
+  ‖evolution m hm τ hτ - vacuumProjection m hm‖ ≤ Real.exp (-(2 * Real.pi * m) * τ)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:186:0: PhysProof.FreeScalarEuclideanDecay.norm_connected_le (m : ℝ) (hm : 0 < m) (u v : BoseFockSpace (OneParticleSpace m hm))
+  (τ : ℝ) (hτ : 0 ≤ τ) :
+  ‖connected m hm u v τ hτ‖ ≤ Real.exp (-(2 * Real.pi * m) * τ) * ‖(centered m hm) u‖ * ‖(centered m hm) v‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:187:0: PhysProof.FreeScalarEuclideanDecay.oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have Ψ := (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f);
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (centered m hm) Ψ = Ψ ∧ connected m hm Ψ Ψ 0 ⋯ ≠ 0 ∧ ∀ (τ : ℝ) (hτ : 0 < τ), ‖(evolution m hm τ ⋯) Ψ‖ < ‖Ψ‖
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:208:0: 'PhysProof.FreeScalarEuclideanDecay.evolution_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:209:0: 'PhysProof.FreeScalarEuclideanDecay.evolution_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:210:0: 'PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:211:0: 'PhysProof.FreeScalarEuclideanDecay.norm_connected_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean:212:0: 'PhysProof.FreeScalarEuclideanDecay.oneParticle_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8379 jobs).
