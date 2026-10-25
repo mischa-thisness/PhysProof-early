@@ -297,11 +297,14 @@ def main() -> None:
         body = lines[0] if len(lines) > 1 else output
         status = lines[1] if len(lines) > 1 else "0"
         if result.returncode != 0 or not status.startswith("2"):
-            if status == "404":
+            if status == "404" and label.startswith("/api/search-index-shard"):
                 print(f"\nError 404 on {label}: the live Worker has no shard route yet "
-                      "(deploy a Worker with /api/search-index-shard first); the live index is unchanged.")
+                      "(deploy a Worker with /api/search-index-shard first).")
             else:
-                print(f"\nError {status} on {label}: {body}")
+                print(f"\nError {status} on {label}.")
+            if body:
+                print(f"Response: {body[:600]}")
+            print("The live index is unchanged.")
             sys.exit(1)
         try:
             return json.loads(body)
@@ -309,14 +312,20 @@ def main() -> None:
             print(f"\n{label}: status {status}")
             return None
 
-    full = json.dumps({"chunks": all_chunks}, ensure_ascii=False,
-                      separators=(",", ":"), allow_nan=False).encode("utf-8")
-    print(f"Payload: {len(full)} UTF-8 bytes (single-key limit {MAX_INDEX_BYTES})")
-    if len(full) <= MAX_INDEX_BYTES:
+    try:
+        # Single key still fits: the guarded encoder is the upload payload.
+        full = encode_payload(all_chunks)
+    except ValueError:
+        full = None
+    if full is not None:
+        print(f"Payload: {len(full)} UTF-8 bytes (single-key limit {MAX_INDEX_BYTES})")
         result = upload_payload(dash_url, sync_key, full)
         resp = finish(result, "/api/search-index")
         print(f"\nIndex built successfully: {resp}")
         return
+    full = json.dumps({"chunks": all_chunks}, ensure_ascii=False,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+    print(f"Payload: {len(full)} UTF-8 bytes exceeds the single-key limit {MAX_INDEX_BYTES}")
 
     # Over one KV value: send consecutive parts under a shared build id. The
     # Worker switches readers to the new build only when the last part lands.

@@ -63,5 +63,38 @@ class SearchUploadTests(unittest.TestCase):
             run.assert_not_called()
 
 
+class ShardTests(unittest.TestCase):
+    """shard_chunks must preserve order and content and never exceed its limit; the shard route is explicit."""
+
+    def chunk(self, i, text):
+        return {"text": text, "name": f"n{i}", "file": "PhysProof/Test.lean", "lineStart": 1, "lineEnd": 2}
+
+    def test_empty_and_single_chunk(self):
+        self.assertEqual(upload.shard_chunks([], limit=100), [])
+        big = [self.chunk(0, "x" * 500)]
+        self.assertEqual(upload.shard_chunks(big, limit=100), [big])  # emitted alone; the caller's byte check refuses it
+
+    def test_order_identity_and_limit(self):
+        chunks = [self.chunk(i, "∀ x, 界 😀 " * (i % 7 + 1)) for i in range(60)]
+        parts = upload.shard_chunks(chunks, limit=2000)
+        self.assertGreater(len(parts), 1)
+        self.assertEqual([c for part in parts for c in part], chunks)
+        for part in parts:
+            self.assertLessEqual(len(json.dumps(part, ensure_ascii=False, separators=(",", ":")).encode("utf-8")), 2000)
+
+    def test_exact_boundary_split(self):
+        one = self.chunk(0, "a" * 50)
+        size = len(json.dumps(one, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        # limit fits exactly one element plus the list brackets and the accounted comma
+        self.assertEqual([len(p) for p in upload.shard_chunks([one, one, one], limit=size + 3)], [1, 1, 1])
+        self.assertEqual([len(p) for p in upload.shard_chunks([one, one, one], limit=2 * size + 4)], [2, 1])
+
+    def test_upload_route_is_explicit(self):
+        with patch.object(upload.subprocess, "run") as run:
+            with self.assertRaisesRegex(ValueError, "Unknown upload route"):
+                upload.upload_payload("https://example.test", "k", b"{}", route="/api/elsewhere")
+            run.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
