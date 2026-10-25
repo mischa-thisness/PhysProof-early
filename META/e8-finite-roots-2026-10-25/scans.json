@@ -1,0 +1,70 @@
+{
+  "at": "2026-10-25T19:59:06.173119+00:00",
+  "source_sha256": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+  "scope": "Only exact new leaf copied under isolated scan root. Lexical checks supplement actual strict closure guards; no registry-wide audit.",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "exit_code": 0,
+      "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/scan-conditional-form.json",
+      "raw_sha256": "ae3700d2797422159e6982994671829a7dc3011b7380c29718948d932e05d611",
+      "result": {
+        "generated": "2026-10-25T19:59:06.030754+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 20,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "scanner": "axiom-discharge",
+      "exit_code": 0,
+      "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/scan-axiom-discharge.json",
+      "raw_sha256": "d95e2031862712edd449815275ce16012389ecc2f6d3698faa0d5af4bc9b9577",
+      "result": {
+        "generated": "2026-10-25T19:59:06.078240+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "exit_code": 0,
+      "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/scan-exfalso-vacuous.json",
+      "raw_sha256": "f07a09102df588d3c34c0953ccd54a3bbdd48edcd7709073dfd1228d8afb2925",
+      "result": {
+        "generated": "2026-10-25T19:59:06.126046+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "unused-hypothesis",
+      "exit_code": 0,
+      "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-finite-roots/scan-unused-hypothesis.json",
+      "raw_sha256": "fbb0416255df84d9c8dad9c3a0f8a2f12898291cd9876f2750282c096a4da469",
+      "result": {
+        "generated": "2026-10-25T19:59:06.168707+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      }
+    }
+  ]
+}
