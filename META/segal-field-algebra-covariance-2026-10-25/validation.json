@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-25T17:28:58.404590+00:00",
+  "author": "Codex GPT-6 proof worker /root/triage_physics",
+  "session_id": 1015,
+  "task": "segal-field-algebra-covariance-2026-10-25",
+  "base_commit": "1432dd900bd26ef9fe60a581c8fc0dfac39f3837",
+  "dependency_task": "segal-field-local-algebras-2026-10-25",
+  "dependency_reason": "Reviewed exact predecessor constructs the actual norm-closed Segal algebras, with earned isotony/locality and nonscalar controls.",
+  "branch": "codex/segal-field-algebra-covariance-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/segal-field-algebra-covariance/PhysProof",
+  "module": "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean",
+  "source_sha256": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+  "source_lines": 341,
+  "command": "env PHYSPROOF_AGENT='Codex GPT-6 proof worker' PHYSPROOF_INVESTIGATION_ID=segal-field-algebra-covariance-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
+  "exit_code": 0,
+  "jobs": 8365,
+  "new_module_time": "11s",
+  "wrapper_seconds": 16.248,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce"
+  },
+  "raw_log_path": "/home/mischa/.codex/segal-field-algebra-covariance-attempts/attempt-04.log",
+  "raw_log_sha256": "c4751fc421748e6ca26d222899f5a55c706e3b35ecf08d8fc15507712ede7aae",
+  "compact_diagnostics": "META/segal-field-algebra-covariance-2026-10-25/build-success.log",
+  "pure_kernel_guard_count": 19,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup",
+    "PhysProof.BoseFockSpace.segalLocalAlgebra_covariance",
+    "PhysProof.BoseFockSpace.quarterTurn_covariance_control",
+    "PhysProof.FreeScalarLocalAlgebras.localizedOneParticle_poincare",
+    "PhysProof.FreeScalarLocalAlgebras.covariance",
+    "PhysProof.FreeScalarLocalAlgebras.nonzero_transformed_mode_control"
+  ],
+  "olean_sha256": "c0d087e53475ac58089a5a054b9d2ac1769825e57876021718425684c71963f3",
+  "cache_reuse": "Private writable reflink of .lake from the fixed validated LocalAlgebras predecessor. Existing dependencies replayed; only this leaf compiled. Historical cached trace paths are not current compile paths.",
+  "worktree_creation": {
+    "method": "Managed create_worktree completed and attached; exact reviewed base and atomic new-path claim verified before writes.",
+    "app_operation_id": "fc31d169-542a-42a3-a7a8-a344297fd117",
+    "completed_revision": 73
+  },
+  "limits": [
+    "Targeted incremental wrapper check, not full-project integration, independent kernel replay or publication.",
+    "Actual second-quantization covariance is proved on all Fock vectors and all real times, without assuming exponential preservation of the finite-particle core.",
+    "Unitary conjugation carries the actual norm-closed generated algebras. The physical specialization identifies exact real-test support and region images under x \u21a6 \u039bx+a.",
+    "The explicit public Poincare operator is identified definitionally. No equality with the private historical ScalarField representation is asserted.",
+    "No existing axiom retired. All predecessors, protected ScalarField and HaagKastler unchanged. No complete physical HK spectrum or generic reconstruction/gap-transfer claim."
+  ],
+  "warnings": [
+    "Final leaf has no warnings, admissions, added axioms or elaboration-option changes. Imported modules retain preexisting warnings."
+  ]
+}
