@@ -1,0 +1,36 @@
+{
+  "task": "free-scalar-locality-boundary-matching-2026-10-25",
+  "owner": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "assigned_session": 1015,
+  "base": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+  "base_reason": "Reviewed exact upper complex-time dependency with additive sign-convention erratum, explicitly assigned by root integrator.",
+  "dependency": "free-scalar-complex-time-correlation-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-boundary-matching-2026-10-25",
+  "branch": "codex/free-scalar-locality-boundary-matching-2026-10-25",
+  "managed_creation": "No new managed request; root explicitly authorized ordinary sole successor worktree.",
+  "cache": {
+    "private_directory": true,
+    "copied_from": "/home/mischa/projects/PhysProof-worktrees/free-scalar-complex-time-correlation-2026-10-25/.lake",
+    "method": "cp -a --reflink=always; setup-worktree.sh retained private directory",
+    "shared_writable_cache": false
+  },
+  "claimed_paths": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
+    "META/free-scalar-locality-boundary-matching-2026-10-25"
+  ],
+  "observations": {
+    "seats_fetch_live_exit": 0,
+    "registry_conflicts": [],
+    "new_path_and_branch_absent_before_creation": true,
+    "preexisting_tracked_lean_count": 2252
+  },
+  "baseline_sha256": "14a1f59dfb529d2aa5f4fa4a0f91d61b50234960608c4837cbcf572dfcb0b007",
+  "scope_limits": [
+    "No original axiom removed or weakened.",
+    "No nonzero separated cross coefficient asserted.",
+    "No analytic gluing, global continuation, or uniform Haag-Kastler spacelike exponential bound.",
+    "Generic OS quotient reconstruction remains paused.",
+    "Root integrator owns lifecycle, main integration, and publication."
+  ]
+}
