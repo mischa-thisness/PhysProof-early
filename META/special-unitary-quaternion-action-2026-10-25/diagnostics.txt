@@ -1,0 +1,54 @@
+Attempt 1: Initial algebraic source: namespace/coercion and matrix-composition elaboration errors; underconstrained continuity composition timed out; diagonal circle polynomial proof passed but closure guards correctly rejected dependencies on failed proofs.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:68:4: Unknown identifier `Metric.mem_sphere_zero_iff_norm.mp`
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:66:32: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:86:25: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:87:26: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:120:62: unsolved goals
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:123:30: This simp argument is unused:
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:138:5: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:163:27: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:221:2: Tactic `rfl` failed: The left-hand side
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:234:27: Application type mismatch: The argument
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:247:67: Unknown identifier `one_ne_iff.mpr`
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:246:52: unsolved goals
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:248:39: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:248:50: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:248:61: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:249:4: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:249:22: This simp argument is unused:
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:263:4: No goals to be solved
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:266:4: Tactic `rfl` failed: The left-hand side
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:290:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.sphereMatrix_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:291:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:292:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.continuous_quaternionAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:293:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction_eq_one_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:294:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.individual_sign_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:295:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.pauli_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:296:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.diagonal_circle_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+Attempt 2: All algebraic and kernel errors repaired. Remaining continuity inference timeout; no mathematical statement change.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:148:4: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:276:4: 'change _ = _' tactic does nothing
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:305:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.sphereMatrix_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:306:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:307:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.continuous_quaternionAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:308:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction_eq_one_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:309:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.individual_sign_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:310:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.pauli_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:311:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.diagonal_circle_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+Attempt 3: Explicit composition argument removed timeout and exposed wrong outer parameter name; new left-factor faithfulness/Pauli noncommutation controls needed beta reduction and typed native projection.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:148:4: Application type mismatch: The argument
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:267:30: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:283:29: Application type mismatch: The argument
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:337:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.continuous_sphereMatrix' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:338:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.sphereMatrix_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:339:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:340:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.continuous_quaternionAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:341:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction_mulVec' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:343:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.quaternionAction_eq_one_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:344:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.left_factor_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:345:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.left_pauli_noncommute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:347:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.individual_sign_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:348:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.pauli_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:349:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionAction.diagonal_circle_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+Attempt 4: Final exact source passed all declarations, 22 strict guards and four standard-only closure prints.
+Build completed successfully (8276 jobs).
