@@ -1,0 +1,19 @@
+{
+  "attempt": 2,
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastConditionalIndependence"
+  ],
+  "exit_code": 0,
+  "seconds": 19.180379152297974,
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+  "source_sha256": "51a5497785d235fe3584b2f59a81364820d2249eb3c11fc2e1b85032bea779ae",
+  "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-conditional-independence-2026-10-25/build-02.log",
+  "raw_sha256": "ad181877beb3a2ef106c1d1a525a1cbff424527d33856f57189468a4c6e6db65",
+  "cache": "private reflink seed from exact predecessor; incremental",
+  "affinity": "18,19 inherited from taskset before wrapper launch"
+}
