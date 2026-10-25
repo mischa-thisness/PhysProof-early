@@ -1,0 +1,17 @@
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:169:0: PhysProof.EuclideanSpin.toSpecialOrthogonal_isQuotientCoveringMap (n : ℕ) :
+  IsQuotientCoveringMap ⇑(toSpecialOrthogonal n) ↥(toSpecialOrthogonal n).ker
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:170:0: PhysProof.EuclideanSpin.toSpecialOrthogonal_isCoveringMap (n : ℕ) : IsCoveringMap ⇑(toSpecialOrthogonal n)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:171:0: PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted {n : ℕ} (hn : 0 < n) (A : SpecialOrthogonalGroup n) :
+  IsEvenlyCovered (⇑(toSpecialOrthogonal n)) A (Fin 2)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:172:0: PhysProof.EuclideanSpin.spin10_two_sheeted_control (A : SpecialOrthogonalGroup 10) :
+  IsEvenlyCovered (⇑(toSpecialOrthogonal 10)) A (Fin 2) ∧ (⇑(toSpecialOrthogonal 10) ⁻¹' {A}).ncard = 2
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:188:0: 'PhysProof.EuclideanSpin.toSpecialOrthogonal_isQuotientCoveringMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:189:0: 'PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:190:0: 'PhysProof.EuclideanSpin.spin_one_covering_disconnected_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean:191:0: 'PhysProof.EuclideanSpin.spin10_two_sheeted_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8304 jobs).
+Build completed successfully (8304 jobs).
