@@ -1,0 +1,58 @@
+Attempt 1: Initial source: inner-product expansion, reflection-matrix rewrite direction, explicit compact/Hausdorff instances and subtype one coercion failed; guards rejected resulting sorryAx dependencies.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:26:47: unsolved goals
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:28:50: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:29:4: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:29:18: This simp argument is unused:
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:86:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:112:13: This simp argument is unused:
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:129:29: failed to synthesize instance of type class
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:130:8: failed to synthesize instance of type class
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:133:0: Not a definitional equality: the left-hand side
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:134:46: Type mismatch
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:139:2: Type mismatch
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:163:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:173:62: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:208:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quatMul_conj_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:211:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.hyperplane_reflection' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:214:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.reflectionParameters_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:215:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quaternionAction_reflectionParameters' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:216:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quaternionAction_surjective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:218:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotientEquiv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:219:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.continuous_quotientEquiv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:220:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotientHomeomorph' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:221:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotientHomeomorph_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:223:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:224:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_ne_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:225:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_preimage' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:226:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotient_sign_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 2: Topology and controls repaired. Remaining scalar inner-product expansion, wrong conjugation involution lemma name and toLp/ofLp simplification errors; no statement changes.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:26:47: unsolved goals
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:28:13: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:28:54: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:28:66: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:29:4: This simp argument is unused:
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:88:45: Unknown identifier `quatConj_involutive`
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:79:56: unsolved goals
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:88:13: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:89:4: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:89:23: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:89:41: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:126:100: This line exceeds the 100 character limit, please shorten it!
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:213:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quatMul_conj_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:216:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.hyperplane_reflection' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:219:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.reflectionParameters_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:220:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quaternionAction_reflectionParameters' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:221:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quaternionAction_surjective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:223:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotientEquiv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:224:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.continuous_quotientEquiv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:225:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotientHomeomorph' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:226:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotientHomeomorph_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:228:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:229:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_ne_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:230:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_preimage' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean:231:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSurjective.quotient_sign_controls' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 3: Final exact source passed all declarations,19 strict guards and four standard-only axiom prints, with no leaf warnings.
+Build completed successfully (8277 jobs).
+
