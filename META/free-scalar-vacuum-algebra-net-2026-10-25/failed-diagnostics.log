@@ -1,0 +1,241 @@
+Attempt 1: Full draft interrupted after 310.758 s wrapper / 290 s compiler without diagnostics; preserved exit 1 and compiler code 130.
+
+error: Lean exited with code 130
+error: build failed
+Attempt 2: Short prefix diagnostic exposed the required algebra-family coercion into Type.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:51:13: Type mismatch
+  regionAlgebra m hm
+has type
+  Set MinkowskiSpace → StarSubalgebra ℂ (ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+of sort `Type` but is expected to have type
+  Set MinkowskiSpace → Type ?u.48743
+of sort `Type (?u.48743 + 1)`
+Attempt 3: Corrected full draft interrupted after 87.212 s for a bounded diagnostic check.
+
+error: Lean exited with code 130
+error: build failed
+Attempt 4: Temporary lower 20000-heartbeat ceiling exposed missing family closedness, covariance cast/API and support/control coercions; incomplete kernel outputs are not validation.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:52:26: failed to synthesize instance of type class
+  (O : Set MinkowskiSpace) → CStarAlgebra ↥(regionAlgebra m hm O)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:54:28: (deterministic) timeout at `whnf`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:54:28: (deterministic) timeout at `whnf`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:87:8: invalid `▸` notation, expected result type of cast is
+  (conjugation m hm g) A ∈ regionAlgebra m hm (poincareActOnRegion g O)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:87:8: invalid `▸` notation, expected result type of cast is
+  (conjugation m hm g) A ∈ regionAlgebra m hm (poincareActOnRegion g O)
+however, the equality
+  he
+of type
+  StarSubalgebra.map (↑(poincareFockEquiv m hm g).conjStarAlgEquiv) (algebra m hm (WithLp.ofLp ⁻¹' O)) =
+    algebra m hm (WithLp.ofLp ⁻¹' poincareActOnRegion g O)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:96:41: Invalid field `image_univ`: The environment does not contain `Function.image_univ`, so it is not possible to project the field `image_univ` from an expression
+  Equiv.surjective (poincarePositionEquiv g)
+of type
+  ∀ (b : PauliJordan.Position), ∃ a, (poincarePositionEquiv g) a = b
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:140:4: Type mismatch: After simplification, term
+  h
+ has type
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:140:4: Type mismatch: After simplification, term
+  h
+ has type
+  minkowskiMetric.mulVec (y.ofLp - x.ofLp) ⬝ᵥ x.ofLp < minkowskiMetric.mulVec (y.ofLp - x.ofLp) ⬝ᵥ y.ofLp
+but is expected to have type
+  minkowskiMetric.mulVec (x.ofLp - y.ofLp) ⬝ᵥ y.ofLp < minkowskiMetric.mulVec (x.ofLp - y.ofLp) ⬝ᵥ x.ofLp
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:133:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:133:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:143:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:150:45: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Attempt 5: Repaired full draft interrupted after 196.550 s to isolate remaining reduction cost.
+
+error: Lean exited with code 130
+error: build failed
+Attempt 6: Lower 20000-heartbeat diagnostics: concrete subtype packaging and state restriction reductions remained expensive; fixed control coercion exposed its scalar rewrite.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:60:4: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:143:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:156:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:164:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:143:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:156:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:164:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:156:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:164:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:169:4: Unknown identifier `vacuumState`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:164:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:169:4: Unknown identifier `vacuumState`
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:169:4: Unknown identifier `vacuumState`
+
+Note: It is not possible to treat `vacuumState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:180:9: Unknown identifier `vacuumState`
+
+Note: It is not possible to treat `vacuumState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:185:5: Unknown identifier `vacuumState`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:180:9: Unknown identifier `vacuumState`
+
+Note: It is not possible to treat `vacuumState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:185:5: Unknown identifier `vacuumState`
+
+Note: It is not possible to treat `vacuumState` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:188:34: Unknown identifier `vacuumState`
+Attempt 7: Generic net helper passes; lower-ceiling diagnostics isolate state subtype composition and locality/covariance checks.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:41:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:154:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:167:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:154:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:167:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:175:2: Unknown identifier `stateOnAlgebra`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:182:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) ((star ↑A) (↑A (vacuum (OneParticleSpace m hm)))) = ?m.77
+is not definitionally equal to target
+  (vacuumState m hm) (star A * A) = ↑(‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:167:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:175:2: Unknown identifier `stateOnAlgebra`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:182:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) ((star ↑A) (↑A (vacuum (OneParticleSpace m hm)))) = ?m.77
+is not definitionally equal to target
+  (vacuumState m hm) (star A * A) = ↑(‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:199:2: 'change' tactic failed, pattern
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:175:2: Unknown identifier `stateOnAlgebra`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:182:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) ((star ↑A) (↑A (vacuum (OneParticleSpace m hm)))) = ?m.77
+is not definitionally equal to target
+  (vacuumState m hm) (star A * A) = ↑(‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:199:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) (vacuum (OneParticleSpace m hm)) = 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:182:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) ((star ↑A) (↑A (vacuum (OneParticleSpace m hm)))) = ?m.77
+is not definitionally equal to target
+  (vacuumState m hm) (star A * A) = ↑(‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:199:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) (vacuum (OneParticleSpace m hm)) = 1
+is not definitionally equal to target
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:199:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) (vacuum (OneParticleSpace m hm)) = 1
+is not definitionally equal to target
+  (vacuumState m hm) 1 = 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:217:2: 'change' tactic failed, pattern
+  inner ℂ (vacuum (OneParticleSpace m hm)) (e (↑A (e.symm (vacuum (OneParticleSpace m hm))))) = ?m.120
+is not definitionally equal to target
+Attempt 8: Generic state and nonscalar helpers; temporary lower 100000 ceiling. Full vacuum invariance and control close, but norm rewrites and embedded endpoint kernel checks remain.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:171:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:184:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:198:59: unsolved goals
+m : ℝ
+hm : 0 < m
+A : ↥(globalAlgebra m hm)
+⊢ ↑‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2 = ↑‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:184:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:198:59: unsolved goals
+m : ℝ
+hm : 0 < m
+A : ↥(globalAlgebra m hm)
+⊢ ↑‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2 = ↑‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:218:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:198:59: unsolved goals
+m : ℝ
+hm : 0 < m
+A : ↥(globalAlgebra m hm)
+⊢ ↑‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2 = ↑‖↑A (vacuum (OneParticleSpace m hm))‖ ^ 2
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:218:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖vacuum ?h‖
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:218:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖vacuum ?h‖
+in the target expression
+  ↑‖vacuum (OneParticleSpace m hm)‖ ^ 2 = 1
+
+m : ℝ
+hm : 0 < m
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:248:4: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.locality'
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:268:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:283:0: PhysProof.FreeScalarVacuumAlgebraNet.net (m : ℝ) (hm : 0 < m) : LocalAlgebraNet
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:284:0: PhysProof.FreeScalarVacuumAlgebraNet.theory (m : ℝ) (hm : 0 < m) : HKTheory
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:285:0: PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control (m : ℝ) (hm : 0 < m) :
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:308:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:309:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_positive' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:310:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul_im' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:311:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:315:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on non-standard axiom(s) [PhysProof.FreeScalarVacuumAlgebraNet.theory] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:318:0: 'PhysProof.FreeScalarVacuumAlgebraNet.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:319:0: 'PhysProof.FreeScalarVacuumAlgebraNet.action_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Attempt 9: Lower 100000 ceiling: exact complex positivity and normalization close. Inclusion-value reflexivity still exceeds the diagnostic kernel bound; failed whole file is not validation.
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:91:16: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:174:8: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.embed_coe'
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:190:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:260:4: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.action_compatible'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:296:0: PhysProof.FreeScalarVacuumAlgebraNet.net (m : ℝ) (hm : 0 < m) : LocalAlgebraNet
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:297:0: PhysProof.FreeScalarVacuumAlgebraNet.theory (m : ℝ) (hm : 0 < m) : HKTheory
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:298:0: PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control (m : ℝ) (hm : 0 < m) :
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:174:8: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.embed_coe'
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:190:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:260:4: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.action_compatible'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:296:0: PhysProof.FreeScalarVacuumAlgebraNet.net (m : ℝ) (hm : 0 < m) : LocalAlgebraNet
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:297:0: PhysProof.FreeScalarVacuumAlgebraNet.theory (m : ℝ) (hm : 0 < m) : HKTheory
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:298:0: PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control (m : ℝ) (hm : 0 < m) :
+  ∃ f t A,
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:190:8: (kernel) deterministic timeout
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:260:4: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.action_compatible'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:296:0: PhysProof.FreeScalarVacuumAlgebraNet.net (m : ℝ) (hm : 0 < m) : LocalAlgebraNet
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:297:0: PhysProof.FreeScalarVacuumAlgebraNet.theory (m : ℝ) (hm : 0 < m) : HKTheory
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:298:0: PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control (m : ℝ) (hm : 0 < m) :
+  ∃ f t A,
+    massShellRestriction m hm f ≠ 0 ∧
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:260:4: (kernel) unknown constant 'PhysProof.FreeScalarVacuumAlgebraNet.action_compatible'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:296:0: PhysProof.FreeScalarVacuumAlgebraNet.net (m : ℝ) (hm : 0 < m) : LocalAlgebraNet
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:297:0: PhysProof.FreeScalarVacuumAlgebraNet.theory (m : ℝ) (hm : 0 < m) : HKTheory
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:298:0: PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control (m : ℝ) (hm : 0 < m) :
+  ∃ f t A,
+    massShellRestriction m hm f ≠ 0 ∧
+      t ≠ 0 ∧
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:319:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.locality' depends on non-standard axiom(s) [PhysProof.FreeScalarVacuumAlgebraNet.locality] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:329:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on non-standard axiom(s) [PhysProof.FreeScalarVacuumAlgebraNet.theory] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:332:0: 'PhysProof.FreeScalarVacuumAlgebraNet.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:333:0: 'PhysProof.FreeScalarVacuumAlgebraNet.action_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:334:0: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:335:0: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:336:0: 'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on axioms: [propext, Classical.choice, Quot.sound, theory]
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:329:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on non-standard axiom(s) [PhysProof.FreeScalarVacuumAlgebraNet.theory] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:332:0: 'PhysProof.FreeScalarVacuumAlgebraNet.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:333:0: 'PhysProof.FreeScalarVacuumAlgebraNet.action_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:334:0: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:335:0: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:336:0: 'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on axioms: [propext, Classical.choice, Quot.sound, theory]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:337:0: 'PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control' depends on axioms: [propext,
