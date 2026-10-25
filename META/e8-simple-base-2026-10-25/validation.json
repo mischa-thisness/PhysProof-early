@@ -1,0 +1,167 @@
+{
+  "at": "2026-10-25T20:50:14.081766+00:00",
+  "task": "e8-simple-base-2026-10-25",
+  "author": "Codex E8 simple base construction",
+  "session": 1022,
+  "base": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+  "branch": "codex/e8-simple-base-2026-10-25",
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+      "sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "lines": 50,
+      "jobs": 2017,
+      "seconds": 23.807,
+      "final_attempt": "attempt01",
+      "strict_guards": [
+        "reconstruction",
+        "same_sign"
+      ],
+      "printed_closures": {
+        "PhysProof.E8SimpleBaseCertificate.reconstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8SimpleBaseCertificate.same_sign": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "warnings": [
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "olean_sha256": "c74c7510fe4ac66ebe5ca042ff08bce882752164acdddcb82caed7dd8bfce5f3"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+      "sha256": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+      "lines": 135,
+      "jobs": 2450,
+      "seconds": 11.0,
+      "final_attempt": "system03",
+      "strict_guards": [
+        "simpleIndex",
+        "simpleIndex_injective",
+        "simple_linearIndepOn",
+        "real_reconstruction",
+        "simple_mem_closure",
+        "nonnegative_sum_mem",
+        "root_mem_or_neg_mem",
+        "base",
+        "mem_base_support",
+        "baseIndex_bijective",
+        "baseEquiv",
+        "base_card",
+        "cartan_matrix"
+      ],
+      "printed_closures": {
+        "PhysProof.E8SimpleBase.root_mem_or_neg_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8SimpleBase.base": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8SimpleBase.cartan_matrix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "warnings": [],
+      "olean_sha256": "de2dc65beeb8bcfb821c7135a0ed071c489d6b453fd967467817f2aac27aa706"
+    }
+  ],
+  "attempts": [
+    {
+      "at": "2026-10-25T20:43:17.119189+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/attempt01.lean",
+      "source_sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/attempt01.log",
+      "log_sha256": "db5844c450f8fcf848f11bdf7fc8a9506fbd3f3eda7908b25f9fd6ef5f96ed2f",
+      "seconds": 23.807,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-simple-base-2026-10-25/attempts/attempt01.lean",
+      "raw_log_gzip": "META/e8-simple-base-2026-10-25/attempts/attempt01.log.gz",
+      "raw_log_gzip_sha256": "8ac09d96ebbbb806881efc116325b3b0a2ef903482e06f67b043aba770eed614"
+    },
+    {
+      "at": "2026-10-25T20:44:14.314179+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/system01.lean",
+      "source_sha256": "935ee1529d340e67680d95aecb0b0c2091cd4197c76e158776fd6b5776542f07",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/system01.log",
+      "log_sha256": "4a4fca5093aabe90c6b0d8d9bf9bbc1b84a67ddabae3915c678fe33ae5075a5e",
+      "seconds": 6.439,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-simple-base-2026-10-25/attempts/system01.lean",
+      "raw_log_gzip": "META/e8-simple-base-2026-10-25/attempts/system01.log.gz",
+      "raw_log_gzip_sha256": "c8e25faee88a53e791a239174c6973faf284a5b43fabadc3e1d2db21c31ca37b"
+    },
+    {
+      "at": "2026-10-25T20:45:03.717115+00:00",
+      "attempt": 2,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/system02.lean",
+      "source_sha256": "b3567d502635747891c8b464be06c343ef5b7feaeadd9bf7439a2d86063b0eb4",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/system02.log",
+      "log_sha256": "834afdbebab1056758d1fb026f2d93616bf91359a15d78da338f33e681296cc9",
+      "seconds": 5.907,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-simple-base-2026-10-25/attempts/system02.lean",
+      "raw_log_gzip": "META/e8-simple-base-2026-10-25/attempts/system02.log.gz",
+      "raw_log_gzip_sha256": "08a9ff9042c404122f3ea3cd59cfedce20b43f26a05395b1469e6847770e4ef3"
+    },
+    {
+      "at": "2026-10-25T20:46:41.309237+00:00",
+      "attempt": 3,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/system03.lean",
+      "source_sha256": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-base/system03.log",
+      "log_sha256": "e88f6d866520f7973e8a18fa483455791b59b441c0c94cf4a5ec891651d14312",
+      "seconds": 11.0,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-simple-base-2026-10-25/attempts/system03.lean",
+      "raw_log_gzip": "META/e8-simple-base-2026-10-25/attempts/system03.log.gz",
+      "raw_log_gzip_sha256": "68c5df9701becfc430ec8181afbdc599f6d11403463da37cec9fa402b9d5dcb3"
+    }
+  ],
+  "inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+  },
+  "baseline_lean_inputs": {
+    "path": "META/e8-simple-base-2026-10-25/baseline-lean-inputs.json",
+    "sha256": "a5b0d2fe7bd146518e0bdfb9222a9510a9fd2b9012291aa3c7bd6c7e024c2f8a",
+    "count": 2309,
+    "all_unchanged": true
+  },
+  "scans_sha256": "befcaf24c796873f0ff1d9c12c16b6a0dd57d8fdec2dbff547fcaada959bc8fb",
+  "scope": "The eight explicit real E8roots form an actual RootPairing.Base, with native support card8 and actual CartanMatrix.E\u2088. Integer coordinates of every one of the240roots have one sign.",
+  "limits": [
+    "No Lie-algebra construction/dimension248 or compact group asserted.",
+    "All original axioms/signatures unchanged.",
+    "Targeted private cached wrapper validation, not independent clean replay, integration or public verification."
+  ]
+}

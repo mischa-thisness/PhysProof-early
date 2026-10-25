@@ -1,0 +1,65 @@
+{
+  "at": "2026-10-25T20:50:14.061874+00:00",
+  "sources": {
+    "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde"
+  },
+  "scope": "Only exacttwo newleaves; static checks supplement Lean and full-source review.",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:50:13.938855+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 12,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "scanner": "axiom-discharge",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:50:13.982980+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:50:14.021471+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "unused-hypothesis",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:50:14.057622+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      }
+    }
+  ]
+}
