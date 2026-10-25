@@ -1,0 +1,27 @@
+✖ [8286/8286] Building PhysProof.Algebra.LieGroup.EuclideanSpinNSS (61s)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:50:8: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:141:0: PhysProof.EuclideanSpin.vectorActionCLM (n : ℕ) : Spin n →* (Fin n → ℝ) →L[ℝ] Fin n → ℝ
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:142:0: PhysProof.EuclideanSpin.spin_exists_power_neighborhood (n : ℕ) :
+  ∃ U ∈ 𝓝 1, (∀ g ∈ U, ↑g ≠ -1) ∧ ∀ (g : Spin n), (∀ (k : ℕ), g ^ k ∈ U) → g = 1
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:143:0: PhysProof.EuclideanSpin.spin_noSmallSubgroups (n : ℕ) : ∃ U ∈ 𝓝 1, ∀ (H : Subgroup (Spin n)), ↑H ⊆ U → H = ⊥
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:149:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.continuous_vectorActionCLM' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:151:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_exists_power_neighborhood' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:152:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_noSmallSubgroups' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:153:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_power_neighborhood_excludes_kernel_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:154:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_zero_nss_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:155:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_one_nss_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:157:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin10_noSmallSubgroups' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:159:0: 'PhysProof.EuclideanSpin.spin_exists_power_neighborhood' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:160:0: 'PhysProof.EuclideanSpin.spin_noSmallSubgroups' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:161:0: 'PhysProof.EuclideanSpin.spin10_noSmallSubgroups' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.EuclideanSpinNSS
+error: build failed
