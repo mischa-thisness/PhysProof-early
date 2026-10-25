@@ -1,0 +1,37 @@
+✖ [8312/8312] Building PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation (33s)
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:33:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:122:64: Application type mismatch: The argument
+  hab
+has type
+  Summable fun p ↦ inner ℂ (a p.1) (b p.2)
+but is expected to have type
+  Summable (Function.uncurry fun n m ↦ inner ℂ (a m) (b n))
+in the application
+  Summable.tsum_comm hab
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:269:0: @segalUnitaryGroup_commute : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f g : h),
+  (inner ℂ f g).im = 0 →
+    ∀ (s t : ℝ) (Ψ : BoseFockSpace h),
+      ((segalUnitaryGroup f).U s).toClm (((segalUnitaryGroup g).U t).toClm Ψ) =
+        ((segalUnitaryGroup g).U t).toClm (((segalUnitaryGroup f).U s).toClm Ψ)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:282:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:283:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:285:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute_of_inner_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:286:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:288:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:290:0: 'PhysProof.BoseFockSpace.iteratedSegalField_mixed_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:291:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:292:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:293:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation
+error: build failed

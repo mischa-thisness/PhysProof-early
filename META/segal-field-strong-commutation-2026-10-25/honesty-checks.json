@@ -1,0 +1,54 @@
+{
+  "source_sha256": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+  "checks": {
+    "conditional-form": {
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/segal-field-strong-commutation-attempts/conditional-form.json",
+      "raw_result_sha256": "95cdd0d5e47b855bd3a6aab04db16bf4664c0d5927dd4b0ec1a65e57c8e32614",
+      "scan_stats": {
+        "total_theorems": 1040,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      }
+    },
+    "axiom-discharge": {
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/segal-field-strong-commutation-attempts/axiom-discharge.json",
+      "raw_result_sha256": "3eb477a40d67e82cb84a07c35c76c666875b86519ede37f933c1de75df8d3430",
+      "scan_stats": {}
+    },
+    "exfalso-vacuous": {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/segal-field-strong-commutation-attempts/exfalso-vacuous.json",
+      "raw_result_sha256": "01c570777cd4eb4bfe02a846b19aa9cc1e4e83bf3489c72bae29f51afd4456d5",
+      "scan_stats": {}
+    },
+    "unused-hypothesis": {
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 6,
+      "raw_result_path": "/home/mischa/.codex/segal-field-strong-commutation-attempts/unused-hypothesis.json",
+      "raw_result_sha256": "6d3a5c640fa12fc1608ad147087e58c8af450b7b7034763c854dc91023bf034d",
+      "scan_stats": {
+        "total_findings": 6,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 6,
+        "high_confidence_3plus": 0
+      }
+    }
+  }
+}

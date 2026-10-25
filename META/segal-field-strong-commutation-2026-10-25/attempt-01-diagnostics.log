@@ -1,0 +1,73 @@
+✖ [8312/8312] Building PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation (54s)
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:33:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:92:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:147:16: Unknown identifier `inner_unitaryGroup_neg`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:147:4: Type mismatch: After simplification, term
+  segalUnitaryGroup_mixed_inner_local f g hfg hΦ hΨ s t hs ht
+ has type
+  inner ℂ (((segalUnitaryGroup f).U (-s)).toClm Φ) (((segalUnitaryGroup g).U t).toClm Ψ) =
+    inner ℂ (((segalUnitaryGroup g).U (-t)).toClm Φ) (((segalUnitaryGroup f).U s).toClm Ψ)
+but is expected to have type
+  inner ℂ Φ (((segalUnitaryGroup f).U s).toClm (((segalUnitaryGroup g).U t).toClm Ψ)) =
+    inner ℂ Φ (((segalUnitaryGroup g).U t).toClm (((segalUnitaryGroup f).U s).toClm Ψ))
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:167:4: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:201:59: unsolved goals
+case a
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f g : h
+hfg : (inner ℂ f g).im = 0
+s t : ℝ
+Ψ : BoseFockSpace h
+⊢ (inner ℂ f g).re = (inner ℂ g f).re
+
+case a
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f g : h
+hfg : (inner ℂ f g).im = 0
+s t : ℝ
+Ψ : BoseFockSpace h
+⊢ 0 = (inner ℂ g f).im
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:226:35: Try `simp at hf` instead of `simpa using hf`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:227:35: Try `simp at hg` instead of `simpa using hg`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:238:0: @segalUnitaryGroup_commute : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f g : h),
+  (inner ℂ f g).im = 0 →
+    ∀ (s t : ℝ) (Ψ : BoseFockSpace h),
+      ((segalUnitaryGroup f).U s).toClm (((segalUnitaryGroup g).U t).toClm Ψ) =
+        ((segalUnitaryGroup g).U t).toClm (((segalUnitaryGroup f).U s).toClm Ψ)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:252:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:254:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute_of_inner_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:255:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:257:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:259:0: 'PhysProof.BoseFockSpace.iteratedSegalField_mixed_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:260:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local' does not depend on any axioms
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:261:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:262:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation
+error: build failed

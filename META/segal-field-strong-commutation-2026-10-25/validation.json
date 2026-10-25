@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-25T16:57:44.117888+00:00",
+  "author": "Codex GPT-6 proof worker /root/triage_physics",
+  "session_id": 1015,
+  "task": "segal-field-strong-commutation-2026-10-25",
+  "base_commit": "249c24353ac87768d17509145741e63ea48272d2",
+  "dependency_task": "segal-field-local-series-2026-10-25",
+  "dependency_reason": "Reviewed exact predecessor identifies the actual Stone orbit with its finite-core series at a positive radius uniform in the particle cutoff.",
+  "branch": "codex/segal-field-strong-commutation-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-strong-commutation-2026-10-25",
+  "module": "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
+  "source_sha256": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+  "source_lines": 295,
+  "command": "env PHYSPROOF_AGENT='Codex GPT-6 proof worker' PHYSPROOF_INVESTIGATION_ID=segal-field-strong-commutation-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation",
+  "exit_code": 0,
+  "jobs": 8312,
+  "new_module_time": "12s",
+  "wrapper_seconds": 15.923,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f"
+  },
+  "raw_log_path": "/home/mischa/.codex/segal-field-strong-commutation-attempts/attempt-06.log",
+  "raw_log_sha256": "9dea4d9b44bf6369f5685f656d43e9738287b098be25434a009e18b7cb247efc",
+  "compact_diagnostics": "META/segal-field-strong-commutation-2026-10-25/build-success.log",
+  "pure_kernel_guard_count": 13,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "iteratedSegalField_mixed_inner",
+    "segalUnitaryGroup_mixed_inner_local",
+    "segalUnitaryGroup_commute",
+    "segalUnitaryGroup_orthogonal_control"
+  ],
+  "olean_sha256": "59778b1d26e2c06900b6279bbca3408bb27044301b56d7301a684ddf671f2468",
+  "cache_reuse": "Private writable reflink of .lake from the fixed validated LocalSeries predecessor. Existing dependencies replayed; only this leaf compiled. Historical cached trace paths are not current compile paths.",
+  "worktree_creation": {
+    "method": "Authorized normal Git fallback after explicit managed operation failure; managed path, fallback path and registration absent before creation. Exact dependent base and atomic exact-path claim verified before writes.",
+    "app_operation_id": "9ebddd48-0752-4103-9b12-60dc3e599b34",
+    "failed_revision": 2,
+    "failure": "git config filter discovery failed: git process timed out after 60000ms",
+    "managed_path_absent": "/home/mischa/.codex/worktrees/segal-field-strong-commutation",
+    "fallback_path": "/home/mischa/projects/PhysProof-worktrees/segal-field-strong-commutation-2026-10-25"
+  },
+  "limits": [
+    "Targeted incremental wrapper check, not full-project integration, independent kernel replay or publication.",
+    "Actual bounded group commutation on all Fock vectors and all real times is proved from Im(inner f g)=0. No finite-core invariance under exponentials is asserted.",
+    "No spectral-projection commutation, nonzero-commutator Weyl relation, local-net construction or generic reconstruction claim.",
+    "No existing axiom retired. All predecessors, protected ScalarField and HaagKastler unchanged."
+  ],
+  "warnings": [
+    "Final leaf has no warnings, admissions, added axioms or elaboration-option changes. Imported modules retain preexisting warnings."
+  ]
+}
