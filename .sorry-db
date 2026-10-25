@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:04:21.918125",
+  "generated": "2026-10-25T17:38:08.648049",
   "stats": {
     "total": 9,
     "open": 8,
@@ -50685,6 +50685,26 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "body": "# Exact Holevo saturation\n\nFinite actual density matrices are retained, including singular states and\nzero-weight labels. The original opaque Quantum Darwinism interfaces remain\nunchanged. Saturation here means chi equals pointer entropy; it does not mean\naccessible information merely attains chi. Full conditional independence remains\nan independent requirement for SBS.",
+      "id": "finite_quantum_holevo_saturation",
+      "label": "Holevo saturation and perfect quantum records",
+      "phase": 6,
+      "difficulty": "very-hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectrum_broadcast_quantum_approximation"
+      ],
+      "desc": "Actual cq entropy saturation earns orthogonal active quantum records.",
+      "relevance": "Connects mutual-information saturation to the content-bearing SBS criterion.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
       "body": "# Actual perfect records\n\nSupport means the actual range of the density matrix. Perfect readout means\nprobability one for the actual labeled Born outcome of a normalized POVM.\nZero-weight labels, when present, carry no readout requirement. The original\nopaque Quantum Darwinism specification and all existing interfaces are preserved.",
       "id": "finite_quantum_perfect_records",
@@ -51195,6 +51215,48 @@
       "diffRationale": "Partial traces, Born probabilities, entropy and distance use one actual joint state.",
       "ref": "Feller et al. (2021); Le and Olaya-Castro reply (2021)",
       "url": "https://arxiv.org/abs/2101.09186",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "body": "The pointer basis is fixed. Actual mutual-information loss is not identified\nwith optimized discord, and local losses are not substituted for global loss.\nThe original opaque QD assertion and its oracle interfaces remain unchanged.",
+      "id": "spectrum_broadcast_information_loss",
+      "label": "Actual quantum information loss",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectrum_broadcast_pointer_dephasing"
+      ],
+      "desc": "Actual pointer measurement information loss and its global coherence boundary.",
+      "relevance": "Distinguishes whole-environment information from saturated individual records.",
+      "ref": "Strong subadditivity and finite projective measurement",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "body": "# A fixed pointer basis\n\nThe channel below acts on an arbitrary finite density matrix. Its Born weights\nand conditional states are constructed, including zero-probability blocks.\nThe chosen pointer basis is fixed; the entropy cost is not optimized discord.\nNothing here asserts that dephasing preserves the original fragment mutual information.",
+      "id": "spectrum_broadcast_pointer_dephasing",
+      "label": "Actual pointer dephasing and SBS",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_quantum_holevo_saturation"
+      ],
+      "desc": "Actual projective dephasing, zero-safe conditional states, and quantum entropy control.",
+      "relevance": "Separates pointer coherence from conditional correlation without changing opaque QD.",
+      "ref": "Projective dephasing and finite quantum relative entropy",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

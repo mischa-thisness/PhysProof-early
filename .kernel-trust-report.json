@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T21:04:39.017199+00:00",
+  "generated": "2026-10-25T22:12:58.832240+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1554,6 +1554,12 @@
   "module_tiers": {
     "PhysProof.Algebra.LieGroup.CompactSimple": "kernel-pure",
     "PhysProof.Algebra.LieGroup.E8CartanGeometry": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8FiniteRoots": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8GeckConstruction": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8RootSystem": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8SimpleBase": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate": "kernel-pure",
     "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpin": "kernel-pure",
@@ -1597,6 +1603,9 @@
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareKernel": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction": "kernel-pure",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction": "kernel-pure",
@@ -2015,6 +2024,8 @@
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation": "kernel-pure",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion": "kernel-pure",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast": "compiler-trusted-transitive",
     "PhysProof.Foundations.ReversibleComputation": "kernel-pure",
     "PhysProof.Foundations.TrianglePattern": "kernel-pure",
@@ -2119,6 +2130,7 @@
     "PhysProof.Physics.GUT.GeorgiGlashow": "kernel-pure",
     "PhysProof.Physics.GUT.PatiSalam": "kernel-pure",
     "PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate": "kernel-pure",
+    "PhysProof.Physics.GUT.PatiSalamSpin10Construction": "kernel-pure",
     "PhysProof.Physics.GUT.Spin10Model": "compiler-trusted-transitive",
     "PhysProof.Physics.GUT.StandardModelGroup": "kernel-pure",
     "PhysProof.Physics.GUT.SymmetryBreaking": "kernel-pure",
@@ -2231,8 +2243,12 @@
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarCompactLocalMode": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity": "kernel-pure",
@@ -2552,9 +2568,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 998,
-    "modules": 998,
-    "import_edges": 2154,
+    "files_scanned": 1014,
+    "modules": 1014,
+    "import_edges": 2178,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2573,14 +2589,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 915,
+      "kernel-pure": 931,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 91.7,
+      "kernel-pure": 91.8,
       "compiler-trusted-direct": 0.6,
-      "compiler-trusted-transitive": 7.7
+      "compiler-trusted-transitive": 7.6
     },
     "headline_anchors": 19,
     "headline_direct": 0,

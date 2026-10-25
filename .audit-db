@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T15:25:01.201335",
+  "generated": "2026-10-25T16:38:24.573676",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 998,
+    "files_audited": 1014,
     "files_with_findings": 15,
-    "files_clean": 983,
+    "files_clean": 999,
     "integrity_avg": 98
   },
   "findings": [
@@ -2538,6 +2538,24 @@
       "phase": 9,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "id": "spectrum_broadcast_quantum_approximation",
+      "label": "Quantum square-root approximation",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "id": "spectrum_broadcast_quantum_criterion",
+      "label": "Quantum entropy and product criterion",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SynergyBroadcast.lean",
