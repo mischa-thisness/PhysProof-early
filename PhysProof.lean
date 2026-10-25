@@ -16,7 +16,12 @@ import PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding
 import PhysProof.Algebra.LieGroup.EuclideanSpinBlockInclusion
 import PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity
 import PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+import PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+import PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance
 import PhysProof.Algebra.LieGroup.E8SimpleRootGeometry
 
 -- Foundations
@@ -914,6 +919,9 @@ import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw
 import PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected
 import PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift
+import PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction
+import PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSurjective
+import PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift
 import PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance
 import PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary
