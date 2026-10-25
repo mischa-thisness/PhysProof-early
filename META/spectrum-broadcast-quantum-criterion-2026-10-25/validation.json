@@ -1,0 +1,685 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-quantum-criterion-2026-10-25",
+  "author": "Codex quantum SBS criterion worker",
+  "session": 1015,
+  "base_commit": "de60c25e34281acb40f5e667b2f4cfd3c1b550ea",
+  "base_reason": "Explicit reviewed nondisturbance predecessor supplies actual support projections, weighted perfect-record POVMs and normalized arbitrary cqState, plus earlier diagonal finite KL and SBS interfaces.",
+  "dependency_tasks": [
+    "finite-quantum-record-nondisturbance-2026-10-25"
+  ],
+  "branch": "codex/spectrum-broadcast-quantum-criterion-2026-10-25",
+  "validated_at": "2026-10-25T20:29:30.804771+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+  "source_sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+  "source_git_blob": "42390173ca99c11dabdf537f25a22203221865ba",
+  "source_lines": 840,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "matched_donor_config": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "command": "env PHYSPROOF_AGENT='Codex quantum SBS criterion worker' PHYSPROOF_INVESTIGATION_ID=spectrum-broadcast-quantum-criterion-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion",
+  "exit_code": 0,
+  "jobs": 8326,
+  "new_module_seconds": 11.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "overlapUnitary",
+    "spectralWeight",
+    "spectralWeight_nonneg",
+    "spectralWeight_row",
+    "spectralWeight_col",
+    "inner_conj_left",
+    "inner_diagonal_conj",
+    "inner_cfc_spectral",
+    "spectralWeight_eq_inner",
+    "spectral_support",
+    "spectralLeft",
+    "spectralRight",
+    "spectral_domination",
+    "weighted_log_ratio",
+    "inner_self_log",
+    "inner_cross_log",
+    "relative_inner_eq_kl",
+    "norm_sub_sq_spectral",
+    "spectral_equal_states",
+    "relative_inner_nonneg",
+    "relative_inner_eq_zero_iff",
+    "umegakiEntropy",
+    "umegakiEntropy_eq_zero_iff",
+    "inner_kron_one",
+    "inner_one_kron",
+    "marginal_support_left_mul",
+    "marginal_support_right_mul",
+    "marginal_product_kernel_le",
+    "inner_marginal_product_log",
+    "relative_inner_eq_mutualInfo",
+    "mutualInfo_nonneg",
+    "mutualInfo_zero_iff_product",
+    "umegakiEntropy_marginal_product",
+    "totalCorrelation_split",
+    "totalCorrelation_nonneg",
+    "totalCorrelation_zero_iff",
+    "quantumConditionalCorrelation",
+    "quantumConditionalCorrelation_nonneg",
+    "quantumConditionalCorrelation_zero_iff",
+    "quantum_cq_blocks",
+    "quantum_cq_product_blocks_iff",
+    "QuantumOrthogonalRecords",
+    "quantum_sbs_iff",
+    "PerfectLocalReadout",
+    "perfectLocalReadout_iff",
+    "quantum_sbs_iff_perfect_readout",
+    "umegakiEntropy_ne_top_iff",
+    "umegakiEntropy_toReal",
+    "umegakiEntropy_full_rank",
+    "totalCorrelation_product",
+    "mixed_noncommuting_entropy_control",
+    "coherent_product_control",
+    "mixedTriple",
+    "three_mixed_sbs_control",
+    "identical_active_obstruction_control",
+    "bellDensity",
+    "bellDensity_matrix",
+    "bellDensity_marginals",
+    "bellDensity_nonproduct",
+    "bell_exact_mutualInfo_control",
+    "bell_positive_mutualInfo_control",
+    "inactiveQuantumBlocks",
+    "inactive_entangled_control",
+    "singular_support_control"
+  ],
+  "all_new_declarations_guarded": true,
+  "printed_axioms": {
+    "mixed_noncommuting_entropy_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_mixed_sbs_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bell_exact_mutualInfo_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "bell_positive_mutualInfo_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_entangled_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "identical_active_obstruction_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "singular_support_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "totalCorrelation_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quantum_sbs_iff_perfect_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "relative_inner_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "umegakiEntropy_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "marginal_product_kernel_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mutualInfo_zero_iff_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-01.log",
+      "log_sha256": "59e89e1a21bf907f0d5823087dd25a8c7c8170f300f0aed84a4d1a24b256d6d0",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-01.lean",
+      "source_sha256": "cc73adf96a70f391f6984b10da9f082dabd3b47901f9604f8f4af4be6fec8335",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:34:5: unknown namespace `SpectrumBroadcastDiagonalCriterion`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:36:5: unknown namespace `PhysProof.InformationTheory`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:62:59: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:72:66: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:70:43: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:74:24: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:75:15: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:75:24: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:75:34: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:75:54: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:6: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:15: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:24: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:34: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:84:22: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:84:40: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:85:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:85:26: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:100:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:112:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:117:46: Ambiguous term",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:110:60: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:108:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.spectralWeight_eq_inner'",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:112:10: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:120:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_cfc_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:121:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.spectral_support' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.spectral_support] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-02.log",
+      "log_sha256": "a9747e275e940dcc0f99105bb27ec632298ea764013912996f8366abecff054f",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-02.lean",
+      "source_sha256": "230cb6a8d1c62e42862fa453d123a64b145d8ea8ee022177cbbf7afb6b886b6b",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:77: `ring_nf` made no progress on goal",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:42: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:72:43: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:98:13: Unknown identifier `Unitary.coe_mul`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:96:73: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:98:30: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:98:48: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:99:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:99:32: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:114:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_cfc_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:115:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.spectral_support' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-03.log",
+      "log_sha256": "a2457ac7c032124dd42f5ca67391f199aa36fcfedc82582ea65f1d5d196314bd",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-03.lean",
+      "source_sha256": "f3dcbc78a471c9ab720c0f7d2809552b2085da4993dabf2dd802e47abd3e523e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form."
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-04.log",
+      "log_sha256": "45058db7609105c9c2e44aaed7fbaaca471efda360b4d9778c4fb892d8693ead",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-04.lean",
+      "source_sha256": "9ddf5fd4fd1fe116ef23b472bd55eaea8369e1a65b13dfe8de7a38cf9f2dbe82",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:164:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:194:42: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:220:58: `pow_eq_zero` has been deprecated: Use `eq_zero_of_pow_eq_zero` instead",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:232:14: Unknown constant `ENNReal.toEReal_zero`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:242:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_eq_kl' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:243:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.qRelativeEnt_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-05.log",
+      "log_sha256": "dbaac8ed50ef22826ffde1f33488e49d41896ae57c56bf9bc66e655eac9e164f",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-05.lean",
+      "source_sha256": "100e696d6569ef681f4dc22dcc6bdaead091f67e1ba14a5a95af7ff79694c79b",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:245:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.qRelativeEnt_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-06.log",
+      "log_sha256": "82b543463c50e162925c56df05a700be2f5e8353b5fdb39ce9527ee883f98203",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-06.lean",
+      "source_sha256": "0aa01274ef5aa73302cccf21d1487be089fc5fdbf3452eaae55b9fe64e048097",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:245:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.qRelativeEnt_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-07.log",
+      "log_sha256": "4f50e278bf92733678b5e84c8596684a2e9750ab0ba312eec67029745308d207",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-07.lean",
+      "source_sha256": "306a91c291cba35081fb29d4e1ea65161b44f86964656dec6d6bc4729201fab2",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:245:2: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:250:2: Tactic `split_ifs` failed: no if-then-else conditions to split",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:267:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.umegakiEntropy_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 8,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-08.log",
+      "log_sha256": "06747c4f3a3ac676e31327d4402a6356fe227724121964db6f49c2b2f6a00cb6",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-08.lean",
+      "source_sha256": "d546cf87096632b288b3ce718828c65e78545b9b8c20e792ef0b1664974e2d52",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:280:73: failed to prove positivity/nonnegativity/nonzeroness",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:282:64: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:297:25: failed to prove positivity/nonnegativity/nonzeroness",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:299:64: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:331:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:348:25: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:356:25: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:364:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:389:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.marginal_support_left_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:390:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.marginal_product_kernel_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:391:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_eq_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:392:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mutualInfo_zero_iff_product' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 9,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-09.log",
+      "log_sha256": "47d7f46b9feffd7edff37e869c36f64af55800aac160f757f214b5a5d83e6ff8",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-09.lean",
+      "source_sha256": "1460a607c01e5568995b6ec5f9e3bb680d9cf462729c63aa97ec4611bf5284b2",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:374:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 10,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-10.log",
+      "log_sha256": "e6f9bceb71710c20a1748ce9636ece621b16e2d45b348eef42b3e1c8c4a100e3",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-10.lean",
+      "source_sha256": "12957c57135384106a827ab006de6b4b9d39ab01877893c97b76f1ebdd576bcf",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:374:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:419:18: Unknown constant `MState.traceLeft_prod`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:419:6: Type mismatch: After simplification, term",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: `quantumConditionalCorrelation_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: `quantumConditionalCorrelation_zero_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:456:13: Unknown constant `HermitianMat.mat_sum`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:456:2: `simp` made no progress",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:536:39: Try `simp at hs` instead of `simpa using hs`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:537:39: Try `simp at ht` instead of `simpa using ht`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.perfectLocalReadout_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: `perfectLocalReadout_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:556:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.totalCorrelation_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:557:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:558:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_cq_blocks' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:559:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:560:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff_perfect_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 11,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-11.log",
+      "log_sha256": "a789fbd28e2f04a6217dd46a1c850803647266b9e41ddaf15fc02097547f1094",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-11.lean",
+      "source_sha256": "906364b16a3c41157368e45e9b23c78ff2f7aed56333c3597c091d820071993e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:374:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: `quantumConditionalCorrelation_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: `quantumConditionalCorrelation_zero_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:463:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:457:23: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:536:39: Try `simp at hs` instead of `simpa using hs`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:537:39: Try `simp at ht` instead of `simpa using ht`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.perfectLocalReadout_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: `perfectLocalReadout_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:558:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_cq_blocks' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:559:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:560:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff_perfect_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 12,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-12.log",
+      "log_sha256": "60e1c982a185a7be3118cbc95009207b9e0921ac0a11f64f535db1881194705c",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-12.lean",
+      "source_sha256": "d72e6980544e7166fda45898cc74ef910ae82387a60277f4f675b1639524853b",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:374:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: `quantumConditionalCorrelation_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: `quantumConditionalCorrelation_zero_iff` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:457:23: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:536:39: Try `simp at hs` instead of `simpa using hs`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:537:39: Try `simp at ht` instead of `simpa using ht`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.perfectLocalReadout_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: `perfectLocalReadout_iff` does not use the following hypothesis in its type:"
+      ]
+    },
+    {
+      "build": 13,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-13.log",
+      "log_sha256": "7f6355fedc546a62330c570e79d2e8302b8c3284cbfbdac2c5580952db8e452d",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-13.lean",
+      "source_sha256": "3d5a5e589cff6525b5ae10077132cd1c5be761eaddac45c0421a0e06b522aca6",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:374:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: `quantumConditionalCorrelation_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: `quantumConditionalCorrelation_zero_iff` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:457:23: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:536:39: Try `simp at hs` instead of `simpa using hs`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:537:39: Try `simp at ht` instead of `simpa using ht`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.perfectLocalReadout_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: `perfectLocalReadout_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:629:70: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:631:47: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:632:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:632:26: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:632:40: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:6: Invalid `\u2190` modifier: `MState.m` is a declaration name to be unfolded",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:635:76: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:18: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:639:38: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:646:4: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:670:75: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:662:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:667:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:712:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:713:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 14,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-14.log",
+      "log_sha256": "12a31df4cebcdf48519d092dbae3503209bfaae8bf9b1629fcfee0c3a38ecdcc",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-14.lean",
+      "source_sha256": "dad751eb9c385e32a4c2e2b23c0a8d0d5d61c15752e7d69dedb0ace9d2cc9834",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:31:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:80:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:77:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_kron_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:265:0: `inner_kron_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_one_kron`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:270:0: `inner_one_kron` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:374:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:429:0: `quantumConditionalCorrelation_nonneg` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:433:0: `quantumConditionalCorrelation_zero_iff` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:457:23: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:536:39: Try `simp at hs` instead of `simpa using hs`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:537:39: Try `simp at ht` instead of `simpa using ht`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.perfectLocalReadout_iff`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:531:0: `perfectLocalReadout_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:633:17: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:632:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:682:75: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:674:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:679:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:724:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:725:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 15,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-15.log",
+      "log_sha256": "66ffef82a82fb3345b9a8e1924f2c5f36a52cd2ad30ae4017cd95aabb39cf2c0",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-15.lean",
+      "source_sha256": "8ea9bd2c5f18489573a2b566155308e35c590d88567fd7b2e80f2ef7b9369893",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:76:4: 'simp [Matrix.trace, Matrix.mul_apply, Matrix.diagonal, Finset.sum_ite_eq, Finset.mul_sum]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:641:2: `simp` made no progress",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:743:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:744:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 16,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-16.log",
+      "log_sha256": "5abb820874ae6d8c633e505a0cd6eafceac610f6e24bb4d080374a88e01760c1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-16.lean",
+      "source_sha256": "4bdcf3ddf53eb9f650fa5c6a3dcbebcaa14fbae7418a46d1338ca1d53d0e753e",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:79:74: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:78:6: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:641:16: 'simp_all [Complex.conj_ofReal]' is a flexible tactic modifying '\u22a2'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:764:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_diagonal_conj' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:765:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_cfc_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:773:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inner_cross_log' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:774:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_eq_kl' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:777:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:778:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:780:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.umegakiEntropy_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:788:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mutualInfo_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:789:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mutualInfo_zero_iff_product' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:792:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.totalCorrelation_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:793:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.totalCorrelation_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:795:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_nonneg' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:796:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantumConditionalCorrelation_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:800:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:803:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff_perfect_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:805:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.umegakiEntropy_toReal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:807:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.totalCorrelation_product' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:808:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mixed_noncommuting_entropy_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:809:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.coherent_product_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:817:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:819:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:820:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.singular_support_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 17,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-17.log",
+      "log_sha256": "effac382ca31c19f2918c1f56d0903e61f2f49ad48d987dcdccfc465089e36f2",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-17.lean",
+      "source_sha256": "7c5cfff86bc1618840153718b702b332abce4e71b63990acc771f8996e08b763",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:654:70: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:831:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bellDensity_matrix' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:832:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bellDensity_marginals' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:833:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bellDensity_nonproduct' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:835:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean:837:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 18,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-18.log",
+      "log_sha256": "20bb1eccfcd61c9f4bc5055f59927e56cc0f70b8d544392086962923ce04b91a",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/attempt-sources/build-18.lean",
+      "source_sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "d37eeeadaf12353763d29637a8a0f5be52d81a5e5537e4421da795a6c4a03af3",
+  "cache_receipt": "cache.json",
+  "cache_receipt_sha256": "f7bdc2e664ee19b4de5fc6792934d4dd1ff959661333e6aaa89f2a3ba2115ce2",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 425,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8326] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 491,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8326] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 556,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8326] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 626,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8326] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 696,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8326] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/build-18.log",
+    "raw_log_sha256": "20bb1eccfcd61c9f4bc5055f59927e56cc0f70b8d544392086962923ce04b91a",
+    "new_leaf_panic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "legacy_definition_boundary": "legacy-relative-entropy-boundary.json",
+  "mathematical_scope": {
+    "states": "Arbitrary actual finite density matrices, not only diagonal states.",
+    "spectral": "Actual unitary eigenbasis overlaps, normalized spectral couplings, support domination, trace=finite KL, and Frobenius-distance equality forcing actual matrix equality.",
+    "relative_entropy": "Actual Umegaki trace with infinity on support mismatch, proved nonnegative and faithful; finiteness exactly support containment, full-rank and supported-toReal theorems.",
+    "mutual_information": "Actual entropy-defined qMutualInfo nonnegative and zero iff actual state equals product of its own marginals; singular marginal-product support earned from positivity, not assumed.",
+    "full_correlation": "Actual three-party sum of local von Neumann entropies minus joint entropy vanishes iff full product of true marginals.",
+    "cq_sbs": "For arbitrary quantum conditional blocks at a fixed classical pointer, existing content-bearing FixedPointerSBS3 iff perfect weighted local POVMs and zero weighted full correlation.",
+    "inactive": "Zero-weight states need neither factor nor be orthogonal; their block and weighted correlation/readout contributions vanish explicitly.",
+    "excluded": "No admitted generic trace-norm/DPI/joint-convexity/qRelativeEnt path; no arbitrary pointer optimization, general joint-state cq extraction, approximate quantum Pinsker or opaque-interface migration."
+  },
+  "controls": {
+    "mixed_noncommuting": "diag(3/4,1/4) and [[1/2,1/4],[1/4,1/2]] have positive determinants, nonzero commutator and strictly positive finite actual Umegaki entropy.",
+    "coherent_product": "Three-factor product with actual off-diagonal 1/4 coherence has zero full correlation.",
+    "mixed_sbs": "Three positive uniform pointer labels with two-dimensional mixed orthogonal records in each fragment satisfy actual SBS.",
+    "overlapping_active": "Identical positive-weight records have zero full conditional correlation but fail SBS/perfect local distinguishability.",
+    "entangled": "Actual pure Bell matrix, exact uniform marginals, nonproduct and entangled ket; quantum MI exactly2*log2 and positive.",
+    "inactive_entangled": "Zero-weight Bell block has positive full correlation and overlaps the active first-fragment support, while the full cq state still satisfies SBS.",
+    "singular": "Orthogonal pure basis states give infinite Umegaki entropy; identical pure state gives zero."
+  },
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Five inherited native CPTP PANIC diagnostics and imported admission warnings are retained; new source has none.",
+    "Existing qRelativeEnt definition itself has sorryAx in its compiled closure; new actual Umegaki definition is separate, with no admitted equality bridge.",
+    "No opaque original StrongQDImpliesApproxSBS or other existing axiom retired.",
+    "Fixed classical pointer and actual cq state are explicit scope; no arbitrary-basis optimization or arbitrary joint-state cq inference.",
+    "No quantum Pinsker, approximate arbitrary-quantum SBS bound, general discord/Holevo equivalence or rate claim.",
+    "Inherited103-row source-preservation inventory is not a fresh all-axiom mathematical audit.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker.",
+    "Managed app request ended in ambiguous transport timeout without operation ID; ordinary fallback was authorized after absence checks. Preserve any late unused managed duplicate."
+  ]
+}
