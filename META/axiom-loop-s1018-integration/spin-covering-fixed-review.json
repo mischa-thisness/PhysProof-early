@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-25T16:46:08.643747+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "euclidean-spin-covering-2026-10-25",
+  "head": "a60828d2000beb79b4457d5ed482d67b44ac9812",
+  "base": "082d081a30406f4172aa43db49430379b4e1fcd4",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "owned_changed_paths": [
+    "META/euclidean-spin-covering-2026-10-25/build-01-diagnostics.txt",
+    "META/euclidean-spin-covering-2026-10-25/build-summary.txt",
+    "META/euclidean-spin-covering-2026-10-25/report.md",
+    "META/euclidean-spin-covering-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+  ],
+  "source_sha256": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+  "receipt_sha256": "05dcea3d53b8814543b0cb297becb95c7fe50bf8f54c29e744d129244ea4ba25",
+  "standard_only_actual_prints": [
+    [
+      "PhysProof.EuclideanSpin.toSpecialOrthogonal_isQuotientCoveringMap",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.EuclideanSpin.spin_one_covering_disconnected_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.EuclideanSpin.spin10_two_sheeted_control",
+      "propext, Classical.choice, Quot.sound"
+    ]
+  ],
+  "preserved_sources_verified": true,
+  "eight_scoped_scan_hashes_verified": true,
+  "scope_review": "Entire193-line source read. Quotient-map theorem uses actual compact source, continuous surjection and existing Hausdorff matrix topology; actual finite sign kernel supplies discrete kernel. Explicit pair fiber proof, distinctness, Fin2 local-chart transport and n0/1/2/10 controls inspected. No global section, universal-cover or GUT-inclusion assumption.",
+  "grade": "Targeted worker wrapper verified; outside frozen966, canonical integration and publication pending."
+}

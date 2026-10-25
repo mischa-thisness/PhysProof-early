@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-25T16:45:45.632440+00:00",
+  "head": "9b36184b07bb2b72b5509a35e6d9d327f89de990",
+  "owned_process_groups": [
+    3708918,
+    3709272
+  ],
+  "processes": [
+    {
+      "pid": 3708918,
+      "ppid": 1273,
+      "pgid": 3708918,
+      "args": "bash scripts/envcheck.sh"
+    },
+    {
+      "pid": 3709271,
+      "ppid": 3708918,
+      "pgid": 3708918,
+      "args": "bash scripts/envcheck.sh"
+    },
+    {
+      "pid": 3709272,
+      "ppid": 3709271,
+      "pgid": 3709272,
+      "args": "timeout -k 30 900 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof"
+    },
+    {
+      "pid": 3709273,
+      "ppid": 3709272,
+      "pgid": 3709272,
+      "args": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof"
+    },
+    {
+      "pid": 3709434,
+      "ppid": 3709273,
+      "pgid": 3709272,
+      "args": ".lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof"
+    }
+  ],
+  "reason": "Startup1018 launched a canonical957 replay. Exact frozen957 replay already passed, and canonical source is about to advance to966. Cancel owned mutable-checkout replay before changing its source/artifacts. No fresh result claimed.",
+  "status": "cancelled_unverified",
+  "replacement": "Frozen966 replay at a495410a2db159233b4e812841cf247cd1d49623 is running separately; frozen957 replay958modules passed.",
+  "cached_result_sha256_before": "f18c51e4b7ccf5768b6738d87be6d30d48a047f275b32be8c5d1ba0ad2de2676",
+  "cached_result_sha256_after": "f18c51e4b7ccf5768b6738d87be6d30d48a047f275b32be8c5d1ba0ad2de2676",
+  "cached_result_unchanged": true,
+  "remaining_processes": []
+}
