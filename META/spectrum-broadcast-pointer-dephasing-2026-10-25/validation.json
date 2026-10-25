@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-pointer-dephasing-2026-10-25",
+  "author": "Codex quantum pointer dephasing worker",
+  "session": 1023,
+  "base_commit": "967b21c90888b6380adfce683547f75cde30e185",
+  "dependency_tasks": [
+    "finite-quantum-holevo-saturation-2026-10-25"
+  ],
+  "branch": "codex/spectrum-broadcast-pointer-dephasing-2026-10-25",
+  "validated_at": "2026-10-25T22:36:07.776833+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+  "source_sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+  "source_git_blob": "9f09048208d294abbb2dc6cbd640940f37ab4c2c",
+  "source_lines": 580,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex quantum pointer dephasing worker",
+    "PHYSPROOF_INVESTIGATION_ID": "spectrum-broadcast-pointer-dephasing-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1023",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before every wrapper launch; environment variable alone is not claimed to cap internal threads.",
+  "exit_code": 0,
+  "jobs": 8329,
+  "new_module_seconds": 61.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "pointerProjection",
+    "pointer_left_apply",
+    "pointer_right_apply",
+    "pointer_projective",
+    "pointer_sum",
+    "pointerPOVM",
+    "pointerDephasingChannel",
+    "pointerDephase",
+    "pointerPrior",
+    "pointerDephase_matrix",
+    "pointerDephase_apply",
+    "principalBlock",
+    "principalBlock_nonneg",
+    "principalBlock_trace",
+    "principalBlock_zero",
+    "pointerConditional",
+    "conditional_weighted",
+    "conditional_weighted_apply",
+    "pointerDephase_eq_cq",
+    "pointerDephase_cq",
+    "pointerDephase_idempotent",
+    "principalBlock_cq",
+    "pointerPrior_cq",
+    "inactive_fallback_irrelevant",
+    "pointerDephase_conj",
+    "pointerDephase_kernel_le",
+    "pointer_commutes",
+    "inner_dephase_of_commute",
+    "inner_cfc_dephase",
+    "dephasingGap",
+    "dephasing_relative_inner",
+    "dephasingGap_nonneg",
+    "dephasing_umegaki",
+    "dephasingGap_zero_iff",
+    "traceDistance_dephase_le",
+    "state_traceDistance_triangle",
+    "sbs_fixed_by_dephase",
+    "arbitrary_state_sbs_iff",
+    "arbitrary_state_sbs_approximation",
+    "coherentPrior",
+    "coherentKet",
+    "coherentDensity",
+    "basisRecord",
+    "coherentRecords",
+    "coherentDensity_apply",
+    "coherent_dephase",
+    "coherent_prior",
+    "basisRecord_pure",
+    "coherentRecords_entropy",
+    "coherent_gap",
+    "coherent_commutator",
+    "basisRecord_orthogonal",
+    "coherent_dephase_sbs",
+    "coherent_control",
+    "parity_control",
+    "mixed_control",
+    "inactive_control"
+  ],
+  "all_new_declarations_guarded": true,
+  "printed_axioms": {
+    "pointerDephase_eq_cq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dephasing_umegaki": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "state_traceDistance_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "arbitrary_state_sbs_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "arbitrary_state_sbs_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coherent_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coherent_commutator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mixed_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 26.000847101211548,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "14c96a5a7b254bb8bab543d5dfce91790ed7d4c8da752375009e04a83082a60e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-01.log",
+      "raw_sha256": "e8aaac0d0145a6cdc59bc33d50920e97993b491ab6d9d5eddffafa5ee2e90d6e",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-01.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-01.json",
+      "attempt_receipt_sha256": "5119082ea992eaf964429bfb88c6f014367b50a376aa65b96213ef51ce809625",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:46:4: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:47:44: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:48:8: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:48:27: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:48:41: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:51:4: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:52:44: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:53:8: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:53:27: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:53:41: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:57:11: typeclass instance problem is stuck",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:64:67: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:66:27: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:66:41: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:64:0: `pointer_sum` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:71:10: Unknown identifier `diagonal_nonneg.mpr`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:72:10: No goals to be solved",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:80:60: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:87:10: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:96:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:98:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:94:31: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:94:52: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:113:17: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:169:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephasingChannel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:170:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.principalBlock_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:171:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 11.27873969078064,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "cf7efcf8d7282569e08442b4c7dba53dfcfc83fa065f3b78e0f96e171facd1ac",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-02.log",
+      "raw_sha256": "084742b59a603196ae84a63461868ebb6175f66ad7036d893e7116c15a1d0d4d",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-02.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-02.json",
+      "attempt_receipt_sha256": "7574154e52f86c5778b0a1b16147052bfadbfac1cc4d882f260b37f8e64a7cac",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:47:44: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:52:44: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:57:4: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:59:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:64:67: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:66:27: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:66:43: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:66:57: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:64:0: `pointer_sum` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:74:4: Tactic `split_ifs` failed: no if-then-else conditions to split",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:81:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:90:31: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:85:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:99:13: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:170:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephasingChannel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:171:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.principalBlock_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:172:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 18.159924030303955,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "055c83242bac9fbb5486c4e5ebc9bd650838a0fdb989089c9e6a240924a27711",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-03.log",
+      "raw_sha256": "0d710424cf5095fc84bbef0b7638ec93ea2b89e7d731fcceaabbf2609651cf9e",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-03.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-03.json",
+      "attempt_receipt_sha256": "d06b2193b2a918ed7a70d5a630ac5721c1f2dd7ad03482d0a9da56aeba570ceb",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:61:4: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:61:35: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:61:49: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:65:67: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:69:41: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:174:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephasingChannel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:175:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.principalBlock_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:176:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 8.999960660934448,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "e207099e1543b9e3d417555500ce7eecd2d48350e1bbf98f9bbca90fcfc251d6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-04.log",
+      "raw_sha256": "a70665044723ec55e12553d3fcba531398eb63d6888279321767d043cda821bc",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-04.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-04.json",
+      "attempt_receipt_sha256": "cd26cad106526db941ead1df06a45875f7792c165cb7621b2540464933b88cdc",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:61:6: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:175:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephasingChannel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:177:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 11.250765800476074,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "abf558875e59cdbec5514d7f2c3be8673be3bdedc29829ace82dfbff85ec6aab",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-05.log",
+      "raw_sha256": "12ec8a1606b6d0decce18b4ebbb177ad40d9fc122edfa679c6826a79e36fc92e",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-05.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-05.json",
+      "attempt_receipt_sha256": "be98fc5d8ea1bf9ce8407a7c70fc294884ab4c163f5f172464c0a3fd9f2717f2",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:62:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:236:2: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:248:2: Tactic `rfl` failed: The left-hand side",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:281:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:291:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.inner_cfc_dephase' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:292:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.dephasing_umegaki' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:293:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.dephasingGap_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:294:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.traceDistance_dephase_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:295:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.state_traceDistance_triangle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 0,
+      "seconds": 11.883788347244263,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "79fb7d0a75dfe636a99dc1c751688017e943ae0050edc7534a15316efbcc9ca9",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-06.log",
+      "raw_sha256": "bf99bb1567032460b69f1075ca2229cc8b8a06ae1efe0b13e431052492b02d41",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-06.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-06.json",
+      "attempt_receipt_sha256": "9aeb3d8bc1b92deeeab4e66a0cd63b8735d66bebc2eae026073f583e8caf2f05",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 10.220054864883423,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "48506184dffc5bff45712b7f17f5099c91f44a748d5e4c851261f1aa16dbc498",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-07.log",
+      "raw_sha256": "1131195af0d342c6a381c80b82753c20c5cf9c9986b41aebfe4ff7113d18586d",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-07.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-07.json",
+      "attempt_receipt_sha256": "c7eec97c8d99398c4f4848de2caa0865ec4876c5f513adf60cb6140aa83d1e57",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:175:94: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:180:8: This simp argument is unused:"
+      ]
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 54.804866790771484,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "0db50a815fc9f77e30e3448e8ccc3d8341fa939f075210c4c2f843ac100a8562",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-08.log",
+      "raw_sha256": "ad6f9b7d8a1645f35cb2406f49801ae095b98e5ee9e344af930059cc8fd37cfa",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-08.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-08.json",
+      "attempt_receipt_sha256": "d397bd65bc7f4f9dbe5bb0b1c0538395917a3997b44f12acca06777c4b85ed1f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:180:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:370:86: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:376:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:396:60: Unknown identifier `S\u1d65\u2099_prod`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:394:80: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:397:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:397:21: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:408:49: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:412:31: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:412:34: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:471:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 55.300156354904175,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "971504ce66c71bf685632c5db0bc3d525fb3c2f1133c552dd7981158fa59ab18",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-09.log",
+      "raw_sha256": "890f4e550f43e3e62ca5f5378a9666ee0f8c780fd74e1c45310fc2abb1f1737b",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-09.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-09.json",
+      "attempt_receipt_sha256": "e968ecbe649c21e97c1f650f230ded7a12c1da41c3aa9fdf0f43df6400c6b70c",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:370:86: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:425:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:426:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:425:22: This simp argument is unused:"
+      ]
+    },
+    {
+      "attempt": 10,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 52.07665991783142,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "88a11f46f42638c476fcc0e72dbe6f6c5c3dec0c9b1bd338244de9d5e960caa8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-10.log",
+      "raw_sha256": "4827d4acced2e98cf11617194d7d3889639ec03f18410184946b22ba4fe5cf7c",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-10.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-10.json",
+      "attempt_receipt_sha256": "fa9f3bfcb1cbdc06e7f1e71557dbaeece86e227aaed760b2474890bf2a4c8f39",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:372:41: Tactic `simp` failed with a nested error:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:425:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:427:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:550:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherentDensity_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:551:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_dephase' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:552:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_prior' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:555:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_gap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:556:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_commutator' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:557:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.basisRecord_orthogonal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:558:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_dephase_sbs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:559:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 11,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 1,
+      "seconds": 48.627848863601685,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "b7470495e5a5331d5c870aff9039627455c6d95b8a99fb6bfd95e1e12daf5f24",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-11.log",
+      "raw_sha256": "fb270d040f47199039d40651b3cd3380f6b69ab90159f9bdb2976ef151bce8c5",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-11.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-11.json",
+      "attempt_receipt_sha256": "78057dd19be24fc2b8a43de48d80622b227898850d6883e1905acad1fb09a2ee",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:374:39: Insufficient number of fields for `\u27e8...\u27e9` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:374:4: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:429:2: 'simp [basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply,",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:429:2: 'simp [basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply,",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:429:2: 'simp [basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply,",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:429:2: 'simp [basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply,",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:429:2: 'simp [basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply,",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:561:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherentDensity_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:562:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_dephase' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:563:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_prior' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:566:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_gap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:567:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_commutator' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:569:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_dephase_sbs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:570:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 12,
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+      ],
+      "exit_code": 0,
+      "seconds": 70.64650225639343,
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "source_sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-12.log",
+      "raw_sha256": "f6adc9df9d6b68c41090acf81140319be0515f87366589e918583c1293fb6b38",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "18,19 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-12.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-12.json",
+      "attempt_receipt_sha256": "78086112f4c856a7124b59ddaad42f6a18c4634a3b3d98fbb84e607ca72c5c0c",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": {
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.ilean": {
+      "sha256": "2207a1f36fef65c253f9b60b401a29fb1c225cb5b75016bce696abb5d4c8b36b",
+      "bytes": 130096
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.ilean.hash": {
+      "sha256": "354a8f17e90bac729699b52f76da010655dbf680eaa6b57df29d10ff4f40a1c8",
+      "bytes": 16
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.olean": {
+      "sha256": "1c1d61a6f73ea3539bb4e209a495aead67db7cf17ee044159ca4e0d54ab89efc",
+      "bytes": 7386496
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.olean.hash": {
+      "sha256": "c100bc408b2eee1a4f7fd4a94c5befb852d39a2a20e0b27a1a1220a91c7f726b",
+      "bytes": 16
+    },
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.trace": {
+      "sha256": "28afb29bf739c7da428b39ac0b4cea014ffca052fa1c72d35a8f5e0cd92e50bf",
+      "bytes": 8005
+    },
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.c": {
+      "sha256": "4bf22fcefc582ac95ac83633093fd8f89abe8ee6fb582f1c7ea58954b931c880",
+      "bytes": 1410
+    },
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.c.hash": {
+      "sha256": "6e5508e518ab1b1b7c890d97b88e997ec8e422f6401963e977d35b2bd2890595",
+      "bytes": 16
+    },
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.setup.json": {
+      "sha256": "54c71450e272f533e39521a36bc61c3dae5f3dac88fa9f69b3f976d38f7a1cd2",
+      "bytes": 6185036
+    }
+  },
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-12.log",
+    "sha256": "f6adc9df9d6b68c41090acf81140319be0515f87366589e918583c1293fb6b38"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/run-build.py",
+    "sha256": "6f7b92ed68acc8fdeef1afc3d6acc0e52acd5c1195c4590771cd883511bb94ca"
+  },
+  "baseline": {
+    "count": 2292,
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/baseline.json",
+    "sha256": "43b6fe79464f4b0e3d4a8a0b46ecaf00996282be7f2afdf36c17073a141c45aa",
+    "all_rechecked_unchanged": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 9563,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8329] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9629,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8329] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9694,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8329] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9764,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8329] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9834,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8329] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-12.log",
+    "raw_sha256": "f6adc9df9d6b68c41090acf81140319be0515f87366589e918583c1293fb6b38",
+    "new_leaf_panic_count": 0,
+    "warning_count": 99,
+    "sorry_diagnostic_count": 19,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": {
+    "cache.json": "c235226cff83b487903b7a8df03322ec13040fe57c94761bf6e87460a60bd7a5",
+    "claim.json": "681b265e8dcff8289037ebc06210299cb33659c9221a5fa49cd30cb2000fb34a",
+    "honesty.json": "13365e9e51f946a8767c310a6f548f979ffaf03596a0981e180d094469571d93",
+    "imported-diagnostics.json": "58919846a3e87667069230f4349fb3bd7b35dfa26125ef8fda843631afc58c74",
+    "outcome.json": "b70c1d82dff29eadbffb0a1302dd0a04403388133e40c6786cfd65c206cb5cb9",
+    "preserved-sources.json": "24e6b5bdd2ba0754cb76d6685e733b6f12fa16a37d9bd0fbd60bedf96519b063",
+    "report.md": "67ef6505479012fbbd1ba679ba289961e4240d4877e0b0707e122cf4e5f5c3a9",
+    "setup.json": "9f397213a302e2a431c965759185ec4d3f7ac245f84bf6d9f613b9dc8a3b7e5b",
+    "validation-output.txt": "36004246976dedbe46c705547b0f15a87c2c29071c29c443e6ed7825c8ce12f4"
+  },
+  "independent_review": "Pending frozen external source/evidence review before signed submission. Review receipt will remain separately source-bound; no claim of an independent build.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "No full-project validation, canonical integration, deployment or public readback.",
+    "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+    "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+    "Actual support-sensitive Umegaki is used; no upstream contaminated qRelativeEnt or admitted generic trace-norm triangle path.",
+    "Fixed pointer basis, finite dimensions, exactly three fragments for SBS endpoints; local information saturation is of dephased cq marginals.",
+    "No preservation of original pointer-fragment MI or identification with optimized discord.",
+    "Non-sharp square-root entropy bounds use natural logs and half trace norm.",
+    "Coherent reconstruction is a finite256-entry check with local maxHeartbeats800000; exact12/25 trace distance is not claimed as a formal theorem.",
+    "No original axiom removed or opaque statement changed.",
+    "Historical103-row remaining-axiom audit is inherited context, not a fresh source audit.",
+    "Claude-specific reading transcript tools do not certify Codex reading coverage."
+  ]
+}

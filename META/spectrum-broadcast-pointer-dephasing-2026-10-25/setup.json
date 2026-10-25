@@ -1,0 +1,31 @@
+{
+  "task": "spectrum-broadcast-pointer-dephasing-2026-10-25",
+  "session": 1023,
+  "base_commit": "967b21c90888b6380adfce683547f75cde30e185",
+  "base_reason": "Explicitly reviewed Holevo saturation predecessor supplies actual cq entropy, active orthogonality/perfect-readout equivalence, support-sensitive Umegaki and the non-sharp quantum trace-distance estimate.",
+  "dependency": "finite-quantum-holevo-saturation-2026-10-25",
+  "managed_creation": {
+    "single_request": true,
+    "operation_id": "4f71785d-c1c2-4f0c-bd86-039f5187f8a8",
+    "final_stage": "completed",
+    "revision": 75,
+    "registration_error": null,
+    "fallback_used": false
+  },
+  "worktree": "/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof",
+  "branch": "codex/spectrum-broadcast-pointer-dephasing-2026-10-25",
+  "observed_before_claim": [
+    "seats.py --fetch --live --json",
+    "coordination.py status",
+    "attempt-log.py strong_qd_implies_approx_sbs --show"
+  ],
+  "attempt_history_boundary": "The one historic session82 success entry is not proof of the present opaque Prop. No existing target declaration is changed.",
+  "foreign_scope_preserved": [
+    "QuantumInfoBridge.lean",
+    "Redundancy.lean",
+    "DensityOperator.lean"
+  ],
+  "compiler_affinity": "Every build uses taskset -c 18,19 before the unchanged wrapper; LEAN_NUM_THREADS=2 is also set but is not claimed alone to cap internal pools.",
+  "emission": "LAKE_NO_EMIT=1, explicit worker identity and assigned1023",
+  "reading": "Core and routed proof/coordination/architecture manuals read during this campaign and refreshed for this task; Claude-specific transcript tooling is not independent Codex reading verification."
+}
