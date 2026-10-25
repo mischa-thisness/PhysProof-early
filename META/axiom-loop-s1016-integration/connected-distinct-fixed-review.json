@@ -1,0 +1,112 @@
+{
+  "at": "2026-10-25T15:39:11.397350+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "euclidean-spin-connected-2026-10-25",
+      "head": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+      "base": "4a7cf5abd772f33a176cf01cb98ab974903394b1",
+      "branch": "codex/euclidean-spin-connected-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-connected/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/euclidean-spin-connected-2026-10-25/build-01-diagnostics.txt",
+        "META/euclidean-spin-connected-2026-10-25/build-02-diagnostics.txt",
+        "META/euclidean-spin-connected-2026-10-25/build-03-diagnostics.txt",
+        "META/euclidean-spin-connected-2026-10-25/build-summary.txt",
+        "META/euclidean-spin-connected-2026-10-25/report.md",
+        "META/euclidean-spin-connected-2026-10-25/validation.json",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean"
+      ],
+      "source_sha256": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+      "evidence_hashes_checked": [
+        "META/euclidean-spin-connected-2026-10-25/validation.json",
+        "META/euclidean-spin-connected-2026-10-25/report.md"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/euclidean-spin-connected/spin-connected-build-01.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-connected/spin-connected-build-02.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-connected/spin-connected-build-03.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-connected/spin-connected-source-01.lean",
+        "/home/mischa/.codex/worktrees/euclidean-spin-connected/spin-connected-source-02.lean"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.EuclideanSpin.spin_pathConnected_of_two_le",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin_one_not_joined_signs",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin10PathConnectedSpace",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    },
+    {
+      "task": "poisson-minkowski-distinct-count-2026-10-25",
+      "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+      "base": "4da8c893f6e3b4d6bd972000603e192b02237ae3",
+      "branch": "codex/poisson-minkowski-distinct-count-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/poisson-minkowski-distinct-count-2026-10-25/cache.json",
+        "META/poisson-minkowski-distinct-count-2026-10-25/claim.json",
+        "META/poisson-minkowski-distinct-count-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-distinct-count-2026-10-25/honesty.json",
+        "META/poisson-minkowski-distinct-count-2026-10-25/report.md",
+        "META/poisson-minkowski-distinct-count-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-distinct-count-2026-10-25/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean"
+      ],
+      "source_sha256": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53",
+      "evidence_hashes_checked": [
+        "META/poisson-minkowski-distinct-count-2026-10-25/cache.json",
+        "META/poisson-minkowski-distinct-count-2026-10-25/claim.json",
+        "META/poisson-minkowski-distinct-count-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-distinct-count-2026-10-25/honesty.json",
+        "META/poisson-minkowski-distinct-count-2026-10-25/report.md",
+        "META/poisson-minkowski-distinct-count-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-distinct-count-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/build-01.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/build-02.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/build-03.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.PoissonMinkowskiDistinctCount.sampleMeasure_eq_distinctCount",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiDistinctCount.distinctCount_integrable",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiDistinctCount.expected_distinctCount",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiDistinctCount.duplicate_distinction",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiDistinctCount.infinite_total_boundary",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}
