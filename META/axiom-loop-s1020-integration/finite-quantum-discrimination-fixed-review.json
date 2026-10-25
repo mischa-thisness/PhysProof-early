@@ -1,0 +1,177 @@
+{
+  "at": "2026-10-25T19:10:13.428967+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "finite-quantum-record-discrimination-2026-10-25",
+  "head": "3e33e34b248c24b5f37af093f7f868bb66166075",
+  "base": "6690d3629376e0409f246e293ad5169b85b4f63f",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+  "source_sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+  "receipt_sha256": "e0d7f5661e185a59e444ba220f685ebb68f592e252c0d2cf29ef301cc01c432f",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/finite-quantum-record-discrimination-2026-10-25/cache-reuse.json",
+    "META/finite-quantum-record-discrimination-2026-10-25/capsule.md",
+    "META/finite-quantum-record-discrimination-2026-10-25/claim.json",
+    "META/finite-quantum-record-discrimination-2026-10-25/honesty.json",
+    "META/finite-quantum-record-discrimination-2026-10-25/imported-diagnostics.json",
+    "META/finite-quantum-record-discrimination-2026-10-25/preserved-interface-audit.json",
+    "META/finite-quantum-record-discrimination-2026-10-25/remaining-103-source-ledger.json",
+    "META/finite-quantum-record-discrimination-2026-10-25/report.md",
+    "META/finite-quantum-record-discrimination-2026-10-25/validation-output.txt",
+    "META/finite-quantum-record-discrimination-2026-10-25/validation.json",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean"
+  ],
+  "preserved_input_hashes_verified": 45,
+  "raw_attempts_verified": 7,
+  "jobs": 8310,
+  "log_sha256": "becaa966c7e370beee7d92f15d5595ffa271435f4fb2e74335878ac8dbb04a93",
+  "strict_guards": [
+    "effectPOVM",
+    "helstromPOVM",
+    "twice_trace_posPart",
+    "effect_inner_le_posPart",
+    "spectral_effect_attains",
+    "difference_posPart_trace",
+    "binarySuccess_eq",
+    "binarySuccess_le",
+    "binarySuccess_helstrom",
+    "binarySuccess_isGreatest",
+    "helstrom_accept_projective",
+    "binarySuccess_le_one",
+    "traceDistance_le_one",
+    "perfect_readout_iff",
+    "identical_control",
+    "zState_matrix",
+    "xState_matrix",
+    "mixed_determinants",
+    "mixed_determinants_pos",
+    "commutator_entry",
+    "states_noncommute",
+    "rotated_traceDistance",
+    "mixed_noncommuting_control",
+    "zero_polarization_control",
+    "basisPOVM",
+    "orthogonal_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.twice_trace_posPart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.spectral_effect_attains",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_helstrom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_isGreatest",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.perfect_readout_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.identical_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.mixed_determinants_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.states_noncommute",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.rotated_traceDistance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.mixed_noncommuting_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.zero_polarization_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.orthogonal_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual finite density matrices, equal-prior binary Born success and concrete spectral POVM. Direct positive-part spectral identity bounds every effect and attains the exact (1+D)/2 optimum with existing half trace norm. Trace-distance upper bound is earned from actual measurement probabilities, avoiding admitted norm triangle or generic optimization. Perfect binary readout iff distance1, identical and orthogonal controls, and actual full-rank noncommuting qubits with direct square-root distance r sqrt(1/2); for r=1/2 all measurements strictly imperfect. Known Holevo-Helstrom theorem; no arbitrary unequal priors, multi-label theorem, original opaque axiom discharge or new scientific priority.",
+  "boundaries": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay admitted-declaration warnings and five native compiler PANIC diagnostics; these are inherited cache output, not new-leaf output. No independent native-code rebuild or clean dependency replay is claimed.",
+    "All named exported endpoints have standard-only actual transitive proof closures; the new leaf builds without warnings or PANIC diagnostics.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Equal-prior binary finite-dimensional discrimination; no arbitrary ensemble accessibility, quantum discord, quantum Pinsker or general SBS theorem.",
+    "Original StrongQDImpliesApproxSBS opaque proposition and every foreign definition unchanged; zero original axioms retired.",
+    "The 103-row inherited inventory was inspected with45 source-file hashes matched; this is not a fresh mathematical proof audit of all103 rows.",
+    "Raw wrapper replays 5 inherited native compiler PANIC diagnostics in QuantumInfo.Finite.CPTPMap.CPTP. The final new-leaf compilation has no PANIC and the named declarations have only standard axioms. This does not certify fresh dependency native compilation."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}

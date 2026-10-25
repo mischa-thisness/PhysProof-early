@@ -1,0 +1,89 @@
+{
+  "at": "2026-10-25T19:10:13.672160+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-vacuum-spectral-projection-2026-10-25",
+  "head": "9560f811b653737e5d113f64f859e37507127551",
+  "base": "d8fc4d264799adb4edfe3423dbb51bf328aa178e",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean",
+  "source_sha256": "2985334e1602a92a2564f4bb5133d7c7e0387db2b281db16eb4e1f22873b21bb",
+  "receipt_sha256": "c643be28d3087334b39b41313c8bd21a779b541b58145f77cb4405628e056148",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/attempts.json",
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/build-success.log",
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/failed-diagnostics.log",
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/next-step.md",
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/scans.json",
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/validation.json",
+    "META/free-scalar-vacuum-spectral-projection-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean"
+  ],
+  "preserved_input_hashes_verified": 40,
+  "raw_attempts_verified": 7,
+  "jobs": 8371,
+  "log_sha256": "89f8d552ee705bd4121ca82ef922bb141ab8f8b5afa4f022513fea5403fb21de",
+  "strict_guards": [
+    "zero_sector_eq_inner_smul",
+    "sector_zero_energy_vacuum",
+    "sector_zero_energy_positive",
+    "zero_energy_eq_rankOne",
+    "vacuum_control",
+    "above_threshold_eq_id_sub_rankOne",
+    "zero_energy_oneParticle",
+    "oneParticle_control",
+    "projection_nondegenerate_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumSpectralProjection.projection_nondegenerate_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual PVM zero-energy projection equals vacuum rankOne on full completed Fock space. Completion density and continuity preserve the algebraic zero-sector vacuum line; strict positive mass excludes zero from each positive sector via actual indicators and isometric compression. Direct-sum comparison earns above-threshold complement=id-rankOne. Actual normalized vacuum and nonzero real-test one-particle killed/fixed controls exclude zero/identity projection. No assumed zero-sector dimension, generic reconstruction, local cyclicity or spatial clustering.",
+  "boundaries": [
+    "Targeted incremental wrapper and standard-only axiom closure checks; no independent kernel replay, full-project integration or publication.",
+    "Actual zero-energy rank-one and above-threshold complement identities, not threshold sharpness, fixed-vector uniqueness, spatial clustering or generic reconstruction.",
+    "All existing sources and foreign-owned ScalarField remain unchanged; no private historical representation identification.",
+    "Generic Schwartz OS remains paused; Euclidean-decay successor is a read-only proposal.",
+    "Four scans cover the free-field directory. Six inherited low-confidence unused-hypothesis advisories occur outside this leaf; zero owned-source findings."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}
