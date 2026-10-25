@@ -1,0 +1,58 @@
+{
+  "at": "2026-10-25T20:26:28.823011+00:00",
+  "reviewed_commit": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+  "task": "special-unitary-exterior-square-action-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "sha256": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f",
+    "lines": 695
+  },
+  "receipt_sha256": "2b8da6d988fa61762219e67cca3b62e1148a4c050daf3bb230bb95687f74a5c8",
+  "receipt_blob": "e15d3fd9823a4603caa217f9a876ce62f2fae07e",
+  "registry_state": "submitted",
+  "signature": "G",
+  "remote_exact": true,
+  "all_seven_attempt_hashes_verified": true,
+  "jobs": 8277,
+  "strict_guards": 27,
+  "printed_closures": {
+    "PhysProof.SpecialUnitaryExteriorSquareAction.compound_pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareAction.exteriorSquareAction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareAction.continuous_exteriorSquareAction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareAction.balancedCircle_rotation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareAction.central_action_controls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareAction.color_vector_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "independent_peer": {
+    "reviewer": "/root/physics_analytic",
+    "read": "All695 source lines and full final raw log, all7attempt/source/exit hashes,5config/guard hashes,3compiler artifacts,2290priortrackedLean files; zero mismatches.",
+    "mathematical_findings": "No blocker. Actual second minors multiply, C transpose K C=det A K; native unitarity preserves fixed space, factor2 cancels in norm, connectedness earns determinant1. Color action alpha^-2 h and -2t phase signs checked.",
+    "source_warnings": 37,
+    "limits": "No full kernel/surjectivity/Spin lift/full PS or original axiom retirement. Targeted cached validation only."
+  },
+  "decision": "Accept fixed submission for next batch outside frozen998."
+}

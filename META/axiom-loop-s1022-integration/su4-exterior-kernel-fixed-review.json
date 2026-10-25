@@ -1,0 +1,49 @@
+{
+  "at": "2026-10-25T20:35:09.478817+00:00",
+  "reviewed_commit": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+  "task": "special-unitary-exterior-square-kernel-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "sha256": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+    "lines": 274
+  },
+  "receipt_sha256": "fb4438d903fabc2ac925f1c18d1a645a84a16dd4b97a081783038e556b6db1aa",
+  "receipt_blob": "e292a45e1675910220e4fc096f73c701224895ac",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "all_six_attempt_hashes_verified": true,
+  "baseline_lean_inputs_unchanged": 2291,
+  "config_hashes_match": true,
+  "jobs": 8278,
+  "strict_guards": 11,
+  "printed_closures": {
+    "PhysProof.SpecialUnitaryExteriorSquareKernel.exists_fixed_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareKernel.matrix_eq_sign_of_compound_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareKernel.exteriorSquareAction_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareKernel.kernel_controls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_review": {
+    "reviewer": "/root",
+    "mode": "Read all274lines, actual fixed-space decomposition and matrix coefficient argument, final raw log and all six attempt hashes.",
+    "findings": "No blocker. Actual real action identity extends via explicit complex decomposition to compound identity; Cramer identities kill off-diagonal entries; diagonal pair products force common sign; both signs map to identity and quarterIdentity excluded.",
+    "warnings": "Zero leaf warnings,221 inherited warnings,no PANIC."
+  },
+  "decision": "Accept fixed kernel and authorize separate dependent actual Spin6 lift task. Preserve original GUT axioms/signatures. Next integration batch outside frozen998."
+}

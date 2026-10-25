@@ -1,0 +1,73 @@
+{
+  "at": "2026-10-25T20:39:07.640315+00:00",
+  "reviewed_commit": "bfb29f8dc386b185ee758348dcd72ab2c46640d2",
+  "task": "free-scalar-complex-time-correlation-2026-10-25",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+  "source_sha256": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+  "receipt_sha256": "599691d6ccddd9836fd8227827ee40e1573fe0aaf71dcd807609532352c5173a",
+  "receipt_blob": "68374fec349158c504bd02dc53c9bc29b5b52edd",
+  "registry_state": "submitted",
+  "signature": "G",
+  "remote_exact": true,
+  "seven_attempt_hashes_verified": true,
+  "previous_lean_files_unchanged": 2251,
+  "jobs": 8381,
+  "guards": 31,
+  "printed_closures": {
+    "PhysProof.FreeScalarComplexTimeCorrelation.analyticOnNhd_correlation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarComplexTimeCorrelation.norm_correlation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarComplexTimeCorrelation.correlation_boundary_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarComplexTimeCorrelation.correlation_imaginary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarComplexTimeCorrelation.observableCorrelation_boundary_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarComplexTimeCorrelation.positive_observable_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarComplexTimeCorrelation.oneParticle_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peer_review": {
+    "reviewer": "Codex GPT-6 proof worker /root/su4_kernel",
+    "mode": "Independent read-only source, mathematical and evidence review; no builds or writes in this worker lane.",
+    "status": "PASS",
+    "source_sha256": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+    "reviewed_validation_sha256": "6addf3d56727da9edee7a28e95f6bc144ed7bb7985d81becb8ccd153d91404c8",
+    "raw_final_log_sha256": "49ce08a3f2956f5fa8489eb9879ae9d780fa3f0aad70d08074e51f4b6d993bf2",
+    "verified": [
+      "All 456 source lines and relevant actual spectral/public-U/measure/parametric-integral dependencies.",
+      "All 2251 baseline hashes unchanged; 14 input, 3 compiler artifact and 8 evidence hashes matched the reviewed receipt.",
+      "All 31 strict closure guards and 7 complete standard-only axiom reports.",
+      "Positive-height derivative domination and finite-measure polarization earn holomorphy without assumed energy moments.",
+      "Real and imaginary boundary identities and nonzero controls concern the actual public model.",
+      "Three low-confidence source-scan flags are lexical; inherited Reconstruction warning disclosure is accurate."
+    ],
+    "findings": [],
+    "scope_limits": "No proof of uniform spacelike HK gap or generic OS reconstruction; no independent rebuild performed.",
+    "reported_at": "2026-10-25T20:36:35.483048+00:00"
+  },
+  "decision": "Accept fixed analytic continuation and actual boundary result for next batch beyond frozen998. No uniform spacelike Haag-Kastler mass-gap assertion or generic OS claim."
+}
