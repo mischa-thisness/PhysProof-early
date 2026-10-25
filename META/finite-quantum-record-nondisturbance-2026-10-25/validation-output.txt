@@ -1,0 +1,67 @@
+[8312/8312] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance (21s)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:96:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.effectBranch.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] (Λ : POVM ι d) (j : ι) : CPMap d d ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:118:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.ludersChannel.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] (Λ : POVM ι d) (hp : ∀ (j : ι), IsStarProjection ↑(Λ.mats j)) : CPTPMap d d ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:213:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.mixedReadout : POVM (Fin 3) (Fin 3 × Fin 2)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:214:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.mixedChannel : CPTPMap (Fin 3 × Fin 2) (Fin 3 × Fin 2) ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:249:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactiveReadout : POVM (Fin 3) (Fin 2)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:250:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactiveChannel : CPTPMap (Fin 2) (Fin 2) ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:287:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.basisChannel : CPTPMap (Fin 2) (Fin 2) ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:330:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] [DecidableEq ι] (w : ProbDistribution ι) (ρ : ι → MState d) : MState (ι × d)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:336:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.localReadout.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] [DecidableEq ι] (Λ : POVM ι d)
+  (hp : ∀ (j : ι), IsStarProjection ↑(Λ.mats j)) : CPTPMap (ι × d) (ι × d) ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:428:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedPOVM_projective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:429:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedPOVM_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:430:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.effectBranch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:431:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.ludersChannel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:432:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.effectBranch_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:433:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedBranch_record' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:434:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedChannel_record' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:435:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedPOVM_Born' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:436:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.three_mixed_nondisturbance_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:437:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactive_overlap_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:438:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.basisChannel_xState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:439:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.overlapping_active_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:441:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:442:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.localReadout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:443:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState_nondisturbance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:444:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.mixed_cq_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:445:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactive_cq_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8312 jobs).

@@ -1,0 +1,28 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/PhysProof",
+  "donor_commit": "55290c610bb40beaf7b8827bd1b2c649acd611d1",
+  "source_count": 2288,
+  "source_manifest": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/cache-source-matches.json",
+  "source_manifest_sha256": "a180c01e98afd3267a28e5444e62a4d04ba2a0617b8a7d962ae4f093bc0e9df5",
+  "distinct_inode_checks": [
+    {
+      "path": "build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.olean",
+      "worker_inode": 215519455,
+      "donor_inode": 215192072,
+      "sha256": "d5af5bbc3f6641fc5fda6e42b8e677b4834fe9fd2175c62c7e39eba99eb40dcf"
+    },
+    {
+      "path": "packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean",
+      "worker_inode": 215398353,
+      "donor_inode": 214996561,
+      "sha256": "b165dd724432777571079ff7f4e6e9210382b3e78e8efa17b1c608c192f9d8e3"
+    },
+    {
+      "path": "packages/mathlib/lakefile.lean",
+      "worker_inode": 215408666,
+      "donor_inode": 215016025,
+      "sha256": "524cb6cbce0f9953ebb77b6e7da3c4a7f8ae9a8eaecb8a9d7ff1d293c74c78e2"
+    }
+  ],
+  "kind": "private reflink incremental cache reuse, not independent clean replay"
+}
