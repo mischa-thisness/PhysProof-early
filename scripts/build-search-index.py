@@ -216,10 +216,35 @@ def encode_payload(chunks: list[dict]) -> bytes:
     return payload
 
 
-def upload_payload(dash_url: str, sync_key: str, payload: bytes):
+SHARD_BYTES = 20 * 1024 * 1024
+
+
+def shard_chunks(chunks: list[dict], limit: int = SHARD_BYTES) -> list[list[dict]]:
+    """Split the chunk list into consecutive parts whose compact JSON stays under `limit`.
+
+    Order is preserved, so the concatenation the Worker reads equals the
+    single-key index exactly; the split only changes how the bytes travel."""
+    parts: list[list[dict]] = []
+    current: list[dict] = []
+    size = 2  # "[]"
+    for chunk in chunks:
+        piece = len(json.dumps(chunk, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")) + 1
+        if current and size + piece > limit:
+            parts.append(current)
+            current, size = [], 2
+        current.append(chunk)
+        size += piece
+    if current:
+        parts.append(current)
+    return parts
+
+
+def upload_payload(dash_url: str, sync_key: str, payload: bytes, route: str = "/api/search-index"):
     """Keep credentials out of argv; curl reads private, short-lived files."""
     if "\r" in sync_key or "\n" in sync_key:
         raise ValueError("Sync key must be a single header value")
+    if route not in ("/api/search-index", "/api/search-index-shard"):
+        raise ValueError("Unknown upload route")
     with tempfile.TemporaryDirectory(prefix="physproof-search-") as tmp:
         headers = Path(tmp) / "headers"
         body = Path(tmp) / "payload.json"
@@ -230,7 +255,7 @@ def upload_payload(dash_url: str, sync_key: str, payload: bytes):
                 stream.write(data)
         return subprocess.run(
             ["curl", "-s", "-w", "\n%{http_code}", "-X", "POST",
-             f"{dash_url}/api/search-index", "-H", "@" + str(headers),
+             f"{dash_url}{route}", "-H", "@" + str(headers),
              "--data-binary", "@" + str(body), "--max-time", "120"],
             capture_output=True,
         )
@@ -266,28 +291,52 @@ def main() -> None:
     print(f"\nTotal chunks: {len(all_chunks)}")
 
     # POST to dashboard via curl (urllib blocked by Cloudflare bot detection)
-    try:
-        payload = encode_payload(all_chunks)
-        print(f"Payload: {len(payload)} UTF-8 bytes (limit {MAX_INDEX_BYTES})")
-        result = upload_payload(dash_url, sync_key, payload)
-    except ValueError as error:
-        print(f"\nError: {error}")
-        sys.exit(1)
+    def finish(result, label: str) -> dict | None:
+        output = result.stdout.decode("utf-8").strip()
+        lines = output.rsplit("\n", 1)
+        body = lines[0] if len(lines) > 1 else output
+        status = lines[1] if len(lines) > 1 else "0"
+        if result.returncode != 0 or not status.startswith("2"):
+            if status == "404":
+                print(f"\nError 404 on {label}: the live Worker has no shard route yet "
+                      "(deploy a Worker with /api/search-index-shard first); the live index is unchanged.")
+            else:
+                print(f"\nError {status} on {label}: {body}")
+            sys.exit(1)
+        try:
+            return json.loads(body)
+        except json.JSONDecodeError:
+            print(f"\n{label}: status {status}")
+            return None
 
-    output = result.stdout.decode("utf-8").strip()
-    lines = output.rsplit("\n", 1)
-    body = lines[0] if len(lines) > 1 else output
-    status = lines[1] if len(lines) > 1 else "0"
-
-    if result.returncode != 0 or not status.startswith("2"):
-        print(f"\nError {status}: {body}")
-        sys.exit(1)
-
-    try:
-        resp = json.loads(body)
+    full = json.dumps({"chunks": all_chunks}, ensure_ascii=False,
+                      separators=(",", ":"), allow_nan=False).encode("utf-8")
+    print(f"Payload: {len(full)} UTF-8 bytes (single-key limit {MAX_INDEX_BYTES})")
+    if len(full) <= MAX_INDEX_BYTES:
+        result = upload_payload(dash_url, sync_key, full)
+        resp = finish(result, "/api/search-index")
         print(f"\nIndex built successfully: {resp}")
-    except json.JSONDecodeError:
-        print(f"\nIndex built (status {status})")
+        return
+
+    # Over one KV value: send consecutive parts under a shared build id. The
+    # Worker switches readers to the new build only when the last part lands.
+    parts = shard_chunks(all_chunks)
+    build = hashlib.sha256(full).hexdigest()[:16]
+    print(f"Sharding into {len(parts)} parts (build {build})")
+    resp = None
+    for i, part in enumerate(parts):
+        payload = json.dumps({"build": build, "shard": i, "shards": len(parts), "chunks": part},
+                             ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        if len(payload) > MAX_INDEX_BYTES:
+            print(f"\nError: shard {i} is {len(payload)} bytes; lower SHARD_BYTES. No upload attempted.")
+            sys.exit(1)
+        result = upload_payload(dash_url, sync_key, payload, route="/api/search-index-shard")
+        resp = finish(result, f"/api/search-index-shard part {i + 1}/{len(parts)}")
+        print(f"  part {i + 1}/{len(parts)}: {len(part)} chunks, {len(payload)} bytes -> {resp}")
+    if not (resp and resp.get("committed")):
+        print("\nError: the final shard did not commit the new build; the live index is unchanged.")
+        sys.exit(1)
+    print(f"\nIndex built successfully in {len(parts)} shards: {resp}")
 
 
 if __name__ == "__main__":

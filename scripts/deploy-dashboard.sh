@@ -662,6 +662,45 @@ else
     exit 1
 fi
 
+# ── Additional Worker services carrying the same bundle (2026-10-25) ──
+# physproof-argon.thisness.us is a second Worker service, bound to the same KV
+# namespace, that Gemini 4 Argon created outside this script on 2026-10-22; it
+# kept serving an older bundle (no feed-SVG sanitizer, site-wide WebAssembly
+# directive) because nothing here re-uploaded it. The merged Worker already
+# dispatches on that hostname (isArgonHost in src/index.js), so the same
+# script and bindings are pushed to every name in PHYSPROOF_EXTRA_WORKERS.
+# A failure here is reported, not fatal: the primary site is already live.
+EXTRA_WORKERS_FAILED=""
+for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
+    [ -n "$EXTRA_WORKER" ] || continue
+    echo "-> Deploying the same bundle to extra Worker $EXTRA_WORKER..."
+    EXTRA_RESPONSE=$(curl -s ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${EXTRA_WORKER}" \
+        -H @"$CF_HEADERS_FILE" \
+        -F "metadata=@-;type=application/json;filename=metadata.json" <<EXTRA_METADATA \
+        -F "script=@${WORKER_FILE};type=application/javascript+module;filename=index.js"
+{
+  "main_module": "index.js",
+  "bindings": [
+    {
+      "name": "PHYSPROOF",
+      "type": "kv_namespace",
+      "namespace_id": "${KV_NAMESPACE_ID}"
+    }${ANALYTICS_BINDING_JSON}
+  ],
+  "compatibility_date": "2025-12-01"
+}
+EXTRA_METADATA
+)
+    if echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
+        echo "   ✅ $EXTRA_WORKER updated"
+    else
+        echo "   ⚠ $EXTRA_WORKER upload failed (primary deploy unaffected):"
+        echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get('errors',[]),indent=2))" 2>/dev/null | head -5 || echo "$EXTRA_RESPONSE" | head -c 300
+        EXTRA_WORKERS_FAILED="$EXTRA_WORKERS_FAILED $EXTRA_WORKER"
+    fi
+done
+
 # ── Sync supporting data to KV ──
 
 # Sync CLAUDE.md (the worker reads the "claude-md" key for /api/claude-md).
@@ -807,6 +846,23 @@ fi
 if [ "$KV_FAIL" -gt 0 ]; then
     echo "  ⚠ $KV_FAIL KV put(s) failed — those keys are stale on the live site;"
     echo "    re-run 'make deploy' (or scripts/push-dashboard.sh for data) to retry."
+fi
+
+# ── Search index (2026-10-25) ──
+# Until now only superend-session.sh rebuilt the live search index, so every
+# module landed between super-sessions was unsearchable (0 hits for modules
+# that /api/file served). Rebuild it from the sources just deployed. The
+# builder reads PHYSPROOF_DASH_URL / PHYSPROOF_SYNC_KEY from .env and shards
+# the upload when the index outgrows one KV value. A failure is reported and
+# does not flip PROD_OK: a stale index is not a broken site.
+echo "-> Rebuilding the live search index..."
+SEARCH_INDEX_OK=true
+if python3 "$PROJECT_DIR/scripts/build-search-index.py" > /tmp/search-index-deploy.log 2>&1; then
+    grep -E 'Total chunks|Index built' /tmp/search-index-deploy.log | sed 's/^/   /' | tail -3
+else
+    SEARCH_INDEX_OK=false
+    echo "  ⚠ search index rebuild failed (live index unchanged):"
+    tail -n 3 /tmp/search-index-deploy.log | sed 's/^/     /'
 fi
 
 # ── Post-deploy verification (4 layers) ──
@@ -1003,6 +1059,28 @@ for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:x
             "/api/session-continuity:jsonobj" "/api/universe-metrics:jsonobj"; do
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
+done
+# Argon client on the primary host, and on every extra Worker that was updated
+# above: the shell must answer 200 and carry the sanitizer library tag, since
+# the stale second service served a bundle without it (2026-10-25). Reported,
+# not gating: the extra hostnames are optional infrastructure.
+for ARGON_PROBE_HOST in "https://${DOMAIN}" ${EXTRA_WORKERS_FAILED:+} ; do
+    ARGON_PROBE_BODY=$(curl -s --max-time 20 "${ARGON_PROBE_HOST}/argon" 2>/dev/null || echo "")
+    if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
+        echo "  ✅ Layer 4 (API): ${ARGON_PROBE_HOST}/argon → Argon shell with sanitizer tag"
+    else
+        echo "  ⚠ Layer 4 (API): ${ARGON_PROBE_HOST}/argon → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing"
+    fi
+done
+for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
+    [ -n "$EXTRA_WORKER" ] || continue
+    case " $EXTRA_WORKERS_FAILED " in *" $EXTRA_WORKER "*) continue ;; esac
+    ARGON_PROBE_BODY=$(curl -s --max-time 20 "https://${EXTRA_WORKER}.thisness.us/" 2>/dev/null || echo "")
+    if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
+        echo "  ✅ Layer 4 (API): https://${EXTRA_WORKER}.thisness.us/ → Argon shell with sanitizer tag"
+    else
+        echo "  ⚠ Layer 4 (API): https://${EXTRA_WORKER}.thisness.us/ → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing (hostname routing is outside this script)"
+    fi
 done
 # Proof Atlas binary: the manifest names the current hash; the blob must come
 # back 200, gzip-encoded (the Worker stores it pre-compressed and serves it

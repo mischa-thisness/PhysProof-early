@@ -55,6 +55,7 @@ MEM_REMOTE="$REMOTE/memory/$PROJECT_KEY"
 PLANS_REMOTE="$REMOTE/plans/$PROJECT_KEY"
 STAMP="$HOME/.cache/physproof-backup-full.stamp"
 KEEP_BUNDLES=4
+MISSING_PLANS=0   # listed plan files that no longer exist (warned, skipped, counted)
 MODE="${1:---auto}"
 RCLONE_ARGS=(--contimeout 10s --timeout 30s --retries 2 --low-level-retries 2)
 
@@ -85,8 +86,13 @@ preflight_light() {
         .env*|*/.env*|.git/*|*/.git/*) echo "backup-offsite: excluded plan path: $plan" >&2; return 1 ;;
       esac
       if [ ! -f "$PLANS_DIR/$plan" ] || [ ! -r "$PLANS_DIR/$plan" ]; then
-        echo "backup-offsite: selected plan missing or unreadable: $PLANS_DIR/$plan" >&2
-        return 1
+        # A plan listed in the manifest that has since been deleted must not
+        # stop the memory and docs backup (session 1016's close-out failed on
+        # exactly this, 2026-10-25). Warn, count it, and keep going; the
+        # summary line below names the stale manifest entries.
+        echo "backup-offsite: WARNING selected plan missing or unreadable, skipped: $PLANS_DIR/$plan (prune it from $PLANS_FILES)" >&2
+        MISSING_PLANS=$((MISSING_PLANS + 1))
+        continue
       fi
       # Rclone skips symlinked directories too, even with --files-from-raw.
       # A selected leaf behind one must fail rather than report a partial backup.
@@ -120,7 +126,11 @@ light_backup() {
   rclone copy "$MEM_DIR" "$MEM_REMOTE" "${RCLONE_ARGS[@]}" --exclude '.git/objects/tmp_*' --exclude '.env*' -q
   rclone copy "$PLANS_DIR" "$PLANS_REMOTE" "${RCLONE_ARGS[@]}" "${plan_args[@]}" -q
   docs_sync
-  echo "backup-offsite: light backup done (memory + plans + project docs → $REMOTE)"
+  if [ "$MISSING_PLANS" -gt 0 ]; then
+    echo "backup-offsite: light backup done with $MISSING_PLANS stale manifest entr$([ "$MISSING_PLANS" -eq 1 ] && echo y || echo ies) skipped (memory + plans + project docs → $REMOTE)"
+  else
+    echo "backup-offsite: light backup done (memory + plans + project docs → $REMOTE)"
+  fi
 }
 
 docs_sync() {
