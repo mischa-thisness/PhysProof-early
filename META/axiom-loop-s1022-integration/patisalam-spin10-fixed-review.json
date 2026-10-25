@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-25T21:03:02.297782+00:00",
+  "task": "pati-salam-spin10-construction-2026-10-25",
+  "reviewed_commit": "3109bfcd26056d609789821aed9f43b909fa325a",
+  "receipt_sha256": "faacf230b784245ed7cdfa9e1b18ec6ae9bb6688b474082112558a3a4791a674",
+  "receipt_blob": "180e6d81ce391b184e87cab7cc889b1e5e5aeae7",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "existing_lean_preserved": 2293,
+  "additional_hash_checks": 72,
+  "root_source_review": "Read all258lines; actual native product action, exact sign kernel, normal subgroup, quotient universal property and injectivity/closed embedding, all sign controls and betaPlus kernel bridge pass.",
+  "peer_review": {
+    "reviewer": "/root/physics_analytic",
+    "result": "PASS",
+    "source": "8891e0d722f3385caef537e3ba9b26fada78a9da6a783166b604bd8e8353ea4c",
+    "receipt": "faacf230b784245ed7cdfa9e1b18ec6ae9bb6688b474082112558a3a4791a674",
+    "raw_log": "9bbacc3735605c6e802c0ff53c9105ea5885ffa33c2560e190c53c828d535390",
+    "scope": "Full source/raw diagnostics,72 input/artifact/attempt/config hashes;2293oldLean and four configuration inputs preserved. No blocking findings."
+  },
+  "raw_diagnostics": {
+    "inherited_panic_headers": 5,
+    "inherited_warnings": 631,
+    "inherited_admissions": "Two Connection warnings; no new admission.",
+    "provenance": "Unchanged GeorgiGlashow trace byte-identical to accepted b87b predecessor at44cfb02f67d5a02826f493ba64a661ffb51612a98f0dba51bfddf47e2041a344.",
+    "own_diagnostics": 0
+  },
+  "strict_guards": 23,
+  "printed_closures": {
+    "PhysProof.PatiSalamSpin10Construction.productSpin10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PatiSalamSpin10Construction.productSpin10_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PatiSalamSpin10Construction.quotientSpin10_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PatiSalamSpin10Construction.quotientSpin10_isClosedEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PatiSalamSpin10Construction.block_sign_controls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PatiSalamSpin10Construction.candidate_composite_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "decision": "Accept fixed actual Pati-Salam quotient construction for batch after frozen1009. Original GUT declarations unchanged; no commuting-diagram or axiom-retirement claim."
+}
