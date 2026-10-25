@@ -1,0 +1,26 @@
+[
+  {
+    "scan": "conditional-form",
+    "exit_code": 0,
+    "stdout": "{\n  \"generated\": \"2026-10-25T19:04:48.681956+00:00\",\n  \"conditional_form\": [],\n  \"tautological\": [],\n  \"stats\": {\n    \"total_theorems\": 1133,\n    \"conditional_count\": 0,\n    \"tautological_count\": 0,\n    \"done_counted\": 0,\n    \"done_counted_undisclosed\": 0,\n    \"done_counted_allowlisted\": 0\n  },\n  \"undisclosed\": [],\n  \"allowlisted\": [],\n  \"done_count_adjustment\": \"0 theorems counted as 'done' are actually conditional-form\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "scan": "axiom-discharge",
+    "exit_code": 0,
+    "stdout": "{\n  \"generated\": \"2026-10-25T19:04:48.683101+00:00\",\n  \"total_axioms\": 1,\n  \"total_findings\": 0,\n  \"findings\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "scan": "exfalso-vacuous",
+    "exit_code": 0,
+    "stdout": "{\n  \"generated\": \"2026-10-25T19:04:48.371095+00:00\",\n  \"total_findings\": 0,\n  \"high_severity\": 0,\n  \"findings\": []\n}\n",
+    "stderr": ""
+  },
+  {
+    "scan": "unused-hypothesis",
+    "exit_code": 0,
+    "stdout": "{\n  \"generated\": \"2026-10-25T19:04:48.720906+00:00\",\n  \"findings\": [\n    {\n      \"name\": \"energy_contDiff\",\n      \"file\": \"PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean\",\n      \"line\": 43,\n      \"unused\": [\n        \"hm\"\n      ],\n      \"total_hypotheses\": 1,\n      \"confidence\": \"low\",\n      \"self_annotated\": false,\n      \"proof_preview\": \"by   exact ((contDiff_norm_sq \\u211d).add contDiff_const).sqrt (fun p => by positivity)\"\n    },\n    {\n      \"name\": \"energy_pos\",\n      \"file\": \"PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean\",\n      \"line\": 33,\n      \"unused\": [\n        \"hm\"\n      ],\n      \"total_hypotheses\": 2,\n      \"confidence\": \"low\",\n      \"self_annotated\": false,\n      \"proof_preview\": \"by   unfold energy   positivity\"\n    },\n    {\n      \"name\": \"measurable_totalFrequency\",\n      \"file\": \"PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean\",\n      \"line\": 242,\n      \"unused\": [\n        \"h\\u03c9\"\n      ],\n      \"total_hypotheses\": 3,\n      \"confidence\": \"low\",\n      \"self_annotated\": false,\n      \"proof_preview\": \"by   unfold totalFrequency   fun_prop  omit [MeasurableSpace \\u03b1] in\"\n    },\n    {\n      \"name\": \"tendsto_inner_of_dense_bounded\",\n      \"file\": \"PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean\",\n      \"line\": 22,\n      \"unused\": [\n        \"hC\"\n      ],\n      \"total_hypotheses\": 8,\n      \"confidence\": \"low\",\n      \"self_annotated\": false,\n      \"proof_preview\": \"by   rw [Metric.tendsto_nhds]   intro \\u03b5 h\\u03b5   obtain \\u27e8y, hy, hxy\\u27e9 := Metric.mem_closure_iff.mp (hD x)     (\\u03b5 / (2 * (C + 1))) (by positivity)   have hsmall : \\u2016x \"\n    },\n    {\n      \"name\": \"tendsto_inner_pureFock\",\n      \"file\": \"PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean\",\n      \"line\": 62,\n      \"unused\": [\n        \"hm\"\n      ],\n      \"total_hypotheses\": 9,\n      \"confidence\": \"low\",\n      \"self_annotated\": false,\n      \"proof_preview\": \"by   induction n generalizing m with   | zero =>     cases m with     | zero => omega     | succ m =>       simpa only [pureFock_zero, vacuum_inner_pureFock_suc\"\n    },\n    {\n      \"name\": \"vacuum_sector_above_threshold_zero\",\n      \"file\": \"PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean\",\n      \"line\": 98,\n      \"unused\": [\n        \"hm\"\n      ],\n      \"total_hypotheses\": 2,\n      \"confidence\": \"low\",\n      \"self_annotated\": false,\n      \"proof_preview\": \"by   apply BorelPVMIsometricCompression.compress_proj_eq_zero     (ambientPVM m 0) (realizationLinearIsometry (MassShellLorentz.measure m) 0)     (ambient_prese\"\n    }\n  ],\n  \"stats\": {\n    \"total_findings\": 6,\n    \"findings_with_3plus\": 0,\n    \"high_confidence\": 0,\n    \"low_confidence\": 6,\n    \"high_confidence_3plus\": 0\n  }\n}\n",
+    "stderr": ""
+  }
+]
