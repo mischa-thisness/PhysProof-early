@@ -1,0 +1,27 @@
+✖ [8365/8365] Building PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance (16s)
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:54:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:132:75: Invalid field `toStarAlgHom`: The environment does not contain `StarAlgEquiv.toStarAlgHom`, so it is not possible to project the field `toStarAlgHom` from an expression
+  (secondQuantizationEquiv T).conjStarAlgEquiv
+of type
+  (BoseFockSpace h →L[ℂ] BoseFockSpace h) ≃⋆ₐ[ℂ] BoseFockSpace h →L[ℂ] BoseFockSpace h
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:144:0: PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup.{u_1} {h : Type u_1} [NormedAddCommGroup h]
+  [InnerProductSpace ℂ h] [CompleteSpace h] (T : h →ₗᵢ[ℂ] h) (f : h) (t : ℝ) (Ψ : BoseFockSpace h) :
+  (secondQuantization h T) (((segalUnitaryGroup f).U t).toClm Ψ) =
+    ((segalUnitaryGroup (T f)).U t).toClm ((secondQuantization h T) Ψ)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:145:0: PhysProof.BoseFockSpace.segalLocalAlgebra_covariance.{u_1} {h : Type u_1} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+  [CompleteSpace h] (T : h ≃ₗᵢ[ℂ] h) (K : Set h) :
+  StarSubalgebra.map sorry (segalLocalAlgebra K) = segalLocalAlgebra (⇑T '' K)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:153:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalLocalAlgebra_covariance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:155:0: 'PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:156:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_covariance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance
+error: build failed

@@ -1,0 +1,23 @@
+ℹ [8365/8365] Built PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance (11s)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:168:0: PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup.{u_1} {h : Type u_1} [NormedAddCommGroup h]
+  [InnerProductSpace ℂ h] [CompleteSpace h] (T : h →ₗᵢ[ℂ] h) (f : h) (t : ℝ) (Ψ : BoseFockSpace h) :
+  (secondQuantization h T) (((segalUnitaryGroup f).U t).toClm Ψ) =
+    ((segalUnitaryGroup (T f)).U t).toClm ((secondQuantization h T) Ψ)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:169:0: PhysProof.BoseFockSpace.segalLocalAlgebra_covariance.{u_1} {h : Type u_1} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+  [CompleteSpace h] (T : h ≃ₗᵢ[ℂ] h) (K : Set h) :
+  StarSubalgebra.map (↑(secondQuantizationEquiv T).conjStarAlgEquiv) (segalLocalAlgebra K) = segalLocalAlgebra (⇑T '' K)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:180:0: 'PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:181:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:182:0: 'PhysProof.BoseFockSpace.quarterTurn_covariance_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:323:0: PhysProof.FreeScalarLocalAlgebras.covariance (m : ℝ) (hm : 0 < m) (g : PoincareCover) (O : Set PauliJordan.Position) :
+  StarSubalgebra.map (↑(poincareFockEquiv m hm g).conjStarAlgEquiv) (algebra m hm O) = algebra m hm (poincareRegion g O)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:337:0: 'PhysProof.FreeScalarLocalAlgebras.localizedOneParticle_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:338:0: 'PhysProof.FreeScalarLocalAlgebras.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:339:0: 'PhysProof.FreeScalarLocalAlgebras.nonzero_transformed_mode_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8365 jobs).
