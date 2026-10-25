@@ -1,0 +1,44 @@
+[
+  {
+    "attempt": 1,
+    "source_sha256": "1f490376746326ac83d3d206266c875952b0f5a495ebcb5b30d4bfe4df0d639d",
+    "base": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+    "started": 1792945967.1690347,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries",
+    "exit_code": 1,
+    "ended": 1792945988.338825,
+    "log_sha256": "d1131e95b616099ec7e14932fa7424efa3c82c7f72f5f23dee92a1c8af761135",
+    "raw_log_path": "/home/mischa/.codex/segal-field-local-series-attempts/attempt-01.log",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-local-series-attempts/attempt-01.lean",
+    "seconds": 21.17,
+    "result_note": "Failed elaboration: complex-to-real chain-rule inference, unspecified inner-product scalar, neighborhood rewrite and numeric controls."
+  },
+  {
+    "attempt": 2,
+    "source_sha256": "3258254e0b6249c100d3819d1e27bc914fbc15aa72967c1b0ca6ae102e397c01",
+    "base": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+    "started": 1792946027.2640994,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries",
+    "exit_code": 1,
+    "ended": 1792946035.583004,
+    "log_sha256": "bfa6e7241cf6dd1c66bc3fd6f90e557cc5df09958ad8ad77e205f72eaf21dc97",
+    "raw_log_path": "/home/mischa/.codex/segal-field-local-series-attempts/attempt-02.log",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-local-series-attempts/attempt-02.lean",
+    "seconds": 8.319,
+    "result_note": "Failed only chain-rule function/value inference; numeric controls elaborated with two style warnings."
+  },
+  {
+    "attempt": 3,
+    "source_sha256": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "base": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+    "started": 1792946066.4967756,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries",
+    "exit_code": 0,
+    "ended": 1792946075.4240286,
+    "log_sha256": "5299ccc6d6057e8b43a10e1a4aaa5b648d57ea0a4a9c60ac4256f64583e81fde",
+    "raw_log_path": "/home/mischa/.codex/segal-field-local-series-attempts/attempt-03.log",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-local-series-attempts/attempt-03.lean",
+    "seconds": 8.927,
+    "result_note": "Passed complete final source with explicit chain-rule function/value arguments and no new-leaf warnings."
+  }
+]

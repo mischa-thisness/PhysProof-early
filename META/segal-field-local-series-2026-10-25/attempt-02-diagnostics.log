@@ -1,0 +1,43 @@
+✖ [8311/8311] Building PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries (5.5s)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:29:0: @segalClosureAnalyticOrbit : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] →
+      [inst_2 : CompleteSpace h] →
+        (f : h) → (Ψ : BoseFockSpace h) → Ψ ∈ finiteParticle h → (segalOperator f).closure.AnalyticOrbit Ψ
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:57:15: Application type mismatch: The argument
+  HasDerivAt.scomp t ?m.245 haxis
+has type
+  HasDerivAt (?m.243 ∘ fun s ↦ Complex.I * ↑s) (Complex.I • ?m.244) t
+but is expected to have type
+  HasDerivAt (fun s ↦ (segalClosureAnalyticOrbit f Ψ hΨ).expOrbit (Complex.I * ↑s))
+    (Complex.I • (segalOperator f).closure.toFun ⟨(segalClosureAnalyticOrbit f Ψ hΨ).expOrbit (Complex.I * ↑t), hmem⟩) t
+in the application
+  Exists.intro hmem (HasDerivAt.scomp t ?m.245 haxis)
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:175:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:180:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:186:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:187:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_eq_expOrbit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:188:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:189:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:191:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:193:0: 'PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:194:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:195:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:196:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries
+error: build failed
