@@ -118,6 +118,8 @@ const DEFAULT_ROUTES = [
   '/honest-history',   // Honest-count trajectory (SVG chart)
   '/axiom-simulator',  // Axiom-discharge simulator
   '/atlas',            // Proof Atlas (standalone GPU page, dedicated Worker branch — s851)
+  '/argon',            // PhysProof-Argon 3D client (standalone shell, 2026-10-22)
+  '/classic',          // Worker alias of the 2D home view, linked from the Argon shell
 ];
 const ROUTES = flag('--routes', DEFAULT_ROUTES.join(',')).split(',');
 
@@ -200,6 +202,8 @@ const CHROME = {
   '/progress': '#header',
   '/roadmap': '#header',
   '/atlas': '#atlas-bar',
+  '/argon': '#argon-top-bar',   // PhysProof-Argon 3D shell (dashboard/src/argon/shell.js)
+  '/classic': '#header',        // Worker alias of the 2D home view
   // Satellite chrome (s873, lib/satellite-chrome.js): the shared 44px
   // masthead adopted by the standalone explorers + glossary.
   '/chsh': '#pp-sat-mast',

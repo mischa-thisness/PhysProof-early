@@ -104,10 +104,47 @@ function esc(s) {
 // markup. Mirror the classic client's ppSanitizeSvg: DOMPurify's SVG profile
 // when the deferred library has loaded, otherwise a fail-closed strip of
 // active content (integrator fix-forward on physproof-argon-3d-2026-10-22).
+// Scope any <style> inside a sanitized SVG to that artwork (mirrors the
+// classic client's ppScopeSvgStyles): without it, a feed SVG's stylesheet
+// would apply to the whole Argon document. Engines without CSSScopeRule drop
+// the style element and keep attribute/inline styling.
+function scopeSvgStyles(svg) {
+  if (svg.indexOf('<style') === -1) return svg;
+  const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  if (parsed.querySelector('parsererror')) return '';
+  const root = parsed.documentElement;
+  Array.from(root.querySelectorAll('style')).forEach((style) => {
+    if (typeof CSSScopeRule === 'undefined' || typeof CSSStyleSheet === 'undefined') {
+      style.remove();
+      return;
+    }
+    try {
+      const original = new CSSStyleSheet();
+      original.replaceSync(style.textContent);
+      const scoped = new CSSStyleSheet();
+      scoped.replaceSync('@scope {}');
+      const scope = scoped.cssRules[0];
+      const insert = (rule) => {
+        if (rule instanceof CSSScopeRule && rule.start === null && rule.end === null) {
+          Array.from(rule.cssRules).forEach(insert);
+          return;
+        }
+        try { scope.insertRule(rule.cssText, scope.cssRules.length); } catch (_) {}
+      };
+      Array.from(original.cssRules).forEach(insert);
+      style.textContent = scope.cssText;
+      const artwork = style.closest('svg');
+      if (artwork) artwork.appendChild(style);
+      else style.remove();
+    } catch (_) { style.remove(); }
+  });
+  return new XMLSerializer().serializeToString(root);
+}
+
 function sanitizeSvg(svg) {
   if (!svg) return '';
   if (typeof DOMPurify !== 'undefined') {
-    return DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] });
+    return scopeSvgStyles(DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] }));
   }
   return String(svg)
     .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
@@ -1653,7 +1690,7 @@ export async function bootPhysProofArgon() {
         : '';
       const plgHtml = ev.analogy
         ? `<div class="argon-ev-plg">` +
-            `<span class="argon-plg-tag">PLG ${ev.analogy_conf ? ev.analogy_conf + '%' : ''}</span> ` +
+            `<span class="argon-plg-tag">PLG ${ev.analogy_conf ? esc(ev.analogy_conf) + '%' : ''}</span> ` +
             `${esc(ev.analogy)}` +
             (ev.analogy_breaks ? `<div class="argon-plg-breaks">Breaks when: ${esc(ev.analogy_breaks)}</div>` : '') +
           `</div>`
