@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-25T21:20:01.149835+00:00",
+  "start": "1b5f29737c5a42a20d93ac293cce7ffe1ae0e441",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-loop-s1013-integration/PhysProof",
+  "merges": [
+    {
+      "task": "pati-salam-spin10-construction-2026-10-25",
+      "submitted_head": "3109bfcd26056d609789821aed9f43b909fa325a",
+      "before": "ee8f1149b286799c36c7e8387c5db799b6943fe0",
+      "merge": "492b6e3db0dd9c46c63fa82bb46e3c82cf4e8844",
+      "signature": "G"
+    },
+    {
+      "task": "free-scalar-locality-boundary-matching-2026-10-25",
+      "submitted_head": "d2261a190c6d29a19b25af9e075931dc01698409",
+      "before": "492b6e3db0dd9c46c63fa82bb46e3c82cf4e8844",
+      "merge": "fed2f0266ed7d2bd7ef9aab7422b788adce334de",
+      "signature": "G"
+    },
+    {
+      "task": "spectrum-broadcast-quantum-approximation-2026-10-25",
+      "submitted_head": "71a9f98e71f5063873c1607ab201412356ed8eec",
+      "before": "fed2f0266ed7d2bd7ef9aab7422b788adce334de",
+      "merge": "f7aa786733932d8a69d1b9aaf9c39f61c83cced3",
+      "signature": "G"
+    },
+    {
+      "task": "e8-geck-construction-2026-10-25",
+      "submitted_head": "26e3a6ff00d6f202f7018f676743848d2893a375",
+      "before": "f7aa786733932d8a69d1b9aaf9c39f61c83cced3",
+      "merge": "0d30730cc3b63bedbb65ed43c4d749151da48912",
+      "signature": "G"
+    }
+  ],
+  "new_modules": [
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean"
+  ],
+  "preserved_existing_sources": 1013,
+  "preceding_batch": "META/axiom-loop-s1022-integration/integration1009-merges.json",
+  "original_axioms_unchanged": true,
+  "grade": "Private1014 assembly of14 submitted tasks,16 new modules beyond canonical998; full wrapper build,smoke,canonical integration and publication pending."
+}
