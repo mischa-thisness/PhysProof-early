@@ -1,0 +1,63 @@
+{
+  "recorded_at": "2026-10-25T15:04:30.033208+00:00",
+  "author": "Codex Pauli-Jordan worker",
+  "session_id": 1015,
+  "task": "free-scalar-cpt-witness-2026-10-25",
+  "base_commit": "df5bfff1051782f78514773c5ffe10c2c5a3b066",
+  "dependency_task": "fock-poincare-strong-continuity-2026-10-23",
+  "dependency_reason": "Reviewed exact predecessor supplies the actual strongly continuous Poincare action, Fock antiunitary operational laws and nonzero controls; this leaf packages that actual map in CPTOperator.",
+  "branch": "codex/free-scalar-cpt-witness-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-cpt-witness-2026-10-25",
+  "module": "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean",
+  "source_sha256": "9ade88e59cd3f2c04c43fa097bca6bf169e1761ac2fda822b18109b80932d8b8",
+  "source_lines": 128,
+  "command": "env PHYSPROOF_AGENT='Codex Pauli-Jordan worker' PHYSPROOF_INVESTIGATION_ID=free-scalar-cpt-witness-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 LAKE_BUILD_LOG=/home/mischa/.codex/free-scalar-cpt-witness-attempts/attempt-01.log bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
+  "exit_code": 0,
+  "jobs": 8351,
+  "new_module_seconds": 4,
+  "extra_unchanged_dependency_built": {
+    "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+    "seconds": 13
+  },
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean": "8fa5f312a84a4550d47d0fa3b2feec4dd8bca895a6fc6a151aff1b57cf6efa31",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e"
+  },
+  "raw_log_path": "/home/mischa/.codex/free-scalar-cpt-witness-attempts/attempt-01.log",
+  "raw_log_sha256": "98a61358095e4c68179006365514bffbbfeae1c0b683d33607e92fec2d6d268a",
+  "compact_diagnostics": "META/free-scalar-cpt-witness-2026-10-25/build-success.log",
+  "pure_kernel_guard_count": 9,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "operator",
+    "exists_operational_witness",
+    "moved_boost_control"
+  ],
+  "olean_sha256": "05286c7f738119500239f41cfa41e0893432d11312661585892a0ad2151fa474",
+  "cache_reuse": "Private writable reflink from validated fixed strong-continuity worktree. Existing dependencies replayed; newly required unchanged CPTTheorem and new witness leaf compiled.",
+  "worktree_creation": "Normal isolated Git worktree at confirmed-absent non-/tmp path, reviewed exact dependency base, atomic exact-path claim.",
+  "warnings": [
+    "No new-leaf warnings, admissions, axioms, options or heartbeat increases. Extra CPTTheorem dependency has preexisting long-line warnings."
+  ],
+  "limits": [
+    "Targeted incremental wrapper validation, not full-project build or independent kernel replay.",
+    "Concrete actual free-field CPTOperator and explicit public Poincare family only; no private historical representation equality.",
+    "No generic Wightman reconstruction, Jost reflection, Borchers or OS claim; no existing axiom removed.",
+    "No canonical lifecycle, emission, root import, main integration or publication."
+  ]
+}
