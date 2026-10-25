@@ -1,0 +1,83 @@
+{
+  "at": "2026-10-25T19:18:03.919222+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "special-unitary-quaternion-action-2026-10-25",
+  "head": "aa32f753429cb6e3909cd159c329ae630e5b166f",
+  "base": "e4724a647a8122bd19e076df2f57ca4d0b824e4e",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "sha256": "531c7c44e44982ebd9e79d5eb89e843acd42a0b65cb314ed986732b85d90b67a",
+    "lines": 357
+  },
+  "receipt_sha256": "bd444391da6f6319b115a65f1c9ceed9707044c9e197d38ecbf4d5480b7d4d12",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/special-unitary-quaternion-action-2026-10-25/axioms.txt",
+    "META/special-unitary-quaternion-action-2026-10-25/diagnostics.txt",
+    "META/special-unitary-quaternion-action-2026-10-25/report.md",
+    "META/special-unitary-quaternion-action-2026-10-25/scans.json",
+    "META/special-unitary-quaternion-action-2026-10-25/setup.json",
+    "META/special-unitary-quaternion-action-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean"
+  ],
+  "preserved_input_hashes_verified": 23,
+  "raw_attempts_verified": 4,
+  "jobs": 8276,
+  "log_sha256": "fa1b5bfe1e15b38746467c7486a067516f67d0f04bf924fc4f8d090f4379c2a7",
+  "strict_guards": [
+    "quaternionEquiv",
+    "continuous_quaternionEquiv",
+    "quaternionEquiv_coordinates",
+    "sphereAction_mul",
+    "sphereAction_norm",
+    "sphereActionIsometry",
+    "continuous_sphereAction",
+    "sphereMatrix_mul",
+    "sphereMatrix_orthogonal",
+    "continuous_sphereMatrix",
+    "sphereMatrix_det",
+    "quaternionAction",
+    "continuous_quaternionAction",
+    "quaternionAction_mulVec",
+    "sphereAction_kernel",
+    "quaternionAction_eq_one_iff",
+    "left_factor_injective",
+    "left_pauli_noncommute",
+    "negativeIdentity_ne_one",
+    "individual_sign_controls",
+    "pauli_controls",
+    "diagonal_circle_action"
+  ],
+  "printed_closures": [
+    [
+      "PhysProof.SpecialUnitaryQuaternionAction.quaternionAction",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionAction.continuous_quaternionAction",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionAction.quaternionAction_eq_one_iff",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionAction.diagonal_circle_action",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "scans": 8,
+  "mathematical_review": "Read all 357 source lines. Actual native SU2 x SU2 acts on real quaternion coordinates by a*x*conjugate(b). Coordinate continuity and norm preservation are proved; determinant 1 follows from connected actual S3 x S3 and discrete determinant signs. Exact kernel is diagonal +/- via evaluation at 1 and proved imaginary conjugation kernel. Left factor is injective, concrete Pauli images do not commute, individual minus survives while double minus vanishes. The diagonal circle fixes real and i coordinates and rotates j/k by positive 2t. No vector-kernel inference of Clifford central signs.",
+  "boundaries": [
+    "No SO4 surjectivity proved here.",
+    "No covering lift, SU2-product/Spin4 isomorphism, or Clifford sign correspondence inferred from vector kernel.",
+    "SU4/Spin6 real-form construction and full GUT commuting diagram remain separate.",
+    "Existing original maps and all axioms remain unchanged.",
+    "Degenerate-witness registry absent in isolated scan root.",
+    "Conclusion-defeq scanner sees zero local axioms; kernel guards cover full theorem dependencies.",
+    "Orphan-premise scanner skips 3 external symbol classes and 9 data-alias premises."
+  ],
+  "grade": "Fixed signed submission independently reviewed against full source and raw local evidence. Combined integration and publication pending."
+}
