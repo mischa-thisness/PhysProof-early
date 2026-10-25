@@ -1,0 +1,34 @@
+{
+  "at": "2026-10-25T23:20:09.813046+00:00",
+  "head": "ec89c417bdd784b5ad3b96f26157d10f1e3b0b25",
+  "source_commit": "2e5e4c0ea17529c50e0244c7eb711406901650d6",
+  "session": 1024,
+  "source_objects": {
+    "PhysProof": "346d1554053ea10fce92a0e4c22f8f4c089c7244",
+    "PhysProof.lean": "3a75e8b783aff5236a3f30ff4b5fd9f1dbb97576",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "source_objects_match_start": true,
+  "source_working_tree_clean": true,
+  "result_text": "fac599190680f1a3e253bc6813dfee76e64dfe9022d5bac6d71e512174586266\n2026-10-25T23:19:04Z\nEnvironment replay: CLEAN (1015 modules verified)\n",
+  "current_fingerprint": "fac599190680f1a3e253bc6813dfee76e64dfe9022d5bac6d71e512174586266",
+  "current_fingerprint_matches_completed_replay": true,
+  "completed_at": "2026-10-25T23:19:04Z",
+  "reported_modules": 1015,
+  "module_count_note": "The replay counts the root PhysProof module in addition to1014 project leaf modules.",
+  "log_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/canonical1014-replay-complete.log",
+  "log_sha256": "92d7113b1451202ec23bee267aaba234f911f45e7bd63e7af5f3e74bf7148541",
+  "start_receipt_sha256": "bbdcbbf3c6c5f8e828dec5d8e248cbc81b6ad506993ce526b26510a7f4044294",
+  "checker_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+  "checker_binary_sha256": "423d0401789c8411e16599675aa2800c9b99f74904e9c05c21dcdf99584f01d1",
+  "envcheck_script_sha256": "373240b681af854ca989ae6c752efd5c0bcf815ff555291e4066e71da4c7beca",
+  "source_root_olean_sha256": "95d92d802f74479519611fb461693c5aa890af13af03933c741875e3ec6ee00a",
+  "grade": "Completed fresh lean4checker kernel replay with stable pre/post artifact fingerprint, rechecked against current artifacts. Script admits CLEAN only after zero process exit and zero parsed errors. No clean-cache rebuild or new1033-source replay claimed.",
+  "limits": [
+    "Project proof artifacts content-hashed; dependency artifacts are fingerprinted by metadata per unchanged envcheck v3.",
+    "Raw checker stdout is parsed by the script; retained .envcheck.log contains the successful summary and historical timeout summaries, not a separate declaration-by-declaration transcript.",
+    "Previous public1014 readback was independently verified; this receipt adds kernel replay evidence without republishing."
+  ]
+}
