@@ -1,0 +1,195 @@
+{
+  "at": "2026-10-25T22:54:56.249167+00:00",
+  "session_id": 1023,
+  "reviewer": "Codex axiom loop integrator",
+  "rows": [
+    {
+      "task": "free-scalar-invariant-distance-clustering-2026-10-25",
+      "head": "ef750137916c52881ff48819ee5f64b9a02c1f53",
+      "base": "aee866d0b919fa81f9697195166a282a07a01df1",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-invariant-distance-clustering-2026-10-25",
+      "branch": "codex/free-scalar-invariant-distance-clustering-2026-10-25",
+      "signature": "G",
+      "remote_tip_matches": true,
+      "registry_submitted": true,
+      "clean": true,
+      "sources": [
+        {
+          "sha256": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+          "lines": 281,
+          "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean"
+        }
+      ],
+      "validation_sha256": "18df1f1f95201b1df3c3e748f93fcc5ee87f2c68db0c55f8c83bd90f6c4ea74d",
+      "peer_review_path": "META/free-scalar-invariant-distance-clustering-2026-10-25/peer-review.json",
+      "peer_review_sha256": "87898ca50d120306bdbc71884e0a1f8a5730ffe315dbc6fc7d314a4c53927a9f",
+      "all_changed_paths": [
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts/attempt-01.lean",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts/attempt-01.log.gz",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts/attempt-02.lean",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts/attempt-02.log.gz",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts/attempt-03.lean",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/attempts/attempt-03.log.gz",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/baseline.json.gz",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/build-final.log",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/dependency-repositories.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/history-check.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/next-step.md",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/outcome.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/peer-review.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/report.md",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/review-submission-note.md",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/scans.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/setup.json",
+        "META/free-scalar-invariant-distance-clustering-2026-10-25/validation.json",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean"
+      ],
+      "attempts_checked": [
+        {
+          "number": "01",
+          "exit_code": 0,
+          "raw_sha256": "056c5d0648c61c252a2e466133deabda902521408e0ed4fc7eab0b1bead03459",
+          "source_sha256": "fcfe8ddf3f98a8776b15b074cef81876965da32e375256e7d4a8fed893f8f42e"
+        },
+        {
+          "number": "02",
+          "exit_code": 1,
+          "raw_sha256": "1a3deaf1b7e4f6945d521a104b9da443e152d42488c983f19aff1ed1030223a6",
+          "source_sha256": "f63de2c616c166e1151dbf7a1092054e0513c896b44fd1bae13c4f83c437bfe5"
+        },
+        {
+          "number": "03",
+          "exit_code": 0,
+          "raw_sha256": "25b63da3800289807d69bd61ab79f178ec9a78fcead32dab005bd6e082654dfe",
+          "source_sha256": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742"
+        }
+      ],
+      "grade": "Root fixed-commit/source/raw binding of the named independent full mathematical reviews. No claim that root repeated each peer source review or performed an independent clean replay.",
+      "review": {
+        "schema_version": 1,
+        "kind": "independent_read_only_review",
+        "reviewer": "Codex E8 proof worker /root/su4_kernel",
+        "reviewed_at": "2026-10-25T22:52:50.613281+00:00",
+        "outcome": "PASS",
+        "blockers": [],
+        "edits_requested": [],
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-invariant-distance-clustering-2026-10-25",
+        "base": "aee866d0b919fa81f9697195166a282a07a01df1",
+        "source": {
+          "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+          "lines_read": 281,
+          "sha256": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742"
+        },
+        "frozen_evidence": {
+          "validation.json": "18df1f1f95201b1df3c3e748f93fcc5ee87f2c68db0c55f8c83bd90f6c4ea74d",
+          "report.md": "b7994beace229943dbafd3756fadb34c4f0dd8164024e7917286eb93e168a77f",
+          "outcome.json": "e42783ee731893aac6ad74dd42282f7034d97fe372ce15ab89c3b643a23cc7a2",
+          "build-final.log": "25b63da3800289807d69bd61ab79f178ec9a78fcead32dab005bd6e082654dfe"
+        },
+        "mathematical_assessment": [
+          "The original all-pairs positive Lorentz-square premise and metric sign are preserved. Actual transformed centers yield d^2 <= L^2, and L >= 0 yields d <= L.",
+          "The coordinate estimate bounds the negative time contribution and first spatial contribution, with the remaining spatial squares nonnegative. For L > 4 it earns the positive admissible parameter d=L-4, bounded nonempty regions and actual spacelike separation. No optimal-distance or attained-infimum assertion is used.",
+          "Actual covariance of the norm-closed local algebras gives transform_surjective via StarSubalgebra.mem_map. Translation is the genuine public spatial group element, so every operator in both target regions has the required preimage.",
+          "The known spatial exponential bound is transported using actual unitary norm preservation. Monotonicity compares exp(-2*pi*m*L) with exp(-2*pi*m*d). exp(8*pi*m) is fixed before every frame, separation, local operator and admissible distance.",
+          "The same actual centered local observable has positive variance, nonscalarity and nonzero correlation at L=0 in each frame. Its separated correlation obeys the distance bound and tends to zero; no nonzero separated cross coefficient is asserted.",
+          "The L=0 negative control rules out positive admissible d; the L=5 inline example supplies d=1. The family is nonvacuous and the estimate does not assume its own covariance conclusion.",
+          "Arbitrary-region HK clustering, opaque Borchers net identity and generic OS reconstruction are correctly left open. The simultaneous unit-box family is an explicit restriction, not an unchanged full HK discharge."
+        ],
+        "apis_inspected": [
+          "FreeScalarLorentzFrameClustering pointAction, Lorentz invariance, transform, embed_transform, norm_transform, frameCovariance_le_exp and nontrivial_frame_control",
+          "FreeScalarSpatialExponentialClustering spatialElement, translatedBox_image, time collar, norm_conjugation, translate, uniform exponential covariance bound and genuine nontrivial controls",
+          "FreeScalarVacuumAlgebraNet poincareRegion_preimage, conjugation and conjugation_mem",
+          "SegalFieldAlgebraCovariance actual covariance equality; Mathlib StarSubalgebra.mem_map",
+          "FreeScalarCompactLocalMode box, boundedness and zero center membership; original HKTheory.hasMassGap signature",
+          "AssertPureKernel implementation, all 14 active source guards and eight complete raw printed closures"
+        ],
+        "evidence_verification": {
+          "input_hashes": 136,
+          "compiler_artifact_hashes": 3,
+          "evidence_hashes": 9,
+          "additional_attempt_source_raw_gzip_checks": true,
+          "total_explicit_nonbaseline_hash_checks": 170,
+          "baseline_lean": 2272,
+          "baseline_configs": 4,
+          "baseline_exact_commit_blobs_verified": 2276,
+          "baseline_changes": [],
+          "all_three_attempts_verified": true,
+          "ten_dependency_repositories_clean_at_manifest_revisions": true,
+          "source_guard_count": 14,
+          "printed_closures": {
+            "PhysProof.FreeScalarInvariantDistanceClustering.distance_le_translation": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.positive_distance_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.region_geometry": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.zero_distance_negative_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.transform_surjective": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.invariant_distance_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.uniform_family_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "PhysProof.FreeScalarInvariantDistanceClustering.nontrivial_invariant_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "raw_reported_jobs": 8392,
+          "leaf_build_seconds": 12,
+          "wrapper_elapsed_seconds": 17.230098744039424,
+          "own_diagnostics": 0,
+          "inherited_warning_count": 1067,
+          "inherited_admission_warning": [
+            "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+          ],
+          "panic_count": 0,
+          "scans": "Seven zero scans; two low lexical unused-hypothesis findings retained. Arithmetic hypotheses are consumed by context-sensitive tactics; d positivity is redundant for the isolated center inequality but matches the original interface. No circular premise.",
+          "cpu_affinity": [
+            22,
+            23
+          ]
+        },
+        "limits": [
+          "No builds or writes in the worker checkout were performed by the reviewer. External review receipts only.",
+          "The evidence is a private incremental target build and strict named declaration closures, not a clean full-environment replay. The inherited Reconstruction admission is explicitly disclosed and absent from all reviewed export closures.",
+          "Session-record check fails on the exact historical dependency for missing canonical session1023 capsule; owned outcome attributes the worker and does not substitute for canonical lifecycle.",
+          "Submission, canonical integration and publication remain separate."
+        ],
+        "verification_receipts": {
+          "invariant-distance-review-verification.json": "165dac3d9ed3d427571df687ff30a645f6eec993a6535b5414c5264b818a721b",
+          "invariant-distance-baseline-verification.json": "d732f6333ff3f502c4cdccf2f37d4dc1f420c9aee43c0bdc113059578fdfaa2d"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "All original interfaces and axioms preserved; no retirement claimed.",
+    "Targeted private incremental builds; inherited admission and compiler diagnostics remain disclosed in the bound receipts.",
+    "Private combined build, canonical integration and public verification pending."
+  ]
+}

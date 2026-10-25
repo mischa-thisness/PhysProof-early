@@ -1,0 +1,383 @@
+{
+  "at": "2026-10-25T23:00:25.180248+00:00",
+  "reviewer": "Codex root independent mathematical reviewer",
+  "task": "e8-geck-simplicity-2026-10-25",
+  "session": 1023,
+  "verdict": "PASS",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-simplicity-2026-10-25",
+  "base": "1cb639452a89e0483a34f2bf4999816beaf521d2",
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "lines": 156,
+      "sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7"
+    }
+  ],
+  "all_156_source_lines_read": true,
+  "worker_validation_sha256": "63bfdd46b9ae142dc9e0d0cb7ef4f53ec70fb3c1ce061d4837cf7d5ba4511e93",
+  "report_outcome_sha256": {
+    "report.md": "a58423b32dcfee14db3216680d8b7461d8031b63a7ff4391e0ca6332564fbc35",
+    "outcome.json": "d2361089d995e1c18dcec957f31fd53f8d6e2c8a2145d2a055855cd26a8ada56"
+  },
+  "raw_log_sha256": "3329f3f7fcbca6b499d271786eb56c45b59e6853197d6632a21a2ccbfaa5886e",
+  "mathematical_findings": [
+    "The actual root equivalence preserves roots and coroots, with the weight/coweight transpose identity deriving evaluation on arbitrary full weight-space vectors. Expanding the reflection formula proves full-space intertwining.",
+    "An actual reflection-invariant subspace pulls back along the earned linear equivalence. Surjectivity separately proves nonzero pullback and pushes equality with the whole weight space back to the actual root space.",
+    "Concrete E8 root-pairing irreducibility is used only after actual reflection invariance is earned. RootPairing.IsIrreducible.mk prime derives the coroot side over the field.",
+    "The actual real Killing-algebra criterion uses the previously earned nondegenerate Killing form and real Cartan triangularizability. It does not assume algebraic closure or the desired simplicity conclusion.",
+    "Ideal dichotomy and generation by any nonzero element have real nonempty controls: h0 is nonzero and [e0,f0]=h0.",
+    "The projection kernel in Algebra times Algebra contains (0,h0) and excludes (h0,0), so it is genuinely proper and nonzero and refutes product simplicity.",
+    "No original interface/axiom or compact Lie-algebra/group simplicity is asserted. No transfer through a bare real-linear equivalence."
+  ],
+  "api_sources_read_sha256": {
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/IsSimple.lean": "3d39ce6b8114af3bd12c78a4c12d53c35fb9cd8885cdc2e3b3660cd292f4c405",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/RootSystem/Irreducible.lean": "09c49fe257f7e62c17ad5bb990507efa8a06fb04225da57d86bf05fc89c099c2",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/RootSystem/Hom.lean": "0e66e4852770ea4b15b1a1ed4d552ca09e871ccfad48e4548cd9805c24a4399e",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0"
+  },
+  "evidence_checks": {
+    "input_hashes": 33,
+    "artifacts": 8,
+    "baseline_lean": 2382,
+    "baseline_configs": 4,
+    "baseline_matches_exact_base_git_blobs": true,
+    "config_and_guard_hashes": 5,
+    "attempts": 3,
+    "tracked_gzip_equals_raw": true,
+    "guards": 10,
+    "complete_standard_closures_parsed_from_raw": 6,
+    "own_diagnostics": 0,
+    "inherited_style_warnings": 31,
+    "scoped_scan_count": 8
+  },
+  "limits": [
+    "Full-weight-space reflection intertwining transports actual root irreducibility, then the real Killing-algebra criterion proves actual split IsSimple.",
+    "Actual ideal dichotomy, nonzero-element ideal generation and nonabelian generator controls accompany a concrete proper nonzero product ideal and product nonsimplicity.",
+    "No compact-form or group simplicity is asserted or transported through a mere real linear equivalence; the separate compact-dual lane is not an input.",
+    "No original source, GUT interface or axiom is changed.",
+    "Private incremental targeted build, not an independent clean kernel replay; integration and publication belong to the root integrator.",
+    "Review used the exact existing private target build; no independent clean reviewer replay.",
+    "Selected Mathlib API hashes do not cover all Mathlib imports."
+  ],
+  "worker_receipt": {
+    "schema_version": 1,
+    "investigation": "e8-geck-simplicity-2026-10-25",
+    "author": "Codex E8 simplicity worker",
+    "session_id": 1023,
+    "created_at": "2026-10-25T22:56:02.860596+00:00",
+    "base": "1cb639452a89e0483a34f2bf4999816beaf521d2",
+    "base_reason": "Root assigned exact signed independently reviewed root-identification predecessor 1cb639452a89e0483a34f2bf4999816beaf521d2. This leaf earns reflection intertwining and transports actual E8 root irreducibility before applying the real Killing-algebra simplicity criterion.",
+    "branch": "codex/e8-geck-simplicity-2026-10-25",
+    "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-simplicity-2026-10-25",
+    "dependencies": [
+      "e8-geck-root-identification-2026-10-25"
+    ],
+    "sources": [
+      {
+        "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+        "lines": 156,
+        "sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7"
+      }
+    ],
+    "preservation": {
+      "existing_tracked_lean_files": 2382,
+      "changed": [],
+      "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/baseline.json",
+      "baseline_sha256": "10fdf044b1742ed2cbcd3b803d641d300a24acce9268f32962e211a56da4e8a1",
+      "tracked_baseline_gzip": "META/e8-geck-simplicity-2026-10-25/baseline.json.gz",
+      "tracked_baseline_gzip_sha256": "d62a577c6a9be9bd42fa54a94249a4fe3ed7081d9790d0557e4103e036d77222",
+      "config_sha256": {
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+        "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+        "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+      }
+    },
+    "validation": {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.E8GeckSimplicity"
+      ],
+      "final_attempt": {
+        "attempt": "03",
+        "started_at": "2026-10-25T22:55:11.991086+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 11.060297866002657,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-03.lean",
+        "source_sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-03.log",
+        "log_sha256": "3329f3f7fcbca6b499d271786eb56c45b59e6853197d6632a21a2ccbfaa5886e"
+      },
+      "reported_jobs": 3037,
+      "guard_names": [
+        "reflection_intertwining",
+        "actual_root_irreducible",
+        "isSimple",
+        "ideal_dichotomy",
+        "ideal_eq_top_of_nonzero",
+        "lieSpan_singleton",
+        "cartan_generator_ideal_control",
+        "nonabelian_control",
+        "product_ideal_control",
+        "product_not_simple"
+      ],
+      "guard_count": 10,
+      "printed_axiom_closures": {
+        "PhysProof.E8GeckSimplicity.reflection_intertwining": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckSimplicity.actual_root_irreducible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckSimplicity.isSimple": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckSimplicity.cartan_generator_ideal_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckSimplicity.nonabelian_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckSimplicity.product_not_simple": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "leaf_warnings": [],
+      "inherited_warning_count": 31,
+      "inherited_warnings": [
+        "warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "error_count": 0,
+      "panic_count": 0,
+      "scans_path": "META/e8-geck-simplicity-2026-10-25/scans.json",
+      "scans_sha256": "fb8ec7a7b13f2c06fa609288665b8ca4cfb5e903a851a2fccb0d19a3532f23b0",
+      "session_record_check": {
+        "ok": true,
+        "legacy": false,
+        "session_id": "1023",
+        "errors": []
+      },
+      "session_record_check_limit": "The session-record command result is preserved exactly and concerns the predecessor history. It is not this worker lifecycle completion; owned outcome.json records this task and root retains canonical continuity."
+    },
+    "attempts": [
+      {
+        "attempt": "01",
+        "started_at": "2026-10-25T22:54:16.414446+00:00",
+        "exit_code": 1,
+        "elapsed_seconds": 13.384683587937616,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-01.lean",
+        "source_sha256": "39cd63f0f45132edf9524162febda9737dbb12ede19146012734eb92bb0815f1",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-01.log",
+        "log_sha256": "289ab83192001024f8d1a6dba221f5a60ae4319d998046f6e0f39114e5d21420",
+        "tracked_source_snapshot": "META/e8-geck-simplicity-2026-10-25/attempts/attempt-01.lean",
+        "tracked_raw_gzip": "META/e8-geck-simplicity-2026-10-25/attempts/attempt-01.log.gz",
+        "tracked_raw_gzip_sha256": "76d755790d1a84c15561560f2c61eedeb896705bc84cb82e9e39f61249d867f9"
+      },
+      {
+        "attempt": "02",
+        "started_at": "2026-10-25T22:54:40.212616+00:00",
+        "exit_code": 1,
+        "elapsed_seconds": 12.34991984500084,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-02.lean",
+        "source_sha256": "19db039b8c86065495bce084e42e4a47a6e38fcbbd27e2000fb2d43cbe9e557a",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-02.log",
+        "log_sha256": "306e243b3e2cd4060b956630941ca0125e818eb503746f28453c8d6e577aa9c9",
+        "tracked_source_snapshot": "META/e8-geck-simplicity-2026-10-25/attempts/attempt-02.lean",
+        "tracked_raw_gzip": "META/e8-geck-simplicity-2026-10-25/attempts/attempt-02.log.gz",
+        "tracked_raw_gzip_sha256": "84420b4383a7f0c0ecf13db364a9d37432e5b7ca35c21be824d1478ff97f9a1f"
+      },
+      {
+        "attempt": "03",
+        "started_at": "2026-10-25T22:55:11.991086+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 11.060297866002657,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-03.lean",
+        "source_sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simplicity/attempt-03.log",
+        "log_sha256": "3329f3f7fcbca6b499d271786eb56c45b59e6853197d6632a21a2ccbfaa5886e",
+        "tracked_source_snapshot": "META/e8-geck-simplicity-2026-10-25/attempts/attempt-03.lean",
+        "tracked_raw_gzip": "META/e8-geck-simplicity-2026-10-25/attempts/attempt-03.log.gz",
+        "tracked_raw_gzip_sha256": "a94c7d29b2a2a8c2488317e88406586f24952177eea80fa9d468d6741ff9eed3"
+      }
+    ],
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex E8 simplicity worker",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "PHYSPROOF_SESSION_ID": "1023",
+      "PHYSPROOF_INVESTIGATION_ID": "e8-geck-simplicity-2026-10-25",
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "2",
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "resource_limit": "All attempts inherit CPU affinity 20,21 before launching the unchanged wrapper; LEAN_NUM_THREADS alone is not claimed to limit internal OS threads.",
+      "dependency_repositories": {
+        "quantumInfo": {
+          "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+          "clean": true,
+          "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+        },
+        "mathlib": {
+          "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+          "clean": true,
+          "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+        },
+        "plausible": {
+          "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+          "clean": true,
+          "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3"
+        },
+        "LeanSearchClient": {
+          "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+          "clean": true,
+          "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+        },
+        "importGraph": {
+          "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+          "clean": true,
+          "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7"
+        },
+        "proofwidgets": {
+          "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+          "clean": true,
+          "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf"
+        },
+        "aesop": {
+          "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+          "clean": true,
+          "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21"
+        },
+        "Qq": {
+          "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+          "clean": true,
+          "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057"
+        },
+        "batteries": {
+          "head": "bf597c77bf9b8e66720d724928207f5911533113",
+          "clean": true,
+          "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113"
+        },
+        "Cli": {
+          "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+          "clean": true,
+          "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5"
+        }
+      },
+      "toolchain": "leanprover/lean4:v4.30.0-rc1",
+      "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+    },
+    "input_sha256": {
+      "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+      "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+      "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+      "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+      "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+      "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+      "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+      "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+      "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+      "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+      "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/IsSimple.lean": "3d39ce6b8114af3bd12c78a4c12d53c35fb9cd8885cdc2e3b3660cd292f4c405",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Semisimple/Basic.lean": "755d1726f5f3dd6dcc96ed3963a4dcc57eebaee5a20e2443b3187814b14b217b",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Semisimple/Defs.lean": "091fc013a5f5ded09b028d432d12bace55482d688069cb462f4db85abc72369f",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Prod.lean": "c9028780dfd5545fa66efcaab7a84d8e9013a5f06546f7e62aa379cf5ff65276",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Ideal.lean": "088d9c0e90fe38f893bca06eb8cf58a9b905cf247d8d8b324a03f10881f89bad",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/RootSystem/Irreducible.lean": "09c49fe257f7e62c17ad5bb990507efa8a06fb04225da57d86bf05fc89c099c2",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Basis.lean": "fda0213badfb3f676bd380a623818f52ba19d70ee3862b6224a2c1f3abb7b780",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Submodule.lean": "bcc916c6fd39a4430ea73283a456b51497a34bb2ebcfd0359167c5add696c731",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/Basic.lean": "6bcd8c0161bdaea99c48ec5904cd66d266c9e81ee6a2d8cd9010253874b5aaf4",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/Cartan.lean": "1cdda5919ebb2d39bcb98795c69e03a7ca54e4d973a71429ddbb02818b3bdf87",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/Killing.lean": "0f76490490402649353c0b6fc4c150e94990cce99e51208afab5a9d6423234cd",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/RootSystem.lean": "1912f5af53a4f749aa6715946c7583045495e8ca45a11953c1ced44ea784d5e8",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.lean": "ab7f3fa9440f47e0b42c97d168bc308f29af2b2ccca23c58fec673bed4ea1ae1",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/RootSystem/Hom.lean": "0e66e4852770ea4b15b1a1ed4d552ca09e871ccfad48e4548cd9805c24a4399e",
+      ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Spectrum.lean": "b02a447f63a6f13a8354014ae1472b77a259c77ea51571dc6c537ee77e0bf8c5",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/Eigenspace/Basic.lean": "19bf293b4eba37891eeae77bcd3933ac92f9fcf97cbbfeadbc724c4855f0094c",
+      ".lake/packages/mathlib/Mathlib/Algebra/DirectSum/Module.lean": "f92700858631383655a4e245ad54ef9257b6d2cc02a18fe1f3f99ba8fca1ebe5",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Constructions.lean": "27841072b5e34c48955e6e7e9d6b0a209a104f3eff9155a92bad94d12522364a"
+    },
+    "compiler_artifact_sha256": {
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckSimplicity.olean": "9ff2d9718355bbe031f26d183a6703ad81827f3aff86a5d80d665342aa7ac9fa",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckSimplicity.ilean": "f632105fcf9ed99257830ce58b066fe176b3a8612e2e64f219dc9870c4577099",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckSimplicity.c": "35465ffe3cc25c30d0cc87308482c173459a834aab090910ce8f1d143b7939ee",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckSimplicity.setup.json": "ad6d08fe5dc655c071d3026ddbd5b7e4e4d32b56d1872e18cd845998b1b62d66",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckRootIdentification.olean": "0dfad6a71f24d306ca02bc7d15de2626a5c0a8c96ae57ca2a7b6b1ebfcd7b9b1",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckRootIdentification.ilean": "da5c80d7c08d1158aab76137226aca81016c61981b1280f1eaa5934e66891325",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckRootIdentification.c": "bee69d893260bba69a3aed9af53b9f06407d02cbfd1e95c32b90e66621c00a53",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckRootIdentification.setup.json": "18c20537ecd981b0d598d691489391252b372bffc4d18866cb517e11fcfe0b59"
+    },
+    "scope_limits": [
+      "Full-weight-space reflection intertwining transports actual root irreducibility, then the real Killing-algebra criterion proves actual split IsSimple.",
+      "Actual ideal dichotomy, nonzero-element ideal generation and nonabelian generator controls accompany a concrete proper nonzero product ideal and product nonsimplicity.",
+      "No compact-form or group simplicity is asserted or transported through a mere real linear equivalence; the separate compact-dual lane is not an input.",
+      "No original source, GUT interface or axiom is changed.",
+      "Private incremental targeted build, not an independent clean kernel replay; integration and publication belong to the root integrator."
+    ]
+  }
+}

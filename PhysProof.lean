@@ -43,6 +43,12 @@ import PhysProof.Algebra.LieGroup.E8GeckRootIdentification
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing
 import PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering
 
+-- Reviewed compact algebra, split simplicity, information loss and invariant distance
+import PhysProof.Algebra.LieGroup.E8GeckCompactDual
+import PhysProof.Algebra.LieGroup.E8GeckSimplicity
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss
+import PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
