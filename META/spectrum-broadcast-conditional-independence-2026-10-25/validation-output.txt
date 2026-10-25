@@ -1,0 +1,46 @@
+[8331/8331] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastConditionalIndependence (18s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean -o /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.olean -i /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.ilean -c /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.c --setup /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-conditional-independence-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:410:0: PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.conditionalTotalCorrelation.{u_1, u_2, u_3, u_4}
+  {ι : Type u_1} {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) : ℝ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:411:0: PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.sbs_iff_original_conditional_independence.{u_1, u_2,
+    u_3, u_4}
+  {ι : Type u_1} {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) (hf : LocalPointerFixed ρ)
+  (hs : OriginalLocalSaturation ρ) : FixedPointerSBS3 (pointerPrior ρ) ρ ↔ conditionalTotalCorrelation ρ = 0
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:412:0: PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.sbs_original_conditional_approximation.{u_1, u_2,
+    u_3, u_4}
+  {ι : Type u_1} {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) (hf : LocalPointerFixed ρ)
+  (hs : OriginalLocalSaturation ρ) :
+  FixedPointerSBS3 (pointerPrior ρ) (quantumProductReference (pointerPrior ρ) (pointerConditional ρ)) ∧
+    TrDistance ρ (quantumProductReference (pointerPrior ρ) (pointerConditional ρ)) ≤
+      √(2 * conditionalTotalCorrelation ρ)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:450:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.conditionalTotalCorrelation_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:451:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.conditionalTotalCorrelation_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:452:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.sbs_iff_original_conditional_independence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:453:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.sbs_original_conditional_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:454:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.ghz_strong_independence_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:455:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.parity_conditional_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:456:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.mixed_conditional_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:457:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.inactive_conditional_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean:458:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastConditionalIndependence.local_fixedness_necessary_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8331 jobs).
