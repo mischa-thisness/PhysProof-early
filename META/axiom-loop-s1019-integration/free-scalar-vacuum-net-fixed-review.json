@@ -1,0 +1,120 @@
+{
+  "at": "2026-10-25T18:13:47.662257+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-vacuum-algebra-net-2026-10-25",
+  "head": "699543d509034282ac85f9b074966a30bb432cbe",
+  "base": "dedfaad772ae0d7c70651c4b94aaed1723e9c3a8",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean",
+  "source_sha256": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+  "receipt_sha256": "fb22c1491fd9efcd19fbf10e300cffa4316875d32ff2859e71f26cde6927ded2",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/attempts.json",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/build-success.log",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/failed-diagnostics.log",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/next-step.md",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/scans.json",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/validation.json",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean"
+  ],
+  "preserved_input_hashes_verified": 25,
+  "raw_attempts_verified": 10,
+  "jobs": 8367,
+  "log_sha256": "3b8943f732f719a8cf60e2074ca71a115aaf76a781948947ce5316851964ef8a",
+  "strict_guards": [
+    "regionAlgebra",
+    "globalAlgebra",
+    "regionAlgebra_closed",
+    "globalAlgebra_closed",
+    "inclusion",
+    "inclusion_injective",
+    "embed",
+    "embed_coe",
+    "net",
+    "poincareRegion_preimage",
+    "conjugation",
+    "conjugation_apply",
+    "conjugation_mem",
+    "conjugation_global_mem",
+    "action",
+    "action_coe",
+    "action_one",
+    "action_mul",
+    "action_inv",
+    "locality",
+    "action_compatible",
+    "vacuumState",
+    "vacuumState_star_mul",
+    "vacuumState_positive",
+    "vacuumState_star_mul_im",
+    "vacuumState_one",
+    "poincareFockEquiv_vacuum",
+    "vacuumState_invariant",
+    "vacuumState_time_invariant",
+    "theory",
+    "offDiagonal_nonscalar_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.FreeScalarVacuumAlgebraNet.net",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumAlgebraNet.action_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_invariant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumAlgebraNet.theory",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual generated local/global algebras, injective inclusions, locality, actual conjugation group action, normalized invariant vacuum state and complex star-product norm identity; nonzero off-diagonal nonscalar control. HK witness only satisfies recorded fields; its spectralCondition is time invariance, not positive energy or cyclicity.",
+  "boundaries": [
+    "Targeted incremental wrapper check; not full-project integration, independent kernel replay, or publication.",
+    "The global algebra is the actual full-region generated algebra; no bounded-region inductive-limit universal property is claimed.",
+    "The HKTheory witness satisfies precisely its stored fields. spectralCondition is vacuum time invariance, not a positive-energy spectral assertion.",
+    "No global or local vacuum cyclicity is proved in this leaf. The actual global cyclicity successor is audited read-only.",
+    "All existing sources and axioms unchanged. No generic Wightman/Jost/Borchers reconstruction, gap transfer or paused Schwartz OS work.",
+    "The action is the explicit public Poincare operator; no equality with the private historical ScalarField representation is asserted."
+  ],
+  "grade": "Fixed signed submission independently reviewed from actual source and raw local evidence; combined integration/full canonical build and publication pending."
+}

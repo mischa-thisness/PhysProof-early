@@ -1,0 +1,130 @@
+{
+  "at": "2026-10-25T18:19:58.371915+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "spectrum-broadcast-diagonal-criterion-2026-10-25",
+  "head": "0a4463967f29d7815846352fa89cfb0565210b5a",
+  "base": "d2d308b4692166a874ab3b883bb35130e54bff93",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+  "source_sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+  "receipt_sha256": "b244260abf8d6089679306d6e0c511e85c73a8a15703099cf5e679d7190286cd",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "owned_changes": [
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/cache.json",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/capsule.md",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/claim.json",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/failed-attempts.txt",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/honesty.json",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/preserved-interface-audit.json",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/report.md",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/validation-output.txt",
+    "META/spectrum-broadcast-diagonal-criterion-2026-10-25/validation.json",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean"
+  ],
+  "raw_attempts_verified": 7,
+  "jobs": 8321,
+  "strict_guards": 21,
+  "printed_closures": [
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.kl_zero_iff_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.marginalProduct_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_correlation_eq_kl",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_eq_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.conditionalCorrelation_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_sbs_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.positive_reference_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.parity_not_sbs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.zero_weight_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.indistinguishable_active_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.kl_support_essential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "source_review": "Support-safe Gibbs equality earns actual finite diagonal product structure. Actual marginal partial traces, weighted zero correlation, active orthogonality and literal full cq block reconstruction prove diagonal_sbs_iff. Product/readout, parity, zero-weight, identical-active-record and disjoint-Dirac totalization controls are nonvacuous. No admitted generic quantum entropy/distance result used in these named closures.",
+  "heuristic_limits": "Eight clear detectors; two weak conjunct syntax advisories retained: distinct record families are alpha-renamed, and different marginal bounds reuse transitivity. These do not demonstrate semantic dependence.",
+  "boundaries": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay unrelated admitted-declaration warnings; all named endpoints have standard-only actual closures.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Exact criterion covers finite diagonal conditional states on three fragments in the fixed pointer basis; no arbitrary-basis optimization or general noncommuting-state equivalence.",
+    "No optimized quantum-discord characterization or general quantitative approximation theorem is asserted.",
+    "The original StrongQDImpliesApproxSBS opaque proposition and every foreign definition remain unchanged; zero original axioms retired."
+  ],
+  "grade": "Fixed signed source and raw targeted evidence reviewed; combined integration and canonical publication pending."
+}

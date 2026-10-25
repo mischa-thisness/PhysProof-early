@@ -1,0 +1,85 @@
+{
+  "at": "2026-10-25T18:13:47.438314+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "pati-salam-hypercharge-candidate-2026-10-25",
+  "head": "9170c897b23483f20653aa94942ea071290348d4",
+  "base": "f3f3d6da3e85e56ba2c212b4a8adada92d5d9bb0",
+  "source": "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+  "source_sha256": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+  "receipt_sha256": "8cf8d65cdbe126e5b938289ec8fe2fc8d8023c09a43b74a9129dfd4c0048eb80",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/pati-salam-hypercharge-candidate-2026-10-25/axioms.txt",
+    "META/pati-salam-hypercharge-candidate-2026-10-25/diagnostics.txt",
+    "META/pati-salam-hypercharge-candidate-2026-10-25/report.md",
+    "META/pati-salam-hypercharge-candidate-2026-10-25/scans.json",
+    "META/pati-salam-hypercharge-candidate-2026-10-25/validation.json",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean"
+  ],
+  "preserved_input_hashes_verified": 7,
+  "raw_attempts_verified": 3,
+  "jobs": 8298,
+  "log_sha256": "4c20bc72a00059df13fefffe725c82e7053ae306430a75dac734f676adcfd78f",
+  "strict_guards": [
+    "betaPlus",
+    "betaPlus_SU4",
+    "betaPlus_SU2L",
+    "betaPlus_SU2R",
+    "betaPlus_eq_one_iff",
+    "diagonalSign",
+    "diagonalSign_sq",
+    "diagonalSign_ne_one",
+    "mem_sign_iff",
+    "betaPlus_mem_sign_iff",
+    "sign_preimage_eq_SU5_kernel",
+    "old_mismatch_not_one",
+    "candidate_differs_from_original",
+    "sm_generator_maps_to_sign",
+    "sm_generator_square_maps_to_one"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.PatiSalamHyperchargeCandidate.betaPlus_eq_one_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.PatiSalamHyperchargeCandidate.sign_preimage_eq_SU5_kernel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.PatiSalamHyperchargeCandidate.old_mismatch_not_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.PatiSalamHyperchargeCandidate.sm_generator_maps_to_sign",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Exact separate betaPlus matrix map, exact kernel, actual diagonal-sign preimage equality with existing SU5 kernel, old mismatch and actual SM generator controls. Necessary compatibility earned; full Spin inclusion/diagram and representation compatibility remain unproved.",
+  "boundaries": [
+    "No original source, map, interface, axiom or prose changed.",
+    "No axiom retired; a separate candidate passes an exact necessary kernel compatibility test.",
+    "No SU4/Spin6 or SU2xSU2/Spin4 identification, Clifford block inclusion or full Spin10 square proved here.",
+    "No full fermion representation compatibility inferred from numeric charge weights.",
+    "Targeted local build only; no full integration build, independent replay, canonical landing or publication claimed."
+  ],
+  "grade": "Fixed signed submission independently reviewed from actual source and raw local evidence; combined integration/full canonical build and publication pending."
+}
