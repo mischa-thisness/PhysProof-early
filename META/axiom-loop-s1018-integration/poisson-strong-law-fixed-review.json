@@ -1,0 +1,66 @@
+{
+  "at": "2026-10-25T17:11:18.092002+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "poisson-minkowski-density-strong-law-2026-10-25",
+  "head": "997fb7af0e054973678afa77431043f99cf1f2cf",
+  "base": "c2b63971c57687dfb95f4722a9000d36e47d818f",
+  "branch": "codex/poisson-minkowski-density-strong-law-2026-10-25",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_paths": [
+    "META/poisson-minkowski-density-strong-law-2026-10-25/cache.json",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/claim.json",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/failed-attempts.txt",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/honesty.json",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/report.md",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/specification-boundaries.json",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/validation-output.txt",
+    "META/poisson-minkowski-density-strong-law-2026-10-25/validation.json",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean"
+  ],
+  "source_sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+  "validation_sha256": "cf9c7e86e01b3f5c5ffef741e60157c1de8e3f5359b06f771578db88dda9fb33",
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.cubeDensityCertificate_measurable",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.cube_error_probabilities_summable",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cubeDensityCertificate",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_all_tail",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_relative_error_limit",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.positive_fluctuation_with_certificate",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiDensityStrongLaw.zero_density_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "guards": 13,
+  "raw_success_log_and_source_hash_checked": true,
+  "prior_source_config_paths_unchanged": 949,
+  "preserved_pregeometry_audit_axioms": 36,
+  "meaning_review": "All238lines inspected. Actual count-deviation probabilities are dominated by a summable p-series; finite sampling probability validates ENNReal conversion. First Borel-Cantelli gives eventual tolerance bounds; countable measurable certificate and Archimedean thresholds give a single conull all-tail event. Simultaneous actual/distinct-count equality transfers both limits. Relative ratios/errors require positive density. Positive finite-window fluctuation intersects certificate with positive probability; zero-density empty/count boundary retained. No overlapping-window independence, arbitrary/adaptive-window or curved-space claim.",
+  "axioms_removed": 0,
+  "frozen966_unchanged": true,
+  "grade": "Targeted incremental8332-job wrapper and nine scoped scans; combined build/integration/publication pending."
+}
