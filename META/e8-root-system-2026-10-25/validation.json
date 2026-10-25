@@ -1,0 +1,230 @@
+{
+  "at": "2026-10-25T20:36:29.672936+00:00",
+  "author": "Codex E8 root system construction",
+  "session": 1021,
+  "base": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+  "branch": "codex/e8-root-system-2026-10-25",
+  "tasks": [
+    "e8-root-system-2026-10-25",
+    "e8-root-system-certificate-2026-10-25"
+  ],
+  "dependency": "e8-finite-roots-2026-10-25",
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+      "sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "lines": 98,
+      "final_attempt": "attempt01",
+      "jobs": 2016,
+      "seconds": 62.468,
+      "strict_guards": [
+        "node_zero",
+        "parent_lt",
+        "node_step",
+        "node_injective"
+      ],
+      "printed_closures": {
+        "PhysProof.E8RootOrbitCertificate.node_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8RootOrbitCertificate.node_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "warnings": [
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "olean_sha256": "25680c69f1d2d46d7578976a514543630e7ed9d4c386412f67d99cdbc2150e31"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+      "sha256": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+      "lines": 315,
+      "final_attempt": "system05",
+      "jobs": 2432,
+      "seconds": 7.597,
+      "strict_guards": [
+        "orbit_induction",
+        "node_mem",
+        "nodes_eq_roots",
+        "root_has_node",
+        "reflectRoot_simple",
+        "reflectRoot_conjugate",
+        "node_reflection_closed",
+        "all_reflections_closed",
+        "dotForm_perfect",
+        "rootReflection_apply",
+        "range_roots",
+        "pairing_isRootSystem",
+        "root_type_card",
+        "simple_pairing_integral",
+        "node_pairing_integral",
+        "all_pairings_integral",
+        "pairing_crystallographic",
+        "pairing_reduced",
+        "simple_nonorthogonal",
+        "invariant_root_membership",
+        "pairing_irreducible"
+      ],
+      "printed_closures": {
+        "PhysProof.E8RootSystem.all_reflections_closed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8RootSystem.pairing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8RootSystem.pairing_isRootSystem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8RootSystem.pairing_crystallographic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8RootSystem.pairing_reduced": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8RootSystem.pairing_irreducible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "warnings": [],
+      "olean_sha256": "f66386bc1c02554554f5d8221b878db0c65c9996eb076cd51d4cb7d45fb7bd25"
+    }
+  ],
+  "attempts": [
+    {
+      "at": "2026-10-25T20:23:48.368004+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/attempt01.lean",
+      "source_sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/attempt01.log",
+      "log_sha256": "17d9a2562a06d0525fe30763a8da3a5815c271b33b364b2808e9884877f48b0b",
+      "seconds": 62.468,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-root-system-2026-10-25/attempts/attempt01.lean",
+      "raw_log_gzip": "META/e8-root-system-2026-10-25/attempts/attempt01.log.gz",
+      "raw_log_gzip_sha256": "9d9b198d9ea07b333b097a1fc87173ef3c111177ab5aff47e7e4101967046fc1"
+    },
+    {
+      "at": "2026-10-25T20:24:33.129137+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system01.lean",
+      "source_sha256": "d857eac8d4c8f405cf2252f1182f5d29abc3169a97e88a718e3f8ca48c154c52",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system01.log",
+      "log_sha256": "a82f05b87585e04cb050c3c3c3fa3e92d6b33c3df26717f0d190aad042783be2",
+      "seconds": 6.075,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-root-system-2026-10-25/attempts/system01.lean",
+      "raw_log_gzip": "META/e8-root-system-2026-10-25/attempts/system01.log.gz",
+      "raw_log_gzip_sha256": "a8cd47aef46465189dc39947cb01f94abd399756d354d653a5a6100b25c65d4b"
+    },
+    {
+      "at": "2026-10-25T20:26:16.999765+00:00",
+      "attempt": 2,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system02.lean",
+      "source_sha256": "583d80504ce65201a184f99acd80106e279a9f85b58ecabbc73404c52780dd01",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system02.log",
+      "log_sha256": "2e798d87d96f7b6a0d8ccaf70cd8c8c61f32079822087b5f9c2ea5d48ba2704a",
+      "seconds": 7.984,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-root-system-2026-10-25/attempts/system02.lean",
+      "raw_log_gzip": "META/e8-root-system-2026-10-25/attempts/system02.log.gz",
+      "raw_log_gzip_sha256": "679dda8e2cb176e9df3cdd03a2f69afec2f09a7d1e96b464b9da80f490b1f360"
+    },
+    {
+      "at": "2026-10-25T20:27:47.211619+00:00",
+      "attempt": 3,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system03.lean",
+      "source_sha256": "28677ab4b52ecf03877b01d5a89ec414aaa7086da0088a0beb529af7817236b2",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system03.log",
+      "log_sha256": "865e343b079c97a8eaeea548fc3a3480251ffcf9d4d4901cbfa91ca41f8237e7",
+      "seconds": 9.618,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-root-system-2026-10-25/attempts/system03.lean",
+      "raw_log_gzip": "META/e8-root-system-2026-10-25/attempts/system03.log.gz",
+      "raw_log_gzip_sha256": "15bfd873c898be199fb101f173b9b42b08d775aa6f149586fa1371ad47ec54ef"
+    },
+    {
+      "at": "2026-10-25T20:28:53.399540+00:00",
+      "attempt": 4,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system04.lean",
+      "source_sha256": "df5a0d5c5a7edf8f663167945ac3471555c7a161c0abf7f74d5d711f7871ba87",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system04.log",
+      "log_sha256": "a1bdc569e4fc565bff55e42b6f7279ef10e7ee93be03dcb913ff99ed897426d2",
+      "seconds": 7.982,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-root-system-2026-10-25/attempts/system04.lean",
+      "raw_log_gzip": "META/e8-root-system-2026-10-25/attempts/system04.log.gz",
+      "raw_log_gzip_sha256": "fc0eaba55e6305eb79f2885ec7678441125f164ec6c61dfbb9906fb3359a26dc"
+    },
+    {
+      "at": "2026-10-25T20:30:01.020364+00:00",
+      "attempt": 5,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system05.lean",
+      "source_sha256": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/system05.log",
+      "log_sha256": "bcad2874d36cf3b05c9aff4aeeab11277ba62e40db4019fcbf5ba971425bc7d9",
+      "seconds": 7.597,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-root-system-2026-10-25/attempts/system05.lean",
+      "raw_log_gzip": "META/e8-root-system-2026-10-25/attempts/system05.log.gz",
+      "raw_log_gzip_sha256": "a5a359a27b7a48520b3d673aea3887f27493f8d81150b7cfa3235eb5c0dad410"
+    }
+  ],
+  "source_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+  },
+  "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "baseline_lean_inputs": {
+    "path": "META/e8-root-system-2026-10-25/baseline-lean-inputs.json",
+    "sha256": "822adacbdb06ab35aaff562dfd62c51d0a03d06d18f02fcb9aa51a68e9485e63",
+    "count": 2301,
+    "all_unchanged": true
+  },
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "PHYSPROOF_SESSION_ID": "1021"
+  },
+  "certificate": "Generated240-node rooted BFS orbit,239descendingparentedges,maxword29,totalsteps2696. Three decide +kernel propositions; no native evaluation.",
+  "scope": "Actual240-element RootPairing over real8-space, actual perfect Euclidean dot pairing, all-root reflection closure, full span, integral pairings, reducedness, irreducibility.",
+  "limits": [
+    "Original axioms/signatures unchanged; remaining count103.",
+    "No chosen simple Base, Lie algebra construction/dimension248, compact form/group/topology/simple group identification.",
+    "Targeted cached wrapper checks using private artifacts; not independent clean replay, integration or publication."
+  ],
+  "scans_sha256": "6dde4022f8b92656f6c712a9c182997ad28b4f794f90ec92084aa3c5aa13fa73"
+}
