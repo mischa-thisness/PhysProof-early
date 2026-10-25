@@ -1,0 +1,10 @@
+{
+  "cpu_affinity": [
+    22,
+    23
+  ],
+  "environment_threads": 2,
+  "caveat": "LEAN_NUM_THREADS is not evidence of an internal-thread cap. Inherited CPU affinity limits scheduling, not an exclusive machine reservation.",
+  "interrupted_runs": [],
+  "attempt_policy": "Every attempted source, raw log and exit receipt is retained; no source edits while an owned compiler is running. Sequential targeted wrapper builds with private predecessor cache and LAKE_NO_EMIT=1."
+}
