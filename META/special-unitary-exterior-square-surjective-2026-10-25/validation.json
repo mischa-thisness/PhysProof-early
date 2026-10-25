@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-exterior-square-surjective-2026-10-25",
+  "author": "Codex SU4 surjectivity worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T21:51:37.514337+00:00",
+  "base": "3109bfcd26056d609789821aed9f43b909fa325a",
+  "base_reason": "Exact accepted Pati-Salam construction predecessor includes the reviewed actual SU4 exterior-square action, exact kernel, and pointed Spin6 lift. Root assigned this exact base.",
+  "dependencies": [
+    "pati-salam-spin10-construction-2026-10-25",
+    "special-unitary-exterior-square-spin-lift-2026-10-25"
+  ],
+  "branch": "codex/special-unitary-exterior-square-surjective-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-surjective-2026-10-25",
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+      "sha256": "9b4832cbd2e30620d7a96c4bfef696e3f7803ce1e46f025cf336843507269204",
+      "lines": 416
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "sha256": "e6e164855e7535d09b349b118be7040ee3fbbd71df903afdd3605354f357c2c6",
+      "lines": 528
+    }
+  ],
+  "preservation": {
+    "existing_tracked_lean_files": 2294,
+    "changed": [],
+    "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/baseline.json",
+    "baseline_sha256": "0a2599a2bd690c47906edb112ac74638046dbdbba95ce17a50ba1a7b1094ba6a",
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective"
+    ],
+    "final_attempt": {
+      "attempt": "11",
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "started_at": "2026-10-25T21:47:23.925330+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 195.40887699695304,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-11.lean",
+      "source_sha256": "e6e164855e7535d09b349b118be7040ee3fbbd71df903afdd3605354f357c2c6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-11.log",
+      "log_sha256": "15509d3fd0c31786da6bf0ad4948d87a22bf21fff2587e2943523eebd4352a81"
+    },
+    "helper_final_attempt": {
+      "attempt": "04",
+      "started_at": "2026-10-25T21:13:17.664325+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 31.562846895074472,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-04.lean",
+      "source_sha256": "9b4832cbd2e30620d7a96c4bfef696e3f7803ce1e46f025cf336843507269204",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-04.log",
+      "log_sha256": "91bea749e8bbdc4fa532f7a76235630a61f1ae388b531accf218c22badaa4eca"
+    },
+    "reported_jobs": 8312,
+    "guard_names": {
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean": [
+        "mem_of_givens_mem",
+        "eq_top_of_givens_mem",
+        "quarter_turn_control"
+      ],
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean": [
+        "planeLeft",
+        "planeRight",
+        "plane_lt",
+        "generator",
+        "generator_conjTranspose",
+        "generator_sq",
+        "pencil",
+        "pencil_apply",
+        "pencil_conjTranspose",
+        "pencil_mul_conjTranspose",
+        "pencil_det",
+        "polynomialRotation",
+        "pencil_full_action",
+        "planePreimage",
+        "polynomialRotation_halfAngle",
+        "planePreimage_full_action",
+        "exteriorSquareAction_planePreimage",
+        "exists_plane",
+        "givens_swap",
+        "exteriorSquareAction_surjective",
+        "exteriorSpinLift_surjective",
+        "exteriorSpinEquiv",
+        "exteriorSpinEquiv_apply",
+        "exteriorSpinHomeomorph",
+        "exteriorSpinHomeomorph_apply",
+        "exteriorSpinHomeomorph_mul",
+        "planePreimage_zero",
+        "full_turn_control",
+        "quarter_turn_control",
+        "central_sign_controls",
+        "single_reflection_excluded"
+      ]
+    },
+    "guard_count": 34,
+    "printed_axiom_closures": {
+      "PhysProof.SpecialOrthogonalGivensGeneration.mem_of_givens_mem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialOrthogonalGivensGeneration.eq_top_of_givens_mem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialOrthogonalGivensGeneration.quarter_turn_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.pencil_full_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSquareAction_planePreimage": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSquareAction_surjective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSpinLift_surjective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSpinEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSpinHomeomorph": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.full_turn_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.single_reflection_excluded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "leaf_warnings": [],
+    "inherited_warning_count": 502,
+    "panic_count": 0,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1598:8: declaration uses `sorry`",
+      "warning: PhysProof/Geometry/FiberBundle/Connection.lean:1620:8: declaration uses `sorry`"
+    ],
+    "scans_path": "META/special-unitary-exterior-square-surjective-2026-10-25/scans.json",
+    "scans_sha256": "1aefa3849fdebbb176b0ded30517d7227b2f2359e89627acb098235ea14e57b2",
+    "session_record_check": {
+      "ok": true,
+      "legacy": false,
+      "session_id": "1015",
+      "errors": []
+    }
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex SU4 surjectivity worker",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-exterior-square-surjective-2026-10-25",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_QUIET": "1",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "final_cpu_affinity": [
+      20,
+      21
+    ],
+    "thread_limit_caveat": "LEAN_NUM_THREADS=2 was set throughout but is not an enforced internal-thread count in this toolchain. Final attempt inherits affinity to CPUs 20 and 21 before wrapper launch. See resource-observation.json."
+  },
+  "attempts": [
+    {
+      "attempt": "01",
+      "started_at": "2026-10-25T21:09:55.192672+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 24.600428446079604,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-01.lean",
+      "source_sha256": "e22ba853e4efadb76aac85ea63ca3dfd3026eb5ff4f90848976b3e8d5ef25354",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-01.log",
+      "log_sha256": "9ef5b15f042450905f79bc90f042a18a7f855541d7443dca242ba9b985ebf1d0",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "46f97e75e7d62cb163605a61490673674f13b116879a49f9f2169f009d43ec20"
+    },
+    {
+      "attempt": "02",
+      "started_at": "2026-10-25T21:10:48.438177+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 19.39371113094967,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-02.lean",
+      "source_sha256": "540cf044276a954981d66b972d9156e2628574984afe10c79f7d30f4fc4c6f42",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-02.log",
+      "log_sha256": "2bdb5f19dee522a05c8c6860a1f20b679d53f372b632e6193c5cc5cc0987aaf9",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "278feb60510f8c53548028aa18b20122e83fb652a78f3cd21ed54184b56dc1ec"
+    },
+    {
+      "attempt": "03",
+      "started_at": "2026-10-25T21:11:32.535342+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 13.044649702031165,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-03.lean",
+      "source_sha256": "3ec1c7831a11bf30ed564152ddaab104f3ba645eff94053d01c5918e4f688017",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-03.log",
+      "log_sha256": "3f7d3fe80538fff5a43ffc76af7b31600e5519e732a6585f584507547b9dee95",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "e68ae77bd9e417fbc3d66bf064413ecd1322e9842416a206c5c6b2d676123310"
+    },
+    {
+      "attempt": "04",
+      "started_at": "2026-10-25T21:13:17.664325+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 31.562846895074472,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-04.lean",
+      "source_sha256": "9b4832cbd2e30620d7a96c4bfef696e3f7803ce1e46f025cf336843507269204",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-04.log",
+      "log_sha256": "91bea749e8bbdc4fa532f7a76235630a61f1ae388b531accf218c22badaa4eca",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "c63cf5047dc5470d299d9f6f841014a98093fe1884ff42aa2635ea2e0da963de"
+    },
+    {
+      "attempt": "05",
+      "started_at": "2026-10-25T21:14:09.444285+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 38.598057544906624,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-05.lean",
+      "source_sha256": "5f483a2b43f6e5c145d09127169a61d4527a4b84a166ea342d9e0032f05949c0",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-05.log",
+      "log_sha256": "f09e2963be010a966c5fd2399b4b526af3f4ed0b0d367054f01f1ee69fb7617e",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "134983a0ead9a371e70581f5edb83a103fb55204543e3e78ccc2ddebc9a325de"
+    },
+    {
+      "attempt": "06",
+      "started_at": "2026-10-25T21:15:30.618105+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 455.74861726595555,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-06.lean",
+      "source_sha256": "0c65a912f79559f334f5c0366fee7a257b0bb55a499eb6d02e12ceb8f4c577ba",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-06.log",
+      "log_sha256": "b064480527db5c282eec2d2d970840063175856cf5d0b7db4a47c0b3e5250f38",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "f3943b432f19b7ad9f9d39037adc912c449c5eac1d94b835c37c37e0e6481cbb"
+    },
+    {
+      "attempt": "07",
+      "started_at": "2026-10-25T21:24:23.302878+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 645.1718587030191,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-07.lean",
+      "source_sha256": "b0c4caafa648bc407fe85ed787366a5b519729dc1673348c2377b1434faa56f5",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-07.log",
+      "log_sha256": "bf851f39a728cd214701e58ecdc5dd33f2eac8773f63f1ae15147bd761872a67",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "b54afec997e8914bd388cd10b9787d56f955a8de6aacc320bced6086ff3a4f1c"
+    },
+    {
+      "attempt": "08",
+      "started_at": "2026-10-25T21:36:09.234382+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 158.98392728995532,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-08.lean",
+      "source_sha256": "e8c09ea3106d63db0713310b7da99370acee7680384242f21b6b7e1c0e568823",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-08.log",
+      "log_sha256": "210415fb942c5a7000544a9b86ac3d6387ae89a9cb01d20736ed1d398f86a7d4",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "b67593f68203eddc1edaaaea6eef0cc5cc3b5ee4638d5e72be93fd94d67c11b6"
+    },
+    {
+      "attempt": "09",
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "started_at": "2026-10-25T21:39:26.899180+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 192.95610292896163,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-09.lean",
+      "source_sha256": "0cf317e4d3c9c6441ef2dbdc8f7bf81860ea7fc1f550a128fdc608bb92ae67cb",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-09.log",
+      "log_sha256": "d2b717aaad9d444649d21f2dc7af91b39286e6f6602d99f372d69ec8c008a390",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-09.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-09.log.gz",
+      "tracked_raw_gzip_sha256": "272dcd0bb1819420f6af23ed21dcef2a110a692f006e27f7c3800ad4f715f95e"
+    },
+    {
+      "attempt": "10",
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "started_at": "2026-10-25T21:43:34.165013+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 197.09540684102103,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-10.lean",
+      "source_sha256": "b0261fee52f9c4ee05ec49f63fbd33c4acd105cd805fa7c7569a1b2856b0af40",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-10.log",
+      "log_sha256": "87acfbb7ed80d4f78aa52dab14d9f8edfcda1f1d178b3f19a030174f14cd5822",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-10.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-10.log.gz",
+      "tracked_raw_gzip_sha256": "fe8068de01a477e91f9dc12f248c4d81250caad2dd550771ba6f375a721e1430"
+    },
+    {
+      "attempt": "11",
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "started_at": "2026-10-25T21:47:23.925330+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 195.40887699695304,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-11.lean",
+      "source_sha256": "e6e164855e7535d09b349b118be7040ee3fbbd71df903afdd3605354f357c2c6",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/attempt-11.log",
+      "log_sha256": "15509d3fd0c31786da6bf0ad4948d87a22bf21fff2587e2943523eebd4352a81",
+      "tracked_source_snapshot": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-11.lean",
+      "tracked_raw_gzip": "META/special-unitary-exterior-square-surjective-2026-10-25/attempts/attempt-11.log.gz",
+      "tracked_raw_gzip_sha256": "224c2ff9ac95b23ddbb08b8f6429c6011c2344afa1f081458f5adc3ab36d995b"
+    }
+  ],
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.CompactSimple",
+    "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinCovering",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
+    "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+    "PhysProof.Algebra.LieGroup.SOConnectivity",
+    "PhysProof.Algebra.LieGroup.SU2Sphere",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareKernel",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Geometry.FiberBundle.Connection",
+    "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+    "PhysProof.Linter",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertNotAxiom",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "input_sha256": {
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean": "187a976d250caa4d6d0b755722ad8381fd530b94a5117373571b041fb478db6e",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean": "f600298f899b4b2d58ed5b2ee47e4f2f0d963400ef2fe8ad6c45b9f155709a9a",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean": "2b58162e8e07af6b981611819ebc1c37e7a4f633470be52223e09b801d84e624",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean": "076a4fcdc3c9df17dce6238917c63da39f3819175c0581f555e732ecb75d543a",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean": "f02a0cdf61a4dd07f97ba84dec20d25bcd2f52ef9247cff91d93633233d8d6d5",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean": "27788bdf84c6846935e5a5a223ea15fa629ae61f7ec546fdcb7b2206a01798da",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalCenter.lean": "c05dfdc1d88f92c97a85fb3536cda1c468bdbd1908af02252a12e1f7a4c2ca6a",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean": "f3140a5b9ca808309297055438b2b526cfcaeaddf72ae3edb0b222b35381bec9",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean": "9b4832cbd2e30620d7a96c4bfef696e3f7803ce1e46f025cf336843507269204",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean": "a503a2a0e859691563227c31fdcc622f038c215bbba462dca7dc821caaabb68e",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalStabilizer.lean": "28aa34a1a57117bfc07250e041b0ecbc22d112fffacab167485bb5711fc6711b",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean": "c927cd22866dd0a5e24944cbcbfbf62ac2518de2afa63d714748c72fac8b146a",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean": "b6eee57d1bc04c7c9e3d6c3348e824a199c3a6e10a329983d2e12d20ac070f69",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean": "356a36e2c9e308d4d7cef88dd63af91427b5d351dd38de599a17151d0825059e",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean": "e6e164855e7535d09b349b118be7040ee3fbbd71df903afdd3605354f357c2c6",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryNormalReduction.lean": "8df6f7566dfdc34b31a9f73e93bfa5fccc27e6f785c64d6085637702fac75e85",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean": "819d38f252e68a27ae600877e70d022f33e8eb2cfc325b0277e5ed8cc9eccf18",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean": "dc1c1b9fb55ff89f1b4168ebcace7259914a474750643b97024975d4be92b1f6",
+    "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+    "PhysProof/Geometry/FiberBundle/Connection.lean": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+    "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean": "f23e8162b1fff57bf520e66b329e3e232f509ff0c8407b50b86e6ff834c35ddd",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Topology/PresentationVanKampen.lean": "4ea6f1279e6574580862e491ec6b9e1857c5c7f43787ecba6f26abd44630fc74",
+    "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+    "PhysProof/Topology/TwoChartSimplyConnected.lean": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.olean": "abc660daa8036c9d157d0e2cb4babd181e3a3251155adc5d16be1c4b9515d34b",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.ilean": "7d0dcaaed2b4ef6a0799cd5e2baee833255bba19bd9741d0fd6f0e826bf48b41",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.olean": "b862fd6bc576e4d3581c44bc392348fcda0021a5fa7f2a4e00c396e063007c1c",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.ilean": "376306c76881a896e3458a9370d4ff9527cda1cff174ed6d1b5f31bd1b7f538f",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.c": "fa345cd25b57ca3ad1789f6afd89379758cd10179a9d563b36c4bd80fde4ef11",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.setup.json": "b9bed7ff5323c89d0b766a8b9c01442c17e00f5761196c2f72638a41489c3ae3",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.c": "ee6c8a758b31f5e286fa18185577fbdb3d92a33fd0104573ae7469b6ded3d0b2",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.setup.json": "1009a3f3561a3d6b8638f879e6e7ff70bd51ae92e690f74c0809ba8573840cd6"
+  },
+  "scope_limits": [
+    "No original GUT map, commuting square, opaque interface, or axiom is changed.",
+    "The onto theorem concerns the actual previously earned exterior-square hom, and the equivalence and homeomorphism are the same pointed Spin lift.",
+    "Targeted local wrapper build with inherited private dependency artifacts; no clean rebuild or independent kernel replay.",
+    "Integration and publication remain with the root integrator."
+  ],
+  "resource_observation_sha256": "335837efb1f83f195e8c67f0cca437acbd80103d218d4819603946392910957d"
+}
