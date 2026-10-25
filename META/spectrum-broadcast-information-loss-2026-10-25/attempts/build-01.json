@@ -1,0 +1,19 @@
+{
+  "attempt": 1,
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss"
+  ],
+  "exit_code": 1,
+  "seconds": 21.23263907432556,
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+  "source_sha256": "0e7499e56833a351d15fc8366682a903e01ee514401f74d42fde8bda1d1667e9",
+  "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-information-loss-2026-10-25/build-01.log",
+  "raw_sha256": "f3591c3dc8d7aaf9856a94ee3122e14e46bf1de36e590aaf72452c80c1666182",
+  "cache": "private reflink seed from exact predecessor; incremental",
+  "affinity": "18,19 inherited from taskset before wrapper launch"
+}

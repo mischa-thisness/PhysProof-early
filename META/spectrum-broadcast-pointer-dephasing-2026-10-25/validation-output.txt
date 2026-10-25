@@ -1,0 +1,40 @@
+[8329/8329] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing (61s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean -o /home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.olean -i /home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.ilean -c /home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.c --setup /home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:508:0: PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephasingChannel.{u_1, u_2} {ι : Type u_1}
+  {d : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] : CPTPMap (ι × d) (ι × d) ℂ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:509:0: PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerConditional.{u_1, u_2} {ι : Type u_1} {d : Type u_2}
+  [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] (ρ : MState (ι × d)) (i : ι) : MState d
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:510:0: PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq.{u_1, u_2} {ι : Type u_1}
+  {d : Type u_2} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] (ρ : MState (ι × d)) :
+  pointerDephase ρ = FiniteQuantumRecordNondisturbance.cqState (pointerPrior ρ) (pointerConditional ρ)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:568:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:569:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.dephasing_umegaki' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:570:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.state_traceDistance_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:571:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:572:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:574:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:575:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:576:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.parity_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:577:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.mixed_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean:578:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.inactive_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8329 jobs).

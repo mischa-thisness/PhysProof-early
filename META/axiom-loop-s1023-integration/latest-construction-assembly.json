@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-25T23:17:49.200925+00:00",
+  "author": "Codex axiom loop integrator",
+  "session": 1024,
+  "previous_validated_source": "4fc9d9b257b758abfb176c31dd1ba4aed7f23b72",
+  "assembly_before_import_commit": "d26f81cb46aa0069d59195b0a9d4fb5cdb9ca8bb",
+  "tasks": [
+    {
+      "task": "free-scalar-invariant-distance-clustering-2026-10-25",
+      "head": "ef750137916c52881ff48819ee5f64b9a02c1f53"
+    },
+    {
+      "task": "e8-geck-compact-dual-2026-10-25",
+      "head": "7e457c48ef6bb1f836df32f4dfcd33ef1c5fb43f"
+    },
+    {
+      "task": "e8-geck-simplicity-2026-10-25",
+      "head": "ce636252a8ddc074326abc0bf6d089d4591cc84f"
+    },
+    {
+      "task": "spectrum-broadcast-information-loss-2026-10-25",
+      "head": "e7df0991bbbdb74ea8f28ee3d1a361dd44ff5e18"
+    }
+  ],
+  "new_modules": [
+    {
+      "sha256": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+      "lines": 281,
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "sha256": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+      "lines": 392
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "lines": 156,
+      "sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+      "lines": 521
+    }
+  ],
+  "previous_lean_preserved": 1029,
+  "original_axiom_count": 103,
+  "strict_guard_count": 108,
+  "print_count": 31,
+  "grade": "Private reviewed source assembly; combined full wrapper build and hard smoke pending. Canonical1014 publication is verified; its independent kernel replay is still pending. No new canonical adoption or axiom retirement claimed."
+}

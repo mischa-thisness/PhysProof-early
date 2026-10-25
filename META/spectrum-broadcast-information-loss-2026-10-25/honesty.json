@@ -1,0 +1,431 @@
+{
+  "conditional-form": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.905067+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 38,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "axiom-discharge": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.901390+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.894204+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.897602+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "stderr": ""
+  },
+  "construction-tautology": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.959706+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-information-loss-2026-10-25/honesty-input",
+      "undisclosed": [],
+      "disclosed": [],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 38,
+        "definitional_closures": 0,
+        "excluded_unfolding_lemma": 0,
+        "excluded_interface_lemma": 0,
+        "excluded_numeric_or_nonlocal": 0,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {},
+        "interface_lemma_examples": [],
+        "undisclosed_count": 0,
+        "disclosed_count": 0,
+        "total_findings": 0,
+        "disclosed_ratio": null,
+        "undisclosed_high": 0,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": []
+      }
+    },
+    "stderr": ""
+  },
+  "phantom-enforcement": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.950699+00:00",
+      "root": "../../../.codex/task-artifacts/spectrum-broadcast-information-loss-2026-10-25/honesty-input",
+      "findings": [],
+      "decorative_type_formers": [],
+      "stats": {
+        "files_scanned": 1,
+        "type_formers_found": 0,
+        "decorative_type_formers": 0,
+        "enforcement_claims_found": 0,
+        "claims_corroborated_by_rigid_type": 0,
+        "claims_unresolvable": 0,
+        "parse_failures": 0,
+        "parse_failures_typelike": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "informational": 0
+      }
+    },
+    "stderr": ""
+  },
+  "orphan-premise": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.992875+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-information-loss-2026-10-25/honesty-input",
+      "findings": [],
+      "orphan_symbols": [],
+      "skipped_external": {
+        "distinct_symbols": 5,
+        "total_occurrences": 41,
+        "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+        "top": [
+          [
+            "MState",
+            25
+          ],
+          [
+            "\u03b9",
+            9
+          ],
+          [
+            "LocalInformationSaturation",
+            5
+          ],
+          [
+            "d",
+            1
+          ],
+          [
+            "ProbDistribution",
+            1
+          ]
+        ]
+      },
+      "data_alias_premises": {
+        "distinct_symbols": 0,
+        "total_occurrences": 0,
+        "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+        "top": []
+      },
+      "placeholder_only_symbols": {
+        "count": 0,
+        "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+        "symbols": []
+      },
+      "stats": {
+        "files_scanned": 1,
+        "declarations_parsed": 49,
+        "prop_valued_defs": 0,
+        "prop_def_unfoldings": 0,
+        "definition_sites": 11,
+        "producer_symbols": 3,
+        "theorems_with_premises": 24,
+        "suppressed_declarations": 0,
+        "data_alias_premises_skipped": 0,
+        "placeholder_only_symbols": 0,
+        "sorry_db_loaded": true,
+        "findings_total": 0,
+        "by_tier": {},
+        "by_severity": {},
+        "closed_unreachable": 0,
+        "done_and_unreachable": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conjunct-dependence": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T23:01:59.970296+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-information-loss-2026-10-25/honesty-input",
+      "reading_guide": {
+        "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
+        "absence_note": "A conjunct with no independence witness is UNAUDITED, not redundant. Absence of a countermodel is not evidence of dependence.",
+        "gate_policy": "Advisory only. --gate fails closed on an empty scan and never on findings."
+      },
+      "predicates": [],
+      "theorem_conjunctions": [
+        {
+          "name": "local_conditions_miss_global_coherence",
+          "file": "SpectrumBroadcastInformationLoss.lean",
+          "line": 346,
+          "kind": "theorem-conclusion",
+          "advertised_arity": 9,
+          "top_level_arity": 9,
+          "conjunct_heads": [
+            "qMutualInfo",
+            "qMutualInfo",
+            "qMutualInfo",
+            "informationLoss",
+            "informationLoss",
+            "informationLoss",
+            "quantumConditionalCorrelation",
+            null,
+            "FixedPointerSBS3"
+          ],
+          "proof_components": 0,
+          "suspicious_pairs": [
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 3,
+              "text_i": "qMutualInfo (firstFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (firstFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 4) is defined in this file and its body mentions `qMutualInfo` (conjunct 1)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 4,
+              "text_i": "qMutualInfo (firstFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (secondFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 5) is defined in this file and its body mentions `qMutualInfo` (conjunct 1)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 5,
+              "text_i": "qMutualInfo (firstFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (thirdFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 6) is defined in this file and its body mentions `qMutualInfo` (conjunct 1)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 3,
+              "text_i": "qMutualInfo (secondFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (firstFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 4) is defined in this file and its body mentions `qMutualInfo` (conjunct 2)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 4,
+              "text_i": "qMutualInfo (secondFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (secondFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 5) is defined in this file and its body mentions `qMutualInfo` (conjunct 2)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 1,
+              "conjunct_j": 5,
+              "text_i": "qMutualInfo (secondFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (thirdFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 6) is defined in this file and its body mentions `qMutualInfo` (conjunct 2)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 2,
+              "conjunct_j": 3,
+              "text_i": "qMutualInfo (thirdFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (firstFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 4) is defined in this file and its body mentions `qMutualInfo` (conjunct 3)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 2,
+              "conjunct_j": 4,
+              "text_i": "qMutualInfo (thirdFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (secondFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 5) is defined in this file and its body mentions `qMutualInfo` (conjunct 3)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            },
+            {
+              "conjunct_i": 2,
+              "conjunct_j": 5,
+              "text_i": "qMutualInfo (thirdFragment coherentDensity) = S\u1d65\u2099 coherentDensity.traceRight",
+              "text_j": "informationLoss (thirdFragment coherentDensity) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 6) is defined in this file and its body mentions `qMutualInfo` (conjunct 3)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            }
+          ],
+          "evidence_strength": "weak"
+        },
+        {
+          "name": "mixed_records_zero_loss_control",
+          "file": "SpectrumBroadcastInformationLoss.lean",
+          "line": 426,
+          "kind": "theorem-conclusion",
+          "advertised_arity": 4,
+          "top_level_arity": 4,
+          "conjunct_heads": [
+            "qMutualInfo",
+            "informationLoss",
+            "FixedPointerSBS3",
+            null
+          ],
+          "proof_components": 4,
+          "suspicious_pairs": [
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 1,
+              "text_i": "qMutualInfo (cqState (ProbDistribution.uniform : ProbDistribution (Fin 3)) mixedTriple) = Real.log 3",
+              "text_j": "informationLoss (cqState (ProbDistribution.uniform : ProbDistribution (Fin 3)) mixedTriple) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 2) is defined in this file and its body mentions `qMutualInfo` (conjunct 1)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            }
+          ],
+          "evidence_strength": "weak"
+        },
+        {
+          "name": "inactive_zero_loss_control",
+          "file": "SpectrumBroadcastInformationLoss.lean",
+          "line": 444,
+          "kind": "theorem-conclusion",
+          "advertised_arity": 5,
+          "top_level_arity": 5,
+          "conjunct_heads": [
+            "qMutualInfo",
+            "informationLoss",
+            "pointerMarginalCost",
+            null,
+            null
+          ],
+          "proof_components": 4,
+          "suspicious_pairs": [
+            {
+              "conjunct_i": 0,
+              "conjunct_j": 1,
+              "text_i": "qMutualInfo (cqState (ProbDistribution.constant (0 : Fin 2)) inactiveQuantumBlocks) = 0",
+              "text_j": "informationLoss (cqState (ProbDistribution.constant (0 : Fin 2)) inactiveQuantumBlocks) = 0",
+              "evidence": [
+                {
+                  "kind": "definitional-overlap",
+                  "detail": "`informationLoss` (conjunct 2) is defined in this file and its body mentions `qMutualInfo` (conjunct 1)"
+                }
+              ],
+              "pair_strength": "weak",
+              "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+            }
+          ],
+          "evidence_strength": "weak"
+        }
+      ],
+      "instance_duplicates": [],
+      "stats": {
+        "files_scanned": 1,
+        "declarations_scanned": 49,
+        "predicates_with_arity_ge_3": 0,
+        "arity_earned": 0,
+        "arity_partially_earned": 0,
+        "arity_unaudited": 0,
+        "predicates_with_suspicious_pairs": 0,
+        "theorem_conjunctions_seen": 8,
+        "theorem_conjunctions_flagged": 3,
+        "instance_duplicate_components": 0,
+        "total_findings": 3
+      }
+    },
+    "stderr": ""
+  },
+  "conclusion-defeq-axiom": {
+    "findings": [],
+    "scanned": 38,
+    "axiom_count": 0
+  },
+  "scope": {
+    "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+    "source_sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+    "one_file_scan": true,
+    "limitation": "Heuristic source-only scans; named strict guards separately inspect full declaration closures."
+  }
+}
