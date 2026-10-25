@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-25T18:34:48.379313+00:00",
+  "pid": 148332,
+  "cwd": "/home/mischa/projects/PhysProof",
+  "command": ".lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof ",
+  "head": "95d42795419cfcac28c9c22d696394fc322c2709",
+  "action": "SIGTERM to duplicate automatic checker only",
+  "reason": "Automatic startup1020 checker duplicates the still-running frozen978 source-bound replay. Preserve the frozen replay; stop duplicate before advancing canonical source. Neither this cancellation nor ongoing replay is a completed pass.",
+  "same_project_artifacts_verified": 979,
+  "preserved_replay_pid": 4147792,
+  "preserved_replay_command": ".lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 --verbose PhysProof ",
+  "preserved_replay_result": "running; completion pending"
+}

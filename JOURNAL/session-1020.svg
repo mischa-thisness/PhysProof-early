@@ -1,0 +1,52 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+ (26,30,430,20,"Pairs can miss a shared rule")
+ (738,28,142,11,"STANDARD AXIOMS")
+ (45,73,210,14,"Pointer branch S = 1")
+ (45,96,200,14,"E₁ E₂ E₃    probability")
+ (45,120,185,18,"1  1  1       ¼")
+ (45,144,185,18,"1  2  2       ¼")
+ (45,168,185,18,"2  1  2       ¼")
+ (45,192,185,18,"2  2  1       ¼")
+ (315,76,240,16,"Every pair is uniform")
+ (345,124,35,18,"11")
+ (425,124,35,18,"12")
+ (345,164,35,18,"21")
+ (425,164,35,18,"22")
+ (494,143,66,14,"each ¼")
+ (610,80,255,16,"The triple is constrained")
+ (610,115,240,19,"4 outcomes, not 8")
+ (610,152,255,16,"H(E₁,E₂,E₃) = 2 log 2")
+ (610,182,230,16,"Σ H(Eᵢ) = 3 log 2")
+ (26,217,835,16,"Every pair looks independent; the triple still obeys a shared rule.")
+ (26,252,625,16,"Full two-branch state: C = log 2 / 2 &gt; 0")
+ (26,276,640,12,"Exact finite spectrum-broadcast criterion ↗")
+ (744,294,134,10,"SESSION 1020")
+-->
+<title id="title">Pairs can miss a shared rule</title>
+<desc id="desc">Four equally likely three-record outcomes have uniform independent pairs, but the triple has only four outcomes instead of eight. The figure shows the pointer-one branch of the proved finite diagonal model. Its whole two-branch state has positive conditional total correlation.</desc>
+<rect width="900" height="300" rx="16" fill="#101c2b"/>
+<path d="M26 46H874M285 64V195M586 64V195M26 231H874" stroke="#3c526c"/>
+<g font-family="sans-serif" fill="#eef5fd">
+<text x="26" y="30" font-size="20">Pairs can miss a shared rule</text>
+<text x="738" y="28" font-size="11" fill="#9de0ca">STANDARD AXIOMS</text>
+<text x="45" y="73" font-size="14" fill="#c7d7e9">Pointer branch S = 1</text>
+<text x="45" y="96" font-size="14" fill="#c7d7e9">E₁ E₂ E₃    probability</text>
+<g font-family="monospace" font-size="18" fill="#9de0ca">
+<text x="45" y="120">1  1  1       ¼</text><text x="45" y="144">1  2  2       ¼</text>
+<text x="45" y="168">2  1  2       ¼</text><text x="45" y="192">2  2  1       ¼</text>
+</g>
+<text x="315" y="76" font-size="16">Every pair is uniform</text>
+<path d="M328 98H464V180H328Z M396 98V180 M328 139H464" fill="#1d3d4d" stroke="#8bbdbd"/>
+<text x="345" y="124" font-size="18">11</text><text x="425" y="124" font-size="18">12</text>
+<text x="345" y="164" font-size="18">21</text><text x="425" y="164" font-size="18">22</text>
+<text x="494" y="143" font-size="14" fill="#9de0ca">each ¼</text>
+<text x="610" y="80" font-size="16">The triple is constrained</text>
+<text x="610" y="115" font-size="19" fill="#f4c782">4 outcomes, not 8</text>
+<text x="610" y="152" font-size="16">H(E₁,E₂,E₃) = 2 log 2</text>
+<text x="610" y="182" font-size="16">Σ H(Eᵢ) = 3 log 2</text>
+<text x="26" y="217" font-size="16" data-principle="true">Every pair looks independent; the triple still obeys a shared rule.</text>
+<text x="26" y="252" font-size="16" fill="#f4c782">Full two-branch state: C = log 2 / 2 &gt; 0</text>
+<text x="26" y="276" font-size="12" fill="#8fb4ff" data-lean-file="PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean" data-lean-line="353" style="cursor:pointer" text-decoration="underline">Exact finite spectrum-broadcast criterion ↗</text>
+<text x="744" y="294" font-size="10" fill="#a3b4cb">SESSION 1020</text>
+</g></svg>
