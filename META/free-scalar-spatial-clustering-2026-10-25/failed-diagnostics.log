@@ -1,0 +1,380 @@
+Attempt 1: source cc4c94888f28b546647f1bb0b1249eba3e261ecbe1e072fe311f72f2a5077982; raw log 995e9b2a6fceffb035a3d5447c25fd3c15fa1de77f93cbe3a1c5212132312701; exit 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:40:2: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.44 ?m.41 = Finset.sum ?m.44 ?m.42
+with the goal
+  inner ℝ (WithLp.toLp 2 (Fin.cons 0 a.ofLp)) (massShellEmbed m hm p) = inner ℝ p a
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.44, ?m.41 x = ?m.42 x) → Finset.sum ?m.44 ?m.41 = Finset.sum ?m.44 ?m.42
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:37:13: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:37:54: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:37:66: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:38:4: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:38:18: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:38:52: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:39:4: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:39:19: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:39:34: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:39:44: This simp argument is unused:
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:45:52: expected token
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:45:49: failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:45:51: failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:48:57: Application type mismatch: The argument
+  m
+has type
+  ℝ
+but is expected to have type
+  PauliJordan.Momentum
+in the application
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:50:28: Unknown identifier `m`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:50:30: Unknown identifier `hm`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:54:60: Function expected at
+  f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:54:66: Function expected at
+  g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:54:34: Application type mismatch: The argument
+  m
+has type
+  ℝ
+but is expected to have type
+  PauliJordan.Momentum
+in the application
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:55:49: Unknown identifier `density_measurable`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:63:44: Function expected at
+  f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:63:50: Function expected at
+  g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:63:18: Application type mismatch: The argument
+  m
+has type
+  ℝ
+but is expected to have type
+  PauliJordan.Momentum
+in the application
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:63:59: unsolved goals
+m : ℝ
+hm : 0 < m
+a : PauliJordan.Momentum
+f g : OneParticleSpace m hm
+⊢ inner ℂ f ((oneParticleTranslation m hm (spatialVector a)) g) =
+    ∫ (p : PauliJordan.Momentum), Complex.exp (Complex.I * ↑(2 * Real.pi * inner ℝ p a)) * ?m.33 • inner ℂ sorry sorry
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:79:49: Function expected at
+  f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:79:55: Function expected at
+  g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:79:23: Application type mismatch: The argument
+  m
+has type
+  ℝ
+but is expected to have type
+  PauliJordan.Momentum
+in the application
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:77:48: unsolved goals
+m : ℝ
+hm : 0 < m
+f g : OneParticleSpace m hm
+⊢ Tendsto (fun a ↦ inner ℂ f ((oneParticleTranslation m hm (spatialVector a)) g)) (cocompact PauliJordan.Momentum) (𝓝 0)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:144:68: typeclass instance problem is stuck
+  TopologicalSpace ?m.152
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:146:4: Type mismatch: After simplification, term
+  Tendsto.add hv hw
+ has type
+  Tendsto (fun x ↦ inner ℂ u ((spatialOperator m hm x) v) + inner ℂ u ((spatialOperator m hm x) w))
+    (cocompact PauliJordan.Momentum)
+    (𝓝
+      (inner ℂ u (vacuum (OneParticleSpace m hm)) * inner ℂ (vacuum (OneParticleSpace m hm)) v +
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:148:4: Type mismatch: After simplification, term
+  Tendsto.const_mul c hv
+ has type
+  Tendsto (fun x ↦ c * inner ℂ u ((spatialOperator m hm x) v)) (cocompact PauliJordan.Momentum)
+    (𝓝 (c * (inner ℂ u (vacuum (OneParticleSpace m hm)) * inner ℂ (vacuum (OneParticleSpace m hm)) v)))
+but is expected to have type
+  Tendsto (fun a ↦ c * inner ℂ u ((spatialOperator m hm a) v)) (cocompact PauliJordan.Momentum)
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:144:51: This simp argument is unused:
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:159:38: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.65
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:155:56: unsolved goals
+m : ℝ
+hm : 0 < m
+u v : ScalarFockSpace m hm
+Ω : BoseFockSpace (OneParticleSpace m hm) := vacuum (OneParticleSpace m hm)
+e : PauliJordan.Momentum → ScalarFockSpace m hm ≃ₗᵢ[ℂ] ScalarFockSpace m hm :=
+  fun a ↦ FreeScalarLocalAlgebras.poincareFockEquiv m hm (spatialVector a, 1)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:192:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_frequency' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:193:19: Unknown constant `integrable_coefficient`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:194:19: Unknown constant `inner_oneParticle_eq_integral`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:195:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:200:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_pure_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:201:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 2: source 693860c36dc3466d624b1c35bb096414eae9541a7ae4771edd709558b097d7df; raw log 9e193313a74c100fba6bf0424a88aa1530721b66c4366d8f8b8bab2c764073b3; exit 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:34:81: unsolved goals
+case e_a
+m : ℝ
+hm : 0 < m
+a p : PauliJordan.Momentum
+⊢ 0 * onShellEnergy m hm p + ∑ x, a.ofLp x * p.ofLp x = ∑ x, a.ofLp x * p.ofLp x
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:41:13: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:41:23: This simp argument is unused:
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:52:60: Function expected at
+  f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:52:101: Function expected at
+  g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:61:44: Function expected at
+  f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:61:85: Function expected at
+  g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:61:129: unsolved goals
+m : ℝ
+hm : 0 < m
+a : PauliJordan.Momentum
+f g : OneParticleSpace m hm
+⊢ inner ℂ f ((oneParticleTranslation m hm (spatialVector a)) g) =
+    ∫ (p : PauliJordan.Momentum),
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:77:49: Function expected at
+  f
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:77:90: Function expected at
+  g
+but this term has type
+  OneParticleSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  p
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:75:48: unsolved goals
+m : ℝ
+hm : 0 < m
+f g : OneParticleSpace m hm
+⊢ Tendsto (fun a ↦ inner ℂ f ((oneParticleTranslation m hm (spatialVector a)) g)) (cocompact PauliJordan.Momentum) (𝓝 0)
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:175:4: Tactic `rfl` failed: The left-hand side
+  inner ℂ ((e a) w) u - inner ℂ Ω u * inner ℂ w Ω
+is not definitionally equal to the right-hand side
+  star (inner ℂ u ((spatialOperator m hm a) w)) - star (inner ℂ Ω w) * star (inner ℂ u Ω)
+
+m : ℝ
+hm : 0 < m
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:181:6: Type mismatch: After simplification, term
+  Tendsto.star (Tendsto.sub_const (pureSpan_limit m hm u w hw) (inner ℂ u Ω * inner ℂ Ω w))
+ has type
+  Tendsto (fun x ↦ star (inner ℂ u ((spatialOperator m hm x) w) - inner ℂ u Ω * inner ℂ Ω w))
+    (cocompact PauliJordan.Momentum)
+    (𝓝
+      (star
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:174:35: This simp argument is unused:
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:192:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_frequency' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:193:19: Unknown constant `integrable_coefficient`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:194:19: Unknown constant `inner_oneParticle_eq_integral`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:195:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:200:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_pure_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:201:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 3: source c311cc958cf19d28a0fbdfc3de05792436f3bda6219ba207d9fc4eea56567cd7; raw log f235e2cba73e61e3bb43d9a78a4ffd085965c559b0049148a9336e65d65ca477; exit 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:65:48: don't know how to synthesize placeholder for argument `hω`
+context:
+m : ℝ
+hm : 0 < m
+a : PauliJordan.Momentum
+f g : ↥(Lp ℂ 2 (massShellMeasure m hm))
+⊢ Measurable (translationFrequency m hm (spatialVector a))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:64:59: unsolved goals
+m : ℝ
+hm : 0 < m
+a : PauliJordan.Momentum
+f g : ↥(Lp ℂ 2 (massShellMeasure m hm))
+⊢ inner ℂ f ((oneParticleTranslation m hm (spatialVector a)) g) =
+    ∫ (p : PauliJordan.Momentum),
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:89:38: unsolved goals
+case e_a.e_z
+m : ℝ
+hm : 0 < m
+f g : OneParticleSpace m hm
+f₁ : ↥(Lp ℂ 2 (massShellMeasure m hm)) := f
+g₁ : ↥(Lp ℂ 2 (massShellMeasure m hm)) := g
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:90:56: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:90:73: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:110:100: This line exceeds the 100 character limit, please shorten it!
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:201:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.inner_oneParticle_eq_integral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:202:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:207:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_pure_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:208:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 4: source ad75bff50cbf1c9fc3215084651140f1c2404da0964b5fd600d17295257481ac; raw log 04d33e82bce9eb150aaec5dfab490fb65c320d451861cb16d8e40a14a4b98241; exit 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:71:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℂ ?f ((UnboundedOperator.phaseL2 ?ω ?hω ?t) ?g)
+in the target expression
+  inner ℂ f ((UnboundedOperator.phaseL2 (translationFrequency m hm (spatialVector a)) hω 1) g) =
+    ∫ (p : PauliJordan.Momentum),
+      Complex.exp (Complex.I * ↑(2 * Real.pi * inner ℝ p a)) * (density m hm p).toReal • inner ℂ (↑↑f p) (↑↑g p)
+
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:214:47: Type mismatch
+  A
+has type
+  ↥(globalAlgebra m hm)
+but is expected to have type
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:216:47: Type mismatch
+  B
+has type
+  ↥(globalAlgebra m hm)
+but is expected to have type
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:221:4: 'change' tactic failed, pattern
+  inner ℂ Ω (A₁ ((poincare m hm (spatialVector a, 1)) (B₁ ((poincare m hm (spatialVector a, 1)⁻¹) Ω)))) = ?m.137
+is not definitionally equal to target
+  (vacuumState m hm) (A * (action m hm (spatialVector a, 1)) B) =
+    inner ℂ ((ContinuousLinearMap.adjoint A₁) Ω) ((spatialOperator m hm a) (B₁ Ω))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:230:2: Tactic `rfl` failed: The left-hand side
+  𝓝 ((vacuumState m hm) A * (vacuumState m hm) B)
+is not definitionally equal to the right-hand side
+  𝓝 (inner ℂ Ω (A₁ (vacuum (OneParticleSpace m hm))) * inner ℂ (vacuum (OneParticleSpace m hm)) (B₁ Ω))
+
+case h.e'_5
+m : ℝ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:264:67: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm
+    ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+in the target expression
+  ‖(spatialOperator m hm a) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) -
+        (SpectralCorrelationDecay.zeroProjection ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0))
+          ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))‖ =
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:282:47: Type mismatch
+  B
+has type
+  ↥(globalAlgebra m hm)
+but is expected to have type
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:285:22: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.210
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:299:42: Application type mismatch: The argument
+  hn
+has type
+  B₁ Ω ≠ 0
+but is expected to have type
+  ↑B (vacuum (OneParticleSpace m hm)) ≠ 0
+in the application
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:302:4: 'change' tactic failed, pattern
+  inner ℂ v (↑B Ω) = 0
+is not definitionally equal to target
+  inner ℂ v (B₁ Ω) = 0
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:319:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.inner_oneParticle_eq_integral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:320:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:325:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_pure_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:326:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:327:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.vacuum_factorization' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:328:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.local_vacuum_factorization' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:331:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.no_norm_decay_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:332:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_clustering_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 5: source 4f7693b3532c2946bfd081c10713599e5b6e9aa4a7c05a82b9f21e8190efcdd9; raw log 160b4d385653a5b9cc2c5006579794af18bfac316b1bb9194e843e2cad6a2db3; exit 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:77:38: unsolved goals
+m : ℝ
+hm : 0 < m
+a : PauliJordan.Momentum
+f g : ↥(Lp ℂ 2 (massShellMeasure m hm))
+hω : Measurable (translationFrequency m hm (spatialVector a))
+h :
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:78:65: This simp argument is unused:
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:79:6: This simp argument is unused:
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:316:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.398 ?x (?r • ?y)
+in the target expression
+  inner ℂ v (c • Ω) = 0
+
+case refine_2
+m : ℝ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:331:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.inner_oneParticle_eq_integral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:332:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:337:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_pure_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:338:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:339:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.vacuum_factorization' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:340:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.local_vacuum_factorization' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:344:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_clustering_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 6: source 7ee127831ad872ba9bad4427db1ebf2c12c712856f4f94e82bffc8995736d449; raw log 7fe512a32f8b3f3dd1095d4e71294ba559fd97448f3e4a9f11e223deb7616609; exit 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:88:38: unsolved goals
+m : ℝ
+hm : 0 < m
+a : PauliJordan.Momentum
+f g : ↥(Lp ℂ 2 (massShellMeasure m hm))
+hω : Measurable (translationFrequency m hm (spatialVector a))
+h :
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:342:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.inner_oneParticle_eq_integral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:343:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:348:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_pure_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:349:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:350:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.vacuum_factorization' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:351:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.local_vacuum_factorization' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:355:0: assert_pure_kernel failed: 'PhysProof.FreeScalarSpatialClustering.positive_clustering_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+

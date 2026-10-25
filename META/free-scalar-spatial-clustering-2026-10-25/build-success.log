@@ -1,0 +1,26 @@
+ℹ [8380/8380] Built PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering (14s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean -o /home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.olean -i /home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.ilean -c /home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.c --setup /home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25/.lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:330:0: PhysProof.FreeScalarSpatialClustering.spatial_weakMixing (m : ℝ) (hm : 0 < m)
+  (u v : BoseFockSpace (OneParticleSpace m hm)) :
+  Tendsto (fun a ↦ inner ℂ u ((spatialOperator m hm a) v)) (cocompact PauliJordan.Momentum)
+    (𝓝 (inner ℂ u (vacuum (OneParticleSpace m hm)) * inner ℂ (vacuum (OneParticleSpace m hm)) v))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:331:0: PhysProof.FreeScalarSpatialClustering.vacuum_factorization (m : ℝ) (hm : 0 < m) (A B : ↥(globalAlgebra m hm)) :
+  Tendsto (fun a ↦ (vacuumState m hm) (A * (action m hm (spatialVector a, 1)) B)) (cocompact PauliJordan.Momentum)
+    (𝓝 ((vacuumState m hm) A * (vacuumState m hm) B))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:332:0: PhysProof.FreeScalarSpatialClustering.positive_clustering_control (m : ℝ) (hm : 0 < m) :
+  ∃ B,
+    (vacuumState m hm) B = 0 ∧
+      0 < ((vacuumState m hm) (star B * (action m hm (spatialVector 0, 1)) B)).re ∧
+        (∀ (c : ℂ), ↑B ≠ c • ContinuousLinearMap.id ℂ (ScalarFockSpace m hm)) ∧
+          Tendsto (fun a ↦ (vacuumState m hm) (star B * (action m hm (spatialVector a, 1)) B))
+            (cocompact PauliJordan.Momentum) (𝓝 0)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:357:0: 'PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:358:0: 'PhysProof.FreeScalarSpatialClustering.spatial_weakMixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:359:0: 'PhysProof.FreeScalarSpatialClustering.vacuum_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:360:0: 'PhysProof.FreeScalarSpatialClustering.no_norm_decay_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean:361:0: 'PhysProof.FreeScalarSpatialClustering.positive_clustering_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8380 jobs).
