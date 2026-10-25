@@ -1109,6 +1109,8 @@ where $\theta$ denotes Euclidean time reflection $\theta(x_0, \vec{x}) = (-x_0, 
     e.meanEnergyJoules * e.durationSeconds
       ≥ piHbarHalfJouleSeconds</code></pre>
 
+<p><strong>Correction, 2026-10-23.</strong> This entry is a pinned historical snapshot. Since 2026-10-22 the declaration above is a <em>theorem</em> of the same name and statement, proved from a nonnegative spectral probability measure with finite first moment and vanishing survival amplitude (<code>PhysProof/Analysis/MargolusLevitinBound.lean</code>, realized by the unitary group in <code>PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean</code>); the predicate <code>ArisesFromOrthogonalizingEvolution</code> became a definition at the same time. The axiom count in this table is therefore one lower than printed, and the retirement plan below is superseded.</p>
+
 <p><strong>Retirement plan.</strong> Extend <code>PhysProof/Analysis/UnboundedOperator/MargolusLevitin.lean</code>, ~80 LOC additional. The bound asserts that for any unitary evolution between a normalised state and an orthogonal state, the product of mean energy above ground state and orthogonalisation time is bounded below by $\pi\hbar/2$. The proof rests on three ingredients: Stone's theorem for one-parameter unitary groups (Mathlib has a partial bijection for bounded generators), Cauchy-Schwarz applied to $\frac{d}{dt} \langle \psi(0) \mid \psi(t)\rangle$, and the trigonometric estimate $|\langle\psi(0)\mid\psi(t)\rangle| \geq \cos(\pi E t / (2\hbar))$ valid up to $t = \pi\hbar/(2E)$. Once the Layer-1 spectral-theory closure lands, this axiom retires in roughly fifty to eighty lines.</p>
 
 <h4 class="nonum">#7 &nbsp; <code>wightman_forward_tube_analyticity_axiom</code> — 7 YM-uses</h4>

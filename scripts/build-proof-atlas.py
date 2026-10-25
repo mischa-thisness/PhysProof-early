@@ -3516,7 +3516,7 @@ def check_invariants(A):
 
 
 DEFAULT_SPOT_CHECKS = ["PhysProof.Analysis.hilbertSchmidt_isCompact", "PhysProof.Awareness.physproof_isAware",
-                       "PhysProof.Awareness.physproof_isAware_unconditional", "ArisesFromOrthogonalizingEvolution",
+                       "PhysProof.Awareness.physproof_isAware_unconditional", "PhysProof.ReflPos.OSHamiltonian_axiom",
                        "PhysProof.Metatheory.HonestGaps.is_implies_ought_gap", "PhysProof.Metatheory.self_verification_chain",
                        "PhysProof.Measurement", "PhysProof.hensen2015", "PhysProof.hensen_consistent_with_qm",
                        "PhysProof.chsh_tsirelson_matches_derived", "PhysProof.gr_prediction_not_mem_hulse_taylor_1sigma",
