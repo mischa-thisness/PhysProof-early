@@ -1,0 +1,117 @@
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:40:8: Type mismatch
+  a
+has type
+  BosonNParticleSpaceAlg h (n + 1)
+but is expected to have type
+  BosonNParticleSpace h (n + 1)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:41:17: Type mismatch
+  a
+has type
+  BosonNParticleSpaceAlg h (n + 1)
+but is expected to have type
+  BosonNParticleSpace h (n + 1)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:43:10: Type mismatch
+  a
+has type
+  BosonNParticleSpaceAlg h (n + 1)
+but is expected to have type
+  BosonNParticleSpace h (n + 1)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:68:36: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑?r).re
+in the target expression
+  (inner ℂ ((creationH h f n) ((annihilationH h f n) y)) y).re = (↑‖(annihilationH h f n) y‖ ^ 2).re
+
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+n : ℕ
+C : ℝ
+hC : 0 ≤ C
+hc : ∀ (x : BosonNParticleSpace h n), ‖(creationH h f n) x‖ ≤ C * ‖x‖
+y : BosonNParticleSpace h (n + 1)
+hi :
+  inner ℂ ((creationH h f n) ((annihilationH h f n) y)) y = inner ℂ ((annihilationH h f n) y) ((annihilationH h f n) y)
+hr : (inner ℂ ((creationH h f n) ((annihilationH h f n) y)) y).re = (↑‖(annihilationH h f n) y‖ ^ 2).re
+⊢ ‖(annihilationH h f n) y‖ ^ 2 ≤ ‖(creationH h f n) ((annihilationH h f n) y)‖ * ‖y‖
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:148:40: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * 0
+in the target expression
+  0 ≤ √(↑N + 1) * ‖f‖ * ‖0‖
+
+case pos
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+Ψ : BoseFockSpace h
+N : ℕ
+hΨ : ∀ (n : ℕ), N + 1 ≤ n → ↑Ψ n = 0
+n : ℕ
+hn : N + 1 ≤ n
+⊢ 0 ≤ √(↑N + 1) * ‖f‖ * ‖0‖
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:167:18: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(creation h f Ψ) (?n + 1)
+in the target expression
+  ((fun n ↦ ‖↑(creation h f Ψ) n‖ ^ 2) ∘ Nat.succ) n = ‖(creationH h f n) (↑Ψ n)‖ ^ 2
+
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+Ψ : BoseFockSpace h
+N : ℕ
+hΨ : ∀ (n : ℕ), N + 1 ≤ n → ↑Ψ n = 0
+hc : ∀ (n : ℕ), ‖(creationH h f n) (↑Ψ n)‖ ≤ √(↑N + 1) * ‖f‖ * ‖↑Ψ n‖
+n : ℕ
+⊢ ((fun n ↦ ‖↑(creation h f Ψ) n‖ ^ 2) ∘ Nat.succ) n = ‖(creationH h f n) (↑Ψ n)‖ ^ 2
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:169:15: unsolved goals
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+Ψ : BoseFockSpace h
+N : ℕ
+hΨ : ∀ (n : ℕ), N + 1 ≤ n → ↑Ψ n = 0
+hc : ∀ (n : ℕ), ‖(creationH h f n) (↑Ψ n)‖ ≤ √(↑N + 1) * ‖f‖ * ‖↑Ψ n‖
+⊢ √(↑N + 1) ^ 2 * ‖f‖ ^ 2 * ‖Ψ‖ ^ 2 = (√(↑N + 1) * ‖f‖ * ‖Ψ‖) ^ 2
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:184:46: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * 0
+in the target expression
+  0 ≤ √(↑N + 1) * ‖f‖ * ‖0‖
+
+case pos
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+Ψ : BoseFockSpace h
+N : ℕ
+hΨ : ∀ (n : ℕ), N + 1 ≤ n → ↑Ψ n = 0
+n : ℕ
+hn : N + 1 ≤ n + 1
+⊢ 0 ≤ √(↑N + 1) * ‖f‖ * ‖0‖
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:206:15: unsolved goals
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+Ψ : BoseFockSpace h
+N : ℕ
+hΨ : ∀ (n : ℕ), N + 1 ≤ n → ↑Ψ n = 0
+hc : ∀ (n : ℕ), ‖(annihilationH h f n) (↑Ψ (n + 1))‖ ≤ √(↑N + 1) * ‖f‖ * ‖↑Ψ (n + 1)‖
+⊢ √(↑N + 1) ^ 2 * ‖f‖ ^ 2 * ‖Ψ‖ ^ 2 = (√(↑N + 1) * ‖f‖ * ‖Ψ‖) ^ 2
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:220:0: @creationH_norm_le : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f : h) (n : ℕ) (x : BosonNParticleSpace h n),
+  ‖(creationH h f n) x‖ ≤ √(↑n + 1) * ‖f‖ * ‖x‖
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:221:0: @annihilationH_norm_le : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f : h) (n : ℕ) (y : BosonNParticleSpace h (n + 1)),
+  ‖(annihilationH h f n) y‖ ≤ √(↑n + 1) * ‖f‖ * ‖y‖
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:223:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.creationH_norm_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:224:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.annihilationH_norm_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
