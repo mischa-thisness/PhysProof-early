@@ -1,0 +1,328 @@
+ATTEMPT 1 SOURCE 2886dfdcdb44d18745a2970e72c0341d6b5cbfb922c68476c9048d262bee0963
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:24:5: failed to synthesize instance of type class
+  T2Space (BosonNParticleSpace H 0)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:24:35: `fun_prop` was unable to prove `Continuous fun a ↦ inner ℂ ((pureTensor H 0) Fin.elim0) a • (pureTensor H 0) Fin.elim0`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:30:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?c • ?x)
+in the target expression
+  UniformSpace.Completion.toComplL (c • (SymmetricPower.tprod ℂ) Fin.elim0) =
+    inner ℂ ((pureTensor H 0) Fin.elim0) ↑(c • (SymmetricPower.tprod ℂ) Fin.elim0) • (pureTensor H 0) Fin.elim0
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+x : BosonNParticleSpace H 0
+c : ℂ
+⊢ UniformSpace.Completion.toComplL (c • (SymmetricPower.tprod ℂ) Fin.elim0) =
+    inner ℂ ((pureTensor H 0) Fin.elim0) ↑(c • (SymmetricPower.tprod ℂ) Fin.elim0) • (pureTensor H 0) Fin.elim0
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:82:8: `ext` did not consume the patterns `n`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:83:25: Unknown identifier `n`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:84:40: Function expected at
+  Ψ
+but this term has type
+  ScalarFockSpace m hm
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:85:4: Function expected at
+  inner ℂ (vacuum (OneParticleSpace m hm)) Ψ • vacuum (OneParticleSpace m hm)
+but this term has type
+  BoseFockSpace (OneParticleSpace m hm)
+
+Note: Expected a function because this term is being applied to the argument
+  n
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:102:30: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (((InnerProductSpace.rankOne ?m.56) ?x) ?y) ?z
+in the target expression
+  (((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm)))
+      (vacuum (OneParticleSpace m hm)) =
+    vacuum (OneParticleSpace m hm)
+
+m : ℝ
+hm : 0 < m
+⊢ (((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm)))
+      (vacuum (OneParticleSpace m hm)) =
+    vacuum (OneParticleSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:104:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:105:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:106:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:109:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:110:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:111:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+error: build failed
+
+
+ATTEMPT 2 SOURCE c71f3dbedd54a3291fc9a74c28b8c2f340938e596498500f83c5b228717ba72e
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:28:5: failed to synthesize instance of type class
+  T2Space (BosonNParticleSpace H 0)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:31:10: Type mismatch
+  c • (SymmetricPower.tprod ℂ) Fin.elim0
+has type
+  SymmetricPower ℂ (Fin 0) H
+but is expected to have type
+  UniformSpace.Completion (BosonNParticleSpaceAlg H 0)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:95:4: Type mismatch: After simplification, term
+  zero_sector_eq_inner_smul (OneParticleSpace m hm) (↑Ψ 0)
+ has type
+  ↑Ψ 0 =
+    inner ℂ ((pureTensor (OneParticleSpace m hm) 0) Fin.elim0) (↑Ψ 0) • (pureTensor (OneParticleSpace m hm) 0) Fin.elim0
+but is expected to have type
+  ↑Ψ 0 =
+    ↑(inner ℂ (lp.single 2 0 (UniformSpace.Completion.toComplL (vacuumAlg (OneParticleSpace m hm)))) Ψ •
+          lp.single 2 0 (UniformSpace.Completion.toComplL (vacuumAlg (OneParticleSpace m hm))))
+      0
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:97:11: unsolved goals
+case h.a.h.succ
+m : ℝ
+hm : 0 < m
+Ψ : ScalarFockSpace m hm
+n : ℕ
+⊢ 0 =
+    ↑(inner ℂ (lp.single 2 0 ↑(vacuumAlg (OneParticleSpace m hm))) Ψ •
+          lp.single 2 0 ↑(vacuumAlg (OneParticleSpace m hm)))
+      (n + 1)
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:99:45: This simp argument is unused:
+  lp.single_apply_ne
+
+Hint: Omit it from the simp argument list.
+  simp [OrthogonalProjection.zero, vacuum,̵ ̵l̵p̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵_̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:113:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:114:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:115:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:118:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:119:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:120:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+error: build failed
+
+
+ATTEMPT 3 SOURCE fe1ff8e53644a1314d486e996e4eacebf4b8fb69e18db8abae5e8fb94f3f9034
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:31:5: failed to synthesize instance of type class
+  T2Space (BosonNParticleSpace H 0)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:34:10: Type mismatch
+  c • (SymmetricPower.tprod ℂ) Fin.elim0
+has type
+  SymmetricPower ℂ (Fin 0) H
+but is expected to have type
+  UniformSpace.Completion (BosonNParticleSpaceAlg H 0)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:125:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:126:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:127:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:130:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:131:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:132:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+error: build failed
+
+
+ATTEMPT 4 SOURCE fd77ac8f5a0a5c4bf88614bf5010026d24ba4e5c7f209bfc62324c7b88331f05
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:26:31: unsolved goals
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+x : BosonNParticleSpace H 0
+C : BosonNParticleSpaceAlg H 0 →L[ℂ] UniformSpace.Completion (BosonNParticleSpaceAlg H 0) :=
+  UniformSpace.Completion.toComplL
+v : UniformSpace.Completion (BosonNParticleSpaceAlg H 0) := C (vacuumAlg H)
+⊢ ‖↑((SymmetricPower.tprod ℂ) Fin.elim0)‖ = 1 ∨ ↑‖↑((SymmetricPower.tprod ℂ) Fin.elim0)‖ = -1
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:28:10: This simp argument is unused:
+  inner_pureTensor
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵i̵n̵n̵e̵r̵_̵p̵u̵r̵e̵T̵e̵n̵s̵o̵r̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:126:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:127:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:128:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:131:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:132:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:133:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+error: build failed
+
+
+ATTEMPT 5 SOURCE d558427a620d4d9bc79270dda5761b6e7c8bfb60a4ba250f51a3225665bb457d
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:131:6: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+    (BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)) ?m.59
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:169:8: declaration uses `sorry`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:185:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:186:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:187:2: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:184:2: 'rw [above_threshold_eq_id_sub_rankOne, ← zero_energy_eq_rankOne]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:185:2: 'change Ψ - _ = Ψ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:186:2: 'rw [zero_energy_oneParticle]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:187:2: 'exact sub_zero Ψ' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:211:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:212:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:213:0: [Error pretty printing signature: incorrect number of universe levels PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne]
+PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:214:0: PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have Ψ := (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f);
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm Ψ = 0 ∧
+            (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m)) ⋯).toClm
+                Ψ =
+              Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:222:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:223:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.projection_nondegenerate_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:224:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:225:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:226:0: 'PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne' does not depend on any axioms
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:227:0: 'PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:228:0: 'PhysProof.FreeScalarVacuumSpectralProjection.projection_nondegenerate_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+error: build failed
+
+
+ATTEMPT 6 SOURCE b03c6627aae7f1556f73cf97bec5dada06344cbce81ee0193a55ed1bafba561f
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:186:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (((FreeScalarTranslationSpectrum.momentumPVM ?m ?hm).marginalPVMB 0).proj {0} ⋯).toClm
+    ((oneParticleEmbedding (OneParticleSpace ?m ?hm)) ?f)
+in the target expression
+  Ψ -
+      ↑(((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm
+        ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) =
+    Ψ
+
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+hf : massShellRestriction m hm f ≠ 0
+Ψ : BoseFockSpace (OneParticleSpace m hm) :=
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+hΨ : Ψ ≠ 0
+⊢ Ψ -
+      ↑(((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm
+        ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) =
+    Ψ
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:211:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:212:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:213:0: PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m)) ⋯).toClm =
+    ContinuousLinearMap.id ℂ (BoseFockSpace (OneParticleSpace m hm)) -
+      ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:214:0: PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have Ψ := (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f);
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm Ψ = 0 ∧
+            (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m)) ⋯).toClm
+                Ψ =
+              Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:222:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:223:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumSpectralProjection.projection_nondegenerate_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:224:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:225:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:226:0: 'PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:227:0: 'PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:228:0: 'PhysProof.FreeScalarVacuumSpectralProjection.projection_nondegenerate_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection
+error: build failed
