@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T18:06:59.413030+00:00",
+  "generated": "2026-10-25T19:03:25.772292+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -4528,6 +4528,72 @@
         "orthogonal_supports"
       ],
       "total_fields": 7
+    },
+    {
+      "name": "ActiveOrthogonal",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "line": 304,
+      "kind": "prop-def",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "binders_stripped": 1,
+      "conjunct_heads": [
+        null,
+        null,
+        null
+      ],
+      "conjuncts": [
+        "0 < (p s : \u211d) \u2192 0 < (p t : \u211d) \u2192 s \u2260 t \u2192 (a s).m * (a t).m = 0",
+        "(b s).m * (b t).m = 0",
+        "(c s).m * (c t).m = 0"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 0,
+        "not_applicable": 3,
+        "verdict": "arity not auditable \u2014 no conjunct is a named predicate that could be negated elsewhere"
+      },
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "(b s).m * (b t).m = 0",
+          "text_j": "(c s).m * (c t).m = 0",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 2 and 3 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
     },
     {
       "name": "PlanarTransportAtlas",
@@ -11349,6 +11415,65 @@
             {
               "kind": "alpha-variant",
               "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "marginal_positive_of_mass",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "line": 176,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        null,
+        null,
+        null
+      ],
+      "proof_components": 3,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "0 < (marginal1 q x.1 : \u211d)",
+          "text_j": "0 < (marginal2 q x.2.1 : \u211d)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `h.trans_le` heads the proof components discharging conjuncts 1 and 2 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "0 < (marginal1 q x.1 : \u211d)",
+          "text_j": "0 < (marginal3 q x.2.2 : \u211d)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `h.trans_le` heads the proof components discharging conjuncts 1 and 3 (weak: different arguments are ordinary mathematics)"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "0 < (marginal2 q x.2.1 : \u211d)",
+          "text_j": "0 < (marginal3 q x.2.2 : \u211d)",
+          "evidence": [
+            {
+              "kind": "same-lemma-discharge",
+              "detail": "the same lemma `h.trans_le` heads the proof components discharging conjuncts 2 and 3 (weak: different arguments are ordinary mathematics)"
             }
           ],
           "pair_strength": "weak",
@@ -26518,16 +26643,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 978,
-    "declarations_scanned": 27983,
-    "predicates_with_arity_ge_3": 152,
+    "files_scanned": 984,
+    "declarations_scanned": 28206,
+    "predicates_with_arity_ge_3": 153,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 136,
-    "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 2780,
-    "theorem_conjunctions_flagged": 227,
+    "predicates_with_suspicious_pairs": 12,
+    "theorem_conjunctions_seen": 2795,
+    "theorem_conjunctions_flagged": 228,
     "instance_duplicate_components": 58,
-    "total_findings": 296
+    "total_findings": 298
   }
 }
