@@ -1634,18 +1634,27 @@ ${items}
           totalCount += pm.count; totalBytes += pm.bytes || 0;
         }
         const previous = await env.PHYSPROOF.get("search-index-meta", "json");
+        // KV is eventually consistent: an edge that already sees the new meta
+        // may not yet see every new part. Keep ONE previous generation (and the
+        // legacy single key for one more generation) so the read path can fall
+        // back to it during that window; retire only the generation before.
+        const keepPrevious = previous && typeof previous.build === 'string' && previous.build !== buildId
+          && Number.isSafeInteger(previous.shards) ? { build: previous.build, shards: previous.shards } : null;
         await env.PHYSPROOF.put("search-index-meta", JSON.stringify({
           count: totalCount, bytes: totalBytes, build: buildId, shards: shardCount, updated: new Date().toISOString(),
+          previous: keepPrevious,
         }));
-        // Retire the previous build's parts (and the legacy single key) only
-        // after the switch, so a failed final write leaves the old index intact.
-        if (previous && previous.build && previous.build !== buildId && Number.isSafeInteger(previous.shards)) {
-          for (var o = 0; o < previous.shards; o++) {
-            await env.PHYSPROOF.delete("search-index-part-" + previous.build + "-" + o);
-            await env.PHYSPROOF.delete("search-index-part-" + previous.build + "-" + o + "-meta");
+        const retire = previous && previous.previous && typeof previous.previous.build === 'string'
+          && previous.previous.build !== buildId && Number.isSafeInteger(previous.previous.shards) ? previous.previous : null;
+        if (retire) {
+          for (var o = 0; o < retire.shards; o++) {
+            await env.PHYSPROOF.delete("search-index-part-" + retire.build + "-" + o);
+            await env.PHYSPROOF.delete("search-index-part-" + retire.build + "-" + o + "-meta");
           }
         }
-        await env.PHYSPROOF.delete("search-index");
+        // The legacy single key goes once a sharded generation has already
+        // been the fallback for a full generation.
+        if (keepPrevious) await env.PHYSPROOF.delete("search-index");
         return Response.json({ ok: true, shard: shardNo, shards: shardCount, indexed: totalCount, bytes: totalBytes, committed: true, build: buildId }, { headers: apiHeaders });
       }
 
@@ -1663,14 +1672,33 @@ ${items}
         const searchMeta = await env.PHYSPROOF.get("search-index-meta", "json");
         if (searchMeta && Number.isSafeInteger(searchMeta.shards) && typeof searchMeta.build === 'string') {
           const cache = globalThis.__ppSearchIndexCache || (globalThis.__ppSearchIndexCache = { build: null, index: null });
+          // Read a generation's parts one at a time (one raw part in flight) and
+          // release the resident index before loading a different build, so an
+          // isolate never holds two parsed indexes at once.
+          const readGeneration = async (gen) => {
+            const parts = [];
+            for (let p = 0; p < gen.shards; p++) {
+              const part = await env.PHYSPROOF.get("search-index-part-" + gen.build + "-" + p, "json");
+              if (!Array.isArray(part)) return null;
+              parts.push(part);
+            }
+            return [].concat.apply([], parts);
+          };
           if (cache.build === searchMeta.build && cache.index) {
             index = cache.index;
           } else {
-            const parts = await Promise.all(Array.from({ length: searchMeta.shards }, (_, p) =>
-              env.PHYSPROOF.get("search-index-part-" + searchMeta.build + "-" + p, "json")));
-            if (parts.every(part => Array.isArray(part))) {
-              index = [].concat.apply([], parts);
-              cache.build = searchMeta.build; cache.index = index;
+            cache.build = null; cache.index = null;
+            let loaded = await readGeneration(searchMeta);
+            let loadedBuild = searchMeta.build;
+            if (!loaded && searchMeta.previous && typeof searchMeta.previous.build === 'string'
+              && Number.isSafeInteger(searchMeta.previous.shards)) {
+              // Propagation window: the new generation is not fully visible here yet.
+              loaded = await readGeneration(searchMeta.previous);
+              loadedBuild = searchMeta.previous.build;
+            }
+            if (loaded) {
+              index = loaded;
+              cache.build = loadedBuild; cache.index = loaded;
             }
           }
         }
