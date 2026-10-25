@@ -1,0 +1,50 @@
+[8330/8330] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss (14s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean -o /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.olean -i /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.ilean -c /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.c --setup /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-information-loss-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:458:0: PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.copiedState.{u_1, u_2} {ι : Type u_1} {d : Type u_2}
+  [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] (i0 : ι) (ρ : MState (ι × d)) : MState (d × ι × ι)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:459:0: PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.global_information_sbs_criterion.{u_1, u_3, u_4, u_5}
+  {ι : Type u_1} {a : Type u_3} {b : Type u_4} {c : Type u_5} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c))
+  (hp : (pointerDephase ρ).traceRight = ρ.traceRight)
+  (hl : LocalInformationSaturation (pointerPrior ρ) (pointerConditional ρ)) :
+  FixedPointerSBS3 (pointerPrior ρ) ρ ↔
+    qMutualInfo ρ = Sᵥₙ ρ.traceRight ∧ quantumConditionalCorrelation (pointerPrior ρ) (pointerConditional ρ) = 0
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:460:0: PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.global_information_sbs_approximation.{u_1, u_3, u_4, u_5}
+  {ι : Type u_1} {a : Type u_3} {b : Type u_4} {c : Type u_5} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a]
+  [Fintype b] [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c))
+  (hp : (pointerDephase ρ).traceRight = ρ.traceRight)
+  (hl : LocalInformationSaturation (pointerPrior ρ) (pointerConditional ρ)) :
+  FixedPointerSBS3 (pointerPrior ρ) (quantumProductReference (pointerPrior ρ) (pointerConditional ρ)) ∧
+    TrDistance ρ (quantumProductReference (pointerPrior ρ) (pointerConditional ρ)) ≤
+      √(qMutualInfo ρ - Sᵥₙ ρ.traceRight) + √(quantumConditionalCorrelation (pointerPrior ρ) (pointerConditional ρ))
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:510:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.pointer_measurement_information_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:511:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.informationLoss_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:512:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.pointerMarginalCost_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:513:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.global_information_sbs_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:514:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.global_information_sbs_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:515:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.coherent_global_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:516:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.local_conditions_miss_global_coherence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:517:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.marginal_coherence_cancellation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:518:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.mixed_records_zero_loss_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean:519:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.inactive_zero_loss_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8330 jobs).
