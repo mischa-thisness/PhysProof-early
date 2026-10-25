@@ -1,0 +1,13 @@
+ℹ [8359/8359] Built PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras (14s)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:45:0: @segalLocalAlgebra : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] →
+      [inst_2 : CompleteSpace h] → Set h → StarSubalgebra ℂ (BoseFockSpace h →L[ℂ] BoseFockSpace h)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:229:0: PhysProof.FreeScalarLocalAlgebras.algebra (m : ℝ) (hm : 0 < m) (O : Set PauliJordan.Position) :
+  StarSubalgebra ℂ (ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:275:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:276:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_nonscalar_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:277:0: 'PhysProof.BoseFockSpace.segalSpectralPVMB_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:278:0: 'PhysProof.FreeScalarLocalAlgebras.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:279:0: 'PhysProof.FreeScalarLocalAlgebras.univ_has_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8359 jobs).

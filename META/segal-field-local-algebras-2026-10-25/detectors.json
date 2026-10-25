@@ -1,0 +1,34 @@
+{
+  "conditional-form": {
+    "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/segal-field-local-algebras-attempts/conditional-form.json",
+    "raw_sha256": "a1135e519f891603652a5752216d56ce5c09d8d172cc150ea5d0761cc53b882d",
+    "total_findings": 0,
+    "owned_findings": 0
+  },
+  "axiom-discharge": {
+    "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/segal-field-local-algebras-attempts/axiom-discharge.json",
+    "raw_sha256": "1d6c66386089d58f3b74dad1eb6661b767b7c336a9bf74fccd3e9304a25a10be",
+    "total_findings": 0,
+    "owned_findings": 0
+  },
+  "exfalso-vacuous": {
+    "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/segal-field-local-algebras-attempts/exfalso-vacuous.json",
+    "raw_sha256": "4aecf5ff5cb172d4d7cd24853addece676a649aeef8fd8a1ab1d44eb2c4bf089",
+    "total_findings": 0,
+    "owned_findings": 0
+  },
+  "unused-hypothesis": {
+    "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/segal-field-local-algebras-attempts/unused-hypothesis.json",
+    "raw_sha256": "fe5f8493555f84d39f1788a14ea9e19c00919dbd1b84325455bc11895179df6f",
+    "total_findings": 6,
+    "owned_findings": 0
+  }
+}
