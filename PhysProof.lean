@@ -909,6 +909,10 @@ import PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift
 import PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance
 import PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary
+import PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate
+import PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion
+import PhysProof.Algebra.LieGroup.E8CartanGeometry
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
