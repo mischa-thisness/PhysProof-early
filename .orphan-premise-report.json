@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24T02:57:16.180998+00:00",
+  "generated": "2026-10-25T15:29:56.657396+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5460,28 +5460,28 @@
   ],
   "skipped_external": {
     "distinct_symbols": 319,
-    "total_occurrences": 13882,
+    "total_occurrences": 14019,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1146
+        1169
       ],
       [
         "Finset",
-        845
+        846
       ],
       [
         "List",
-        837
+        844
       ],
       [
         "Set",
-        713
+        743
       ],
       [
         "Measurable",
-        561
+        562
       ],
       [
         "E",
@@ -5493,7 +5493,11 @@
       ],
       [
         "NormedAddCommGroup",
-        369
+        371
+      ],
+      [
+        "MeasurableSet",
+        363
       ],
       [
         "Matrix",
@@ -5512,16 +5516,12 @@
         346
       ],
       [
-        "MeasurableSet",
-        338
-      ],
-      [
         "InnerProductSpace",
         335
       ],
       [
         "Measure",
-        310
+        313
       ],
       [
         "TopologicalSpace",
@@ -5533,7 +5533,7 @@
       ],
       [
         "DecidableEq",
-        209
+        211
       ],
       [
         "NeZero",
@@ -5557,11 +5557,11 @@
       ],
       [
         "\u03b9",
-        120
+        121
       ],
       [
         "IsProbabilityMeasure",
-        116
+        120
       ],
       [
         "\u03b1",
@@ -5586,17 +5586,17 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 188,
-    "total_occurrences": 5546,
+    "distinct_symbols": 191,
+    "total_occurrences": 5660,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1192
+        1202
       ],
       [
         "L",
-        345
+        347
       ],
       [
         "State",
@@ -5616,23 +5616,23 @@
       ],
       [
         "SchwartzSpace4",
-        123
+        133
       ],
       [
         "Momentum",
-        114
+        116
       ],
       [
         "F",
         103
       ],
       [
-        "SpinLabel",
-        94
+        "BoseFockSpace",
+        101
       ],
       [
-        "BoseFockSpace",
-        91
+        "SpinLabel",
+        94
       ],
       [
         "Space",
@@ -5699,16 +5699,16 @@
         42
       ],
       [
+        "SpecialOrthogonalGroup",
+        41
+      ],
+      [
         "FiniteSpectrum",
         41
       ],
       [
         "Spacetime",
         41
-      ],
-      [
-        "Module",
-        40
       ]
     ]
   },
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 939,
-    "declarations_parsed": 29512,
+    "files_scanned": 951,
+    "declarations_parsed": 29763,
     "prop_valued_defs": 133,
     "prop_def_unfoldings": 153,
-    "definition_sites": 6322,
-    "producer_symbols": 1815,
-    "theorems_with_premises": 11292,
+    "definition_sites": 6350,
+    "producer_symbols": 1818,
+    "theorems_with_premises": 11441,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5546,
+    "data_alias_premises_skipped": 5660,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,
