@@ -1,0 +1,11 @@
+# Scalar adjoint endomorphisms of actual split E8
+
+The genuine simple-root vector e_0 lies in its actual one-dimensional root space. Every adjoint-module endomorphism preserves that Cartan weight space, so it acts by a real scalar t on e_0. The kernel of T minus t times the identity is an actual Lie ideal containing e_0. Previously proved simplicity and the nonzero root vector force that kernel to be the whole algebra. Thus every such endomorphism is scalar, and its scalar is unique.
+
+An equivariant idempotent has scalar satisfying t squared equals t, hence is zero or the identity. The map twice the identity supplies a nonzero, nonidentity, nonidempotent control. No distinction between a Lie algebra morphism and an adjoint-module endomorphism is suppressed. Simplicity over the reals alone is not used as a scalar-centroid theorem; the actual root space provides the needed real eigenvalue.
+
+Final attempt04 passed 3038 jobs in 29.969 seconds, with nine public theorem guards and five complete standard-only printed closures. The AdjointEnd type alias is covered by those export dependencies. There are no own diagnostics, admission warnings or PANIC messages; 31 inherited style warnings remain. All four attempts are retained: attempt01 failed due to namespace and scalar-type elaboration errors; attempt02 passed with one line-length warning; attempt03 repeated that same source because an intended text replacement did not match; attempt04 applies the actual line wrap and passes without own warnings. Eight scoped heuristic scans reported no findings.
+
+All 2386 prior tracked Lean files, including historical snapshots, and four build/config files match both their baseline and exact predecessor Git blobs. The unchanged wrapper and standard guard implementation are bound in the receipt, along with recursive PhysProof inputs, selected Mathlib APIs, eight compiler artifacts and ten clean manifest-pinned dependency repositories. Each build used a private incremental cache, CPU affinity16-17 and LAKE_NO_EMIT=1. This is targeted build and declaration-dependency evidence, not independent replay.
+
+No compact simplicity, formal complexification, compact group, original E8/GUT carrier replacement or axiom retirement is claimed. Independent review and signed submission remain pending at authorship; integration and publication are separate.
