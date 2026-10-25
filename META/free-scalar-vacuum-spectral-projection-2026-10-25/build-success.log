@@ -1,0 +1,37 @@
+ℹ [8371/8371] Built PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection (13s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:211:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul.{u_1} (H : Type u_1) [NormedAddCommGroup H]
+  [InnerProductSpace ℂ H] [CompleteSpace H] (x : BosonNParticleSpace H 0) :
+  x = inner ℂ ((pureTensor H 0) Fin.elim0) x • (pureTensor H 0) Fin.elim0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:212:0: PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm =
+    ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:213:0: PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne (m : ℝ) (hm : 0 < m) :
+  (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m)) ⋯).toClm =
+    ContinuousLinearMap.id ℂ (BoseFockSpace (OneParticleSpace m hm)) -
+      ((InnerProductSpace.rankOne ℂ) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:214:0: PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have Ψ := (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f);
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj {0} ⋯).toClm Ψ = 0 ∧
+            (((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m)) ⋯).toClm
+                Ψ =
+              Ψ
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:224:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_sector_eq_inner_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:225:0: 'PhysProof.FreeScalarVacuumSpectralProjection.zero_energy_eq_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:226:0: 'PhysProof.FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:227:0: 'PhysProof.FreeScalarVacuumSpectralProjection.oneParticle_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean:228:0: 'PhysProof.FreeScalarVacuumSpectralProjection.projection_nondegenerate_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8371 jobs).
