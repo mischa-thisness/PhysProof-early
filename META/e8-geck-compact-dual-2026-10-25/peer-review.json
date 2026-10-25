@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "reviewer": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "reviewed_at": "2026-10-25T23:01:56.707485+00:00",
+  "read_only": true,
+  "no_rebuild": true,
+  "worktree": "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof",
+  "base": "be4eede697d762d49201a177999e0d06ef5fa212",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+    "sha256": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+    "lines": 392
+  },
+  "validation_sha256": "7d24e73b9d5916c74d5c3a88a92d853f099ec09a5cf0f02646c6bfb41c860b96",
+  "report_sha256": "893175a0147a130fc6a5264e84b12848deb10852eba9ce4f274b29bdd892fb64",
+  "outcome_sha256": "a158cf433f05f0a86a09225c28d565e3e2063c38c118c26261b3cc176231f387",
+  "raw": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system06.log",
+    "sha256": "7e26a83203ede015a263fdec0c86b1d7d6f0f5468e5a1331b47cad3e6eebb7f9",
+    "jobs": 3034,
+    "elapsed_seconds": 25.131,
+    "new_leaf_compiled": true,
+    "guards": [
+      "block",
+      "block_zero",
+      "block_add",
+      "block_smul",
+      "block_injective",
+      "block_eq_zero",
+      "block_lie",
+      "compactAlgebra",
+      "element",
+      "parts_add",
+      "parts_smul",
+      "realMap",
+      "realMap_bijective",
+      "realEquivalence",
+      "finrank_eq",
+      "compact_central_eq_zero",
+      "compact_center_eq_bot",
+      "doubleGram",
+      "doubleGram_quadratic",
+      "doubleGram_positive",
+      "block_adjoint",
+      "compact_adjoint",
+      "compact_isKilling",
+      "compact_isSemisimple",
+      "killing_negative",
+      "killing_nonpositive",
+      "killing_eq_zero_iff",
+      "compactCartanGenerator",
+      "compactCartanGenerator_ne_zero",
+      "compact_generator_negative",
+      "opposite_sign_control",
+      "compactSkewGenerator",
+      "compact_nonzero_bracket"
+    ],
+    "complete_axiom_closures": {
+      "PhysProof.E8GeckCompactDual.block_lie": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactDual.realEquivalence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactDual.compact_center_eq_bot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactDual.compact_isSemisimple": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactDual.killing_negative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactDual.opposite_sign_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactDual.compact_nonzero_bracket": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "preservation": {
+    "lean_files": 2377,
+    "configs": 4,
+    "all_hashes_and_exact_base_git_blobs_match": true,
+    "guard_implementation_separately_pinned": true
+  },
+  "explicit_hash_checks": {
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/validation.json": "7d24e73b9d5916c74d5c3a88a92d853f099ec09a5cf0f02646c6bfb41c860b96",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/report.md": "893175a0147a130fc6a5264e84b12848deb10852eba9ce4f274b29bdd892fb64",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/outcome.json": "a158cf433f05f0a86a09225c28d565e3e2063c38c118c26261b3cc176231f387",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/baseline.json": "5aed06fa96ab4f03174775453d2df4d8e2a2e40b4c39c338391fca7878ec0bd4",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/baseline.json.gz": "e036949039856fd39d60c7d9e5da0a3240ac7f0f7750a9757ce908bc1f8d719b",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Block.lean": "bdbdc046f6f10fdd634028259bbaae5dce9da670d8b95e37950f0a39390e3762",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean": "74c8ae228e460c007d34cfd2e3fc37403d9edf0d9fc3b3a30ec5cba721701685",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/Algebra/Lie/OfAssociative.lean": "def44c4576af7c3a05ba8d204b0f1b304fd8a1b4ce658cce169abc0917579a4d",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/Algebra/Lie/Subalgebra.lean": "2589133d706b44e341baaa79f676e691ff70e19ae2efef04579d22c6b66f2710",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/Algebra/Lie/Semisimple/Defs.lean": "091fc013a5f5ded09b028d432d12bace55482d688069cb462f4db85abc72369f",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/Algebra/Lie/TraceForm.lean": "d491d3d7121c7691653ec1750c8bd97fa6dc2e00c4e70ba8e37c121cd48bffb0",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/LinearAlgebra/Trace.lean": "ca896c378248170fd56f95f5d536ab10aa1833ff0c3e669e2799983b19ae44ac",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/packages/mathlib/Mathlib/Algebra/Lie/Sl2.lean": "92dfa8743d2c207654fbd8f79323529a797c6d733aa768d49a365cc0c24531fd",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactDual.olean": "59c7470985f8d4fb2a8fa31d66d76178426932ef8bec6e5d804155fd880bdecd",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactDual.ilean": "631749ae16225f58e9e85dd7af5fa568a533cbc0fc3857703d9e5f53d880e267",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactDual.c": "b08e3074fda187d863f9818bed2e83efbb9b5c134bbce2cbb395ffcba3cfed56",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactDual.setup.json": "ff69ed823c82bd2d73a1faa60d2081a5f5848e13dd8e2630d6600b8d71df04a8",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckKillingForm.olean": "0e90a1eb681b892c2d5a6b5aa6264b44953cc7517f4f9c3d4d7743eed8c83e55",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckKillingForm.ilean": "d8b73532ce6f9433f8ff0f57ad350a0fa1e3393b7af37e78d711a616010660ea",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckKillingForm.c": "0e8aa1a8c0b56e91c0b4133143f4e71f845ef703681eab2fe732a7437e082924",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckKillingForm.setup.json": "58430708b39f30bcbb9623bba613132fdc4cf073ef4fc430546c9498fc405c61",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/scans.json": "c0b62cb0392707b644c3fc701e7c3550183632d7877647fcda3b0b54ef4b98d9",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system01.lean": "da3e29a5c6b832cc2da4264f69b3cbb5bb5f7309ea9d926c03397ab1442fc0d0",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system01.log": "f6595dfe3e7369c3777fcfacb00e15eb8cd4d536ac9b389b1aa08e3753ce76b4",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt01.lean": "da3e29a5c6b832cc2da4264f69b3cbb5bb5f7309ea9d926c03397ab1442fc0d0",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt01.log.gz": "38b88a6f57705bccc28af30d0d5ea474eae090b1a9eb3b0f1bae64bec32ee0d3",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt01.json": "b8bc3a0173652229cfa9c47292857a33d1a2993ad3e13a892032bfc876bd3714",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system02.lean": "515b3ae55c083b3b80af2ba1db65c7f1dbe545ffc28854c1d1d2e8cd0228c5fa",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system02.log": "ef2d976cc70bc584410fe241aad31e95b601245c4c7157a2f52a482d547ec1dd",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt02.lean": "515b3ae55c083b3b80af2ba1db65c7f1dbe545ffc28854c1d1d2e8cd0228c5fa",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt02.log.gz": "2928bd4f0bc26c95bc1316120d0cd6e453f2a3b7bdf953af7b079ac98c6fdc28",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt02.json": "b5e5d92b2887211473f38962276feea3799fd93b9d0ccc44510f3ba94f7003f9",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system03.lean": "c6bbccc16bb8990980291feb54ba41c1115a1ee2bf65078edb547e39547913b5",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system03.log": "36eba23fafa7f046b4b05d6ace1f0520c892df411ddc81f375c3bf3af4bf3a26",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt03.lean": "c6bbccc16bb8990980291feb54ba41c1115a1ee2bf65078edb547e39547913b5",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt03.log.gz": "73b06e8e303e02aacb42058dd84cad4514a1d7e0b042337e172a62ec861b176a",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt03.json": "0378f62f80a8cbc098d6f50ff0a7bce36f7be38e71f157efc4671ceeccb951fb",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system04.lean": "d8ba404ba95b6260ba2704e6ab92ec52a2fc20a873bbbf81aa76d4546d462f0a",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system04.log": "95835aa8a5f9555be20ffc46d516c3609e99271050fc5e63f70a44a52390153a",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt04.lean": "d8ba404ba95b6260ba2704e6ab92ec52a2fc20a873bbbf81aa76d4546d462f0a",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt04.log.gz": "6763c0426058d8072947039e6aba29ffbf76b854eaa58267c919b2360511f1de",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt04.json": "055d402e0e56d187729691d8ab6f6b6c1d6578c1e97780d0d0ef4d20d67a98cd",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system05.lean": "6935918e7842c99480aea5d4112d73ee5801da8909e5b195ada37569361b9ead",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system05.log": "76ae91afe30b204b3aa2dad0dec277158ee10d11baa3199ebf0cfbc4cf4004e8",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt05.lean": "6935918e7842c99480aea5d4112d73ee5801da8909e5b195ada37569361b9ead",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt05.log.gz": "be2a9a78595b883542da635e2a4c1e157f206cd4437aa9a97e66b411a637a179",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt05.json": "f5b0c9804af92d8191021e49597304c69f36e4146c40f448db2e928398cc08dc",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system06.lean": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+    "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-dual/system06.log": "7e26a83203ede015a263fdec0c86b1d7d6f0f5468e5a1331b47cad3e6eebb7f9",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt06.lean": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt06.log.gz": "2eb08ab49ffe37a6112ce60e4a9b0bb34dbdf41d3fda41eb2447a87cdb57a7d3",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/attempts/attempt06.json": "1c2e3c9114cce7b3eb547017bae7c75adf19f68ff6fda55041f577d6b0559d1f",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/setup.json": "e53a6e2c55c784825a9ddacb193341cdd5bd39a0b947406ff97d52ebbe371b25",
+    "/home/mischa/.codex/worktrees/e8-geck-compact-dual/PhysProof/META/e8-geck-compact-dual-2026-10-25/session-record-check.json": "dbd170ddaf94d361979f42896a8305ec0c72b44dae89901b32030543a9b3253f"
+  },
+  "dependency_repositories": {
+    "quantumInfo": {
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "clean_tracked": true
+    },
+    "mathlib": {
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "clean_tracked": true
+    },
+    "plausible": {
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "clean_tracked": true
+    },
+    "LeanSearchClient": {
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "clean_tracked": true
+    },
+    "importGraph": {
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "clean_tracked": true
+    },
+    "proofwidgets": {
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "clean_tracked": true
+    },
+    "aesop": {
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "clean_tracked": true
+    },
+    "Qq": {
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "clean_tracked": true
+    },
+    "batteries": {
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "clean_tracked": true
+    },
+    "Cli": {
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "clean_tracked": true
+    }
+  },
+  "findings": [],
+  "mathematical_review": [
+    "Read every one of the 392 source lines and reviewed the actual RealStructure, KillingForm, ContravariantForm, PositiveAdjointMatrixLieAlgebra dependencies plus relevant Mathlib block/positive-form/trace APIs.",
+    "The actual block matrix [[k,-p],[p,k]] has bracket ([k,l]-[p,q],[k,q]+[p,l]); the symmetric/symmetric sign change is derived by matrix multiplication.",
+    "The actual compact carrier is closed under zero/add/scalar/bracket from proved skew and symmetric space bracket rules. Injective block coordinates and unique split decomposition earn a real linear equivalence only.",
+    "Centrality against each summand implies both k and p commute with all split elements; actual proved split center zero then forces the compact element to vanish.",
+    "Doubled Gram is positive for every nonzero doubled vector. The generic weighted matrix adjoint of every actual compact element is its negative, so the actual subalgebra is adjoint stable.",
+    "The positive weighted trace core is a genuine inner product. K(-x,x) is the sum of squared adjoint-action lengths; equality kills the action on a full orthonormal basis, hence center zero earns strict negativity of K(x,x) for x nonzero.",
+    "Nondegenerate Killing and semisimplicity use earned Gram positivity, adjoint stability and center zero; no conclusion is inserted as an assumption.",
+    "Actual h_i supplies nonzero compact generator and opposite split/compact Killing signs. The actual skew generator bracket with that generator cannot vanish by the sl2 relations and h_i nonzero; baseIndex 0 provides concrete inline controls.",
+    "No Lie equivalence from split algebra, formal complexification equivalence, compact Lie group, dimension248 theorem, simplicity transfer or original opaque E8 retirement is claimed."
+  ],
+  "evidence_review": [
+    "All 33 public defs/theorems have active strict guards; two type aliases and private helper are covered by downstream closures. Seven complete final raw closures use only propext, Classical.choice, Quot.sound.",
+    "Six original source/raw attempts and their tracked snapshots/gzip logs and JSON manifests match; first four fail, fifth passes with style warnings, sixth passes with zero own diagnostics.",
+    "22 input hashes and eight compiled artifact hashes verified. Entire existing tracked Lean baseline and configurations match exact predecessor Git blobs. Ten dependency repositories are clean at manifest revisions.",
+    "Eight scoped advisory scans have zero findings; whole-import purity is not inferred from scoped scans. Final raw has31 inherited style warnings, no admission diagnostics or PANIC.",
+    "Private cache with distinct predecessor artifact inode and equal bytes checked. Recorded hard affinity16-17 is a CPU cap, not reservation; LEAN_NUM_THREADS alone is not an internal thread cap.",
+    "Historical session-record success is correctly scoped and not a worker lifecycle-completion claim. No build or mutation was performed in the reviewed worktree."
+  ],
+  "limitations": [
+    "Independent mathematical/source and source-bound evidence review, not independent clean kernel replay.",
+    "Selected Mathlib API hashes are not a complete Mathlib import-closure manifest.",
+    "Canonical integration, publication and original axiom removal are not established by this review."
+  ]
+}
