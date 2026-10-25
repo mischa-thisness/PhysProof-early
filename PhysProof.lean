@@ -530,6 +530,7 @@ import PhysProof.Foundations.ItFromBit.HardwareInTheLoop
 -- Foundations: Metatheory (Lean4Lean — verified kernel types)
 import PhysProof.Foundations.Metatheory.VExpr
 import PhysProof.Foundations.Metatheory.Soundness
+import PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary
 
 -- Foundations: Digital Physics Extensions (Phase 6A)
 import PhysProof.Foundations.CellularAutomata
@@ -877,6 +878,8 @@ import PhysProof.Algebra.LieGroup.EuclideanSpinCompact
 import PhysProof.Algebra.LieGroup.EuclideanSpinConnected
 import PhysProof.Algebra.LieGroup.EuclideanSpinNSS
 import PhysProof.Algebra.LieGroup.EuclideanSpinSimple
+import PhysProof.Algebra.LieGroup.EuclideanSpinCovering
+import PhysProof.Algebra.LieGroup.SpecialUnitaryRealification
 import PhysProof.Physics.QFT.FreeField.MassShellConjugation
 import PhysProof.Physics.QFT.FreeField.FockAntiunitary
 import PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance
@@ -887,6 +890,9 @@ import PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness
 import PhysProof.Physics.QFT.FreeField.SegalFieldBounds
 import PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint
 import PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup
+import PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries
+import PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation
+import PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw
@@ -895,6 +901,9 @@ import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
