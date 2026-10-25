@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "task": "finite-quantum-record-nondisturbance-2026-10-25",
+  "author": "Codex finite quantum nondisturbance worker",
+  "session": 1015,
+  "base_commit": "55290c610bb40beaf7b8827bd1b2c649acd611d1",
+  "base_reason": "Explicit reviewed perfect-records predecessor supplies actual selected support-projector POVMs, binary/finite readout criteria and mixed/inactive controls; all existing sources remain fixed.",
+  "dependency_tasks": [
+    "finite-quantum-perfect-records-2026-10-25"
+  ],
+  "branch": "codex/finite-quantum-record-nondisturbance-2026-10-25",
+  "validated_at": "2026-10-25T19:51:18.890649+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+  "source_sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+  "source_git_blob": "6bfad55ffeaa488ffb07f20f5334c5150f28ce99",
+  "source_lines": 447,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "matched_donor_config": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "command": "env PHYSPROOF_AGENT='Codex finite quantum nondisturbance worker' PHYSPROOF_INVESTIGATION_ID=finite-quantum-record-nondisturbance-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance",
+  "exit_code": 0,
+  "jobs": 8312,
+  "new_module_seconds": 21.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "MatrixMap.conj_isCompletelyPositive",
+    "MatrixMap.of_kraus_isCompletelyPositive",
+    "CPTPMap.of_kraus_CPTPMap",
+    "selectedProjection_mul_complement",
+    "selectedPOVM_projective",
+    "selectedPOVM_orthogonal",
+    "effectBranch",
+    "effectBranch_map",
+    "projective_kraus_normalized",
+    "ludersChannel",
+    "ludersChannel_map",
+    "effectBranch_trace",
+    "effectBranch_trace_bounds",
+    "selectedComplement_mul_state",
+    "selectedPOVM_mul_state",
+    "selectedBranch_record",
+    "selectedChannel_record",
+    "selectedPOVM_Born",
+    "mixedReadout",
+    "mixedChannel",
+    "three_mixed_nondisturbance_control",
+    "inactiveReadout",
+    "inactiveChannel",
+    "inactive_overlap_control",
+    "basisReadout_projective",
+    "basisChannel",
+    "basisChannel_xState",
+    "overlapping_active_control",
+    "CPTPMap.prod",
+    "cqState",
+    "localReadout",
+    "localReadout_record_product",
+    "cqState_nondisturbance",
+    "mixed_cq_control",
+    "inactive_cq_control"
+  ],
+  "printed_axioms": {
+    "selectedPOVM_projective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedPOVM_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "effectBranch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ludersChannel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "effectBranch_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedBranch_record": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedChannel_record": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedPOVM_Born": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_mixed_nondisturbance_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_overlap_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "basisChannel_xState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "overlapping_active_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cqState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "localReadout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cqState_nondisturbance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mixed_cq_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_cq_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-01.log",
+      "log_sha256": "bea5e4303f869fc6e4a4f76fcb7860828e4629ffe3c6c5f832e43cf6014af87a",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-01.lean",
+      "source_sha256": "f89088f4c5e46493cb0cd082957e6a7f4e59846e522f206dae7f7ac6899abd1e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:78:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.ludersBranch_map`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:78:0: `ludersBranch_map` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:87:30: `simp` made no progress",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:97:0: `ludersChannel_map` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:110:9: typeclass instance problem is stuck, it is often due to metavariables",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:103:0: `ludersBranch_trace` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:112:0: `ludersBranch_trace_bounds` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:133:38: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:137:26: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:151:4: Type mismatch: After simplification, term",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:148:15: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:150:15: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:162:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:171:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.ludersChannel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:172:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.ludersBranch_trace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:173:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedBranch_record' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:174:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedChannel_record' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:15:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-02.log",
+      "log_sha256": "035143f963bb891d4a59ed8a1d89de675faff041feb67a42ba97cb81539b70fd",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-02.lean",
+      "source_sha256": "c4a4d02958724d450f3a09271f570d00abf9c9017f9e2a81d1dde46725cacc22",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:118:67: unexpected token 'omit'; expected 'lemma'"
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-03.log",
+      "log_sha256": "3c6eb477fdbe273bc09076737ed73ee86d842b2d50877746f660d519179708da",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-03.lean",
+      "source_sha256": "a7db7538e7d964a8824fbad9c76f6f2b1205381cb3590afcc04046c10ae5636f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:311:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-04.log",
+      "log_sha256": "52fc6b1c35f0c1642d844a889034e3f26b87f9959dc4fe27c77f7cfcad1a1b9b",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-04.lean",
+      "source_sha256": "72417aa3adce0a0e6116ab376126a3e999732d0fd695fbdb26dd9ee99b40a3a1",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:302:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-05.log",
+      "log_sha256": "e4e108ba3bad4d7583d6309d34cec2743dd1a75966f2fcbafc08f909b97d49c0",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-05.lean",
+      "source_sha256": "276cac5d21871c8c687192bb954318375ee34d4d0c0450676289ed38e2ff2d82",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:302:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:367:16: Unknown identifier `map_smul_of_tower`",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:358:37: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:421:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState_nondisturbance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:422:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.mixed_cq_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:423:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactive_cq_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-06.log",
+      "log_sha256": "e083d121204642692c13bdb327727614bf9f0f6bef409aa8be3245282591f2e2",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-06.lean",
+      "source_sha256": "dfe6fe57883d73def54eb9fbbd70b93651fa3181bd0f4b2c44fb3325792ce695",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:371:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:422:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState_nondisturbance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:423:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.mixed_cq_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean:424:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactive_cq_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-07.log",
+      "log_sha256": "1a3e764c5d787d3545474a125dfc4ac98fe753f9ef4bf9ba698e01ee20f9da25",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/attempt-sources/build-07.lean",
+      "source_sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "02141effebabec609033119cf05721f80e6d51e69452f0d43ac2cf9e268fa12a",
+  "cache_receipt": "cache.json",
+  "cache_receipt_sha256": "e6109440f347a6cc02a0c63050b2b714e9331aeababe35f7ad6584617f44304b",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 352,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8304/8312] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 418,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8304/8312] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 483,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8304/8312] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 553,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8304/8312] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 623,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8304/8312] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/build-07.log",
+    "raw_log_sha256": "1a3e764c5d787d3545474a125dfc4ac98fe753f9ef4bf9ba698e01ee20f9da25",
+    "new_leaf_panic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "mathematical_scope": {
+    "effects": "Actual selected support projections with positive complement assigned to explicit default; each completed effect is a star projection and distinct effects have zero product.",
+    "branches": "Actual CPMap family E_j X E_j; each branch CP for arbitrary matrices. For the proved projective effects these are the projective Luders branches.",
+    "channel": "Actual CPTPMap.of_kraus_CPTPMap with earned sum E_j^* E_j=1; equality to sum of CP branches proved on every matrix.",
+    "trace": "For every normalized input density state, unnormalized branch trace equals actual Born probability and lies in [0,1].",
+    "active_records": "E_j rho_i E_j=delta_ji rho_i; actual nonselective channel rho_i=rho_i; full Born distribution concentrated at i.",
+    "cq": "Actual positive trace-one cqState=sum_i w_i |i><i| tensor rho_i. Actual CPTP product of identity and local channel preserves this entire state when every nonzero-weight record is selected.",
+    "zero_weights": "Inactive records are unrestricted; their cq coefficients vanish explicitly.",
+    "no_shortcut": "Does not use admitted POVM.measureForget_eq_kraus, generic MatrixMap.exists_kraus definition, finite CPTPMap.piProd, trace-norm/entropy admissions or opaque original QD axiom."
+  },
+  "control_outcomes": {
+    "three_mixed": "Actual three-label projective readout/channel preserve each two-dimensional mixed block; right branches retain state, wrong branches0, Born correct1; uniform actual cq state preserved.",
+    "inactive": "Prior(1/2,1/2,0), states(basisZero,basisOne,basisZero), default2: weighted success1; active and duplicate inactive states preserved; duplicate read as0 with probability1 and as2 with probability0; active/inactive product nonzero; actual cq state preserved.",
+    "overlapping": "Actual three-label family containing noncommuting mixed pair admits no perfect POVM; actual basis channel sends xState r to zState0 and changes xState(1/2). No universal-disturbance assertion."
+  },
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo warnings and five native compiler PANIC diagnostics are inherited replay output. No clean native dependency rebuild claimed.",
+    "All guarded declarations have standard-only transitive closures; new leaf has no warnings or PANIC diagnostics.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker.",
+    "The generic effectBranch is effect conjugation; it is a Luders branch here only because projectivity is earned. No generic square-root-POVM equivalence is assumed.",
+    "No multi-fragment conditional independence, SBS inference, arbitrary-joint-state nondisturbance, quantum discord/Holevo theorem, or original opaque-interface migration.",
+    "Original StrongQDImpliesApproxSBS and every foreign source unchanged; zero original axioms retired.",
+    "Source-preservation recheck of inherited103-row/45-file inventory is not a new mathematical all-axiom audit."
+  ],
+  "frozen_predecessor_source": {
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f"
+  }
+}
