@@ -1,0 +1,9 @@
+ℹ [8281/8281] Built PhysProof.Algebra.LieGroup.EuclideanSpinCompact (12s)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:216:0: PhysProof.EuclideanSpin.spin_bounded_even_unit_word {n : ℕ} (g : Spin n) :
+  ∃ l, (∀ v ∈ l, (quadraticForm n) v = 1) ∧ Even l.length ∧ l.length ≤ n + 2 ∧ ↑g = vectorWord l
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:217:0: PhysProof.EuclideanSpin.continuous_unitVectorWord (n k : ℕ) : Continuous unitVectorWord
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:218:0: PhysProof.EuclideanSpin.isCompact_spinCarrier (n : ℕ) : IsCompact ↑(spinGroup (quadraticForm n))
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:235:0: 'PhysProof.EuclideanSpin.spin_bounded_even_unit_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:236:0: 'PhysProof.EuclideanSpin.isCompact_spinCarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:237:0: 'PhysProof.EuclideanSpin.spinCompactSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8281 jobs).
