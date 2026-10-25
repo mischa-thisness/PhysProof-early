@@ -1,0 +1,18 @@
+{
+  "at": "2026-10-25T23:01:57.988771+00:00",
+  "author": "Codex root integrator",
+  "session_id": 1023,
+  "kind": "additive_correction",
+  "corrects": {
+    "path": "META/axiom-loop-s1023-integration/further-construction-diagnostics.json",
+    "sha256": "a7b4267b6a0b2129928fddbd0971472e0dd3e208261528df17813755a838c8d3"
+  },
+  "original_wording": "Canonical source remains frozen1014 pending publication/replay.",
+  "correction": "Frozen1014 Atlas publication and the full dashboard freshness check were already publicly verified. Only its newly launched independent kernel replay remained pending when the private1029 validation receipt was authored.",
+  "cause": "A reused diagnostic-record template carried stale publication wording. No proof source, build verdict or publication evidence changed.",
+  "evidence": {
+    "atlas1014-publication-attempt01.json": "c34ec2b04ced9f168060cdcbfd3882dac4d359167641068e8493e3ce9dbe5108",
+    "dashboard1014-loop-freshness.json": "e4cadf544c3651abd6a4016c50c06327ccd8e87e2e20ea9d03089346965add96",
+    "canonical1014-replay-start.json": "bbdcbbf3c6c5f8e828dec5d8e248cbc81b6ad506993ce526b26510a7f4044294"
+  }
+}
