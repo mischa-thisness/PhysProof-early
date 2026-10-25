@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-distinct-count-2026-10-25",
+  "author": "Codex Poisson distinct count worker",
+  "session": 1015,
+  "base_commit": "4da8c893f6e3b4d6bd972000603e192b02237ae3",
+  "base_reason": "Explicitly reviewed Poincare successor authorized by coordinator; contains simplicity and bounded-law dependency chain. No predecessor edit or ancestry merge.",
+  "dependency_tasks": [
+    "poisson-minkowski-poincare-law-2026-10-25"
+  ],
+  "branch": "codex/poisson-minkowski-distinct-count-2026-10-25",
+  "validated_at": "2026-10-25T15:32:21.010317+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+  "source_sha256": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53",
+  "source_git_blob": "89b72ef0c0e45e564f53d3d27beddb243f7fc7e9",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson distinct count worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-distinct-count-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+  "exit_code": 0,
+  "jobs": 8321,
+  "new_module_seconds": 32.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "retainedLocations_inter_finite",
+    "sampleMeasure_compl_retainedLocations",
+    "sampleMeasure_singleton_eq_one",
+    "sampleMeasure_eq_distinctCount",
+    "samplingLaw_ae_distinctCount",
+    "distinctCount_integrable",
+    "expected_distinctCount",
+    "distinctCount_law",
+    "zero_density_retainedLocations",
+    "expected_distinctCount_unitCube",
+    "distinctCount_unitCube_one_pos",
+    "duplicate_distinction",
+    "onePerShell_locations_infinite",
+    "infinite_total_boundary"
+  ],
+  "printed_axioms": {
+    "sampleMeasure_eq_distinctCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "distinctCount_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_distinctCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "duplicate_distinction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "infinite_total_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/build-01.log",
+      "log_sha256": "729cdbca31886c8b29afa1d14d67bccdab28b405f9812acf84398fcfc0f42d88",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/attempt-sources/build-01.lean",
+      "source_sha256": "453040876cb200f6507e5a28c8c1ff3df5616348cf349a95385582cad99f35e4"
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/build-02.log",
+      "log_sha256": "2f28a27cb30ff7db6914c52bc3cd5cd8f2122aa827d98745a881e9ffda8ee54f",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/attempt-sources/build-02.lean",
+      "source_sha256": "2138a1d27b0163eb94dbb3c30ed86e8802d4700d08f24768e0bbe568767f61fa"
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/build-03.log",
+      "log_sha256": "a2c557fc6c1d08b02b56a8ff2ed75e564a5af173d52d9b9f8e7a425dbf5fa384",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/attempt-sources/build-03.lean",
+      "source_sha256": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53",
+  "honesty_findings": 0,
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Count integrability earns AE strong measurability on the actual sample space; no set-valued or arbitrary-Giry measurability asserted.",
+    "Cardinality has a count interpretation on bounded regions. The explicit infinite-total sample is a witness, not an AE infinite-mass theorem.",
+    "The opaque SprinklingExpectedCountHolds and legacy finite/manifold interface remain unchanged; no original axiom retirement claimed."
+  ]
+}
