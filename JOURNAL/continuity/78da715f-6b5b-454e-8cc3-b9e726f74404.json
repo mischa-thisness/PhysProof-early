@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "78da715f-6b5b-454e-8cc3-b9e726f74404",
+  "kind": "followup",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1021",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "subject": {
+    "kind": "investigation",
+    "id": "axiom-loop-2026-10-23"
+  },
+  "status": "verified",
+  "summary": "The retained frozen984 replay has completed successfully:985 expected modules including root, exit0 in1995.887seconds, no unexpected log lines, and source/artifact fingerprints unchanged. Exact source db2e76a857601598c784a1e2da0e849c5f11f36d. This is pinned same-Lean-kernel replay using existing dependency artifacts and intentional assumptions, not independent-kernel certification or axiom elimination. It resolves the running status in the authored1021 journal without altering that record.",
+  "evidence": [
+    {
+      "label": "Frozen984 replay result",
+      "path": "META/axiom-loop-s1021-integration/replay984/result.json"
+    },
+    {
+      "label": "Source inputs",
+      "path": "META/axiom-loop-s1021-integration/replay984/source-inputs.json"
+    },
+    {
+      "label": "Artifact inputs",
+      "path": "META/axiom-loop-s1021-integration/replay984/artifact-inputs.json"
+    }
+  ],
+  "recorded_at": "2026-10-25T19:52:53.524609Z"
+}
