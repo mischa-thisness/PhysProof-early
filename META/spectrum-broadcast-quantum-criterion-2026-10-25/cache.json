@@ -1,0 +1,28 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/finite-quantum-record-nondisturbance/PhysProof",
+  "donor_commit": "de60c25e34281acb40f5e667b2f4cfd3c1b550ea",
+  "source_count": 2289,
+  "source_manifest": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-criterion-2026-10-25/cache-source-matches.json",
+  "source_manifest_sha256": "0e108d3441abcfb1a5d989b4c37a4f023a682778075595a62a4226d1d29ee662",
+  "distinct_inode_checks": [
+    {
+      "path": "build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.olean",
+      "worker_inode": 216031431,
+      "donor_inode": 215724261,
+      "sha256": "6bf5c1d7db2ccd62069cbc0c4a0a5bdb637855d87f27028daa61fb5bfea70a42"
+    },
+    {
+      "path": "packages/quantumInfo/QuantumInfo/Finite/Entropy/Relative.lean",
+      "worker_inode": 215910338,
+      "donor_inode": 215398371,
+      "sha256": "db3c477a0219cb9b9238a0e749de79da3bfecac093e43257d122e173a17de23d"
+    },
+    {
+      "path": "packages/mathlib/lakefile.lean",
+      "worker_inode": 215920633,
+      "donor_inode": 215408666,
+      "sha256": "524cb6cbce0f9953ebb77b6e7da3c4a7f8ae9a8eaecb8a9d7ff1d293c74c78e2"
+    }
+  ],
+  "kind": "Private reflink incremental cache reuse; not independent clean replay"
+}
