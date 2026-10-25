@@ -1,0 +1,29 @@
+✖ [8303/8303] Building PhysProof.Algebra.LieGroup.EuclideanSpinSimple (38s)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:84:10: failed to synthesize instance of type class
+  T2Space (SpecialOrthogonalGroup n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:88:28: Unknown constant `Subgroup.map_eq_bot_iff.mp`
+error: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:103:43: failed to synthesize instance of type class
+  ConnectedSpace (Spin n ⧸ N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:164:0: PhysProof.EuclideanSpin.continuous_toSpecialOrthogonal (n : ℕ) : Continuous ⇑(toSpecialOrthogonal n)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:165:0: PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top {n : ℕ} (hn : 3 ≤ n) (h4 : n ≠ 4)
+  (N : Subgroup (Spin n)) (hN : N.Normal) (hclosed : IsClosed ↑N) (hconnected : ConnectedSpace ↥N) : N = ⊥ ∨ N = ⊤
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:166:0: PhysProof.EuclideanSpin.spin10_compactSimple : CompactSimpleLieGroup (Spin 10)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:174:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:175:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin10_compactSimple' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:180:0: 'PhysProof.SOSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:181:0: 'PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:182:0: 'PhysProof.EuclideanSpin.spin10_compactSimple' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:183:0: 'PhysProof.EuclideanSpin.spin10_kernel_nontrivial_proper_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.EuclideanSpinSimple
+error: build failed
