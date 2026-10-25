@@ -1,0 +1,58 @@
+Build01 failed from ambiguous Spacetime aliases, noncomputable marking and a dependent empty-set rewrite. Build02 isolated the remaining concrete singleton-volume reduction and explicit origin type. Build03 resolves them with the actual atomless measure theorem and concrete Spacetime annotations, passing all guards with one header long-line warning. Build04 shortens that header and validates the final source. No statement was weakened; guards rejected failed elaboration placeholders.
+
+Build01: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:75:13: Ambiguous term
+  Spacetime
+Possible interpretations:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:78:30: Ambiguous term
+  Spacetime
+Possible interpretations:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:85:39: Ambiguous term
+  Spacetime
+Possible interpretations:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:86:38: unsolved goals
+x : sorry
+⊢ sorry.volume (sorry ()) = 0
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:90:58: Application type mismatch: The argument
+  unitCube
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:90:74: unsolved goals
+⊢ sorry.volume (sorry ()) = 1
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:91:8: declaration uses `sorry`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:94:16: Ambiguous term
+  Spacetime
+Possible interpretations:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:107:50: Ambiguous term
+  Spacetime
+Possible interpretations:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:116:22: Ambiguous term
+  Spacetime
+Possible interpretations:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:124:26: Type mismatch
+  Iff.rfl
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:151:11: failed to synthesize instance of type class
+  OfNat legacyMinkowski.carrier 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:167:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'legacyMinkowski', which is 'noncomputable'
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:180:8: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ x.point ∈ _a
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:180:8: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ x.point ∈ _a
+Error: Application type mismatch: The argument
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:190:19: Unknown constant `minkowski_volume_univ`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:191:19: Unknown constant `legacyMinkowski_univ_projection`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:192:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:191:19: Unknown constant `legacyMinkowski_univ_projection`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:192:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:193:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.samplingLaw_ae_no_volumeFaithfulEmbedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build02: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:87:38: unsolved goals
+x : Spacetime
+⊢ (ℙ {x}).toReal = 0
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:152:11: failed to synthesize instance of type class
+  OfNat legacyMinkowski.carrier 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+Cascading kernel guards rejected error placeholders in any dependent declarations.

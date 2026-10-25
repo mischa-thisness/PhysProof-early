@@ -1,0 +1,25 @@
+ℹ [8330/8330] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary (5.0s)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:72:0: PhysProof.PoissonMinkowskiEmbeddingBoundary.no_volumeFaithfulEmbedding_of_singleton_zero.{u_1, u_2} {C : Type u_1}
+  [CausalSet C] (x : C) (M : LorentzianManifold) (hzero : ∀ (y : M.carrier), M.volume {y} = 0) :
+  IsEmpty (VolumeFaithfulEmbedding C M)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:131:0: PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding (ω : Sample) :
+  FaithfulEmbedding (CausalEvent (retainedLocations ω)) legacyMinkowski
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:203:0: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.no_volumeFaithfulEmbedding_of_singleton_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:204:0: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:205:0: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.samplingLaw_ae_no_volumeFaithfulEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:206:0: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.one_event_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:207:0: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.emptyEventVolumeEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean:208:0: 'PhysProof.PoissonMinkowskiEmbeddingBoundary.zero_density_volumeEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8330 jobs).

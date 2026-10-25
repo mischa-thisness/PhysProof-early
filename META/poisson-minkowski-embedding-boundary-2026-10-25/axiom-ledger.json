@@ -1,0 +1,83 @@
+{
+  "source_commit": "d8c324e155da8e438c824d863373f6ae19f88217",
+  "scanner": "scripts/detect-axiom-discharge.py:collect_axioms",
+  "scanner_sha256": "3497e9fc8f4faf7c775c4bbc3a7b8566f79ef78de06e95f71403173439a35d0d",
+  "scope_axiom_count": 21,
+  "axioms": {
+    "order_plus_number_eq_geometry": [
+      "PhysProof/Foundations/Pregeometry/CausalSet.lean:314"
+    ],
+    "bekenstein_constrains_causet_size": [
+      "PhysProof/Foundations/Pregeometry/CausalSet.lean:350"
+    ],
+    "SprinklingExpectedCountHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/Sprinkling.lean:236"
+    ],
+    "MyrheimMeyerDimensionHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/Sprinkling.lean:296"
+    ],
+    "MyrheimMeyer2dHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/Sprinkling.lean:306"
+    ],
+    "HauptvermutungHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:151"
+    ],
+    "MalamentTheoremHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:176"
+    ],
+    "KleitmanRothschildHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:203"
+    ],
+    "BDActionContinuumLimitHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean:312"
+    ],
+    "RideoutSorkinClassificationHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean:303"
+    ],
+    "SpontaneousDimensionalReductionHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:175"
+    ],
+    "LawWithoutLawHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:243"
+    ],
+    "BitCountDeterminesDimensionHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean:264"
+    ],
+    "CdtPhaseStructureHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:298"
+    ],
+    "CdtSpectralDimensionReductionHolds.placeholder": [
+      "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean:321"
+    ],
+    "PregeometryThesisHolds.placeholder": [
+      "PhysProof/Targets/PregeometryTarget.lean:133"
+    ],
+    "BitsToGeometryHolds.placeholder": [
+      "PhysProof/Targets/PregeometryTarget.lean:140"
+    ],
+    "GeometryToGravityHolds.placeholder": [
+      "PhysProof/Targets/PregeometryTarget.lean:145"
+    ],
+    "GravityToMatterHolds.placeholder": [
+      "PhysProof/Targets/PregeometryTarget.lean:150"
+    ],
+    "BootstrapHolds.placeholder": [
+      "PhysProof/Targets/PregeometryTarget.lean:156"
+    ],
+    "UniverseBitCountBoundHolds.placeholder": [
+      "PhysProof/Targets/PregeometryTarget.lean:161"
+    ]
+  },
+  "source_sha256": {
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+    "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+    "PhysProof/Targets/PregeometryTarget.lean": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11"
+  },
+  "exact_retirements_supported": 0,
+  "scope": "Ten direct axioms plus eleven adjacent opaque axioms; not a project-wide canonical census."
+}
