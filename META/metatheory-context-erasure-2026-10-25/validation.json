@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "author": "Codex metatheory context boundary worker",
+  "session_id": 1018,
+  "task": "metatheory-context-erasure-2026-10-25",
+  "base_commit": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3",
+  "base_reason": "Fresh fetched origin/main; original966 source preserved. New task is independent of successor proof submissions.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/metatheory-context-erasure-2026-10-25",
+  "branch": "codex/metatheory-context-erasure-2026-10-25",
+  "at": "2026-10-25T17:12:47.741461+00:00",
+  "source": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+  "source_sha256": "a2c4c50b56e9f8dd09ddc4e08511ffdf1852e194897aca13d3bc3908d065723b",
+  "source_lines": 132,
+  "command": "env PHYSPROOF_AGENT=\"Codex metatheory context boundary worker\" PHYSPROOF_INVESTIGATION_ID=metatheory-context-erasure-2026-10-25 PHYSPROOF_SESSION_ID=1018 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
+  "exit_code": 0,
+  "jobs": 942,
+  "leaf_seconds": 2.7,
+  "wrapper_seconds": 3.411,
+  "guards": 7,
+  "actual_printed_axioms": {
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.closed_let_collision": [],
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.no_left_inverse": [],
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.contextWithValuesEquiv": [],
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.erasure_eq_type_projection": [
+      "Quot.sound"
+    ]
+  },
+  "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/attempt-02.log",
+  "raw_log_sha256": "ce591c3d5080cf69f5ba45e79680e5de7f2a875b0073068c4781bbeebce8173b",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+    "PhysProof/Foundations/Metatheory/VExpr.lean": "28d70c49f9cdbb2db4fa87ed79f27a9a05724962e2dbe80e513eb074e152e768",
+    "PhysProof/Foundations/Metatheory/Soundness.lean": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a"
+  },
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "olean_sha256": "6b7b561934f1ecb3c698cf867f0342c43a6186106bf93382dc2fceccffdb18d1",
+  "prior_source_config_paths_unchanged": 981,
+  "honesty_sha256": "16ba8f7a44ae904fa4b2b8b078769cc958927af2d11c10f67d01405d0c887d8d",
+  "five_scoped_scans_zero_findings": true,
+  "own_warnings": 0,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "grade": "Incremental targeted wrapper with private source-matched dependency artifacts. Not a full-project build, independent replay, integration or publication.",
+  "limitations": [
+    "Closed raw syntax is not a well-typed counterexample. No local IsDefEq or opaque agreement premise is proved/refuted.",
+    "Noninjective type erasure does not rule out semantics-preserving translation with substitution/environment evidence.",
+    "The richer context equivalence retains syntax only; it establishes no well-formedness, typechecking, upstream correspondence or soundness theorem.",
+    "Original metatheory declarations and all foreign-owned files unchanged."
+  ]
+}

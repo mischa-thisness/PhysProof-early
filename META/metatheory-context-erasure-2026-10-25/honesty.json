@@ -1,0 +1,134 @@
+{
+  "conditional-form": {
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/conditional-form.json",
+    "raw_sha256": "76954aeef879a680833e58033c2443fb87157fde09ba747c5e2d66ff56246029",
+    "result": {
+      "generated": "2026-10-25T17:11:34.298540+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 10,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "axiom-discharge": {
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/axiom-discharge.json",
+    "raw_sha256": "2a83857af2a8863cc7ae61a207a95f3b06a457f878ad49667b22b93a72f2437e",
+    "result": {
+      "generated": "2026-10-25T17:11:34.298880+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "exfalso-vacuous": {
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/exfalso-vacuous.json",
+    "raw_sha256": "92b05fb00db8c08125773f82df1ba7ff2b728358e5f44571c0be54266393a6a8",
+    "result": {
+      "generated": "2026-10-25T17:11:34.296143+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "unused-hypothesis": {
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/unused-hypothesis.json",
+    "raw_sha256": "5a1e8f5a4c7e0633d06ebd6ed71e6c12e6fa0fd58edffbf40b8d64ca9aceb042",
+    "result": {
+      "generated": "2026-10-25T17:11:34.298910+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "stderr": ""
+  },
+  "construction-tautology": {
+    "command": [
+      "python3",
+      "scripts/detect-construction-tautology.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/construction-tautology.json",
+    "raw_sha256": "d6e868808ae230b4de54fb17f504536cecdc0a2b9876274a513491787845335c",
+    "result": {
+      "generated": "2026-10-25T17:11:34.311058+00:00",
+      "root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/metatheory-context/scan-input",
+      "undisclosed": [],
+      "disclosed": [],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 11,
+        "definitional_closures": 2,
+        "excluded_unfolding_lemma": 0,
+        "excluded_interface_lemma": 0,
+        "excluded_numeric_or_nonlocal": 2,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {
+          "term-rfl": 2
+        },
+        "interface_lemma_examples": [],
+        "undisclosed_count": 0,
+        "disclosed_count": 0,
+        "total_findings": 0,
+        "disclosed_ratio": null,
+        "undisclosed_high": 0,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": []
+      }
+    },
+    "stderr": ""
+  },
+  "source_sha256": "a2c4c50b56e9f8dd09ddc4e08511ffdf1852e194897aca13d3bc3908d065723b"
+}
