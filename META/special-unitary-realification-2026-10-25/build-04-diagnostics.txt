@@ -1,0 +1,44 @@
+✖ [8275/8275] Building PhysProof.Algebra.LieGroup.SpecialUnitaryRealification (23s)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:51:0: LinearMap.restrictScalarsₗ : (R : Type u_1) →
+  (S : Type u_2) →
+    (M : Type u_3) →
+      (N : Type u_4) →
+        [inst : Semiring R] →
+          [inst_1 : Semiring S] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid N] →
+                [inst_4 : Module R M] →
+                  [inst_5 : Module R N] →
+                    [inst_6 : Module S M] →
+                      [inst_7 : Module S N] →
+                        [LinearMap.CompatibleSMul M N R S] →
+                          (R₁ : Type u_5) →
+                            [inst_9 : Semiring R₁] →
+                              [inst_10 : Module R₁ N] →
+                                [inst_11 : SMulCommClass S R₁ N] →
+                                  [inst_12 : SMulCommClass R R₁ N] → (M →ₗ[S] N) →ₗ[R₁] M →ₗ[R] N
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:111:2: 'change' tactic failed, pattern
+  LinearMap.det (↑(realCoordinates n).toLinearEquiv ∘ₗ ↑ℝ (toEuclideanLin A) ∘ₗ ↑(realCoordinates n).symm) = ?m.168
+is not definitionally equal to target
+  LinearMap.det ((toLpLin 2 2) ((realMatrix n) A)) = (Algebra.norm ℝ) A.det
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:174:0: PhysProof.SpecialUnitaryRealification.realCoordinates (n : ℕ) : CVec n ≃ₗᵢ[ℝ] RVec n
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:175:0: PhysProof.SpecialUnitaryRealification.realification (n : ℕ) : SU n →* SpecialOrthogonalGroup (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:176:0: PhysProof.SpecialUnitaryRealification.realification_action {n : ℕ} (U : SU n) (z : CVec n) :
+  (toEuclideanLin ↑((realification n) U)) ((realCoordinates n) z) = (realCoordinates n) ((toEuclideanLin ↑U) z)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:180:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realMatrix_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:181:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:182:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:183:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:184:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:186:0: 'PhysProof.SpecialUnitaryRealification.realification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:187:0: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:188:0: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
