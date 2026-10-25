@@ -1,0 +1,992 @@
+{
+  "at": "2026-10-25T18:06:37.219091+00:00",
+  "head": "a7c278b772087641a079e6e95e215075843a5c41",
+  "source_objects": {
+    "PhysProof": "d48f71dcb32f785921f8e40ffe74cccd43fd6e56",
+    "PhysProof.lean": "4837ccfe20f9882c79a48e4c895e199072132bbc",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "result": "pass",
+  "modules": 980,
+  "full_jobs": 9299,
+  "strict_guards": 223,
+  "printed_closures": 81,
+  "all_printed_closures_standard_only": true,
+  "original_axioms": 103,
+  "all_original_axiom_source_files_unchanged": true,
+  "original_statements": "All978 preexisting modules preserved byte-for-byte; two new boundary leaves and root imports only.",
+  "new_modules": [
+    {
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+      "sha256": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+      "strict_guards": [
+        "toSpecialOrthogonal_kernel_finite",
+        "toSpecialOrthogonal_isQuotientCoveringMap",
+        "toSpecialOrthogonal_isCoveringMap",
+        "toSpecialOrthogonal_minusOne",
+        "toSpecialOrthogonal_fiber_set",
+        "spin_sign_lifts_distinct",
+        "toSpecialOrthogonal_fiber_ncard",
+        "toSpecialOrthogonal_two_sheeted",
+        "toSpecialOrthogonal_zero_fiber_set",
+        "toSpecialOrthogonal_zero_fiber_ncard",
+        "toSpecialOrthogonal_zero_one_sheeted",
+        "spin_one_covering_disconnected_control",
+        "spin_two_covering_halfTurn_control",
+        "spin10_two_sheeted_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.EuclideanSpin.toSpecialOrthogonal_isQuotientCoveringMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.EuclideanSpin.spin_one_covering_disconnected_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.EuclideanSpin.spin10_two_sheeted_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+      "sha256": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+      "strict_guards": [
+        "locPathConnected_prod",
+        "locPathConnected_of_open_cover",
+        "northBase_locPathConnected",
+        "southBase_locPathConnected",
+        "locPathConnected_succ",
+        "locPathConnected",
+        "openPathConnectedNeighborhood",
+        "rank_zero_control",
+        "rank_one_control",
+        "su5_nonidentity_neighborhood_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.SpecialUnitaryLocPathConnected.locPathConnected",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryLocPathConnected.openPathConnectedNeighborhood",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryLocPathConnected.su5_nonidentity_neighborhood_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+      "sha256": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+      "strict_guards": [
+        "realCoordinates",
+        "realCoordinates_apply",
+        "realMatrix_det",
+        "realification",
+        "realification_action",
+        "realification_injective",
+        "continuous_realification",
+        "realification_zero_control",
+        "realification_one_control",
+        "su5Phase",
+        "su5Phase_complex_action",
+        "su5Phase_real_action",
+        "su5Phase_nonidentity",
+        "su5HalfTurn_matrix",
+        "su5HalfTurn_real_action",
+        "su5HalfTurn_nonidentity"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.SpecialUnitaryRealification.realMatrix_det",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryRealification.realification",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryRealification.realification_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryRealification.continuous_realification",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+      "sha256": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+      "strict_guards": [
+        "native_simplyConnected",
+        "existsUnique_pointedLift",
+        "pointedLift",
+        "pointedLift_mul",
+        "spinLift",
+        "spinLift_projection",
+        "continuous_spinLift",
+        "spinLift_injective",
+        "spinLift_unique",
+        "spinLift_vectorAction",
+        "rank_zero_control",
+        "rank_one_control",
+        "minusOne_not_mem_range",
+        "su5_phase_nonidentity",
+        "su5_phase_vectorAction",
+        "su5_halfTurn_nonidentity",
+        "su5_halfTurn_vectorAction",
+        "su5_sign_kernel_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.SpecialUnitarySpinLift.spinLift",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitarySpinLift.spinLift_injective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitarySpinLift.continuous_spinLift",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitarySpinLift.spinLift_vectorAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitarySpinLift.su5_sign_kernel_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.SpecialUnitarySpinLift.su5_phase_vectorAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+      "sha256": "a2c4c50b56e9f8dd09ddc4e08511ffdf1852e194897aca13d3bc3908d065723b",
+      "strict_guards": [
+        "closed_let_collision",
+        "erase_lambdaContext",
+        "erasure_surjective",
+        "erasure_not_injective",
+        "no_left_inverse",
+        "contextWithValuesEquiv",
+        "erasure_eq_type_projection"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.closed_let_collision",
+          "axioms": []
+        },
+        {
+          "name": "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.no_left_inverse",
+          "axioms": []
+        },
+        {
+          "name": "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.contextWithValuesEquiv",
+          "axioms": []
+        },
+        {
+          "name": "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.erasure_eq_type_projection",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "sha256": "e6acbd11a53314c50d0c32e72d5f26dbd961bdb23628592c82c0042a88fd824f",
+      "strict_guards": [
+        "centeredSquare_integrable",
+        "integral_centeredSquare",
+        "bounded_count_memLp_two",
+        "bounded_count_variance",
+        "distinct_count_memLp_two",
+        "distinct_count_variance",
+        "densityError_square_integrable",
+        "densityError_secondMoment",
+        "relativeError_square_integrable",
+        "relativeError_secondMoment",
+        "density_error_bound",
+        "relative_error_bound",
+        "distinct_density_error_bound",
+        "distinct_relative_error_bound",
+        "density_error_tendsto",
+        "relative_error_tendsto",
+        "growingCube_mono",
+        "growingCube_exhaustive",
+        "growingCube_volume",
+        "growingCube_volume_tendsto",
+        "growingCube_density_tendsto",
+        "growingCube_relative_tendsto",
+        "growingCube_distinct_density_tendsto",
+        "bounded_zero_probability",
+        "positive_cube_fluctuation",
+        "null_window_count",
+        "nonempty_null_control",
+        "zero_density_control",
+        "zero_relative_boundary"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.bounded_count_variance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.distinct_count_variance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.density_error_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.distinct_relative_error_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.growingCube_exhaustive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.growingCube_volume_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.growingCube_distinct_density_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.positive_cube_fluctuation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.nonempty_null_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.zero_density_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiCountConcentration.zero_relative_boundary",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+      "sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+      "strict_guards": [
+        "cubeDensityCertificate_measurable",
+        "cube_reciprocal_fourth_summable",
+        "cube_error_probabilities_summable",
+        "cube_error_measure_sum_ne_top",
+        "samplingLaw_ae_cube_error_eventually",
+        "samplingLaw_ae_cubeDensityCertificate",
+        "CubeDensityCertificate.all_tail",
+        "samplingLaw_ae_cube_all_tail",
+        "samplingLaw_ae_cube_density_limit",
+        "samplingLaw_ae_cube_relative_limit",
+        "samplingLaw_ae_cube_relative_error_limit",
+        "positive_fluctuation_with_certificate",
+        "zero_density_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.cubeDensityCertificate_measurable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.cube_error_probabilities_summable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cubeDensityCertificate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_all_tail",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_relative_error_limit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.positive_fluctuation_with_certificate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiDensityStrongLaw.zero_density_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+      "sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+      "strict_guards": [
+        "no_volumeFaithfulEmbedding_of_singleton_zero",
+        "legacyMinkowski",
+        "legacyMinkowski_singleton",
+        "legacyMinkowski_unitCube",
+        "legacyMinkowski_not_zeroVolume",
+        "legacyMinkowski_no_volumeFaithfulEmbedding",
+        "minkowski_volume_univ",
+        "legacyMinkowski_univ_projection",
+        "retainedOrderEmbedding",
+        "samplingLaw_ae_no_volumeFaithfulEmbedding",
+        "emptyVolumeEmbedding",
+        "oneEventOrderEmbedding",
+        "one_event_boundary",
+        "emptyEventVolumeEmbedding",
+        "zero_density_volumeEmbedding"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.PoissonMinkowskiEmbeddingBoundary.no_volumeFaithfulEmbedding_of_singleton_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiEmbeddingBoundary.samplingLaw_ae_no_volumeFaithfulEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiEmbeddingBoundary.one_event_boundary",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiEmbeddingBoundary.emptyEventVolumeEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.PoissonMinkowskiEmbeddingBoundary.zero_density_volumeEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean",
+      "sha256": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+      "strict_guards": [
+        "secondQuantization_iteratedSegalField",
+        "secondQuantization_segalUnitaryGroup_local",
+        "secondQuantization_segalUnitaryGroup",
+        "secondQuantizationEquiv",
+        "secondQuantizationEquiv_conj_segalUnitaryGroup",
+        "secondQuantizationEquiv_generators",
+        "segalLocalAlgebra_covariance",
+        "quarterTurn_covariance_control",
+        "poincareOneParticleEquiv",
+        "poincareFockEquiv",
+        "poincareFockEquiv_apply",
+        "poincarePositionEquiv",
+        "poincareRegion",
+        "poincareActTestFn_eq_inverse",
+        "support_poincareActTestFn",
+        "localizedOneParticle_poincare",
+        "covariance",
+        "translated_origin_control",
+        "nonzero_transformed_mode_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalLocalAlgebra_covariance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.quarterTurn_covariance_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.FreeScalarLocalAlgebras.localizedOneParticle_poincare",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.FreeScalarLocalAlgebras.covariance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.FreeScalarLocalAlgebras.nonzero_transformed_mode_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean",
+      "sha256": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+      "strict_guards": [
+        "segalUnitaryGroup_star",
+        "segalUnitaryGenerators",
+        "segalLocalAlgebra",
+        "segalLocalAlgebra_carrier",
+        "segalLocalAlgebra_closed",
+        "segalUnitaryGenerators_star",
+        "segalLocalAlgebra_generator_mem",
+        "segalLocalAlgebra_mono",
+        "segalLocalAlgebra_commute",
+        "segalField_vacuum_inner_zero",
+        "segalUnitaryGroup_offDiagonal_control",
+        "segalUnitaryGroup_nonscalar_control",
+        "segalLocalAlgebra_has_nonscalar",
+        "segalGeneratorSpectralMeasureB",
+        "segalGeneratorSpectralMeasureB_pvm",
+        "segalSpectralPVMB_commute",
+        "localizedOneParticle",
+        "algebra",
+        "generator_mem",
+        "isotony",
+        "locality",
+        "univ_has_nonscalar"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.BoseFockSpace.segalLocalAlgebra_commute",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_nonscalar_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalSpectralPVMB_commute",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.FreeScalarLocalAlgebras.locality",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.FreeScalarLocalAlgebras.univ_has_nonscalar",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean",
+      "sha256": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+      "strict_guards": [
+        "segalClosureAnalyticOrbit",
+        "segalClosureAnalyticOrbit_seq",
+        "segalClosureAnalyticOrbit_radius",
+        "segalClosureAnalyticOrbit_ode",
+        "segalUnitaryGroup_eq_expOrbit",
+        "segalUnitaryGroup_hasSum",
+        "segalUnitaryGroup_zero_hasSum",
+        "segalUnitaryGroup_moves_vacuum_local",
+        "segalUnitaryGroup_vacuum_series_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
+      "sha256": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+      "strict_guards": [
+        "iteratedSegalField_mem",
+        "iteratedSegalField_shift",
+        "iteratedSegalField_symmetric",
+        "segalField_iterated_comm",
+        "iteratedSegalField_mixed_inner",
+        "segalUnitaryGroup_series_norm_summable",
+        "segalUnitaryGroup_mixed_inner_local",
+        "segalUnitaryGroup_commute_local",
+        "segalUnitaryGroup_iterate",
+        "segalUnitaryGroup_commute_of_inner_eq",
+        "segalUnitaryGroup_commute",
+        "segalUnitaryGroup_zero_commute",
+        "segalUnitaryGroup_orthogonal_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.BoseFockSpace.iteratedSegalField_mixed_inner",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_commute",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+      "sha256": "602bfe8c2504abfdfa32bc6564dab7e0d795b805d22c4368e6807369f7c3ebc3",
+      "strict_guards": [
+        "kernelMismatch",
+        "mismatch_maps_to_one_PS",
+        "mismatch_SU5_matrix",
+        "mismatch_not_one_SU5",
+        "mismatch_ne_one",
+        "kernel_not_contained",
+        "no_injective_commuting_square",
+        "no_spin10_injective_square",
+        "identity_leg_control",
+        "trivial_square_control"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.GUTEmbeddingKernelBoundary.mismatch_maps_to_one_PS",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.GUTEmbeddingKernelBoundary.mismatch_not_one_SU5",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.GUTEmbeddingKernelBoundary.no_injective_commuting_square",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.GUTEmbeddingKernelBoundary.no_spin10_injective_square",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+      "strict_guards": [
+        "parity_pair12",
+        "parity_pair13",
+        "parity_pair23",
+        "parity_not_product",
+        "joint_blocks",
+        "joint_traceDistance_pos",
+        "record_readout",
+        "zero_readout",
+        "records_orthogonal",
+        "parity_entropy",
+        "record_entropy",
+        "conditional_pairs",
+        "joint_pair12",
+        "joint_pair13",
+        "joint_pair23",
+        "reference_product",
+        "conditional_singles",
+        "local_readout",
+        "joint_single",
+        "system_entropy",
+        "joint_entropy",
+        "single_mutualInfo",
+        "triple_entropy_gap",
+        "joint_singles",
+        "all_single_mutualInfo",
+        "conditional_total_correlation",
+        "conditional_pair_products",
+        "conditional_total_correlation_pos"
+      ],
+      "printed_closures": [
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.parity_not_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_traceDistance_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.parity_entropy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.record_readout",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_pair_products",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.reference_product",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_singles",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.all_single_mutualInfo",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_total_correlation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_total_correlation_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Full private wrapper with reused dependency artifacts; canonical980 build and publication pending. No original assumption retired."
+}
