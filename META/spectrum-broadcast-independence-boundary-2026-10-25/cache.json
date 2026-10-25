@@ -1,0 +1,25 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/poisson-minkowski-density-strong-law/PhysProof",
+  "donor_commit": "997fb7af0e054973678afa77431043f99cf1f2cf",
+  "exact_shared_source_config_paths": 2248,
+  "differing_paths_removed_from_private_cache": [
+    "PhysProof.lean",
+    "PhysProof/Physics/GUT/Spin10Model.lean"
+  ],
+  "method": "cp -a --reflink=always, distinct writable inodes",
+  "examples": [
+    {
+      "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+      "donor_inode": 210682077,
+      "private_inode": 211524809,
+      "sha256": "484c53b71d99369712da3e73947b354751b4b3d4819aa06c8ca840c166f1b425"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/Finite/MState.olean",
+      "donor_inode": 210584165,
+      "private_inode": 211426889,
+      "sha256": "cf0961e66f12dda8e3e08b2e94aa63f1328817f686922bb7dcd2a0820ac059bc"
+    }
+  ],
+  "clean_replay": false
+}
