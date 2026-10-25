@@ -1,0 +1,18 @@
+ℹ [8351/8351] Built PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness (4.0s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean:30:0: operator : (m : ℝ) → (hm : 0 < m) → CPTOperator (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean:123:0: exists_operational_witness : ∀ (m : ℝ) (hm : 0 < m),
+  ∃ Θ,
+    Θ = operator m hm ∧
+      Θ.toFun (vacuum (OneParticleSpace m hm)) = vacuum (OneParticleSpace m hm) ∧
+        (∀ (x : ScalarFockSpace m hm), Θ.toFun x ∈ scalarFPDomain m hm ↔ x ∈ scalarFPDomain m hm) ∧
+          (∀ (f : SchwartzSpace4),
+              ∀ x ∈ scalarFPDomain m hm,
+                Θ.toFun (segalFieldFn m hm f x) = segalFieldFn m hm (PauliJordan.reflect f) (Θ.toFun x)) ∧
+            (∀ (g : PoincareCover) (x : ScalarFockSpace m hm),
+                Θ.toFun ((FockAntiunitary.poincare m hm g) x) =
+                  (FockAntiunitary.poincare m hm (-g.1, g.2)) (Θ.toFun x)) ∧
+              ∀ (x : ScalarFockSpace m hm), Continuous fun g ↦ (FockAntiunitary.poincare m hm g) x
+info: PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean:124:0: 'PhysProof.FreeScalarCPT.operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean:125:0: 'PhysProof.FreeScalarCPT.exists_operational_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean:126:0: 'PhysProof.FreeScalarCPT.moved_boost_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8351 jobs).
