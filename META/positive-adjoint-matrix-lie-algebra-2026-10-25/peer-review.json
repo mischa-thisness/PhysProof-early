@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root/triage_other",
+  "independent_evidence_auditor": "Codex /root/triage_other/quantum_entropy_support_audit",
+  "reviewed_at_utc": "2026-10-25T22:12:06.866597+00:00",
+  "verdict": "PASS",
+  "changes_requested": [],
+  "evidence_grade": "Independent full-source mathematical and pinned API review plus filesystem/hash, baseline, raw-log, guard and receipt-consistency review. No independent build or kernel replay.",
+  "worker_task": "positive-adjoint-matrix-lie-algebra-2026-10-25",
+  "worker_session": 1023,
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/positive-adjoint-matrix-lie-algebra-2026-10-25",
+  "base_commit": "a245de3fabb55959e894299680ff36212c011d95",
+  "observed_head": "a245de3fabb55959e894299680ff36212c011d95",
+  "observed_status": [
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-01.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-01.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-02.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-02.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-03.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-03.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-04.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-04.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-05.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-05.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-06.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-06.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-07.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-07.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-08.lean",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-08.log.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/axioms.txt",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/baseline.json.gz",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/diagnostics.txt",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/outcome.json",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/report.md",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/scans.json",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/session-record-check.json",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/setup.json",
+    "A  META/positive-adjoint-matrix-lie-algebra-2026-10-25/validation.json",
+    "A  PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean"
+  ],
+  "fixed_submission_status": "Observed HEAD remains signed base; 26 owned additions staged. No signed successor submission was observed. Future fixed commit must be bound to these exact files.",
+  "identities": {
+    "source": {
+      "path": "/home/mischa/projects/PhysProof-worktrees/positive-adjoint-matrix-lie-algebra-2026-10-25/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "sha256": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+      "lines": 301
+    },
+    "worker_validation": {
+      "path": "/home/mischa/projects/PhysProof-worktrees/positive-adjoint-matrix-lie-algebra-2026-10-25/META/positive-adjoint-matrix-lie-algebra-2026-10-25/validation.json",
+      "sha256": "71527e1d9c5bcb0e1f7a81df7f5488106f0a2618d802e1bac2551ba0e2198076"
+    },
+    "final_raw_log": {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/positive-adjoint/attempt-08.log",
+      "sha256": "e993601591a8dbe35afbe5baa89eb37f9aa91db6ba63a42c86729c6c4a48b7ef"
+    }
+  },
+  "owned_staged_file_sha256": {
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-01.lean": "c228f0e43f2090f67919009ed740474d6cfe8b5e0cbb258829b6932fb2fd50ac",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-01.log.gz": "36bf150110557c53f2d04f135bb0ecc1575ae81ab367cda9c154e2443683a650",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-02.lean": "7e1ce80839b981930f0691b16f72cf3d1c664ebe87460c45ffc3aa8706007669",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-02.log.gz": "8d1a9546e5867e2d6d1d7f14deea10082e16f11e3d020f744b3366cde95ad530",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-03.lean": "94c9a807363ac62fbc552227987fa3290bbcf51a0e9b1f4eee19f13ed25fe138",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-03.log.gz": "7ba92964497e7d6666ae8b1036cb5281d686d53cc5eb8de2c0c806403bf06c61",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-04.lean": "89da72104a0e92a7ac99581b15882256232842266c2c122402c7787248a7b900",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-04.log.gz": "f0dfdeb3de4160a1a9dad3f7e65277cb79f0e43deeba05e0fc0ebea59b0e9de2",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-05.lean": "b6498bb458a26960f6809742ec55c832f1519303bd4cc9b4d4d6acb624df37bf",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-05.log.gz": "6317b7d5d38ddee4ee9069f11fbc5f55e538d6240ae02b68c196cd0f3ebdb3b2",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-06.lean": "4bb6c88a2df16a608be9fb10d326d398d170af6f9e72e8ffbbb31668179111ad",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-06.log.gz": "508db484df1c9391f13af6c7bb909448a614661e2bd7a1c0630f3688a441499e",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-07.lean": "8078ada2dedaab6bc0ba8dec39d6c7a72ffddff4c6ae3eeeea91b08c522ab3eb",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-07.log.gz": "570f39f1cc8ee821adeae20df4ab459197714894398422cd6efc541318ef7465",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-08.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/attempts/attempt-08.log.gz": "9688e7aa1e1d83b1e96356b65b80495015b3b6962f38d7d037fd1c103ab9df31",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/axioms.txt": "055f05929e90ed1e5907ae9332da55e49d15ae10ca78ba040eb235024338fe5c",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/baseline.json.gz": "38ee14ba7d5eaffaee5e9c07c529ad62b1070788d8979e93bd63612e90eb25a8",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/diagnostics.txt": "06a3f5bcf3797e9ec72fa1eab6110fc058c383735bc48853a9d133bdfba60561",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/outcome.json": "9e8d612117a4027c1c23c76aefa486c9e9c34fe3136724cca7f811179d0bda13",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/report.md": "b8506752766b00e776b860452cb3248bc580ad66f76618ea0ec20b82317aa6c0",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/scans.json": "89f7419e472a70eff68ffc3d53b56b3f21076b450e26b6800eef385e9b571821",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/session-record-check.json": "fd35f6d1c194b3268e73a0af88fd00370b52fe1414e4a3d720ff669aa8c51915",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/setup.json": "9509937bc1eaf883419ea3732edc98a222061bad4f9dbc038bef2b0ebb6c03a2",
+    "META/positive-adjoint-matrix-lie-algebra-2026-10-25/validation.json": "71527e1d9c5bcb0e1f7a81df7f5488106f0a2618d802e1bac2551ba0e2198076",
+    "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70"
+  },
+  "mathematical_findings": [
+    "The actual Gram adjoint is Q inverse times transpose(A) times Q. Positive definiteness earns symmetry and nonsingularity of Q and its inverse; no inverse-existence premise is hidden.",
+    "The two-sided pairing tr(Q inverse * transpose(A) * Q * B) is exactly vec(A) dot ((Q inverse kronecker Q) mulVec vec(B)). This uses the pinned column-vectorization orientation and trace cyclicity.",
+    "PosDef.inv and PosDef.kronecker earn positivity of the complete two-sided quadratic form on every nonzero matrix. The proof does not substitute a one-sided weighted form.",
+    "The pairing is symmetric, bilinear and definite. The restricted InnerProductSpace.Core and derived norm/inner-product instances are local; no global norm or topology is overwritten.",
+    "Trace cyclicity and the genuine Gram adjoint give H([A,X],Y)=H(X,[adjoint(A),Y]). Adjoint stability is an explicit membership hypothesis used to define J inside L.",
+    "For an orthonormal basis b, K(JA,A)=sum_i H([A,b_i],[A,b_i]) via actual ad(JA) composed with ad(A). The Killing-complement membership order K(y,A)=0 is used correctly at y=JA.",
+    "A zero sum of nonnegative squared bracket lengths makes ad(A) vanish on every basis vector and hence everywhere. The pinned ad-kernel identities identify this with the actual center. A central element gives the reverse inclusion directly.",
+    "The proved equality is LieIdeal.killingCompl real L top = LieAlgebra.center real L. This is the Killing-form radical, not the solvable radical.",
+    "Only the explicit zero-center premise turns the equality into IsKilling, nondegeneracy and IsSemisimple. The pinned instance requires finite dimension over a field, not algebraic closure or triangularizability.",
+    "The positive control is the actual trace-zero 2-by-2 real matrix Lie algebra. Commuting with the explicit raising and lowering matrices, plus trace zero, proves center zero. Transpose stability is earned and the raising matrix proves nontriviality.",
+    "The negative control is the actual full 2-by-2 real matrix algebra. H(I,I)=2 but ad(I)=0 and I is nonzero, contradicting Killing-form nondegeneracy. Thus positivity alone does not erase the center premise."
+  ],
+  "load_bearing_api_review": [
+    "Matrix.PosDef.inv, PosDef.kronecker and dotProduct_mulVec_pos",
+    "Matrix.kronecker_mulVec_vec, vec_dotProduct_vec, vec_eq_zero_iff and trace cyclicity",
+    "InnerProductSpace.Core.toNormedAddCommGroup and InnerProductSpace.ofCore",
+    "LinearMap.trace_eq_sum_inner",
+    "killingForm_apply_apply and LieIdeal.mem_killingCompl",
+    "LieAlgebra.ad_ker_eq_self_module_ker and self_module_ker_eq_center",
+    "LieAlgebra.IsKilling, killingForm_nondegenerate and instSemisimple",
+    "LieAlgebra.InvariantForm.isSemisimple_of_nondegenerate and actual IsSemisimple definition",
+    "LieAlgebra.SpecialLinear.sl actual trace-zero definition"
+  ],
+  "worker_input_sha256": {
+    "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    ".lake/packages/mathlib/Mathlib/Analysis/Matrix/Order.lean": "7b0ad19c8e2bbd4da336c20d0fae9049d2367e149cef39caea1ef19cd4883e1a",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean": "74c8ae228e460c007d34cfd2e3fc37403d9edf0d9fc3b3a30ec5cba721701685",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Vec.lean": "e7c7dae41228ffde923659855f68e1b09d2faae5465d573d69633c6bd0ee0869",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean": "8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Trace.lean": "38648b77a91dd9fd2881aa277fe93dc33b4c016a07fb7c17d2f8ed3d69731d2c",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Defs.lean": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Killing.lean": "aafc1dc53a4a92d11fc926ad64f1e25e57236ca6c810bbb6bf6339e869516e47",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/TraceForm.lean": "d491d3d7121c7691653ec1750c8bd97fa6dc2e00c4e70ba8e37c121cd48bffb0",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Abelian.lean": "e14ddedb1bc808b954588f31d0bed79458dbd3f5119e7bedfb16971dca025fd1",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Classical.lean": "3f7f9d8944e51ef4f005210f99a97e689f39329ff10713f2962e75f59216f5e9"
+  },
+  "additional_reviewed_api_sha256": {
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/InvariantForm.lean": "e24b73acfc7ac055405a3efa10813096ff5d7cc495d0af032108302b7b2f5d73",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Semisimple/Defs.lean": "091fc013a5f5ded09b028d432d12bace55482d688069cb462f4db85abc72369f"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.olean": "357bb66b6c094d0aeac47aa8dd0cc7bab2b31392a3636c3c753f139ad5d722a0",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.ilean": "ddadcf80433bd71837e28d505d34126b65c9e2fd6e3ddf53b36ea3d9cc1c3f37",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.c": "2468eb635bd8537bfffca36e452cf9fbd057006b942a61c9e9f8b4df69039dce",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.setup.json": "6b1f7e73c6b010cc01be2e0c1dbd017b4aa3c5b6c2109601f9f5a799f0d0de80"
+  },
+  "preservation": {
+    "existing_tracked_lean_files": 2331,
+    "changed": [],
+    "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/positive-adjoint/baseline.json",
+    "baseline_sha256": "5c8238f15a9a8964424b3d8e200998242ede075c395e0fe62f40efe83a645180",
+    "tracked_baseline_gzip": "META/positive-adjoint-matrix-lie-algebra-2026-10-25/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "38ee14ba7d5eaffaee5e9c07c529ad62b1070788d8979e93bd63612e90eb25a8",
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "evidence_verification": {
+    "input_hashes_checked": 13,
+    "compiler_artifacts_checked": 4,
+    "config_and_guard_hash_entries_checked": 5,
+    "attempt_files_checked": 32,
+    "decompressed_logs_checked": 8,
+    "attempt_json_records_checked": 8,
+    "baseline_files_checked_against_current_and_git_blobs": 2335,
+    "baseline_lean_sources": 2331,
+    "baseline_build_configs": 4,
+    "dependency_revisions_locked_and_clean": 10,
+    "hash_mismatches": 0,
+    "public_declarations": 25,
+    "active_ordered_strict_guards": 25,
+    "private_helpers_covered_transitively": [
+      "slRaising",
+      "slLowering"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.PositiveAdjointMatrixLieAlgebra.killingCompl_eq_center": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.PositiveAdjointMatrixLieAlgebra.isSemisimple_of_center_eq_bot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo_positive_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.PositiveAdjointMatrixLieAlgebra.full_matrix_negative_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "guard_mechanics": "The pinned unchanged command resolves constants, invokes Lean.collectAxioms, and throws for every axiom except propext, Classical.choice and Quot.sound. Earlier failed logs demonstrate rejection of generated sorryAx dependencies.",
+    "final_jobs": 2716,
+    "final_leaf_seconds": 6.1,
+    "final_runner_seconds": 7.7734254479873925,
+    "final_warning_headers": 0,
+    "final_error_headers": 0,
+    "final_panics": 0,
+    "failed_attempts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "successful_attempts": [
+      8
+    ],
+    "final_source_contains_no_admission_trust_extension_or_set_option": true,
+    "scoped_scans": 8,
+    "scoped_scan_findings": 0
+  },
+  "limitations": [
+    "No reviewer builds, kernel replay, worker worktree writes, source claims, integration, lifecycle or publication occurred. Only this private review receipt was written.",
+    "Private incremental targeted validation with inherited dependencies is not a clean or independent kernel replay. The 13 receipt inputs are selected source inputs, not a claim to rehash every Mathlib import.",
+    "The compiler setup references 2700 imported modules and 10797 artifact paths, present and resolving inside the private worktree. The only PhysProof import is AssertPureKernel. It lists no plugins/dynamic libraries and retains the configured maxHeartbeats=500000.",
+    "Reflink-copy method and historical distinct-inode numbers are setup evidence. Review confirmed private nonsymlink paths and artifact resolution, but did not reproduce copying or a clean dependency build.",
+    "All eight attempts inherit affinity 20-21 before wrapper launch according to the retained runner and attempt records. LEAN_NUM_THREADS=2 alone is not an OS-thread cap. Runner has no wall-time timeout.",
+    "Attempts 01-07 failed with exit 1; 08 passed. Earlier failures concern bindings, namespaces, trace cyclic normalization, norm-instance compatibility and concrete finite-coordinate proofs. No interruption or heartbeat-limit failure was found.",
+    "The unchanged wrapper propagates Lake exit status through PIPESTATUS[0]; quiet mode does not suppress errors.",
+    "Scoped scans retain 19 missing headline anchors and registry_missing=true; zero findings are not repository-wide semantic coverage.",
+    "Session-record check reports Missing authored session capsule for 1023; canonical continuity remains with root.",
+    "Actual E8 center, application to E8, dimension, compact real form and compact group are separate tasks. No original axiom or source interface is changed.",
+    "This PASS binds frozen source/evidence hashes, not an unobserved future signed commit, push, registry submission, integration or public release."
+  ]
+}
