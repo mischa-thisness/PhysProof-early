@@ -1,0 +1,87 @@
+✖ [8275/8275] Building PhysProof.Algebra.LieGroup.SpecialUnitaryRealification (53s)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:44:8: failed to synthesize instance of type class
+  Semiring (CVec n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:51:2: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:65:2: Type mismatch
+  LinearIsometryEquiv.apply_symm_apply (realCoordinates n) v
+has type
+  (realCoordinates n) ((realCoordinates n).symm v) = v
+but is expected to have type
+  ((realCoordinates n) (LinearMap.id ((realCoordinates n).symm v))).ofLp i✝ = (LinearMap.id v).ofLp i✝
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:72:2: 'change' tactic failed, pattern
+  (toEuclideanLin ((realMatrix n) (A * B))) v =
+    (toEuclideanLin ((realMatrix n) A)) ((toEuclideanLin ((realMatrix n) B)) v)
+is not definitionally equal to target
+  ((toEuclideanLin ((realMatrix n) (A * B))) v).ofLp i✝ =
+    (((toLpLin 2 2) ((realMatrix n) A) ∘ₗ (toLpLin 2 2) ((realMatrix n) B)) v).ofLp i✝
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:82:2: Tactic `apply` failed: could not unify the conclusion of `LinearIsometryEquiv.injective (realCoordinates n)`
+  ?a₁ = ?a₂
+with the goal
+  ((toEuclideanLin A) z).ofLp i✝ = ((toEuclideanLin B) z).ofLp i✝
+
+Note: The full type of `LinearIsometryEquiv.injective (realCoordinates n)` is
+  Function.Injective ⇑(realCoordinates n)
+
+case a.h.h
+n : ℕ
+A B : Matrix (Fin n) (Fin n) ℂ
+h : (realMatrix n) A = (realMatrix n) B
+z : EuclideanSpace ℂ (Fin n)
+i✝ : Fin n
+⊢ ((toEuclideanLin A) z).ofLp i✝ = ((toEuclideanLin B) z).ofLp i✝
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:90:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LinearMap.det ?f
+in the target expression
+  ((realMatrix n) A).det = (Algebra.norm ℝ) A.det
+
+n : ℕ
+A : Matrix (Fin n) (Fin n) ℂ
+⊢ ((realMatrix n) A).det = (Algebra.norm ℝ) A.det
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:128:6: failed to synthesize instance of type class
+  LinearMap.CompatibleSMul (CVec n) (CVec n) ℝ ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:134:2: Type mismatch
+  SpecialOrthogonalReflections.matrixHom_orthogonal (realIsometry U)
+has type
+  (SpecialOrthogonalReflections.matrixHom (n * 2)) (realIsometry U) *
+      ((SpecialOrthogonalReflections.matrixHom (n * 2)) (realIsometry U))ᵀ =
+    1
+but is expected to have type
+  (realMatrix n) ↑U * ((realMatrix n) ↑U)ᵀ = 1
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:139:24: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  detMonoidHom ↑U
+in the target expression
+  (Algebra.norm ℝ) (↑U).det = 1
+
+n : ℕ
+U : SU n
+⊢ (Algebra.norm ℝ) (↑U).det = 1
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:153:8: declaration uses `sorry`
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:156:0: PhysProof.SpecialUnitaryRealification.realCoordinates (n : ℕ) : CVec n ≃ₗᵢ[ℝ] RVec n
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:157:0: PhysProof.SpecialUnitaryRealification.realification (n : ℕ) : SU n →* SpecialOrthogonalGroup (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:158:0: PhysProof.SpecialUnitaryRealification.realification_action {n : ℕ} (U : SU n) (z : CVec n) :
+  (toEuclideanLin ↑((realification n) U)) ((realCoordinates n) z) = (realCoordinates n) ((toEuclideanLin ↑U) z)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:162:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realMatrix_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:163:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:164:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:165:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:166:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:168:0: 'PhysProof.SpecialUnitaryRealification.realification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:169:0: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:170:0: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

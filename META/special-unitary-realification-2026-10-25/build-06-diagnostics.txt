@@ -1,0 +1,18 @@
+ℹ [8275/8275] Built PhysProof.Algebra.LieGroup.SpecialUnitaryRealification (18s)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:265:0: PhysProof.SpecialUnitaryRealification.realCoordinates (n : ℕ) : CVec n ≃ₗᵢ[ℝ] RVec n
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:266:0: PhysProof.SpecialUnitaryRealification.realification (n : ℕ) : SU n →* SpecialOrthogonalGroup (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:267:0: PhysProof.SpecialUnitaryRealification.realification_action {n : ℕ} (U : SU n) (z : CVec n) :
+  (toEuclideanLin ↑((realification n) U)) ((realCoordinates n) z) = (realCoordinates n) ((toEuclideanLin ↑U) z)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:286:0: 'PhysProof.SpecialUnitaryRealification.realMatrix_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:287:0: 'PhysProof.SpecialUnitaryRealification.realification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:288:0: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:289:0: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:290:0: 'PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:291:0: 'PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8275 jobs).
