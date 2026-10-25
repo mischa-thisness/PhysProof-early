@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "investigation": "euclidean-spin-block-inclusion-2026-10-25",
+  "agent": "Codex Spin block inclusion worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T18:43:32.417689+00:00",
+  "base": "625419bb00f01127e8f303a6502b30333a8bc33b",
+  "base_reason": "Explicit reviewed fixed isometric-embedding predecessor, needed for the actual faithful left and right Spin maps. All predecessor sources remain fixed.",
+  "dependencies": [
+    "euclidean-spin-isometric-embedding-2026-10-25"
+  ],
+  "branch": "codex/euclidean-spin-block-inclusion-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-block-inclusion/PhysProof",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+    "sha256": "d6f2d4c789c2a52bfed2e14d733b1b9fb769eb56311be36c2d88d7b34259278a",
+    "lines": 316
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2282,
+    "existing_PhysProof_lean_files": 969,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/baseline.json",
+    "baseline_sha256": "c72f1c37da3fd37024d2d48b241d63f50011c3cb4c5de3def8b906c22afca256",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean": "f600298f899b4b2d58ed5b2ee47e4f2f0d963400ef2fe8ad6c45b9f155709a9a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean": "2b58162e8e07af6b981611819ebc1c37e7a4f633470be52223e09b801d84e624",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean": "076a4fcdc3c9df17dce6238917c63da39f3819175c0581f555e732ecb75d543a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean": "f02a0cdf61a4dd07f97ba84dec20d25bcd2f52ef9247cff91d93633233d8d6d5",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinBlockInclusion",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Spin block inclusion worker",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin-block-inclusion-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    "cache": "Private writable reflink; distinct inode verified"
+  },
+  "setup_path": "META/euclidean-spin-block-inclusion-2026-10-25/setup.json",
+  "setup_sha256": "673a88acb42f1af683c63e0d817b53b7058373f7721d3eb0b18994416ab67ddf",
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.EuclideanSpinBlockInclusion",
+    "attempt": 3,
+    "exit_code": 0,
+    "jobs": 8282,
+    "leaf_seconds": "6.0s",
+    "pure_kernel_guards": [
+      "block_vectors_orthogonal",
+      "evenWord_commutes_iota",
+      "leftSpin_commutes_right_vector",
+      "rightSpin_commutes_left_vector",
+      "spin_block_images_commute",
+      "blockSpin",
+      "blockSpin_val",
+      "continuous_blockSpin",
+      "leftSpin_fixes_right",
+      "rightSpin_fixes_left",
+      "blockSpin_action_left",
+      "blockSpin_action_right",
+      "blockSpin_action",
+      "blockSpin_eq_one_iff",
+      "blockSpin_kernel_set",
+      "blockSpin_zero_left",
+      "blockSpin_zero_right",
+      "gut_block_sign_controls",
+      "gut_block_halfTurn_action",
+      "gut_block_halfTurn_ne_one",
+      "gut_block_kernel_control",
+      "block_odd_axes_not_commute"
+    ],
+    "complete_axiom_prints": [
+      "'PhysProof.EuclideanSpin.blockSpin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PhysProof.EuclideanSpin.blockSpin_action' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PhysProof.EuclideanSpin.blockSpin_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PhysProof.EuclideanSpin.block_odd_axes_not_commute' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "panic_occurrences": 0,
+    "leaf_warnings": [],
+    "inherited_warning_count": 184,
+    "attempts": [
+      {
+        "attempt": 1,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/build-01.source",
+        "source_sha256": "acdad7c445a1c9b53d8690def1f50ce5b5816cf023d5be37397c84c9ff503f25",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/build-01.log",
+        "log_sha256": "dbece29c4fa23525189c0c6562dbf6fbaf064858ccf8463f2ebd3e7bc7105f52",
+        "exit_code": 1,
+        "panic_occurrences": 0,
+        "outcome": "First direct construction: hom, commutation and full block action pure; scalar/subtype simplification, iff directions, numeric dimension matching and a too-strong domain lemma for odd control failed."
+      },
+      {
+        "attempt": 2,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/build-02.source",
+        "source_sha256": "39ab68ec1c5a429e9bdfdfabb9db202093ba46fbb020960e0c6878f579dd0ce3",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/build-02.log",
+        "log_sha256": "d70b7c995845a9cefde42b805eb27ba0f10411ce5e7ffec6654cf9074cc5d771",
+        "exit_code": 0,
+        "panic_occurrences": 0,
+        "outcome": "All endpoints and fifteen strict guards passed without warnings; direct real-module 2-smul argument correctly avoids any NoZeroDivisors assumption."
+      },
+      {
+        "attempt": 3,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/build-03.source",
+        "source_sha256": "d6f2d4c789c2a52bfed2e14d733b1b9fb769eb56311be36c2d88d7b34259278a",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-block-inclusion-state/build-03.log",
+        "log_sha256": "be7a830a99382554d41dc6da2fd2f3a6304404abf24232237f69c1dd96c80908",
+        "exit_code": 0,
+        "panic_occurrences": 0,
+        "outcome": "Final source adds explicit nonidentity half-turn and 6+4 kernel controls plus seven extra strict guards; all pass without warnings."
+      }
+    ],
+    "scans_path": "META/euclidean-spin-block-inclusion-2026-10-25/scans.json",
+    "scans_sha256": "b6fa90416765d0d8d5ae41c0903cc26ba2333f4ec22b799bee1876008666fa88",
+    "scanner_limits": "Single-file corpus; degenerate-witness registry absent and four external binder-head symbols skipped. No repository-wide scan claimed."
+  },
+  "boundaries": [
+    "No predecessor source, carrier, topology or axiom changed; no axiom retirement.",
+    "Actual Clifford block product, not a full Clifford tensor-product map; odd unit vectors explicitly fail commutation.",
+    "No SU4/Spin6 or SU2-product/Spin4 identification or full GUT commuting square claimed.",
+    "Targeted local validation only; independent replay, integration and publication are separate."
+  ]
+}
