@@ -1,0 +1,218 @@
+{
+  "at": "2026-10-25T19:54:33.757817+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "finite-quantum-record-nondisturbance-2026-10-25",
+  "head": "de60c25e34281acb40f5e667b2f4cfd3c1b550ea",
+  "base": "55290c610bb40beaf7b8827bd1b2c649acd611d1",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+  "source_sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+  "receipt_sha256": "595de5db9cd0ec8127377dda62e859377c3b2d4db08bd8ac4bb3b5805d9ba8fa",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/finite-quantum-record-nondisturbance-2026-10-25/cache.json",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/capsule.md",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/claim.json",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/honesty.json",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/imported-diagnostics.json",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/preserved-interface-audit.json",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/report.md",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/validation-output.txt",
+    "META/finite-quantum-record-nondisturbance-2026-10-25/validation.json",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean"
+  ],
+  "preserved_input_hashes_verified": 45,
+  "raw_attempts_verified": 7,
+  "jobs": 8312,
+  "log_sha256": "1a3e764c5d787d3545474a125dfc4ac98fe753f9ef4bf9ba698e01ee20f9da25",
+  "strict_guards": [
+    "MatrixMap.conj_isCompletelyPositive",
+    "MatrixMap.of_kraus_isCompletelyPositive",
+    "CPTPMap.of_kraus_CPTPMap",
+    "selectedProjection_mul_complement",
+    "selectedPOVM_projective",
+    "selectedPOVM_orthogonal",
+    "effectBranch",
+    "effectBranch_map",
+    "projective_kraus_normalized",
+    "ludersChannel",
+    "ludersChannel_map",
+    "effectBranch_trace",
+    "effectBranch_trace_bounds",
+    "selectedComplement_mul_state",
+    "selectedPOVM_mul_state",
+    "selectedBranch_record",
+    "selectedChannel_record",
+    "selectedPOVM_Born",
+    "mixedReadout",
+    "mixedChannel",
+    "three_mixed_nondisturbance_control",
+    "inactiveReadout",
+    "inactiveChannel",
+    "inactive_overlap_control",
+    "basisReadout_projective",
+    "basisChannel",
+    "basisChannel_xState",
+    "overlapping_active_control",
+    "CPTPMap.prod",
+    "cqState",
+    "localReadout",
+    "localReadout_record_product",
+    "cqState_nondisturbance",
+    "mixed_cq_control",
+    "inactive_cq_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedPOVM_projective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedPOVM_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.effectBranch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.ludersChannel",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.effectBranch_trace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedBranch_record",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedChannel_record",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.selectedPOVM_Born",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.three_mixed_nondisturbance_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactive_overlap_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.basisChannel_xState",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.overlapping_active_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.localReadout",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.cqState_nondisturbance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.mixed_cq_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumRecordNondisturbance.inactive_cq_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Read all447 lines. Selected support projectors plus complementary default effect are earned orthogonal star projections. Actual conjugation branches are CP, and projector idempotence plus POVM normalization earns a true CPTP Kraus channel. Explicit left/right support multiplication proves correct branch equals original density matrix and wrong branches zero, the full Born distribution and nonselective MState preservation. Actual positive trace-one cqState and CPTP identity-tensor-readout channel preserve the full joint state by linearity and explicit zero-weight cases. Mixed three-block controls, inactive duplicate preserved but read as active label, and actual destruction of x-state coherence by the basis channel exclude universal nondisturbance. No independence or SBS conclusion is inferred. Original opaque QD interfaces and axioms unchanged.",
+  "boundaries": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo warnings and five native compiler PANIC diagnostics are inherited replay output. No clean native dependency rebuild claimed.",
+    "All guarded declarations have standard-only transitive closures; new leaf has no warnings or PANIC diagnostics.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker.",
+    "The generic effectBranch is effect conjugation; it is a Luders branch here only because projectivity is earned. No generic square-root-POVM equivalence is assumed.",
+    "No multi-fragment conditional independence, SBS inference, arbitrary-joint-state nondisturbance, quantum discord/Holevo theorem, or original opaque-interface migration.",
+    "Original StrongQDImpliesApproxSBS and every foreign source unchanged; zero original axioms retired.",
+    "Source-preservation recheck of inherited103-row/45-file inventory is not a new mathematical all-axiom audit.",
+    "Raw wrapper replays 5 inherited native compiler PANIC diagnostics in QuantumInfo.Finite.CPTPMap.CPTP. The final new-leaf compilation has no PANIC and the named declarations have only standard axioms. This does not certify fresh dependency native compilation."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}
