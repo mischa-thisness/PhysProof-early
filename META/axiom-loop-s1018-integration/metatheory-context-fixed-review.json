@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-25T17:19:53.046037+00:00",
+  "reviewer": "Codex axiom loop integrator; implementation by this root, independent source review by triage_other",
+  "task": "metatheory-context-erasure-2026-10-25",
+  "head": "449a232364461d9f973ca0e171a0b21371dff488",
+  "base": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_paths": [
+    "META/metatheory-context-erasure-2026-10-25/attempts.json",
+    "META/metatheory-context-erasure-2026-10-25/cache.json",
+    "META/metatheory-context-erasure-2026-10-25/honesty.json",
+    "META/metatheory-context-erasure-2026-10-25/independent-review.json",
+    "META/metatheory-context-erasure-2026-10-25/report.md",
+    "META/metatheory-context-erasure-2026-10-25/validation-output.txt",
+    "META/metatheory-context-erasure-2026-10-25/validation.json",
+    "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean"
+  ],
+  "source_sha256": "a2c4c50b56e9f8dd09ddc4e08511ffdf1852e194897aca13d3bc3908d065723b",
+  "validation_sha256": "75f4b9f6f70f183379964b8be0442938e219304d51c68d54999917e438b9f550",
+  "independent_review_sha256": "dcd4b274eb0de2a6f24e5748d4c42611489d13d6d51dd3e8792df993b584ba9a",
+  "independent_review": "No blocking issue. Read all132lines plus actual VLocalDecl/VCtx/toVExprCtx definitions. Closed-syntax collision is not claimed well typed. No-left-inverse restricted to erased-type-only reconstruction; optional-value equivalence has actual two-sided inverse. Enriched semantic translation and opaque axioms remain separate.",
+  "jobs": 942,
+  "guards": 7,
+  "actual_printed_axioms": {
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.closed_let_collision": [],
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.no_left_inverse": [],
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.contextWithValuesEquiv": [],
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.erasure_eq_type_projection": [
+      "Quot.sound"
+    ]
+  },
+  "grade": "Incremental targeted wrapper with private source-matched dependency artifacts. Not a full-project build, independent replay, integration or publication.",
+  "axioms_removed": 0,
+  "limits": [
+    "Closed raw syntax is not a well-typed counterexample. No local IsDefEq or opaque agreement premise is proved/refuted.",
+    "Noninjective type erasure does not rule out semantics-preserving translation with substitution/environment evidence.",
+    "The richer context equivalence retains syntax only; it establishes no well-formedness, typechecking, upstream correspondence or soundness theorem.",
+    "Original metatheory declarations and all foreign-owned files unchanged."
+  ],
+  "frozen966_unchanged": true
+}
