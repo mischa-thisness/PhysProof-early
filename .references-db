@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T11:01:34.112852",
+  "generated": "2026-10-25T11:58:46.980541",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -16197,6 +16197,14 @@
         "svg": null
       }
     },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean": {
+      "plain": {
+        "text": "Counting points in a larger spacetime window gives a more reliable estimate of\nthe average density. The squared fluctuation is computed from the actual Poisson\nlaw, and the chance of a fixed relative error shrinks as the window grows.\nFinite windows still fluctuate, so this does not assert exact count-volume equality.\n\nlimit for every possible window or a general curved-spacetime reconstruction.",
+        "confidence": 97,
+        "breaks": "Convergence is in probability for fixed growing windows, not an almost-sure",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean": {
       "plain": {
         "text": "A finite spacetime box is filled using a random Poisson number of uniformly\nplaced events. Boosting every event gives exactly the law obtained by filling\nthe boosted box at the same density. The proof uses the real four-dimensional\nvolume, and the example boost changes the box's shape.\n\nconfiguration over all spacetime or prove that a finite box stays fixed under a boost.",
@@ -16205,11 +16213,27 @@
         "svg": null
       }
     },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean": {
+      "plain": {
+        "text": "One realization can fluctuate in a small window while its density settles down\nas the fixed observation cubes expand. The probability bounds are small enough\nthat repeated large errors cannot persist at any fixed positive tolerance.\n\nwindows from the observed points or reconstructing a general curved geometry.",
+        "confidence": 97,
+        "breaks": "The window sequence is fixed in advance. This does not justify selecting",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean": {
       "plain": {
         "text": "Counting distinct geometric events in a bounded region gives the same answer as\nthe random counting measure almost surely. Its average is density times the\nregion's four-volume. Repeated inputs can disagree, but occur with probability\nzero under the constructed law. A cloud can still have infinitely many events\nin total while every bounded region contains only finitely many.\n\nmodel. It does not identify the legacy finite sprinkling interface or use natural\ncardinality as a meaningful count of an infinite set.",
         "confidence": 95,
         "breaks": "The expectation is for measurable bounded regions in this actual Minkowski",
+        "svg": null
+      }
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean": {
+      "plain": {
+        "text": "A finite collection of points occupies zero ordinary spacetime volume, even\nthough it contains one or more points. The old embedding rule asks those two\nnumbers to be equal. A single point already makes that impossible. The random\nconstruction instead matches average counts to the volume of a surrounding\nregion, which is a different and compatible statement.\n\nphysics, stochastic volume reconstruction, or the opaque geometry conjectures.",
+        "confidence": 99,
+        "breaks": "This is an obstruction to the present exact field, not to causal-set",
         "svg": null
       }
     },
@@ -25366,7 +25390,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 544,
+    "files_with_plain": 547,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,
