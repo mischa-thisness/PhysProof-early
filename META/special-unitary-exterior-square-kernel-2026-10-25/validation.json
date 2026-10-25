@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-exterior-square-kernel-2026-10-25",
+  "author": "Codex SU4 kernel worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T20:28:12.523135+00:00",
+  "base": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+  "base_reason": "Exact reviewed SU4 exterior action dependency, explicitly assigned by the root integrator.",
+  "dependencies": [
+    "special-unitary-exterior-square-action-2026-10-25"
+  ],
+  "branch": "codex/special-unitary-exterior-square-kernel-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-kernel-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "sha256": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+    "lines": 274
+  },
+  "preservation": {
+    "existing_tracked_lean_files": 2291,
+    "changed": [],
+    "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/baseline.json",
+    "baseline_sha256": "0e8251fd329afc139de14ac87ba359d7268c9a18ef11b6ecffeef92242f9d0a3",
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    "predecessor_leaf_sha256": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f"
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareKernel"
+    ],
+    "final_attempt": {
+      "attempt": "06",
+      "started_at": "2026-10-25T20:27:13.520118+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 29.664667225908488,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-06.lean",
+      "source_sha256": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-06.log",
+      "log_sha256": "ff5447bc71e4b01ddb517783be62df8ba767faec21ae62faee7c07878b6ec523"
+    },
+    "reported_jobs": 8278,
+    "leaf_build_seconds": 24,
+    "guard_names": [
+      "mixedAction_eq_of_action_eq_one",
+      "exists_fixed_decomposition",
+      "compound_eq_one_of_action_eq_one",
+      "offDiagonal_eq_zero_of_compound_eq_one",
+      "diagonal_of_compound_eq_one",
+      "scalar_sign_of_pair_products",
+      "matrix_eq_sign_of_compound_eq_one",
+      "exteriorSquareAction_eq_one_iff",
+      "mem_kernel_iff",
+      "quarterIdentity_not_mem_kernel",
+      "kernel_controls"
+    ],
+    "guard_count": 11,
+    "printed_axiom_closures": {
+      "PhysProof.SpecialUnitaryExteriorSquareKernel.exists_fixed_decomposition": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareKernel.matrix_eq_sign_of_compound_eq_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareKernel.exteriorSquareAction_eq_one_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryExteriorSquareKernel.kernel_controls": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "leaf_warnings": [],
+    "inherited_warning_count": 221,
+    "panic_count": 0,
+    "scans_path": "META/special-unitary-exterior-square-kernel-2026-10-25/scans.json",
+    "scans_sha256": "1d687d576162bacfdd885f9577460457088097e9cf0e54a271eee688cc998875"
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex SU4 kernel worker",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-exterior-square-kernel-2026-10-25",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+  },
+  "attempts": [
+    {
+      "attempt": "01",
+      "started_at": "2026-10-25T20:22:26.193503+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 85.68753772799391,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-01.lean",
+      "source_sha256": "41b142db5ec0a693debb3a5aa4679f5e00ae86d96c874ccc3b3800311b331491",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-01.log",
+      "log_sha256": "af6996b1a99a4435721148f26a414e303ab919bcc7a28fbfc1327daa395b8772"
+    },
+    {
+      "attempt": "02",
+      "started_at": "2026-10-25T20:24:21.465960+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 18.87107297196053,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-02.lean",
+      "source_sha256": "cb3d23d3bc95d9fa308092f706aa66c676275181c95db73c0cad4e7310cb779b",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-02.log",
+      "log_sha256": "2207d70e001dcb777ae2866c6f6897a64f229e89f2b98caec3f4f8bcd1d9206e"
+    },
+    {
+      "attempt": "03",
+      "started_at": "2026-10-25T20:25:17.878788+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 23.38072572404053,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-03.lean",
+      "source_sha256": "d0be41d1a7993428f7a8868430eb0abc9ab6f7e68147e63d2070c14b038827ab",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-03.log",
+      "log_sha256": "2c398ebbacb8faba06932b000e5f6a2dcc0f48da1140021b1716811154833c0e"
+    },
+    {
+      "attempt": "04",
+      "started_at": "2026-10-25T20:25:58.142412+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 14.090839134994894,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-04.lean",
+      "source_sha256": "798a5692cf95f78316d2756b6bae0069aa4437038bd3433b65a203849d550ed8",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-04.log",
+      "log_sha256": "107ae962fb3572550763247e408434bed7ca5eb8debfd8648b38105659211f4c"
+    },
+    {
+      "attempt": "05",
+      "started_at": "2026-10-25T20:26:22.911109+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 15.61541466799099,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-05.lean",
+      "source_sha256": "790a23e20f49fd30a2e8485e0b4ca17dcd03305ae827eba2bb0826c84508dcc5",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-05.log",
+      "log_sha256": "4695b9f374c7288cb87204e22c08702844e5febc7176b1bcbae9879ea034e5a4"
+    },
+    {
+      "attempt": "06",
+      "started_at": "2026-10-25T20:27:13.520118+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 29.664667225908488,
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-06.lean",
+      "source_sha256": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/attempt-06.log",
+      "log_sha256": "ff5447bc71e4b01ddb517783be62df8ba767faec21ae62faee7c07878b6ec523"
+    }
+  ],
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareKernel",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "scope_limits": [
+    "No Spin lift, SO6 surjectivity, Pati-Salam quotient embedding, or original GUT map replacement.",
+    "No existing axiom removed or statement changed.",
+    "Targeted local wrapper build with inherited dependency artifacts; no clean rebuild or independent kernel replay.",
+    "Integration and publication remain with the root integrator."
+  ]
+}

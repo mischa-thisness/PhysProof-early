@@ -1,0 +1,65 @@
+{
+  "source_sha256": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+  "scan_root": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-kernel/scan-input",
+  "scans": [
+    {
+      "script": "detect-conditional-form.py",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:27:14.757367+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 11,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      },
+      "stderr": ""
+    },
+    {
+      "script": "detect-axiom-discharge.py",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:27:14.755839+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      },
+      "stderr": ""
+    },
+    {
+      "script": "detect-exfalso-vacuous.py",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:27:14.753571+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      },
+      "stderr": ""
+    },
+    {
+      "script": "detect-unused-hypothesis.py",
+      "exit_code": 0,
+      "result": {
+        "generated": "2026-10-25T20:27:14.750020+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      },
+      "stderr": ""
+    }
+  ]
+}
