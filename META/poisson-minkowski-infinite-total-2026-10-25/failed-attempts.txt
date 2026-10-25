@@ -1,0 +1,19 @@
+Build01 failed in four elaboration details: beta reduction before map evaluation, measurable limsup namespace, Poisson nonzero rewrite, and finite-sum membership binders. Guards rejected the resulting error placeholders. Build02 passed the complete source with zero new warnings. The unused-hypothesis heuristic flagged positive density because the positivity tactic used it implicitly; build03 makes that dependency explicit in the term and revalidates. No statement weakening.
+
+Build01: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:115:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Measure.map (fun ω ↦ (sampleMeasure ω).real (trialCube n)) ?m.29) {?m.35}
+in the target expression
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:130:2: Unknown identifier `measurableSet_limsup`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:139:7: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (samplingLaw ?ρ) (oneEvent ?n)
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:139:7: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (samplingLaw ?ρ) (oneEvent ?n)
+in the target expression
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:162:41: Tactic `assumption` failed
+
+ω : Sample
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:162:15: `simp` made no progress
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean:181:100: This line exceeds the 100 character limit, please shorten it!
+
+Cascading kernel guards rejected error placeholders in any dependent declarations.
