@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-density-strong-law-2026-10-25",
+  "author": "Codex Poisson density strong law worker",
+  "session": 1015,
+  "base_commit": "c2b63971c57687dfb95f4722a9000d36e47d818f",
+  "base_reason": "Explicitly reviewed concentration predecessor approved by coordinator; contains actual cube geometry, finite regional distributions, summable-rate Chebyshev bound and simultaneous distinct counts. All predecessor sources unchanged.",
+  "dependency_tasks": [
+    "poisson-minkowski-count-concentration-2026-10-25"
+  ],
+  "branch": "codex/poisson-minkowski-density-strong-law-2026-10-25",
+  "validated_at": "2026-10-25T17:06:47.069108+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+  "source_sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+  "source_git_blob": "3ff095569f9bb049daee9af6a2e83d5d9ec7e595",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson density strong law worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-density-strong-law-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+  "exit_code": 0,
+  "jobs": 8332,
+  "new_module_seconds": 22.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "cubeDensityCertificate_measurable",
+    "cube_reciprocal_fourth_summable",
+    "cube_error_probabilities_summable",
+    "cube_error_measure_sum_ne_top",
+    "samplingLaw_ae_cube_error_eventually",
+    "samplingLaw_ae_cubeDensityCertificate",
+    "CubeDensityCertificate.all_tail",
+    "samplingLaw_ae_cube_all_tail",
+    "samplingLaw_ae_cube_density_limit",
+    "samplingLaw_ae_cube_relative_limit",
+    "samplingLaw_ae_cube_relative_error_limit",
+    "positive_fluctuation_with_certificate",
+    "zero_density_control"
+  ],
+  "printed_axioms": {
+    "cubeDensityCertificate_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cube_error_probabilities_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_cubeDensityCertificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_cube_all_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_cube_density_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_cube_relative_error_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_fluctuation_with_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_density_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-density-strong-law/build-01.log",
+      "log_sha256": "9ead66f1ad332c84c6544f97c2c68da726b72ee1ca6c25c7678bf2e29b86f2d0",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-density-strong-law/attempt-sources/build-01.lean",
+      "source_sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+  "honesty_findings": 0,
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "preserved_specification_audit": "specification-boundaries.json",
+  "preserved_specification_audit_sha256": "414768163d93ac35d5815e0dc6fb6f76793f71608700726c5bcebce75b7d3072",
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication. Replayed predecessor warnings remain unchanged.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Almost-sure convergence is along the fixed deterministic growing cubes only; no independence of overlapping cubes or arbitrary/adaptive-window conclusion is assumed or claimed.",
+    "Relative normalization requires positive density; zero density has a separately earned empty/zero control.",
+    "The measurable countable certificate lives on the actual sample space, not an unconstructed space of abstract causal sets.",
+    "All 36 opaque Pregeometry/target specification boundaries and the permanent admissions remain unchanged; zero original axioms retired."
+  ]
+}
