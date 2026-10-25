@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "task": "finite-quantum-record-discrimination-2026-10-25",
+  "author": "Codex finite quantum record discrimination worker",
+  "session": 1015,
+  "base_commit": "6690d3629376e0409f246e293ad5169b85b4f63f",
+  "base_reason": "Explicit reviewed campaign predecessor; the new finite noncommuting record model uses direct pinned QuantumInfo spectral APIs and preserves all prior and foreign sources.",
+  "dependency_tasks": [
+    "spectrum-broadcast-diagonal-approximation-2026-10-25"
+  ],
+  "branch": "codex/finite-quantum-record-discrimination-2026-10-25",
+  "validated_at": "2026-10-25T19:04:42.027748+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+  "source_sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+  "source_git_blob": "cdac242c368a1b2f2b197dfe8f9023b8e3c764e1",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "command": "env PHYSPROOF_AGENT='Codex finite quantum record discrimination worker' PHYSPROOF_INVESTIGATION_ID=finite-quantum-record-discrimination-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination",
+  "exit_code": 0,
+  "jobs": 8310,
+  "new_module_seconds": 30.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "effectPOVM",
+    "helstromPOVM",
+    "twice_trace_posPart",
+    "effect_inner_le_posPart",
+    "spectral_effect_attains",
+    "difference_posPart_trace",
+    "binarySuccess_eq",
+    "binarySuccess_le",
+    "binarySuccess_helstrom",
+    "binarySuccess_isGreatest",
+    "helstrom_accept_projective",
+    "binarySuccess_le_one",
+    "traceDistance_le_one",
+    "perfect_readout_iff",
+    "identical_control",
+    "zState_matrix",
+    "xState_matrix",
+    "mixed_determinants",
+    "mixed_determinants_pos",
+    "commutator_entry",
+    "states_noncommute",
+    "rotated_traceDistance",
+    "mixed_noncommuting_control",
+    "zero_polarization_control",
+    "basisPOVM",
+    "orthogonal_control"
+  ],
+  "printed_axioms": {
+    "twice_trace_posPart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spectral_effect_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "binarySuccess_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "binarySuccess_helstrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "binarySuccess_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "perfect_readout_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "identical_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mixed_determinants_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "states_noncommute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rotated_traceDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mixed_noncommuting_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_polarization_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "orthogonal_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-01.log",
+      "log_sha256": "32e8c1278e531c8330a60931d3696c56bee57220defb6a7b1e2b117af6563faa",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-01.lean",
+      "source_sha256": "b4ef30ad7455d3602c0f1bcade6c8bb2f752e8263b5034e066b0fc37e2981e77",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:46:37: The following tactic starts with 2 goals and ends with 1 goal, 1 of which is not operated on.",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:65:23: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:66:39: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:91:19: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:144:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.twice_trace_posPart' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:147:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.difference_posPart_trace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:148:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:149:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_helstrom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:150:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_isGreatest' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:19:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-02.log",
+      "log_sha256": "e0f85d3388005ba2e5d897e7e6575226840026a0e9e6e719db5efe67d51885cb",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-02.lean",
+      "source_sha256": "52d4861635e5f2434a76d58e3ab89f8f04bd1584b0c5a60fb733afbaed741879",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:19:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-03.log",
+      "log_sha256": "85d27a184db4d09ff4f101d394e6ff2034ddf424668ba4c20d20e3ff28896b90",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-03.lean",
+      "source_sha256": "30613e9aff7b8ad6aaa00d64c0421897f9815432d87d200524385577f812a7f9",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:204:69: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:208:6: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:208:28: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:212:50: unexpected token '\u1d34'; expected ')', ',' or ':'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:212:10: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:219:58: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:236:8: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:236:26: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:254:12: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:250:70: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:259:21: unexpected token '\u1d34'; expected command",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:290:46: Unknown constant `Real.sqrt_lt_one`",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:299:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:311:45: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:313:6: 'change' tactic failed, pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:311:6: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:323:55: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:328:54: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:324:28: declaration uses `sorry`",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:344:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.mixed_noncommuting_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:345:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.zero_polarization_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:346:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.orthogonal_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:19:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-04.log",
+      "log_sha256": "34fca6a88c4fd96d8ab430bba75accc8f5354ffe351ac82a5583f11a14d3cb56",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-04.lean",
+      "source_sha256": "cbd917721a0f8ce1b29566b09e48329984322afaa032c3a9d8b8754abe9c42a3",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:208:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:211:65: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:222:2: 'push_cast' tactic does nothing",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:236:8: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:236:26: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:259:30: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:250:70: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:266:25: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:355:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.mixed_noncommuting_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:356:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.zero_polarization_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:19:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-05.log",
+      "log_sha256": "3069ec44c3d5be0b87fcd94896152ae5fa3c1b5327f2118ad193ca1e10e5bcb8",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-05.lean",
+      "source_sha256": "1533fd0565deca9e5095c01f72c61b3c6eed47a522c9972d0f2e6e4040a00875",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:208:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:263:22: this tactic is never executed",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:263:22: 'ring' tactic does nothing",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:247:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:19:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-06.log",
+      "log_sha256": "be92fe4c5c25abd48800256b3ac6ef2cd11ca9d0d751fa17ef3a39a85d92a808",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-06.lean",
+      "source_sha256": "8887ee313d454f3dacb6f45c4eb51ff29031cc0abd170844a78963af0ec9d1a2",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-07.log",
+      "log_sha256": "becaa966c7e370beee7d92f15d5595ffa271435f4fb2e74335878ac8dbb04a93",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/attempt-sources/build-07.lean",
+      "source_sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "c1d00d270f58e8bb45f3ff9d9c7d0d41f8aa1e31c84bb40319e3d10c28614c39",
+  "cache_receipt": "cache-reuse.json",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "mathematical_normalization": {
+    "priors": "exactly 1/2,1/2",
+    "success": "actual Born probabilities (measure rho 0 + measure sigma 1)/2",
+    "trace_distance": "existing TrDistance, exactly one half of actual matrix trace norm",
+    "optimal_value": "(1+TrDistance rho sigma)/2; upper bound every binary POVM and supplied spectral attaining POVM",
+    "spectral_route": "2 trace(A positive part)=trace(A)+traceNorm(A), direct CFC and Hermitian eigendecomposition",
+    "no_admitted_trace_norm": "Does not use generic traceNorm_triangleIneq, traceNorm_eq_max_tr_U, TrDistance.le_one or quantum relative entropy"
+  },
+  "control_outcomes": {
+    "parameter": "r in [0,1]",
+    "states": "diag((1+r)/2,(1-r)/2), Hadamard conjugate [[1/2,r/2],[r/2,1/2]]",
+    "determinants": "(1-r^2)/4, strictly positive for r<1",
+    "commutator_entry_01": "r^2/2, nonzero for r>0",
+    "distance": "r sqrt(1/2)",
+    "mixed_r_half": "strict success<1 for every binary POVM, attained success=1/2+sqrt(1/2)/4",
+    "identical": "distance0, every binary POVM success1/2",
+    "orthogonal": "concrete basis POVM both correct probabilities1, distance1",
+    "zero_polarization": "same maximally mixed matrix in both bases, distance0",
+    "perfect_readout": "actual binary POVM with both correct probabilities1 iff existing trace distance1"
+  },
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay admitted-declaration warnings and five native compiler PANIC diagnostics; these are inherited cache output, not new-leaf output. No independent native-code rebuild or clean dependency replay is claimed.",
+    "All named exported endpoints have standard-only actual transitive proof closures; the new leaf builds without warnings or PANIC diagnostics.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Equal-prior binary finite-dimensional discrimination; no arbitrary ensemble accessibility, quantum discord, quantum Pinsker or general SBS theorem.",
+    "Original StrongQDImpliesApproxSBS opaque proposition and every foreign definition unchanged; zero original axioms retired.",
+    "The 103-row inherited inventory was inspected with45 source-file hashes matched; this is not a fresh mathematical proof audit of all103 rows."
+  ],
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 352,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8304/8310] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 418,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8304/8310] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 483,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8304/8310] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 553,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8304/8310] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 623,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8304/8310] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/build-07.log",
+    "raw_log_sha256": "becaa966c7e370beee7d92f15d5595ffa271435f4fb2e74335878ac8dbb04a93",
+    "new_leaf_panic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "matched_donor_config": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  }
+}

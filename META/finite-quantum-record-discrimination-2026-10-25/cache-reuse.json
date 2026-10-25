@@ -1,0 +1,29 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/PhysProof",
+  "donor_commit": "6690d3629376e0409f246e293ad5169b85b4f63f",
+  "matched_source_count": 2284,
+  "full_source_match_manifest": "/home/mischa/.codex/worktrees/finite-quantum-record-discrimination/cache-reuse-full.json",
+  "full_manifest_sha256": "45ff96ba0904aa7845c8abb674ade61d0d66d39896cdcebde2348e97a7c24411",
+  "inode_checks": [
+    {
+      "path": "build/lib/lean/PhysProof/Util/AssertPureKernel.olean",
+      "private_inode": 213984552,
+      "donor_inode": 213298822,
+      "sha256": "27c817f8e24949811145b532009d2450773d598298c392737d55a373d18f841c"
+    },
+    {
+      "path": "packages/quantumInfo/QuantumInfo/Finite/POVM.lean",
+      "private_inode": 213860176,
+      "donor_inode": 213174450,
+      "sha256": "f446608f60035bc76ac6aeaffab826345c86144024df108382ae42cfdd52a5ef"
+    },
+    {
+      "path": "packages/mathlib/lakefile.lean",
+      "private_inode": 213870467,
+      "donor_inode": 213184741,
+      "sha256": "524cb6cbce0f9953ebb77b6e7da3c4a7f8ae9a8eaecb8a9d7ff1d293c74c78e2"
+    }
+  ],
+  "kind": "Reflink private incremental cache reuse; not a clean replay",
+  "manifest_toolchain_and_build_configuration": "See matched_donor_config in validation.json. No source/config mismatch was found."
+}
