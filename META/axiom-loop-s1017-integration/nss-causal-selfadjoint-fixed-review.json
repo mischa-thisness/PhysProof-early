@@ -1,0 +1,168 @@
+{
+  "at": "2026-10-25T16:08:40.176812+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "euclidean-spin-nss-2026-10-25",
+      "head": "90650182137e32a27b0c32428e922d44706db1cb",
+      "base": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+      "branch": "codex/euclidean-spin-nss-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-nss/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/euclidean-spin-nss-2026-10-25/build-01-diagnostics.txt",
+        "META/euclidean-spin-nss-2026-10-25/build-02-diagnostics.txt",
+        "META/euclidean-spin-nss-2026-10-25/build-03-diagnostics.txt",
+        "META/euclidean-spin-nss-2026-10-25/build-summary.txt",
+        "META/euclidean-spin-nss-2026-10-25/report.md",
+        "META/euclidean-spin-nss-2026-10-25/validation.json",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean"
+      ],
+      "source_sha256": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+      "evidence_hashes_checked": [
+        "META/euclidean-spin-nss-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/euclidean-spin-nss/spin-nss-build-01.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-nss/spin-nss-build-02.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-nss/spin-nss-build-03.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.EuclideanSpin.spin_exists_power_neighborhood",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin_noSmallSubgroups",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin10_noSmallSubgroups",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    },
+    {
+      "task": "poisson-minkowski-causal-set-2026-10-25",
+      "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+      "base": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+      "branch": "codex/poisson-minkowski-causal-set-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/poisson-minkowski-causal-set-2026-10-25/cache.json",
+        "META/poisson-minkowski-causal-set-2026-10-25/claim.json",
+        "META/poisson-minkowski-causal-set-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-causal-set-2026-10-25/honesty.json",
+        "META/poisson-minkowski-causal-set-2026-10-25/report.md",
+        "META/poisson-minkowski-causal-set-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-causal-set-2026-10-25/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean"
+      ],
+      "source_sha256": "fa97e85c2a7a32f254501a364a9b3ec254607c168ae4eb33b9fb77c9a1b425c8",
+      "evidence_hashes_checked": [
+        "META/poisson-minkowski-causal-set-2026-10-25/report.md",
+        "META/poisson-minkowski-causal-set-2026-10-25/validation.json",
+        "META/poisson-minkowski-causal-set-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-causal-set-2026-10-25/honesty.json",
+        "META/poisson-minkowski-causal-set-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-causal-set-2026-10-25/cache.json",
+        "META/poisson-minkowski-causal-set-2026-10-25/claim.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-01.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-02.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-03.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-04.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-05.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-06.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-07.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-08.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-09.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.PoissonMinkowskiCausalSet.retainedCausalSet",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiCausalSet.expected_fixed_diamond_count",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiCausalSet.poincareOrderIso",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiCausalSet.boosted_chain_interval",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiCausalSet.duplicate_interval_distinction",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    },
+    {
+      "task": "segal-field-self-adjoint-2026-10-25",
+      "head": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+      "base": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+      "branch": "codex/segal-field-self-adjoint-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/segal-field-self-adjoint/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/segal-field-self-adjoint-2026-10-25/attempt-01-diagnostics.log",
+        "META/segal-field-self-adjoint-2026-10-25/attempt-02-diagnostics.log",
+        "META/segal-field-self-adjoint-2026-10-25/attempt-03-diagnostics.log",
+        "META/segal-field-self-adjoint-2026-10-25/attempt-04-diagnostics.log",
+        "META/segal-field-self-adjoint-2026-10-25/attempts.json",
+        "META/segal-field-self-adjoint-2026-10-25/build-success.log",
+        "META/segal-field-self-adjoint-2026-10-25/honesty-checks.json",
+        "META/segal-field-self-adjoint-2026-10-25/next-step.md",
+        "META/segal-field-self-adjoint-2026-10-25/validation.json",
+        "META/segal-field-self-adjoint-2026-10-25/validation.md",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean"
+      ],
+      "source_sha256": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+      "evidence_hashes_checked": [
+        "META/segal-field-self-adjoint-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/segal-field-self-adjoint-attempts/attempt-01.log",
+        "/home/mischa/.codex/segal-field-self-adjoint-attempts/attempt-02.log",
+        "/home/mischa/.codex/segal-field-self-adjoint-attempts/attempt-03.log",
+        "/home/mischa/.codex/segal-field-self-adjoint-attempts/attempt-04.log",
+        "/home/mischa/.codex/segal-field-self-adjoint-attempts/attempt-05.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.BoseFockSpace.segalAnalyticOrbit",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalOperator_closure_selfAdjoint",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalOperator_vacuum_control",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalOperator_no_uniform_bound",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}
