@@ -1573,13 +1573,108 @@ ${items}
         return Response.json({ ok: true, indexed: chunks.length, bytes: indexBytes }, { headers: apiHeaders });
       }
 
+      // Sharded upload (2026-10-25): the single-key index crossed the 24 MiB
+      // byte budget (a KV value is capped at 25 MiB), so a builder that cannot
+      // fit one key sends N parts to this route with a shared build id. Parts
+      // land under their own keys; only the final part switches
+      // search-index-meta to the new build, so a partial upload never replaces
+      // the index readers see. An old Worker answers 404 here, which the
+      // builder treats as "no shard support" instead of storing one part as
+      // the whole index.
+      if (path === "/api/search-index-shard" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/search-index");
+        if (rlErr) return rlErr;
+        var ssRawBody;
+        try { ssRawBody = await request.text(); } catch (e) {
+          return Response.json({ error: "Failed to read body" }, { status: 400, headers: apiHeaders });
+        }
+        const shardByteLimit = 24 * 1024 * 1024;
+        if (new TextEncoder().encode(ssRawBody).byteLength > shardByteLimit) {
+          return new Response("Search index shard exceeds 24 MiB byte budget", { status: 413, headers: apiHeaders });
+        }
+        var ssBody;
+        try { ssBody = JSON.parse(ssRawBody); } catch (e) {
+          return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
+        }
+        var shardChunks = ssBody && ssBody.chunks;
+        var shardNo = ssBody && ssBody.shard, shardCount = ssBody && ssBody.shards, buildId = ssBody && ssBody.build;
+        if (!Number.isSafeInteger(shardNo) || !Number.isSafeInteger(shardCount) || shardCount < 1 || shardCount > 64
+          || shardNo < 0 || shardNo >= shardCount || typeof buildId !== 'string' || !/^[0-9a-f]{12,64}$/.test(buildId)) {
+          return Response.json({ error: "Invalid shard descriptor" }, { status: 400, headers: apiHeaders });
+        }
+        if (!Array.isArray(shardChunks) || !shardChunks.every(chunk => chunk && typeof chunk === 'object'
+          && typeof chunk.text === 'string' && paperPath(chunk.file) && typeof chunk.name === 'string'
+          && Number.isSafeInteger(chunk.lineStart) && chunk.lineStart >= 0
+          && Number.isSafeInteger(chunk.lineEnd) && chunk.lineEnd >= chunk.lineStart
+          && (chunk.type === undefined || chunk.type === 'source' || chunk.type === 'paper')
+          && (chunk.type !== 'paper' || paperHash(chunk.paper_sha256, 64)))) {
+          return Response.json({ error: "Invalid search chunks" }, { status: 400, headers: apiHeaders });
+        }
+        const serializedShard = JSON.stringify(shardChunks);
+        const shardBytes = new TextEncoder().encode(serializedShard).byteLength;
+        if (shardBytes > shardByteLimit) {
+          return new Response("Search index shard exceeds 24 MiB KV byte budget", { status: 413, headers: apiHeaders });
+        }
+        const partKey = "search-index-part-" + buildId + "-" + shardNo;
+        await env.PHYSPROOF.put(partKey, serializedShard);
+        await env.PHYSPROOF.put(partKey + "-meta", JSON.stringify({ count: shardChunks.length, bytes: shardBytes }));
+        if (shardNo !== shardCount - 1) {
+          return Response.json({ ok: true, shard: shardNo, shards: shardCount, indexed: shardChunks.length, bytes: shardBytes, committed: false }, { headers: apiHeaders });
+        }
+        // Final part: every earlier part of this build must exist before the
+        // meta switch, otherwise readers would see a truncated index.
+        var totalCount = 0, totalBytes = 0;
+        for (var p = 0; p < shardCount; p++) {
+          const pm = await env.PHYSPROOF.get("search-index-part-" + buildId + "-" + p + "-meta", "json");
+          if (!pm || !Number.isSafeInteger(pm.count)) {
+            return Response.json({ error: "Missing shard " + p + " for build " + buildId + "; nothing switched" }, { status: 409, headers: apiHeaders });
+          }
+          totalCount += pm.count; totalBytes += pm.bytes || 0;
+        }
+        const previous = await env.PHYSPROOF.get("search-index-meta", "json");
+        await env.PHYSPROOF.put("search-index-meta", JSON.stringify({
+          count: totalCount, bytes: totalBytes, build: buildId, shards: shardCount, updated: new Date().toISOString(),
+        }));
+        // Retire the previous build's parts (and the legacy single key) only
+        // after the switch, so a failed final write leaves the old index intact.
+        if (previous && previous.build && previous.build !== buildId && Number.isSafeInteger(previous.shards)) {
+          for (var o = 0; o < previous.shards; o++) {
+            await env.PHYSPROOF.delete("search-index-part-" + previous.build + "-" + o);
+            await env.PHYSPROOF.delete("search-index-part-" + previous.build + "-" + o + "-meta");
+          }
+        }
+        await env.PHYSPROOF.delete("search-index");
+        return Response.json({ ok: true, shard: shardNo, shards: shardCount, indexed: totalCount, bytes: totalBytes, committed: true, build: buildId }, { headers: apiHeaders });
+      }
+
       if (path === "/api/search") {
         var q = (url.searchParams.get("q") || "").trim().toLowerCase();
         // clampInt: a non-numeric limit used to yield Math.min(NaN, 50) = NaN
         // → slice(0, NaN) → always-empty results.
         var limit = clampInt(url.searchParams.get("limit"), 15, 1, 50);
         if (!q) return Response.json({ results: [], message: "Empty query" }, { headers: apiHeaders });
-        var index = await env.PHYSPROOF.get("search-index", "json");
+        // A sharded build (search-index-meta.shards) is read part by part and
+        // kept per isolate keyed by its build id; a legacy single-key index is
+        // read as before. The cache only ever holds the build meta names, so a
+        // switch on upload is picked up on the next request.
+        var index = null;
+        const searchMeta = await env.PHYSPROOF.get("search-index-meta", "json");
+        if (searchMeta && Number.isSafeInteger(searchMeta.shards) && typeof searchMeta.build === 'string') {
+          const cache = globalThis.__ppSearchIndexCache || (globalThis.__ppSearchIndexCache = { build: null, index: null });
+          if (cache.build === searchMeta.build && cache.index) {
+            index = cache.index;
+          } else {
+            const parts = await Promise.all(Array.from({ length: searchMeta.shards }, (_, p) =>
+              env.PHYSPROOF.get("search-index-part-" + searchMeta.build + "-" + p, "json")));
+            if (parts.every(part => Array.isArray(part))) {
+              index = [].concat.apply([], parts);
+              cache.build = searchMeta.build; cache.index = index;
+            }
+          }
+        }
+        if (!index) index = await env.PHYSPROOF.get("search-index", "json");
         if (!index || !index.length) {
           return Response.json({ results: [], message: "Search index not built yet" }, { headers: apiHeaders });
         }
