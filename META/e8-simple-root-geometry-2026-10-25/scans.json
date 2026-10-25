@@ -1,0 +1,65 @@
+[
+  {
+    "scanner": "conditional-form",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/scan-conditional-form.json",
+    "raw_sha256": "b5a5133d1517d0a6c19e94942a1831c3b3618c14546f5694501633838277375d",
+    "result": {
+      "generated": "2026-10-25T18:59:30.170431+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 21,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    }
+  },
+  {
+    "scanner": "axiom-discharge",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/scan-axiom-discharge.json",
+    "raw_sha256": "8ac14643c2dd39aacf1f5ef5a88ee5258189a4c8d1ba62d232cfb6cc37e4f680",
+    "result": {
+      "generated": "2026-10-25T18:59:30.166183+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    }
+  },
+  {
+    "scanner": "exfalso-vacuous",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/scan-exfalso-vacuous.json",
+    "raw_sha256": "3b9fdd9b0afe5be7b983ef46061c91fe9766c8b76018135acddb73763029d1e0",
+    "result": {
+      "generated": "2026-10-25T18:59:30.162686+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    }
+  },
+  {
+    "scanner": "unused-hypothesis",
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/scan-unused-hypothesis.json",
+    "raw_sha256": "c1b66ea86fdf3e29c80b0e77c82b35d1e65830aa6151cbeff523c8f3c1127d25",
+    "result": {
+      "generated": "2026-10-25T18:59:30.161812+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    }
+  }
+]
