@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T17:05:01.713091+00:00",
+  "generated": "2026-10-25T18:01:39.823513+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -9,6 +9,7 @@
     "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
     "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
     "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinCovering",
     "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
     "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
     "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
@@ -42,9 +43,12 @@
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalSubspace",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
     "PhysProof.Algebra.LieGroup.UnitarySphereSection",
@@ -387,6 +391,7 @@
     "PhysProof.Foundations.Metatheory.HonestGaps",
     "PhysProof.Foundations.Metatheory.LanguageOfThought",
     "PhysProof.Foundations.Metatheory.Lean4LeanAdapter",
+    "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
     "PhysProof.Foundations.Metatheory.LiveImportHollow",
     "PhysProof.Foundations.Metatheory.PvsNPCompiled",
     "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
@@ -680,8 +685,11 @@
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw",
@@ -693,8 +701,12 @@
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
     "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries",
     "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation",
     "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
     "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
@@ -1019,6 +1031,10 @@
       "to": "PhysProof.Algebra.LieGroup.EuclideanSpinCompact"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpinCovering",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
       "to": "PhysProof.Algebra.LieGroup.EuclideanSpinConnected"
     },
@@ -1263,6 +1279,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
     },
@@ -1281,6 +1301,10 @@
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
@@ -1305,6 +1329,14 @@
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
       "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpinCovering"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
@@ -3765,6 +3797,14 @@
     {
       "from": "PhysProof.Foundations.Metatheory.Lean4LeanAdapter",
       "to": "PhysProof.Foundations.Metatheory.VExpr"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
+      "to": "PhysProof.Foundations.Metatheory.Lean4LeanAdapter"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Foundations.Metatheory.LiveImportHollow",
@@ -6275,6 +6315,10 @@
       "to": "PhysProof.Foundations.Pregeometry.CausalSet"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
       "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction"
     },
@@ -6283,8 +6327,20 @@
       "to": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
       "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
+      "to": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
@@ -6451,8 +6507,32 @@
       "to": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
+      "to": "PhysProof.Physics.QFT.FreeField.FockAntiunitaryPoincare"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
       "to": "PhysProof.Physics.QFT.FreeField.FockSpace"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras",
+      "to": "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras",
+      "to": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
@@ -6461,6 +6541,10 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
       "to": "PhysProof.Analysis.UnboundedOperator.AnalyticVector"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
@@ -9396,29 +9480,29 @@
     }
   ],
   "stats": {
-    "node_count": 966,
-    "edge_count": 2106,
-    "external_count": 527,
-    "total_bytes": 30818078,
-    "avg_bytes_per_module": 31902.8,
-    "root_count": 157,
+    "node_count": 978,
+    "edge_count": 2124,
+    "external_count": 534,
+    "total_bytes": 30963110,
+    "avg_bytes_per_module": 31659.6,
+    "root_count": 159,
     "leaf_count": 58,
-    "max_fan_in": 345,
+    "max_fan_in": 346,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 46,
+      "Algebra": 50,
       "Analysis": 151,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 236,
+      "Foundations": 237,
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 275,
+      "Physics": 282,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -9590,7 +9674,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        345
+        346
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9754,6 +9838,7 @@
   },
   "roots": [
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Measure.Cylindrical",
@@ -9808,6 +9893,7 @@
     "PhysProof.Foundations.Metatheory.CompressionIntelligence",
     "PhysProof.Foundations.Metatheory.GlobalWorkspace",
     "PhysProof.Foundations.Metatheory.LanguageOfThought",
+    "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
     "PhysProof.Foundations.Metatheory.LiveImportHollow",
     "PhysProof.Foundations.Metatheory.PvsNPCompiled",
     "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
@@ -9864,10 +9950,10 @@
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
-    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
-    "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombCharge",
