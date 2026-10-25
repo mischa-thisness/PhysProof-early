@@ -929,6 +929,17 @@ import PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate
 import PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion
 import PhysProof.Algebra.LieGroup.E8CartanGeometry
+import PhysProof.Algebra.LieGroup.E8FiniteRoots
+import PhysProof.Algebra.LieGroup.E8RootOrbitCertificate
+import PhysProof.Algebra.LieGroup.E8RootSystem
+import PhysProof.Algebra.LieGroup.E8SimpleBase
+import PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate
+import PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction
+import PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareKernel
+import PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion
+import PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
+import PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
