@@ -1,0 +1,29 @@
+# Local free scalar covariance decay
+
+Author: Codex GPT-6 analytic proof worker /root/physics_analytic. Assigned session 1015. Exact predecessor: `945f4905690175ad53d4b07a7fd2a851addbd133`, the accepted analytic gluing construction. This is an additive isolated worker construction with two claimed new leaves and this META directory.
+
+## Earned mathematical result
+
+`AnalyticCollarDecay.collar_decay` proves `norm(F 0) <= C * exp(-mu*r)` for `r > 0`, `mu >= 0`, `C >= 0`, analyticity on `{z | Im z != 0 or |Re z| < r}`, and the two-sided envelope `norm(F z) <= C * exp(-mu*|Im z|)` there. The conclusion is not assumed. The explicit map `r*sin w` sends the strip `|Re w| < pi/2` into that domain. Multiplying the composed function by `exp(mu*r*cos w)` earns the bound `C*exp(mu*r*cos(Re w)*exp(-|Im w|))`, hence a uniform strip bound. That uniform bound supplies the actual Phragmen--Lindelof growth premise with c=B=0. Applying the theorem on each smaller closed strip and taking its width to pi earns the full radius exponent.
+
+The scalar sharpness control is the actual analytic function `exp(-mu*sqrt(r^2-z^2))`. Its radicand stays off the branch cut in the collar domain, the reverse triangle inequality proves `|Im z| <= Re sqrt(r^2-z^2)`, the function is everywhere nonzero, and its value at zero saturates the bound. The continuous function `exp(-|Im z|)` obeys the same envelope at r=mu=C=1 but violates the center estimate; the leaf proves it cannot be analytic on the collar.
+
+`FreeScalarLocalityDecay.vacuum_covariance_le_legs` applies the result to the already constructed actual upper/lower free scalar continuation and public vacuum state. The sole geometric premise is the explicit coordinate-time collar: for every `|t| < r`, the public translation of V lies in the causal complement of O. The rate is `2*pi*m`, matching the public time/Fourier convention. The constant is the maximum of the two centered vacuum-leg products. `vacuum_covariance_le_norms` bounds that constant by the product of the actual bounded-operator norms. Centering is a contraction, the vacuum has norm one, adjoint preserves operator norm, and the local inclusion preserves the actual operator value and norm. An explicit norm equality avoids expensive implicit kernel reduction through that inclusion.
+
+The existing real local mode provides actual centered nonscalar observables in two bounded boxes, both with strictly positive self-variance and related by the public spatial action. Their covariance satisfies the radius-one exponential estimate. No nonzero separated cross coefficient is asserted. The prior exact rational (-,+,+,+) counterexample to inferring a coordinate-time collar from all-pairs Lorentz distance remains imported and strictly checked.
+
+## Validation and provenance
+
+Final attempt 18: `LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay`, PASS, 8387 jobs, 15.947 seconds. Both final source snapshots match the reviewed files. There are 32 active strict export guards and eight complete named axiom prints using only propext, Classical.choice and Quot.sound. Final own warnings/errors/PANIC: zero. The raw log contains 1056 inherited warnings, including the preexisting Reconstruction.lean admission; these are not evidence against the guarded exports and are not hidden. The receipt records exact input, artifact, raw log and source hashes. The generic helper was compiled successfully in attempt 06; that attempt later stopped on the actual leaf, and its unchanged helper artifacts were reused as explicitly recorded.
+
+This is a targeted incremental wrapper build in a private reflink cache from the exact predecessor. It is not an independent clean cache-free replay, a whole-import-environment purity claim, a full project integration build, or publication. All 2256 prior tracked Lean sources and four pinned configuration files are preserved. Eight scoped source scans supplement, and do not replace, complete source review and kernel-closure guards.
+
+All 18 attempt sources, logs and result records are retained under `/home/mischa/.codex/free-scalar-locality-decay-attempts` and pinned in attempts.json. Attempts 03, 06, 09, 11 and 13 were deliberately interrupted during excessive elaboration; their exit 130 traces are retained. Prefix builds 08 and 10 verified the vacuum contraction and norm prefactors. The temporary reduced diagnostic heartbeat budget in attempts 07 and 14 was removed; it is absent from the final source. Attempt 15 reached a kernel deterministic timeout only on implicit conversion of the norm prefactor through the local inclusion. The explicit proved norm equality fixed it in attempt 16. Attempts 17 and 18 only complete formatting cleanup; no checks are disabled.
+
+LEAN_NUM_THREADS=2 was set throughout, but it does not establish an internal Lean thread-count cap in this toolchain. At root's assignment, current owned threads were constrained to CPUs 22-23 during attempt 07; runners from attempt 08 onward inherit that affinity before launching the wrapper. It is a two-CPU cap, not exclusive machine ownership. The environment and actual affinity are distinguished in the receipt.
+
+Independent review is pending in this frozen package. The worker owns only this branch and claimed paths. Root owns canonical integration, full build/freshness validation and publication.
+
+## Scope retained
+
+No existing axiom, theorem signature or source file is changed. The original uniform all-pairs Lorentz-distance `HKTheory.hasMassGap` interface remains unproved; the explicit collar is not silently inferred from it. Generic OS reconstruction remains paused. The new result is actual local covariance decay under an explicit geometric collar, with the stated physical norm prefactor. See next-step.md for a proposed, unimplemented spatial-translation family that can earn its collar from coordinate bounds.
