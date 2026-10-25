@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:15:50.007417+00:00",
+  "generated": "2026-10-25T17:05:10.264347+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -5482,6 +5482,18 @@
       "proof_preview": "by   rw [activationBound_two_mul]   have h : Real.exp (-4 * \u03b2) < 1 := Real.exp_lt_one_iff.mpr (by linarith)   linarith"
     },
     {
+      "name": "unitVector_pathConnected",
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+      "line": 23,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   apply isPathConnected_iff_pathConnectedSpace.mp   apply isPathConnected_sphere ?_ (0 : Vec n) (by norm_num)   rw [\u2190 Module.finrank_eq_rank, finrank_euclide"
+    },
+    {
       "name": "unitaryStep",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
       "line": 7347,
@@ -5603,10 +5615,10 @@
     }
   ],
   "stats": {
-    "total_findings": 454,
+    "total_findings": 455,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 439,
+    "low_confidence": 440,
     "high_confidence_3plus": 3
   }
 }
