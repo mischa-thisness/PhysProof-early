@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T19:55:01.125925+00:00",
+  "generated": "2026-10-25T20:57:44.870091+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -49,6 +49,9 @@
     "PhysProof.Algebra.LieGroup.SpecialUnitaryDiagonalReduction",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSurjective",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
@@ -449,6 +452,9 @@
     "PhysProof.Foundations.QuantumDarwinism.Einselection",
     "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
     "PhysProof.Foundations.QuantumDarwinism.Envariance",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance",
     "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
     "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
     "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness",
@@ -675,10 +681,12 @@
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection",
     "PhysProof.Physics.QFT.FreeField.MassShellConjugation",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
     "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
@@ -1329,6 +1337,30 @@
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
+      "to": "PhysProof.Algebra.LieGroup.SU2Sphere"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
+      "to": "PhysProof.Topology.TwoChartSimplyConnected"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSurjective"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSurjective",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
@@ -4391,6 +4423,18 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords",
+      "to": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance",
+      "to": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords"
+    },
+    {
       "from": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
       "to": "PhysProof.Physics.Quantum.BellTheorem"
     },
@@ -6263,6 +6307,14 @@
       "to": "PhysProof.Physics.QFT.Axioms.CPTTheorem"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay",
+      "to": "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
       "to": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport"
     },
@@ -6285,6 +6337,10 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.MassShellConjugation",
@@ -9564,29 +9620,29 @@
     }
   ],
   "stats": {
-    "node_count": 990,
-    "edge_count": 2142,
-    "external_count": 539,
-    "total_bytes": 31145547,
-    "avg_bytes_per_module": 31460.1,
+    "node_count": 998,
+    "edge_count": 2154,
+    "external_count": 540,
+    "total_bytes": 31269405,
+    "avg_bytes_per_module": 31332.1,
     "root_count": 163,
     "leaf_count": 58,
-    "max_fan_in": 349,
+    "max_fan_in": 350,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 54,
+      "Algebra": 57,
       "Analysis": 151,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 240,
+      "Foundations": 243,
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 287,
+      "Physics": 289,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -9758,7 +9814,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        349
+        350
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9924,7 +9980,7 @@
     "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry",
     "PhysProof.Algebra.LieGroup.EuclideanSpinBlockInclusion",
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
-    "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Measure.Cylindrical",
@@ -9992,6 +10048,7 @@
     "PhysProof.Foundations.QuantumDarwinism.BroadcastCircuit",
     "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
     "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance",
     "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
     "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge",
     "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
@@ -10021,7 +10078,6 @@
     "PhysProof.Physics.QFT.Constructive.LatticeLimit",
     "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
-    "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
@@ -10037,8 +10093,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
-    "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",

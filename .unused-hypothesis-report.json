@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T19:55:09.922035+00:00",
+  "generated": "2026-10-25T20:57:55.452679+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2072,6 +2072,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply Finset.card_le_card   intro i hi   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi \u22a2   linarith"
+    },
+    {
+      "name": "blockRecord_orthogonal",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "line": 421,
+      "unused": [
+        "hij"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [blockRecord_matrix, blockRecord_matrix, Matrix.diagonal_mul_diagonal]   have he : (fun k : Fin 3 \u00d7 Fin 2 =>       (if k.1 = i then (1 / 2 : \u2102) else 0) "
     },
     {
       "name": "born_rule_equal_coefficients",
@@ -5615,10 +5627,10 @@
     }
   ],
   "stats": {
-    "total_findings": 455,
+    "total_findings": 456,
     "findings_with_3plus": 22,
     "high_confidence": 15,
-    "low_confidence": 440,
+    "low_confidence": 441,
     "high_confidence_3plus": 3
   }
 }
