@@ -1,0 +1,54 @@
+{
+  "source_sha256": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+  "checks": {
+    "conditional-form": {
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/segal-field-local-series-attempts/conditional-form.json",
+      "raw_result_sha256": "fc32bca41ae61d6d811b0aa07d600ebfc1980a393ae44913a1934a1bb9838d19",
+      "scan_stats": {
+        "total_theorems": 1022,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      }
+    },
+    "axiom-discharge": {
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/segal-field-local-series-attempts/axiom-discharge.json",
+      "raw_result_sha256": "b5f83f0aefd319cf81c560933cbb2b8b3d62e4089caaa080148f7e27c81c7b80",
+      "scan_stats": {}
+    },
+    "exfalso-vacuous": {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 0,
+      "raw_result_path": "/home/mischa/.codex/segal-field-local-series-attempts/exfalso-vacuous.json",
+      "raw_result_sha256": "1567bbd05a84b0819318d81d843f68afcf8cc714438428265376596328039dd2",
+      "scan_stats": {}
+    },
+    "unused-hypothesis": {
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "total_findings": 6,
+      "raw_result_path": "/home/mischa/.codex/segal-field-local-series-attempts/unused-hypothesis.json",
+      "raw_result_sha256": "466f3e88ae0ec2c9e9d37c53752851a882c23288bbc0f25e46d52730f1ea369e",
+      "scan_stats": {
+        "total_findings": 6,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 6,
+        "high_confidence_3plus": 0
+      }
+    }
+  }
+}
