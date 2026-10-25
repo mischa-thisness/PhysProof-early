@@ -1,0 +1,12 @@
+ℹ [8276/8276] Built PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected (19s)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean:142:0: PhysProof.SpecialUnitaryLocPathConnected.locPathConnected (n : ℕ) : LocPathConnectedSpace (SU n)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean:143:0: PhysProof.SpecialUnitaryLocPathConnected.openPathConnectedNeighborhood (n : ℕ) (g : SU n) (U : Set (SU n))
+  (hU : IsOpen U) (hg : g ∈ U) : ∃ V, IsOpen V ∧ g ∈ V ∧ V ⊆ U ∧ IsPathConnected V
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean:156:0: 'PhysProof.SpecialUnitaryLocPathConnected.locPathConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean:157:0: 'PhysProof.SpecialUnitaryLocPathConnected.openPathConnectedNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean:158:0: 'PhysProof.SpecialUnitaryLocPathConnected.su5_nonidentity_neighborhood_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8276 jobs).

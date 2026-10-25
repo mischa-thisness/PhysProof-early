@@ -1,0 +1,40 @@
+✖ [8275/8275] Building PhysProof.Algebra.LieGroup.SpecialUnitaryRealification (16s)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:200:38: Unknown constant `Matrix.conjTranspose_diagonal`
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:225:12: declaration uses `sorry`
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:232:2: 'change' tactic failed, pattern
+  ↑(su5Phase * su5Phase) = ?m.41
+is not definitionally equal to target
+  ↑su5HalfTurn = diagonal ![-1, -1, 1, 1, 1]
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:247:2: Tactic `rfl` failed: The left-hand side
+  WithLp.toLp 2 (Pi.single 0 (![-1, -1, 1, 1, 1] 0 * 1))
+is not definitionally equal to the right-hand side
+  EuclideanSpace.single 0 (-1)
+
+case h.e_6.h
+⊢ WithLp.toLp 2 (Pi.single 0 (![-1, -1, 1, 1, 1] 0 * 1)) = EuclideanSpace.single 0 (-1)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:263:0: PhysProof.SpecialUnitaryRealification.realCoordinates (n : ℕ) : CVec n ≃ₗᵢ[ℝ] RVec n
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:264:0: PhysProof.SpecialUnitaryRealification.realification (n : ℕ) : SU n →* SpecialOrthogonalGroup (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:265:0: PhysProof.SpecialUnitaryRealification.realification_action {n : ℕ} (U : SU n) (z : CVec n) :
+  (toEuclideanLin ↑((realification n) U)) ((realCoordinates n) z) = (realCoordinates n) ((toEuclideanLin ↑U) z)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:276:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5Phase' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:277:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5Phase_complex_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:278:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5Phase_real_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:279:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:280:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5HalfTurn_matrix' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:281:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:282:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.su5HalfTurn_nonidentity' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:284:0: 'PhysProof.SpecialUnitaryRealification.realification' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:285:0: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:286:0: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:287:0: 'PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:288:0: 'PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

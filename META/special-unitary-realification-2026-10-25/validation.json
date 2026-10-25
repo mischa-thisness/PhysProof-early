@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-realification-2026-10-25",
+  "agent": "Codex special unitary realification worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T17:11:22.516486+00:00",
+  "base": "a60828d2000beb79b4457d5ed482d67b44ac9812",
+  "base_reason": "Explicit coordinator-reviewed covering predecessor. This new leaf earns the realification needed before any pointed Spin covering lift; all predecessor source is fixed.",
+  "dependency": "euclidean-spin-covering-2026-10-25",
+  "branch": "codex/special-unitary-realification-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+    "sha256": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+    "lines": 293
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2242,
+    "existing_PhysProof_lean_files": 929,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/baseline.json",
+    "baseline_sha256": "e770c3b662f26d54a8cbfb2733278d6865d36bc39d3c0f644f9e07079b5fd4d8",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+      "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "closure_limit": "No SOConnectivity, Spin10Model, GeorgiGlashow or Spin covering import. Named strict guards certify standard-only proof dependencies; this is not a claim about every unrelated declaration in the import environment.",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex special unitary realification worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-realification-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "cache": "Private writable cp -a --reflink=always copy from fixed covering worktree. Distinct inode and resolved-private-path checks made during setup; final compiler invocation uses this worktree and its private LEAN_PATH. Cached replay traces retain old producer paths.",
+    "elaboration": "backward.isDefEq.respectTransparency=false permits inherited real scalar instance wrappers to unfold. No kernel trust setting changed."
+  },
+  "worktree_setup": {
+    "managed_operation": "805cf903-3672-40d7-9e07-c71d1564b6f7",
+    "managed_result": "failed: Timed out waiting for MCP response to thread/read",
+    "fallback": "normal git worktree after definitive failure and both candidate paths confirmed absent",
+    "path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-2026-10-25",
+    "base": "a60828d2000beb79b4457d5ed482d67b44ac9812",
+    "cache": "cp -a --reflink=always from fixed covering .lake"
+  },
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "attempt": 6,
+    "exit_code": 0,
+    "jobs": 8275,
+    "leaf_seconds": 18,
+    "leaf_warnings": [],
+    "inherited_warning_count": 184,
+    "pure_kernel_guards": [
+      "realCoordinates",
+      "realCoordinates_apply",
+      "realMatrix_det",
+      "realification",
+      "realification_action",
+      "realification_injective",
+      "continuous_realification",
+      "realification_zero_control",
+      "realification_one_control",
+      "su5Phase",
+      "su5Phase_complex_action",
+      "su5Phase_real_action",
+      "su5Phase_nonidentity",
+      "su5HalfTurn_matrix",
+      "su5HalfTurn_real_action",
+      "su5HalfTurn_nonidentity"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.SpecialUnitaryRealification.realMatrix_det": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryRealification.realification": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryRealification.realification_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryRealification.continuous_realification": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-06.log",
+    "full_log_sha256": "c8e3c5749448393bcceccc175a6cde672d92584b4ef276ebee4bff9d6b4120b0",
+    "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-06.source",
+    "source_snapshot_sha256": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "explanation": "Wrong positional restriction-of-scalars parameters, over-expanded matrix extensionality, determinant API and scalar-action elaboration errors.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-01.source",
+      "source_snapshot_sha256": "90f97d9fedbcad73a69aba15ce4e4da431881dc336c7c873a297eec7e16114c8",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-01.log",
+      "full_log_sha256": "c3a318c07dd4d4b2cc3c81e36a0b29d2f795299d83f8b6621045b8de9531e8ea",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-01.console",
+      "console_sha256": "c3a318c07dd4d4b2cc3c81e36a0b29d2f795299d83f8b6621045b8de9531e8ea",
+      "diagnostics_path": "META/special-unitary-realification-2026-10-25/build-01-diagnostics.txt",
+      "diagnostics_sha256": "c9baf09a4be6567b4485e7068ca09d87743877701e68c3c0e824caf8beb6d184"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "explanation": "Named parameters, vector extensionality and determinant API repaired; inherited real-scalar-action instances still failed to unify.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-02.source",
+      "source_snapshot_sha256": "ffe4ece30d9b383064ae6cc8d62e95c4e58ffd13e4754952920029a0b97eb473",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-02.log",
+      "full_log_sha256": "5038deec14c4e06a432bd767e4450c1f2bf56b623f73137c8f73d78b3f07530c",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-02.console",
+      "console_sha256": "5038deec14c4e06a432bd767e4450c1f2bf56b623f73137c8f73d78b3f07530c",
+      "diagnostics_path": "META/special-unitary-realification-2026-10-25/build-02-diagnostics.txt",
+      "diagnostics_sha256": "d296f5d7f034f73f07b4ce41815ac26e5b5de4dcc39da2da4ba023893ff899f1"
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "explanation": "Explicit compatible-scalar instance proved but inherited wrapper instances still failed to unify.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-03.source",
+      "source_snapshot_sha256": "cc060ea47c890ab09bb984e12da1193fd9434f30dc78cc42aae3ecc20cb33417",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-03.log",
+      "full_log_sha256": "fcf9750209a9b4b010d0cba056c3cda95e19f1a10ae34bf025c0074d604f02b3",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-03.console",
+      "console_sha256": "fcf9750209a9b4b010d0cba056c3cda95e19f1a10ae34bf025c0074d604f02b3",
+      "diagnostics_path": "META/special-unitary-realification-2026-10-25/build-03-diagnostics.txt",
+      "diagnostics_sha256": "929230bef2617443a244a3c32e52cc8d1e602e9d8debda2bf7aa7b3c566b187c"
+    },
+    {
+      "attempt": 4,
+      "exit_code": 1,
+      "explanation": "Allowing backward elaboration to unfold instance wrappers resolved scalar-action errors; explicit linear-map equality still needed before determinant conjugation.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-04.source",
+      "source_snapshot_sha256": "55ba992122c42f448d33adf0a516c688f4f0ac2a0018a0e5fb9bcb920d902891",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-04.log",
+      "full_log_sha256": "b63b968b7382c5ee72ea798ee90c8dd329d4befadb2cf7857278b3aef30aa747",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-04.console",
+      "console_sha256": "b63b968b7382c5ee72ea798ee90c8dd329d4befadb2cf7857278b3aef30aa747",
+      "diagnostics_path": "META/special-unitary-realification-2026-10-25/build-04-diagnostics.txt",
+      "diagnostics_sha256": "078afd6681754dba32c93470fd8e8110cfa7fe1d279d9bff7d3aca8906e4d076"
+    },
+    {
+      "attempt": 5,
+      "exit_code": 1,
+      "explanation": "All general realification declarations passed standard-only guards. SU5 controls required corrected diagonal conjugate-transpose lemma, pow_two and mul_one reductions.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-05.source",
+      "source_snapshot_sha256": "fe89b50ecb170ac59b5e84a0bb0249bdf33e0478bc09e1181b31910a2583c1bf",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-05.log",
+      "full_log_sha256": "a1b4d0a7f6ff3a255b37f8700be6d3d2c823391a4d584a2609680e33972d5b02",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-05.console",
+      "console_sha256": "a1b4d0a7f6ff3a255b37f8700be6d3d2c823391a4d584a2609680e33972d5b02",
+      "diagnostics_path": "META/special-unitary-realification-2026-10-25/build-05-diagnostics.txt",
+      "diagnostics_sha256": "e1e0a3b9e7e1e190f29ff41d1b93bffb294a8ded9afdb1edf6a31574754acdcd"
+    },
+    {
+      "attempt": 6,
+      "exit_code": 0,
+      "explanation": "Final exact source passed, including all general theorems, rank boundaries and SU5 controls.",
+      "source_snapshot_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-06.source",
+      "source_snapshot_sha256": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+      "full_log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-06.log",
+      "full_log_sha256": "c8e3c5749448393bcceccc175a6cde672d92584b4ef276ebee4bff9d6b4120b0",
+      "console_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/build-06.console",
+      "console_sha256": "c8e3c5749448393bcceccc175a6cde672d92584b4ef276ebee4bff9d6b4120b0",
+      "diagnostics_path": "META/special-unitary-realification-2026-10-25/build-06-diagnostics.txt",
+      "diagnostics_sha256": "d77644df155a4abefa09772b45d963cab9ec87eb6fc1def5c24141f17a03aee7"
+    }
+  ],
+  "scoped_scans": [
+    {
+      "scanner": "conditional-form",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-conditional-form.log",
+      "log_sha256": "9f762dea3b70145804fb02006a199c5275690fe1dfbc9826f8fbb75b3df1c0d5",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "axiom-discharge",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-axiom-discharge.log",
+      "log_sha256": "7b37451ce80604f4c5a70759a2bb2e93b7a0edff127595caec86486fbd6f71b1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-exfalso-vacuous.log",
+      "log_sha256": "8b976a0637c683ff36c1727b38f9bc713301ef5baed99b08429eccad3f460fad",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-vacuous.log",
+      "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "construction-tautology",
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-construction-tautology.log",
+      "log_sha256": "86d134531c7e58a345fdae0cf6d63aab11348aa7f30ab5d82831469a18abcc28",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "degenerate-witness",
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-degenerate-witness.log",
+      "log_sha256": "6b12d248587424c6e481281a0b9edeee0c46b3f4d3083cea801d69e9f8f5c38b",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "conclusion-defeq-axiom",
+      "command": [
+        "python3",
+        "scripts/detect-conclusion-defeq-axiom.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--summary"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-conclusion-defeq-axiom.log",
+      "log_sha256": "f4b437e43aba0e3bce2f0e105bd274b748e84e30280cb766a1baaaf6b63ee567",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "orphan-premise",
+      "command": [
+        "python3",
+        "scripts/detect-orphan-premise.py",
+        "--root",
+        "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scoped-scan",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-state/scan-orphan-premise.log",
+      "log_sha256": "0eb1dae086b0e418c6d1bce91e939e442e7f977d9e342fdfe83f7c25b47335a0",
+      "reported_findings": 0
+    }
+  ],
+  "scanner_limits": "Exact one-file corpus; no full registry/import coverage. Degenerate-witness reports registry_missing=true and sorry_db_loaded=false; orphan-premise reports two external symbols and three data aliases. All eight report zero scoped findings.",
+  "controls": [
+    "n0: every actual SU0 element and its image are identity",
+    "n1: determinant-one forces every actual SU1 element and its image to identity",
+    "SU5 phase diag(I,-I,1,1,1) sends first real axis to its imaginary partner and has nonidentity realification",
+    "SU5 half-turn is the square of the phase, has diagonal(-1,-1,1,1,1), sends first real axis to its negative and has nonidentity realification"
+  ],
+  "scope": "Local targeted wrapper with reused dependencies; not an independent clean replay, combined full build, canonical integration or publication. No original axioms, signatures, root imports or catalogues changed. A faithful SU5\u2192SO10 construction is earned; a Spin lift, local path connectedness and the multiplicative lifted inclusion remain separate work."
+}
