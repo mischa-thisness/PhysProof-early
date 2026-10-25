@@ -1,0 +1,21 @@
+ℹ [8367/8367] Built PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet (27s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:299:0: PhysProof.FreeScalarVacuumAlgebraNet.net (m : ℝ) (hm : 0 < m) : LocalAlgebraNet
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:300:0: PhysProof.FreeScalarVacuumAlgebraNet.theory (m : ℝ) (hm : 0 < m) : HKTheory
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:301:0: PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control (m : ℝ) (hm : 0 < m) :
+  ∃ f t A,
+    massShellRestriction m hm f ≠ 0 ∧
+      t ≠ 0 ∧
+        ↑A = ((segalUnitaryGroup (massShellRestriction m hm f)).U t).toClm ∧
+          inner ℂ (segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm)))
+                (↑A (vacuum (OneParticleSpace m hm))) ≠
+              0 ∧
+            ∀ (c : ℂ), ↑A ≠ c • ContinuousLinearMap.id ℂ (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:335:0: 'PhysProof.FreeScalarVacuumAlgebraNet.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:336:0: 'PhysProof.FreeScalarVacuumAlgebraNet.action_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:337:0: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:338:0: 'PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:339:0: 'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean:340:0: 'PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8367 jobs).
