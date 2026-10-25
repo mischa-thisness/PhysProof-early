@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-diagonal-approximation-2026-10-25",
+  "author": "Codex diagonal SBS approximation worker",
+  "session": 1015,
+  "base_commit": "0a4463967f29d7815846352fa89cfb0565210b5a",
+  "base_reason": "Explicitly reviewed predecessor supplies the actual finite spectral correlation, marginal product, support and content-bearing SBS interface; all prior and foreign sources preserved.",
+  "dependency_tasks": [
+    "spectrum-broadcast-diagonal-criterion-2026-10-25"
+  ],
+  "branch": "codex/spectrum-broadcast-diagonal-approximation-2026-10-25",
+  "validated_at": "2026-10-25T18:40:26.127361+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+  "source_sha256": "5e70c19b129d84eb8b368b5efa0a88c2af65a8fd236ae02060e0b5afe9cb2874",
+  "source_git_blob": "743878c32e22ace90650567b43c45c7c638859f7",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "command": "env PHYSPROOF_AGENT='Codex diagonal SBS approximation worker' PHYSPROOF_INVESTIGATION_ID=spectrum-broadcast-diagonal-approximation-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation",
+  "exit_code": 0,
+  "jobs": 8322,
+  "new_module_seconds": 16.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "binary_pinsker",
+    "traceNorm_diagonal_real",
+    "traceDistance_classical",
+    "log_sum_le",
+    "finite_pinsker_sq",
+    "finite_pinsker",
+    "productReference_sbs",
+    "cq_product_support",
+    "cq_product_kl",
+    "traceDistance_productReference_le",
+    "diagonal_approximation",
+    "approximation_of_correlation_le",
+    "cq_traceDistance",
+    "parity_half_distance",
+    "marginalProduct_conditional",
+    "conditional_activeOrthogonal",
+    "tilted_correlation",
+    "tilted_distance",
+    "tilted_approximation_control",
+    "parity_exact_quarter",
+    "product_zero_control",
+    "zero_weight_approximation_control",
+    "unsupported_distance_control"
+  ],
+  "printed_axioms": {
+    "binary_pinsker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceNorm_diagonal_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_classical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finite_pinsker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_product_kl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagonal_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_traceDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tilted_approximation_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_exact_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "product_zero_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_weight_approximation_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unsupported_distance_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-01.log",
+      "log_sha256": "ec0e4c4e34d4e0ac6dff84f6bd4b7739ef9976605a37b4cf520826cbb7e9b276",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-01.lean",
+      "source_sha256": "fce6006d891b26d7293d3ef708e42ba687c519eac77e1e80e53dcbee6bb5f12a",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:42:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:42:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:51:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:51:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:58:2: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:90:57: No goals to be solved",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:105:53: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:106:12: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:113:21: Unknown constant `Matrix.conjTranspose_diagonal`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:119:16: failed to synthesize instance of type class",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:113:52: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:114:6: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:114:24: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:137:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.binary_pinsker' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:138:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceDistance_classical' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-02.log",
+      "log_sha256": "a1f848da6ef21a800e345acdea9e5f69aa77651596a7cbb5a6c0fe14f47fce59",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-02.lean",
+      "source_sha256": "9fce44ac3f2e191ce154afc5310da541ab8dfc9b78e3251edabf684ca6225264",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:122:4: `simp` made no progress",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:144:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceDistance_classical' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-03.log",
+      "log_sha256": "0f4ded87731086d57c0dd3fc0e11105a2ca0f78f1b33238049c1f898085d60c5",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-03.lean",
+      "source_sha256": "a43be655e32109ad723c893839cc2d2b942b989f5cd7185d6cd3838451e791c5",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:123:4: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:151:73: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:149:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:151:34: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:253:42: failed to prove positivity/nonnegativity/nonzeroness",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:256:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceDistance_classical' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:257:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.log_sum_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:258:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.finite_pinsker' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-04.log",
+      "log_sha256": "7c56ae19bfebcba29dd5f8e0faad8f3856e2497beec24d55193eb82ac4b93e55",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-04.lean",
+      "source_sha256": "d4c852a5cfd083a15fd875ea9cac7dd74b934e604d1b7ddcc805922c988960e0",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-05.log",
+      "log_sha256": "caceab5221168eb1d5a61bd8227175607e8a2848eefb076a821b65ae72f7226b",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-05.lean",
+      "source_sha256": "ca843632a62e4afbc2f443097f94d923599430351d9fc1c10ca99165eeafb9f4",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:284:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.cq_product_support`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:283:0: `cq_product_support` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:295:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.cq_product_kl`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:294:0: `cq_product_kl` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:344:62: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:345:53: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:346:91: unsolved goals"
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-06.log",
+      "log_sha256": "7e76e8cd7277017b2ac702b0abcd787400c556765a2d81ee0c89f03992098661",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-06.lean",
+      "source_sha256": "c0b07944105bccbad284f3fde29800c523c1beba5d3048f3e24dcdf24fd74a6e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:392:23: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:409:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:429:2: 'change' tactic failed, pattern"
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-07.log",
+      "log_sha256": "0c5e7abbf6b6f80b788c748c5a19786113126d8208e8f2aa3c91f09e044ef75f",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-07.lean",
+      "source_sha256": "0eeedc72213b93350515cc1f476006e79818c2015ee5c8955fe2476f4e4afc98",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 8,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/build-08.log",
+      "log_sha256": "8f612ff08c78a863613ffe1c6f6bf9ceca03effb3ffd373d5ffda31dbe93f7d2",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-approximation/attempt-sources/build-08.lean",
+      "source_sha256": "5e70c19b129d84eb8b368b5efa0a88c2af65a8fd236ae02060e0b5afe9cb2874",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "5e70c19b129d84eb8b368b5efa0a88c2af65a8fd236ae02060e0b5afe9cb2874",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "1085598488868f5aa653c06127c8615ff5166e983827fa291fd505306210f338",
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "mathematical_normalization": {
+    "logarithm": "natural",
+    "trace_distance": "one half of actual matrix trace norm; exactly one half classical L1 on diagonal states",
+    "finite_pinsker": "TV^2 <= KL/2 with support domination",
+    "cq_support": "earned from actual marginals and includes zero pointer weights",
+    "reference_sbs": "active orthogonality required for SBS, not for the distance bound"
+  },
+  "control_outcomes": {
+    "parity_conditional_distance": "1/2",
+    "fair_parity_joint_distance": "1/4",
+    "pointer_weights": "(1-t,t), t in [0,1]",
+    "tilted_distance": "t/2",
+    "tilted_correlation": "t*log(2)",
+    "product_control": "C=0 and distance=0",
+    "zero_weight_control": "distance=0, C=0, unused parity conditional still not a product",
+    "unsupported_Dirac_control": "distance=1, totalized real KL=0"
+  },
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay unrelated admitted-declaration warnings; all named endpoints have standard-only actual closures.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Finite diagonal conditional states on three fragments in the fixed pointer basis; no arbitrary-basis optimization or general noncommuting-state theorem.",
+    "No approximate record-orthogonality theorem or quantum-discord characterization.",
+    "The original StrongQDImpliesApproxSBS opaque proposition and every foreign definition remain unchanged; zero original axioms retired."
+  ],
+  "honesty_findings": {
+    "blocking": 0,
+    "advisories": 0,
+    "scoped_scans": 9
+  }
+}
