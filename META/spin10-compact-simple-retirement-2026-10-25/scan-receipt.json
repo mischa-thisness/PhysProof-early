@@ -1,0 +1,267 @@
+{
+  "runs": [
+    {
+      "scanner": "conditional-form",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-conditional-form.log",
+      "log_sha256": "7db760bcb5630cb6cfe68f09e9400e5d5461f6e3e8d56e8a6018678b2ea6c463",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "conditional-form",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-conditional-form.log",
+      "log_sha256": "705e5bf69d7fa1d1bb2d9fa4f6ad4d36d6b9852d7b0cc80cc01c6f1bf837b4fc",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "axiom-discharge",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-axiom-discharge.log",
+      "log_sha256": "64fe26b8d67efe4852531c53c796dc2a71176bf887321bcea756a5ebd1887fb5",
+      "reported_findings": 1,
+      "findings": [
+        {
+          "theorem": "baez_huerta_commutative",
+          "file": "../spin10-retirement-scan-baseline/PhysProof/Physics/GUT/Spin10Model.lean",
+          "line": 370,
+          "axiom": "baez_huerta_commutative_axiom",
+          "axiom_location": "../spin10-retirement-scan-baseline/PhysProof/Physics/GUT/Spin10Model.lean:349",
+          "proof_preview": "baez_huerta_commutative_axiom"
+        }
+      ]
+    },
+    {
+      "scanner": "axiom-discharge",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-axiom-discharge.log",
+      "log_sha256": "4d35631df069346b38bb7d3e5e6ed2f29c9caba71024e081e6c3d54823111097",
+      "reported_findings": 1,
+      "findings": [
+        {
+          "theorem": "baez_huerta_commutative",
+          "file": "../spin10-retirement-scan-candidate/PhysProof/Physics/GUT/Spin10Model.lean",
+          "line": 384,
+          "axiom": "baez_huerta_commutative_axiom",
+          "axiom_location": "../spin10-retirement-scan-candidate/PhysProof/Physics/GUT/Spin10Model.lean:363",
+          "proof_preview": "baez_huerta_commutative_axiom"
+        }
+      ]
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-exfalso-vacuous.log",
+      "log_sha256": "8f3bb03e67ff8ddcf90d7b8200d91ed9d2573fa3aa71e6415debfea979fe4062",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-exfalso-vacuous.log",
+      "log_sha256": "b2696cb9472817f0e9237edc4d56f23509604bed14d757a3f1cfc88563f52d61",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "vacuous",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-vacuous.log",
+      "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "vacuous",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-vacuous.log",
+      "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "construction-tautology",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-construction-tautology.log",
+      "log_sha256": "72e01d75fa4444a3897de7f445d4d9c60d5590e26b943c25fe62dad7ef2a49d9",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "construction-tautology",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-construction-tautology.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-construction-tautology.log",
+      "log_sha256": "980952299b13efae6c9b7472670f28d8420b9bd7ab54c9344e0848a2c2d47cf1",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "degenerate-witness",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-degenerate-witness.log",
+      "log_sha256": "e3652224b93784c67bbf14a0a8a96f41289c05a3aa97c3e0c6089992f6697748",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "degenerate-witness",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-degenerate-witness.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-degenerate-witness.log",
+      "log_sha256": "762036b3c0b820e2bd9e3d8e9c635a43b00592d56895cfdaef5db2a6c5a22562",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "conclusion-defeq-axiom",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-conclusion-defeq-axiom.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--summary"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-conclusion-defeq-axiom.log",
+      "log_sha256": "f37adecb1e511b90cc6104d1c87d4a95b88e17864f7bc388f877984785f37107",
+      "reported_findings": 0,
+      "summary": "Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 8} theorems / 4 known axioms"
+    },
+    {
+      "scanner": "conclusion-defeq-axiom",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-conclusion-defeq-axiom.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--summary"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-conclusion-defeq-axiom.log",
+      "log_sha256": "fe2ed32bb450acb122b571a59c56ae795101c9ba2ffdb105992310b6983154c5",
+      "reported_findings": 0,
+      "summary": "Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 9} theorems / 3 known axioms"
+    },
+    {
+      "scanner": "orphan-premise",
+      "mode": "baseline",
+      "command": [
+        "python3",
+        "scripts/detect-orphan-premise.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-baseline-orphan-premise.log",
+      "log_sha256": "1f57a09b274947893941f999f4314ed60ad0bcb9004b2e299954f4442652cf98",
+      "reported_findings": 0
+    },
+    {
+      "scanner": "orphan-premise",
+      "mode": "candidate",
+      "command": [
+        "python3",
+        "scripts/detect-orphan-premise.py",
+        "--root",
+        "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate",
+        "--json"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/spin10-retirement-scan-candidate-orphan-premise.log",
+      "log_sha256": "019557d26e0e55efad33f77283cab9a138ffc8665ab1b6a8448a8ceebb7adc01",
+      "reported_findings": 0
+    }
+  ],
+  "limits": "Exact one-file baseline/candidate corpus; no full registry/import coverage. Degenerate-witness explicitly reports registry_missing=true and sorry_db_loaded=false. Seven scanners zero findings both; the same retained Baez-Huerta direct axiom discharge remains in both."
+}
