@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-infinite-total-2026-10-25",
+  "author": "Codex Poisson infinite total worker",
+  "session": 1015,
+  "base_commit": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+  "base_reason": "Explicitly reviewed causal-set predecessor approved by coordinator; contains the actual spatial model, finite joint laws, distinct counts and causal carrier. No predecessor edit or ancestry merge.",
+  "dependency_tasks": [
+    "poisson-minkowski-causal-set-2026-10-25"
+  ],
+  "branch": "codex/poisson-minkowski-infinite-total-2026-10-25",
+  "validated_at": "2026-10-25T16:10:15.777982+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+  "source_sha256": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5",
+  "source_git_blob": "8aaa8d5305fb85683bac0877625b2d7757faf33b",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson infinite total worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-infinite-total-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
+  "exit_code": 0,
+  "jobs": 8328,
+  "new_module_seconds": 18.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "trialCube_disjoint",
+    "trialCube_volume",
+    "trialCounts_independent",
+    "oneEvents_independent",
+    "oneEvent_probability_pos",
+    "samplingLaw_ae_infinitelyManyTrials",
+    "oneEvent_mass",
+    "infinite_total_of_trials",
+    "retained_infinite_of_total_top",
+    "samplingLaw_ae_infinite_total",
+    "samplingLaw_ae_infinite_locally_finite",
+    "countingMeasureLaw_ae_infinite_total",
+    "infinite_total_and_one_pos",
+    "zero_density_boundary",
+    "samplingLaw_ae_infinite_causal_carrier"
+  ],
+  "printed_axioms": {
+    "samplingLaw_ae_infinitelyManyTrials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_infinite_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_ae_infinite_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "infinite_total_and_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_density_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/build-01.log",
+      "log_sha256": "f38c0693de38b45b53f612776e36ef6fd4e409130a1b595869817a96618c6edf",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/attempt-sources/build-01.lean",
+      "source_sha256": "a617f6306a475f4fce9ebebf4b8634264a1720ef97c97a373de7611839969ef0"
+    },
+    {
+      "build": 2,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/build-02.log",
+      "log_sha256": "dcfe9982c9729ec8f9a6621aaa201e745c8671bf9521a4dca9f74367f857eeb8",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/attempt-sources/build-02.lean",
+      "source_sha256": "42f407159c5142846f62e3113040fb82fd448c43e379bd53d6d8ce19273b8d36"
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/build-03.log",
+      "log_sha256": "58fb79cf9344943c2f90a50a9182dde56bfbb6255e0b7fe2b235b7cd6ef4abe2",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/attempt-sources/build-03.lean",
+      "source_sha256": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5",
+  "honesty_findings": 0,
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication. Replayed predecessor warnings remain unchanged.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "The proof uses actual independent cube trials and Borel-Cantelli, not infinite expectation as an implication of AE infinite mass.",
+    "No abstract-causal-set or set-valued probability law is asserted; Giry total-mass evaluation measurability is separately earned.",
+    "Strictly positive finite NNReal density is required for the AE infinite total; zero density has an explicitly empty/zero boundary.",
+    "The opaque SprinklingExpectedCountHolds and legacy finite/manifold interface remain unchanged; no original axiom retirement claimed."
+  ]
+}
