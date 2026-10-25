@@ -1,0 +1,92 @@
+{
+  "at": "2026-10-25T20:58:48.234665+00:00",
+  "start": "91bddb96340f355ba60fc2b4fbe6294a4519acaa",
+  "worktree": "/home/mischa/.codex/worktrees/axiom-loop-s1013-integration/PhysProof",
+  "merges": [
+    {
+      "task": "free-scalar-spatial-clustering-2026-10-25",
+      "submitted_head": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+      "before": "c010cb3be98e6c0fe9a563f23465950e4ad4f12e",
+      "merge": "947d4ed4363352953c3334bdc14fdd2d8d08528c",
+      "signature": "G"
+    },
+    {
+      "task": "free-scalar-complex-time-correlation-2026-10-25",
+      "submitted_head": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+      "before": "947d4ed4363352953c3334bdc14fdd2d8d08528c",
+      "merge": "29ca6141f02f06d9cdba1d8dbcfe9c578c8150eb",
+      "signature": "G"
+    },
+    {
+      "task": "special-unitary-exterior-square-action-2026-10-25",
+      "submitted_head": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+      "before": "29ca6141f02f06d9cdba1d8dbcfe9c578c8150eb",
+      "merge": "59667949639c2327cbdb9c49c488f78b4a0a6aff",
+      "signature": "G"
+    },
+    {
+      "task": "special-unitary-exterior-square-kernel-2026-10-25",
+      "submitted_head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+      "before": "59667949639c2327cbdb9c49c488f78b4a0a6aff",
+      "merge": "41b83d3e96c15bf58f64861ce7e3fdd0ad2f9819",
+      "signature": "G"
+    },
+    {
+      "task": "special-unitary-exterior-square-spin-lift-2026-10-25",
+      "submitted_head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+      "before": "41b83d3e96c15bf58f64861ce7e3fdd0ad2f9819",
+      "merge": "03c35b6f064d9d5d761b6cf80215d4da6219c187",
+      "signature": "G"
+    },
+    {
+      "task": "e8-finite-roots-2026-10-25",
+      "submitted_head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+      "before": "03c35b6f064d9d5d761b6cf80215d4da6219c187",
+      "merge": "2f30f12dcb847b67b23b05261552f24be0708f83",
+      "signature": "G"
+    },
+    {
+      "task": "e8-root-system-2026-10-25",
+      "submitted_head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+      "before": "2f30f12dcb847b67b23b05261552f24be0708f83",
+      "merge": "c4001a8d619ca5a1818ee7a05dc8c425d4dd7987",
+      "signature": "G"
+    },
+    {
+      "task": "e8-simple-base-2026-10-25",
+      "submitted_head": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+      "before": "c4001a8d619ca5a1818ee7a05dc8c425d4dd7987",
+      "merge": "5347384b39496c6bfe868ba2e874f9ce71ecb68d",
+      "signature": "G"
+    },
+    {
+      "task": "spectrum-broadcast-quantum-criterion-2026-10-25",
+      "submitted_head": "8ab620e8194543bba55103461c3cceed55209cc6",
+      "before": "5347384b39496c6bfe868ba2e874f9ce71ecb68d",
+      "merge": "13a492e2a8cc059a24d23c4692b2d2bf0cc8f68c",
+      "signature": "G"
+    }
+  ],
+  "additional_registry_tasks": [
+    {
+      "task": "e8-root-system-certificate-2026-10-25",
+      "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974"
+    }
+  ],
+  "new_modules": [
+    "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+    "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+    "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean"
+  ],
+  "preserved_existing_sources": 1002,
+  "original_axioms_unchanged": true,
+  "grade": "Private1009 assembly; full wrapper build, smoke, canonical integration and publication pending."
+}
