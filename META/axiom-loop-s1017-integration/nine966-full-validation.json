@@ -1,0 +1,330 @@
+{
+  "at": "2026-10-25T16:30:12.042282+00:00",
+  "head": "a495410a2db159233b4e812841cf247cd1d49623",
+  "source_objects": {
+    "PhysProof": "84482b9c4e67e80b00d938b8f937268395c68756",
+    "PhysProof.lean": "fabfd4ccd9761885444a2effccd77096f65d7611",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "source_modules": 966,
+  "source_axioms": 103,
+  "command": [
+    "bash",
+    "scripts/lake-build.sh"
+  ],
+  "grade": "Private combined full target build after exact Spin10 axiom replacement; private existing dependency cache. Not independent clean replay or canonical integration.",
+  "completed_at": "2026-10-25T16:31:15.806250+00:00",
+  "seconds": 63.749,
+  "exit_code": 0,
+  "source_objects_after": {
+    "PhysProof": "84482b9c4e67e80b00d938b8f937268395c68756",
+    "PhysProof.lean": "fabfd4ccd9761885444a2effccd77096f65d7611",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "log_sha256": "b35f0e6cafaf8b332e41de6ff969f16a65fbb43253818e5a16d441d592212bdb",
+  "source_objects_unchanged": true,
+  "source_hashes": {
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean": "dd41b80535fa0515555102576178bb5a93a68cca30da50516fc85dbf03e31f53",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean": "fa97e85c2a7a32f254501a364a9b3ec254607c168ae4eb33b9fb77c9a1b425c8",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932"
+  },
+  "guards": 145,
+  "printed_closures": {
+    "PhysProof.EuclideanSpin.spin_pathConnected_of_two_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin_one_not_joined_signs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin10PathConnectedSpace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin_exists_power_neighborhood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin_noSmallSubgroups": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin10_noSmallSubgroups": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.SOSimple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin10_compactSimple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.EuclideanSpin.spin10_kernel_nontrivial_proper_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.creationH_norm_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalField_norm_le_cutoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.complex_creation_sharp_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalAnalyticOrbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalOperator_closure_selfAdjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalOperator_vacuum_control": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalOperator_no_uniform_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiDistinctCount.sampleMeasure_eq_distinctCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiDistinctCount.distinctCount_integrable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiDistinctCount.expected_distinctCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiDistinctCount.duplicate_distinction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiDistinctCount.infinite_total_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiCausalSet.retainedCausalSet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiCausalSet.expected_fixed_diamond_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiCausalSet.poincareOrderIso": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiCausalSet.boosted_chain_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiCausalSet.duplicate_interval_distinction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiInfiniteTotal.samplingLaw_ae_infinitelyManyTrials": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiInfiniteTotal.samplingLaw_ae_infinite_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiInfiniteTotal.countingMeasureLaw_ae_infinite_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiInfiniteTotal.infinite_total_and_one_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.PoissonMinkowskiInfiniteTotal.zero_density_boundary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalUnitaryGroup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalUnitaryGroup_hasDerivAt_core": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalUnitaryGroup_zero_smearing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.BoseFockSpace.segalUnitaryGroup_moves_vacuum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.Spin10.instGroup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.Spin10.isTopologicalGroup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.Spin10.exists_ne_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.Spin10.instCompactSimpleLieGroup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PhysProof.instCompactSimpleLieGroupSpin10": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "new_leaf_warnings": [],
+  "scoped_scans": [
+    {
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/nine966-scoped",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-25T16:37:26.849736+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 159,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/nine966-scoped",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-25T16:37:26.916784+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/nine966-scoped",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "generated": "2026-10-25T16:37:26.968565+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/detect-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/nine966-scoped",
+        "--json"
+      ],
+      "exit_code": 0,
+      "report": {
+        "total": 0,
+        "by_severity": {},
+        "by_pattern": {},
+        "findings": []
+      }
+    }
+  ],
+  "remaining_axiom_declaration_texts_unchanged": true,
+  "other_axiom_declaring_files_byte_identical": true,
+  "limits": "Private combined full build using existing private dependency cache; canonical integration and publication pending. Nine-file lexical corpus excludes imported definitions. Original Spin10 seven-scan baseline comparison separately recorded in its fixed worker review. Standard-only guards inspect named dependency closures."
+}
