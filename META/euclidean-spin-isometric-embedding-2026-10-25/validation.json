@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "investigation": "euclidean-spin-isometric-embedding-2026-10-25",
+  "agent": "Codex Spin isometric embedding worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T18:24:23.501465+00:00",
+  "base": "9170c897b23483f20653aa94942ea071290348d4",
+  "base_reason": "Explicit reviewed predecessor9170c897 for the next GUT construction lane; its source is preserved but not imported by the new algebra leaf.",
+  "dependencies": [
+    "pati-salam-hypercharge-candidate-2026-10-25"
+  ],
+  "branch": "codex/euclidean-spin-isometric-embedding-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+    "sha256": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+    "lines": 253
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2281,
+    "existing_PhysProof_lean_files": 968,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/baseline.json",
+    "baseline_sha256": "3088dc314c227dc4a5bfa87a1758edfec32d435587e3c77ede262ac29467429b",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean": "076a4fcdc3c9df17dce6238917c63da39f3819175c0581f555e732ecb75d543a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean": "f600298f899b4b2d58ed5b2ee47e4f2f0d963400ef2fe8ad6c45b9f155709a9a",
+      "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean": "187a976d250caa4d6d0b755722ad8381fd530b94a5117373571b041fb478db6e",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+      "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean": "602bfe8c2504abfdfa32bc6564dab7e0d795b805d22c4368e6807369f7c3ebc3",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "closure_limit": "No GUT module is imported. The actual construction and all named claimed results have strict standard-only guards.",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Spin isometric embedding worker",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin-isometric-embedding-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lake_manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "cache": "Private writable cp -a --reflink=always copy; actual resolved directory and distinct artifact inode verified."
+  },
+  "worktree_setup_path": "META/euclidean-spin-isometric-embedding-2026-10-25/setup.json",
+  "worktree_setup_sha256": "840dbae55bda696a8e51027b786a74ae99bf0d6b62b7dd94c1c019516cb2b52a",
+  "validation": {
+    "command": "bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding",
+    "attempt": 4,
+    "exit_code": 0,
+    "jobs": 8281,
+    "leaf_seconds": 24,
+    "panic_occurrences": 0,
+    "leaf_warnings": [],
+    "inherited_warning_count": 184,
+    "pure_kernel_guards": [
+      "quadraticIsometry_injective",
+      "cliffordMap_star",
+      "cliffordMap_vectorWord",
+      "cliffordMap_mem_spin",
+      "mapSpin",
+      "mapSpin_val",
+      "continuous_mapSpin",
+      "mapSpin_vectorAction",
+      "mapSpin_injective",
+      "mapSpin_pair",
+      "mapSpin_minusOne",
+      "leftSpinEmbedding_injective",
+      "rightSpinEmbedding_injective",
+      "continuous_leftSpinEmbedding",
+      "continuous_rightSpinEmbedding",
+      "leftSpinEmbedding_vectorAction",
+      "rightSpinEmbedding_vectorAction",
+      "mapSpin_zero_control",
+      "gut_block_minusOne_control",
+      "gut_left_halfTurn_action",
+      "gut_right_halfTurn_action",
+      "mapSpin_axis_pair_ne_one",
+      "gut_halfTurns_ne_one"
+    ],
+    "complete_axiom_prints": [
+      "'PhysProof.EuclideanSpin.mapSpin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PhysProof.EuclideanSpin.mapSpin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PhysProof.EuclideanSpin.mapSpin_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PhysProof.EuclideanSpin.gut_block_minusOne_control' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "attempts": [
+      {
+        "attempt": 1,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-01.source",
+        "source_sha256": "ca98a07faf5b206eb6ee7abca7832ce1d67c41bc241ce9292f2c47139d4cc129",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-01.log",
+        "log_sha256": "70a3d65f52287100150ce8a75fd06a615c770a18f777250528ee0d586649e1bd",
+        "exit_code": 1,
+        "panic_occurrences": 5,
+        "outcome": "Actual construction, continuity, membership and sign proofs elaborated; action rewrite direction and numeric dimension matching failed. Native-code compiler also emitted PANIC diagnostics."
+      },
+      {
+        "attempt": 2,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-02.source",
+        "source_sha256": "344978bf482b2ce4ebcbce624ed2c9d9943c92898131264ed16aad7915451dd0",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-02.log",
+        "log_sha256": "05164a44cc99fd906b8ea6d65334ddb64b924a872acb269abcedc6cb5a7ee3d4",
+        "exit_code": 0,
+        "panic_occurrences": 5,
+        "outcome": "All statements and 22 guards passed; wrapper exit0, but native-code PANIC diagnostics at mapSpin made this an unresolved compiler attempt, not final validation."
+      },
+      {
+        "attempt": 3,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-03.source",
+        "source_sha256": "40615fcc324ecec28b3d765260f7d66a3736ebf3b75485998a44624e94931cb5",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-03.log",
+        "log_sha256": "2ceb6ed30c0ec1f03b1f1d0d5349f05265e3fedd12a97d5c6fd62704d706e015",
+        "exit_code": 0,
+        "panic_occurrences": 0,
+        "outcome": "Explicit noncomputable mapSpin and explicit hom-law arguments removed all PANIC diagnostics; 22 guards passed. One long-line warning remained."
+      },
+      {
+        "attempt": 4,
+        "source_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-04.source",
+        "source_sha256": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+        "log_path": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-isometric-embedding-state/build-04.log",
+        "log_sha256": "34355c3479ac05510f397e3d086545df4614d402a1def9babac7b470497a8de0",
+        "exit_code": 0,
+        "panic_occurrences": 0,
+        "outcome": "Final frozen source: 23 strict guards, four standard-only prints, no PANIC diagnostics, no own warnings."
+      }
+    ],
+    "scans_path": "META/euclidean-spin-isometric-embedding-2026-10-25/scans.json",
+    "scans_sha256": "ea9456c6b969318b6a8d7cdfff1c53d2acea166d549faa1e351eba257c4e619d",
+    "scanner_limits": "Single-file corpus. Degenerate-witness registry absent; external binder-head symbols skipped as recorded. No repository-wide scanner claim or catalogue changes."
+  },
+  "boundaries": [
+    "Existing source/carriers/topology/signatures unchanged; no axiom retirement.",
+    "No Clifford algebra map injectivity assumption; Spin injectivity derived from positivity and the earned vector-action scalar kernel.",
+    "No commutation of arbitrary odd Clifford blocks, tensor-product map, block-product kernel or exceptional SU4/Spin6 identification claimed.",
+    "Targeted local validation only; no full integration build, independent replay, canonical landing or publication claimed."
+  ]
+}
