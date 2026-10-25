@@ -1,0 +1,166 @@
+Attempt 1; exit 1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:20:17: `simp` made no progress
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:22:4: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.31 = ?m.31
+with the goal
+  ((x * y).1, (x * y).2.1, (x * y).2.2⁻¹) = (x.1, x.2.1, x.2.2⁻¹) * (y.1, y.2.1, y.2.2⁻¹)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.31.2 = ?m.31.2 → ?m.31 = ?m.31
+
+x y : StandardModelGroup
+⊢ ((x * y).1, (x * y).2.1, (x * y).2.2⁻¹) = (x.1, x.2.1, x.2.2⁻¹) * (y.1, y.2.1, y.2.2⁻¹)
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:29:14: unsolved goals
+⊢ (1.1, 1.2.1, 1.2.2) = 1
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:32:0: PhysProof.PatiSalamHyperchargeCandidate.betaPlus : StandardModelGroup →* PatiSalamGroup
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:38:70: unsolved goals
+x : StandardModelGroup
+⊢ (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks (↑x.2.2 ^ 1 • ↑x.1) 0 0 ((↑x.2.2 ^ 3)⁻¹ • 1)) =
+    (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks (↑x.2.2 • ↑x.1) 0 0 ((↑x.2.2 ^ 3)⁻¹ • 1))
+warning: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:42:29: This simp argument is unused:
+  zpow_neg_one
+
+Hint: Omit it from the simp argument list.
+  simp only [Circle.coe_inv, z̵p̵o̵w̵_̵n̵e̵g̵_̵o̵n̵e̵,̵ ̵inv_inv, inv_zpow, zpow_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:59:38: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Matrix.fromBlocks (?x • ?A) (?x • ?B) (?x • ?C) (?x • ?D)
+in the target expression
+  (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks (c • 1) (c • c • 0) 0 (c • 1)) = c • 1
+
+m n : ℕ
+A : Matrix (Fin m) (Fin m) ℂ
+D : Matrix (Fin n) (Fin n) ℂ
+c : ℂ
+⊢ (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks (c • 1) (c • c • 0) 0 (c • 1)) = c • 1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:89:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(betaPlus ?x).1
+in the target expression
+  (fun y ↦ ↑y.1) (betaPlus x) = (fun y ↦ ↑y.1) 1
+
+case mp
+x : StandardModelGroup
+h : betaPlus x = 1
+h4 : (fun y ↦ ↑y.1) (betaPlus x) = (fun y ↦ ↑y.1) 1
+⊢ ↑x.2.2 ^ 3 = 1 ∧ ↑x.1 = (↑x.2.2)⁻¹ • 1 ∧ x.2.1 = 1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:101:4: unsolved goals
+case mpr.refine_2.a.«0».«0»
+x : StandardModelGroup
+ha : ↑x.2.2 ^ 3 = 1
+hh : ↑x.1 = (↑x.2.2)⁻¹ • 1
+hg : x.2.1 = 1
+⊢ 1 = ↑1.2.2 0 0
+
+case mpr.refine_2.a.«0».«1»
+x : StandardModelGroup
+ha : ↑x.2.2 ^ 3 = 1
+hh : ↑x.1 = (↑x.2.2)⁻¹ • 1
+hg : x.2.1 = 1
+⊢ 0 = ↑1.2.2 0 1
+
+case mpr.refine_2.a.«1».«0»
+x : StandardModelGroup
+ha : ↑x.2.2 ^ 3 = 1
+hh : ↑x.1 = (↑x.2.2)⁻¹ • 1
+hg : x.2.1 = 1
+⊢ 0 = ↑1.2.2 1 0
+
+case mpr.refine_2.a.«1».«1»
+x : StandardModelGroup
+ha : ↑x.2.2 ^ 3 = 1
+hh : ↑x.1 = (↑x.2.2)⁻¹ • 1
+hg : x.2.1 = 1
+⊢ 1 = ↑1.2.2 1 1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:109:4: unsolved goals
+case left
+n : ℕ
+⊢ - -1 = 1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:119:50: unsolved goals
+h : diagonalSign = 1
+h00 : -1 = ↑1.2.1 0 0
+⊢ False
+warning: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:122:26: declaration uses `sorry`
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:131:8: Unknown constant `Finset.range_succ`
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:125:68: unsolved goals
+y : PatiSalamGroup
+ho : orderOf diagonalSign = 2
+hf : IsOfFinOrder diagonalSign
+⊢ (∃ a ≤ 1, y = diagonalSign ^ a) ↔ y = 1 ∨ y = diagonalSign
+
+Attempt 2; exit 1
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:34:0: PhysProof.PatiSalamHyperchargeCandidate.betaPlus : StandardModelGroup →* PatiSalamGroup
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:60:57: unsolved goals
+m n : ℕ
+A : Matrix (Fin m) (Fin m) ℂ
+D : Matrix (Fin n) (Fin n) ℂ
+c : ℂ
+hb : c • 1 = Matrix.fromBlocks (c • 1) 0 0 (c • 1)
+⊢ (c • Matrix.submatrix 1) ⇑finSumFinEquiv.symm ⇑finSumFinEquiv.symm = c • 1
+warning: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:65:60: This simp argument is unused:
+  Matrix.submatrix_one_equiv
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.reindex_apply, Matrix.submatrix_smul,̵ ̵M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵o̵n̵e̵_̵e̵q̵u̵i̵v̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:139:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:157:4: Type mismatch: After simplification, term
+  hd
+ has type
+  (↑x.2.2 ^ 3) ^ 2 * (↑x.2.1).det = 1
+but is expected to have type
+  (↑x.2.2 ^ 3) ^ 2 = 1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:190:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑x.2.2 ^ ?m * ↑x.2.2 ^ ?n
+in the target expression
+  (↑x.2.2 ^ 1) ^ (-2) • ↑x.1 = ((↑x.2.2 ^ 1) ^ (-3) * ↑x.2.2 ^ 1) • ↑x.1
+
+x : StandardModelGroup
+c : ℂ
+hc : c ^ 2 = 1
+h4 : (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks (↑x.2.2 • ↑x.1) 0 0 (↑x.2.2 ^ (-3) • 1)) = c • 1
+hL : ↑x.2.1 = c • 1
+hh : ↑x.2.2 • ↑x.1 = c • 1
+ha : ↑x.2.2 ^ (-3) • 1 = c • 1
+ha' : ↑x.2.2 ^ (-3) = c
+⊢ (↑x.2.2 ^ 1) ^ (-2) • ↑x.1 = ((↑x.2.2 ^ 1) ^ (-3) * ↑x.2.2 ^ 1) • ↑x.1
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:262:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.betaPlus_eq_one_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:267:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.betaPlus_mem_sign_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:268:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.sign_preimage_eq_SU5_kernel' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:269:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.old_mismatch_not_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:270:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.candidate_differs_from_original' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:271:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.sm_generator_maps_to_sign' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:272:0: assert_pure_kernel failed: 'PhysProof.PatiSalamHyperchargeCandidate.sm_generator_square_maps_to_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:274:0: 'PhysProof.PatiSalamHyperchargeCandidate.betaPlus_eq_one_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:275:0: 'PhysProof.PatiSalamHyperchargeCandidate.sign_preimage_eq_SU5_kernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:276:0: 'PhysProof.PatiSalamHyperchargeCandidate.old_mismatch_not_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:277:0: 'PhysProof.PatiSalamHyperchargeCandidate.sm_generator_maps_to_sign' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+Attempt 3; exit 0
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:34:0: PhysProof.PatiSalamHyperchargeCandidate.betaPlus : StandardModelGroup →* PatiSalamGroup
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:280:0: 'PhysProof.PatiSalamHyperchargeCandidate.betaPlus_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:281:0: 'PhysProof.PatiSalamHyperchargeCandidate.sign_preimage_eq_SU5_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:282:0: 'PhysProof.PatiSalamHyperchargeCandidate.old_mismatch_not_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean:283:0: 'PhysProof.PatiSalamHyperchargeCandidate.sm_generator_maps_to_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8298 jobs).
