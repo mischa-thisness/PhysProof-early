@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "session_id": 1023,
+  "task": "free-scalar-subregion-clustering-2026-10-25",
+  "base_commit": "ef750137916c52881ff48819ee5f64b9a02c1f53",
+  "dependency_task": "free-scalar-invariant-distance-clustering-2026-10-25",
+  "branch": "codex/free-scalar-subregion-clustering-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-subregion-clustering-2026-10-25",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean": {
+      "sha256": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+      "lines": 499
+    }
+  },
+  "build": {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "16",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+    "started_at": "2026-10-25T23:31:33.839668+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 21.86162525706459,
+    "source_sha256": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+    "log_sha256": "0f07061b4680d1f36073de7dc3c0941bc9ad2e1963a43fdd1301031ca4271234",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering"
+    ],
+    "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-16.log",
+    "tracked_log": "META/free-scalar-subregion-clustering-2026-10-25/build-final.log",
+    "reported_jobs": 8393,
+    "source_snapshot_unchanged": true,
+    "compilation": "New leaf compiled on the final run; exact predecessor artifacts reused incrementally.",
+    "resource_limits": "LEAN_NUM_THREADS=2 was set throughout but is not evidence of an internal thread cap. CPU affinity 22-23 inherited by runner throughout all attempts; a CPU cap, not an exclusive machine reservation."
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6 analytic proof worker",
+    "PHYSPROOF_SESSION_ID": "1023",
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-subregion-clustering-2026-10-25",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_QUIET": "1"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "input_sha256": {
+    "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean": "56fb7ac2f25e1ed5dafef13253c577dbc31d7f54e5361e8d47166dd9d1191aad",
+    "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean": "5df867da792ad96abbc800fd761829861f42bdc70e94de081c6c58fe99d83daa",
+    "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean": "e5ba4e4f25e3772dcc642e424f43739c2bf868a2f84ebff73fec716307e2a39c",
+    "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+    "PhysProof/Analysis/Distribution/TemperedDistribution.lean": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": "3141188fc9ae6e34ff3f6d3ddb47e190bd120964da6fbc9a7b52aacf793f3e6d",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+    "PhysProof/Analysis/MargolusLevitinBound.lean": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+    "PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean": "33b0710b94fe09c869c96fbf70debcaeaa1ba27fdbe2c3916be892d0e73ccb08",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4SubspaceInvariance.lean": "0f73f52eb2148b766d4f1c822898774b036562751f1b86389fd53836a7b3187d",
+    "PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean": "aefd4a83b55b40be98461d83429a141fbf1b4db04059e8ef9c865ce3d629f7c3",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean": "09b3bd420ee66fa6fffd93cc9da2105103a225914d694ce7e4a3ac83f90b48fe",
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelCalculus.lean": "8b3378827f4b7fc3d05959c4d71b7768c4e0fd0523cee18401c8809061c38708",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelPVM.lean": "c85072b9ae56696f7389c151eb0e0b8eaca493f193118ad9060584c33faa1938",
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean": "de994515d5c8028981f255aad4faab785ade24d454fcde8cfb7da01de8ddb2f8",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": "6d7fa9fb669d833a4bf84e1094db69fe6f9738ed4cf4aa432abc85c18dcf65e7",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean": "9cc307e63a988c7e4ee30ec213eb245dcb9b0e2ad1ef5963cf35a6c466476f29",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "ffc6151079c2ca7c8412008f82323a754af896d50f6315d64ae8a6a63677ffe2",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVMInvariantSubspace.lean": "06221fd56e8cda0f2a02ea2bead142d58aa0b438d29e18dd094ace9b7602af72",
+    "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+    "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean": "e3a3de1f09a50636de1abfcd57ea848309e02e4e0cd2ad6959afce2410b40b28",
+    "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean": "d2b958022393c78735e74c3cf525a33bb99ec2b1c247111336c01a98e0c17b08",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean": "3774212232020d2d7bcab88db438acab36885aac51cc86433dec01e0d2f3217d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean": "35cb899c460a0f709e3e2ce77cfda441447be0a4396433ca21528011ca35a417",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": "3dcc826795e3a5ffa7f1b260353a4a53690051e0f1e5b3355c4455657b070839",
+    "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": "487d553ec4d445776fe73fd29347c9201999a823f61988ba48a00ca34f18b7d6",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": "47fff8a9960e3437ddc393e0831a47d8bb71c24ceda6ad905b2cb94cefcb5e97",
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": "ffce8f2422325c825ea673eda07584383d786f5bfcc7974120f37e185156e188",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "01ba74aa3efb5908549709b044c53e6591ed34e9d427e9bdff90d3e7a4c04ed4",
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Foundations/PhysicalConstants.lean": "a3e5786505f92504b61913e7fefd2dd44f2c4c4bda9c043133c0993eb7de5ac2",
+    "PhysProof/Foundations/Units.lean": "98fa13e39e15d1f231f3805d86dd653530586469bbe95f69c3a3619b23d50bbc",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Mathlib/HilbertTensorProduct.lean": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+    "PhysProof/Mathlib/IteratedTensor.lean": "8b971b912e1c55af5da86449fe848c4a1dc9eb3605df4d3c3593dd4e899c440a",
+    "PhysProof/Mathlib/LpSeparable.lean": "c5546c8da903e15e6ec0588432ab9eb002e36d5165c5d2cf8a412827b04b53f7",
+    "PhysProof/Mathlib/PermanentPosSemidef.lean": "410ba0cb1adb2f1b7a17361bde33b8fc78631642d7cada6621d502ae76b2aea9",
+    "PhysProof/Mathlib/SymMapDescent.lean": "8590c7d359e460e614569cc94c7874993406b8add692746a5303772efc490abd",
+    "PhysProof/Mathlib/ULiftInnerProduct.lean": "6179984f2abf12100ba691153eb3cd47d2ae1429de3f99d6830dde28fec73fd0",
+    "PhysProof/Physics/QFT/Axioms/CausalStructure.lean": "956bb3f5fffc186a426398166cb2656abf42529fdc123f9309b1ba12dcb236f3",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean": "38f9f38ba79166dfa0abdb21511ea8f4c48ce4a09072b4a856d734b380c79a20",
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "fb6137f654fd1d846db839e6589ea5349a724000c8cde150f28eda11c13164ec",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+    "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean": "96187f60e4168872807435043ea960c0419f3af49baacbda9967263e99663b45",
+    "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+    "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+    "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean": "b4ea0da0153e39179ac90e7164c5617c96208e76f2a8ffeffa5feeac6e4fe522",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean": "1cbeffa6da791bb4bc796c4b3af7b5b1e69c78753b8311a70d28cf80b1c9fc71",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean": "c5c846289d785d0e4c5d31b2f3cd99950f67871adec83660a6ee9ded26257cde",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean": "bbc4cf6fc5b9a75f26dc92c0e0257a0193c0c262d05f2a2daeb0b3f9e047e9a9",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean": "c3af0668708529d12cab922abac064ff514706b5c4425189090f726c7821ee1f",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean": "f28f999c389eaa4e3ccfd0ce623171abd97a61a12df7295e9da5aa5c739a031d",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean": "48299ddd08cfefccae2b429f2da40d1df76a195d495f1134823755ccd160190c",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean": "2985334e1602a92a2564f4bb5133d7c7e0387db2b281db16eb4e1f22873b21bb",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": "b27e36ebbebdb3a61d3a0098468b5ac181e1984c775ae54bd51c9213f7e33406",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean": "09aa2f290138e23a4f78866a00498fd15c598cf821f079664ff0136b1723f281",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean": "c0e26ab69f54e7a33628f26b35f029371df1608b7e99e10528f59df890e82761",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/NormedSpace.lean": "12e8334b27bee284c957fd2e996ae2ad91d2d6fb0f89ca0da0b72d632a2d5b5e",
+    ".lake/packages/mathlib/Mathlib/Algebra/Star/Subalgebra.lean": "58ea80576fff5cf74278bdc21b958c5cac3254d63ae9b46fed83a83c61e9407a",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean": "5333ddfca25cf8abfa2002cb743afb4436287109ae072604ce5b6c5bc1e96ceb",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean": "4df49dd497992b022f3d18ee79ea0ae5536be7a452779b4c2400b1d136b7a2bb"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.olean": "455b28243799b7a295c525e629fc8db38b056539a02ae451dfb2c6bd86689d1e",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.ilean": "ccc015d71ef37b7ee03bc5029461b6d0a19e77e4a2886bca68947f64ddff7d07",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.c": "a9ce6a717d293423b9fe79592c6fa8d98c37c285049207b85633816271ee72d8"
+  },
+  "pure_kernel_guards": {
+    "FreeScalarSubregionClustering.lean": [
+      "inclusion_comp_generic",
+      "inclusion_value_generic",
+      "box_pair_upper",
+      "frame_pair_upper",
+      "subregion_distance_le",
+      "subregion_geometry",
+      "center_bound_negative_control",
+      "embed_inclusion",
+      "norm_inclusion",
+      "localCovariance",
+      "parent_covariance_bound",
+      "subregion_distance_bound",
+      "uniform_subregion_bound",
+      "modeRegion",
+      "modeRegion_subset_box",
+      "modeRegion_nonempty",
+      "modeRegion_bounded",
+      "mode_test_support",
+      "mode_observable_control",
+      "modeRegion_ssubset_box",
+      "translatedMode",
+      "translatedMode_subset",
+      "translatedMode_nonempty",
+      "modeCorrelation",
+      "modeCorrelation_eq",
+      "modeCorrelation_zero",
+      "modeCorrelation_distance_bound",
+      "modeCorrelation_tendsto_zero",
+      "mode_family_geometry",
+      "nontrivial_subregion_control"
+    ]
+  },
+  "guard_count": 30,
+  "printed_axiom_closures": {
+    "PhysProof.FreeScalarSubregionClustering.subregion_distance_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.center_bound_negative_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.subregion_distance_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.uniform_subregion_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.mode_observable_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.modeRegion_ssubset_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.mode_family_geometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarSubregionClustering.nontrivial_subregion_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "existing_tracked_lean_count": 2276,
+    "changed": [],
+    "exact_base_git_blob_equality": true,
+    "baseline_path": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/baseline.json",
+    "baseline_sha256": "dcf05495fdbdf9fccfeb0b11bec70c262d739a5b81a77f77123c907db510d482",
+    "tracked_baseline_gzip": "META/free-scalar-subregion-clustering-2026-10-25/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "0995f17c1bc0e5207d18f2270bd099744f62391a425c15c5ed0a0c6bba51ba0b"
+  },
+  "warnings": {
+    "own": [],
+    "inherited_count": 1067,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_headers": []
+  },
+  "session_record_check": {
+    "exit_code": 1,
+    "result": {
+      "ok": false,
+      "legacy": false,
+      "session_id": "1023",
+      "errors": [
+        "Missing authored session capsule for 1023"
+      ]
+    },
+    "explanation": "Historical dependency base lacks the canonical session 1023 authored capsule. This worker provides its attributed owned outcome.json; canonical continuity belongs to root."
+  },
+  "attempts": [
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "01",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:05:35.557615+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 21.56103038904257,
+      "source_sha256": "a3bf11f1c6d600f9d61f06fbddf052314e66db8f3fbee870dd2fd025c3e969d2",
+      "log_sha256": "9f649ab3c99855d4d2bf1f961489d1d368efa5303e0881e08dbe773f9ddce35e",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-01.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-01.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-01-FreeScalarSubregionClustering.lean": "a3bf11f1c6d600f9d61f06fbddf052314e66db8f3fbee870dd2fd025c3e969d2"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "4967d3c4374db8e8ac55a7f4cb6febbb44a9468b8152c9a7b6744da4df268fda"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "02",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:08:09.197266+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 387.5729518260341,
+      "source_sha256": "72373a2d54e62cf5b2a482bb4e00156733054d92889aeb8a8387a6ca98a788d9",
+      "log_sha256": "3a5616a7c8eddc1bf04602dbe46829da2999f565d50497226bcf97d42c183cbe",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-02.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-02.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-02-FreeScalarSubregionClustering.lean": "72373a2d54e62cf5b2a482bb4e00156733054d92889aeb8a8387a6ca98a788d9"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "18e778c88ec13cc20dfe76ee04b5bafdd8cf10a6236b947309c8245b094f8a74"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "03",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:14:50.631220+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 55.7756469839951,
+      "source_sha256": "4c7deb13f02b295d043887e427b842e8164f4513cfd337e7a9dfe0ca9f19680e",
+      "log_sha256": "b4043a9fa7ec6aff89ad7a838d10d5e390ba1184a76fe9d826f04d351fe55578",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-03.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-03.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-03-FreeScalarSubregionClustering.lean": "4c7deb13f02b295d043887e427b842e8164f4513cfd337e7a9dfe0ca9f19680e"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "36502193fa5492985267dbaddb9c6e082c6834e5668fe45c8b5b7ada0f841043"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "04",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:16:03.079065+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 85.54487600899301,
+      "source_sha256": "0ad26b5069663f2d2edd063f224919d95eff29cce7b81bf1158972a5b346f640",
+      "log_sha256": "defe56e6c9c172d8dcce7074ac1b5727a801ac640aa2404aa0ca5121ece7471f",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-04.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-04.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-04-FreeScalarSubregionClustering.lean": "0ad26b5069663f2d2edd063f224919d95eff29cce7b81bf1158972a5b346f640"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "07c056e2a5a01df0b445f60f9ce0f8e5d8dedf7aee54c44a234b298a63cace66"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "05",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:17:28.514631+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 74.41497462999541,
+      "source_sha256": "47af3b6f24d3fb6fa6c192ba72ff749ddd16de9c119ce600e3f0f462fff2c3c5",
+      "log_sha256": "565107e6378f4261158c4397a7008e2d1c1a8d50ecb67cbd7eac9f42f576471c",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-05.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-05.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-05-FreeScalarSubregionClustering.lean": "47af3b6f24d3fb6fa6c192ba72ff749ddd16de9c119ce600e3f0f462fff2c3c5"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "68889c7707d0a3067c79140cd03e259257e222af993c5ef87bd953b5e6f828f8"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "06",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:18:49.018654+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 65.52229129197076,
+      "source_sha256": "fb5c13864b47d86899627b53a6d24378bd6bbb251128d4929be9475cd58e030f",
+      "log_sha256": "1da90086e09834fd4a1cd90f4ed986e841f1482191df00fcc31e70d9790e143a",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-06.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-06.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-06-FreeScalarSubregionClustering.lean": "fb5c13864b47d86899627b53a6d24378bd6bbb251128d4929be9475cd58e030f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "e23730ad4f2d7bb9539e0af04d94049f7046df35c3524149810e9eadc58def56"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "07",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:19:59.823288+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 23.214284827932715,
+      "source_sha256": "af8b418ffd09fc6839a2277487c40e613bd4aaa2cb4aa93e7b269ca54f159920",
+      "log_sha256": "422a85a7ee81f2186033d0f547bdd43ff49181fdb5489bd9d74cea4d2a450f7a",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-07.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-07.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-07-FreeScalarSubregionClustering.lean": "af8b418ffd09fc6839a2277487c40e613bd4aaa2cb4aa93e7b269ca54f159920"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "89fc34e2671e7f353fa7299f48dde2accb011484e4473cbaeccb62f127a5f072"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "08",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:20:53.029951+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 114.83138762705494,
+      "source_sha256": "b6bf48427442beaa2dca167c0644377994c163913a4fb6429f07b9404c43db42",
+      "log_sha256": "2ed8bd597a7da8ce47cd2785e6cf3cc89569a6c5028236195280e093c2d07d01",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-08.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-08.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-08-FreeScalarSubregionClustering.lean": "b6bf48427442beaa2dca167c0644377994c163913a4fb6429f07b9404c43db42"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "4080254a1e5b6e284928e729e3601c1e4a5dddee2963d178db64a13e14bf8ec4"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "09",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:23:07.074478+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 23.677523431018926,
+      "source_sha256": "2b58052d04fab143cb6004b38049e40e5c267918b8683eaac7dbe74a932cea85",
+      "log_sha256": "b22f620974eda5508f90a22d5f8f0c8b148440566eb836251799b7df3e0a3b7c",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-09.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-09.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-09-FreeScalarSubregionClustering.lean": "2b58052d04fab143cb6004b38049e40e5c267918b8683eaac7dbe74a932cea85"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-09.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-09.log.gz",
+      "tracked_raw_gzip_sha256": "7bf2aa0bff75ec594c3d5cc9df0cc465367a72acaa6683214f4af556bd46d300"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "10",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:23:52.622004+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 31.576702405931428,
+      "source_sha256": "15bfa795feb7ade6a85647546de3a5ec66e27a21db55a713ab9d4da90a7dacdb",
+      "log_sha256": "7d446a9d0cba1b4d9ed08bd48e4c15238286ab3fa2fb9907ba9f1480362d34a3",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-10.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-10.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-10-FreeScalarSubregionClustering.lean": "15bfa795feb7ade6a85647546de3a5ec66e27a21db55a713ab9d4da90a7dacdb"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-10.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-10.log.gz",
+      "tracked_raw_gzip_sha256": "e7434635e4c92b125836e1b477fdaae76ddc7a911b1178b3c7f0bbc1e95b7dc5"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "11",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:24:46.943484+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 27.306478275102563,
+      "source_sha256": "b9a1390ced6fef13410865bcdcb2a81c6580a63854cae463d376dd4d5c893074",
+      "log_sha256": "a5b531ffe20ebcc8f19afb8ad182856f709e8b8ebefd6ee81287487118ca267d",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-11.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-11.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-11-FreeScalarSubregionClustering.lean": "b9a1390ced6fef13410865bcdcb2a81c6580a63854cae463d376dd4d5c893074"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-11.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-11.log.gz",
+      "tracked_raw_gzip_sha256": "c42f83d70e5673a83fde9e1655f32389097ad499bd4a856cbcf600613f43fd8f"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "12",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:26:23.005258+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 32.123400731012225,
+      "source_sha256": "625cdcc9dc7df514750fddf57ee72aee5a40e209653a7261fc69923298e09a61",
+      "log_sha256": "ddd4b9f6da22c5762b3ec663bddd64dade83e2994081f6a4fdba75d87d0c49c2",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-12.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-12.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-12-FreeScalarSubregionClustering.lean": "625cdcc9dc7df514750fddf57ee72aee5a40e209653a7261fc69923298e09a61"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-12.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-12.log.gz",
+      "tracked_raw_gzip_sha256": "cf58683ac2cc2715d15e1f506233e3118e7890885f6a61f737ee24675250be80"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "13",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:27:28.211429+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 34.56871471903287,
+      "source_sha256": "cd6552a3f5f3199029f56a953646576fd9ccbe2f8fbd6c81c1e2dab0f5e97056",
+      "log_sha256": "085e101d6273d5a37d76c49d86f200571099e4f63a65565d59e9c6aeba61cedf",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-13.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-13.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-13-FreeScalarSubregionClustering.lean": "cd6552a3f5f3199029f56a953646576fd9ccbe2f8fbd6c81c1e2dab0f5e97056"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-13.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-13.log.gz",
+      "tracked_raw_gzip_sha256": "11618ef860642d858813f8eaad49ad2adfff21fffb509d64b7550716522284b0"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "14",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:29:02.453603+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 61.4705455689691,
+      "source_sha256": "3e71ae19f9cb330426b336c5f3d6ebd880c543772b2e9d80c3b01f022c9590fa",
+      "log_sha256": "fabe8982a0ab9b3aa2dc37621e042d252cab418526fe62dad7e7bb1c392c12d9",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-14.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-14.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-14-FreeScalarSubregionClustering.lean": "3e71ae19f9cb330426b336c5f3d6ebd880c543772b2e9d80c3b01f022c9590fa"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-14.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-14.log.gz",
+      "tracked_raw_gzip_sha256": "cfbfad72585d3c0bb6fb28875089355fce7db3827848bb19aca0d1a90f0a88a6"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "15",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:30:37.687734+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 31.286835576989688,
+      "source_sha256": "84f9a6f7ff3535bef11979dd32c7d1f064cb8bb21442bed7500cef65e8ed8732",
+      "log_sha256": "d0f0566f5368cb8aa18ec0b6f2f255c0bee68dd92aa8e842948190cbb4d778f3",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-15.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-15.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-15-FreeScalarSubregionClustering.lean": "84f9a6f7ff3535bef11979dd32c7d1f064cb8bb21442bed7500cef65e8ed8732"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-15.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-15.log.gz",
+      "tracked_raw_gzip_sha256": "363cde6b537071fb9dad1176a8f9bc2ecf89334fddcbaa0ab31d2c129596568c"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "16",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+      "started_at": "2026-10-25T23:31:33.839668+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 21.86162525706459,
+      "source_sha256": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+      "log_sha256": "0f07061b4680d1f36073de7dc3c0941bc9ad2e1963a43fdd1301031ca4271234",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-16.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-16.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-subregion-clustering-attempts/attempt-16-FreeScalarSubregionClustering.lean": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40"
+      },
+      "tracked_source_snapshot": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-16.lean",
+      "tracked_raw_gzip": "META/free-scalar-subregion-clustering-2026-10-25/attempts/attempt-16.log.gz",
+      "tracked_raw_gzip_sha256": "df5a4d028659f943cb094876681fb41d2694116b6bb9307b2e129ccb0f5c99ba"
+    }
+  ],
+  "evidence_sha256": {
+    "META/free-scalar-subregion-clustering-2026-10-25/setup.json": "3062e04fe98c11d29af5eb03e145fdc81632226746528d07551d6abd4f726a5e",
+    "META/free-scalar-subregion-clustering-2026-10-25/report.md": "46e7ebe8c5dcaa87621ac6582aee021f6a36d6d11b6608c0e8c9a629879258d0",
+    "META/free-scalar-subregion-clustering-2026-10-25/next-step.md": "3ee36a770f7fdb84b89694b5034b76000c34914bdeb1793abfb0d7e030bfe321",
+    "META/free-scalar-subregion-clustering-2026-10-25/outcome.json": "69ce7a230639caaed3336ff3d3cb82bcb43d220cd567eda8968340a7924d3d52",
+    "META/free-scalar-subregion-clustering-2026-10-25/attempts.json": "db836619f59fde1f37d058d928faf226b55c1ce87c0bfa306af569e1a1546bb0",
+    "META/free-scalar-subregion-clustering-2026-10-25/scans.json": "0ac66bc4af8a0cd05e61a2c10d00977d208f5203465480a7ffcd1f6643e05a2b",
+    "META/free-scalar-subregion-clustering-2026-10-25/build-final.log": "0f07061b4680d1f36073de7dc3c0941bc9ad2e1963a43fdd1301031ca4271234",
+    "META/free-scalar-subregion-clustering-2026-10-25/history-check.json": "bb27aa967b9985f0972eb135822a6862b7d642dde5bc7991d02f7d2c989f30b3",
+    "META/free-scalar-subregion-clustering-2026-10-25/dependency-repositories.json": "979fe469ebd158bba6e9e2b3fbfdb135d12d22091e1ec0e31dd9855b748a102e",
+    "META/free-scalar-subregion-clustering-2026-10-25/resource-observation.json": "ecd39274590b3da1599e6ed73662c7ecc5a2240c9d2cdf4b9be36e0cade1ac24"
+  },
+  "scope_limits": [
+    "No existing axiom removed, source edited, or statement weakened.",
+    "Original all-pairs invariant distance parameter is proved for all nonempty subregions of the simultaneous Poincare unit-box family, every actual local observable, fixed exp(16 pi m) constant. Explicit positive admissible d=L-4, genuine support-localized positive-variance control and L=0 counterexample to the parent-center d<=L inference. No arbitrary-region HK bound or separated nonzero cross coefficient is claimed.",
+    "Generic OS quotient reconstruction remains paused.",
+    "Incremental targeted wrapper build with private inherited artifacts, not clean cache-free replay.",
+    "Root owns integration, canonical full validation and publication."
+  ]
+}
