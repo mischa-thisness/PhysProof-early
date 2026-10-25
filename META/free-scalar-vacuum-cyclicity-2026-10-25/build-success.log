@@ -1,0 +1,28 @@
+ℹ [8368/8368] Built PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity (28s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:40:0: PhysProof.VacuumAlgebraCyclicity.evaluation.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : ↥A →L[ℂ] H
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:41:0: PhysProof.VacuumAlgebraCyclicity.closedOrbit.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : Submodule ℂ H
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:217:0: PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation (m : ℝ) (hm : 0 < m) :
+  DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:218:0: PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have v := segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm));
+      v ≠ 0 ∧
+        ‖v‖ = ‖massShellRestriction m hm f‖ ∧
+          inner ℂ v (vacuum (OneParticleSpace m hm)) = 0 ∧
+            ∀ (ε : ℝ), 0 < ε → ∃ A, ‖↑A (vacuum (OneParticleSpace m hm)) - v‖ < ε
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:219:0: PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic (m : ℝ) (hm : 0 < m) :
+  ¬DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:227:0: 'PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:228:0: 'PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:229:0: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:230:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_denseRange_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8368 jobs).
