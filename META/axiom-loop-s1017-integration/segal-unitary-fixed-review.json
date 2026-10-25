@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-25T16:18:56.544482+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "segal-field-unitary-group-2026-10-25",
+      "head": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+      "base": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+      "branch": "codex/segal-field-unitary-group-2026-10-25",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-unitary-group-2026-10-25",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/segal-field-unitary-group-2026-10-25/attempts.json",
+        "META/segal-field-unitary-group-2026-10-25/build-success.log",
+        "META/segal-field-unitary-group-2026-10-25/honesty-checks.json",
+        "META/segal-field-unitary-group-2026-10-25/next-step.md",
+        "META/segal-field-unitary-group-2026-10-25/validation.json",
+        "META/segal-field-unitary-group-2026-10-25/validation.md",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean"
+      ],
+      "source_sha256": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+      "evidence_hashes_checked": [
+        "META/segal-field-unitary-group-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/segal-field-unitary-group-attempts/attempt-01.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup_hasDerivAt_core",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup_zero_smearing",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup_moves_vacuum",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}
