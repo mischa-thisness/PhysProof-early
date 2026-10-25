@@ -9,8 +9,11 @@ Worker task `claude-yangmills-axiom-note-2026-10-25` (Claude Fable worker loop, 
   one dated paragraph states that since 2026-10-22 the declaration is a theorem of the same name and statement
   (proved from a nonnegative spectral probability measure, `PhysProof/Analysis/MargolusLevitinBound.lean`,
   realized in `OrthogonalizingSpectralEvolution.lean`), that `ArisesFromOrthogonalizingEvolution` became a
-  definition, that the printed axiom count is one lower, and that the retirement plan beneath is superseded. The
-  paper remains the pinned historical snapshot it declares itself to be; nothing else in it changes.
+  definition, that this entry therefore no longer names an axiom (the spotlight's printed count is left as it
+  stood at the pin: the review found entry #8 was retired earlier too, so "one lower" would have been false), and
+  that the retirement plan beneath is superseded. The label carries the authoring date 2026-10-25; the retirement
+  date 2026-10-22 is stated inside. The paper remains the pinned historical snapshot it declares itself to be;
+  nothing else in it changes.
 - `dashboard/src/assets/yang-mills-paper.js`: re-bundled from the paper with `node scripts/bundle-yang-mills-paper.js`
   (357,418 bytes, 2 figures), so the served copy carries the same paragraph.
 - `scripts/build-proof-atlas.py`: the print-only spot-check list names a live axiom
