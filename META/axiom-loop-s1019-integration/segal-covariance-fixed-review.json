@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-25T17:33:01.716244+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "segal-field-algebra-covariance-2026-10-25",
+  "head": "dedfaad772ae0d7c70651c4b94aaed1723e9c3a8",
+  "base": "1432dd900bd26ef9fe60a581c8fc0dfac39f3837",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "source_sha256": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+  "validation_sha256": "d0f42431cd96b0a915927eecf0050b71356ddb5d3d9dad71aff851b22753de92",
+  "changed_paths": [
+    "META/segal-field-algebra-covariance-2026-10-25/attempt-01-diagnostics.log",
+    "META/segal-field-algebra-covariance-2026-10-25/attempt-02-diagnostics.log",
+    "META/segal-field-algebra-covariance-2026-10-25/attempt-03-diagnostics.log",
+    "META/segal-field-algebra-covariance-2026-10-25/attempts.json",
+    "META/segal-field-algebra-covariance-2026-10-25/build-success.log",
+    "META/segal-field-algebra-covariance-2026-10-25/detectors.json",
+    "META/segal-field-algebra-covariance-2026-10-25/next-step.md",
+    "META/segal-field-algebra-covariance-2026-10-25/validation.json",
+    "META/segal-field-algebra-covariance-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean"
+  ],
+  "four_raw_source_log_pairs_checked": true,
+  "four_scans_zero_owned": true,
+  "all_recorded_dependency_and_olean_hashes_checked": true,
+  "guards": 19,
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.segalLocalAlgebra_covariance",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.quarterTurn_covariance_control",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.FreeScalarLocalAlgebras.localizedOneParticle_poincare",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.FreeScalarLocalAlgebras.covariance",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.FreeScalarLocalAlgebras.nonzero_transformed_mode_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "meaning_review": "Read all341lines. Core iterate covariance plus earned local series gives actual Stone group intertwining. Continuous-map density and finite subdivision extend to all vectors/times; no exponential core-invariance premise. Actual inverse second quantization yields conjugation equivalence; exact generator images plus closure map give algebra covariance. Actual affine Poincare equivalence gives both support-image directions and exact localized real-test sets; public explicit representation is definitionally retained. Quarter-turn moves normalized mode, generator is nonscalar; actual translation moves origin and transformed real modes stay nonzero. No private ScalarField identification, generic HK reconstruction, positive energy or mass-gap claim.",
+  "axioms_removed": 0,
+  "grade": "Targeted8365-job worker validation and source review. Outside already built975 candidate."
+}

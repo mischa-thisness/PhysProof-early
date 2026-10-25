@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "4e470197-d7d1-4267-b07c-4fcf8089903e",
+  "recorded_at": "2026-10-25T17:39:19.619849+00:00",
+  "kind": "followup",
+  "author": "Codex axiom loop integrator",
+  "session_id": "1019",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "subject": {
+    "kind": "investigation",
+    "id": "axiom-loop-2026-10-23"
+  },
+  "status": "verified",
+  "summary": "Frozen966 release completed normal deployment and all28 full freshness checks; all15 Atlas assets match the locally captured release. Original Spin10 compact-simple axiom is proved at unchanged type and source retains103 original axioms. The private975 successor passed its separate full build but is not part of this published release. Automatic duplicate startup966 replay was cancelled before source advancement; the completed exact-source private966 same-kernel replay remains preserved.",
+  "evidence": [
+    {
+      "label": "Full public freshness after966 deployment",
+      "path": "META/axiom-loop-s1019-integration/freshness-canonical966-deploy1018.json"
+    },
+    {
+      "label": "Normal loop1018 exit and session1019 start",
+      "path": "META/axiom-loop-s1019-integration/loop-resume1018-result.json"
+    },
+    {
+      "label": "Exact15 Atlas asset public readback",
+      "path": "META/axiom-loop-s1018-integration/atlas966-public-readback.json"
+    },
+    {
+      "label": "Duplicate replay cancellation boundary",
+      "path": "META/axiom-loop-s1019-integration/cancel-duplicate966-startup1019.json"
+    }
+  ]
+}
