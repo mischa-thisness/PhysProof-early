@@ -1,0 +1,16 @@
+✖ [8282/8282] Building PhysProof.Algebra.LieGroup.EuclideanSpinConnected (15s)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:111:4: No goals to be solved
+error: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:121:37: Unknown constant `Set.finite_pair`
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:146:0: PhysProof.EuclideanSpin.joined_one_pair {n : ℕ} (hn : 2 ≤ n) (v w : Fin n → ℝ) (hv : (quadraticForm n) v = 1)
+  (hw : (quadraticForm n) w = 1) : Joined 1 (pair v w hv hw)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:147:0: PhysProof.EuclideanSpin.spin_joined_one {n : ℕ} (hn : 2 ≤ n) (g : Spin n) : Joined 1 g
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:148:0: PhysProof.EuclideanSpin.spin_pathConnected_of_two_le {n : ℕ} (hn : 2 ≤ n) : PathConnectedSpace (Spin n)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:163:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_one_not_joined_signs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:164:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_one_not_pathConnected' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:169:0: 'PhysProof.EuclideanSpin.spin_pathConnected_of_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:170:0: 'PhysProof.EuclideanSpin.spin_one_not_joined_signs' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean:171:0: 'PhysProof.EuclideanSpin.spin10PathConnectedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.EuclideanSpinConnected
+error: build failed
