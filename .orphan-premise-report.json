@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T19:03:37.237943+00:00",
+  "generated": "2026-10-25T20:01:35.070295+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5459,25 +5459,25 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 320,
-    "total_occurrences": 13849,
+    "distinct_symbols": 322,
+    "total_occurrences": 13944,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1195
+        1224
       ],
       [
         "List",
-        847
+        850
       ],
       [
         "Finset",
-        846
+        848
       ],
       [
         "Set",
-        803
+        807
       ],
       [
         "Measurable",
@@ -5485,15 +5485,15 @@
       ],
       [
         "h",
-        425
+        426
       ],
       [
         "Fintype",
-        401
+        410
       ],
       [
         "MeasurableSet",
-        393
+        394
       ],
       [
         "NormedAddCommGroup",
@@ -5529,7 +5529,7 @@
       ],
       [
         "DecidableEq",
-        223
+        229
       ],
       [
         "NeZero",
@@ -5548,16 +5548,16 @@
         129
       ],
       [
+        "\u03b9",
+        123
+      ],
+      [
         "\u03b1",
         123
       ],
       [
         "Option",
         123
-      ],
-      [
-        "\u03b9",
-        122
       ],
       [
         "IsProbabilityMeasure",
@@ -5587,12 +5587,12 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 200,
-    "total_occurrences": 6431,
+    "total_occurrences": 6471,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1203
+        1207
       ],
       [
         "E",
@@ -5616,7 +5616,7 @@
       ],
       [
         "BoseFockSpace",
-        154
+        155
       ],
       [
         "SchwartzSpace4",
@@ -5628,7 +5628,7 @@
       ],
       [
         "Momentum",
-        116
+        117
       ],
       [
         "F",
@@ -5687,16 +5687,20 @@
         57
       ],
       [
+        "A",
+        54
+      ],
+      [
         "domain",
         54
       ],
       [
-        "A",
-        53
-      ],
-      [
         "Aut",
         52
+      ],
+      [
+        "Spin",
+        51
       ],
       [
         "G",
@@ -5705,10 +5709,6 @@
       [
         "SpecialOrthogonalGroup",
         47
-      ],
-      [
-        "PoincareCover",
-        45
       ]
     ]
   },
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 984,
-    "declarations_parsed": 30583,
+    "files_scanned": 990,
+    "declarations_parsed": 30733,
     "prop_valued_defs": 136,
     "prop_def_unfoldings": 156,
-    "definition_sites": 6481,
-    "producer_symbols": 1847,
-    "theorems_with_premises": 11793,
+    "definition_sites": 6497,
+    "producer_symbols": 1852,
+    "theorems_with_premises": 11876,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 6431,
+    "data_alias_premises_skipped": 6471,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,

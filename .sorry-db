@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T13:52:10.778622",
+  "generated": "2026-10-25T14:54:58.343926",
   "stats": {
     "total": 9,
     "open": 8,
@@ -50680,6 +50680,83 @@
           "type": "textbook"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "body": "# Actual perfect records\n\nSupport means the actual range of the density matrix. Perfect readout means\nprobability one for the actual labeled Born outcome of a normalized POVM.\nZero-weight labels, when present, carry no readout requirement. The original\nopaque Quantum Darwinism specification and all existing interfaces are preserved.",
+      "id": "finite_quantum_perfect_records",
+      "label": "Orthogonal quantum records and perfect readout",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_quantum_record_discrimination"
+      ],
+      "desc": "Actual finite records admit perfect readout exactly when their supports are orthogonal.",
+      "relevance": "Earns operational record distinguishability without changing the opaque strong-QD axiom.",
+      "ref": "Watrous, The Theory of Quantum Information, Chapter 3",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Watrous, The Theory of Quantum Information, Chapter 3",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf",
+          "type": "book"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "body": "# Finite quantum record discrimination\n\nThe inputs are actual density matrices. Outcomes are actual Born probabilities.\nThe trace distance is the existing half trace norm. Equal priors are explicit.\nThis formalizes the known Holevo\u2013Helstrom theorem, not a new discrimination bound.\nThe original opaque Quantum Darwinism axiom and its entropy fields are unchanged.",
+      "id": "finite_quantum_record_discrimination",
+      "label": "Finite quantum record discrimination",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "qd_spectrum_broadcast_diagonal_approximation"
+      ],
+      "desc": "Actual finite Holevo\u2013Helstrom discrimination, attaining POVM and noncommuting mixed controls.",
+      "relevance": "Operational finite records; the opaque strong Darwinism specification is unchanged.",
+      "ref": "Watrous, The Theory of Quantum Information, Theorem 3.4",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Watrous, The Theory of Quantum Information, Chapter 3",
+          "url": "https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf",
+          "type": "book"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "body": "# Actual nondisturbing readout\n\nThe readout effects are the preceding leaf's actual support projections with\nan explicit complementary default outcome. The branch maps and their channel\nare constructed from those matrices. No branch-normalization assumption is\nintroduced: wrong-label branches are zero and the correct branch retains the\nactual input density matrix. Readout alone does not imply independence or SBS.",
+      "id": "finite_quantum_record_nondisturbance",
+      "label": "Nondisturbing quantum record readout",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_quantum_perfect_records"
+      ],
+      "desc": "Actual CP readout branches and a CPTP channel preserve orthogonal quantum records.",
+      "relevance": "Earns nondisturbing readout without assuming independence or changing opaque QD.",
+      "ref": "Projective measurement and the Luders instrument",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

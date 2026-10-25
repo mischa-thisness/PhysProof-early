@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T19:03:25.772292+00:00",
+  "generated": "2026-10-25T20:01:22.846888+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -8478,9 +8478,9 @@
           "siblings_established": 0,
           "siblings_total": 4,
           "witness": {
-            "name": "coefficients_noncommute",
-            "file": "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean",
-            "line": 190,
+            "name": "block_odd_axes_not_commute",
+            "file": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+            "line": 267,
             "instance": null
           }
         }
@@ -11083,6 +11083,37 @@
     }
   ],
   "theorem_conjunctions": [
+    {
+      "name": "gut_block_minusOne_control",
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+      "line": 182,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        "leftSpinEmbedding",
+        "rightSpinEmbedding",
+        "minusOne"
+      ],
+      "proof_components": 3,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "leftSpinEmbedding 6 4 (minusOne (0 : Fin 6)) = minusOne (0 : Fin 10)",
+          "text_j": "rightSpinEmbedding 6 4 (minusOne (0 : Fin 4)) = minusOne (0 : Fin 10)",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 1 and 2 are identical: `mapSpin_minusOne _ _ _`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
+    },
     {
       "name": "exists_small_not_cube_root",
       "file": "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
@@ -26643,16 +26674,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 984,
-    "declarations_scanned": 28206,
+    "files_scanned": 990,
+    "declarations_scanned": 28350,
     "predicates_with_arity_ge_3": 153,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 136,
     "predicates_with_suspicious_pairs": 12,
-    "theorem_conjunctions_seen": 2795,
-    "theorem_conjunctions_flagged": 228,
+    "theorem_conjunctions_seen": 2801,
+    "theorem_conjunctions_flagged": 229,
     "instance_duplicate_components": 58,
-    "total_findings": 298
+    "total_findings": 299
   }
 }
