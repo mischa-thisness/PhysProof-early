@@ -1,0 +1,23 @@
+{
+  "author": "Codex axiom loop integrator",
+  "session_id": "1017",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "id": "cbbb5fe5-8881-4850-a85e-4d1d0972a110",
+  "kind": "decision",
+  "decision_id": "s1017-poisson-causalset-bridge",
+  "status": "open",
+  "text": "Review distinct-point counts and the retained causal-set bridge on actual Minkowski samples, keeping expectation endpoints fixed. Prove almost-sure infinite total count from actual independent windows at positive density; retain zero-density emptiness and pointwise local finiteness. The opaque legacy axiom needs a separately reviewed specification bridge.",
+  "falsifier": "Inferring almost-sure infinity only from infinite expectation, treating sample-selected endpoints as fixed, or silently identifying the globally finite legacy interface invalidates the claim.",
+  "evidence": [
+    {
+      "label": "Distinct-count fixed review",
+      "path": "META/axiom-loop-s1016-integration/connected-distinct-fixed-review.json"
+    },
+    {
+      "label": "Actual global probability-one certificate",
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean"
+    }
+  ],
+  "schema_version": 1,
+  "recorded_at": "2026-10-25T16:06:57.000028Z"
+}

@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-25T15:53:35.622224+00:00",
+  "head": "0a9f38b58328aecea63577a0c65be07180ba5a3b",
+  "owned_process_group": 3420375,
+  "processes": [
+    "3420375    1273 3420375 bash scripts/envcheck.sh",
+    "3420463 3420375 3420375 bash scripts/envcheck.sh"
+  ],
+  "reason": "Normal startup launched a canonical951 replay while a longer exact frozen957 replay is running. Canonical source is about to advance; cancel owned mutable-checkout replay rather than let source/artifacts change during verification. No result claimed.",
+  "status": "cancelled_unverified",
+  "replacement": "Frozen957 replay at d199886c641bb73e6501a9a61e350f6904c82e2e in separate isolated worktree; still running.",
+  "cached_result_sha256_before": "f18c51e4b7ccf5768b6738d87be6d30d48a047f275b32be8c5d1ba0ad2de2676",
+  "cached_result_sha256_after": "f18c51e4b7ccf5768b6738d87be6d30d48a047f275b32be8c5d1ba0ad2de2676",
+  "cached_result_unchanged": true,
+  "remaining_processes": []
+}
