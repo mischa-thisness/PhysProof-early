@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-25T17:19:32.343499+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "special-unitary-realification-2026-10-25",
+  "head": "2112b64c8e822dc286c77367760bb5af5ff6cdc4",
+  "base": "a60828d2000beb79b4457d5ed482d67b44ac9812",
+  "branch": "codex/special-unitary-realification-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-realification-2026-10-25",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_paths": [
+    "META/special-unitary-realification-2026-10-25/build-01-diagnostics.txt",
+    "META/special-unitary-realification-2026-10-25/build-02-diagnostics.txt",
+    "META/special-unitary-realification-2026-10-25/build-03-diagnostics.txt",
+    "META/special-unitary-realification-2026-10-25/build-04-diagnostics.txt",
+    "META/special-unitary-realification-2026-10-25/build-05-diagnostics.txt",
+    "META/special-unitary-realification-2026-10-25/build-06-diagnostics.txt",
+    "META/special-unitary-realification-2026-10-25/build-summary.txt",
+    "META/special-unitary-realification-2026-10-25/report.md",
+    "META/special-unitary-realification-2026-10-25/scoped-scans.txt",
+    "META/special-unitary-realification-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean"
+  ],
+  "source_sha256": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+  "validation_sha256": "8da35a77b878307cda031f401158f44efe31499eb1586c4d671ed3ed0d8d9218",
+  "raw_attempt_pairs_checked": 6,
+  "scoped_scans_hash_checked": 8,
+  "owned_scanner_findings": 0,
+  "existing_source_config_paths_unchanged": 2242,
+  "guards": 16,
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.SpecialUnitaryRealification.realMatrix_det",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryRealification.realification",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryRealification.realification_injective",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryRealification.continuous_realification",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "meaning_review": "All293 source lines inspected. Actual interleaved real/imaginary orthonormal coordinates, complex matrix restriction of scalars, determinant via field norm, native continuous faithful SU(n) to SO(2n) homomorphism. Explicit scalar compatibility instances proved. Rank0/1 singleton boundaries and nonidentity SU5 phase/half-turn controls earned. Transparency option affects elaboration only. No Spin lift or GUT original declaration retirement.",
+  "axioms_removed": 0,
+  "frozen966_unchanged": true,
+  "grade": "Fixed signed worker source review and source-bound targeted wrapper. Full combined build, integration and publication pending."
+}

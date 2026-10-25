@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-25T17:19:32.495468+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "segal-field-local-algebras-2026-10-25",
+  "head": "1432dd900bd26ef9fe60a581c8fc0dfac39f3837",
+  "base": "6ac680ba502a9425172f8f9bf2bc8899a63bc30c",
+  "branch": "codex/segal-field-local-algebras-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/segal-field-local-algebras/PhysProof",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_paths": [
+    "META/segal-field-local-algebras-2026-10-25/attempt-01-diagnostics.log",
+    "META/segal-field-local-algebras-2026-10-25/attempts.json",
+    "META/segal-field-local-algebras-2026-10-25/build-success.log",
+    "META/segal-field-local-algebras-2026-10-25/detectors.json",
+    "META/segal-field-local-algebras-2026-10-25/next-step.md",
+    "META/segal-field-local-algebras-2026-10-25/validation.json",
+    "META/segal-field-local-algebras-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean"
+  ],
+  "source_sha256": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+  "validation_sha256": "f76c8c85227e9cff3d1cccf52197815ab061aadde12f5744fefc747656a912b3",
+  "raw_attempt_pairs_checked": 2,
+  "scoped_scans_hash_checked": 4,
+  "owned_scanner_findings": 0,
+  "existing_source_config_paths_unchanged": 945,
+  "guards": 22,
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.BoseFockSpace.segalLocalAlgebra_commute",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.segalUnitaryGroup_nonscalar_control",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.segalSpectralPVMB_commute",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.FreeScalarLocalAlgebras.locality",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.FreeScalarLocalAlgebras.univ_has_nonscalar",
+      "propext, Classical.choice, Quot.sound"
+    ]
+  ],
+  "meaning_review": "All281 source lines and full report inspected. Negative-time adjoint and actual all-time commutation extend via star centralizers through norm closure. Actual off-diagonal vacuum derivative excludes every scalar multiple of identity. Existing Borel PVM retained definitionally and earned representation transports to actual generator; projections commute. Actual real Schwartz supports and Pauli-Jordan support earn region locality. Full-region nonscalar witness uses earned nonzero mass-shell restriction. No generic HK reconstruction or every-bounded-region nontriviality claim.",
+  "axioms_removed": 0,
+  "frozen966_unchanged": true,
+  "grade": "Fixed signed worker source review and source-bound targeted wrapper. Full combined build, integration and publication pending."
+}
