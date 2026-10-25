@@ -1,0 +1,40 @@
+ℹ [8331/8331] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration (24s)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:425:0: PhysProof.PoissonMinkowskiCountConcentration.bounded_count_variance (ρ : ℝ≥0) (A : Set Spacetime) (hA : MeasurableSet A)
+  (hb : Bornology.IsBounded A) : Var[fun ω ↦ (sampleMeasure ω).real A; samplingLaw ρ] = ↑ρ * ℙ.real A
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:426:0: PhysProof.PoissonMinkowskiCountConcentration.growingCube_distinct_density_tendsto (ρ : ℝ≥0) (ε : ℝ) (hε : 0 < ε) :
+  Tendsto (fun n ↦ (samplingLaw ρ).real {ω | ε ≤ |↑(distinctCount (growingCube n) ω) / ℙ.real (growingCube n) - ↑ρ|})
+    atTop (𝓝 0)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:460:0: 'PhysProof.PoissonMinkowskiCountConcentration.bounded_count_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:461:0: 'PhysProof.PoissonMinkowskiCountConcentration.distinct_count_variance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:462:0: 'PhysProof.PoissonMinkowskiCountConcentration.density_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:463:0: 'PhysProof.PoissonMinkowskiCountConcentration.distinct_relative_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:464:0: 'PhysProof.PoissonMinkowskiCountConcentration.growingCube_exhaustive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:465:0: 'PhysProof.PoissonMinkowskiCountConcentration.growingCube_volume_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:466:0: 'PhysProof.PoissonMinkowskiCountConcentration.growingCube_distinct_density_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:467:0: 'PhysProof.PoissonMinkowskiCountConcentration.positive_cube_fluctuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:468:0: 'PhysProof.PoissonMinkowskiCountConcentration.nonempty_null_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:469:0: 'PhysProof.PoissonMinkowskiCountConcentration.zero_density_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:470:0: 'PhysProof.PoissonMinkowskiCountConcentration.zero_relative_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8331 jobs).

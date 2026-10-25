@@ -1,0 +1,64 @@
+Build01 exposed explicit measurability/measure-map elaboration and the local quantum variance name collision. Build02 narrowed the remaining issues to the countable-measurability API and L2 transfer. Build03 added complete geometry and controls, leaving the MemLp AE API, the power/translation limit API and zero-event beta reduction. Build04 passed all main probabilistic and geometric closures, leaving the explicit coe-toNNReal identity in the zero-event simplification and one long-line warning. Build05 repairs these, adds distinct-count L2/variance transport, and passes without new warnings. The scoped unused-hypothesis heuristic then flagged two automatic field_simp positivity uses; Build06 makes the genuine nonzero denominator proofs explicit and revalidates. The next scoped scan identified the zero-relative boundary as a local definitional identity; Build07 explicitly documents that informational boundary, without claiming probabilistic content, and revalidates the final source. No mathematical statement was weakened.
+
+Build01: failed elaboration; no statement weakening. Complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:62:46: `fun_prop` was unable to prove `AEMeasurable (fun n ↦ ↑n) (poissonMeasure r)`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:74:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : Sample), ?m.92 ((sampleMeasure x).real A) ∂?m.91
+in the target expression
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:84:37: `fun_prop` was unable to prove `AEStronglyMeasurable (fun ω ↦ (sampleMeasure ω).real A - ↑ρ * ℙ.real A) (samplingLaw ρ)`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:85:2: Type mismatch: After simplification, term
+  MemLp.add hm (memLp_const (↑ρ * ℙ.real A))
+ has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:89:49: Application type mismatch: The argument
+  samplingLaw ρ
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:191:40: unsolved goals
+case h
+ρ : ℝ≥0
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:204:59: unsolved goals
+case h
+ρ : ℝ≥0
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:238:19: Unknown constant `bounded_count_variance`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:239:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCountConcentration.densityError_square_integrable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:240:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiCountConcentration.densityError_secondMoment' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+Dependent guards rejected error placeholders; no failed result is certified.
+
+Build02: failed elaboration; no statement weakening. Complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:62:42: Unknown identifier `measurable_from_countable.aemeasurable`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:82:19: Unknown identifier `measurable_from_countable.aemeasurable`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:93:2: Type mismatch: After simplification, term
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:82:19: Unknown identifier `measurable_from_countable.aemeasurable`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:93:2: Type mismatch: After simplification, term
+  MemLp.add hm (memLp_const (↑ρ * ℙ.real A))
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:93:2: Type mismatch: After simplification, term
+  MemLp.add hm (memLp_const (↑ρ * ℙ.real A))
+ has type
+Dependent guards rejected error placeholders; no failed result is certified.
+
+Build03: failed elaboration; no statement weakening. Complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:93:57: Invalid field `congr`: The environment does not contain `And.congr`, so it is not possible to project the field `congr` from an expression
+  MemLp.add hm (memLp_const (↑ρ * ℙ.real A))
+of type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:94:2: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:313:27: Application type mismatch: The argument
+  ?m.27
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:313:27: Application type mismatch: The argument
+  ?m.27
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:314:44: Invalid field `atTop_add_const_right`: The environment does not contain `Function.atTop_add_const_right`, so it is not possible to project the field `atTop_add_const_right` from an expression
+  tendsto_natCast_atTop_atTop
+of type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:346:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Measure.real ?μ ?s
+in the target expression
+Dependent guards rejected error placeholders; no failed result is certified.
+
+Build04: failed elaboration; no statement weakening. Complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean:354:5: unsolved goals
+ρ : ℝ≥0
+A : Set Spacetime
+Dependent guards rejected error placeholders; no failed result is certified.
