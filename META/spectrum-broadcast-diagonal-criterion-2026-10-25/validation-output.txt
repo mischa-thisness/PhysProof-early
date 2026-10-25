@@ -1,0 +1,45 @@
+[8321/8321] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion (19s)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:522:0: PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.FixedPointerSBS3.{u_1, u_2, u_3, u_4} {α : Type u_1}
+  {β : Type u_2} {γ : Type u_3} [Fintype α] [Fintype β] [Fintype γ] [DecidableEq α] [DecidableEq β] [DecidableEq γ]
+  {ι : Type u_4} [Fintype ι] [DecidableEq ι] (p : ProbDistribution ι) (ρ : MState (ι × α × β × γ)) : Prop
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:523:0: PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_eq_zero_iff.{u_1, u_2, u_3}
+  {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Fintype α] [Fintype β] [Fintype γ] [DecidableEq α] [DecidableEq β]
+  [DecidableEq γ] (q : ProbDistribution (α × β × γ)) :
+  totalCorrelation (MState.ofClassical q) = 0 ↔
+    MState.ofClassical q =
+      (MState.ofClassical q).traceRight ⊗ᴹ
+        ((MState.ofClassical q).traceLeft.traceRight ⊗ᴹ (MState.ofClassical q).traceLeft.traceLeft)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:545:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.kl_zero_iff_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:546:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.marginalProduct_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:547:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_correlation_eq_kl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:548:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_totalCorrelation_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:549:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.conditionalCorrelation_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:550:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.diagonal_sbs_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:551:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.positive_reference_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:552:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.parity_not_sbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:553:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.zero_weight_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:554:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.indistinguishable_active_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean:555:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.kl_support_essential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8321 jobs).
