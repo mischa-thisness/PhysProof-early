@@ -1,0 +1,60 @@
+{
+  "at": "2026-10-25T18:21:33.211343+00:00",
+  "task": "e8-cartan-geometry-2026-10-25",
+  "head": "d7631ae515f062a2bb3857de32f59159d7fdc0c0",
+  "source_sha256": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+  "receipt_sha256": "d36abf5262d00ab89b8db9bdf87b9a559252e5a7c232199a33373d672ca8cc28",
+  "remote_exact": true,
+  "signature": "G",
+  "registry_submitted": true,
+  "author_role": "Root acted as separately claimed E8 proof worker; independent mathematical source/evidence review by triage_other recorded in submitted peer-review.json.",
+  "peer_review": {
+    "at": "2026-10-25T18:17:01.502046+00:00",
+    "reviewer": "Codex /root/triage_other",
+    "source_sha256": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+    "scope": "Read-only actual source, pinned Mathlib matrix and raw attempt02 receipt/log review; no independent build.",
+    "result": "No substantive mathematical or scope issue found. Actual LDL factorization, positive pivots, unit lower factor and invertible congruence establish positive definiteness. Integer determinant recovered injectively. Adequate diagonal/adjacent/disconnected controls; original E8 axioms and proof_wanted determinant not used. Incremental cache grade retained."
+  },
+  "jobs": 1983,
+  "strict_guards": 13,
+  "printed_closures": [
+    {
+      "name": "PhysProof.E8CartanGeometry.factorization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.integer_det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.positive_definite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8CartanGeometry.quadratic_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "limits": [
+    "Actual finite Cartan matrix geometry only; no finite-dimensional identification of Serre quotient, compact form or compact group.",
+    "Four original E8 declarations in SOConnectivity remain unchanged and are not imported.",
+    "Not a clean dependency bootstrap, independent-kernel replay, combined integration or publication."
+  ],
+  "grade": "Accepted fixed source with peer review and targeted local evidence; combined build and canonical landing pending."
+}
