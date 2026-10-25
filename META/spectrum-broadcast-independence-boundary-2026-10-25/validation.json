@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-independence-boundary-2026-10-25",
+  "author": "Codex Spectrum Broadcast independence worker",
+  "session": 1015,
+  "base_commit": "f236ed9893e58eed326d2c2f0e7febf7f5b37034",
+  "base_reason": "Fresh fetched origin/main for distinct Quantum Darwinism audit and construction; all original and foreign-owned sources preserved.",
+  "dependency_tasks": [],
+  "branch": "codex/spectrum-broadcast-independence-boundary-2026-10-25",
+  "validated_at": "2026-10-25T17:44:51.645543+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+  "source_sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+  "source_git_blob": "568ca2cc57d2143c24e8dddd5514b4df2c3963c3",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "command": "env PHYSPROOF_AGENT='Codex Spectrum Broadcast independence worker' PHYSPROOF_INVESTIGATION_ID=spectrum-broadcast-independence-boundary-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+  "exit_code": 0,
+  "jobs": 8318,
+  "new_module_seconds": 26.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "parity_pair12",
+    "parity_pair13",
+    "parity_pair23",
+    "parity_not_product",
+    "joint_blocks",
+    "joint_traceDistance_pos",
+    "record_readout",
+    "zero_readout",
+    "records_orthogonal",
+    "parity_entropy",
+    "record_entropy",
+    "conditional_pairs",
+    "joint_pair12",
+    "joint_pair13",
+    "joint_pair23",
+    "reference_product",
+    "conditional_singles",
+    "local_readout",
+    "joint_single",
+    "system_entropy",
+    "joint_entropy",
+    "single_mutualInfo",
+    "triple_entropy_gap",
+    "joint_singles",
+    "all_single_mutualInfo",
+    "conditional_total_correlation",
+    "conditional_pair_products",
+    "conditional_total_correlation_pos"
+  ],
+  "printed_axioms": {
+    "parity_not_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "joint_traceDistance_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "record_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditional_pair_products": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reference_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "joint_singles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_single_mutualInfo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditional_total_correlation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "conditional_total_correlation_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-01.log",
+      "log_sha256": "6cbc0663c725f312d52b2d5568544e7cc580d1d6a6a0d65683791e94c517c495",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-01.lean",
+      "source_sha256": "f8da61c04fec30c35d5d0546d3f1776951189b2033a217adb9748b36b325a0c3",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:22:5: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:33:56: failed to prove positivity/nonnegativity/nonzeroness",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:34:30: try 'simp' instead of 'simpa'",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:52:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:53:10: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:53:39: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:65:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:66:10: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:66:39: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:78:3: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:85:15: Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:108:77: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:114:31: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:115:38: declaration uses `sorry`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:121:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.parity_pair23' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-02.log",
+      "log_sha256": "c5cfb04523361ef64fc3ecada7b4a35cb8d87d14c5536d473792e04eb1f8984c",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-02.lean",
+      "source_sha256": "29cfc5a9f51d2e3929c8b5373d34fdc5cbf71f2c974aa2e388b0960a5af54ff8",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:32:53: The following tactic starts with 2 goals and ends with 1 goal, 1 of which is not operated on.",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:55:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:79:3: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:109:77: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:116:22: declaration uses `sorry`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:122:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.parity_pair23' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-03.log",
+      "log_sha256": "1660bd2bb71575873624f3fc0dcfdf94de0a6b9487486df37dd98689ecc0e983",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-03.lean",
+      "source_sha256": "578ae26981e37262e974e816273f78b06764e94aaff1ae3f120461ff8cb129d1",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:32:14: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:32:46: Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:37:0: Not a definitional equality: the left-hand side",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:39:64: Type mismatch",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:70:62: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:70:84: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:81:6: Tactic `simp` failed with a nested error:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:118:12: Tactic `simp` failed with a nested error:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:118:22: declaration uses `sorry`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:124:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.parity_pair23' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-04.log",
+      "log_sha256": "f3451c71379e7786d7f364f45dff7924bc0710cf0445574402b4fbaae25ed47a",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-04.lean",
+      "source_sha256": "2009021c30524961273530f7be92961995f1f010d7d627367e0e77a5f437dc04",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-05.log",
+      "log_sha256": "c560c3b6c56981bd7ac0f6ce5ddfab06b64f3eb09b35f0c2e3777907b951a977",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-05.lean",
+      "source_sha256": "c743ce1f25a3ba57067354175159e6e673bb7bd575f40c372e8c86d6f2e8c756",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:191:55: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:225:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:242:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_traceDistance_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-06.log",
+      "log_sha256": "35e52be083586def22c46a628396ca09b2ce2efc6cdb59e3e082dbbb63fe68e9",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-06.lean",
+      "source_sha256": "69b3e8e0605b1befccdbe9d9c920275f8b296aba3c766ba406219f0655de9806",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:226:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:238:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:249:4: Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:254:6: Tactic `simp` failed with a nested error:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:262:42: expected token",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:277:41: expected token",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:297:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:298:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:305:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:314:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_traceDistance_pos' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:315:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.record_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:316:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.zero_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-07.log",
+      "log_sha256": "6b1be5aed7726857a42dc5707e2d8d0c75b30137a0a31574b7b018e049e84a9c",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-07.lean",
+      "source_sha256": "cc193f99afbb26b668499dc560f6b55edb875a1346dda5c75c5e2cc2935d2681",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:266:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:273:86: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:316:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.zero_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 8,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-08.log",
+      "log_sha256": "4cc8d0d196a0c8116bf42d40e71861a8227f2939623ac89f8b24253034326bff",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-08.lean",
+      "source_sha256": "310b870a1a8cc0a4a82b14eaa9588389538b120d41dc676c637d9dacb9906826",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:274:86: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:323:71: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:324:41: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:325:6: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:325:27: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:432:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.zero_readout' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:436:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_pairs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:437:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_pair12' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:438:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_pair13' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:439:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_pair23' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 9,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-09.log",
+      "log_sha256": "27d22256f839ef135d1338c46d372f3fc02602c0a1cdd38017623119e7c158ec",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-09.lean",
+      "source_sha256": "af1b020fe3c9451a29878b5a1cb13ebd68f4912100e2deacb193d7aa9ae53918",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:427:83: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:516:74: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:526:86: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:570:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.reference_product' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:571:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_singles' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:573:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_single' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:576:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.single_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 10,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-10.log",
+      "log_sha256": "e1c2ca7fb8b01007e363c809365ca4011fa7c3b732247965fbc93a71d11fe6f0",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-10.lean",
+      "source_sha256": "53d45e57bf01d793d343af249074dd3c42a235ced4266a2d1c076b6303aac161",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:427:83: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:551:74: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:564:86: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:630:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.reference_product' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:631:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_singles' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:633:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_single' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:636:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.single_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:638:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.joint_singles' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:639:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.all_single_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:640:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.conditional_total_correlation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 11,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-11.log",
+      "log_sha256": "7d4090f22c15a5e035ede9437d6fb7c9aadf2e49a66f3693fff5376a1648b688",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-11.lean",
+      "source_sha256": "abff49b105698ef1b3f802f486a76534d01388befd4e0877761be937c593ed44",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:8:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:9:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:10:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 12,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-12.log",
+      "log_sha256": "b917cf7d86488e2eab65b38143ead7a460ab602b07ba61f05871ddc10b086695",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-12.lean",
+      "source_sha256": "ee4f26018aa2bfb969114ed9d44627fd029dbc8032ccc961a6942d523ac74dda",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:10:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 13,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/build-13.log",
+      "log_sha256": "adfbeeb9e8c1969cffbfd07a6a7b8d3f1fc510a35fa9bb28b6ed6b3ad2ff13a3",
+      "source_snapshot": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/attempt-sources/build-13.lean",
+      "source_sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+  "honesty_findings": 0,
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "44f261498f05e6578a5625a3e346d278d07c1ba75a87ad1199cd1b32cd630ecc",
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay unrelated admitted-declaration warnings; all 28 named endpoints have standard-only actual closures.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "The actual trace-distance conclusion concerns the displayed product reference, not an infimum over all SBS states or pointer bases.",
+    "No optimized quantum-discord characterization or general quantitative approximation theorem is asserted.",
+    "The original StrongQDImpliesApproxSBS opaque proposition and every foreign definition remain unchanged; zero original axioms retired."
+  ]
+}

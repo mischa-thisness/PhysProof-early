@@ -1,0 +1,235 @@
+{
+  "conditional-form": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.485430+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 48,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    },
+    "stderr": ""
+  },
+  "axiom-discharge": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.481899+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "exfalso-vacuous": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.475712+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    },
+    "stderr": ""
+  },
+  "unused-hypothesis": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.477854+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    },
+    "stderr": ""
+  },
+  "construction-tautology": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.541040+00:00",
+      "root": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/honesty-input",
+      "undisclosed": [],
+      "disclosed": [],
+      "stats": {
+        "files_scanned": 1,
+        "proof_decls_scanned": 48,
+        "definitional_closures": 3,
+        "excluded_unfolding_lemma": 3,
+        "excluded_interface_lemma": 0,
+        "excluded_numeric_or_nonlocal": 0,
+        "excluded_low_locality": 0,
+        "suppressed": 0,
+        "by_closer": {
+          "term-rfl": 3
+        },
+        "interface_lemma_examples": [],
+        "undisclosed_count": 0,
+        "disclosed_count": 0,
+        "total_findings": 0,
+        "disclosed_ratio": null,
+        "undisclosed_high": 0,
+        "undisclosed_by_scope_module_disclosed": 0,
+        "top_files": []
+      }
+    },
+    "stderr": ""
+  },
+  "phantom-enforcement": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.530473+00:00",
+      "root": "../honesty-input",
+      "findings": [],
+      "decorative_type_formers": [],
+      "stats": {
+        "files_scanned": 1,
+        "type_formers_found": 0,
+        "decorative_type_formers": 0,
+        "enforcement_claims_found": 0,
+        "claims_corroborated_by_rigid_type": 0,
+        "claims_unresolvable": 0,
+        "parse_failures": 0,
+        "parse_failures_typelike": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "informational": 0
+      }
+    },
+    "stderr": ""
+  },
+  "orphan-premise": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.574899+00:00",
+      "root": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/honesty-input",
+      "findings": [],
+      "orphan_symbols": [],
+      "skipped_external": {
+        "distinct_symbols": 7,
+        "total_occurrences": 50,
+        "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
+        "top": [
+          [
+            "Fintype",
+            13
+          ],
+          [
+            "DecidableEq",
+            12
+          ],
+          [
+            "Fin",
+            9
+          ],
+          [
+            "ProbDistribution",
+            7
+          ],
+          [
+            "MState",
+            4
+          ],
+          [
+            "\u03b2",
+            3
+          ],
+          [
+            "\u03b1",
+            2
+          ]
+        ]
+      },
+      "data_alias_premises": {
+        "distinct_symbols": 2,
+        "total_occurrences": 3,
+        "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
+        "top": [
+          [
+            "E",
+            2
+          ],
+          [
+            "Q",
+            1
+          ]
+        ]
+      },
+      "placeholder_only_symbols": {
+        "count": 0,
+        "note": "symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.",
+        "symbols": []
+      },
+      "stats": {
+        "files_scanned": 1,
+        "declarations_parsed": 81,
+        "prop_valued_defs": 0,
+        "prop_def_unfoldings": 0,
+        "definition_sites": 33,
+        "producer_symbols": 3,
+        "theorems_with_premises": 18,
+        "suppressed_declarations": 0,
+        "data_alias_premises_skipped": 3,
+        "placeholder_only_symbols": 0,
+        "sorry_db_loaded": true,
+        "findings_total": 0,
+        "by_tier": {},
+        "by_severity": {},
+        "closed_unreachable": 0,
+        "done_and_unreachable": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conjunct-dependence": {
+    "exit_code": 0,
+    "result": {
+      "generated": "2026-10-25T17:44:51.547401+00:00",
+      "root": "/home/mischa/.codex/worktrees/spectrum-broadcast-independence-boundary/honesty-input",
+      "reading_guide": {
+        "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
+        "absence_note": "A conjunct with no independence witness is UNAUDITED, not redundant. Absence of a countermodel is not evidence of dependence.",
+        "gate_policy": "Advisory only. --gate fails closed on an empty scan and never on findings."
+      },
+      "predicates": [],
+      "theorem_conjunctions": [],
+      "instance_duplicates": [],
+      "stats": {
+        "files_scanned": 1,
+        "declarations_scanned": 81,
+        "predicates_with_arity_ge_3": 0,
+        "arity_earned": 0,
+        "arity_partially_earned": 0,
+        "arity_unaudited": 0,
+        "predicates_with_suspicious_pairs": 0,
+        "theorem_conjunctions_seen": 8,
+        "theorem_conjunctions_flagged": 0,
+        "instance_duplicate_components": 0,
+        "total_findings": 0
+      }
+    },
+    "stderr": ""
+  },
+  "conclusion-defeq-axiom": {
+    "findings": [],
+    "scanned": 48,
+    "axiom_count": 0
+  },
+  "scope": {
+    "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+    "source_sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+    "one_file_scan": true,
+    "limitations": "Heuristic scans of this leaf only. Named kernel guards separately inspect actual transitive declaration closures."
+  }
+}
