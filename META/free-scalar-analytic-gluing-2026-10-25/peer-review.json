@@ -1,0 +1,56 @@
+{
+  "record_kind": "Additive peer-review completion; preserves original validation/outcome bytes",
+  "historical_outcome_note": "outcome.json recorded peer review pending when the frozen evidence package was created. This additive record completes that pending review.",
+  "external_receipt_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su4-surjective/analytic-gluing-peer-review.json",
+  "external_receipt_sha256": "67a40645e0fa478d46d2e39eb47874ef39f1de9882b85334f2ee026c05c834c4",
+  "review": {
+    "reviewer": "Codex SU4 worker /root/su4_kernel",
+    "task": "free-scalar-analytic-gluing-2026-10-25",
+    "reviewed_at": "2026-10-25T21:24:01.248393+00:00",
+    "mode": "Read-only; no builds or writes in reviewed worktree",
+    "result": "PASS",
+    "sources": {
+      "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean": {
+        "sha256": "5df867da792ad96abbc800fd761829861f42bdc70e94de081c6c58fe99d83daa",
+        "lines": 220
+      },
+      "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean": {
+        "sha256": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+        "lines": 178
+      }
+    },
+    "receipt_sha256": "038aaa63a010406a63a8337e7659469ac3c02180b4359d20e405eef569610610",
+    "raw_log": "/home/mischa/.codex/free-scalar-analytic-gluing-attempts/attempt-05.log",
+    "raw_sha256": "57074a5b18e5b660e6e2fa327c8e0028388e1065d44808a296a11ce2371208b9",
+    "validation": {
+      "full_source_lines_read": 398,
+      "input_hashes_verified": 130,
+      "compiler_artifact_hashes_verified": 6,
+      "evidence_hashes_verified": 7,
+      "attempt_hashes_verified": 10,
+      "baseline_lean_unchanged": 2254,
+      "baseline_configs_unchanged": 4,
+      "guards": 27,
+      "complete_standard_only_prints": 8,
+      "own_warnings": 0,
+      "inherited_warnings": 1056,
+      "inherited_sorry": "Reconstruction.lean:2068",
+      "panic_headers": 0,
+      "jobs": 8385
+    },
+    "mathematical_findings": [
+      "Cauchy-Goursat applies to each actual half rectangle with continuous closed boundary and differentiable open interior; splitting cancels the common horizontal edge and genuinely earns Morera across the uncountable axis.",
+      "Piecewise continuity uses exact boundary equality on the open real interval; off-axis branches give differentiability on both open half-planes. No analytic premise on the joined interval is assumed.",
+      "The actual public-action vacuum-subtracted coefficient is preserved on the real axis. Prior reviewed covariance/locality supplies the geometric collar and exact reversed boundary equality.",
+      "The upper and lower gap bounds have correct opposite imaginary signs and combine as max(C(A,B),C(B,A))*exp(-2*pi*m*abs(Im z)).",
+      "The actual bounded-box observables are independently constructed, centered, nonscalar, positive variance, and spatially related. The theorem does not claim a nonzero cross coefficient or uniform spatial HK estimate.",
+      "Positive identity and negative mismatched-constant controls are valid."
+    ],
+    "limits": [
+      "No clean independent build or whole-environment axiom-free claim.",
+      "Canonical session 1015 capsule absent at historical base is disclosed; owned outcome records worker result.",
+      "No original axiom removal or interface weakening."
+    ],
+    "blocking_findings": []
+  }
+}
