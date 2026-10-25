@@ -37,9 +37,9 @@ PhysProof/
 │   │   │   ├── ShortGapDetector.lean           # 19-instruction BF gap detector; agrees with the 102-character
 │   │   │   │                                   #   one on encodeUnary images only (Phase 10, s917)
 │   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
-│   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
-│   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
-│   │   │   ├── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
+│   │   ├── Metatheory/                          # Local kernel model and assumed upstream bridge (Phase 9)
+│   │   │   ├── VExpr.lean                       # Local VLevel, VExpr and VEnv syntax types
+│   │   │   ├── Soundness.lean                   # Assumed judgments, soundness interfaces and kernel-BF bridge
 │   │   │   ├── PvsNPCompiled.lean               # P vs NP register-sort: 24 claims, 7 verdicts, 3 permanent
 │   │   │   │                                    #   sorrys (p_ne_np_open is the conjecture itself) (Phase 10, s904m)
 │   │   │   ├── SchmidhuberCompiled.lean         # Schmidhuber 2009 register-sort: 50 claims, 10 verdicts, no
@@ -382,15 +382,28 @@ LAYER 3 — PHYSICS (top-down)
   → Grand Unified Theory: SM ↪ SU(5) ↪ Spin(10)
   → Anomaly cancellation, symmetry breaking, coupling unification
 
-THE BOOTSTRAP (self-referential closure — now verified via Lean4Lean)
-  The Lean kernel checking Layer 3 IS a Layer 1 computation
-  whose energy spectrum (Layer 2, Landauer) IS computable (Layer 1, It from Bit)
-  whose correctness IS established by the proof being checked (Layer 3)
-  AND the mass gap governing the Lean kernel's silicon (QCD, SU(3))
-  IS the SAME theorem that governs the unified theory (SU(5)/Spin(10))
-  Lean4Lean (Carneiro, arXiv:2403.14064) verifies the kernel's reduction rules
-  making the bootstrap reference a VERIFIED type checker, not just the C++ TCB
+THE BOOTSTRAP (architectural programme with explicit trust boundaries)
+  Computation models -> information constraints -> physics targets
+       ^                                              |
+       +------ formalized bridges and assumptions ----+
+  Each connection has its own specification and proof obligations.
+  This diagram does not certify a self-verifying physical implementation.
 ```
+
+The current project checks run through the pinned Lean kernel. The local
+[`VExpr`](../PhysProof/Foundations/Metatheory/VExpr.lean) syntax and
+[`Soundness`](../PhysProof/Foundations/Metatheory/Soundness.lean) interfaces do not
+establish that the running checker implements this model: the local `IsDefEq`
+judgment and its metatheorems remain assumptions. The
+[`Lean4LeanAdapter`](../PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean)
+also retains opaque agreement conditions and four adapter axioms; an upstream
+soundness result is not yet connected by a proved translation here.
+
+A successful full-environment replay with the pinned checker is evidence at
+that Lean kernel's trust boundary. It does not discharge the adapter axioms or
+provide an independent kernel certification. These distinctions also apply to
+the intended computation, energy and physics connections above: a formal bridge,
+a physical model and an empirical claim require their own evidence.
 
 ## Build Order (Parallel Tracks)
 
