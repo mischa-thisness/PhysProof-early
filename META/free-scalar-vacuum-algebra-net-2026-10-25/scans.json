@@ -1,0 +1,50 @@
+{
+  "source_sha256": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+  "scans": {
+    "conditional-form": {
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "raw_path": "/home/mischa/.codex/free-scalar-vacuum-algebra-net-attempts/conditional-form.json",
+      "raw_sha256": "d2d19d7cdacc9cf20fd9e5a1296b32b4543c0e93c73e7f622e84bfc634b4be9d",
+      "owned_findings": 0,
+      "summary": {
+        "total_theorems": 1096,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      }
+    },
+    "axiom-discharge": {
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "raw_path": "/home/mischa/.codex/free-scalar-vacuum-algebra-net-attempts/axiom-discharge.json",
+      "raw_sha256": "f3e02b197ec70e086c4433f51d90dfffc1a8f3eb720e7c0cf76e87a267d29b30",
+      "owned_findings": 0,
+      "summary": {
+        "total_findings": 0
+      }
+    },
+    "exfalso-vacuous": {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "raw_path": "/home/mischa/.codex/free-scalar-vacuum-algebra-net-attempts/exfalso-vacuous.json",
+      "raw_sha256": "3385f39a29c212b3f9276c1e9097eb930c4cad79c3da2923b1597d2913b8d2b6",
+      "owned_findings": 0,
+      "summary": {
+        "total_findings": 0
+      }
+    },
+    "unused-hypothesis": {
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "raw_path": "/home/mischa/.codex/free-scalar-vacuum-algebra-net-attempts/unused-hypothesis.json",
+      "raw_sha256": "c4efc2f4373fce6b45ee54d729b9d7dd642fd9af87dca20325001a111f0447bd",
+      "owned_findings": 0,
+      "summary": {
+        "total_findings": 6,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 6,
+        "high_confidence_3plus": 0
+      }
+    }
+  }
+}

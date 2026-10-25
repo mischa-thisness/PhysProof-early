@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-25T18:10:09.524122+00:00",
+  "author": "Codex GPT-6 proof worker /root/triage_physics",
+  "session_id": 1015,
+  "task": "free-scalar-vacuum-algebra-net-2026-10-25",
+  "base_commit": "dedfaad772ae0d7c70651c4b94aaed1723e9c3a8",
+  "dependency_task": "segal-field-algebra-covariance-2026-10-25",
+  "dependency_reason": "Reviewed exact predecessor proves actual generated-algebra covariance for the explicit public Poincare representation.",
+  "branch": "codex/free-scalar-vacuum-algebra-net-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/free-scalar-vacuum-algebra-net/PhysProof",
+  "module": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean",
+  "source_sha256": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+  "source_lines": 342,
+  "command": "env PHYSPROOF_AGENT='Codex GPT-6 proof worker' PHYSPROOF_INVESTIGATION_ID=free-scalar-vacuum-algebra-net-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
+  "exit_code": 0,
+  "jobs": 8367,
+  "new_module_time": "27s",
+  "wrapper_seconds": 32.342,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e"
+  },
+  "raw_log_path": "/home/mischa/.codex/free-scalar-vacuum-algebra-net-attempts/attempt-10.log",
+  "raw_log_sha256": "3b8943f732f719a8cf60e2074ca71a115aaf76a781948947ce5316851964ef8a",
+  "compact_diagnostics": "META/free-scalar-vacuum-algebra-net-2026-10-25/build-success.log",
+  "pure_kernel_guard_count": 31,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "PhysProof.FreeScalarVacuumAlgebraNet.net",
+    "PhysProof.FreeScalarVacuumAlgebraNet.action_mul",
+    "PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_star_mul",
+    "PhysProof.FreeScalarVacuumAlgebraNet.vacuumState_invariant",
+    "PhysProof.FreeScalarVacuumAlgebraNet.theory",
+    "PhysProof.FreeScalarVacuumAlgebraNet.offDiagonal_nonscalar_control"
+  ],
+  "olean_sha256": "985f51e35968fdb89f90af675bf679713bb05650597f145ab702e56429763aa5",
+  "cache_reuse": "Private writable reflink of .lake from the fixed validated covariance predecessor; initial attempt additionally compiled unchanged HaagKastler. Final check replayed existing dependencies and compiled only this leaf. Historical cached trace paths are not current compile paths.",
+  "worktree_creation": {
+    "method": "Managed create_worktree completed and attached; exact base and atomic path claim before writes.",
+    "app_operation_id": "470450a6-e79f-418f-bade-bec00f21e244",
+    "completed_revision": 73
+  },
+  "limits": [
+    "Targeted incremental wrapper check; not full-project integration, independent kernel replay, or publication.",
+    "The global algebra is the actual full-region generated algebra; no bounded-region inductive-limit universal property is claimed.",
+    "The HKTheory witness satisfies precisely its stored fields. spectralCondition is vacuum time invariance, not a positive-energy spectral assertion.",
+    "No global or local vacuum cyclicity is proved in this leaf. The actual global cyclicity successor is audited read-only.",
+    "All existing sources and axioms unchanged. No generic Wightman/Jost/Borchers reconstruction, gap transfer or paused Schwartz OS work.",
+    "The action is the explicit public Poincare operator; no equality with the private historical ScalarField representation is asserted."
+  ],
+  "warnings": [
+    "Final new leaf has no warnings, admissions, added axioms, or elaboration-option changes. Imported modules retain existing warnings.",
+    "Normal commit hooks passed secret and bounds checks; the sorry-db catalogue drift was a warning only and left the canonical catalogue unchanged."
+  ],
+  "evidence_sha256": {
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/attempts.json": "bb0412589f8382190f4006681297fce7c414065805df1a5fb5d0e234cd3810ea",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/build-success.log": "6c5795efc048d2a3ec480df25771d8b5309e25b8abb66537542d1de2202fdc7b",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/failed-diagnostics.log": "0f393deec70e8c809355aad63420086f3c095fc9b6e3dcba0e89130d542b2c73",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/next-step.md": "385ddcf73a01bb6ddb9778ce0d09457c2dfad18107aeabab2f6489510ffb713c",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/scans.json": "2ce6ed7bfcb0468c5e70e69b7f75a3fd113bc389a07a710d77216b4c3dd66cba",
+    "META/free-scalar-vacuum-algebra-net-2026-10-25/validation.md": "bcf1db9f71ce1e753bfde80d3fa3f1b24c9fa2bf048ff55e8dabffdfe837c1d8"
+  }
+}
