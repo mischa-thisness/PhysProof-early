@@ -1,0 +1,20 @@
+{
+  "reviewed_at": "2026-10-25T14:29:31.373824+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "original_receipt": "replay946-original-result.json",
+  "source_head": "a01c8e52c5e5aeb9847555a171ad6663afe2db86",
+  "raw_log_sha256": "700e98f598eae16373f547a81c8c319646bdda007db4e026a7231decaf469bd7",
+  "exit_code": 0,
+  "exact_expected_module_set_matches": true,
+  "modules_completed": 947,
+  "fingerprints_match": true,
+  "unexpected_log_lines": [],
+  "verdict": "passed",
+  "parser_correction": "The original broad substring scan mistook the successful module completion line replaying PhysProof.Physics.CondensedMatter.TorsionalPotentialError for a diagnostic. Checker Main.lean lines143-149 emits lean4checker found a problem in and throws on task error; neither occurred. All exact source module names and root completed. Original receipt retained unchanged.",
+  "grade": "Pinned Lean kernel environment replay from each module imports; same kernel implementation, not external independent checker.",
+  "limitations": [
+    "946 source modules plus root; not the later951-module source tree",
+    "Same pinned Lean kernel implementation, no external independent checker",
+    "Each module replayed from its imported environment; not --fresh dependency-closure replay"
+  ]
+}

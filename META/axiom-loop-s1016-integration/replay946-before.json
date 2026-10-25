@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-24T03:24:32.718865+00:00",
+  "head": "a01c8e52c5e5aeb9847555a171ad6663afe2db86",
+  "source_objects": {
+    "PhysProof": "77c653f89fef30bbef13f5a7ce3dcf48813d2dee",
+    "PhysProof.lean": "6ec9978522ef052cc121157728f6c009eaf54b02",
+    "lakefile.toml": "78524f6c57534f45a0656be4b9a054983d66c447",
+    "lake-manifest.json": "c94b9ce23412572eb92746944efc90d6958c51c5",
+    "lean-toolchain": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+  },
+  "fingerprint": "adee213f8b9e2b9eb69ba5828bb91b98a8f280062189dd96fd1450ae70683691",
+  "source_inputs_checked": 2262,
+  "checker_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+  "checker_binary_sha256": "423d0401789c8411e16599675aa2800c9b99f74904e9c05c21dcdf99584f01d1",
+  "command": [
+    "timeout",
+    "-k",
+    "30",
+    "3600",
+    "lake",
+    "env",
+    ".lake/lean4checker/.lake/build/bin/lean4checker",
+    "--num-workers=2",
+    "--verbose",
+    "PhysProof"
+  ],
+  "workers": 2,
+  "timeout_seconds": 3600,
+  "earlier_probe": "Unsupported --help accidentally began a default replay. Only that owned process was terminated (exit143); no result claimed."
+}
