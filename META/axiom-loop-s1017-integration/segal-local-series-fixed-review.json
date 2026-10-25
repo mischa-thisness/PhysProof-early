@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-25T16:39:32.696429+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "segal-field-local-series-2026-10-25",
+      "head": "249c24353ac87768d17509145741e63ea48272d2",
+      "base": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+      "branch": "codex/segal-field-local-series-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/segal-field-local-series/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/segal-field-local-series-2026-10-25/attempt-01-diagnostics.log",
+        "META/segal-field-local-series-2026-10-25/attempt-02-diagnostics.log",
+        "META/segal-field-local-series-2026-10-25/attempts.json",
+        "META/segal-field-local-series-2026-10-25/build-success.log",
+        "META/segal-field-local-series-2026-10-25/honesty-checks.json",
+        "META/segal-field-local-series-2026-10-25/next-step.md",
+        "META/segal-field-local-series-2026-10-25/validation.json",
+        "META/segal-field-local-series-2026-10-25/validation.md",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean"
+      ],
+      "source_sha256": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+      "evidence_hashes_checked": [
+        "META/segal-field-local-series-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/segal-field-local-series-attempts/attempt-01.log",
+        "/home/mischa/.codex/segal-field-local-series-attempts/attempt-02.log",
+        "/home/mischa/.codex/segal-field-local-series-attempts/attempt-03.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Actual analytic orbit transported to closure, both real-time derivatives and symmetry-based norm-difference uniqueness verified; positive uniform radius and finite-core initial data retained. Zero and nonzero local vacuum controls checked. No core preservation by limiting orbit claimed. Targeted worker receipt only; outside frozen966."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen966_unchanged": true
+}
