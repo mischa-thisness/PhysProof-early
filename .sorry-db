@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T20:52:19.346869",
+  "generated": "2026-10-25T09:21:58.074791",
   "stats": {
     "total": 9,
     "open": 8,
@@ -56577,6 +56577,25 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "id": "poisson_minkowski_bounded_law",
+      "label": "Bounded Minkowski Poisson Joint Laws",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_locally_finite"
+      ],
+      "desc": "Independent Poisson counts on bounded disjoint regions of the infinite-volume sample.",
+      "relevance": "Establishes finite-dimensional distributions of the actual random measure.",
+      "diffRationale": "Combines independent shell vectors with cutoff and geometric volume additivity.",
+      "ref": "Mathlib characteristic functions of independent sums",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/CharacteristicFunction.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
       "id": "poisson_minkowski_covariance",
       "label": "Poisson window Lorentz covariance",
@@ -56607,6 +56626,44 @@
       "diffRationale": "Proves a disjoint geometric partition, pointwise local finiteness and integrability.",
       "ref": "Mathlib infinitePi and locally finite measures",
       "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProductMeasure.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "id": "poisson_minkowski_lorentz_law",
+      "label": "Whole-Spacetime Poisson Lorentz Law",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_window_law"
+      ],
+      "desc": "The actual infinite random-measure law is invariant under restricted Lorentz transformations.",
+      "relevance": "Establishes full Giry law equality from earned bounded-window covariance.",
+      "diffRationale": "Recovers the Giry space using ENNReal bounded evaluations and exhaustion.",
+      "ref": "Mathlib Giry measurable evaluations and projective-limit uniqueness",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/GiryMonad.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean",
+      "id": "poisson_minkowski_window_law",
+      "label": "Actual Minkowski Window Laws",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_bounded_law"
+      ],
+      "desc": "Bounded restrictions of the infinite sample equal the full finite-window Poisson laws.",
+      "relevance": "Connects the locally finite sample to actual moving-window Lorentz covariance.",
+      "diffRationale": "Uses Giry law uniqueness, joint counts and earned null-window total mass.",
+      "ref": "Mathlib Giry measurable evaluations and conditional probability",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/GiryMonad.html",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

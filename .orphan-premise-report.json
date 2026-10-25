@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24T01:51:54.311747+00:00",
+  "generated": "2026-10-24T02:57:16.180998+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -1860,7 +1860,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 16,
+          "producer_count": 17,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -4251,7 +4251,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 16,
+          "producer_count": 17,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -5459,13 +5459,13 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 316,
-    "total_occurrences": 13678,
+    "distinct_symbols": 319,
+    "total_occurrences": 13882,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1137
+        1146
       ],
       [
         "Finset",
@@ -5477,11 +5477,11 @@
       ],
       [
         "Set",
-        682
+        713
       ],
       [
         "Measurable",
-        548
+        561
       ],
       [
         "E",
@@ -5493,7 +5493,7 @@
       ],
       [
         "NormedAddCommGroup",
-        368
+        369
       ],
       [
         "Matrix",
@@ -5512,16 +5512,16 @@
         346
       ],
       [
+        "MeasurableSet",
+        338
+      ],
+      [
         "InnerProductSpace",
         335
       ],
       [
-        "MeasurableSet",
-        321
-      ],
-      [
         "Measure",
-        289
+        310
       ],
       [
         "TopologicalSpace",
@@ -5541,7 +5541,7 @@
       ],
       [
         "Continuous",
-        178
+        182
       ],
       [
         "Bool",
@@ -5558,6 +5558,10 @@
       [
         "\u03b9",
         120
+      ],
+      [
+        "IsProbabilityMeasure",
+        116
       ],
       [
         "\u03b1",
@@ -5578,16 +5582,12 @@
       [
         "HasDerivWithinAt",
         95
-      ],
-      [
-        "IsProbabilityMeasure",
-        93
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 185,
-    "total_occurrences": 5345,
+    "distinct_symbols": 188,
+    "total_occurrences": 5546,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5596,7 +5596,7 @@
       ],
       [
         "L",
-        344
+        345
       ],
       [
         "State",
@@ -5616,7 +5616,11 @@
       ],
       [
         "SchwartzSpace4",
-        119
+        123
+      ],
+      [
+        "Momentum",
+        114
       ],
       [
         "F",
@@ -5631,16 +5635,16 @@
         91
       ],
       [
+        "Space",
+        90
+      ],
+      [
         "Stmt",
         90
       ],
       [
         "TorusPlaq",
         90
-      ],
-      [
-        "Space",
-        84
       ],
       [
         "GaugeGroup",
@@ -5655,15 +5659,15 @@
         79
       ],
       [
+        "SpatialSchwartz",
+        78
+      ],
+      [
         "SpecialUnitaryGroup",
         66
       ],
       [
         "S2",
-        64
-      ],
-      [
-        "Momentum",
         64
       ],
       [
@@ -5683,6 +5687,10 @@
         53
       ],
       [
+        "Aut",
+        52
+      ],
+      [
         "G",
         51
       ],
@@ -5695,20 +5703,12 @@
         41
       ],
       [
+        "Spacetime",
+        41
+      ],
+      [
         "Module",
         40
-      ],
-      [
-        "Spacetime",
-        40
-      ],
-      [
-        "unitaryGroup",
-        39
-      ],
-      [
-        "Activation",
-        38
       ]
     ]
   },
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 919,
-    "declarations_parsed": 29179,
+    "files_scanned": 939,
+    "declarations_parsed": 29512,
     "prop_valued_defs": 133,
     "prop_def_unfoldings": 153,
-    "definition_sites": 6280,
-    "producer_symbols": 1808,
-    "theorems_with_premises": 11094,
+    "definition_sites": 6322,
+    "producer_symbols": 1815,
+    "theorems_with_premises": 11292,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5345,
+    "data_alias_premises_skipped": 5546,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,
