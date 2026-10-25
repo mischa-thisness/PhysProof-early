@@ -1,0 +1,62 @@
+Attempt 1; exit 1; PANIC occurrences 5
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:64:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached
+Full compiler trace retained in the hashed private log.
+warning: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:67:11: unused variable `g`
+warning: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:67:13: unused variable `h`
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:69:0: PhysProof.EuclideanSpin.mapSpin {m n : ℕ} (f : quadraticForm m →qᵢ quadraticForm n) : Spin m →* Spin n
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:85:53: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ι (quadraticForm ?m.48)) (((vectorAction ?m.48) ?g) ?v)
+in the target expression
+  (map f) ↑g * (map f) ((ι (quadraticForm m)) v) * star ((map f) ↑g) =
+    (ι (quadraticForm n)) (f (((vectorAction m) g) v))
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:192:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((vectorAction (?m + ?n)) ((leftSpinEmbedding ?m ?n) ?g)) (Fin.append ?v 0)
+in the target expression
+  ((vectorAction 10) ((leftSpinEmbedding 6 4) (pair (axis 0) (axis 1) ⋯ ⋯))) (Fin.append (axis 0) 0) =
+    Fin.append (-axis 0) 0
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:200:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((vectorAction (?m + ?n)) ((rightSpinEmbedding ?m ?n) ?g)) (Fin.append 0 ?v)
+in the target expression
+  ((vectorAction 10) ((rightSpinEmbedding 6 4) (pair (axis 0) (axis 1) ⋯ ⋯))) (Fin.append 0 (axis 0)) =
+    Fin.append 0 (-axis 0)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:208:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.mapSpin_vectorAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:209:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.mapSpin_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:212:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.leftSpinEmbedding_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:213:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.rightSpinEmbedding_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:216:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.leftSpinEmbedding_vectorAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:217:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.rightSpinEmbedding_vectorAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:220:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.gut_left_halfTurn_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:221:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.gut_right_halfTurn_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:223:0: 'PhysProof.EuclideanSpin.mapSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:224:0: 'PhysProof.EuclideanSpin.mapSpin_injective' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:225:0: 'PhysProof.EuclideanSpin.mapSpin_vectorAction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:226:0: 'PhysProof.EuclideanSpin.gut_block_minusOne_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Attempt 2; exit 0; PANIC occurrences 5
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:64:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached
+Full compiler trace retained in the hashed private log.
+warning: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:67:11: unused variable `g`
+warning: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:67:13: unused variable `h`
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:69:0: PhysProof.EuclideanSpin.mapSpin {m n : ℕ} (f : quadraticForm m →qᵢ quadraticForm n) : Spin m →* Spin n
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:246:0: 'PhysProof.EuclideanSpin.mapSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:247:0: 'PhysProof.EuclideanSpin.mapSpin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:248:0: 'PhysProof.EuclideanSpin.mapSpin_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:249:0: 'PhysProof.EuclideanSpin.gut_block_minusOne_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8281 jobs).
+
+Attempt 3; exit 0; PANIC occurrences 0
+warning: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:64:100: This line exceeds the 100 character limit, please shorten it!
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:69:0: PhysProof.EuclideanSpin.mapSpin {m n : ℕ} (f : quadraticForm m →qᵢ quadraticForm n) : Spin m →* Spin n
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:246:0: 'PhysProof.EuclideanSpin.mapSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:247:0: 'PhysProof.EuclideanSpin.mapSpin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:248:0: 'PhysProof.EuclideanSpin.mapSpin_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:249:0: 'PhysProof.EuclideanSpin.gut_block_minusOne_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8281 jobs).
+
+Attempt 4; exit 0; PANIC occurrences 0
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:70:0: PhysProof.EuclideanSpin.mapSpin {m n : ℕ} (f : quadraticForm m →qᵢ quadraticForm n) : Spin m →* Spin n
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:248:0: 'PhysProof.EuclideanSpin.mapSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:249:0: 'PhysProof.EuclideanSpin.mapSpin_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:250:0: 'PhysProof.EuclideanSpin.mapSpin_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean:251:0: 'PhysProof.EuclideanSpin.gut_block_minusOne_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8281 jobs).
