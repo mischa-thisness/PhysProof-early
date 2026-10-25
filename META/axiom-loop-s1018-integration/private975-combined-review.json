@@ -1,0 +1,421 @@
+{
+  "at": "2026-10-25T17:28:19.258692+00:00",
+  "source_head": "a36ef22552675e9c34cc74ff754d27dbcc3974d8",
+  "source_modules": 975,
+  "jobs": 9293,
+  "new_sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean",
+    "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean"
+  ],
+  "new_source_pure_kernel_guards": 138,
+  "actual_standard_only_closures": [
+    {
+      "declaration": "PhysProof.EuclideanSpin.toSpecialOrthogonal_isQuotientCoveringMap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.EuclideanSpin.spin_one_covering_disconnected_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.EuclideanSpin.spin10_two_sheeted_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.SpecialUnitaryRealification.realMatrix_det",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.SpecialUnitaryRealification.realification",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.SpecialUnitaryRealification.realification_injective",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.SpecialUnitaryRealification.continuous_realification",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.SpecialUnitaryRealification.su5Phase_nonidentity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.SpecialUnitaryRealification.su5HalfTurn_real_action",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiEmbeddingBoundary.no_volumeFaithfulEmbedding_of_singleton_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiEmbeddingBoundary.samplingLaw_ae_no_volumeFaithfulEmbedding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiEmbeddingBoundary.one_event_boundary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiEmbeddingBoundary.emptyEventVolumeEmbedding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiEmbeddingBoundary.zero_density_volumeEmbedding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.bounded_count_variance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.distinct_count_variance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.density_error_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.distinct_relative_error_bound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.growingCube_exhaustive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.growingCube_volume_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.growingCube_distinct_density_tendsto",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.positive_cube_fluctuation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.nonempty_null_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.zero_density_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiCountConcentration.zero_relative_boundary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.cubeDensityCertificate_measurable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.cube_error_probabilities_summable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cubeDensityCertificate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_all_tail",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_relative_error_limit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.positive_fluctuation_with_certificate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.PoissonMinkowskiDensityStrongLaw.zero_density_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.iteratedSegalField_mixed_inner",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_commute",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalLocalAlgebra_commute",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalUnitaryGroup_nonscalar_control",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.BoseFockSpace.segalSpectralPVMB_commute",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalAlgebras.locality",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalAlgebras.univ_has_nonscalar",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "declaration": "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.erasure_eq_type_projection",
+      "axioms": [
+        "Quot.sound"
+      ]
+    }
+  ],
+  "actual_empty_closures": [
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.closed_let_collision",
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.no_left_inverse",
+    "PhysProof.Metatheory.Lean4LeanContextErasureBoundary.contextWithValuesEquiv"
+  ],
+  "log_sha256": "983cd45a80c31e162d7f61c4cadf033839a3f869bd22df693e93c1257d147641",
+  "all103_existing_axiom_source_files_unchanged": true,
+  "original_axioms_retired_in_this_candidate": 0,
+  "browser_all_hard_assertions_pass": true,
+  "browser_soft_warning": "D3 blocked fallback graphic content absent; no uncaught errors.",
+  "grade": "Full private incremental wrapper and browser smoke; canonical integration/build/publication remain pending."
+}

@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-25T17:28:19.081884+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "special-unitary-loc-path-connected-2026-10-25",
+  "head": "6c460319a2b15ebf0fddf8f7cfa59faccee49d5a",
+  "base": "2112b64c8e822dc286c77367760bb5af5ff6cdc4",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "source_sha256": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+  "validation_sha256": "723853df50906452aabdea311238b05594bf0c0065e2f20d0f94f9f6cd214fe0",
+  "changed_paths": [
+    "META/special-unitary-loc-path-connected-2026-10-25/build-01-diagnostics.txt",
+    "META/special-unitary-loc-path-connected-2026-10-25/build-summary.txt",
+    "META/special-unitary-loc-path-connected-2026-10-25/report.md",
+    "META/special-unitary-loc-path-connected-2026-10-25/scoped-scans.txt",
+    "META/special-unitary-loc-path-connected-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean"
+  ],
+  "prior_tracked_Lean_files_unchanged": 2243,
+  "eight_scan_logs_and_source_attempt_hashes_checked": true,
+  "guards": 10,
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.SpecialUnitaryLocPathConnected.locPathConnected",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryLocPathConnected.openPathConnectedNeighborhood",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryLocPathConnected.su5_nonidentity_neighborhood_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "meaning_review": "All160lines inspected. Proves local path-connected product bases, transfer through actual continuous open quotient of two open charts, local normed coordinates via stereographic homeomorphisms, then native SU rank induction. Rank0/1 singleton topology retained. Nonidentity SU5 phase has an open path-connected neighborhood excluding identity. No altered topology, assumed chart conclusion, covering lift or GUT axiom retirement.",
+  "axioms_removed": 0,
+  "grade": "Fixed-source targeted8276-job worker validation and source review. Outside the already checked975 combined candidate."
+}
