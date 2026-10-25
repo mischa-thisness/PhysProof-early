@@ -49,6 +49,15 @@ import PhysProof.Algebra.LieGroup.E8GeckSimplicity
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss
 import PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering
 
+-- Reviewed compact E8 simplicity, finite quantum optimization and arbitrary-shape time-width clustering
+import PhysProof.Algebra.LieGroup.E8GeckCompactComplexification
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity
+import PhysProof.Algebra.LieGroup.E8GeckScalarCentroid
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastConditionalIndependence
+import PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimeWidthClustering
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
