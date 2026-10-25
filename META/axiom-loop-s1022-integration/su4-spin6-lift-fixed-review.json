@@ -1,0 +1,59 @@
+{
+  "at": "2026-10-25T20:52:12.661550+00:00",
+  "reviewed_commit": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+  "task": "special-unitary-exterior-square-spin-lift-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+    "sha256": "356a36e2c9e308d4d7cef88dd63af91427b5d351dd38de599a17151d0825059e",
+    "lines": 287
+  },
+  "receipt_sha256": "d6a00b262abd8d046bb640366748a3d2f3d4341614364752d4cc0287e1c661e3",
+  "receipt_blob": "a8339591909ea814872c12731d48c3b532b6d13d",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "all_six_attempt_hashes_verified": true,
+  "all2292old_lean_files_unchanged": true,
+  "jobs": 8310,
+  "guards": 22,
+  "printed_closures": {
+    "PhysProof.SpecialUnitaryExteriorSquareSpinLift.exteriorSpinLift_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareSpinLift.exteriorSpinLift_balancedCircle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareSpinLift.exteriorSpinLift_negativeIdentity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareSpinLift.exteriorSpinLift_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareSpinLift.exteriorSpinLift_vectorAction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SpecialUnitaryExteriorSquareSpinLift.quarterIdentity_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "peer": {
+    "reviewer": "/root/physics_analytic",
+    "mode": "Independent full287-line source and topology/covering/Clifford/kernel dependencies review,66relevant hashchecks and2292oldLeans/configpreservation. No source edits/builds.",
+    "result": "PASS",
+    "findings": "Actual covering lift and pointed uniqueness earn hom law; complete balanced-circle -2t action yields actual Clifford endpoint -I4 mapsminusOne. Exact\u00b1I4kernel then earns injectivity. Sixprintedclosuresstandard-only; no mathematical blocker.",
+    "limits": "No SO6surjectivity or originalGUTaxiomreplacement. Targetedprivatecachedwrapper, notcleanreplay/publication."
+  },
+  "decision": "Accept fixed actualSpin6lift for nextbatch and scoped actualPatiSalamproduct/quotient continuation."
+}
