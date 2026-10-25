@@ -59,7 +59,7 @@ square holds for the trivial pair (restatement item RQ-2).
 
 ## Main definitions
 
-* `Spin10` — the concrete Euclidean Clifford spin group, with compact-simple properties assumed
+* `Spin10` — the concrete Euclidean Clifford spin group, with proved compact-simple properties
 * `spinorRep16` — the 16-dimensional chiral spinor representation
 * `inclSU5_Spin10` — SU(5) → Spin(10) (a bare hom; degenerate statement, s919)
 * `inclPS_Spin10` — PS → Spin(10) (a bare hom; degenerate statement, s919)
@@ -80,14 +80,14 @@ under SU(5), with the singlet being the right-handed neutrino that Spin(10) requ
 to exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta
 commutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and
 SM -> PS -> Spin(10)) yield the same result. This library constructs the carrier,
-group law, and topology from the Euclidean
-Clifford spin group. Four assumptions remain: the compact-simple properties, both
-inclusion homomorphisms, and their commutativity. Since s919 the inclusions are
+group law, topology, and all seven compact-simple properties from the Euclidean
+Clifford spin group. Three assumptions remain: both inclusion homomorphisms
+and their commutativity. Since s919 the inclusions are
 registered degenerate: trivial homomorphisms satisfy their bare types, so the
 intended embeddings are not yet stated. The spinor space and branching counts are
 numerical bookkeeping, not a constructed Clifford representation. The general
-Yang-Mills theorem applies under its own assumptions and the retained compact-simple
-property assumption.
+Yang-Mills theorem applies under its own assumptions; the compact-simple
+property is now proved.
 -/
 
 /- PLAIN
@@ -98,8 +98,8 @@ exactly sixteen slots (2⁴ = 16) for one family of particles — and the highli
 slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large
 Spin(10) box now has a concrete Clifford-algebra construction, including its group operations
 and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of
-machinery). Its compact-simple properties, the two routes, and their agreement remain
-assumptions; the sixteen slots alone do not construct a spinor representation.
+machinery). Its compact-simple properties are proved. The two routes and their agreement
+remain assumptions; the sixteen slots alone do not construct a spinor representation.
 confidence: 80
 breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4×4 grid shows the proved count 2⁴=16, not the 10+5bar+1 branching substructure.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="52" height="52" rx="3" stroke="var(--text2)"/><rect x="22" y="20" width="36" height="36" rx="2" stroke="var(--text2)"/><rect x="30" y="28" width="20" height="20" stroke="var(--green)" stroke-width="2"/><line x1="35" y1="28" x2="35" y2="48" stroke="var(--green)"/><line x1="40" y1="28" x2="40" y2="48" stroke="var(--green)"/><line x1="45" y1="28" x2="45" y2="48" stroke="var(--green)"/><line x1="30" y1="33" x2="50" y2="33" stroke="var(--green)"/><line x1="30" y1="38" x2="50" y2="38" stroke="var(--green)"/><line x1="30" y1="43" x2="50" y2="43" stroke="var(--green)"/><rect x="45" y="43" width="5" height="5" fill="var(--amber)" stroke="var(--amber)"/><polyline points="50,33 60,22 66,38" stroke="var(--amber)"/><polyline points="50,43 60,54 66,38" stroke="var(--amber)"/><circle cx="66" cy="38" r="2.6" fill="var(--amber)" stroke="var(--amber)"/></svg>
@@ -117,6 +117,7 @@ import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Physics.GUT.PatiSalam
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.EuclideanSpin
+import PhysProof.Algebra.LieGroup.EuclideanSpinSimple
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
@@ -129,10 +130,11 @@ namespace PhysProof
 ### Spin(10) as a gauge group
 
 The carrier, group law, and topology are constructed from the positive real
-Clifford algebra in `EuclideanSpin`. Compactness, connectedness, simplicity,
-and the no-small-subgroups property remain in the explicit
-`Spin10.instCompactSimpleLieGroup` assumption below. The Clifford double-cover
-theorem and the GUT representation/embedding theorems are separate obligations.
+Clifford algebra in `EuclideanSpin`. All seven compact-simple fields, including
+compactness, connectedness, simplicity for connected closed normal subgroups, and
+no small subgroups, are proved in `EuclideanSpinSimple` and transferred below.
+The Clifford double-cover theorem and the GUT representation/embedding theorems
+are separate obligations.
 -/
 
 /-- Spin(10), concretely the even Clifford spin group of the positive Euclidean
@@ -142,7 +144,8 @@ The Clifford algebra is equipped with its canonical finite-dimensional real
 vector-space topology. Mathlib's Clifford conjugation negates vectors, so
 positive unit vectors enter this spin group in pairs; `EuclideanSpin.pair`
 verifies membership directly. This definition does not itself prove the
-covering map to SO(10) or the compact-simple properties assumed below.
+covering map to SO(10). The compact-simple properties are proved separately
+and supplied below.
 
 Reference: Lawson & Michelsohn, *Spin Geometry*, Ch. I. -/
 def Spin10 : Type := EuclideanSpin.Spin 10
@@ -179,8 +182,19 @@ assert_pure_kernel Spin10.exists_ne_one
 #print axioms Spin10.exists_ne_one
 
 
-axiom Spin10.instCompactSimpleLieGroup : CompactSimpleLieGroup Spin10
+/-- All seven compact-simple fields for the actual Clifford Spin(10) group.
+The simplicity field concerns connected closed normal subgroups; the nontrivial
+finite sign kernel is retained. -/
+theorem Spin10.instCompactSimpleLieGroup : CompactSimpleLieGroup Spin10 :=
+  EuclideanSpin.spin10_compactSimple
 instance : CompactSimpleLieGroup Spin10 := Spin10.instCompactSimpleLieGroup
+
+assert_pure_kernel Spin10.instCompactSimpleLieGroup
+assert_pure_kernel instCompactSimpleLieGroupSpin10
+#print axioms Spin10.instCompactSimpleLieGroup
+#print axioms instCompactSimpleLieGroupSpin10
+
+example : CompactSimpleLieGroup Spin10 := inferInstance
 
 /-- Spin(10) has 45 gauge bosons: dim(𝔰𝔬(10)) = 10·9/2 = 45.
 

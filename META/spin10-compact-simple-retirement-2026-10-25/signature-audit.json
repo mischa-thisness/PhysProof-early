@@ -1,0 +1,27 @@
+{
+  "base": "082d081a30406f4172aa43db49430379b4e1fcd4",
+  "source_path": "PhysProof/Physics/GUT/Spin10Model.lean",
+  "source_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+  "original_source_sha256": "8e936ae3f21bf1cb8251d880b372a2616de0e13d1d681b3b43fbed406d75efc4",
+  "unchanged_declaration_type": "Spin10.instCompactSimpleLieGroup : CompactSimpleLieGroup Spin10",
+  "replacement_body": "EuclideanSpin.spin10_compactSimple",
+  "anonymous_global_instance_verbatim": "instance : CompactSimpleLieGroup Spin10 := Spin10.instCompactSimpleLieGroup",
+  "compiled_instance_name": "PhysProof.instCompactSimpleLieGroupSpin10",
+  "all_other_executable_text_unchanged_after_comment_whitespace_normalization": true,
+  "removed_axioms": [
+    "Spin10.instCompactSimpleLieGroup"
+  ],
+  "added_axioms": [],
+  "remaining_axiom_declarations_verbatim": {
+    "inclSU5_Spin10": ": SU5 \u2192* Spin10",
+    "inclPS_Spin10": ": PatiSalamGroup \u2192* Spin10",
+    "baez_huerta_commutative_axiom": ":\n    inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS"
+  },
+  "protected_tracked_lean_files": 927,
+  "changed_tracked_lean_files": [
+    "PhysProof/Physics/GUT/Spin10Model.lean"
+  ],
+  "exact_predecessor_snapshot_explicit_axioms_before": 107,
+  "exact_predecessor_snapshot_explicit_axioms_after": 106,
+  "inventory_scope": "Lexical declaration inventory of this exact dependency snapshot only, not canonical or published counts. One original declaration replaced by proof; canonical counts belong to integrator."
+}
