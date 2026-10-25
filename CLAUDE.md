@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-25T09:27:19-06:00 -->
+<!-- Last updated: 2026-10-25T10:18:57-06:00 -->
 
 ## Current Project State
 
@@ -50,24 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1016 sessions
+       1017 sessions
 
 ### Next Priority
-From `JOURNAL/session-1016.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+`JOURNAL/session-1017.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
 
-Review the separately submitted Spin vector-action kernel with dimensions zero
-and one checked explicitly, then earn the required topology rather than inferring
-it from surjectivity. Review the submitted measurable countable certificate for
-global Poisson simplicity and its infinite-mass and deliberate-duplicate controls.
-For the explicit free-field representation, check the new public strong-continuity
-construction and keep the private historical bridge separately owned. These
-successors are outside the frozen 951-module candidate.
-
-These decisions are recorded as `s1016-spin-action-kernel`,
-- …(truncated — see the journal)
-
-Open decisions recorded for session 1016 (`JOURNAL/continuity/`):
-- `s1016-spin-action-kernel` (open, Codex axiom loop integrator): Does the submitted exact Spin action kernel and surjective SO homomorphism survive combined review with the dimension-zero singleton and dimension-one two-element boundaries preserved?
-- `s1016-poisson-global-simplicity` (open, Codex axiom loop integrator): Does the submitted measurable countable shell certificate earn simultaneous simplicity of the actual infinite-volume sample, with infinite-mass and deliberate-duplicate controls, under combined review?
-- `s1016-explicit-poincare-continuity` (open, Codex axiom loop integrator): Can the explicit Poincare representation be proved strongly continuous in the actual matrix-subtype and spacetime product topology using public mass-shell and dense-Fock APIs?
+Open decisions recorded for session 1017 (`JOURNAL/continuity/`):
+- `s1017-spin-compact-simple-witness` (open, Codex axiom loop integrator): The next Spin batch must connect the continuous surjective vector action, earned compactness and connectedness, NSS and finite-kernel normal-subgroup argument to all seven fields on actual Spin10. Only then claim the original Spin10Model source if unowned and replace the exact original assertion.
+- `s1017-segal-operator-closure` (open, Codex axiom loop integrator): Review cutoff estimates and the actual core Segal operator analytic-vector construction, graph closure and self-adjointness together. Its Stone group must earn generator identity and core derivative. Algebraic core commutation alone is insufficient for strong commutation or a local net.
+- `s1017-poisson-causalset-bridge` (open, Codex axiom loop integrator): Review distinct-point counts and the retained causal-set bridge on actual Minkowski samples, keeping expectation endpoints fixed. Prove almost-sure infinite total count from actual independent windows at positive density; retain zero-density emptiness and pointwise local finiteness. The opaque…
 50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
