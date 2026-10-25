@@ -146,13 +146,13 @@ function sanitizeSvg(svg) {
   if (typeof DOMPurify !== 'undefined') {
     return scopeSvgStyles(DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] }));
   }
-  return String(svg)
+  return scopeSvgStyles(String(svg)
     .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
     .replace(/<foreignobject[^]*?(<[/]foreignobject *>|$)/gi, '')
     .replace(/<iframe[^]*?(<[/]iframe *>|$)/gi, '')
     .replace(/<(embed|object)[^>]*>/gi, '')
     .replace(/on[a-z]+ *=/gi, 'data-blocked=')
-    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2');
+    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2'));
 }
 
 function fmtNum(n) {

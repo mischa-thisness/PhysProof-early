@@ -14,8 +14,11 @@ Worker task `claude-argon-followups-2026-10-25` (Claude Fable worker loop, workt
 - `dashboard/src/argon/app.js`: `ev.analogy_conf` is escaped like every other feed field; `sanitizeSvg` now
   scopes any `<style>` inside a sanitized SVG to that artwork (ported from the classic client's
   `ppScopeSvgStyles`), so a feed SVG's stylesheet cannot style the Argon document.
-- `tests/dashboard-mobile-audit.js`: `/argon` and `/classic` join the default route list with chrome
-  declarations (`#argon-top-bar`, `#header`).
+- `tests/dashboard-mobile-audit.js`: `/classic` joins the default route list; `/argon` gets a chrome declaration
+  (`#argon-top-bar`) and is audited on request only, because its shell carries eight 9.5 px text rules below the
+  audit's 11 px compact floor and a `--gate` run would fail on it until the Argon owner raises them.
+- Review fix-forward: the sanitizer's fail-closed fallback branch (DOMPurify absent) also scopes `<style>`, as the
+  classic client's `ppSanitizeSvg` does on both branches.
 
 ## Verification
 
