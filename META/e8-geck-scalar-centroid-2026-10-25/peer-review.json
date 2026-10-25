@@ -1,0 +1,375 @@
+{
+  "at": "2026-10-25T23:23:03.085174+00:00",
+  "reviewer": "Codex E8 complexification worker independent review",
+  "task": "e8-geck-scalar-centroid-2026-10-25",
+  "verdict": "PASS",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-scalar-centroid-2026-10-25",
+  "base": "ce636252a8ddc074326abc0bf6d089d4591cc84f",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+    "sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+    "lines": 130
+  },
+  "source_full_read": true,
+  "worker_frozen_sha256": {
+    "validation.json": "93d37894decfe48a40417ce2e173235697539a336882964c121d81586e02bc2b",
+    "report.md": "c42063d66345d0e9f0f37a562582979a0e52bf0d5e0f6233198a73818878d67f",
+    "outcome.json": "e036ac4f9e15f3a5cbc7566d65c9c93f3ee90d7c67234d480f1a42d0c84fa3de"
+  },
+  "raw_log_sha256": "8ab0c44f10f88a730df32ba09ccf9cb70bc26e6bff53de2ba7cd8b3365fc99a4",
+  "mathematical_findings": [
+    "Actual nonzero simple-root generator belongs to the actual Cartan root space by the eigenvector relation.",
+    "Restriction of an adjoint-module endomorphism to Cartan preserves that generalized weight space. Its proved real dimension one supplies a real eigenvalue without an algebraic-closure assumption.",
+    "The difference T minus t times identity is a genuine adjoint-module endomorphism. Its kernel is a Lie ideal containing the nonzero root generator; actual split simplicity forces it to be top.",
+    "The nonzero generator earns scalar uniqueness. Idempotence forces t(t-1)=0; twice the identity is a nonzero, nonidentity and nonidempotent control.",
+    "No Lie algebra morphism is confused with an adjoint-module endomorphism. Real simplicity alone is not asserted to imply a real scalar centroid."
+  ],
+  "evidence_checks": {
+    "inputs": 22,
+    "artifacts": 8,
+    "baseline_lean": 2386,
+    "baseline_configs": 4,
+    "baseline_current_and_exact_git_blobs": true,
+    "config_and_guard_pins": 5,
+    "attempts": 4,
+    "tracked_gzip_roundtrips": true,
+    "strict_guards": 9,
+    "complete_standard_prints": 5,
+    "own_diagnostics": 0,
+    "inherited_style_warnings": 31,
+    "scoped_zero_scans": 8,
+    "clean_manifest_pinned_dependencies": 10,
+    "frozen_document_hashes": 3
+  },
+  "limits": [
+    "Read-only source/API/evidence review; no reviewer build or worker checkout edits.",
+    "Existing private incremental targeted wrapper build and named strict declaration closures are the verification grade; no independent clean full-environment replay.",
+    "Attempt 03 is disclosed same-source cache replay; final attempt 04 is a new-source successful build.",
+    "No compact simplicity, compact group, original opaque E8 replacement or axiom retirement is claimed."
+  ],
+  "api_sources_read_sha256": {
+    "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/Basic.lean": "6bcd8c0161bdaea99c48ec5904cd66d266c9e81ee6a2d8cd9010253874b5aaf4",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Subalgebra.lean": "2589133d706b44e341baaa79f676e691ff70e19ae2efef04579d22c6b66f2710",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Submodule.lean": "bcc916c6fd39a4430ea73283a456b51497a34bb2ebcfd0359167c5add696c731",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean": "03324d5569abec9bb63e95a79b959245064c6df6970f33ad62d581214ae984fe",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean": "5432e15c3680b5605582ab2d9f140d2d232051a8ddae2c6b9793d3533d7eab90",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Sl2.lean": "92dfa8743d2c207654fbd8f79323529a797c6d733aa768d49a365cc0c24531fd"
+  },
+  "worker_validation": {
+    "schema_version": 1,
+    "investigation": "e8-geck-scalar-centroid-2026-10-25",
+    "author": "Codex root E8 scalar centroid worker",
+    "session_id": 1023,
+    "created_at": "2026-10-25T23:19:56.357716+00:00",
+    "base": "ce636252a8ddc074326abc0bf6d089d4591cc84f",
+    "base_reason": "Exact reviewed signed actual split E8 simplicity predecessor; compact-dual successor is not an input.",
+    "branch": "codex/e8-geck-scalar-centroid-2026-10-25",
+    "sources": [
+      {
+        "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+        "sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+        "lines": 130
+      }
+    ],
+    "preservation": {
+      "existing_tracked_lean_files": 2386,
+      "changed": [],
+      "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/baseline.json",
+      "baseline_sha256": "11683ae88577b4b156b07f48da92005725c547ea76042c610061461689b37b11",
+      "tracked_baseline_gzip": "META/e8-geck-scalar-centroid-2026-10-25/baseline.json.gz",
+      "tracked_baseline_gzip_sha256": "d4250c366bb76314161e49de4be772234f3e5b61f82e3372859186f62e4c48f1",
+      "config_sha256": {
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+        "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+        "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+      },
+      "every_baseline_hash_matches_exact_base_git_blob": true
+    },
+    "validation": {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid"
+      ],
+      "final_attempt": {
+        "at": "2026-10-25T23:19:30.640912+00:00",
+        "attempt": 4,
+        "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system04.lean",
+        "source_sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+        "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system04.log",
+        "log_sha256": "8ab0c44f10f88a730df32ba09ccf9cb70bc26e6bff53de2ba7cd8b3365fc99a4",
+        "seconds": 29.969,
+        "exit_code": 0,
+        "cpu_affinity": [
+          16,
+          17
+        ]
+      },
+      "reported_jobs": 3038,
+      "guard_names": [
+        "root_generator_mem",
+        "map_root_generator_mem",
+        "scalar_on_root",
+        "exists_scalar",
+        "scalar_action_injective",
+        "unique_scalar",
+        "idempotent_dichotomy",
+        "two_scalar_control",
+        "two_scalar_not_idempotent"
+      ],
+      "guard_count": 9,
+      "printed_axiom_closures": {
+        "PhysProof.E8GeckScalarCentroid.scalar_on_root": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckScalarCentroid.exists_scalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckScalarCentroid.unique_scalar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckScalarCentroid.idempotent_dichotomy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckScalarCentroid.two_scalar_not_idempotent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "leaf_warnings": [],
+      "inherited_warning_count": 31,
+      "inherited_warnings": [
+        "warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "errors": 0,
+      "panic_count": 0,
+      "scans_path": "META/e8-geck-scalar-centroid-2026-10-25/scans.json",
+      "scans_sha256": "f2a849328dbe9929668fc332720ef604c430c0e9740d6478195b5e3cff6818f7"
+    },
+    "attempts": [
+      {
+        "at": "2026-10-25T23:13:27.729695+00:00",
+        "attempt": 1,
+        "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system01.lean",
+        "source_sha256": "8358963c7dde6fe224b64cdaeef2e8da5555bf2846d7da79802520a36b36d225",
+        "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system01.log",
+        "log_sha256": "ea860c77f5755f463efa7762212b995b9f6b7b7d24e4ffbbf2422226b4de3c05",
+        "seconds": 33.065,
+        "exit_code": 1,
+        "cpu_affinity": [
+          16,
+          17
+        ],
+        "tracked_source_snapshot": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt01.lean",
+        "tracked_raw_gzip": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt01.log.gz",
+        "tracked_raw_gzip_sha256": "26a479f0888e0486355b34f455b24206c169e93f607d30213dbe1f3803de9cf4"
+      },
+      {
+        "at": "2026-10-25T23:17:11.144185+00:00",
+        "attempt": 2,
+        "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system02.lean",
+        "source_sha256": "508bbf331269a8c162350ebd22728cfcb8efbce4228726358550e6e36654028b",
+        "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system02.log",
+        "log_sha256": "fd3052c028c972942d300bbd9bda8131a3b60648b6493d0015e89df1a55ebf45",
+        "seconds": 22.971,
+        "exit_code": 0,
+        "cpu_affinity": [
+          16,
+          17
+        ],
+        "tracked_source_snapshot": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt02.lean",
+        "tracked_raw_gzip": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt02.log.gz",
+        "tracked_raw_gzip_sha256": "7598cf84db2f671ed45f04531791acc78c466c74bb08e0e350c6febbd0bcbc2c"
+      },
+      {
+        "at": "2026-10-25T23:17:58.976620+00:00",
+        "attempt": 3,
+        "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system03.lean",
+        "source_sha256": "508bbf331269a8c162350ebd22728cfcb8efbce4228726358550e6e36654028b",
+        "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system03.log",
+        "log_sha256": "2ed3dbe1a873d675f5c1ae1f154db3acdaa9fd3b92cbaada651deb07fac93f84",
+        "seconds": 3.788,
+        "exit_code": 0,
+        "cpu_affinity": [
+          16,
+          17
+        ],
+        "tracked_source_snapshot": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt03.lean",
+        "tracked_raw_gzip": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt03.log.gz",
+        "tracked_raw_gzip_sha256": "271513cdce94b51630b104e202a4320f3097061402ce349ea5d681dbfbb5e820"
+      },
+      {
+        "at": "2026-10-25T23:19:30.640912+00:00",
+        "attempt": 4,
+        "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system04.lean",
+        "source_sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+        "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-scalar-centroid/system04.log",
+        "log_sha256": "8ab0c44f10f88a730df32ba09ccf9cb70bc26e6bff53de2ba7cd8b3365fc99a4",
+        "seconds": 29.969,
+        "exit_code": 0,
+        "cpu_affinity": [
+          16,
+          17
+        ],
+        "tracked_source_snapshot": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt04.lean",
+        "tracked_raw_gzip": "META/e8-geck-scalar-centroid-2026-10-25/attempts/attempt04.log.gz",
+        "tracked_raw_gzip_sha256": "3bb95732ce9fcbca2d609c44f8955150439ea7b5b87d799454bee773cc0b6da2"
+      }
+    ],
+    "input_sha256": {
+      "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+      "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+      "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+      "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+      "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+      "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+      "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+      "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+      "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+      "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+      "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+      "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Weights/Basic.lean": "6bcd8c0161bdaea99c48ec5904cd66d266c9e81ee6a2d8cd9010253874b5aaf4",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Subalgebra.lean": "2589133d706b44e341baaa79f676e691ff70e19ae2efef04579d22c6b66f2710",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Submodule.lean": "bcc916c6fd39a4430ea73283a456b51497a34bb2ebcfd0359167c5add696c731",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean": "03324d5569abec9bb63e95a79b959245064c6df6970f33ad62d581214ae984fe",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean": "5432e15c3680b5605582ab2d9f140d2d232051a8ddae2c6b9793d3533d7eab90",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Sl2.lean": "92dfa8743d2c207654fbd8f79323529a797c6d733aa768d49a365cc0c24531fd"
+    },
+    "compiler_artifact_sha256": {
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.olean": "6449b8376055bfe62c1184fd8e000bfbdcbe73cfb9e507448be04513924f8156",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.ilean": "fd0ba1ab06e15bdebdf8f72da937b928bf2247a105be06dfdafd00d411c26517",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.c": "3512fbc462168ad4c5559233d486e29a60855bb78cd64ec9f3442b182351df3c",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.setup.json": "0c9d0c2746f78f14b3dc1aa3abcf92b5dc6cf1f02b39d629f3cfd54ca617d058",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckSimplicity.olean": "9ff2d9718355bbe031f26d183a6703ad81827f3aff86a5d80d665342aa7ac9fa",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckSimplicity.ilean": "f632105fcf9ed99257830ce58b066fe176b3a8612e2e64f219dc9870c4577099",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckSimplicity.c": "35465ffe3cc25c30d0cc87308482c173459a834aab090910ce8f1d143b7939ee",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckSimplicity.setup.json": "ad6d08fe5dc655c071d3026ddbd5b7e4e4d32b56d1872e18cd845998b1b62d66"
+    },
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex E8 scalar centroid",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "PHYSPROOF_SESSION_ID": "1023",
+      "PHYSPROOF_INVESTIGATION_ID": "e8-geck-scalar-centroid-2026-10-25",
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "2",
+      "cpu_affinity": [
+        16,
+        17
+      ],
+      "dependency_repositories": {
+        "quantumInfo": {
+          "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+          "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+          "clean": true
+        },
+        "mathlib": {
+          "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+          "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+          "clean": true
+        },
+        "plausible": {
+          "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+          "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+          "clean": true
+        },
+        "LeanSearchClient": {
+          "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+          "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+          "clean": true
+        },
+        "importGraph": {
+          "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+          "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+          "clean": true
+        },
+        "proofwidgets": {
+          "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+          "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+          "clean": true
+        },
+        "aesop": {
+          "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+          "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+          "clean": true
+        },
+        "Qq": {
+          "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+          "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+          "clean": true
+        },
+        "batteries": {
+          "head": "bf597c77bf9b8e66720d724928207f5911533113",
+          "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+          "clean": true
+        },
+        "Cli": {
+          "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+          "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+          "clean": true
+        }
+      },
+      "toolchain": "leanprover/lean4:v4.30.0-rc1",
+      "private_cache": {
+        "seed": "/home/mischa/projects/PhysProof-worktrees/e8-geck-simplicity-2026-10-25/.lake",
+        "not_symlink": true,
+        "distinct_seed_olean_inode": true
+      }
+    },
+    "scope_limits": [
+      "Adjoint-module endomorphisms are linear maps commuting with the bracket action, not Lie algebra morphisms.",
+      "Actual nonzero one-dimensional root space and actual split simplicity earn the scalar conclusion; real simplicity alone is not asserted to suffice.",
+      "No compact simplicity, complexification, compact group or original opaque E8 axiom retirement asserted in this leaf.",
+      "All original source signatures and axioms preserved byte-for-byte.",
+      "Private incremental target wrapper and named strict closure checks, not independent clean kernel replay, canonical integration or publication.",
+      "Selected Mathlib API hashes do not cover the entire Mathlib import closure."
+    ]
+  }
+}
