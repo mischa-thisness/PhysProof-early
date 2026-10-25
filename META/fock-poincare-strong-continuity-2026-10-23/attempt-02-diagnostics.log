@@ -1,0 +1,29 @@
+✖ [8349/8349] Building PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity (43s)
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:105:2: Type mismatch: After simplification, term
+  UnboundedOperator.phaseL2_coeFn (translationFrequency m hm a) (hq a) 1 u
+ has type
+  ↑↑((UnboundedOperator.phaseL2 (translationFrequency m hm a) ⋯ 1) u) =ᶠ[ae (massShellMeasure m hm)] fun x ↦
+    UnboundedOperator.phaseSymbol (translationFrequency m hm a) 1 x * ↑↑u x
+but is expected to have type
+  ↑↑({ toLinearMap := ↑(UnboundedOperator.phaseL2 (translationFrequency m hm a) ⋯ 1), norm_map' := ⋯ }
+          u) =ᶠ[ae (massShellMeasure m hm)]
+    fun x ↦ Complex.exp (Complex.I * ↑(translationFrequency m hm a x)) * ↑↑u x
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:116:0: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:126:8: (kernel) unknown constant 'PhysProof.FockAntiunitary.continuous_poincareOneParticle'
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:159:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_oneParticleTranslation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:160:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_oneParticleTranslation_joint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:162:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_poincare' depends on non-standard axiom(s) [PhysProof.FockAntiunitary.continuous_poincare] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:165:0: continuous_poincare : ∀ (m : ℝ) (hm : 0 < m) (x : ScalarFockSpace m hm), Continuous fun g ↦ (poincare m hm g) x
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:166:0: 'PhysProof.FockAntiunitary.continuous_lorentzPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:167:0: 'PhysProof.FockAntiunitary.continuous_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ continuous_poincare]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity
+error: build failed
