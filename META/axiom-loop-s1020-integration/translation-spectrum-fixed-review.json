@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-25T18:58:58.524626+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-translation-spectrum-2026-10-25",
+  "head": "d8fc4d264799adb4edfe3423dbb51bf328aa178e",
+  "base": "0828666d94cd30682754eb117d0ac63aac5e3055",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+  "source_sha256": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+  "receipt_sha256": "14d1d31374cb1bf1d73524a7fea229761912b9b09a7f34b541f09e2991ebdd1d",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/free-scalar-translation-spectrum-2026-10-25/attempts.json",
+    "META/free-scalar-translation-spectrum-2026-10-25/build-success.log",
+    "META/free-scalar-translation-spectrum-2026-10-25/failed-diagnostics.log",
+    "META/free-scalar-translation-spectrum-2026-10-25/next-step.md",
+    "META/free-scalar-translation-spectrum-2026-10-25/scans.json",
+    "META/free-scalar-translation-spectrum-2026-10-25/validation.json",
+    "META/free-scalar-translation-spectrum-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean"
+  ],
+  "preserved_input_hashes_verified": 36,
+  "raw_attempts_verified": 7,
+  "jobs": 8370,
+  "log_sha256": "476fc1c9c3fab22a48873f10b0718a61e8758132763fc70382e6f47456e695f4",
+  "strict_guards": [
+    "momentumPVM",
+    "massShellMeasure_eq",
+    "massShellEmbed_eq",
+    "frequency_eq",
+    "oneParticle_coordinate_eq_phase",
+    "poincareOneParticle_translation",
+    "poincare_translation",
+    "coordinate_expOp_eq_translation",
+    "coordinate_expOp_eq_poincare",
+    "coordinate_expOp_eq_net",
+    "conjugate_coordinate_expOp",
+    "forwardCone_support",
+    "energy_hasGap",
+    "above_threshold_ne_zero",
+    "full_projection_ne_zero",
+    "vacuum_control",
+    "temporal_oneParticle_control",
+    "temporal_motion_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarTranslationSpectrum.forwardCone_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarTranslationSpectrum.energy_hasGap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual public Poincare pure translations equal the same joint-PVM coordinate exponentials on completed Fock space, through actual real-test density. Mass-shell measure, positive phase, coordinate order and 2pi normalization retained. Earned forward-cone support and HasGap(2pi m), nonzero above-threshold projection and normalized vacuum. Actual continuous compact wave packet moves at1/(2m), using ae equality of continuous functions under open-positive measure rather than singleton positivity; faithful one-particle embedding transfers motion. No generic reconstruction, local cyclicity, exact spectrum or spatial-clustering claim.",
+  "boundaries": [
+    "Targeted incremental wrapper validation; not full-project integration, independent kernel replay, or publication.",
+    "Actual public evolution/PVM comparison and genuine Borel HasGap only; no generic reconstruction, exact spectrum, threshold sharpness, or spatial clustering claim.",
+    "Existing private ScalarField representation and original axioms unchanged; no historical-equality theorem.",
+    "No paused generic Schwartz OS work or local Reeh-Schlieder claim.",
+    "The next zero-energy vacuum-projection proposal is read-only, not a compiled result."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}

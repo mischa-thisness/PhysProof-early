@@ -1,0 +1,164 @@
+{
+  "at": "2026-10-25T18:58:58.316861+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "spectrum-broadcast-diagonal-approximation-2026-10-25",
+  "head": "6690d3629376e0409f246e293ad5169b85b4f63f",
+  "base": "0a4463967f29d7815846352fa89cfb0565210b5a",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+  "source_sha256": "5e70c19b129d84eb8b368b5efa0a88c2af65a8fd236ae02060e0b5afe9cb2874",
+  "receipt_sha256": "9e882891824dcd87f5d755b7d6cc2e99db4320a4eca0791add1a0bc0126d96ec",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/cache.json",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/capsule.md",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/claim.json",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/failed-attempts.txt",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/honesty.json",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/preserved-interface-audit.json",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/report.md",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/validation-output.txt",
+    "META/spectrum-broadcast-diagonal-approximation-2026-10-25/validation.json",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean"
+  ],
+  "preserved_input_hashes_verified": 12,
+  "raw_attempts_verified": 8,
+  "jobs": 8322,
+  "log_sha256": "8f612ff08c78a863613ffe1c6f6bf9ceca03effb3ffd373d5ffda31dbe93f7d2",
+  "strict_guards": [
+    "binary_pinsker",
+    "traceNorm_diagonal_real",
+    "traceDistance_classical",
+    "log_sum_le",
+    "finite_pinsker_sq",
+    "finite_pinsker",
+    "productReference_sbs",
+    "cq_product_support",
+    "cq_product_kl",
+    "traceDistance_productReference_le",
+    "diagonal_approximation",
+    "approximation_of_correlation_le",
+    "cq_traceDistance",
+    "parity_half_distance",
+    "marginalProduct_conditional",
+    "conditional_activeOrthogonal",
+    "tilted_correlation",
+    "tilted_distance",
+    "tilted_approximation_control",
+    "parity_exact_quarter",
+    "product_zero_control",
+    "zero_weight_approximation_control",
+    "unsupported_distance_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.binary_pinsker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceNorm_diagonal_real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceDistance_classical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.finite_pinsker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.cq_product_kl",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.diagonal_approximation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.cq_traceDistance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.tilted_approximation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.parity_exact_quarter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.product_zero_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.zero_weight_approximation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.unsupported_distance_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Support-aware classical Pinsker derived by binary convexity and log-sum, with natural logarithms and exact half trace norm from positive diagonal square root. Actual CQ KL equals full conditional correlation. Distance to actual marginal-product reference is at most sqrt(C/2), without orthogonality; orthogonality separately earns reference SBS. Actual tilted parity has distance t/2 and C=t log2; zero-weight, product and unsupported Dirac controls distinguish limits. No arbitrary-basis or noncommuting-state bound or opaque original predicate discharge.",
+  "boundaries": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo packages replay unrelated admitted-declaration warnings; all named endpoints have standard-only actual closures.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Finite diagonal conditional states on three fragments in the fixed pointer basis; no arbitrary-basis optimization or general noncommuting-state theorem.",
+    "No approximate record-orthogonality theorem or quantum-discord characterization.",
+    "The original StrongQDImpliesApproxSBS opaque proposition and every foreign definition remain unchanged; zero original axioms retired.",
+    "Raw wrapper replays 5 inherited native compiler PANIC diagnostics in QuantumInfo.Finite.CPTPMap.CPTP. The final new-leaf compilation has no PANIC and the named declarations have only standard axioms. This does not certify fresh dependency native compilation."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}
