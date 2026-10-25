@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-25T17:43:07.216614+00:00",
+  "attempt": 1,
+  "head": "e447ca15e0e8cd955fa64588170253c45762cb33",
+  "exit_code": 1,
+  "reason": "Integrator appended three imports after root commands; Lean rejects imports outside initial import block. No worker proof failure.",
+  "repair": "Moved these exact three imports into the root import block without changing any leaf.",
+  "log_sha256": "b080992d814e2d75d3a82f3b15eedaf30866ec4735ba5f70b367feaf816cb5a2",
+  "raw_log_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/private978-attempt01-full-build.log"
+}
