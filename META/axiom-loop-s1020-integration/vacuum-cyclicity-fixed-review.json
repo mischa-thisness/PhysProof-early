@@ -1,0 +1,86 @@
+{
+  "at": "2026-10-25T18:32:53.396488+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-vacuum-cyclicity-2026-10-25",
+  "head": "0828666d94cd30682754eb117d0ac63aac5e3055",
+  "base": "699543d509034282ac85f9b074966a30bb432cbe",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean",
+  "source_sha256": "48299ddd08cfefccae2b429f2da40d1df76a195d495f1134823755ccd160190c",
+  "receipt_sha256": "963fdd5a97d4058a92ef100bab0896c73a406fcb714b31bc8d75cd452c3f2713",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/attempts.json",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/build-success.log",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/failed-diagnostics.log",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/next-step.md",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/scans.json",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/setup.json",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/validation.json",
+    "META/free-scalar-vacuum-cyclicity-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean"
+  ],
+  "preserved_input_hashes_verified": 27,
+  "raw_attempts_verified": 5,
+  "jobs": 8368,
+  "log_sha256": "cd909fd6e8431b952119880c0df2e83446b11cddbef6629c2944f9baa6d559d8",
+  "strict_guards": [
+    "evaluation",
+    "closedOrbit",
+    "mem_closedOrbit",
+    "map_mem_closedOrbit",
+    "scalar_not_denseRange",
+    "segalField_mem_closedVacuumOrbit",
+    "segalWord_mem_closedVacuumOrbit",
+    "segalLocalAlgebra_denseRange_vacuum",
+    "localizedOneParticle_univ",
+    "globalAlgebra_eq",
+    "denseRange_vacuumEvaluation",
+    "oneParticle_approximation_control",
+    "scalarAlgebra_not_cyclic"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.BoseFockSpace.segalLocalAlgebra_denseRange_vacuum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual global vacuum cyclicity for positive mass with no added density premise. Bounded evaluation invariance passes to its closure; only finite-core Stone derivatives introduce Segal fields, then earned word/span density closes. Actual nonzero orthogonal one-particle approximation and scalar-algebra noncyclicity control exclude vacuum-line degeneracy. No unbounded limit, finite-core exponential invariance, local Reeh-Schlieder or positive-energy claim.",
+  "boundaries": [
+    "Targeted incremental wrapper check; not full-project integration, independent kernel replay, or publication.",
+    "Actual global vacuum cyclicity only; no local Reeh-Schlieder, positive-energy claim, GNS identification or generic reconstruction.",
+    "Existing sources and axioms unchanged, including private ScalarField and paused generic Schwartz OS.",
+    "The explicit public Poincare representation remains distinct from the private historical representation.",
+    "Positive-energy/PVM comparison in next-step.md is a read-only proposal, not a compiled successor."
+  ],
+  "grade": "Fixed signed submission independently reviewed from actual source and raw local evidence; combined integration/full canonical build and publication pending."
+}

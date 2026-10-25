@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-25T18:32:52.659290+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "euclidean-spin-isometric-embedding-2026-10-25",
+  "head": "625419bb00f01127e8f303a6502b30333a8bc33b",
+  "base": "9170c897b23483f20653aa94942ea071290348d4",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+  "source_sha256": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+  "receipt_sha256": "0cdf7d3a101444cd2796ecd71a8d3c5ae8e2cb3f9ca1921a40d046b0ef86d7d6",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/euclidean-spin-isometric-embedding-2026-10-25/axioms.txt",
+    "META/euclidean-spin-isometric-embedding-2026-10-25/diagnostics.txt",
+    "META/euclidean-spin-isometric-embedding-2026-10-25/report.md",
+    "META/euclidean-spin-isometric-embedding-2026-10-25/scans.json",
+    "META/euclidean-spin-isometric-embedding-2026-10-25/setup.json",
+    "META/euclidean-spin-isometric-embedding-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean"
+  ],
+  "preserved_input_hashes_verified": 11,
+  "raw_attempts_verified": 4,
+  "jobs": 8281,
+  "log_sha256": "34355c3479ac05510f397e3d086545df4614d402a1def9babac7b470497a8de0",
+  "strict_guards": [
+    "quadraticIsometry_injective",
+    "cliffordMap_star",
+    "cliffordMap_vectorWord",
+    "cliffordMap_mem_spin",
+    "mapSpin",
+    "mapSpin_val",
+    "continuous_mapSpin",
+    "mapSpin_vectorAction",
+    "mapSpin_injective",
+    "mapSpin_pair",
+    "mapSpin_minusOne",
+    "leftSpinEmbedding_injective",
+    "rightSpinEmbedding_injective",
+    "continuous_leftSpinEmbedding",
+    "continuous_rightSpinEmbedding",
+    "leftSpinEmbedding_vectorAction",
+    "rightSpinEmbedding_vectorAction",
+    "mapSpin_zero_control",
+    "gut_block_minusOne_control",
+    "gut_left_halfTurn_action",
+    "gut_right_halfTurn_action",
+    "mapSpin_axis_pair_ne_one",
+    "gut_halfTurns_ne_one"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.EuclideanSpin.mapSpin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.EuclideanSpin.mapSpin_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.EuclideanSpin.mapSpin_vectorAction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.EuclideanSpin.gut_block_minusOne_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual continuous Spin hom induced by any Euclidean quadratic isometry, injectivity earned from positive definite vector embedding and actual scalar action kernel, exact action intertwining, coordinate6+4 and sign/half-turn/zero-dimension controls. No full Clifford injectivity premise, block product/kernel or exceptional identifications claimed. Native compiler PANIC in intermediate exit-zero attempt is retained and absent from final attempt.",
+  "boundaries": [
+    "Existing source/carriers/topology/signatures unchanged; no axiom retirement.",
+    "No Clifford algebra map injectivity assumption; Spin injectivity derived from positivity and the earned vector-action scalar kernel.",
+    "No commutation of arbitrary odd Clifford blocks, tensor-product map, block-product kernel or exceptional SU4/Spin6 identification claimed.",
+    "Targeted local validation only; no full integration build, independent replay, canonical landing or publication claimed."
+  ],
+  "grade": "Fixed signed submission independently reviewed from actual source and raw local evidence; combined integration/full canonical build and publication pending."
+}
