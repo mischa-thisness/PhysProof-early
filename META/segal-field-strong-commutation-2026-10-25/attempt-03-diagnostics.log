@@ -1,0 +1,251 @@
+✖ [8312/8312] Building PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation (50s)
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:33:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:100:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 22, num: 1):
+    [reduction] BoseFockSpace ↦ 22
+  [reduction] unfolded reducible declarations (max: 57, num: 2):
+    [reduction] outParam ↦ 57
+    [reduction] inferInstance ↦ 33
+  [def_eq] heuristic for solving `f a =?= f b` (max: 22, num: 1):
+    [def_eq] BoseFockSpace ↦ 22
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:100:0: [diag] Diagnostics
+  [reduction] unfolded declarations (max: 192915, num: 109):
+    [reduction] inner ↦ 192915
+    [reduction] id ↦ 170596
+    [reduction] HSMul.hSMul ↦ 99316
+    [reduction] SMul.smul ↦ 97854
+    [reduction] Membership.mem ↦ 51704
+    [reduction] setOf ↦ 49924
+    [reduction] DFunLike.coe ↦ 49602
+    [reduction] Set ↦ 48858
+    [reduction] lp.instModuleSubtypePreLpMemAddSubgroup._aux_1 ↦ 39294
+    [reduction] Set.Mem ↦ 39254
+    [reduction] tsum ↦ 38580
+    [reduction] Function.uncurry ↦ 38237
+    [reduction] SummationFilter.unconditional ↦ 37942
+    [reduction] HPow.hPow ↦ 31722
+    [reduction] Pow.pow ↦ 31722
+    [reduction] Monoid.npow ↦ 31698
+    [reduction] Semiring.npow ↦ 31698
+    [reduction] HMul.hMul ↦ 29628
+    [reduction] Mul.mul ↦ 29628
+    [reduction] EquivLike.coe ↦ 26182
+    [reduction] Equiv.refl ↦ 19292
+    [reduction] Div.div ↦ 17914
+    [reduction] HDiv.hDiv ↦ 17914
+    [reduction] Function.comp ↦ 17896
+    [reduction] Multiset.map ↦ 16854
+    [reduction] Multiset.ofList ↦ 16586
+    [reduction] Set.singleton ↦ 16516
+    [reduction] singleton ↦ 16516
+    [reduction] Quotient.mk ↦ 15184
+    [reduction] LE.le ↦ 13800
+    [reduction] FreeAddMonoid.toList ↦ 13780
+    [reduction] DivInvMonoid.div' ↦ 12402
+    [reduction] Quotient ↦ 12394
+    [reduction] AddCon.lift ↦ 12392
+    [reduction] AddCon.liftOn ↦ 12392
+    [reduction] Quotient.liftOn' ↦ 12392
+    [reduction] Add.add ↦ 11850
+    [reduction] HAdd.hAdd ↦ 11850
+    [reduction] HSub.hSub ↦ 11714
+    [reduction] Sub.sub ↦ 11714
+    [reduction] AddCon.Quotient ↦ 11703
+    [reduction] SymmetricPower.smul' ↦ 11014
+    [reduction] Set.preimage ↦ 9996
+    [reduction] SymmetricPower ↦ 9636
+    [reduction] Filter.comap ↦ 9632
+    [reduction] UniformSpace.Completion.cPkg ↦ 8948
+    [reduction] CauchyFilter.pureCauchy ↦ 8258
+    [reduction] Filter.copy ↦ 8258
+    [reduction] Filter.principal ↦ 8258
+    [reduction] Subset ↦ 8258
+    [reduction] pure ↦ 8258
+    [reduction] SeparationQuotient.mk ↦ 8258
+    [reduction] Set.Subset ↦ 8258
+    [reduction] UniformSpace.Completion.coe' ↦ 8258
+    [reduction] Filter.map ↦ 6938
+    [reduction] AddCon.mk' ↦ 6890
+    [reduction] AddCon.mkAddHom ↦ 6890
+    [reduction] AddCon.toQuotient ↦ 6890
+    [reduction] FreeAddMonoid.of ↦ 5512
+    [reduction] FreeAddMonoid.ofList ↦ 5512
+    [reduction] PiTensorProduct.tprodCoeff ↦ 5512
+    [reduction] Zero.zero ↦ 4592
+    [reduction] OfNat.ofNat ↦ 4529
+    [reduction] iInf ↦ 4178
+    [reduction] sInf ↦ 4178
+    [reduction] PreLp ↦ 4158
+    [reduction] BosonNParticleSpaceAlg ↦ 4129
+    [reduction] dite ↦ 4128
+    [reduction] uniformity ↦ 4128
+    [reduction] Classical.strongIndefiniteDescription ↦ 4128
+    [reduction] UniformSpace.uniformity ↦ 4128
+    [reduction] AddMonoidHom.comp ↦ 2756
+    [reduction] FreeAddMonoid.lift ↦ 2756
+    [reduction] FreeAddMonoid.sumAux ↦ 2756
+    [reduction] Not ↦ 2752
+    [reduction] Finset.sum ↦ 2116
+    [reduction] Multiset.foldr ↦ 2116
+    [reduction] Multiset.sum ↦ 2116
+    [reduction] PiTensorProduct ↦ 2067
+    [reduction] Filter.Tendsto ↦ 1414
+    [reduction] UniformContinuous ↦ 1378
+    [reduction] AbstractCompletion.extend ↦ 1378
+    [reduction] AbstractCompletion.map ↦ 1378
+    [reduction] PiTensorProduct.liftAddHom ↦ 1378
+    [reduction] UniformSpace.Completion.map ↦ 1378
+    [reduction] lp.instModulePreLp._aux_1 ↦ 1378
+    [reduction] BosonNParticleSpace.instInnerProductSpace._aux_1 ↦ 1378
+    [reduction] ite ↦ 1376
+    [reduction] Classical.epsilon ↦ 1376
+    [reduction] Filter.lim ↦ 1376
+    [reduction] Filter.limUnder ↦ 1376
+    [reduction] Function.curry ↦ 1376
+    [reduction] IsDenseInducing.extend ↦ 1376
+    [reduction] BosonNParticleSpace.instInnerProductSpace._aux_10 ↦ 1376
+    [reduction] SeparationQuotient ↦ 688
+    [reduction] UniformSpace.Completion ↦ 688
+    [reduction] BoseFockSpace ↦ 473
+    [reduction] NatCast.natCast ↦ 288
+    [reduction] WithTop.some ↦ 72
+    [reduction] Filter.atTop ↦ 50
+    [reduction] LT.lt ↦ 42
+    [reduction] norm ↦ 40
+    [reduction] HasSum ↦ 38
+    [reduction] instAddCommMonoidWithOneENNReal._aux_1 ↦ 36
+    [reduction] instZeroENNReal._aux_1 ↦ 36
+    [reduction] CauSeq.Completion.mk ↦ 36
+    [reduction] NNReal.instSemiring._aux_20 ↦ 36
+    [reduction] NNReal.instZero._aux_1 ↦ 36
+    [reduction] Summable ↦ 27
+  [reduction] unfolded reducible declarations (max: 112996, num: 31):
+    [reduction] Prod.snd ↦ 112996
+    [reduction] Prod.fst ↦ 64732
+    [reduction] AddMonoidHom.toZeroHom ↦ 48210
+    [reduction] List.casesOn ↦ 46750
+    [reduction] Finset.val ↦ 46264
+    [reduction] Quot.liftOn ↦ 31362
+    [reduction] Nat.casesOn ↦ 31010
+    [reduction] Equiv.toFun ↦ 26182
+    [reduction] ZeroHom.toFun ↦ 23416
+    [reduction] Filter.sets ↦ 20752
+    [reduction] Quotient.mk'' ↦ 15184
+    [reduction] Quotient.liftOn ↦ 12392
+    [reduction] Complex.re ↦ 11715
+    [reduction] AbstractCompletion.coe ↦ 8260
+    [reduction] AddHom.toFun ↦ 6890
+    [reduction] Decidable.casesOn ↦ 5504
+    [reduction] FunLike ↦ 4834
+    [reduction] UniformSpace.ofCore ↦ 4141
+    [reduction] UniformSpace.ofCoreEq ↦ 4141
+    [reduction] AddGroupNorm.toNormedAddCommGroup ↦ 4138
+    [reduction] AddGroupNorm.toNormedAddGroup ↦ 4138
+    [reduction] AddGroupSeminorm.toSeminormedAddGroup ↦ 4138
+    [reduction] UniformSpace.Core.uniformity ↦ 4131
+    [reduction] Subtype.val ↦ 2778
+    [reduction] AbstractCompletion.space ↦ 688
+    [reduction] outParam ↦ 291
+    [reduction] Nat.cast ↦ 239
+    [reduction] SummationFilter.filter ↦ 235
+    [reduction] inferInstance ↦ 137
+    [reduction] Real.cauchy ↦ 36
+    [reduction] semiOutParam ↦ 23
+  [type_class] used instances (max: 21, num: 2):
+    [type_class] CommCStarAlgebra.toNormedCommRing ↦ 21
+    [type_class] NormedCommRing.toSeminormedCommRing ↦ 21
+  [def_eq] heuristic for solving `f a =?= f b` (max: 17863, num: 60):
+    [def_eq] List.map ↦ 17863
+    [def_eq] instHAdd ↦ 10021
+    [def_eq] npowRec ↦ 9303
+    [def_eq] Multiset.ofList ↦ 8293
+    [def_eq] Set.singleton ↦ 8258
+    [def_eq] Quotient.mk ↦ 7574
+    [def_eq] AddCon.liftOn ↦ 6196
+    [def_eq] Quotient.liftOn' ↦ 6196
+    [def_eq] Quot.liftOn ↦ 5120
+    [def_eq] Set.preimage ↦ 4997
+    [def_eq] Multiset.map ↦ 4198
+    [def_eq] UniformSpace.Completion.coe' ↦ 4130
+    [def_eq] CauchyFilter.pureCauchy ↦ 4129
+    [def_eq] Filter.copy ↦ 4129
+    [def_eq] Filter.principal ↦ 4129
+    [def_eq] SeparationQuotient.mk ↦ 4129
+    [def_eq] Set.Subset ↦ 4129
+    [def_eq] AddCon.toQuotient ↦ 3445
+    [def_eq] DivInvMonoid.div' ↦ 3445
+    [def_eq] FreeAddMonoid.of ↦ 2756
+    [def_eq] PiTensorProduct.tprodCoeff ↦ 2756
+    [def_eq] AddZeroClass.toAddZero ↦ 2052
+    [def_eq] AddZero.toAdd ↦ 2048
+    [def_eq] HAdd.hAdd ↦ 2048
+    [def_eq] FreeAddMonoid.sumAux ↦ 1378
+    [def_eq] FreeAddMonoid.sumAux.match_1 ↦ 1378
+    [def_eq] Not ↦ 1376
+    [def_eq] Filter.comap ↦ 1376
+    [def_eq] Finset.sum ↦ 1058
+    [def_eq] List.foldr ↦ 1058
+    [def_eq] Multiset.foldr ↦ 1058
+    [def_eq] Multiset.sum ↦ 1058
+    [def_eq] Filter.map ↦ 702
+    [def_eq] Filter.Tendsto ↦ 698
+    [def_eq] ite ↦ 695
+    [def_eq] dite ↦ 694
+    [def_eq] UniformContinuous ↦ 689
+    [def_eq] AbstractCompletion.extend ↦ 689
+    [def_eq] AbstractCompletion.map ↦ 689
+    [def_eq] UniformSpace.Completion.map ↦ 689
+    [def_eq] lp.instModulePreLp._aux_1 ↦ 689
+    [def_eq] BosonNParticleSpace.instInnerProductSpace._aux_1 ↦ 689
+    [def_eq] BosonNParticleSpace.instInnerProductSpace._aux_10 ↦ 689
+    [def_eq] Classical.epsilon ↦ 688
+    [def_eq] Classical.strongIndefiniteDescription ↦ 688
+    [def_eq] Filter.lim ↦ 688
+    [def_eq] Filter.limUnder ↦ 688
+    [def_eq] Function.curry ↦ 688
+    [def_eq] IsDenseInducing.extend ↦ 688
+    [def_eq] tsum ↦ 365
+    [def_eq] Membership.mem ↦ 328
+    [def_eq] Set.Mem ↦ 322
+    [def_eq] setOf ↦ 160
+    [def_eq] BoseFockSpace ↦ 89
+    [def_eq] Filter.sets ↦ 70
+    [def_eq] SummationFilter.unconditional ↦ 66
+    [def_eq] SummationFilter.filter ↦ 64
+    [def_eq] WithTop.some ↦ 36
+    [def_eq] HasSum ↦ 29
+    [def_eq] Summable ↦ 22
+  [reduction] Axioms (possibly imported non-exposed defs) that were tried to be unfolded (max: 17888, num: 1):
+    [reduction] Classical.choice ↦ 17888
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:100:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:145:8: (kernel) unknown constant 'PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local'
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:250:0: @segalUnitaryGroup_commute : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f g : h),
+  (inner ℂ f g).im = 0 →
+    ∀ (s t : ℝ) (Ψ : BoseFockSpace h),
+      ((segalUnitaryGroup f).U s).toClm (((segalUnitaryGroup g).U t).toClm Ψ) =
+        ((segalUnitaryGroup g).U t).toClm (((segalUnitaryGroup f).U s).toClm Ψ)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:264:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local' depends on non-standard axiom(s) [PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:266:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute_of_inner_eq' depends on non-standard axiom(s) [PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:267:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute' depends on non-standard axiom(s) [PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:269:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control' depends on non-standard axiom(s) [PhysProof.BoseFockSpace.segalUnitaryGroup_commute_local] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:271:0: 'PhysProof.BoseFockSpace.iteratedSegalField_mixed_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:272:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local' does not depend on any axioms
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:273:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ segalUnitaryGroup_commute_local]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean:274:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ segalUnitaryGroup_commute_local]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation
+error: build failed
