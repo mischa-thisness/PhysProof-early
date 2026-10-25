@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-poincare-law-2026-10-25",
+  "author": "Codex Poisson Poincare law worker",
+  "session": 1015,
+  "base_commit": "55495b73dbb42b8d487fb3e6477152099fabd543",
+  "base_reason": "Explicitly reviewed simplicity predecessor authorized by coordinator; contains the fixed Lorentz law and entire finite-window dependency chain. No new ancestry merge or predecessor edit.",
+  "dependency_tasks": [
+    "poisson-minkowski-simplicity-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-poincare-law-2026-10-25",
+  "validated_at": "2026-10-25T15:09:11.509278+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+  "source_sha256": "79ae232ac2c3ac6a22652b3b3f603ec2978ecfc51a7d306af1e44715f2de46e0",
+  "source_git_blob": "8c53660a64e6d352ef2b8a9bc577f0e1a4b9efe9",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson Poincare law worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-poincare-law-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+  "exit_code": 0,
+  "jobs": 8319,
+  "new_module_seconds": 19,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "sampleWindowLaw_transport",
+    "countingMeasureLaw_transport",
+    "translation_measurePreserving",
+    "countingMeasureLaw_translation",
+    "sampleWindowLaw_translation",
+    "poincarePoint_one",
+    "poincarePoint_mul",
+    "poincare_measure_mul",
+    "coverPoint_inverse_coordinate",
+    "coverPoint_testFn",
+    "countingMeasureLaw_poincare",
+    "sampleWindowLaw_poincare",
+    "coverPoint_one",
+    "coverPoint_mul",
+    "countingMeasureLaw_cover",
+    "sampleWindowLaw_cover",
+    "translation_moves_unitCube",
+    "translated_cube_one_pos",
+    "translated_boost_law",
+    "boost_translation_noncommute",
+    "poincare_zero_density",
+    "translated_origin_window"
+  ],
+  "printed_axioms": {
+    "countingMeasureLaw_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_poincare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "countingMeasureLaw_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coverPoint_testFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "boost_translation_noncommute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-01.log",
+      "log_sha256": "06e4d44bf62789bdaab9dcb575af08d8c5262420fc0db37af4c4e722cd35dbbf",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/attempt-sources/build-01.lean",
+      "source_sha256": "807df7c1fd9ff30f3abbac71a029cd29d4aec109689b2ec5da23315a1e80fa46"
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-02.log",
+      "log_sha256": "0cfcfe0c601ac3080fc5954203ca78d17404d4104acc07c85304373f3d440544",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/attempt-sources/build-02.lean",
+      "source_sha256": "dd0b9f36bb58c56011f73a062abb635a56a9861f4cec46664c84e235f805032d"
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-03.log",
+      "log_sha256": "d04bc6c01cfb684f8018b0d7423beca2078bfce4a8899e4486294ea6f60c3a7f",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/attempt-sources/build-03.lean",
+      "source_sha256": "c75254ac78ae49caf82915c957545b8df50b1a66af1842db8185576da7f2e1d0"
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-04.log",
+      "log_sha256": "e9712a4c7f5dcaa0d748dc1ee3d356e91ebb279258cacf6f39586b1bd0ed41bf",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/attempt-sources/build-04.lean",
+      "source_sha256": "79ae232ac2c3ac6a22652b3b3f603ec2978ecfc51a7d306af1e44715f2de46e0"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "79ae232ac2c3ac6a22652b3b3f603ec2978ecfc51a7d306af1e44715f2de46e0",
+  "honesty_findings": "No undisclosed findings; one disclosed low-severity definitional inline coordinate example. Other eight scans report zero findings.",
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Codex transcript reading coverage remains unverified by the Claude-specific verifier.",
+    "Only the existing proper orthochronous Poincare group and its SL(2,C) cover are identified here. No parity/time-reversal action is claimed.",
+    "The opaque SprinklingExpectedCountHolds and legacy finite/manifold interface are untouched; no original axiom retirement is claimed."
+  ]
+}
