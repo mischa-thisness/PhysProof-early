@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-simplicity-2026-10-23",
+  "author": "Codex Poisson simplicity worker",
+  "session": 1015,
+  "original_base": "e9b9712e9dce3345f6c653779740578294e160c6",
+  "reviewed_dependency": "4c86817d2cbc9c7dbc8973ab39ff4a4b7a376029",
+  "base_commit": "751c20917cd45b3b3598c0706a20b98f7114b415",
+  "base_reason": "Coordinator approved exact original base and a normal merge of the reviewed noncollision dependency. Registry claim base is that signed merge HEAD. See dependency.json for unchanged source and ancestry limits.",
+  "dependency_tasks": [
+    "poisson-minkowski-lorentz-law-2026-10-23",
+    "poisson-noncollision-2026-10-23"
+  ],
+  "branch": "codex/poisson-minkowski-simplicity-2026-10-23",
+  "validated_at": "2026-10-24T03:38:11.672277+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+  "source_sha256": "afb31ca274863cb81cc65494ca739a92cccd4ccccd05a91b6e044b6bea53afd7",
+  "source_git_blob": "53572c1a878aeee4e09897c4a3d9395ee1851dae",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson simplicity worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-simplicity-2026-10-23 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity",
+  "exit_code": 0,
+  "jobs": 8320,
+  "new_module_seconds": 13,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "goodSample_measurable",
+    "samplingLaw_ae_goodSample",
+    "samplingLaw_ae_retained_injective",
+    "sampleMeasure_singleton_of_mem",
+    "samplingLaw_ae_simple",
+    "goodSample_two_shells_pos",
+    "onePerShell_goodSample",
+    "simple_infinite_sample",
+    "duplicateSample_mass_two",
+    "duplicateSample_not_simple",
+    "samplingLaw_zero_measure"
+  ],
+  "printed_axioms": {
+    "goodSample_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "simple_infinite_sample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "duplicateSample_mass_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_zero_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-01.log",
+      "log_sha256": "71382ee076d357d854adc602960bdd5535891e84a9307ebd166d2cafd4e9bda7",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/attempt-sources/build-01.lean",
+      "source_sha256": "b7f072440c119c5a83cc5ab4d72152a4749c31260fd57010e13f4bd5bfabd42c"
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-02.log",
+      "log_sha256": "cc7a9ed6378bd7481f13ae9baae830832ec04e20128798a5f6cc648d86fb9e9a",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/attempt-sources/build-02.lean",
+      "source_sha256": "e2ddd94cff270d26e29696a73363744e3d50ce395a64f5b9fa372f388ffdba8e"
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-03.log",
+      "log_sha256": "6a83593997e6167a84442a324a825cd91db4ee98a8f145b1968cb748a1a0637e",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/attempt-sources/build-03.lean",
+      "source_sha256": "c1020b5b93f2bf423f022bb8d4dd0bb7b64a5a7704e8a98d58ba01818bc56e9a"
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-04.log",
+      "log_sha256": "2baa5f5d48b5552b8030b6c039aa8279c4da5ca4ef734b58a6a20476d40553e6",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/attempt-sources/build-04.lean",
+      "source_sha256": "afb31ca274863cb81cc65494ca739a92cccd4ccccd05a91b6e044b6bea53afd7"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "afb31ca274863cb81cc65494ca739a92cccd4ccccd05a91b6e044b6bea53afd7",
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; root artifact invalidated and absent noncollision leaf rebuilt.",
+    "Not a full-project build or independent clean/multi-kernel replay.",
+    "Authored delta is one leaf plus META after an explicitly authorized normal dependency merge carrying existing main ancestry.",
+    "No canonical lifecycle, integration or publication performed by worker.",
+    "Codex transcript reading coverage remains unverified by the Claude-specific verifier.",
+    "Simplicity is on the actual sample space with a measurable full-probability certificate. No unproved Giry-space measurability or AE simplicity asserted.",
+    "The infinite-total-mass control is a concrete sample witness, not an almost-sure infinite-mass theorem or positive-probability claim for that exact realization."
+  ]
+}
