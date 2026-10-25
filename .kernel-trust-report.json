@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:21:57.312995+00:00",
+  "generated": "2026-10-25T17:11:17.970766+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1558,7 +1558,10 @@
     "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinCompact": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConnected": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinNSS": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts": "kernel-pure",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinSimple": "kernel-pure",
     "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization": "kernel-pure",
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction": "kernel-pure",
     "PhysProof.Algebra.LieGroup.MatrixLieGroup": "kernel-pure",
@@ -2226,7 +2229,10 @@
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw": "kernel-pure",
@@ -2237,6 +2243,9 @@
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldBounds": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization": "kernel-pure",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": "kernel-pure",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D": "kernel-pure",
@@ -2511,9 +2520,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 957,
-    "modules": 957,
-    "import_edges": 2088,
+    "files_scanned": 966,
+    "modules": 966,
+    "import_edges": 2106,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2532,12 +2541,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 874,
+      "kernel-pure": 883,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },
     "module_tier_pct": {
-      "kernel-pure": 91.3,
+      "kernel-pure": 91.4,
       "compiler-trusted-direct": 0.6,
       "compiler-trusted-transitive": 8.0
     },
