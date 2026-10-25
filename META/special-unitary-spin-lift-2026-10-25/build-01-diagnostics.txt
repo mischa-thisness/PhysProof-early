@@ -1,0 +1,29 @@
+✖ [8307/8307] Building PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift (23s)
+error: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:137:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((vectorAction (?n * 2)) ((spinLift ?n) ?U)) ((realCoordinates ?n) ?z).ofLp
+in the target expression
+  ((vectorAction 10) ((spinLift 5) su5Phase)) ((realCoordinates 5) (EuclideanSpace.single 0 1)).ofLp =
+    ((realCoordinates 5) (EuclideanSpace.single 0 Complex.I)).ofLp
+
+⊢ ((vectorAction 10) ((spinLift 5) su5Phase)) ((realCoordinates 5) (EuclideanSpace.single 0 1)).ofLp =
+    ((realCoordinates 5) (EuclideanSpace.single 0 Complex.I)).ofLp
+error: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:149:36: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (toSpecialOrthogonal (?n * 2)) ((spinLift ?n) ?U)
+in the target expression
+  (↑((toSpecialOrthogonal 10) ((spinLift 5) su5HalfTurn))).mulVec
+      ((realCoordinates 5) (EuclideanSpace.single 0 1)).ofLp =
+    ((realCoordinates 5) (EuclideanSpace.single 0 (-1))).ofLp
+
+⊢ (↑((toSpecialOrthogonal 10) ((spinLift 5) su5HalfTurn))).mulVec
+      ((realCoordinates 5) (EuclideanSpace.single 0 1)).ofLp =
+    ((realCoordinates 5) (EuclideanSpace.single 0 (-1))).ofLp
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:159:0: PhysProof.SpecialUnitarySpinLift.spinLift (n : ℕ) : SU n →* Spin (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:160:0: PhysProof.SpecialUnitarySpinLift.spinLift_projection (n : ℕ) :
+  (toSpecialOrthogonal (n * 2)).comp (spinLift n) = realification n
+error: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:177:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitarySpinLift.su5_phase_vectorAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:179:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitarySpinLift.su5_halfTurn_vectorAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:182:0: 'PhysProof.SpecialUnitarySpinLift.spinLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:183:0: 'PhysProof.SpecialUnitarySpinLift.spinLift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:184:0: 'PhysProof.SpecialUnitarySpinLift.continuous_spinLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:185:0: 'PhysProof.SpecialUnitarySpinLift.spinLift_vectorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean:186:0: 'PhysProof.SpecialUnitarySpinLift.su5_sign_kernel_control' depends on axioms: [propext, Classical.choice, Quot.sound]
