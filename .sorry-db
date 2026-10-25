@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T09:21:58.074791",
+  "generated": "2026-10-25T10:12:54.252459",
   "stats": {
     "total": 9,
     "open": 8,
@@ -56645,6 +56645,42 @@
       "diffRationale": "Recovers the Giry space using ENNReal bounded evaluations and exhaustion.",
       "ref": "Mathlib Giry measurable evaluations and projective-limit uniqueness",
       "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/GiryMonad.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+      "id": "poisson_minkowski_poincare_law",
+      "label": "Poisson Poincare Invariance",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_lorentz_law"
+      ],
+      "desc": "Actual whole-space Poisson law invariance under translations, Poincare group and cover.",
+      "relevance": "Completes affine spacetime covariance of the constructed locally finite random measure.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+      "id": "poisson_minkowski_simplicity",
+      "label": "Global Minkowski Poisson Noncollision",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_lorentz_law",
+        "finite_spatial_poisson_noncollision"
+      ],
+      "desc": "The infinite sample almost surely has distinct retained locations and unit atoms.",
+      "relevance": "Earns global simplicity without changing the multiplicity-retaining sample definition.",
+      "diffRationale": "Uses a measurable countable certificate and pointwise disjoint-shell support.",
+      "ref": "Mathlib countable almost-everywhere intersections and measurable subtype measures",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/OuterMeasure/AE.html",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

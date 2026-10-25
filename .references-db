@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T09:21:41.540220",
+  "generated": "2026-10-25T10:12:32.458115",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -16213,6 +16213,22 @@
         "svg": null
       }
     },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean": {
+      "plain": {
+        "text": "Sliding or boosting the entire random cloud leaves its probability law unchanged.\nLooking in the moved window gives the moved law of the original window, even\nwhen the window has zero volume. The examples really move a cube and retain a\npositive chance of exactly one point; zero density gives the empty measure.\n\nproper orthochronous Poincare action. It does not replace the legacy sprinkling\ninterface or assert parity, time reversal or a causal-order embedding.",
+        "confidence": 95,
+        "breaks": "This proves invariance of the constructed measure law under the existing",
+        "svg": null
+      }
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean": {
+      "plain": {
+        "text": "Almost every infinite cloud has no repeated point, even across its infinitely\nmany sampling bands. A countable measurable certificate establishes this for\nall points at once. This allows infinite clouds: an explicit example has one\npoint in every band and infinite total mass. Deliberately repeated inputs still\ncount twice, so the result comes from the probability law, not a changed definition.\n\nargument is needed to state uncountable simplicity directly on arbitrary measure laws.",
+        "confidence": 95,
+        "breaks": "This is a statement on the actual sampling space. A separate measurability",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean": {
       "plain": {
         "text": "Looking inside a bounded window of the infinite cloud gives exactly the same\nrandom finite cloud as sampling that window directly. Moving both the window and\nits points by a Lorentz transformation gives the law in the moved window. A null\nwindow contains no retained points almost surely, even when it is nonempty.\n\nof the random-measure laws over all spacetime or invariance of a stationary box.",
@@ -25326,7 +25342,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 539,
+    "files_with_plain": 541,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,
