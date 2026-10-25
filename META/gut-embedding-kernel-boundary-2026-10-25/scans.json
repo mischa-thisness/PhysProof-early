@@ -1,0 +1,114 @@
+[
+  {
+    "scanner": "conditional-form",
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-conditional-form.log",
+    "log_sha256": "8c606201108d6a2adb518422d7f0339342d522232a94d74cf22fd96c31b7dd10",
+    "output": "{\n  \"generated\": \"2026-10-25T17:49:35.244217+00:00\",\n  \"conditional_form\": [],\n  \"tautological\": [],\n  \"stats\": {\n    \"total_theorems\": 16,\n    \"conditional_count\": 0,\n    \"tautological_count\": 0,\n    \"done_counted\": 0,\n    \"done_counted_undisclosed\": 0,\n    \"done_counted_allowlisted\": 0\n  },\n  \"undisclosed\": [],\n  \"allowlisted\": [],\n  \"done_count_adjustment\": \"0 theorems counted as 'done' are actually conditional-form\"\n}\n"
+  },
+  {
+    "scanner": "axiom-discharge",
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-axiom-discharge.log",
+    "log_sha256": "a50e951e3fc88d7d2b19728c715daa2773b5a4fcadf47eef21beef8b7b9fc697",
+    "output": "{\n  \"generated\": \"2026-10-25T17:49:35.238687+00:00\",\n  \"total_axioms\": 0,\n  \"total_findings\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "exfalso-vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-exfalso-vacuous.log",
+    "log_sha256": "6b7b3bff576aa7aba8d8978f2c1b85d2991233798ca93365acd154e2c9d6cd5d",
+    "output": "{\n  \"generated\": \"2026-10-25T17:49:35.238471+00:00\",\n  \"total_findings\": 0,\n  \"high_severity\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-vacuous.log",
+    "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+    "output": "{\n  \"total\": 0,\n  \"by_severity\": {},\n  \"by_pattern\": {},\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "construction-tautology",
+    "command": [
+      "python3",
+      "scripts/detect-construction-tautology.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-construction-tautology.log",
+    "log_sha256": "78225897daa6b2bca7f784171c14d3775d51956a6c05f44d8d4fe2d4b700d15e",
+    "output": "{\n  \"generated\": \"2026-10-25T17:49:35.302070+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan\",\n  \"undisclosed\": [],\n  \"disclosed\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"proof_decls_scanned\": 16,\n    \"definitional_closures\": 0,\n    \"excluded_unfolding_lemma\": 0,\n    \"excluded_interface_lemma\": 0,\n    \"excluded_numeric_or_nonlocal\": 0,\n    \"excluded_low_locality\": 0,\n    \"suppressed\": 0,\n    \"by_closer\": {},\n    \"interface_lemma_examples\": [],\n    \"undisclosed_count\": 0,\n    \"disclosed_count\": 0,\n    \"total_findings\": 0,\n    \"disclosed_ratio\": null,\n    \"undisclosed_high\": 0,\n    \"undisclosed_by_scope_module_disclosed\": 0,\n    \"top_files\": []\n  }\n}\n"
+  },
+  {
+    "scanner": "degenerate-witness",
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-degenerate-witness.log",
+    "log_sha256": "c7c0ca4ef6f8f17a757e8ac3e37cb32bda640bb08def3d357df51ae51b1979d2",
+    "output": "{\n  \"generated\": \"2026-10-25T17:49:35.292775+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan\",\n  \"registry\": null,\n  \"mode_a_findings\": [],\n  \"mode_b_findings\": [],\n  \"registry_violations\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"done_theorems_scanned\": 16,\n    \"open_sorries_checked\": 0,\n    \"registry_entries\": 0,\n    \"registry_missing\": true,\n    \"sorry_db_loaded\": false,\n    \"stub_structures\": [],\n    \"stub_types_resolved\": {},\n    \"mode_a_count\": 0,\n    \"mode_b_count\": 0,\n    \"registry_violation_count\": 0,\n    \"mode_b_critical\": 0\n  }\n}\n"
+  },
+  {
+    "scanner": "conclusion-defeq-axiom",
+    "command": [
+      "python3",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--summary"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-conclusion-defeq-axiom.log",
+    "log_sha256": "3cacf90aea377b8739e703a9bb5fd72e18f82e39524ff465740ddad9cbd2db1d",
+    "output": "Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 16} theorems / 0 known axioms\n"
+  },
+  {
+    "scanner": "orphan-premise",
+    "command": [
+      "python3",
+      "scripts/detect-orphan-premise.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scan-orphan-premise.log",
+    "log_sha256": "52eef3c830608b6343e65e21c55377789f143ebbfc6a7f43f01e2ae673a3da4d",
+    "output": "{\n  \"generated\": \"2026-10-25T17:49:35.338327+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/gut-embedding-kernel-boundary-state/scoped-scan\",\n  \"findings\": [],\n  \"orphan_symbols\": [],\n  \"skipped_external\": {\n    \"distinct_symbols\": 2,\n    \"total_occurrences\": 4,\n    \"note\": \"head symbols with no definition site under the scan root \\u2014 Mathlib / Lean core / notation. Reported, not silently ignored.\",\n    \"top\": [\n      [\n        \"Group\",\n        2\n      ],\n      [\n        \"Injective\",\n        2\n      ]\n    ]\n  },\n  \"data_alias_premises\": {\n    \"distinct_symbols\": 0,\n    \"total_occurrences\": 0,\n    \"note\": \"in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.\",\n    \"top\": []\n  },\n  \"placeholder_only_symbols\": {\n    \"count\": 0,\n    \"note\": \"symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.\",\n    \"symbols\": []\n  },\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"declarations_parsed\": 20,\n    \"prop_valued_defs\": 0,\n    \"prop_def_unfoldings\": 0,\n    \"definition_sites\": 4,\n    \"producer_symbols\": 4,\n    \"theorems_with_premises\": 3,\n    \"suppressed_declarations\": 0,\n    \"data_alias_premises_skipped\": 0,\n    \"placeholder_only_symbols\": 0,\n    \"sorry_db_loaded\": true,\n    \"findings_total\": 0,\n    \"by_tier\": {},\n    \"by_severity\": {},\n    \"closed_unreachable\": 0,\n    \"done_and_unreachable\": 0\n  }\n}\n"
+  }
+]

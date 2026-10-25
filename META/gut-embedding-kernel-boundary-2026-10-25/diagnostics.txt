@@ -1,0 +1,86 @@
+ATTEMPT 1, exit 1
+warning: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:54:12: This simp argument is unused:
+  Matrix.det_smul
+
+Hint: Omit it from the simp argument list.
+  simp [M̵a̵t̵r̵i̵x̵.̵d̵e̵t̵_̵s̵m̵u̵l̵,̵ ̵phase_cube]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:59:0: PhysProof.GUTEmbeddingKernelBoundary.kernelMismatch : StandardModelGroup
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:101:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(inclSM kernelMismatch)
+in the target expression
+  (fun U ↦ ↑U) (inclSM kernelMismatch) = (fun U ↦ ↑U) 1
+
+h : inclSM kernelMismatch = 1
+hm : (fun U ↦ ↑U) (inclSM kernelMismatch) = (fun U ↦ ↑U) 1
+⊢ False
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:151:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_not_one_SU5' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:152:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_ne_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:153:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.kernel_not_contained' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:154:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.no_injective_commuting_square' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:155:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.no_spin10_injective_square' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:156:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.identity_leg_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:159:0: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_maps_to_one_PS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:160:0: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_not_one_SU5' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:161:0: 'PhysProof.GUTEmbeddingKernelBoundary.no_injective_commuting_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:162:0: 'PhysProof.GUTEmbeddingKernelBoundary.no_spin10_injective_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+ATTEMPT 2, exit 1
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:59:0: PhysProof.GUTEmbeddingKernelBoundary.kernelMismatch : StandardModelGroup
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:105:6: Application type mismatch: The argument
+  finSumFinEquiv (Sum.inl 0)
+has type
+  Fin (3 + ?m.55)
+but is expected to have type
+  Fin 5
+in the application
+  M ?m.53 (finSumFinEquiv (Sum.inl 0))
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:152:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_not_one_SU5' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:153:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_ne_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:154:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.kernel_not_contained' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:155:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.no_injective_commuting_square' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:156:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.no_spin10_injective_square' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:157:0: assert_pure_kernel failed: 'PhysProof.GUTEmbeddingKernelBoundary.identity_leg_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:160:0: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_maps_to_one_PS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:161:0: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_not_one_SU5' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:162:0: 'PhysProof.GUTEmbeddingKernelBoundary.no_injective_commuting_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:163:0: 'PhysProof.GUTEmbeddingKernelBoundary.no_spin10_injective_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+ATTEMPT 3, exit 0
+ℹ [8297/8297] Built PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary (16s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean -o /home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/build/lib/lean/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.olean -i /home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/build/lib/lean/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.ilean -c /home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/build/ir/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.c --setup /home/mischa/.codex/worktrees/gut-embedding-kernel-boundary/PhysProof/.lake/build/ir/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.setup.json --json
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:59:0: PhysProof.GUTEmbeddingKernelBoundary.kernelMismatch : StandardModelGroup
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:160:0: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_maps_to_one_PS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:161:0: 'PhysProof.GUTEmbeddingKernelBoundary.mismatch_not_one_SU5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:162:0: 'PhysProof.GUTEmbeddingKernelBoundary.no_injective_commuting_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:163:0: 'PhysProof.GUTEmbeddingKernelBoundary.no_spin10_injective_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8297 jobs).
