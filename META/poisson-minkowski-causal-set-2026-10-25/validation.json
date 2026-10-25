@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-causal-set-2026-10-25",
+  "author": "Codex Poisson causal set worker",
+  "session": 1015,
+  "base_commit": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+  "base_reason": "Explicitly reviewed distinct-count predecessor approved by coordinator; contains simplicity, bounded-law and global Poincare dependency chain. No predecessor edit or ancestry merge.",
+  "dependency_tasks": [
+    "poisson-minkowski-distinct-count-2026-10-25"
+  ],
+  "branch": "codex/poisson-minkowski-causal-set-2026-10-25",
+  "validated_at": "2026-10-25T15:52:31.199952+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+  "source_sha256": "fa97e85c2a7a32f254501a364a9b3ec254607c168ae4eb33b9fb77c9a1b425c8",
+  "source_git_blob": "94948fa88ba1542ced81d2c86695f23d1c915f66",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson causal set worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-causal-set-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+  "exit_code": 0,
+  "jobs": 8327,
+  "new_module_seconds": 15.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "precedes_antisymm",
+    "diamond_compact",
+    "retainedCausalSet",
+    "causalVolume_eq_mass",
+    "fixed_diamond_integrable",
+    "expected_fixed_diamond_count",
+    "restricted_isOrthochronous",
+    "poincareOrderIso",
+    "imageCausalSet",
+    "causalVolume_poincare",
+    "expected_fixed_diamond_poincare",
+    "chain_interval_three",
+    "boosted_chain_interval",
+    "positive_fixed_diamond_expectation",
+    "fixed_diamond_three_pos",
+    "lightlike_boost_control",
+    "fixed_self_expectation_zero",
+    "sampled_self_interval_one",
+    "spacelike_diamond_empty",
+    "zero_density_empty_causal_set",
+    "duplicate_interval_distinction",
+    "infinite_causal_carrier"
+  ],
+  "printed_axioms": {
+    "retainedCausalSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "expected_fixed_diamond_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "poincareOrderIso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "boosted_chain_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "duplicate_interval_distinction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-01.log",
+      "log_sha256": "e2cb39a58f742c3700b3f0706506c5be8e8dfa2767ede63c4a06315af6cd623e",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-01.lean",
+      "source_sha256": "a5349bd315fcb664b98d5d98163337fe9ff667ddae3f9d31f28386b576f03d1a"
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-02.log",
+      "log_sha256": "9a5f7443b5cddb7cc7a7ce4e95cb33ed17ab9157bc3b03ff000899c17eee3ea9",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-02.lean",
+      "source_sha256": "fb8050ac0e840fea3940ca0b800555c9225f81130a14756f86413b53d3adebb5"
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-03.log",
+      "log_sha256": "100b023a2449ac00626cc0419b0bdb1c93a2b378e92c26356725db93b170becd",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-03.lean",
+      "source_sha256": "4108f3564baa5b88eb6aa79809ca51c25b2a8a4cb7668c31c570a94084a1bc85"
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-04.log",
+      "log_sha256": "fb7f03120db7678f64ddee9fba06fa079c7f6b2341c245d81231d8d9167053b8",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-04.lean",
+      "source_sha256": "e927a563bea33835c66753b9e73fcd3b7f45072a932d2320538cd0fe8565da0d"
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-05.log",
+      "log_sha256": "a09b57ee8d7db6b1f9a60aece56e745f69881077be4560a9ab639e4be3c3d7ce",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-05.lean",
+      "source_sha256": "6e9e32f693f17ef5be07eceb67efdbefc06dc534b04912d2360ff5e20ed1bc43"
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-06.log",
+      "log_sha256": "f6c48f242c12861c106b6673f43981171adc2ff62c8af28f4687245b0fbf5bae",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-06.lean",
+      "source_sha256": "6514967f40876df4e9ad6afa0db8ce514294f488da97e1720bf9900ae0b74148"
+    },
+    {
+      "build": 7,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-07.log",
+      "log_sha256": "ba11b8d524f59625383badb9ad4ed2774e098ba63cb1fc30a6bd03f7e8deb913",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-07.lean",
+      "source_sha256": "41858f994a6dd12eee52d09e65e691ca10f3ee8643f13a27511a4d8e35fdc645"
+    },
+    {
+      "build": 8,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-08.log",
+      "log_sha256": "36bb561b4df59290f21444baf1fc591373374a9c95b24dd88ee077eaa5072534",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-08.lean",
+      "source_sha256": "fe31f1ece07be81897b21cc1f803a2000a442ee84201cb9b3b411ef9f0c74817"
+    },
+    {
+      "build": 9,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/build-09.log",
+      "log_sha256": "e98adba1c93442783c07d665f7e9c9a3601852ff2b97fe0e674a4b4950daeb36",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/attempt-sources/build-09.lean",
+      "source_sha256": "fa97e85c2a7a32f254501a364a9b3ec254607c168ae4eb33b9fb77c9a1b425c8"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "fa97e85c2a7a32f254501a364a9b3ec254607c168ae4eb33b9fb77c9a1b425c8",
+  "honesty_findings": 0,
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication. Replayed predecessor warnings remain unchanged.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Expected counts apply to fixed endpoints and measurable bounded diamonds, not sample-dependent endpoints.",
+    "The image configuration order isomorphism does not claim a measurable radial sample-rebinning action or a law on abstract causal-set quotients.",
+    "Explicit infinite causal carrier is a witness, not an AE infinite-total-count theorem.",
+    "The opaque SprinklingExpectedCountHolds and legacy finite/manifold interface remain unchanged; no original axiom retirement claimed."
+  ]
+}
