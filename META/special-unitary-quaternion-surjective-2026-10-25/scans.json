@@ -1,0 +1,114 @@
+[
+  {
+    "scanner": "conditional-form",
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-conditional-form.log",
+    "log_sha256": "d7f1350366947b73e535c68747730c1ad18edacc072356d57ef95ce26040bb04",
+    "output": "{\n  \"generated\": \"2026-10-25T19:23:08.331364+00:00\",\n  \"conditional_form\": [],\n  \"tautological\": [],\n  \"stats\": {\n    \"total_theorems\": 20,\n    \"conditional_count\": 0,\n    \"tautological_count\": 0,\n    \"done_counted\": 0,\n    \"done_counted_undisclosed\": 0,\n    \"done_counted_allowlisted\": 0\n  },\n  \"undisclosed\": [],\n  \"allowlisted\": [],\n  \"done_count_adjustment\": \"0 theorems counted as 'done' are actually conditional-form\"\n}\n"
+  },
+  {
+    "scanner": "axiom-discharge",
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-axiom-discharge.log",
+    "log_sha256": "33e7da6b9da736d3ec957bd46075569595fecde724c62c5939e69febebd26099",
+    "output": "{\n  \"generated\": \"2026-10-25T19:23:08.324781+00:00\",\n  \"total_axioms\": 0,\n  \"total_findings\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "exfalso-vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-exfalso-vacuous.log",
+    "log_sha256": "a78a8355ee4708f3e5580018d35d48be0ee566b0ac75fdfa22faf51758543e9b",
+    "output": "{\n  \"generated\": \"2026-10-25T19:23:08.321856+00:00\",\n  \"total_findings\": 0,\n  \"high_severity\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-vacuous.log",
+    "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+    "output": "{\n  \"total\": 0,\n  \"by_severity\": {},\n  \"by_pattern\": {},\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "construction-tautology",
+    "command": [
+      "python3",
+      "scripts/detect-construction-tautology.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-construction-tautology.log",
+    "log_sha256": "ba5586ffb49011c3d9c49c83a99348cce1281ec119d442469fa80862e460764b",
+    "output": "{\n  \"generated\": \"2026-10-25T19:23:08.337905+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan\",\n  \"undisclosed\": [],\n  \"disclosed\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"proof_decls_scanned\": 22,\n    \"definitional_closures\": 2,\n    \"excluded_unfolding_lemma\": 1,\n    \"excluded_interface_lemma\": 1,\n    \"excluded_numeric_or_nonlocal\": 0,\n    \"excluded_low_locality\": 0,\n    \"suppressed\": 0,\n    \"by_closer\": {\n      \"term-rfl\": 2\n    },\n    \"interface_lemma_examples\": [\n      {\n        \"name\": \"quotientEquiv_mk\",\n        \"file\": \"../../../../projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean\",\n        \"line\": 120,\n        \"owner\": \"quotientEquiv\"\n      }\n    ],\n    \"undisclosed_count\": 0,\n    \"disclosed_count\": 0,\n    \"total_findings\": 0,\n    \"disclosed_ratio\": null,\n    \"undisclosed_high\": 0,\n    \"undisclosed_by_scope_module_disclosed\": 0,\n    \"top_files\": []\n  }\n}\n"
+  },
+  {
+    "scanner": "degenerate-witness",
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-degenerate-witness.log",
+    "log_sha256": "945191ac32dbbcc3bf0a3dff143b7bc98c5b43a6eb06ecaec111cf68df26184c",
+    "output": "{\n  \"generated\": \"2026-10-25T19:23:08.330716+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan\",\n  \"registry\": null,\n  \"mode_a_findings\": [],\n  \"mode_b_findings\": [],\n  \"registry_violations\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"done_theorems_scanned\": 20,\n    \"open_sorries_checked\": 0,\n    \"registry_entries\": 0,\n    \"registry_missing\": true,\n    \"sorry_db_loaded\": false,\n    \"stub_structures\": [],\n    \"stub_types_resolved\": {},\n    \"mode_a_count\": 0,\n    \"mode_b_count\": 0,\n    \"registry_violation_count\": 0,\n    \"mode_b_critical\": 0\n  }\n}\n"
+  },
+  {
+    "scanner": "conclusion-defeq-axiom",
+    "command": [
+      "python3",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--summary"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-conclusion-defeq-axiom.log",
+    "log_sha256": "c9a6d6f9b4bd34e965941c027e0ac02ea5cd73830690be88dd81c9b0f70cea72",
+    "output": "Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 20} theorems / 0 known axioms\n"
+  },
+  {
+    "scanner": "orphan-premise",
+    "command": [
+      "python3",
+      "scripts/detect-orphan-premise.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scan-orphan-premise.log",
+    "log_sha256": "e311e70054cae71c6e2988b90129426d1d07723840947a46b656b6cdf28a3e4e",
+    "output": "{\n  \"generated\": \"2026-10-25T19:23:08.368907+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/special-unitary-quaternion-surjective-state/scoped-scan\",\n  \"findings\": [],\n  \"orphan_symbols\": [],\n  \"skipped_external\": {\n    \"distinct_symbols\": 2,\n    \"total_occurrences\": 13,\n    \"note\": \"head symbols with no definition site under the scan root \\u2014 Mathlib / Lean core / notation. Reported, not silently ignored.\",\n    \"top\": [\n      [\n        \"QuaternionSpace\",\n        11\n      ],\n      [\n        \"SU2\",\n        2\n      ]\n    ]\n  },\n  \"data_alias_premises\": {\n    \"distinct_symbols\": 0,\n    \"total_occurrences\": 0,\n    \"note\": \"in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.\",\n    \"top\": []\n  },\n  \"placeholder_only_symbols\": {\n    \"count\": 0,\n    \"note\": \"symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.\",\n    \"symbols\": []\n  },\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"declarations_parsed\": 27,\n    \"prop_valued_defs\": 0,\n    \"prop_def_unfoldings\": 0,\n    \"definition_sites\": 5,\n    \"producer_symbols\": 5,\n    \"theorems_with_premises\": 11,\n    \"suppressed_declarations\": 0,\n    \"data_alias_premises_skipped\": 0,\n    \"placeholder_only_symbols\": 0,\n    \"sorry_db_loaded\": true,\n    \"findings_total\": 0,\n    \"by_tier\": {},\n    \"by_severity\": {},\n    \"closed_unreachable\": 0,\n    \"done_and_unreachable\": 0\n  }\n}\n"
+  }
+]
