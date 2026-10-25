@@ -1,0 +1,114 @@
+[
+  {
+    "scanner": "conditional-form",
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-conditional-form.log",
+    "log_sha256": "c9d8e12df5a0848fbccd49b002d0d37ffec040cd0ea7599ae0ac8fda48a1ab2e",
+    "output": "{\n  \"generated\": \"2026-10-25T18:08:02.928307+00:00\",\n  \"conditional_form\": [],\n  \"tautological\": [],\n  \"stats\": {\n    \"total_theorems\": 18,\n    \"conditional_count\": 0,\n    \"tautological_count\": 0,\n    \"done_counted\": 0,\n    \"done_counted_undisclosed\": 0,\n    \"done_counted_allowlisted\": 0\n  },\n  \"undisclosed\": [],\n  \"allowlisted\": [],\n  \"done_count_adjustment\": \"0 theorems counted as 'done' are actually conditional-form\"\n}\n"
+  },
+  {
+    "scanner": "axiom-discharge",
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-axiom-discharge.log",
+    "log_sha256": "e87d537c59ef4e63da6a112da7afaf71fffba617bf1a1b54a72a844da6a623ae",
+    "output": "{\n  \"generated\": \"2026-10-25T18:08:02.931936+00:00\",\n  \"total_axioms\": 0,\n  \"total_findings\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "exfalso-vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-exfalso-vacuous.log",
+    "log_sha256": "6431b31c6db36b576b3a95ca519461e882b82d032e30cbf946d3e9ad2a449d7d",
+    "output": "{\n  \"generated\": \"2026-10-25T18:08:02.925261+00:00\",\n  \"total_findings\": 0,\n  \"high_severity\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-vacuous.log",
+    "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+    "output": "{\n  \"total\": 0,\n  \"by_severity\": {},\n  \"by_pattern\": {},\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "construction-tautology",
+    "command": [
+      "python3",
+      "scripts/detect-construction-tautology.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-construction-tautology.log",
+    "log_sha256": "9de21b941d45dd5fbf21e8165681bf2f8e1048ad03fa79f850ffb51a3790c12e",
+    "output": "{\n  \"generated\": \"2026-10-25T18:08:02.983577+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan\",\n  \"undisclosed\": [],\n  \"disclosed\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"proof_decls_scanned\": 18,\n    \"definitional_closures\": 2,\n    \"excluded_unfolding_lemma\": 0,\n    \"excluded_interface_lemma\": 2,\n    \"excluded_numeric_or_nonlocal\": 0,\n    \"excluded_low_locality\": 0,\n    \"suppressed\": 0,\n    \"by_closer\": {\n      \"term-rfl\": 2\n    },\n    \"interface_lemma_examples\": [\n      {\n        \"name\": \"betaPlus_SU2L\",\n        \"file\": \"../../../../projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan/PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean\",\n        \"line\": 47,\n        \"owner\": \"PhysProof.PatiSalamHyperchargeCandidate.betaPlus\"\n      },\n      {\n        \"name\": \"betaPlus_SU2R\",\n        \"file\": \"../../../../projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan/PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean\",\n        \"line\": 50,\n        \"owner\": \"PhysProof.PatiSalamHyperchargeCandidate.betaPlus\"\n      }\n    ],\n    \"undisclosed_count\": 0,\n    \"disclosed_count\": 0,\n    \"total_findings\": 0,\n    \"disclosed_ratio\": null,\n    \"undisclosed_high\": 0,\n    \"undisclosed_by_scope_module_disclosed\": 0,\n    \"top_files\": []\n  }\n}\n"
+  },
+  {
+    "scanner": "degenerate-witness",
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-degenerate-witness.log",
+    "log_sha256": "ae27900a99f67a290001c142de7beeecda52ce946071b06627ac8d0935467bb1",
+    "output": "{\n  \"generated\": \"2026-10-25T18:08:02.980433+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan\",\n  \"registry\": null,\n  \"mode_a_findings\": [],\n  \"mode_b_findings\": [],\n  \"registry_violations\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"done_theorems_scanned\": 18,\n    \"open_sorries_checked\": 0,\n    \"registry_entries\": 0,\n    \"registry_missing\": true,\n    \"sorry_db_loaded\": false,\n    \"stub_structures\": [],\n    \"stub_types_resolved\": {},\n    \"mode_a_count\": 0,\n    \"mode_b_count\": 0,\n    \"registry_violation_count\": 0,\n    \"mode_b_critical\": 0\n  }\n}\n"
+  },
+  {
+    "scanner": "conclusion-defeq-axiom",
+    "command": [
+      "python3",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--summary"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-conclusion-defeq-axiom.log",
+    "log_sha256": "a2356b1c22a0af6ddeb0be94fb7b626eab4bd1958d8833ade58379caed60524a",
+    "output": "Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 18} theorems / 0 known axioms\n"
+  },
+  {
+    "scanner": "orphan-premise",
+    "command": [
+      "python3",
+      "scripts/detect-orphan-premise.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scan-orphan-premise.log",
+    "log_sha256": "1bd40e5408693862df5c93c8d9eb4d4e4cf4615095dc6978ccf3cde1dbc34d88",
+    "output": "{\n  \"generated\": \"2026-10-25T18:08:03.028180+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/pati-salam-hypercharge-candidate-state/scoped-scan\",\n  \"findings\": [],\n  \"orphan_symbols\": [],\n  \"skipped_external\": {\n    \"distinct_symbols\": 3,\n    \"total_occurrences\": 11,\n    \"note\": \"head symbols with no definition site under the scan root \\u2014 Mathlib / Lean core / notation. Reported, not silently ignored.\",\n    \"top\": [\n      [\n        \"StandardModelGroup\",\n        8\n      ],\n      [\n        \"Matrix\",\n        2\n      ],\n      [\n        \"PatiSalamGroup\",\n        1\n      ]\n    ]\n  },\n  \"data_alias_premises\": {\n    \"distinct_symbols\": 0,\n    \"total_occurrences\": 0,\n    \"note\": \"in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.\",\n    \"top\": []\n  },\n  \"placeholder_only_symbols\": {\n    \"count\": 0,\n    \"note\": \"symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.\",\n    \"symbols\": []\n  },\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"declarations_parsed\": 22,\n    \"prop_valued_defs\": 0,\n    \"prop_def_unfoldings\": 0,\n    \"definition_sites\": 4,\n    \"producer_symbols\": 4,\n    \"theorems_with_premises\": 10,\n    \"suppressed_declarations\": 0,\n    \"data_alias_premises_skipped\": 0,\n    \"placeholder_only_symbols\": 0,\n    \"sorry_db_loaded\": true,\n    \"findings_total\": 0,\n    \"by_tier\": {},\n    \"by_severity\": {},\n    \"closed_unreachable\": 0,\n    \"done_and_unreachable\": 0\n  }\n}\n"
+  }
+]
