@@ -1,0 +1,56 @@
+{
+  "at": "2026-10-25T17:03:03.149956+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "segal-field-strong-commutation-2026-10-25",
+  "head": "6ac680ba502a9425172f8f9bf2bc8899a63bc30c",
+  "base": "249c24353ac87768d17509145741e63ea48272d2",
+  "branch": "codex/segal-field-strong-commutation-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-strong-commutation-2026-10-25",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_paths": [
+    "META/segal-field-strong-commutation-2026-10-25/attempt-01-diagnostics.log",
+    "META/segal-field-strong-commutation-2026-10-25/attempt-02-diagnostics.log",
+    "META/segal-field-strong-commutation-2026-10-25/attempt-03-diagnostics.log",
+    "META/segal-field-strong-commutation-2026-10-25/attempt-04-diagnostics.log",
+    "META/segal-field-strong-commutation-2026-10-25/attempt-05-diagnostics.log",
+    "META/segal-field-strong-commutation-2026-10-25/attempts.json",
+    "META/segal-field-strong-commutation-2026-10-25/build-success.log",
+    "META/segal-field-strong-commutation-2026-10-25/honesty-checks.json",
+    "META/segal-field-strong-commutation-2026-10-25/next-step.md",
+    "META/segal-field-strong-commutation-2026-10-25/validation.json",
+    "META/segal-field-strong-commutation-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean"
+  ],
+  "source_sha256": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+  "validation_sha256": "a15d526ed39252303d7eeac5009496a82d7c57e313dd5b6d5f1a4658e39414e4",
+  "six_raw_source_log_pairs_checked": true,
+  "input_and_olean_hashes_checked": true,
+  "prior_source_config_paths_unchanged": 944,
+  "guards": 13,
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.BoseFockSpace.iteratedSegalField_mixed_inner",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.segalUnitaryGroup_mixed_inner_local",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.segalUnitaryGroup_commute",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "PhysProof.BoseFockSpace.segalUnitaryGroup_orthogonal_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "four_honesty_scan_raw_hashes_checked": true,
+  "honesty_note": "Zero owned findings; six unrelated low-confidence unused-hypothesis findings retained.",
+  "meaning_review": "All295 source lines, validation report and next-step proposal read. Core iterates and symmetry earn coefficient identity. Separate norm-summable orbit expansions plus a product-index norm majorant justify double-series exchange. Unitarity and two density steps extend to all Fock vectors; smearing-dependent radius independent of cutoff permits finite subdivision to all real times. No exponential core preservation or commuting-group premise. Explicit distinct orthogonal C2 unit modes each move actual vacuum locally; zero smearing direct control.",
+  "axioms_removed": 0,
+  "frozen966_unchanged": true,
+  "validation_grade": "Targeted incremental wrapper8312jobs; combined build, integration and publication pending. No actual spectral-projection commutation, nonscalar control, local net, Weyl nonzero-commutator relation or generic reconstruction claimed."
+}

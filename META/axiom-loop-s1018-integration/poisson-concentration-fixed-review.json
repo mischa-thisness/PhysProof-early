@@ -1,0 +1,80 @@
+{
+  "at": "2026-10-25T17:02:05.216574+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "poisson-minkowski-count-concentration-2026-10-25",
+  "head": "c2b63971c57687dfb95f4722a9000d36e47d818f",
+  "base": "2b79eae038651865384f1fe0395d3fa826996968",
+  "branch": "codex/poisson-minkowski-count-concentration-2026-10-25",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_paths": [
+    "META/poisson-minkowski-count-concentration-2026-10-25/axiom-ledger-followup.json",
+    "META/poisson-minkowski-count-concentration-2026-10-25/axiom-ledger-followup.md",
+    "META/poisson-minkowski-count-concentration-2026-10-25/cache.json",
+    "META/poisson-minkowski-count-concentration-2026-10-25/claim.json",
+    "META/poisson-minkowski-count-concentration-2026-10-25/failed-attempts.txt",
+    "META/poisson-minkowski-count-concentration-2026-10-25/honesty.json",
+    "META/poisson-minkowski-count-concentration-2026-10-25/report.md",
+    "META/poisson-minkowski-count-concentration-2026-10-25/validation-output.txt",
+    "META/poisson-minkowski-count-concentration-2026-10-25/validation.json",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean"
+  ],
+  "source_sha256": "e6acbd11a53314c50d0c32e72d5f26dbd961bdb23628592c82c0042a88fd824f",
+  "validation_sha256": "032b1124ff5e2b5e1a6b4e5ad1a9cc77a9bebdc395f9458e435aa33a5acaaf5d",
+  "all_seven_raw_attempt_logs_and_sources_hash_checked": true,
+  "config_and_mathlib_verified": true,
+  "prior_tracked_source_config_paths_unchanged": 948,
+  "pure_kernel_guards": 29,
+  "actual_standard_only_prints": [
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.bounded_count_variance",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.distinct_count_variance",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.density_error_bound",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.distinct_relative_error_bound",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.growingCube_exhaustive",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.growingCube_volume_tendsto",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.growingCube_distinct_density_tendsto",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.positive_cube_fluctuation",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.nonempty_null_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.zero_density_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.PoissonMinkowskiCountConcentration.zero_relative_boundary",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "scoped_honesty": "Nine scans, no actionable findings; zero-relative-density total-division identity explicitly disclosed as informational. Imported definitions not fully expanded by lexical scans.",
+  "meaning_review": "Entire final source, prior build05 and final05-to07 diff inspected. Actual regional law earns square integrability and centered moment before real-valued variance/Markov use. Positive volume and density denominators are explicit. AE distinct count transfer does not invent measurability. Actual nested exhaustive cubes have earned geometric volume; probability limits are for deterministic windows. Positive finite-window fluctuation, nonempty null-window and zero-density controls retained. Full36-row pregeometry ledger preserves original21-row history and does not purport to prove opaque specifications.",
+  "validation_grade": "Targeted incremental wrapper8331jobs; independent combined build, canonical integration and publication pending.",
+  "axioms_removed": 0,
+  "frozen966_unchanged": true
+}

@@ -1,0 +1,48 @@
+{
+  "at": "2026-10-25T17:07:05.054668+00:00",
+  "author": "Codex axiom loop integrator",
+  "head": "83ff256fb8b14ed0c9893152e2afceb8ae557b71",
+  "source_sha256": {
+    "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+    "PhysProof/Foundations/Metatheory/Soundness.lean": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+    "PhysProof/Foundations/Metatheory/VExpr.lean": "28d70c49f9cdbb2db4fa87ed79f27a9a05724962e2dbe80e513eb074e152e768",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c",
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e",
+    "PhysProof/Targets/SpectralGapUndecidability.lean": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6"
+  },
+  "grade": "Read-only exact local source audit; no new theorem or original-axiom retirement in this record. Upstream current state not checked.",
+  "findings": [
+    {
+      "scope": "Nine metatheory adapter/judgment axioms",
+      "evidence": "Adapter toVExpr drops let value; WFEnv, OnCtx, AgreesWithLean4Lean are opaque; Soundness.IsDefEq is a separate uninterpreted predicate.",
+      "consequence": "Current four glue axioms do not establish any bridge theorem relating AgreesWithLean4Lean to the actual local IsDefEq. A compatible upstream import alone cannot discharge the current statements. Need actual checked environment/context translation, agreement and required well-formedness premises.",
+      "additional_shape_review": "Adapter isType_through_adapter concludes Agrees env n ctx alpha (sort u) (sort u), whereas local IsDefEq.isType concludes HasType alpha (sort u), i.e. IsDefEq alpha alpha (sort u). Do not assume these opaque conclusions are definitionally equal. This is a mismatch in the proposed interpretation, not a refutation of the current opaque propositions."
+    },
+    {
+      "scope": "typeCheck_sound",
+      "evidence": "Local VExpr.typeCheck remains constant outOfFuel; explicit s919 marker retains the degenerate axiom.",
+      "consequence": "Do not call the vacuous acceptance implication a proof about a functioning checker."
+    },
+    {
+      "scope": "Gribov obstruction",
+      "evidence": "Current source already repaired the unrestricted topology assertion through opaque GribovAdmissibleTopology and contains discrete-topology slice counterexample.",
+      "consequence": "No unchanged-statement construction from the opaque admissibility predicate. Need actual analytic/topological content; source foreign-owned."
+    },
+    {
+      "scope": "Clebsch-Gordan inhabitant",
+      "evidence": "ClebschGordanEquivariantIso remains an opaque Type; dimension formula is separate.",
+      "consequence": "Need actual representations and an intertwining isomorphism; dimension counting does not construct an inhabitant. Source foreign-owned."
+    },
+    {
+      "scope": "CPW halting correspondence",
+      "evidence": "Current source explicitly retains the s803 inverted-direction warning and proposal prop-2026-08-09-001.",
+      "consequence": "Do not remove the warning or silently change signatures. Axiom orientation remains a specification-review task, not a tactic target; source foreign-owned. No fresh external literature verification claimed."
+    }
+  ],
+  "replay_distinction": {
+    "checker_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+    "local_source": "Pinned checker Main.lean describes itself as not an external verifier. Replay.lean calls Kernel.Environment.addDeclCore; its check is distinct from importing Lean4Lean metatheory.",
+    "consequence": "The ongoing966 replay cannot certify these adapter axioms or their proposed equivalence."
+  },
+  "next_bounded_probe": "Formalize exact context-erasure information loss plus a lossless syntactic encoding in a separate claimed leaf; preserve every original judgment and axiom."
+}
