@@ -1,0 +1,74 @@
+✖ [8365/8365] Building PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance (35s)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:142:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑e.conjStarAlgEquiv '' segalUnitaryGenerators K
+in the target expression
+  (StarAlgebra.adjoin ℂ
+        (⇑↑(secondQuantizationEquiv T).conjStarAlgEquiv '' segalUnitaryGenerators K)).topologicalClosure =
+    (StarAlgebra.adjoin ℂ (segalUnitaryGenerators (⇑T '' K))).topologicalClosure
+
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+T : h ≃ₗᵢ[ℂ] h
+K : Set h
+e : BoseFockSpace h ≃ₗᵢ[ℂ] BoseFockSpace h := secondQuantizationEquiv T
+hc : Continuous ⇑e.conjStarAlgEquiv
+hcl : IsClosedMap ⇑e.conjStarAlgEquiv
+⊢ (StarAlgebra.adjoin ℂ
+        (⇑↑(secondQuantizationEquiv T).conjStarAlgEquiv '' segalUnitaryGenerators K)).topologicalClosure =
+    (StarAlgebra.adjoin ℂ (segalUnitaryGenerators (⇑T '' K))).topologicalClosure
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:145:0: PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup.{u_1} {h : Type u_1} [NormedAddCommGroup h]
+  [InnerProductSpace ℂ h] [CompleteSpace h] (T : h →ₗᵢ[ℂ] h) (f : h) (t : ℝ) (Ψ : BoseFockSpace h) :
+  (secondQuantization h T) (((segalUnitaryGroup f).U t).toClm Ψ) =
+    ((segalUnitaryGroup (T f)).U t).toClm ((secondQuantization h T) Ψ)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:146:0: PhysProof.BoseFockSpace.segalLocalAlgebra_covariance.{u_1} {h : Type u_1} [NormedAddCommGroup h] [InnerProductSpace ℂ h]
+  [CompleteSpace h] (T : h ≃ₗᵢ[ℂ] h) (K : Set h) :
+  StarSubalgebra.map (↑(secondQuantizationEquiv T).conjStarAlgEquiv) (segalLocalAlgebra K) = segalLocalAlgebra (⇑T '' K)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:154:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalLocalAlgebra_covariance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:156:0: 'PhysProof.BoseFockSpace.secondQuantization_segalUnitaryGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:157:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_covariance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:252:53: invalid `▸` notation, expected result type of cast is
+  f ((poincarePositionEquiv g) x) ≠ 0
+however, the equality
+  he
+of type
+  (poincareActTestFn g (poincareActTestFn g⁻¹ f)) ((poincarePositionEquiv g) x) = (poincareActTestFn g⁻¹ f) x
+does not contain the expected result type on either the left or the right hand side
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:265:4: Type mismatch
+  (secondQuantizationEquiv (poincareOneParticleEquiv m hm g)).conjStarAlgEquiv
+has type
+  (BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)) ≃⋆ₐ[ℂ]
+    BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+but is expected to have type
+  (BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)) →⋆ₐ[ℂ] ?m.46
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:279:6: Try `simp at he` instead of `simpa using he`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:290:37: Invalid field `map_ne_zero`: The environment does not contain `LinearIsometry.map_ne_zero`, so it is not possible to project the field `map_ne_zero` from an expression
+  poincareOneParticle m hm g
+of type
+  OneParticleSpace m hm →ₗᵢ[ℂ] OneParticleSpace m hm
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:292:0: PhysProof.FreeScalarLocalAlgebras.covariance (m : ℝ) (hm : 0 < m) (g : PoincareCover) (O : Set PauliJordan.Position) :
+  StarSubalgebra.map (↑(poincareFockEquiv m hm g).conjStarAlgEquiv) (algebra m hm O) = algebra m hm (poincareRegion g O)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:301:0: assert_pure_kernel failed: 'PhysProof.FreeScalarLocalAlgebras.localizedOneParticle_poincare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:302:0: assert_pure_kernel failed: 'PhysProof.FreeScalarLocalAlgebras.covariance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:304:0: assert_pure_kernel failed: 'PhysProof.FreeScalarLocalAlgebras.nonzero_transformed_mode_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:306:0: 'PhysProof.FreeScalarLocalAlgebras.localizedOneParticle_poincare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:307:0: 'PhysProof.FreeScalarLocalAlgebras.covariance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean:308:0: 'PhysProof.FreeScalarLocalAlgebras.nonzero_transformed_mode_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance
+error: build failed
