@@ -1,0 +1,887 @@
+{
+  "at": "2026-10-25T21:54:36.302316+00:00",
+  "canonical_head": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f",
+  "tasks": [
+    {
+      "base": "4e9cf4f9a6b646e8ae95f6fea23fa2727d9c2afe",
+      "branch": "codex/free-scalar-spatial-clustering-2026-10-25",
+      "created_at": "2026-10-25T19:48:11.411701+00:00",
+      "dependencies": [
+        "free-scalar-euclidean-decay-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "e57a13594c8ce1219ec1ceeda2e05d9bb9ecde2d",
+          "head": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+          "path": "META/free-scalar-spatial-clustering-2026-10-25/validation.json",
+          "sha256": "450f5d1966d0a5fd4a31c53304c6f440206cae90ccf5d0410ded22601e3a030f"
+        }
+      ],
+      "expires_at": 1792960011.8150811,
+      "head": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+      "heartbeat_at": "2026-10-25T19:56:51.815078+00:00",
+      "history": [
+        {
+          "action": "renew",
+          "at": "2026-10-25T19:56:51.815067+00:00",
+          "owner": "Codex GPT-6 proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25"
+        },
+        {
+          "action": "submit",
+          "at": "2026-10-25T19:59:43.721644+00:00",
+          "head": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+          "owner": "Codex GPT-6 proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:33.130150+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex GPT-6 proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+          "tree": "01dff877a959dafd3e9a0c868bee380c7af261c2",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex GPT-6 proof worker",
+      "scopes": [
+        "META/free-scalar-spatial-clustering-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "free-scalar-spatial-clustering-2026-10-25",
+      "tree": "01dff877a959dafd3e9a0c868bee380c7af261c2",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-spatial-clustering-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:33.130150+00:00"
+    },
+    {
+      "base": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+      "branch": "codex/free-scalar-complex-time-correlation-2026-10-25",
+      "created_at": "2026-10-25T20:20:42.299607+00:00",
+      "dependencies": [
+        "free-scalar-spatial-clustering-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "68374fec349158c504bd02dc53c9bc29b5b52edd",
+          "head": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+          "path": "META/free-scalar-complex-time-correlation-2026-10-25/validation.json",
+          "sha256": "599691d6ccddd9836fd8227827ee40e1573fe0aaf71dcd807609532352c5173a"
+        },
+        {
+          "blob": "e7e3ea6aea9af5af74dbad8f8427f9b8628452cf",
+          "head": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+          "path": "META/free-scalar-complex-time-correlation-2026-10-25/successor-note-correction.json",
+          "sha256": "7eaaff8e4de454722626fc6a33d3f240926d9902bf4588f01b6488fea23518a6"
+        }
+      ],
+      "expires_at": 1792974042.2996242,
+      "head": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+      "heartbeat_at": "2026-10-25T20:20:42.299620+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:37:17.373289+00:00",
+          "head": "bfb29f8dc386b185ee758348dcd72ab2c46640d2",
+          "owner": "Codex GPT-6 analytic proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-complex-time-correlation-2026-10-25"
+        },
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:42:20.692269+00:00",
+          "head": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+          "owner": "Codex GPT-6 analytic proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-complex-time-correlation-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:33.344364+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex GPT-6 analytic proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-complex-time-correlation-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+          "tree": "30c0b8005f9aa1ace16c32d27691f8ac39c7d4af",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex GPT-6 analytic proof worker",
+      "scopes": [
+        "META/free-scalar-complex-time-correlation-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "free-scalar-complex-time-correlation-2026-10-25",
+      "tree": "30c0b8005f9aa1ace16c32d27691f8ac39c7d4af",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-complex-time-correlation-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:33.344364+00:00"
+    },
+    {
+      "base": "8e74b6a39d5a72d1a91c7cdb5f2c9a8c7f26b2df",
+      "branch": "codex/special-unitary-exterior-square-action-2026-10-25",
+      "created_at": "2026-10-25T19:53:01.893303+00:00",
+      "dependencies": [
+        "special-unitary-quaternion-spin-lift-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "e15d3fd9823a4603caa217f9a876ce62f2fae07e",
+          "head": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+          "path": "META/special-unitary-exterior-square-action-2026-10-25/validation.json",
+          "sha256": "2b8da6d988fa61762219e67cca3b62e1148a4c050daf3bb230bb95687f74a5c8"
+        }
+      ],
+      "expires_at": 1792986781.8933194,
+      "head": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+      "heartbeat_at": "2026-10-25T19:53:01.893316+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:17:51.528137+00:00",
+          "head": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+          "owner": "Codex SU4 exterior action worker",
+          "worktree": "/home/mischa/.codex/worktrees/special-unitary-exterior-square/PhysProof"
+        },
+        {
+          "at": "2026-10-25T21:54:33.616914+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex SU4 exterior action worker",
+          "worktree": "/home/mischa/.codex/worktrees/special-unitary-exterior-square/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+          "tree": "a0a873104a886fb5c7f2bbcad62b07b59b6ea957",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex SU4 exterior action worker",
+      "scopes": [
+        "META/special-unitary-exterior-square-action-2026-10-25",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "special-unitary-exterior-square-action-2026-10-25",
+      "tree": "a0a873104a886fb5c7f2bbcad62b07b59b6ea957",
+      "worktree": "/home/mischa/.codex/worktrees/special-unitary-exterior-square/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:33.616914+00:00"
+    },
+    {
+      "base": "0c0def7949d44d5a70547da1a969625df3c76dd5",
+      "branch": "codex/special-unitary-exterior-square-kernel-2026-10-25",
+      "created_at": "2026-10-25T20:20:18.921181+00:00",
+      "dependencies": [
+        "special-unitary-exterior-square-action-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "e292a45e1675910220e4fc096f73c701224895ac",
+          "head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+          "path": "META/special-unitary-exterior-square-kernel-2026-10-25/validation.json",
+          "sha256": "fb4438d903fabc2ac925f1c18d1a645a84a16dd4b97a081783038e556b6db1aa"
+        },
+        {
+          "blob": "aa2d4da8d6207ae5ea6d0919685eb2ef84c56f07",
+          "head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+          "path": "META/special-unitary-exterior-square-kernel-2026-10-25/report.md",
+          "sha256": "1b731242c3066b4866012d9ad843719e0cd2fcd502e0ec3c3ac2daca85d81293"
+        },
+        {
+          "blob": "abf6478d0e31aaa590e248536fb336d877d0245d",
+          "head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+          "path": "META/special-unitary-exterior-square-kernel-2026-10-25/scans.json",
+          "sha256": "1d687d576162bacfdd885f9577460457088097e9cf0e54a271eee688cc998875"
+        }
+      ],
+      "expires_at": 1792974018.9211965,
+      "head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+      "heartbeat_at": "2026-10-25T20:20:18.921193+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:29:40.344109+00:00",
+          "head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+          "owner": "Codex SU4 kernel worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-kernel-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:33.836632+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex SU4 kernel worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-kernel-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+          "tree": "1ae7f129e89f4a6baa61cb587decd1c5667b0c96",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex SU4 kernel worker",
+      "scopes": [
+        "META/special-unitary-exterior-square-kernel-2026-10-25",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "special-unitary-exterior-square-kernel-2026-10-25",
+      "tree": "1ae7f129e89f4a6baa61cb587decd1c5667b0c96",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-kernel-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:33.836632+00:00"
+    },
+    {
+      "base": "c9350f37557b4f5d357efe9a2d1601df9957c9b8",
+      "branch": "codex/special-unitary-exterior-square-spin-lift-2026-10-25",
+      "created_at": "2026-10-25T20:39:00.626189+00:00",
+      "dependencies": [
+        "special-unitary-exterior-square-kernel-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "a8339591909ea814872c12731d48c3b532b6d13d",
+          "head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+          "path": "META/special-unitary-exterior-square-spin-lift-2026-10-25/validation.json",
+          "sha256": "d6a00b262abd8d046bb640366748a3d2f3d4341614364752d4cc0287e1c661e3"
+        },
+        {
+          "blob": "61de6ba90d17cfe054b867bfb80caa1a284b14d4",
+          "head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+          "path": "META/special-unitary-exterior-square-spin-lift-2026-10-25/report.md",
+          "sha256": "ea6b66f016f1504d1eb91d42f3a253fc199b19a1bc9abe290084357ddf850022"
+        },
+        {
+          "blob": "9cca2a2d92e67aed1e85b86ad68ee78fd1a6a338",
+          "head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+          "path": "META/special-unitary-exterior-square-spin-lift-2026-10-25/scans.json",
+          "sha256": "84b0ee5d33f02fd413095f9e72c202ee8985a8cc18a5f341df0e98fd80398c37"
+        }
+      ],
+      "expires_at": 1792975140.6262252,
+      "head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+      "heartbeat_at": "2026-10-25T20:39:00.626216+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:47:28.575497+00:00",
+          "head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+          "owner": "Codex SU4 Spin6 lift worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-spin-lift-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:34.073499+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex SU4 Spin6 lift worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-spin-lift-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+          "tree": "a875623ab1c0272c46fea1acebd9059098a7894e",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex SU4 Spin6 lift worker",
+      "scopes": [
+        "META/special-unitary-exterior-square-spin-lift-2026-10-25",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "special-unitary-exterior-square-spin-lift-2026-10-25",
+      "tree": "a875623ab1c0272c46fea1acebd9059098a7894e",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-spin-lift-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:34.073499+00:00"
+    },
+    {
+      "base": "f597f8d4eef0fc017821ac437dac200ac352aaf0",
+      "branch": "codex/e8-finite-roots-2026-10-25",
+      "created_at": "2026-10-25T19:05:41.070531+00:00",
+      "dependencies": [
+        "e8-simple-root-geometry-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "77040a9e24ad3f04689508ab4c54ce7ada581447",
+          "head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+          "path": "META/e8-finite-roots-2026-10-25/validation.json",
+          "sha256": "a635fd996d0aefe43fdf82df9f83d90b98f83795396aba5c7ea15ee07c65710d"
+        },
+        {
+          "blob": "a171b3bdabc6d82a7f07bde328090b61470d263c",
+          "head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+          "path": "META/e8-finite-roots-2026-10-25/peer-review.json",
+          "sha256": "f315c3a7d6e617196d8776f049d6a021ba74078dc61026f5c2293925dd2883c6"
+        },
+        {
+          "blob": "54521a4f2b3960aeaa06ae94cd55acd4f2ae8a43",
+          "head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+          "path": "META/e8-finite-roots-2026-10-25/report.md",
+          "sha256": "3b97b8d565fb1e982784589cab951f9e99adf62d2f21f93353cfecb92586d364"
+        }
+      ],
+      "expires_at": 1792969541.070545,
+      "head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+      "heartbeat_at": "2026-10-25T19:05:41.070541+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:10:27.850498+00:00",
+          "head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+          "owner": "Codex E8 finite roots construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-finite-roots-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:34.356343+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex E8 finite roots construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-finite-roots-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+          "tree": "01fdd2344310c8c91fb61e9f87689f0f5b112552",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex E8 finite roots construction",
+      "scopes": [
+        "META/e8-finite-roots-2026-10-25",
+        "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean"
+      ],
+      "session_id": "1020",
+      "state": "released",
+      "task": "e8-finite-roots-2026-10-25",
+      "tree": "01fdd2344310c8c91fb61e9f87689f0f5b112552",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-finite-roots-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:34.356343+00:00"
+    },
+    {
+      "base": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+      "branch": "codex/e8-root-system-2026-10-25",
+      "created_at": "2026-10-25T20:20:45.801639+00:00",
+      "dependencies": [
+        "e8-finite-roots-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "588b2adb547bd2c98bdb266d8d97d23f60cadf36",
+          "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+          "path": "META/e8-root-system-2026-10-25/validation.json",
+          "sha256": "9d061ec0aa3094b0865fb98087ba042317cdbdf18d61ba86ccc7a1ffa56b2232"
+        }
+      ],
+      "expires_at": 1792974045.8016574,
+      "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+      "heartbeat_at": "2026-10-25T20:20:45.801653+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:37:33.092348+00:00",
+          "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+          "owner": "Codex E8 root system construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-root-system-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:34.580498+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex E8 root system construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-root-system-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+          "tree": "19456c2c13fc176967923476d56a572df5213b3c",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex E8 root system construction",
+      "scopes": [
+        "META/e8-root-system-2026-10-25",
+        "PhysProof/Algebra/LieGroup/E8RootSystem.lean"
+      ],
+      "session_id": "1021",
+      "state": "released",
+      "task": "e8-root-system-2026-10-25",
+      "tree": "19456c2c13fc176967923476d56a572df5213b3c",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-root-system-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:34.580498+00:00"
+    },
+    {
+      "base": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+      "branch": "codex/e8-simple-base-2026-10-25",
+      "created_at": "2026-10-25T20:41:31.036826+00:00",
+      "dependencies": [
+        "e8-root-system-2026-10-25",
+        "e8-root-system-certificate-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "e44c0b1eb13c4575c0de42ebb6fa0abbc144baf0",
+          "head": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+          "path": "META/e8-simple-base-2026-10-25/validation.json",
+          "sha256": "4ca44677906f04e207fa6a72fd0fc4c536594cb059529b07856ca69e768a51f7"
+        }
+      ],
+      "expires_at": 1792975291.0368443,
+      "head": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+      "heartbeat_at": "2026-10-25T20:41:31.036839+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:50:33.393556+00:00",
+          "head": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+          "owner": "Codex E8 simple base construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-simple-base-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:34.775430+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex E8 simple base construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-simple-base-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+          "tree": "f3813686d336fe8b8b038d2576a1a1ebc78dcf9c",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex E8 simple base construction",
+      "scopes": [
+        "META/e8-simple-base-2026-10-25",
+        "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+        "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean"
+      ],
+      "session_id": "1022",
+      "state": "released",
+      "task": "e8-simple-base-2026-10-25",
+      "tree": "f3813686d336fe8b8b038d2576a1a1ebc78dcf9c",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-simple-base-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:34.775430+00:00"
+    },
+    {
+      "base": "de60c25e34281acb40f5e667b2f4cfd3c1b550ea",
+      "branch": "codex/spectrum-broadcast-quantum-criterion-2026-10-25",
+      "created_at": "2026-10-25T20:07:19.263709+00:00",
+      "dependencies": [
+        "finite-quantum-record-nondisturbance-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "36bfc6d92d6aa6b59a88272872199e7ec12eaa98",
+          "head": "8ab620e8194543bba55103461c3cceed55209cc6",
+          "path": "META/spectrum-broadcast-quantum-criterion-2026-10-25/validation.json",
+          "sha256": "d4550312abddbb77188da1fdffcc42a79fd11acf11f89b443612bc9fbf3366b1"
+        },
+        {
+          "blob": "fdd5b79bc43c5cf8cd38dfadf274ab2c5eed0aac",
+          "head": "8ab620e8194543bba55103461c3cceed55209cc6",
+          "path": "META/spectrum-broadcast-quantum-criterion-2026-10-25/report.md",
+          "sha256": "327317a40c24f62f7e70da731b0575f8c99554082157e244f11760af1efc49c8"
+        }
+      ],
+      "expires_at": 1792974685.6062598,
+      "head": "8ab620e8194543bba55103461c3cceed55209cc6",
+      "heartbeat_at": "2026-10-25T20:31:25.606256+00:00",
+      "history": [
+        {
+          "action": "renew",
+          "at": "2026-10-25T20:31:25.606241+00:00",
+          "owner": "Codex quantum SBS criterion worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-criterion-2026-10-25"
+        },
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:33:07.497931+00:00",
+          "head": "8ab620e8194543bba55103461c3cceed55209cc6",
+          "owner": "Codex quantum SBS criterion worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-criterion-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:34.979565+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex quantum SBS criterion worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-criterion-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "8ab620e8194543bba55103461c3cceed55209cc6",
+          "tree": "ab6b386b8ce7c91c06e9ba77494d5e06bc284a06",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex quantum SBS criterion worker",
+      "scopes": [
+        "META/spectrum-broadcast-quantum-criterion-2026-10-25",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "spectrum-broadcast-quantum-criterion-2026-10-25",
+      "tree": "ab6b386b8ce7c91c06e9ba77494d5e06bc284a06",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-criterion-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:34.979565+00:00"
+    },
+    {
+      "base": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+      "branch": "codex/e8-root-system-2026-10-25",
+      "created_at": "2026-10-25T20:22:02.344366+00:00",
+      "dependencies": [
+        "e8-finite-roots-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "588b2adb547bd2c98bdb266d8d97d23f60cadf36",
+          "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+          "path": "META/e8-root-system-2026-10-25/validation.json",
+          "sha256": "9d061ec0aa3094b0865fb98087ba042317cdbdf18d61ba86ccc7a1ffa56b2232"
+        }
+      ],
+      "expires_at": 1792974122.3444014,
+      "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+      "heartbeat_at": "2026-10-25T20:22:02.344394+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T20:37:33.372712+00:00",
+          "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+          "owner": "Codex E8 root system construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-root-system-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:35.257220+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex E8 root system construction",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-root-system-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+          "tree": "19456c2c13fc176967923476d56a572df5213b3c",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex E8 root system construction",
+      "scopes": [
+        "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean"
+      ],
+      "session_id": "1021",
+      "state": "released",
+      "task": "e8-root-system-certificate-2026-10-25",
+      "tree": "19456c2c13fc176967923476d56a572df5213b3c",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-root-system-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:35.257220+00:00"
+    },
+    {
+      "base": "b87b00846f455afcf2b5eb6586c430f761b3d8d4",
+      "branch": "codex/pati-salam-spin10-construction-2026-10-25",
+      "created_at": "2026-10-25T20:53:33.897612+00:00",
+      "dependencies": [
+        "special-unitary-exterior-square-spin-lift-2026-10-25",
+        "special-unitary-quaternion-spin-lift-2026-10-25",
+        "euclidean-spin-block-inclusion-2026-10-25",
+        "pati-salam-hypercharge-candidate-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "180e6d81ce391b184e87cab7cc889b1e5e5aeae7",
+          "head": "3109bfcd26056d609789821aed9f43b909fa325a",
+          "path": "META/pati-salam-spin10-construction-2026-10-25/validation.json",
+          "sha256": "faacf230b784245ed7cdfa9e1b18ec6ae9bb6688b474082112558a3a4791a674"
+        },
+        {
+          "blob": "0616b4d800f32c99286467dabfae08ac96f4dc82",
+          "head": "3109bfcd26056d609789821aed9f43b909fa325a",
+          "path": "META/pati-salam-spin10-construction-2026-10-25/report.md",
+          "sha256": "249b93e50408ef2208fe6b401267605a92bae7615d9b5c260462c819cdf8f866"
+        },
+        {
+          "blob": "28d20c7dd34d3e78fecc9049dc4511c1e72877ac",
+          "head": "3109bfcd26056d609789821aed9f43b909fa325a",
+          "path": "META/pati-salam-spin10-construction-2026-10-25/scans.json",
+          "sha256": "591ad1e6df5f91bd97c2150c01361d29909db4b368f7ceb3d5bdee82de7a92bf"
+        }
+      ],
+      "expires_at": 1792976013.8976305,
+      "head": "3109bfcd26056d609789821aed9f43b909fa325a",
+      "heartbeat_at": "2026-10-25T20:53:33.897627+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T21:01:25.229035+00:00",
+          "head": "3109bfcd26056d609789821aed9f43b909fa325a",
+          "owner": "Codex Pati Salam Spin10 worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/pati-salam-spin10-construction-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:35.523277+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Pati Salam Spin10 worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/pati-salam-spin10-construction-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "3109bfcd26056d609789821aed9f43b909fa325a",
+          "tree": "4ed0ee59e30bd44761cfb1043e4a91e5091d6d41",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex Pati Salam Spin10 worker",
+      "scopes": [
+        "META/pati-salam-spin10-construction-2026-10-25",
+        "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "pati-salam-spin10-construction-2026-10-25",
+      "tree": "4ed0ee59e30bd44761cfb1043e4a91e5091d6d41",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/pati-salam-spin10-construction-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:35.523277+00:00"
+    },
+    {
+      "base": "3c78226a2e153dc7d97cdec3ac50959fc18443b1",
+      "branch": "codex/free-scalar-locality-boundary-matching-2026-10-25",
+      "created_at": "2026-10-25T20:48:04.855597+00:00",
+      "dependencies": [
+        "free-scalar-complex-time-correlation-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "473e8725ec82b51a46e2c959bb2983c411f166fa",
+          "head": "d2261a190c6d29a19b25af9e075931dc01698409",
+          "path": "META/free-scalar-locality-boundary-matching-2026-10-25/validation.json",
+          "sha256": "00ac7090efa6bef426f8ca0a64470003a625d0851271533f8820b637470a9d57"
+        },
+        {
+          "blob": "5841973a323a0ca0918fd5aad5fd724423083f6f",
+          "head": "d2261a190c6d29a19b25af9e075931dc01698409",
+          "path": "META/free-scalar-locality-boundary-matching-2026-10-25/peer-review.json",
+          "sha256": "d087fc3e77552ca723197bbab1c4ad0ccab18fc4dde1891cbf1a2fd118cfbb97"
+        }
+      ],
+      "expires_at": 1792963084.855614,
+      "head": "d2261a190c6d29a19b25af9e075931dc01698409",
+      "heartbeat_at": "2026-10-25T20:48:04.855610+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T21:08:18.477322+00:00",
+          "head": "d2261a190c6d29a19b25af9e075931dc01698409",
+          "owner": "Codex GPT-6 analytic proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-boundary-matching-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:35.756401+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex GPT-6 analytic proof worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-boundary-matching-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "d2261a190c6d29a19b25af9e075931dc01698409",
+          "tree": "0fa29c9b417416bf33483f682d97effe879bafbc",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex GPT-6 analytic proof worker",
+      "scopes": [
+        "META/free-scalar-locality-boundary-matching-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "free-scalar-locality-boundary-matching-2026-10-25",
+      "tree": "0fa29c9b417416bf33483f682d97effe879bafbc",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-boundary-matching-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:35.756401+00:00"
+    },
+    {
+      "base": "8ab620e8194543bba55103461c3cceed55209cc6",
+      "branch": "codex/spectrum-broadcast-quantum-approximation-2026-10-25",
+      "created_at": "2026-10-25T20:46:13.578435+00:00",
+      "dependencies": [
+        "spectrum-broadcast-quantum-criterion-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "eeaace0b503d9b66135c649f886d5673a3dc2272",
+          "head": "71a9f98e71f5063873c1607ab201412356ed8eec",
+          "path": "META/spectrum-broadcast-quantum-approximation-2026-10-25/validation.json",
+          "sha256": "d698545e276c93b8fb3b5eb7c79d614ce097aa8d6667d4a718c924d2b3e1710f"
+        }
+      ],
+      "expires_at": 1792975573.5784473,
+      "head": "71a9f98e71f5063873c1607ab201412356ed8eec",
+      "heartbeat_at": "2026-10-25T20:46:13.578445+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T21:13:18.330116+00:00",
+          "head": "71a9f98e71f5063873c1607ab201412356ed8eec",
+          "owner": "Codex quantum SBS approximation worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-approximation-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T21:54:35.980475+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex quantum SBS approximation worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-approximation-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "71a9f98e71f5063873c1607ab201412356ed8eec",
+          "tree": "dbb44e32229905be8c71865cff00f79980f6d6b8",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex quantum SBS approximation worker",
+      "scopes": [
+        "META/spectrum-broadcast-quantum-approximation-2026-10-25",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "spectrum-broadcast-quantum-approximation-2026-10-25",
+      "tree": "dbb44e32229905be8c71865cff00f79980f6d6b8",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-approximation-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:35.980475+00:00"
+    },
+    {
+      "base": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+      "branch": "codex/e8-geck-construction-2026-10-25",
+      "created_at": "2026-10-25T21:06:48.693351+00:00",
+      "dependencies": [
+        "e8-simple-base-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "b3cccae1cdabb6b0fc16bbb52ca49feba85f666e",
+          "head": "26e3a6ff00d6f202f7018f676743848d2893a375",
+          "path": "META/e8-geck-construction-2026-10-25/validation.json",
+          "sha256": "331db4c38486ba8881bdc3013893f3956f162eecdc8e74a3e82e2fe5aa98565c"
+        },
+        {
+          "blob": "6db325af9120bc0456c6c6c4786d04f64d0fb385",
+          "head": "26e3a6ff00d6f202f7018f676743848d2893a375",
+          "path": "META/e8-geck-construction-2026-10-25/peer-review.json",
+          "sha256": "ddd34fa812c346a6f13467b30b53afb2ca0b00ebdb8743c9c5c90fbc110d8b08"
+        }
+      ],
+      "expires_at": 1792976808.6933632,
+      "head": "26e3a6ff00d6f202f7018f676743848d2893a375",
+      "heartbeat_at": "2026-10-25T21:06:48.693360+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T21:12:27.287680+00:00",
+          "head": "26e3a6ff00d6f202f7018f676743848d2893a375",
+          "owner": "Codex E8 Geck construction",
+          "worktree": "/home/mischa/.codex/worktrees/e8-geck-construction/PhysProof"
+        },
+        {
+          "at": "2026-10-25T21:54:36.192485+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex E8 Geck construction",
+          "worktree": "/home/mischa/.codex/worktrees/e8-geck-construction/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User authorized the existing repository loop and all-axiom campaign; frozen1014 passed source-bound canonical9333-job full build and hard dashboard smoke.",
+          "head": "26e3a6ff00d6f202f7018f676743848d2893a375",
+          "tree": "2aeb316b1862365e4b368d625475e13c1d521a01",
+          "origin_main": "ebb2f388ec05228bdb95ffad861893e9b5d51a0f"
+        }
+      ],
+      "owner": "Codex E8 Geck construction",
+      "scopes": [
+        "META/e8-geck-construction-2026-10-25",
+        "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean"
+      ],
+      "session_id": "1022",
+      "state": "released",
+      "task": "e8-geck-construction-2026-10-25",
+      "tree": "2aeb316b1862365e4b368d625475e13c1d521a01",
+      "worktree": "/home/mischa/.codex/worktrees/e8-geck-construction/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T21:54:36.192485+00:00"
+    }
+  ],
+  "grade": "All14 fixed submissions integrated and pushed; publication pending."
+}
