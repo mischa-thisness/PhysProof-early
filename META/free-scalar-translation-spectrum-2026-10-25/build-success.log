@@ -1,0 +1,25 @@
+ℹ [8370/8370] Built PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum (4.8s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:32:0: PhysProof.FreeScalarTranslationSpectrum.momentumPVM (m : ℝ) (hm : 0 < m) : BorelPVM4 (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:224:0: PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare (m : ℝ) (hm : 0 < m) (i : Fin 4) (t : ℝ) :
+  ((momentumPVM m hm).marginalPVMB i).expOp t = poincare m hm (Pi.single i t, 1)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:225:0: PhysProof.FreeScalarTranslationSpectrum.energy_hasGap (m : ℝ) (hm : 0 < m) :
+  ((momentumPVM m hm).marginalPVMB 0).HasGap (2 * Real.pi * m)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:226:0: PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control (m : ℝ) (hm : 0 < m) :
+  0 < 1 / (2 * m) ∧
+    ∃ Ψ,
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (poincare m hm (Pi.single 0 (1 / (2 * m)), 1)) Ψ ≠ Ψ ∧
+            (((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m))) Ψ ≠ Ψ
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:247:0: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:248:0: 'PhysProof.FreeScalarTranslationSpectrum.forwardCone_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:249:0: 'PhysProof.FreeScalarTranslationSpectrum.energy_hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:250:0: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:251:0: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8370 jobs).

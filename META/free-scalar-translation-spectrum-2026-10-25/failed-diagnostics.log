@@ -1,0 +1,257 @@
+Attempt 1; source 044574f70b6fd4d89b78791f4fc8aa618c7a353c439be4dceef7bf622efa903b; raw log 4dfec58c70ee62139fa351434305b591fcd90d2cb543dd95a54bc4b41871cecd
+✖ [8370/8370] Building PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum (28s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:32:0: PhysProof.FreeScalarTranslationSpectrum.momentumPVM (m : ℝ) (hm : 0 < m) : BorelPVM4 (ScalarFockSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:61:78: don't know how to synthesize placeholder for argument `hω`
+context:
+m : ℝ
+hm : 0 < m
+i : Fin 4
+t : ℝ
+u : OneParticleSpace m hm
+⊢ Measurable (ScalarJointSpectralConstruction.frequency m i)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:55:72: unsolved goals
+case h
+m : ℝ
+hm : 0 < m
+i : Fin 4
+t : ℝ
+u : OneParticleSpace m hm
+⊢ (MassShellConjugation.coordinateTranslation m hm i t) u =
+    (SymmetricL2Realization.phaseIsometry (MassShellLorentz.measure m) (ScalarJointSpectralConstruction.frequency m i) ⋯
+        t)
+      u
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:86:19: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((ScalarJointSpectralConstruction.pvm ?m).marginalPVMB ?i).expOp ?t
+in the target expression
+  ((ScalarJointSpectralConstruction.pvm m).marginalPVMB i).expOp t = translation m hm (Pi.single i t)
+
+m : ℝ
+hm : 0 < m
+i : Fin 4
+t : ℝ
+⊢ ((ScalarJointSpectralConstruction.pvm m).marginalPVMB i).expOp t = translation m hm (Pi.single i t)
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:106:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:149:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:194:8: (kernel) unknown constant 'PhysProof.FreeScalarTranslationSpectrum.temporal_oneParticle_control'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:220:0: PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare (m : ℝ) (hm : 0 < m) (i : Fin 4) (t : ℝ) :
+  ((momentumPVM m hm).marginalPVMB i).expOp t = poincare m hm (Pi.single i t, 1)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:221:0: PhysProof.FreeScalarTranslationSpectrum.energy_hasGap (m : ℝ) (hm : 0 < m) :
+  ((momentumPVM m hm).marginalPVMB 0).HasGap (2 * Real.pi * m)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:222:0: PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control (m : ℝ) (hm : 0 < m) :
+  0 < 1 / (2 * m) ∧
+    ∃ Ψ,
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (poincare m hm (Pi.single 0 (1 / (2 * m)), 1)) Ψ ≠ Ψ ∧
+            (((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m))) Ψ ≠ Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:228:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.oneParticle_coordinate_eq_phase' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:231:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_translation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:232:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:233:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_net' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:234:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:239:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:241:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on non-standard axiom(s) [PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:243:0: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:244:0: 'PhysProof.FreeScalarTranslationSpectrum.forwardCone_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:245:0: 'PhysProof.FreeScalarTranslationSpectrum.energy_hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:246:0: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:247:0: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ temporal_motion_control]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+error: build failed
+Attempt 2; source 3ebc94e5e293ac5b6eaf5d41a57cbf58145e0b5835b6629ee3d206d623bc20c2; raw log 9e286686d4575000fb36d2aca75328ba421c730f73ca40ba94d2b97da858004a
+✖ [8370/8370] Building PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum (4.4s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:32:0: PhysProof.FreeScalarTranslationSpectrum.momentumPVM (m : ℝ) (hm : 0 < m) : BorelPVM4 (ScalarFockSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:89:4: failed to synthesize instance of type class
+  InnerProductSpace ℂ ↥(ScalarJointSpectralConstruction.OneParticle m)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:111:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:156:67: unexpected token 'set_option'; expected 'lemma'
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:158:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:200:8: (kernel) unknown constant 'PhysProof.FreeScalarTranslationSpectrum.temporal_oneParticle_control'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:226:0: PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare (m : ℝ) (hm : 0 < m) (i : Fin 4) (t : ℝ) :
+  ((momentumPVM m hm).marginalPVMB i).expOp t = poincare m hm (Pi.single i t, 1)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:227:0: PhysProof.FreeScalarTranslationSpectrum.energy_hasGap (m : ℝ) (hm : 0 < m) :
+  ((momentumPVM m hm).marginalPVMB 0).HasGap (2 * Real.pi * m)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:228:0: PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control (m : ℝ) (hm : 0 < m) :
+  0 < 1 / (2 * m) ∧
+    ∃ Ψ,
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (poincare m hm (Pi.single 0 (1 / (2 * m)), 1)) Ψ ≠ Ψ ∧
+            (((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m))) Ψ ≠ Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:237:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_translation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:238:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:239:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_net' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:240:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:245:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:247:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on non-standard axiom(s) [PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:249:0: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:250:0: 'PhysProof.FreeScalarTranslationSpectrum.forwardCone_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:251:0: 'PhysProof.FreeScalarTranslationSpectrum.energy_hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:252:0: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:253:0: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ temporal_motion_control]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+error: build failed
+Attempt 3; source f50bd52e28ca5beaec3428329f767b5a803b477f21cfb9fae0619bf95ff4c09b; raw log 012e9483ad38d3f8f3f17448e8ca03522d441f5cb8ca822e06d0c72b4063d8b6
+✖ [8370/8370] Building PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum (4.6s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:32:0: PhysProof.FreeScalarTranslationSpectrum.momentumPVM (m : ℝ) (hm : 0 < m) : BorelPVM4 (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:163:2: control:start
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:165:2: control:obtained
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:172:2: control:translated
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:155:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:205:8: (kernel) unknown constant 'PhysProof.FreeScalarTranslationSpectrum.temporal_oneParticle_control'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:231:0: PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare (m : ℝ) (hm : 0 < m) (i : Fin 4) (t : ℝ) :
+  ((momentumPVM m hm).marginalPVMB i).expOp t = poincare m hm (Pi.single i t, 1)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:232:0: PhysProof.FreeScalarTranslationSpectrum.energy_hasGap (m : ℝ) (hm : 0 < m) :
+  ((momentumPVM m hm).marginalPVMB 0).HasGap (2 * Real.pi * m)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:233:0: PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control (m : ℝ) (hm : 0 < m) :
+  0 < 1 / (2 * m) ∧
+    ∃ Ψ,
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (poincare m hm (Pi.single 0 (1 / (2 * m)), 1)) Ψ ≠ Ψ ∧
+            (((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m))) Ψ ≠ Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:252:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on non-standard axiom(s) [PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:254:0: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:255:0: 'PhysProof.FreeScalarTranslationSpectrum.forwardCone_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:256:0: 'PhysProof.FreeScalarTranslationSpectrum.energy_hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:257:0: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:258:0: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ temporal_motion_control]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+error: build failed
+Attempt 4; source ca03307ddfbf0aa39b9812980f9ef8cd505df6b2d7e649c0f0a23b1ed6e3ea32; raw log 0dd6c4e8bb38968119b28e8b7efcd770f17fa661b7f325486213923808f51290
+✖ [8370/8370] Building PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum (4.6s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:32:0: PhysProof.FreeScalarTranslationSpectrum.momentumPVM (m : ℝ) (hm : 0 < m) : BorelPVM4 (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:163:2: control:start
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:165:2: control:obtained
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:172:2: control:translated
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:155:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (40000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:210:8: (kernel) unknown constant 'PhysProof.FreeScalarTranslationSpectrum.temporal_oneParticle_control'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:236:0: PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare (m : ℝ) (hm : 0 < m) (i : Fin 4) (t : ℝ) :
+  ((momentumPVM m hm).marginalPVMB i).expOp t = poincare m hm (Pi.single i t, 1)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:237:0: PhysProof.FreeScalarTranslationSpectrum.energy_hasGap (m : ℝ) (hm : 0 < m) :
+  ((momentumPVM m hm).marginalPVMB 0).HasGap (2 * Real.pi * m)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:238:0: PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control (m : ℝ) (hm : 0 < m) :
+  0 < 1 / (2 * m) ∧
+    ∃ Ψ,
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (poincare m hm (Pi.single 0 (1 / (2 * m)), 1)) Ψ ≠ Ψ ∧
+            (((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m))) Ψ ≠ Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:257:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on non-standard axiom(s) [PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:259:0: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:260:0: 'PhysProof.FreeScalarTranslationSpectrum.forwardCone_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:261:0: 'PhysProof.FreeScalarTranslationSpectrum.energy_hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:262:0: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:263:0: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ temporal_motion_control]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+error: build failed
+Attempt 5; source 6357ac1ee919e249f133e8cc476bf2c16ad68b5bde5387b5dc9f3f152b2e914b; raw log 052c35241fae53434603c31fa9191beec145343339ec4bb6a40aba40babcda88
+✖ [8370/8370] Building PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum (3.2s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:32:0: PhysProof.FreeScalarTranslationSpectrum.momentumPVM (m : ℝ) (hm : 0 < m) : BorelPVM4 (ScalarFockSpace m hm)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:163:2: control:start
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:165:2: control:obtained
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:172:2: control:translated
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:174:2: control:representative
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:178:2: control:phase
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:181:4: control:phase-representative
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:183:4: control:rewritten
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:185:4: control:filtered
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:188:2: control:ae
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:191:6: Type mismatch
+  Continuous.comp (ContinuousLinearMap.continuous (EuclideanSpace.proj 0)) (massShellEmbed_continuous m hm)
+has type
+  Continuous (⇑(EuclideanSpace.proj 0) ∘ massShellEmbed m hm)
+but is expected to have type
+  Continuous fun p ↦ (massShellEmbed m hm p).ofLp 0
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:194:2: control:continuous
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:235:0: PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare (m : ℝ) (hm : 0 < m) (i : Fin 4) (t : ℝ) :
+  ((momentumPVM m hm).marginalPVMB i).expOp t = poincare m hm (Pi.single i t, 1)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:236:0: PhysProof.FreeScalarTranslationSpectrum.energy_hasGap (m : ℝ) (hm : 0 < m) :
+  ((momentumPVM m hm).marginalPVMB 0).HasGap (2 * Real.pi * m)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:237:0: PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control (m : ℝ) (hm : 0 < m) :
+  0 < 1 / (2 * m) ∧
+    ∃ Ψ,
+      Ψ ≠ 0 ∧
+        Ψ ∈ finiteParticle (OneParticleSpace m hm) ∧
+          (poincare m hm (Pi.single 0 (1 / (2 * m)), 1)) Ψ ≠ Ψ ∧
+            (((momentumPVM m hm).marginalPVMB 0).expOp (1 / (2 * m))) Ψ ≠ Ψ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:255:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.temporal_oneParticle_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:256:0: assert_pure_kernel failed: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:258:0: 'PhysProof.FreeScalarTranslationSpectrum.coordinate_expOp_eq_poincare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:259:0: 'PhysProof.FreeScalarTranslationSpectrum.forwardCone_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:260:0: 'PhysProof.FreeScalarTranslationSpectrum.energy_hasGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:261:0: 'PhysProof.FreeScalarTranslationSpectrum.conjugate_coordinate_expOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean:262:0: 'PhysProof.FreeScalarTranslationSpectrum.temporal_motion_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+error: build failed
