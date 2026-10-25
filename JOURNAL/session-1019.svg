@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+ (30,28,550,20,"A rotation earns its Spin lift")
+ (724,28,146,12,"STANDARD AXIOMS")
+ (78,98,150,23,"SU(n)")
+ (78,126,150,13,"complex matrices")
+ (329,91,225,16,"unique pointed lift F")
+ (327,132,230,16,"F(ab) = F(a)F(b)")
+ (675,98,170,23,"Spin(2n)")
+ (675,126,175,13,"actual Clifford group")
+ (242,176,115,13,"realification")
+ (578,176,100,13,"projection")
+ (424,201,150,22,"SO(2n)")
+ (30,244,810,15,"Fixing the identity lift makes the same real rotation compose consistently in Spin.")
+ (30,274,560,13,"Faithful SU(n) inclusion; no original GUT axiom retired.")
+ (651,274,220,12,"Spin lift and vector action ↗")
+-->
+<title id="title">A rotation earns its Spin lift</title>
+<desc id="desc">The unique continuous lift from special unitary matrices to the actual Spin group projects to realification. Fixing identity and uniqueness earn multiplication preservation. The drawing is a map diagram, not a geometric model of these groups.</desc>
+<defs><marker id="arrow1019" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#83d9c8"/></marker></defs>
+<rect width="900" height="300" rx="16" fill="#101b2b"/>
+<path d="M30 46 H870 M30 225 H870" stroke="#374b65" fill="none"/>
+<g font-family="sans-serif" fill="#f3f7fc">
+<text x="30" y="28" font-size="20">A rotation earns its Spin lift</text>
+<text x="724" y="28" font-size="12" fill="#83d9c8">STANDARD AXIOMS</text>
+<rect x="60" y="65" width="180" height="83" rx="12" fill="#18334a" stroke="#699ab6"/>
+<text x="78" y="98" font-size="23">SU(n)</text>
+<text x="78" y="126" font-size="13" fill="#cad8e9">complex matrices</text>
+<rect x="657" y="65" width="213" height="83" rx="12" fill="#173b3e" stroke="#83d9c8"/>
+<text x="675" y="98" font-size="23">Spin(2n)</text>
+<text x="675" y="126" font-size="13" fill="#cad8e9">actual Clifford group</text>
+<path d="M254 108 H641" fill="none" stroke="#83d9c8" stroke-width="3" marker-end="url(#arrow1019)"/>
+<text x="329" y="91" font-size="16" fill="#b8eee3">unique pointed lift F</text>
+<text x="327" y="132" font-size="16">F(ab) = F(a)F(b)</text>
+<path d="M175 154 Q216 203 381 193" fill="none" stroke="#83d9c8" stroke-width="2" marker-end="url(#arrow1019)"/>
+<path d="M744 154 Q694 204 580 193" fill="none" stroke="#83d9c8" stroke-width="2" marker-end="url(#arrow1019)"/>
+<text x="242" y="176" font-size="13" fill="#cad8e9">realification</text>
+<text x="578" y="176" font-size="13" fill="#cad8e9">projection</text>
+<rect x="394" y="166" width="172" height="49" rx="10" fill="#28354d" stroke="#9bb7da"/>
+<text x="424" y="201" font-size="22">SO(2n)</text>
+<text x="30" y="244" font-size="15" data-principle="true">Fixing the identity lift makes the same real rotation compose consistently in Spin.</text>
+<text x="30" y="274" font-size="13" fill="#cad8e9">Faithful SU(n) inclusion; no original GUT axiom retired.</text>
+<text x="651" y="274" font-size="12" fill="#8fb4ff" data-lean-file="PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean" data-lean-line="101" style="cursor:pointer" text-decoration="underline">Spin lift and vector action ↗</text>
+</g></svg>
