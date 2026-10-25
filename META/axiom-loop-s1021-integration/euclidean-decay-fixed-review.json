@@ -1,0 +1,100 @@
+{
+  "at": "2026-10-25T19:24:55.128100+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-euclidean-decay-2026-10-25",
+  "head": "4e9cf4f9a6b646e8ae95f6fea23fa2727d9c2afe",
+  "base": "9560f811b653737e5d113f64f859e37507127551",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean",
+  "source_sha256": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+  "receipt_sha256": "4e316bcdab1abebd0125b152807bc0df55f96c05ef2dcf56e4366dd1996a9b5a",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/free-scalar-euclidean-decay-2026-10-25/attempts.json",
+    "META/free-scalar-euclidean-decay-2026-10-25/build-success.log",
+    "META/free-scalar-euclidean-decay-2026-10-25/failed-diagnostics.log",
+    "META/free-scalar-euclidean-decay-2026-10-25/next-step.md",
+    "META/free-scalar-euclidean-decay-2026-10-25/scans.json",
+    "META/free-scalar-euclidean-decay-2026-10-25/validation.json",
+    "META/free-scalar-euclidean-decay-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean"
+  ],
+  "preserved_input_hashes_verified": 45,
+  "raw_attempts_verified": 3,
+  "jobs": 8379,
+  "log_sha256": "ccc8dceadb3695cda6bddbe05828ad6cce30c82d54b37836cab0715f13c5289d",
+  "strict_guards": [
+    "evolution",
+    "vacuumProjection",
+    "centered",
+    "connected",
+    "vacuumProjection_eq_zeroProjection",
+    "centered_eq_above_threshold",
+    "centered_eq_spectral",
+    "above_threshold_centered",
+    "norm_centered_le",
+    "evolution_zero",
+    "evolution_add",
+    "evolution_vacuumProjection",
+    "evolution_vacuum",
+    "evolution_centered",
+    "norm_evolution_centered_le",
+    "norm_sub_vacuum_le",
+    "norm_evolution_sub_vacuumProjection_le",
+    "connected_eq_centered",
+    "norm_connected_le",
+    "oneParticle_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.FreeScalarEuclideanDecay.evolution_vacuum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarEuclideanDecay.evolution_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarEuclideanDecay.norm_evolution_sub_vacuumProjection_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarEuclideanDecay.norm_connected_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarEuclideanDecay.oneParticle_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Read all214 lines. Actual public translation energy PVM supplies Laplace evolution; earned vacuum rank-one identity and above-threshold complement imply centered vector and operator bounds with exact exponent -2*pi*m*tau. Connected correlation subtracts actual vacuum coefficient and equals the both-centered expression, yielding prefactor-one two-state bound. Semigroup, identity, vacuum-fixed and nonzero real-test one-particle controls include strict contraction at every positive Euclidean time and nonzero initial connected correlation. Standard-only dependency closures despite inherited WickRotation imports. No spatial clustering, generic OS quotient or analytic continuation claimed.",
+  "boundaries": [
+    "Targeted incremental wrapper and strict standard-only axiom closure; no independent kernel replay, full integration or publication.",
+    "Actual concrete Euclidean-time spectral decay, not HK spatial clustering, generic reconstruction, OS quotient or sharp threshold.",
+    "Every predecessor, original axiom and foreign path unchanged; no private historical ScalarField representation equality.",
+    "Next complex-time route is read-only proposal; next worker slot reserved for independent E8 review.",
+    "Four scans cover the free-field directory. Six inherited low-confidence unused-hypothesis advisories occur outside this leaf; zero owned-source findings."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}

@@ -1,0 +1,79 @@
+{
+  "at": "2026-10-25T19:27:18.773518+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "special-unitary-quaternion-surjective-2026-10-25",
+  "head": "215e344e88114a74b99c8e5f6fad0faf311eee87",
+  "base": "aa32f753429cb6e3909cd159c329ae630e5b166f",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+    "sha256": "56da0e0835fe7666c4892f7cf4be0845da4fa61d3a495494b59922d3add1829a",
+    "lines": 240
+  },
+  "receipt_sha256": "d62e7759755d76e42af4363dd3968bab48b05858a5f5c30680d049c648b31fd8",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/special-unitary-quaternion-surjective-2026-10-25/axioms.txt",
+    "META/special-unitary-quaternion-surjective-2026-10-25/diagnostics.txt",
+    "META/special-unitary-quaternion-surjective-2026-10-25/report.md",
+    "META/special-unitary-quaternion-surjective-2026-10-25/scans.json",
+    "META/special-unitary-quaternion-surjective-2026-10-25/setup.json",
+    "META/special-unitary-quaternion-surjective-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean"
+  ],
+  "preserved_input_hashes_verified": 24,
+  "raw_attempts_verified": 3,
+  "jobs": 8277,
+  "log_sha256": "4220318da1f80f0e4a2e08aaed71c5ba3632ab439f6d499f133a76a313ce46ba",
+  "strict_guards": [
+    "quatMul_conj_mul",
+    "unitNormal",
+    "unitNormal_span",
+    "hyperplane_reflection",
+    "reflectionMatrix_mulVec",
+    "reflectionParameters",
+    "reflectionParameters_action",
+    "quaternionAction_reflectionParameters",
+    "quaternionAction_surjective",
+    "mem_kernel_iff",
+    "quotientEquiv",
+    "continuous_quotientEquiv",
+    "quotientHomeomorph",
+    "quotientHomeomorph_mul",
+    "single_reflection_excluded",
+    "coordinateHalfTurn_action",
+    "coordinateHalfTurn_ne_one",
+    "coordinateHalfTurn_preimage",
+    "quotient_sign_controls"
+  ],
+  "printed_closures": [
+    [
+      "PhysProof.SpecialUnitaryQuaternionSurjective.quaternionAction_surjective",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSurjective.quotientHomeomorph",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSurjective.coordinateHalfTurn_preimage",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSurjective.quotient_sign_controls",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "scans": 8,
+  "mathematical_review": "Read all240 source lines. Genuine nonzero reflection normals are normalized to actual S3 unit quaternions. Coordinate polynomial identity proves hyperplane reflection x -> -u*conjugate(x)*u. The explicit pair (u*inverse(v),inverse(u)*v) gives each actual SO4 reflection pair; existing even factorization earns full surjectivity. Previously proved exact diagonal sign kernel induces actual quotient group equivalence. Quotient continuity and compact-to-Hausdorff argument prove a homeomorphism with the same map. Actual half-turn and specified preimage, one-reflection determinant exclusion, and individual-versus-diagonal quotient-sign controls exclude degeneracy. No Spin or Clifford identification inferred.",
+  "boundaries": [
+    "No Clifford lift, Spin4 equivalence or central-sign identification.",
+    "SU4/Spin6 and corrected full GUT commuting diagram remain separate.",
+    "All existing axioms and original maps remain unchanged.",
+    "Degenerate-witness registry absent in isolated scan root.",
+    "Conclusion-defeq scanner sees zero local axioms; strict guards cover full proof dependencies.",
+    "Orphan-premise scanner skips two external symbol classes (QuaternionSpace and SU2),13 occurrences."
+  ],
+  "grade": "Fixed signed submission independently reviewed against full source and raw local evidence. Combined integration and publication pending."
+}

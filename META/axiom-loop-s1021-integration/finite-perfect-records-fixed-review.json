@@ -1,0 +1,201 @@
+{
+  "at": "2026-10-25T19:34:27.097915+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "finite-quantum-perfect-records-2026-10-25",
+  "head": "55290c610bb40beaf7b8827bd1b2c649acd611d1",
+  "base": "3e33e34b248c24b5f37af093f7f868bb66166075",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+  "source_sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+  "receipt_sha256": "acac783e31e73a596e3fa255c9dd7fb9663c201fa957009176e0e0c367c41c0b",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/finite-quantum-perfect-records-2026-10-25/cache.json",
+    "META/finite-quantum-perfect-records-2026-10-25/capsule.md",
+    "META/finite-quantum-perfect-records-2026-10-25/claim.json",
+    "META/finite-quantum-perfect-records-2026-10-25/honesty.json",
+    "META/finite-quantum-perfect-records-2026-10-25/imported-diagnostics.json",
+    "META/finite-quantum-perfect-records-2026-10-25/preserved-interface-audit.json",
+    "META/finite-quantum-perfect-records-2026-10-25/report.md",
+    "META/finite-quantum-perfect-records-2026-10-25/validation-output.txt",
+    "META/finite-quantum-perfect-records-2026-10-25/validation.json",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean"
+  ],
+  "preserved_input_hashes_verified": 45,
+  "raw_attempts_verified": 7,
+  "jobs": 8311,
+  "log_sha256": "b429ec5b8121cfea7da2a00780005469a21d61e88255985606449242705f193c",
+  "strict_guards": [
+    "HermitianMat.inner_zero_iff",
+    "HermitianMat.ker_cfc_eq_ker",
+    "HermitianMat.supportProj_eq_cfc",
+    "support_le_ker_iff",
+    "mul_zero_swap",
+    "inner_zero_iff_mul_zero",
+    "mul_zero_iff_support_orthogonal",
+    "supportProjection_ker",
+    "supportProjection_support",
+    "supportProjection_isStarProjection",
+    "supportProjection_effect",
+    "supportProjection_mul_self",
+    "supportProjection_mul_zero",
+    "binaryPerfect_iff_mul_zero",
+    "traceDistance_one_iff_support_orthogonal",
+    "supportProjection_mul_supportProjection_zero",
+    "sum_isStarProjection",
+    "selectedComplement_nonneg",
+    "selectedPOVM",
+    "selectedPOVM_perfect",
+    "perfect_labels_mul_zero",
+    "finite_perfect_readout_iff",
+    "finite_perfect_readout_iff_supports",
+    "weightedSuccess_eq_one_iff",
+    "weighted_perfect_readout_iff",
+    "weighted_perfect_readout_iff_supports",
+    "blockRecord",
+    "blockRecord_orthogonal",
+    "blockRecord_mixed",
+    "three_mixed_records_control",
+    "nonorthogonal_records_obstruction",
+    "inactivePrior",
+    "basisZero_mul_self_ne_zero",
+    "inactive_nonorthogonal_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inner_zero_iff_mul_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.mul_zero_iff_support_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.binaryPerfect_iff_mul_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.traceDistance_one_iff_support_orthogonal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedComplement_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedPOVM",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedPOVM_perfect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.finite_perfect_readout_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.finite_perfect_readout_iff_supports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weightedSuccess_eq_one_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weighted_perfect_readout_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weighted_perfect_readout_iff_supports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.three_mixed_records_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.nonorthogonal_records_obstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inactive_nonorthogonal_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Read all553 lines. Actual density-matrix product zero iff support orthogonality is earned through PSD trace pairing and actual linear-map kernel/range. Binary perfect Born success iff zero product, then finite-label and weighted active-label characterizations. Spectral support projections form orthogonal projections; their positive complement is assigned to explicit default label to construct a normalized POVM. Weighted normalization earns nonempty label set and no constraints on inactive states. Actual three mixed orthogonal blocks, noncommuting obstruction and duplicated inactive record distinguish weighted and unweighted claims. No opaque QD interface migration, nondisturbing instrument, approximation theorem or original axiom elimination.",
+  "boundaries": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo warnings and five native compiler PANIC diagnostics are inherited replay output. No clean native dependency rebuild claimed.",
+    "All named guarded declarations have standard-only transitive closures; new leaf has no warnings or PANIC diagnostics.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker.",
+    "No nondisturbing instrument, general quantum entropy/discord characterization, approximate SBS or original opaque-interface migration.",
+    "Original zero-argument StrongQDImpliesApproxSBS and all foreign sources unchanged; zero original axioms retired.",
+    "Source-preservation recheck of inherited103-row/45-file inventory is not a new mathematical all-axiom audit.",
+    "One retained low-confidence unused-hypothesis advisory for blockRecord_orthogonal hij; independent source review confirms split_ifs/simp_all uses distinctness to exclude two nonzero diagonal indicators. No raw scan edited.",
+    "Raw wrapper replays 5 inherited native compiler PANIC diagnostics in QuantumInfo.Finite.CPTPMap.CPTP. The final new-leaf compilation has no PANIC and the named declarations have only standard axioms. This does not certify fresh dependency native compilation."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}
