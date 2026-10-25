@@ -1,0 +1,57 @@
+[8311/8311] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords (29s)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:200:0: PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedProjection.{u_1, u_2} {d : Type u_1} [Fintype d]
+  [DecidableEq d] {ι : Type u_2} [DecidableEq ι] (a : Finset ι) (ρ : ι → MState d) (i : ι) : HermitianMat d ℂ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:249:0: PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedPOVM.{u_1, u_2} {d : Type u_1} [Fintype d]
+  [DecidableEq d] {ι : Type u_2} [Fintype ι] [DecidableEq ι] (i0 : ι) (a : Finset ι) (ρ : ι → MState d)
+  (horth : ∀ i ∈ a, ∀ j ∈ a, i ≠ j → (ρ i).m * (ρ j).m = 0) : POVM ι d
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:341:0: PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weightedSuccess.{u_1, u_2} {d : Type u_1} [Fintype d]
+  [DecidableEq d] {ι : Type u_2} [Fintype ι] (w : ProbDistribution ι) (ρ : ι → MState d) (Λ : POVM ι d) : ℝ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:412:0: PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.blockRecord (i : Fin 3) : MState (Fin 3 × Fin 2)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:468:0: PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inactiveRecords : Fin 3 → MState (Fin 2)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:469:0: PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inactivePrior : ProbDistribution (Fin 3)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:537:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inner_zero_iff_mul_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:538:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.mul_zero_iff_support_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:539:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.binaryPerfect_iff_mul_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:540:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.traceDistance_one_iff_support_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:541:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedComplement_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:542:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedPOVM' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:543:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedPOVM_perfect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:544:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.finite_perfect_readout_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:545:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.finite_perfect_readout_iff_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:546:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weightedSuccess_eq_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:547:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weighted_perfect_readout_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:548:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.weighted_perfect_readout_iff_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:549:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.three_mixed_records_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:550:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.nonorthogonal_records_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:551:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inactive_nonorthogonal_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8311 jobs).
