@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T20:16:42.087829",
+  "generated": "2026-10-23T20:59:43.032846",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 919,
+    "files_audited": 939,
     "files_with_findings": 15,
-    "files_clean": 904,
+    "files_clean": 924,
     "integrity_avg": 98
   },
   "findings": [
@@ -2145,9 +2145,33 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean",
+      "id": "finite_spatial_poisson_laplace",
+      "label": "Finite Spatial Poisson Laplace Functional",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
       "id": "poisson_spatial_regional_law",
       "label": "Poisson Subregion Distribution",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+      "id": "finite_spatial_poisson_noncollision",
+      "label": "Finite Spatial Poisson Noncollision",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean",
+      "id": "finite_spatial_poisson_restriction",
+      "label": "Finite Spatial Poisson Restriction Law",
       "phase": 6,
       "integrity": 100,
       "findings": 0
@@ -3658,6 +3682,22 @@
       "id": "fockspace_continuity_harness",
       "label": "FockSpace Continuity Harness (legacy \u2014 content migrated to FockSpace.lean s329)",
       "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+      "id": "poisson_minkowski_covariance",
+      "label": "Poisson window Lorentz covariance",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "id": "poisson_minkowski_locally_finite",
+      "label": "Locally Finite Minkowski Poisson Sampling",
+      "phase": 6,
       "integrity": 100,
       "findings": 0
     },
