@@ -1,0 +1,9 @@
+# Remaining geometry-independent estimate
+
+The new statement admits arbitrary region shapes and arbitrary spatial sizes once their relative coordinate times have a fixed common bound D. Its explicit constant is exp(2*pi*m*D), chosen before every region, frame, operator and distance in that class. Actual covariance surjectivity covers every local operator after a simultaneous public Poincare transformation.
+
+Every bounded region pair has some finite cross-time bound, so a second theorem earns a pair-dependent constant before all its operators and admissible distances. The original HK statement has no boundedness assumption and selects one constant before all region pairs. Arbitrarily bounded pairs do not share one D. Consequently the new bounded-pair theorem does not discharge the original axiom.
+
+The rational point (3,5,0,0) has Lorentz distance four and cross-time width three from zero; its maximal coordinate-time collar has radius two. That proves the radius guaranteed by these two scalar constraints can be sharp. It does not show that physical correlation constants must depend on width, nor does it refute the original HK bound. The preceding two-point construction additionally obstructs replacing coordinate time by a common unit-timelike direction with radius equal to the Lorentz-distance parameter.
+
+A stronger endpoint now needs a genuinely geometry-independent operator/analytic estimate, rather than repeating the same collar argument with a larger enclosing box or time width. The exact missing bridge is a uniform bound on the vacuum connected coefficient for arbitrary spacelike region pairs using the all-pairs invariant distance alone. No such estimate is asserted here. Further analytic work should first identify a content-bearing hypothesis earned by the actual free-field net, with positive-variance controls and no assumption equivalent to the desired HK conclusion. Generic OS quotient work remains paused.
