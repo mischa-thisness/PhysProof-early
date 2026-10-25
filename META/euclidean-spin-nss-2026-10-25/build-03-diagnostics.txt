@@ -1,0 +1,9 @@
+ℹ [8286/8286] Built PhysProof.Algebra.LieGroup.EuclideanSpinNSS (29s)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:144:0: PhysProof.EuclideanSpin.vectorActionCLM (n : ℕ) : Spin n →* (Fin n → ℝ) →L[ℝ] Fin n → ℝ
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:145:0: PhysProof.EuclideanSpin.spin_exists_power_neighborhood (n : ℕ) :
+  ∃ U ∈ 𝓝 1, (∀ g ∈ U, ↑g ≠ -1) ∧ ∀ (g : Spin n), (∀ (k : ℕ), g ^ k ∈ U) → g = 1
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:146:0: PhysProof.EuclideanSpin.spin_noSmallSubgroups (n : ℕ) : ∃ U ∈ 𝓝 1, ∀ (H : Subgroup (Spin n)), ↑H ⊆ U → H = ⊥
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:162:0: 'PhysProof.EuclideanSpin.spin_exists_power_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:163:0: 'PhysProof.EuclideanSpin.spin_noSmallSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean:164:0: 'PhysProof.EuclideanSpin.spin10_noSmallSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8286 jobs).
