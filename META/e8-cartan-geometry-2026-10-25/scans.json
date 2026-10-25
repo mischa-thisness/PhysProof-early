@@ -1,0 +1,89 @@
+{
+  "conditional-form": {
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-conditional-form.json",
+    "raw_sha256": "6dbcbb0fb55e4828c2b147f8bc4efd2f8148a0f0645e91d4fc3288cef375a5dc",
+    "result": {
+      "generated": "2026-10-25T18:17:01.474314+00:00",
+      "conditional_form": [],
+      "tautological": [],
+      "stats": {
+        "total_theorems": 13,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "undisclosed": [],
+      "allowlisted": [],
+      "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+    }
+  },
+  "axiom-discharge": {
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-axiom-discharge.json",
+    "raw_sha256": "5d7e028471f98fea29d2785c406259807a6c1299cba22ad92900c4b5c6e2fae6",
+    "result": {
+      "generated": "2026-10-25T18:17:01.474565+00:00",
+      "total_axioms": 0,
+      "total_findings": 0,
+      "findings": []
+    }
+  },
+  "exfalso-vacuous": {
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-exfalso-vacuous.json",
+    "raw_sha256": "e8a9c7f0091fe21daa4ddc717dbf550c622b82672d6dc036ed1ec5d403552751",
+    "result": {
+      "generated": "2026-10-25T18:17:01.471240+00:00",
+      "total_findings": 0,
+      "high_severity": 0,
+      "findings": []
+    }
+  },
+  "unused-hypothesis": {
+    "command": [
+      "python3",
+      "scripts/detect-unused-hypothesis.py",
+      "--root",
+      "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-input",
+      "--json"
+    ],
+    "exit_code": 0,
+    "raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-cartan/scan-unused-hypothesis.json",
+    "raw_sha256": "6ee5be1d26dba6a81e4b418746579885b5afeb2fb002cbc9987807ef2aa1720d",
+    "result": {
+      "generated": "2026-10-25T18:17:01.468409+00:00",
+      "findings": [],
+      "stats": {
+        "total_findings": 0,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 0,
+        "high_confidence_3plus": 0
+      }
+    }
+  }
+}
