@@ -1,0 +1,42 @@
+{
+  "reviewer": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "reviewed_at": "2026-10-25T21:53:12.378322+00:00",
+  "outcome": "PASS",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-surjective-2026-10-25",
+  "sources": {
+    "SpecialOrthogonalGivensGeneration.lean": "9b4832cbd2e30620d7a96c4bfef696e3f7803ce1e46f025cf336843507269204",
+    "SpecialUnitaryExteriorSquareSurjective.lean": "e6e164855e7535d09b349b118be7040ee3fbbd71df903afdd3605354f357c2c6"
+  },
+  "receipt_sha256": "c8cb87b699fbaf0993e4ec2b9fd275ecd7ac1ad6d5e36080f94e5c10c8e4f04b",
+  "raw_sha256": "15509d3fd0c31786da6bf0ad4948d87a22bf21fff2587e2943523eebd4352a81",
+  "source_review": "All 528 main source lines read now; all 416 unchanged helper lines reviewed previously and exact hash reconfirmed. Arbitrary c,s,z polynomial certificates cover all 90 coordinates. Half-angle preimages are actual SU4 elements, all unordered planes covered, reversed ordering negates the angle. Actual Givens subgroup generation earns onto SO6 without normality or connectedness premises. Actual two-point Spin fiber and previously computed Clifford sign earn onto the same faithful pointed lift. The group equivalence and compact-to-Hausdorff homeomorphism use precisely this lift. Full-turn, quarter-turn, central-sign and reflection-exclusion controls are meaningful.",
+  "evidence_review": {
+    "previous_lean_preserved": 2294,
+    "config_preserved": 4,
+    "physproof_input_hashes": 49,
+    "config_and_guard_hashes": 5,
+    "compiled_artifact_hashes": 8,
+    "all_attempts_source_raw_and_tracked_gzip": 11,
+    "strict_guards": 34,
+    "complete_standard_only_prints": 11,
+    "scoped_scans_zero": 8,
+    "own_diagnostics": 0,
+    "inherited_warnings": 502,
+    "inherited_admissions": [
+      "Connection.lean:1598",
+      "Connection.lean:1620"
+    ],
+    "panic_count": 0,
+    "final_cpu_affinity": [
+      20,
+      21
+    ],
+    "resource_caveat_verified": true
+  },
+  "limits": [
+    "No edits or duplicate builds in reviewed lane.",
+    "Private incremental targeted build; not a clean independent kernel replay.",
+    "Original GUT interfaces and axioms unchanged."
+  ],
+  "findings": []
+}

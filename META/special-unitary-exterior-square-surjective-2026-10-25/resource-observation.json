@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-10-25T21:38:36.006475+00:00",
+  "attempt": "08",
+  "process": 1091949,
+  "environment": "LEAN_NUM_THREADS=2",
+  "observation": "The variable alone did not limit the internal Lean thread pool: observed 28 threads and cumulative 666 percent CPU at elapsed 69 seconds.",
+  "correction": "Applied taskset -apc 20,21 to every thread of the running owned Lean process at approximately two minutes. Subsequent runners inherit os.sched_setaffinity(0,{20,21}) before starting the wrapper.",
+  "limits": "Attempts 01-07 only set the environment; no claim of enforced two-worker-thread runtime. Fixed affinity limits CPU concurrency to two cores, not operating-system thread count."
+}

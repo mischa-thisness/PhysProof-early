@@ -24,6 +24,31 @@ import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords
 import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance
 import PhysProof.Algebra.LieGroup.E8SimpleRootGeometry
 
+-- Reviewed actual algebra, quantum records and analytic clustering, session1023
+import PhysProof.Algebra.LieGroup.E8GeckContravariantForm
+import PhysProof.Algebra.LieGroup.E8GeckRealStructure
+import PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration
+import PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective
+import PhysProof.Analysis.ComplexAnalysis.AnalyticCollarDecay
+import PhysProof.Analysis.ComplexAnalysis.RealAxisGluing
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation
+import PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing
+import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay
+import PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering
+
+-- Reviewed actual E8 roots, pointer dephasing and Lorentz covariance
+import PhysProof.Algebra.LieGroup.E8GeckKillingForm
+import PhysProof.Algebra.LieGroup.E8GeckRootIdentification
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing
+import PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering
+
+-- Reviewed compact algebra, split simplicity, information loss and invariant distance
+import PhysProof.Algebra.LieGroup.E8GeckCompactDual
+import PhysProof.Algebra.LieGroup.E8GeckSimplicity
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss
+import PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants

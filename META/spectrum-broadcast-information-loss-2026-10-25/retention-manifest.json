@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-information-loss-2026-10-25",
+  "purpose": "Immutable branch-retained attempt sources and complete deterministic gzip raw logs; supplement to frozen validation without rewriting it.",
+  "final_attempt": 4,
+  "frozen_files": {
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+    "META/spectrum-broadcast-information-loss-2026-10-25/validation.json": "984b5c0e7679bc2d35b1b079c899c46f26fe1c88caa6bed59d5704b53bb15b1c",
+    "META/spectrum-broadcast-information-loss-2026-10-25/report.md": "828729362a6c51918c158f4bc0e2152f136d42b1e3e4a220762a99568c2f4daa",
+    "META/spectrum-broadcast-information-loss-2026-10-25/outcome.json": "4488516f77c0f1ae062160f9386e8345e5c2e2e6c6338d5d9c775b4a94a6e2b1"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "source": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-01.lean",
+        "sha256": "0e7499e56833a351d15fc8366682a903e01ee514401f74d42fde8bda1d1667e9",
+        "bytes": 7465
+      },
+      "complete_raw": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-01.log.gz",
+        "sha256": "cd43f59aebdcdf42597f38ee9ee0a0a63afd702b2e772616d8144261e93d3c84",
+        "bytes": 124313,
+        "compression": "gzip level9 mtime0",
+        "uncompressed_sha256": "f3591c3dc8d7aaf9856a94ee3122e14e46bf1de36e590aaf72452c80c1666182",
+        "uncompressed_bytes": 1778032,
+        "roundtrip_verified": true
+      },
+      "attempt_receipt": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-01.json",
+        "sha256": "8f97fe3173d4b037d2e4381575d945cde534808248e0e0e57c2c8a2238f19f33",
+        "bytes": 759
+      }
+    },
+    {
+      "attempt": 2,
+      "exit_code": 1,
+      "source": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-02.lean",
+        "sha256": "ae3d9c8271295f265396e562a5948b827caa226b41e75fa41909ca71d24e8cf3",
+        "bytes": 12250
+      },
+      "complete_raw": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-02.log.gz",
+        "sha256": "9bd9d712bcdef9f9af123618640328241894d0f46775a476f38ab1382558c187",
+        "bytes": 124035,
+        "compression": "gzip level9 mtime0",
+        "uncompressed_sha256": "d8622686e713887dec594df65b0e3cc9c638a0eb20164d857c153727c0b81483",
+        "uncompressed_bytes": 1778893,
+        "roundtrip_verified": true
+      },
+      "attempt_receipt": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-02.json",
+        "sha256": "7d0c02687e3a50f06492b324a14e8ee97fe5907e5809dceb2fdc3e8b42cddaf3",
+        "bytes": 760
+      }
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "source": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-03.lean",
+        "sha256": "2d65b9ca49bacdff3880ce37be209bc1f8e8bb15c925efd1632a9a623c51c72d",
+        "bytes": 21394
+      },
+      "complete_raw": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-03.log.gz",
+        "sha256": "14b42b91a0724646efd99b2c89a8cd6a8dbd0bf2d3bad8d3acf82684b1164ec8",
+        "bytes": 124058,
+        "compression": "gzip level9 mtime0",
+        "uncompressed_sha256": "17e5888fab76d4bea7ceee71ab81304ceab2c211ffea0806c720f1cc860aac92",
+        "uncompressed_bytes": 1779127,
+        "roundtrip_verified": true
+      },
+      "attempt_receipt": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-03.json",
+        "sha256": "a7ad65e9c4fb16e77cf4e59b75c5d63c1772b84a08a9e23875dbc6be762657e3",
+        "bytes": 760
+      }
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "source": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-04.lean",
+        "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+        "bytes": 25362
+      },
+      "complete_raw": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-04.log.gz",
+        "sha256": "34af48957cc1db1238c00bebea770bbefac2b92c98c352fed8c6198d0808cc0b",
+        "bytes": 124250,
+        "compression": "gzip level9 mtime0",
+        "uncompressed_sha256": "d1586c27a24a7fc06683ec0041fc55ad25af40272916268263a8c3965315f1a4",
+        "uncompressed_bytes": 1781114,
+        "roundtrip_verified": true
+      },
+      "attempt_receipt": {
+        "path": "META/spectrum-broadcast-information-loss-2026-10-25/attempts/build-04.json",
+        "sha256": "d9c4ef12bf0e9579a1d965c91f7563108b06410cba797c4fd441177c53c941f0",
+        "bytes": 760
+      }
+    }
+  ],
+  "private_originals": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-information-loss-2026-10-25",
+  "limitations": "Complete inherited warnings/admissions/native compiler PANIC replay retained; targeted incremental cache validation, not clean replay or integration."
+}

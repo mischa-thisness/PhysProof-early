@@ -1,0 +1,23 @@
+{
+  "source_sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+  "reviewer": "Codex quantum information loss worker",
+  "findings_retained": true,
+  "findings": [
+    {
+      "name": "local_conditions_miss_global_coherence",
+      "strength": "weak",
+      "disposition": "Retain advisory: simultaneous actual-state control facts; no assertion of independence of conjuncts. Information loss intentionally uses mutual information. Actual marginal/state computations and contrasting controls supply mathematical substance."
+    },
+    {
+      "name": "mixed_records_zero_loss_control",
+      "strength": "weak",
+      "disposition": "Retain advisory: simultaneous actual-state control facts; no assertion of independence of conjuncts. Information loss intentionally uses mutual information. Actual marginal/state computations and contrasting controls supply mathematical substance."
+    },
+    {
+      "name": "inactive_zero_loss_control",
+      "strength": "weak",
+      "disposition": "Retain advisory: simultaneous actual-state control facts; no assertion of independence of conjuncts. Information loss intentionally uses mutual information. Actual marginal/state computations and contrasting controls supply mathematical substance."
+    }
+  ],
+  "other_scans": "Eight with zero findings; all 49 new declarations and two SSA exports strictly guarded separately."
+}

@@ -1,0 +1,29 @@
+# Actual SU(4) exterior-square surjectivity and Spin(6) identification
+
+The two additive leaves prove that the previously constructed exterior-square homomorphism from native SU(4) onto SO(6) is surjective. The existing pointed faithful Spin lift is then a group equivalence and, with the same underlying map, a homeomorphism SU(4) to Spin(6). No original GUT map, statement, commuting-square axiom, or opaque interface is changed.
+
+## Ownership and dependency
+
+Worker: Codex SU4 surjectivity worker, assigned session 1015. Task and branch: `special-unitary-exterior-square-surjective-2026-10-25` and `codex/special-unitary-exterior-square-surjective-2026-10-25`. Exact predecessor: `3109bfcd26056d609789821aed9f43b909fa325a`, the accepted actual Pati–Salam construction, whose ancestors include the reviewed exterior-square action, exact kernel, and pointed Spin6 lift. The root integrator explicitly assigned this dependency. Only the two new Algebra/LieGroup leaves and matching META directory were claimed before writes. One ordinary isolated worktree was used after absence and ownership checks, because app-managed creation was unavailable and the coordinator explicitly authorized this fallback. No duplicate managed request was made. The private reflink cache has distinct inodes from its predecessor. All 2294 preexisting tracked Lean files and the four build/configuration files remain unchanged.
+
+## Mathematical construction
+
+`SpecialOrthogonalGivensGeneration.lean` exposes coordinate-plane generation without modifying the existing private elimination proof. Induction on the dimension first corrects the first-column sign, then eliminates each remaining entry using an actual Givens rotation. Each correction belongs to the chosen subgroup, earlier eliminated coordinates remain zero, and the residual lower block is an actual special-orthogonal matrix. The lower-dimensional induction hypothesis is transported through an explicit block homomorphism. Neither connectedness nor normality is assumed. SO(0), SO(1), SO(2), and a nonidentity SO(6) quarter-turn provide controls. The complete 416-line helper and its raw final attempt 04 were independently reviewed PASS by physics_analytic before the main construction.
+
+`SpecialUnitaryExteriorSquareSurjective.lean` gives fifteen explicit skew-Hermitian 4-by-4 complex matrices J, one for each unordered pair of real axes in the existing interleaved exterior-square coordinates. Lean checks J-adjoint = -J and J squared = -I. For arbitrary real c,s, it proves that the pencil cI+sJ is unitary up to the factor c squared plus s squared and has determinant (c squared plus s squared) squared. Its entire six-coordinate exterior action is also proved: the selected plane has coefficients c squared minus s squared and 2cs, while the other four axes are scaled by c squared plus s squared. These are universal polynomial identities, not sampled angles or a dimension argument.
+
+Setting c=cos(theta/2), s=sin(theta/2) gives an actual special-unitary preimage with precisely the prescribed Givens action. A finite coverage proof handles all pairs and reversed orientation. The reviewed subgroup-generation helper proves that the range of the existing exterior-square homomorphism is all of SO(6).
+
+For any Spin element, SO surjectivity supplies one source preimage. The already proved two-element Spin fiber consists of that lift and its product with the Clifford sign. The independently earned equality lift(-I4)=-1 reaches the second point. Combined with the previously proved injectivity, this yields the group equivalence. Native SU(4) compactness, continuity of the same lift, and the Hausdorff Spin target yield the homeomorphism.
+
+Controls include the identity at zero angle, -I4 and the nonidentity Clifford sign after a full vector turn, nonidentity at every plane quarter-turn, the actual iI4 action as -I6, and exclusion of a single orientation-reversing reflection. Both equivalence round trips are instantiated inline.
+
+## Validation and provenance
+
+The final targeted wrapper build is attempt 11: 8312 jobs, exit zero. There are 34 active strict export guards and 11 complete printed closures, all containing only propext, Classical.choice and Quot.sound. Both new leaves have zero own warnings or errors. The raw log retains 502 inherited warnings; PANIC count is zero. The receipt separately lists any inherited admission warnings. No whole-import-environment axiom-free or clean rebuild claim is made.
+
+The finite polynomial proof was factored into fifteen fixed-plane declarations so each retains all six coordinates within a bounded local elaboration budget. The public assembled theorem keeps the original full strength. Failed attempts are retained, including scalar-entry simplification failures, the oversized combined certificate, and final normalization fixes. Source snapshots and compressed byte-preserving raw logs for every attempt are tracked under this META directory, with original external files retained as well. The receipt binds both final sources, the complete PhysProof import inputs, compiled artifacts, baseline, strict closures, and eight scoped advisory scans.
+
+All runs set LEAN_NUM_THREADS=2, but observation during attempt 08 showed that this environment variable alone did not cap this toolchain's internal worker pool. Every thread of that running owned process was immediately restricted to CPUs 20–21; subsequent runners inherit the same two-CPU affinity before invoking the unchanged build wrapper. The final attempt records that affinity explicitly. This is a CPU concurrency limit, not a claim that only two operating-system threads exist. Full details are retained in resource-observation.json.
+
+This is private incremental targeted validation. The root integrator owns fixed acceptance, combined full validation, canonical lifecycle, integration and publication. No old axiom is removed by this package.

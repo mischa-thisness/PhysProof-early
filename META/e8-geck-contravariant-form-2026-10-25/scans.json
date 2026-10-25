@@ -1,0 +1,62 @@
+{
+  "at": "2026-10-25T21:39:08.697265+00:00",
+  "source_sha256": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "result": {
+        "generated": "2026-10-25T21:39:08.570090+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 38,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      },
+      "exit_code": 0
+    },
+    {
+      "scanner": "axiom-discharge",
+      "result": {
+        "generated": "2026-10-25T21:39:08.612291+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      },
+      "exit_code": 0
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "result": {
+        "generated": "2026-10-25T21:39:08.650891+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      },
+      "exit_code": 0
+    },
+    {
+      "scanner": "unused-hypothesis",
+      "result": {
+        "generated": "2026-10-25T21:39:08.692211+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      },
+      "exit_code": 0
+    }
+  ],
+  "scope": "Only the new leaf; static checks supplement source review and Lean."
+}

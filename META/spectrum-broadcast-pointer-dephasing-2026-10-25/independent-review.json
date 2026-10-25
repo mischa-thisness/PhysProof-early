@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex analytic proof worker /root/physics_analytic",
+  "reviewed_at": "2026-10-25T22:41:56.100896+00:00",
+  "outcome": "PASS",
+  "source_path": "/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+  "source_sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+  "source_lines": 580,
+  "validation_path": "/home/mischa/.codex/worktrees/spectrum-broadcast-pointer-dephasing/PhysProof/META/spectrum-broadcast-pointer-dephasing-2026-10-25/validation.json",
+  "validation_sha256": "8cd7a8165dca63f41930a0d64d489bf0e0c7a5fc1df4bdfac3b358eb93c43955",
+  "raw_path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-pointer-dephasing-2026-10-25/build-12.log",
+  "raw_sha256": "f6adc9df9d6b68c41090acf81140319be0515f87366589e918583c1293fb6b38",
+  "base_commit": "967b21c90888b6380adfce683547f75cde30e185",
+  "checks": {
+    "baseline_total": 2292,
+    "baseline_lean": 2288,
+    "baseline_configs": 4,
+    "baseline_matches_exact_base_git_blobs": true,
+    "artifacts": 8,
+    "evidence": 9,
+    "packages": 10,
+    "attempts": 12,
+    "guard_count": 57,
+    "printed_closures": 10,
+    "advisory_scans": 9
+  },
+  "read_scope": [
+    "Entire 580-line frozen source, all definitions/proofs/controls/guards",
+    "Actual projective Luders CPTP normalization and Born measurement APIs, principal-block positivity and zero-trace facts",
+    "Hermitian kernel-sum/conjugation and finite CFC commutation APIs",
+    "Support-sensitive Umegaki definition, relative-inner nonnegativity/zero criterion, existing trace-distance square-root bound",
+    "Attaining Helstrom projection and positive-part trace identity; no admitted generic matrix trace-norm triangle used",
+    "Actual fixed-pointer SBS definition, local-information saturation, product-of-marginals reference, full conditional-correlation criterion and concrete parity/mixed/inactive controls",
+    "Frozen validation/report/scans; full own final raw output, inherited admission and PANIC diagnostics; all pinned evidence and attempts"
+  ],
+  "mathematical_findings": [
+    "The coordinate projections are actual self-adjoint idempotents summing to identity; their Kraus channel is CPTP and its Born distribution agrees with principal-block trace.",
+    "Conditional states use a positive trace-normalized principal block on every active label. Zero probability forces the entire PSD block to vanish; the actual marginal is a normalized inactive fallback, and replacing that fallback leaves weighted reconstruction unchanged.",
+    "The positive conjugate sum earns ker(dephase rho) <= ker(rho). For arbitrary block-preserving B, cyclic trace preserves its pairing; commuting CFC applies to the dephased logarithm even at zero eigenvalues. Thus the genuine support-sensitive Umegaki entropy is exactly the natural-log entropy gain, with no hidden finite-support assumption.",
+    "Relative-inner positivity and its equality criterion give nonnegative gap and gap zero iff the actual channel fixes the state. The trace-distance bound has coefficient one, consistently labelled non-sharp, with half trace norm.",
+    "The direct triangle proof chooses the attaining Helstrom effect for rho-tau and bounds its two summands separately. It avoids the admitted generic matrix trace-norm optimization theorem.",
+    "The exact arbitrary-state SBS iff uses the reconstructed dephased cq state and actual Born probabilities. The two-error approximation constructs the actual product-of-marginals SBS reference under exact local saturation and adds the independently earned coherence and conditional-correlation errors.",
+    "The coherent 16-dimensional pure state has amplitudes 3/5 and 4/5, actual prior 9/25 and 16/25, actual SBS dephased state, entropy gain binEntropy(9/25)>0, strictly subunit square-root bound and actual commutator entry 84/625. Exact trace distance 12/25 is not asserted.",
+    "Parity has zero coherence cost but positive full conditional correlation and no SBS. Three mixed orthogonal records are actual fixed-point SBS. An inactive entangled record has an actual zero principal block and overlapping local supports, so no unused-record restriction has been smuggled in.",
+    "Local-information saturation concerns actual dephased cq marginals, not preserved original marginal information. The pointer basis is fixed, not optimized discord. Exactly three finite fragments are used for the SBS endpoints. Original opaque QD axioms/interfaces remain unchanged."
+  ],
+  "verified_input_sha256": {
+    "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d",
+    "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Order.lean": "0ee66c83ef35d9e2faed096cccddd8774e593bcaeae44d63b6f737136b87e503",
+    ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/CFC.lean": "0c8401cbc9bbf15304e0d09510a2b1dbb2ebd6e18368aa5bf3037028af48a870",
+    ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean": "5e590e42d5be961c1ae67862550b9960d0006d5e926985da4e7e4d1f7ef851b9"
+  },
+  "verified_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.ilean": "2207a1f36fef65c253f9b60b401a29fb1c225cb5b75016bce696abb5d4c8b36b",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.ilean.hash": "354a8f17e90bac729699b52f76da010655dbf680eaa6b57df29d10ff4f40a1c8",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.olean": "1c1d61a6f73ea3539bb4e209a495aead67db7cf17ee044159ca4e0d54ab89efc",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.olean.hash": "c100bc408b2eee1a4f7fd4a94c5befb852d39a2a20e0b27a1a1220a91c7f726b",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.trace": "28afb29bf739c7da428b39ac0b4cea014ffca052fa1c72d35a8f5e0cd92e50bf",
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.c": "4bf22fcefc582ac95ac83633093fd8f89abe8ee6fb582f1c7ea58954b931c880",
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.c.hash": "6e5508e518ab1b1b7c890d97b88e997ec8e422f6401963e977d35b2bd2890595",
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.setup.json": "54c71450e272f533e39521a36bc61c3dae5f3dac88fa9f69b3f976d38f7a1cd2"
+  },
+  "verified_evidence_sha256": {
+    "cache.json": "c235226cff83b487903b7a8df03322ec13040fe57c94761bf6e87460a60bd7a5",
+    "claim.json": "681b265e8dcff8289037ebc06210299cb33659c9221a5fa49cd30cb2000fb34a",
+    "honesty.json": "13365e9e51f946a8767c310a6f548f979ffaf03596a0981e180d094469571d93",
+    "imported-diagnostics.json": "58919846a3e87667069230f4349fb3bd7b35dfa26125ef8fda843631afc58c74",
+    "outcome.json": "b70c1d82dff29eadbffb0a1302dd0a04403388133e40c6786cfd65c206cb5cb9",
+    "preserved-sources.json": "24e6b5bdd2ba0754cb76d6685e733b6f12fa16a37d9bd0fbd60bedf96519b063",
+    "report.md": "67ef6505479012fbbd1ba679ba289961e4240d4877e0b0707e122cf4e5f5c3a9",
+    "setup.json": "9f397213a302e2a431c965759185ec4d3f7ac245f84bf6d9f613b9dc8a3b7e5b",
+    "validation-output.txt": "36004246976dedbe46c705547b0f15a87c2c29071c29c443e6ed7825c8ce12f4"
+  },
+  "verified_attempt_hashes": [
+    {
+      "attempt": 1,
+      "source_sha256": "14c96a5a7b254bb8bab543d5dfce91790ed7d4c8da752375009e04a83082a60e",
+      "raw_sha256": "e8aaac0d0145a6cdc59bc33d50920e97993b491ab6d9d5eddffafa5ee2e90d6e",
+      "attempt_receipt_sha256": "5119082ea992eaf964429bfb88c6f014367b50a376aa65b96213ef51ce809625",
+      "exit_code": 1
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "cf7efcf8d7282569e08442b4c7dba53dfcfc83fa065f3b78e0f96e171facd1ac",
+      "raw_sha256": "084742b59a603196ae84a63461868ebb6175f66ad7036d893e7116c15a1d0d4d",
+      "attempt_receipt_sha256": "7574154e52f86c5778b0a1b16147052bfadbfac1cc4d882f260b37f8e64a7cac",
+      "exit_code": 1
+    },
+    {
+      "attempt": 3,
+      "source_sha256": "055c83242bac9fbb5486c4e5ebc9bd650838a0fdb989089c9e6a240924a27711",
+      "raw_sha256": "0d710424cf5095fc84bbef0b7638ec93ea2b89e7d731fcceaabbf2609651cf9e",
+      "attempt_receipt_sha256": "d06b2193b2a918ed7a70d5a630ac5721c1f2dd7ad03482d0a9da56aeba570ceb",
+      "exit_code": 1
+    },
+    {
+      "attempt": 4,
+      "source_sha256": "e207099e1543b9e3d417555500ce7eecd2d48350e1bbf98f9bbca90fcfc251d6",
+      "raw_sha256": "a70665044723ec55e12553d3fcba531398eb63d6888279321767d043cda821bc",
+      "attempt_receipt_sha256": "cd26cad106526db941ead1df06a45875f7792c165cb7621b2540464933b88cdc",
+      "exit_code": 1
+    },
+    {
+      "attempt": 5,
+      "source_sha256": "abf558875e59cdbec5514d7f2c3be8673be3bdedc29829ace82dfbff85ec6aab",
+      "raw_sha256": "12ec8a1606b6d0decce18b4ebbb177ad40d9fc122edfa679c6826a79e36fc92e",
+      "attempt_receipt_sha256": "be98fc5d8ea1bf9ce8407a7c70fc294884ab4c163f5f172464c0a3fd9f2717f2",
+      "exit_code": 1
+    },
+    {
+      "attempt": 6,
+      "source_sha256": "79fb7d0a75dfe636a99dc1c751688017e943ae0050edc7534a15316efbcc9ca9",
+      "raw_sha256": "bf99bb1567032460b69f1075ca2229cc8b8a06ae1efe0b13e431052492b02d41",
+      "attempt_receipt_sha256": "9aeb3d8bc1b92deeeab4e66a0cd63b8735d66bebc2eae026073f583e8caf2f05",
+      "exit_code": 0
+    },
+    {
+      "attempt": 7,
+      "source_sha256": "48506184dffc5bff45712b7f17f5099c91f44a748d5e4c851261f1aa16dbc498",
+      "raw_sha256": "1131195af0d342c6a381c80b82753c20c5cf9c9986b41aebfe4ff7113d18586d",
+      "attempt_receipt_sha256": "c7eec97c8d99398c4f4848de2caa0865ec4876c5f513adf60cb6140aa83d1e57",
+      "exit_code": 1
+    },
+    {
+      "attempt": 8,
+      "source_sha256": "0db50a815fc9f77e30e3448e8ccc3d8341fa939f075210c4c2f843ac100a8562",
+      "raw_sha256": "ad6f9b7d8a1645f35cb2406f49801ae095b98e5ee9e344af930059cc8fd37cfa",
+      "attempt_receipt_sha256": "d397bd65bc7f4f9dbe5bb0b1c0538395917a3997b44f12acca06777c4b85ed1f",
+      "exit_code": 1
+    },
+    {
+      "attempt": 9,
+      "source_sha256": "971504ce66c71bf685632c5db0bc3d525fb3c2f1133c552dd7981158fa59ab18",
+      "raw_sha256": "890f4e550f43e3e62ca5f5378a9666ee0f8c780fd74e1c45310fc2abb1f1737b",
+      "attempt_receipt_sha256": "e968ecbe649c21e97c1f650f230ded7a12c1da41c3aa9fdf0f43df6400c6b70c",
+      "exit_code": 1
+    },
+    {
+      "attempt": 10,
+      "source_sha256": "88a11f46f42638c476fcc0e72dbe6f6c5c3dec0c9b1bd338244de9d5e960caa8",
+      "raw_sha256": "4827d4acced2e98cf11617194d7d3889639ec03f18410184946b22ba4fe5cf7c",
+      "attempt_receipt_sha256": "fa9f3bfcb1cbdc06e7f1e71557dbaeece86e227aaed760b2474890bf2a4c8f39",
+      "exit_code": 1
+    },
+    {
+      "attempt": 11,
+      "source_sha256": "b7470495e5a5331d5c870aff9039627455c6d95b8a99fb6bfd95e1e12daf5f24",
+      "raw_sha256": "fb270d040f47199039d40651b3cd3380f6b69ab90159f9bdb2976ef151bce8c5",
+      "attempt_receipt_sha256": "78057dd19be24fc2b8a43de48d80622b227898850d6883e1905acad1fb09a2ee",
+      "exit_code": 1
+    },
+    {
+      "attempt": 12,
+      "source_sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+      "raw_sha256": "f6adc9df9d6b68c41090acf81140319be0515f87366589e918583c1293fb6b38",
+      "attempt_receipt_sha256": "78086112f4c856a7124b59ddaad42f6a18c4634a3b3d98fbb84e607ca72c5c0c",
+      "exit_code": 0
+    }
+  ],
+  "baseline_manifest_sha256": "43b6fe79464f4b0e3d4a8a0b46ecaf00996282be7f2afdf36c17073a141c45aa",
+  "diagnostics": {
+    "own_warnings": 0,
+    "own_errors": 0,
+    "own_panic": 0,
+    "inherited_warnings": 99,
+    "inherited_sorry_warnings": 19,
+    "inherited_panic_headers": 5,
+    "cached_cptp_message_byte_identical": true,
+    "cached_cptp_trace_sha256": "f7a34fbc28a5fdc4ff8b7a245baca4b1b624922a3872c3849a810d9b06ae279f"
+  },
+  "advisory_scans": "Eight ordinary scoped scans plus the conclusion-defeq-axiom check: no findings. Strict declaration closure checks, source review and concrete controls remain the substantive evidence.",
+  "resource_review": "All twelve attempts use taskset CPUs18,19 before the wrapper. A local maxHeartbeats800000 allowance only for the 256-entry coherent reconstruction; no validation or kernel-checking suppression.",
+  "requested_changes": [],
+  "blockers": [],
+  "limitations": [
+    "Independent read-only mathematical/source/API/evidence review; no writes or builds in reviewed worktree.",
+    "Private incremental targeted build, not independent clean replay. Inherited compiler diagnostics prevent describing the whole replay as clean.",
+    "2292 baseline files comprise 2288 preexisting Lean sources and four configuration/build files; every file was also checked against the exact predecessor Git blob.",
+    "No axiom retirement, canonical integration, deployment or public readback claim."
+  ]
+}
