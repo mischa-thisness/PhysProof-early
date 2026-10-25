@@ -907,6 +907,8 @@ import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw
 import PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected
 import PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift
 import PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance
+import PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
