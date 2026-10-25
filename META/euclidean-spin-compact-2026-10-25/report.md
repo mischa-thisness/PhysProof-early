@@ -1,0 +1,39 @@
+# Compactness of actual Euclidean Spin groups
+
+`spin_bounded_even_unit_word` proves that every element of the existing Euclidean `Spin n` has an actual normalized even Clifford word of length at most `n + 2`. `isCompact_spinCarrier` proves that the actual carrier is compact in the already defined real module topology on Clifford coefficients. `spinCompactSpace` transfers this to the existing Spin subtype topology. No original statement, source file, topology or norm is replaced, and this new leaf retires no axiom declaration by itself.
+
+The final 239-line source passed the targeted wrapper build: 8,281 jobs, new leaf 12 seconds, eleven standard-only axiom guards. Three actual axiom prints—for the bounded-word theorem, compact carrier and compactness instance—contain exactly `propext`, `Classical.choice` and `Quot.sound`. There are no leaf warnings or compiler panics; 184 inherited dependency warnings are recorded separately. Source SHA-256: `2b58162e8e07af6b981611819ebc1c37e7a4f633470be52223e09b801d84e624`. This is local targeted validation using private reused dependency artifacts. It is not an independent clean kernel replay, integration or publication.
+
+## Quantitative construction
+
+The existing quantitative Cartan–Dieudonné theorem factors the actual SO image of a Spin element into an even list of nonzero reflection normals, of length at most n. The new `exists_normalized_reflection_word` helper retains the explicit normalized Clifford word while constructing its genuine Spin lift. Its pair induction proves both the word equality and the exact reflection action. Normalizing each nonzero Euclidean normal earns quadratic value one without changing its reflection.
+
+If g is the given Spin element and h this normalized lift, their equal vector actions put g*h⁻¹ in the already proved kernel. In positive dimension that kernel consists of one and the actual `minusOne i`. Thus g equals h or `minusOne i * h`. The latter is represented by prefixing the genuine unit-vector pair `[axis i, -axis i]`; its Clifford product is proved to equal minus one. The list remains even and acquires at most two extra factors. Dimension zero is handled separately by the earned theorem that every Spin(0) element is one, represented by the empty word. No nonexistent coordinate or minus-one element is used there.
+
+The bound is a conclusion of the actual reflection and kernel constructions, not an extra bounded-factorization premise. The helper preserves the existing predecessor theorems instead of changing their signatures to retain more information.
+
+## Compact images in the existing topology
+
+`UnitVector n` is the genuine unit sphere in Euclidean n-space. For each even k at most n+2, `unitVectorWord` maps a k-tuple of these unit vectors to their ordered Clifford product. Its continuity uses the existing continuous map from Euclidean vectors to coordinate functions, the continuous linear Clifford embedding, and continuous multiplication in the existing topological ring. No ambient Clifford norm instance is introduced.
+
+The unit sphere is compact by finite-dimensional Euclidean properness. Each finite product of spheres is compact, so each continuous word range is compact. `spinCarrier_eq_boundedWordRanges` proves equality of the actual Spin carrier with the finite union indexed by even k in `Fin (n+3)`. The forward direction uses the newly proved length bound; the reverse direction uses actual membership of every even unit-vector word. Finite-union compactness and the existing subtype compactness equivalence then prove the result.
+
+This does not infer compactness from a compact SO image and finite fibers. It constructs the compact parameter spaces and continuous maps that cover every actual Spin element. It does not assume or construct a continuous section of the SO homomorphism.
+
+## Controls and boundaries
+
+The dimension-zero empty-word control remains valid even though its unit sphere is empty: the zero-length function space has its unique empty tuple. Spin(1) retains its two distinct actual elements and the explicit two-vector representation of minus one. A Spin(2) half-turn has a bounded word and a nonidentity SO image. The odd single-axis Clifford word is proved absent from the entire finite compact cover. Inline examples synthesize compactness for the actual Spin(0), Spin(1) and Spin(10) carriers.
+
+These controls prevent a singleton or constant-action substitute and preserve the parity boundary. They do not claim connectedness of Spin(1), which has two distinct points in a Hausdorff topology. Suitable-dimensional connectedness, a covering theorem, and Spin(10) simplicity remain separate proofs. The original compact-simple instance axiom and protected SOConnectivity and Spin10Model files are unchanged.
+
+## Ownership, attempts and validation scope
+
+Task `euclidean-spin-compact-2026-10-25` is explicitly assigned session 1015 and depends on `euclidean-spin-action-kernel-2026-10-23`, exact reviewed base `3081ca3d3654130a9de42110c48c7c6fa393c3fe`. The coordinator authorized this dependent base. The managed worktree is `/home/mischa/.codex/worktrees/euclidean-spin-compact/PhysProof`, branch `codex/euclidean-spin-compact-2026-10-25`. A fresh live-seat and registry inspection preceded the successful atomic claim of only this new source leaf and its META directory. The live dashboard lookup was unavailable in the seat inventory; it is not evidence of remote freshness. The new work remains outside the coordinator's frozen 951-module canonical release, and the task is not relabeled to session 1016.
+
+Every compile used `bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.EuclideanSpinCompact`, explicit worker identity, two Lean threads and `LAKE_NO_EMIT=1`. The writable `.lake` is a private reflink of the fixed action-kernel cache; resolved paths and distinct inode checks are recorded. Ten original/protected source files were checked byte-for-byte against the exact base. The eighteen-module PhysProof import closure contains no explicit axiom declarations and excludes SOConnectivity and Spin10Model.
+
+Build 01 failed. The normalized reflection-word helper and finite-union proof elaborated, but two list-membership proof terms were incorrect and continuity attempted to synthesize an unavailable `IsModuleTopology` instance for Euclidean `Vec`. Failed guard output correctly reported `sorryAx` introduced by elaboration failure. Build 02 repaired the membership terms and composed the existing `PiLp.continuous_ofLp` map with the continuous Clifford embedding. It passed the unchanged mathematical statements and all guards. No compiler/kernel limits or linter suppressions were changed. Both exact source snapshots and complete logs are retained privately with hashes; the relevant diagnostics are committed here.
+
+Eight scoped honesty scanners reported zero findings on a private exact-source copy. Their source scope is one file: imported binder definitions and the repository witness registry are not included. The orphan-premise scanner explicitly reports skipped external heads and the `UnitVector` data alias. The guards separately check actual theorem dependency closure. These are scoped checks, not an exhaustive semantic audit of all imported mathematics.
+
+Authored reflection: the algebraic two-element ambiguity becomes a finite-word correction, which makes the topology constructive enough for compactness. In plain language, every Spin element can be described by a uniformly bounded number of unit directions; those directions range over compact spheres and their Clifford product varies continuously. The bound is the missing ingredient that turns arbitrary finite words into a compact parameterization. Confidence in that explanation: 98/100. Integration, the combined full build and publication remain with the named integrator.

@@ -1,0 +1,73 @@
+✖ [8281/8281] Building PhysProof.Algebra.LieGroup.EuclideanSpinCompact (19s)
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:106:29: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  v = -axis i ∨ v ∈ []
+
+case neg.inr.refine_1.inl.inr
+n : ℕ
+g : Spin n
+hn : ¬n = 0
+hnpos : 0 < n
+i : Fin n := ⟨0, hnpos⟩
+l : List (Vec n)
+hl : ∀ v ∈ l, v ≠ 0
+hlen : l.length ≤ n
+he : Even l.length
+hA : ↑((toSpecialOrthogonal n) g) = (List.map reflectionMatrix l).prod
+h : Spin n
+hword : ↑h = vectorWord (List.map (fun v ↦ (unitNormal v).ofLp) l)
+hh : ∀ (x : Fin n → ℝ), ((vectorAction n) h) x = (List.map reflectionMatrix l).prod.mulVec x
+t : List ((i : Fin n) → (fun x ↦ ℝ) i) := List.map (fun v ↦ (unitNormal v).ofLp) l
+ht : ∀ v ∈ t, (quadraticForm n) v = 1
+hte : Even t.length
+htl : t.length ≤ n
+ha : (vectorAction n) g = (vectorAction n) h
+hk : g * h⁻¹ ∈ (vectorAction n).ker
+hm : g * h⁻¹ = minusOne i
+hg : g = minusOne i * h
+v : Fin n → ℝ
+hv : v ∈ [axis i, -axis i] ++ t
+h✝ : v = -axis i ∨ v ∈ []
+⊢ (quadraticForm n) v = 1
+warning: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:105:34: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_cons,̵ ̵L̵i̵s̵t̵.̵m̵e̵m̵_̵s̵i̵n̵g̵l̵e̵t̵o̵n̵] at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:136:5: failed to synthesize instance of type class
+  IsModuleTopology ℝ (Vec n)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:139:2: Type mismatch: After simplification, term
+  hp
+ has type
+  Continuous fun a ↦ (List.ofFn fun i ↦ (ι (quadraticForm n)) ((WithLp.addEquiv 2 (Fin n → ℝ)).toFun ↑(a i))).prod
+but is expected to have type
+  Continuous unitVectorWord
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:211:58: invalid `▸` notation, argument
+  hv
+has type
+  v ∈ [axis 0]
+equality expected
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:215:0: PhysProof.EuclideanSpin.spin_bounded_even_unit_word {n : ℕ} (g : Spin n) :
+  ∃ l, (∀ v ∈ l, (quadraticForm n) v = 1) ∧ Even l.length ∧ l.length ≤ n + 2 ∧ ↑g = vectorWord l
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:216:0: PhysProof.EuclideanSpin.continuous_unitVectorWord (n k : ℕ) : Continuous unitVectorWord
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:217:0: PhysProof.EuclideanSpin.isCompact_spinCarrier (n : ℕ) : IsCompact ↑(spinGroup (quadraticForm n))
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:224:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spin_bounded_even_unit_word' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:225:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.continuous_unitVectorWord' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:226:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spinCarrier_eq_boundedWordRanges' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:227:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.isCompact_spinCarrier' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:228:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.spinCompactSpace' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:231:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.bounded_word_halfTurn_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:232:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin.odd_axis_not_boundedWordRanges' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:234:0: 'PhysProof.EuclideanSpin.spin_bounded_even_unit_word' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:235:0: 'PhysProof.EuclideanSpin.isCompact_spinCarrier' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean:236:0: 'PhysProof.EuclideanSpin.spinCompactSpace' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Algebra.LieGroup.EuclideanSpinCompact
+error: build failed
