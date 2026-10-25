@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-25T17:38:31.579935+00:00",
+  "reviewer": "Codex root integrator",
+  "task": "special-unitary-spin-lift-2026-10-25",
+  "submitted_head": "95b55fbb8d5efc62c81a9f35ec93e05341f1917e",
+  "base": "6c460319a2b15ebf0fddf8f7cfa59faccee49d5a",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "sha256": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+    "lines": 189
+  },
+  "validation_sha256": "5350d3babfc0cac5dc4ed6117f1bb9800368aa98083f05f775d953fe9de6b47b",
+  "signature": "G",
+  "remote_exact": true,
+  "clean": true,
+  "changed_paths": [
+    "META/special-unitary-spin-lift-2026-10-25/build-01-diagnostics.txt",
+    "META/special-unitary-spin-lift-2026-10-25/build-02-diagnostics.txt",
+    "META/special-unitary-spin-lift-2026-10-25/build-summary.txt",
+    "META/special-unitary-spin-lift-2026-10-25/report.md",
+    "META/special-unitary-spin-lift-2026-10-25/scoped-scans.txt",
+    "META/special-unitary-spin-lift-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean"
+  ],
+  "raw_hash_files_verified": [
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.source",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.console",
+    "/home/mischa/.codex/worktrees/special-unitary-spin-lift/PhysProof/META/special-unitary-spin-lift-2026-10-25/build-02-diagnostics.txt",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-01.source",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-01.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-01.console",
+    "/home/mischa/.codex/worktrees/special-unitary-spin-lift/PhysProof/META/special-unitary-spin-lift-2026-10-25/build-01-diagnostics.txt",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.source",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/build-02.console",
+    "/home/mischa/.codex/worktrees/special-unitary-spin-lift/PhysProof/META/special-unitary-spin-lift-2026-10-25/build-02-diagnostics.txt",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-conditional-form.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-axiom-discharge.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-exfalso-vacuous.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-vacuous.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-construction-tautology.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-degenerate-witness.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-conclusion-defeq-axiom.log",
+    "/home/mischa/projects/PhysProof-worktrees/special-unitary-spin-lift-state/scan-orphan-premise.log"
+  ],
+  "protected_source_hashes_verified": 17,
+  "result": "accept",
+  "semantic_review": [
+    "Unique pointed continuous covering lift uses actual native SU simple and local path connectivity.",
+    "Multiplicativity earned by equality of two continuous lifts over connected SU; faithfulness earned from injective realification.",
+    "All-rank continuous group homomorphism projects exactly to realification and acts by actual Clifford conjugation.",
+    "Rank0 and1 controls are explicit; SU5 phase and halfturn act nontrivially; scalar minus-one remains nonidentity covering kernel and excluded from image."
+  ],
+  "validation": {
+    "jobs": 8307,
+    "guards": 18,
+    "standard_only_prints": 6,
+    "scans": 8,
+    "owned_findings": 0
+  },
+  "limits": "Source-bound local targeted wrapper using private copied dependencies; no original GUT axiom retirement, compatible SM/PS diagram, combined build or publication yet."
+}
