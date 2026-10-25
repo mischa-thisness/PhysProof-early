@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "task": "finite-quantum-holevo-saturation-2026-10-25",
+  "author": "Codex quantum Holevo saturation worker",
+  "session": 1015,
+  "base_commit": "71a9f98e71f5063873c1607ab201412356ed8eec",
+  "base_reason": "Explicit reviewed quantum approximation provides actual support-sensitive Umegaki faithfulness, weighted perfect POVM criterion, fixed-pointer SBS and sqrt(C) trace-distance estimate.",
+  "dependency_tasks": [
+    "spectrum-broadcast-quantum-approximation-2026-10-25"
+  ],
+  "branch": "codex/finite-quantum-holevo-saturation-2026-10-25",
+  "validated_at": "2026-10-25T21:46:44.390783+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+  "source_sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+  "source_git_blob": "0ebefb8c68b5d1875b951240514cc097105d709c",
+  "source_lines": 721,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "matched_donor_config": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "command": "env PHYSPROOF_AGENT='Codex quantum Holevo saturation worker' PHYSPROOF_INVESTIGATION_ID=finite-quantum-holevo-saturation-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 taskset -c 18-19 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation",
+  "build_runner": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/run-build.py",
+  "build_runner_sha256": "1b872d30c479148d0a992582829250a3e8d8a75d77ead2ed7fadb8295e769420",
+  "exit_code": 0,
+  "jobs": 8328,
+  "new_module_seconds": 22.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "inner_diagonal_eq",
+    "diagonal_kernel_le",
+    "diagonal_relative_inner",
+    "entropy_le_diagonal",
+    "entropy_eq_diagonal_iff",
+    "ensembleMean",
+    "ensembleMean_apply",
+    "cq_pointer_marginal",
+    "spectralPrior",
+    "spectralPrior_apply",
+    "spectralPrior_entropy",
+    "weighted_norm",
+    "weighted_outer",
+    "purify_norm",
+    "purify_row_pair",
+    "ensemblePurification",
+    "ensemblePurification_marginal",
+    "gramState",
+    "gramState_entropy",
+    "purify_cross_pair",
+    "purify_column_pair",
+    "gramState_apply",
+    "gramState_same_label",
+    "gramState_diagonal",
+    "flaggedPurification",
+    "flaggedPurification_cq",
+    "flaggedPurification_diagonal",
+    "cq_entropy",
+    "holevoInformation",
+    "cq_mutualInfo_eq_holevo",
+    "cq_mutualInfo_le_pointerEntropy",
+    "gram_entry_norm_sq",
+    "gram_block_norm_sq",
+    "gram_eq_diagonal_iff",
+    "cq_mutualInfo_eq_pointerEntropy_iff",
+    "cq_saturation_iff_perfect_readout",
+    "cq_first_fragment",
+    "cq_second_fragment",
+    "LocalInformationSaturation",
+    "local_saturation_iff_perfect",
+    "quantum_sbs_iff_local_saturation",
+    "saturation_quantum_approximation",
+    "cq_mutualInfo_zero_active",
+    "cq_constant_product",
+    "identical_records_information",
+    "three_mixed_saturation_control",
+    "inactive_saturation_control",
+    "noncommuting_information_control",
+    "identical_active_control",
+    "constant_prior_saturation",
+    "inactive_entanglement_saturation_control",
+    "parity_actual_cq",
+    "parity_saturation_without_sbs",
+    "MState.purify",
+    "MState.purify_spec",
+    "S\u1d65\u2099_of_partial_eq"
+  ],
+  "all_new_declarations_guarded": true,
+  "printed_axioms": {
+    "cq_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_mutualInfo_eq_holevo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_mutualInfo_le_pointerEntropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_mutualInfo_eq_pointerEntropy_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_saturation_iff_perfect_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_first_fragment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "cq_second_fragment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quantum_sbs_iff_local_saturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "saturation_quantum_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_mixed_saturation_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_saturation_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "noncommuting_information_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "identical_active_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "constant_prior_saturation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_entanglement_saturation_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "parity_saturation_without_sbs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-01.log",
+      "log_sha256": "0341f27b30a6c686a7f3da7c3b4d98ad388b41eec384e28959b557e8a78aab65",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-01.lean",
+      "source_sha256": "030d890f8b4bc5dc0ec66f82b9243a527a996a293e9aac0784561288188144bb",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:52:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:49:20: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:49:39: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:49:55: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:66:10: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:55:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:90:4: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:97:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.diagonal_kernel_le'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:103:8: (kernel) unknown constant 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.diagonal_kernel_le'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:112:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.entropy_eq_diagonal_iff' depends on non-standard axiom(s) [PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.entropy_eq_diagonal_iff] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-02.log",
+      "log_sha256": "a135717d222e4ae6542d614077819c39477b9e7a87b1832293005b2746b2d86a",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-02.lean",
+      "source_sha256": "1b12f4b972d574aa5ce48961e1d3b27ce27a9f3eb105221baf66a81a4d603d8c",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:53:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:49:53: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:50:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:50:20: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:71:4: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:82:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:115:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.entropy_eq_diagonal_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-03.log",
+      "log_sha256": "66da7a6e87c92348b9ba49d451ef5ba7a74e8aabeed7780d4b342d5ffaa5f286",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-03.lean",
+      "source_sha256": "f4eda8cc2852c53649b263c9ecf8ca76cedffe2d944aec9cc6e7425b9e6cadde",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:55:2: Tactic `rfl` failed: The left-hand side",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:84:9: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:117:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.entropy_eq_diagonal_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-04.log",
+      "log_sha256": "21638faa65c14232c78c5a6bf09794ae130e39d650a9688f56d56ff1a5afdbdb",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-04.lean",
+      "source_sha256": "5d5fa10b9e534c95a494d7f902e66fb9e5380f49156c3fe528d6321f54a090e5",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:146:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.spectralPrior_apply`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:146:0: `spectralPrior_apply` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:156:6: No goals to be solved",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:149:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.spectralPrior_entropy`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:149:0: `spectralPrior_entropy` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:164:4: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:165:22: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:175:10: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:175:30: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:194:15: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:194:30: Invalid projection: Type of",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:194:47: Invalid projection: Type of",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:194:62: Invalid projection: Type of",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:195:24: Invalid projection: Type of",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:195:41: Invalid projection: Type of",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:195:56: Invalid projection: Type of",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:212:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.gramState_entropy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-05.log",
+      "log_sha256": "7f3fef5341f92922414184eab918b564ec173a648b92d44acf62d1ac04f7d19b",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-05.lean",
+      "source_sha256": "39bf73ae7197ecb25bd1d78436556db1c3476c91b5416cb68f7e3012754e80b4",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:165:4: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:166:22: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:176:10: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:176:30: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:195:23: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:196:10: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:213:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.gramState_entropy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-06.log",
+      "log_sha256": "9e73602af176b1ed0014e5135ff2ade166f83921479320009f1d875ffc9a1f3c",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-06.lean",
+      "source_sha256": "41068e138db7339320146f744ad37e06a524d28e19f701b66634cfc8badde190",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:170:68: No goals to be solved",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:213:56: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:216:42: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:235:29: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:237:10: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:259:4: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:272:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.gramState_diagonal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-07.log",
+      "log_sha256": "909e2f6949df7e8a5600d920bb252b9426136248dd3d5196e291e5844506c028",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-07.lean",
+      "source_sha256": "d75a11da81dbf124a49fc82dca9445b662ebb1da02f0d7f8e026be304cb416d7",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:240:10: This simp argument is unused:"
+      ]
+    },
+    {
+      "build": 8,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-08.log",
+      "log_sha256": "e8935ff062346a216ed89b64432d3314ba38b353de163ddf74809a510798597d",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-08.lean",
+      "source_sha256": "c0ad19f35772dc43424e09aec230be6a95bf2ab4db85f96fa60c15347e05f61f",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:240:10: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:281:53: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:283:22: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:298:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:299:20: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:299:35: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:299:52: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:6: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:321:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:312:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:312:68: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:313:36: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:313:55: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:313:71: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:352:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_entropy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:353:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_le_pointerEntropy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 9,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-09.log",
+      "log_sha256": "75e9a9700166e9bba7b6b7e189351689b61397ba41d20d39abf5d40fb27dc3a0",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-09.lean",
+      "source_sha256": "d8ecc2e141377874263b77018d9cbbcef678b6986cc7bffd6faf2dd00c3f0863",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:240:10: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:299:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:10: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:68: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:36: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:55: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:71: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:320:37: This simp argument is unused:"
+      ]
+    },
+    {
+      "build": 10,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-10.log",
+      "log_sha256": "7e554ca0eeb16742e41de16d8b0f5f8365573c70bf453f8e255e63d1188a7779",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-10.lean",
+      "source_sha256": "ef0e4b7106bd053957f10e73b2c77d89a32e3991040c348c89148cf6900a3e30",
+      "affinity": "Not bounded by taskset; LEAN_NUM_THREADS=2 alone did not establish a compiler thread cap.",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:240:10: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:299:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:10: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:68: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:36: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:55: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:71: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:320:37: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:410:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:459:2: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:463:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.saturation_quantum_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 11,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-11.log",
+      "log_sha256": "f858b32ac40757513acf5c9b80494e5369f8906214619bbe55386710c0dfe980",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-11.lean",
+      "source_sha256": "7408438b0940abb1f274174c3d24a0d4522d6940b978f70287b265d8254ec479",
+      "affinity": "18-19 via taskset",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:240:10: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:299:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:10: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:300:4: 'simp [apply_ite]' is a flexible tactic modifying '\u22a2'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:42: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:318:68: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:36: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:55: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:319:71: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:320:37: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:453:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:471:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:539:43: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:544:70: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:556:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.noncommuting_information_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 12,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-12.log",
+      "log_sha256": "d3a7f0790439a173c540aec4cb32c202924df00dbd4e8a6ec8101e5565f37a70",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-12.lean",
+      "source_sha256": "f4793079c47a0ac8859323d037c9386a3f4e604536e34ecb2f261d7adffba00d",
+      "affinity": "18-19 via taskset",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:440:79: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:453:46: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:575:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:576:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ]
+    },
+    {
+      "build": 13,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-13.log",
+      "log_sha256": "34e639bf5dcec9e9a7bcf2a72c8996e158a2bcae2a6dd64698144b73659f47e7",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-13.lean",
+      "source_sha256": "7756cf8f8204c7b2d4ac31a53cd818a45e4ba01c785bb84b9f0c14d2e7f57493",
+      "affinity": "18-19 via taskset",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:615:44: mod_cast has type",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:697:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.parity_actual_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:698:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.parity_saturation_without_sbs' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 14,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-14.log",
+      "log_sha256": "2fe1e06cab6766f43cdfb229253134ffc5569f237185ac0d20208fecaf7dbef0",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/attempt-sources/build-14.lean",
+      "source_sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+      "affinity": "18-19 via taskset",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "26e984b2597abc905f2ecb9d8e7e60cb88ad17c238c7a46bc0717ebe8f376674",
+  "cache_receipt": "cache.json",
+  "cache_receipt_sha256": "151999756149c20aa01f4806cc044b29975237d5f6c7966d099946ac32d8b173",
+  "all_reused_2289_sources_rechecked": true,
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 425,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8328] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 491,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8328] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 556,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8328] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 626,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8328] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 696,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8328] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/build-14.log",
+    "raw_log_sha256": "2fe1e06cab6766f43cdfb229253134ffc5569f237185ac0d20208fecaf7dbef0",
+    "new_leaf_panic_count": 0,
+    "warning_count": 99,
+    "sorry_diagnostic_count": 19,
+    "clean_dependency_replay": false
+  },
+  "inherited_legacy_definition_boundary": "META/spectrum-broadcast-quantum-criterion-2026-10-25/legacy-relative-entropy-boundary.json",
+  "inherited_legacy_definition_boundary_sha256": "b13e1a27a776da44e9a1e4aef5df69086b4f1e695f3104a74374a4b18ada571c",
+  "independent_review": "independent-review.json",
+  "independent_review_sha256": "f4675e98bcbe8326c0403b84d7fdd513befb9ab32f577a396241206cfeb722f4",
+  "mathematical_scope": {
+    "actual_cq": "Actual finite density matrices, actual mixture mean and actual partial traces; MI equals S(mean)-sum p S(record).",
+    "entropy_bound": "Actual Gram diagonal has spectralPrior weights p_i lambda_ik; support-sensitive entropy gap proves MI<=H(pointer), including singular states.",
+    "saturation": "I(pointer:E)=H(pointer) iff all distinct active actual density operators multiply to zero iff an actual finite POVM attains weighted success1.",
+    "sbs": "For actual cq input in fixed pointer basis, three actual fragment saturations plus full conditional correlation0 iff FixedPointerSBS3.",
+    "approximation": "Saturation earns SBS of actual product-of-marginals reference and T<=sqrt(C), natural logs and half trace norm. Sharp sqrt(C/2) is not claimed.",
+    "inactive": "Zero-weight records unrestricted.",
+    "excluded": "No accessible-information attainment theorem, approximate saturation stability, arbitrary input cq inference, pointer optimization, general infinite dimensions, opaque-interface migration or original axiom retirement."
+  },
+  "controls": {
+    "three_mixed": "Three uniform labels with rank-two singular orthogonal states attain log3 and actual three-fragment SBS.",
+    "noncommuting": "Two fair full-rank mixed states, each determinant3/16, fail to commute and satisfy0<I<log2.",
+    "inactive_overlap": "Zero-prior third state overlaps first while saturation and perfect weighted success persist.",
+    "identical": "Every repeated quantum state has actual cq MI0; fair pointer entropy positive and weighted perfect POVM impossible.",
+    "constant_prior": "For arbitrary conditional states, actual MI=H(pointer)=0 under a deterministic prior.",
+    "inactive_entangled": "Inactive Bell block has positive full correlation and overlapping local support despite saturation and weighted correlation0.",
+    "parity": "Actual jointState has all three local saturations and all conditional pair products, but C=(1/2)log2>0 and no SBS."
+  },
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "Not full-project validation, canonical integration, deployment or public readback.",
+    "Five inherited native CPTP PANIC diagnostics,99 imported warnings and19 sorry diagnostics retained; no own warnings/errors/PANIC.",
+    "Existing qRelativeEnt closure carries sorryAx; separate earned actual Umegaki used with no admitted equality bridge.",
+    "All original sources and45 inherited original-interface files preserved; inherited103-row inventory is not a fresh all-axiom mathematical audit.",
+    "No original or opaque axiom retired; fixed classical pointer and actual cq input remain scope.",
+    "Saturation is chi=H(pointer), distinct from accessible information attaining chi.",
+    "Earlier attempts1-10 had LEAN_NUM_THREADS=2 but no CPU affinity; that environment variable alone was not a verified compiler thread cap. Final attempt14 and attempts11-13 explicitly used taskset18-19.",
+    "Independent reviewer did source/math/static audit, not compiler replay.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker."
+  ],
+  "honesty_review": {
+    "scanner": "conjunct-dependence",
+    "findings": 1,
+    "severity": "weak syntactic advisory",
+    "disposition": "Expected overlap: the log3 one-fragment control is instantiated in the three-fragment mixed-product saturation control. No logical independence of these consequences is advertised. Separate fragment conditions have no all-but-one witness in this one-file scan; evidence gap retained."
+  }
+}

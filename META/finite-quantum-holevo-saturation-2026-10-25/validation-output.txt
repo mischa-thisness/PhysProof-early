@@ -1,0 +1,57 @@
+[8328/8328] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation (22s)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:117:0: PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.ensembleMean.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] [DecidableEq ι] (p : ProbDistribution ι) (ρ : ι → MState d) : MState d
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:189:0: PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.ensemblePurification.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] (p : ProbDistribution ι) (ρ : ι → MState d) : Ket (d × ι × d)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:287:0: PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.flaggedPurification.{u_1, u_2} {d : Type u_1} {ι : Type u_2}
+  [Fintype d] [DecidableEq d] [Fintype ι] [DecidableEq ι] (p : ProbDistribution ι) (ρ : ι → MState d) :
+  Ket ((ι × d) × ι × d)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:705:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:706:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_eq_holevo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:707:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_le_pointerEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:708:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_eq_pointerEntropy_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:709:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_saturation_iff_perfect_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:710:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_first_fragment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:711:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_second_fragment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:712:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.quantum_sbs_iff_local_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:713:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.saturation_quantum_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:714:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.three_mixed_saturation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:715:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.inactive_saturation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:716:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.noncommuting_information_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:717:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.identical_active_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:718:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.constant_prior_saturation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:719:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.inactive_entanglement_saturation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean:720:0: 'PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.parity_saturation_without_sbs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8328 jobs).
