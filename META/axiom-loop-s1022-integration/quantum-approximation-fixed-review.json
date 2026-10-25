@@ -1,0 +1,81 @@
+{
+  "at": "2026-10-25T21:18:53.025960+00:00",
+  "task": "spectrum-broadcast-quantum-approximation-2026-10-25",
+  "reviewed_commit": "71a9f98e71f5063873c1607ab201412356ed8eec",
+  "receipt_sha256": "d698545e276c93b8fb3b5eb7c79d614ce097aa8d6667d4a718c924d2b3e1710f",
+  "receipt_blob": "eeaace0b503d9b66135c649f886d5673a3dc2272",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "root_review": "Targeted read of first475lines and final spectral-TV controls: scalar spectral Hellinger, actual HS vectorization and Helstrom sign, support/log-tensor identities and actual cq effect compression. Consistent with stated nonsharp bound and independent full review.",
+  "peer_review": {
+    "reviewer": "/root/physics_analytic",
+    "result": "PASS",
+    "scope": "All815source lines and supporting spectral/support/logtensor/Helstrom/cq APIs;43attempt/config/evidence hashes,2289baselineLean and45originalinterfaces.",
+    "findings": [
+      "Correct T squared at most D in natural-log half-trace-norm convention; no sharpPinsker claim.",
+      "Actual singular product supports and zero-weight cq blocks treated correctly.",
+      "Noncommuting unequalSchmidt control and spectralTV counterexample mathematically sound, independent of eigenvalue ordering.",
+      "No edits or rebuild requested."
+    ]
+  },
+  "existing_sources_preserved": 2289,
+  "original_interface_files_preserved": 45,
+  "attempts": 17,
+  "failed_attempts": 11,
+  "strict_guards": 54,
+  "printed_closures": {
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_le_relative_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_sq_le_umegaki": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantum_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_quantumProductReference_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_quantitative_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.three_mixed_reference_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.inactive_reference_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_cq_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.spectral_tv_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "raw_diagnostics": {
+    "own": 0,
+    "inherited_warnings": 99,
+    "inherited_sorry_diagnostics": 19,
+    "inherited_cached_CPTP_panic_headers": 5
+  },
+  "decision": "Accept fixed actual quantum approximation and controls for next reviewed candidate. No original axiom retired or weakened."
+}
