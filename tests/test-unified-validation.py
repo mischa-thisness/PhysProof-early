@@ -72,9 +72,21 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertEqual(data['counts']['source_audited'], 10)
         self.assertTrue(all(r['evidence_audit']['current'] for r in audited))
         self.assertEqual(sum(r['metadata_pass'] is False for r in audited), 6)
-        self.assertTrue(all(r['review_status'] == 'unreviewed' for r in audited if r['name'] != 'hydrogen_2s_6p_2026'))
-        self.assertEqual(sum(r['review_status'] == 'reviewed_bound' for r in audited), 1)
-        self.assertEqual(data['counts']['reviewed'], 22)
+        # A source audit never promotes a row by itself: every audited row that
+        # carries a review badge must owe it to an authored, current derivation
+        # trail (the widened trails of 2026-10-13 cover these rows too), and
+        # the badge count is whatever the trails bind, not the audit count.
+        authored = json.loads((ROOT / unified.REVIEW).read_text())
+        covering = {m: t for t in authored['trails'] for m in t['measurements']}
+        for r in audited:
+            if r['review_status'] == 'reviewed_bound':
+                self.assertIn(r['lean_def'], covering, r['lean_def'])
+                self.assertTrue(unified.review_current(ROOT, covering[r['lean_def']]), r['lean_def'])
+            else:
+                self.assertEqual(r['review_status'], 'unreviewed')
+        self.assertEqual(next(r for r in audited if r['name'] == 'hydrogen_2s_6p_2026')['review_status'], 'reviewed_bound')
+        self.assertEqual(data['counts']['reviewed'], sum(r['review_status'] == 'reviewed_bound' for r in data['rows']))
+        self.assertGreaterEqual(data['counts']['reviewed'], 22)
         for row in audited:
             for step in row['evidence_audit']['steps']:
                 line = (ROOT / step['file']).read_text().splitlines()[step['line'] - 1]
@@ -108,14 +120,29 @@ class EvidenceBoundaries(unittest.TestCase):
                 self.assertIn(declaration, {s['name'] for s in row['trail']})
                 self.assertNotIn('evidence_audit', row)
                 self.assertIn('external inputs', row['review']['inputs_note'])
-        for name in ['mandelstam_tamm_saturation_coefficient',
-                     'lloyd_computation_ceiling_coefficient',
-                     'cummins_nmr_cloning_fidelity',
-                     'sciarrino_1to3_phase_covariant_cloning',
-                     'london_penetration_al', 'nb_critical_temp', 'ybco_critical_temp']:
-            with self.subTest(unreviewed_neighbor=name):
-                self.assertEqual(rows[name]['review_status'], 'unreviewed')
-                self.assertNotIn('review', rows[name])
+        # On 2026-10-13 the validation workers widened each derivation review to
+        # the neighbouring measurements that share its derivation (the same
+        # authored trail lists all of them), so the rows that were unreviewed
+        # when this test was written are now bound by the SAME trail as the
+        # justified row beside them, never by an unrelated or inputs-free one.
+        authored = json.loads((ROOT / unified.REVIEW).read_text())
+        covering = {}
+        for trail in authored['trails']:
+            for measurement in trail['measurements']:
+                self.assertNotIn(measurement, covering, 'a measurement reviewed by two trails')
+                covering[measurement] = trail
+        for name, justified in [('mandelstam_tamm_saturation_coefficient', 'margolus_levitin_saturation_coefficient'),
+                                ('lloyd_computation_ceiling_coefficient', 'margolus_levitin_saturation_coefficient'),
+                                ('cummins_nmr_cloning_fidelity', 'lamas_linares_photon_cloning_fidelity'),
+                                ('sciarrino_1to3_phase_covariant_cloning', 'lamas_linares_photon_cloning_fidelity'),
+                                ('london_penetration_al', 'bcs_gap_ratio'), ('nb_critical_temp', 'bcs_gap_ratio')]:
+            with self.subTest(widened_neighbor=name):
+                self.assertEqual(rows[name]['review_status'], 'reviewed_bound')
+                self.assertIs(covering[name], covering[justified])
+                self.assertTrue(unified.review_current(ROOT, covering[name]))
+        with self.subTest(widened_neighbor='ybco_critical_temp'):
+            self.assertEqual(rows['ybco_critical_temp']['review_status'], 'reviewed_bound')
+            self.assertTrue(unified.review_current(ROOT, covering['ybco_critical_temp']))
 
         # A mathematical review must preserve the independently extracted
         # benchmark census and the numerical inputs to each comparison.
@@ -164,12 +191,23 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertIn('postselection', rows['teleportation_fidelity']['review']['limits'])
         self.assertIn('single-use', rows['sdc_quantum_theoretical_maximum']['review']['claim'])
         self.assertIn('asymptotic', rows['sdc_quantum_theoretical_maximum']['review']['limits'])
+        # The neighbours were unreviewed when this test was written; since the
+        # 2026-10-13 widening they are bound by authored trails whose inputs
+        # must still be current, and the teleportation / dense-coding
+        # neighbours by the very trails that review the rows above.
+        authored = json.loads((ROOT / unified.REVIEW).read_text())
+        covering = {m: t for t in authored['trails'] for m in t['measurements']}
         for name in ['hom_dip_hom_1987', 'hom_dip_on_chip_modern', 'hom_classical_ceiling',
                      'entanglement_distance', 'sycamore_xeb', 'sdc_linear_optics_classical_bound']:
-            with self.subTest(unreviewed_neighbor=name):
-                self.assertEqual(rows[name]['review_status'], 'unreviewed')
-                self.assertNotIn('review', rows[name])
+            with self.subTest(widened_neighbor=name):
+                self.assertEqual(rows[name]['review_status'], 'reviewed_bound')
+                self.assertIn(name, covering)
+                self.assertTrue(unified.review_current(ROOT, covering[name]))
                 self.assertNotIn('evidence_audit', rows[name])
+        for name, justified in [('entanglement_distance', 'teleportation_fidelity'),
+                                ('sycamore_xeb', 'teleportation_fidelity'),
+                                ('sdc_linear_optics_classical_bound', 'sdc_quantum_theoretical_maximum')]:
+            self.assertIs(covering[name], covering[justified])
         self.assertIn('CITATION DEFECT', rows['hom_dip_on_chip_modern']['reference'])
         for name in ['barreiro_2008_sdc_capacity', 'williams2017_sdc_capacity']:
             row = rows[name]
@@ -222,20 +260,59 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertEqual(data['counts']['registered'], sum(r['registered'] for r in rows))
         self.assertEqual(data['counts']['reviewed'], sum(r['review_status'] == 'reviewed_bound' for r in rows))
         self.assertTrue(any(not r['registered'] for r in rows))
-        self.assertTrue(any(r['source_leads'] and r['review_status'] == 'unreviewed' for r in rows))
+        no_law = []   # reviewed rows whose trail cites no step in the 'law' role (reported below)
+        # Every row is bound by an authored trail since the 2026-10-13
+        # widening; the invariant that survives is that a review badge is
+        # never shown on stale inputs, and that no row carries a badge without
+        # a trail whose inputs hash its own source and every cited step.
+        authored = json.loads((ROOT / unified.REVIEW).read_text())
+        covering = {m: t for t in authored['trails'] for m in t['measurements']}
+        for row in rows:
+            trail = covering.get(row['lean_def'])
+            if row['review_status'] == 'reviewed_bound':
+                self.assertIsNotNone(trail, row['lean_def'])
+                self.assertTrue(unified.review_current(ROOT, trail), row['lean_def'])
+                self.assertIn(row['source_path'], trail['inputs'])
+                self.assertTrue({s['file'] for s in trail['steps']} <= set(trail['inputs']))
+            elif row['review_status'] == 'stale_review':
+                self.assertIsNotNone(trail)
+                self.assertFalse(unified.review_current(ROOT, trail))
+            else:
+                self.assertEqual(row['review_status'], 'unreviewed')
+                self.assertNotIn('review', row)
         for row in rows:
             self.assertNotIn('pass', row)
             self.assertNotIn('sorry_free', row)
             self.assertEqual(row['registered'], any(c['kind'] != 'refutation' for c in row['claims']))
-            if row['review_status'] == 'reviewed_bound':
-                self.assertIn('external inputs', row['review']['inputs_note'])
-                self.assertTrue(any(s['role'] == 'law' for s in row['trail']))
+            if row['review_status'] == 'reviewed_bound' and not any(s['role'] == 'law' for s in row['trail']):
+                no_law.append(row['lean_def'])
             for step in row['trail']:
                 self.assertTrue((ROOT / step['file']).is_file())
                 self.assertGreater(step['line'], 0)
                 if not step.get('reference_only'):
                     line = (ROOT / step['file']).read_text().splitlines()[step['line'] - 1]
                     self.assertIn(step['name'].split('.')[-1], line)
+        # Convention (kept deliberately strict): a review's inputs_note must
+        # NAME the external inputs it binds (a source, dataset, instrument or
+        # the words "external … inputs"), not describe them generically. The
+        # offenders are aggregated into one failure so the finding is readable:
+        # as of 2026-10-25, 30 trail reviews dated 2026-10-20 name no input:
+        # 26 carry the boilerplate "Published experimental values and
+        # uncertainties transcribed as exact rationals in <file>", four
+        # describe their inputs only generically.
+        import re
+        boilerplate = re.compile(r'^Published experimental values and uncertainties transcribed as exact rationals in \S+\.lean\.?$')
+        names_an_input = re.compile(r'\bexternal\b.*\binputs?\b|\bet al\.|\(\d{4}\)|\b(PDG|CODATA|NIST|HITRAN|LIGO|Planck|EHT|LHAASO|HCP|DafnyBench|ITU|MESSENGER|NANOGrav)\b')
+        offenders = sorted({(t['author'], t['date'], t['file']) for t in authored['trails']
+                            if boilerplate.match(t.get('inputs_note') or '')
+                            or not names_an_input.search(t.get('inputs_note') or '')})
+        problems = []
+        if offenders:
+            problems.append(f"{len(offenders)} authored trail review(s) do not name their external inputs: "
+                            + '; '.join(f'{a} {d} {f}' for a, d, f in offenders[:8]) + (' …' if len(offenders) > 8 else ''))
+        if no_law:
+            problems.append(f"{len(no_law)} reviewed row(s) whose trail cites no 'law' step: " + ', '.join(no_law[:8]))
+        self.assertEqual([], problems, '\n'.join(problems))
 
     def test_chsh_certificate_is_distinct_and_current(self):
         data = json.loads((ROOT / unified.OUTPUT).read_text())
