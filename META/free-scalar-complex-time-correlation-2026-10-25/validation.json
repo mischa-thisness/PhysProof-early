@@ -158,12 +158,13 @@
     "META/free-scalar-complex-time-correlation-2026-10-25/attempts.json": "0747f02d0640111bf38f764049a9b23095f0624b3b9122bdeb2aacb50b1c2163",
     "META/free-scalar-complex-time-correlation-2026-10-25/build-success.log": "5e0dca78811978771d16d54643a216c3620f1ccd54f7f332327ce8de420e9162",
     "META/free-scalar-complex-time-correlation-2026-10-25/failed-diagnostics.log": "6a1e0efce628eed8efffea74c93da4ba9233276f7bedfab0000d736bff54cff9",
-    "META/free-scalar-complex-time-correlation-2026-10-25/next-step.md": "c0c36ce5c4072bd9d06efc611855a89bb9621c9b7a5d6149f52c4bc30ebe2647",
+    "META/free-scalar-complex-time-correlation-2026-10-25/next-step.md": "96bace2c92d86c4ec2ced5fd06f87bb492855515d2b439ac41f41eb904580544",
     "META/free-scalar-complex-time-correlation-2026-10-25/outcome.json": "e4d66743d40452de1782a11836b5546fc2f657f4f963c4830f267bfb914cd46c",
     "META/free-scalar-complex-time-correlation-2026-10-25/peer-review.json": "a72e343d6ee923f6961256e0317483e659e16e13cc3fec1407d248c899b91f26",
     "META/free-scalar-complex-time-correlation-2026-10-25/report.md": "389fe25395f9343cba29dfebfd51674056d3ed400d3f558747fe6e8ab1a5ae64",
     "META/free-scalar-complex-time-correlation-2026-10-25/scans.json": "4ad7fc8a30c52a393023b65064fd431b96dca5e3e4868305f00713f2d1de5ec2",
-    "META/free-scalar-complex-time-correlation-2026-10-25/setup.json": "de4ff317a867ebc6f24a647313379f2e1ef0cb349c0ba46890f6e19c47d208a6"
+    "META/free-scalar-complex-time-correlation-2026-10-25/setup.json": "de4ff317a867ebc6f24a647313379f2e1ef0cb349c0ba46890f6e19c47d208a6",
+    "META/free-scalar-complex-time-correlation-2026-10-25/successor-note-correction.json": "3d1f4f4a105f7894be6be0a0ed86495706f22985aa4c2f9bf22c36927cdf5968"
   },
   "session_record_check": {
     "command": "python3 scripts/session-record.py check --session 1015",
@@ -178,5 +179,6 @@
     "record": "META/free-scalar-complex-time-correlation-2026-10-25/peer-review.json",
     "reviewed_validation_sha256": "6addf3d56727da9edee7a28e95f6bc144ed7bb7985d81becb8ccd153d91404c8",
     "source_unchanged_since_review": true
-  }
+  },
+  "documentation_followup": "successor-note-correction.json records the repository Lorentz-sign correction; source and build unchanged."
 }
