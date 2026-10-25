@@ -1,0 +1,16 @@
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:32:0: @segalOperator : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] → [inst_2 : CompleteSpace h] → h → UnboundedOperator (BoseFockSpace h)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:48:0: @iteratedSegalField : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] → [inst_2 : CompleteSpace h] → h → BoseFockSpace h → ℕ → BoseFockSpace h
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:139:0: @segalAnalyticOrbit : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] →
+      [inst_2 : CompleteSpace h] →
+        (f : h) → (Ψ : BoseFockSpace h) → (N : ℕ) → (∀ (k : ℕ), N ≤ k → ↑Ψ k = 0) → (segalOperator f).AnalyticOrbit Ψ
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:235:0: 'PhysProof.BoseFockSpace.segalAnalyticOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:236:0: 'PhysProof.BoseFockSpace.segalOperator_closure_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:237:0: 'PhysProof.BoseFockSpace.segalOperator_vacuum_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:238:0: 'PhysProof.BoseFockSpace.segalOperator_no_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8287 jobs).
