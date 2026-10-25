@@ -1,0 +1,16 @@
+{
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "recorded_at": "2026-10-25T20:39:46.707357+00:00",
+  "kind": "Documentation-only sign correction from read-only successor audit",
+  "corrects_commit": "bfb29f8dc386b185ee758348dcd72ab2c46640d2",
+  "file": "META/free-scalar-complex-time-correlation-2026-10-25/next-step.md",
+  "finding": "The original successor note inherited an opposite-sign Lorentz-square paraphrase from predecessor prose. Actual Convention and HKTheory.hasMassGap use (-,+,+,+), with spacelike separation lorentzInner >= d^2.",
+  "correct_values": "For temporal difference 10 and squared spatial norm101, Lorentz square is +1; after a temporal shift +1/2 it is -37/4. The naive radius-d coordinate-time-collar inference is still false.",
+  "proof_impact": "None. The Lean source always uses actual definitions, is unchanged at SHA2568d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b, and retains the same passing build and independent source review.",
+  "predecessor_policy": "Historical predecessor records are preserved; no foreign record edited.",
+  "historical_file_sha256": "c0c36ce5c4072bd9d06efc611855a89bb9621c9b7a5d6149f52c4bc30ebe2647",
+  "historical_receipt_sha256": "599691d6ccddd9836fd8227827ee40e1573fe0aaf71dcd807609532352c5173a",
+  "exact_old_statement": "A time collar of radius `d` does not follow merely from a separation with Lorentz square at most `-d\u00b2`: as an elementary real calculation, a time difference 10 and spatial squared norm 101 have square -1, while increasing the time difference by 1/2 gives square 37/4.",
+  "correct_statement": "With the repository convention (-,+,+,+), the hypothesis in HKTheory.hasMassGap is lorentzInner (x-y) (x-y) >= d^2. A time difference10 and spatial squared norm101 have Lorentz square+1. Increasing the time difference by1/2 gives Lorentz square-37/4, so a coordinate-time collar of radius d does not follow from that single separation inequality.",
+  "historical_preservation": "The reviewed next-step.md and validation.json are restored and preserved byte-for-byte at the reviewed bfb29f8 versions. This appended erratum supersedes only the sign paraphrase; the earlier 7b920eca3 metadata correction was not pushed before the preservation instruction arrived."
+}
