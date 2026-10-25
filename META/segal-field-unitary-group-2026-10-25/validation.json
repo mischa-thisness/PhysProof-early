@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-25T16:15:49.628549+00:00",
+  "author": "Codex GPT-6 proof worker /root/triage_physics",
+  "session_id": 1015,
+  "task": "segal-field-unitary-group-2026-10-25",
+  "base_commit": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+  "dependency_task": "segal-field-self-adjoint-2026-10-25",
+  "dependency_reason": "The reviewed exact predecessor supplies the actual self-adjoint Segal closure and its graph/core-extension certificates.",
+  "branch": "codex/segal-field-unitary-group-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-unitary-group-2026-10-25",
+  "module": "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean",
+  "source_sha256": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+  "source_lines": 175,
+  "command": "env PHYSPROOF_AGENT='Codex GPT-6 proof worker' PHYSPROOF_INVESTIGATION_ID=segal-field-unitary-group-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
+  "exit_code": 0,
+  "jobs": 8310,
+  "new_module_time": "15s",
+  "wrapper_seconds": 21.843,
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c"
+  },
+  "raw_log_path": "/home/mischa/.codex/segal-field-unitary-group-attempts/attempt-01.log",
+  "raw_log_sha256": "54f8be1e2a8f7b1eb619afede91946a4754e1fa37d7912db14df12f19c671915",
+  "compact_diagnostics": "META/segal-field-unitary-group-2026-10-25/build-success.log",
+  "pure_kernel_guard_count": 15,
+  "printed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "printed_declarations": [
+    "segalUnitaryGroup",
+    "segalUnitaryGroup_hasDerivAt_core",
+    "segalUnitaryGroup_zero_smearing",
+    "segalUnitaryGroup_moves_vacuum"
+  ],
+  "olean_sha256": "cd70e0e703b6221354a0044e11492ebc1018ba47250bc16ec9ee96939b88cf07",
+  "cache_reuse": "Private writable reflink of .lake from fixed validated SegalFieldSelfAdjoint worktree. Dependencies replayed; only this leaf compiled. Replayed trace paths refer to prior cached compilations; the actual leaf command uses this worktree.",
+  "worktree_creation": {
+    "method": "Normal git worktree fallback, explicitly authorized after app creation failed. Target path and branch confirmed absent before creation.",
+    "failed_app_operation_id": "f6f53939-b76a-40f4-8c00-a8f982aced65",
+    "failed_app_revision": 2,
+    "failed_app_message": "Git ref lookup failed"
+  },
+  "limits": [
+    "Targeted incremental wrapper check, not full-project integration or independent kernel replay.",
+    "No finiteParticle preservation by exponentials, strong commutation, Weyl relation, local net or generic reconstruction theorem is claimed.",
+    "No existing axiom retired. Protected ScalarField, HaagKastler and all predecessors unchanged."
+  ],
+  "warnings": [
+    "No new-leaf warnings, admissions, axioms or elaboration options. Imported modules have preexisting warnings."
+  ]
+}
