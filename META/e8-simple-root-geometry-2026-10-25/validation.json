@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-25T18:59:30.186178+00:00",
+  "task": "e8-simple-root-geometry-2026-10-25",
+  "author": "Codex E8 simple-root construction",
+  "session": 1020,
+  "base": "d7631ae515f062a2bb3857de32f59159d7fdc0c0",
+  "source": "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+  "source_sha256": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+  "source_lines": 178,
+  "jobs": 2014,
+  "seconds": 11.378,
+  "exit_code": 0,
+  "source_inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+    "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1"
+  },
+  "mathlib_revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "attempts": [
+    {
+      "at": "2026-10-25T18:56:18.501949+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/attempt01.lean",
+      "source_sha256": "ed4f6fb5e252ab32efd97395a35fb3a567e8a23346337c3bdd890d2c2347b2e4",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/attempt01.log",
+      "log_sha256": "f13cacb576c65d8edae39c710dbfd44e5ee2bcde26e5e984ad5499f89da2cc11",
+      "seconds": 15.941,
+      "exit_code": 1
+    },
+    {
+      "at": "2026-10-25T18:56:53.059518+00:00",
+      "attempt": 2,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/attempt02.lean",
+      "source_sha256": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/attempt02.log",
+      "log_sha256": "54a4ad32cf97cbe2866e6481f0045314e0325582bf3d4b05cbd69fb8bc13b4d5",
+      "seconds": 11.378,
+      "exit_code": 0
+    }
+  ],
+  "strict_guards": [
+    "gram",
+    "root_dot_root",
+    "root_square",
+    "root_ne_zero",
+    "roots_isUnit",
+    "roots_linearIndependent",
+    "roots_span",
+    "rootForm_self",
+    "reflection_involutive",
+    "reflection_root",
+    "reflection_self",
+    "reflection_dot",
+    "reflection_square",
+    "reflected_root_mem_lattice",
+    "reflection_mem_lattice",
+    "reflection_lattice_iff",
+    "adjacent_control",
+    "adjacent_moved",
+    "orthogonal_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.roots_linearIndependent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.reflection_dot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.reflection_lattice_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scans_sha256": "6798ea313b451eae0f16ef330ea1deea0eb8657375f6348268ca287a18f57122",
+  "peer_review_sha256": "ef16753f8ede0aa0908e7772f3afdc21fd8b24577dbbea5feb042873d1611ff7",
+  "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-simple-root/baseline.json",
+  "baseline_sha256": "075d5a7168f307a89b929e3856b007c4a98a125d2e86a9a6f2a217bd46dc9cf9",
+  "limits": [
+    "Incremental targeted wrapper on private cache; not fresh dependency bootstrap or independent kernel replay.",
+    "Explicit simple roots and actual lattice-preserving reflections only; not classification of240roots, dimension248 of Serre quotient, compact real form, or compact simple E8 group.",
+    "Original sources and all original E8 axioms unchanged; no original axiom retired."
+  ],
+  "preserved_baseline_files": 2295,
+  "baseline_all_unchanged": true
+}
