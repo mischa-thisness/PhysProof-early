@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T11:30:39.811449",
+  "generated": "2026-10-25T12:32:14.862520",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 966,
+    "files_audited": 978,
     "files_with_findings": 15,
-    "files_clean": 951,
+    "files_clean": 963,
     "integrity_avg": 98
   },
   "findings": [
@@ -3702,6 +3702,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "id": "poisson_minkowski_count_concentration",
+      "label": "Statistical Minkowski Volume Recovery",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
       "id": "poisson_minkowski_covariance",
       "label": "Poisson window Lorentz covariance",
@@ -3710,9 +3718,25 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+      "id": "poisson_minkowski_density_strong_law",
+      "label": "Almost-Sure Minkowski Density Recovery",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
       "id": "poisson_minkowski_distinct_count",
       "label": "Distinct Poisson Event Counts",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+      "id": "poisson_minkowski_embedding_boundary",
+      "label": "Atomless Volume Embedding Boundary",
       "phase": 6,
       "integrity": 100,
       "findings": 0
