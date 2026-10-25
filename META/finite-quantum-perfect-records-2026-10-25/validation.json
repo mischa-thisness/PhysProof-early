@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "task": "finite-quantum-perfect-records-2026-10-25",
+  "author": "Codex finite quantum perfect records worker",
+  "session": 1015,
+  "base_commit": "3e33e34b248c24b5f37af093f7f868bb66166075",
+  "base_reason": "Explicit reviewed Helstrom predecessor supplies the actual binary perfect-readout endpoint and noncommuting controls; all prior sources remain fixed.",
+  "dependency_tasks": [
+    "finite-quantum-record-discrimination-2026-10-25"
+  ],
+  "branch": "codex/finite-quantum-perfect-records-2026-10-25",
+  "validated_at": "2026-10-25T19:29:56.639487+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+  "source_sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+  "source_git_blob": "9908762bdc541f11dbb918de0bf80e8c1f404b43",
+  "source_lines": 553,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "matched_donor_config": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "command": "env PHYSPROOF_AGENT='Codex finite quantum perfect records worker' PHYSPROOF_INVESTIGATION_ID=finite-quantum-perfect-records-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords",
+  "exit_code": 0,
+  "jobs": 8311,
+  "new_module_seconds": 29.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "HermitianMat.inner_zero_iff",
+    "HermitianMat.ker_cfc_eq_ker",
+    "HermitianMat.supportProj_eq_cfc",
+    "support_le_ker_iff",
+    "mul_zero_swap",
+    "inner_zero_iff_mul_zero",
+    "mul_zero_iff_support_orthogonal",
+    "supportProjection_ker",
+    "supportProjection_support",
+    "supportProjection_isStarProjection",
+    "supportProjection_effect",
+    "supportProjection_mul_self",
+    "supportProjection_mul_zero",
+    "binaryPerfect_iff_mul_zero",
+    "traceDistance_one_iff_support_orthogonal",
+    "supportProjection_mul_supportProjection_zero",
+    "sum_isStarProjection",
+    "selectedComplement_nonneg",
+    "selectedPOVM",
+    "selectedPOVM_perfect",
+    "perfect_labels_mul_zero",
+    "finite_perfect_readout_iff",
+    "finite_perfect_readout_iff_supports",
+    "weightedSuccess_eq_one_iff",
+    "weighted_perfect_readout_iff",
+    "weighted_perfect_readout_iff_supports",
+    "blockRecord",
+    "blockRecord_orthogonal",
+    "blockRecord_mixed",
+    "three_mixed_records_control",
+    "nonorthogonal_records_obstruction",
+    "inactivePrior",
+    "basisZero_mul_self_ne_zero",
+    "inactive_nonorthogonal_control"
+  ],
+  "printed_axioms": {
+    "inner_zero_iff_mul_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "mul_zero_iff_support_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "binaryPerfect_iff_mul_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_one_iff_support_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedComplement_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedPOVM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "selectedPOVM_perfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finite_perfect_readout_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finite_perfect_readout_iff_supports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "weightedSuccess_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "weighted_perfect_readout_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "weighted_perfect_readout_iff_supports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_mixed_records_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonorthogonal_records_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_nonorthogonal_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-01.log",
+      "log_sha256": "5393c3cb8cccd6935a173a3de82031bb949e81c872ff10dab668800762515afb",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-01.lean",
+      "source_sha256": "2a1a1bcf0e7880347e8f9a62f3faf6e07850964572cceae760bca2fe2153b042",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:45:10: Function expected at",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:45:40: Function expected at",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:55:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.mul_zero_swap`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:55:0: `mul_zero_swap` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:61:0: `inner_zero_iff_mul_zero` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:145:33: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:158:28: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:169:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.support_le_ker_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:170:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inner_zero_iff_mul_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:174:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.binaryPerfect_iff_mul_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:175:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.traceDistance_one_iff_support_orthogonal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:14:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-02.log",
+      "log_sha256": "ab03925d099c3308a05a35d37c073138dfbc50590d3f805e07e69497e7d38fdc",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-02.lean",
+      "source_sha256": "f609b999ee87f8cbcaa305993b22763aa13249d27ea01815de71833d9a6b2633",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:51:4: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:62:82: unexpected token 'omit'; expected 'lemma'",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:174:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.support_le_ker_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:175:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inner_zero_iff_mul_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:179:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.binaryPerfect_iff_mul_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:180:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.traceDistance_one_iff_support_orthogonal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-03.log",
+      "log_sha256": "28f182fd7d69bf999b327f3b7b688a7a82a011106c221dee4479625cf5b4d2e6",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-03.lean",
+      "source_sha256": "c0bae38dc5d63c48c064baa3ca9b1c71bdd3acf62d9f3c2069bdcf3eff5f4ed0",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:45:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-04.log",
+      "log_sha256": "e253a9d7461fbc21570235a96947e72d15beab775283e8c9c4eb4a8c65828685",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-04.lean",
+      "source_sha256": "9e52b86e150c422d6f8da5121462e6c6bb2e5be743b9423d9212f20d9626d340",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:45:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:184:13: try 'simp' instead of 'simpa'",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:179:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.sum_isStarProjection`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:179:0: `sum_isStarProjection` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:179:0: `sum_isStarProjection` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:204:4: Type mismatch",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:199:0: `selectedProjection_isStarProjection` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:206:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedProjection_mul_zero`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:206:0: `selectedProjection_mul_zero` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:244:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.selectedProjection_mul_state`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:244:0: `selectedProjection_mul_state` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:279:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.povm_effect_le_one`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:279:0: `povm_effect_le_one` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:283:0: `perfect_labels_mul_zero` does not use the following hypothesis in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:296:0: `finite_perfect_readout_iff` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:313:11: `simp` made no progress",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:309:0: `finite_perfect_readout_iff_supports` does not use the following hypothesis in its type:"
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-05.log",
+      "log_sha256": "02fb577118df32e9feb0ad8708cb3bfdf8f7c3c5b37749445b5a518ae2fa3b65",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-05.lean",
+      "source_sha256": "f2b0d65c3bc251a8e923e43d2d6f24c49bd4997aec242d73981d2e59d0f6e118",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-06.log",
+      "log_sha256": "f7f0e48673beafe90e8a8eee1129c93478ebeff6cdb0b2d05c44eea893f4b775",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-06.lean",
+      "source_sha256": "28936ed308522a101df7582e05035a09ba7ea3f642775a11d6da083053216370",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:409:17: Tactic `split_ifs` failed: no if-then-else conditions to split",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:410:5: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:418:8: declaration uses `sorry`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:414:8: declaration uses `sorry`",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:491:2: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:526:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.blockRecord' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:527:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.blockRecord_orthogonal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:528:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.blockRecord_mixed' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:529:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.three_mixed_records_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean:533:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumPerfectRecords.inactive_nonorthogonal_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-07.log",
+      "log_sha256": "b429ec5b8121cfea7da2a00780005469a21d61e88255985606449242705f193c",
+      "source_snapshot": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/attempt-sources/build-07.lean",
+      "source_sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_advisories": "Eight scans zero findings; unused-hypothesis reports one low-confidence syntactic advisory for hij in blockRecord_orthogonal. Its split_ifs/simp_all proof uses hij; raw finding and adjudication retained.",
+  "honesty_source_sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "bd1fe17dc5314003769c90adc712a7c39cab6fab63a897e4c8d9501bdc4df399",
+  "cache_receipt": "cache.json",
+  "cache_receipt_sha256": "7c413b40aa55a102e7659d08d233cbdeda5a68983bf2420aea27aead1014d537",
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 352,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8304/8311] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 418,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8304/8311] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 483,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8304/8311] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 553,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8304/8311] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 623,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8304/8311] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/worktrees/finite-quantum-perfect-records/build-07.log",
+    "raw_log_sha256": "b429ec5b8121cfea7da2a00780005469a21d61e88255985606449242705f193c",
+    "new_leaf_panic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "mathematical_scope": {
+    "states": "actual pinned finite MState density matrices",
+    "supports": "actual HermitianMat.support ranges, orthogonal complements",
+    "measurements": "actual normalized positive POVM with Born probabilities",
+    "binary": "perfect binary readout iff rho.m*sigma.m=0 iff supports orthogonal; existing half-trace-norm distance=1 iff supports orthogonal",
+    "finite": "perfect labeled POVM iff all distinct label density supports are orthogonal; explicit default label excludes empty-outcome vacuity",
+    "construction": "selected support projections plus proved positive complementary projection on explicit default label; positivity and normalization earned",
+    "weighted": "sum prior_i*BornCorrect_i=1 iff active labeled BornCorrect_i=1; actual attaining POVM iff nonzero-weight density supports pairwise orthogonal",
+    "zero_weights": "inactive states unrestricted; explicit duplicated inactive state is allowed weighted but obstructs unweighted perfect readout",
+    "no_admitted_norm_path": "No generic admitted trace-norm triangle/optimization, quantum relative entropy or opaque original QD axiom"
+  },
+  "control_outcomes": {
+    "three_mixed": "Three distinct two-dimensional uniform blocks on Fin3xFin2; each rho^2!=rho, pairwise products0, actual normalized three-label perfect POVM",
+    "nonorthogonal": "Actual Fin3 qubit family contains diag(3/4,1/4), [[1/2,1/4],[1/4,1/2]]; their nonzero commutator obstructs any all-label perfect POVM",
+    "inactive": "Prior(1/2,1/2,0), states(basisZero,basisOne,basisZero): weighted perfect success exists, active/inactive product nonzero, unweighted perfect readout impossible"
+  },
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication.",
+    "Imported QuantumInfo warnings and five native compiler PANIC diagnostics are inherited replay output. No clean native dependency rebuild claimed.",
+    "All named guarded declarations have standard-only transitive closures; new leaf has no warnings or PANIC diagnostics.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker.",
+    "No nondisturbing instrument, general quantum entropy/discord characterization, approximate SBS or original opaque-interface migration.",
+    "Original zero-argument StrongQDImpliesApproxSBS and all foreign sources unchanged; zero original axioms retired.",
+    "Source-preservation recheck of inherited103-row/45-file inventory is not a new mathematical all-axiom audit."
+  ]
+}
