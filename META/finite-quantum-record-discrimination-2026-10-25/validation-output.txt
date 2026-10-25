@@ -1,0 +1,47 @@
+[8310/8310] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination (30s)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:58:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.effectPOVM.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+  (E : HermitianMat d ℂ) (h0 : 0 ≤ E) (h1 : E ≤ 1) : POVM (Fin 2) d
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:59:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess.{u_1} {d : Type u_1} [Fintype d]
+  [DecidableEq d] (ρ σ : MState d) (Λ : POVM (Fin 2) d) : ℝ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:206:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.zState (r : Prob) : MState (Fin 2)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:207:0: PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.xState (r : Prob) : MState (Fin 2)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:383:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.twice_trace_posPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:384:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.spectral_effect_attains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:385:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:386:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_helstrom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:387:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.binarySuccess_isGreatest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:388:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.perfect_readout_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:389:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.identical_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:390:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.mixed_determinants_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:391:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.states_noncommute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:392:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.rotated_traceDistance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:393:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.mixed_noncommuting_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:394:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.zero_polarization_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:395:0: 'PhysProof.QuantumDarwinism.FiniteQuantumRecordDiscrimination.orthogonal_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8310 jobs).
