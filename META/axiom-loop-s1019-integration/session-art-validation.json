@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-25T17:57:02.583456+00:00",
+  "command": [
+    "python3",
+    "scripts/smoke-session-svg.py",
+    "--strict",
+    "--require-twin",
+    "--require-sketch",
+    "--require-contrast",
+    "JOURNAL/session-1019.svg",
+    "JOURNAL/session-1019.mobile.svg"
+  ],
+  "exit_code": 0,
+  "output": "smoke-session-svg: 2 SVG(s) clean\n",
+  "source_hashes": {
+    "JOURNAL/session-1019.svg": "a6a90d693d1da0c1829c53544e2684ffe83b77870b758b789e3961cdb6e4764c",
+    "JOURNAL/session-1019.mobile.svg": "42f2f4f7fa326449c6bb4febfced204038709c47fbb59767814247f8451178b0"
+  },
+  "rendering": "Both SVGs rendered with rsvg-convert and visually inspected at full size: legible, no clipping or overlaps. Hand-composed map diagrams, not geometric models of the groups."
+}

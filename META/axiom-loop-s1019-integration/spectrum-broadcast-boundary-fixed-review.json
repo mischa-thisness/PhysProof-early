@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-25T17:49:19.614608+00:00",
+  "reviewer": "Codex root integrator",
+  "task": "spectrum-broadcast-independence-boundary-2026-10-25",
+  "head": "d2d308b4692166a874ab3b883bb35130e54bff93",
+  "base": "f236ed9893e58eed326d2c2f0e7febf7f5b37034",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+  "source_sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+  "validation_sha256": "eba3e9397b71579190ac0164e0a6c13c6ae000c319713c2ec429926a1e13a073",
+  "signature": "G",
+  "remote_exact": true,
+  "clean": true,
+  "changed_paths": [
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/cache.json",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/capsule.md",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/failed-attempts.txt",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/honesty.json",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/preserved-interface-audit.json",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/report.md",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/validation-output.txt",
+    "META/spectrum-broadcast-independence-boundary-2026-10-25/validation.json",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean"
+  ],
+  "raw_attempts_verified": 13,
+  "failed_attempts_preserved": 9,
+  "result": "accept",
+  "semantic_review": [
+    "Actual normalized54dimensional density matrices, explicit Born readout and actual single/pair partial traces all share one joint state.",
+    "Both conditional branches have product pairs. The parity conditional triple is not any three-factor product, because its marginals force all factors and entry111 differs.",
+    "Displayed full product reference shares all system+pair marginals but differs at an actual entry; trace distance positivity is to this reference only.",
+    "Each actual system+fragment mutual information equals log2; actual conditional total correlation is log2/2>0. Nonzero system entropy prevents a constant-label witness."
+  ],
+  "validation": {
+    "jobs": 8318,
+    "guards": 28,
+    "standard_only_prints": 10,
+    "owned_scans": 9,
+    "scan_receipt_note": "Eight CLI exit codes0; ninth conclusion-defeq module result records48 scanned declarations,0 axioms and no findings.",
+    "owned_findings": 0,
+    "owned_warnings": 0
+  },
+  "limits": [
+    "No original opaque predicate interpretation or axiom retirement.",
+    "No optimized all-SBS/all-bases distance or general discord theorem.",
+    "Not included in frozen978 source; successor submission only.",
+    "Imported package environment has unrelated admissions; named endpoint closures are standard-only.",
+    "Primary-source interpretation is preserved in worker report; root semantic acceptance rests on the explicit checked matrix statements."
+  ]
+}

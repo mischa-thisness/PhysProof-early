@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-10-25T17:53:32.725692+00:00",
+  "reviewer": "Codex root integrator",
+  "task": "gut-embedding-kernel-boundary-2026-10-25",
+  "head": "f3f3d6da3e85e56ba2c212b4a8adada92d5d9bb0",
+  "base": "f236ed9893e58eed326d2c2f0e7febf7f5b37034",
+  "source": {
+    "path": "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+    "sha256": "602bfe8c2504abfdfa32bc6564dab7e0d795b805d22c4368e6807369f7c3ebc3",
+    "lines": 165
+  },
+  "validation_sha256": "d0e0615a7cf96aa43a32cfcd1a0bb1b9774b540f55fef2690713f48bf4788238",
+  "signature": "G",
+  "remote_exact": true,
+  "clean": true,
+  "changed_paths": [
+    "META/gut-embedding-kernel-boundary-2026-10-25/axioms.txt",
+    "META/gut-embedding-kernel-boundary-2026-10-25/diagnostics.txt",
+    "META/gut-embedding-kernel-boundary-2026-10-25/report.md",
+    "META/gut-embedding-kernel-boundary-2026-10-25/scans.json",
+    "META/gut-embedding-kernel-boundary-2026-10-25/validation.json",
+    "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean"
+  ],
+  "attempts_verified": 3,
+  "failed_attempts_preserved": 2,
+  "result": "accept",
+  "semantic_review": [
+    "The actual primitive cube-root witness is a normalized Circle phase and determinant-one unitary scalar SU3 matrix.",
+    "Exact current PS map kills that element; exact current SU5 map produces inverse phase on the color block and identity on the weak block, and is nonidentity.",
+    "Evaluation at the explicit witness contradicts any injective SU5 leg in a square with any PS leg into any group. The Spin10 specialization uses the actual Clifford group.",
+    "Identity-leg and trivial-square controls distinguish the strengthened impossible square from the unchanged bare homomorphism axioms.",
+    "Spin10Model and its retained diagram axiom are absent from proof imports; standard-only guards exclude deriving the result from those assumptions."
+  ],
+  "validation": {
+    "jobs": 8297,
+    "guards": 10,
+    "standard_only_prints": 4,
+    "scoped_scans": 8,
+    "owned_findings": 0,
+    "owned_warnings": 0
+  },
+  "limits": [
+    "No original axiom retirement or existing-map correction.",
+    "No corrected PS inclusion/quotient kernel/commuting diagram constructed.",
+    "Outside frozen978; fixed worker submission only.",
+    "Targeted private wrapper is not full integration or independent replay."
+  ]
+}
