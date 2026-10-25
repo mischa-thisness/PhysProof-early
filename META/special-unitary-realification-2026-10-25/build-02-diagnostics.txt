@@ -1,0 +1,47 @@
+✖ [8275/8275] Building PhysProof.Algebra.LieGroup.SpecialUnitaryRealification (46s)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:50:8: failed to synthesize instance of type class
+  LinearMap.CompatibleSMul (CVec n) (CVec n) ℝ ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:58:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:102:4: failed to synthesize instance of type class
+  LinearMap.CompatibleSMul (EuclideanSpace ℂ (Fin n)) (EuclideanSpace ℂ (Fin n)) ℝ ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:136:6: failed to synthesize instance of type class
+  LinearMap.CompatibleSMul (CVec n) (CVec n) ℝ ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:142:2: Type mismatch
+  SpecialOrthogonalReflections.matrixHom_orthogonal (realIsometry U)
+has type
+  (SpecialOrthogonalReflections.matrixHom (n * 2)) (realIsometry U) *
+      ((SpecialOrthogonalReflections.matrixHom (n * 2)) (realIsometry U))ᵀ =
+    1
+but is expected to have type
+  (realMatrix n) ↑U * ((realMatrix n) ↑U)ᵀ = 1
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:164:0: PhysProof.SpecialUnitaryRealification.realCoordinates (n : ℕ) : CVec n ≃ₗᵢ[ℝ] RVec n
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:165:0: PhysProof.SpecialUnitaryRealification.realification (n : ℕ) : SU n →* SpecialOrthogonalGroup (n * 2)
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:166:0: PhysProof.SpecialUnitaryRealification.realification_action {n : ℕ} (U : SU n) (z : CVec n) :
+  (toEuclideanLin ↑((realification n) U)) ((realCoordinates n) z) = (realCoordinates n) ((toEuclideanLin ↑U) z)
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:170:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realMatrix_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:171:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:172:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:173:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:174:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:176:0: 'PhysProof.SpecialUnitaryRealification.realification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:177:0: 'PhysProof.SpecialUnitaryRealification.realification_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:178:0: 'PhysProof.SpecialUnitaryRealification.continuous_realification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
