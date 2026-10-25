@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-25T20:39:08.257767+00:00",
+  "task": "e8-finite-roots-2026-10-25",
+  "reviewed_commit": "f81df3ea194001e1f4b8b8d256ce7da84cfea646",
+  "receipt_sha256": "a635fd996d0aefe43fdf82df9f83d90b98f83795396aba5c7ea15ee07c65710d",
+  "receipt_blob": "77040a9e24ad3f04689508ab4c54ce7ada581447",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "peer_review_sha256": "f315c3a7d6e617196d8776f049d6a021ba74078dc61026f5c2293925dd2883c6",
+  "peer_review": {
+    "at": "2026-10-25T20:08:36.742915+00:00",
+    "reviewer": "/root/triage_physics",
+    "mode": "Independent read-only full-source and complete raw07 review; reviewer did not edit or build this lane.",
+    "source_sha256": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+    "raw_log_sha256": "280ed4796bb081437076cf6b77f8af3c128ef618a6e4de1483dca26b5480b422",
+    "attempt07_receipt_sha256": "48a80b014886ed4174a4b6c2cab7deb001a14840715ad78384fe70051fc896b0",
+    "result": "PASS",
+    "blocking_findings": [],
+    "reviewed": [
+      "All190 lines and final snapshot agree.",
+      "20 strict guards and three complete standard-only printed closures reached; exit0,2015jobs.",
+      "Seven kernel-decided finite propositions, no native evaluator, admissions, raised limits or IO markers.",
+      "Elab.async false serializes elaboration without bypassing proof checking.",
+      "x=X/2 and alpha=S/2 give actual coefficient (S dot X)/4; exact divisibility earns cast quotient before ring normalization.",
+      "Actual real-root count, square, nonzero, span and simple-reflection membership iff are sound.",
+      "Independent rational check of all1920 simple-reflection/normalization cases and rank8 supplements but does not replace formal proof."
+    ],
+    "limits": [
+      "Original axioms and existing sources unchanged.",
+      "Not closure under all 240 root reflections, not a RootPairing or full root system certificate.",
+      "No E8 Lie algebra construction, dimension248 or compact group identification.",
+      "Targeted cached wrapper with strict declaration guards; not an independent clean replay or integration/publication."
+    ],
+    "fixed_commit": "Review binds exact source and logs; signed commit is created after this receipt."
+  },
+  "decision": "Accept fixed construction for next batch beyond frozen998; original E8 axioms unchanged."
+}

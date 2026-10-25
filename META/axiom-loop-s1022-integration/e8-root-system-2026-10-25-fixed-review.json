@@ -1,0 +1,40 @@
+{
+  "at": "2026-10-25T20:39:08.624407+00:00",
+  "task": "e8-root-system-2026-10-25",
+  "reviewed_commit": "863deeb023482bc02d1c8a5cb1a5969236ab3974",
+  "receipt_sha256": "9d061ec0aa3094b0865fb98087ba042317cdbdf18d61ba86ccc7a1ffa56b2232",
+  "receipt_blob": "588b2adb547bd2c98bdb266d8d97d23f60cadf36",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "peer_review_sha256": "3a1242d0aba9afa9392a5ba2aa9db62df7f011d487c1ad31d2f9c578b73a0212",
+  "peer_review": {
+    "at": "2026-10-25T20:36:29.678170+00:00",
+    "reviewer": "/root/su4_kernel",
+    "mode": "Independent read-only full413-line source review, prerequisite E8FiniteRoots and Mathlib irreducibility criterion, both full final raw logs/receipts; no builds or edits.",
+    "sources": {
+      "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4"
+    },
+    "log_sha256": {
+      "attempt01": "17d9a2562a06d0525fe30763a8da3a5815c271b33b364b2808e9884877f48b0b",
+      "system05": "bcad2874d36cf3b05c9aff4aeeab11277ba62e40db4019fcbf5ba971425bc7d9"
+    },
+    "result": "PASS",
+    "blocking_findings": [],
+    "checks": [
+      "Descending parents and strong induction earn membership; injective240-node orbit plus cardinality covers actual rootset.",
+      "Orthogonal conjugation promotes simple-reflection closure to arbitrary root-reflection closure.",
+      "Actual perfect Euclidean pairing and span; equal nonzero norm gives reducedness.",
+      "Nonzero invariant subspace yields nonorthogonal simple root, reflection difference puts that root in subspace, orbit and fullspan force top.",
+      "All25strictguards and8standard-only printed closures; certificate15generated-table long-line warnings retained; systemzero.",
+      "Independent Python diagnostic verified all239parentsteps, exact112+128canonicalrootset equality and57600reflection/integralitycases. Diagnostic supplements, not replaces formal certificates."
+    ],
+    "limits": [
+      "Original axioms/signatures unchanged; remaining count103.",
+      "No chosen simple Base, Lie algebra construction/dimension248, compact form/group/topology/simple group identification.",
+      "Targeted cached wrapper checks using private artifacts; not independent clean replay, integration or publication."
+    ]
+  },
+  "decision": "Accept fixed construction for next batch beyond frozen998; original E8 axioms unchanged."
+}

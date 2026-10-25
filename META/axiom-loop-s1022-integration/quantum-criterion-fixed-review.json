@@ -1,0 +1,93 @@
+{
+  "at": "2026-10-25T20:37:32.937721+00:00",
+  "reviewed_commit": "8ab620e8194543bba55103461c3cceed55209cc6",
+  "task": "spectrum-broadcast-quantum-criterion-2026-10-25",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+  "source_sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+  "source_lines": 840,
+  "receipt_sha256": "d4550312abddbb77188da1fdffcc42a79fd11acf11f89b443612bc9fbf3366b1",
+  "receipt_blob": "36bfc6d92d6aa6b59a88272872199e7ec12eaa98",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_state": "submitted",
+  "all_18_attempt_hashes_verified": true,
+  "old_lean_inputs_preserved": 2289,
+  "jobs": 8326,
+  "guards": 64,
+  "printed_closures": {
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mixed_noncommuting_entropy_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.three_mixed_sbs_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_exact_mutualInfo_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.bell_positive_mutualInfo_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.inactive_entangled_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.identical_active_obstruction_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.singular_support_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.totalCorrelation_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.quantum_sbs_iff_perfect_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.relative_inner_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.umegakiEntropy_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.marginal_product_kernel_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumCriterion.mutualInfo_zero_iff_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "review": {
+    "reviewer": "/root",
+    "mode": "Previously read entire exact frozen source in three chunks; now checked fixed commit, raw final log, all attempts and preservation evidence.",
+    "mathematical_findings": "No blocker. Actual eigenbasis spectral coupling proves Umegaki trace nonnegative and faithful. PSD supports earn singular marginal product containment and remove log projection terms. MI/product and full3partyTC/product equalities support actual arbitrary conditional cq SBS iff weighted local perfect Born readout plus zero full conditional correlation.",
+    "controls": "Noncommuting fullrank states; coherent product; orthogonal mixed records; identical active unreadability; actual Bell matrix and MI2log2; inactive entanglement; support mismatch infinity.",
+    "legacy_boundary": "New actual Umegaki definition avoids admitted old qRelativeEnt definition. No equality bridge or old opaque QD axiom removal asserted.",
+    "diagnostics": "Zero own warnings/errors/PANIC;5inheritedCPTPnativecompilerPANICreplays preserved. No clean dependency validation claimed."
+  },
+  "decision": "Accept fixed submission for next batch beyond frozen998; quantitative continuation must retain actual quantum/support semantics."
+}
