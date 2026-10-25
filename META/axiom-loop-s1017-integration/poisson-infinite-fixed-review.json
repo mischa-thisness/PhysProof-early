@@ -1,0 +1,66 @@
+{
+  "at": "2026-10-25T16:13:35.072284+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "poisson-minkowski-infinite-total-2026-10-25",
+      "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+      "base": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+      "branch": "codex/poisson-minkowski-infinite-total-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/poisson-minkowski-infinite-total-2026-10-25/cache.json",
+        "META/poisson-minkowski-infinite-total-2026-10-25/claim.json",
+        "META/poisson-minkowski-infinite-total-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-infinite-total-2026-10-25/honesty.json",
+        "META/poisson-minkowski-infinite-total-2026-10-25/report.md",
+        "META/poisson-minkowski-infinite-total-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-infinite-total-2026-10-25/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean"
+      ],
+      "source_sha256": "9b120e6e9dfb8faca1bf8a6c8ce24bd1cb0623625f4ecb18feec0ac9ab1541f5",
+      "evidence_hashes_checked": [
+        "META/poisson-minkowski-infinite-total-2026-10-25/report.md",
+        "META/poisson-minkowski-infinite-total-2026-10-25/validation.json",
+        "META/poisson-minkowski-infinite-total-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-infinite-total-2026-10-25/honesty.json",
+        "META/poisson-minkowski-infinite-total-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-infinite-total-2026-10-25/cache.json",
+        "META/poisson-minkowski-infinite-total-2026-10-25/claim.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/build-01.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/build-02.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/build-03.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.PoissonMinkowskiInfiniteTotal.samplingLaw_ae_infinitelyManyTrials",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiInfiniteTotal.samplingLaw_ae_infinite_total",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiInfiniteTotal.countingMeasureLaw_ae_infinite_total",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiInfiniteTotal.infinite_total_and_one_pos",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiInfiniteTotal.zero_density_boundary",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}

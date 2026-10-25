@@ -1,0 +1,53 @@
+{
+  "at": "2026-10-25T16:12:50.403784+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "euclidean-spin-simple-2026-10-25",
+      "head": "082d081a30406f4172aa43db49430379b4e1fcd4",
+      "base": "90650182137e32a27b0c32428e922d44706db1cb",
+      "branch": "codex/euclidean-spin-simple-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-simple/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/euclidean-spin-simple-2026-10-25/build-01-diagnostics.txt",
+        "META/euclidean-spin-simple-2026-10-25/build-02-diagnostics.txt",
+        "META/euclidean-spin-simple-2026-10-25/build-summary.txt",
+        "META/euclidean-spin-simple-2026-10-25/report.md",
+        "META/euclidean-spin-simple-2026-10-25/validation.json",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean"
+      ],
+      "source_sha256": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+      "evidence_hashes_checked": [
+        "META/euclidean-spin-simple-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/euclidean-spin-simple/spin-simple-build-01.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-simple/spin-simple-build-02.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.SOSimple",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin10_compactSimple",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin10_kernel_nontrivial_proper_control",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}
