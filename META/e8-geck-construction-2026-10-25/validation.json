@@ -1,0 +1,110 @@
+{
+  "at": "2026-10-25T21:10:42.269324+00:00",
+  "task": "e8-geck-construction-2026-10-25",
+  "author": "Codex E8 Geck construction",
+  "session": 1022,
+  "base": "8eb5097083d219a088a2137a6dc73e392ff6418d",
+  "branch": "codex/e8-geck-construction-2026-10-25",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "sha256": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+    "lines": 137
+  },
+  "attempts": [
+    {
+      "at": "2026-10-25T21:08:23.946775+00:00",
+      "attempt": 1,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-geck/system01.lean",
+      "source_sha256": "07c4477678d54a8c1796161213e2877e4b129ecc5202a40157128a3b4a57e2bf",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-geck/system01.log",
+      "log_sha256": "ccf736385f292e69a67b19cf1235b40af3c813beea3c4a33b02ca6b68014cecc",
+      "seconds": 12.365,
+      "exit_code": 1,
+      "source_snapshot": "META/e8-geck-construction-2026-10-25/attempts/attempt01.lean",
+      "raw_log_gzip": "META/e8-geck-construction-2026-10-25/attempts/attempt01.log.gz",
+      "raw_log_gzip_sha256": "cababe3f5f3e37fc628513a71b3c059e639e5775185ad68000dca6de8dd445b4"
+    },
+    {
+      "at": "2026-10-25T21:09:14.368021+00:00",
+      "attempt": 2,
+      "source": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-geck/system02.lean",
+      "source_sha256": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+      "log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-geck/system02.log",
+      "log_sha256": "999cb60029e0a111aed412f9eb65548565db8f1044ebab69d12ba61693014300",
+      "seconds": 10.895,
+      "exit_code": 0,
+      "source_snapshot": "META/e8-geck-construction-2026-10-25/attempts/attempt02.lean",
+      "raw_log_gzip": "META/e8-geck-construction-2026-10-25/attempts/attempt02.log.gz",
+      "raw_log_gzip_sha256": "b80ba2aaf1c451f27b6f5e839ffa07561a39dd4a8023745acb140a190d840352"
+    }
+  ],
+  "final_build": {
+    "jobs": 2580,
+    "seconds": 10.895,
+    "strict_guards": [
+      "treeSign_conjugation",
+      "treeSign_det",
+      "complementary_cartan_det",
+      "actual_complementary_cartan_det",
+      "matrixAlgebra",
+      "generators",
+      "defining_dimension",
+      "cartan_dimension",
+      "actual_cartan_matrix",
+      "defining_action_faithful",
+      "defining_action_irreducible",
+      "defining_action_trace_zero",
+      "nonzero_bracket_control",
+      "adjacent_control",
+      "orthogonal_control"
+    ],
+    "printed_closures": {
+      "PhysProof.E8GeckConstruction.generators": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckConstruction.defining_action_irreducible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckConstruction.cartan_dimension": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckConstruction.nonzero_bracket_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "own_warnings": 0,
+    "log_sha256": "999cb60029e0a111aed412f9eb65548565db8f1044ebab69d12ba61693014300"
+  },
+  "inputs": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+  },
+  "baseline_lean_inputs": {
+    "path": "META/e8-geck-construction-2026-10-25/baseline-lean-inputs.json",
+    "sha256": "e1cfe13d5074c6cb51cd8fcc9dc976d5f6ae8c15cb8c3c8e7e63c2937f005c5c",
+    "count": 2315,
+    "all_unchanged": true
+  },
+  "scans_sha256": "756150fb68cc317eaa2625b716d01a0f17b0a43877a48fb870d1f4c6ee36978b",
+  "artifacts": {
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckConstruction.olean": "8694182910d8777cb9b18ba105462cc3c99104b30bf0de28e854532ac19e83a9",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckConstruction.ilean": "47056dd5516aa43aceb7ce20a38985f711b88538d11c1d0e594c5227fafc06bf"
+  },
+  "scope": "Actual E8 Geck matrix Lie algebra with rank8 Cartan and faithful irreducible248dimensional defining representation; Chevalley relations and noncommuting positive controls.",
+  "limits": [
+    "No Lie algebra dimension248, semisimplicity, compact real form or compact group asserted.",
+    "All original axioms/signatures unchanged.",
+    "Targeted cached private wrapper validation, not independent clean replay or integration/publication."
+  ]
+}
