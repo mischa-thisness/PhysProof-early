@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "investigation": "metatheory-trust-docs-2026-10-25",
+  "author": "Codex metatheory trust documentation worker",
+  "session_id": 1018,
+  "created_at": "2026-10-25T17:39:19.545373+00:00",
+  "base": "f236ed9893e58eed326d2c2f0e7febf7f5b37034",
+  "branch": "codex/metatheory-trust-docs-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/metatheory-trust-docs/PhysProof",
+  "source": {
+    "path": "docs/ARCHITECTURE.md",
+    "before_sha256": "c1b91ba14ee031471e73252d3240154a390725ac07f4d58471cdbd951b0884a9",
+    "after_sha256": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0"
+  },
+  "checks": {
+    "git_diff_check": 0,
+    "local_source_links_exist": 3,
+    "protected_sources_unchanged": {
+      "PhysProof/Foundations/Metatheory/VExpr.lean": "28d70c49f9cdbb2db4fa87ed79f27a9a05724962e2dbe80e513eb074e152e768",
+      "PhysProof/Foundations/Metatheory/Soundness.lean": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515"
+    },
+    "lean_build": "Not run: documentation-only scope. No theorem, interface, dependency, catalogue or generated output changed."
+  },
+  "grounding": [
+    "Local VExpr/VEnv are project syntax; they are not proved equal to the running checker implementation.",
+    "Soundness.lean defines IsDefEq as an axiom and retains assumed metatheorem interfaces.",
+    "Lean4LeanAdapter retains opaque Agrees predicates and four adapter axioms.",
+    "Completed frozen966 replay uses pinned Lean kernel; it is not an independent verifier or a proof of adapter assumptions."
+  ],
+  "workflow_exception": {
+    "sequence": "Managed worktree was detached. Attempted git branch -m failed. A subsequent tool edit nevertheless continued, before atomic claim. Root then inspected unchanged isolated worktree, created branch with git switch -c, and successfully acquired the intended docs plus META claim before further writes.",
+    "impact": "Only docs/ARCHITECTURE.md in this new isolated worktree was edited. No overlapping docs claim was present in refreshed registry; no other seat or canonical path was edited.",
+    "status": "Corrected and disclosed; not represented as observe-claim-before-write compliance."
+  },
+  "scope": "Documentation accuracy correction only; no axiom retirement, proof claim or kernel certification."
+}
