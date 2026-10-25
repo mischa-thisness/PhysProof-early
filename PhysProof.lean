@@ -11,6 +11,14 @@ import PhysProof.Util.AssertPureKernel
 import PhysProof.Util.AxiomCooccurrence
 import PhysProof.Util.AxiomCarriers
 
+-- Reviewed concrete constructions, session1020
+import PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding
+import PhysProof.Algebra.LieGroup.EuclideanSpinBlockInclusion
+import PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity
+import PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation
+import PhysProof.Algebra.LieGroup.E8SimpleRootGeometry
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants

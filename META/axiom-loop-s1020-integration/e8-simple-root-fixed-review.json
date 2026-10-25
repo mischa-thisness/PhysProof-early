@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-25T19:01:09.981033+00:00",
+  "task": "e8-simple-root-geometry-2026-10-25",
+  "head": "f597f8d4eef0fc017821ac437dac200ac352aaf0",
+  "source_sha256": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+  "receipt_sha256": "94df1d713684d9315e879e33f79df0cd195bd9e992e5c7ed45fc200ad3041fb3",
+  "independent_peer_review": {
+    "at": "2026-10-25T18:59:30.186059+00:00",
+    "reviewer": "Codex /root/triage_analysis",
+    "source_sha256": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+    "scope": "Read-only entire178-line actual source plus attempt02 source/log/receipt; no independent build.",
+    "result": "Accepted. Explicit roots realize actual Cartan Gram; determinant earns independence/span. Reflection uses earned length2, preserves full dot form and integer span iff. Adjacent root moves and orthogonal root fixed. No E8 dimension or group claim or hidden normality premise. Source snapshot equals current; raw hashes verified; actual target2014jobs exit0, no warning/error/PANIC/sorryAx,19guards and4standard-only prints. Historical dependency replay paths retain incremental validation grade."
+  },
+  "strict_guards": 19,
+  "printed_closures": [
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.roots_linearIndependent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.reflection_dot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.E8SimpleRootGeometry.reflection_lattice_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "grade": "Root authored as separately claimed worker; independent read-only peer source/log review accepted; combined build pending."
+}
