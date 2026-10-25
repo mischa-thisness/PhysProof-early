@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (30, 24, 410, 16, "Points move; their whole probability law agrees")
+  (30, 44, 610, 11, "Joint count laws in bounded windows determine the law on all spacetime.")
+  (756, 23, 100, 10, "GENUINE · MODEL")
+  (100, 76, 220, 12, "A bounded window in one frame")
+  (540, 76, 260, 12, "The window after a Lorentz boost")
+  (401, 125, 92, 11, "change frame")
+  (114, 195, 230, 10, "Illustrated points are one possible sample")
+  (550, 195, 230, 10, "The transformed points keep their counts")
+  (63, 218, 770, 12, "Knowing every joint window law fixes the probabilities of the whole random measure.")
+  (30, 252, 620, 13, "Law(μ.map L) = Law(μ)   ·   ρ ≥ 0   ·   restricted Lorentz group")
+  (30, 274, 600, 10, "PoissonMinkowskiLorentzLaw.lean:145 ↗")
+  (30, 295, 550, 9, "Session 1016 · Poisson construction · Infinite total mass is allowed")
+-->
+<title id="title">Points move; their whole probability law agrees</title>
+<desc id="desc">A bounded window and four points are transformed together by a two-dimensional slice of a Lorentz boost. The positions change but the count does not. Proved joint window laws determine the full probability law, without requiring finite total spacetime mass.</desc>
+<rect width="900" height="300" fill="#101d2b"/>
+<g font-family="sans-serif" fill="#e5eff5">
+<text x="30" y="24" font-size="16" font-style="italic">Points move; their whole probability law agrees</text>
+<text x="30" y="44" font-size="11" fill="#b4c8d8">Joint count laws in bounded windows determine the law on all spacetime.</text>
+<rect x="742" y="8" width="134" height="24" rx="12" fill="#254d49"/>
+<text x="756" y="23" font-size="10" fill="#bcf6df">GENUINE · MODEL</text>
+<text x="100" y="76" font-size="12">A bounded window in one frame</text>
+<text x="540" y="76" font-size="12">The window after a Lorentz boost</text>
+<g stroke="#31465b" fill="none" stroke-width="1">
+<path d="M100 90H360 M100 112H360 M100 135H360 M100 158H360 M100 180H360 M120 88V182 M175 88V182 M230 88V182 M285 88V182 M340 88V182"/>
+<path d="M540 90H800 M540 112H800 M540 135H800 M540 158H800 M540 180H800 M550 88V182 M605 88V182 M660 88V182 M715 88V182 M770 88V182"/>
+</g>
+<rect x="190" y="115" width="80" height="40" fill="#4daecb" fill-opacity="0.16" stroke="#76d6ec" stroke-width="2"/>
+<path d="M632 139L712 91L688 131L608 179Z" fill="#4daecb" fill-opacity="0.16" stroke="#76d6ec" stroke-width="2"/>
+<g fill="#f7c46b" stroke="#101d2b" stroke-width="1.5">
+<circle cx="205" cy="125" r="5"/><circle cx="225" cy="148" r="5"/><circle cx="244" cy="132" r="5"/><circle cx="257" cy="144" r="5"/>
+<circle cx="641" cy="140" r="5"/><circle cx="647.2" cy="151" r="5"/><circle cx="675.8" cy="123.6" r="5"/><circle cx="681.6" cy="127.8" r="5"/>
+</g>
+<path d="M390 145H510L500 139M510 145L500 151" fill="none" stroke="#e5eff5" stroke-width="2"/>
+<text x="401" y="125" font-size="11">change frame</text>
+<text x="114" y="195" font-size="10" fill="#b4c8d8">Illustrated points are one possible sample</text>
+<text x="550" y="195" font-size="10" fill="#b4c8d8">The transformed points keep their counts</text>
+<text x="63" y="218" font-size="12" fill="#bcf6df">Knowing every joint window law fixes the probabilities of the whole random measure.</text>
+<path d="M30 233H870" stroke="#31465b"/>
+<text x="30" y="252" font-size="13">Law(μ.map L) = Law(μ)   ·   ρ ≥ 0   ·   restricted Lorentz group</text>
+<text x="30" y="274" font-size="10" data-lean-file="PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean" data-lean-line="145" style="cursor:pointer" text-decoration="underline" fill="#8fb4ff">PoissonMinkowskiLorentzLaw.lean:145 ↗</text>
+<text x="30" y="295" font-size="9" font-style="italic" fill="#b4c8d8">Session 1016 · Poisson construction · Infinite total mass is allowed</text>
+</g>
+</svg>

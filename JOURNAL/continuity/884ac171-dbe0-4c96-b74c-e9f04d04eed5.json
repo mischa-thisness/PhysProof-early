@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "author": "Codex axiom loop integrator",
+  "session_id": "1016",
+  "investigation_id": "axiom-loop-2026-10-23",
+  "id": "884ac171-dbe0-4c96-b74c-e9f04d04eed5",
+  "kind": "decision",
+  "decision_id": "s1016-spin-action-kernel",
+  "text": "Does the submitted exact Spin action kernel and surjective SO homomorphism survive combined review with the dimension-zero singleton and dimension-one two-element boundaries preserved?",
+  "status": "open",
+  "falsifier": "A kernel equality depending on an unproved scalar-center premise, an incorrect dimension-zero minus-one witness, or a combined build failure.",
+  "evidence": [
+    {
+      "label": "Earned even centralizer",
+      "path": "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean"
+    }
+  ],
+  "recorded_at": "2026-10-24T03:41:40.619084Z"
+}
