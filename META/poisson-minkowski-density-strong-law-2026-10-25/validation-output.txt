@@ -1,0 +1,38 @@
+ℹ [8332/8332] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw (22s)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:55:0: PhysProof.PoissonMinkowskiDensityStrongLaw.CubeDensityCertificate (ρ : ℝ≥0) (ω : Sample) : Prop
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:208:0: PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_all_tail (ρ : ℝ≥0) :
+  ∀ᵐ (ω : Sample) ∂samplingLaw ρ,
+    ∀ ε > 0,
+      ∃ N,
+        ∀ n ≥ N,
+          |(sampleMeasure ω).real (growingCube n) / ℙ.real (growingCube n) - ↑ρ| < ε ∧
+            |↑(distinctCount (growingCube n) ω) / ℙ.real (growingCube n) - ↑ρ| < ε
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:209:0: PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit (ρ : ℝ≥0) :
+  ∀ᵐ (ω : Sample) ∂samplingLaw ρ,
+    Tendsto (fun n ↦ (sampleMeasure ω).real (growingCube n) / ℙ.real (growingCube n)) atTop (𝓝 ↑ρ) ∧
+      Tendsto (fun n ↦ ↑(distinctCount (growingCube n) ω) / ℙ.real (growingCube n)) atTop (𝓝 ↑ρ)
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:229:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.cubeDensityCertificate_measurable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:230:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.cube_error_probabilities_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:231:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cubeDensityCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:232:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_all_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:233:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_density_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:234:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.samplingLaw_ae_cube_relative_error_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:235:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.positive_fluctuation_with_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean:236:0: 'PhysProof.PoissonMinkowskiDensityStrongLaw.zero_density_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8332 jobs).
