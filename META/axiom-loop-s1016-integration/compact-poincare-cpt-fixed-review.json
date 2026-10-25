@@ -1,0 +1,151 @@
+{
+  "at": "2026-10-25T15:27:54.945638+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "euclidean-spin-compact-2026-10-25",
+      "head": "4a7cf5abd772f33a176cf01cb98ab974903394b1",
+      "base": "3081ca3d3654130a9de42110c48c7c6fa393c3fe",
+      "branch": "codex/euclidean-spin-compact-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-compact/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/euclidean-spin-compact-2026-10-25/build-01-diagnostics.txt",
+        "META/euclidean-spin-compact-2026-10-25/build-02-diagnostics.txt",
+        "META/euclidean-spin-compact-2026-10-25/build-summary.txt",
+        "META/euclidean-spin-compact-2026-10-25/report.md",
+        "META/euclidean-spin-compact-2026-10-25/validation.json",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean"
+      ],
+      "source_sha256": "2b58162e8e07af6b981611819ebc1c37e7a4f633470be52223e09b801d84e624",
+      "evidence_hashes_checked": [
+        "META/euclidean-spin-compact-2026-10-25/validation.json",
+        "META/euclidean-spin-compact-2026-10-25/report.md"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/euclidean-spin-compact/spin-compact-build-01.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-compact/spin-compact-build-02.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-compact/spin-compact-source-01.lean"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.EuclideanSpin.spin_bounded_even_unit_word",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.isCompact_spinCarrier",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spinCompactSpace",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    },
+    {
+      "task": "poisson-minkowski-poincare-law-2026-10-25",
+      "head": "4da8c893f6e3b4d6bd972000603e192b02237ae3",
+      "base": "55495b73dbb42b8d487fb3e6477152099fabd543",
+      "branch": "codex/poisson-minkowski-poincare-law-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/poisson-minkowski-poincare-law-2026-10-25/cache.json",
+        "META/poisson-minkowski-poincare-law-2026-10-25/claim.json",
+        "META/poisson-minkowski-poincare-law-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-poincare-law-2026-10-25/honesty.json",
+        "META/poisson-minkowski-poincare-law-2026-10-25/report.md",
+        "META/poisson-minkowski-poincare-law-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-poincare-law-2026-10-25/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean"
+      ],
+      "source_sha256": "79ae232ac2c3ac6a22652b3b3f603ec2978ecfc51a7d306af1e44715f2de46e0",
+      "evidence_hashes_checked": [
+        "META/poisson-minkowski-poincare-law-2026-10-25/cache.json",
+        "META/poisson-minkowski-poincare-law-2026-10-25/claim.json",
+        "META/poisson-minkowski-poincare-law-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-poincare-law-2026-10-25/honesty.json",
+        "META/poisson-minkowski-poincare-law-2026-10-25/report.md",
+        "META/poisson-minkowski-poincare-law-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-poincare-law-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-01.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-02.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-03.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-poincare-law/build-04.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_transport",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_cover",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiPoincareLaw.coverPoint_testFn",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiPoincareLaw.boost_translation_noncommute",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    },
+    {
+      "task": "free-scalar-cpt-witness-2026-10-25",
+      "head": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+      "base": "df5bfff1051782f78514773c5ffe10c2c5a3b066",
+      "branch": "codex/free-scalar-cpt-witness-2026-10-25",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-cpt-witness-2026-10-25",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/free-scalar-cpt-witness-2026-10-25/attempts.json",
+        "META/free-scalar-cpt-witness-2026-10-25/build-success.log",
+        "META/free-scalar-cpt-witness-2026-10-25/honesty-checks.json",
+        "META/free-scalar-cpt-witness-2026-10-25/reflection.md",
+        "META/free-scalar-cpt-witness-2026-10-25/validation.json",
+        "META/free-scalar-cpt-witness-2026-10-25/validation.md",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean"
+      ],
+      "source_sha256": "9ade88e59cd3f2c04c43fa097bca6bf169e1761ac2fda822b18109b80932d8b8",
+      "evidence_hashes_checked": [
+        "META/free-scalar-cpt-witness-2026-10-25/validation.md"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/free-scalar-cpt-witness-attempts/attempt-01.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.FreeScalarCPT.operator",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.FreeScalarCPT.exists_operational_witness",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.FreeScalarCPT.moved_boost_control",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen951_unchanged": true
+}
