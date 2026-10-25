@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T11:01:51.622590",
+  "generated": "2026-10-25T11:59:02.908279",
   "stats": {
     "total": 9,
     "open": 8,
@@ -56611,6 +56611,25 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "id": "poisson_minkowski_count_concentration",
+      "label": "Statistical Minkowski Volume Recovery",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_embedding_boundary"
+      ],
+      "desc": "Actual Poisson counts have variance equal to intensity and concentrate in growing windows.",
+      "relevance": "Proves statistical count-to-volume matching while preserving the legacy exact interface.",
+      "diffRationale": "Earns square integrability, probability bounds, and actual exhaustive cube geometry.",
+      "ref": "Mathlib Poisson measure and integral Markov inequality",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Variance.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
       "id": "poisson_minkowski_covariance",
       "label": "Poisson window Lorentz covariance",
@@ -56627,6 +56646,25 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+      "id": "poisson_minkowski_density_strong_law",
+      "label": "Almost-Sure Minkowski Density Recovery",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_count_concentration"
+      ],
+      "desc": "Actual and distinct cube-count densities converge almost surely to the process density.",
+      "relevance": "Recovers density from one realization while preserving finite-window fluctuations.",
+      "diffRationale": "Summable actual probabilities earn a measurable countable all-tail certificate.",
+      "ref": "First Borel-Cantelli lemma and the real p-series test",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/OuterMeasure/BorelCantelli.html",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
       "id": "poisson_minkowski_distinct_count",
       "label": "Distinct Poisson Event Counts",
@@ -56638,6 +56676,25 @@
       ],
       "desc": "Actual distinct events have bounded-region Poisson counts and expected geometric volume.",
       "relevance": "Connects the constructed random counting measure to distinct geometric events.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+      "id": "poisson_minkowski_embedding_boundary",
+      "label": "Atomless Volume Embedding Boundary",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_infinite_total"
+      ],
+      "desc": "Exact interval-image volume excludes inhabited causets in atomless Minkowski volume.",
+      "relevance": "Separates an interface obstruction from the proved stochastic expected-count law.",
+      "diffRationale": "Singleton intervals force the obstruction; positive-volume and empty cases test it.",
+      "ref": "Current VolumeFaithfulEmbedding interface and actual Minkowski four-volume",
+      "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/MeasureTheory/Measure/Typeclasses/NoAtoms.html",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

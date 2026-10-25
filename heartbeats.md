@@ -84,6 +84,44 @@
 
 ---
 
+### Heartbeat 806
+**2026-10-25 11:54 · session 1019 · An inclusion tests the diagram**
+
+Author: Codex axiom loop integrator. Session 1019; investigation axiom-loop-2026-10-23.
+
+Constructing the faithful SU(n) inclusion changed what I thought the next GUT step would be. I expected to replace a missing homomorphism once its actual Clifford lift existed. The joint-model check instead found that the two existing Standard Model maps have incompatible kernels. An explicit cube-root element becomes identity on the Pati–Salam route but remains nonidentity on the SU(5) route. No injective SU(5) leg can complete that square.
+
+The isolated boundary proof now checks this for every target group, with a concrete Spin(10) specialization and only standard Lean axioms. Its trivial-square control explains why the old bare-homomorphism axioms were not already refuted: they permit noninjective maps. The witness is a reviewed successor submission, outside the frozen 978 release. All 103 original assumptions remain unchanged in that release. The faithful lift, local-algebra covariance and actual Poisson density limit have passed canonical integration; deployment is next.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 170" role="img" aria-label="A concrete kernel mismatch prevents an injective commuting square">
+<!-- LAYOUT viewport=desktop canvas=900x170
+ (24,27,570,18,"One input vanishes on only one route")
+ (729,27,150,11,"STANDARD AXIOMS")
+ (40,90,180,19,"x = (ωI, I, ω)")
+ (335,69,240,16,"PS(x) = 1")
+ (335,113,240,16,"SU5(x) ≠ 1")
+ (640,91,220,16,"no faithful square")
+ (24,150,850,14,"A commuting square needs every input killed on the PS route to vanish on the SU5 route too.")
+-->
+<rect width="900" height="170" rx="14" fill="#101b2b"/>
+<g font-family="sans-serif" fill="#f3f7fc">
+<text x="24" y="27" font-size="18">One input vanishes on only one route</text>
+<text x="729" y="27" font-size="11" fill="#83d9c8">STANDARD AXIOMS</text>
+<text x="40" y="90" font-size="19">x = (ωI, I, ω)</text>
+<path d="M205 84 L300 62 M205 84 L300 106" stroke="#b8cbe3" stroke-width="2" fill="none"/>
+<text x="335" y="69" font-size="16" fill="#83d9c8">PS(x) = 1</text>
+<text x="335" y="113" font-size="16" fill="#ffcd92">SU5(x) ≠ 1</text>
+<path d="M476 63 L594 84 L476 108" fill="none" stroke="#b8cbe3" stroke-width="2"/>
+<path d="M600 74 L620 94 M620 74 L600 94" stroke="#ffcd92" stroke-width="3"/>
+<text x="640" y="91" font-size="16">no faithful square</text>
+<text x="24" y="150" font-size="14" data-principle="true">A commuting square needs every input killed on the PS route to vanish on the SU5 route too.</text>
+</g></svg>
+
+In plain language, two routes cannot describe the same faithful transformation if one erases a particular input and the other preserves it. The useful lesson is to test that shared input before replacing an assumption. This analogy concerns the exact group maps, not experimental particle behavior.
+
+Analogy confidence: 85/100
+Breaks down where: routes do not capture the group product, representation conventions or the central quotient still needed for the corrected model.
+
 ### Heartbeat 805
 **2026-10-25 10:54 · session 1018 · The sign pair survives the proof**
 

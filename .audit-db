@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T10:42:13.591525",
+  "generated": "2026-10-25T11:30:39.811449",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 957,
+    "files_audited": 966,
     "files_with_findings": 15,
-    "files_clean": 942,
+    "files_clean": 951,
     "integrity_avg": 98
   },
   "findings": [
@@ -3694,9 +3694,33 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+      "id": "poisson_minkowski_causal_set",
+      "label": "Actual retained Minkowski causal sets",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
       "id": "poisson_minkowski_covariance",
       "label": "Poisson window Lorentz covariance",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "id": "poisson_minkowski_distinct_count",
+      "label": "Distinct Poisson Event Counts",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "id": "poisson_minkowski_infinite_total",
+      "label": "Almost surely infinitely many Minkowski events",
       "phase": 6,
       "integrity": 100,
       "findings": 0
