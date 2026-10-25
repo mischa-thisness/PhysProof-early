@@ -1,0 +1,19 @@
+{
+  "attempt": 4,
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+  ],
+  "exit_code": 0,
+  "seconds": 15.26456093788147,
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+  "source_sha256": "c48888a55172e02b19cf0fbeb02f49a43fed70ede41d89f048beb6778b43a220",
+  "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-04.log",
+  "raw_sha256": "acd6417f2f474ad2a1677b0a804bb04d91ed22fcbbfae793372cb1e094b3133a",
+  "cache": "private reflink seed from exact predecessor; incremental",
+  "affinity": "18,19 inherited from taskset before wrapper launch"
+}
