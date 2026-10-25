@@ -1,0 +1,114 @@
+[
+  {
+    "scanner": "conditional-form",
+    "command": [
+      "python3",
+      "scripts/detect-conditional-form.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-conditional-form.log",
+    "log_sha256": "91ae19399d66fdb529a85bec009bb5976e3f65790488bbf5cd0bae2b99b4094f",
+    "output": "{\n  \"generated\": \"2026-10-25T20:15:12.963750+00:00\",\n  \"conditional_form\": [],\n  \"tautological\": [],\n  \"stats\": {\n    \"total_theorems\": 54,\n    \"conditional_count\": 0,\n    \"tautological_count\": 0,\n    \"done_counted\": 0,\n    \"done_counted_undisclosed\": 0,\n    \"done_counted_allowlisted\": 0\n  },\n  \"undisclosed\": [],\n  \"allowlisted\": [],\n  \"done_count_adjustment\": \"0 theorems counted as 'done' are actually conditional-form\"\n}\n"
+  },
+  {
+    "scanner": "axiom-discharge",
+    "command": [
+      "python3",
+      "scripts/detect-axiom-discharge.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-axiom-discharge.log",
+    "log_sha256": "64884bc0510ed46437a13cd2f107e4b09c9d590fe43bc1e8dc0b0714bca5335c",
+    "output": "{\n  \"generated\": \"2026-10-25T20:15:12.954328+00:00\",\n  \"total_axioms\": 0,\n  \"total_findings\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "exfalso-vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-exfalso-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-exfalso-vacuous.log",
+    "log_sha256": "5b93ce1b0c081e177537e28cd02d1adba432839d7e529c25dc27c98ed64e2d5d",
+    "output": "{\n  \"generated\": \"2026-10-25T20:15:12.949060+00:00\",\n  \"total_findings\": 0,\n  \"high_severity\": 0,\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "vacuous",
+    "command": [
+      "python3",
+      "scripts/detect-vacuous.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-vacuous.log",
+    "log_sha256": "f661036385fc60cec916eeddea94ad158bb664f959aead3dde0c2815e92b9bb1",
+    "output": "{\n  \"total\": 0,\n  \"by_severity\": {},\n  \"by_pattern\": {},\n  \"findings\": []\n}\n"
+  },
+  {
+    "scanner": "construction-tautology",
+    "command": [
+      "python3",
+      "scripts/detect-construction-tautology.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-construction-tautology.log",
+    "log_sha256": "dc7d85a20498561c253d4958e6a11f53e79a37312c4072e75fc3c8eed12bad5e",
+    "output": "{\n  \"generated\": \"2026-10-25T20:15:12.969203+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan\",\n  \"undisclosed\": [],\n  \"disclosed\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"proof_decls_scanned\": 54,\n    \"definitional_closures\": 1,\n    \"excluded_unfolding_lemma\": 1,\n    \"excluded_interface_lemma\": 0,\n    \"excluded_numeric_or_nonlocal\": 0,\n    \"excluded_low_locality\": 0,\n    \"suppressed\": 0,\n    \"by_closer\": {\n      \"term-rfl\": 1\n    },\n    \"interface_lemma_examples\": [],\n    \"undisclosed_count\": 0,\n    \"disclosed_count\": 0,\n    \"total_findings\": 0,\n    \"disclosed_ratio\": null,\n    \"undisclosed_high\": 0,\n    \"undisclosed_by_scope_module_disclosed\": 0,\n    \"top_files\": []\n  }\n}\n"
+  },
+  {
+    "scanner": "degenerate-witness",
+    "command": [
+      "python3",
+      "scripts/detect-degenerate-witness.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-degenerate-witness.log",
+    "log_sha256": "456f7e909de1647f439a02426d3af25126b78c02a5abf6cfccbc3c97b826341a",
+    "output": "{\n  \"generated\": \"2026-10-25T20:15:12.963455+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan\",\n  \"registry\": null,\n  \"mode_a_findings\": [],\n  \"mode_b_findings\": [],\n  \"registry_violations\": [],\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"done_theorems_scanned\": 54,\n    \"open_sorries_checked\": 0,\n    \"registry_entries\": 0,\n    \"registry_missing\": true,\n    \"sorry_db_loaded\": false,\n    \"stub_structures\": [],\n    \"stub_types_resolved\": {},\n    \"mode_a_count\": 0,\n    \"mode_b_count\": 0,\n    \"registry_violation_count\": 0,\n    \"mode_b_critical\": 0\n  }\n}\n"
+  },
+  {
+    "scanner": "conclusion-defeq-axiom",
+    "command": [
+      "python3",
+      "scripts/detect-conclusion-defeq-axiom.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--summary"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-conclusion-defeq-axiom.log",
+    "log_sha256": "500dfaedcf709ba8394074957fc3bd9fd6ead18939c8a0b7b44deeefd32016a0",
+    "output": "Conclusion-defeq-to-axiom: 0 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 54} theorems / 0 known axioms\n"
+  },
+  {
+    "scanner": "orphan-premise",
+    "command": [
+      "python3",
+      "scripts/detect-orphan-premise.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan",
+      "--json"
+    ],
+    "exit_code": 0,
+    "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scan-orphan-premise.log",
+    "log_sha256": "97ccb9b6a9152790d6c9f8134853c36f39e0f15d786bc35ad6ce34677a88e6fb",
+    "output": "{\n  \"generated\": \"2026-10-25T20:15:13.009440+00:00\",\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/scoped-scan\",\n  \"findings\": [],\n  \"orphan_symbols\": [],\n  \"skipped_external\": {\n    \"distinct_symbols\": 5,\n    \"total_occurrences\": 22,\n    \"note\": \"head symbols with no definition site under the scan root \\u2014 Mathlib / Lean core / notation. Reported, not silently ignored.\",\n    \"top\": [\n      [\n        \"Circle\",\n        6\n      ],\n      [\n        \"Matrix\",\n        5\n      ],\n      [\n        \"RVec\",\n        4\n      ],\n      [\n        \"SU\",\n        4\n      ],\n      [\n        \"Fin\",\n        3\n      ]\n    ]\n  },\n  \"data_alias_premises\": {\n    \"distinct_symbols\": 3,\n    \"total_occurrences\": 31,\n    \"note\": \"in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.\",\n    \"top\": [\n      [\n        \"MixedSpace\",\n        15\n      ],\n      [\n        \"SU4\",\n        14\n      ],\n      [\n        \"WedgeSpace\",\n        2\n      ]\n    ]\n  },\n  \"placeholder_only_symbols\": {\n    \"count\": 0,\n    \"note\": \"symbols whose ONLY producers are `<P>.placeholder` axioms (or a proof body that is one). A finding of tier producer_is_placeholder_axiom fires only when such a symbol is also a theorem PREMISE.\",\n    \"symbols\": []\n  },\n  \"stats\": {\n    \"files_scanned\": 1,\n    \"declarations_parsed\": 81,\n    \"prop_valued_defs\": 0,\n    \"prop_def_unfoldings\": 0,\n    \"definition_sites\": 24,\n    \"producer_symbols\": 10,\n    \"theorems_with_premises\": 35,\n    \"suppressed_declarations\": 0,\n    \"data_alias_premises_skipped\": 31,\n    \"placeholder_only_symbols\": 0,\n    \"sorry_db_loaded\": true,\n    \"findings_total\": 0,\n    \"by_tier\": {},\n    \"by_severity\": {},\n    \"closed_unreachable\": 0,\n    \"done_and_unreachable\": 0\n  }\n}\n"
+  }
+]

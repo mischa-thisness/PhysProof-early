@@ -1,0 +1,41 @@
+{
+  "operation_id": "20fad088-f2ee-4f5d-8801-c810847a24a7",
+  "calls": 1,
+  "revision": 75,
+  "stage": "completed",
+  "registration_error": null,
+  "fallback_created": false,
+  "claim_before_source": true,
+  "claim": {
+    "base": "8e74b6a39d5a72d1a91c7cdb5f2c9a8c7f26b2df",
+    "branch": "codex/special-unitary-exterior-square-action-2026-10-25",
+    "created_at": "2026-10-25T19:53:01.893303+00:00",
+    "dependencies": [
+      "special-unitary-quaternion-spin-lift-2026-10-25"
+    ],
+    "evidence": [],
+    "expires_at": 1792986781.8933194,
+    "heartbeat_at": "2026-10-25T19:53:01.893316+00:00",
+    "history": [],
+    "owner": "Codex SU4 exterior action worker",
+    "scopes": [
+      "META/special-unitary-exterior-square-action-2026-10-25",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean"
+    ],
+    "session_id": "1015",
+    "state": "active",
+    "task": "special-unitary-exterior-square-action-2026-10-25",
+    "worktree": "/home/mischa/.codex/worktrees/special-unitary-exterior-square/PhysProof"
+  },
+  "private_cache": {
+    "method": "cp -a --reflink=always",
+    "source": "/home/mischa/.codex/worktrees/special-unitary-quaternion-spin-lift/PhysProof/.lake",
+    "destination": "/home/mischa/.codex/worktrees/special-unitary-exterior-square/PhysProof/.lake",
+    "sample": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.olean",
+    "source_inode": 215359222,
+    "destination_inode": 215854844,
+    "shared_inode": false
+  },
+  "initial_setup_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/setup.json",
+  "initial_setup_sha256": "c06c462bd2b3030d8bbd658ed8f2546dcc89a88f97dd504505f819451db0a234"
+}
