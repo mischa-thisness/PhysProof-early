@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "investigation": "special-unitary-exterior-square-action-2026-10-25",
+  "agent": "Codex SU4 exterior action worker",
+  "session_id": 1015,
+  "created_at": "2026-10-25T20:16:55.469796+00:00",
+  "base": "8e74b6a39d5a72d1a91c7cdb5f2c9a8c7f26b2df",
+  "base_reason": "Explicit reviewed dependent construction of the remaining SU4 vector-action leg after the fixed actual SU2 product/Spin4 equivalence; all predecessor sources preserved.",
+  "dependencies": [
+    "special-unitary-quaternion-spin-lift-2026-10-25"
+  ],
+  "branch": "codex/special-unitary-exterior-square-action-2026-10-25",
+  "worktree": "/home/mischa/.codex/worktrees/special-unitary-exterior-square/PhysProof",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "sha256": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f",
+    "lines": 695
+  },
+  "preservation": {
+    "all_existing_tracked_lean_files": 2290,
+    "existing_PhysProof_lean_files": 977,
+    "changed": [],
+    "baseline_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/baseline.json",
+    "baseline_sha256": "75ce596ed1b8e496d27a6f97d681dc7d3aad966a850d64dfcdcac032be4097de",
+    "protected_source_sha256": {
+      "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean": "d6f2d4c789c2a52bfed2e14d733b1b9fb769eb56311be36c2d88d7b34259278a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+      "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+      "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "PhysProof/Algebra/LieGroup/SU2Sphere.lean": "27788bdf84c6846935e5a5a223ea15fa629ae61f7ec546fdcb7b2206a01798da",
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+      "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+      "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+      "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "PhysProof/Topology/PresentationVanKampen.lean": "4ea6f1279e6574580862e491ec6b9e1857c5c7f43787ecba6f26abd44630fc74",
+      "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "PhysProof/Topology/TwoChartSimplyConnected.lean": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean": "531c7c44e44982ebd9e79d5eb89e843acd42a0b65cb314ed986732b85d90b67a",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean": "56da0e0835fe7666c4892f7cf4be0845da4fa61d3a495494b59922d3add1829a",
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+      "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean": "5d723eb5ee8a89c6f871ffcc83cccdc6c6cf610eac8e14b2912e6446d54ab94a"
+    }
+  },
+  "physproof_import_closure": [
+    "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+    "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+    "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Topology.PresentationVanKampen",
+    "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.TwoChartSimplyConnected",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex SU4 exterior action worker",
+    "PHYSPROOF_INVESTIGATION_ID": "special-unitary-exterior-square-action-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction"
+    ],
+    "final_attempt": 7,
+    "exit_code": 0,
+    "reported_jobs": 8277,
+    "pure_kernel_guards": 27,
+    "guard_names": [
+      "compound_wedge",
+      "compound_one",
+      "compound_mul",
+      "compound_pairing",
+      "compound_unitary",
+      "compound_real_structure",
+      "embed_norm_sq",
+      "embed_mixedAction",
+      "compoundRealLinear",
+      "continuous_mixedAction",
+      "continuous_realIsometry",
+      "mixedAction_norm",
+      "mixedIsometry",
+      "actionMatrix_det",
+      "exteriorSquareAction",
+      "continuous_exteriorSquareAction",
+      "exteriorSquareAction_coordinates",
+      "central_action_controls",
+      "continuous_balancedCircle",
+      "balancedCircle_zero",
+      "balancedCircle_pi",
+      "balancedCircle_mixed",
+      "balancedCircle_rotation",
+      "halfTurn_control",
+      "colorMatrix_mem",
+      "color_mixedAction",
+      "color_vector_action"
+    ],
+    "axiom_prints": 6,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_warnings": 37,
+    "source_warning_kinds": [
+      "unused simp arguments",
+      "long lines",
+      "flexible tactic repetitions",
+      "unnecessary sequencing",
+      "unused or unreachable tactic"
+    ],
+    "inherited_warnings": 184,
+    "panic_count": 0,
+    "artifacts": {
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.olean": "f93ba03c464637831482e19ded20c87646af306b2900592072280e49c8db89c4",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.ilean": "1f2cefe4d3ee0fd3c11f12dfa99eb76761d49dfab83f9e5af7ed16e6ba0acfa9",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.c": "abd39b5b047dc853a28dc7e28b1f091dc232847f837b3da1a327b12077e99eae"
+    },
+    "scope": "Targeted incremental wrapper in private writable reflink cache; no independent clean replay/full-root build/integration/publication claim."
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-01.source",
+      "source_sha256": "345df339949c898953be03e889fc91621bf8ce2806eef3f5f34ede52a2368e6f",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-01.log",
+      "log_sha256": "23c14f221ce57b8a28ed82d2bb77e7b955db3253ed4cdfb91965e8be6fb491fb",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-01.exit",
+      "exit_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Initial core compound algebra failed finite identity reduction, conjugate-transpose simplification and its unitary rewrite; strict guard rejected the resulting failed dependency."
+    },
+    {
+      "attempt": 2,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-02.source",
+      "source_sha256": "375aae790c83c8dfadb4a6fd0d9a09d545976ce7cb5cce1c182bd16f07facdc6",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-02.log",
+      "log_sha256": "69a0532074377feca32a212fb971fa5163cc16a8e951da75f8d86bf86e562298",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-02.exit",
+      "exit_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Extended pairing/fixed-space draft failed ambiguous star-multiplication simplification and coordinate reductions. Core complementary pairing polynomial identity already elaborated."
+    },
+    {
+      "attempt": 3,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-03.source",
+      "source_sha256": "564109e7cdb6e419353bf92b1293157a4e48d9f312f9186eeb95c528baf9fa67",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-03.log",
+      "log_sha256": "3bd5efef136f6cc43cf38af0624b84e112bf365b377b0a5c5823a4c39bcb095c",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-03.exit",
+      "exit_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Real action assembly failed restriction-of-scalars typeclass inference, fixed-space reduction and automatic continuity elaboration. Exact intended statements retained."
+    },
+    {
+      "attempt": 4,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-04.source",
+      "source_sha256": "cd9bbd066e16112f5267d75d9ef43853d4c7def3dc65660abb6ebbc57ee3ab7e",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-04.log",
+      "log_sha256": "65d135a097c99cd67fd7b8982e18dca9d4e85258aa7207df3527afff465af889",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-04.exit",
+      "exit_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Controls added; real scalar restriction and continuity still failed, with central/circle finite-coordinate simplifications. No proof checks disabled."
+    },
+    {
+      "attempt": 5,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-05.source",
+      "source_sha256": "c69b2829fd82ee1921a730cac6979db3e4b9a5d942067b54fc68831f96ba0b15",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-05.log",
+      "log_sha256": "84b2dbd8b3d6de360fad25427ed09eabd223c43fbb26b1e5138a67d00953242d",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-05.exit",
+      "exit_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Replaced scalar restriction by an explicit real-linear map. Remaining failures were mixed-action unfolding, continuity elaboration timeout, finite vector/trigonometric reductions, matrix lemma names and ambiguous zpow_neg."
+    },
+    {
+      "attempt": 6,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-06.source",
+      "source_sha256": "a72fb180f4293d5fad3255d410a4732adae954b188e11bf8edecca49629c4aeb",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-06.log",
+      "log_sha256": "1c5ef54eb26c2c7247568de1f060575ac3b0cd643f207c9d4c8b69f1e9205146",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-06.exit",
+      "exit_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "exit_code": 1,
+      "panic_count": 0,
+      "note": "Earned mixed norm/action and concrete rotation calculation. Remaining errors were inferred continuity composition timeouts, a diagonal negative equality, inverse continuity nonzero condition and a redundant power rewrite."
+    },
+    {
+      "attempt": 7,
+      "source_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-07.source",
+      "source_sha256": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f",
+      "log_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-07.log",
+      "log_sha256": "9d2ee17e0c57aff2b765024d44f80f1154065772ba114d6eae44328f724415d7",
+      "exit_path": "/home/mischa/projects/PhysProof-worktrees/special-unitary-exterior-square-action-state/build-07.exit",
+      "exit_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "exit_code": 0,
+      "panic_count": 0,
+      "note": "All original endpoints pass. Typed continuity composition functions avoid elaboration timeouts; explicit complex exponential nonvanishing and direct scalar power normalization close remaining goals. 37 ordinary leaf warnings are preserved and disclosed."
+    }
+  ],
+  "scan_summary": {
+    "count": 8,
+    "findings": 0,
+    "scope": "Exact source-bound copy of only the new leaf.",
+    "source_sha256": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f",
+    "limitations": [
+      "Degenerate-witness registry absent in isolated scan root.",
+      "Conclusion-defeq scanner sees no local axioms; strict guards check full theorem closure.",
+      "Orphan-premise scanner skips 31 data-alias and 22 external-head premise occurrences."
+    ]
+  },
+  "remaining": [
+    "Full vector-action kernel, SU4/Spin6 lift and explicit Clifford central sign remain separate.",
+    "SO6 surjectivity and exceptional group equivalence are not claimed.",
+    "Full Pati-Salam block map and corrected full GUT diagram remain separate.",
+    "Original axioms and maps unchanged; integration/full-root validation/publication remain with integrator."
+  ]
+}
