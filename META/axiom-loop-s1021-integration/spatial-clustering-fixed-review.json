@@ -1,0 +1,98 @@
+{
+  "at": "2026-10-25T20:01:36.829584+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "free-scalar-spatial-clustering-2026-10-25",
+  "head": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+  "base": "4e9cf4f9a6b646e8ae95f6fea23fa2727d9c2afe",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean",
+  "source_sha256": "c3af0668708529d12cab922abac064ff514706b5c4425189090f726c7821ee1f",
+  "receipt_sha256": "450f5d1966d0a5fd4a31c53304c6f440206cae90ccf5d0410ded22601e3a030f",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/free-scalar-spatial-clustering-2026-10-25/attempts.json",
+    "META/free-scalar-spatial-clustering-2026-10-25/build-success.log",
+    "META/free-scalar-spatial-clustering-2026-10-25/failed-diagnostics.log",
+    "META/free-scalar-spatial-clustering-2026-10-25/next-step.md",
+    "META/free-scalar-spatial-clustering-2026-10-25/scans.json",
+    "META/free-scalar-spatial-clustering-2026-10-25/validation.json",
+    "META/free-scalar-spatial-clustering-2026-10-25/validation.md",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean"
+  ],
+  "preserved_input_hashes_verified": 51,
+  "raw_attempts_verified": 7,
+  "jobs": 8380,
+  "log_sha256": "c08dca2822395c0403f5bf3a72e822817e70738080f49e83d82ea40c940f728e",
+  "strict_guards": [
+    "spatialVector",
+    "spatial_frequency",
+    "integrable_coefficient",
+    "integrable_phased_coefficient",
+    "inner_oneParticle_eq_integral",
+    "oneParticle_weakMixing",
+    "spatialOperator",
+    "spatialOperator_eq_secondQuantization",
+    "spatialOperator_vacuum",
+    "spatialOperator_norm",
+    "positive_pure_weakMixing",
+    "spatial_weakMixing",
+    "vacuum_factorization",
+    "local_vacuum_factorization",
+    "spatialVector_zero",
+    "vacuum_coefficient_control",
+    "no_norm_decay_control",
+    "positive_clustering_control"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.FreeScalarSpatialClustering.oneParticle_weakMixing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarSpatialClustering.spatial_weakMixing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarSpatialClustering.vacuum_factorization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarSpatialClustering.no_norm_decay_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.FreeScalarSpatialClustering.positive_clustering_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Read all363 source lines. Actual weighted mass-shell L2 amplitude and phase integrand are proved integrable; exact positive2\u03c0 phase identifies coefficients with Fourier transform at negated spatial momentum, and cocompact Riemann-Lebesgue applies in every spatial direction. Positive-degree pure-Fock mixing is earned from actual second quantization and Segal covariance. The full completed-Fock extension uses dense pure span and the uniformly bounded inverse-translation test vector minus its vacuum component, not an assumed norm limit. Actual public Poincare identification and adjoint/vacuum invariance yield global fixed-observable factorization, then actual local embeddings. The vacuum coefficient stays1; a concrete centered nonscalar observable has positive zero-separation correlation and decaying translated correlation; a nonzero orthogonal one-particle vector retains its positive norm for all spatial translations. No uniform exponential spacelike rate, operator-norm decay, generic OS or original axiom retirement.",
+  "boundaries": [
+    "Targeted incremental wrapper plus strict standard-only closure; no independent replay, full integration or publication.",
+    "Qualitative cocompact weak mixing and fixed-observable factorization for actual public massive free field, not uniform exponential HK mass gap or generic reconstruction.",
+    "All original axioms, predecessors and foreign sources unchanged; private historical representation equality not asserted; generic Schwartz OS pause preserved.",
+    "Successor complex-time route is read-only proposal; independent E8 final review remains separate.",
+    "Four retained directory scans were checked for this exact owned leaf. Inherited findings outside the leaf remain in the raw scan outputs; zero owned-source findings."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}
