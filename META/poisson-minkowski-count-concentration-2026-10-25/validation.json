@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-count-concentration-2026-10-25",
+  "author": "Codex Poisson count concentration worker",
+  "session": 1015,
+  "base_commit": "2b79eae038651865384f1fe0395d3fa826996968",
+  "base_reason": "Explicitly reviewed embedding-boundary predecessor approved by coordinator; contains the actual process, finite regional distribution, simplicity, distinct counts and interface boundary. All predecessor sources unchanged.",
+  "dependency_tasks": [
+    "poisson-minkowski-embedding-boundary-2026-10-25"
+  ],
+  "branch": "codex/poisson-minkowski-count-concentration-2026-10-25",
+  "validated_at": "2026-10-25T16:51:22.810906+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+  "source_sha256": "e6acbd11a53314c50d0c32e72d5f26dbd961bdb23628592c82c0042a88fd824f",
+  "source_git_blob": "4cdd94227e6349c2f5f21b5fb48b0b1799cf1160",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson count concentration worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-count-concentration-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
+  "exit_code": 0,
+  "jobs": 8331,
+  "new_module_seconds": 24.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "centeredSquare_integrable",
+    "integral_centeredSquare",
+    "bounded_count_memLp_two",
+    "bounded_count_variance",
+    "distinct_count_memLp_two",
+    "distinct_count_variance",
+    "densityError_square_integrable",
+    "densityError_secondMoment",
+    "relativeError_square_integrable",
+    "relativeError_secondMoment",
+    "density_error_bound",
+    "relative_error_bound",
+    "distinct_density_error_bound",
+    "distinct_relative_error_bound",
+    "density_error_tendsto",
+    "relative_error_tendsto",
+    "growingCube_mono",
+    "growingCube_exhaustive",
+    "growingCube_volume",
+    "growingCube_volume_tendsto",
+    "growingCube_density_tendsto",
+    "growingCube_relative_tendsto",
+    "growingCube_distinct_density_tendsto",
+    "bounded_zero_probability",
+    "positive_cube_fluctuation",
+    "null_window_count",
+    "nonempty_null_control",
+    "zero_density_control",
+    "zero_relative_boundary"
+  ],
+  "printed_axioms": {
+    "bounded_count_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "distinct_count_variance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "density_error_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "distinct_relative_error_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "growingCube_exhaustive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "growingCube_volume_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "growingCube_distinct_density_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_cube_fluctuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonempty_null_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_density_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_relative_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-01.log",
+      "log_sha256": "a071b6533455229f81d7d7b3ad8498627bb0df7242f88e2379556e94c2e5ff9d",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-01.lean",
+      "source_sha256": "8b45160a49fdf44cd00f55e8580c5bc125bb3566c03da45915a30637d6761730"
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-02.log",
+      "log_sha256": "68013ec03d59f4b906ddd6d585406059e50875d36e82908dae6c61ff61730f3a",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-02.lean",
+      "source_sha256": "97b6afaf507d94e65bf3878f9aa56bb7426404c80e0c1d14d2241fe7cea16eec"
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-03.log",
+      "log_sha256": "46e92c0a1fb13906c96cfae78b3b7cdd591a062aacb8625bea4d5122570d747c",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-03.lean",
+      "source_sha256": "cd72040a876b0835d828926f2699fff871bfa1c1233fa80b77c6cd9de8cc5cff"
+    },
+    {
+      "build": 4,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-04.log",
+      "log_sha256": "4d91617a1641961f4dfd1108bbc14c76af9ced4202e7f4ae9b73f0c88b725d47",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-04.lean",
+      "source_sha256": "1d72e1285d633b2da3f8765652c1fd654b0e724a9cf084eec6214804cb61331e"
+    },
+    {
+      "build": 5,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-05.log",
+      "log_sha256": "bdcc47790762b3b93f6aa23fa45302d768fc01de501873973bea907421b8c86f",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-05.lean",
+      "source_sha256": "390d3367a6badf9e37eed234f811e036f9c9e9873b91aaf16de48193e0fb1d16"
+    },
+    {
+      "build": 6,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-06.log",
+      "log_sha256": "8ad27365430059bae2c708920737327c623a8a9496c5feb22534e527bb114178",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-06.lean",
+      "source_sha256": "4ecf8638542b69b7aafcd38cb3f3865809691908276929dbdc2c5e997fa45b06"
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/build-07.log",
+      "log_sha256": "c447b2b79adc7db9f299e8017e3a8abae601a29893fba5938293f63c919be73e",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-count-concentration/attempt-sources/build-07.lean",
+      "source_sha256": "e6acbd11a53314c50d0c32e72d5f26dbd961bdb23628592c82c0042a88fd824f"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "e6acbd11a53314c50d0c32e72d5f26dbd961bdb23628592c82c0042a88fd824f",
+  "honesty_undisclosed_findings": 0,
+  "honesty_disclosed_definitional_boundaries": 1,
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "axiom_audit": "axiom-ledger-followup.json",
+  "axiom_audit_sha256": "c65058dc97d99dfdc1577555dc876b72f6e9025fcab9e3e0fe54a32afa09c14d",
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication. Replayed predecessor warnings remain unchanged.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "Convergence in probability is for fixed deterministic bounded windows with diverging finite geometric volumes; no almost-sure simultaneous limit or sampled-window claim.",
+    "Relative normalization requires positive density and positive window volume; zero and null cases are separately proved.",
+    "Actual volume is the four-dimensional geometric measure. Legacy opaque propositions and generic globally finite interfaces remain unchanged.",
+    "The complete 36-row census is scoped to fixed predecessor Pregeometry sources plus its target, not a current canonical or project-wide count."
+  ]
+}
