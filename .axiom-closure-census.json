@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-25T16:18:27.385368+00:00",
- "lean_max_mtime": 1792943890.6532748,
- "scanned": 42998,
- "pure": 42521,
- "impure_count": 477,
+ "generated": "2026-10-25T17:08:04.269143+00:00",
+ "lean_max_mtime": 1792946998.9223714,
+ "scanned": 43223,
+ "pure": 42748,
+ "impure_count": 475,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -1880,12 +1880,6 @@
     "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom"
    ]
   },
-  "PhysProof.Spin10.instCompactSimpleLieGroup": {
-   "module": "PhysProof.Physics.GUT.Spin10Model",
-   "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup"
-   ]
-  },
   "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": {
    "module": "PhysProof.Physics.GUT.AnomalyCancellation",
    "axioms": [
@@ -2318,7 +2312,6 @@
   "PhysProof.grand_unified_proof_spin10": {
    "module": "PhysProof.Targets.GrandUnification",
    "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
     "PhysProof.compact_simple_classification",
     "PhysProof.inclPS_Spin10",
@@ -2329,7 +2322,6 @@
   "PhysProof.grand_unified_proof_spin10_unconditional": {
    "module": "PhysProof.Targets.GrandUnification",
    "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder",
     "PhysProof.compact_simple_classification",
     "PhysProof.constructive_yang_mills_existence_axiom",
@@ -2341,7 +2333,6 @@
   "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1": {
    "module": "PhysProof.Targets.GrandUnification",
    "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
     "PhysProof.compact_simple_classification"
    ]
   },
@@ -2446,12 +2437,6 @@
     "PhysProof.instCompactSimpleLieGroupG\u2082"
    ]
   },
-  "PhysProof.instCompactSimpleLieGroupSpin10": {
-   "module": "PhysProof.Physics.GUT.Spin10Model",
-   "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup"
-   ]
-  },
   "PhysProof.instGroupE\u2088": {
    "module": "PhysProof.Algebra.LieGroup.SOConnectivity",
    "axioms": [
@@ -2554,14 +2539,12 @@
   "PhysProof.mass_gap_universality": {
    "module": "PhysProof.Targets.GrandUnification",
    "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
     "PhysProof.compact_simple_classification"
    ]
   },
   "PhysProof.mass_gap_universality_unconditional": {
    "module": "PhysProof.Targets.GrandUnification",
    "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
     "PhysProof.compact_simple_classification",
     "PhysProof.constructive_yang_mills_existence_axiom"
    ]
@@ -2581,7 +2564,6 @@
   "PhysProof.mass_gap_universality_unconditional.match_1_5": {
    "module": "PhysProof.Targets.GrandUnification",
    "axioms": [
-    "PhysProof.Spin10.instCompactSimpleLieGroup",
     "PhysProof.compact_simple_classification"
    ]
   },
@@ -3935,16 +3917,6 @@
    "PhysProof.Metatheory.typeCheck_sound",
    "PhysProof.verified_digital_physics_bootstrap"
   ],
-  "PhysProof.Spin10.instCompactSimpleLieGroup": [
-   "PhysProof.Spin10.instCompactSimpleLieGroup",
-   "PhysProof.grand_unified_proof_spin10",
-   "PhysProof.grand_unified_proof_spin10_unconditional",
-   "PhysProof.grand_unified_proof_spin10_unconditional.match_1_1",
-   "PhysProof.instCompactSimpleLieGroupSpin10",
-   "PhysProof.mass_gap_universality",
-   "PhysProof.mass_gap_universality_unconditional",
-   "PhysProof.mass_gap_universality_unconditional.match_1_5"
-  ],
   "PhysProof.constructive_yang_mills_existence_axiom": [
    "PhysProof.constructive_yang_mills_existence_axiom",
    "PhysProof.grand_unified_bootstrap_unconditional",
@@ -4433,8 +4405,20 @@
    "pure": 24,
    "impure": 0
   },
+  "PhysProof.Algebra.LieGroup.EuclideanSpinConnected": {
+   "pure": 15,
+   "impure": 0
+  },
+  "PhysProof.Algebra.LieGroup.EuclideanSpinNSS": {
+   "pure": 11,
+   "impure": 0
+  },
   "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts": {
    "pure": 23,
+   "impure": 0
+  },
+  "PhysProof.Algebra.LieGroup.EuclideanSpinSimple": {
+   "pure": 8,
    "impure": 0
   },
   "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization": {
@@ -6566,8 +6550,8 @@
    "impure": 2
   },
   "PhysProof.Physics.GUT.Spin10Model": {
-   "pure": 13,
-   "impure": 6
+   "pure": 15,
+   "impure": 4
   },
   "PhysProof.Physics.GUT.StandardModelGroup": {
    "pure": 60,
@@ -7077,8 +7061,20 @@
    "pure": 25,
    "impure": 0
   },
+  "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet": {
+   "pure": 76,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance": {
    "pure": 17,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount": {
+   "pure": 23,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal": {
+   "pure": 29,
    "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite": {
@@ -7120,6 +7116,18 @@
   "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction": {
    "pure": 3,
    "impure": 1
+  },
+  "PhysProof.Physics.QFT.FreeField.SegalFieldBounds": {
+   "pure": 21,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint": {
+   "pure": 27,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup": {
+   "pure": 15,
+   "impure": 0
   },
   "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization": {
    "pure": 45,
@@ -8206,5 +8214,5 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1792943990.865077
+ "olean_max_mtime": 1792947116.4945438
 }

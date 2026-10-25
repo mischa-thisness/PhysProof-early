@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:13:43.065177+00:00",
+  "generated": "2026-10-25T17:02:37.480091+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -76,7 +76,7 @@
     {
       "name": "baez_huerta_commutative_axiom",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 349,
+      "line": 363,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -227,15 +227,6 @@
       "degenerate_statement": true
     },
     {
-      "name": "Spin10.instCompactSimpleLieGroup",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 182,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)",
-      "degenerate_statement": false
-    },
-    {
       "name": "compact_simple_classification",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 854,
@@ -247,7 +238,7 @@
     {
       "name": "inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 291,
+      "line": 305,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
@@ -256,7 +247,7 @@
     {
       "name": "inclSU5_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 268,
+      "line": 282,
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
@@ -1144,7 +1135,6 @@
       "axioms_in_closure": [
         "BekensteinVerificationBoundHolds.placeholder",
         "constructive_yang_mills_existence_axiom",
-        "Spin10.instCompactSimpleLieGroup",
         "inclSU5_Spin10",
         "inclPS_Spin10",
         "baez_huerta_commutative_axiom",
@@ -1739,7 +1729,6 @@
       "trust_level": 5,
       "trust_name": "Placeholder",
       "axioms_in_closure": [
-        "Spin10.instCompactSimpleLieGroup",
         "inclSU5_Spin10",
         "inclPS_Spin10",
         "baez_huerta_commutative_axiom",
@@ -4393,7 +4382,25 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "poisson_minkowski_causal_set",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "poisson_minkowski_covariance",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "poisson_minkowski_distinct_count",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "poisson_minkowski_infinite_total",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5258,18 +5265,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 104,
+    "total_axioms": 103,
     "by_level": {
       "2": 23,
-      "3": 13,
+      "3": 12,
       "4": 67,
       "5": 1
     },
     "avg_trust_level": 1.67,
     "avg_node_trust_level": 1.67,
-    "avg_axiom_level": 3.44,
-    "nodes_total": 596,
-    "nodes_at_level_0_1": 481,
+    "avg_axiom_level": 3.45,
+    "nodes_total": 599,
+    "nodes_at_level_0_1": 484,
     "nodes_at_level_3_plus": 92,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []

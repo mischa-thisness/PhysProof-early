@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T10:12:54.252459",
+  "generated": "2026-10-25T11:01:51.622590",
   "stats": {
     "total": 9,
     "open": 8,
@@ -24690,7 +24690,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 370,
+      "line": 384,
       "name": "theorem baez_huerta_commutative",
       "kind": "theorem",
       "decl_name": "baez_huerta_commutative",
@@ -54359,7 +54359,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "body": "# Spin(10) Grand Unified Theory\n\nSpin(10) (physicists call it \"SO(10)\") is arguably the most elegant\ngrand unified theory. Its key feature: **one generation of fermions fits\ninto a single irreducible 16-dimensional spinor representation**.\n\n## Why Spin(10), not SO(10)?\n\nPhysicists write \"SO(10)\" but mean Spin(10), the double cover. The\ndistinction matters: SO(10) has no spinor representations! Only Spin(10)\nhas the 16-dimensional chiral spinor that contains one generation of\nfermions. The covering map \u03c0 : Spin(10) \u2192 SO(10) has kernel Z\u2082.\n\n## The 16: one generation = one spinor\n\nThe 16 of Spin(10) decomposes under SU(5) as:\n    16 \u2192 10 \u2295 5\u0304 \u2295 1\n\nwhere:\n- 10 = left-handed quarks + right-handed up antiquarks + right-handed positron\n- 5\u0304 = right-handed down antiquarks + left-handed leptons\n- 1 = right-handed neutrino (PREDICTION: Spin(10) requires \u03bd_R to exist)\n\nUnder Pati-Salam:\n    16 \u2192 (4, 2, 1) \u2295 (4\u0304, 1, 2)\n\n## The Baez-Huerta commutative diagram\n\nAll three GUT embeddings form a commutative square:\n\n    SM/Z\u2086 \u2500\u2500\u03b9\u2081\u2500\u2500\u2192 SU(5) \u2500\u2500\u03b9\u2083\u2500\u2500\u2192 Spin(10)\n      \u2502                              \u2191\n      \u2514\u2500\u2500\u2500\u2500\u03b9\u2082\u2500\u2500\u2192 PS/Z\u2082 \u2500\u2500\u03b9\u2084\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nThis diagram COMMUTES: \u03b9\u2083 \u2218 \u03b9\u2081 = \u03b9\u2084 \u2218 \u03b9\u2082 (both compose to the same\nembedding SM \u2192 Spin(10)). This is the mathematical content of the\nstatement that \"all roads lead to Spin(10).\" In this library (s919) the two\ninclusions are bare homomorphisms registered as degenerate statements: the\ntrivial hom inhabits each, so no embedding is asserted yet and the commuting\nsquare holds for the trivial pair (restatement item RQ-2).\n\n## Main definitions\n\n* `Spin10` \u2014 the concrete Euclidean Clifford spin group, with compact-simple properties assumed\n* `spinorRep16` \u2014 the 16-dimensional chiral spinor representation\n* `inclSU5_Spin10` \u2014 SU(5) \u2192 Spin(10) (a bare hom; degenerate statement, s919)\n* `inclPS_Spin10` \u2014 PS \u2192 Spin(10) (a bare hom; degenerate statement, s919)\n* `baez_huerta_commutative` \u2014 the commutative diagram theorem\n\n## References\n\n* Georgi, in *Particles and Fields* (1974) \u2014 first SO(10) GUT\n* Fritzsch & Minkowski, *Ann. Phys.* 93 (1975) \u2014 independent discovery\n* Baez & Huerta, *Bull. AMS* 47 (2010) \u2014 the commutative diagram",
+      "body": "# Spin(10) Grand Unified Theory\n\nSpin(10) (physicists call it \"SO(10)\") is arguably the most elegant\ngrand unified theory. Its key feature: **one generation of fermions fits\ninto a single irreducible 16-dimensional spinor representation**.\n\n## Why Spin(10), not SO(10)?\n\nPhysicists write \"SO(10)\" but mean Spin(10), the double cover. The\ndistinction matters: SO(10) has no spinor representations! Only Spin(10)\nhas the 16-dimensional chiral spinor that contains one generation of\nfermions. The covering map \u03c0 : Spin(10) \u2192 SO(10) has kernel Z\u2082.\n\n## The 16: one generation = one spinor\n\nThe 16 of Spin(10) decomposes under SU(5) as:\n    16 \u2192 10 \u2295 5\u0304 \u2295 1\n\nwhere:\n- 10 = left-handed quarks + right-handed up antiquarks + right-handed positron\n- 5\u0304 = right-handed down antiquarks + left-handed leptons\n- 1 = right-handed neutrino (PREDICTION: Spin(10) requires \u03bd_R to exist)\n\nUnder Pati-Salam:\n    16 \u2192 (4, 2, 1) \u2295 (4\u0304, 1, 2)\n\n## The Baez-Huerta commutative diagram\n\nAll three GUT embeddings form a commutative square:\n\n    SM/Z\u2086 \u2500\u2500\u03b9\u2081\u2500\u2500\u2192 SU(5) \u2500\u2500\u03b9\u2083\u2500\u2500\u2192 Spin(10)\n      \u2502                              \u2191\n      \u2514\u2500\u2500\u2500\u2500\u03b9\u2082\u2500\u2500\u2192 PS/Z\u2082 \u2500\u2500\u03b9\u2084\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nThis diagram COMMUTES: \u03b9\u2083 \u2218 \u03b9\u2081 = \u03b9\u2084 \u2218 \u03b9\u2082 (both compose to the same\nembedding SM \u2192 Spin(10)). This is the mathematical content of the\nstatement that \"all roads lead to Spin(10).\" In this library (s919) the two\ninclusions are bare homomorphisms registered as degenerate statements: the\ntrivial hom inhabits each, so no embedding is asserted yet and the commuting\nsquare holds for the trivial pair (restatement item RQ-2).\n\n## Main definitions\n\n* `Spin10` \u2014 the concrete Euclidean Clifford spin group, with proved compact-simple properties\n* `spinorRep16` \u2014 the 16-dimensional chiral spinor representation\n* `inclSU5_Spin10` \u2014 SU(5) \u2192 Spin(10) (a bare hom; degenerate statement, s919)\n* `inclPS_Spin10` \u2014 PS \u2192 Spin(10) (a bare hom; degenerate statement, s919)\n* `baez_huerta_commutative` \u2014 the commutative diagram theorem\n\n## References\n\n* Georgi, in *Particles and Fields* (1974) \u2014 first SO(10) GUT\n* Fritzsch & Minkowski, *Ann. Phys.* 93 (1975) \u2014 independent discovery\n* Baez & Huerta, *Bull. AMS* 47 (2010) \u2014 the commutative diagram",
       "id": "gut_spin10",
       "label": "Spin(10) Model",
       "phase": 8,
@@ -54400,7 +54400,7 @@
           "type": "wiki"
         }
       ],
-      "axiom_count": 4,
+      "axiom_count": 3,
       "status": "done",
       "sorry_count": 0
     },
@@ -56596,6 +56596,21 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+      "id": "poisson_minkowski_causal_set",
+      "label": "Actual retained Minkowski causal sets",
+      "phase": 6,
+      "difficulty": "hard",
+      "blockedBy": [
+        "poisson_minkowski_distinct_count"
+      ],
+      "desc": "Retained locations form a countable locally finite causal order with covariant intervals.",
+      "relevance": "Connects the actual Poisson sample to the causal-set interface; fixed-diamond counts.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
       "id": "poisson_minkowski_covariance",
       "label": "Poisson window Lorentz covariance",
@@ -56607,6 +56622,37 @@
       ],
       "desc": "The finite counting-measure law transports between Lorentz-related spacetime windows.",
       "relevance": "Connects Poisson laws to four-volume and proper orthochronous Lorentz transformations.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "id": "poisson_minkowski_distinct_count",
+      "label": "Distinct Poisson Event Counts",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "poisson_minkowski_simplicity"
+      ],
+      "desc": "Actual distinct events have bounded-region Poisson counts and expected geometric volume.",
+      "relevance": "Connects the constructed random counting measure to distinct geometric events.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "id": "poisson_minkowski_infinite_total",
+      "label": "Almost surely infinitely many Minkowski events",
+      "phase": 6,
+      "difficulty": "hard",
+      "blockedBy": [
+        "poisson_minkowski_causal_set"
+      ],
+      "desc": "Independent cube events force infinite total mass and infinitely many retained points.",
+      "relevance": "Proves the infinite-volume boundary of the actual locally finite Poisson model.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
