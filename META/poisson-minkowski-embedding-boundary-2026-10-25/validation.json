@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "task": "poisson-minkowski-embedding-boundary-2026-10-25",
+  "author": "Codex Poisson embedding boundary worker",
+  "session": 1015,
+  "base_commit": "d8c324e155da8e438c824d863373f6ae19f88217",
+  "base_reason": "Explicitly reviewed infinite-total predecessor approved by coordinator; contains the actual spatial model, order embedding and AE infinite retained carrier. No predecessor edit or ancestry merge.",
+  "dependency_tasks": [
+    "poisson-minkowski-infinite-total-2026-10-25"
+  ],
+  "branch": "codex/poisson-minkowski-embedding-boundary-2026-10-25",
+  "validated_at": "2026-10-25T16:26:22.839936+00:00",
+  "source": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+  "source_sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+  "source_git_blob": "a7b041271d9d6f9c32cd934d2c7a395334359f30",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "command": "env PHYSPROOF_AGENT='Codex Poisson embedding boundary worker' PHYSPROOF_INVESTIGATION_ID=poisson-minkowski-embedding-boundary-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
+  "exit_code": 0,
+  "jobs": 8330,
+  "new_module_seconds": 5.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "no_volumeFaithfulEmbedding_of_singleton_zero",
+    "legacyMinkowski",
+    "legacyMinkowski_singleton",
+    "legacyMinkowski_unitCube",
+    "legacyMinkowski_not_zeroVolume",
+    "legacyMinkowski_no_volumeFaithfulEmbedding",
+    "minkowski_volume_univ",
+    "legacyMinkowski_univ_projection",
+    "retainedOrderEmbedding",
+    "samplingLaw_ae_no_volumeFaithfulEmbedding",
+    "emptyVolumeEmbedding",
+    "oneEventOrderEmbedding",
+    "one_event_boundary",
+    "emptyEventVolumeEmbedding",
+    "zero_density_volumeEmbedding"
+  ],
+  "printed_axioms": {
+    "no_volumeFaithfulEmbedding_of_singleton_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "retainedOrderEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "samplingLaw_ae_no_volumeFaithfulEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "one_event_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "emptyEventVolumeEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_density_volumeEmbedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-01.log",
+      "log_sha256": "39c341db41125dec775f1e71e3b9a8e62932c1372812760e06116df3ef3c75f7",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/attempt-sources/build-01.lean",
+      "source_sha256": "8b35c5b124747a6ca58be29c4e1e5731784351d017b44b1325b350aa1f5ac472"
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-02.log",
+      "log_sha256": "9d04498113a70a99dbd0622ef25fd8e045044185adc6aba51f342900e77b05dd",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/attempt-sources/build-02.lean",
+      "source_sha256": "250db38dfa37c27bc9f8dc73e6281af0a7a2306d50c3c5fc732417718af8ee9c"
+    },
+    {
+      "build": 3,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-03.log",
+      "log_sha256": "56aac0e538ffeb854e300746c8ba0fbd2b66589f4f2b2b245a296cd273db0e72",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/attempt-sources/build-03.lean",
+      "source_sha256": "02e531fff1b2cd73bd355bc48219b228c0038730f85e3aef0dbafa77dd0ae32d"
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-04.log",
+      "log_sha256": "0ad313fcdeb215bce189d943a8cf2579e48c6e0225345ddc1dd55d52d16b83f8",
+      "source_snapshot": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/attempt-sources/build-04.lean",
+      "source_sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04"
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+  "honesty_findings": 0,
+  "preserved_predecessor_sources": true,
+  "cache_receipt": "cache.json",
+  "independent_clean_replay": false,
+  "limitations": [
+    "Targeted incremental wrapper build with private exact-source cache reuse; not an independent clean or multi-kernel replay.",
+    "Not a full-project build, canonical integration or publication. Replayed predecessor warnings remain unchanged.",
+    "Codex reading coverage remains unverified by the Claude-specific transcript verifier.",
+    "The proof excludes the current exact interval-image volume field, not stochastic expected-count reconstruction.",
+    "The AE nonexistence predicate is on the actual sample space, not a measure on abstract causal sets or embeddings.",
+    "The legacy real-valued volume projection loses infinite mass; the actual ENNReal ambient measure is proved infinite.",
+    "The opaque SprinklingExpectedCountHolds and legacy finite/manifold interface remain unchanged; no original axiom retirement claimed."
+  ]
+}
