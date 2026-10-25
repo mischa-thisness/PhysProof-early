@@ -1,0 +1,680 @@
+{
+  "at": "2026-10-25T16:53:39.192959+00:00",
+  "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3",
+  "results": [
+    {
+      "base": "4a7cf5abd772f33a176cf01cb98ab974903394b1",
+      "branch": "codex/euclidean-spin-connected-2026-10-25",
+      "created_at": "2026-10-25T15:31:29.922604+00:00",
+      "dependencies": [
+        "euclidean-spin-compact-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "98c8f6072c8a6f1bcbb18e992669bb057839e325",
+          "head": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+          "path": "META/euclidean-spin-connected-2026-10-25/validation.json",
+          "sha256": "a82db44634f1e30cc5f25b461bdc54fd3f2e4cb09a21a2459d55145b1126496d"
+        },
+        {
+          "blob": "922df328e831e27d8b9d551464aff023b6c7c103",
+          "head": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+          "path": "META/euclidean-spin-connected-2026-10-25/report.md",
+          "sha256": "582c0d20185965539199ab1d92939c79f543c539624d452198fc58e4bc5e2864"
+        }
+      ],
+      "expires_at": 1792944089.922619,
+      "head": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+      "heartbeat_at": "2026-10-25T15:31:29.922615+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T15:38:18.833045+00:00",
+          "head": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+          "owner": "Codex Euclidean spin connectedness worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-connected/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:36.514512+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean spin connectedness worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-connected/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+          "tree": "5f64dfca6a2f709433d95788398df99410d2e707",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Euclidean spin connectedness worker",
+      "scopes": [
+        "META/euclidean-spin-connected-2026-10-25",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-spin-connected-2026-10-25",
+      "tree": "5f64dfca6a2f709433d95788398df99410d2e707",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-connected/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:36.514512+00:00"
+    },
+    {
+      "base": "4da8c893f6e3b4d6bd972000603e192b02237ae3",
+      "branch": "codex/poisson-minkowski-distinct-count-2026-10-25",
+      "created_at": "2026-10-25T15:21:52.757970+00:00",
+      "dependencies": [
+        "poisson-minkowski-poincare-law-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "97cb1ed12bf470dfd50e5efce134abe10059f230",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/cache.json",
+          "sha256": "f9fce33479575894d15743e2017cf7403939092712870feca5df174b76f010ea"
+        },
+        {
+          "blob": "55cd2427e0c654ff996133410d3633c0fdc73642",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/claim.json",
+          "sha256": "74c36e8e70011a63e5ffac680317f2f2d9999a2564c0c000a728b16e62384e9b"
+        },
+        {
+          "blob": "a5f696c3500f817fd239a6f182488a661d509fdf",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/failed-attempts.txt",
+          "sha256": "a18628d6c5a22c0472e7adf12e4d15926d0554950a99c8ef69e2852d9fdffa15"
+        },
+        {
+          "blob": "dee9a1ad1bf377e860499f7c7dd8373b6519ebd7",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/honesty.json",
+          "sha256": "dc1329dcf9f05023486dddc1f867575385b1c93772721f32cdb432be5344c2d6"
+        },
+        {
+          "blob": "70c2ad9910bd9d1a76c8a62fb26d90033448991b",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/report.md",
+          "sha256": "7b3950322a06fa13cf67c8a0bc618279a3dc93afd1b86d10486511fcc0ced3db"
+        },
+        {
+          "blob": "64ffdd514bae786702783e41555800db3275e526",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/validation-output.txt",
+          "sha256": "722ec00082f8d5285638012b8a9c374430cf3cccdb9a6607fbf8618a769c145e"
+        },
+        {
+          "blob": "f9283fc14be16537f934eb6ddc0fafb517ee8fd0",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "path": "META/poisson-minkowski-distinct-count-2026-10-25/validation.json",
+          "sha256": "6797dad58d089a8d4b0b38a479fbd80709c8d4450cf24465f62f66e995b00853"
+        }
+      ],
+      "expires_at": 1792956112.7579849,
+      "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+      "heartbeat_at": "2026-10-25T15:21:52.757982+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T15:33:14.017306+00:00",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "owner": "Codex Poisson distinct count worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:36.771539+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Poisson distinct count worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+          "tree": "2b44ca555ac57833e4815c6db099add9fb867a17",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Poisson distinct count worker",
+      "scopes": [
+        "META/poisson-minkowski-distinct-count-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "poisson-minkowski-distinct-count-2026-10-25",
+      "tree": "2b44ca555ac57833e4815c6db099add9fb867a17",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-distinct-count/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:36.771539+00:00"
+    },
+    {
+      "base": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+      "branch": "codex/segal-field-bounds-2026-10-25",
+      "created_at": "2026-10-25T15:35:36.546688+00:00",
+      "dependencies": [
+        "free-scalar-cpt-witness-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "8780723f8a5ba11e6fb404dec891839f5566a9db",
+          "head": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+          "path": "META/segal-field-bounds-2026-10-25/validation.json",
+          "sha256": "454a1de33d5d328b575ffa710c92dff581efdaf8504e11fc63a6f77ed36cb0c7"
+        }
+      ],
+      "expires_at": 1792944336.5466998,
+      "head": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+      "heartbeat_at": "2026-10-25T15:35:36.546697+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T15:42:06.788013+00:00",
+          "head": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+          "owner": "Codex GPT-6 proof worker /root/triage_physics",
+          "worktree": "/home/mischa/.codex/worktrees/segal-field-bounds/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:37.073140+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex GPT-6 proof worker /root/triage_physics",
+          "worktree": "/home/mischa/.codex/worktrees/segal-field-bounds/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+          "tree": "0056ddd447a96f4d7f898973758bb92212c84a8a",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex GPT-6 proof worker /root/triage_physics",
+      "scopes": [
+        "META/segal-field-bounds-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "segal-field-bounds-2026-10-25",
+      "tree": "0056ddd447a96f4d7f898973758bb92212c84a8a",
+      "worktree": "/home/mischa/.codex/worktrees/segal-field-bounds/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:37.073140+00:00"
+    },
+    {
+      "base": "3a4694cb5b680fe2ce69aa8cec82ada34a37c9ea",
+      "branch": "codex/euclidean-spin-nss-2026-10-25",
+      "created_at": "2026-10-25T15:45:58.713994+00:00",
+      "dependencies": [
+        "euclidean-spin-connected-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "aa16cc6f4682c8da840f98b6ebf5aa871aecee79",
+          "head": "90650182137e32a27b0c32428e922d44706db1cb",
+          "path": "META/euclidean-spin-nss-2026-10-25/validation.json",
+          "sha256": "35bc45e9bf57906fa34b5f8cbb6fc83474266c8fba31bcee41c60ed366b45fbe"
+        }
+      ],
+      "expires_at": 1792944958.7140079,
+      "head": "90650182137e32a27b0c32428e922d44706db1cb",
+      "heartbeat_at": "2026-10-25T15:45:58.714004+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T15:52:24.880552+00:00",
+          "head": "90650182137e32a27b0c32428e922d44706db1cb",
+          "owner": "Codex Euclidean spin NSS worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-nss/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:37.362266+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean spin NSS worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-nss/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "90650182137e32a27b0c32428e922d44706db1cb",
+          "tree": "0d874e3a7d48f8de58bbfddf9016f1d8948b4dff",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Euclidean spin NSS worker",
+      "scopes": [
+        "META/euclidean-spin-nss-2026-10-25",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-spin-nss-2026-10-25",
+      "tree": "0d874e3a7d48f8de58bbfddf9016f1d8948b4dff",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-nss/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:37.362266+00:00"
+    },
+    {
+      "base": "0d1994dc2963b52e47b3f2300c77a901fcdf5480",
+      "branch": "codex/poisson-minkowski-causal-set-2026-10-25",
+      "created_at": "2026-10-25T15:42:49.408692+00:00",
+      "dependencies": [
+        "poisson-minkowski-distinct-count-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "71309f9b6a0659e81d7ed802b878c14ff4e78e62",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/report.md",
+          "sha256": "e8154261062c90f2fb7bb7617c0a313b1e933d3ad4ecef71e45c29d21ee03c0d"
+        },
+        {
+          "blob": "a55843b2ecd6a4c5f19b9e95c1fd4f6b5ca2a430",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/validation.json",
+          "sha256": "4c79f3b2b33b6542f363876a704090d762b0ed61bf7a51ee23fad134f0070049"
+        },
+        {
+          "blob": "e36720c941de65213b9f6113f6b2db0f809d4529",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/validation-output.txt",
+          "sha256": "1b3a061e20d30e7207f05aee46b7c7c56d5d55731298146b94e703bd173f6630"
+        },
+        {
+          "blob": "4589b594c6a2544b18dddf92fc239de5858d73a1",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/honesty.json",
+          "sha256": "1fea795d287e59226bebd20b43d83f1441b37af1ac3d496014c689e21bdb1066"
+        },
+        {
+          "blob": "52f49f2a9039a5ffc1d15451656e44a92b569b40",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/failed-attempts.txt",
+          "sha256": "2446ffbfd30e5fc015ac019dd20a95f0a06348b84c1f4f43846618d393d65670"
+        },
+        {
+          "blob": "96ff9cc23aef17a2c7ae9476ce640b326bc2e6f4",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/cache.json",
+          "sha256": "21b64ecd31f6648281f6efeef606a44d5e2e9bc98369c7500575a8ad2286f972"
+        },
+        {
+          "blob": "f331dfe2a815b23410611bbd43b3ad97ab2197a1",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "path": "META/poisson-minkowski-causal-set-2026-10-25/claim.json",
+          "sha256": "2410db243137d24f979043ce83c70ce7e38a6f5a071dde4c044647fdca0fb1ff"
+        }
+      ],
+      "expires_at": 1792957369.4087055,
+      "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+      "heartbeat_at": "2026-10-25T15:42:49.408702+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T15:53:26.897678+00:00",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "owner": "Codex Poisson causal set worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:37.636118+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Poisson causal set worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+          "tree": "c65295e6e980897abe1cd5d5ee04ccc5be654037",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Poisson causal set worker",
+      "scopes": [
+        "META/poisson-minkowski-causal-set-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "poisson-minkowski-causal-set-2026-10-25",
+      "tree": "c65295e6e980897abe1cd5d5ee04ccc5be654037",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-causal-set/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:37.636118+00:00"
+    },
+    {
+      "base": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+      "branch": "codex/segal-field-self-adjoint-2026-10-25",
+      "created_at": "2026-10-25T15:46:08.528857+00:00",
+      "dependencies": [
+        "segal-field-bounds-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "508c6d90fad293f5631405035db94c82ad24be94",
+          "head": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+          "path": "META/segal-field-self-adjoint-2026-10-25/validation.json",
+          "sha256": "aa78b5a40ef9a70882a6b7293f5592e9b4a785a8c369dceddf7010ee615a8541"
+        }
+      ],
+      "expires_at": 1792944968.5288792,
+      "head": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+      "heartbeat_at": "2026-10-25T15:46:08.528874+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T15:56:32.286938+00:00",
+          "head": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+          "owner": "Codex GPT-6 proof worker /root/triage_physics",
+          "worktree": "/home/mischa/.codex/worktrees/segal-field-self-adjoint/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:37.922037+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex GPT-6 proof worker /root/triage_physics",
+          "worktree": "/home/mischa/.codex/worktrees/segal-field-self-adjoint/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+          "tree": "22f1c7b290895eba338b3990680455e6533a83c3",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex GPT-6 proof worker /root/triage_physics",
+      "scopes": [
+        "META/segal-field-self-adjoint-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "segal-field-self-adjoint-2026-10-25",
+      "tree": "22f1c7b290895eba338b3990680455e6533a83c3",
+      "worktree": "/home/mischa/.codex/worktrees/segal-field-self-adjoint/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:37.922037+00:00"
+    },
+    {
+      "base": "90650182137e32a27b0c32428e922d44706db1cb",
+      "branch": "codex/euclidean-spin-simple-2026-10-25",
+      "created_at": "2026-10-25T16:02:34.509115+00:00",
+      "dependencies": [
+        "euclidean-spin-nss-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "02f8a30f3458e8b1e1e706a686379ed95cd6c05c",
+          "head": "082d081a30406f4172aa43db49430379b4e1fcd4",
+          "path": "META/euclidean-spin-simple-2026-10-25/validation.json",
+          "sha256": "49755947a37fca87d0fa48559c12638f54abb25c385dce940d85e43970421b12"
+        }
+      ],
+      "expires_at": 1792945954.5091295,
+      "head": "082d081a30406f4172aa43db49430379b4e1fcd4",
+      "heartbeat_at": "2026-10-25T16:02:34.509126+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T16:09:25.556735+00:00",
+          "head": "082d081a30406f4172aa43db49430379b4e1fcd4",
+          "owner": "Codex Euclidean spin simplicity worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-simple/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:38.165671+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean spin simplicity worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-simple/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "082d081a30406f4172aa43db49430379b4e1fcd4",
+          "tree": "e4eb12674b8ffd91b67b2d9bcef0f8a615c79c95",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Euclidean spin simplicity worker",
+      "scopes": [
+        "META/euclidean-spin-simple-2026-10-25",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-spin-simple-2026-10-25",
+      "tree": "e4eb12674b8ffd91b67b2d9bcef0f8a615c79c95",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-simple/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:38.165671+00:00"
+    },
+    {
+      "base": "58b92f1b3b3f2ecb438b0511829977468fbccc60",
+      "branch": "codex/poisson-minkowski-infinite-total-2026-10-25",
+      "created_at": "2026-10-25T16:02:08.827026+00:00",
+      "dependencies": [
+        "poisson-minkowski-causal-set-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "231d1f2c46a1d2529f79ade21d4ba3ca4c2b223c",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/report.md",
+          "sha256": "0116b74b08d667290177d667fe5d4166c0380511e71977a0f156439f16038631"
+        },
+        {
+          "blob": "7342bf844cb1dd156a8149335efb2064c3b590f0",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/validation.json",
+          "sha256": "0bfbe3388343304eb0b12f54db318fe61bb4c61128da365db38db7ddde3cf083"
+        },
+        {
+          "blob": "3697fc60d68ec695ec45ec6abed5287bd9c6cebe",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/validation-output.txt",
+          "sha256": "88449342393db7f61c4004e8b74fa9c45ceec510893ef7a4bd0adef3b6759db7"
+        },
+        {
+          "blob": "c47746983714d8f9604780a4e51e41c0d9ad7eb8",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/honesty.json",
+          "sha256": "5f762afa36c80f68440a4036d7fd4a6d7462d9ec2076ac846e8bc0036fcf53f4"
+        },
+        {
+          "blob": "c6304b88b91871830cc2ce5c95e925008d697705",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/failed-attempts.txt",
+          "sha256": "5e9f01b49ee04dac132145d51e707d4e24abaddab5262060feb707aa7738e625"
+        },
+        {
+          "blob": "3bf81cee876d480255354e8191d9c401d1dd61a0",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/cache.json",
+          "sha256": "3f3619ddcaf93cbf0d577a301d0522a419829f19d79b087ea2451afbdf5a6169"
+        },
+        {
+          "blob": "67befc90005525dbe50dfe65edea61a534d25d72",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "path": "META/poisson-minkowski-infinite-total-2026-10-25/claim.json",
+          "sha256": "2e34a4562d7aa1ed997ea04ac1d98e39fa340317da02f30e1c48f59243ec75e7"
+        }
+      ],
+      "expires_at": 1792958528.8270402,
+      "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+      "heartbeat_at": "2026-10-25T16:02:08.827037+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T16:11:13.153397+00:00",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "owner": "Codex Poisson infinite total worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:38.446761+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Poisson infinite total worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "d8c324e155da8e438c824d863373f6ae19f88217",
+          "tree": "fa983ed9f1f7b8617d7cc831b5dee622a448cec0",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Poisson infinite total worker",
+      "scopes": [
+        "META/poisson-minkowski-infinite-total-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "poisson-minkowski-infinite-total-2026-10-25",
+      "tree": "fa983ed9f1f7b8617d7cc831b5dee622a448cec0",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-infinite-total/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:38.446761+00:00"
+    },
+    {
+      "base": "d437c28968dd4781f9583a7441fccc467cf8c44e",
+      "branch": "codex/segal-field-unitary-group-2026-10-25",
+      "created_at": "2026-10-25T16:13:14.103764+00:00",
+      "dependencies": [
+        "segal-field-self-adjoint-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "ba1fa5b51a7dbf499c11139ca799c0f3dc42567e",
+          "head": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+          "path": "META/segal-field-unitary-group-2026-10-25/validation.json",
+          "sha256": "716c85516c6df74dada286fd9c76997ccae677ff9a9efc4a9f91ba839a60bb13"
+        }
+      ],
+      "expires_at": 1792946594.1037807,
+      "head": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+      "heartbeat_at": "2026-10-25T16:13:14.103777+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T16:18:13.473709+00:00",
+          "head": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+          "owner": "Codex GPT-6 proof worker /root/triage_physics",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-unitary-group-2026-10-25"
+        },
+        {
+          "at": "2026-10-25T16:53:38.739677+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex GPT-6 proof worker /root/triage_physics",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-unitary-group-2026-10-25",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "ef4300ea184f8764cfcb8a184375e21b57d600fb",
+          "tree": "8f10269efb3917e71548e6fdbacda85179ee2fad",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex GPT-6 proof worker /root/triage_physics",
+      "scopes": [
+        "META/segal-field-unitary-group-2026-10-25",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "segal-field-unitary-group-2026-10-25",
+      "tree": "8f10269efb3917e71548e6fdbacda85179ee2fad",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/segal-field-unitary-group-2026-10-25",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:38.739677+00:00"
+    },
+    {
+      "base": "082d081a30406f4172aa43db49430379b4e1fcd4",
+      "branch": "codex/spin10-compact-simple-retirement-2026-10-25",
+      "created_at": "2026-10-25T16:17:36.260420+00:00",
+      "dependencies": [
+        "euclidean-spin-simple-2026-10-25"
+      ],
+      "evidence": [
+        {
+          "blob": "1839c22e1c7c2e3051d259b20487fa374a62f489",
+          "head": "83e3bcbed3de600ca66dac8a02d988e6d0988f0d",
+          "path": "META/spin10-compact-simple-retirement-2026-10-25/validation.json",
+          "sha256": "4b73a5ecdcf200266372136f9d3988deec9d345e3488fba6f96532184733f9a2"
+        }
+      ],
+      "expires_at": 1792946856.2604375,
+      "head": "83e3bcbed3de600ca66dac8a02d988e6d0988f0d",
+      "heartbeat_at": "2026-10-25T16:17:36.260433+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-25T16:28:50.664443+00:00",
+          "head": "83e3bcbed3de600ca66dac8a02d988e6d0988f0d",
+          "owner": "Codex Spin10 axiom retirement worker",
+          "worktree": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/PhysProof"
+        },
+        {
+          "at": "2026-10-25T16:53:39.060697+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Spin10 axiom retirement worker",
+          "worktree": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission independently reviewed, private and canonical966 full wrapper9284jobs passed, browser smoke all hard assertions passed, exact SHA reachable from fetched origin/main. Publication is a separate pending gate.",
+          "head": "83e3bcbed3de600ca66dac8a02d988e6d0988f0d",
+          "tree": "006e8fe731091a8aeed06a56a8fe56e4d228fb97",
+          "origin_main": "3a066cf76a7a8454dc00c1a5cfa632fe2a90eaa3"
+        }
+      ],
+      "owner": "Codex Spin10 axiom retirement worker",
+      "scopes": [
+        "META/spin10-compact-simple-retirement-2026-10-25",
+        "PhysProof/Physics/GUT/Spin10Model.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "spin10-compact-simple-retirement-2026-10-25",
+      "tree": "006e8fe731091a8aeed06a56a8fe56e4d228fb97",
+      "worktree": "/home/mischa/.codex/worktrees/spin10-compact-simple-retirement/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T16:53:39.060697+00:00"
+    }
+  ]
+}
