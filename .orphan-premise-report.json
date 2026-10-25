@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T18:07:09.833781+00:00",
+  "generated": "2026-10-25T19:03:37.237943+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5459,13 +5459,13 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 319,
-    "total_occurrences": 14261,
+    "distinct_symbols": 320,
+    "total_occurrences": 13849,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1183
+        1195
       ],
       [
         "List",
@@ -5477,35 +5477,31 @@
       ],
       [
         "Set",
-        797
+        803
       ],
       [
         "Measurable",
         562
       ],
       [
-        "E",
-        514
-      ],
-      [
         "h",
         425
+      ],
+      [
+        "Fintype",
+        401
       ],
       [
         "MeasurableSet",
         393
       ],
       [
-        "Fintype",
-        388
-      ],
-      [
         "NormedAddCommGroup",
-        371
+        372
       ],
       [
         "Matrix",
-        359
+        361
       ],
       [
         "EuclideanSpace",
@@ -5517,7 +5513,7 @@
       ],
       [
         "InnerProductSpace",
-        335
+        336
       ],
       [
         "Measure",
@@ -5533,7 +5529,7 @@
       ],
       [
         "DecidableEq",
-        211
+        223
       ],
       [
         "NeZero",
@@ -5549,7 +5545,11 @@
       ],
       [
         "Group",
-        127
+        129
+      ],
+      [
+        "\u03b1",
+        123
       ],
       [
         "Option",
@@ -5557,15 +5557,11 @@
       ],
       [
         "\u03b9",
-        121
+        122
       ],
       [
         "IsProbabilityMeasure",
         120
-      ],
-      [
-        "\u03b1",
-        116
       ],
       [
         "P",
@@ -5582,21 +5578,29 @@
       [
         "HasDerivWithinAt",
         95
+      ],
+      [
+        "IsFiniteMeasure",
+        92
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 196,
-    "total_occurrences": 5875,
+    "distinct_symbols": 200,
+    "total_occurrences": 6431,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1202
+        1203
+      ],
+      [
+        "E",
+        516
       ],
       [
         "L",
-        351
+        355
       ],
       [
         "State",
@@ -5703,12 +5707,8 @@
         47
       ],
       [
-        "positiveTimeSubmodule",
-        42
-      ],
-      [
-        "FiniteSpectrum",
-        41
+        "PoincareCover",
+        45
       ]
     ]
   },
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 978,
-    "declarations_parsed": 30356,
-    "prop_valued_defs": 134,
-    "prop_def_unfoldings": 154,
-    "definition_sites": 6418,
-    "producer_symbols": 1836,
-    "theorems_with_premises": 11719,
+    "files_scanned": 984,
+    "declarations_parsed": 30583,
+    "prop_valued_defs": 136,
+    "prop_def_unfoldings": 156,
+    "definition_sites": 6481,
+    "producer_symbols": 1847,
+    "theorems_with_premises": 11793,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5875,
+    "data_alias_premises_skipped": 6431,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,
