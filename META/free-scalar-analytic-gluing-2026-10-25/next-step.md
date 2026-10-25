@@ -1,0 +1,7 @@
+# Next bounded target after reviewed analytic gluing
+
+The current construction earns the actual analytic function on the cut plane and its exponential bound in the imaginary direction. A next analytic target is a quantitative interior estimate at the real center from this domain and two-sided spectral bound. The expected one-variable strategy uses the branch of sqrt(r^2-z^2) positive at zero, an auxiliary analytic exponential weight, and a maximum-principle argument with explicit control at the two slit boundaries and at infinity. Inspect Mathlib's complex square-root and maximum-modulus infrastructure before choosing the exact statement; no such estimate is claimed in this package.
+
+Retain the fixed collar radius r as a coordinate-time geometric input. The old all-pairs invariant-distance premise does not imply that collar; the preserved rational negative control has Lorentz square 1 before a time shift of 3/4 and -11/16 afterward under the actual (-,+,+,+) convention. A quantitative estimate on the earned collar is distinct from the original uniform Haag--Kastler target.
+
+Controls for a successor should include actual scalar analytic functions saturating or testing the proposed constant, failure when boundary continuity or the decay sign is dropped, and the actual positive-variance bounded-box application. No nonzero separated cross coefficient has yet been proved, so do not use that as a premise or claimed control. Generic OS quotient reconstruction remains paused.
