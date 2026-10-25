@@ -24,6 +24,19 @@ import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords
 import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance
 import PhysProof.Algebra.LieGroup.E8SimpleRootGeometry
 
+-- Reviewed actual algebra, quantum records and analytic clustering, session1023
+import PhysProof.Algebra.LieGroup.E8GeckContravariantForm
+import PhysProof.Algebra.LieGroup.E8GeckRealStructure
+import PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration
+import PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective
+import PhysProof.Analysis.ComplexAnalysis.AnalyticCollarDecay
+import PhysProof.Analysis.ComplexAnalysis.RealAxisGluing
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation
+import PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing
+import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay
+import PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
