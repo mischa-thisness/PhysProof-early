@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "session_id": 1015,
+  "task": "free-scalar-complex-time-correlation-2026-10-25",
+  "base_commit": "376ae732b2490b661f83ac416686b5e52aacaf7e",
+  "dependency_task": "free-scalar-spatial-clustering-2026-10-25",
+  "branch": "codex/free-scalar-complex-time-correlation-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-complex-time-correlation-2026-10-25",
+  "module": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+  "source_sha256": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+  "source_lines": 456,
+  "build": {
+    "attempt": 7,
+    "start": "2026-10-25T20:30:07.839422+00:00",
+    "seconds": 14.811,
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation"
+    ],
+    "exit_code": 0,
+    "source_snapshot": "/home/mischa/.codex/free-scalar-complex-time-correlation-attempts/attempt-07.lean",
+    "source_sha256": "8d4f3db80833c2ac6d5227b347eba52e54e477ea0dd4ede5e74984fe1c0aba8b",
+    "raw_log": "/home/mischa/.codex/free-scalar-complex-time-correlation-attempts/attempt-07.log",
+    "raw_log_sha256": "49ce08a3f2956f5fa8489eb9879ae9d780fa3f0aad70d08074e51f4b6d993bf2",
+    "source_unchanged": true
+  },
+  "build_environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6 analytic proof worker",
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-complex-time-correlation-2026-10-25",
+    "PHYSPROOF_SESSION_ID": "1015",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "jobs": 8381,
+  "new_leaf_time": "10s",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "input_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean": "c3af0668708529d12cab922abac064ff514706b5c4425189090f726c7821ee1f",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "ffc6151079c2ca7c8412008f82323a754af896d50f6315d64ae8a6a63677ffe2",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/ParametricIntegral.lean": "0d9a1bfe087216d21485861e94e93299ebc6dbf18950e3fa1f80b9c5d4a0c109",
+    ".lake/packages/mathlib/Mathlib/Analysis/Complex/CauchyIntegral.lean": "789be7502594767af0e692807cc0500f21df3b81154ed178dabf5f1e5b1e42b0"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.olean": "5ce467adb249405a330e22e70cd74c76549f15b233c98d38cd48ea23f20847cf",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.ilean": "5cb6adc41259ffbc5557e6e4c2fea5aab67369c7f465d7c1ecf36e00a5a0cb3f",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.c": "3f64c469c6bf0a627ec826843cceccd97fa515d28e32631875b8ad127ef7e922"
+  },
+  "pure_kernel_guards": [
+    "symbol",
+    "derivativeSymbol",
+    "symbol_measurable",
+    "derivativeSymbol_measurable",
+    "norm_exponential",
+    "symbol_bound",
+    "symbol_le_one",
+    "symbol_hasDerivAt",
+    "derivativeSymbol_bound",
+    "continuousOn_integral_symbol",
+    "hasDerivAt_integral_symbol",
+    "cutoff_integral_of_fixed",
+    "correlation",
+    "norm_correlation_le",
+    "continuousOn_correlation",
+    "differentiableAt_correlation",
+    "analyticOnNhd_correlation",
+    "correlation_real_centered",
+    "correlation_real",
+    "correlation_boundary_value",
+    "symbol_imaginary",
+    "correlation_imaginary",
+    "correlation_zero",
+    "vacuum_control",
+    "observableCorrelation",
+    "observableCorrelation_real",
+    "analyticOnNhd_observableCorrelation",
+    "continuousOn_observableCorrelation",
+    "observableCorrelation_boundary_value",
+    "positive_observable_control",
+    "oneParticle_control"
+  ],
+  "printed_axioms": {
+    "analyticOnNhd_correlation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "norm_correlation_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "correlation_boundary_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "correlation_imaginary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "observableCorrelation_boundary_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positive_observable_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "oneParticle_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "all_tracked_lean_count": 2251,
+    "changed": [],
+    "baseline_path": "/home/mischa/.codex/free-scalar-complex-time-correlation-attempts/baseline.json",
+    "baseline_sha256": "94191c7dfa1f1030dfceed074e916f37841ddf5157ddb148bb7f8ca4030ba8f1",
+    "git_diff_base_all_tracked_lean_exit_code": 0
+  },
+  "warnings": {
+    "new_leaf": 0,
+    "inherited_raw_log": 1056,
+    "inherited_sorry_warning": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses sorry. This declaration is outside all 31 guarded export closures; the whole imported environment is not claimed axiom-free."
+  },
+  "scans": {
+    "count": 8,
+    "zero_finding_scans": 7,
+    "unused_hypothesis_low_confidence_findings": 3,
+    "review": "All three flags are lexical false positives: nlinarith uses hz in symbol_bound and derivativeSymbol_bound, and h\u0394 in symbol_le_one. No high-confidence findings. Limited scan root intentionally lacks headline modules and registry/sorry-db; those missing-root advisories are retained in scans.json."
+  },
+  "cache_reuse": "Private writable reflink .lake from exact fixed Spatial predecessor. Cached dependency diagnostics contain historical worktree paths; the final leaf compiler invocation uses this sole writer path. This is a targeted incremental wrapper build, not independent cache-free replay.",
+  "limits": [
+    "No existing theorem signature or Lean source changed. All original axioms remain; no axiom retirement claimed.",
+    "Analyticity and gap bound hold in the upper half-plane for actual completed Fock-space coefficients; real boundary is the public Poincare time evolution.",
+    "Not uniform exponential spacelike HK clustering, generic OS reconstruction, private historical representation identification, root integration or publication.",
+    "Independent source review passed and is recorded separately; exact worker commit/submission, integration and publication are distinct."
+  ],
+  "recorded_at": "2026-10-25T20:31:51.405355+00:00",
+  "evidence_sha256": {
+    "META/free-scalar-complex-time-correlation-2026-10-25/attempts.json": "0747f02d0640111bf38f764049a9b23095f0624b3b9122bdeb2aacb50b1c2163",
+    "META/free-scalar-complex-time-correlation-2026-10-25/build-success.log": "5e0dca78811978771d16d54643a216c3620f1ccd54f7f332327ce8de420e9162",
+    "META/free-scalar-complex-time-correlation-2026-10-25/failed-diagnostics.log": "6a1e0efce628eed8efffea74c93da4ba9233276f7bedfab0000d736bff54cff9",
+    "META/free-scalar-complex-time-correlation-2026-10-25/next-step.md": "c0c36ce5c4072bd9d06efc611855a89bb9621c9b7a5d6149f52c4bc30ebe2647",
+    "META/free-scalar-complex-time-correlation-2026-10-25/outcome.json": "e4d66743d40452de1782a11836b5546fc2f657f4f963c4830f267bfb914cd46c",
+    "META/free-scalar-complex-time-correlation-2026-10-25/peer-review.json": "a72e343d6ee923f6961256e0317483e659e16e13cc3fec1407d248c899b91f26",
+    "META/free-scalar-complex-time-correlation-2026-10-25/report.md": "389fe25395f9343cba29dfebfd51674056d3ed400d3f558747fe6e8ab1a5ae64",
+    "META/free-scalar-complex-time-correlation-2026-10-25/scans.json": "4ad7fc8a30c52a393023b65064fd431b96dca5e3e4868305f00713f2d1de5ec2",
+    "META/free-scalar-complex-time-correlation-2026-10-25/setup.json": "de4ff317a867ebc6f24a647313379f2e1ef0cb349c0ba46890f6e19c47d208a6"
+  },
+  "session_record_check": {
+    "command": "python3 scripts/session-record.py check --session 1015",
+    "exit_code": 1,
+    "error": "Missing authored session capsule for 1015",
+    "scope": "Exact predecessor worker does not carry coordinator-owned current lifecycle records. Attributed worker outcome is in this package outcome.json; no global lifecycle write performed."
+  },
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "independent_review": {
+    "status": "PASS",
+    "reviewer": "Codex GPT-6 proof worker /root/su4_kernel",
+    "record": "META/free-scalar-complex-time-correlation-2026-10-25/peer-review.json",
+    "reviewed_validation_sha256": "6addf3d56727da9edee7a28e95f6bc144ed7bb7985d81becb8ccd153d91404c8",
+    "source_unchanged_since_review": true
+  }
+}

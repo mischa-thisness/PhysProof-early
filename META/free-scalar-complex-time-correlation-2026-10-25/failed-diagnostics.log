@@ -1,0 +1,374 @@
+ATTEMPT 1
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:61:69: unsolved goals
+case h.e'_9
+Δ x : ℝ
+z : ℂ
+h :
+  HasDerivAt (fun y ↦ (Ici Δ).indicator (fun x ↦ 1) x * Complex.exp (Complex.I * id y * ↑x))
+    ((Ici Δ).indicator (fun x ↦ 1) x * (Complex.exp (Complex.I * id z * ↑x) * (Complex.I * 1 * ↑x))) z
+⊢ Complex.I * ↑x * (Ici Δ).indicator (fun x ↦ 1) x * Complex.exp (Complex.I * ↑x * z) =
+    Complex.I * ↑x * (Ici Δ).indicator (fun x ↦ 1) x * Complex.exp (Complex.I * ↑x * id z)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:83:4: linarith failed to find a contradiction
+case pos.h
+Δ a : ℝ
+hΔ : 0 ≤ Δ
+ha : 0 < a
+z : ℂ
+hz : a ≤ z.im
+x : ℝ
+hx : x ∈ Ici Δ
+hx0 : 0 ≤ x
+hm : x * Real.exp (-z.im * x) ≤ x * Real.exp (-a * x)
+he : a * x * Real.exp (-(a * x)) ≤ 1
+a✝ : 1 < x * Real.exp (-a * x) * a
+⊢ False
+failed
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:107:33: Unknown identifier `𝓝`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:108:79: linarith failed to find a contradiction
+case h
+Δ : ℝ
+hΔ : 0 ≤ Δ
+μ : Measure ℝ
+inst✝ : IsFiniteMeasure μ
+z : ℂ
+hz : 0 < z.im
+a : ℝ := z.im / 2
+ha : 0 < a
+a✝ : Complex.im ?m.71 ≤ ?m.68
+⊢ False
+failed
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:155:8: unused variable `z`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:158:0: PhysProof.FreeScalarComplexTimeCorrelation.symbol_hasDerivAt (Δ x : ℝ) (z : ℂ) :
+  HasDerivAt (fun w ↦ symbol Δ w x) (derivativeSymbol Δ z x) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:159:0: PhysProof.FreeScalarComplexTimeCorrelation.hasDerivAt_integral_symbol {Δ : ℝ} (hΔ : 0 ≤ Δ) (μ : Measure ℝ)
+  [IsFiniteMeasure μ] {z : ℂ} (hz : 0 < z.im) :
+  HasDerivAt (fun w ↦ ∫ (x : ℝ), symbol Δ w x ∂μ) (∫ (x : ℝ), derivativeSymbol Δ z x ∂μ) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:160:0: PhysProof.FreeScalarComplexTimeCorrelation.analyticOnNhd_correlation (m : ℝ) (hm : 0 < m)
+  (u v : BoseFockSpace (OneParticleSpace m hm)) : AnalyticOnNhd ℂ (correlation m hm u v) {z | 0 < z.im}
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
+error: build failed
+
+ATTEMPT 2
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:85:4: linarith failed to find a contradiction
+case pos.h
+Δ a : ℝ
+hΔ : 0 ≤ Δ
+ha : 0 < a
+z : ℂ
+hz : a ≤ z.im
+x : ℝ
+hx : x ∈ Ici Δ
+hx0 : 0 ≤ x
+hm : x * Real.exp (-z.im * x) ≤ x * Real.exp (-a * x)
+he : a * x * Real.exp (-(a * x)) ≤ 1
+a✝ : 1 < x * Real.exp (-a * x) * a
+⊢ False
+failed
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:84:15: This simp argument is unused:
+  neg_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵e̵g̵_̵m̵u̵l̵]̵ ̵at he
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:160:0: PhysProof.FreeScalarComplexTimeCorrelation.symbol_hasDerivAt (Δ x : ℝ) (z : ℂ) :
+  HasDerivAt (fun w ↦ symbol Δ w x) (derivativeSymbol Δ z x) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:161:0: PhysProof.FreeScalarComplexTimeCorrelation.hasDerivAt_integral_symbol {Δ : ℝ} (hΔ : 0 ≤ Δ) (μ : Measure ℝ)
+  [IsFiniteMeasure μ] {z : ℂ} (hz : 0 < z.im) :
+  HasDerivAt (fun w ↦ ∫ (x : ℝ), symbol Δ w x ∂μ) (∫ (x : ℝ), derivativeSymbol Δ z x ∂μ) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:162:0: PhysProof.FreeScalarComplexTimeCorrelation.analyticOnNhd_correlation (m : ℝ) (hm : 0 < m)
+  (u v : BoseFockSpace (OneParticleSpace m hm)) : AnalyticOnNhd ℂ (correlation m hm u v) {z | 0 < z.im}
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
+error: build failed
+
+ATTEMPT 3
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:177:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ContinuousLinearMap.comp ?g ?f) ?x
+in the target expression
+  (fun T ↦ T ((centered m hm) v)) ((E.offDiagOpB (expFun t) ⋯ ⋯).comp (E.proj (Ici (2 * Real.pi * m)) ⋯).toClm) =
+    (fun T ↦ T ((centered m hm) v))
+      (E.offDiagOpB (fun t_1 ↦ (Ici (2 * Real.pi * m)).indicator (fun x ↦ 1) t_1 * expFun t t_1) ⋯ hb)
+
+m : ℝ
+hm : 0 < m
+u v : BoseFockSpace (OneParticleSpace m hm)
+t : ℝ
+E : BorelPVM (ScalarFockSpace m hm) := (FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0
+hΔ : 0 ≤ 2 * Real.pi * m
+hb : ∀ (x : ℝ), ‖symbol (2 * Real.pi * m) (↑t) x‖ ≤ 1
+he :
+  (E.offDiagOpB (expFun t) ⋯ ⋯).comp (E.proj (Ici (2 * Real.pi * m)) ⋯).toClm =
+    E.offDiagOpB (fun t_1 ↦ (Ici (2 * Real.pi * m)).indicator (fun x ↦ 1) t_1 * expFun t t_1) ⋯ hb
+he' :
+  (fun T ↦ T ((centered m hm) v)) ((E.offDiagOpB (expFun t) ⋯ ⋯).comp (E.proj (Ici (2 * Real.pi * m)) ⋯).toClm) =
+    (fun T ↦ T ((centered m hm) v))
+      (E.offDiagOpB (fun t_1 ↦ (Ici (2 * Real.pi * m)).indicator (fun x ↦ 1) t_1 * expFun t t_1) ⋯ hb)
+⊢ correlation m hm u v ↑t =
+    inner ℂ ((centered m hm) u)
+      ((((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).expOp t) ((centered m hm) v))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:186:17: Unknown identifier `poincare`
+
+Note: It is not possible to treat `poincare` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:202:42: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.195
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:234:14: Unknown identifier `indicator_mul_measB`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:228:76: unsolved goals
+m : ℝ
+hm : 0 < m
+u v : BoseFockSpace (OneParticleSpace m hm)
+τ : ℝ
+hτ : 0 ≤ τ
+E : BorelPVM (ScalarFockSpace m hm) := (FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0
+hΔ : 0 ≤ 2 * Real.pi * m
+g : ℝ → ℂ := ProjectionValuedMeasure.laplaceKernelC τ
+hmG : Measurable g
+hbG : ∀ (x : ℝ), ‖g x‖ ≤ 1
+⊢ correlation m hm u v (↑τ * Complex.I) = connected m hm u v τ hτ
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:256:67: unsolved goals
+m : ℝ
+hm : 0 < m
+z : ℂ
+v : BoseFockSpace (OneParticleSpace m hm)
+hΩ : (centered m hm) (vacuum (OneParticleSpace m hm)) = 0
+⊢ ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).offDiagIntegralB (symbol (2 * Real.pi * m) z) 0
+        ((centered m hm) v) =
+      0 ∧
+    ((FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0).offDiagIntegralB (symbol (2 * Real.pi * m) z)
+        ((centered m hm) v) 0 =
+      0
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:260:30: This simp argument is unused:
+  offDiagIntegralB_zero_left
+
+Hint: Omit it from the simp argument list.
+  simp only [correlation, hΩ, o̵f̵f̵D̵i̵a̵g̵I̵n̵t̵e̵g̵r̵a̵l̵B̵_̵z̵e̵r̵o̵_̵l̵e̵f̵t̵,̵ ̵offDiagIntegralB_zero_right, and_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:260:58: This simp argument is unused:
+  offDiagIntegralB_zero_right
+
+Hint: Omit it from the simp argument list.
+  simp only [correlation, hΩ, offDiagIntegralB_zero_left, o̵f̵f̵D̵i̵a̵g̵I̵n̵t̵e̵g̵r̵a̵l̵B̵_̵z̵e̵r̵o̵_̵r̵i̵g̵h̵t̵,̵ ̵and_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:260:87: This simp argument is unused:
+  and_self
+
+Hint: Omit it from the simp argument list.
+  simp only [correlation, hΩ, offDiagIntegralB_zero_left, offDiagIntegralB_zero_right,̵ ̵a̵n̵d̵_̵s̵e̵l̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:280:47: Type mismatch
+  A
+has type
+  ↥(globalAlgebra m hm)
+but is expected to have type
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:282:47: Type mismatch
+  B
+has type
+  ↥(globalAlgebra m hm)
+but is expected to have type
+  BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:286:9: Unknown identifier `poincare`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:287:26: Unknown identifier `poincare`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:323:58: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖correlation m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+        ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) (↑τ * Complex.I)‖ <
+    ‖↑‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖ ^ 2‖
+
+case refine_2
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+hf : massShellRestriction m hm f ≠ 0
+hΨ : (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f) ≠ 0
+hfin :
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f) ∈ finiteParticle (OneParticleSpace m hm)
+hc :
+  (centered m hm) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) =
+    (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+hzero :
+  connected m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+      ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) 0 ⋯ ≠
+    0
+right✝ :
+  ∀ (τ : ℝ) (hτ : 0 < τ),
+    ‖(evolution m hm τ ⋯) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))‖ <
+      ‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖
+Ψ : BoseFockSpace (OneParticleSpace m hm) :=
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+τ : ℝ
+hτ : 0 < τ
+hb :
+  ‖correlation m hm Ψ Ψ (↑τ * Complex.I)‖ ≤
+    Real.exp (-(2 * Real.pi * m) * τ) * ‖(centered m hm) Ψ‖ * ‖(centered m hm) Ψ‖
+he : Real.exp (-(2 * Real.pi * m) * τ) < 1
+⊢ ‖correlation m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+        ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) (↑τ * Complex.I)‖ <
+    ‖↑‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖ ^ 2‖
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:318:59: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_im, Complex.ofReal_re, Complex.I_im, mul_one,
+  ̵  ̵ ̵ ̵ ̵ ̵Complex.ofReal_im,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.I_re, mul_zero, add_zero,̵ ̵h̵c̵] at hb
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:327:0: PhysProof.FreeScalarComplexTimeCorrelation.symbol_hasDerivAt (Δ x : ℝ) (z : ℂ) :
+  HasDerivAt (fun w ↦ symbol Δ w x) (derivativeSymbol Δ z x) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:328:0: PhysProof.FreeScalarComplexTimeCorrelation.hasDerivAt_integral_symbol {Δ : ℝ} (hΔ : 0 ≤ Δ) (μ : Measure ℝ)
+  [IsFiniteMeasure μ] {z : ℂ} (hz : 0 < z.im) :
+  HasDerivAt (fun w ↦ ∫ (x : ℝ), symbol Δ w x ∂μ) (∫ (x : ℝ), derivativeSymbol Δ z x ∂μ) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:329:0: PhysProof.FreeScalarComplexTimeCorrelation.analyticOnNhd_correlation (m : ℝ) (hm : 0 < m)
+  (u v : BoseFockSpace (OneParticleSpace m hm)) : AnalyticOnNhd ℂ (correlation m hm u v) {z | 0 < z.im}
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
+error: build failed
+
+ATTEMPT 4
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:180:2: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:206:6: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.209
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:254:2: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:310:2: Tactic `rfl` failed: The left-hand side
+  inner ℂ ((ContinuousLinearMap.adjoint ↑A) (vacuum (OneParticleSpace m hm)))
+      ((poincare m hm (Pi.single 0 t, 1)) (↑B (vacuum (OneParticleSpace m hm)))) -
+    inner ℂ ((ContinuousLinearMap.adjoint ↑A) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm)) *
+      inner ℂ (vacuum (OneParticleSpace m hm)) (↑B (vacuum (OneParticleSpace m hm)))
+is not definitionally equal to the right-hand side
+  inner ℂ Ω (A₁ ((poincare m hm (Pi.single 0 t, 1)) (B₁ Ω))) - (vacuumState m hm) A * (vacuumState m hm) B
+
+m : ℝ
+hm : 0 < m
+A B : ↥(globalAlgebra m hm)
+t : ℝ
+Ω : BoseFockSpace (OneParticleSpace m hm) := vacuum (OneParticleSpace m hm)
+A₁ : BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm) := ↑A
+B₁ : BoseFockSpace (OneParticleSpace m hm) →L[ℂ] BoseFockSpace (OneParticleSpace m hm) := ↑B
+he :
+  (vacuumState m hm) (A * (action m hm (Pi.single 0 t, 1)) B) =
+    inner ℂ ((ContinuousLinearMap.adjoint A₁) Ω) ((poincare m hm (Pi.single 0 t, 1)) (B₁ Ω))
+⊢ inner ℂ ((ContinuousLinearMap.adjoint ↑A) (vacuum (OneParticleSpace m hm)))
+        ((poincare m hm (Pi.single 0 t, 1)) (↑B (vacuum (OneParticleSpace m hm)))) -
+      inner ℂ ((ContinuousLinearMap.adjoint ↑A) (vacuum (OneParticleSpace m hm))) (vacuum (OneParticleSpace m hm)) *
+        inner ℂ (vacuum (OneParticleSpace m hm)) (↑B (vacuum (OneParticleSpace m hm))) =
+    inner ℂ Ω (A₁ ((poincare m hm (Pi.single 0 t, 1)) (B₁ Ω))) - (vacuumState m hm) A * (vacuumState m hm) B
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:344:68: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?r‖
+in the target expression
+  ‖correlation m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+        ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) (↑τ * Complex.I)‖ <
+    ‖↑‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖‖ ^ 2
+
+case refine_2
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+hf : massShellRestriction m hm f ≠ 0
+hΨ : (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f) ≠ 0
+hfin :
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f) ∈ finiteParticle (OneParticleSpace m hm)
+hc :
+  (centered m hm) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) =
+    (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+hzero :
+  connected m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+      ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) 0 ⋯ ≠
+    0
+right✝ :
+  ∀ (τ : ℝ) (hτ : 0 < τ),
+    ‖(evolution m hm τ ⋯) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))‖ <
+      ‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖
+Ψ : BoseFockSpace (OneParticleSpace m hm) :=
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+τ : ℝ
+hτ : 0 < τ
+hb : ‖correlation m hm Ψ Ψ (↑τ * Complex.I)‖ ≤ Real.exp (-(2 * Real.pi * m) * τ) * ‖Ψ‖ * ‖Ψ‖
+hc' : (centered m hm) Ψ = Ψ
+he : Real.exp (-(2 * Real.pi * m) * τ) < 1
+⊢ ‖correlation m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+        ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) (↑τ * Complex.I)‖ <
+    ‖↑‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖‖ ^ 2
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:348:0: PhysProof.FreeScalarComplexTimeCorrelation.symbol_hasDerivAt (Δ x : ℝ) (z : ℂ) :
+  HasDerivAt (fun w ↦ symbol Δ w x) (derivativeSymbol Δ z x) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:349:0: PhysProof.FreeScalarComplexTimeCorrelation.hasDerivAt_integral_symbol {Δ : ℝ} (hΔ : 0 ≤ Δ) (μ : Measure ℝ)
+  [IsFiniteMeasure μ] {z : ℂ} (hz : 0 < z.im) :
+  HasDerivAt (fun w ↦ ∫ (x : ℝ), symbol Δ w x ∂μ) (∫ (x : ℝ), derivativeSymbol Δ z x ∂μ) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:350:0: PhysProof.FreeScalarComplexTimeCorrelation.analyticOnNhd_correlation (m : ℝ) (hm : 0 < m)
+  (u v : BoseFockSpace (OneParticleSpace m hm)) : AnalyticOnNhd ℂ (correlation m hm u v) {z | 0 < z.im}
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
+error: build failed
+
+ATTEMPT 5
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:163:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:188:8: (kernel) unknown constant 'PhysProof.FreeScalarComplexTimeCorrelation.correlation_real_centered'
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:235:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:266:8: (kernel) unknown constant 'PhysProof.FreeScalarComplexTimeCorrelation.correlation_imaginary'
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:355:26: linarith failed to find a contradiction
+case h
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+hf : massShellRestriction m hm f ≠ 0
+hΨ : (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f) ≠ 0
+hfin :
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f) ∈ finiteParticle (OneParticleSpace m hm)
+hc :
+  (centered m hm) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) =
+    (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+hzero :
+  connected m hm ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))
+      ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)) 0 ⋯ ≠
+    0
+right✝ :
+  ∀ (τ : ℝ) (hτ : 0 < τ),
+    ‖(evolution m hm τ ⋯) ((oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f))‖ <
+      ‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖
+Ψ : BoseFockSpace (OneParticleSpace m hm) :=
+  (oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)
+τ : ℝ
+hτ : 0 < τ
+hb : ‖correlation m hm Ψ Ψ (↑τ * Complex.I)‖ ≤ Real.exp (-(2 * Real.pi * m) * τ) * ‖Ψ‖ * ‖Ψ‖
+hc' : (centered m hm) Ψ = Ψ
+he : Real.exp (-(2 * Real.pi * m) * τ) < 1
+a✝ :
+  ‖(oneParticleEmbedding (OneParticleSpace m hm)) (massShellRestriction m hm f)‖ ^ 2 ≤
+    Real.exp (-(2 * Real.pi * m) * τ) * ‖Ψ‖ * ‖Ψ‖
+⊢ False
+failed
+error: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:327:8: (kernel) unknown constant 'PhysProof.FreeScalarComplexTimeCorrelation.correlation_imaginary'
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:357:0: PhysProof.FreeScalarComplexTimeCorrelation.symbol_hasDerivAt (Δ x : ℝ) (z : ℂ) :
+  HasDerivAt (fun w ↦ symbol Δ w x) (derivativeSymbol Δ z x) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:358:0: PhysProof.FreeScalarComplexTimeCorrelation.hasDerivAt_integral_symbol {Δ : ℝ} (hΔ : 0 ≤ Δ) (μ : Measure ℝ)
+  [IsFiniteMeasure μ] {z : ℂ} (hz : 0 < z.im) :
+  HasDerivAt (fun w ↦ ∫ (x : ℝ), symbol Δ w x ∂μ) (∫ (x : ℝ), derivativeSymbol Δ z x ∂μ) z
+info: PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean:359:0: PhysProof.FreeScalarComplexTimeCorrelation.analyticOnNhd_correlation (m : ℝ) (hm : 0 < m)
+  (u v : BoseFockSpace (OneParticleSpace m hm)) : AnalyticOnNhd ℂ (correlation m hm u v) {z | 0 < z.im}
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
+error: build failed
