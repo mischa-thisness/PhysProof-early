@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T17:11:16.428927+00:00",
+  "generated": "2026-10-25T18:07:09.833781+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -2713,7 +2713,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -2752,7 +2752,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -3025,7 +3025,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -3064,7 +3064,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -3103,7 +3103,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -3995,7 +3995,7 @@
           "bracket": "(",
           "binder": "E : SpectralMeasureB T hsa",
           "state": "supplied",
-          "producer_count": 4,
+          "producer_count": 5,
           "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:127",
           "defined_kind": "structure"
         },
@@ -4143,7 +4143,7 @@
           "bracket": "(",
           "binder": "E : SpectralMeasureB T hsa",
           "state": "supplied",
-          "producer_count": 4,
+          "producer_count": 5,
           "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:127",
           "defined_kind": "structure"
         },
@@ -5460,24 +5460,24 @@
   ],
   "skipped_external": {
     "distinct_symbols": 319,
-    "total_occurrences": 14122,
+    "total_occurrences": 14261,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1177
+        1183
+      ],
+      [
+        "List",
+        847
       ],
       [
         "Finset",
         846
       ],
       [
-        "List",
-        846
-      ],
-      [
         "Set",
-        759
+        797
       ],
       [
         "Measurable",
@@ -5489,6 +5489,10 @@
       ],
       [
         "h",
+        425
+      ],
+      [
+        "MeasurableSet",
         393
       ],
       [
@@ -5496,16 +5500,12 @@
         388
       ],
       [
-        "MeasurableSet",
-        373
-      ],
-      [
         "NormedAddCommGroup",
         371
       ],
       [
         "Matrix",
-        355
+        359
       ],
       [
         "EuclideanSpace",
@@ -5541,7 +5541,7 @@
       ],
       [
         "Continuous",
-        182
+        183
       ],
       [
         "Bool",
@@ -5573,7 +5573,7 @@
       ],
       [
         "Integrable",
-        106
+        107
       ],
       [
         "UInt8",
@@ -5586,8 +5586,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 193,
-    "total_occurrences": 5793,
+    "distinct_symbols": 196,
+    "total_occurrences": 5875,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5596,7 +5596,7 @@
       ],
       [
         "L",
-        347
+        351
       ],
       [
         "State",
@@ -5611,16 +5611,16 @@
         220
       ],
       [
-        "K",
-        136
+        "BoseFockSpace",
+        154
       ],
       [
         "SchwartzSpace4",
-        135
+        138
       ],
       [
-        "BoseFockSpace",
-        124
+        "K",
+        136
       ],
       [
         "Momentum",
@@ -5664,7 +5664,7 @@
       ],
       [
         "Spacetime",
-        72
+        74
       ],
       [
         "SpecialUnitaryGroup",
@@ -5699,12 +5699,12 @@
         51
       ],
       [
-        "positiveTimeSubmodule",
-        42
+        "SpecialOrthogonalGroup",
+        47
       ],
       [
-        "SpecialOrthogonalGroup",
-        41
+        "positiveTimeSubmodule",
+        42
       ],
       [
         "FiniteSpectrum",
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 966,
-    "declarations_parsed": 30101,
+    "files_scanned": 978,
+    "declarations_parsed": 30356,
     "prop_valued_defs": 134,
     "prop_def_unfoldings": 154,
-    "definition_sites": 6382,
-    "producer_symbols": 1825,
-    "theorems_with_premises": 11596,
+    "definition_sites": 6418,
+    "producer_symbols": 1836,
+    "theorems_with_premises": 11719,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 5793,
+    "data_alias_premises_skipped": 5875,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,

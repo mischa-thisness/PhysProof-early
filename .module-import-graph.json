@@ -1,8 +1,9 @@
 {
-  "generated": "2026-10-25T18:01:39.823513+00:00",
+  "generated": "2026-10-25T18:57:50.813700+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
+    "PhysProof.Algebra.LieGroup.E8CartanGeometry",
     "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
     "PhysProof.Algebra.LieGroup.EuclideanSpin",
     "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
@@ -452,6 +453,8 @@
     "PhysProof.Foundations.QuantumDarwinism.Redundancy",
     "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
     "PhysProof.Foundations.ReversibleComputation",
     "PhysProof.Foundations.TrianglePattern",
@@ -552,8 +555,10 @@
     "PhysProof.Physics.GUT.AnomalyCancellation",
     "PhysProof.Physics.GUT.CouplingUnification",
     "PhysProof.Physics.GUT.ElectroweakHiggs",
+    "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
     "PhysProof.Physics.GUT.GeorgiGlashow",
     "PhysProof.Physics.GUT.PatiSalam",
+    "PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate",
     "PhysProof.Physics.GUT.Spin10Model",
     "PhysProof.Physics.GUT.StandardModelGroup",
     "PhysProof.Physics.GUT.SymmetryBreaking",
@@ -667,6 +672,7 @@
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
     "PhysProof.Physics.QFT.FreeField.MassShellConjugation",
     "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
     "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
@@ -1005,6 +1011,10 @@
     {
       "from": "PhysProof.Algebra.LieGroup.CompactSimple",
       "to": "PhysProof.Util.AssertNotAxiom"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8CartanGeometry",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
@@ -4447,6 +4457,18 @@
       "to": "PhysProof.Foundations.QuantumDarwinism.Redundancy"
     },
     {
+      "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
+      "to": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
+      "to": "PhysProof.Foundations.InformationTheory.CrossEntropyKL"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
       "to": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast"
     },
@@ -5099,6 +5121,22 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
+      "to": "PhysProof.Physics.GUT.GeorgiGlashow"
+    },
+    {
+      "from": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
+      "to": "PhysProof.Physics.GUT.PatiSalam"
+    },
+    {
+      "from": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpin"
+    },
+    {
+      "from": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.GUT.GeorgiGlashow",
       "to": "PhysProof.Physics.GUT.StandardModelGroup"
     },
@@ -5129,6 +5167,10 @@
     {
       "from": "PhysProof.Physics.GUT.PatiSalam",
       "to": "PhysProof.Linter"
+    },
+    {
+      "from": "PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate",
+      "to": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary"
     },
     {
       "from": "PhysProof.Physics.GUT.Spin10Model",
@@ -6201,6 +6243,14 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
       "to": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
+      "to": "PhysProof.Physics.QFT.Axioms.HaagKastler"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.MassShellConjugation",
@@ -9480,29 +9530,29 @@
     }
   ],
   "stats": {
-    "node_count": 978,
-    "edge_count": 2124,
-    "external_count": 534,
-    "total_bytes": 30963110,
-    "avg_bytes_per_module": 31659.6,
-    "root_count": 159,
+    "node_count": 984,
+    "edge_count": 2135,
+    "external_count": 537,
+    "total_bytes": 31063163,
+    "avg_bytes_per_module": 31568.3,
+    "root_count": 162,
     "leaf_count": 58,
-    "max_fan_in": 346,
+    "max_fan_in": 349,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 50,
+      "Algebra": 51,
       "Analysis": 151,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 237,
+      "Foundations": 239,
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 282,
+      "Physics": 285,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -9535,16 +9585,16 @@
         21
       ],
       [
+        "Mathlib.Data.Real.StarOrdered",
+        16
+      ],
+      [
         "Mathlib.Analysis.InnerProductSpace.Adjoint",
         16
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.PiL2",
         16
-      ],
-      [
-        "Mathlib.Data.Real.StarOrdered",
-        15
       ],
       [
         "Mathlib.Analysis.CStarAlgebra.Module.Constructions",
@@ -9674,7 +9724,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        346
+        349
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9837,6 +9887,7 @@
     ]
   },
   "roots": [
+    "PhysProof.Algebra.LieGroup.E8CartanGeometry",
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
     "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
@@ -9909,6 +9960,7 @@
     "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
     "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge",
     "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
     "PhysProof.Foundations.TrianglePattern",
     "PhysProof.Geometry.FiberBundle.AssociatedBundle",
@@ -9926,6 +9978,7 @@
     "PhysProof.Mathlib.SchurHadamard",
     "PhysProof.Physics.Classical.Maxwell",
     "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetry",
+    "PhysProof.Physics.GUT.PatiSalamHyperchargeCandidate",
     "PhysProof.Physics.GUT.YukawaFermionMasses",
     "PhysProof.Physics.QFT.Axioms.CausalMixin",
     "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
@@ -9950,10 +10003,10 @@
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
-    "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombCharge",

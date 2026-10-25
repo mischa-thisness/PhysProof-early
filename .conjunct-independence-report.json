@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T17:11:06.722493+00:00",
+  "generated": "2026-10-25T18:06:59.413030+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11785,6 +11785,55 @@
             {
               "kind": "head-occurs-in-sibling",
               "detail": "head predicate `IsExtensionOf` of conjunct 2 occurs as a token inside conjunct 3"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "segalUnitaryGroup_orthogonal_control",
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
+      "line": 243,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        null,
+        null,
+        "f",
+        null,
+        null,
+        "s",
+        "t"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "\u2016f\u2016 = 1",
+          "text_j": "\u2016g\u2016 = 1",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 5,
+          "conjunct_j": 6,
+          "text_i": "(\u2203 s : \u211d, s \u2260 0 \u2227 |s| < segalAnalyticRadius f / 2 \u2227 ((segalUnitaryGroup f).U s).toClm (vacuum _) \u2260 vacuum _)",
+          "text_j": "(\u2203 t : \u211d, t \u2260 0 \u2227 |t| < segalAnalyticRadius g / 2 \u2227 ((segalUnitaryGroup g).U t).toClm (vacuum _) \u2260 vacuum _)",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 6 and 7 coincide after canonicalising single-character identifiers"
             }
           ],
           "pair_strength": "weak",
@@ -26469,16 +26518,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 966,
-    "declarations_scanned": 27750,
+    "files_scanned": 978,
+    "declarations_scanned": 27983,
     "predicates_with_arity_ge_3": 152,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 136,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 2769,
-    "theorem_conjunctions_flagged": 226,
+    "theorem_conjunctions_seen": 2780,
+    "theorem_conjunctions_flagged": 227,
     "instance_duplicate_components": 58,
-    "total_findings": 295
+    "total_findings": 296
   }
 }
