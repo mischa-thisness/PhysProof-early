@@ -1,0 +1,52 @@
+{
+  "at": "2026-10-25T15:42:55.743862+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "segal-field-bounds-2026-10-25",
+      "head": "8aa992ee6f85ae1ec15f18c110bc2ef97dbd5b9a",
+      "base": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+      "branch": "codex/segal-field-bounds-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/segal-field-bounds/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/segal-field-bounds-2026-10-25/attempt-01-diagnostics.log",
+        "META/segal-field-bounds-2026-10-25/attempt-02-diagnostics.log",
+        "META/segal-field-bounds-2026-10-25/attempt-03-diagnostics.log",
+        "META/segal-field-bounds-2026-10-25/attempts.json",
+        "META/segal-field-bounds-2026-10-25/build-success.log",
+        "META/segal-field-bounds-2026-10-25/honesty-checks.json",
+        "META/segal-field-bounds-2026-10-25/next-step.md",
+        "META/segal-field-bounds-2026-10-25/validation.json",
+        "META/segal-field-bounds-2026-10-25/validation.md",
+        "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean"
+      ],
+      "source_sha256": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+      "evidence_hashes_checked": [
+        "META/segal-field-bounds-2026-10-25/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/segal-field-bounds-attempts/attempt-04.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.BoseFockSpace.creationH_norm_le",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.segalField_norm_le_cutoff",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.BoseFockSpace.complex_creation_sharp_control",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}
