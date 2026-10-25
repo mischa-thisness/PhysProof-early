@@ -1,0 +1,777 @@
+{
+  "at": "2026-10-25T15:09:45.458539+00:00",
+  "results": [
+    {
+      "base": "14d68d617d65292b80419f59101f86fe93489347",
+      "branch": "codex/euclidean-spin-conjugation-2026-10-23",
+      "created_at": "2026-10-24T02:31:15.010801+00:00",
+      "dependencies": [],
+      "evidence": [
+        {
+          "blob": "866b6efa6607dac68d3655373e0c1dcdc14bca4a",
+          "head": "08eb74093025defb40b97674bad6460f3925478e",
+          "path": "META/euclidean-spin-conjugation-2026-10-23/validation.json",
+          "sha256": "1b5286ef857c2e8913825e1a9f02dfbb7e66b3f81860ea78c0f7808468997307"
+        }
+      ],
+      "expires_at": 1792810875.0108202,
+      "head": "08eb74093025defb40b97674bad6460f3925478e",
+      "heartbeat_at": "2026-10-24T02:31:15.010816+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T02:42:40.136874+00:00",
+          "head": "08eb74093025defb40b97674bad6460f3925478e",
+          "owner": "Codex Euclidean spin conjugation worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-conjugation-2026-10-23"
+        },
+        {
+          "at": "2026-10-25T15:09:41.893001+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean spin conjugation worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-conjugation-2026-10-23",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "08eb74093025defb40b97674bad6460f3925478e",
+          "tree": "39529fae352e045cc9ef4605f45ea693a4f72a0f",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Euclidean spin conjugation worker",
+      "scopes": [
+        "META/euclidean-spin-conjugation-2026-10-23",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-spin-conjugation-2026-10-23",
+      "tree": "39529fae352e045cc9ef4605f45ea693a4f72a0f",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin-conjugation-2026-10-23",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:41.893001+00:00"
+    },
+    {
+      "base": "18c9308b94c185cfc12c19f281cb486ba2b11313",
+      "branch": "codex/mass-shell-conjugation-2026-10-23",
+      "created_at": "2026-10-24T02:33:26.919010+00:00",
+      "dependencies": [
+        "free-scalar-locality-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "00352a198428e5bb44f38b8840408fced31b4fde",
+          "head": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+          "path": "META/mass-shell-conjugation-2026-10-23/validation.md",
+          "sha256": "c35765cf996d7c6b2193f3e530aaf840d53a6bf4e62ab67a4316a2f1d1264ce4"
+        }
+      ],
+      "expires_at": 1792811006.9190297,
+      "head": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+      "heartbeat_at": "2026-10-24T02:33:26.919026+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T02:44:42.613831+00:00",
+          "head": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/mass-shell-conjugation-2026-10-23"
+        },
+        {
+          "at": "2026-10-25T15:09:42.320553+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/mass-shell-conjugation-2026-10-23",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+          "tree": "d6ae23b7f6ea33866f75e9fe19b896fba9590d25",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Pauli-Jordan worker",
+      "scopes": [
+        "META/mass-shell-conjugation-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "mass-shell-conjugation-2026-10-23",
+      "tree": "d6ae23b7f6ea33866f75e9fe19b896fba9590d25",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/mass-shell-conjugation-2026-10-23",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:42.320553+00:00"
+    },
+    {
+      "base": "d2e4963d185ab8d7cce9e86dddb7a9af57879a9e",
+      "branch": "codex/fock-antiunitary-2026-10-23",
+      "created_at": "2026-10-24T02:47:59.803698+00:00",
+      "dependencies": [
+        "mass-shell-conjugation-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "2b773fe06d4738a92d37e83fefeef6203cebdcc8",
+          "head": "cd3cafd11ec3d9a6b4134c4037de2cac7ee1ebc4",
+          "path": "META/fock-antiunitary-2026-10-23/validation.md",
+          "sha256": "0ae86a52df77025e7a2b4f7ab1ef7137afa3ebd08c8fbfa6d6b90de8869e357b"
+        }
+      ],
+      "expires_at": 1792811879.8037117,
+      "head": "cd3cafd11ec3d9a6b4134c4037de2cac7ee1ebc4",
+      "heartbeat_at": "2026-10-24T02:47:59.803708+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T02:52:33.813568+00:00",
+          "head": "cd3cafd11ec3d9a6b4134c4037de2cac7ee1ebc4",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-2026-10-23"
+        },
+        {
+          "at": "2026-10-25T15:09:42.548578+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-2026-10-23",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "cd3cafd11ec3d9a6b4134c4037de2cac7ee1ebc4",
+          "tree": "46dd6ad73e9aceea301f7a0570038f69eb898823",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Pauli-Jordan worker",
+      "scopes": [
+        "META/fock-antiunitary-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "fock-antiunitary-2026-10-23",
+      "tree": "46dd6ad73e9aceea301f7a0570038f69eb898823",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-2026-10-23",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:42.548578+00:00"
+    },
+    {
+      "base": "b5b2a993ddae0d34e4a0a77d24be5429475da3c9",
+      "branch": "codex/poisson-minkowski-bounded-law-2026-10-23",
+      "created_at": "2026-10-24T02:41:54.124914+00:00",
+      "dependencies": [
+        "poisson-minkowski-locally-finite-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "a87a216816fc37b88b53e4704220f7d9cca0016d",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/report.md",
+          "sha256": "d8cae7ff720bd75eb75dd12a6b0d80020eeb5ce0be65e5dafc3cdabd7a5da745"
+        },
+        {
+          "blob": "08009009d437fbad69c617bb4431533873cadd9e",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/validation.json",
+          "sha256": "edf45aba93b2811360237f4cc8583c2d77ca2c0ada7d4997d8c69550ee2e13db"
+        },
+        {
+          "blob": "8e42de45d96b0ea2a327b0e562a9e88f47ba823d",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/validation-output.txt",
+          "sha256": "f9a339b771c9d31906c027488e23dae32053b295034deefc3b16d5a61c89e0da"
+        },
+        {
+          "blob": "d79a775544fd7f2c99c5dde16d3ea4f222060c08",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/honesty.json",
+          "sha256": "f1fccfc72f6f3e13e074f032d3b6e9cd975f0905a768b54c04291398b6b378a6"
+        },
+        {
+          "blob": "9b36d294599ccaa4dc42322ce432f7bca7bd8cf8",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/cache.json",
+          "sha256": "694d399b4a601940f70fbded10d8bcc7576710c8d25b37187551350df788bc22"
+        },
+        {
+          "blob": "5fb71ba98b626808170291768dd54dbee2ff9e77",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "path": "META/poisson-minkowski-bounded-law-2026-10-23/failed-attempts.txt",
+          "sha256": "3e8809fcad671e4602ab02f36622c12719215badf01e45cb46c300f913a4d607"
+        }
+      ],
+      "expires_at": 1792824114.1249352,
+      "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+      "heartbeat_at": "2026-10-24T02:41:54.124930+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T02:49:13.274275+00:00",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "owner": "Codex Poisson bounded law worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/PhysProof"
+        },
+        {
+          "at": "2026-10-25T15:09:42.793176+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Poisson bounded law worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+          "tree": "50fc103b7669c5446b047737fd06b1b15d3427d7",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Poisson bounded law worker",
+      "scopes": [
+        "META/poisson-minkowski-bounded-law-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "poisson-minkowski-bounded-law-2026-10-23",
+      "tree": "50fc103b7669c5446b047737fd06b1b15d3427d7",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-bounded-law/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:42.793176+00:00"
+    },
+    {
+      "base": "08eb74093025defb40b97674bad6460f3925478e",
+      "branch": "codex/euclidean-spin-reflection-lifts-2026-10-23",
+      "created_at": "2026-10-24T02:50:32.913594+00:00",
+      "dependencies": [
+        "euclidean-spin-conjugation-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "8fa27906da8ce772016e88ebb6dcd2dfa2ff015b",
+          "head": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+          "path": "META/euclidean-spin-reflection-lifts-2026-10-23/validation.json",
+          "sha256": "6cd442c9ca5322c77fe3b68dbbe5d7f032dd2a0f01555d745de1f63f9207c0dc"
+        }
+      ],
+      "expires_at": 1792812032.9136143,
+      "head": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+      "heartbeat_at": "2026-10-24T02:50:32.913611+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T02:56:36.250320+00:00",
+          "head": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+          "owner": "Codex Euclidean spin reflection lifts worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-reflection-lifts/PhysProof"
+        },
+        {
+          "at": "2026-10-25T15:09:43.038093+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean spin reflection lifts worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-reflection-lifts/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+          "tree": "432d8645992606d38584dd86e44da0c27c1c10f6",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Euclidean spin reflection lifts worker",
+      "scopes": [
+        "META/euclidean-spin-reflection-lifts-2026-10-23",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-spin-reflection-lifts-2026-10-23",
+      "tree": "432d8645992606d38584dd86e44da0c27c1c10f6",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-reflection-lifts/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:43.038093+00:00"
+    },
+    {
+      "base": "cd3cafd11ec3d9a6b4134c4037de2cac7ee1ebc4",
+      "branch": "codex/fock-antiunitary-covariance-2026-10-23",
+      "created_at": "2026-10-24T02:53:42.622063+00:00",
+      "dependencies": [
+        "fock-antiunitary-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "a4840efbb59a5b93e3d85f3f80e3610cb10a858b",
+          "head": "923ec5698060235f5b7c64826e684ae2f50024e9",
+          "path": "META/fock-antiunitary-covariance-2026-10-23/validation.md",
+          "sha256": "cc90e8dd84832d2307db107dcf801fe05478c84e80e9d0ec1b819bcc01b6f097"
+        }
+      ],
+      "expires_at": 1792812222.6220827,
+      "head": "923ec5698060235f5b7c64826e684ae2f50024e9",
+      "heartbeat_at": "2026-10-24T02:53:42.622079+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T02:59:26.087086+00:00",
+          "head": "923ec5698060235f5b7c64826e684ae2f50024e9",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-covariance-2026-10-23"
+        },
+        {
+          "at": "2026-10-25T15:09:43.230136+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-covariance-2026-10-23",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "923ec5698060235f5b7c64826e684ae2f50024e9",
+          "tree": "77af84790671f3125c1d5fcd7dbf1f62927499e5",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Pauli-Jordan worker",
+      "scopes": [
+        "META/fock-antiunitary-covariance-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "fock-antiunitary-covariance-2026-10-23",
+      "tree": "77af84790671f3125c1d5fcd7dbf1f62927499e5",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-covariance-2026-10-23",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:43.230136+00:00"
+    },
+    {
+      "base": "e6fa747af4589057ff3cb59be5cd2dca59417b2e",
+      "branch": "codex/poisson-minkowski-window-law-2026-10-23",
+      "created_at": "2026-10-24T02:55:36.284242+00:00",
+      "dependencies": [
+        "poisson-minkowski-bounded-law-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "7c73a0374230f0a0c00b9d7fed39672d86c78834",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "path": "META/poisson-minkowski-window-law-2026-10-23/report.md",
+          "sha256": "12d87b1507666bd18cb00ce809a0e10c268e987816b84e900c2574dcc9ac20b5"
+        },
+        {
+          "blob": "ca55c279693c506ac8a9d33e07b353f1b78accb4",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "path": "META/poisson-minkowski-window-law-2026-10-23/validation.json",
+          "sha256": "6eff5f3e4d2120f712580f002651ad04d36393236bc3180b8009d2fe006b8fda"
+        },
+        {
+          "blob": "dcb380b6470895af34a01c37dc7713f2971abe42",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "path": "META/poisson-minkowski-window-law-2026-10-23/validation-output.txt",
+          "sha256": "4a0a35c31673e2b6aa498556b9e802215cf934b0fbde29d9405fe2f57f800b69"
+        },
+        {
+          "blob": "699754dd92e66516d6ccfec09160c4228e888ad5",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "path": "META/poisson-minkowski-window-law-2026-10-23/honesty.json",
+          "sha256": "bd829ecc33257619890424fba00e9307c301e003e719da02de236caf49daba5d"
+        },
+        {
+          "blob": "ae8c75067a68f00a6ee3918f055b8be21785dff2",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "path": "META/poisson-minkowski-window-law-2026-10-23/cache.json",
+          "sha256": "87b1f2ae0f244676a4f8c8e89138cc82eb108f755b910eebe2586a5ef713aad2"
+        },
+        {
+          "blob": "896dd2107ae8b332e21b1b36724a9e8a42c5a5b7",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "path": "META/poisson-minkowski-window-law-2026-10-23/failed-attempts.txt",
+          "sha256": "d098c94b0ba2a12a3181aea451d27074f1f5542f0f69159b130a52c95c221e94"
+        }
+      ],
+      "expires_at": 1792824936.28426,
+      "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+      "heartbeat_at": "2026-10-24T02:55:36.284256+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T03:00:21.555108+00:00",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "owner": "Codex Poisson window law worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/PhysProof"
+        },
+        {
+          "at": "2026-10-25T15:09:43.426277+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Poisson window law worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+          "tree": "65ed37ce138f1adbf49ba8d847df4b127d2b3d91",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Poisson window law worker",
+      "scopes": [
+        "META/poisson-minkowski-window-law-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "poisson-minkowski-window-law-2026-10-23",
+      "tree": "65ed37ce138f1adbf49ba8d847df4b127d2b3d91",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-window-law/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:43.426277+00:00"
+    },
+    {
+      "base": "c024eb8b1c5c7be2e38d6081b50172a9cf169260",
+      "branch": "codex/euclidean-spin-unit-factorization-2026-10-23",
+      "created_at": "2026-10-24T03:04:26.121150+00:00",
+      "dependencies": [
+        "euclidean-spin-reflection-lifts-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "b94fffd65e5f9fbcdd3ecc8177956c74cb10db0d",
+          "head": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+          "path": "META/euclidean-spin-unit-factorization-2026-10-23/validation.json",
+          "sha256": "1e8005c29ee1d7209f5b407592e665515ec87911611209c1f093fd2425896a15"
+        }
+      ],
+      "expires_at": 1792812866.121165,
+      "head": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+      "heartbeat_at": "2026-10-24T03:04:26.121161+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T03:10:04.483997+00:00",
+          "head": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+          "owner": "Codex Euclidean spin factorization worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof"
+        },
+        {
+          "at": "2026-10-25T15:09:43.633127+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean spin factorization worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+          "tree": "41caf5c39e0264c65e24864d2d6fd18b24d6968d",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Euclidean spin factorization worker",
+      "scopes": [
+        "META/euclidean-spin-unit-factorization-2026-10-23",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-spin-unit-factorization-2026-10-23",
+      "tree": "41caf5c39e0264c65e24864d2d6fd18b24d6968d",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-unit-factorization/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:43.633127+00:00"
+    },
+    {
+      "base": "923ec5698060235f5b7c64826e684ae2f50024e9",
+      "branch": "codex/fock-antiunitary-translations-2026-10-23",
+      "created_at": "2026-10-24T03:04:55.374632+00:00",
+      "dependencies": [
+        "fock-antiunitary-covariance-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "3995493d6e8b223b77962554429f1e23f4924e98",
+          "head": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+          "path": "META/fock-antiunitary-translations-2026-10-23/validation.md",
+          "sha256": "ad16f8ea0594037ab208b603bf8bbdc9b062dfafd14ecf33e3b4a8dd5e579111"
+        }
+      ],
+      "expires_at": 1792812895.3746495,
+      "head": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+      "heartbeat_at": "2026-10-24T03:04:55.374646+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T03:14:59.813611+00:00",
+          "head": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-translations-2026-10-23"
+        },
+        {
+          "at": "2026-10-25T15:09:43.826084+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-translations-2026-10-23",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+          "tree": "6caa22a91821a4dcf4c92884fd88300d26bc10e9",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Pauli-Jordan worker",
+      "scopes": [
+        "META/fock-antiunitary-translations-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "fock-antiunitary-translations-2026-10-23",
+      "tree": "6caa22a91821a4dcf4c92884fd88300d26bc10e9",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-translations-2026-10-23",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:43.826084+00:00"
+    },
+    {
+      "base": "f5e8984e9e312eee71fbd50c0f956c11c4cefd16",
+      "branch": "codex/poisson-minkowski-lorentz-law-2026-10-23",
+      "created_at": "2026-10-24T03:12:20.356993+00:00",
+      "dependencies": [
+        "poisson-minkowski-window-law-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "95f70f29c4b9cf9a0d0bbb80cefacf48e6379953",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/cache.json",
+          "sha256": "62eedfe06b1b5aa8ddcbbed4fe3182ba931e348e0131b3a1119bbb737173e7b2"
+        },
+        {
+          "blob": "d72c11a8e38579e73d245450c139020f63804bff",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/claim.json",
+          "sha256": "127d1614838c0815a8458bc98b10add7c6dea4ff92af5b26634ffcead8f57ac7"
+        },
+        {
+          "blob": "b7133ec6f537b109a1d74988e101b413340cbfa4",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/failed-attempts.txt",
+          "sha256": "0faaa4cbbd19a4530200de07d6635c8d5f533a491e2c55ee4e533fbf5a2f5b16"
+        },
+        {
+          "blob": "32622eb311f4ab261b2d642c37aba0342e0c4314",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/honesty.json",
+          "sha256": "0b64e40f7e00e3bb620682ba6ec4598f230eca24457ea1ac3b006e2e423e8877"
+        },
+        {
+          "blob": "740594bb3509dd424be565ee41a3a957ecf1e831",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/report.md",
+          "sha256": "90193e960eb14786f1ebe4079f8b8d20f6e85c7b721b61517bb8ab9be3075209"
+        },
+        {
+          "blob": "b1611938751c139c5cc746e9117dc21c69ae1369",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/validation-output.txt",
+          "sha256": "a92016b886a57b9f82af9d5e163fbb728e6898b198ca27ac5de43c8ff6e826d5"
+        },
+        {
+          "blob": "7eba0c9cd2548d3e73db247e92fe15bd2ea12f59",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "path": "META/poisson-minkowski-lorentz-law-2026-10-23/validation.json",
+          "sha256": "66b52254943480defdce0b72797bdeb952dacb162fad6f21980157a3f6bba704"
+        }
+      ],
+      "expires_at": 1792825940.3570073,
+      "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+      "heartbeat_at": "2026-10-24T03:12:20.357004+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T03:16:56.698174+00:00",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "owner": "Codex Poisson Lorentz law worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/PhysProof"
+        },
+        {
+          "at": "2026-10-25T15:09:44.026968+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Poisson Lorentz law worker",
+          "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "e9b9712e9dce3345f6c653779740578294e160c6",
+          "tree": "fe0b9fb45a22fdbd61a571081c65b9f95adc7c90",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Poisson Lorentz law worker",
+      "scopes": [
+        "META/poisson-minkowski-lorentz-law-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "poisson-minkowski-lorentz-law-2026-10-23",
+      "tree": "fe0b9fb45a22fdbd61a571081c65b9f95adc7c90",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:44.026968+00:00"
+    },
+    {
+      "base": "4a7594be9b6e717db9ca939d10947c444ff4eb37",
+      "branch": "codex/fock-antiunitary-poincare-2026-10-23",
+      "created_at": "2026-10-24T03:17:37.004183+00:00",
+      "dependencies": [
+        "fock-antiunitary-translations-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "762278935b8ccf71bf9d3d3e7832a55f9ad01aef",
+          "head": "48562cdca6731656a387d843a68b9c77c78e9522",
+          "path": "META/fock-antiunitary-poincare-2026-10-23/validation.md",
+          "sha256": "66c33b6bbb712004045cfda784121e7148eb02024b787893578f102a13572db5"
+        }
+      ],
+      "expires_at": 1792813657.004202,
+      "head": "48562cdca6731656a387d843a68b9c77c78e9522",
+      "heartbeat_at": "2026-10-24T03:17:37.004198+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T03:26:35.312683+00:00",
+          "head": "48562cdca6731656a387d843a68b9c77c78e9522",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-poincare-2026-10-23"
+        },
+        {
+          "at": "2026-10-25T15:09:44.588210+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Pauli-Jordan worker",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-poincare-2026-10-23",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "48562cdca6731656a387d843a68b9c77c78e9522",
+          "tree": "5547b87ff79f7744c9796a2007d73cb2bfb407f1",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Pauli-Jordan worker",
+      "scopes": [
+        "META/fock-antiunitary-poincare-2026-10-23",
+        "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "fock-antiunitary-poincare-2026-10-23",
+      "tree": "5547b87ff79f7744c9796a2007d73cb2bfb407f1",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-antiunitary-poincare-2026-10-23",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:44.588210+00:00"
+    },
+    {
+      "base": "12e56bbb72d60ab891c3bb6c0d6265eb23286c6e",
+      "branch": "codex/euclidean-clifford-contraction-kernel-2026-10-23",
+      "created_at": "2026-10-24T03:20:02.730534+00:00",
+      "dependencies": [
+        "euclidean-spin-unit-factorization-2026-10-23"
+      ],
+      "evidence": [
+        {
+          "blob": "8b4e7af56a17b0a88f70ab039228b4f0a4dc61d3",
+          "head": "80a0f6997b7602ab1eeb9f5c4b5d2a4be4dc1ba9",
+          "path": "META/euclidean-clifford-contraction-kernel-2026-10-23/validation.json",
+          "sha256": "50c12fb0640798bddeca0a904d4472794f8c91df0c6b95c674059cec8bf8310d"
+        },
+        {
+          "blob": "8c3c237d1491cd1fd3fae9737533c13cae8f747d",
+          "head": "80a0f6997b7602ab1eeb9f5c4b5d2a4be4dc1ba9",
+          "path": "META/euclidean-clifford-contraction-kernel-2026-10-23/report.md",
+          "sha256": "f6e65d7928854adf03e2e1dbb09e4be0cf9f394a533c862d2ad142f1496ead0e"
+        }
+      ],
+      "expires_at": 1792813802.7305532,
+      "head": "80a0f6997b7602ab1eeb9f5c4b5d2a4be4dc1ba9",
+      "heartbeat_at": "2026-10-24T03:20:02.730549+00:00",
+      "history": [
+        {
+          "action": "submit",
+          "at": "2026-10-24T03:29:05.755368+00:00",
+          "head": "80a0f6997b7602ab1eeb9f5c4b5d2a4be4dc1ba9",
+          "owner": "Codex Euclidean Clifford contraction worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-clifford-contraction-kernel/PhysProof"
+        },
+        {
+          "at": "2026-10-25T15:09:45.143389+00:00",
+          "action": "release",
+          "disposition": "integrated",
+          "owner": "Codex Euclidean Clifford contraction worker",
+          "worktree": "/home/mischa/.codex/worktrees/euclidean-clifford-contraction-kernel/PhysProof",
+          "previous_state": "submitted",
+          "actor": "Codex axiom loop integrator",
+          "role": "integrator",
+          "actor_worktree": "/home/mischa/projects/PhysProof",
+          "actor_branch": "main",
+          "authorization": "User requested make loop and attack all remaining axioms; named canonical loop integrator. Exact fixed submission reviewed, combined and canonical951 full build9269 jobs passed, dashboard smoke passed, source landed and fetched on origin/main b409b8a2b. Publication remains separate.",
+          "head": "80a0f6997b7602ab1eeb9f5c4b5d2a4be4dc1ba9",
+          "tree": "9774743274337e25ed9672a9a41b385008bffdb8",
+          "origin_main": "b409b8a2b9a8ef8a10c97b7e38a8a5ee0ddceac1"
+        }
+      ],
+      "owner": "Codex Euclidean Clifford contraction worker",
+      "scopes": [
+        "META/euclidean-clifford-contraction-kernel-2026-10-23",
+        "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean"
+      ],
+      "session_id": "1015",
+      "state": "released",
+      "task": "euclidean-clifford-contraction-kernel-2026-10-23",
+      "tree": "9774743274337e25ed9672a9a41b385008bffdb8",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-clifford-contraction-kernel/PhysProof",
+      "disposition": "integrated",
+      "released_at": "2026-10-25T15:09:45.143389+00:00"
+    }
+  ]
+}
