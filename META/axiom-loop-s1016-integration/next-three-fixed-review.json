@@ -1,0 +1,158 @@
+{
+  "at": "2026-10-25T15:09:12.270346+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "euclidean-spin-action-kernel-2026-10-23",
+      "head": "3081ca3d3654130a9de42110c48c7c6fa393c3fe",
+      "base": "80a0f6997b7602ab1eeb9f5c4b5d2a4be4dc1ba9",
+      "branch": "codex/euclidean-spin-action-kernel-2026-10-23",
+      "worktree": "/home/mischa/.codex/worktrees/euclidean-spin-action-kernel/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/euclidean-spin-action-kernel-2026-10-23/build-summary.txt",
+        "META/euclidean-spin-action-kernel-2026-10-23/diagnostics.txt",
+        "META/euclidean-spin-action-kernel-2026-10-23/report.md",
+        "META/euclidean-spin-action-kernel-2026-10-23/validation.json",
+        "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean"
+      ],
+      "source_sha256": "f600298f899b4b2d58ed5b2ee47e4f2f0d963400ef2fe8ad6c45b9f155709a9a",
+      "evidence_hashes_checked": [
+        "META/euclidean-spin-action-kernel-2026-10-23/validation.json",
+        "META/euclidean-spin-action-kernel-2026-10-23/report.md"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/euclidean-spin-action-kernel/spin-kernel-build-01.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-action-kernel/spin-kernel-build-02.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-action-kernel/spin-kernel-build-03.log",
+        "/home/mischa/.codex/worktrees/euclidean-spin-action-kernel/spin-kernel-source-01.lean",
+        "/home/mischa/.codex/worktrees/euclidean-spin-action-kernel/spin-kernel-source-02.lean"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.EuclideanSpin.vectorAction_kernel_iff",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.toSpecialOrthogonal_surjective",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.EuclideanSpin.spin_one_two_elements",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    },
+    {
+      "task": "poisson-minkowski-simplicity-2026-10-23",
+      "head": "55495b73dbb42b8d487fb3e6477152099fabd543",
+      "base": "751c20917cd45b3b3598c0706a20b98f7114b415",
+      "branch": "codex/poisson-minkowski-simplicity-2026-10-23",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/poisson-minkowski-simplicity-2026-10-23/cache.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/claim.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/dependency.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/failed-attempts.txt",
+        "META/poisson-minkowski-simplicity-2026-10-23/honesty.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/report.md",
+        "META/poisson-minkowski-simplicity-2026-10-23/validation-output.txt",
+        "META/poisson-minkowski-simplicity-2026-10-23/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean"
+      ],
+      "source_sha256": "afb31ca274863cb81cc65494ca739a92cccd4ccccd05a91b6e044b6bea53afd7",
+      "evidence_hashes_checked": [
+        "META/poisson-minkowski-simplicity-2026-10-23/cache.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/claim.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/dependency.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/failed-attempts.txt",
+        "META/poisson-minkowski-simplicity-2026-10-23/honesty.json",
+        "META/poisson-minkowski-simplicity-2026-10-23/report.md",
+        "META/poisson-minkowski-simplicity-2026-10-23/validation-output.txt",
+        "META/poisson-minkowski-simplicity-2026-10-23/validation.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-01.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-02.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-03.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-simplicity/build-04.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.PoissonMinkowskiSimplicity.goodSample_measurable",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiSimplicity.samplingLaw_ae_simple",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiSimplicity.simple_infinite_sample",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiSimplicity.duplicateSample_mass_two",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiSimplicity.samplingLaw_zero_measure",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    },
+    {
+      "task": "fock-poincare-strong-continuity-2026-10-23",
+      "head": "df5bfff1051782f78514773c5ffe10c2c5a3b066",
+      "base": "48562cdca6731656a387d843a68b9c77c78e9522",
+      "branch": "codex/fock-poincare-strong-continuity-2026-10-23",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/fock-poincare-strong-continuity-2026-10-23",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/fock-poincare-strong-continuity-2026-10-23/attempt-01-diagnostics.log",
+        "META/fock-poincare-strong-continuity-2026-10-23/attempt-02-diagnostics.log",
+        "META/fock-poincare-strong-continuity-2026-10-23/attempt-03-diagnostics.log",
+        "META/fock-poincare-strong-continuity-2026-10-23/attempts.json",
+        "META/fock-poincare-strong-continuity-2026-10-23/build-success.log",
+        "META/fock-poincare-strong-continuity-2026-10-23/honesty-checks.json",
+        "META/fock-poincare-strong-continuity-2026-10-23/next-step.md",
+        "META/fock-poincare-strong-continuity-2026-10-23/reflection.md",
+        "META/fock-poincare-strong-continuity-2026-10-23/validation.json",
+        "META/fock-poincare-strong-continuity-2026-10-23/validation.md",
+        "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean"
+      ],
+      "source_sha256": "8fa5f312a84a4550d47d0fa3b2feec4dd8bca895a6fc6a151aff1b57cf6efa31",
+      "evidence_hashes_checked": [
+        "META/fock-poincare-strong-continuity-2026-10-23/validation.md"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/fock-poincare-strong-continuity-attempts/attempt-04.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.FockAntiunitary.continuous_lorentzPullback",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.FockAntiunitary.continuous_poincare",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.FockAntiunitary.continuous_moved_vector_control",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Controls and mathematical limits preserved. Targeted receipts validated; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen951_unchanged": true
+}
