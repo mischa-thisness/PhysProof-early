@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T20:59:43.032846",
+  "generated": "2026-10-25T09:49:23.097044",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 939,
+    "files_audited": 951,
     "files_with_findings": 15,
-    "files_clean": 924,
+    "files_clean": 936,
     "integrity_avg": 98
   },
   "findings": [
@@ -1974,7 +1974,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-23"
+      "auditDate": "2026-10-25"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -3686,6 +3686,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "id": "poisson_minkowski_bounded_law",
+      "label": "Bounded Minkowski Poisson Joint Laws",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
       "id": "poisson_minkowski_covariance",
       "label": "Poisson window Lorentz covariance",
@@ -3697,6 +3705,22 @@
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
       "id": "poisson_minkowski_locally_finite",
       "label": "Locally Finite Minkowski Poisson Sampling",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "id": "poisson_minkowski_lorentz_law",
+      "label": "Whole-Spacetime Poisson Lorentz Law",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean",
+      "id": "poisson_minkowski_window_law",
+      "label": "Actual Minkowski Window Laws",
       "phase": 6,
       "integrity": 100,
       "findings": 0
@@ -4231,7 +4255,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-23"
+      "auditDate": "2026-10-25"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -4344,7 +4368,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-23"
+      "auditDate": "2026-10-25"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
