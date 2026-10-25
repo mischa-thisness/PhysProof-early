@@ -1,0 +1,14 @@
+ℹ [8303/8303] Built PhysProof.Algebra.LieGroup.EuclideanSpinSimple (33s)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:166:0: PhysProof.EuclideanSpin.continuous_toSpecialOrthogonal (n : ℕ) : Continuous ⇑(toSpecialOrthogonal n)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:167:0: PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top {n : ℕ} (hn : 3 ≤ n) (h4 : n ≠ 4)
+  (N : Subgroup (Spin n)) (hN : N.Normal) (hclosed : IsClosed ↑N) (hconnected : ConnectedSpace ↥N) : N = ⊥ ∨ N = ⊤
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:168:0: PhysProof.EuclideanSpin.spin10_compactSimple : CompactSimpleLieGroup (Spin 10)
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:182:0: 'PhysProof.SOSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:183:0: 'PhysProof.EuclideanSpin.spin_connected_closed_normal_eq_bot_or_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:184:0: 'PhysProof.EuclideanSpin.spin10_compactSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean:185:0: 'PhysProof.EuclideanSpin.spin10_kernel_nontrivial_proper_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8303 jobs).
