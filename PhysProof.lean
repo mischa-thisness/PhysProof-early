@@ -886,6 +886,7 @@ import PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity
 import PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness
 import PhysProof.Physics.QFT.FreeField.SegalFieldBounds
 import PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint
+import PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw
