@@ -874,6 +874,9 @@ import PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization
 import PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel
 import PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel
 import PhysProof.Algebra.LieGroup.EuclideanSpinCompact
+import PhysProof.Algebra.LieGroup.EuclideanSpinConnected
+import PhysProof.Algebra.LieGroup.EuclideanSpinNSS
+import PhysProof.Algebra.LieGroup.EuclideanSpinSimple
 import PhysProof.Physics.QFT.FreeField.MassShellConjugation
 import PhysProof.Physics.QFT.FreeField.FockAntiunitary
 import PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance
@@ -881,11 +884,16 @@ import PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations
 import PhysProof.Physics.QFT.FreeField.FockAntiunitaryPoincare
 import PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity
 import PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness
+import PhysProof.Physics.QFT.FreeField.SegalFieldBounds
+import PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet
+import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
