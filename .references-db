@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23T20:52:00.558747",
+  "generated": "2026-10-25T09:21:41.540220",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -16181,6 +16181,14 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"26\" y1=\"64\" x2=\"46\" y2=\"64\" stroke=\"var(--text2)\"/>\n  <circle cx=\"36\" cy=\"58\" r=\"5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"36\" cy=\"49\" r=\"5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"36\" cy=\"40\" r=\"5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"36\" cy=\"31\" r=\"5\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"36\" y1=\"9\" x2=\"36\" y2=\"22\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <polyline points=\"32,18 36,23 40,18\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"44\" y1=\"44\" x2=\"58\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <polyline points=\"53,31 58,30 57,35\" stroke=\"var(--text2)\"/>\n  <circle cx=\"61\" cy=\"27\" r=\"4\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"31\" x2=\"24\" y2=\"58\" stroke=\"var(--green)\"/>\n  <line x1=\"24\" y1=\"31\" x2=\"29\" y2=\"31\" stroke=\"var(--green)\"/>\n  <line x1=\"24\" y1=\"58\" x2=\"29\" y2=\"58\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean": {
+      "plain": {
+        "text": "A bounded collection of viewing windows receives points from only finitely many\nbands. Their independent contributions add to Poisson counts with the exact\ngeometric volumes. Disjoint windows have mutually independent counts, even when\neach window crosses band boundaries.\n\nrandom measure and absence of repeated points remain separate claims.",
+        "confidence": 95,
+        "breaks": "The result concerns bounded measurable windows; invariance of the whole",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean": {
       "plain": {
         "text": "A finite spacetime box is filled using a random Poisson number of uniformly\nplaced events. Boosting every event gives exactly the law obtained by filling\nthe boosted box at the same density. The proof uses the real four-dimensional\nvolume, and the example boost changes the box's shape.\n\nconfiguration over all spacetime or prove that a finite box stays fixed under a boost.",
@@ -16194,6 +16202,22 @@
         "text": "Divide space into concentric bands and draw a finite cloud independently in each.\nEvery bounded viewing window meets only finitely many bands, so its count is finite\nfor every draw. Averaging those finitely many contributions recovers its volume.\n\nabsence of repeated positions are separate mathematical claims.",
         "confidence": 95,
         "breaks": "The bands choose coordinates; invariance of the complete random law and",
+        "svg": null
+      }
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean": {
+      "plain": {
+        "text": "The entire infinite random cloud has the same probability law after a restricted\nLorentz transformation. The proof uses the full laws in all bounded windows and\nproves that these windows determine the whole law. Infinite masses remain visible:\nconverting them to real numbers would lose information and invalidate this step.\n\nrestricted Lorentz group. It does not retire the separate opaque sprinkling axiom.",
+        "confidence": 95,
+        "breaks": "The result concerns the constructed random counting measure and the existing",
+        "svg": null
+      }
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean": {
+      "plain": {
+        "text": "Looking inside a bounded window of the infinite cloud gives exactly the same\nrandom finite cloud as sampling that window directly. Moving both the window and\nits points by a Lorentz transformation gives the law in the moved window. A null\nwindow contains no retained points almost surely, even when it is nonempty.\n\nof the random-measure laws over all spacetime or invariance of a stationary box.",
+        "confidence": 95,
+        "breaks": "This is equality of full bounded-window laws, not yet a proof of equality",
         "svg": null
       }
     },
@@ -25302,7 +25326,7 @@
   "stats": {
     "files_with_references": 308,
     "files_with_narratives": 396,
-    "files_with_plain": 536,
+    "files_with_plain": 539,
     "total_entries": 1448,
     "by_type": {
       "PAPER": 1228,

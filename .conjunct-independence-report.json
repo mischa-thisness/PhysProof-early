@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-24T01:51:42.636026+00:00",
+  "generated": "2026-10-24T02:57:05.672501+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -11018,6 +11018,37 @@
   ],
   "theorem_conjunctions": [
     {
+      "name": "exists_small_not_cube_root",
+      "file": "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+      "line": 58,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 3,
+      "top_level_arity": 3,
+      "conjunct_heads": [
+        "g",
+        "g",
+        "g"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "g \u2208 N",
+          "text_j": "g \u2208 W",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "exists_unit_axis_angle_toR4",
       "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
       "line": 3485,
@@ -11695,6 +11726,41 @@
         }
       ],
       "evidence_strength": "moderate"
+    },
+    {
+      "name": "freeScalarField_locality_compact_control",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
+      "line": 48,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "HasCompactSupport",
+        "HasCompactSupport",
+        "f",
+        "g",
+        "f",
+        "BoseFockSpace.vacuum",
+        "segalFieldFn"
+      ],
+      "proof_components": 0,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "HasCompactSupport (f : PauliJordan.Position \u2192 \u211d)",
+          "text_j": "HasCompactSupport (g : PauliJordan.Position \u2192 \u211d)",
+          "evidence": [
+            {
+              "kind": "alpha-variant",
+              "detail": "conjuncts 1 and 2 coincide after canonicalising single-character identifiers"
+            }
+          ],
+          "pair_strength": "weak",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "weak"
     },
     {
       "name": "freeScalarField_translations_generated_axiom",
@@ -26403,16 +26469,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 919,
-    "declarations_scanned": 26924,
+    "files_scanned": 939,
+    "declarations_scanned": 27215,
     "predicates_with_arity_ge_3": 152,
     "arity_earned": 2,
     "arity_partially_earned": 0,
     "arity_unaudited": 136,
     "predicates_with_suspicious_pairs": 11,
-    "theorem_conjunctions_seen": 2735,
-    "theorem_conjunctions_flagged": 224,
+    "theorem_conjunctions_seen": 2745,
+    "theorem_conjunctions_flagged": 226,
     "instance_duplicate_components": 58,
-    "total_findings": 293
+    "total_findings": 295
   }
 }
