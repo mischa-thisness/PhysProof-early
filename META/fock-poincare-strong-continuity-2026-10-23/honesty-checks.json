@@ -1,0 +1,129 @@
+{
+  "source_sha256": "8fa5f312a84a4550d47d0fa3b2feec4dd8bca895a6fc6a151aff1b57cf6efa31",
+  "checks": {
+    "conditional-form": {
+      "owned_findings": [],
+      "result": {
+        "generated": "2026-10-24T03:40:08.155373+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 959,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    "axiom-discharge": {
+      "owned_findings": [],
+      "result": {
+        "generated": "2026-10-24T03:40:08.151301+00:00",
+        "total_axioms": 1,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    "exfalso-vacuous": {
+      "owned_findings": [],
+      "result": {
+        "generated": "2026-10-24T03:40:07.864402+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    "unused-hypothesis": {
+      "owned_findings": [],
+      "result": {
+        "generated": "2026-10-24T03:40:08.201334+00:00",
+        "findings": [
+          {
+            "name": "energy_contDiff",
+            "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+            "line": 43,
+            "unused": [
+              "hm"
+            ],
+            "total_hypotheses": 1,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   exact ((contDiff_norm_sq \u211d).add contDiff_const).sqrt (fun p => by positivity)"
+          },
+          {
+            "name": "energy_pos",
+            "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+            "line": 33,
+            "unused": [
+              "hm"
+            ],
+            "total_hypotheses": 2,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   unfold energy   positivity"
+          },
+          {
+            "name": "measurable_totalFrequency",
+            "file": "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean",
+            "line": 242,
+            "unused": [
+              "h\u03c9"
+            ],
+            "total_hypotheses": 3,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   unfold totalFrequency   fun_prop  omit [MeasurableSpace \u03b1] in"
+          },
+          {
+            "name": "tendsto_inner_of_dense_bounded",
+            "file": "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean",
+            "line": 22,
+            "unused": [
+              "hC"
+            ],
+            "total_hypotheses": 8,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   rw [Metric.tendsto_nhds]   intro \u03b5 h\u03b5   obtain \u27e8y, hy, hxy\u27e9 := Metric.mem_closure_iff.mp (hD x)     (\u03b5 / (2 * (C + 1))) (by positivity)   have hsmall : \u2016x "
+          },
+          {
+            "name": "tendsto_inner_pureFock",
+            "file": "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean",
+            "line": 62,
+            "unused": [
+              "hm"
+            ],
+            "total_hypotheses": 9,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   induction n generalizing m with   | zero =>     cases m with     | zero => omega     | succ m =>       simpa only [pureFock_zero, vacuum_inner_pureFock_suc"
+          },
+          {
+            "name": "vacuum_sector_above_threshold_zero",
+            "file": "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean",
+            "line": 98,
+            "unused": [
+              "hm"
+            ],
+            "total_hypotheses": 2,
+            "confidence": "low",
+            "self_annotated": false,
+            "proof_preview": "by   apply BorelPVMIsometricCompression.compress_proj_eq_zero     (ambientPVM m 0) (realizationLinearIsometry (MassShellLorentz.measure m) 0)     (ambient_prese"
+          }
+        ],
+        "stats": {
+          "total_findings": 6,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 6,
+          "high_confidence_3plus": 0
+        }
+      }
+    }
+  }
+}

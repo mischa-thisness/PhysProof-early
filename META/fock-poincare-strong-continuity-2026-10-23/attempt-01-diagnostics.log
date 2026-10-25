@@ -1,0 +1,86 @@
+✖ [8349/8349] Building PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity (40s)
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:41:4: failed to synthesize instance of type class
+  TopologicalSpace (RestrictedLorentzGroup × PauliJordan.Momentum)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:57:37: failed to synthesize instance of type class
+  TopologicalSpace RestrictedLorentzGroup
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:72:4: failed to synthesize instance of type class
+  TopologicalSpace RestrictedLorentzGroup
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:73:10: failed to synthesize instance of type class
+  TopologicalSpace (RestrictedLorentzGroup × PauliJordan.Momentum)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:76:46: unsolved goals
+m : ℝ
+hm : 0 < m
+u : OneParticleSpace m hm
+F : sorry := sorry
+⊢ ¬?m.36 = ⊤
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:85:33: typeclass instance problem is stuck
+  InnerProductSpace ?m.57 (EuclideanSpace ℝ (Fin 4))
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `InnerProductSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:88:32: Application type mismatch: The argument
+  PiLp.continuous_toLp 2 ?m.83
+has type
+  @Continuous ((i : ?m.82) → ?m.83 i) (WithLp 2 ((i : ?m.82) → ?m.83 i)) Pi.topologicalSpace
+    (PiLp.topologicalSpace 2 ?m.83) (WithLp.toLp 2)
+but is expected to have type
+  @Continuous ?m.95 ?m.96 ?m.97 PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.92
+in the application
+  Continuous.inner (PiLp.continuous_toLp 2 ?m.83)
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:91:65: Application type mismatch: The argument
+  a
+has type
+  PauliJordan.Momentum
+but is expected to have type
+  MinkowskiSpace
+in the application
+  translationFrequency m hm a
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:104:4: failed to synthesize instance of type class
+  TopologicalSpace PoincareCover
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:112:4: failed to synthesize instance of type class
+  TopologicalSpace PoincareCover
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:113:8: failed to synthesize instance of type class
+  TopologicalSpace PoincareCover
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:117:2: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:126:4: failed to synthesize instance of type class
+  TopologicalSpace RestrictedLorentzGroup
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:128:8: failed to synthesize instance of type class
+  TopologicalSpace RestrictedLorentzGroup
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:132:2: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:141:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_lorentzShellMap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:142:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_sl2c_to_lorentz' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:143:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_lorentzPullback' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:144:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_oneParticleTranslation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:145:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_oneParticleTranslation_joint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:146:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_poincareOneParticle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:147:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_poincare' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:148:0: assert_pure_kernel failed: 'PhysProof.FockAntiunitary.continuous_lorentzFock' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:150:0: continuous_poincare : ∀ (m : ℝ) (hm : 0 < m) (x : ScalarFockSpace m hm), sorry
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:151:0: 'PhysProof.FockAntiunitary.continuous_lorentzPullback' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean:152:0: 'PhysProof.FockAntiunitary.continuous_poincare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity
+error: build failed
