@@ -1,0 +1,202 @@
+The geometry and controls were prepared incrementally. Builds01-03 failed in coordinate normalization, continuity/type inference and library names; build04 passed the initial core. Builds05-08 failed in dependent rewrites, explicit sample/shell normalization and finite-index cast control proofs. Build09 passes the complete source with zero new warnings. Prior failed closures are not claimed as proofs.
+
+Build01: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:46:2: 'change' tactic failed, pattern
+  -(y.ofLp 0 - x.ofLp 0) * (y.ofLp 0 - x.ofLp 0) + (y.ofLp 1 - x.ofLp 1) * (y.ofLp 1 - x.ofLp 1) +
+        (y.ofLp 2 - x.ofLp 2) * (y.ofLp 2 - x.ofLp 2) +
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:61:26: `fun_prop` was unable to prove `Continuous ?m.11`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:61:40: `fun_prop` was unable to prove `Continuous ?m.12`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:62:21: `fun_prop` was unable to prove `Continuous ?m.25`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:63:22: `fun_prop` was unable to prove `Continuous ?m.43`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:63:36: `fun_prop` was unable to prove `Continuous ?m.44`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:64:23: `fun_prop` was unable to prove `Continuous ?m.57`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:75:2: 'change' tactic failed, pattern
+  -(z.ofLp 0 - x.ofLp 0) * (z.ofLp 0 - x.ofLp 0) + (z.ofLp 1 - x.ofLp 1) * (z.ofLp 1 - x.ofLp 1) +
+        (z.ofLp 2 - x.ofLp 2) * (z.ofLp 2 - x.ofLp 2) +
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:103:2: failed to synthesize instance of type class
+  CompactSpace Spacetime
+
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:103:33: Application type mismatch: The argument
+  diamond_bounded x y
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:152:80: unsolved goals
+ω : Sample
+x y : CausalEvent (retainedLocations ω)
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:179:19: Type mismatch
+  MassShellLorentz.preserves_metric_pair Λ x y
+has type
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:193:46: Unknown constant `Fin.cons_two`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:193:60: Unknown constant `Fin.cons_three`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:193:6: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:193:60: Unknown constant `Fin.cons_three`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:193:6: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:42: Unknown constant `Fin.cons_two`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:193:6: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:42: Unknown constant `Fin.cons_two`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:56: Unknown constant `Fin.cons_three`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:42: Unknown constant `Fin.cons_two`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:56: Unknown constant `Fin.cons_three`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:2: `simp` made no progress
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:56: Unknown constant `Fin.cons_three`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:2: `simp` made no progress
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:198:2: `simp` made no progress
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build02: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:51:12: linarith failed to find a contradiction
+case h.«1».h1.h
+x y : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:51:12: linarith failed to find a contradiction
+case h.«2».h1.h
+x y : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:51:12: linarith failed to find a contradiction
+case h.«3».h1.h
+x y : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:63:28: `fun_prop` was unable to prove `Continuous ?m.23`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:63:42: `fun_prop` was unable to prove `Continuous ?m.24`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:64:28: `fun_prop` was unable to prove `Continuous ?m.33`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:64:42: `fun_prop` was unable to prove `Continuous ?m.34`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:66:28: `fun_prop` was unable to prove `Continuous ?m.49`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:66:42: `fun_prop` was unable to prove `Continuous ?m.50`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:67:28: `fun_prop` was unable to prove `Continuous ?m.59`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:67:42: `fun_prop` was unable to prove `Continuous ?m.60`
+
+Issues:
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:84:12: linarith failed to find a contradiction
+case «1».h
+x y z : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:84:12: linarith failed to find a contradiction
+case «2».h
+x y z : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:84:12: linarith failed to find a contradiction
+case «3».h
+x y z : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:106:3: Unknown identifier `isCompact_iff_isClosed_bounded`
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:150:0: PhysProof.PoissonMinkowskiCausalSet.retainedCausalSet (ω : Sample) :
+  Pregeometry.CausalSet (CausalEvent (retainedLocations ω))
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:184:30: Unknown constant `Matrix.dotProduct_comm`
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:184:4: Type mismatch: After simplification, term
+  MassShellLorentz.preserves_metric_pair Λ x y
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:184:4: Type mismatch: After simplification, term
+  MassShellLorentz.preserves_metric_pair Λ x y
+ has type
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build03: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:52:12: linarith failed to find a contradiction
+case h.«1».h1.h
+x y : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:52:12: linarith failed to find a contradiction
+case h.«2».h1.h
+x y : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:52:12: linarith failed to find a contradiction
+case h.«3».h1.h
+x y : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:64:6: Tactic `apply` failed: could not unify the conclusion of `@isClosed_le`
+  IsClosed {b | ?f b ≤ ?g b}
+with the goal
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:65:6: Tactic `apply` failed: could not unify the conclusion of `@isClosed_le`
+  IsClosed {b | ?f b ≤ ?g b}
+with the goal
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:67:6: Tactic `apply` failed: could not unify the conclusion of `@isClosed_le`
+  IsClosed {b | ?f b ≤ ?g b}
+with the goal
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:68:6: Tactic `apply` failed: could not unify the conclusion of `@isClosed_le`
+  IsClosed {b | ?f b ≤ ?g b}
+with the goal
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:86:12: linarith failed to find a contradiction
+case «1».h
+x y z : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:86:12: linarith failed to find a contradiction
+case «2».h
+x y z : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:86:12: linarith failed to find a contradiction
+case «3».h
+x y z : Spacetime
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build05: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:317:4: 'change' tactic failed, pattern
+  0 ≤ ‖timeEvent ?m.19‖ ∧ ‖timeEvent ?m.24‖ < 1
+is not definitionally equal to target
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:353:52: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ (_a ∩ diamond (chainEvent 0).point (chainEvent 2).point).ncard = 3
+Error: Application type mismatch: The argument
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:405:34: linarith failed to find a contradiction
+case left.left.h
+u : Fin 4 → ℝ
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:405:34: linarith failed to find a contradiction
+case left.right.h
+u : Fin 4 → ℝ
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:405:34: linarith failed to find a contradiction
+case right.left.h
+u : Fin 4 → ℝ
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:405:34: linarith failed to find a contradiction
+case right.right.h
+u : Fin 4 → ℝ
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:433:69: unsolved goals
+ρ : ℝ≥0
+x : Spacetime
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:445:65: unsolved goals
+z : Spacetime
+hz : z ∈ diamond 0 !₂[0, 1, 0, 0]
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:457:8: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ x.point ∈ _a
+Error: Application type mismatch: The argument
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build06: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:317:4: 'change' tactic failed, pattern
+  0 ≤ ‖timeEvent (↑↑i / 4)‖ ∧ ‖timeEvent (↑↑i / 4)‖ < 0 + 1
+is not definitionally equal to target
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:355:2: 'change' tactic failed, pattern
+  (retainedLocations chainSample ∩ diamond (timeEvent (0 / 4)) (timeEvent (2 / 4))).ncard = 3
+is not definitionally equal to target
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build07: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:372:4: 'change' tactic failed, pattern
+  Precedes (timeEvent (0 / 4)) (timeEvent (↑↑i / 4)) ∧ Precedes (timeEvent (↑↑i / 4)) (timeEvent (2 / 4))
+is not definitionally equal to target
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:377:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (range fun i ↦ ↑(chainPoint i)) ∩ diamond (chainEvent 0).point (chainEvent 2).point
+in the target expression
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:448:62: unsolved goals
+case h
+ρ : ℝ≥0
+Cascading kernel guards rejected error placeholders in any dependent declarations.
+
+Build08: failed elaboration; no statement weakening. Exact complete source/log hashes appear in validation.json.
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean:376:20: linarith failed to find a contradiction
+case right.h
+i : Fin 3
+Cascading kernel guards rejected error placeholders in any dependent declarations.
