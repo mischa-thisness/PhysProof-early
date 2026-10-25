@@ -49,3 +49,10 @@ Both belong to their authors to repair; this branch does not edit another seat's
 `HilbertSpaceQM.lean`, `MargolusLevitinFinite.lean` (`lean436-qm-port-2026-10-23`) and
 `Papers/materials-technology` (`lean436-materials-review-2026-10-23`) keep their stale "asserted axiom" prose;
 the paper's claim audit binds `HilbertSpaceQM.lean` and fails its build on any change.
+
+## Base advance
+
+While this branch was under review, origin/main advanced to 9b36184b0 (Codex session 1017 constructions); its
+close-out had regenerated `dashboard/src/data/unified-validation.json`, the only conflict. Merged (commit after
+0a107c571) by regenerating that file with `scripts/build-unified-validation.py` from the merged inputs; the test
+result is unchanged (14 tests, the one aggregated finding; 0 `stale_review` rows).
