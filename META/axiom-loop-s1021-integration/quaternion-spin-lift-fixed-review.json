@@ -1,0 +1,91 @@
+{
+  "at": "2026-10-25T19:44:43.762667+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "special-unitary-quaternion-spin-lift-2026-10-25",
+  "head": "8e74b6a39d5a72d1a91c7cdb5f2c9a8c7f26b2df",
+  "base": "32b601ec77f2ef742aaae48aaeea46e06a50093b",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+    "sha256": "5d723eb5ee8a89c6f871ffcc83cccdc6c6cf610eac8e14b2912e6446d54ab94a",
+    "lines": 298
+  },
+  "receipt_sha256": "1347cab982c66dcde807549bf0e02e6be1a9b0b76daccb7da2e2476b320b1ad8",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/special-unitary-quaternion-spin-lift-2026-10-25/axioms.txt",
+    "META/special-unitary-quaternion-spin-lift-2026-10-25/diagnostics.txt",
+    "META/special-unitary-quaternion-spin-lift-2026-10-25/report.md",
+    "META/special-unitary-quaternion-spin-lift-2026-10-25/scans.json",
+    "META/special-unitary-quaternion-spin-lift-2026-10-25/setup.json",
+    "META/special-unitary-quaternion-spin-lift-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean"
+  ],
+  "preserved_input_hashes_verified": 29,
+  "raw_attempts_verified": 2,
+  "jobs": 8310,
+  "log_sha256": "454979e42730ecb1509debf5d229d30d8f0a8a832886945e638eeb0bf2f3b2dc",
+  "strict_guards": [
+    "existsUnique_pointedLift",
+    "pointedLift_mul",
+    "quaternionSpinLift",
+    "quaternionSpinLift_projection",
+    "continuous_quaternionSpinLift",
+    "circleNormal_unit",
+    "continuous_spinCircle",
+    "spinCircle_zero",
+    "spinCircle_pi",
+    "polar_four",
+    "spinCircle_action",
+    "spinCircle_projection",
+    "quaternionSpinLift_diagonalCircle",
+    "quaternionSpinLift_diagonal_negative",
+    "quaternionSpinLift_injective",
+    "quaternionSpinLift_surjective",
+    "quaternionSpinEquiv",
+    "quaternionSpinHomeomorph",
+    "quaternionSpinHomeomorph_mul",
+    "diagonal_sign_control",
+    "individual_sign_controls",
+    "pauli_vector_control",
+    "halfTurn_control"
+  ],
+  "printed_closures": [
+    [
+      "PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_diagonalCircle",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_diagonal_negative",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_injective",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_surjective",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinHomeomorph",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ],
+    [
+      "PhysProof.SpecialUnitaryQuaternionSpinLift.pauli_vector_control",
+      "propext,\n Classical.choice,\n Quot.sound"
+    ]
+  ],
+  "scans": 8,
+  "mathematical_review": "Read all298 source lines. Actual native SU2 product earns simple connectivity and local path connectedness. Actual covering gives pointed lift, multiplication from uniqueness of translates. Explicit diagonal circle with positive double-angle quaternion action is identified with Clifford e2*(cos(t)e2-sin(t)e3) by full coordinate action and connected-line covering uniqueness. Evaluation at pi yields actual scalar minusOne, before injectivity or surjectivity. Exact quaternion kernel and two-point Spin fibers then earn bijection. Compact source gives same-map group equivalence and homeomorphism. Actual diagonal and individual signs, Pauli axis and half-turn controls exclude collapsed maps. All2289 baseline Lean files verified unchanged; explicit signed dependency merge preserves reviewed parents. Five unused-simp warnings retained, no PANIC.",
+  "boundaries": [
+    "SU4/Spin6 identification remains separate.",
+    "Full Pati-Salam block map and corrected full GUT diagram remain separate.",
+    "Original axioms and maps unchanged; integration/full-root validation/publication remain with integrator.",
+    "Degenerate-witness registry absent in isolated scan root.",
+    "Conclusion-defeq scanner sees no local axioms; strict guards check full theorem closure.",
+    "Orphan-premise scanner skips six data-alias premises."
+  ],
+  "grade": "Fixed signed submission independently reviewed against full source and raw local evidence. Combined integration and publication pending."
+}
