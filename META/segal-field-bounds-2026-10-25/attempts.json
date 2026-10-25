@@ -1,0 +1,61 @@
+[
+  {
+    "attempt": 1,
+    "source_sha256": "d917cbc1f2fbf608eebb0b0d2926783fbf85ac996a3d0c3bfe8049c2685dae2d",
+    "base": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+    "started": 1792942649.018781,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+    "exit_code": 1,
+    "ended": 1792942677.6547923,
+    "raw_log_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-01.log",
+    "raw_log_sha256": "6f304d22ae5b8e3f77c18a719f1c5bbd47005a7e1c3983767bb911188087b5a9",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-01.lean",
+    "seconds": 28.636,
+    "result_note": "Failed: completion coercion and complex-inner-product real part."
+  },
+  {
+    "attempt": 2,
+    "source_sha256": "da6a406857b98c7a8d4fc478d8fe50da2561073c9183a26bb09391fb4c1b6e47",
+    "base": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+    "started": 1792942723.4764056,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+    "exit_code": 1,
+    "ended": 1792942739.8277178,
+    "log_sha256": "40133a8ea0eabe84f5c3671cf356da76ba09d6e3c75694c460f45e42290bfb33",
+    "raw_log_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-02.log",
+    "raw_log_sha256": "40133a8ea0eabe84f5c3671cf356da76ba09d6e3c75694c460f45e42290bfb33",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-02.lean",
+    "seconds": 16.351,
+    "result_note": "Failed: completion wrapper coercion, real-part cast, zero norms, composition reduction and product-power rewrites."
+  },
+  {
+    "attempt": 3,
+    "source_sha256": "ec40af84812cd8a302798cde512f7180f24e3d3cb65b120fc9a04d4892d4ac9d",
+    "base": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+    "started": 1792942761.3460956,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+    "exit_code": 0,
+    "ended": 1792942769.607528,
+    "log_sha256": "5f740d62efef05e86ba52ade332020c6a39e962588d3904beaef740b627c5b02",
+    "raw_log_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-03.log",
+    "raw_log_sha256": "5f740d62efef05e86ba52ade332020c6a39e962588d3904beaef740b627c5b02",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-03.lean",
+    "seconds": 8.261,
+    "result_note": "Passed all bounds and guards, one unnecessarySimpa style warning."
+  },
+  {
+    "attempt": 4,
+    "source_sha256": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "base": "efd9936b3a6334ebefee86af5fc8753548d17bd8",
+    "started": 1792942799.1115916,
+    "command": "bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+    "exit_code": 0,
+    "ended": 1792942807.608487,
+    "log_sha256": "261ea67402ad074f38d2c8b59f713c0e3afd07ce26c96a21ee1e70c509e4465c",
+    "raw_log_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-04.log",
+    "raw_log_sha256": "261ea67402ad074f38d2c8b59f713c0e3afd07ce26c96a21ee1e70c509e4465c",
+    "source_snapshot_path": "/home/mischa/.codex/segal-field-bounds-attempts/attempt-04.lean",
+    "seconds": 8.497,
+    "result_note": "Passed final source with no new-leaf warning."
+  }
+]
