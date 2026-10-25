@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-25T16:29:23.804630+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "spin10-compact-simple-retirement-2026-10-25",
+  "head": "83e3bcbed3de600ca66dac8a02d988e6d0988f0d",
+  "base": "082d081a30406f4172aa43db49430379b4e1fcd4",
+  "source_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "owned_changed_paths": [
+    "META/spin10-compact-simple-retirement-2026-10-25/build-01-diagnostics.txt",
+    "META/spin10-compact-simple-retirement-2026-10-25/build-02-diagnostics.txt",
+    "META/spin10-compact-simple-retirement-2026-10-25/build-summary.txt",
+    "META/spin10-compact-simple-retirement-2026-10-25/report.md",
+    "META/spin10-compact-simple-retirement-2026-10-25/scan-receipt.json",
+    "META/spin10-compact-simple-retirement-2026-10-25/signature-audit.json",
+    "META/spin10-compact-simple-retirement-2026-10-25/validation.json",
+    "PhysProof/Physics/GUT/Spin10Model.lean"
+  ],
+  "all_other_executable_source_identical_after_reversing_only_import_proof_and_checks": true,
+  "builds": [
+    {
+      "target": "PhysProof.Physics.GUT.Spin10Model",
+      "jobs": 8403,
+      "log_sha256": "69b2bdd7cf72cd857feb195e4f21e7f0ffb5443fae86e79e8b5f6c24a8b91585",
+      "printed_closures": [
+        [
+          "PhysProof.Spin10.instGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.Spin10.isTopologicalGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.Spin10.exists_ne_one",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.Spin10.instCompactSimpleLieGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.instCompactSimpleLieGroupSpin10",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ]
+    },
+    {
+      "target": "PhysProof.Targets.GrandUnification",
+      "jobs": 8415,
+      "log_sha256": "00bc11f5573e6880beaa22d5d6813df18b4673c8882403fb22d3fc67d351d533",
+      "printed_closures": [
+        [
+          "PhysProof.Spin10.instGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.Spin10.isTopologicalGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.Spin10.exists_ne_one",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.Spin10.instCompactSimpleLieGroup",
+          "propext, Classical.choice, Quot.sound"
+        ],
+        [
+          "PhysProof.instCompactSimpleLieGroupSpin10",
+          "propext, Classical.choice, Quot.sound"
+        ]
+      ]
+    }
+  ],
+  "retired_original_name": "PhysProof.Spin10.instCompactSimpleLieGroup",
+  "same_type": "CompactSimpleLieGroup Spin10",
+  "all_three_other_local_axioms_preserved": true,
+  "grade": "Exact-statement proof through actual seven-field witness; targeted and downstream builds verified. Combined source count/full build, canonical integration and publication pending."
+}

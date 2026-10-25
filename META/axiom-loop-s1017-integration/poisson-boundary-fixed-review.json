@@ -1,0 +1,75 @@
+{
+  "at": "2026-10-25T16:28:24.795619+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "submissions": [
+    {
+      "task": "poisson-minkowski-embedding-boundary-2026-10-25",
+      "head": "2b79eae038651865384f1fe0395d3fa826996968",
+      "base": "d8c324e155da8e438c824d863373f6ae19f88217",
+      "branch": "codex/poisson-minkowski-embedding-boundary-2026-10-25",
+      "worktree": "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/PhysProof",
+      "signature": "G",
+      "remote_exact": true,
+      "registry_submitted": true,
+      "owned_changed_paths": [
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/axiom-ledger.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/axiom-ledger.md",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/cache.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/claim.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/honesty.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/report.md",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/validation.json",
+        "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean"
+      ],
+      "source_sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+      "evidence_hashes_checked": [
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/report.md",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/validation.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/validation-output.txt",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/honesty.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/failed-attempts.txt",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/cache.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/claim.json",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/axiom-ledger.md",
+        "META/poisson-minkowski-embedding-boundary-2026-10-25/axiom-ledger.json"
+      ],
+      "raw_logs_and_attempts_checked": [
+        "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-01.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-02.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-03.log",
+        "/home/mischa/.codex/worktrees/poisson-minkowski-embedding-boundary/build-04.log"
+      ],
+      "standard_only_actual_prints": [
+        [
+          "PhysProof.PoissonMinkowskiEmbeddingBoundary.no_volumeFaithfulEmbedding_of_singleton_zero",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiEmbeddingBoundary.retainedOrderEmbedding",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiEmbeddingBoundary.samplingLaw_ae_no_volumeFaithfulEmbedding",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiEmbeddingBoundary.one_event_boundary",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiEmbeddingBoundary.emptyEventVolumeEmbedding",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ],
+        [
+          "PhysProof.PoissonMinkowskiEmbeddingBoundary.zero_density_volumeEmbedding",
+          "propext,\n Classical.choice,\n Quot.sound"
+        ]
+      ],
+      "scope_review": "Full source and authored reports inspected. Existing statements unchanged. Actual kernel and quotient/topology, fixed-endpoint and multiplicity boundaries, and closable graph/analytic-vector constructions inspected. Controls retained. Targeted worker receipts only; combined next-batch build and publication pending."
+    }
+  ],
+  "axioms_removed": 0,
+  "frozen957_unchanged": true
+}
