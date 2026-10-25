@@ -1,0 +1,97 @@
+{
+  "at": "2026-10-25T20:36:29.655026+00:00",
+  "sources": {
+    "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+    "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4"
+  },
+  "scope": "Exact two new leaves only; static diagnostics supplement full-source review and strict declaration guards.",
+  "scans": [
+    {
+      "scanner": "conditional-form",
+      "command": [
+        "python3",
+        "scripts/detect-conditional-form.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "4cc929e0493a142f6f1f6456cf7cd08cdb0f42c0aea457ef3ca0a10b5812d116",
+      "result": {
+        "generated": "2026-10-25T20:36:29.506867+00:00",
+        "conditional_form": [],
+        "tautological": [],
+        "stats": {
+          "total_theorems": 20,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "done_counted": 0,
+          "done_counted_undisclosed": 0,
+          "done_counted_allowlisted": 0
+        },
+        "undisclosed": [],
+        "allowlisted": [],
+        "done_count_adjustment": "0 theorems counted as 'done' are actually conditional-form"
+      }
+    },
+    {
+      "scanner": "axiom-discharge",
+      "command": [
+        "python3",
+        "scripts/detect-axiom-discharge.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "be16a231d9c8f30f48c76196e1e20fddf38057c2cfa73f2db3317f062077fffa",
+      "result": {
+        "generated": "2026-10-25T20:36:29.559187+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "exfalso-vacuous",
+      "command": [
+        "python3",
+        "scripts/detect-exfalso-vacuous.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "c02db6b09b74eb1d58f74b2bbb7d35bababc60d631a2f90cd94e9d2ca065cd3e",
+      "result": {
+        "generated": "2026-10-25T20:36:29.605757+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "findings": []
+      }
+    },
+    {
+      "scanner": "unused-hypothesis",
+      "command": [
+        "python3",
+        "scripts/detect-unused-hypothesis.py",
+        "--root",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-root-system/scan-input",
+        "--json"
+      ],
+      "exit_code": 0,
+      "raw_sha256": "1fb4a6ead153e2d6333ff787f3572b1430684a6869351d3d101187a0a0baa5eb",
+      "result": {
+        "generated": "2026-10-25T20:36:29.649587+00:00",
+        "findings": [],
+        "stats": {
+          "total_findings": 0,
+          "findings_with_3plus": 0,
+          "high_confidence": 0,
+          "low_confidence": 0,
+          "high_confidence_3plus": 0
+        }
+      }
+    }
+  ]
+}
