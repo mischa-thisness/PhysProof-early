@@ -1,0 +1,42 @@
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:84:10: Unknown constant `StarSubalgebra.mem_centralizer_iff.mpr`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:85:4: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:98:10: Unknown constant `StarSubalgebra.mem_centralizer_iff.mp`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:158:8: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ BoundedTransformLift.RepresentsBW _a ⋯ (segalSpectralPVMB f)
+Error: Application type mismatch: The argument
+  stones_theorem_reverse (segalUnitaryGroup f)
+has type
+  (segalUnitaryGroup f).generator.IsSelfAdjoint
+but is expected to have type
+  _a.IsSelfAdjoint
+in the application
+  BoundedTransformLift.RepresentsBW _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+⊢ BoundedTransformLift.RepresentsBW (segalUnitaryGroup f).generator ⋯ (segalSpectralPVMB f)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:196:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalLocalAlgebra_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:201:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalGeneratorSpectralMeasureB' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:202:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalGeneratorSpectralMeasureB_pvm' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:203:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalSpectralPVMB_commute' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:221:0: PhysProof.FreeScalarLocalAlgebras.algebra (m : ℝ) (hm : 0 < m) (O : Set PauliJordan.Position) :
+  StarSubalgebra ℂ (ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:226:36: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:261:0: assert_pure_kernel failed: 'PhysProof.FreeScalarLocalAlgebras.generator_mem' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:263:0: assert_pure_kernel failed: 'PhysProof.FreeScalarLocalAlgebras.locality' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:266:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_commute' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:267:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_nonscalar_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:268:0: 'PhysProof.BoseFockSpace.segalSpectralPVMB_commute' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:269:0: 'PhysProof.FreeScalarLocalAlgebras.locality' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean:270:0: 'PhysProof.FreeScalarLocalAlgebras.univ_has_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras
+error: build failed
