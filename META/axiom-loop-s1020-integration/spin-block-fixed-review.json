@@ -1,0 +1,92 @@
+{
+  "at": "2026-10-25T18:58:58.159415+00:00",
+  "reviewer": "Codex axiom loop integrator",
+  "task": "euclidean-spin-block-inclusion-2026-10-25",
+  "head": "e4724a647a8122bd19e076df2f57ca4d0b824e4e",
+  "base": "625419bb00f01127e8f303a6502b30333a8bc33b",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+  "source_sha256": "d6f2d4c789c2a52bfed2e14d733b1b9fb769eb56311be36c2d88d7b34259278a",
+  "receipt_sha256": "0fe06f7a7ed046fe2fa04e5000a91034e3949317bd95ece11e36260a21450d9e",
+  "signature": "G",
+  "remote_exact": true,
+  "registry_submitted": true,
+  "changed_owned_paths": [
+    "META/euclidean-spin-block-inclusion-2026-10-25/axioms.txt",
+    "META/euclidean-spin-block-inclusion-2026-10-25/diagnostics.txt",
+    "META/euclidean-spin-block-inclusion-2026-10-25/report.md",
+    "META/euclidean-spin-block-inclusion-2026-10-25/scans.json",
+    "META/euclidean-spin-block-inclusion-2026-10-25/setup.json",
+    "META/euclidean-spin-block-inclusion-2026-10-25/validation.json",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean"
+  ],
+  "preserved_input_hashes_verified": 20,
+  "raw_attempts_verified": 3,
+  "jobs": 8282,
+  "log_sha256": "be7a830a99382554d41dc6da2fd2f3a6304404abf24232237f69c1dd96c80908",
+  "strict_guards": [
+    "block_vectors_orthogonal",
+    "evenWord_commutes_iota",
+    "leftSpin_commutes_right_vector",
+    "rightSpin_commutes_left_vector",
+    "spin_block_images_commute",
+    "blockSpin",
+    "blockSpin_val",
+    "continuous_blockSpin",
+    "leftSpin_fixes_right",
+    "rightSpin_fixes_left",
+    "blockSpin_action_left",
+    "blockSpin_action_right",
+    "blockSpin_action",
+    "blockSpin_eq_one_iff",
+    "blockSpin_kernel_set",
+    "blockSpin_zero_left",
+    "blockSpin_zero_right",
+    "gut_block_sign_controls",
+    "gut_block_halfTurn_action",
+    "gut_block_halfTurn_ne_one",
+    "gut_block_kernel_control",
+    "block_odd_axes_not_commute"
+  ],
+  "printed_closures": [
+    {
+      "name": "PhysProof.EuclideanSpin.blockSpin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.EuclideanSpin.blockSpin_action",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.EuclideanSpin.blockSpin_eq_one_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "PhysProof.EuclideanSpin.block_odd_axes_not_commute",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "mathematical_review": "Actual Clifford product of commuting even blocks, faithful coordinate action, exact diagonal scalar-sign kernel including zero dimensions. Individual signs survive and double sign dies; actual product half-turn is nonidentity. Odd cross-axis vectors provably fail commutation. The real-module 2-smul argument avoids an invalid domain assumption. No exceptional SU identifications or completed GUT square.",
+  "boundaries": [
+    "No predecessor source, carrier, topology or axiom changed; no axiom retirement.",
+    "Actual Clifford block product, not a full Clifford tensor-product map; odd unit vectors explicitly fail commutation.",
+    "No SU4/Spin6 or SU2-product/Spin4 identification or full GUT commuting square claimed.",
+    "Targeted local validation only; independent replay, integration and publication are separate."
+  ],
+  "grade": "Fixed signed submission independently reviewed from full actual source and raw local evidence; combined full integration and publication pending."
+}
