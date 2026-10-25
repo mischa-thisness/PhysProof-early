@@ -1,0 +1,304 @@
+{
+  "scope": "All 103 inherited axiom rows inspected as source inventory; focused semantic review of QD only. Not a fresh complete mathematical audit of all remaining axioms.",
+  "ledger_source": "/home/mischa/projects/PhysProof/META/axiom-loop-s1019-integration/remaining-axioms-984-followup.json",
+  "ledger_sha256": "ca6ae5b9aaa009825c1a67edd4f93d4dd5f94c745754a93ced43afef6bd3cced",
+  "ledger_declared_source_commit": "d65fab7e269c26facc73bc3cf45c7e1dcb394886",
+  "canonical_at_check": "cbaa24c18c1da0c5f493d7f2db08d575fcd79847",
+  "rows": 103,
+  "unique_files": 45,
+  "source_matches": {
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
+      "ledger_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "canonical_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "worker_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+    },
+    "PhysProof/Algebra/LieGroup/Representations.lean": {
+      "ledger_sha256": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95",
+      "canonical_sha256": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95",
+      "worker_sha256": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95"
+    },
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": {
+      "ledger_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "canonical_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "worker_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51"
+    },
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean": {
+      "ledger_sha256": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e",
+      "canonical_sha256": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e",
+      "worker_sha256": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e"
+    },
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": {
+      "ledger_sha256": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+      "canonical_sha256": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+      "worker_sha256": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01"
+    },
+    "PhysProof/Foundations/ConstructorTheory/Task.lean": {
+      "ledger_sha256": "5226ba9357d1c217bd7c4182e10937f15ea53b1a13935dcd28a5f0b6bb8988b3",
+      "canonical_sha256": "5226ba9357d1c217bd7c4182e10937f15ea53b1a13935dcd28a5f0b6bb8988b3",
+      "worker_sha256": "5226ba9357d1c217bd7c4182e10937f15ea53b1a13935dcd28a5f0b6bb8988b3"
+    },
+    "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": {
+      "ledger_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+      "canonical_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+      "worker_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515"
+    },
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean": {
+      "ledger_sha256": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+      "canonical_sha256": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+      "worker_sha256": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d"
+    },
+    "PhysProof/Foundations/Metatheory/Soundness.lean": {
+      "ledger_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "canonical_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "worker_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a"
+    },
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean": {
+      "ledger_sha256": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+      "canonical_sha256": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+      "worker_sha256": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581"
+    },
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean": {
+      "ledger_sha256": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+      "canonical_sha256": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+      "worker_sha256": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713"
+    },
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean": {
+      "ledger_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "canonical_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "worker_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5"
+    },
+    "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean": {
+      "ledger_sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+      "canonical_sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+      "worker_sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb"
+    },
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean": {
+      "ledger_sha256": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+      "canonical_sha256": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+      "worker_sha256": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d"
+    },
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": {
+      "ledger_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "canonical_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "worker_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec"
+    },
+    "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean": {
+      "ledger_sha256": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0",
+      "canonical_sha256": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0",
+      "worker_sha256": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0"
+    },
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean": {
+      "ledger_sha256": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+      "canonical_sha256": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+      "worker_sha256": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399"
+    },
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": {
+      "ledger_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "canonical_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "worker_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf"
+    },
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": {
+      "ledger_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "canonical_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "worker_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425"
+    },
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean": {
+      "ledger_sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "canonical_sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "worker_sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4"
+    },
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean": {
+      "ledger_sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+      "canonical_sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+      "worker_sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01"
+    },
+    "PhysProof/Geometry/FiberBundle/Connection.lean": {
+      "ledger_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "canonical_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "worker_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763"
+    },
+    "PhysProof/Geometry/FiberBundle/Curvature.lean": {
+      "ledger_sha256": "0578d9343502f3ad77ebf0eed4b9f96bbbc6a7ef2d55fb5a7dc0d828606b4222",
+      "canonical_sha256": "0578d9343502f3ad77ebf0eed4b9f96bbbc6a7ef2d55fb5a7dc0d828606b4222",
+      "worker_sha256": "0578d9343502f3ad77ebf0eed4b9f96bbbc6a7ef2d55fb5a7dc0d828606b4222"
+    },
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean": {
+      "ledger_sha256": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c",
+      "canonical_sha256": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c",
+      "worker_sha256": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c"
+    },
+    "PhysProof/Physics/GUT/AnomalyCancellation.lean": {
+      "ledger_sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "canonical_sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "worker_sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324"
+    },
+    "PhysProof/Physics/GUT/PatiSalam.lean": {
+      "ledger_sha256": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "canonical_sha256": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "worker_sha256": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1"
+    },
+    "PhysProof/Physics/GUT/Spin10Model.lean": {
+      "ledger_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "canonical_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "worker_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932"
+    },
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean": {
+      "ledger_sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75",
+      "canonical_sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75",
+      "worker_sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75"
+    },
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean": {
+      "ledger_sha256": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+      "canonical_sha256": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+      "worker_sha256": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038"
+    },
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": {
+      "ledger_sha256": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+      "canonical_sha256": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+      "worker_sha256": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c"
+    },
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean": {
+      "ledger_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "canonical_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "worker_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45"
+    },
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": {
+      "ledger_sha256": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+      "canonical_sha256": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+      "worker_sha256": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337"
+    },
+    "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean": {
+      "ledger_sha256": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f",
+      "canonical_sha256": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f",
+      "worker_sha256": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f"
+    },
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean": {
+      "ledger_sha256": "e734360d71d985ee6752ebfa01beedc9e809fc40f6b2e162a357ef59893c4c96",
+      "canonical_sha256": "e734360d71d985ee6752ebfa01beedc9e809fc40f6b2e162a357ef59893c4c96",
+      "worker_sha256": "e734360d71d985ee6752ebfa01beedc9e809fc40f6b2e162a357ef59893c4c96"
+    },
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": {
+      "ledger_sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "canonical_sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "worker_sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd"
+    },
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": {
+      "ledger_sha256": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+      "canonical_sha256": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+      "worker_sha256": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481"
+    },
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": {
+      "ledger_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+      "canonical_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+      "worker_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a"
+    },
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean": {
+      "ledger_sha256": "aa8abf91b07c74041325535454af41172cf9f0aa18f5ea320d25a998ea4a9674",
+      "canonical_sha256": "aa8abf91b07c74041325535454af41172cf9f0aa18f5ea320d25a998ea4a9674",
+      "worker_sha256": "aa8abf91b07c74041325535454af41172cf9f0aa18f5ea320d25a998ea4a9674"
+    },
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean": {
+      "ledger_sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "canonical_sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "worker_sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30"
+    },
+    "PhysProof/Targets/GrandUnification.lean": {
+      "ledger_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+      "canonical_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+      "worker_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610"
+    },
+    "PhysProof/Targets/HolographicEntropy.lean": {
+      "ledger_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "canonical_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "worker_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916"
+    },
+    "PhysProof/Targets/PregeometryTarget.lean": {
+      "ledger_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "canonical_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "worker_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11"
+    },
+    "PhysProof/Targets/RiemannHypothesis.lean": {
+      "ledger_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "canonical_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "worker_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55"
+    },
+    "PhysProof/Targets/SpectralGapUndecidability.lean": {
+      "ledger_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+      "canonical_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+      "worker_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6"
+    },
+    "PhysProof/Targets/YangMillsMassGap.lean": {
+      "ledger_sha256": "dbd666a7cb98b8d8c6ff6c5757fa31ee3506e08e80bd1c2f0c785ec01798e82f",
+      "canonical_sha256": "dbd666a7cb98b8d8c6ff6c5757fa31ee3506e08e80bd1c2f0c785ec01798e82f",
+      "worker_sha256": "dbd666a7cb98b8d8c6ff6c5757fa31ee3506e08e80bd1c2f0c785ec01798e82f"
+    }
+  },
+  "files": {
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "PhysProof/Algebra/LieGroup/Representations.lean": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+    "PhysProof/Foundations/ConstructorTheory/Task.lean": "5226ba9357d1c217bd7c4182e10937f15ea53b1a13935dcd28a5f0b6bb8988b3",
+    "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+    "PhysProof/Foundations/Metatheory/Soundness.lean": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+    "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+    "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+    "PhysProof/Geometry/FiberBundle/Connection.lean": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean": "0578d9343502f3ad77ebf0eed4b9f96bbbc6a7ef2d55fb5a7dc0d828606b4222",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c",
+    "PhysProof/Physics/GUT/AnomalyCancellation.lean": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+    "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+    "PhysProof/Physics/GUT/Spin10Model.lean": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75",
+    "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+    "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean": "e734360d71d985ee6752ebfa01beedc9e809fc40f6b2e162a357ef59893c4c96",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean": "aa8abf91b07c74041325535454af41172cf9f0aa18f5ea320d25a998ea4a9674",
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+    "PhysProof/Targets/GrandUnification.lean": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+    "PhysProof/Targets/HolographicEntropy.lean": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+    "PhysProof/Targets/PregeometryTarget.lean": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+    "PhysProof/Targets/RiemannHypothesis.lean": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+    "PhysProof/Targets/SpectralGapUndecidability.lean": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+    "PhysProof/Targets/YangMillsMassGap.lean": "dbd666a7cb98b8d8c6ff6c5757fa31ee3506e08e80bd1c2f0c785ec01798e82f"
+  },
+  "classifications": {
+    "opaque specification construction": 64,
+    "owner-retained degenerate statement": 9,
+    "construction queued": 1,
+    "exceptional group construction": 4,
+    "opaque carrier construction": 1,
+    "metatheory adapter construction": 9,
+    "paper boundary": 2,
+    "construction active": 2,
+    "geometric construction": 1,
+    "dependent inclusion construction": 1,
+    "analytic reconstruction": 1,
+    "operator algebra construction": 1,
+    "dependent operator algebra proof": 1,
+    "specification review before construction": 1,
+    "open research conjecture": 1,
+    "algorithm construction": 1,
+    "dependent algorithm proof": 1,
+    "statement review": 1,
+    "open constructive QFT programme": 1
+  }
+}
