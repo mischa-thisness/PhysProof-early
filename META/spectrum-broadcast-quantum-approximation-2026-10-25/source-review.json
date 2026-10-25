@@ -1,0 +1,35 @@
+{
+  "reviewer": "Codex child quantum_entropy_support_audit",
+  "mode": "Read-only source audit; no edits, builds, or independent replay",
+  "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-11.lean",
+  "source_snapshot_sha256": "ae95ab68113d823973a70a6fa9aad6b550b48e3edd402efbd2994bd9be20fc9f",
+  "core_prefix_sha256": "f93daa71f7e16f430c0c8b59d60aaf88c69231b5388c45f0746bfed83205a23e",
+  "scope": "Main mathematical path from scalar bound through quantum_approximation, before controls",
+  "findings": "No substantive mathematical issue identified",
+  "checks": [
+    "Actual HermitianMat norm is Frobenius/HS and explicit Euclidean vectorization proves its trace identity.",
+    "Natural logarithms and half-trace-norm factors give T\u00b2\u2264D and sqrt(C), not the sharper sqrt(C/2).",
+    "Actual Helstrom sign is unitary, including zero eigenvalues; it attains2T.",
+    "Kernel direction and singular support projections are correct; global entropy uses ENNReal.",
+    "Triple marginal-product support is earned, not assumed.",
+    "Pointer compression preserves effects; actual cq trace pairing is exact.",
+    "Zero weights require no division and impose no inactive-state condition.",
+    "Exact perfect local readout is needed only to classify reference as SBS, not for distance."
+  ],
+  "limitations": [
+    "Not an independent Lean build or kernel replay.",
+    "Controls were still under repair and are excluded from this main-path source audit."
+  ],
+  "controls_followup": {
+    "source_sha256": "a8e51c515a0ddfb97ebc61f4c66f5e61d7053ce2fa5d7e9b67bbc78c3a792633",
+    "findings": "No substantive mathematical issue identified",
+    "checks": [
+      "Actual cq zero distance iff full correlation zero uses positive-weight cancellation only.",
+      "Unequal Schmidt normalization, true marginals, commutator -6/25 and exact correlation range are earned.",
+      "Singleton positive-correlation control and three positive mixed-record control are explicitly separate.",
+      "Inactive entangled block stays unrestricted.",
+      "Spectral-TV counterexample is canonical-basis-order independent."
+    ],
+    "suggestion_applied": "Qualify spectral-coupling entropy preservation by compatible support; final build17 covers comment-only correction."
+  }
+}

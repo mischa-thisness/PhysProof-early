@@ -1,0 +1,58 @@
+[8327/8327] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation (9.3s)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:744:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantumProduct.{u_2, u_3, u_4} {a : Type u_2}
+  {b : Type u_3} {c : Type u_4} [Fintype a] [Fintype b] [Fintype c] [DecidableEq a] [DecidableEq b] [DecidableEq c]
+  (τ : MState (a × b × c)) : MState (a × b × c)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:745:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantumProductReference.{u_2, u_3, u_4, u_5}
+  {a : Type u_2} {b : Type u_3} {c : Type u_4} {ι : Type u_5} [Fintype a] [Fintype b] [Fintype c] [Fintype ι]
+  [DecidableEq a] [DecidableEq b] [DecidableEq c] [DecidableEq ι] (p : ProbDistribution ι)
+  (τ : ι → MState (a × b × c)) : MState (ι × a × b × c)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:746:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_sq_le_umegaki.{u_1} {d : Type u_1}
+  [Fintype d] [DecidableEq d] (ρ σ : MState d) : ENNReal.ofReal (TrDistance ρ σ ^ 2) ≤ umegakiEntropy ρ σ
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:747:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantum_approximation.{u_2, u_3, u_4, u_5}
+  {a : Type u_2} {b : Type u_3} {c : Type u_4} {ι : Type u_5} [Fintype a] [Fintype b] [Fintype c] [Fintype ι]
+  [DecidableEq a] [DecidableEq b] [DecidableEq c] [DecidableEq ι] (p : ProbDistribution ι) (τ : ι → MState (a × b × c))
+  (hread : PerfectLocalReadout p τ) :
+  FixedPointerSBS3 p (quantumProductReference p τ) ∧
+    TrDistance (FiniteQuantumRecordNondisturbance.cqState p τ) (quantumProductReference p τ) ≤
+      √(quantumConditionalCorrelation p τ)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:748:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_cq_control :
+  have p := ProbDistribution.constant ();
+  have τ := fun x ↦ tiltedTriple;
+  FixedPointerSBS3 p (quantumProductReference p τ) ∧
+    quantumConditionalCorrelation p τ = 2 * Real.binEntropy (9 / 10) ∧
+      0 < TrDistance (FiniteQuantumRecordNondisturbance.cqState p τ) (quantumProductReference p τ) ∧
+        TrDistance (FiniteQuantumRecordNondisturbance.cqState p τ) (quantumProductReference p τ) ≤
+            √(2 * Real.binEntropy (9 / 10)) ∧
+          √(2 * Real.binEntropy (9 / 10)) < 1
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:749:0: PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.spectral_tv_counterexample :
+  have r := ⟨1 / 2, ⋯⟩;
+  (∑ ij, |(spectralLeft (zState r) (xState r)).prob ij - (spectralRight (zState r) (xState r)).prob ij|) / 2 = 1 / 4 ∧
+    1 / 4 < TrDistance (zState r) (xState r)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:806:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_le_relative_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:807:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_sq_le_umegaki' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:808:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantum_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:809:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_quantumProductReference_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:810:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_quantitative_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:811:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.three_mixed_reference_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:812:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.inactive_reference_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:813:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_cq_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:814:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.spectral_tv_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8327 jobs).

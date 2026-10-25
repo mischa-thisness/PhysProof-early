@@ -1,0 +1,516 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-quantum-approximation-2026-10-25",
+  "author": "Codex quantum SBS approximation worker",
+  "session": 1015,
+  "base_commit": "8ab620e8194543bba55103461c3cceed55209cc6",
+  "base_reason": "Explicit reviewed arbitrary quantum criterion supplies actual support-sensitive Umegaki entropy, actual finite spectral couplings and support containment, full correlation/product faithfulness and fixed-pointer cq SBS/readout equivalence.",
+  "dependency_tasks": [
+    "spectrum-broadcast-quantum-criterion-2026-10-25"
+  ],
+  "branch": "codex/spectrum-broadcast-quantum-approximation-2026-10-25",
+  "validated_at": "2026-10-25T21:12:02.914375+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+  "source_sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+  "source_git_blob": "d9ce6b33b47c2cdbebd013efcf476a3259d5d7c0",
+  "source_lines": 815,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "toolchain_sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "quantumInfo_commit": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "manifest_sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+  "lakefile_sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "matched_donor_config": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "command": "env PHYSPROOF_AGENT='Codex quantum SBS approximation worker' PHYSPROOF_INVESTIGATION_ID=spectrum-broadcast-quantum-approximation-2026-10-25 PHYSPROOF_SESSION_ID=1015 PHYSPROOF_COORDINATION_ROLE=worker LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation",
+  "exit_code": 0,
+  "jobs": 8327,
+  "new_module_seconds": 9.3,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "scalar_hellinger_le",
+    "finite_hellinger_le",
+    "norm_sqrt_state",
+    "sqrt_distance_spectral",
+    "sqrt_distance_le_relative_inner",
+    "hsVector",
+    "hsVector_inner",
+    "hsVector_norm_sq",
+    "hsVector_hermitian_norm",
+    "hsVector_unitary_left",
+    "hsVector_unitary_right",
+    "re_trace_inner_le",
+    "helstromSign",
+    "helstromSign_hermitian",
+    "helstromSign_sq",
+    "helstromSign_attains",
+    "traceDistance_le_sqrt_distance",
+    "traceDistance_sq_le_relative_inner",
+    "traceDistance_sq_le_umegaki",
+    "right_reference_support_mul",
+    "inner_marginal_reference_log",
+    "quantumProduct",
+    "quantumProduct_kernel_le",
+    "relative_inner_quantumProduct",
+    "traceDistance_quantumProduct_le",
+    "pointerBlock",
+    "pointerBlock_nonneg",
+    "pointerBlock_effect",
+    "inner_cq",
+    "traceDistance_cq_le",
+    "quantumProductReference",
+    "quantumProductReference_sbs",
+    "traceDistance_quantumProductReference_le",
+    "quantum_approximation",
+    "tiltedKet",
+    "tiltedDensity",
+    "tiltedPolarization",
+    "tiltedDensity_matrix",
+    "tiltedDensity_marginals",
+    "tiltedReference",
+    "tilted_noncommuting",
+    "tilted_mutualInfo",
+    "tilted_mutualInfo_range",
+    "tilted_quantitative_control",
+    "three_mixed_reference_control",
+    "inactive_reference_control",
+    "traceDistance_eq_zero_iff",
+    "traceDistance_quantumProductReference_eq_zero_iff",
+    "tiltedTriple",
+    "tiltedTriple_correlation",
+    "tilted_cq_control",
+    "qubit_eigenvalues_of_det",
+    "qubit_spectral_tv",
+    "spectral_tv_counterexample"
+  ],
+  "all_new_declarations_guarded": true,
+  "printed_axioms": {
+    "sqrt_distance_le_relative_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_sq_le_umegaki": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "quantum_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_quantumProductReference_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tilted_quantitative_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_mixed_reference_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_reference_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tilted_cq_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "spectral_tv_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "build": 1,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-01.log",
+      "log_sha256": "b509249c2b93033725af59f7911910a6914f69dd244c4f93e68d2682900d9471",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-01.lean",
+      "source_sha256": "37c0e86d94c8342bc20f1bdfea702caac07f1940f9fe94ec78a9e0615253f2a1",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:57:4: Tactic `apply` failed: could not unify the conclusion of `(eq_div_iff (LT.lt.ne' hxa)).mp`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:74:36: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:84:58: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:114:62: Unknown identifier `toLp`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:119:2: Type mismatch",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:116:0: `hsVector_inner` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:123:6: typeclass instance problem is stuck",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:121:0: `hsVector_norm_sq` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:129:29: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:126:0: `hsVector_hermitian_norm` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:142:66: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:147:8: typeclass instance problem is stuck",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:144:0: `re_trace_inner_le` does not use the following hypothesis in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:149:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.scalar_hellinger_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:150:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.finite_hellinger_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:151:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.norm_sqrt_state' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:152:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:153:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_le_relative_inner' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:154:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.hsVector' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:155:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.hsVector_inner' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:156:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.hsVector_norm_sq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:157:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.hsVector_hermitian_norm' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:158:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.hsVector_unitary_left' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:159:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.hsVector_unitary_right' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:160:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.re_trace_inner_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 2,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-02.log",
+      "log_sha256": "1a447eaaccf1b37b75ee2244dd2532235e70cc436ea9bcbbc85353aad5c414f8",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-02.lean",
+      "source_sha256": "c4c9fd9ab1a01efbf8d2e80ef3810ed0f91f6bcdc720339a68968b2f9d762492",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:96:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:165:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:166:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_le_relative_inner' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 3,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-03.log",
+      "log_sha256": "f3768b46343c77d6d5b8b0f6451d9d73137156e921b93a62800e4b1da11f05db",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-03.lean",
+      "source_sha256": "168e360c3c83c74a46701a8030f12de38b31e843f9bbcfdbaa93a292aef0bb42",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:101:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:169:46: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:170:22: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:175:2: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:189:2: 'change' tactic failed, pattern",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:188:57: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:248:34: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:262:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_spectral' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:263:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.sqrt_distance_le_relative_inner' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 4,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-04.log",
+      "log_sha256": "1f7a23a8823e3ebd48c0734fd22263b6726c110234f08a059c7c37f28043c4cd",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-04.lean",
+      "source_sha256": "5b3bfc7dd99d4a1b87f300a30460e7146f04241a8e5752fcd95cd666f7b14d09",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:178:62: This simp argument is unused:"
+      ]
+    },
+    {
+      "build": 5,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-05.log",
+      "log_sha256": "bd526d297271df68fae0a7b75e5a9a5ef4a581bde79e40314b3c37316587465b",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-05.lean",
+      "source_sha256": "324b3ac33d6c2d810ffc5b5d3adfd464d261ddb451a520e2bd57337e09f522b0",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:264:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:349:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.pointerBlock_nonneg`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:349:0: `pointerBlock_nonneg` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:349:0: `pointerBlock_nonneg` does not use the following hypotheses in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:358:57: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:360:40: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:353:0: `pointerBlock_effect` does not use the following hypotheses in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:377:4: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:366:53: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:371:32: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:371:51: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:371:67: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:372:28: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:383:13: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:383:21: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:383:36: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:383:54: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:384:4: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:384:13: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:389:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:474:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.pointerBlock_effect' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:475:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.inner_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:476:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_cq_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:479:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_quantumProductReference_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:480:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantum_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 6,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-06.log",
+      "log_sha256": "42eabe5858bb941ee7d15e4fead6e15d0ee19a5bf5f873f420373e0b20f061c7",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-06.lean",
+      "source_sha256": "96e67bd022826ff581347ceb904675086fd7cefeb2c4c455d250410375afa418",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:264:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:354:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.pointerBlock_effect`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:354:0: `pointerBlock_effect` does not use the following hypotheses in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:379:13: `simp` made no progress",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:399:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:485:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.inner_cq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:486:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_cq_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:489:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_quantumProductReference_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:490:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.quantum_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 7,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-07.log",
+      "log_sha256": "96f44d2d977a266538057c34778b0d2f89558e2a4127c652a5aeea6fb0961b33",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-07.lean",
+      "source_sha256": "45aff4e78315b3fe14e3c91db87afaf4fcc23b35546f1a792b7d5749fb5d35a9",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:264:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:354:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.pointerBlock_effect`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:354:0: `pointerBlock_effect` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:399:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 8,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-08.log",
+      "log_sha256": "673d03a3efcc44e5c9168c80c126e94630d00567181a9d6977304642ebfb716c",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-08.lean",
+      "source_sha256": "f1558496831f96965fb20d726e8d514866f7001005db69661d5f0a3d88144fcb",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:476:83: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:520:100: This line exceeds the 100 character limit, please shorten it!",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:631:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tiltedDensity_matrix' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:632:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tiltedDensity_marginals' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:634:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_noncommuting' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:635:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:636:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_mutualInfo_range' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:637:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_quantitative_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 9,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-09.log",
+      "log_sha256": "6a10e7d9370a23a4f158aa362f6202317383e90cb2fec4932424fa8f0e90d649",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-09.lean",
+      "source_sha256": "ece9e4491a24e90b8a772cd375855bee3b42798c3eedfc848a2b19f48ffa9cdd",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:486:4: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:636:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tiltedDensity_matrix' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:637:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tiltedDensity_marginals' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:639:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_noncommuting' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:640:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_mutualInfo' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:641:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_mutualInfo_range' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:642:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.tilted_quantitative_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 10,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-10.log",
+      "log_sha256": "b69531f13354d29600c99af0194d78b6ca89e0c21629e4c3e1385569997e1d5b",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-10.lean",
+      "source_sha256": "fcfe971e0da5938c6f9189829abec868f6db9b16e1c0afd937bb308798716f92",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:622:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:665:4: mod_cast has type",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:667:20: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:667:20: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:677:55: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:697:4: Type mismatch: After simplification, term",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:699:4: Type mismatch: After simplification, term",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:702:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:760:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.qubit_eigenvalues_of_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:761:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.qubit_spectral_tv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:762:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.spectral_tv_counterexample' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 11,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-11.log",
+      "log_sha256": "2efcfe86da72d0bdad333fca987230ee8e4a3557b3efeb51d5ab89017d8f67b4",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-11.lean",
+      "source_sha256": "ae95ab68113d823973a70a6fa9aad6b550b48e3edd402efbd2994bd9be20fc9f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:645:4: 'change' tactic failed, pattern",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:622:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:671:4: Type mismatch",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:673:35: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:673:35: linarith failed to find a contradiction",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:679:22: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:679:50: missing space in the source",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:703:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:705:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:767:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.qubit_eigenvalues_of_det' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:768:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.qubit_spectral_tv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:769:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.spectral_tv_counterexample' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 12,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-12.log",
+      "log_sha256": "bd4876a3196a6590070094dd9ed66ee49f2ef4be3af49c69b58e10da1e6d72c0",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-12.lean",
+      "source_sha256": "14bb152743983bb45ff6fe814fdeeaea811d5c8929bd42e00f3bfc1a44f21911",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:622:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached"
+      ]
+    },
+    {
+      "build": 13,
+      "exit_code": 1,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-13.log",
+      "log_sha256": "edc7b58ef39d4b97658af37ec62bafd603f3e103a9ef199d7c6da6d667408e8b",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-13.lean",
+      "source_sha256": "6b4b4b3cf93eaaaecaad863a0f0d524d20efcc607bfdd70157a7d814ef86af55",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:633:26: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:646:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:791:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.traceDistance_quantumProductReference_eq_zero_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "build": 14,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-14.log",
+      "log_sha256": "866d83c9d2958925c64ee36624759580ad8f9d4527b8f384ab7c2011a3e6d9fe",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-14.lean",
+      "source_sha256": "c117802c8491840e8577e76af4b43f8fdbfc8505ed3f98f651eca449be74ab37",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 15,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-15.log",
+      "log_sha256": "2909fad000c042356228f6f773ba32387e2bbec80e1ffe3ab5d18495a7a24cb1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-15.lean",
+      "source_sha256": "a8e51c515a0ddfb97ebc61f4c66f5e61d7053ce2fa5d7e9b67bbc78c3a792633",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "build": 16,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-16.log",
+      "log_sha256": "aa4a11cb0d58f7a813a16afd6c7e552043f59b09a2c1ba94729e1545c73c3743",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-16.lean",
+      "source_sha256": "6f086248bdcbda62f54559778d68dbe996b2cf72a9c1450c68b96f68c48e290e",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean:721:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "build": 17,
+      "exit_code": 0,
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-17.log",
+      "log_sha256": "994f4ad47d1e228605f225303327e5db0fd0b5003defe9fe3a051ccab668c0e0",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/attempt-sources/build-17.lean",
+      "source_sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "honesty_receipt": "honesty.json",
+  "honesty_source_sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+  "preserved_existing_sources": true,
+  "preserved_interface_audit": "preserved-interface-audit.json",
+  "preserved_interface_audit_sha256": "5779ed60b7b25ca81618b9d58a5694418253c6ceca0816b0da414276eaf63cb1",
+  "cache_receipt": "cache.json",
+  "cache_receipt_sha256": "b893458f13e00d6521767e9e66523c6ae5d0da5ba7faebfe720de5d1bd317f82",
+  "all_reused_2289_sources_rechecked": true,
+  "independent_clean_replay": false,
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 425,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8327] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 491,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8327] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 556,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8327] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 626,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8327] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 696,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8327] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-quantum-approximation-2026-10-25/build-17.log",
+    "raw_log_sha256": "994f4ad47d1e228605f225303327e5db0fd0b5003defe9fe3a051ccab668c0e0",
+    "new_leaf_panic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "inherited_legacy_definition_boundary": "META/spectrum-broadcast-quantum-criterion-2026-10-25/legacy-relative-entropy-boundary.json",
+  "inherited_legacy_definition_boundary_sha256": "b13e1a27a776da44e9a1e4aef5df69086b4f1e695f3104a74374a4b18ada571c",
+  "mathematical_scope": {
+    "coefficient": "T <= sqrt(C), natural logs and actual half trace norm. Sharp sqrt(C/2) is not claimed.",
+    "states": "Arbitrary actual finite quantum density matrices and cq conditional blocks, not only diagonal states.",
+    "entropy": "Support-safe scalar Hellinger; actual spectral identity; actual supported Umegaki trace; ENNReal bound preserves support mismatch infinity.",
+    "operator": "Explicit HS vectorization and actual unitary Helstrom sign, avoiding admitted generic trace-norm triangle and optimization.",
+    "product_reference": "Actual product of three true marginals, earned support and exact relative entropy = full total correlation.",
+    "cq": "Direct compression of an actual global Helstrom effect, actual pointer-block trace formula, zero-safe weighted Cauchy estimate.",
+    "sbs": "Actual reference is FixedPointerSBS3 under exact active orthogonality/perfect local readout; distance estimate has no orthogonality premise.",
+    "inactive": "Zero-weight conditional states remain unrestricted.",
+    "excluded": "No sharp quantum Pinsker, measurement DPI, arbitrary joint-state cq inference, approximate readout, pointer optimization, rate, opaque-interface migration or original axiom retirement."
+  },
+  "controls": {
+    "tilted_quantum": "Normalized unequal-Schmidt state has actual marginals diag(9/10,1/10), commutator entry -6/25 with product, MI=2 binEntropy(9/10) in (0,1), and 0<T<=sqrt(MI)<1.",
+    "tilted_cq": "Actual singleton-pointer quantum conditional block, positive full correlation and positive actual cq distance with bound strictly below1; singleton role explicitly distinguished from three positive records.",
+    "three_mixed_sbs": "Three uniform positive pointer labels with mixed orthogonal records give actual SBS reference and zero distance.",
+    "inactive_entangled": "Zero-weight entangled block has positive full correlation, while actual cq reference distance is zero.",
+    "spectral_tv": "Canonical spectral couplings of two explicit mixed noncommuting qubits have TV1/4 < actual quantum T=sqrt(1/2)/2; proof independent of canonical eigenvalue order."
+  },
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not an independent clean or multi-kernel replay.",
+    "Not full-project validation, canonical integration, deployment or public readback.",
+    "Five inherited native CPTP PANIC diagnostics and imported admission warnings are retained; new source has none.",
+    "Existing qRelativeEnt closure carries sorryAx; actual predecessor Umegaki is separate, no admitted equality bridge used.",
+    "No existing or opaque original axiom retired.",
+    "Fixed classical pointer and actual cq input remain explicit scope.",
+    "sqrt(C) is weaker than sharp sqrt(C/2); no hidden logarithm-base or half-trace-norm conversion.",
+    "Inherited103-row source-preservation inventory is not a fresh all-axiom mathematical audit.",
+    "Codex reading coverage remains unverified by Claude-specific transcript checker.",
+    "Managed request terminated without operation ID; authorized sole ordinary fallback followed absence checks. Preserve late unused managed duplicate."
+  ]
+}
