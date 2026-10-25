@@ -1,0 +1,46 @@
+# Actual quantum square-root approximation
+
+The new leaf constructs the product of the actual three conditional marginals of an arbitrary finite cq state, proves that it is an SBS state under earned active orthogonal records/perfect local readout, and bounds its actual half-trace-norm distance by `sqrt C`. Here `C` is the weighted full conditional correlation, computed from actual von Neumann entropies with natural logarithms. The distance inequality needs no record-orthogonality assumption. Orthogonality is needed to classify the reference as SBS.
+
+The coefficient is deliberately explicit: this is the dimension-free bound `sqrt C`, not the sharp quantum Pinsker bound `sqrt (C / 2)`. No existing source, opaque Quantum Darwinism predicate, original axiom, or admitted upstream proof is modified or retired.
+
+## Exact scope and dependency
+
+Worker: Codex quantum SBS approximation worker, assigned session 1015. Owned paths are the single new `PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean` leaf and this META directory. The branch starts at the explicitly reviewed quantum-criterion predecessor `8ab620e8194543bba55103461c3cceed55209cc6`, task `spectrum-broadcast-quantum-criterion-2026-10-25`. This dependency provides actual support-sensitive Umegaki entropy, spectral couplings, support containment for marginal products, faithful entropy, full conditional correlation, and the actual fixed-pointer SBS criterion.
+
+The sole managed-worktree request ended with an MCP transport timeout without an operation ID. Absence checks found neither a managed attachment nor the intended branch/directory/registered worktree. The coordinator authorized the sole ordinary isolated fallback, which is recorded in `managed-creation-history.json`. A late unused managed duplicate must be preserved rather than silently removed.
+
+## Mathematical construction
+
+1. The support-safe scalar inequality `(sqrt a - sqrt b)^2 ≤ a log(a/b) - a + b` is proved from the real logarithm bound, with zero cases handled before division/logarithm manipulation. Summing gives the finite Hellinger bound for actual probability distributions.
+2. Actual spectral overlap weights identify the Hilbert–Schmidt square-root gap of two density operators with that finite Hellinger sum. This yields `‖sqrt ρ - sqrt σ‖₂² ≤ Tr ρ(log ρ-log σ)` whenever `ker σ ≤ ker ρ`.
+3. Explicit Euclidean vectorization proves the matrix Hilbert–Schmidt inner product and unitary invariance. The actual Helstrom sign `2P-1` is Hermitian and unitary and attains twice the half-trace distance. Factoring `ρ-σ = sqrt ρ (sqrt ρ-sqrt σ) + (sqrt ρ-sqrt σ) sqrt σ`, then applying finite Euclidean Cauchy–Schwarz, gives `T(ρ,σ) ≤ ‖sqrt ρ-sqrt σ‖₂`. No admitted generic trace-norm triangle inequality or optimization theorem is used.
+4. Combining these estimates gives `T² ≤ D`. The global entropy statement is in ENNReal; support mismatch remains infinity. The finite supported trace is never silently obtained by projecting infinity to a real value.
+5. The actual product of three marginals has earned support containment. A support-projection argument handles a general reference for the second marginal, including singular factors, and proves that its Umegaki trace is exactly full three-party correlation. The resulting product-reference distance is at most the square root of that correlation.
+6. A global effect is compressed into each actual classical pointer block. The cq trace formula and the effect bound give a direct weighted trace-distance inequality, without invoking the admitted generic trace-norm triangle theorem. A scalar weighted Cauchy–Schwarz estimate gives the final `sqrt C` bound, including zero weights. The predecessor's earned active orthogonality/perfect-readout equivalence classifies the actual reference as fixed-pointer SBS. An exact zero-distance criterion is also earned by cancelling actual positive pointer weights: distance to this reference is zero exactly when full conditional correlation is zero.
+
+## Controls and semantic boundaries
+
+The unequal-Schmidt ket `(3|00⟩+|11⟩)/sqrt 10` is explicitly normalized. Its actual density matrix has marginal `diag(9/10,1/10)` on each factor, and its commutator with the marginal product has `(00,11)` entry `-6/25`. Its mutual information is exactly `2*binEntropy(9/10)`, strictly between zero and one. The actual trace distance to the product is positive and bounded by a quantity strictly below one. The cq specialization isolates this nontrivial quantum conditional block using a singleton pointer; three genuinely positive pointer labels are exercised separately by the mixed orthogonal-record control.
+
+Three positive uniform pointer labels with mixed orthogonal records have exactly zero distance to their actual product reference. A zero-weight entangled conditional state retains positive conditional correlation and overlapping support while contributing zero to the cq distance. This expressly preserves the inactive-label convention rather than strengthening it to all labels.
+
+A separate counterexample uses the actual mixed noncommuting states `diag(3/4,1/4)` and `[[1/2,1/4],[1/4,1/2]]`. Their canonical spectral couplings have half-L1 distance `1/4`, while actual quantum trace distance is `sqrt(1/2)/2 > 1/4`. The argument fixes only the eigenvalue set via trace and determinant and is independent of canonical eigenvalue ordering. Thus classical Pinsker on these couplings cannot simply be followed by the false estimate `quantum trace distance ≤ spectral coupling TV` to obtain sharp quantum Pinsker.
+
+The complete prior specification boundary remains in force: a fixed classical pointer and an actual cq state are explicit assumptions; there is no extraction of cq structure from an arbitrary joint state, arbitrary-basis optimization, independence inferred from readout, asymptotic rate, or replacement of the opaque original `strong_qd_implies_approx_sbs` predicate. The new result is a content-bearing finite quantum construction. Exact old original-source hashes are retained through the inherited 103-row inventory and independently rechecked here; this is not a new mathematical re-audit of every row.
+
+## Literature and remaining sharp bound
+
+These are formal constructions of known quantum-information estimates, not a claim of discovering a new approximation inequality. The weaker coefficient is consistent with the non-sharp quantum relative-entropy/trace-norm bound discussed in Khatri, Lami and Wilde's [Principles of Quantum Communication Theory](https://markwilde.com/PQCT-khatri-lami-wilde.pdf), Corollary 7.32. Natural-log units and the half-trace-norm convention are explicit in the Lean statements. The sharp route in Wilde's [Quantum Information Theory notes](https://www.markwilde.com/qit-notes.pdf), Theorem 11.9.1, uses a quantum-to-classical measurement contraction followed by classical Pinsker; that contraction is not supplied by the present spectral-coupling argument.
+
+The predecessor report separately credits the published correction to pairwise conditional independence. This leaf neither reclassifies that known correction as new nor treats pairwise independence as full product structure.
+
+A future sharp `sqrt(C/2)` theorem needs an independently earned measurement relative-entropy contraction (or an equivalent genuine matrix inequality), with singular supports handled. Pinned generic quantum DPI and joint-convexity results still carry admissions, and the existing `qRelativeEnt` definition retains `sorryAx` through its construction. This leaf uses the predecessor's support-sensitive `umegakiEntropy` and exports no admitted equality bridge to the contaminated upstream definition.
+
+## Validation and evidence grade
+
+Exact final source hash, command, source snapshots, diagnostics, named strict closures, and the complete attempt ledger are in `validation.json`; readable final target output is `validation-output.txt`. Failed attempts and complete verbose logs remain in the private task-artifact directory with recorded SHA256 hashes. Every new declaration has an `assert_pure_kernel` guard allowing only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The worker uses a private reflink cache whose reused source/configuration hashes match the exact reviewed predecessor; sampled cache files have distinct inodes. This is an incremental targeted wrapper build, not an independent clean replay, full-project validation, multi-kernel replay, integration, deployment, or public readback. Five inherited native compiler PANIC diagnostics replay under `QuantumInfo.Finite.CPTPMap.CPTP`; the new target has none. Their source section and exact log lines are recorded separately in `imported-diagnostics.json`, along with the imported admission boundary. Named strict theorem closures remain standard-only.
+
+Heuristic honesty scans cover only the new leaf, and their findings are retained rather than equated with mathematical proof. The coordinator owns any main import, combined build, source integration, lifecycle records and publication. Normal signed worker commit, exact remote branch and registry submission complete this worker handoff; they do not imply canonical landing.
