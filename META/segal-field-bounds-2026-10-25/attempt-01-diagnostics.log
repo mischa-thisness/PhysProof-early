@@ -1,0 +1,32 @@
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:40:17: Type mismatch
+  a
+has type
+  BosonNParticleSpaceAlg h (n + 1)
+but is expected to have type
+  UniformSpace.Completion ?m.239
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:65:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  RCLike.re (inner ℂ ?x ?x)
+in the target expression
+  inner ℂ ((creationH h f n) ((annihilationH h f n) y)) y = inner ℂ ((annihilationH h f n) y) ((annihilationH h f n) y)
+
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+n : ℕ
+C : ℝ
+hC : 0 ≤ C
+hc : ∀ (x : BosonNParticleSpace h n), ‖(creationH h f n) x‖ ≤ C * ‖x‖
+y : BosonNParticleSpace h (n + 1)
+hi :
+  inner ℂ ((creationH h f n) ((annihilationH h f n) y)) y = inner ℂ ((annihilationH h f n) y) ((annihilationH h f n) y)
+⊢ ‖(annihilationH h f n) y‖ ^ 2 ≤ ‖(creationH h f n) ((annihilationH h f n) y)‖ * ‖y‖
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:91:0: @creationH_norm_le : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f : h) (n : ℕ) (x : BosonNParticleSpace h n),
+  ‖(creationH h f n) x‖ ≤ √(↑n + 1) * ‖f‖ * ‖x‖
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:92:0: @annihilationH_norm_le : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f : h) (n : ℕ) (y : BosonNParticleSpace h (n + 1)),
+  ‖(annihilationH h f n) y‖ ≤ √(↑n + 1) * ‖f‖ * ‖y‖
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:94:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.creationH_norm_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:95:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.annihilationH_norm_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

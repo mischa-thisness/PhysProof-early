@@ -1,0 +1,54 @@
+{
+  "source_sha256": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+  "checks": {
+    "conditional-form": {
+      "command": "python3 scripts/detect-conditional-form.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "raw_result_path": "/home/mischa/.codex/segal-field-bounds-attempts/conditional-form.json",
+      "raw_result_sha256": "90a01dfb346374a051988341d0e06f7b6773f6db4743e1d93ad212a926fa8bf5",
+      "scan_stats": {
+        "total_theorems": 985,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "done_counted": 0,
+        "done_counted_undisclosed": 0,
+        "done_counted_allowlisted": 0
+      },
+      "total_findings": 0
+    },
+    "axiom-discharge": {
+      "command": "python3 scripts/detect-axiom-discharge.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "raw_result_path": "/home/mischa/.codex/segal-field-bounds-attempts/axiom-discharge.json",
+      "raw_result_sha256": "9eb0d416b5ac943b0b094a33b9c39e182f081151cf4e3f4efc923cf14edb337a",
+      "scan_stats": {},
+      "total_findings": 0
+    },
+    "exfalso-vacuous": {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "raw_result_path": "/home/mischa/.codex/segal-field-bounds-attempts/exfalso-vacuous.json",
+      "raw_result_sha256": "91a90efb57b1cc57f2621149281a2fdd1c296fd892476b10b5173e8206beacc4",
+      "scan_stats": {},
+      "total_findings": 0
+    },
+    "unused-hypothesis": {
+      "command": "python3 scripts/detect-unused-hypothesis.py --root PhysProof/Physics/QFT/FreeField --json",
+      "exit_code": 0,
+      "owned_findings": [],
+      "raw_result_path": "/home/mischa/.codex/segal-field-bounds-attempts/unused-hypothesis.json",
+      "raw_result_sha256": "c1314b947dede96bb8d46651f44037b35dd5f280ae6192201abfe75c18b36ef3",
+      "scan_stats": {
+        "total_findings": 6,
+        "findings_with_3plus": 0,
+        "high_confidence": 0,
+        "low_confidence": 6,
+        "high_confidence_3plus": 0
+      },
+      "total_findings": 6
+    }
+  }
+}

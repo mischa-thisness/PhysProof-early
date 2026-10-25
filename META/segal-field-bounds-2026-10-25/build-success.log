@@ -1,0 +1,10 @@
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:265:0: @creationH_norm_le : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f : h) (n : ℕ) (x : BosonNParticleSpace h n),
+  ‖(creationH h f n) x‖ ≤ √(↑n + 1) * ‖f‖ * ‖x‖
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:266:0: @annihilationH_norm_le : ∀ {h : Type u_2} [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  [inst_2 : CompleteSpace h] (f : h) (n : ℕ) (y : BosonNParticleSpace h (n + 1)),
+  ‖(annihilationH h f n) y‖ ≤ √(↑n + 1) * ‖f‖ * ‖y‖
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:287:0: 'PhysProof.BoseFockSpace.creationH_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:288:0: 'PhysProof.BoseFockSpace.segalField_norm_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:289:0: 'PhysProof.BoseFockSpace.complex_creation_sharp_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8281 jobs).
