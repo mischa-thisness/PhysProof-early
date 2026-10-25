@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:15:38.334883+00:00",
+  "generated": "2026-10-25T17:04:56.680259+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -474,17 +474,9 @@
       "experiments_depending": []
     },
     {
-      "name": "PhysProof.Spin10.instCompactSimpleLieGroup",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 182,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.inclSU5_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 268,
+      "line": 282,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -492,7 +484,7 @@
     {
       "name": "PhysProof.inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 291,
+      "line": 305,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -500,7 +492,7 @@
     {
       "name": "PhysProof.baez_huerta_commutative_axiom",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 349,
+      "line": 363,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -5200,7 +5192,6 @@
     "PhysProof.gribov_no_global_gauge_axiom": [],
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder": [],
     "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": [],
-    "PhysProof.Spin10.instCompactSimpleLieGroup": [],
     "PhysProof.inclSU5_Spin10": [],
     "PhysProof.inclPS_Spin10": [],
     "PhysProof.baez_huerta_commutative_axiom": [],
@@ -5247,14 +5238,14 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 104,
+    "total_axioms": 103,
     "total_experiments": 365,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 44,
-    "reachable_coverage_pct": 42.3,
+    "axioms_with_any_usage": 43,
+    "reachable_coverage_pct": 41.7,
     "dead_axioms": 60,
-    "reserved_axioms": 44,
+    "reserved_axioms": 43,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -5265,7 +5256,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 104,
+        "count": 103,
         "covered": 0
       },
       "placeholder": {
@@ -5680,8 +5671,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1792943890.6532748,
-    1792943990.865077
+    1792946998.9223714,
+    1792947116.4945438
   ],
-  "inputs_fingerprint": "70c0cc932f186cd4888f4b959418288c5e86dd5967d1e221f9fc0e7a5e68e393"
+  "inputs_fingerprint": "7a2345df57b2c0f0b0b1714d8b552e4594d63dad8b15053d41a51d2c78a4e491"
 }

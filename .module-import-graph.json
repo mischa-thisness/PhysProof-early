@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:15:42.379116+00:00",
+  "generated": "2026-10-25T17:05:01.713091+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -8,7 +8,10 @@
     "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
     "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
     "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
     "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+    "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
     "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
     "PhysProof.Algebra.LieGroup.MatrixLieGroup",
@@ -676,7 +679,10 @@
     "PhysProof.Physics.QFT.FreeField.PoincareActionLaw",
     "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
@@ -687,6 +693,9 @@
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction",
     "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
     "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
@@ -1006,12 +1015,32 @@
       "to": "PhysProof.Algebra.LieGroup.EuclideanSpin"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpinCompact"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpinConnected"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
+      "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
       "to": "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
       "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpinNSS"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
+      "to": "PhysProof.Algebra.LieGroup.SOConnectivity"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.EuclideanSpinUnitFactorization",
@@ -5079,6 +5108,10 @@
     },
     {
       "from": "PhysProof.Physics.GUT.Spin10Model",
+      "to": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple"
+    },
+    {
+      "from": "PhysProof.Physics.GUT.Spin10Model",
       "to": "PhysProof.Targets.YangMillsMassGap"
     },
     {
@@ -6222,12 +6255,40 @@
       "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "to": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "to": "PhysProof.Physics.QFT.FreeField.MassShellLorentz"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+      "to": "PhysProof.Foundations.Pregeometry.CausalSet"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
       "to": "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
       "to": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
+      "to": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
@@ -6388,6 +6449,26 @@
     {
       "from": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
       "to": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+      "to": "PhysProof.Physics.QFT.FreeField.FockSpace"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
+      "to": "PhysProof.Analysis.UnboundedOperator.AnalyticVector"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
+      "to": "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
+      "to": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
@@ -9315,17 +9396,17 @@
     }
   ],
   "stats": {
-    "node_count": 957,
-    "edge_count": 2088,
-    "external_count": 525,
-    "total_bytes": 30706079,
-    "avg_bytes_per_module": 32085.8,
-    "root_count": 158,
+    "node_count": 966,
+    "edge_count": 2106,
+    "external_count": 527,
+    "total_bytes": 30818078,
+    "avg_bytes_per_module": 31902.8,
+    "root_count": 157,
     "leaf_count": 58,
     "max_fan_in": 345,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 43,
+      "Algebra": 46,
       "Analysis": 151,
       "Axioms": 2,
       "Bridge": 1,
@@ -9337,7 +9418,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 269,
+      "Physics": 275,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -9560,6 +9641,10 @@
         9
       ],
       [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        9
+      ],
+      [
         "PhysProof.Analysis.UnboundedOperator.Spectrum",
         9
       ],
@@ -9569,10 +9654,6 @@
       ],
       [
         "PhysProof.Geometry.FiberBundle.Connection",
-        8
-      ],
-      [
-        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
         8
       ],
       [
@@ -9672,7 +9753,6 @@
     ]
   },
   "roots": [
-    "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
@@ -9784,10 +9864,10 @@
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
-    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
-    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+    "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombCharge",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T09:49:23.097044",
+  "generated": "2026-10-25T10:42:13.591525",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 951,
+    "files_audited": 957,
     "files_with_findings": 15,
-    "files_clean": 936,
+    "files_clean": 942,
     "integrity_avg": 98
   },
   "findings": [
@@ -3713,6 +3713,22 @@
       "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
       "id": "poisson_minkowski_lorentz_law",
       "label": "Whole-Spacetime Poisson Lorentz Law",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+      "id": "poisson_minkowski_poincare_law",
+      "label": "Poisson Poincare Invariance",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+      "id": "poisson_minkowski_simplicity",
+      "label": "Global Minkowski Poisson Noncollision",
       "phase": 6,
       "integrity": 100,
       "findings": 0
