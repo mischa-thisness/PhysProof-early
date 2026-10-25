@@ -1,0 +1,145 @@
+Attempt 1; source 06383414e1e71facdaafea99691475d76629f3d874df7a33124379857bae1f57; raw log 83024ae73be308f2d0ef138c6f43fbe18cdd8cb94316ad0d9ffacc6c0019d648
+✖ [8368/8368] Building PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity (22s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:40:0: PhysProof.VacuumAlgebraCyclicity.evaluation.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : ↥A →L[ℂ] H
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:41:0: PhysProof.VacuumAlgebraCyclicity.closedOrbit.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : Submodule ℂ H
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:97:73: Invalid field notation: Identifier or numeral expected
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:100:4: No goals to be solved
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:136:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalField_mem_closedVacuumOrbit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:137:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalWord_mem_closedVacuumOrbit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:138:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalLocalAlgebra_denseRange_vacuum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:185:9: failed to synthesize instance of type class
+  HSub (ScalarFockSpace m hm) (BoseFockSpace (OneParticleSpace m hm)) ?m.57
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:206:36: Unknown identifier `oneParticle_approximation_control`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:206:9: Tactic `rcases` failed: `x✝ : ?m.44` is not an inductive datatype
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:213:0: PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation (m : ℝ) (hm : 0 < m) :
+  DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:214:7: Unknown identifier `oneParticle_approximation_control`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:215:0: PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic (m : ℝ) (hm : 0 < m) :
+  ¬DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:219:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:220:19: Unknown constant `oneParticle_approximation_control`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:221:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:223:0: 'PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:224:14: Unknown constant `oneParticle_approximation_control`
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:225:0: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:226:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_denseRange_vacuum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity
+error: build failed
+Attempt 2; source 85c3a9274c39d06dbd29a5d50d4cfaa2b05a9d6c221466ae8d1c55a9e6394018; raw log 5260b375e1914777a62b012a404995b46e0ab87ba12a6cf66dd92f493983209b
+✖ [8368/8368] Building PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity (17s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:40:0: PhysProof.VacuumAlgebraCyclicity.evaluation.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : ↥A →L[ℂ] H
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:41:0: PhysProof.VacuumAlgebraCyclicity.closedOrbit.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : Submodule ℂ H
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:97:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:190:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖0‖
+in the target expression
+  ‖0‖ = ‖massShellRestriction m hm f‖
+
+case refine_1
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+hf : massShellRestriction m hm f ≠ 0
+hz : segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm)) = 0
+hn : ‖0‖ = ‖massShellRestriction m hm f‖
+⊢ False
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:195:17: Type mismatch: After simplification, term
+  hA
+ has type
+  ‖segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm)) - ↑A (vacuum (OneParticleSpace m hm))‖ < ε
+but is expected to have type
+  ‖↑A (vacuum (OneParticleSpace m hm)) - segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm))‖ < ε
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:212:0: PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation (m : ℝ) (hm : 0 < m) :
+  DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:213:0: PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have v := segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm));
+      v ≠ 0 ∧
+        ‖v‖ = ‖massShellRestriction m hm f‖ ∧
+          inner ℂ v (vacuum (OneParticleSpace m hm)) = 0 ∧
+            ∀ (ε : ℝ), 0 < ε → ∃ A, ‖↑A (vacuum (OneParticleSpace m hm)) - v‖ < ε
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:214:0: PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic (m : ℝ) (hm : 0 < m) :
+  ¬DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:219:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:220:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:222:0: 'PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:223:0: 'PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:224:0: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:225:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_denseRange_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity
+error: build failed
+Attempt 3; source 41d40edab948019030f283dfb09efd40832c3d9f835d80261b7b9fb104e0a9da; raw log 7e8aeb36bf1aec6a64146d59b4705d3bd96b27e4b1a25afcb77a8d76cecb4e4c
+✖ [8368/8368] Building PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity (11s)
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:40:0: PhysProof.VacuumAlgebraCyclicity.evaluation.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : ↥A →L[ℂ] H
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:41:0: PhysProof.VacuumAlgebraCyclicity.closedOrbit.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] (A : StarSubalgebra ℂ (H →L[ℂ] H)) (Ω : H) : Submodule ℂ H
+warning: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:97:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:198:17: Type mismatch: After simplification, term
+  hA
+ has type
+  ‖segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm)) - ↑A (vacuum (OneParticleSpace m hm))‖ < ε
+but is expected to have type
+  ‖↑A (vacuum (OneParticleSpace m hm)) - segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm))‖ < ε
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:215:0: PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation (m : ℝ) (hm : 0 < m) :
+  DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:216:0: PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control (m : ℝ) (hm : 0 < m) :
+  ∃ f,
+    massShellRestriction m hm f ≠ 0 ∧
+      have v := segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm));
+      v ≠ 0 ∧
+        ‖v‖ = ‖massShellRestriction m hm f‖ ∧
+          inner ℂ v (vacuum (OneParticleSpace m hm)) = 0 ∧
+            ∀ (ε : ℝ), 0 < ε → ∃ A, ‖↑A (vacuum (OneParticleSpace m hm)) - v‖ < ε
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:217:0: PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic (m : ℝ) (hm : 0 < m) :
+  ¬DenseRange fun A ↦ ↑A (vacuum (OneParticleSpace m hm))
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:222:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:223:0: assert_pure_kernel failed: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:225:0: 'PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:226:0: 'PhysProof.FreeScalarVacuumCyclicity.oneParticle_approximation_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:227:0: 'PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean:228:0: 'PhysProof.BoseFockSpace.segalLocalAlgebra_denseRange_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity
+error: build failed
