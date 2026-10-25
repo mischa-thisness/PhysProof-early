@@ -1,0 +1,34 @@
+{
+  "compared": 2243,
+  "different": [
+    "PhysProof.lean"
+  ],
+  "not_in_donor": [
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean"
+  ],
+  "donor": "/home/mischa/.codex/worktrees/poisson-minkowski-lorentz-law/PhysProof",
+  "donor_commit": "e9b9712e9dce3345f6c653779740578294e160c6",
+  "copy": "cp -a --reflink=always",
+  "removed_mismatching_artifacts": [
+    ".lake/build/lib/lean/PhysProof.trace",
+    ".lake/build/lib/lean/PhysProof.olean",
+    ".lake/build/lib/lean/PhysProof.ilean",
+    ".lake/build/lib/lean/PhysProof.olean.hash",
+    ".lake/build/lib/lean/PhysProof.ilean.hash",
+    ".lake/build/ir/PhysProof.setup.json",
+    ".lake/build/ir/PhysProof.c",
+    ".lake/build/ir/PhysProof.c.hash"
+  ],
+  "distinct_olean_inodes": {
+    "worker": 206396035,
+    "donor": 204757060
+  },
+  "limitation": "Matching cached modules reused privately; root artifacts removed; missing noncollision leaf rebuilt. Not an independent clean replay."
+}
