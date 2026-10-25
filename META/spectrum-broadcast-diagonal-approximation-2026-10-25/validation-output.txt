@@ -1,0 +1,48 @@
+[8322/8322] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation (16s)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:494:0: PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.productReference.{u_1, u_2, u_3, u_4} {ι : Type u_1}
+  {α : Type u_2} {β : Type u_3} {γ : Type u_4} [Fintype ι] [Fintype α] [Fintype β] [Fintype γ] [DecidableEq ι]
+  [DecidableEq α] [DecidableEq β] [DecidableEq γ] (p : ProbDistribution ι) (q : ι → ProbDistribution (α × β × γ)) :
+  MState (ι × α × β × γ)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:495:0: PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.diagonal_approximation.{u_1, u_2, u_3, u_4}
+  {ι : Type u_1} {α : Type u_2} {β : Type u_3} {γ : Type u_4} [Fintype ι] [Fintype α] [Fintype β] [Fintype γ]
+  [DecidableEq ι] [DecidableEq α] [DecidableEq β] [DecidableEq γ] (p : ProbDistribution ι)
+  (q : ι → ProbDistribution (α × β × γ)) (horth : ActiveOrthogonalRecords p q) :
+  FixedPointerSBS3 p (productReference p q) ∧
+    TrDistance (cqState p q) (productReference p q) ≤ √(conditionalCorrelation p q / 2)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:521:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.binary_pinsker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:522:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceNorm_diagonal_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:523:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.traceDistance_classical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:524:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.finite_pinsker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:525:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.cq_product_kl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:526:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.diagonal_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:527:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.cq_traceDistance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:528:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.tilted_approximation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:529:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.parity_exact_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:530:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.product_zero_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:531:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.zero_weight_approximation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean:532:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation.unsupported_distance_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8322 jobs).

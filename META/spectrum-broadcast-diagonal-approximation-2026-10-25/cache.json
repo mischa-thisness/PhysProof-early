@@ -1,0 +1,21 @@
+{
+  "donor": "/home/mischa/.codex/worktrees/spectrum-broadcast-diagonal-criterion/PhysProof",
+  "donor_commit": "0a4463967f29d7815846352fa89cfb0565210b5a",
+  "matching_source_config_paths": 2285,
+  "method": "private cp -a --reflink=always with distinct writable inodes",
+  "examples": [
+    {
+      "path": ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
+      "donor_inode": 212267050,
+      "private_inode": 213272655,
+      "sha256": "484c53b71d99369712da3e73947b354751b4b3d4819aa06c8ca840c166f1b425"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/Finite/MState.olean",
+      "donor_inode": 212169123,
+      "private_inode": 213174733,
+      "sha256": "cf0961e66f12dda8e3e08b2e94aa63f1328817f686922bb7dcd2a0820ac059bc"
+    }
+  ],
+  "clean_replay": false
+}
