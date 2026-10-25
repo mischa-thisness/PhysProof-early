@@ -1,0 +1,13 @@
+ℹ [8311/8311] Built PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries (6.0s)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:29:0: @segalClosureAnalyticOrbit : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] →
+      [inst_2 : CompleteSpace h] →
+        (f : h) → (Ψ : BoseFockSpace h) → Ψ ∈ finiteParticle h → (segalOperator f).closure.AnalyticOrbit Ψ
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:198:0: 'PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:199:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:200:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:201:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8311 jobs).

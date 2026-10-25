@@ -1,0 +1,71 @@
+✖ [8311/8311] Building PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries (17s)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:29:0: @segalClosureAnalyticOrbit : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] →
+      [inst_2 : CompleteSpace h] →
+        (f : h) → (Ψ : BoseFockSpace h) → Ψ ∈ finiteParticle h → (segalOperator f).closure.AnalyticOrbit Ψ
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:57:15: Application type mismatch: The argument
+  HasDerivAt.scomp t ?m.247 haxis
+has type
+  HasDerivAt (?m.245 ∘ fun s ↦ Complex.I * ↑s) (Complex.I • ?m.246) t
+but is expected to have type
+  HasDerivAt (fun s ↦ (segalClosureAnalyticOrbit f Ψ hΨ).expOrbit (Complex.I * ↑s))
+    (Complex.I • (segalOperator f).closure.toFun ⟨(segalClosureAnalyticOrbit f Ψ hΨ).expOrbit (Complex.I * ↑t), hmem⟩) t
+in the application
+  Exists.intro hmem (HasDerivAt.scomp t ?m.247 haxis)
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:112:10: typeclass instance problem is stuck
+  InnerProductSpace ?m.619 (BoseFockSpace h)
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `InnerProductSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:141:4: Type mismatch: After simplification, term
+  Metric.ball_mem_nhds 0 (half_pos (segalAnalyticRadius_pos f))
+ has type
+  Metric.ball 0 (segalAnalyticRadius f / 2) ∈ 𝓝 0
+but is expected to have type
+  ∀ᶠ (t : ℝ) in 𝓝 0, |t| < segalAnalyticRadius f / 2
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:155:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:170:8: Type mismatch: After simplification, term
+  ht
+ has type
+  |t| < 8⁻¹
+but is expected to have type
+  |t| < 4⁻¹ / 2
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:174:2: Type mismatch: After simplification, term
+  segalUnitaryGroup_moves_vacuum_local 1 one_ne_zero
+ has type
+  ∃ t, ¬t = 0 ∧ |t| < (1 + 1)⁻¹ * 4⁻¹ / 2 ∧ ¬((segalUnitaryGroup 1).U t).toClm (vacuum ℂ) = vacuum ℂ
+but is expected to have type
+  ∃ t, ¬t = 0 ∧ |t| < 16⁻¹ ∧ ¬((segalUnitaryGroup 1).U t).toClm (vacuum ℂ) = vacuum ℂ
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:178:2: Type mismatch: After simplification, term
+  segalUnitaryGroup_moves_vacuum_local Complex.I Complex.I_ne_zero
+ has type
+  ∃ t, ¬t = 0 ∧ |t| < (1 + 1)⁻¹ * 4⁻¹ / 2 ∧ ¬((segalUnitaryGroup Complex.I).U t).toClm (vacuum ℂ) = vacuum ℂ
+but is expected to have type
+  ∃ t, ¬t = 0 ∧ |t| < 16⁻¹ ∧ ¬((segalUnitaryGroup Complex.I).U t).toClm (vacuum ℂ) = vacuum ℂ
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:184:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:185:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_eq_expOrbit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:186:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:187:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:188:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_moves_vacuum_local' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:189:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:191:0: 'PhysProof.BoseFockSpace.segalClosureAnalyticOrbit_ode' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:192:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_hasSum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:193:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_zero_hasSum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean:194:0: 'PhysProof.BoseFockSpace.segalUnitaryGroup_vacuum_series_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries
+error: build failed
