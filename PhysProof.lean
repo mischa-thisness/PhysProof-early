@@ -940,6 +940,11 @@ import PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion
 import PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation
 import PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering
+import PhysProof.Algebra.LieGroup.E8GeckConstruction
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation
+import PhysProof.Physics.GUT.PatiSalamSpin10Construction
+import PhysProof.Physics.QFT.FreeField.FreeScalarCompactLocalMode
+import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
