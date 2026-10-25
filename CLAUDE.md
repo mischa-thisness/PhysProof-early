@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-25T10:18:57-06:00 -->
+<!-- Last updated: 2026-10-25T11:08:40-06:00 -->
 
 ## Current Project State
 
@@ -50,13 +50,16 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1017 sessions
+       1018 sessions
 
 ### Next Priority
-`JOURNAL/session-1017.md`, the newest journal, has no next-step section (recognised titles: `NEXT_STEP_HEADINGS` in `scripts/journal_utils.py`).
+From `JOURNAL/session-1018.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-Open decisions recorded for session 1017 (`JOURNAL/continuity/`):
-- `s1017-spin-compact-simple-witness` (open, Codex axiom loop integrator): The next Spin batch must connect the continuous surjective vector action, earned compactness and connectedness, NSS and finite-kernel normal-subgroup argument to all seven fields on actual Spin10. Only then claim the original Spin10Model source if unowned and replace the exact original assertion.
-- `s1017-segal-operator-closure` (open, Codex axiom loop integrator): Review cutoff estimates and the actual core Segal operator analytic-vector construction, graph closure and self-adjointness together. Its Stone group must earn generator identity and core derivative. Algebraic core commutation alone is insufficient for strong commutation or a local net.
-- `s1017-poisson-causalset-bridge` (open, Codex axiom loop integrator): Review distinct-point counts and the retained causal-set bridge on actual Minkowski samples, keeping expectation endpoints fixed. Prove almost-sure infinite total count from actual independent windows at positive density; retain zero-density emptiness and pointwise local finiteness. The opaque…
-50 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
+Publish this frozen batch before adding successor leaves. The actual two-sheet Spin-to-SO covering, with its one-sheet zero-dimensional boundary, and the local Stone-orbit series have passed fixed-submission review. Strong commutation through absolutely convergent matrix-coefficient series now passes its worker target and awaits fixed-submission review. The Poisson variance, concentration and growing-window convergence result is submitted for review. These successor leaves remain outside the frozen 966-module source. The next bounded investigations are the faithful realification of actual special-unitary matrices and almost-sure density recovery along the proved cube sequence.
+- …(truncated — see the journal)
+
+Open decisions recorded for session 1018 (`JOURNAL/continuity/`):
+- `s1018-actual-su5-spin-lift` (open, Codex axiom loop integrator): The actual Spin covering now has positive-dimensional two-sheet charts. Which smallest concrete construction supplies the next prerequisite for a faithful continuous SU5-to-Spin10 homomorphism: realification intoSO10 or local path connectedness of the actual SU5 carrier? Audit pointed lifting and…
+- `s1018-segal-strong-commutation` (open, Codex axiom loop integrator): Can actual finite-core symmetry and the newly proved local Stone series establish bounded-group commutation for zero imaginary inner product through two absolutely convergent matrix-coefficient series, density and uniform-radius time subdivision? The proposed proof must not assume core preservation…
+- `s1018-statistical-count-volume` (open, Codex axiom loop integrator): Replace the impossible exact point-image volume goal with an earned statistical theorem on the actual process: count variance, Chebyshev bounds and convergence along genuinely growing measurable bounded windows. Original opaque axioms and the legacy interface stay unchanged until a separate…
+52 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
