@@ -29,8 +29,8 @@ index can no longer be refreshed at all; raising the budget is impossible past t
 
 Committed test `tests/search-index-shards.mjs` (Node, in-memory KV stub against the built Worker `dashboard/dist/index.js`; exits non-zero on any failed check) covers:
 legacy upload 200 and searchable; shard 0 of 2 → 200 `committed:false` and readers still see the legacy index;
-shard 1 of 2 → 200 `committed:true`, search returns all 4 chunks from both parts, legacy key deleted, 4 part keys
-plus meta present; malformed build id → 400; shard index out of range → 400; final part without its earlier
+shard 1 of 2 → 200 `committed:true`, search returns all chunks from both parts, the legacy key is retained for
+one generation, the part keys plus meta are present; malformed build id → 400; shard index out of range → 400; final part without its earlier
 part → 409 and the committed build still serves; no auth → 401; three generations in sequence keep one previous generation, retire the one before, and drop the legacy key after a sharded generation has been the fallback; hiding the newest generation's parts makes readers serve the previous one (propagation window). `node --check` passes; `npm run build` and
 `node scripts/validate-dashboard-js.js` (src and dist) pass; `node tests/dashboard-smoke.js` passes
 (1 pre-existing soft warning).
