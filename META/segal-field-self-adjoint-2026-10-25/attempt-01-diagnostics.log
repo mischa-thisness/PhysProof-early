@@ -1,0 +1,57 @@
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:32:0: @segalOperator : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] → [inst_2 : CompleteSpace h] → h → UnboundedOperator (BoseFockSpace h)
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:48:0: @iteratedSegalField : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] → [inst_2 : CompleteSpace h] → h → BoseFockSpace h → ℕ → BoseFockSpace h
+warning: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:89:0: automatically included section variable(s) unused in theorem `PhysProof.BoseFockSpace.segalAnalyticRadius_pos`:
+  [InnerProductSpace ℂ h]
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℂ h] [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:125:10: Try this:
+  [apply] ring_nf
+
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:116:58: unsolved goals
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+f : h
+Ψ : BoseFockSpace h
+N : ℕ
+hΨ : ∀ (k : ℕ), N ≤ k → ↑Ψ k = 0
+hs : Summable fun n ↦ ‖Ψ‖ * ↑((n + N).choose N) * (1 / 2) ^ n
+hr : 0 ≤ segalAnalyticRadius f
+hcr : 2 * (‖f‖ + 1) * segalAnalyticRadius f = 1 / 2
+n : ℕ
+hc : (N + n).choose n = (n + N).choose N
+hn : ↑n.factorial ≠ 0
+⊢ ↑((n + N).choose N) * ‖Ψ‖ * segalAnalyticRadius f ^ n * (1 + ‖f‖) ^ n * 2 ^ n =
+    ↑((n + N).choose N) * ‖Ψ‖ * (‖f‖ * segalAnalyticRadius f * 2 + segalAnalyticRadius f * 2) ^ n
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:138:0: @segalAnalyticOrbit : {h : Type u_2} →
+  [inst : NormedAddCommGroup h] →
+    [inst_1 : InnerProductSpace ℂ h] →
+      [inst_2 : CompleteSpace h] →
+        (f : h) → (Ψ : BoseFockSpace h) → (N : ℕ) → (∀ (k : ℕ), N ≤ k → ↑Ψ k = 0) → (segalOperator f).AnalyticOrbit Ψ
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:188:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.iteratedSegalField_summable' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:189:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalAnalyticOrbit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:190:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalOperator_analyticVector' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:191:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalOperator_dense_analytic' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:192:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalOperator_essentially_selfAdjoint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:193:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalOperator_closure_selfAdjoint' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:194:0: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.segalOperator_vacuum_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:196:0: 'PhysProof.BoseFockSpace.segalAnalyticOrbit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:197:0: 'PhysProof.BoseFockSpace.segalOperator_closure_selfAdjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean:198:0: 'PhysProof.BoseFockSpace.segalOperator_vacuum_control' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
