@@ -1,0 +1,61 @@
+Build01 failed in four proof elaborations: implicit finite-sum function, dependent finite-set rewrite, AE equality orientation, and unreduced function equality. Exact statements preserved. Cascading kernel guards rejected the resulting error placeholders.
+
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:105:6: Type mismatch
+  Finset.single_le_sum (fun x x_1 ↦ zero_le (?m.93 x)) (Finset.mem_range.mpr i.isLt)
+has type
+  ?m.93 ↑i ≤ ∑ x ∈ Finset.range (ω n).1, ?m.93 x
+but is expected to have type
+  (Measure.dirac ((ω n).2 ↑i)) {(ω n).2 ↑i} ≤ ∑ j ∈ Finset.range (ω n).1, (Measure.dirac ((ω n).2 j)) {(ω n).2 ↑i}
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:117:0: PhysProof.PoissonMinkowskiDistinctCount.distinctCount (A : Set Spacetime) (ω : Sample) : ℕ
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:117:0: PhysProof.PoissonMinkowskiDistinctCount.distinctCount (A : Set Spacetime) (ω : Sample) : ℕ
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:129:4: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ (sampleMeasure ω) _a = ↑hf.toFinset.card
+Error: Application type mismatch: The argument
+  hf
+has type
+  (retainedLocations ω ∩ A).Finite
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:129:4: Tactic `rewrite` failed: motive is not type correct:
+  fun _a ↦ (sampleMeasure ω) _a = ↑hf.toFinset.card
+Error: Application type mismatch: The argument
+  hf
+has type
+  (retainedLocations ω ∩ A).Finite
+but is expected to have type
+  _a.Finite
+in the application
+  hf.toFinset
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:154:4: Application type mismatch: The argument
+  Eq.symm (Filter.Eventually.mono (samplingLaw_ae_distinctCount ρ) fun x h ↦ h A hb)
+has type
+  0 = (samplingLaw ρ) {x | (fun x ↦ ↑(distinctCount A x) = (sampleMeasure x).real A) x}ᶜ
+but is expected to have type
+  (fun ω ↦ (sampleMeasure ω).real A) =ᶠ[ae (samplingLaw ρ)] fun ω ↦ ↑(distinctCount A ω)
+in the application
+  Integrable.congr (bounded_count_integrable ρ A hA hb)
+    (Eq.symm (Filter.Eventually.mono (samplingLaw_ae_distinctCount ρ) fun x h ↦ h A hb))
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:232:7: invalid `▸` notation, expected result type of cast is
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:232:7: invalid `▸` notation, expected result type of cast is
+  ↑(shellPoint n) ∈ shell m
+however, the equality
+  Eq.symm he
+of type
+  (fun n ↦ ↑(shellPoint n)) m = (fun n ↦ ↑(shellPoint n)) n
+does not contain the expected result type on either the left or the right hand side
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:258:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiDistinctCount.sampleMeasure_singleton_eq_one' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:259:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiDistinctCount.sampleMeasure_eq_distinctCount' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:260:0: assert_pure_kernel failed: 'PhysProof.PoissonMinkowskiDistinctCount.samplingLaw_ae_distinctCount' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+warning: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+error: Lean exited with code 1
+Some required targets logged failures:
+- PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount
+error: build failed
+
+Build02 passed with one long docstring warning; build03 recompiles its comment-only correction without new warnings. All exact attempts are hashed in validation.json.
