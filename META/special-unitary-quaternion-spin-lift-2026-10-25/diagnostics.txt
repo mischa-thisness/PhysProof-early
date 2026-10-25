@@ -1,0 +1,37 @@
+Attempt 1: Pointed lift, multiplication/projection and Pauli control elaborated. Failed circle-normal vector reductions, Fin coordinate equalities, nested polarization algebra and an incorrect subgroup lemma name; strict guards rejected failed dependencies.
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:100:2: linarith failed to find a contradiction
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:99:4: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:105:43: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:105:65: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:106:4: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:106:25: This simp argument is unused:
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:119:49: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:128:56: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:145:4: ring failed, ring expressions not equal
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:146:4: ring failed, ring expressions not equal
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:139:56: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:176:6: Unknown constant `Subgroup.eq_bot_iff`
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:174:80: unsolved goals
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:266:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.circleNormal_unit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:267:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.continuous_spinCircle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:268:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.spinCircle_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:269:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.spinCircle_pi' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:270:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.spinCircle_action' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:271:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.spinCircle_projection' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:272:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_diagonalCircle' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:273:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_diagonal_negative' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:274:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:275:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinLift_surjective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:276:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinEquiv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:277:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinHomeomorph' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:278:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.quaternionSpinHomeomorph_mul' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:279:0: assert_pure_kernel failed: 'PhysProof.SpecialUnitaryQuaternionSpinLift.diagonal_sign_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+
+Attempt 2: Earned a coordinate-polarization helper and explicit vector/Fin reductions; proved bottom-kernel inclusion directly. Full original equivalence and Clifford sign endpoints passed, with five unused-simp-argument warnings and no disabled checks.
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:97:62: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:97:78: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:137:4: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:137:20: This simp argument is unused:
+warning: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean:148:30: This simp argument is unused:
+Build completed successfully (8310 jobs).
+

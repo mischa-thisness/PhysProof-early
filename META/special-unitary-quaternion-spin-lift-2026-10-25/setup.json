@@ -1,0 +1,37 @@
+{
+  "operation_id": "72352c1e-f4e9-40e9-baf6-f6757b570f0a",
+  "calls": 1,
+  "revision": 76,
+  "stage": "completed",
+  "registration_error": null,
+  "fallback_created": false,
+  "claim_before_source": true,
+  "claim": {
+    "task": "special-unitary-quaternion-spin-lift-2026-10-25",
+    "owner": "Codex SU2 Spin4 lift worker",
+    "worktree": "/home/mischa/.codex/worktrees/special-unitary-quaternion-spin-lift/PhysProof",
+    "base": "215e344e88114a74b99c8e5f6fad0faf311eee87",
+    "branch": "codex/special-unitary-quaternion-spin-lift-2026-10-25",
+    "scopes": [
+      "META/special-unitary-quaternion-spin-lift-2026-10-25",
+      "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean"
+    ],
+    "dependencies": [
+      "special-unitary-quaternion-surjective-2026-10-25",
+      "special-unitary-spin-lift-2026-10-25"
+    ],
+    "session_id": "1015",
+    "state": "active",
+    "created_at": "2026-10-25T19:33:04.543471+00:00",
+    "heartbeat_at": "2026-10-25T19:33:04.543482+00:00",
+    "expires_at": 1792958584.543485,
+    "history": [],
+    "evidence": []
+  },
+  "managed_base": "215e344e88114a74b99c8e5f6fad0faf311eee87",
+  "dependency_merge": "95b55fbb8d5efc62c81a9f35ec93e05341f1917e",
+  "proof_base": "32b601ec77f2ef742aaae48aaeea46e06a50093b",
+  "merge_reason": "Explicitly authorized join of reviewed quaternion action/surjectivity and separately reviewed native SU topology/actual Spin covering; no source conflict resolution or predecessor edits.",
+  "private_cache_seed": "/home/mischa/.codex/worktrees/special-unitary-quaternion-surjective/PhysProof/.lake",
+  "private_cache_method": "cp -a --reflink=always; writable directory, distinct artifact inode"
+}
