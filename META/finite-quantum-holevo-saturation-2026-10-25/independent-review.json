@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/triage_other/quantum_entropy_support_audit",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+  "source_sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+  "source_lines": 721,
+  "decision": "PASS; no substantive mathematical or scope findings.",
+  "evidence_grade": "Independent read-only full source/math review and static guard inventory; no edits, builds, kernel replay, integration or publication.",
+  "findings": [
+    "Correct singular support inclusion ker(diag q) <= ker G earned before relative entropy.",
+    "Actual cq and Gram/mean marginals via distinct normalized purifications; upstream pure-partial entropy equality uses AB/BA nonzero charpoly roots, not admitted mixing identity.",
+    "Basis-independent off-label HS block mass earns active support orthogonality; zero priors are handled before cancellation and eigenvalues are never divided.",
+    "Actual partial traces and correctly oriented relabel connect fragment ensembles to global cq marginals.",
+    "SBS retains full conditional correlation; approximation remains sqrt(C) in natural logs with half trace norm.",
+    "All positive, singular, inactive, noncommuting, identical, constant-prior, entangled-inactive and parity controls have the asserted meaning."
+  ],
+  "static_inventory": {
+    "local_declarations": 53,
+    "guards": 56,
+    "prints": 16,
+    "direct_axiom_sorry_admit_tokens": 0
+  }
+}

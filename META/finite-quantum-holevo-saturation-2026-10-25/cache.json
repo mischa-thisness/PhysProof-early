@@ -1,0 +1,33 @@
+{
+  "exact_base": "71a9f98e71f5063873c1607ab201412356ed8eec",
+  "donor": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-quantum-approximation-2026-10-25",
+  "method": "cp -a --reflink=always into private writable .lake; no donor mutation; source/config hashes compared before reuse and after final validation.",
+  "source_file_count": 2289,
+  "all_baseline_hashes_rechecked": true,
+  "baseline_manifest": "/home/mischa/.codex/task-artifacts/finite-quantum-holevo-saturation-2026-10-25/baseline-source-config.json",
+  "baseline_manifest_sha256": "82fd1de17d59049b21ce36db6cf481ac40d3efa2f337a63950b839b1aafc4e29",
+  "configs": {
+    "lean-toolchain": {
+      "worker": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "donor": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    "lake-manifest.json": {
+      "worker": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "donor": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    "lakefile.toml": {
+      "worker": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "donor": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    "scripts/lake-build.sh": {
+      "worker": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "donor": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "inode_control": {
+    "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.olean",
+    "worker_inode": 218278712,
+    "donor_inode": 217765803
+  },
+  "independent_clean_replay": false
+}
