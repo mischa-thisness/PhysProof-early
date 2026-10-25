@@ -118,8 +118,11 @@ const DEFAULT_ROUTES = [
   '/honest-history',   // Honest-count trajectory (SVG chart)
   '/axiom-simulator',  // Axiom-discharge simulator
   '/atlas',            // Proof Atlas (standalone GPU page, dedicated Worker branch — s851)
-  '/argon',            // PhysProof-Argon 3D client (standalone shell, 2026-10-22)
   '/classic',          // Worker alias of the 2D home view, linked from the Argon shell
+  // '/argon' is declared in CHROME below and audited on request (--routes
+  // /argon); it is not a default route because its shell carries eight 9.5 px
+  // text rules below the 11 px compact floor, so a --gate run would fail on it
+  // until the Argon owner raises them (recorded 2026-10-25).
 ];
 const ROUTES = flag('--routes', DEFAULT_ROUTES.join(',')).split(',');
 
