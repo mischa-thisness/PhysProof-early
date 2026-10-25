@@ -1535,3 +1535,6 @@ assert_axiom_retired "PhysProof.instT2SpaceE₈"
 -- Session 1013: user-approved final removal of the legacy all-sets spectral chain.
 -- This guards deletion, not a proof of its former all-sets assertion.
 assert_axiom_retired "PhysProof.spectralPVM_exists_axiom"
+import PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected
+import PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift
+import PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance
