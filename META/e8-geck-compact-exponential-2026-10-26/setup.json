@@ -1,0 +1,41 @@
+{
+  "task": "e8-geck-compact-exponential-2026-10-26",
+  "assigned_session": 1025,
+  "base": "ba5ee5ebb7b87e593396a070db8ba5154c4b423f",
+  "base_reason": "Exact independently reviewed and signed compact derivation predecessor",
+  "owner": "Codex E8 compact exponential worker",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-exponential-2026-10-26",
+  "scope": [
+    "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+    "META/e8-geck-compact-exponential-2026-10-26"
+  ],
+  "ordinary_worktree_authorized": true,
+  "claim_acquired_before_source_writes": true,
+  "cpus": [
+    20,
+    21
+  ],
+  "threads": 2,
+  "LAKE_NO_EMIT": "1",
+  "baseline_files": 2475,
+  "cache_plan": "Private reflink copy from submitted derivation worktree; no symlink",
+  "scope_limits": [
+    "No manifold tangent identification",
+    "No all-Aut connectedness or group simplicity",
+    "No original carrier or axiom changes"
+  ],
+  "cache_verified": {
+    "private_lake": true,
+    "representative": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.olean",
+    "source_inode": 222488592,
+    "private_inode": 222820316
+  },
+  "fresh_seats_observation": {
+    "command": "python3 scripts/seats.py --fetch --live",
+    "observed_at": "2026-10-25T18:21:10-06:00",
+    "origin_main": "1802cca0208890c4ad582a1f5a38a8a236cba0ea",
+    "named_integrator": "root with canonical loop",
+    "primary_dirty_entries": 61,
+    "interpretation": "Observed only; no ownership or cleanup inferred."
+  }
+}
