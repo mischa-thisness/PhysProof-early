@@ -1,45 +1,1594 @@
-⚠ [1005/1194] Ran qiclean:extraDep
-warning: building from source; failed to fetch GitHub release (run with '-v' for details)
-✔ [3252/3326] Built TNLean.Lattice.FiniteDomain (3.5s)
-✔ [3255/3341] Built TNLean.Algebra.ListProduct (3.4s)
-✔ [3260/3343] Built QICLean.Algebra.MatrixIsometryEntries (3.8s)
-✔ [3261/3348] Built TNLean.Circuit.Geometry (4.5s)
-✔ [3262/3360] Built QICLean.Analysis.PhaseError (5.2s)
-✔ [3263/3360] Built QICLean.Algebra.TraceReindex (5.0s)
-✔ [3265/3361] Built QICLean.Algebra.MatrixKroneckerEmbed (5.5s)
-✔ [3266/3361] Built QICLean.Analysis.FloorKKT (6.0s)
-✔ [3278/3382] Built QICLean.Analysis.ProbabilityEntropy (7.7s)
-✔ [3281/3390] Built QICLean.Algebra.FinSum (8.1s)
-✔ [3282/3390] Built QICLean.Algebra.MatrixUnitaryBetween (8.1s)
-✔ [3535/3649] Built QICLean.Analysis.TraceCFC (8.0s)
-✔ [3566/3679] Built QICLean.Algebra.KroneckerFactorPositivity (9.7s)
-✔ [3568/3679] Built QICLean.Analysis.SuperoperatorResolvent (10s)
-✔ [3569/3682] Built QICLean.Channel.WeylTwirl (10s)
-✔ [3570/3682] Built QICLean.Analysis.TraceHolder (12s)
-✔ [3571/3701] Built QICLean.Entropy.OrderedEntropyAlgebra (7.3s)
-✔ [3577/3701] Built QICLean.Analysis.StripQuadratic (12s)
-✔ [3578/3701] Built QICLean.Channel.Basic (12s)
-✔ [3579/3702] Built QICLean.Analysis.SchattenNorm (14s)
-✔ [3580/3702] Built QICLean.Analysis.SurprisalMoment (14s)
-✔ [3581/3706] Built QICLean.Analysis.CfcLogAdditive (11s)
-✔ [3582/3708] Built QICLean.Algebra.MatrixAux (15s)
-✔ [3583/3708] Built QICLean.Channel.PartialTrace (12s)
-⚠ [3584/3708] Built QICLean.Analysis.KernelCompletion (10s)
+⚠ [3292/3360] Replayed QICLean.Analysis.KernelCompletion
 warning: QICLean/Analysis/KernelCompletion.lean:91:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-✔ [3585/3709] Built QICLean.Channel.SchmidtRank (12s)
-✔ [3586/3709] Built QICLean.Analysis.LiebScalarIntegral (13s)
-✔ [3587/3709] Built QICLean.Analysis.GlobalGap (12s)
-✔ [3588/3709] Built QICLean.Algebra.MatrixReindexUnitary (10s)
-✔ [3589/3709] Built TNLean.PEPS.AreaLaw.Geometry.Templates (6.6s)
-✔ [3590/3709] Built TNLean.Algebra.FinKronecker (9.7s)
-✔ [3591/3710] Built QICLean.Entropy.ConditionalMovement.SpectralPowers (11s)
-✔ [3592/3713] Built QICLean.Analysis.SpectralQuadraticForm (10s)
-✔ [3593/3713] Built QICLean.Analysis.CommutingHermitian (19s)
-✔ [3594/3713] Built QICLean.Entropy.ConditionalMovement.OptimizerStability (10s)
-✔ [3595/3713] Built QICLean.Entropy.ConditionalMovement.LogMoments (14s)
-✔ [3596/3713] Built TNLean.PEPS.AreaLaw.Scan.PhysicalPartition (5.2s)
-✔ [3597/3720] Built QICLean.Analysis.LogClipping (22s)
-✔ [3598/3720] Built QICLean.Analysis.LiebIntegrandConcave (11s)
-✔ [3600/3729] Built QICLean.Analysis.TypicalSet (8.4s)
+✔ [3600/3732] Built TNLean.PEPS.AreaLaw.Geometry.Exponents (7.6s)
+✔ [3601/3732] Built TNLean.PEPS.AreaLaw.Scan.AmbientDepth (7.9s)
+✔ [3602/3732] Built TNLean.PEPS.AreaLaw.Geometry.CellCounting (7.9s)
+✔ [3603/3734] Built TNLean.Algebra.ExplicitThresholds (10s)
+✔ [3604/3736] Built TNLean.Circuit.ProductVector (11s)
+✔ [3605/3736] Built QICLean.Channel.Schwarz.DiagonalJensen (11s)
+✔ [3606/3736] Built TNLean.Algebra.KroneckerLeastEigenvalue (11s)
+✔ [3607/3736] Built TNLean.PEPS.AreaLaw.Geometry.TemplateRows (12s)
+✔ [3608/3737] Built QICLean.Algebra.L2OpNormReindex (14s)
+✔ [3609/3740] Built QICLean.Channel.ComplementaryWeylTwirl (15s)
+✔ [3610/3741] Built QICLean.Channel.FiniteProduct (15s)
+✔ [3611/3741] Built TNLean.PEPS.AreaLaw.Scan.CompactCollarCounting (7.1s)
+✔ [3612/3741] Built QICLean.Analysis.PositiveGapUniqueness (16s)
+✔ [3613/3746] Built QICLean.Analysis.Entropy (16s)
+✔ [3614/3746] Built QICLean.Analysis.WeightedPureStateTraceNorm (16s)
+✔ [3615/3746] Built QICLean.Entropy.ModularExpectation (17s)
+✔ [3616/3746] Built QICLean.Algebra.HermitianHelpers (18s)
+✔ [3617/3746] Built QICLean.Analysis.TraceNormAbs (18s)
+✔ [3619/3746] Built QICLean.Algebra.OrthogonalProjection (18s)
+✔ [3620/3746] Built QICLean.Algebra.MatrixTracePairing (10s)
+✔ [3621/3746] Built QICLean.Entropy.ConditionalMovement.ThreeLines (18s)
+✔ [3622/3752] Built TNLean.Algebra.MatrixHermitianSum (8.6s)
+✔ [3625/3752] Built TNLean.PEPS.AreaLaw.Geometry.TemplatePolygons (19s)
+✔ [3626/3765] Built TNLean.PEPS.AreaLaw.Amplification.RadiusScales (10s)
+✔ [3627/3765] Built TNLean.PEPS.AreaLaw.GraphInteractionBudget (5.7s)
+✔ [3652/3797] Built QICLean.Channel.KrausRepresentation (13s)
+✔ [3655/3799] Built TNLean.PEPS.AreaLaw.Geometry.AmbientBoundary (8.7s)
+✔ [3656/3801] Built QICLean.Analysis.HermitianUnitaryPath (11s)
+✔ [3657/3802] Built QICLean.Entropy.ConditionalMovement.MoveBounds (23s)
+✔ [3658/3806] Built TNLean.Algebra.GappedGroundState (8.9s)
+✔ [3659/3806] Built TNLean.PEPS.AreaLaw.GraphLatticeDistance (6.1s)
+✔ [3660/3806] Built TNLean.Circuit.LocalCircuit (14s)
+✔ [3661/3806] Built QICLean.Analysis.MatrixFramePerturbation (10s)
+✔ [3662/3806] Built QICLean.Entropy.VonNeumann (9.2s)
+✔ [3663/3806] Built QICLean.Entropy.MutualInformationBasic (9.7s)
+✔ [3664/3806] Built QICLean.Analysis.SqrtHolder (11s)
+✔ [3665/3810] Built QICLean.Entropy.TripartiteTrace (9.0s)
+✔ [3666/3811] Built TNLean.PEPS.AreaLaw.Scan.FillCoverage (4.0s)
+✔ [3667/3813] Built QICLean.Analysis.OperatorConvexity (15s)
+✔ [3668/3817] Built TNLean.Circuit.LiebRobinson.Volterra (9.7s)
+⚠ [3669/3819] Built QICLean.Entropy.ConditionalMovement.LogCompression (29s)
+warning: QICLean/Entropy/ConditionalMovement/LogCompression.lean:95:0: `compression_mono` does not use the following hypothesis in its type:
+  • [Fintype n] (#4)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/LogCompression.lean:281:0: `sqrt_posDef` does not use the following hypothesis in its type outside of proofs:
+  • [DecidableEq m] (#3) (used in type, but only in a proof)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/LogCompression.lean:284:0: `sqrt_square` does not use the following hypothesis in its type outside of proofs:
+  • [DecidableEq m] (#3) (used in type, but only in a proof)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/LogCompression.lean:296:0: `eq_of_vec_pairing` does not use the following hypothesis in its type:
+  • [DecidableEq m] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [3670/3819] Built TNLean.PEPS.AreaLaw.Scan.ChargeSlots (7.5s)
+✔ [3671/3819] Built QICLean.Entropy.SchmidtTilt (12s)
+✔ [3672/3819] Built QICLean.Algebra.PosSemidefSupport (12s)
+✔ [3673/3827] Built TNLean.PEPS.AreaLaw.Scan.SupportLocalization (6.7s)
+✔ [3674/3827] Built TNLean.PEPS.AreaLaw.GraphLatticeDiamond (7.1s)
+✔ [3675/3828] Built TNLean.PEPS.AreaLaw.Scan.HistoryWeights (10s)
+✔ [3676/3828] Built QICLean.Analysis.TraceNormContractivity (16s)
+✔ [3677/3828] Built TNLean.PEPS.AreaLaw.TruncationSeries (13s)
+✔ [3678/3828] Built TNLean.PEPS.AreaLaw.Geometry.TemplateRowBounds (15s)
+✔ [3679/3833] Built TNLean.PEPS.AreaLaw.TruncationRadius (14s)
+✔ [3680/3833] Built QICLean.Analysis.NeumannInverse (8.3s)
+✔ [3681/3833] Built QICLean.Channel.TensorMap (7.8s)
+✔ [3682/3839] Built TNLean.PEPS.AreaLaw.Scan.BandMargins (6.4s)
+✔ [3683/3839] Built QICLean.Analysis.PosSemidefCommute (9.9s)
+✔ [3686/3839] Built TNLean.Circuit.SiteEmbedding (12s)
+✔ [3688/3843] Built TNLean.Circuit.SupportedMatrixElements (13s)
+✔ [3691/3844] Built TNLean.PEPS.AreaLaw.GraphInteractionDiamondCounting (7.1s)
+✔ [3692/3858] Built QICLean.Analysis.KleinInequality (23s)
+✔ [3693/3858] Built TNLean.PEPS.AreaLaw.Scan.ActualHistory (7.3s)
+✔ [3706/3880] Built TNLean.Circuit.LiebRobinson.CommutatorRecursion (17s)
+⚠ [3708/3881] Built QICLean.Entropy.ConditionalMovement.PartialTrace (13s)
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:55:0: `ptrR_posSemidef` does not use the following hypotheses in its type:
+  • [DecidableEq m] (#5)
+  • [DecidableEq n] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:55:0: `ptrR_posSemidef` does not use the following hypothesis in its type:
+  • [Fintype m] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:60:0: `ptrR_posDef` does not use the following hypotheses in its type:
+  • [DecidableEq m] (#5)
+  • [DecidableEq n] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:60:0: `ptrR_posDef` does not use the following hypothesis in its type:
+  • [Fintype m] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:72:2: `simp [tensorLeftHom, Matrix.trace, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, ptrR, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:74:2: `exact Finset.sum_congr rfl fun x _ => Finset.sum_comm`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 72!
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:78:2: `simp [tensorRightHom, Matrix.trace, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, ptrL, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:80:2: `rw [Finset.sum_comm]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 78!
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:78:2: `simp [tensorRightHom, Matrix.trace, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, ptrL, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:81:2: `apply Finset.sum_congr rfl`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 78!
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:78:2: `simp [tensorRightHom, Matrix.trace, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, ptrL, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:82:2: `intro i hi`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 78!
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:78:2: `simp [tensorRightHom, Matrix.trace, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, ptrL, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:83:2: `exact Finset.sum_comm`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 78!
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:192:0: `ptrL_posSemidef` does not use the following hypotheses in its type:
+  • [DecidableEq m] (#5)
+  • [DecidableEq n] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:192:0: `ptrL_posSemidef` does not use the following hypothesis in its type:
+  • [Fintype n] (#4)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:197:0: `ptrL_posDef` does not use the following hypotheses in its type:
+  • [DecidableEq m] (#5)
+  • [DecidableEq n] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/PartialTrace.lean:197:0: `ptrL_posDef` does not use the following hypothesis in its type:
+  • [Fintype n] (#4)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+✔ [3709/3883] Built QICLean.Channel.Schwarz.Basic (13s)
+✔ [3710/3895] Built QICLean.Algebra.MatrixSpectralDecomp (15s)
+✔ [3712/3900] Built QICLean.Analysis.CfcConjugation (14s)
+✔ [3713/3900] Built QICLean.Analysis.KyFanNorm (14s)
+✔ [3714/3900] Built QICLean.Analysis.SpectralFilter.Profile (24s)
+✔ [3715/3900] Built TNLean.PEPS.AreaLaw.Geometry.TemplateLayers (11s)
+✔ [3716/3900] Built QICLean.Analysis.GammaRatio (9.5s)
+✔ [3717/3900] Built TNLean.Lattice.ProductGroundState (22s)
+✔ [3718/3900] Built QICLean.Channel.MaximallyEntangled (10s)
+✔ [3719/3900] Built QICLean.Analysis.RectangleSimplePoles (11s)
+✔ [3720/3900] Built QICLean.Analysis.OrthogonalResolution (10s)
+✔ [3721/3900] Built QICLean.Representation.PartitionCount (6.3s)
+✔ [3722/3900] Built TNLean.Lattice.LocalHamiltonian (10s)
+✔ [3723/3900] Built QICLean.Algebra.MatrixOperatorSpace (15s)
+✔ [3724/3900] Built TNLean.PEPS.AreaLaw.Scan.GoodSampling (7.5s)
+✔ [3725/3900] Built QICLean.Entropy.GapSurprisal (17s)
+✔ [3726/3900] Built QICLean.Representation.PermutationRepresentation (8.3s)
+✔ [3727/3900] Built QICLean.Analysis.SinhRatioDensity (14s)
+✔ [3728/3904] Built QICLean.Analysis.UnitaryHaar (7.0s)
+✔ [3729/3905] Built TNLean.PEPS.AreaLaw.Geometry.TemplateBoundary (5.4s)
+✔ [3730/3907] Built QICLean.Channel.Schwarz.KadisonSchwarz (10s)
+✔ [3731/3908] Built QICLean.Entropy.ConditionalMovement.StrongSubadditivity (10s)
+✔ [3732/3908] Built QICLean.Analysis.EntropyReindex (8.4s)
+✔ [3733/3911] Built QICLean.Channel.Schwarz.OperatorJensenIntegrands (55s)
+✔ [3734/3911] Built TNLean.PEPS.AreaLaw.Scan.ExpectedMoveCost (6.3s)
+✔ [3735/3914] Built TNLean.Circuit.LiebRobinson.ComponentLocality (13s)
+✔ [3736/3917] Built TNLean.Lattice.RegionalEntropy (8.0s)
+✔ [3737/3917] Built QICLean.Analysis.TraceDistance (11s)
+✔ [3738/3917] Built QICLean.Channel.Schwarz.RelativeEntropyUnitaryInvariance (13s)
+✔ [3739/3917] Built QICLean.Analysis.SpectralFilter.Cutoff (11s)
+✔ [3740/3917] Built QICLean.Analysis.OrthogonalResolutionCfc (11s)
+✔ [3741/3917] Built TNLean.PEPS.AreaLaw.Scan.AssignedLead (7.8s)
+✔ [3742/3921] Built TNLean.PEPS.AreaLaw.Scan.ChargePathCounting (6.0s)
+✔ [3827/4020] Built TNLean.PEPS.AreaLaw.Scan.TimedChargePaths (7.4s)
+✔ [3885/4081] Built QICLean.Channel.Schwarz.PositiveMapProperties (12s)
+✔ [3886/4081] Built QICLean.Representation.IrrepLabels (11s)
+✔ [3931/4130] Built TNLean.PEPS.AreaLaw.Geometry.TemplateCutBoundary (8.9s)
+✔ [4036/4279] Built QICLean.Entropy.MarginalTails (12s)
+✔ [4037/4279] Built QICLean.Channel.ChoiRectangular (14s)
+✔ [4165/4359] Built QICLean.Analysis.CfcKronecker (17s)
+✔ [4237/4457] Built QICLean.Channel.MaximalOverlap (16s)
+✔ [5685/5918] Built QICLean.Representation.HookFormula (25s)
+✔ [6458/6673] Built TNLean.PEPS.AreaLaw.Scan.ChargeAncestry (7.3s)
+✔ [6509/6709] Built QICLean.Analysis.LiebOperatorIntegral (21s)
+✔ [6593/6801] Built TNLean.PEPS.AreaLaw.Scan.ChargeBinomialBound (8.3s)
+✔ [7060/7270] Built TNLean.PEPS.AreaLaw.Scan.SelectedChainProbability (13s)
+✔ [7109/7310] Built QICLean.Analysis.SinhRatioFourier (18s)
+⚠ [7370/7565] Built QICLean.Entropy.ConditionalMovement.EntropyBounds (14s)
+warning: QICLean/Entropy/ConditionalMovement/EntropyBounds.lean:39:0: `block_posSemidef` does not use the following hypotheses in its type:
+  • [DecidableEq m] (#5)
+  • [DecidableEq n] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/EntropyBounds.lean:39:0: `block_posSemidef` does not use the following hypotheses in its type:
+  • [Fintype m] (#3)
+  • [Fintype n] (#4)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/EntropyBounds.lean:135:0: `trace_mul_mono_right` does not use the following hypothesis in its type:
+  • [DecidableEq n] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [7838/8052] Built QICLean.Entropy.ConditionalMovement.Interpolation (70s)
+✔ [8131/8325] Built QICLean.Analysis.PureStateTraceDistance (13s)
+✔ [8324/8511] Built QICLean.Representation.LabelProjectors (9.0s)
+✔ [8417/8596] Built QICLean.Analysis.SpectralFilter.Kernel (12s)
+✔ [8555/8734] Built TNLean.PEPS.AreaLaw.TheoremStatements (13s)
+✔ [9113/9276] Built TNLean.PEPS.AreaLaw.Scan.AncestryGeometry (7.2s)
+✔ [9114/9276] Built QICLean.Channel.Schwarz.RelativeEntropyAncillaAdditivity (12s)
+✔ [9115/9278] Built QICLean.Channel.ChoiJamiolkowski (13s)
+✔ [9117/9279] Built QICLean.Entropy.FilterMoment (14s)
+✔ [9118/9285] Built TNLean.PEPS.AreaLaw.Scan.BandNesting (7.9s)
+✔ [9119/9285] Built TNLean.PEPS.AreaLaw.Scan.AncestryLead (15s)
+✔ [9120/9285] Built QICLean.Entropy.ConditionalMovement.PureEntropy (13s)
+✔ [9121/9285] Built QICLean.Representation.TensorPowerAction (13s)
+✔ [9122/9285] Built QICLean.Representation.IsotypicDimension (13s)
+✔ [9123/9285] Built QICLean.Algebra.MatrixIsometryKronecker (8.7s)
+✔ [9124/9285] Built QICLean.Entropy.TypicalSpectrum (10s)
+✔ [9125/9287] Built QICLean.Representation.HookRecursion (21s)
+✔ [9126/9287] Built QICLean.Analysis.TypicalTailScales (11s)
+✔ [9127/9294] Built QICLean.Channel.Schwarz.OperatorJensenAux (32s)
+✔ [9128/9294] Built QICLean.Entropy.ConditionalMovement.NormalizedRows (16s)
+✔ [9129/9294] Built QICLean.Entropy.SupportedMarginalTails (25s)
+✔ [9130/9296] Built QICLean.Analysis.SinhRatioShift (18s)
+✔ [9131/9296] Built TNLean.PEPS.AreaLaw.Scan.AncestryCover (6.9s)
+✔ [9132/9296] Built TNLean.PEPS.AreaLaw.Scan.PhysicalChargeAncestry (6.5s)
+✔ [9133/9325] Built QICLean.Analysis.SpectralFilter.Decay (17s)
+✔ [9134/9325] Built TNLean.PEPS.AreaLaw.EdgeBoundaryCalculus (15s)
+✔ [9135/9326] Built QICLean.Analysis.LiebOperatorConcave (24s)
+✔ [9136/9326] Built QICLean.Analysis.MatrixSqrt (29s)
+✔ [9137/9329] Built QICLean.Algebra.OperatorBlock (5.3s)
+✔ [9138/9329] Built TNLean.Circuit.LiebRobinson.GraphPropagation (37s)
+✔ [9139/9329] Built TNLean.PEPS.AreaLaw.Scan.SplitIntervals (22s)
+✔ [9140/9329] Built QICLean.Representation.TrivialLabel (13s)
+✔ [9141/9329] Built QICLean.Representation.SchurLabelCommutation (13s)
+✔ [9142/9329] Built TNLean.PEPS.AreaLaw.Scan.BadHistoryProbability (10s)
+⚠ [9143/9329] Built QICLean.Entropy.ConditionalMovement.EntropyContinuity (18s)
+warning: QICLean/Entropy/ConditionalMovement/EntropyContinuity.lean:39:0: `posSemidef_zero_of_trace_re_zero` does not use the following hypothesis in its type:
+  • [DecidableEq n] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9144/9329] Built QICLean.Representation.JointIsotypic (16s)
+✔ [9145/9333] Built QICLean.Analysis.GapPerturbation (32s)
+✔ [9146/9333] Built QICLean.Entropy.ConditionalMovement.EntropyHolder (16s)
+✔ [9147/9333] Built QICLean.Representation.IrrepLabelCount (18s)
+✔ [9148/9333] Built QICLean.Analysis.ProjectionCompressionCfc (15s)
+✔ [9149/9333] Built QICLean.Analysis.SpectralFilter.Inversion (15s)
+✔ [9150/9336] Built QICLean.Representation.CommutantDimension (20s)
+✔ [9151/9336] Built QICLean.Channel.Schwarz.AbstractMultiplicativeDomain (17s)
+✔ [9152/9336] Built QICLean.Analysis.SupportCompression (18s)
+✔ [9153/9345] Built QICLean.Algebra.OperatorSchmidt (10s)
+✔ [9154/9355] Built QICLean.Analysis.OperatorMean.MatrixPowers (17s)
+✔ [9155/9359] Built QICLean.Entropy.LocalLift (23s)
+✔ [9156/9362] Built TNLean.PEPS.AreaLaw.BufferedRectangles (24s)
+✔ [9157/9369] Built TNLean.PEPS.AreaLaw.Scan.PrefixComparison (9.1s)
+✔ [9158/9370] Built QICLean.Algebra.MatrixGramUnitary (30s)
+✔ [9159/9370] Built TNLean.PEPS.AreaLaw.Scan.BadHistoryUnion (9.4s)
+✔ [9160/9375] Built QICLean.Analysis.EntropyDecomposition (16s)
+✔ [9161/9375] Built QICLean.Analysis.MarginalSupport (14s)
+✔ [9162/9376] Built QICLean.Representation.ReplicaWeight (52s)
+✔ [9163/9376] Built QICLean.Analysis.ResolventFunctionalCalculus (25s)
+✔ [9164/9377] Built QICLean.Representation.CentralLabelFunction (11s)
+✔ [9165/9379] Built QICLean.Analysis.SpectralFilter.MatrixFilter (14s)
+✔ [9166/9379] Built QICLean.Representation.Branching (15s)
+✔ [9167/9382] Built QICLean.Channel.KrausCPTP (21s)
+✔ [9168/9382] Built QICLean.Entropy.ConditionalMovement.SpectralPhase (15s)
+✔ [9169/9385] Built QICLean.Representation.GroupedCopies (18s)
+✔ [9170/9385] Built TNLean.PEPS.AreaLaw.Scan.PrefixBoundary (10s)
+✔ [9171/9385] Built QICLean.Analysis.LiebConcavity (31s)
+⚠ [9172/9386] Built QICLean.Entropy.ConditionalMovement.ConditionalCollision (18s)
+warning: QICLean/Entropy/ConditionalMovement/ConditionalCollision.lean:67:0: `collision_le` does not use the following hypotheses in its type:
+  • [DecidableEq X] (#7)
+  • [DecidableEq F] (#9)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/ConditionalCollision.lean:129:0: `density_pos` does not use the following hypotheses in its type:
+  • [Fintype X] (#4)
+  • [Fintype P] (#5)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/ConditionalCollision.lean:141:0: `conditional_spectral_mgf` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#9)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9173/9386] Built QICLean.Algebra.PerronFrobenius.RankOne (13s)
+✔ [9174/9386] Built QICLean.Analysis.ExcitationSubsetCounts (11s)
+✔ [9175/9386] Built QICLean.Analysis.ProjectionQuadraticBound (11s)
+✔ [9176/9386] Built QICLean.Entropy.TypicalDensity (11s)
+✔ [9177/9390] Built QICLean.Algebra.MatrixProductIntertwine (7.1s)
+✔ [9178/9390] Built QICLean.Analysis.OperatorMean.WeightedGeometricMean (15s)
+✔ [9179/9390] Built QICLean.Representation.SchurSurprisal (19s)
+✔ [9180/9402] Built QICLean.Representation.SchurWeylCommutant (17s)
+✔ [9181/9402] Built TNLean.PEPS.AreaLaw.Scan.OffsetDilution (69s)
+✔ [9182/9402] Built QICLean.Analysis.IsometricIntertwiningCommute (9.5s)
+✔ [9183/9402] Built QICLean.Analysis.EntropySubadditivity (15s)
+✔ [9184/9403] Built QICLean.Analysis.PolarUnitaryCorrection (17s)
+✔ [9185/9408] Built QICLean.Channel.MarginalSupportAbsorption (12s)
+✔ [9186/9408] Built QICLean.Entropy.FilterStationarity (20s)
+✔ [9187/9408] Built QICLean.Analysis.RootChannel (106s)
+✔ [9188/9409] Built QICLean.Algebra.DependentBlockDiagonal (8.4s)
+✔ [9189/9411] Built QICLean.Analysis.OperatorMean.RealPowerIntertwine (12s)
+✔ [9190/9411] Built QICLean.Algebra.ProjectionRangeIsometry (10s)
+✔ [9191/9411] Built TNLean.Circuit.SiteExpectation (16s)
+✔ [9192/9411] Built QICLean.Analysis.InvariantExponentialComparison (10s)
+✔ [9193/9411] Built QICLean.Analysis.PositiveProjectionCompression (18s)
+✔ [9194/9412] Built QICLean.Channel.Schwarz.AndoLieb (14s)
+⚠ [9195/9415] Built QICLean.Entropy.ConditionalMovement.ConditionalPhase (15s)
+warning: QICLean/Entropy/ConditionalMovement/ConditionalPhase.lean:107:0: `conditional_spectral_second_moment` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#9)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/ConditionalPhase.lean:202:0: `conditional_phase_continuity` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#9)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9196/9415] Built QICLean.Channel.Schwarz.TwoPositive (19s)
+⚠ [9197/9415] Built QICLean.Entropy.ConditionalMovement.FilterEntropy (16s)
+warning: QICLean/Entropy/ConditionalMovement/FilterEntropy.lean:177:0: `one_filter_entropy_bound` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#9)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9198/9415] Built QICLean.Analysis.ProjectionCfcUpperBound (13s)
+✔ [9199/9415] Built QICLean.Representation.ReplicaMeanIdentityExtension (13s)
+✔ [9200/9415] Built TNLean.PEPS.AreaLaw.Scan.HistoryPrefixes (12s)
+✔ [9201/9418] Built QICLean.Representation.MergeDimensions (19s)
+✔ [9202/9418] Built QICLean.Analysis.MatrixTraceInequalities (16s)
+✔ [9203/9420] Built QICLean.Entropy.ConditionalMovement.RenyiSlack (21s)
+✔ [9204/9420] Built QICLean.Analysis.TraceNormVariational (13s)
+✔ [9205/9420] Built QICLean.Representation.BadCopyLabelDimension (13s)
+✔ [9206/9420] Built QICLean.Analysis.OperatorMean.FiniteTree (18s)
+✔ [9207/9420] Built QICLean.Representation.HighestWeight (17s)
+✔ [9208/9420] Built QICLean.Representation.GroupedLabelEntropy (15s)
+✔ [9209/9420] Built QICLean.Entropy.ProductMarginals (14s)
+✔ [9210/9420] Built TNLean.PEPS.AreaLaw.Scan.BadHistoryTimeUnion (7.5s)
+✔ [9211/9420] Built QICLean.Analysis.CommutingExponentialOrder (11s)
+✔ [9212/9420] Built QICLean.Representation.ReplicaSiteOp (16s)
+✔ [9213/9423] Built QICLean.Analysis.TraceMulBound (14s)
+✔ [9214/9424] Built QICLean.Analysis.ShiftedDensityPowers (9.9s)
+✔ [9215/9424] Built QICLean.Analysis.OperatorMean.GeometricMeanIntertwine (14s)
+✔ [9216/9424] Built QICLean.Channel.NPositiveIntegral (14s)
+✔ [9217/9424] Built QICLean.Analysis.SpectralFilter.PositiveReplacement (20s)
+✔ [9218/9424] Built QICLean.Analysis.RootFidelity (13s)
+✔ [9219/9424] Built QICLean.Analysis.KroneckerExponential (11s)
+✔ [9220/9431] Built QICLean.Channel.Schwarz.TwoVariable (18s)
+✔ [9221/9433] Built QICLean.Analysis.CfcLogListProduct (11s)
+✔ [9222/9434] Built QICLean.Analysis.GaussianFilter.Kernel (15s)
+✔ [9223/9441] Built QICLean.Representation.MergeExponential (17s)
+✔ [9224/9443] Built QICLean.Entropy.FilterClipping (27s)
+✔ [9225/9443] Built QICLean.Analysis.RectangularTraceNorm (17s)
+✔ [9226/9443] Built QICLean.Representation.GoodAuxiliaryLabelEntropy (10s)
+✔ [9227/9443] Built QICLean.Entropy.ConditionalMovement.PhaseContinuity (14s)
+✔ [9228/9445] Built QICLean.Representation.UnitaryCommutant (12s)
+✔ [9229/9446] Built QICLean.Analysis.OperatorMean.MeanTreeIntertwine (10s)
+✔ [9230/9447] Built QICLean.Representation.ColumnAntisymmetrizer (12s)
+✔ [9231/9447] Built TNLean.PEPS.AreaLaw.Scan.BadHistoryGeometricTail (10s)
+✔ [9232/9447] Built TNLean.Circuit.SiteExpectationOrder (26s)
+✔ [9233/9447] Built QICLean.Analysis.ShiftedDensityTruncation (13s)
+✔ [9234/9447] Built QICLean.Channel.Schwarz.RelativeEntropyConvexity (27s)
+✔ [9235/9447] Built QICLean.Representation.GroupAlgebraProductCoordinates (8.9s)
+✔ [9236/9447] Built QICLean.Algebra.PositiveSemidefiniteNormalization (11s)
+✔ [9237/9448] Built QICLean.Analysis.WeightedTraceExponential (10s)
+✔ [9238/9453] Built TNLean.PEPS.AreaLaw.Scan.BadChargeRatioBound (8.1s)
+✔ [9239/9456] Built QICLean.Analysis.OperatorMean.PowerDerivative (16s)
+✔ [9240/9456] Built QICLean.Analysis.GaussianFilter.MatrixIntegral (11s)
+✔ [9241/9459] Built QICLean.Channel.UhlmannIsometry (13s)
+✔ [9242/9463] Built QICLean.Analysis.RectangularTraceNormAlgebra (11s)
+✔ [9243/9463] Built QICLean.Analysis.InverseCompressionLowerPin (11s)
+✔ [9244/9463] Built QICLean.Representation.MergeMoment (30s)
+✔ [9245/9464] Built QICLean.Analysis.ReplicaComponentUniformRate (13s)
+✔ [9246/9464] Built QICLean.Representation.SchurWeylLabels (12s)
+✔ [9247/9467] Built TNLean.PEPS.AreaLaw.Scan.Defs (97s)
+✔ [9248/9467] Built QICLean.Representation.GoodAuxiliaryLabelCompression (14s)
+✔ [9249/9467] Built QICLean.Analysis.RootFidelityRelativeEntropy (17s)
+✔ [9250/9471] Built QICLean.Analysis.SpectralFilter.FilterLocality (20s)
+✔ [9251/9471] Built QICLean.Analysis.SpectralProjectionIntertwiner (11s)
+✔ [9252/9474] Built TNLean.PEPS.AreaLaw.Amplification.LocalRootChannels (13s)
+✔ [9253/9474] Built QICLean.Entropy.FilterOptimizer (16s)
+✔ [9254/9474] Built QICLean.Analysis.SpectralCutoffMass (9.0s)
+✔ [9255/9474] Built QICLean.Analysis.SurprisalProductMoment (7.4s)
+✔ [9256/9475] Built QICLean.Algebra.TensorPowerPartialTrace (8.8s)
+✔ [9257/9475] Built QICLean.Algebra.PiProductTrace (5.5s)
+✔ [9258/9479] Built QICLean.Analysis.GaussianFilter.Reindex (9.6s)
+✔ [9259/9483] Built QICLean.Analysis.SpectralExponentialDrop (16s)
+✔ [9260/9486] Built QICLean.Analysis.FiveMomentExponentialBound (6.4s)
+✔ [9261/9487] Built QICLean.Channel.Schwarz.RelativeEntropyDataProcessing (12s)
+✔ [9262/9490] Built QICLean.Analysis.OperatorMean.MeanDerivative (11s)
+✔ [9263/9490] Built QICLean.Analysis.IsometricDomainExtension (9.4s)
+✔ [9264/9492] Built QICLean.Entropy.IidSurprisal (11s)
+✔ [9265/9492] Built QICLean.Representation.ReplicaRatio (66s)
+✔ [9266/9492] Built QICLean.Analysis.WeightedTraceHolder (12s)
+✔ [9267/9492] Built QICLean.Representation.GoodAuxiliaryPairCompression (11s)
+✔ [9268/9493] Built QICLean.Analysis.IsometricLowerPin (13s)
+✔ [9269/9493] Built QICLean.Representation.SchurWeylLift (13s)
+✔ [9270/9494] Built QICLean.Representation.CompatiblePhysicalLabel (11s)
+✔ [9271/9497] Built QICLean.Entropy.PurificationSplitting (13s)
+✔ [9272/9497] Built QICLean.Analysis.FloorPin (11s)
+✔ [9273/9500] Built QICLean.Analysis.MeanTreeProjectionSectors (11s)
+✔ [9274/9502] Built QICLean.Entropy.FilterChain (13s)
+✔ [9275/9502] Built QICLean.Analysis.SupportLogJensen (10s)
+✔ [9276/9502] Built QICLean.Analysis.ProjectionCalculus (11s)
+✔ [9277/9502] Built QICLean.Analysis.MeanTreeLogFloorExp (10s)
+✔ [9278/9502] Built QICLean.Representation.ReplicaSymmetricSupport (10s)
+✔ [9279/9517] Built QICLean.Representation.PairMergeMoment (18s)
+✔ [9280/9521] Built QICLean.Analysis.RoughLowerCoefficient (7.1s)
+✔ [9281/9524] Built QICLean.Representation.UnitaryTwirl (31s)
+✔ [9282/9528] Built QICLean.Analysis.ReplicaDefect (15s)
+✔ [9283/9528] Built QICLean.Entropy.RegionUnion (16s)
+✔ [9284/9531] Built QICLean.Analysis.CompressedInverseFloor (11s)
+✔ [9285/9531] Built QICLean.Analysis.BellOverlapLogBound (10s)
+✔ [9286/9531] Built TNLean.Circuit.LiebRobinson.GraphLocalization (60s)
+✔ [9287/9531] Built QICLean.Analysis.OperatorMean.TreeDerivative (15s)
+✔ [9288/9531] Built QICLean.Entropy.IidSurprisalMomentExponential (16s)
+✔ [9289/9531] Built QICLean.Entropy.PureTensorPower (11s)
+✔ [9290/9531] Built QICLean.Analysis.IidTailThreshold (13s)
+✔ [9291/9531] Built QICLean.Representation.BranchingPieri (14s)
+✔ [9292/9531] Built QICLean.Representation.SchurLabelMoments (17s)
+✔ [9293/9531] Built QICLean.Analysis.BetaHalfLine (10s)
+✔ [9294/9531] Built QICLean.Analysis.InversePowerLogJensen (13s)
+✔ [9295/9531] Built QICLean.Representation.UniformBellLabel (13s)
+✔ [9296/9531] Built QICLean.Representation.PairMergeDeficit (12s)
+✔ [9297/9531] Built QICLean.Representation.SchurSectorMass (14s)
+✔ [9298/9539] Built QICLean.Representation.WeylRecursion (13s)
+✔ [9299/9539] Built QICLean.Representation.TensorPowerRpow (13s)
+✔ [9300/9539] Built QICLean.Analysis.ReplicaPermutationCovariance (12s)
+✔ [9301/9539] Built QICLean.Analysis.MeanTreeProjectionLogBound (14s)
+✔ [9302/9544] Built QICLean.Analysis.MeanTreeLogFloorDeficit (14s)
+✔ [9303/9553] Built QICLean.Channel.Schwarz.StrongSubadditivityPosDef (24s)
+✔ [9304/9553] Built QICLean.Representation.RegularTrace (14s)
+✔ [9305/9553] Built QICLean.Representation.CoherentResolution (15s)
+✔ [9306/9553] Built QICLean.Analysis.ReplicaExcitationDecomposition (11s)
+✔ [9307/9553] Built QICLean.Analysis.TraceCompression (12s)
+✔ [9308/9553] Built TNLean.Circuit.EntropySupport (12s)
+✔ [9309/9553] Built QICLean.Entropy.RegionSplit (10s)
+✔ [9310/9553] Built QICLean.Analysis.OperatorMean.LeafStates (10s)
+✔ [9311/9553] Built QICLean.Representation.HookDimension (11s)
+✔ [9312/9568] Built QICLean.Entropy.SchmidtPinning (14s)
+✔ [9313/9568] Built QICLean.Representation.PhysicalMergeHolder (26s)
+✔ [9314/9568] Built QICLean.Analysis.ResolventDefect (10s)
+✔ [9315/9574] Built QICLean.Entropy.MarginalPhaseSetup (10s)
+✔ [9316/9579] Built QICLean.Analysis.NormalizedInversePowerLogBound (12s)
+✔ [9317/9585] Built TNLean.PEPS.AreaLaw.GraphPropagation (15s)
+✔ [9318/9585] Built QICLean.Representation.Alternant (12s)
+✔ [9319/9586] Built QICLean.Entropy.StrongSubadditivity (11s)
+✔ [9320/9589] Built QICLean.Analysis.MeanTreeProjectionMassBound (13s)
+⚠ [9321/9589] Built QICLean.Algebra.PartialTraceDomination (14s)
+warning: QICLean/Algebra/PartialTraceDomination.lean:63:0: `PosSemidef.le_card_smul_one_kronecker_partialTraceLeft` does not use the following hypothesis in its type:
+  • [DecidableEq Y] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Algebra/PartialTraceDomination.lean:63:0: `PosSemidef.le_card_smul_one_kronecker_partialTraceLeft` does not use the following hypothesis in its type:
+  • [Fintype Y] (#5)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+✔ [9322/9592] Built QICLean.Representation.HusimiIdentity (11s)
+✔ [9323/9592] Built TNLean.PEPS.AreaLaw.PositiveConstraints (18s)
+✔ [9324/9592] Built QICLean.Representation.SchurLabelMomentBounds (16s)
+✔ [9325/9593] Built QICLean.Analysis.ReplicaExcitationSymmetry (11s)
+✔ [9326/9593] Built QICLean.Analysis.ResolventMellin (16s)
+✔ [9327/9597] Built QICLean.Entropy.UnnormalizedStrongSubadditivity (17s)
+✔ [9328/9597] Built QICLean.Representation.HighLabelWindow (19s)
+⚠ [9329/9597] Built QICLean.Analysis.SpectralKronecker (10s)
+warning: QICLean/Analysis/SpectralKronecker.lean:115:0: `ext_star_dotProduct_mulVec` does not use the following hypotheses in its type:
+  • [DecidableEq n] (#4)
+  • [DecidableEq m] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Analysis/SpectralKronecker.lean:122:0: `ext_star_vec_dotProduct_mulVec_vec` does not use the following hypotheses in its type:
+  • [DecidableEq l] (#4)
+  • [DecidableEq k] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9330/9597] Built QICLean.Analysis.LogarithmicEnvelope (11s)
+✔ [9331/9597] Built QICLean.Analysis.ReplicaExcitationCompression (16s)
+✔ [9332/9597] Built QICLean.Analysis.EntropyContinuity (12s)
+✔ [9333/9597] Built TNLean.Lattice.MarginalTails (13s)
+✔ [9334/9597] Built QICLean.Analysis.ReplicaGoodCopyFactorization (15s)
+✔ [9335/9597] Built QICLean.Representation.Casimir (14s)
+✔ [9336/9597] Built QICLean.Entropy.Bipartite (10s)
+✔ [9337/9597] Built TNLean.PEPS.AreaLaw.Scan.RadiusAsymptotics (8.0s)
+✔ [9338/9597] Built TNLean.PEPS.AreaLaw.Scan.BadHistoryPowerBound (11s)
+✔ [9339/9597] Built QICLean.Entropy.IidSchurSignedMoments (10s)
+✔ [9340/9598] Built QICLean.Analysis.MeanTreeMultibandLowerNorm (13s)
+✔ [9341/9598] Built QICLean.Representation.SplitCopies (15s)
+✔ [9342/9600] Built QICLean.Representation.InjectionAverage (13s)
+✔ [9343/9600] Built QICLean.Representation.CoherentMeasure (13s)
+✔ [9344/9600] Built QICLean.Analysis.OperatorMean.BlockDiagonal (31s)
+✔ [9345/9600] Built QICLean.Analysis.ReplicaMarginalSymmetry (9.0s)
+✔ [9346/9600] Built TNLean.PEPS.AreaLaw.QuasilocalRoots (13s)
+✔ [9347/9604] Built QICLean.Representation.ReplicaGammaIntegral (19s)
+✔ [9348/9604] Built QICLean.Analysis.SpectralFunUnique (10s)
+✔ [9349/9604] Built QICLean.Analysis.ResolventDefectIntegral (12s)
+✔ [9350/9604] Built TNLean.PEPS.AreaLaw.Scan.PrefixFiniteFamily (5.3s)
+✔ [9351/9604] Built TNLean.PEPS.AreaLaw.FiniteSetTruncation (15s)
+✔ [9352/9604] Built QICLean.Representation.ReplicaPrevector (12s)
+✔ [9353/9605] Built QICLean.Analysis.ReplicaGoodAuxiliaryLabelBound (15s)
+✔ [9354/9614] Built TNLean.PEPS.AreaLaw.Scan.StatusScaleSeparation (10s)
+✔ [9355/9616] Built QICLean.Representation.StarOperator (12s)
+✔ [9356/9616] Built QICLean.Entropy.FiniteProduct (12s)
+✔ [9357/9616] Built QICLean.Entropy.ConditionalEntropy (15s)
+✔ [9358/9616] Built QICLean.Analysis.ReplicaGoodCopyDensity (14s)
+✔ [9359/9619] Built QICLean.Entropy.ConditionalMovement.Optimizer (104s)
+✔ [9360/9619] Built TNLean.PEPS.AreaLaw.Scan.EntropyBalance (28s)
+✔ [9361/9619] Built QICLean.Entropy.CompressedSiteCoordinates (4.7s)
+✔ [9362/9619] Built TNLean.PEPS.AreaLaw.Scan.ReceivingRegions (6.5s)
+✔ [9363/9619] Built QICLean.Analysis.Transport.Defs (10s)
+✔ [9364/9619] Built QICLean.Analysis.ReplicaLowDefectProjection (16s)
+✔ [9365/9619] Built QICLean.Entropy.IidSchurExponentialMoments (13s)
+✔ [9366/9619] Built TNLean.PEPS.AreaLaw.Scan.PrefixCardinality (8.0s)
+✔ [9367/9620] Built QICLean.Analysis.MeanTreeExponentialLowerNorm (13s)
+✔ [9368/9620] Built QICLean.Representation.ExteriorPieri (14s)
+✔ [9369/9620] Built QICLean.Analysis.ReplicaGoodAuxiliaryMarginal (13s)
+✔ [9370/9620] Built TNLean.PEPS.AreaLaw.Scan.ActualRoughLowerRemainder (10s)
+✔ [9371/9620] Built QICLean.Analysis.SurprisalFunctionalCalculus (10s)
+✔ [9372/9620] Built QICLean.Analysis.ResolventPhaseGap (12s)
+✔ [9373/9620] Built QICLean.Representation.BranchProbability (9.9s)
+✔ [9374/9623] Built QICLean.Representation.JucysRecursion (10s)
+✔ [9375/9623] Built TNLean.PEPS.AreaLaw.Scan.BadHistoryAsymptotics (20s)
+✔ [9376/9624] Built QICLean.Representation.SchurLabelTails (10s)
+✔ [9377/9624] Built QICLean.Entropy.RegionEntropy (12s)
+✔ [9378/9624] Built QICLean.Entropy.IidSurprisalExponential (15s)
+✔ [9379/9624] Built QICLean.Analysis.ReplicaRegionalDensity (11s)
+✔ [9380/9624] Built QICLean.Entropy.ControlledContinuity (12s)
+✔ [9381/9624] Built TNLean.PEPS.AreaLaw.Scan.PrefixApproximation (5.8s)
+✔ [9382/9624] Built QICLean.Entropy.TwoFamilies (13s)
+✔ [9383/9624] Built TNLean.PEPS.AreaLaw.CrossingBudget (18s)
+✔ [9384/9628] Built QICLean.Analysis.SupportPower (19s)
+✔ [9385/9628] Built QICLean.Analysis.ReplicaGoodPhysicalSupport (12s)
+✔ [9386/9628] Built QICLean.Analysis.Transport.FilteringIntertwine (10s)
+✔ [9387/9628] Built QICLean.Entropy.FiniteProductConditional (15s)
+✔ [9388/9628] Built QICLean.Analysis.ExponentialPolynomialAbsorption (9.3s)
+✔ [9389/9628] Built QICLean.Analysis.Transport.Commutant (12s)
+✔ [9390/9628] Built QICLean.Representation.SchurLabelEstimates (11s)
+✔ [9391/9628] Built QICLean.Representation.SchurLabelCutoff (9.3s)
+✔ [9392/9628] Built QICLean.Representation.UniformHusimi (32s)
+✔ [9393/9628] Built QICLean.Analysis.Transport.PathDerivative (15s)
+✔ [9394/9628] Built TNLean.PEPS.AreaLaw.Scan.PhysicalBadHistoryDecay (10s)
+✔ [9395/9628] Built QICLean.Entropy.FiniteProductContinuity (9.3s)
+✔ [9396/9628] Built QICLean.Entropy.IidSchurLabelExponential (11s)
+✔ [9397/9628] Built QICLean.Entropy.TypicalPureState (23s)
+✔ [9398/9628] Built TNLean.PEPS.AreaLaw.Scan.DesignatedSampling (11s)
+✔ [9399/9631] Built QICLean.Analysis.Transport.ErrorFourier (20s)
+✔ [9400/9631] Built TNLean.PEPS.AreaLaw.LatticeCounts (12s)
+✔ [9401/9631] Built TNLean.Lattice.RegionalEntropyBridge (14s)
+✔ [9402/9631] Built TNLean.Lattice.ZeroEntropy (14s)
+✔ [9403/9631] Built QICLean.Analysis.CfcComplex (9.9s)
+✔ [9404/9631] Built QICLean.Analysis.ReplicaJointDensity (15s)
+✔ [9405/9631] Built TNLean.PEPS.AreaLaw.FiniteSetTruncationGap (13s)
+✔ [9406/9631] Built QICLean.Analysis.ReplicaGoodConfigurationDensity (11s)
+✔ [9407/9631] Built QICLean.Analysis.ResolventPhaseBound (22s)
+✔ [9408/9631] Built QICLean.Entropy.ConditionalTwoFamilies (11s)
+✔ [9409/9631] Built TNLean.PEPS.AreaLaw.Scan.Budgets (101s)
+✔ [9410/9631] Built QICLean.Analysis.FiniteExponentialRetainedMass (11s)
+✔ [9411/9631] Built QICLean.Representation.SubsystemTransport (11s)
+✔ [9412/9631] Built QICLean.Representation.SubsystemLabelCoordinates (12s)
+✔ [9413/9631] Built QICLean.Representation.WeylDimension (15s)
+✔ [9414/9631] Built TNLean.PEPS.AreaLaw.Scan.StatusCutBounds (24s)
+✔ [9415/9631] Built TNLean.PEPS.AreaLaw.Scan.BadOldHistoryDecay (12s)
+✔ [9416/9631] Built TNLean.PEPS.AreaLaw.TwoFamilies (8.5s)
+✔ [9417/9631] Built TNLean.PEPS.AreaLaw.Scan.DesignatedDilution (10s)
+✔ [9418/9631] Built TNLean.PEPS.AreaLaw.Scan.DesignatedMoveCost (11s)
+✔ [9419/9631] Built QICLean.Representation.CommonSchurCutoffs (17s)
+✔ [9420/9633] Built QICLean.Analysis.SkewFromPhases (77s)
+✔ [9421/9633] Built QICLean.Analysis.ReplicaComponentMergeMoment (10s)
+✔ [9422/9633] Built QICLean.Entropy.FiniteProductInformation (20s)
+✔ [9423/9634] Built QICLean.Analysis.Transport.NormDerivative (16s)
+✔ [9424/9634] Built QICLean.Entropy.TypicalPureCompression (15s)
+✔ [9425/9638] Built QICLean.Entropy.TypicalStateFromTail (17s)
+✔ [9426/9638] Built QICLean.Entropy.FiniteProductTypicalState (18s)
+✔ [9427/9638] Built QICLean.Representation.InjectionProduct (21s)
+✔ [9428/9638] Built QICLean.Representation.SymmetricProjectionCoordinates (9.2s)
+✔ [9429/9646] Built TNLean.PEPS.AreaLaw.Scan.TargetGeometry (21s)
+✔ [9430/9646] Built TNLean.PEPS.AreaLaw.Scan.SubsystemSize (8.7s)
+✔ [9431/9657] Built QICLean.Analysis.ReplicaGoodConfigurationProduct (14s)
+✔ [9432/9662] Built TNLean.PEPS.AreaLaw.Scan.StatusContainment (9.7s)
+✔ [9433/9662] Built QICLean.Analysis.Transport.EnergyBlock (22s)
+✔ [9434/9662] Built QICLean.Representation.ReplicaMetric (13s)
+⚠ [9435/9662] Built QICLean.Entropy.ConditionalSkewSetup (22s)
+warning: QICLean/Entropy/ConditionalSkewSetup.lean:59:0: `posSemidef_margP` does not use the following hypotheses in its type:
+  • [Fintype P₀] (#6)
+  • [Fintype P₁] (#7)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalSkewSetup.lean:63:0: `posSemidef_margW` does not use the following hypotheses in its type:
+  • [Fintype X] (#8)
+  • [Fintype U] (#9)
+  • [Fintype F] (#10)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalSkewSetup.lean:67:0: `posSemidef_margY` does not use the following hypotheses in its type:
+  • [Fintype X] (#8)
+  • [Fintype U] (#9)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalSkewSetup.lean:327:0: `posSemidef_liftH` does not use the following hypotheses in its type:
+  • [Fintype P₀] (#6)
+  • [Fintype P₁] (#7)
+  • [Fintype X] (#9)
+  • [Fintype U] (#10)
+  • [Fintype F] (#12)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+✔ [9436/9663] Built TNLean.PEPS.AreaLaw.LatticeConstraints (19s)
+✔ [9437/9663] Built QICLean.Analysis.ReplicaGoodPairMarginal (20s)
+⚠ [9438/9663] Built QICLean.Entropy.MarginalPhaseFaithful (17s)
+warning: QICLean/Entropy/MarginalPhaseFaithful.lean:50:0: `posDef_marginalUF` does not use the following hypotheses in its type:
+  • [Fintype U] (#5)
+  • [Fintype F] (#6)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/MarginalPhaseFaithful.lean:54:0: `posDef_marginalXU` does not use the following hypotheses in its type:
+  • [Fintype X] (#4)
+  • [Fintype U] (#5)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/MarginalPhaseFaithful.lean:58:0: automatically included section variable(s) unused in theorem `Entropy.MarginalPhase.posDef_marginalU`:
+  [DecidableEq X]
+  [DecidableEq U]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq U] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QICLean/Entropy/MarginalPhaseFaithful.lean:58:0: `posDef_marginalU` does not use the following hypotheses in its type:
+  • [DecidableEq X] (#5)
+  • [DecidableEq U] (#7)
+  • [DecidableEq F] (#9)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/MarginalPhaseFaithful.lean:58:0: `posDef_marginalU` does not use the following hypothesis in its type:
+  • [Fintype U] (#6)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/MarginalPhaseFaithful.lean:147:4: Overlapping instance parameters in `isoMap`:
+
+⚠️ There are 2 `[Nonempty X]` instances; one is sufficient.
+⚠️ There are 2 `[Nonempty F]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+✔ [9439/9663] Built TNLean.Lattice.EntropyComparison (14s)
+✔ [9440/9667] Built QICLean.Representation.WeylCharacter (16s)
+✔ [9441/9667] Built QICLean.Representation.SupportedSubsystemLabelDimension (16s)
+✔ [9442/9667] Built QICLean.Algebra.MatrixSandwichIntertwine (8.9s)
+✔ [9443/9667] Built QICLean.Entropy.CompressedTypicalRegionalMarginal (14s)
+✔ [9444/9670] Built QICLean.Representation.ReplicaLowDefectSymmetricCoordinates (12s)
+✔ [9445/9670] Built TNLean.PEPS.AreaLaw.Scan.SplitSupportSize (9.2s)
+✔ [9446/9671] Built QICLean.Analysis.ReplicaGoodConfigurationRegionalMoment (11s)
+✔ [9447/9671] Built QICLean.Representation.InjectionPoly (17s)
+✔ [9448/9671] Built TNLean.PEPS.AreaLaw.Scan.SharpMomentScale (24s)
+✔ [9449/9674] Built QICLean.Analysis.FiveFactorAuxiliaryCoordinates (10s)
+✔ [9450/9674] Built QICLean.Entropy.TypicalBellPin (18s)
+✔ [9451/9674] Built QICLean.Analysis.Transport.Derivative (20s)
+✔ [9452/9674] Built QICLean.Analysis.MeanTreeUniformExpectation (13s)
+✔ [9453/9675] Built TNLean.PEPS.AreaLaw.Scan.BandCountGrowth (26s)
+✔ [9454/9675] Built TNLean.PEPS.AreaLaw.Scan.SideSeparation (12s)
+✔ [9455/9675] Built QICLean.Representation.ReplicaMarkedRatio (11s)
+✔ [9456/9679] Built QICLean.Analysis.ReplicaGoodConfigurationPairMarginal (10s)
+✔ [9457/9679] Built QICLean.Representation.AddedSiteSpace (14s)
+✔ [9458/9679] Built QICLean.Analysis.ReplicaTwoMergeMoment (12s)
+✔ [9459/9679] Built QICLean.Analysis.Transport.MetricFloor (11s)
+✔ [9460/9679] Built QICLean.Representation.MatchedSchurCutoffs (9.8s)
+✔ [9461/9679] Built TNLean.PEPS.AreaLaw.Scan.BandUniqueness (29s)
+✔ [9462/9679] Built QICLean.Entropy.ConditionalMovement.PhaseTransfer (70s)
+✔ [9463/9683] Built TNLean.PEPS.AreaLaw.Scan.Selection (70s)
+✔ [9464/9683] Built TNLean.Algebra.MatrixReindexGap (10s)
+✔ [9465/9683] Built TNLean.PEPS.AreaLaw.Scan.SubsystemDimension (11s)
+✔ [9466/9686] Built TNLean.PEPS.AreaLaw.Scan.FrontThresholds (9.7s)
+✔ [9467/9687] Built TNLean.PEPS.AreaLaw.RegionalEntropyContinuity (13s)
+⚠ [9468/9687] Built QICLean.Entropy.MarginalPhaseQuantities (18s)
+warning: QICLean/Entropy/MarginalPhaseQuantities.lean:58:0: automatically included section variable(s) unused in theorem `Entropy.MarginalPhase.trace_marginalU`:
+  [DecidableEq X]
+  [DecidableEq U]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq U] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QICLean/Entropy/MarginalPhaseQuantities.lean:58:0: `trace_marginalU` does not use the following hypotheses in its type:
+  • [DecidableEq X] (#5)
+  • [DecidableEq U] (#7)
+  • [DecidableEq F] (#9)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/MarginalPhaseQuantities.lean:62:0: `trace_sigmaS` does not use the following hypotheses in its type:
+  • [DecidableEq U] (#7)
+  • [DecidableEq F] (#9)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/MarginalPhaseQuantities.lean:100:29: This simp argument is unused:
+  Complex.zero_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.sub_re] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QICLean/Entropy/MarginalPhaseQuantities.lean:92:0: `re_trace_mul_mul_mono` does not use the following hypothesis in its type:
+  • [DecidableEq n] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/MarginalPhaseQuantities.lean:112:0: `posDef_sigmaF` does not use the following hypotheses in its type:
+  • [Fintype U] (#6)
+  • [Fintype F] (#7)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+✔ [9469/9688] Built QICLean.Analysis.ReplicaGoodConfigurationSingletonMoment (13s)
+✔ [9470/9688] Built QICLean.Entropy.TypicalBellPinPowers (12s)
+✔ [9471/9688] Built QICLean.Representation.StarFunction (10s)
+✔ [9472/9688] Built QICLean.Analysis.Transport.LeafDerivative (12s)
+⚠ [9473/9688] Built QICLean.Entropy.ConditionalSkewStrip (22s)
+warning: QICLean/Entropy/ConditionalSkewStrip.lean:71:0: `norm_apply_le_one_of_nonneg_le_one` does not use the following hypothesis in its type:
+  • [Fintype n] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalSkewStrip.lean:120:0: `kronecker_one_le_one` does not use the following hypotheses in its type:
+  • [Fintype n] (#3)
+  • [Fintype m] (#5)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+info: QICLean/Entropy/ConditionalSkewStrip.lean:153:13: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [9474/9688] Built TNLean.PEPS.AreaLaw.Scan.HistoryMeanTree (12s)
+✔ [9475/9691] Built QICLean.Representation.ReplicaSpectralLaw (19s)
+✔ [9476/9691] Built QICLean.Entropy.SelectedSchmidtEntropy (11s)
+✔ [9477/9691] Built QICLean.Representation.RegionalFiveFactorCoordinates (10s)
+✔ [9478/9691] Built QICLean.Representation.AddedSiteTensorInsertion (12s)
+✔ [9479/9691] Built TNLean.PEPS.AreaLaw.Scan.BootstrapParameters (7.3s)
+✔ [9480/9691] Built QICLean.Representation.CoherentSymbol (19s)
+✔ [9481/9691] Built TNLean.PEPS.AreaLaw.Scan.SplitCounting (13s)
+✔ [9482/9691] Built QICLean.Analysis.ReplicaGoodConfigurationMergeTransport (16s)
+✔ [9483/9691] Built TNLean.PEPS.AreaLaw.Scan.FrontPrefixFamily (9.9s)
+✔ [9484/9691] Built TNLean.PEPS.AreaLaw.Scan.EnergyBalance (83s)
+✔ [9485/9691] Built TNLean.PEPS.AreaLaw.Scan.SubsystemDimensionScale (12s)
+✔ [9486/9691] Built TNLean.PEPS.AreaLaw.Scan.TerminalSplits (15s)
+✔ [9487/9691] Built QICLean.Entropy.MarginalPhaseComparison (11s)
+✔ [9488/9691] Built QICLean.Representation.SchmidtBellPrevector (12s)
+✔ [9489/9691] Built QICLean.Analysis.ReplicaLowDefectCoordinateCovariance (9.9s)
+✔ [9490/9691] Built QICLean.Entropy.ConditionalMovement.ModularDistance (16s)
+✔ [9491/9691] Built QICLean.Representation.RegionalPhysicalVector (9.2s)
+✔ [9492/9691] Built QICLean.Analysis.PhysicalSingletonDensity (13s)
+✔ [9493/9694] Built QICLean.Representation.ReplicaIntegral (12s)
+✔ [9494/9694] Built QICLean.Representation.AddedSiteTensorInsertionSymmetry (9.8s)
+✔ [9495/9694] Built TNLean.PEPS.AreaLaw.Scan.BootstrapBinaryEntropyCost (18s)
+✔ [9496/9694] Built TNLean.PEPS.AreaLaw.Scan.BootstrapReplicaAbsorption (8.7s)
+✔ [9497/9694] Built TNLean.PEPS.AreaLaw.SelectedSchmidtEntropyBounds (16s)
+✔ [9498/9694] Built TNLean.PEPS.AreaLaw.Scan.ScannerRoundedAdmissibility (18s)
+✔ [9499/9694] Built QICLean.Representation.RegionalReplicaMetric (14s)
+✔ [9500/9694] Built QICLean.Representation.RegionalAuxiliaryLabels (14s)
+✔ [9501/9698] Built QICLean.Analysis.RegionalLowDefectProjection (8.8s)
+✔ [9502/9698] Built QICLean.Representation.CoherentSymbolLimit (11s)
+✔ [9503/9698] Built TNLean.PEPS.AreaLaw.Scan.PositivePrefixEntropyTransfer (22s)
+✔ [9504/9698] Built QICLean.Representation.AddedSiteTensorInsertionNorm (15s)
+✔ [9505/9704] Built QICLean.Representation.CommonSchurBellCutoffs (22s)
+⚠ [9506/9708] Built QICLean.Entropy.MarginalPhaseSupport (10s)
+warning: QICLean/Entropy/MarginalPhaseSupport.lean:133:0: `posSemidef_marginalXU` does not use the following hypotheses in its type:
+  • [Fintype X] (#4)
+  • [Fintype U] (#5)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/MarginalPhaseSupport.lean:138:0: `posSemidef_marginalU` does not use the following hypothesis in its type:
+  • [Fintype U] (#5)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/MarginalPhaseSupport.lean:143:0: `posSemidef_marginalUF` does not use the following hypotheses in its type:
+  • [Fintype U] (#5)
+  • [Fintype F] (#6)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+✔ [9507/9708] Built QICLean.Analysis.ReplicaGoodConfigurationMergeMoment (11s)
+✔ [9508/9709] Built TNLean.PEPS.AreaLaw.Scan.SupportClassification (11s)
+✔ [9509/9709] Built TNLean.PEPS.AreaLaw.Scan.TargetEntropyTransfer (26s)
+✔ [9510/9711] Built TNLean.PEPS.AreaLaw.Geometry.DyadicLayers (7.4s)
+✔ [9511/9711] Built TNLean.PEPS.AreaLaw.Geometry.QuotientIntervals (5.2s)
+✔ [9512/9711] Built QICLean.Representation.BellInsertionCoordinates (20s)
+✔ [9513/9711] Built QICLean.Representation.MarkedSymbol (17s)
+✔ [9514/9711] Built QICLean.Analysis.ReplicaGoodConfigurationSignedMoments (11s)
+✔ [9515/9711] Built QICLean.Representation.ReplicaLift (11s)
+✔ [9516/9719] Built QICLean.Analysis.PhysicalSingletonEntropy (12s)
+✔ [9517/9719] Built TNLean.PEPS.AreaLaw.Geometry.DyadicWeightedSum (7.1s)
+✔ [9518/9722] Built TNLean.PEPS.AreaLaw.Scan.FixedWeightTransportSmallness (17s)
+✔ [9519/9722] Built TNLean.PEPS.AreaLaw.Scan.BootstrapScannerExponents (20s)
+✔ [9520/9722] Built QICLean.Entropy.ConditionalMovement.FilterSlack (16s)
+✔ [9521/9724] Built QICLean.Entropy.CompressedTypicalSiteCoordinates (47s)
+✔ [9522/9724] Built TNLean.PEPS.AreaLaw.SafeRectangleDilation (7.0s)
+✔ [9523/9724] Built QICLean.Analysis.ReplicaGoodPhysicalExponential (8.8s)
+✔ [9524/9724] Built TNLean.PEPS.AreaLaw.Scan.TypicalReplicaAbsorption (13s)
+✔ [9525/9727] Built QICLean.Analysis.RegionalLowDefectMass (11s)
+✔ [9526/9729] Built QICLean.Representation.RegionalReplicaMetricRegions (11s)
+✔ [9527/9729] Built QICLean.Entropy.MarginalPhaseApprox (10s)
+✔ [9528/9729] Built TNLean.PEPS.AreaLaw.GlobalSchmidtBellPrevector (11s)
+✔ [9529/9730] Built TNLean.PEPS.AreaLaw.Geometry.DyadicRefinement (5.8s)
+✔ [9530/9730] Built QICLean.Representation.BellInsertionRegisterCoordinates (7.9s)
+✔ [9531/9733] Built QICLean.Analysis.HarmonicWeights (6.7s)
+✔ [9532/9733] Built QICLean.Analysis.ReplicaGoodConfigurationIndividualMergeMoment (12s)
+✔ [9533/9739] Built QICLean.Analysis.RegionalPhysicalMarginals (21s)
+✔ [9534/9739] Built TNLean.Algebra.TailRadiusWeights (9.2s)
+✔ [9535/9749] Built QICLean.Entropy.FilterMaximizer (9.9s)
+✔ [9536/9749] Built QICLean.Representation.CompressedTypicalAuxiliaryCoordinates (8.4s)
+✔ [9537/9749] Built QICLean.Representation.BellInsertionSymmetry (11s)
+✔ [9538/9749] Built TNLean.PEPS.AreaLaw.Scan.ExponentBootstrap (7.7s)
+⚠ [9539/9751] Built QICLean.Entropy.ConditionalMovement.Purification (10s)
+warning: QICLean/Entropy/ConditionalMovement/Purification.lean:75:0: automatically included section variable(s) unused in theorem `ConditionalMovement.ConditionalCollision.opposite_entropy_absorbed`:
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QICLean/Entropy/ConditionalMovement/Purification.lean:75:0: `opposite_entropy_absorbed` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/Purification.lean:219:0: `one_filter_purification_bound` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#9)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9540/9751] Built TNLean.PEPS.AreaLaw.Geometry.CappedDyadicPartition (7.7s)
+✔ [9541/9751] Built QICLean.Entropy.CompressedTypicalSiteNorm (9.1s)
+✔ [9542/9751] Built TNLean.PEPS.AreaLaw.Scan.BootstrapComparisonBudget (23s)
+✔ [9543/9753] Built QICLean.Representation.MarkedStar (13s)
+✔ [9544/9753] Built QICLean.Analysis.ScaleRecurrence (10s)
+✔ [9545/9755] Built QICLean.Representation.ReplicaMarkedRatioInverse (54s)
+✔ [9546/9755] Built QICLean.Entropy.MarginalPhaseLimit (10s)
+✔ [9547/9758] Built QICLean.Entropy.CompressedPhysicalRegions (11s)
+✔ [9548/9758] Built QICLean.Entropy.CompressedTypicalSiteEntropy (11s)
+✔ [9549/9758] Built QICLean.Entropy.FilterConjugation (16s)
+✔ [9550/9758] Built TNLean.PEPS.AreaLaw.Scan.TemplateScanner (10s)
+✔ [9551/9758] Built TNLean.PEPS.AreaLaw.Geometry.CappedDyadicPartitionByScale (5.9s)
+✔ [9552/9763] Built QICLean.Algebra.FiniteKroneckerOrder (8.6s)
+✔ [9553/9763] Built TNLean.PEPS.AreaLaw.Geometry.MixedDyadicSquares (6.6s)
+✔ [9554/9763] Built QICLean.Analysis.SharpBellOverlapLogBound (9.5s)
+✔ [9555/9763] Built QICLean.Representation.BellSymmetricPinProjection (9.4s)
+✔ [9556/9763] Built QICLean.Representation.CompressedTypicalLabelMass (10s)
+✔ [9557/9766] Built QICLean.Analysis.MeanTreeProjectionUpper (11s)
+✔ [9558/9766] Built QICLean.Representation.SubsystemLabelExponential (13s)
+✔ [9559/9772] Built TNLean.PEPS.AreaLaw.Scan.SharpComparisonSubtraction (8.2s)
+✔ [9560/9775] Built TNLean.PEPS.AreaLaw.Scan.StatusMarginalBudget (17s)
+✔ [9561/9780] Built TNLean.PEPS.AreaLaw.Scan.ActualSharpLowerRemainder (10s)
+✔ [9562/9780] Built QICLean.Entropy.CompressedTypicalRegionalTail (9.9s)
+✔ [9563/9785] Built QICLean.Entropy.CompressedPhysicalMatchedCutoffs (12s)
+✔ [9564/9789] Built TNLean.PEPS.AreaLaw.Geometry.TemplateClearance (8.4s)
+✔ [9565/9793] Built QICLean.Analysis.MeanTreeProjectionMultibandUpper (9.8s)
+✔ [9566/9796] Built TNLean.PEPS.AreaLaw.Scan.SharpInformationScalar (9.6s)
+✔ [9567/9796] Built QICLean.Entropy.FilterEnergy (14s)
+✔ [9568/9800] Built TNLean.PEPS.AreaLaw.Scan.FinalScannerAdmissibility (7.5s)
+✔ [9569/9804] Built TNLean.PEPS.AreaLaw.Geometry.RectangleMixedSquares (13s)
+✔ [9570/9804] Built QICLean.Representation.CompressedTypicalExponential (13s)
+⚠ [9571/9804] Built QICLean.Entropy.MarginalPhaseSingular (21s)
+warning: QICLean/Entropy/MarginalPhaseSingular.lean:130:0: automatically included section variable(s) unused in theorem `Entropy.MarginalPhase.tendsto_cpow_affF`:
+  [DecidableEq X]
+  [DecidableEq U]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq U] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QICLean/Entropy/MarginalPhaseSingular.lean:130:0: `tendsto_cpow_affF` does not use the following hypotheses in its type:
+  • [DecidableEq X] (#5)
+  • [DecidableEq U] (#7)
+  • [DecidableEq F] (#9)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/MarginalPhaseSingular.lean:134:0: automatically included section variable(s) unused in theorem `Entropy.MarginalPhase.tendsto_rpow_affF`:
+  [DecidableEq X]
+  [DecidableEq U]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] [DecidableEq U] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: QICLean/Entropy/MarginalPhaseSingular.lean:134:0: `tendsto_rpow_affF` does not use the following hypotheses in its type:
+  • [DecidableEq X] (#5)
+  • [DecidableEq U] (#7)
+  • [DecidableEq F] (#9)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/MarginalPhaseSingular.lean:165:0: `tendsto_phaseFam_mul` does not use the following hypotheses in its type:
+  • [DecidableEq X] (#5)
+  • [DecidableEq U] (#7)
+  • [DecidableEq F] (#9)
+  • [DecidableEq m] (#18)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9572/9807] Built QICLean.Analysis.ReplicaGoodConfigurationSharpMoment (28s)
+✔ [9573/9809] Built TNLean.PEPS.AreaLaw.Geometry.LatticeDyadicRect (7.3s)
+✔ [9574/9809] Built QICLean.Representation.SchmidtBellWitnessCoordinates (24s)
+✔ [9575/9809] Built QICLean.Representation.SchmidtBellSitePin (15s)
+✔ [9576/9809] Built TNLean.PEPS.AreaLaw.GraphNeighborhoodCutClearance (5.7s)
+✔ [9577/9809] Built QICLean.Entropy.CompressedTypicalCommonRetainedMass (11s)
+✔ [9578/9809] Built TNLean.PEPS.AreaLaw.SafeBoxChildren (42s)
+✔ [9579/9809] Built QICLean.Representation.RegionPowerSymbol (26s)
+✔ [9580/9809] Built QICLean.Entropy.RestoringMarginal (8.3s)
+✔ [9581/9809] Built TNLean.PEPS.AreaLaw.Scan.BootstrapPrincipalEnergyBounds (40s)
+✔ [9582/9811] Built QICLean.Entropy.RestoringOperators (9.5s)
+✔ [9583/9811] Built TNLean.PEPS.AreaLaw.Scan.SourceDensityScale (24s)
+✔ [9584/9811] Built TNLean.PEPS.AreaLaw.Scan.FinalSharpScalarBounds (19s)
+✔ [9585/9811] Built TNLean.PEPS.AreaLaw.Geometry.RectangleShellCounts (12s)
+✔ [9586/9811] Built QICLean.Analysis.SupportInverseSandwich (10s)
+✔ [9587/9812] Built TNLean.Algebra.MatrixL2Contraction (10s)
+✔ [9588/9812] Built TNLean.Lattice.SiteRelabelEntropy (9.8s)
+✔ [9589/9812] Built TNLean.PEPS.AreaLaw.Geometry.TemplateSafeRectangles (10s)
+✔ [9590/9815] Built TNLean.PEPS.AreaLaw.WeakRectangleShellSafety (12s)
+✔ [9591/9815] Built TNLean.PEPS.AreaLaw.Scan.SourceSelectedEnergyPower (29s)
+✔ [9592/9815] Built TNLean.PEPS.AreaLaw.Geometry.TemplateDyadicRows (20s)
+✔ [9593/9815] Built TNLean.PEPS.AreaLaw.Scan.SourceRoughBudgetPower (55s)
+✔ [9594/9815] Built QICLean.Representation.CoherentSymbolFunction (10s)
+✔ [9595/9816] Built QICLean.Representation.CompressedTypicalExponentialDomination (19s)
+✔ [9596/9820] Built QICLean.Entropy.RestoringNorm (13s)
+✔ [9597/9820] Built QICLean.Entropy.FilterChainEnergy (23s)
+✔ [9598/9820] Built QICLean.Analysis.RestoringCoefficientBound (10s)
+✔ [9599/9820] Built TNLean.Lattice.RegionSplit (10s)
+✔ [9600/9834] Built QICLean.Entropy.CompressedTypicalCommonBellVector (16s)
+✔ [9601/9834] Built TNLean.PEPS.AreaLaw.Geometry.RectangleShellWeightedCover (11s)
+✔ [9602/9849] Built QICLean.Entropy.RestoringVectors (16s)
+✔ [9603/9849] Built TNLean.Algebra.MatrixKroneckerContraction (11s)
+✔ [9604/9866] Built TNLean.Algebra.FinSumPermutation (4.9s)
+✔ [9605/9868] Built TNLean.PEPS.Defs (4.8s)
+✔ [9606/9868] Built QICLean.Representation.SchmidtBellPrevectorOverlap (19s)
+✔ [9607/9868] Built TNLean.PEPS.FiniteKernelDescent (4.7s)
+✔ [9608/9875] Built QICLean.Representation.SchmidtBellWitnessRange (23s)
+✔ [9609/9875] Built TNLean.Lattice.PartyCircuit.MatrixAction (14s)
+✔ [9610/9883] Built TNLean.PEPS.InjectiveRegion (6.9s)
+✔ [9611/9886] Built QICLean.Entropy.ConditionalMovement.BoundaryEnergy (51s)
+✔ [9612/9886] Built TNLean.Algebra.OperatorSchmidt (7.2s)
+✔ [9613/9886] Built QICLean.Algebra.SkolemNoether (7.7s)
+✔ [9614/9886] Built TNLean.PEPS.AreaLaw.Scan.BootstrapTypicalBudget (53s)
+✔ [9615/9886] Built TNLean.PEPS.TensorFactorScalar (8.1s)
+✔ [9616/9887] Built TNLean.PEPS.AreaLaw.Scan.BootstrapSelectedEnergy (26s)
+✔ [9617/9887] Built QICLean.Analysis.PolarUnitaryCorrectionKronecker (25s)
+✔ [9618/9889] Built TNLean.PEPS.AreaLaw.Geometry.TemplateMixedSquares (19s)
+✔ [9619/9889] Built QICLean.Entropy.RestoringGroundComponent (10s)
+✔ [9620/9889] Built TNLean.PEPS.VirtualInsertion (10s)
+✔ [9621/9889] Built TNLean.PEPS.NormalEdgeBlockingData (7.3s)
+✔ [9622/9893] Built TNLean.Lattice.Sheet.Operators (9.9s)
+✔ [9623/9893] Built TNLean.PEPS.ParentHamiltonian.IsometricProjectorTransport (9.2s)
+✔ [9624/9893] Built TNLean.PEPS.AreaLaw.Amplification.AncillaTransport (14s)
+✔ [9625/9893] Built QICLean.Representation.SchmidtBellEnumeratedPrevector (13s)
+✔ [9626/9893] Built TNLean.Lattice.SupportedUnitaryEntropy (11s)
+✔ [9627/9893] Built TNLean.PEPS.TwoInjectiveComparison.Basic (9.4s)
+✔ [9628/9893] Built QICLean.Algebra.MatrixAlgEquiv (8.7s)
+✔ [9629/9893] Built TNLean.PEPS.EdgeScalarSolve (16s)
+✔ [9630/9893] Built TNLean.PEPS.SingletonRegion (6.0s)
+✔ [9631/9893] Built TNLean.PEPS.AreaLaw.Scan.SelectedDensityPower (27s)
+✔ [9632/9893] Built QICLean.Entropy.FilterPrefix (22s)
+✔ [9633/9893] Built TNLean.PEPS.AreaLaw.Geometry.TemplateCoreCounts (10s)
+✔ [9634/9893] Built QICLean.Probability.PoissonWord (10s)
+✔ [9635/9893] Built TNLean.PEPS.AreaLaw.Geometry.TemplateShellCover (12s)
+✔ [9636/9895] Built QICLean.Algebra.TaggedInterleavings (6.2s)
+✔ [9637/9900] Built TNLean.PEPS.NormalBlocking (9.5s)
+✔ [9638/9900] Built TNLean.PEPS.TwoInjectiveComparison.EndOperationComposition (7.1s)
+✔ [9639/9900] Built QICLean.Representation.ReplicaSimilarity (69s)
+⚠ [9640/9900] Built QICLean.Entropy.ConditionalMovement.DoubleCurve (20s)
+warning: QICLean/Entropy/ConditionalMovement/DoubleCurve.lean:56:0: `matrixMul_differentiable` does not use the following hypotheses in its type:
+  • [DecidableEq κ] (#7)
+  • [DecidableEq ζ] (#8)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/DoubleCurve.lean:56:0: `matrixMul_differentiable` does not use the following hypotheses in its type:
+  • [Fintype ι] (#4)
+  • [Fintype ζ] (#6)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: QICLean/Entropy/ConditionalMovement/DoubleCurve.lean:92:0: `doubleCurve_differentiable` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/DoubleCurve.lean:112:0: `doubleCurve_bounded` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/DoubleCurve.lean:201:0: `one_copy_interpolation_fullrank` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9641/9900] Built TNLean.PEPS.Blocking (11s)
+✔ [9642/9900] Built TNLean.PEPS.EdgeGaugeExtraction (9.1s)
+✔ [9643/9900] Built QICLean.Analysis.ContractionWordDecay (18s)
+✔ [9644/9900] Built TNLean.Lattice.Sheet.Splitting (12s)
+✔ [9645/9900] Built QICLean.Representation.SchmidtBellEnumeratedCompression (11s)
+✔ [9646/9900] Built TNLean.PEPS.AreaLaw.Geometry.TemplateCoreCover (7.9s)
+✔ [9647/9900] Built TNLean.PEPS.SquareLatticeGraph (6.8s)
+✔ [9648/9900] Built TNLean.PEPS.AreaLaw.Amplification.GoodRealizationUnitary (21s)
+✔ [9649/9900] Built TNLean.PEPS.ParentHamiltonian.CoordinateRangeProjector (15s)
+✔ [9650/9900] Built QICLean.Probability.PoissonWordAppend (9.6s)
+✔ [9651/9900] Built QICLean.Analysis.ProjectionIntertwiningNorm (138s)
+✔ [9652/9900] Built TNLean.PEPS.AreaLaw.Scan.RoughSelectedDensity (41s)
+✔ [9653/9900] Built TNLean.PEPS.AreaLaw.Scan.RoundedClearance (44s)
+✔ [9654/9900] Built QICLean.Probability.PoissonWordThinning (10s)
+✔ [9655/9900] Built TNLean.PEPS.TwoInjectiveComparison (8.0s)
+✔ [9656/9900] Built QICLean.Probability.PoissonWordInsertionWeight (9.7s)
+✔ [9657/9900] Built QICLean.Entropy.FilterZeroFloor (15s)
+✔ [9658/9900] Built QICLean.Probability.PoissonWordRelabel (14s)
+✔ [9659/9900] Built TNLean.PEPS.LocalGauge (24s)
+✔ [9660/9903] Built QICLean.Representation.SchmidtBellPhysicalWitness (35s)
+✔ [9661/9903] Built TNLean.PEPS.IdentityInsertion (5.3s)
+✔ [9662/9903] Built TNLean.PEPS.EdgeMiddlePhysical.Basic (6.8s)
+✔ [9663/9903] Built QICLean.Representation.RelativePinCompensator (13s)
+✔ [9664/9907] Built QICLean.Representation.BellPinnedMetricCoordinates (15s)
+✔ [9665/9907] Built TNLean.PEPS.VertexComplement.Basic (6.8s)
+✔ [9666/9914] Built QICLean.Representation.ReplicaMetricCutoffNorm (13s)
+✔ [9667/9914] Built QICLean.Representation.ReplicaTransport.Setup (12s)
+✔ [9668/9914] Built QICLean.Entropy.FilterPower (21s)
+✔ [9669/9914] Built QICLean.Representation.ReplicaDisjointMetricPositivity (10s)
+✔ [9670/9914] Built QICLean.Representation.SubsystemLabelCommutation (9.6s)
+✔ [9671/9914] Built QICLean.Representation.GroupedLabelSymmetricSupport (11s)
+✔ [9672/9914] Built QICLean.Representation.ReplicaPinnedMetricUpper (17s)
+✔ [9673/9915] Built QICLean.Representation.GroupedConfigurationTransport (15s)
+✔ [9674/9917] Built TNLean.PEPS.RegionBlock.Basic (5.5s)
+✔ [9675/9917] Built QICLean.Probability.PoissonWordMarked (11s)
+✔ [9676/9917] Built QICLean.Representation.RelativePinAlgebra (15s)
+✔ [9677/9917] Built QICLean.Probability.PoissonWordPartition (9.3s)
+✔ [9678/9918] Built TNLean.Circuit.SiteOscillation (9.8s)
+✔ [9679/9918] Built TNLean.PEPS.EdgeMiddlePhysical.KernelDescent (9.5s)
+✔ [9680/9918] Built QICLean.Analysis.StretchedExponentialSummability (9.8s)
+⚠ [9681/9918] Built QICLean.Entropy.ConditionalMovement.SingularInterpolation (17s)
+warning: QICLean/Entropy/ConditionalMovement/SingularInterpolation.lean:100:0: `one_copy_interpolation` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: QICLean/Entropy/ConditionalMovement/SingularInterpolation.lean:157:0: `one_copy_move_schmidt` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9682/9918] Built TNLean.Circuit.LiebRobinson.GraphBallStabilization (11s)
+✔ [9683/9921] Built TNLean.PEPS.AreaLaw.Scan.StrongSelectedDensityPower (33s)
+✔ [9684/9923] Built QICLean.Representation.ReplicaWholeInverse (19s)
+✔ [9685/9923] Built TNLean.Circuit.SpectatorSiteExpectation (15s)
+✔ [9686/9923] Built QICLean.Representation.ReplicaTransport.Prerequisites (13s)
+✔ [9687/9926] Built TNLean.PEPS.ConfigurationCalculus (8.9s)
+✔ [9688/9926] Built TNLean.PEPS.AreaLaw.Scan.RegionalMoveEntropy (15s)
+✔ [9689/9926] Built TNLean.PEPS.AreaLaw.Scan.ActualEnergyTerms (16s)
+✔ [9690/9926] Built TNLean.PEPS.InsertionRealization (17s)
+✔ [9691/9926] Built QICLean.Analysis.ReplicaJointAuxiliaryExponential (12s)
+✔ [9692/9926] Built TNLean.PEPS.AreaLaw.Scan.AugmentedPartition (16s)
+✔ [9693/9926] Built QICLean.Analysis.ReplicaBadCopyExponential (14s)
+✔ [9694/9929] Built QICLean.Analysis.ReplicaGoodConfigurationExpectation (14s)
+✔ [9695/9933] Built QICLean.Analysis.ExponentialDistanceProfile (9.0s)
+✔ [9696/9934] Built QICLean.Representation.ReplicaTransport.SymmetricMetric (18s)
+✔ [9697/9934] Built QICLean.Representation.ReplicaLaminarBandMetrics (16s)
+✔ [9698/9934] Built QICLean.Probability.PoissonWordInsertion (12s)
+✔ [9699/9934] Built TNLean.PEPS.AreaLaw.Scan.RectangleBootstrapGeometry (26s)
+✔ [9700/9934] Built QICLean.Representation.RelativePinCommute (13s)
+✔ [9701/9934] Built TNLean.PEPS.AreaLaw.GraphExtendedMetric (7.3s)
+✔ [9702/9934] Built QICLean.Entropy.BufferDiscount (20s)
+✔ [9703/9934] Built TNLean.PEPS.AreaLaw.Amplification.ConstraintWordLists (13s)
+✔ [9704/9934] Built QICLean.Probability.PoissonWordWeightedGrowth (12s)
+✔ [9705/9934] Built QICLean.Representation.ReplicaTransport.CoherentLog (23s)
+✔ [9706/9938] Built TNLean.PEPS.AreaLaw.Amplification.ChannelShellOscillation (11s)
+✔ [9707/9940] Built QICLean.Representation.ReplicaSymmetricMetricFloor (16s)
+✔ [9708/9940] Built TNLean.Circuit.SpectatorOscillationSupport (13s)
+✔ [9709/9941] Built TNLean.PEPS.AreaLaw.Scan.ActualMarginalTails (12s)
+✔ [9710/9941] Built TNLean.PEPS.InsertionCoefficientRealization (10s)
+✔ [9711/9941] Built QICLean.Analysis.ContractionWordDecaySpectator (10s)
+✔ [9712/9941] Built TNLean.PEPS.RegionBlock.KernelDescent (13s)
+✔ [9713/9941] Built QICLean.Representation.ReplicaGroupedInverse (15s)
+✔ [9714/9941] Built TNLean.PEPS.AreaLaw.Geometry.DyadicScales (7.6s)
+✔ [9715/9941] Built TNLean.PEPS.AreaLaw.Scan.FinalSharpErrorBudget (87s)
+✔ [9716/9942] Built QICLean.Representation.ReplicaTransport.States (12s)
+⚠ [9717/9944] Built QICLean.Entropy.ConditionalMovement.UnitaryCovariance (23s)
+warning: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:49:2: `simp [reshuffle, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:51:2: `rw [Finset.sum_comm]`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 49!
+warning: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:49:2: `simp [reshuffle, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:52:2: `apply Finset.sum_congr rfl`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 49!
+warning: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:49:2: `simp [reshuffle, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:53:2: `intro y' hy'`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 49!
+warning: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:49:2: `simp [reshuffle, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:54:2: `apply Finset.sum_congr rfl`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 49!
+warning: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:49:2: `simp [reshuffle, Matrix.mul_apply, Matrix.kroneckerMap,
+    Fintype.sum_prod_type, Matrix.one_apply, Finset.sum_mul]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:55:2: `intro p' hp'`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 49!
+warning: QICLean/Entropy/ConditionalMovement/UnitaryCovariance.lean:348:0: `one_copy_move_cfc` does not use the following hypothesis in its type:
+  • [DecidableEq F] (#12)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+✔ [9718/9944] Built QICLean.Probability.PoissonWordSpatialGrowth (10s)
+✔ [9719/9944] Built TNLean.PEPS.AreaLaw.Scan.AugmentedEnergyCoordinates (15s)
+✔ [9720/9944] Built TNLean.PEPS.AreaLaw.Geometry.DyadicClosure (6.6s)
+✔ [9721/9944] Built QICLean.Representation.ReplicaSymmetricBandCommute (12s)
+✔ [9722/9944] Built QICLean.Representation.ReplicaTransport.CoherentMeasure (10s)
+✔ [9723/9944] Built TNLean.PEPS.AreaLaw.Scan.NestedBandMetric (15s)
+✔ [9724/9944] Built QICLean.Representation.MarkedSimilaritySymbol (47s)
+✔ [9725/9944] Built TNLean.PEPS.VertexComplement.Injective (6.4s)
+✔ [9726/9944] Built QICLean.Probability.PoissonWordOccupation (14s)
+✔ [9727/9950] Built TNLean.PEPS.AreaLaw.Geometry.PolynomialBudget (8.5s)
+⚠ [9728/9952] Built QICLean.Entropy.ConditionalSkewPhase (103s)
+warning: QICLean/Entropy/ConditionalSkewPhase.lean:371:0: `posSemidef_rhoW` does not use the following hypotheses in its type:
+  • [Fintype X] (#8)
+  • [Fintype U] (#9)
+  • [Fintype F] (#10)
+
+Consider replacing these hypotheses with the corresponding instances of `Finite` and using `Fintype.ofFinite` in the proof, or removing them entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+✔ [9729/9952] Built TNLean.PEPS.RegionBlock.UnionClosure (7.8s)
+✔ [9730/9952] Built TNLean.PEPS.AreaLaw.Amplification.GoodRealization (18s)
+✔ [9731/9952] Built QICLean.Representation.BellMetricFactorPositivity (16s)
+✔ [9732/9952] Built QICLean.Representation.ReplicaPinnedLeafExpectation (17s)
+✔ [9733/9952] Built TNLean.PEPS.AreaLaw.Amplification.LocalChannelOscillation (11s)
+✔ [9734/9952] Built TNLean.PEPS.InsertionAlgebra (9.8s)
+✔ [9735/9952] Built QICLean.Representation.ReplicaPinnedSharpLeaf (19s)
+✔ [9736/9952] Built TNLean.Algebra.FinCyclicInduction (3.9s)
+✔ [9737/9952] Built TNLean.PEPS.AreaLaw.Scan.StatusMarginalMoments (12s)
+✔ [9738/9952] Built TNLean.PEPS.AreaLaw.Geometry.SparseBelts (4.3s)
+✔ [9739/9952] Built QICLean.Analysis.ReplicaComponentInverseGoodExpectation (11s)
+✔ [9740/9953] Built TNLean.PEPS.AreaLaw.Geometry.DistanceLayers (8.0s)
+✔ [9741/9953] Built TNLean.PEPS.AreaLaw.Geometry.TemplatePolygonFiniteIntegerPoints (5.1s)
+✔ [9742/9953] Built TNLean.PEPS.AreaLaw.Scan.AugmentedReplicaMetricCoordinates (9.2s)
+✔ [9743/9953] Built QICLean.Representation.ReplicaSymmetricMeanTreeProduct (8.6s)
+✔ [9744/9953] Built QICLean.Representation.ReplicaTransport.SymmetricMetricFloor (15s)
+✔ [9745/9956] Built TNLean.PEPS.NormalEdgeGauge (6.2s)
+✔ [9746/9956] Built QICLean.Analysis.PoissonContractionDecay (15s)
+✔ [9747/9956] Built TNLean.PEPS.AreaLaw.Scan.PhysicalBandCommutation (9.0s)
+✔ [9748/9960] Built TNLean.PEPS.AreaLaw.Geometry.TwoFamilyExplicitThresholds (11s)
+✔ [9749/9960] Built TNLean.PEPS.AreaLaw.Scan.GlobalReplicaEnergyCoordinates (11s)
+✔ [9750/9960] Built QICLean.Probability.PoissonWordRealOccupation (10s)
+✔ [9751/9960] Built TNLean.PEPS.EdgeGaugeFamily (6.9s)
+✔ [9752/9960] Built QICLean.Representation.ReplicaPinnedTreeExpectation (10s)
+✔ [9753/9960] Built TNLean.PEPS.AreaLaw.Geometry.AdjacentScales (4.9s)
+✔ [9754/9960] Built TNLean.PEPS.AreaLaw.Amplification.ComponentChannelOscillation (9.8s)
+✔ [9755/9960] Built TNLean.PEPS.AreaLaw.Geometry.ScaleSeparation (5.6s)
+✔ [9756/9960] Built QICLean.Representation.ReplicaTransport.LeafMeasure (14s)
+✔ [9757/9960] Built QICLean.Entropy.ConditionalMovementEstimate (16s)
+✔ [9758/9960] Built TNLean.PEPS.AreaLaw.Geometry.PrimaryRegions (6.7s)
+✔ [9759/9960] Built QICLean.Representation.BellPinnedTreeAction (13s)
+✔ [9760/9961] Built TNLean.PEPS.AreaLaw.Geometry.FineBelts (9.3s)
+✔ [9761/9961] Built TNLean.PEPS.AreaLaw.Amplification.ExponentialChannelShells (12s)
+✔ [9762/9961] Built QICLean.Analysis.ReplicaComponentInverseSharp (11s)
+✔ [9763/9961] Built TNLean.PEPS.AreaLaw.Scan.SupportCompatibility (9.2s)
+✔ [9764/9961] Built TNLean.PEPS.AreaLaw.Amplification.LatticeExcitedDecay (10s)
+✔ [9765/9962] Built QICLean.Analysis.ReplicaComponentInverseRough (12s)
+✔ [9766/9962] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeData (9.0s)
+✔ [9767/9962] Built TNLean.PEPS.AreaLaw.Geometry.DyadicExhaustion (6.7s)
+✔ [9768/9962] Built TNLean.PEPS.AreaLaw.Geometry.PrimaryFragments (5.6s)
+✔ [9769/9964] Built TNLean.PEPS.AreaLaw.Geometry.LocalLayers (6.3s)
+✔ [9770/9966] Built TNLean.PEPS.AreaLaw.Scan.FillTransport (11s)
+✔ [9771/9966] Built TNLean.PEPS.AreaLaw.Scan.ChargeEntropyCost (9.8s)
+✔ [9772/9966] Built TNLean.PEPS.FundamentalTheorem.GaugeAction (16s)
+✔ [9773/9966] Built TNLean.PEPS.AreaLaw.Scan.AugmentedReplicaPrevectorProperties (9.4s)
+✔ [9774/9969] Built TNLean.PEPS.AreaLaw.Geometry.PrimaryCounting (7.2s)
+✔ [9775/9969] Built QICLean.Probability.PoissonWordJump (10s)
+✔ [9776/9971] Built TNLean.PEPS.AreaLaw.Geometry.LayerPartition (5.5s)
+✔ [9777/9974] Built TNLean.PEPS.AreaLaw.Geometry.DummyContacts (6.5s)
+✔ [9778/9974] Built QICLean.Representation.ReplicaSymmetricBandLabelPreservation (18s)
+✔ [9779/9974] Built TNLean.PEPS.AreaLaw.Geometry.BeltMarks (9.0s)
+✔ [9780/9978] Built TNLean.PEPS.AreaLaw.Scan.FinalSharpErrorPower (30s)
+✔ [9781/9978] Built TNLean.PEPS.AreaLaw.Geometry.PrimaryBirthSeparation (11s)
+✔ [9782/9978] Built TNLean.PEPS.AreaLaw.Amplification.ConstraintWordTruncation (14s)
+✔ [9783/9978] Built TNLean.PEPS.AreaLaw.Amplification.RadiusBound (25s)
+✔ [9784/9981] Built TNLean.PEPS.AreaLaw.Amplification.GraphChannelOscillation (10s)
+✔ [9785/9993] Built TNLean.PEPS.AreaLaw.Scan.TransportDimension (8.4s)
+✔ [9786/10002] Built TNLean.PEPS.AreaLaw.Amplification.GraphChannelEventError (11s)
+✔ [9787/10002] Built QICLean.Representation.BellPinnedProductAction (12s)
+✔ [9788/10004] Built QICLean.Representation.ReplicaPinnedSharpTree (24s)
+✔ [9789/10028] Built TNLean.PEPS.AreaLaw.Geometry.FineCellPartition (5.7s)
+✔ [9790/10034] Built QICLean.Analysis.ReplicaComponentInverseSharpUniform (12s)
+✔ [9791/10052] Built TNLean.PEPS.AreaLaw.Geometry.PrimaryBirthTemplates (12s)
+✔ [9792/10054] Built TNLean.PEPS.AreaLaw.Scan.ActualTerminalPartitions (9.8s)
+✔ [9793/10071] Built TNLean.PEPS.AreaLaw.Scan.SplitEntropyCost (9.6s)
+✔ [9794/10074] Built TNLean.PEPS.AreaLaw.Geometry.DyadicOrigin (9.2s)
+✔ [9795/10074] Built TNLean.PEPS.AreaLaw.Geometry.AllowedSlopeAffineLine (10s)
+✔ [9796/10076] Built TNLean.PEPS.AreaLaw.Geometry.MeshGeometry (14s)
+✔ [9797/10077] Built TNLean.PEPS.AreaLaw.Scan.FillTransportEndpoints (19s)
+✔ [9798/10077] Built QICLean.Representation.BellPinnedCompressedPowers (11s)
+✔ [9799/10077] Built TNLean.PEPS.AreaLaw.Amplification.GraphChannelEventKernel (12s)
+✔ [9800/10078] Built QICLean.Analysis.RegionalLowDefectProductMass (14s)
+✔ [9801/10078] Built QICLean.Analysis.ReplicaComponentInverseRoughUniform (22s)
+✔ [9802/10078] Built QICLean.Analysis.ReplicaLowDefectSharpCompression (9.9s)
+✔ [9803/10078] Built TNLean.PEPS.AreaLaw.Scan.FillSupportCompatibility (19s)
+✔ [9804/10078] Built TNLean.PEPS.FundamentalTheorem.EdgeInsertion (17s)
+✔ [9805/10078] Built TNLean.PEPS.AreaLaw.Geometry.InitialPrimaryErrorSum (16s)
+✔ [9806/10078] Built TNLean.PEPS.AreaLaw.Geometry.CellFans (14s)
+✔ [9807/10078] Built TNLean.PEPS.AreaLaw.Geometry.SimultaneousRepair (14s)
+✔ [9808/10078] Built TNLean.PEPS.AreaLaw.Geometry.PowerScaleDepth (11s)
+✔ [9809/10078] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationAngular (9.0s)
+✔ [9810/10078] Built TNLean.PEPS.AreaLaw.Geometry.NonbeltPrimaries (15s)
+✔ [9811/10079] Built QICLean.Representation.ReplicaTransport.EntropyGain (45s)
+✔ [9812/10079] Built QICLean.Representation.SkewSymbolBound (40s)
+✔ [9813/10079] Built TNLean.PEPS.AreaLaw.RectangularDomain (6.8s)
+✔ [9814/10079] Built QICLean.Algebra.HermitianPartSum (6.7s)
+✔ [9815/10079] Built TNLean.PEPS.AreaLaw.BoundaryConventions (6.4s)
+✔ [9816/10079] Built TNLean.PEPS.AreaLaw.Geometry.FineMarkSeparation (6.7s)
+✔ [9817/10079] Built TNLean.PEPS.AreaLaw.Geometry.ClosedSquare (15s)
+✔ [9819/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellFanSlopes (6.7s)
+✔ [9820/10087] Built TNLean.PEPS.AreaLaw.Geometry.NearMarkGeometry (7.5s)
+✔ [9821/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairHalfSideArithmetic (15s)
+✔ [9822/10087] Built TNLean.PEPS.Approximation.Basic (9.0s)
+✔ [9823/10087] Built QICLean.Analysis.ReplicaLowDefectSharpLowerPin (16s)
+✔ [9824/10087] Built QICLean.Representation.ReplicaTransport.IntegratedEntropy (10s)
+✔ [9825/10087] Built TNLean.PEPS.AreaLaw.Geometry.FanRuns (16s)
+✔ [9826/10087] Built TNLean.PEPS.AreaLaw.Geometry.PrimaryFineCellCover (10s)
+✔ [9827/10087] Built TNLean.PEPS.AreaLaw.Geometry.FanRegularity (16s)
+✔ [9828/10087] Built TNLean.PEPS.AreaLaw.RectangularBoundary (9.8s)
+✔ [9829/10087] Built TNLean.PEPS.AreaLaw.VertexBoundaryCorollaries (9.3s)
+✔ [9830/10087] Built QICLean.Analysis.ReplicaInverseRoughCompression (16s)
+✔ [9831/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairDepth (16s)
+✔ [9832/10087] Built TNLean.PEPS.AreaLaw.Geometry.ConcentricFans (16s)
+✔ [9833/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualTerminalCollarGeometry (26s)
+✔ [9834/10087] Built TNLean.PEPS.FundamentalTheorem.OneVertexComparison (16s)
+✔ [9835/10087] Built TNLean.PEPS.AreaLaw.Amplification.GraphChannelWeightedRow (16s)
+✔ [9836/10087] Built TNLean.PEPS.AreaLaw.Geometry.SideSubdivision (16s)
+✔ [9837/10087] Built QICLean.Entropy.RegionCovariance (16s)
+✔ [9838/10087] Built QICLean.Representation.BellCompressedInverseNorm (16s)
+✔ [9839/10087] Built TNLean.PEPS.AreaLaw.Geometry.BeltFacetSeparation (17s)
+✔ [9840/10087] Built TNLean.PEPS.AreaLaw.Scan.FinalSharpTransportSmallness (31s)
+✔ [9841/10087] Built QICLean.Representation.SelectedBellPostMass (32s)
+✔ [9842/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairReplacementRegions (5.0s)
+✔ [9843/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellFanRunCount (6.0s)
+✔ [9844/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairTerminalSquareCount (5.9s)
+✔ [9845/10087] Built TNLean.PEPS.Approximation.SquareGridSource (6.2s)
+✔ [9846/10087] Built TNLean.PEPS.AreaLaw.RectangularHamiltonian (16s)
+✔ [9847/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialMarkFamily (7.1s)
+✔ [9848/10087] Built TNLean.PEPS.AreaLaw.Amplification.ChannelWordObservables (6.5s)
+✔ [9849/10087] Built QICLean.Representation.ReplicaTransport.Energy (17s)
+✔ [9850/10087] Built TNLean.PEPS.AreaLaw.Geometry.SideEndpoints (6.0s)
+✔ [9851/10087] Built TNLean.PEPS.AreaLaw.Geometry.SideSubdivisionMask (7.7s)
+✔ [9852/10087] Built QICLean.Analysis.ReplicaLowDefectRoughLowerPin (7.8s)
+✔ [9853/10087] Built TNLean.PEPS.AreaLaw.Amplification.GraphOmittedAnchorTail (8.2s)
+✔ [9854/10087] Built TNLean.PEPS.FundamentalTheorem.LocalGaugeExtraction (14s)
+✔ [9855/10087] Built QICLean.Representation.ReplicaTransport.Proposition (7.0s)
+✔ [9856/10087] Built TNLean.PEPS.RegionBlock.Insertion (14s)
+✔ [9857/10087] Built TNLean.PEPS.AreaLaw.Amplification.ChannelGroundVectors (8.2s)
+✔ [9858/10087] Built TNLean.PEPS.AreaLaw.Amplification.ChannelWordThinning (8.2s)
+✔ [9859/10087] Built TNLean.PEPS.AreaLaw.Amplification.GraphChannelPoissonGrowth (8.2s)
+✔ [9860/10087] Built TNLean.PEPS.AreaLaw.Geometry.FanRunTemplate (14s)
+✔ [9861/10087] Built TNLean.PEPS.AreaLaw.Geometry.DummyCorners (6.0s)
+✔ [9862/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCurrentAssignments (8.9s)
+✔ [9863/10087] Built TNLean.PEPS.Approximation.SquareGridContraction (8.8s)
+✔ [9864/10087] Built TNLean.PEPS.AreaLaw.Scan.OldStateIntegral (8.0s)
+✔ [9865/10087] Built QICLean.Representation.ReplicaTransport.RootCompression (8.0s)
+✔ [9866/10087] Built QICLean.Representation.ReplicaTransport.RootMetricFloor (8.1s)
+✔ [9867/10087] Built QICLean.Entropy.ConditionalMovementRegional (62s)
+✔ [9868/10087] Built QICLean.Analysis.RegionalLowDefectLowerPin (10s)
+✔ [9869/10087] Built QICLean.Representation.SelectedBellPostPin (13s)
+✔ [9870/10087] Built QICLean.Representation.BellPhysicalRoughUpper (18s)
+✔ [9871/10087] Built QICLean.Representation.ReplicaTransport.Integrated (10s)
+✔ [9872/10087] Built TNLean.PEPS.AreaLaw.Scan.OldStateParameterIntegral (10s)
+✔ [9873/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualInitialRootNorm (10s)
+✔ [9874/10087] Built TNLean.PEPS.RegionBlock.Algebra (11s)
+✔ [9875/10087] Built TNLean.PEPS.Approximation.SquareHamiltonianHermitianTerms (11s)
+✔ [9876/10087] Built TNLean.PEPS.FundamentalTheorem (11s)
+✔ [9877/10087] Built TNLean.PEPS.AreaLaw.Amplification.ChannelWordOmission (11s)
+✔ [9878/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualEntropySampling (17s)
+✔ [9879/10087] Built QICLean.Entropy.MovementEtaRegional (15s)
+✔ [9880/10087] Built TNLean.PEPS.AreaLaw.Scan.AugmentedRootCompression (18s)
+✔ [9881/10087] Built QICLean.Representation.RelativePin (15s)
+✔ [9882/10087] Built QICLean.Representation.ReplicaPrevectorRoughUpper (19s)
+✔ [9883/10087] Built TNLean.PEPS.AreaLaw.Scan.TransportRound (23s)
+✔ [9884/10087] Built QICLean.Representation.SelectedBellPostInverseTransport (20s)
+✔ [9885/10087] Built TNLean.PEPS.NormalFundamentalTheorem (12s)
+✔ [9886/10087] Built TNLean.PEPS.Approximation.SquareAreaLawHamiltonian (13s)
+✔ [9887/10087] Built QICLean.Analysis.RegionalSharpLowerNorm (20s)
+✔ [9888/10087] Built QICLean.Analysis.RegionalRoughLowerNorm (20s)
+✔ [9889/10087] Built TNLean.Lattice.RegionEntropyInequalities (5.8s)
+✔ [9890/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationFan (33s)
+✔ [9891/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualParameterIntegral (10s)
+✔ [9892/10087] Built TNLean.PEPS.AreaLaw.Amplification.GraphChannelSpatialOmission (16s)
+✔ [9893/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellContacts (35s)
+✔ [9894/10087] Built TNLean.PEPS.Approximation.SquareAreaLawSpecialization (7.4s)
+✔ [9895/10087] Built TNLean.PEPS.RegionBlock.Recovery (7.6s)
+✔ [9896/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellSides (5.1s)
+✔ [9897/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellFanSectors (40s)
+✔ [9898/10087] Built TNLean.Lattice.EntropyDimension (9.5s)
+✔ [9899/10087] Built TNLean.PEPS.AreaLaw.ZeroBoundary (11s)
+✔ [9900/10087] Built QICLean.Representation.SchmidtBellSharpUpper (12s)
+✔ [9901/10087] Built TNLean.PEPS.AreaLaw.Geometry.ElementarySideOpponents (8.5s)
+✔ [9902/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualRoughUpper (13s)
+✔ [9903/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationReplacement (12s)
+✔ [9904/10087] Built TNLean.PEPS.AreaLaw.Amplification.LatticeChannelSpatialOmission (10s)
+✔ [9905/10087] Built TNLean.PEPS.RegionBlock.Realization (7.2s)
+✔ [9906/10087] Built TNLean.PEPS.AreaLaw.RectangularSpecialization (8.3s)
+✔ [9907/10087] Built TNLean.PEPS.AreaLaw.BoundaryEntropyAssembly (7.3s)
+✔ [9908/10087] Built TNLean.PEPS.AreaLaw.Geometry.TemplateEntropy (7.5s)
+✔ [9909/10087] Built TNLean.PEPS.AreaLaw.Geometry.CappedDyadicEntropyCover (8.1s)
+✔ [9910/10087] Built TNLean.PEPS.AreaLaw.RegionalStates (6.8s)
+✔ [9911/10087] Built TNLean.PEPS.AreaLaw.Scan.SplitEntropyBound (19s)
+✔ [9912/10087] Built TNLean.PEPS.AreaLaw.Scan.TransportRoundEnergy (19s)
+✔ [9913/10087] Built QICLean.Representation.ReplicaEtaForms (24s)
+✔ [9914/10087] Built TNLean.PEPS.AreaLaw.Geometry.ElementarySideOpponentUniqueness (7.1s)
+✔ [9915/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeSelection (16s)
+✔ [9916/10087] Built TNLean.PEPS.AreaLaw.Geometry.FanSideContacts (8.1s)
+✔ [9917/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualEndpointRoughBudget (9.0s)
+✔ [9918/10087] Built TNLean.PEPS.AreaLaw.Geometry.ActualSideMatching (18s)
+✔ [9919/10087] Built TNLean.PEPS.RegionBlock.Recovery2 (9.9s)
+✔ [9920/10087] Built TNLean.PEPS.AreaLaw.WeakRectangleShellEntropy (6.7s)
+✔ [9921/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualTerminalPrefixEntropy (8.4s)
+✔ [9922/10087] Built TNLean.PEPS.AreaLaw.Scan.TargetTypicalWindow (14s)
+✔ [9923/10087] Built TNLean.PEPS.AreaLaw.Geometry.TemplateBoxEntropy (8.6s)
+✔ [9924/10087] Built TNLean.PEPS.AreaLaw.Geometry.FanRunContacts (14s)
+✔ [9925/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationAtoms (15s)
+✔ [9926/10087] Built TNLean.PEPS.AreaLaw.RotatedChainRule (9.9s)
+✔ [9927/10087] Built TNLean.PEPS.AreaLaw.Geometry.ElementarySideReciprocity (5.9s)
+✔ [9928/10087] Built TNLean.PEPS.AreaLaw.BoundaryTheorem (11s)
+✔ [9929/10087] Built TNLean.PEPS.AreaLaw.Scan.RoughSelectionBudget (7.5s)
+✔ [9930/10087] Built TNLean.PEPS.RegionBlock.Recovery3 (7.5s)
+✔ [9931/10087] Built TNLean.PEPS.AreaLaw.Geometry.FanFrontiers (5.2s)
+✔ [9932/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualScanMeasures (12s)
+✔ [9933/10087] Built QICLean.Representation.ReplicaTransport.RelativePinBound (13s)
+✔ [9934/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellFanCycle (6.1s)
+✔ [9935/10087] Built TNLean.PEPS.AreaLaw.Scan.RectangleSourceEntropy (8.0s)
+✔ [9936/10087] Built QICLean.Representation.ReplicaPrevectorSharpUpper (21s)
+✔ [9937/10087] Built TNLean.PEPS.AreaLaw.Geometry.BeltFanColors (5.8s)
+✔ [9938/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualTerminalEntropyBounds (10s)
+✔ [9939/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceEndpointRoughBudget (14s)
+✔ [9940/10087] Built TNLean.PEPS.AreaLaw.AmplificationCutClearance (7.8s)
+✔ [9941/10087] Built TNLean.PEPS.RegionBlock.Recovery4 (4.8s)
+✔ [9942/10087] Built TNLean.PEPS.AreaLaw.Geometry.CellFanRays (5.2s)
+✔ [9943/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialRegions (5.4s)
+✔ [9944/10087] Built TNLean.PEPS.AreaLaw.Geometry.BeltRunInterfaces (5.9s)
+✔ [9945/10087] Built TNLean.PEPS.AreaLaw.Geometry.DummyRunInterfaces (5.0s)
+✔ [9946/10087] Built TNLean.PEPS.RegionBlock.RecoveryOutRegionEndpoint (7.1s)
+✔ [9947/10087] Built QICLean.Representation.ReplicaTransport.SplitSkewBound (11s)
+✔ [9948/10087] Built TNLean.PEPS.AreaLaw.InitialBuffer (44s)
+✔ [9949/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceTargetSharpMoments (18s)
+✔ [9950/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualGlobalReplicaEnergy (13s)
+✔ [9951/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialRegionInteriors (6.7s)
+✔ [9952/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialRegionBoundaries (6.8s)
+✔ [9953/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairStage (6.9s)
+✔ [9954/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialRegionRegularity (7.0s)
+✔ [9955/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualRoundSplits (14s)
+✔ [9956/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialStarFrontiers (7.0s)
+✔ [9957/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSharpUpper (13s)
+✔ [9958/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialRegionInterfaces (9.3s)
+✔ [9959/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceActualTerminalEntropy (14s)
+✔ [9960/10087] Built TNLean.PEPS.RegionBlock.BlockRangeCoincidence (6.4s)
+✔ [9961/10087] Built TNLean.PEPS.AreaLaw.CollarInformation (22s)
+✔ [9962/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialLatticePartition (5.7s)
+✔ [9963/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairStageSites (5.8s)
+✔ [9964/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairDescendants (5.0s)
+✔ [9965/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairRegionDisjointness (6.3s)
+✔ [9966/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairBirthRank (6.3s)
+✔ [9967/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCharacteristicLength (6.9s)
+✔ [9968/10087] Built TNLean.PEPS.AreaLaw.TailParameter (9.2s)
+✔ [9969/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairInitialMarkFacts (7.7s)
+✔ [9970/10087] Built TNLean.PEPS.AreaLaw.Geometry.IsolatedStars (8.4s)
+✔ [9971/10087] Built QICLean.Representation.ReplicaTransport.Transport (10s)
+✔ [9972/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialSectorAssignment (9.6s)
+✔ [9973/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationNormalization (8.3s)
+✔ [9974/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCurrentRetention (6.9s)
+✔ [9975/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairNextRegionDisjointness (7.2s)
+✔ [9976/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCharacteristicLengthLowerBound (6.5s)
+✔ [9977/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairInclusionComposition (7.1s)
+✔ [9978/10087] Built TNLean.PEPS.AreaLaw.Scan.PhysicalInformationDimension (9.5s)
+✔ [9979/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairDescendantCounts (7.6s)
+✔ [9980/10087] Built TNLean.PEPS.OpenRegionContraction (10s)
+✔ [9981/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairInductionStatement (7.7s)
+✔ [9982/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairRankZeroAncestry (9.4s)
+✔ [9983/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeEnergyBound (17s)
+✔ [9984/10087] Built TNLean.PEPS.AreaLaw.Geometry.BeltReplacementTemplates (10s)
+✔ [9985/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialSectorColors (7.7s)
+✔ [9986/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairInductionMetric (12s)
+✔ [9987/10087] Built TNLean.PEPS.AreaLaw.Amplification.TypicalProjectors (13s)
+✔ [9988/10087] Built TNLean.PEPS.AreaLaw.InitialBoxEstimate (22s)
+✔ [9989/10087] Built TNLean.PEPS.ParentHamiltonian.RegionGroundSpace (6.9s)
+✔ [9990/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCurrentRegions (7.7s)
+✔ [9991/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualTransportEstimates (13s)
+✔ [9992/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairTerminalPrefixSites (8.8s)
+✔ [9993/10087] Built TNLean.PEPS.RegionPhysicalMap (8.3s)
+✔ [9994/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairInitialWeightedCount (14s)
+✔ [9995/10087] Built QICLean.Representation.ReplicaTransport.FiniteFamily (12s)
+✔ [9996/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialSectorRuns (7.7s)
+✔ [9997/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairMarkMesh (7.8s)
+✔ [9998/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCurrentDisjointness (8.4s)
+✔ [9999/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairBirthLatticePoint (7.7s)
+✔ [10000/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairDummySites (7.7s)
+✔ [10001/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairTermination (8.8s)
+✔ [10002/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairCurrentTerminalDisjointness (8.0s)
+✔ [10003/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairDescendantScales (9.2s)
+✔ [10004/10087] Built TNLean.PEPS.AreaLaw.Scan.BoxEntropySupremum (8.9s)
+✔ [10005/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSharpLower (31s)
+✔ [10006/10087] Built TNLean.PEPS.ParentHamiltonian.RegionParentHamiltonian (9.8s)
+✔ [10007/10087] Built TNLean.PEPS.AreaLaw.Scan.TemplateSourceEntropy (10s)
+✔ [10008/10087] Built TNLean.PEPS.ParentHamiltonian.InjectiveVertexCoordinates (9.2s)
+✔ [10009/10087] Built TNLean.PEPS.AreaLaw.Amplification.LatticeRestoring (11s)
+✔ [10010/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeEnergyDecay (15s)
+✔ [10011/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationStar (25s)
+✔ [10012/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialBeltCount (26s)
+✔ [10013/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialActiveRays (7.5s)
+✔ [10014/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairStabilization (6.1s)
+✔ [10015/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairTerminalInteriors (6.3s)
+✔ [10016/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairRootPrefixCount (5.9s)
+✔ [10017/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualRoughLower (36s)
+✔ [10018/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairFanCones (27s)
+✔ [10019/10087] Built TNLean.PEPS.AreaLaw.Scan.BoxClearanceComparison (7.1s)
+✔ [10020/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualRoundTransport (14s)
+✔ [10021/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualCollarInformation (34s)
+✔ [10022/10087] Built TNLean.PEPS.ParentHamiltonian.RegionPhysicalDeformation (9.2s)
+✔ [10023/10087] Built TNLean.PEPS.AreaLaw.Geometry.InitialStars (6.1s)
+✔ [10024/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairTotalMarkPrefixCount (5.1s)
+✔ [10025/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairStarModel (5.6s)
+✔ [10026/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationRepair (9.5s)
+✔ [10027/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSharpLowerPrevector (13s)
+✔ [10028/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSelectedCollarInformation (6.4s)
+✔ [10029/10087] Built TNLean.PEPS.AreaLaw.Amplification.LatticeAncillaTransport (12s)
+✔ [10030/10087] Built TNLean.PEPS.ParentHamiltonian.RegionPhysicalGroundSpaceTransport (5.2s)
+✔ [10031/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairNonprimaryRetainedCount (5.8s)
+✔ [10032/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualRoughLowerPrevector (10s)
+✔ [10033/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeEnergyCoefficients (13s)
+✔ [10034/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairFinalRegion (4.8s)
+✔ [10035/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualRoundEntropy (11s)
+✔ [10036/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairRetainedNonprimaryErrorSum (6.1s)
+✔ [10037/10087] Built TNLean.PEPS.ParentHamiltonian.VertexImageGroundSpace (8.1s)
+✔ [10038/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairFinalRegionStabilization (5.0s)
+✔ [10039/10087] Built TNLean.PEPS.AreaLaw.Amplification.LatticeAncillaSites (12s)
+✔ [10040/10087] Built TNLean.PEPS.ParentHamiltonian.VertexInverseRegionSlice (5.6s)
+✔ [10041/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairFinalRegionTransport (5.2s)
+✔ [10042/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSharpComparison (15s)
+✔ [10043/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeEntropySum (12s)
+✔ [10044/10087] Built TNLean.PEPS.AreaLaw.Scan.GenericChargeEnergy (15s)
+✔ [10045/10087] Built TNLean.PEPS.ParentHamiltonian.VertexVirtualParentTransport (4.5s)
+✔ [10046/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairChildCones (22s)
+✔ [10047/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualChargeSelectionBound (5.8s)
+✔ [10048/10087] Built TNLean.PEPS.ParentHamiltonian.DependentRegionOperatorLift (4.3s)
+✔ [10049/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairChildStars (4.5s)
+✔ [10050/10087] Built TNLean.PEPS.AreaLaw.Cylinder (3.3s)
+✔ [10051/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairChildStarStep (3.8s)
+✔ [10052/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSelectedChargeEnergy (6.5s)
+✔ [10053/10087] Built TNLean.PEPS.AreaLaw.NestedCylinderOrthogonalization (3.6s)
+✔ [10054/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairReplacementLatticeCoverage (3.9s)
+✔ [10055/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairStageStars (4.6s)
+✔ [10056/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairLatticeCoverage (3.0s)
+✔ [10057/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairInduction (2.5s)
+✔ [10058/10087] Built TNLean.PEPS.Approximation.HoleEncoder (4.6s)
+✔ [10059/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSelectedChargeDensityEnergy (5.8s)
+✔ [10060/10087] Built TNLean.PEPS.AreaLaw.Scan.GenericSelectedChargeEnergy (6.1s)
+✔ [10061/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairFinalLatticePartition (3.0s)
+✔ [10062/10087] Built TNLean.PEPS.Approximation.EncodedFrame (5.1s)
+✔ [10063/10087] Built TNLean.PEPS.AreaLaw.Geometry.DescendantCutClearance (5.4s)
+✔ [10064/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairOrderedPartition (3.4s)
+✔ [10065/10087] Built TNLean.PEPS.AreaLaw.Geometry.BirthSeparationInitial (6.7s)
+✔ [10066/10087] Built TNLean.PEPS.AreaLaw.Scan.ActualSelectedSharpComparison (6.9s)
+✔ [10067/10087] Built TNLean.PEPS.Approximation.PatchRewrite (4.2s)
+✔ [10068/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairOrderedBirthSeparation (3.7s)
+✔ [10069/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceRoughSelection (11s)
+✔ [10070/10087] Built TNLean.PEPS.AreaLaw.Geometry.RepairActualBirthTemplates (6.0s)
+✔ [10071/10087] Built TNLean.PEPS.Approximation.SheetSplitting (3.1s)
+✔ [10072/10087] Built TNLean.PEPS.AreaLaw.Amplification.SupportedPolarCorrection (4.4s)
+✔ [10073/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceSelectedSharpComparison (12s)
+✔ [10074/10087] Built TNLean.PEPS.AreaLaw.AmplificationProofSteps (4.2s)
+✔ [10075/10087] Built TNLean.PEPS.AreaLaw.Geometry.TwoFamilyAssembly (8.0s)
+✔ [10076/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceBootstrapEntropy (14s)
+✔ [10077/10087] Built TNLean.PEPS.AreaLaw.AmplificationProof (10s)
+✔ [10078/10087] Built TNLean.PEPS.AreaLaw.Scan.PhysicalBoxBootstrap (7.8s)
+✔ [10079/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceSelectedSharpEnergy (17s)
+✔ [10080/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceActualInformation (12s)
+✔ [10081/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceFinalInformation (6.2s)
+✔ [10082/10087] Built TNLean.PEPS.AreaLaw.Scan.SourceRoundedInformation (4.6s)
+✔ [10083/10087] Built TNLean.PEPS.AreaLaw.Scan.TemplateFinalInformation (5.0s)
+✔ [10084/10087] Built TNLean.PEPS.AreaLaw.PhysicalCollarInformation (6.0s)
+✔ [10085/10087] Built TNLean.PEPS.AreaLaw.BoundaryTheoremFromTwoFamilies (7.2s)
+✔ [10086/10087] Built TNLean.PEPS.AreaLaw.AreaLawExplicitConstant (6.4s)
+✔ [10087/10087] Built TNLean.PEPS.AreaLaw.AreaLawTheorem (5.0s)
+Build completed successfully (10087 jobs).
+timeout 14000 tools/sandbox-lake.sh build TNLean.PEPS.AreaLaw.AreaLawTheorem  0.00s user 0.00s system 0% cpu 13:34.03 total
+exit=0
