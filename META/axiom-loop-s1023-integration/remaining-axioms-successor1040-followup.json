@@ -1,0 +1,1359 @@
+{
+  "at": "2026-10-25T23:52:03.852695+00:00",
+  "session": 1024,
+  "baseline_source_commit": "6f193d0f448cffd3495a2fd01ec719bd48384d62",
+  "scope": "All103 original declarations in45 declaring files remain byte-identical. Construction progress and preservation evidence, not a fresh all103 mathematical audit or retirement.",
+  "predecessor_ledger": "META/axiom-loop-s1023-integration/remaining-axioms-latest-construction-followup.json",
+  "source_axioms": 103,
+  "baseline_axioms": 105,
+  "removed": [
+    {
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "name": "spectralPVM_exists_axiom",
+      "fixed_commit": "5730f3b5edc614e9a1fb42459c3c54b0d3890661",
+      "grade": "User-approved bounded obsolete-chain removal; not a proof of the all-sets assertion."
+    },
+    {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "name": "Spin10.instCompactSimpleLieGroup",
+      "fixed_commit": "83e3bcbed3de600ca66dac8a02d988e6d0988f0d",
+      "grade": "Exact original Spin10 compact-simple statement proved; canonical966 landed and published, all28 freshness checks and exact15Atlasassets verified. Same-kernel frozen966 replay separately passed967modules."
+    }
+  ],
+  "added": [],
+  "axioms": [
+    {
+      "name": "KillingFormNegativeDefinite.placeholder",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 320,
+      "decl_text": "axiom KillingFormNegativeDefinite.placeholder (G : Type*) [TopologicalSpace G]\n    [Group G] [IsTopologicalGroup G] [CompactSimpleLieGroup G] :\n    KillingFormNegativeDefinite G\n",
+      "source_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 854,
+      "decl_text": "axiom compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G] :\n    \u2203 \u03c4 : DynkinType, HasDynkinType G \u03c4\n",
+      "source_sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "LieGroupRepIsSmooth.placeholder",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "line": 210,
+      "decl_text": "axiom LieGroupRepIsSmooth.placeholder\n    {G V : Type*} [Group G] [TopologicalSpace G]\n    [AddCommGroup V] [Module \u2102 V]\n    (\u03c1 : G \u2192* (V \u2192\u2097[\u2102] V)) : LieGroupRepIsSmooth G V \u03c1\n",
+      "source_sha256": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "instCompactSimpleLieGroupG\u2082",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3577,
+      "decl_text": "axiom instCompactSimpleLieGroupG\u2082 : CompactSimpleLieGroup G\u2082\n",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "baseline_disposition": "construction queued",
+      "baseline_next_work": "OctonionAutomorphism: explicit noncommuting automorphisms, then norm preservation and compactness; connectedness and simplicity remain.",
+      "current_progress": {
+        "status": "Exact seven-field witness and all required actual-group proofs integrated on main fbe1f2c7511074e41c0fd372aac84e7ffc9342e2. Original SOConnectivity declaration remains under foreign active geometry claim.",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "E\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3598,
+      "decl_text": "axiom E\u2088 : Type\n-- gemini-suggest: Construct E8 using the Serre construction from `Mathlib.Algebra.Lie.SerreConstruction`\n-- for the E8 Cartan matrix. This would provide the Lie algebra; the group would follow from exp.\n-- STATUS: ACCEPTED \u2014 same Mathlib path as G2. Mathlib.Algebra.Lie.SerreConstruction from the E8 Cartan matrix provides the 248-dimensional Lie algebra.\n",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "baseline_disposition": "exceptional group construction",
+      "baseline_next_work": "Construct the compact E8 group from the genuine Lie algebra and prove topology/group/simple fields; an arbitrary inhabited type is excluded.",
+      "current_progress": {
+        "status": "The actual 240 roots, root system, simple base, Cartan geometry and Geck matrix Lie algebra are in frozen1014. The defining representation has dimension 248 and satisfies the actual Chevalley relations. Dimension 248 of the Lie algebra, real semisimplicity, compact real form and group remain separate obligations. Positive-form successor a245de3f is separately submitted outside this source.",
+        "evidence": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "instTopologicalSpaceE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3605,
+      "decl_text": "axiom instTopologicalSpaceE\u2088 : TopologicalSpace E\u2088\n",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "baseline_disposition": "exceptional group construction",
+      "baseline_next_work": "Construct the compact E8 group from the genuine Lie algebra and prove topology/group/simple fields; an arbitrary inhabited type is excluded.",
+      "current_progress": {
+        "status": "The actual 240 roots, root system, simple base, Cartan geometry and Geck matrix Lie algebra are in frozen1014. The defining representation has dimension 248 and satisfies the actual Chevalley relations. Dimension 248 of the Lie algebra, real semisimplicity, compact real form and group remain separate obligations. Positive-form successor a245de3f is separately submitted outside this source.",
+        "evidence": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "instGroupE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3610,
+      "decl_text": "axiom instGroupE\u2088 : Group E\u2088\n",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "baseline_disposition": "exceptional group construction",
+      "baseline_next_work": "Construct the compact E8 group from the genuine Lie algebra and prove topology/group/simple fields; an arbitrary inhabited type is excluded.",
+      "current_progress": {
+        "status": "The actual 240 roots, root system, simple base, Cartan geometry and Geck matrix Lie algebra are in frozen1014. The defining representation has dimension 248 and satisfies the actual Chevalley relations. Dimension 248 of the Lie algebra, real semisimplicity, compact real form and group remain separate obligations. Positive-form successor a245de3f is separately submitted outside this source.",
+        "evidence": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "instCompactSimpleLieGroupE\u2088",
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 3618,
+      "decl_text": "axiom instCompactSimpleLieGroupE\u2088 : CompactSimpleLieGroup E\u2088\n",
+      "source_sha256": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+      "baseline_disposition": "exceptional group construction",
+      "baseline_next_work": "Construct the compact E8 group from the genuine Lie algebra and prove topology/group/simple fields; an arbitrary inhabited type is excluded.",
+      "current_progress": {
+        "status": "The actual 240 roots, root system, simple base, Cartan geometry and Geck matrix Lie algebra are in frozen1014. The defining representation has dimension 248 and satisfies the actual Chevalley relations. Dimension 248 of the Lie algebra, real semisimplicity, compact real form and group remain separate obligations. Positive-form successor a245de3f is separately submitted outside this source.",
+        "evidence": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "clebschGordan_equivariant_iso_inhabited_axiom",
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 841,
+      "decl_text": "axiom clebschGordan_equivariant_iso_inhabited_axiom (j1 j2 : SpinLabel) :\n    Nonempty (ClebschGordanEquivariantIso j1 j2)\n",
+      "source_sha256": "2c028d3fc72aee7b44239cce530c5a6f75d80f97540934fa16e5868c28e4c11e",
+      "baseline_disposition": "opaque carrier construction",
+      "baseline_next_work": "Replace the opaque equivariant-isomorphism carrier only alongside genuine SU2 spin representations and Clebsch-Gordan intertwiner construction.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "OSHamiltonian_axiom",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 555,
+      "decl_text": "axiom OSHamiltonian_axiom (rp : ReflectionPositive) :\n    OSHilbertSpace rp \u2192 OSHilbertSpace rp\n",
+      "source_sha256": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "ConstructorRetainsAbility.placeholder",
+      "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+      "line": 253,
+      "decl_text": "axiom ConstructorRetainsAbility.placeholder\n    {S : Type*} (transform : S \u2192 S) (input : Set S) :\n    ConstructorRetainsAbility transform input\n",
+      "source_sha256": "5226ba9357d1c217bd7c4182e10937f15ea53b1a13935dcd28a5f0b6bb8988b3",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "uniq_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 281,
+      "decl_text": "axiom uniq_through_adapter\n    (env : VEnv) (n : Nat) (ctx : VCtx) (e \u03b1 \u03b2 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_ha : AgreesWithLean4Lean env n ctx e e \u03b1)\n    (_hb : AgreesWithLean4Lean env n ctx e e \u03b2) :\n    \u2203 u : VLevel, AgreesWithLean4Lean env n ctx \u03b1 \u03b2 (VExpr.sort u)\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.uniq` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Conjecture 2.7 (now proved upstream).\n",
+      "source_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "closedN'_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 298,
+      "decl_text": "axiom closedN'_through_adapter\n    (env : VEnv) (n : Nat) (ctx : VCtx) (e e' \u03b1 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_ha : AgreesWithLean4Lean env n ctx e e' \u03b1) :\n    e.Closed ctx.length \u2227 e'.Closed ctx.length \u2227 \u03b1.Closed ctx.length\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.closedN` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1.\n",
+      "source_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "weakN_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 314,
+      "decl_text": "axiom weakN_through_adapter\n    (env : VEnv) (n : Nat) (ctx ctx' : VCtx) (e e' \u03b1 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_hOn' : OnCtx env n (toVExprCtx (ctx ++ ctx')))\n    (_ha : AgreesWithLean4Lean env n ctx e e' \u03b1) :\n    AgreesWithLean4Lean env n (ctx ++ ctx') e e' \u03b1\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.weakN` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.2.\n",
+      "source_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "isType_through_adapter",
+      "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+      "line": 330,
+      "decl_text": "axiom isType_through_adapter\n    (env : VEnv) (n : Nat) (ctx : VCtx) (e \u03b1 : VExpr)\n    (_hWF : WFEnv env) (_hOn : OnCtx env n (toVExprCtx ctx))\n    (_hCl : CtxClosed (toVExprCtx ctx))\n    (_ha : AgreesWithLean4Lean env n ctx e e \u03b1) :\n    \u2203 u : VLevel, AgreesWithLean4Lean env n ctx \u03b1 (VExpr.sort u) (VExpr.sort u)\n  -- DISCHARGE: replace with `theorem` delegating to\n  -- `Lean4Lean.VEnv.IsDefEq.isType` after a compatible port and API check.\n  -- REFERENCE: arXiv:2403.14064, Theorem 2.5.\n",
+      "source_sha256": "f8f28e0742eec4420934a7322b7dfe553650565019a16b8ba6986fce23837515",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "correspondence_falsifier_specified_to_H1",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 392,
+      "decl_text": "axiom correspondence_falsifier_specified_to_H1\n    (G : ModuleDAG) (classify : ClassifierRestriction)\n    (h_specified_nonempty :\n      \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind,\n        thm \u2208 classify m \u2227 thm.2 = ProofKind.specified) : Prop\n",
+      "source_sha256": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+      "baseline_disposition": "paper boundary",
+      "baseline_next_work": "Keep correspondence assumptions visible; permanent In-Verse Elephant admissions and associated paper scope require explicit paper revision.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "correspondence_falsifier_axiom_discharged_to_H2",
+      "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "line": 440,
+      "decl_text": "axiom correspondence_falsifier_axiom_discharged_to_H2\n    (G : ModuleDAG) (classify : ClassifierRestriction)\n    (h_axdis_nonempty :\n      \u2203 m : Module, \u2203 thm : String \u00d7 ProofKind,\n        thm \u2208 classify m \u2227 thm.2 = ProofKind.axiomDischarged) : Prop\n",
+      "source_sha256": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+      "baseline_disposition": "paper boundary",
+      "baseline_next_work": "Keep correspondence assumptions visible; permanent In-Verse Elephant admissions and associated paper scope require explicit paper revision.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "IsDefEq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 180,
+      "decl_text": "axiom IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e e' \u03b1 : VExpr) : Prop\n",
+      "source_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "IsDefEq.closedN'",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 204,
+      "decl_text": "axiom IsDefEq.closedN' (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e e' \u03b1 : VExpr) :\n    IsDefEq env n ctx e e' \u03b1 \u2192\n      e.Closed ctx.length \u2227 e'.Closed ctx.length \u2227 \u03b1.Closed ctx.length\n  -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.closedN'\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1\n  -- DISCHARGE PATH: Lean4LeanAdapter.closedN'_through_adapter\n  -- Upgraded (session 242) from `\u2192 True` placeholder to the real\n  -- closedness claim using the new `VExpr.Closed` predicate. Axiom\n  -- itself still stands as Mathlib/Lean4Lean debt \u2014 a real proof\n  -- would induct on the `IsDefEq` derivation and rebuild the\n  -- Lean4Lean metatheory here.\n",
+      "source_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "IsDefEq.weakN",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 229,
+      "decl_text": "axiom IsDefEq.weakN (env : VEnv) (n : Nat) (ctx ctx' : VCtx)\n    (e e' \u03b1 : VExpr) :\n    IsDefEq env n ctx e e' \u03b1 \u2192\n    IsDefEq env n (ctx ++ ctx') e e' \u03b1\n  -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.weakN\n  -- REFERENCE: arXiv:2403.14064, Lemma 2.1.2\n  -- DISCHARGE PATH: Lean4LeanAdapter.weakN_through_adapter\n",
+      "source_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "IsDefEq.isType",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 246,
+      "decl_text": "axiom IsDefEq.isType (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e \u03b1 : VExpr) :\n    HasType env n ctx e \u03b1 \u2192\n    \u2203 u : VLevel, HasType env n ctx \u03b1 (VExpr.sort u)\n  -- SORRY STATUS: Proved in Lean4Lean as IsDefEq.isType\n  -- REFERENCE: arXiv:2403.14064, Theorem 2.5\n  -- DISCHARGE PATH: Lean4LeanAdapter.isType_through_adapter\n",
+      "source_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "IsDefEq.uniq",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 280,
+      "decl_text": "axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)\n    (e \u03b1 \u03b2 : VExpr) :\n    HasType env n ctx e \u03b1 \u2192\n    HasType env n ctx e \u03b2 \u2192\n    \u2203 u : VLevel,\n      HasType env n ctx \u03b1 (VExpr.sort u) \u2227\n      HasType env n ctx \u03b2 (VExpr.sort u) \u2227\n      IsDefEq env n ctx \u03b1 \u03b2 (VExpr.sort u)\n    -- s647 restatement: the pre-s647 conclusion fixed the universe to the\n    -- placeholder `VExpr.sort (.param 0)` \u2014 a statement KNOWN not to match\n    -- the upstream theorem (its own comment said so), hence never\n    -- dischargeable by the named adapter route, and wrong in environments\n    -- with zero universe parameters (where `.param 0` is out of scope).\n    -- The conclusion now says what the metatheory licenses: \u03b1 \u2261 \u03b2 at their\n    -- common sort u, with u extracted via IsDefEq.isType. This matches\n    -- Lean4Lean's IsDefEq.uniq (which concludes defeq at SOME type,\n    -- `IsDefEqU`) composed with isType.\n  -- SORRY STATUS: proved in Lean4Lean master; PhysProof discharge blocked on\n  --   (i) no v4.30 Lean4Lean branch yet, (ii) VCtx adapter layer ready locally.\n  -- DIFFICULTY: feasible once Lean4Lean ships v4.30 branch (see session 253)\n  -- REFERENCE: arXiv:2403.14064, Conjecture 2.7, Section 2.4",
+      "source_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "baseline_disposition": "metatheory adapter construction",
+      "baseline_next_work": "Construct the typed adapter agreement and transfer the corresponding Lean4Lean theorem; an uninterpreted judgment cannot be proved by tactic search.",
+      "current_progress": {
+        "status": "Actual type-only context erasure is noninjective and has no left inverse; optional-value encoding is a two-sided syntax equivalence. Nine local judgment/adapter assumptions remain unchanged. Closed raw syntax is not claimed well typed; no semantic soundness refutation.",
+        "evidence": "PhysProof/Foundations/Metatheory/Lean4LeanContextErasureBoundary.lean",
+        "review": "META/axiom-loop-s1018-integration/metatheory-context-fixed-review.json"
+      }
+    },
+    {
+      "name": "typeCheck_sound",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 334,
+      "decl_text": "axiom typeCheck_sound (env : VEnv) (decl : VConstant) (fuel : Nat) :\n    typeCheck env decl fuel = .accepted \u2192\n    \u2203 u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)\n  -- SORRY STATUS: Proved in Lean4Lean (Methods.WF + inferType.WF)\n  -- REFERENCE: arXiv:2403.14064, Section 4\n  -- DISCHARGE PATH: Lean4LeanAdapter.isType_through_adapter (+ closedN')\n",
+      "source_sha256": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BDActionContinuumLimitHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 312,
+      "decl_text": "axiom BDActionContinuumLimitHolds.placeholder : BDActionContinuumLimitHolds\n",
+      "source_sha256": "173b55e0451762921a7193322c9e2f48e00331964fce8dee41152e5cbbcb4581",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "CdtPhaseStructureHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 298,
+      "decl_text": "axiom CdtPhaseStructureHolds.placeholder : CdtPhaseStructureHolds\n",
+      "source_sha256": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "CdtSpectralDimensionReductionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 321,
+      "decl_text": "axiom CdtSpectralDimensionReductionHolds.placeholder : CdtSpectralDimensionReductionHolds\n",
+      "source_sha256": "096bdfc462895b03df1575772b573eee8a5dca888a9a5a0649e64f4bdc8c1713",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "order_plus_number_eq_geometry",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 314,
+      "decl_text": "axiom order_plus_number_eq_geometry : CausalSetDeterminesGeometry\n  -- SORRY STATUS: Physical axiom (Malament 1977 + volume-from-counting)\n  -- DIFFICULTY: Statement-only (needs Lorentzian manifold type)\n  -- REFERENCE: Malament, J. Math. Phys. 18 (1977) 1399\n",
+      "source_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "bekenstein_constrains_causet_size",
+      "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+      "line": 350,
+      "decl_text": "axiom bekenstein_constrains_causet_size : BekensteinConstrainsCausetSize\n  -- SORRY STATUS: Physical axiom (Bekenstein 1981 applied to causal sets)\n  -- DIFFICULTY: Statement-only (needs a region/embedding type tying C to (R, E))\n  -- REFERENCE: Bekenstein, Phys. Rev. D 23 (1981) 287; Bombelli et al. (1987)\n",
+      "source_sha256": "799e2c8dc89bc8297e9186b1ab760ec8fcd4cfbc19f722c628e767935bbe6fb5",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "RideoutSorkinClassificationHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 303,
+      "decl_text": "axiom RideoutSorkinClassificationHolds.placeholder : RideoutSorkinClassificationHolds\n",
+      "source_sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpontaneousDimensionalReductionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 175,
+      "decl_text": "axiom SpontaneousDimensionalReductionHolds.placeholder :\n    SpontaneousDimensionalReductionHolds\n",
+      "source_sha256": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "LawWithoutLawHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 243,
+      "decl_text": "axiom LawWithoutLawHolds.placeholder : LawWithoutLawHolds\n",
+      "source_sha256": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BitCountDeterminesDimensionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
+      "line": 264,
+      "decl_text": "axiom BitCountDeterminesDimensionHolds.placeholder :\n    BitCountDeterminesDimensionHolds\n",
+      "source_sha256": "db7b7dabb729da8ab6cb8bf878db8733e32e854e5a27a845bf301ce4fc108a1d",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "HauptvermutungHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 151,
+      "decl_text": "axiom HauptvermutungHolds.placeholder (C : Type*) [CausalSet C]\n    (M\u2081 M\u2082 : LorentzianManifold) : HauptvermutungHolds C M\u2081 M\u2082\n",
+      "source_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Exact current all-measurable-set VolumeFaithfulEmbedding formula conflicts with an inhabited domain at a singleton; actual positive-density sampling gives an almost-everywhere obstruction. This diagnoses that interface, not the opaque Hauptvermutung or all probabilistic notions of faithfulness.",
+        "evidence": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+        "review": "META/axiom-loop-s1017-integration/poisson-boundary-fixed-review.json"
+      }
+    },
+    {
+      "name": "MalamentTheoremHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 176,
+      "decl_text": "axiom MalamentTheoremHolds.placeholder (M\u2081 M\u2082 : LorentzianManifold)\n    (f : M\u2081.carrier \u2192 M\u2082.carrier) : MalamentTheoremHolds M\u2081 M\u2082 f\n",
+      "source_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "KleitmanRothschildHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+      "line": 203,
+      "decl_text": "axiom KleitmanRothschildHolds.placeholder (n : \u2115) : KleitmanRothschildHolds n\n",
+      "source_sha256": "7c13d12401bb6e9ce5a25b257296bbef446207de1d7d77b94ee893d26bda3bec",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "CheegerMullerSchraderHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 403,
+      "decl_text": "axiom CheegerMullerSchraderHolds.placeholder : CheegerMullerSchraderHolds\n",
+      "source_sha256": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "ReggeParallelsWilsonHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "line": 422,
+      "decl_text": "axiom ReggeParallelsWilsonHolds.placeholder : ReggeParallelsWilsonHolds\n",
+      "source_sha256": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "VolumeOperatorSelfAdjointHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 365,
+      "decl_text": "axiom VolumeOperatorSelfAdjointHolds.placeholder : VolumeOperatorSelfAdjointHolds\n",
+      "source_sha256": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinNetworkFromTriangulationHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 387,
+      "decl_text": "axiom SpinNetworkFromTriangulationHolds.placeholder : SpinNetworkFromTriangulationHolds\n",
+      "source_sha256": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinNetworkHolonomyHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 410,
+      "decl_text": "axiom SpinNetworkHolonomyHolds.placeholder : SpinNetworkHolonomyHolds\n",
+      "source_sha256": "3f8a5ab1bec2648160281dbc2f0ed279778b8dc03266eb33e5a2865c4322e399",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinfoamBoundaryHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 251,
+      "decl_text": "axiom SpinfoamBoundaryHolds.placeholder : SpinfoamBoundaryHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BarrettCraneAmplitudeHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 278,
+      "decl_text": "axiom BarrettCraneAmplitudeHolds.placeholder : BarrettCraneAmplitudeHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "EPRLAmplitudeHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 303,
+      "decl_text": "axiom EPRLAmplitudeHolds.placeholder : EPRLAmplitudeHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinfoamReggeLimitHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 334,
+      "decl_text": "axiom SpinfoamReggeLimitHolds.placeholder : SpinfoamReggeLimitHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinfoamPartitionFunctionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 365,
+      "decl_text": "axiom SpinfoamPartitionFunctionHolds.placeholder : SpinfoamPartitionFunctionHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinfoamCosmologicalConstantHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 392,
+      "decl_text": "axiom SpinfoamCosmologicalConstantHolds.placeholder : SpinfoamCosmologicalConstantHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SpinfoamCompositionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 416,
+      "decl_text": "axiom SpinfoamCompositionHolds.placeholder : SpinfoamCompositionHolds\n",
+      "source_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "SprinklingExpectedCountHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 236,
+      "decl_text": "axiom SprinklingExpectedCountHolds.placeholder : SprinklingExpectedCountHolds\n",
+      "source_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "baseline_disposition": "construction active",
+      "baseline_next_work": "PoissonCount.lean supplies an explicit regional count law and expected count; full spatial process and opaque-proposition migration remain separate.",
+      "current_progress": {
+        "status": "Actual flat Minkowski sampling law now has variance/concentration and almost-sure density convergence along deterministic nested exhaustive cubes, for both multiplicity and distinct counts. Positive finite-window fluctuation and zero-density controls retained. Opaque original unchanged.",
+        "evidence": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+        "review": "META/axiom-loop-s1018-integration/poisson-strong-law-fixed-review.json"
+      }
+    },
+    {
+      "name": "MyrheimMeyerDimensionHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 296,
+      "decl_text": "axiom MyrheimMeyerDimensionHolds.placeholder : MyrheimMeyerDimensionHolds\n",
+      "source_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "MyrheimMeyer2dHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 306,
+      "decl_text": "axiom MyrheimMeyer2dHolds.placeholder : MyrheimMeyer2dHolds\n",
+      "source_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "IsPerfectHaPPY.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 208,
+      "decl_text": "axiom IsPerfectHaPPY.placeholder (numBulk numBoundary bondDim : \u2115) :\n    IsPerfectHaPPY numBulk numBoundary bondDim\n",
+      "source_sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "MeraEntanglementAreaLawHolds.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 279,
+      "decl_text": "axiom MeraEntanglementAreaLawHolds.placeholder : MeraEntanglementAreaLawHolds\n",
+      "source_sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BondIsBekenstein.placeholder",
+      "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "line": 328,
+      "decl_text": "axiom BondIsBekenstein.placeholder (bondDim : \u2115) : BondIsBekenstein bondDim\n",
+      "source_sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "strong_qd_implies_approx_sbs",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "line": 505,
+      "decl_text": "axiom strong_qd_implies_approx_sbs : StrongQDImpliesApproxSBS\n  -- SORRY STATUS: Statement-only (needs indexed tensor products, trace\n  -- distance, and POVM/discord infrastructure to state concretely)\n  -- REFERENCE: Le & Olaya-Castro (2019), Theorem 1\n",
+      "source_sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "The actual finite quantum fixed-pointer SBS criterion and support-sensitive Umegaki square-root approximation are earned in frozen1014. No original opaque StrongQDImpliesApproxSBS assertion is discharged. The exact Holevo saturation successor is outside this source.",
+        "evidence": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "LieAlgValued1FormIsSmooth.placeholder",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 182,
+      "decl_text": "axiom LieAlgValued1FormIsSmooth.placeholder\n    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    {P : Type*} [TopologicalSpace P]\n    (apply : P \u2192 TangentData P \u2192 LieAlgebraOf G) :\n    LieAlgValued1FormIsSmooth G P apply\n",
+      "source_sha256": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "LieAlgValued2FormIsSmooth.placeholder",
+      "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+      "line": 270,
+      "decl_text": "axiom LieAlgValued2FormIsSmooth.placeholder\n    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    {P : Type*} [TopologicalSpace P]\n    (apply : P \u2192 TangentData P \u2192 TangentData P \u2192 LieAlgebraOf G) :\n    LieAlgValued2FormIsSmooth G P apply\n",
+      "source_sha256": "0578d9343502f3ad77ebf0eed4b9f96bbbc6a7ef2d55fb5a7dc0d828606b4222",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "gribov_no_global_gauge_axiom",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 695,
+      "decl_text": "private axiom gribov_no_global_gauge_axiom\n    (\u03c4 : TopologicalSpace (ConnectionForm G P M PB))\n    (h\u03c4 : GribovAdmissibleTopology \u03c4)\n    (hG : \u00ac \u2200 (g h : G), g * h = h * g) :\n    \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S\n",
+      "source_sha256": "3f422c2572356866b004bbfdbc11460536e69a93bd77f337fb24b9981875f35c",
+      "baseline_disposition": "geometric construction",
+      "baseline_next_work": "Sobolev connection-space topology and nontrivial-bundle obstruction; retain GribovAdmissibleTopology premise.",
+      "current_progress": {
+        "status": "Current source audit found no witness for opaque GribovAdmissibleTopology; historical unrestricted-discrete counterexample is not a refutation of current restricted assertion. Genuine connection-space topology remains construction work.",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "Spin10SpinorAnomalyFreeHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 362,
+      "decl_text": "axiom Spin10SpinorAnomalyFreeHolds.placeholder : Spin10SpinorAnomalyFreeHolds\n",
+      "source_sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "PatiSalamSpinIsomorphismHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 642,
+      "decl_text": "axiom PatiSalamSpinIsomorphismHolds.placeholder : PatiSalamSpinIsomorphismHolds\n",
+      "source_sha256": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Actual faithful SU(n) realification lift was already earned. New actual isometric Spin embeddings and continuous Spin(m)xSpin(n)->Spin(m+n) block homomorphism now preserve full vector action and have exactly the diagonal Clifford sign kernel, including zero-dimensional controls. Corrected betaPlus remains a separate reviewed candidate. Exceptional SU4/Spin6 and SU2xSU2/Spin4 identifications and a full compatible GUT diagram remain; original maps and assertions unchanged. Later quaternion-action/quotient submissions are reviewed but outside frozen990.",
+        "evidence": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+        "review": "META/axiom-loop-s1020-integration/spin-block-fixed-review.json"
+      }
+    },
+    {
+      "name": "inclSU5_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 282,
+      "decl_text": "axiom inclSU5_Spin10 : SU5 \u2192* Spin10\n",
+      "source_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Actual faithful SU(n) realification lift was already earned. New actual isometric Spin embeddings and continuous Spin(m)xSpin(n)->Spin(m+n) block homomorphism now preserve full vector action and have exactly the diagonal Clifford sign kernel, including zero-dimensional controls. Corrected betaPlus remains a separate reviewed candidate. Exceptional SU4/Spin6 and SU2xSU2/Spin4 identifications and a full compatible GUT diagram remain; original maps and assertions unchanged. Later quaternion-action/quotient submissions are reviewed but outside frozen990.",
+        "evidence": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+        "review": "META/axiom-loop-s1020-integration/spin-block-fixed-review.json"
+      }
+    },
+    {
+      "name": "inclPS_Spin10",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 305,
+      "decl_text": "axiom inclPS_Spin10 : PatiSalamGroup \u2192* Spin10\n",
+      "source_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Actual faithful SU(n) realification lift was already earned. New actual isometric Spin embeddings and continuous Spin(m)xSpin(n)->Spin(m+n) block homomorphism now preserve full vector action and have exactly the diagonal Clifford sign kernel, including zero-dimensional controls. Corrected betaPlus remains a separate reviewed candidate. Exceptional SU4/Spin6 and SU2xSU2/Spin4 identifications and a full compatible GUT diagram remain; original maps and assertions unchanged. Later quaternion-action/quotient submissions are reviewed but outside frozen990.",
+        "evidence": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+        "review": "META/axiom-loop-s1020-integration/spin-block-fixed-review.json"
+      }
+    },
+    {
+      "name": "baez_huerta_commutative_axiom",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 363,
+      "decl_text": "private axiom baez_huerta_commutative_axiom :\n    inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS\n",
+      "source_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+      "baseline_disposition": "dependent inclusion construction",
+      "baseline_next_work": "Construct both intended subgroup embeddings and prove equality after composition; constant homomorphisms are excluded as a false completion.",
+      "current_progress": {
+        "status": "Actual faithful SU(n) realification lift was already earned. New actual isometric Spin embeddings and continuous Spin(m)xSpin(n)->Spin(m+n) block homomorphism now preserve full vector action and have exactly the diagonal Clifford sign kernel, including zero-dimensional controls. Corrected betaPlus remains a separate reviewed candidate. Exceptional SU4/Spin6 and SU2xSU2/Spin4 identifications and a full compatible GUT diagram remain; original maps and assertions unchanged. Later quaternion-action/quotient submissions are reviewed but outside frozen990.",
+        "evidence": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+        "review": "META/axiom-loop-s1020-integration/spin-block-fixed-review.json"
+      }
+    },
+    {
+      "name": "ElitzurTheoremHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 687,
+      "decl_text": "axiom ElitzurTheoremHolds.placeholder : ElitzurTheoremHolds\n",
+      "source_sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "FmsMechanismHolds.placeholder",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 712,
+      "decl_text": "axiom FmsMechanismHolds.placeholder : FmsMechanismHolds\n",
+      "source_sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "wightman_forward_tube_analyticity_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 795,
+      "decl_text": "axiom wightman_forward_tube_analyticity_axiom\n    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FieldIndex H) :\n    WightmanForwardTubeProperty qft\n",
+      "source_sha256": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "wightman_reconstruction_antiunitary_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1284,
+      "decl_text": "axiom wightman_reconstruction_antiunitary_axiom\n    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FieldIndex H)\n    (_hJostIdentity : JostPointReflectionProperty qft) :\n    WightmanReconstructionAntiunitaryProperty qft\n",
+      "source_sha256": "76166bc24787b282cb487c1a884b7178292b21ef9a4491bedd21c66691c25038",
+      "baseline_disposition": "analytic reconstruction",
+      "baseline_next_work": "Construct antiunitary from Wightman correlation symmetry and positivity on the physical Hilbert space.",
+      "current_progress": {
+        "status": "An actual free-scalar CPTOperator witness now uses the earned completed Fock antiunitary. Explicit Poincare representations are strongly continuous for every vector in their actual matrix/product topologies. Vacuum, finite-particle domain, real-field covariance and Poincare reversal use only standard Lean axioms. Six-leaf private957 full build passed9275jobs. Generic Wightman antiunitary reconstruction, correlation reflection identities and identification with the historical private representation remain unproved. This concrete witness does not discharge the arbitrary-theory axiom.",
+        "evidence": [
+          "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+          "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean",
+          "META/axiom-loop-s1016-integration/six957-full-build.json"
+        ],
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "borchers_wightman_hk_net",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 732,
+      "decl_text": "axiom borchers_wightman_hk_net {FI : Type*} [Fintype FI] [DecidableEq FI]\n    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FI H) : HKTheory.{u, u}\n",
+      "source_sha256": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+      "baseline_disposition": "operator algebra construction",
+      "baseline_next_work": "Construct local von Neumann algebras from Wightman fields; a trivial one-point net does not establish the intended correspondence.",
+      "current_progress": {
+        "status": "The actual free-scalar vacuum algebra net now has global vacuum cyclicity on completed Fock space. The exact public pure-translation operator is identified with the actual joint PVM exponential with positive phase and convention2*pi; forward-cone support and energy gap2*pi*m are earned. An actual nonzero wavepacket is moved by public translation. Stored HK spectralCondition remains merely vacuum time invariance, and its hasMassGap is a uniform spatial exponential-clustering requirement, not this spectral gap. Generic Wightman reconstruction and spatial gap transfer remain open. Later vacuum-projection/Euclidean-decay submissions are reviewed but outside frozen990.",
+        "evidence": "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+        "review": "META/axiom-loop-s1020-integration/translation-spectrum-fixed-review.json"
+      }
+    },
+    {
+      "name": "borchers_wightman_hk_gap_transfer",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 805,
+      "decl_text": "axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq FI]\n    {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (qft : WightmanTheory FI H) :\n    \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 (borchers_wightman_hk_net qft).hasMassGap \u0394\n",
+      "source_sha256": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+      "baseline_disposition": "dependent operator algebra proof",
+      "baseline_next_work": "Transfer the actual generator and gap to the constructed Haag-Kastler net; retain nondegenerate physical content.",
+      "current_progress": {
+        "status": "The actual free-scalar vacuum algebra net now has global vacuum cyclicity on completed Fock space. The exact public pure-translation operator is identified with the actual joint PVM exponential with positive phase and convention2*pi; forward-cone support and energy gap2*pi*m are earned. An actual nonzero wavepacket is moved by public translation. Stored HK spectralCondition remains merely vacuum time invariance, and its hasMassGap is a uniform spatial exponential-clustering requirement, not this spectral gap. Generic Wightman reconstruction and spatial gap transfer remain open. Later vacuum-projection/Euclidean-decay submissions are reviewed but outside frozen990.",
+        "evidence": "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+        "review": "META/axiom-loop-s1020-integration/translation-spectrum-fixed-review.json"
+      }
+    },
+    {
+      "name": "IsGloballyHyperbolicP.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 130,
+      "decl_text": "axiom IsGloballyHyperbolicP.placeholder (carrier : Type*) (dim : \u2115) :\n    IsGloballyHyperbolicP carrier dim\n",
+      "source_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "HasCauchySurfaceP.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 139,
+      "decl_text": "axiom HasCauchySurfaceP.placeholder (carrier : Type*) (dim : \u2115) :\n    HasCauchySurfaceP carrier dim\n",
+      "source_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "CausallyConvexM.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 170,
+      "decl_text": "axiom CausallyConvexM.placeholder\n    {M N : GlobHypSpacetime} (map : M.carrier \u2192 N.carrier) :\n    CausallyConvexM map\n",
+      "source_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "PreservesOrientationM.placeholder",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 179,
+      "decl_text": "axiom PreservesOrientationM.placeholder\n    {M N : GlobHypSpacetime} (map : M.carrier \u2192 N.carrier) :\n    PreservesOrientationM map\n",
+      "source_sha256": "15aa94cce29e93b0e7fd1b7e303c5a92c95f04c7f8b8699811db036c071c8c45",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1849,
+      "decl_text": "axiom os_reconstruction_with_mass_gap_and_nontriviality_axiom\n    {FI : Type} [Fintype FI] [DecidableEq FI] [Nonempty FI]\n    (_os : OSTheory) (_\u0394 : \u211d) (_h\u0394 : 0 < _\u0394) (_hos : _os.hasMassGap _\u0394) :\n    OSReconstructionWithMassGapProperty FI _os _\u0394 _h\u0394 _hos\n",
+      "source_sha256": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+      "baseline_disposition": "specification review before construction",
+      "baseline_next_work": "OS test-function specification repair and nontrivial positive controls precede reconstruction; generic quotient lemmas are paused by DIRECTIVES.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "WilsonActionClassicalLimitHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 275,
+      "decl_text": "axiom WilsonActionClassicalLimitHolds.placeholder : WilsonActionClassicalLimitHolds\n",
+      "source_sha256": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "ContinuumLimitImpliesPoincareHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 303,
+      "decl_text": "axiom ContinuumLimitImpliesPoincareHolds.placeholder :\n    ContinuumLimitImpliesPoincareHolds\n",
+      "source_sha256": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 528,
+      "decl_text": "axiom ItFromBitHandlesContinuousSymmetriesHolds.placeholder :\n    ItFromBitHandlesContinuousSymmetriesHolds\n",
+      "source_sha256": "57f50084dadb56854001e5ab62f0243337bdbc9b711e77bb7d98da67d1b0445f",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "mathlib_debt_limit_cluster_decomposition",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 1311,
+      "decl_text": "axiom mathlib_debt_limit_cluster_decomposition\n    (d : \u2115) (family : FiniteVolumeSchwingerFamily d)\n    (m C : \u211d) (hm : 0 < m) (hC : 0 < C)\n    (hdec : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n        0 < L \u2192\n        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264\n          C * Real.exp (-m * \u2191L))\n    (_hrep : familyReproducedByOSTheory d family) :\n    \u2200 (n k : \u2115) (hk : k < n)\n      (f : EuclideanSpace \u211d (Fin (4 * k)) \u2192 \u211d)\n      (g : EuclideanSpace \u211d (Fin (4 * (n - k))) \u2192 \u211d)\n      (h : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n      (\u2200 x, h x = f ((WithLp.equiv 2 (Fin (4 * k) \u2192 \u211d)).symm\n          (fun i => WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) x \u27e8i, by omega\u27e9)) *\n        g ((WithLp.equiv 2 (Fin (4 * (n - k)) \u2192 \u211d)).symm\n          (fun i => WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) x \u27e84 * k + i, by omega\u27e9))) \u2192\n      \u2200 (\u03b5 : \u211d), 0 < \u03b5 \u2192\n        \u2203 (R : \u211d), 0 < R \u2227\n          \u2200 (a : Fin 3 \u2192 \u211d), \u2211 i, a i ^ 2 > R ^ 2 \u2192\n            |schwinger_limit d family m C hm hC hdec n\n                (translateLastBlock n k (le_of_lt hk) a h)",
+      "source_sha256": "e734360d71d985ee6752ebfa01beedc9e809fc40f6b2e162a357ef59893c4c96",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Earned actual spatial weak mixing, upper/lower complex-time continuations and locality boundary matching with nonscalar positive-variance local controls. A geometric counterexample prevents replacing a time collar by Lorentz separation. Gluing and decay successors are outside frozen1014; the original interface is unchanged.",
+        "evidence": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "mathlib_debt_limit_temperedness",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 1364,
+      "decl_text": "axiom mathlib_debt_limit_temperedness\n    (d : \u2115) (family : FiniteVolumeSchwingerFamily d)\n    (m C : \u211d) (hm : 0 < m) (hC : 0 < C)\n    (hdec : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n        0 < L \u2192\n        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264\n          C * Real.exp (-m * \u2191L))\n    (_hrep : familyReproducedByOSTheory d family) :\n    \u2200 (g f : EuclideanSpace \u211d (Fin 4) \u2192 \u211d),\n      (\u2200 x, f x \u2260 0 \u2192 x \u2208 positiveHalfSpace) \u2192\n      \u2203 M : \u211d, \u2200 (s : \u211d), 0 \u2264 s \u2192\n        |schwinger_limit d family m C hm hC hdec 2 (fun p =>\n          let e := WithLp.equiv 2 (Fin (4 * 2) \u2192 \u211d) p\n          let x : EuclideanSpace \u211d (Fin 4) :=\n            (WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm (fun k => e \u27e8k, by omega\u27e9)\n          let y : EuclideanSpace \u211d (Fin 4) :=\n            (WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm (fun k => e \u27e84 + k, by omega\u27e9)\n          let y' : EuclideanSpace \u211d (Fin 4) :=\n            (WithLp.equiv 2 (Fin 4 \u2192 \u211d)).symm\n              (fun k => if k = (0 : Fin 4) then\n                WithLp.equiv 2 (Fin 4 \u2192 \u211d) y k - s",
+      "source_sha256": "e734360d71d985ee6752ebfa01beedc9e809fc40f6b2e162a357ef59893c4c96",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "transferMatrix_spectral_square_root_exists",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 582,
+      "decl_text": "axiom transferMatrix_spectral_square_root_exists\n    (L : \u2115) (\u03b2 : \u211d) (_h\u03b2 : 0 < \u03b2) (_hL : 1 \u2264 L) (_hd : 2 \u2264 d)\n    (\u03bc : MeasureTheory.Measure G)\n    (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192\n                      (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) :\n    TransferMatrixSquareRootProperty d G L \u03b2 \u03bc temporalAction\n",
+      "source_sha256": "4355a5c2a047b894e2f862e47a4566d5af9868b089765e0c1c84cb3c571296cd",
+      "baseline_disposition": "owner-retained degenerate statement",
+      "baseline_next_work": "Preserve the explicit s919 marker. A trivial witness is not a scientific retirement; review richer specification first.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "WickTwoPointCompatible.placeholder",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 197,
+      "decl_text": "axiom WickTwoPointCompatible.placeholder\n    {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]\n    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H]\n    (wightman : WightmanTheory FieldIndex H) (os : OSTheory) :\n    WickTwoPointCompatible wightman os\n",
+      "source_sha256": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "freeScalarField_locality_axiom",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 2282,
+      "decl_text": "private axiom freeScalarField_locality_axiom (m : \u211d) (hm : 0 < m) :\n    \u2200 (_\u03b1 _\u03b2 : Unit) (f g : SchwartzSpace4),\n      (\u2200 (x y : EuclideanSpace \u211d (Fin 4)),\n        f.toFun x \u2260 0 \u2192 g.toFun y \u2260 0 \u2192\n        lorentzInner (WithLp.equiv 2 (Fin 4 \u2192 \u211d) x - WithLp.equiv 2 (Fin 4 \u2192 \u211d) y)\n                     (WithLp.equiv 2 (Fin 4 \u2192 \u211d) x - WithLp.equiv 2 (Fin 4 \u2192 \u211d) y) > 0) \u2192\n      \u2200 (x : ScalarFockSpace m hm), x \u2208 scalarFPDomain m hm \u2192\n        segalFieldFn m hm f (segalFieldFn m hm g x) =\n        segalFieldFn m hm g (segalFieldFn m hm f x)\n    -- s904: binder narrowed from `\u22a4` to the finite-particle domain together with\n    -- `commonDomain`; stated on the underlying Fock vectors, wrapped by the field.\n",
+      "source_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+      "baseline_disposition": "construction active",
+      "baseline_next_work": "PauliJordan.lean: mass-shell antisymmetric integral and spacelike-support analysis; CCR reduction already proved. Tests are real-valued.",
+      "current_progress": {
+        "status": "Exact original locality claim plus nonzero spacelike bump/vacuum control integrated fbe1f2c7511074e41c0fd372aac84e7ffc9342e2. Full mass-shell extraction plan documented; foreign ScalarField claim remains submitted.",
+        "axiom_retired": false
+      }
+    },
+    {
+      "name": "VerlindeEntropicGravityHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 732,
+      "decl_text": "axiom VerlindeEntropicGravityHolds.placeholder : VerlindeEntropicGravityHolds\n",
+      "source_sha256": "aa8abf91b07c74041325535454af41172cf9f0aa18f5ea320d25a998ea4a9674",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "WdwVsStoneHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 229,
+      "decl_text": "axiom WdwVsStoneHolds.placeholder : WdwVsStoneHolds\n",
+      "source_sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "PageWoottersMechanismHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 239,
+      "decl_text": "axiom PageWoottersMechanismHolds.placeholder : PageWoottersMechanismHolds\n",
+      "source_sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "HartleHawkingNoBoundaryHolds.placeholder",
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 272,
+      "decl_text": "axiom HartleHawkingNoBoundaryHolds.placeholder : HartleHawkingNoBoundaryHolds\n",
+      "source_sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BekensteinVerificationBoundHolds.placeholder",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 537,
+      "decl_text": "axiom BekensteinVerificationBoundHolds.placeholder :\n    BekensteinVerificationBoundHolds\n",
+      "source_sha256": "af9e2fc3058ae09464d68d55fa07bedb3adb7fbeffd1a90b0a5f17d8b1a2e610",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BoussoBoundHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 194,
+      "decl_text": "axiom BoussoBoundHolds.placeholder : BoussoBoundHolds\n",
+      "source_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "CasiniBoundHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 228,
+      "decl_text": "axiom CasiniBoundHolds.placeholder : CasiniBoundHolds\n",
+      "source_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "HolographicPrincipleHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 258,
+      "decl_text": "axiom HolographicPrincipleHolds.placeholder : HolographicPrincipleHolds\n",
+      "source_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "EntanglementIsGeometryHolds.placeholder",
+      "file": "PhysProof/Targets/HolographicEntropy.lean",
+      "line": 281,
+      "decl_text": "axiom EntanglementIsGeometryHolds.placeholder : EntanglementIsGeometryHolds\n",
+      "source_sha256": "cf0f15257e0879baf167fe49f897a5084ccfafc0bcb19ff2daa15e2b9047e916",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "PregeometryThesisHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 133,
+      "decl_text": "axiom PregeometryThesisHolds.placeholder : PregeometryThesisHolds\n",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BitsToGeometryHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 140,
+      "decl_text": "axiom BitsToGeometryHolds.placeholder : BitsToGeometryHolds\n",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "GeometryToGravityHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 145,
+      "decl_text": "axiom GeometryToGravityHolds.placeholder : GeometryToGravityHolds\n",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "GravityToMatterHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 150,
+      "decl_text": "axiom GravityToMatterHolds.placeholder : GravityToMatterHolds\n",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "BootstrapHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 156,
+      "decl_text": "axiom BootstrapHolds.placeholder : BootstrapHolds\n",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "UniverseBitCountBoundHolds.placeholder",
+      "file": "PhysProof/Targets/PregeometryTarget.lean",
+      "line": 161,
+      "decl_text": "axiom UniverseBitCountBoundHolds.placeholder : UniverseBitCountBoundHolds\n",
+      "source_sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "riemann_hypothesis_axiom",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 944,
+      "decl_text": "axiom riemann_hypothesis_axiom : _root_.RiemannHypothesis\n",
+      "source_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "baseline_disposition": "open research conjecture",
+      "baseline_next_work": "Full Riemann Hypothesis remains asserted. No local tactic or model example is a proof.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "MontgomeryPairCorrelationHolds.placeholder",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 1099,
+      "decl_text": "axiom MontgomeryPairCorrelationHolds.placeholder : MontgomeryPairCorrelationHolds\n",
+      "source_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "ConnesTraceFormulaHolds.placeholder",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 1127,
+      "decl_text": "axiom ConnesTraceFormulaHolds.placeholder : ConnesTraceFormulaHolds\n",
+      "source_sha256": "cf94699a6fb5cefa6e67e31a2a6c6ab96498627c2f95ca8c91c8380b0c134b55",
+      "baseline_disposition": "opaque specification construction",
+      "baseline_next_work": "Read the named opaque predicate and its source retirement plan; build a content-bearing mathematical model before replacing the placeholder. Preserve current physical scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "cubitt_perez_wolf_encoding",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 714,
+      "decl_text": "axiom cubitt_perez_wolf_encoding :\n    Nat.Partrec.Code \u2192 LatticeHamiltonianDesc\n",
+      "source_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+      "baseline_disposition": "algorithm construction",
+      "baseline_next_work": "Construct the actual computable translation-invariant Hamiltonian encoding, not arbitrary constant data.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "cubitt_perez_wolf_encoding_computable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 737,
+      "decl_text": "axiom cubitt_perez_wolf_encoding_computable :\n    Computable cubitt_perez_wolf_encoding\n",
+      "source_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+      "baseline_disposition": "dependent algorithm proof",
+      "baseline_next_work": "Prove computability for the constructed CPW encoding; opaque encoding data is currently unavailable.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "cubitt_perez_wolf_encoding_halting",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 817,
+      "decl_text": "axiom cubitt_perez_wolf_encoding_halting :\n    \u2200 (c : Nat.Partrec.Code),\n      (Nat.Partrec.Code.eval c 0).Dom \u2194\n        \u00ac (cubitt_perez_wolf_encoding c).hasSpectralGap\n",
+      "source_sha256": "9f63a4c3956b6a60bfb9292e30e561caafbf163c869fc568dec8e0e52d7010f6",
+      "baseline_disposition": "statement review",
+      "baseline_next_work": "Existing source documents a possible polarity mismatch with CPW; review before attempting the halting/gap equivalence.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    },
+    {
+      "name": "constructive_yang_mills_existence_axiom",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 475,
+      "decl_text": "axiom constructive_yang_mills_existence_axiom\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d)\n    (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d)\n    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)\n    (hBoundedBelow : \u2203 C : \u211d, \u2200 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6 \u2265 C)\n    (hMinimizer : \u2203 \u03c6\u2080 : MinkowskiSpace \u2192 \u211d,\n      \u2200 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6\u2080 \u2264 classicalAction \u03c6)\n    (hNontrivial : \u2203 \u03c6 : MinkowskiSpace \u2192 \u211d, classicalAction \u03c6 \u2260 0) :\n    \u2203 (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace \u2102 H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      qft.isNontrivial \u2227\n      (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227\n      qft.hasClassicalLimit classicalAction eulerLagrangeOp\n",
+      "source_sha256": "dbd666a7cb98b8d8c6ff6c5757fa31ee3506e08e80bd1c2f0c785ec01798e82f",
+      "baseline_disposition": "open constructive QFT programme",
+      "baseline_next_work": "Complete the constructive four-dimensional continuum limit and nontrivial mass-gap witness; preserve admissibility and Schwinger-Dyson scope.",
+      "current_progress": {
+        "status": "Baseline classification and construction route retained. No new proof or fresh complete mathematical audit claimed for this row."
+      }
+    }
+  ],
+  "new_modules": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+      "lines": 320,
+      "sha256": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+      "sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+      "lines": 130
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3",
+      "lines": 460
+    },
+    {
+      "sha256": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+      "lines": 499,
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79",
+      "lines": 474
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+      "lines": 368,
+      "sha256": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69"
+    },
+    {
+      "sha256": "f728e48e77bac2ccb1d31e41f9a848a65360f842d1919657ef6a9d7c0301faea",
+      "lines": 374,
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean"
+    }
+  ],
+  "progress": [
+    "Actual complexification of compact E8 dual and scalar centroid of split E8. Actual compact simplicity is now proved through the complex adjoint centroid; Lie group integration remains later work.",
+    "Actual original-state conditional total correlation, fixed-pointer criterion and all-unitary projective discord with attained extrema. Original opaque StrongQD assertion unchanged.",
+    "Clustering for all actual operators in arbitrary-shaped region pairs with fixed cross-time width, uniformly over spatial size and Poincare transport. Bounded pairs earn a pair-dependent constant; the original single constant before all pairs remains open."
+  ]
+}

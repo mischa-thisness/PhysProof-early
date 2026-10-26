@@ -1,0 +1,40 @@
+[8332/8332] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord (10s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean -o /home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.olean -i /home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.ilean -c /home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.c --setup /home/mischa/projects/PhysProof-worktrees/finite-quantum-projective-discord-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:419:0: PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.projectiveInformation_born.{u_1, u_2} {a : Type u_1}
+  {b : Type u_2} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] (ρ : MState (a × b)) (U : ↥𝐔[a]) :
+  projectiveInformation ρ U =
+    Sᵥₙ ρ.traceLeft - ∑ k, ↑((pointerPrior (rotated ρ U)) k) * Sᵥₙ (pointerConditional (rotated ρ U) k)
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:420:0: PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.correlation_attained.{u_1, u_2} {a : Type u_1} {b : Type u_2}
+  [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] (ρ : MState (a × b)) :
+  ∃ U, projectiveClassicalCorrelation ρ = projectiveInformation ρ U
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:421:0: PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_minimum.{u_1, u_2} {a : Type u_1} {b : Type u_2}
+  [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b] (ρ : MState (a × b)) :
+  ∃ U, projectiveDiscord ρ = projectiveLoss ρ U ∧ ∀ (V : ↥𝐔[a]), projectiveDiscord ρ ≤ projectiveLoss ρ V
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:465:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.rotated_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:466:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.projectiveInformation_born' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:467:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.correlation_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:468:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:469:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.product_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:470:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.mixed_cq_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:471:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.bell_all_bases_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:472:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.orientation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:473:0: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.inactive_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8332 jobs).

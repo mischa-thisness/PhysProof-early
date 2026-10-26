@@ -1,0 +1,7 @@
+# Twelve reviewed construction leaves
+
+The batch adds the actual compact E8 algebra automorphism group and its uniquely inner derivations to the proved complexification, scalar centroid and compact simplicity. Finite quantum results now include an attained shared-pointer criterion as well as conditional correlation and all-unitary projective discord. The actual massive Fock joint PVM support and timelike damping complement the subregion and time-width clustering estimates. An explicit coordinate change makes the actual Standard Model actions agree through the faithful SU5 lift and Pati-Salam Spin action.
+
+All twelve fixed worker submissions have full independent source/API/evidence review, bound attempted-source/raw diagnostics and complete strict guards. Every original axiom-declaring file and all1033 previous leaf modules remain byte-identical. No original axiom was retired. E8 group connectedness/simplicity, the unrestricted HK estimate, arbitrary-POVM discord, original StrongQD migration and original GUT-interface migration remain separate obligations.
+
+The previously validated seven-leaf private assembly is preserved in history. Its one new root-import comment style warning is fixed by shortening that comment; no theorem content changed. Full combined build and hard smoke for this twelve-leaf assembly are pending. The published1033 checkpoint remains source-frozen during fresh kernel replay.

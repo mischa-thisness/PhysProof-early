@@ -1,0 +1,51 @@
+[8333/8333] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer (15s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean -o /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.olean -i /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.ilean -c /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.c --setup /home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:408:0: PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.AdmissiblePointer.{u_1, u_2} {ι : Type u_1} {a : Type u_2}
+  [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a] (ρ : MState (ι × a)) (U : ↥𝐔[ι]) : Prop
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:409:0: PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.common_loss_attained.{u_1, u_2, u_3, u_4} {ι : Type u_1}
+  {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a] [Fintype b]
+  [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) :
+  ∃ U, AdmissiblePointer ρ U ∧ commonPointerLoss ρ = localLossSum ρ U
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:410:0: PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.common_loss_zero_iff.{u_1, u_2, u_3, u_4} {ι : Type u_1}
+  {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a] [Fintype b]
+  [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) :
+  commonPointerLoss ρ = 0 ↔ ∃ U, LocalPointerFixed (rotated ρ U)
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:411:0: PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.exists_basis_sbs_iff.{u_1, u_2, u_3, u_4} {ι : Type u_1}
+  {a : Type u_2} {b : Type u_3} {c : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype a] [DecidableEq a] [Fintype b]
+  [DecidableEq b] [Fintype c] [DecidableEq c] (ρ : MState (ι × a × b × c)) (hs : OriginalLocalSaturation ρ) :
+  (∃ U, FixedPointerSBS3 (pointerPrior (rotated ρ U)) (rotated ρ U)) ↔
+    commonPointerLoss ρ = 0 ∧ conditionalTotalCorrelation ρ = 0
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:449:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.admissible_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:450:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.common_loss_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:451:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.fragment_rotated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:452:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.common_loss_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:453:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.exists_basis_sbs_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:454:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.ghz_every_basis_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:455:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.parity_every_basis_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:456:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.mixed_common_pointer_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:457:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.inactive_common_pointer_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:458:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.coherent_product_basis_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:459:0: 'PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.bell_spectator_positive_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8333 jobs).

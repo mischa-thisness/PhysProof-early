@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-26T00:25:34.385895+00:00",
+  "head": "a961d588d5866a9180f78cf41df7c50c0f76d75d",
+  "full_build_exit": 0,
+  "jobs": 9364,
+  "build_log_sha256": "a9bb46d0d615e8be496ee71a5493b1ae01a8fdf9303bd4b28bc48187be1b1f09",
+  "prior_canonical_log_sha256": "80a92604b70d4b9aa855b55fee680bd3a76a357ca263ec94592fdecbbe118dd1",
+  "panic_occurrences": 15,
+  "normalized_panic_patterns": {
+    "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached": 3,
+    "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached": 3,
+    "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map": 3,
+    "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none": 3,
+    "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table": 3
+  },
+  "exact_normalized_multiset_matches_canonical1033": true,
+  "own_new_leaf_diagnostics": [],
+  "inherited_root_diagnostics": [
+    {
+      "diagnostic": "warning: PhysProof.lean:1511:100: This line exceeds the 100 character limit, please shorten it!",
+      "source_line": "assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis"
+    }
+  ],
+  "old_new_root_comment_warning_fixed": true,
+  "review_note": "Initial filename suffix match incorrectly included Awareness/PhysProof.lean; corrected to exact filename. The one remaining root warning is an unchanged canonical strict-guard line, verified by exact source-line comparison.",
+  "scope": "Full private incremental wrapper build plus hard smoke; no fresh kernel replay."
+}

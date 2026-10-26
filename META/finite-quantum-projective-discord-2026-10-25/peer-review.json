@@ -1,0 +1,633 @@
+{
+  "at": "2026-10-25T23:40:52.323516+00:00",
+  "reviewer": "Codex root independent mathematical reviewer",
+  "session_id": 1024,
+  "task": "finite-quantum-projective-discord-2026-10-25",
+  "verdict": "PASS",
+  "base": "2807bc89ad934de238d91a69ba20ad2414268380",
+  "sources": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "lines": 474,
+      "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79"
+    }
+  ],
+  "all_474_source_lines_read": true,
+  "worker_validation_sha256": "32bf70b3297eccbc5b1504099021ad054c8ae0c0b3ff47de2816ee5a8a897e2d",
+  "report_sha256": "009cd1f31c18fb0b508647ba630eed12c167ad53e746efa73ffed2d93b5bcc46",
+  "retention_manifest_sha256": "35da92236dc00ea42e3bce621864911397799526acdd7caca4cde868100dbbd6",
+  "raw_log_sha256": "3ea4b62184786aff6fcb69b156c91b4b2a5d4ddaef6e8508e8d0294a5eb11026",
+  "mathematical_findings": [
+    "The measured subsystem is the first tensor factor throughout. Entrywise finite sums and unitary identities prove unchanged unmeasured marginal, conjugated measured marginal, and invariant original mutual information; no abstract channel property assumes these conclusions.",
+    "The exact measured information is mutual information of the actual rotated and dephased state. Its Holevo/Born formula uses actual principal-block conditionals with zero-weight fallback, and the whole zero-weight block is proved zero.",
+    "Nonnegativity, measurement data processing from the previously proved dilation and SSA, and nonnegative conditional entropy earn 0<=J<=min(I,S(unmeasured)); all losses lie in [0,I].",
+    "The actual unitary carrier is a closed subset of a finite product of compact complex disks; entry norms are bounded by unitarity. The objective is continuous through actual density matrices, CPTP partial traces and dephasing, and von Neumann entropy. No continuity of normalized zero-weight conditionals is assumed.",
+    "Extreme-value compactness supplies a genuine maximizing unitary. The real sSup equals an attained value using proved boundedness and nonemptiness; the optimized discord is consequently an attained minimum, not a bound-only surrogate.",
+    "The pure Bell conditional records use the transpose unitary with the correct row amplitudes. A full density-matrix identity earns J=log2 and D=log2 for every basis, then positive optimized discord. This prevents a vacuous optimization claim.",
+    "Products give zero information in every basis. Actual cq states attain all original information in their coordinate basis; three active mixed orthogonal records give positive log3 correlation and zero discord, with non-idempotent record matrices. Inactive entangled records impose no false full-support restriction.",
+    "The orientation state uses equally weighted |0> and (3/5,4/5) system kets with classical environment labels. It proves environment-measured discord0, I=S(system)>0 and a deleted system-coordinate entry6/25. It correctly does not assert positive optimized system discord or failure in every system basis.",
+    "Four weak conjunct syntax advisories concern intentionally related control values, not claimed independent events. Every43 public declaration is strictly guarded, with nine complete standard-only printed closures.",
+    "The original entropy-oracle setup, interval-surrogate classicalCorrelation and opaque StrongQD assertion remain byteidentical. All-unitary rank-one projective optimization is not arbitrary-POVM optimization, a zero-discord classification, common-pointer selection, or retirement of an original axiom."
+  ],
+  "reviewed_api_sha256": {
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Star/Unitary.lean": "e4529f83e49845dfba7db6cc5a9c8f43183575c134eea846988639bed82b1ef2",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Matrix.lean": "e535511d1e48683fbea5d6d31da74eb4a3930fd37fe0672987b9658aa4fe8a14",
+    ".lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/VonNeumann.lean": "6c636b71e01efc588e4446e14b352f2dc3ec57b33fb7fd4d284348594180c056",
+    ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/Bundled.lean": "b165dd724432777571079ff7f4e6e9210382b3e78e8efa17b1c608c192f9d8e3",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01"
+  },
+  "evidence_checks": {
+    "baseline_total_lean_and_configs": 2303,
+    "baseline_lean": 2300,
+    "exact_base_blobs_match": true,
+    "configuration_and_wrapper_hashes": 4,
+    "artifacts": 8,
+    "worker_evidence_files": 11,
+    "attempts": 6,
+    "all_retained_gzip_roundtrips": true,
+    "dependency_repositories_clean_pinned": 10,
+    "strict_guards": 43,
+    "standard_closures_parsed_from_raw": 9,
+    "own_diagnostics": 0,
+    "inherited_warnings": 99,
+    "inherited_admission_diagnostics": 19,
+    "inherited_CPTP_PANIC_occurrences": 5,
+    "scoped_scans": 9,
+    "zero_finding_scans": 8,
+    "conjunct_syntax_advisories_reviewed": 4
+  },
+  "review_changes_requested_and_resolved": [],
+  "limits": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "No full-project validation, canonical integration, deployment or public readback.",
+    "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+    "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+    "The actual finite projective measurement is on the first factor; SWAP changes orientation.",
+    "Unitary-basis optimization is not identified with arbitrary-POVM optimization.",
+    "No zero-discord iff cq converse, common-pointer selection, optimizer continuity in the state, or approximation from local saturation is asserted.",
+    "Actual Born conditionals include inactive outcomes; continuity uses dephased matrices, not normalized conditional states.",
+    "Natural logarithms; this leaf proves entropy/information optimization, not a new trace-distance inequality.",
+    "No original axiom removed or opaque statement changed.",
+    "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+    "Claude-specific reading transcript tools do not certify Codex reading coverage.",
+    "Review used existing source-bound incremental target build, without an independent clean reviewer replay.",
+    "Strict declaration checks use unchanged Lean.collectAxioms; independent kernel replay remains separately graded."
+  ],
+  "worker_receipt": {
+    "schema_version": 1,
+    "task": "finite-quantum-projective-discord-2026-10-25",
+    "author": "Codex finite quantum projective discord worker",
+    "session": 1024,
+    "base_commit": "2807bc89ad934de238d91a69ba20ad2414268380",
+    "dependency_tasks": [
+      "spectrum-broadcast-conditional-independence-2026-10-25"
+    ],
+    "branch": "codex/finite-quantum-projective-discord-2026-10-25",
+    "validated_at": "2026-10-25T23:39:01.308537+00:00",
+    "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+    "source_sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79",
+    "source_git_blob": "c8d0a554dd9c845c22f714b1c1d9a2df78cd0a0f",
+    "source_lines": 474,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "configs": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    "packages": [
+      {
+        "name": "quantumInfo",
+        "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "tracked_status": ""
+      },
+      {
+        "name": "mathlib",
+        "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "tracked_status": ""
+      },
+      {
+        "name": "plausible",
+        "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "tracked_status": ""
+      },
+      {
+        "name": "LeanSearchClient",
+        "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "tracked_status": ""
+      },
+      {
+        "name": "importGraph",
+        "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "tracked_status": ""
+      },
+      {
+        "name": "proofwidgets",
+        "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "tracked_status": ""
+      },
+      {
+        "name": "aesop",
+        "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "tracked_status": ""
+      },
+      {
+        "name": "Qq",
+        "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "tracked_status": ""
+      },
+      {
+        "name": "batteries",
+        "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "tracked_status": ""
+      },
+      {
+        "name": "Cli",
+        "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "tracked_status": ""
+      }
+    ],
+    "command": [
+      "taskset",
+      "-c",
+      "18,19",
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+    ],
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex finite quantum projective discord worker",
+      "PHYSPROOF_INVESTIGATION_ID": "finite-quantum-projective-discord-2026-10-25",
+      "PHYSPROOF_SESSION_ID": "1024",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "2"
+    },
+    "cpu_affinity": "18,19 inherited before every wrapper launch; environment variable alone is not claimed to cap internal threads.",
+    "exit_code": 0,
+    "jobs": 8332,
+    "new_module_seconds": 10.0,
+    "new_module_warnings": 0,
+    "pure_kernel_assertions": [
+      "liftedUnitary",
+      "rotated",
+      "rotated_apply",
+      "rotated_traceRight",
+      "rotated_traceLeft",
+      "rotated_entropy",
+      "rotated_information",
+      "rotated_one",
+      "projectiveInformation",
+      "projectiveLoss",
+      "projectiveInformation_born",
+      "projectiveInformation_nonneg",
+      "projectiveInformation_le",
+      "projectiveInformation_le_entropy",
+      "projectiveLoss_bounds",
+      "unitary_carrier_compact",
+      "rotated_continuous",
+      "projectiveInformation_continuous",
+      "exists_optimal_basis",
+      "projectiveClassicalCorrelation",
+      "projectiveDiscord",
+      "correlation_attained",
+      "information_le_correlation",
+      "correlation_bounds",
+      "discord_bounds",
+      "discord_minimum",
+      "product_control",
+      "cq_zero_discord",
+      "mixed_cq_control",
+      "inactive_outcome",
+      "rotatedBellRecord",
+      "rotatedBellRecord_apply",
+      "rotated_bell_apply",
+      "dephase_rotated_bell",
+      "bell_projective_information",
+      "bell_all_bases_control",
+      "orientationRecords",
+      "orientationState",
+      "orientation_records_entropy",
+      "orientation_information",
+      "orientation_offdiagonal",
+      "orientation_control",
+      "inactive_control"
+    ],
+    "all_new_declarations_guarded": true,
+    "printed_axioms": {
+      "rotated_information": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "projectiveInformation_born": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "correlation_attained": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "discord_minimum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "product_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "mixed_cq_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bell_all_bases_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "orientation_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inactive_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+        ],
+        "exit_code": 1,
+        "seconds": 24.02595067024231,
+        "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "source_sha256": "f37fd1c37dc29a367c1d94b34690d69b7907945b1e7fa302504d737012c774a1",
+        "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-01.log",
+        "raw_sha256": "2155b1e359a30265a980621df2f4fcb35bd2505f36ac3ddb60115a7bd688c0a2",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-01.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-01.json",
+        "attempt_receipt_sha256": "f9f49a0fe83c12533114e84e59705749a93875e17ef518baf36b02fdcb2ca3fe",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:54:4: Unknown identifier `star_ite`",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:49:66: unsolved goals",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:54:14: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:54:24: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:54:54: This simp argument is unused:",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:59:56: unsolved goals",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:123:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:146:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.rotated_traceLeft' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:147:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.rotated_traceRight' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:148:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.projectiveInformation_born' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+        ]
+      },
+      {
+        "attempt": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+        ],
+        "exit_code": 1,
+        "seconds": 8.808841228485107,
+        "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "source_sha256": "3a24231de43706e1d336f722a3bb84c7922d1092f6698745358d77b0d5955510",
+        "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-02.log",
+        "raw_sha256": "9bf47c8ff3de82809862a893b6eb79fe3051c819ca60bd4b4654f75bd7cb1144",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-02.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-02.json",
+        "attempt_receipt_sha256": "91f8623b59693b4fb83de5cb05fdaf037b6c13c32783dcae70e97718d0ad2c8c",
+        "new_leaf_diagnostics": [
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:52:2: 'simp [Matrix.mul_apply, Fintype.sum_prod_type, Matrix.kroneckerMap_apply,",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:165:40: Application type mismatch: The argument",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:217:20: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:246:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.correlation_attained' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:247:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_minimum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+        ]
+      },
+      {
+        "attempt": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+        ],
+        "exit_code": 1,
+        "seconds": 20.795288562774658,
+        "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "source_sha256": "ef4f20843f53881fe49730e51dc1f12ab949fa7e379b4d1e1a12ecd3b396486c",
+        "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-03.log",
+        "raw_sha256": "8e6132460d21abe6ad7de4d15ced3690deec8aaa25fd79243795a35b09942ed1",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-03.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-03.json",
+        "attempt_receipt_sha256": "bd0b3cb100990028e8d92e4bd3cb2ed6a1326c14d3cc00fbd6384b2eb4233dbc",
+        "new_leaf_diagnostics": [
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:221:20: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:277:39: Invalid field `transpose`: The environment does not contain `Subtype.transpose`, so it is not possible to project the field `transpose` from an expression",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:281:2: 'change' tactic failed, pattern",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:290:4: unsolved goals",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:290:36: This simp argument is unused:",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:312:16: declaration uses `sorry`",
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:309:8: declaration uses `sorry`",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:372:81: unsolved goals",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:390:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:407:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_minimum' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:409:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.cq_zero_discord' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:410:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.bell_all_bases_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:411:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.orientation_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:412:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.inactive_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+        ]
+      },
+      {
+        "attempt": 4,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+        ],
+        "exit_code": 0,
+        "seconds": 15.26456093788147,
+        "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "source_sha256": "c48888a55172e02b19cf0fbeb02f49a43fed70ede41d89f048beb6778b43a220",
+        "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-04.log",
+        "raw_sha256": "acd6417f2f474ad2a1677b0a804bb04d91ed22fcbbfae793372cb1e094b3133a",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-04.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-04.json",
+        "attempt_receipt_sha256": "229abcb1cd2133e072974e257bc31329f766f110b923429aa3d6ff8852fbf7a8",
+        "new_leaf_diagnostics": []
+      },
+      {
+        "attempt": 5,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+        ],
+        "exit_code": 0,
+        "seconds": 20.17654848098755,
+        "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "source_sha256": "44fea5f87073c40834db4dc6a22ce2d4c9dc6813ec80f73ac92995470dc936e6",
+        "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-05.log",
+        "raw_sha256": "78d7c56c66d0e8b2583c9176ed5bbef0e0e5e5b32d24878603e5ad20d370cf95",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-05.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-05.json",
+        "attempt_receipt_sha256": "0cc7923ffa6c2692bfdd17a7a692f3ad62b35a92bc8ddeb9430ab6006142161c",
+        "new_leaf_diagnostics": [
+          "warning: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean:273:100: This line exceeds the 100 character limit, please shorten it!"
+        ]
+      },
+      {
+        "attempt": 6,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord"
+        ],
+        "exit_code": 0,
+        "seconds": 15.104516744613647,
+        "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+        "source_sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79",
+        "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-06.log",
+        "raw_sha256": "3ea4b62184786aff6fcb69b156c91b4b2a5d4ddaef6e8508e8d0294a5eb11026",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-06.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-06.json",
+        "attempt_receipt_sha256": "382fe8319c4cb7a3b4b18530f262b905285e1a0b944a57902568485b4d135678",
+        "new_leaf_diagnostics": []
+      }
+    ],
+    "artifacts": {
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.ilean": {
+        "sha256": "a0faa9b156508293ca0861e763dfc1f4d85228b58caac5de7740aee661a4222a",
+        "bytes": 115599
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.ilean.hash": {
+        "sha256": "b70bb209eb9a9da6a03e2a1197a41356b295809626b5a7cde9faa6ac9ea0af48",
+        "bytes": 16
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.olean": {
+        "sha256": "526ea35f6a8685fb85f9ac2e68090e7b2243f2fb34623b93fe531ebb4ad78df6",
+        "bytes": 728088
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.olean.hash": {
+        "sha256": "82f95e8c3d26371ea1f84e05a9fd230321bd07af4c31b53598994b7d156bb2d2",
+        "bytes": 16
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.trace": {
+        "sha256": "59fd68974adaaabf48e54cd2fcd62e7b1347750ab4d12f7932a22f587a179710",
+        "bytes": 8240
+      },
+      ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.c": {
+        "sha256": "d32afe0b2a3ca74a6fbfd3da065a2ae98bb7614ce3e5ee19ee0b1b618bf723ce",
+        "bytes": 14994
+      },
+      ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.c.hash": {
+        "sha256": "b9e9f23e06df9d815050d1461ec39b534f43ea5e6ed50697e86b980bacc2a44d",
+        "bytes": 16
+      },
+      ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.setup.json": {
+        "sha256": "7b90f50fec4333af2574c76de49a4909171623227249907caefad302d810d948",
+        "bytes": 6516421
+      }
+    },
+    "retained_raw": {
+      "path": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-06.log",
+      "sha256": "3ea4b62184786aff6fcb69b156c91b4b2a5d4ddaef6e8508e8d0294a5eb11026"
+    },
+    "build_runner": {
+      "path": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/run-build.py",
+      "sha256": "d4920275ffdb3f0e25c7a51f6fb51b41454da1162fe9fa367f84ea7153c1bb15"
+    },
+    "baseline": {
+      "count": 2303,
+      "path": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/baseline.json",
+      "sha256": "3b12ce04c545b997e11f6642ad5a1ae762d44ed38543c23766770b695cbda277",
+      "all_rechecked_unchanged": true
+    },
+    "inherited_compiler_diagnostics": {
+      "panic_count": 5,
+      "panics": [
+        {
+          "line": 9563,
+          "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+          "section": "\u26a0 [8308/8332] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9629,
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+          "section": "\u26a0 [8308/8332] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9694,
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+          "section": "\u26a0 [8308/8332] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9764,
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+          "section": "\u26a0 [8308/8332] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9834,
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+          "section": "\u26a0 [8308/8332] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        }
+      ],
+      "raw_log": "/home/mischa/.codex/task-artifacts/finite-quantum-projective-discord-2026-10-25/build-06.log",
+      "raw_sha256": "3ea4b62184786aff6fcb69b156c91b4b2a5d4ddaef6e8508e8d0294a5eb11026",
+      "new_leaf_panic_count": 0,
+      "warning_count": 99,
+      "sorry_diagnostic_count": 19,
+      "clean_dependency_replay": false
+    },
+    "new_axioms": 0,
+    "retired_axioms": 0,
+    "evidence": {
+      "cache.json": "ad8c2d6967a69f84bd275953f06739d0518e15c618ec216a1a8ee86655d3f13a",
+      "claim.json": "c243250cf2dd8c7f97eb59ba8ce20c05b7acfe8e7287f369fbd4230a66ee01a5",
+      "honesty-review.json": "1fefdeff0ce1fe2f2a0f306cc71ec44c3fd0c9da80d1a182948169525f8174f2",
+      "honesty.json": "4157164b2366b59c2cee7b7d7579f6e0686c086a9d80445ec90b707d46836bc0",
+      "imported-diagnostics.json": "46fd2f194e0363039cb551fc434dfdbc4529dab067f80b7225205228c927cf47",
+      "outcome.json": "3f88f69be6a7821d1915780a29372036ed82ca60d275b623df632d82d99103a1",
+      "preserved-sources.json": "75119126bdaad8897ac558408e98301c1e4e44b26ce75fc05d49680d3aa42099",
+      "report.md": "009cd1f31c18fb0b508647ba630eed12c167ad53e746efa73ffed2d93b5bcc46",
+      "retention-manifest.json": "35da92236dc00ea42e3bce621864911397799526acdd7caca4cde868100dbbd6",
+      "setup.json": "a64a4451dd8d68949f507b5ce1c47cd379782e16182977d61895bfee79d69c28",
+      "validation-output.txt": "9fb1434f7c0862a6643df11bb5ec04d7abb8320b52acbd0a053eb62fe0477a00"
+    },
+    "independent_review": "Pending frozen external source/evidence review before signed submission. Review receipt will remain separately source-bound; no claim of an independent build.",
+    "limitations": [
+      "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+      "No full-project validation, canonical integration, deployment or public readback.",
+      "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+      "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+      "The actual finite projective measurement is on the first factor; SWAP changes orientation.",
+      "Unitary-basis optimization is not identified with arbitrary-POVM optimization.",
+      "No zero-discord iff cq converse, common-pointer selection, optimizer continuity in the state, or approximation from local saturation is asserted.",
+      "Actual Born conditionals include inactive outcomes; continuity uses dephased matrices, not normalized conditional states.",
+      "Natural logarithms; this leaf proves entropy/information optimization, not a new trace-distance inequality.",
+      "No original axiom removed or opaque statement changed.",
+      "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+      "Claude-specific reading transcript tools do not certify Codex reading coverage."
+    ]
+  },
+  "recursive_PhysProof_inputs": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f"
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc"
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "sha256": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d"
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "sha256": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29"
+    }
+  ],
+  "receipt_format_followup": {
+    "original_receipt_sha256": "de0f0a1c858256fd9a090fac74aa95b8b3dc7449f8f52804c8de6c176d8410a2",
+    "reason": "Normal gitleaks hook falsely interpreted the known Lean source path containing ProjectiveDiscord followed by its verified SHA256 as a discord-api-token. Only the recursive input-map representation changes to one path/hash record per entry; all evidence values and mathematical verdict are unchanged. Original receipt retained externally and may be retained verbatim compressed with a verified roundtrip. No scanner disabled."
+  }
+}
