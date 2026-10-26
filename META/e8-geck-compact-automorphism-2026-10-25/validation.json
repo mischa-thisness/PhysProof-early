@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "investigation": "e8-geck-compact-automorphism-2026-10-25",
+  "author": "Codex E8 compact automorphism worker",
+  "session_id": 1024,
+  "created_at": "2026-10-26T00:02:32.959879+00:00",
+  "base": "24fe279315228ff08fb0fc87f55042e3e9e22e67",
+  "base_reason": "Exact signed submitted independently reviewed compact simplicity predecessor. New target must compile actual imported E8 and generic NSS dependencies; predecessor submission is not canonical full-build certification.",
+  "branch": "codex/e8-geck-compact-automorphism-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-automorphism-2026-10-25",
+  "dependencies": [
+    "e8-geck-compact-simplicity-2026-10-25"
+  ],
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+      "lines": 335,
+      "sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+    }
+  ],
+  "preservation": {
+    "existing_tracked_lean_files": 2458,
+    "existing_configs": 4,
+    "changed": [],
+    "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/baseline.json",
+    "baseline_sha256": "66c89658edfbac7c5e5643fa1064fe0b7859e1d6633e83caaa4231e3923f7220",
+    "tracked_baseline_gzip": "META/e8-geck-compact-automorphism-2026-10-25/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "cc6ea91249f23154cbddbee66bcd59e7cc9f9194e2aa8bf559e8fa5d9abef64e",
+    "exact_base_git_blob_comparisons": 2462,
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism"
+    ],
+    "final_attempt": {
+      "attempt": "08",
+      "started_at": "2026-10-26T00:00:36.186114+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 12.936807701014914,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.lean",
+      "source_sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.log",
+      "log_sha256": "1ebe12dbd6dd5e4151a09632e323050eb400267cc21250c6c89436fc30c20f75"
+    },
+    "reported_jobs": 3057,
+    "guard_names": [
+      "Space",
+      "spaceLieRing",
+      "spaceLieAlgebra",
+      "spaceFinite",
+      "toCompact",
+      "space_dimension",
+      "killingCore",
+      "spaceNormedAddCommGroup",
+      "spaceInnerProduct",
+      "spaceComplete",
+      "toCompactContinuous",
+      "automorphismSubgroup",
+      "Aut",
+      "equiv",
+      "lieEquiv",
+      "equiv_inner",
+      "equiv_norm",
+      "aut_opNorm_le",
+      "continuousBracket",
+      "continuous_lie",
+      "isClosed_automorphismSubgroup",
+      "isCompact_automorphismSubgroup",
+      "autCompactSpace",
+      "autT2Space",
+      "autTopologicalGroup",
+      "noSmallSubgroups",
+      "flipLinear",
+      "flipLinear_element",
+      "flipLinear_involutive",
+      "flipLinear_lie",
+      "flipLieEquiv",
+      "ofLieEquiv",
+      "equiv_ofLieEquiv",
+      "flipAut",
+      "flipAut_square",
+      "flip_cartan",
+      "flip_skew",
+      "flipAut_ne_one",
+      "ofLieEquiv_lieEquiv",
+      "lieEquiv_ofLieEquiv",
+      "cartan_norm_positive"
+    ],
+    "guard_count": 41,
+    "public_guard_count": 41,
+    "printed_axiom_closures": {
+      "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.equiv_inner": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.isCompact_automorphismSubgroup": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.noSmallSubgroups": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.flipLinear_lie": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.flipAut_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.flipAut_ne_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactAutomorphism.ofLieEquiv_lieEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "leaf_warnings": [],
+    "inherited_warning_count": 31,
+    "inherited_warnings": [
+      "warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+    ],
+    "error_count": 0,
+    "panic_count": 0,
+    "scans_path": "META/e8-geck-compact-automorphism-2026-10-25/scans.json",
+    "scans_sha256": "a7396b407f8f7fe0de8ae998f6bebb9772f5e1faa8ee86849083af6667394432",
+    "session_record_check": {
+      "ok": false,
+      "legacy": false,
+      "session_id": "1024",
+      "errors": [
+        "Missing authored session capsule for 1024"
+      ]
+    },
+    "session_record_check_limit": "Exact historical base lacks the coordinator-authored1024 capsule; owned outcome.json records the worker result. No canonical continuity modified."
+  },
+  "attempts": [
+    {
+      "attempt": "01",
+      "started_at": "2026-10-25T23:54:16.630003+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 14.142935240990482,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-01.lean",
+      "source_sha256": "f00c1868aebe0b53121c256789f3d38fbf7d8729cadf3f049c2f02b33784b289",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-01.log",
+      "log_sha256": "f0ff5dcf39f84d29a7605afd37c77a05d4093b3320a6ddc4ed325f30356ae9d7",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "bcfac5f7534aab3d5ff9469adc75343279130a7d81d9bfc428cb767b0d9a7ad0"
+    },
+    {
+      "attempt": "02",
+      "started_at": "2026-10-25T23:54:57.716308+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 8.383046091999859,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-02.lean",
+      "source_sha256": "b09f065621c27ad1f57558886f7dbc56fa9da1cb8d754a9cb7906ddb7dc42238",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-02.log",
+      "log_sha256": "4e05d82a48c5da65f68e1eb0bd7faedfadd2c1cf95e173d197002ffb797c6037",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "87db7eb768ca39f5403fc046c3337e7386c046b6e4d0125db4428a7ff57c959d"
+    },
+    {
+      "attempt": "03",
+      "started_at": "2026-10-25T23:55:19.469864+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 8.169534811982885,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-03.lean",
+      "source_sha256": "8cbd54ad995e352fe69ead84de1312539ed68d862cdf81bfdc5f3e9109c7e61a",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-03.log",
+      "log_sha256": "e0f0c10ab0114eb36af2efb77995db804402304298571e56605eec0dcaeeaf6a",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "7c58bc2642d5a84f28a51969fe1ddb8d15bef5990c67b55ad6c7331818b2b672"
+    },
+    {
+      "attempt": "04",
+      "started_at": "2026-10-25T23:55:38.422778+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 8.510203373036347,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-04.lean",
+      "source_sha256": "24ac154944ecea668c731555f5b17e9f5999454c94f5ead5756e89cdcde2bf2d",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-04.log",
+      "log_sha256": "d4bf99fa99b920a0fbbcfbe504627ea25fcb20210a6753c668e0408279c48b5d",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "d3e3a8d476419e1821432dd90b1185d83c823412da862fc320228e156e500c7b"
+    },
+    {
+      "attempt": "05",
+      "started_at": "2026-10-25T23:56:57.067754+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 16.40765482909046,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-05.lean",
+      "source_sha256": "b260fa4b535276c250ec26f0548a8c629ce0a5ed977c5d36ba0ca6bc7b79cf0d",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-05.log",
+      "log_sha256": "acfb8f3c0eca797be2820fe160311e28a5d260ced002180c16954b4e5eae93f9",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "041219c4a221e0e80dea834e5933a9f1ed4afb793d245f29de5fd1de0bea2d17"
+    },
+    {
+      "attempt": "06",
+      "started_at": "2026-10-25T23:57:42.305917+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 14.849814053042792,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-06.lean",
+      "source_sha256": "f1b0d8493834fb63ba2e34d05033f624f07d0449fd8aa91d48f1049f7570be60",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-06.log",
+      "log_sha256": "687817c31706b6e7d14234d59ebb276d360c6740154de74dfffb454d088169c9",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "25af8a00f3f36ca9f8f55cdb227a76b2e42db0d34c40a9cdb66fdd3746fa6b37"
+    },
+    {
+      "attempt": "07",
+      "started_at": "2026-10-25T23:59:57.984850+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 15.03669615299441,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-07.lean",
+      "source_sha256": "18c2fc8e1d8ac6fba2dafd31e5381a73d68724dd3d9054009ce130a24155e0bf",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-07.log",
+      "log_sha256": "89e4e519b3062c5c0382f9e9450d0e8338955225f9905cd6ac7388b067918265",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "ba939bdb59e8c8c99830cfdbb2f1fcadb70db6119253f79322dd0167b8861563"
+    },
+    {
+      "attempt": "08",
+      "started_at": "2026-10-26T00:00:36.186114+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 12.936807701014914,
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.lean",
+      "source_sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.log",
+      "log_sha256": "1ebe12dbd6dd5e4151a09632e323050eb400267cc21250c6c89436fc30c20f75",
+      "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "ddb661ab9a2db87a7cb98602c06e70ce7f96c8c9b8a96c9cf0c216ba8b3fd799"
+    }
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex E8 compact automorphism worker",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_SESSION_ID": "1024",
+    "PHYSPROOF_INVESTIGATION_ID": "e8-geck-compact-automorphism-2026-10-25",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cpu_affinity": [
+      20,
+      21
+    ],
+    "resource_limit": "Every attempt sets hard affinity20\u201321 before unchanged wrapper invocation. No heartbeat, recursion or memory budget increased. Final source has no set_option command.",
+    "dependency_repositories": {
+      "quantumInfo": {
+        "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "clean": true,
+        "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+      },
+      "mathlib": {
+        "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "clean": true,
+        "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+      },
+      "plausible": {
+        "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "clean": true,
+        "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3"
+      },
+      "LeanSearchClient": {
+        "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "clean": true,
+        "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+      },
+      "importGraph": {
+        "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "clean": true,
+        "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7"
+      },
+      "proofwidgets": {
+        "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "clean": true,
+        "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf"
+      },
+      "aesop": {
+        "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "clean": true,
+        "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21"
+      },
+      "Qq": {
+        "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "clean": true,
+        "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057"
+      },
+      "batteries": {
+        "head": "bf597c77bf9b8e66720d724928207f5911533113",
+        "clean": true,
+        "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113"
+      },
+      "Cli": {
+        "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "clean": true,
+        "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5"
+      }
+    },
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+  },
+  "input_sha256": {
+    "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+    "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+    "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+    "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+    "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+    "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+    "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+    "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+    "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+    "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+    "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+    "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Basic.lean": "0a07b7b21d5b172504b622f1afd0c4e94f9ff92b7c5aedd01bd9e1c6039f07ee",
+    ".lake/packages/mathlib/Mathlib/Algebra/Lie/Killing.lean": "aafc1dc53a4a92d11fc926ad64f1e25e57236ca6c810bbb6bf6339e869516e47",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Defs.lean": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/LinearMap.lean": "e1e7305fbf6ac17146475fffd056631c78f128d85314af4fdde87345a1d5747b",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean": "9a9b89f4afd9aa812106f5d1e97eb0fc7e1f7bfe51378983d76c179a9bb9905f",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean": "bb26ac2b8a771841cb6dc83fd8d04865da3e1d66eb68249056a51a0d3b283272",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Basic.lean": "e3653ffdcaf41da4a67bbd47a16ab41ef77e38049ff9ef4c86ffa7c9edc83494",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/Equiv.lean": "b7649989a966fda339c4d688232cda7308aed3e5dc8486306032116e02e59d58",
+    ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean": "6f15a4daa4b1e414dcc252aaedb20c073ade8f5d259c097b1d348340b9fc0b7c",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean": "1b17427186e1b9f1e6ff3b162436561811e29856890f8e828c2bacae69a95f4b",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean": "78fddfdfd99be2f36fc7b2c72cecd99c00a96b75d17e72d6ba5b3e9bd75881a9"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.olean": "9f5e3d8af7e398391f950fdb1d647e2e94587869c0c4f3b3523fb3b05aff9439",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.ilean": "224a776a08f74e03c11962b8a14a50dedd3908123c88f850cf37dd5af70b5d3d",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.c": "c3a8dad77e62c725f53aeceeb8c73a19b53e91d4b659f25404124b82ec061e6c",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.setup.json": "7714aec613d4fa7b19a195fce7a06bfccbec14c236b565ad856bd3835bdc424b",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.olean": "f7330592690f7c88cabbac0db4599df40d8e1e1537685da25210d1107b42eb76",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.ilean": "e65d801b02644b650d36dbc1b154188135aab3ba926d15cc93b3d10b24f612e0",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.c": "de478903192972d45745f7d3603671de16fe38ba5c7911d77d5fe66545ffdf8b",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.setup.json": "87243d47b279e6a2975e9415a7962e57b1ebe21a4c372d895866ab4f717354bb",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.olean": "d24d2143c3be1f49676ecaefedf80eb5a7d65414fcff987bfd58a110e2e8ea71",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.ilean": "bbd27c6cc90a9a9bbd283ca8dc95ebaf1002979de865761a5aeae1083c7a5c57",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.c": "5241ff4c0a8e40db24b06e5e14a3c370fe52a65c31794c3c534c13aa337badb0",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.setup.json": "8269b688dbe306ed89395ac08937b3d907105ae84708a5594e25e204d2653478"
+  },
+  "document_sha256": {
+    "META/e8-geck-compact-automorphism-2026-10-25/report.md": "f02ed5b5653a49568e919904322b123de3761d39ceb118d2c7a4783e52ec6063",
+    "META/e8-geck-compact-automorphism-2026-10-25/outcome.json": "8b585f81bfeaad881d1e5c65f89d525a090bff1f0b3759620d318fa8ae96df17",
+    "META/e8-geck-compact-automorphism-2026-10-25/setup.json": "144dc7256de74c2ac08eb1ab5d33c909fee050d72464d33f8948c39ef1e588a8",
+    "META/e8-geck-compact-automorphism-2026-10-25/scans.json": "a7396b407f8f7fe0de8ae998f6bebb9772f5e1faa8ee86849083af6667394432",
+    "META/e8-geck-compact-automorphism-2026-10-25/session-record-check.json": "e227503a630bfd88524b4142e92ae33af100f3e52dc187341c62e5ccf09bf71c",
+    "META/e8-geck-compact-automorphism-2026-10-25/axioms.txt": "425d484abf79cd3b01ccdf14499d80b434e94c8c8efea49f079aaa8f78b3fbe6",
+    "META/e8-geck-compact-automorphism-2026-10-25/diagnostics.txt": "57f07f7014f2c0a754479ad7ec7495ae2f0e5e8dfed54971a54183e31e1e7043"
+  },
+  "scope_limits": [
+    "Actual full compact-E8-algebra automorphism carrier, compact Hausdorff topological group and no small subgroups.",
+    "Actual correspondence with all Lie equivalences and nonidentity involution with generator/norm controls.",
+    "No connectedness, identity component, connected-normal simplicity, derivation bridge or manifold claim.",
+    "No original source or axiom removed; no original E8 carrier migration.",
+    "Private incremental targeted build and named strict declaration closures; no independent full-environment clean replay, integration or publication."
+  ]
+}
