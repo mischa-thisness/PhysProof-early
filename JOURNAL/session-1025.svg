@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT canvas=900x300; mobile scale360/460=0.78 body>=18.
+ (24,30,388.1,21,"A projection has only two choices")
+ (730,28,92.4,11,"STANDARD AXIOMS")
+ (30,83,266.6,14,"An ideal projection repeats itself")
+ (62,124,94.1,28,"P² = P")
+ (30,168,203.8,14,"Symmetry forces P = c · Id")
+ (364,81,268.8,16,"The scalar must satisfy c² = c")
+ (369,122,161.3,24,"c(c − 1) = 0")
+ (390,181,44.8,16,"c = 0")
+ (650,181,44.8,16,"c = 1")
+ (750,122,67.2,15,"no third")
+ (750,147,92.4,15,"possibility")
+ (24,220,630.0,15,"Symmetry makes an ideal projection keep all directions or discard them all.")
+ (24,257,611.5,21,"Every compact E8 ideal is zero or the whole algebra.")
+ (24,287,161.3,12,"Actual ideal dichotomy ↗")
+ (770,287,73.9,11,"SESSION 1025")
+-->
+<title id="title">A projection has only two choices</title>
+<desc id="desc">Symmetry forces the complexified compact-ideal projection to be scalar. Applying a projection twice changes nothing, so its scalar is zero or one. The actual compact E8 algebra has no proper nonzero ideal.</desc>
+<rect width="900" height="300" rx="16" fill="#192139"/>
+<path d="M24 43H876M24 233H876" stroke="#4d5b75"/>
+<path d="M330 63V192" stroke="#4d5b75" stroke-dasharray="3 5"/>
+<path d="M376 148H703" stroke="#8291b0" stroke-width="3"/>
+<circle cx="414" cy="148" r="8" fill="#a4d2f7"/>
+<circle cx="674" cy="148" r="8" fill="#b8e5c6"/>
+<path d="M478 146L489 138M478 138L489 146M546 153L557 145M546 145L557 153M606 144L617 136M606 136L617 144" stroke="#c797a8" stroke-width="2"/>
+<path d="M220 109C271 74 288 139 246 143L255 134M246 143L259 146" stroke="#d7bf8c" fill="none" stroke-width="2"/>
+<g fill="#f2f1e8" font-family="DejaVu Sans,sans-serif">
+<text x="24" y="30" font-size="21" >A projection has only two choices</text>
+<text x="730" y="28" font-size="11" fill="#b8e5c6">STANDARD AXIOMS</text>
+<text x="30" y="83" font-size="14" >An ideal projection repeats itself</text>
+<text x="62" y="124" font-size="28" >P² = P</text>
+<text x="30" y="168" font-size="14" >Symmetry forces P = c · Id</text>
+<text x="364" y="81" font-size="16" >The scalar must satisfy c² = c</text>
+<text x="369" y="122" font-size="24" >c(c − 1) = 0</text>
+<text x="390" y="181" font-size="16" >c = 0</text>
+<text x="650" y="181" font-size="16" >c = 1</text>
+<text x="750" y="122" font-size="15" >no third</text>
+<text x="750" y="147" font-size="15" >possibility</text>
+<text x="24" y="220" font-size="15" data-principle="true">Symmetry makes an ideal projection keep all directions or discard them all.</text>
+<text x="24" y="257" font-size="21" >Every compact E8 ideal is zero or the whole algebra.</text>
+<text x="24" y="287" font-size="12" data-lean-file="PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean" data-lean-line="252" style="cursor:pointer" text-decoration="underline" fill="#a4d2f7">Actual ideal dichotomy ↗</text>
+<text x="770" y="287" font-size="11" fill="#c0c9d6">SESSION 1025</text>
+</g>
+</svg>

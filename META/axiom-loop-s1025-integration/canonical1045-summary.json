@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-26T01:05:01.690806+00:00",
+  "author": "Codex axiom loop integrator",
+  "session": 1025,
+  "head": "c6521ec90e86a8315653e3d056f1ae2f57040b70",
+  "source_modules": 1045,
+  "new_leaves": 12,
+  "integrated_fixed_submissions": 12,
+  "strict_guards": 362,
+  "standard_only_printed_closures": 96,
+  "original_axioms_preserved": 103,
+  "original_axiom_files": 45,
+  "canonical_build": {
+    "jobs": 9364,
+    "seconds": 183.043,
+    "exit_code": 0,
+    "raw_sha256": "3e48ff637dbf7125ab530a14d71e995d8dbef44db8376a7b2f6f05a6a239daad",
+    "source_unchanged": true
+  },
+  "canonical_smoke": {
+    "at": "2026-10-26T01:00:20.630788+00:00",
+    "head": "c6521ec90e86a8315653e3d056f1ae2f57040b70",
+    "command": [
+      "node",
+      "tests/dashboard-smoke.js"
+    ],
+    "seconds": 15.617,
+    "exit_code": 0,
+    "log_sha256": "ed3d38c5f53e30d884877ef43b6c6fb84b86e4e6a729df93ee39d98f45e9b92c",
+    "source_unchanged": true,
+    "grade": "Canonical hard dashboard smoke; no public readback claim."
+  },
+  "own_diagnostics": 0,
+  "inherited_panic_occurrences": 15,
+  "inherited_panic_matches_prior": true,
+  "prior1033_fresh_replay_complete": true,
+  "prior1033_replay_receipt_sha256": "db69f29897d50282a3e9e195ea466e41eeb2d84bd448cfdd57e38a9550324362",
+  "prior1033_public_readback_verified": true,
+  "limits": [
+    "Enlarged1045publication and new independent replay pending at authorship.",
+    "Canonical full wrapper uses incremental artifacts; imported compiler diagnostics are retained in exact gzip logs.",
+    "Original103axioms unchanged; additive construction does not count as retirement."
+  ]
+}
