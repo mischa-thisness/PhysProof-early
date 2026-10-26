@@ -1,0 +1,54 @@
+{
+  "at": "2026-10-26T00:11:27.085500+00:00",
+  "task": "e8-geck-compact-derivation-2026-10-25",
+  "assigned_session": 1024,
+  "owner": "Codex E8 compact derivation worker",
+  "base": "d50927bc27ff0c8873b8356b4f97c571dd3cf393",
+  "base_reason": "Exact reviewed signed submitted automorphism predecessor. This private target compiles the actual derivation and automorphism dependency union; predecessor submission is not canonical full-build certification.",
+  "scope": [
+    "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+    "META/e8-geck-compact-derivation-2026-10-25"
+  ],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-derivation-2026-10-25",
+  "branch": "codex/e8-geck-compact-derivation-2026-10-25",
+  "authorization": "Root explicitly approved sole ordinary isolated worktree after fresh seats/registry/path/branch checks. Atomic exact claim preceded source and META writes. No managed request or foreign cleanup.",
+  "observations": {
+    "seats-before.txt": {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-derivation/seats-before.txt",
+      "sha256": "34b31c9fde8c838013c729ee421b5b513f737d19a9faa1b8f4b84700e6925945"
+    },
+    "registry-before.json": {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-derivation/registry-before.json",
+      "sha256": "fe1c609389b0585355599c19a1fcba7e878bd83efc2092f5e15c9c630fe23c97"
+    },
+    "worktrees-before.txt": {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-derivation/worktrees-before.txt",
+      "sha256": "0507aee7880f255f5e622992494540fdbc6b78af62fb5e2591283d366fb1ca98"
+    },
+    "mandatory-docs.txt": {
+      "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-derivation/mandatory-docs.txt",
+      "sha256": "e8d7e775cb5fd04fb56429e90ee0f748768820393619175866be43952844caef"
+    }
+  },
+  "baseline_lean": 2467,
+  "baseline_configs": 4,
+  "private_cache": {
+    "seed": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-automorphism-2026-10-25/.lake",
+    "reflink": true,
+    "symlink": false,
+    "representative_inode_distinct": true
+  },
+  "resource": {
+    "cpu_affinity": [
+      20,
+      21
+    ],
+    "LEAN_NUM_THREADS": 2,
+    "LAKE_NO_EMIT": 1,
+    "caveat": "Thread environment is not an internal allocation guarantee; affinity is not an exclusive reservation."
+  },
+  "scope_limits": [
+    "Actual unique inner derivations, Lie equivalence and dimension248; continuous adjoint, Killing skew-adjointness, automorphism covariance and nonzero/identity controls.",
+    "No exponential construction, manifold tangent identification or original E8 carrier migration."
+  ]
+}
