@@ -1,0 +1,15 @@
+# Actual complex Spin(10) spinors
+
+The actual positive Euclidean Clifford algebra now acts on the 32-dimensional complex space of functions on five occupation bits. Its even Spin subgroup preserves the two 16-dimensional parity subspaces. These are representations of the existing actual Spin carrier, with no original interface changed.
+
+Each of ten generators flips one bit with a Gaussian-integer Jordan–Wigner phase. Finite kernel reduction proves every generator square and ordered anticommutation relation. The resulting real-linear vector map satisfies the actual quadratic Clifford relation; the universal algebra map then gives the representation. Conjugation by parity grading agrees with the Clifford involution, so the existing theorem that Spin is even earns both restricted actions.
+
+The actual product of five oriented Clifford basis pairs acts as i times grading. Its two restrictions act by opposite scalars i and -i; hence every intertwiner from the false-parity action to the true-parity action is zero. Both spaces have explicit nonzero witnesses, and the actual central minus one acts nontrivially. These are earned controls, not assumptions about an abstract spinor representation.
+
+For each fixed spinor the orbit map is continuous in the existing native Clifford/Spin topology. The proof supplies an explicit local ContinuousSMul real complex instance from continuous real inclusion and complex multiplication, then applies continuity of real-linear evaluation. This resolves instance synthesis without changing a topology, scalar action or theorem statement. It does not export a joint-action continuity or unitary representation package.
+
+The final unchanged-wrapper targeted build passed8283jobs in39.358seconds on CPU16–17 with private incremental artifacts. All50 named exports have strict guards, and11 substantive printed closures use only propext, Classical.choice and Quot.sound. There are184 inherited style warnings, no own diagnostics, no inherited admission warnings and no compiler PANIC. All14 original attempted sources/logs are retained as exact tracked source and gzip copies; failed elaborations generated sorryAx errors and were never accepted. No intentional admission, native_decide, compiler trust escape or option/resource increase occurs in the new leaf.
+
+All2435 preexisting tracked Lean files and four configuration/wrapper files are byte-identical to exact base1802cca0208890c4ad582a1f5a38a8a236cba0ea. Dependency repository heads match the manifest and are clean. The receipt binds an explicit selected source-input list, not the entire transitive Mathlib source closure. No independent clean dependency rebuild is claimed.
+
+Irreducibility, unitarity, branching rules, anomaly cancellation, original opaque spinor migration and axiom retirement remain open. The opposite volume phases distinguish the two constructed actions without proving those stronger properties. Independent peer review, canonical integration, publication and replay are separate pending stages.
