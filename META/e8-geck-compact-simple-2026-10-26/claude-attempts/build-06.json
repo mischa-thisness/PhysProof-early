@@ -1,0 +1,38 @@
+{
+  "attempt": 6,
+  "task": "e8-geck-compact-simple-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-e8-geck-compact-simple-2026-10-26",
+  "head": "5f6b91c760ebfabd17f0f5eb4dfbb319c7023616",
+  "tracked_files_dirty": [],
+  "command": [
+    "taskset",
+    "-c",
+    "12,13",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.E8GeckCompactSimple"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "e8-geck-compact-simple-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "seconds": 8.02,
+  "source": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+  "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+  "log_sha256": "819b3aeddf45fe4d76da38aa78a5cc640662f44fce646f6e4968fdc7ba1c9c49",
+  "source_unchanged_during_build": true,
+  "fresh": true,
+  "removed_module_outputs": [
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.olean",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.ilean",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.olean.hash",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.ilean.hash",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.trace",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.setup.json",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.c",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimple.c.hash"
+  ]
+}
