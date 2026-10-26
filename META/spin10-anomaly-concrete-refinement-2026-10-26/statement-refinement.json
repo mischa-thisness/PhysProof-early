@@ -1,0 +1,25 @@
+{
+  "base": "3d50ac9d3775232f1b007392e5f7e2a0bb1a9529",
+  "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+  "old_source_sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+  "new_source_sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+  "unchanged_preexisting_nonspin10_body_sha256": "f1d472b0b95e05576f6498ccd64d40e6c9a0bd098ec2d365c6a2ac1ca33b35a1",
+  "unchanged_tail_sha256": "b7f60466a777f60ae789fc293c74351402ecbc8021dfea831401c3ab36432553",
+  "preserved_public_names_and_syntactic_signatures": [
+    "Spin10SpinorAnomalyFreeHolds : Prop",
+    "anomaly_cancels_spin10_spinor : Spin10SpinorAnomalyFreeHolds",
+    "Spin10SpinorAnomalyFreeHolds.placeholder : Spin10SpinorAnomalyFreeHolds"
+  ],
+  "semantic_change": "The former opaque proposition is explicitly refined to both actual chiral dimensions, genuine group irreducibility and universal standard-so10 cubic cancellation. No formal equivalence to the inaccessible old meaning is asserted.",
+  "old_named_assumption_replaced_by_proof": true,
+  "unrelated_definitions_and_proofs_byte_preserved": true,
+  "only_tracked_source_changed": [
+    "PhysProof/Physics/GUT/AnomalyCancellation.lean"
+  ],
+  "existing_carrier_identity": {
+    "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "declaration": "def Spin10 : Type := EuclideanSpin.Spin 10",
+    "file_sha256": "12fd42d43285b5cccfc665357ee2ba4a7ca87d71d00fb4f6de5e83e55ac3a932",
+    "interpretation": "The public GUT carrier is already this exact actual Euclidean Spin carrier. No new carrier migration or unproved identity is needed."
+  }
+}
