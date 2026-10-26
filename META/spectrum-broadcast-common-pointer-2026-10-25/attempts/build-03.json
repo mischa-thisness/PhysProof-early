@@ -1,0 +1,19 @@
+{
+  "attempt": 3,
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+  ],
+  "exit_code": 0,
+  "seconds": 21.22330069541931,
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+  "source_sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+  "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+  "raw_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+  "cache": "private reflink seed from exact predecessor; incremental",
+  "affinity": "18,19 inherited from taskset before wrapper launch"
+}
