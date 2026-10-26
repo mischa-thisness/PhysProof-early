@@ -1,0 +1,541 @@
+{
+  "at": "2026-10-25T23:58:34.918192+00:00",
+  "reviewer": "Codex root independent mathematical reviewer",
+  "session_id": 1024,
+  "task": "spectrum-broadcast-common-pointer-2026-10-25",
+  "verdict": "PASS",
+  "base": "44587e35f43ec0a128187a2f9ce819fc078819c4",
+  "sources": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+      "lines": 460,
+      "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+    }
+  ],
+  "all_source_lines_read": true,
+  "worker_validation_sha256": "903b119a4336d5c6dec56bb9861dccf4a2d1dfbb699a12ac1b85dd258a80b033",
+  "report_sha256": "6391562752f7c76c5e6a2ece7d350f8e7a2122d88f0c7bb3d9b4738bae640d63",
+  "retention_manifest_sha256": "6cc0ac829d4966c5914999ab5eb75232fd22cdf836f579f0bd9290cd52817f35",
+  "raw_log_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+  "mathematical_findings": [
+    "The admissible set is the actual marginal stationarity condition for the rotated density matrix. Hermitian spectral decomposition with the adjoint eigenvector unitary supplies a witness, including singular and degenerate spectra. No eigenvalue division or continuous eigenbasis choice is assumed.",
+    "Continuous partial traces and dephasing make the admissible set closed in the actual compact unitary group. The continuous sum of the three actual projective losses has an attained minimum; boundedness and nonemptiness justify the real sInf equalities.",
+    "Entrywise partial-trace calculations prove that the same system unitary rotates all three reductions. Entropy and mutual-information invariance earn invariance of original local saturation and original conditional total correlation.",
+    "Admissibility passes to each actual fragment marginal. The existing support-sensitive dephasing faithfulness theorem converts zero loss to fixedness only after this stationarity is proved. Nonnegative individual losses make zero sum equivalent to simultaneous fixedness.",
+    "The reverse zero-common-loss direction first proves admissibility from actual local fixedness. It does not silently assume arbitrary system bases are admissible.",
+    "Under original local mutual-information saturation, basis-existential actual SBS is equivalent to zero attained common loss and zero original conditional total correlation, by the already proved fixed-pointer theorem. This is a substantial actual-state criterion, not an opaque predicate repackaging.",
+    "GHZ and parity have zero common loss and positive original correlation, preventing SBS in every system basis. Three active mixed records and a zero-prior entangled block give nonvacuous positive cases without purity or full-support assumptions.",
+    "The coherent product has positive coordinate dephasing cost and fails coordinate local fixedness, but has an admissible SBS basis. The Bell pair with two nonempty spectators has common loss log2 in every basis and zero conditional correlation; its report correctly discloses failure of local saturation.",
+    "The optimization is eigenbasis-constrained and shares one system basis across fragments. It is not unrestricted discord, separately optimized fragment discord, environment-measured discord, arbitrary-POVM optimization, or an approximation theorem.",
+    "All36 new declarations are strictly guarded; eleven full printed closures contain only propext, Classical.choice and Quot.sound. No original axiom or opaque interface changes."
+  ],
+  "reviewed_apis": [
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Matrix/Spectrum.lean",
+      "sha256": "30875b579ec6bf1fdb8b859637049afd19b83b96fc7555bed7af58accc63c098"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79"
+    }
+  ],
+  "recursive_PhysProof_inputs": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+      "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f"
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc"
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+      "sha256": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d"
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+      "sha256": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29"
+    }
+  ],
+  "evidence_checks": {
+    "baseline_total_lean_and_configs": 2310,
+    "baseline_lean": 2307,
+    "exact_base_blobs_match": true,
+    "configuration_and_wrapper_hashes": 4,
+    "artifacts": 8,
+    "worker_evidence_files": 10,
+    "attempts": 3,
+    "all_retained_gzip_roundtrips": true,
+    "dependency_repositories_clean_pinned": 10,
+    "strict_guards": 36,
+    "standard_closures_parsed_from_raw": 11,
+    "own_diagnostics": 0,
+    "inherited_warnings": 99,
+    "inherited_admission_diagnostics": 19,
+    "inherited_CPTP_PANIC_occurrences": 5,
+    "scoped_scans": 9,
+    "zero_finding_scans": 9
+  },
+  "review_changes_requested_and_resolved": [],
+  "limits": [
+    "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+    "No full-project validation, canonical integration, deployment or public readback.",
+    "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+    "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+    "One system unitary acts on all three actual fragment reductions.",
+    "The constrained eigenbasis optimization is not identified with independently optimized, unrestricted or environment-side discord, or arbitrary-POVM optimization.",
+    "No general measurement-DPI equality classification, optimizer continuity in the state, or approximation from local discord is asserted.",
+    "The admissible set retains every diagonalizing basis, including singular and degenerate cases; no continuous eigenvector selection is used.",
+    "Natural logarithms; no new quantitative trace-distance estimate is claimed.",
+    "No original axiom removed or opaque statement changed.",
+    "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+    "Claude-specific reading transcript tools do not certify Codex reading coverage.",
+    "Independent review used the existing source-bound incremental target build without a separate reviewer build or fresh kernel replay."
+  ],
+  "worker_receipt": {
+    "schema_version": 1,
+    "task": "spectrum-broadcast-common-pointer-2026-10-25",
+    "author": "Codex quantum common pointer worker",
+    "session": 1024,
+    "base_commit": "44587e35f43ec0a128187a2f9ce819fc078819c4",
+    "dependency_tasks": [
+      "finite-quantum-projective-discord-2026-10-25"
+    ],
+    "branch": "codex/spectrum-broadcast-common-pointer-2026-10-25",
+    "validated_at": "2026-10-25T23:55:20.898167+00:00",
+    "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+    "source_sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+    "source_git_blob": "2cc283f32d7f1da82df48685362b37f16918abf3",
+    "source_lines": 460,
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "configs": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    },
+    "packages": [
+      {
+        "name": "quantumInfo",
+        "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "tracked_status": ""
+      },
+      {
+        "name": "mathlib",
+        "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "tracked_status": ""
+      },
+      {
+        "name": "plausible",
+        "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "tracked_status": ""
+      },
+      {
+        "name": "LeanSearchClient",
+        "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "tracked_status": ""
+      },
+      {
+        "name": "importGraph",
+        "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "tracked_status": ""
+      },
+      {
+        "name": "proofwidgets",
+        "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "tracked_status": ""
+      },
+      {
+        "name": "aesop",
+        "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "tracked_status": ""
+      },
+      {
+        "name": "Qq",
+        "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "tracked_status": ""
+      },
+      {
+        "name": "batteries",
+        "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "tracked_status": ""
+      },
+      {
+        "name": "Cli",
+        "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "tracked_status": ""
+      }
+    ],
+    "command": [
+      "taskset",
+      "-c",
+      "18,19",
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+    ],
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex quantum common pointer worker",
+      "PHYSPROOF_INVESTIGATION_ID": "spectrum-broadcast-common-pointer-2026-10-25",
+      "PHYSPROOF_SESSION_ID": "1024",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "2"
+    },
+    "cpu_affinity": "18,19 inherited before every wrapper launch; environment variable alone is not claimed to cap internal threads.",
+    "exit_code": 0,
+    "jobs": 8333,
+    "new_module_seconds": 15.0,
+    "new_module_warnings": 0,
+    "pure_kernel_assertions": [
+      "AdmissiblePointer",
+      "admissible_nonempty",
+      "admissible_closed",
+      "admissible_compact",
+      "first_reduction_rotated",
+      "other_reduction_rotated",
+      "fragment_rotated",
+      "conditionalTotalCorrelation_rotated",
+      "original_saturation_rotated",
+      "localLossSum",
+      "localLossSum_nonneg",
+      "localLossSum_continuous",
+      "exists_common_minimum",
+      "commonPointerLoss",
+      "common_loss_attained",
+      "common_loss_nonneg",
+      "common_loss_le",
+      "fragment_stationary",
+      "localLossSum_eq_information_losses",
+      "local_loss_zero_iff",
+      "common_loss_zero_iff",
+      "common_loss_zero_of_local_fixed",
+      "sbs_local_fixed",
+      "exists_basis_sbs_iff",
+      "ghz_every_basis_obstruction",
+      "parity_every_basis_obstruction",
+      "mixed_common_pointer_control",
+      "inactive_common_pointer_control",
+      "projectiveLoss_product",
+      "coherent_product_basis_control",
+      "lastTwo_assoc_product",
+      "bellSpectators",
+      "bell_spectator_fragments",
+      "bell_spectator_loss",
+      "bell_spectator_correlation",
+      "bell_spectator_positive_control"
+    ],
+    "all_new_declarations_guarded": true,
+    "printed_axioms": {
+      "admissible_nonempty": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "common_loss_attained": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "fragment_rotated": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "common_loss_zero_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exists_basis_sbs_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ghz_every_basis_obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "parity_every_basis_obstruction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "mixed_common_pointer_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "inactive_common_pointer_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "coherent_product_basis_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "bell_spectator_positive_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+        ],
+        "exit_code": 0,
+        "seconds": 46.454596281051636,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+        "source_sha256": "0518809a62649d6d7aa41b57ae872b3ba58a9b4bd61c4fc6ea29e907675c478a",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-01.log",
+        "raw_sha256": "a16e0f7209e90b38597c7c2e2b236da137aeaa7ecb8f3add4f3dd2527b755928",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-01.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-01.json",
+        "attempt_receipt_sha256": "cb1f0dd0b51848f0075606cf0d0cc58d5d6dda795c36d983bde7c2c1b2f67088",
+        "new_leaf_diagnostics": [
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:195:0: unclosed sections or namespaces; expected: '"
+        ]
+      },
+      {
+        "attempt": 2,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+        ],
+        "exit_code": 0,
+        "seconds": 21.7859628200531,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+        "source_sha256": "0cc3e315feef0c2c9744d476add93934073af714360e98f32a1cc994c38e315b",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-02.log",
+        "raw_sha256": "4aa287853bbe9914dd8bee5b0f2eea3151562ed93a4991d49a4ec137646d412c",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-02.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-02.json",
+        "attempt_receipt_sha256": "e019f36b5fc39e16ad501190bd62bc58025dd2e692b39622a9730145e2747477",
+        "new_leaf_diagnostics": [
+          "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:341:100: This line exceeds the 100 character limit, please shorten it!"
+        ]
+      },
+      {
+        "attempt": 3,
+        "command": [
+          "taskset",
+          "-c",
+          "18,19",
+          "bash",
+          "scripts/lake-build.sh",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+        ],
+        "exit_code": 0,
+        "seconds": 21.22330069541931,
+        "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+        "source_sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+        "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+        "raw_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+        "cache": "private reflink seed from exact predecessor; incremental",
+        "affinity": "18,19 inherited from taskset before wrapper launch",
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.lean",
+        "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.json",
+        "attempt_receipt_sha256": "b06c7a9bba4c0ea8ef7bbc8af40780b46a5c4d792117cc69cc278e694f02fdcd",
+        "new_leaf_diagnostics": []
+      }
+    ],
+    "artifacts": {
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.ilean": {
+        "sha256": "67e5520d479f8038f25d3d86c2b071310d1aed2228b8c1dff94a8b2a7c75c7f7",
+        "bytes": 114062
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.ilean.hash": {
+        "sha256": "1dc540ceb16f123099aae919da27769cae6a2839f0e0416029c9218eacb88af9",
+        "bytes": 16
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.olean": {
+        "sha256": "bee51f2863ac20d984dffe43c31cf10871e9c66d893bd858eb8055e6b58a4d4b",
+        "bytes": 634008
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.olean.hash": {
+        "sha256": "f097c7f29511da6fbbb2d16fe68c27b68824796153853f3dfdbbc51132e6bef0",
+        "bytes": 16
+      },
+      ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.trace": {
+        "sha256": "093f7189fa8305abc3f1d7cd572d331e7a1ef7947bab59543172f3429ae8134c",
+        "bytes": 9270
+      },
+      ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.c": {
+        "sha256": "0eb50d1ca04d77f032ae5ebc35e39981bb5bb38bc8468520c28e25ec37ee471d",
+        "bytes": 1407
+      },
+      ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.c.hash": {
+        "sha256": "791dfe9464678341d5b77082bca81e6b79b1326c5f543ad60fecc4c7d131a863",
+        "bytes": 16
+      },
+      ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.setup.json": {
+        "sha256": "e3124220a0ae5d1038e6d23e1d08416ce36ebde4725fe8648daab8f5f3fe85d9",
+        "bytes": 6516687
+      }
+    },
+    "retained_raw": {
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+      "sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a"
+    },
+    "build_runner": {
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/run-build.py",
+      "sha256": "7e103eef6b5c9c87625cc717798b8190a3ada1f6fbf33ac462fe39b88f435bb4"
+    },
+    "baseline": {
+      "count": 2310,
+      "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/baseline.json",
+      "sha256": "fe7ff80c2f98771f807f5442974e9a8784bd244117e4fa54b8d89d994edffdf4",
+      "all_rechecked_unchanged": true
+    },
+    "inherited_compiler_diagnostics": {
+      "panic_count": 5,
+      "panics": [
+        {
+          "line": 9563,
+          "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+          "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9629,
+          "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+          "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9694,
+          "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+          "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9764,
+          "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+          "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        },
+        {
+          "line": 9834,
+          "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+          "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+        }
+      ],
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+      "raw_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+      "new_leaf_panic_count": 0,
+      "warning_count": 99,
+      "sorry_diagnostic_count": 19,
+      "clean_dependency_replay": false
+    },
+    "new_axioms": 0,
+    "retired_axioms": 0,
+    "evidence": {
+      "cache-seed.json": "dd58ced58b066ff314b6c12d7e252ddf3d304362a5ac92ee8372b814cf977ba1",
+      "claim.json": "80b2e00f7697896b8b180238f34b6e5fe50686b051b3861b5879e08ac1f9ce90",
+      "honesty.json": "821bfcc2e69228c82669c3f4e36eb1567216adecd1f6ccc4f3e7b4ba3ca55f2f",
+      "imported-diagnostics.json": "6e3fe113355d2dc4ad6c9c740bc5e0debe10c3f427b114e0016cdea2efb07685",
+      "outcome.json": "e16b0891d9fd046ebb308c343011e1f91cec1f9cc66c7d02a31b427a4892765a",
+      "preserved-sources.json": "e94475104786b1c150bdb80c0d39fa2a6577d27882f999a680aa17f6125809c6",
+      "report.md": "6391562752f7c76c5e6a2ece7d350f8e7a2122d88f0c7bb3d9b4738bae640d63",
+      "retention-manifest.json": "6cc0ac829d4966c5914999ab5eb75232fd22cdf836f579f0bd9290cd52817f35",
+      "setup.json": "bca2f1f3bc2bb23966629b81998e85ad1df2144b2df3aacf25d4ed662b78a19b",
+      "validation-output.txt": "294716ddfbac6efc3e730eb4776534cb58f3edd8d881a73455986430857998af"
+    },
+    "independent_review": "Pending frozen external source/evidence review before signed submission. Review receipt will remain separately source-bound; no claim of an independent build.",
+    "limitations": [
+      "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+      "No full-project validation, canonical integration, deployment or public readback.",
+      "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+      "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+      "One system unitary acts on all three actual fragment reductions.",
+      "The constrained eigenbasis optimization is not identified with independently optimized, unrestricted or environment-side discord, or arbitrary-POVM optimization.",
+      "No general measurement-DPI equality classification, optimizer continuity in the state, or approximation from local discord is asserted.",
+      "The admissible set retains every diagonalizing basis, including singular and degenerate cases; no continuous eigenvector selection is used.",
+      "Natural logarithms; no new quantitative trace-distance estimate is claimed.",
+      "No original axiom removed or opaque statement changed.",
+      "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+      "Claude-specific reading transcript tools do not certify Codex reading coverage."
+    ]
+  }
+}

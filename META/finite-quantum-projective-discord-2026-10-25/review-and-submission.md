@@ -1,0 +1,7 @@
+# Independent review and submission
+
+The root integrator independently reviewed the complete474-line source and APIs, all2300priorLean and3configuration inputs against the exact predecessor, the separately hashed wrapper, six complete attempted sources/logs/receipts,10clean pinned dependencies,43strict guards,9complete standard-only prints and the source scans. Review passed without requested proof changes. The four weak conjunct-overlap advisories were understood and retained.
+
+The first normal commit hook rejected an adjacent ProjectiveDiscord filename and its verified source SHA256 as a Discord API token. No token was present. The scanner was not bypassed. The reviewer issued a representation-only followup changing its input hash map into path/sha256 record objects and independently checked identical values. That followup is copied verbatim as peer-review.json, SHA256 0542bdcb94393a1a5ba56a0f028515a717c6a222e9b5d5d89324415b8368f85d. The original receipt is losslessly retained as peer-review-original.json.gz; its decompressed SHA256 is de0f0a1c858256fd9a090fac74aa95b8b3dc7449f8f52804c8de6c176d8410a2. The separate retention manifest verifies both identities and the byte roundtrip, and links the retained failed-hook evidence.
+
+The frozen source, validation.json and report.md remain unchanged. This note authorizes no lifecycle or publication. Normal signed worker submission follows; integration and public verification remain the root integrator’s responsibility.

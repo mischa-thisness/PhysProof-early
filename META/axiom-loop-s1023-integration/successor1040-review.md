@@ -1,0 +1,9 @@
+# Reviewed seven-leaf successor
+
+Seven independently reviewed fixed submissions construct the actual complexification of the compact E8 dual, the scalar centroid of split E8, simplicity of the actual compact E8 Lie algebra, original-state conditional-total-correlation criteria, attained projective discord over all unitary bases, nonempty subregion clustering for the fixed parent-box family, and arbitrary-shaped region clustering with a time-width-dependent prefactor. All 103 original axioms remain byte-identical.
+
+Complete source review and attempted-source/raw-log provenance are bound to the fixed worker commits. Every public declaration in these leaves has a strict standard-only closure guard. Mathematical controls cover the complexification sign, actual nonzero root generator, GHZ hidden coherence, classical parity, mixed orthogonal records, Bell discord in all bases, measurement orientation, zero Born weights, a genuine localized positive-variance observable the false parent-center distance bound for arbitrary subregions, and the sharp collar radius from pair distance and time width.
+
+This batch does not establish compact E8 group construction, unrestricted-region Haag-Kastler clustering, arbitrary-POVM discord, common-pointer selection, or a replacement for the original opaque StrongQD assertion. Those boundaries are explicitly retained.
+
+Worker builds were incremental and retain inherited admission warnings and native compiler diagnostics. The combined full wrapper build, hard smoke, canonical adoption, independent replay and public readback remain separate grades. The canonical 1,033-leaf source is frozen during its ongoing publication/replay; the preceding 1,014-leaf checkpoint has verified public assets, full freshness and a fresh clean 1,015-module replay including its root.

@@ -49,6 +49,22 @@ import PhysProof.Algebra.LieGroup.E8GeckSimplicity
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss
 import PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering
 
+-- Reviewed compact E8 simplicity, quantum optimization and time-width clustering
+import PhysProof.Algebra.LieGroup.E8GeckCompactComplexification
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity
+import PhysProof.Algebra.LieGroup.E8GeckScalarCentroid
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastConditionalIndependence
+import PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimeWidthClustering
+
+-- Reviewed E8 automorphisms/derivations, common pointers, joint support and GUT Spin diagram
+import PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism
+import PhysProof.Algebra.LieGroup.E8GeckCompactDerivation
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer
+import PhysProof.Physics.GUT.GUTStandardModelSpinDiagram
+import PhysProof.Physics.QFT.FreeField.FreeScalarMassiveJointSupport
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants
