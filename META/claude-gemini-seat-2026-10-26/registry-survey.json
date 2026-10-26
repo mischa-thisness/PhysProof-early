@@ -1,0 +1,216 @@
+{
+  "measured_at": "2026-10-26T21:03Z",
+  "origin_main": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "measured_with": "python3 scripts/coordination.py status (prints no tokens). Seat = owner text containing gemini/antigravity/argon, codex or claude, except rows the 2026-10-15 tree audit attributes to an Antigravity chat (audit_attributed_to_gemini).",
+  "audit_attributed_to_gemini": [
+    "wilson-even-link-tower-2026-10-15"
+  ],
+  "registry_rows": 867,
+  "rows_by_seat": {
+    "codex": 616,
+    "claude": 49,
+    "gemini": 202
+  },
+  "gemini": {
+    "rows": 202,
+    "states": {
+      "submitted": 2,
+      "released": 194,
+      "active": 6
+    },
+    "dispositions": {
+      "None": 145,
+      "integrated": 51,
+      "recovered": 6
+    },
+    "claimed_from_main_checkout_on_branch_main": 101,
+    "branch_prefixes": {
+      "gemini": 97,
+      "main": 101,
+      "claude": 3,
+      "agy": 1
+    },
+    "rows_on_other_seat_prefixes": [
+      {
+        "task": "science-plugin-tier1-audit-2026-10-13",
+        "owner": "Antigravity science-audit worker",
+        "branch": "claude/science-plugin-tier1-audit",
+        "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/science-plugin-tier1-audit",
+        "state": "released",
+        "created_at": "2026-10-13T23:30:48.398075+00:00"
+      },
+      {
+        "task": "science-reference-repair-2026-10-14",
+        "owner": "Antigravity science-reference-repair worker",
+        "branch": "claude/science-reference-repair",
+        "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/science-reference-repair",
+        "state": "released",
+        "created_at": "2026-10-14T22:51:38.546203+00:00"
+      },
+      {
+        "task": "wilson-even-link-tower-2026-10-15",
+        "owner": "Claude designated integrator & proof worker",
+        "branch": "claude/wilson-even-link-tower",
+        "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/science-reference-repair",
+        "state": "released",
+        "created_at": "2026-10-15T18:38:18.308785+00:00"
+      }
+    ],
+    "rows_with_comma_joined_scope": 97,
+    "distinct_owner_texts": 110,
+    "task_ids_with_gemini_prefix": 1,
+    "not_released": [
+      {
+        "task": "derived-modal-explanatory-2026-10-26",
+        "owner": "Gemini 4 Argon",
+        "state": "submitted",
+        "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-derived-modal-2026-10-26",
+        "branch": "gemini/derived-modal-2026-10-26",
+        "base": "ba5f0cd1ef876f9016de24a05c96d8188e119f8e",
+        "created_at": "2026-10-26T18:08:28.332594+00:00",
+        "heartbeat_at": "2026-10-26T18:08:28.332635+00:00",
+        "session_id": null,
+        "scopes": [
+          "META/derived-modal-2026-10-26",
+          "dashboard/src/html/validation-report.js",
+          "dashboard/src/styles/validation-report.js"
+        ],
+        "stale": true
+      },
+      {
+        "task": "derived-recommendations-2026-10-26",
+        "owner": "Gemini 4 Argon",
+        "state": "submitted",
+        "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-derived-modal-2026-10-26",
+        "branch": "gemini/derived-modal-2026-10-26",
+        "base": "6c191af3611636c27c08aee17b291aea005bbc4f",
+        "created_at": "2026-10-26T20:20:33.755345+00:00",
+        "heartbeat_at": "2026-10-26T20:52:26.615548+00:00",
+        "session_id": null,
+        "scopes": [
+          "META/derived-recommendations-2026-10-26",
+          "PhysProof/Physics/Gravity/PhotonSphere.lean",
+          "PhysProof/Physics/Quantum/CasimirModeSum.lean",
+          "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+          "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
+          "PhysProof/Validation/QuantumCloningTest.lean",
+          "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+          "PhysProof/Validation/Unified.lean",
+          "scripts/push-dashboard.sh"
+        ],
+        "stale": false
+      },
+      {
+        "task": "s1011-val-cm-cosmo-w33",
+        "owner": "Gemini 4 Argon",
+        "state": "active",
+        "worktree": "/home/mischa/projects/PhysProof/.worktrees/s1011-val-cm-cosmo-w33",
+        "branch": "gemini/s1011-val-cm-cosmo-w33",
+        "base": "5237f6af1082f681ca98496b706cb9910ca02af7",
+        "created_at": "2026-10-23T13:42:25.289330+00:00",
+        "heartbeat_at": "2026-10-23T13:42:25.289341+00:00",
+        "session_id": "1011",
+        "scopes": [
+          "PhysProof/Validation/CollectiveComputationTest.lean",
+          "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+          "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+          "PhysProof/Validation/CondensedMatter/JosephsonDynamicsBridge.lean",
+          "PhysProof/Validation/CondensedMatter/ThermalPartitionBridge.lean",
+          "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "PhysProof/Validation/CosmologyGravity/CMBTest.lean",
+          "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean"
+        ],
+        "stale": true
+      },
+      {
+        "task": "s1011-val-gr-digital-w33",
+        "owner": "Gemini 4 Argon",
+        "state": "active",
+        "worktree": "/home/mischa/projects/PhysProof/.worktrees/s1011-val-gr-digital-w33",
+        "branch": "gemini/s1011-val-gr-digital-w33",
+        "base": "5237f6af1082f681ca98496b706cb9910ca02af7",
+        "created_at": "2026-10-23T13:42:25.439178+00:00",
+        "heartbeat_at": "2026-10-23T13:42:25.439192+00:00",
+        "session_id": "1011",
+        "scopes": [
+          "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
+          "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
+          "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+          "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
+          "PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean",
+          "PhysProof/Validation/CrossValidation.lean",
+          "PhysProof/Validation/DigitalTest.lean",
+          "PhysProof/Validation/ExpositionChannelTest.lean"
+        ],
+        "stale": true
+      },
+      {
+        "task": "s983-val-cognition-vericoding",
+        "owner": "gemini-s983-w4",
+        "state": "active",
+        "worktree": "/home/mischa/projects/PhysProof",
+        "branch": "main",
+        "base": "c0402ab3d2f60c2230fa29c18d1825af869f3148",
+        "created_at": "2026-10-21T00:23:39.603116+00:00",
+        "heartbeat_at": "2026-10-21T00:23:39.603123+00:00",
+        "session_id": "983",
+        "scopes": [
+          "PhysProof/Validation/VericodingTest.lean,PhysProof/Validation/CognitiveArchitectureTest.lean,PhysProof/Validation/TheoPhysEvalGeminiTest.lean,PhysProof/Validation/ProofEconomyTest.lean,PhysProof/Validation/LanguageOfThoughtTest.lean,PhysProof/Validation/CollectiveComputationTest.lean,PhysProof/Validation/ExpositionChannelTest.lean,PhysProof/Validation/Math2Test.lean"
+        ],
+        "stale": true
+      },
+      {
+        "task": "s983-val-cosmo-qg",
+        "owner": "gemini-s983-w2",
+        "state": "active",
+        "worktree": "/home/mischa/projects/PhysProof",
+        "branch": "main",
+        "base": "c0402ab3d2f60c2230fa29c18d1825af869f3148",
+        "created_at": "2026-10-21T00:23:39.413499+00:00",
+        "heartbeat_at": "2026-10-21T00:23:39.413509+00:00",
+        "session_id": "983",
+        "scopes": [
+          "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean,PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean,PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean,PhysProof/Validation/CosmologyGravity/CMBTest.lean,PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean,PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean,PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean,PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean"
+        ],
+        "stale": true
+      },
+      {
+        "task": "s983-val-qg-cm-qi",
+        "owner": "gemini-s983-w3",
+        "state": "active",
+        "worktree": "/home/mischa/projects/PhysProof",
+        "branch": "main",
+        "base": "c0402ab3d2f60c2230fa29c18d1825af869f3148",
+        "created_at": "2026-10-21T00:23:39.516331+00:00",
+        "heartbeat_at": "2026-10-21T00:23:39.516338+00:00",
+        "session_id": "983",
+        "scopes": [
+          "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean,PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean,PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean,PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean,PhysProof/Validation/CondensedMatter/CasimirQHETest.lean,PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean,PhysProof/Validation/LandauerTest.lean,PhysProof/Validation/SolarComputeTest.lean"
+        ],
+        "stale": true
+      },
+      {
+        "task": "s983-val-sm-hadron-bell",
+        "owner": "gemini-s983-w1",
+        "state": "active",
+        "worktree": "/home/mischa/projects/PhysProof",
+        "branch": "main",
+        "base": "c0402ab3d2f60c2230fa29c18d1825af869f3148",
+        "created_at": "2026-10-21T00:23:39.315463+00:00",
+        "heartbeat_at": "2026-10-21T00:23:39.315470+00:00",
+        "session_id": "983",
+        "scopes": [
+          "PhysProof/Validation/ParticleZooTest.lean,PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean,PhysProof/Validation/ParticlePhysics/WBosonTest.lean,PhysProof/Validation/ParticlePhysics/QCDTest.lean,PhysProof/Validation/ParticlePhysics/GlueballTest.lean,PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean,PhysProof/Validation/ParticlePhysics/BellTest.lean,PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean"
+        ],
+        "stale": true
+      }
+    ]
+  },
+  "comma_joined_scope_rows_by_seat": {
+    "codex": 2,
+    "gemini": 97
+  },
+  "main_checkout_on_main_rows_by_seat": {
+    "gemini": 101
+  }
+}

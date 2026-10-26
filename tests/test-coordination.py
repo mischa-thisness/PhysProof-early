@@ -261,6 +261,75 @@ class Ownership(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(c.CoordinationError):
                 self.claim(path=path)
 
+    def test_comma_joined_scope_refused_but_recorded_rows_still_load(self):
+        with self.assertRaisesRegex(c.CoordinationError, "comma"):
+            self.claim(path="proof/A.lean,proof/B.lean")
+        with self.assertRaisesRegex(c.CoordinationError, "comma"):
+            self.a.claim("one", "Codex", ["proof/a.lean", "proof/y.lean,proof/z.lean"])
+        self.assertEqual(self.a.status()["tasks"], [])
+        # Rows recorded before the rule keep loading, and show its reason:
+        # the joined string reserves neither of the files it lists.
+        self.claim(path="proof/C.lean")
+        path = self.a.directory / "registry.json"
+        db = json.loads(path.read_text())
+        db["tasks"]["one"]["scopes"] = ["proof/A.lean,proof/B.lean"]
+        path.write_text(json.dumps(db))
+        self.assertEqual(self.a.status()["tasks"][0]["scopes"], ["proof/A.lean,proof/B.lean"])
+        self.claim(self.b, "two", "proof/A.lean")
+
+    def test_seat_conflict_rule_table(self):
+        # The seat an owner text names first decides; it must match the
+        # branch prefix, or <seat> in a neutral handoff/<seat>/<task> branch.
+        allowed = (("Gemini 4 Argon (Antigravity worker)", "gemini/task"),
+                   ("Gemini seat (Antigravity, Claude Opus 5.5, worker)", "gemini/task"),
+                   ("Claude Code worker for the Gemini seat", "claude/task"),
+                   ("worker-3", "claude/task"), ("Gemini 4 Argon", "main"),
+                   ("Gemini 4 Argon", "agy/task"), ("Gemini 4 Argon", "handoff/gemini/task"),
+                   ("Codex", "handoff/fixture/other"), ("Codex", "codex"))
+        refused = (("Antigravity science-audit worker", "claude/task"),
+                   ("Gemini 4 Argon (Antigravity worker) continuing Claude's task", "claude/task"),
+                   ("Gemini seat (Antigravity, Claude Opus 5.5, worker)", "claude/task"),
+                   ("Claude Code recovery recorder for Codex", "codex/task"),
+                   ("Gemini 4 Argon", "claude/handoff/task"), ("Codex", "gemini/task"),
+                   ("Codex", "handoff/gemini/task"), ("claude-cli", "codex/task"))
+        for owner, branch in allowed:
+            with self.subTest(owner=owner, branch=branch):
+                c.seat_conflict(owner, branch)
+        for owner, branch in refused:
+            with self.subTest(owner=owner, branch=branch), self.assertRaisesRegex(c.CoordinationError, "belongs to the .* seat"):
+                c.seat_conflict(owner, branch)
+
+    def test_claim_refuses_owner_on_another_seats_branch(self):
+        registries = {}
+        for branch in ("claude/fixture", "gemini/fixture"):
+            path = Path(self.temp.name) / branch.replace("/", "-")
+            self.run_git("worktree", "add", "-b", branch, str(path))
+            registries[branch] = c.Registry(path)
+        claude, gemini = registries["claude/fixture"], registries["gemini/fixture"]
+        for i, (registry, owner) in enumerate(((claude, "Gemini 4 Argon (Antigravity worker)"),
+                                               (claude, "Antigravity science-audit worker"),
+                                               (gemini, "Claude Code worker"), (gemini, "Codex"))):
+            with self.subTest(owner=owner), self.assertRaisesRegex(c.CoordinationError, "belongs to the .* seat"):
+                registry.claim(f"refused-{i}", owner, [f"refused-{i}.lean"])
+        self.assertEqual(self.a.status()["tasks"], [])
+        gemini.claim("gemini-one", "Gemini 4 Argon (Antigravity worker)", ["g.lean"])
+        claude.claim("claude-one", "Claude Code worker for the Gemini seat", ["c.lean"])
+        claude.claim("unnamed", "worker-3", ["u.lean"])
+        self.assertEqual(len(self.a.status()["tasks"]), 3)
+
+    def test_gemini_handoff_branch_requires_a_gemini_recipient(self):
+        r = self.claim(path="new.lean")
+        self.push_origin()
+        dest = Path(self.temp.name) / "gemini-recipient"
+        self.run_git("worktree", "add", "-b", "gemini/handoff/fixture", str(dest))
+        with self.assertRaisesRegex(c.CoordinationError, "belongs to the gemini seat.*recipient seat's prefix"):
+            self.a.operation("handoff", "one", r["token"], owner="Claude", worktree=dest)
+        self.assertTrue(self.a.operation("check", "one", r["token"])["valid"])
+        h = self.a.operation("handoff", "one", r["token"],
+                             owner="Gemini 4 Argon (Antigravity worker)", worktree=dest)
+        self.assertEqual(h["branch"], "gemini/handoff/fixture")
+        self.assertTrue(c.Registry(dest).operation("check", "one", h["token"])["valid"])
+
     def test_dirty_submission_refused_and_evidence_hashed(self):
         r = self.claim(path="new.lean")
         (self.root / "new.lean").write_text("theorem checked : 1 = 1 := rfl\n")
