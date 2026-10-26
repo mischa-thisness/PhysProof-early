@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T17:38:08.648049",
+  "generated": "2026-10-25T19:10:29.932961",
   "stats": {
     "total": 9,
     "open": 8,
@@ -50733,6 +50733,26 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "body": "Measurements act on the first factor. Swap the state to measure the other side.\nThe optimization is over complete rank-one projective measurements, not arbitrary\nPOVMs. No converse classicality classification or common-pointer claim is made.",
+      "id": "finite_quantum_projective_discord",
+      "label": "Actual optimized projective discord",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectrum_broadcast_conditional_independence"
+      ],
+      "desc": "Actual measurement information has an attained optimum over all unitary bases.",
+      "relevance": "Supplies measured conditional entropy without altering the original opaque QD interface.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
       "body": "# Finite quantum record discrimination\n\nThe inputs are actual density matrices. Outcomes are actual Born probabilities.\nThe trace distance is the existing half trace norm. Equal priors are explicit.\nThis formalizes the known Holevo\u2013Helstrom theorem, not a new discrimination bound.\nThe original opaque Quantum Darwinism axiom and its entropy fields are unchanged.",
       "id": "finite_quantum_record_discrimination",
@@ -51155,6 +51175,46 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+      "body": "One system basis is shared by all fragments. Admissible bases diagonalize the\nactual system marginal; degeneracies and singular states are included. This\nconstrained quantity is not independently optimized discord, environment-side\nmeasurement, or arbitrary-POVM discord. Original opaque QD interfaces are unchanged.",
+      "id": "spectrum_broadcast_common_pointer",
+      "label": "Actual common pointer criterion",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "finite_quantum_projective_discord"
+      ],
+      "desc": "One attained eigenbasis-constrained minimum tests simultaneous local records.",
+      "relevance": "Earns a basis-existential SBS criterion on actual quantum states.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "body": "The pointer basis is fixed. Full quantum conditional correlation of the original\nstate is distinguished from correlation of the records after pointer dephasing.\nThe original opaque StrongQD assertion and entropy-oracle interfaces are unchanged.",
+      "id": "spectrum_broadcast_conditional_independence",
+      "label": "Original-state quantum conditional independence",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "spectrum_broadcast_information_loss"
+      ],
+      "desc": "Premeasurement conditional total correlation detects coherence hidden by local records.",
+      "relevance": "Earns an actual strong-independence SBS criterion without changing opaque interfaces.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },

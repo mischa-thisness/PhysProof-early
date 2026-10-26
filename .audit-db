@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T16:38:24.573676",
+  "generated": "2026-10-25T18:11:39.000908",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 1014,
+    "files_audited": 1033,
     "files_with_findings": 15,
-    "files_clean": 999,
+    "files_clean": 1018,
     "integrity_avg": 98
   },
   "findings": [
@@ -2421,6 +2421,15 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "id": "finite_quantum_holevo_saturation",
+      "label": "Holevo saturation and perfect quantum records",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
       "id": "finite_quantum_perfect_records",
       "label": "Orthogonal quantum records and perfect readout",
@@ -2538,6 +2547,24 @@
       "phase": 9,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "id": "spectrum_broadcast_information_loss",
+      "label": "Actual quantum information loss",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "id": "spectrum_broadcast_pointer_dephasing",
+      "label": "Actual pointer dephasing and SBS",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
