@@ -1,0 +1,157 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity
+import PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS
+
+/-!
+# The actual compact E8 algebra automorphism group
+
+The negative Killing form equips a named copy of the actual compact algebra with
+an inner product. Its bracket-preserving invertible linear maps form a closed,
+compact topological group and have no small subgroups. The identification with
+the existing compact algebra preserves its actual bracket. Connectedness and
+simplicity of this group are separate obligations.
+-/
+
+noncomputable section
+namespace PhysProof.E8GeckCompactAutomorphism
+open E8RootSystem E8SimpleBase E8GeckConstruction E8GeckCompactDual
+open E8GeckRealStructure E8GeckCompactComplexification
+open Filter
+open scoped Topology InnerProductSpace
+
+/-- A named copy permits the earned Killing norm without replacing an existing norm. -/
+def Space : Type := Compact
+instance spaceLieRing : LieRing Space := inferInstanceAs (LieRing Compact)
+instance spaceLieAlgebra : LieAlgebra ℝ Space := inferInstanceAs (LieAlgebra ℝ Compact)
+instance spaceFinite : Module.Finite ℝ Space := inferInstanceAs (Module.Finite ℝ Compact)
+
+/-- The copy retains the actual compact algebra, including its Lie bracket. -/
+def toCompact : Space ≃ₗ⁅ℝ⁆ Compact := LieEquiv.refl ℝ Compact
+
+theorem space_dimension : Module.finrank ℝ Space = 248 := compact_dimension
+
+/-- The previously proved negative Killing form supplies positive definiteness. -/
+def killingCore : InnerProductSpace.Core ℝ Space where
+  inner x y := -killingForm ℝ Compact (toCompact x) (toCompact y)
+  conj_inner_symm x y := by
+    change -killingForm ℝ Compact (toCompact y) (toCompact x) =
+      -killingForm ℝ Compact (toCompact x) (toCompact y)
+    rw [LieModule.traceForm_comm]
+  re_inner_nonneg x := neg_nonneg.mpr (killing_nonpositive (toCompact x))
+  add_left x y z := by simp only [map_add, LinearMap.add_apply, neg_add]
+  smul_left x y t := by
+    simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, conj_trivial]
+    ring
+  definite x hx := by
+    apply toCompact.injective
+    rw [map_zero]
+    exact (killing_eq_zero_iff (toCompact x)).mp (neg_eq_zero.mp hx)
+
+local instance : InnerProductSpace.Core ℝ Space := killingCore
+instance spaceNormedAddCommGroup : NormedAddCommGroup Space :=
+  InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ)
+instance spaceInnerProduct : InnerProductSpace ℝ Space :=
+  InnerProductSpace.ofCore (inferInstance : PreInnerProductSpace.Core ℝ Space)
+instance spaceComplete : CompleteSpace Space := FiniteDimensional.complete ℝ Space
+
+/-- Finite-dimensional continuity identifies the two actual algebra topologies. -/
+def toCompactContinuous : Space ≃L[ℝ] Compact := toCompact.toLinearEquiv.toContinuousLinearEquiv
+
+/-- The group consists of actual invertible maps preserving the compact bracket. -/
+def automorphismSubgroup : Subgroup (Space →L[ℝ] Space)ˣ where
+  carrier := {u | ∀ x y, (u : Space →L[ℝ] Space) ⁅x,y⁆ =
+    ⁅(u : Space →L[ℝ] Space) x, (u : Space →L[ℝ] Space) y⁆}
+  one_mem' := by intro x y; rfl
+  mul_mem' := by
+    intro u v hu hv x y
+    change u.val (v.val ⁅x,y⁆) = ⁅u.val (v.val x),u.val (v.val y)⁆
+    rw [hv, hu]
+  inv_mem' := by
+    intro u hu x y
+    let e := ContinuousLinearEquiv.unitsEquiv ℝ Space u
+    apply e.injective
+    change e (e.symm ⁅x,y⁆) = e ⁅e.symm x,e.symm y⁆
+    have he : ∀ a b, e ⁅a,b⁆ = ⁅e a,e b⁆ := hu
+    rw [e.apply_symm_apply, he]
+    simp
+
+abbrev Aut := ↥automorphismSubgroup
+
+def equiv (g : Aut) : Space ≃L[ℝ] Space :=
+  ContinuousLinearEquiv.unitsEquiv ℝ Space g.val
+
+def lieEquiv (g : Aut) : Space ≃ₗ⁅ℝ⁆ Space where
+  __ := (equiv g).toLinearEquiv
+  map_lie' := g.property _ _
+
+theorem equiv_inner (g : Aut) (x y : Space) : ⟪equiv g x,equiv g y⟫_ℝ = ⟪x,y⟫_ℝ := by
+  change -killingForm ℝ Compact (toCompact (equiv g x)) (toCompact (equiv g y)) =
+    -killingForm ℝ Compact (toCompact x) (toCompact y)
+  have h := LieAlgebra.killingForm_of_equiv_apply (lieEquiv g) x y
+  simpa only [LieAlgebra.killingForm_of_equiv_apply] using congrArg Neg.neg h
+
+theorem equiv_norm (g : Aut) (x : Space) : ‖equiv g x‖ = ‖x‖ :=
+  (LinearMap.norm_map_iff_inner_map_map (equiv g)).mpr (equiv_inner g) x
+
+theorem aut_opNorm_le (g : Aut) : ‖(g.val : Space →L[ℝ] Space)‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+  intro x
+  simpa only [one_mul] using (equiv_norm g x).le
+
+/-- Bilinearity and actual finite dimension earn continuity of the Lie bracket. -/
+def continuousBracket : Space →L[ℝ] Space →L[ℝ] Space :=
+  LinearMap.toContinuousLinearMap
+    (LinearMap.toContinuousLinearMap.toLinearMap.comp (LieAlgebra.ad ℝ Space).toLinearMap)
+
+theorem continuous_lie : Continuous (fun p : Space × Space => ⁅p.1,p.2⁆) :=
+  continuousBracket.continuous₂
+
+theorem isClosed_automorphismSubgroup :
+    IsClosed (automorphismSubgroup : Set (Space →L[ℝ] Space)ˣ) := by
+  change IsClosed {u : (Space →L[ℝ] Space)ˣ | ∀ x y,
+    (u : Space →L[ℝ] Space) ⁅x,y⁆ = ⁅(u : Space →L[ℝ] Space) x,
+      (u : Space →L[ℝ] Space) y⁆}
+  simp only [Set.setOf_forall]
+  refine isClosed_iInter fun x => isClosed_iInter fun y => ?_
+  exact isClosed_eq (Units.continuous_val.clm_apply continuous_const)
+    (continuous_lie.comp ((Units.continuous_val.clm_apply continuous_const).prodMk
+      (Units.continuous_val.clm_apply continuous_const)))
+
+/-- Both each automorphism and its inverse have operator norm at most one. -/
+theorem isCompact_automorphismSubgroup :
+    IsCompact (automorphismSubgroup : Set (Space →L[ℝ] Space)ˣ) := by
+  let B : Set (Space →L[ℝ] Space) := Metric.closedBall 0 1
+  have hB : IsCompact B := isCompact_closedBall _ _
+  have hK : IsCompact (B ×ˢ (MulOpposite.op '' B)) :=
+    hB.prod (hB.image MulOpposite.continuous_op)
+  have hp := Units.isClosedEmbedding_embedProduct.isCompact_preimage hK
+  refine hp.of_isClosed_subset isClosed_automorphismSubgroup ?_
+  intro u hu
+  change (u.val, MulOpposite.op u.inv) ∈ B ×ˢ (MulOpposite.op '' B)
+  constructor
+  · simpa [B, Metric.mem_closedBall, dist_zero_right] using aut_opNorm_le ⟨u,hu⟩
+  · refine ⟨u.inv, ?_, rfl⟩
+    simpa [B, Metric.mem_closedBall, dist_zero_right] using aut_opNorm_le ((⟨u,hu⟩ : Aut)⁻¹)
+
+instance autCompactSpace : CompactSpace Aut :=
+  isCompact_iff_compactSpace.mp isCompact_automorphismSubgroup
+instance autT2Space : T2Space Aut := inferInstance
+instance autTopologicalGroup : IsTopologicalGroup Aut := inferInstance
+
+/-- The faithful continuous action transfers the established Banach-algebra NSS theorem. -/
+theorem noSmallSubgroups :
+    ∃ U ∈ nhds (1 : Aut), ∀ H : Subgroup Aut, (H : Set Aut) ⊆ U → H = ⊥ := by
+  let f : Aut →* (Space →L[ℝ] Space) :=
+    (Units.coeHom (Space →L[ℝ] Space)).comp automorphismSubgroup.subtype
+  have hf : Continuous f := Units.continuous_val.comp continuous_subtype_val
+  have hi : Function.Injective f := by
+    intro g h he
+    exact Subtype.ext (Units.ext he)
+  exact RealBanachAlgebra.noSmallSubgroups_of_faithful_hom f hf hi
+
+assert_pure_kernel killingCore
+assert_pure_kernel equiv_inner
+assert_pure_kernel isCompact_automorphismSubgroup
+assert_pure_kernel noSmallSubgroups
+#print axioms isCompact_automorphismSubgroup
+#print axioms noSmallSubgroups
+end PhysProof.E8GeckCompactAutomorphism
