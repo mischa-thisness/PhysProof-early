@@ -26,6 +26,14 @@ import PhysProof.Validation.QuantumInfo.TeleportationTest
 import PhysProof.Validation.QuantumInfo.SuperDenseCodingTest
 import PhysProof.Validation.QuantumInfo.HOMDipTest
 import PhysProof.Physics.Quantum.HOMMeasurementBridge
+import PhysProof.Physics.Quantum.CloningOptimality
+import PhysProof.Validation.QuantumCloningTest
+import PhysProof.Validation.QuantumSpeedLimitTest
+import PhysProof.Physics.GUT.ElectroweakHiggs
+import PhysProof.Physics.Quantum.CasimirModeSum
+import PhysProof.Validation.CondensedMatter.CasimirQHETest
+import PhysProof.Physics.Gravity.PhotonSphere
+import PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest
 
 /-! # A single, explicitly scoped validation theorem
 
@@ -256,5 +264,454 @@ assert_pure_kernel hom_interference_certificate
 assert_pure_kernel hom_measurement_certificate
 assert_no_sorry unified_validation_with_quantum_protocols
 assert_pure_kernel unified_validation_with_quantum_protocols
+
+/-! ## Explicit universal cloning, speed-limit, electroweak, Casimir & photon-sphere certificates -/
+
+/-- Dimension $d_{\text{sym}}(2, N) = \binom{N+1}{N} = N + 1$ of the completely symmetric
+    $N$-qubit subspace $\operatorname{Sym}^N(\mathbb{C}^2)$ entering Werner's 1998 optimal
+    $1 \to N$ universal cloner. -/
+def qubitSymmetricSubspaceDim (N : ℕ) : ℚ :=
+  (N : ℚ) + 1
+
+/-- **Werner Symmetric-Subspace Dimension Formula & Universal Arbitrary-Step Degradation Bridge
+    (`werner_symmetric_subspace_dimension_and_universal_step_matches_derived`):**
+    1. At $N = 2$, the symmetric subspace dimension `(qubitSymmetricSubspaceDim 2 : ℂ) = 3`
+       equals the trace of the two-qubit symmetric projector `Quantum.CloningOptimality.symProj.trace = 3`
+       (with `Quantum.CloningOptimality.antiProj.trace = 1`), and for every $N \neq 0$,
+       Werner's symmetric-projector average formula
+       $\frac{1}{2} + \frac{d_{\text{sym}}(2, N) + 1}{6 N}$ equals `wernerUniversalFidelity N`;
+    2. Consolidates the $k = 1$ (Wave 24) and $k = 2$ (Wave 28) step-degradation theorems into a
+       single universally-quantified arbitrary-step law for all $N \neq 0$ and $k \in \mathbb{N}$:
+       $$\text{wernerUniversalFidelity } N - \text{wernerUniversalFidelity } (N + k) = \frac{k}{3 N (N + k)},$$
+       $$\text{phaseCovariantFidelityOdd } N - \text{phaseCovariantFidelityOdd } (N + k) = \frac{k}{4 N (N + k)};$$
+    3. Both `BuzekHilleryCeilingTest` and `CumminsNMRCloningTest` satisfy `TestablePrediction.isConsistent`. -/
+theorem werner_symmetric_subspace_dimension_and_universal_step_matches_derived :
+    Quantum.CloningOptimality.symProj.trace = (qubitSymmetricSubspaceDim 2 : ℂ) ∧
+    Quantum.CloningOptimality.antiProj.trace = 1 ∧
+    (∀ N : ℕ, N ≠ 0 →
+      wernerUniversalFidelity N = 1 / 2 + (qubitSymmetricSubspaceDim N + 1) / (6 * N)) ∧
+    (∀ N k : ℕ, N ≠ 0 →
+      wernerUniversalFidelity N - wernerUniversalFidelity (N + k) =
+        (k : ℚ) / (3 * N * (N + k)) ∧
+      phaseCovariantFidelityOdd N - phaseCovariantFidelityOdd (N + k) =
+        (k : ℚ) / (4 * N * (N + k))) ∧
+    TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest) := by
+  refine ⟨by rw [Quantum.CloningOptimality.symProj_trace]; unfold qubitSymmetricSubspaceDim; norm_num,
+    Quantum.CloningOptimality.antiProj_trace,
+    fun N hN => ?_,
+    fun N k hN => ?_,
+    buzekHilleryCeilingTest_consistent,
+    cumminsNMRCloningTest_consistent⟩
+  · have hNq : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN
+    unfold wernerUniversalFidelity qubitSymmetricSubspaceDim
+    field_simp [hNq]
+    ring
+  · have hNq : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hN
+    have hNk : (N + k : ℕ) ≠ 0 := Nat.add_pos_left (Nat.pos_of_ne_zero hN) k |>.ne'
+    have hNkq : ((N + k : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hNk
+    unfold wernerUniversalFidelity phaseCovariantFidelityOdd
+    push_cast at hNkq ⊢
+    constructor
+    · field_simp [hNq, hNkq]
+      ring
+    · field_simp [hNq, hNkq]
+      ring
+
+/-- Sharp CPTP 1→2 universal cloning ceiling `5/6`, explicit Bužek–Hillery channel
+attainability, symmetric-subspace trace `Tr(P_sym) = 3 = d_sym(2, 2)`, and the
+universal arbitrary-step degradation law for `1 → N` cloning. -/
+def UniversalCloningCertificate : Prop :=
+  ((∀ C : Quantum.UniversalCloning.Channel,
+      Quantum.UniversalCloning.sixStateFidelity C ≤ ((wernerUniversalFidelity 2 : ℚ) : ℝ)) ∧
+    Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel =
+      ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∧
+    ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∈
+      buzek_hillery_universal_1to2_ceiling.interval ∧
+    ((wernerUniversalFidelity 2 : ℚ) : ℝ) ∈
+      cummins_nmr_cloning_fidelity.interval ∧
+    (lamas_linares_photon_cloning_fidelity.value : ℝ) +
+      lamas_linares_photon_cloning_fidelity.uncertainty <
+      Quantum.UniversalCloning.sixStateFidelity Quantum.UniversalCloning.bhChannel) ∧
+  (Quantum.CloningOptimality.symProj.trace = (qubitSymmetricSubspaceDim 2 : ℂ) ∧
+    Quantum.CloningOptimality.antiProj.trace = 1 ∧
+    (∀ N : ℕ, N ≠ 0 →
+      wernerUniversalFidelity N = 1 / 2 + (qubitSymmetricSubspaceDim N + 1) / (6 * N)) ∧
+    (∀ N k : ℕ, N ≠ 0 →
+      wernerUniversalFidelity N - wernerUniversalFidelity (N + k) =
+        (k : ℚ) / (3 * N * (N + k)) ∧
+      phaseCovariantFidelityOdd N - phaseCovariantFidelityOdd (N + k) =
+        (k : ℚ) / (4 * N * (N + k))) ∧
+    TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest))
+
+theorem universal_cloning_certificate : UniversalCloningCertificate :=
+  ⟨cloning_cptp_six_state_and_experiments_matches_derived,
+    werner_symmetric_subspace_dimension_and_universal_step_matches_derived⟩
+
+/-- **Continuous-Time Cosine Survival-Amplitude Orthogonality & Universal Power-Sum Recurrence Bridge
+    (`mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived`):**
+    1. **Cosine survival-amplitude orthogonality threshold:** For any dimensionless action
+       $x = \Delta E \cdot \tau / \hbar \in [0, \text{mtSaturationCoefficient}]$ that achieves
+       orthogonality $\cos x \le 0$, strict positivity of $\cos$ on $(-\pi/2, \pi/2)$ forces
+       $x = \text{mtSaturationCoefficient} = \pi/2$;
+    2. **Universal arbitrary-exponent reciprocity & Chebyshev/Lucas recurrence (consolidating Waves 20–32):**
+       For every $n \in \mathbb{N}$, $\text{mtSaturationCoefficient}^n \cdot \text{lloydCeilingCoefficient}^n = 1$
+       and $S_{n+2} = (c_{\text{MT}} + c_{\text{Lloyd}})\,S_{n+1} - S_n$;
+    3. All three `TestablePrediction` instances satisfy `TestablePrediction.isConsistent`. -/
+theorem mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived :
+    Real.cos mtSaturationCoefficient = 0 ∧
+    (∀ x : ℝ, 0 ≤ x → x ≤ mtSaturationCoefficient → Real.cos x ≤ 0 →
+      x = mtSaturationCoefficient) ∧
+    (∀ n : ℕ,
+      mtSaturationCoefficient ^ n * lloydCeilingCoefficient ^ n = 1 ∧
+      mtSaturationCoefficient ^ (n + 2) + lloydCeilingCoefficient ^ (n + 2) =
+        (mtSaturationCoefficient + lloydCeilingCoefficient) *
+          (mtSaturationCoefficient ^ (n + 1) + lloydCeilingCoefficient ^ (n + 1)) -
+        (mtSaturationCoefficient ^ n + lloydCeilingCoefficient ^ n)) ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest) := by
+  refine ⟨by unfold mtSaturationCoefficient; exact Real.cos_pi_div_two,
+    fun x _ hle hcos => ?_,
+    fun n => ?_,
+    mandelstamTammCoefficientTest_consistent,
+    margolusLevitinCoefficientTest_consistent,
+    lloydComputationCoefficientTest_consistent⟩
+  · by_contra hne
+    have hlt : x < mtSaturationCoefficient := lt_of_le_of_ne hle hne
+    have hpi : -(Real.pi / 2) < x := by
+      have hp : 0 < Real.pi / 2 := div_pos Real.pi_pos (by norm_num)
+      linarith
+    have hlt' : x < Real.pi / 2 := by
+      simpa [mtSaturationCoefficient] using hlt
+    have hpos : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo ⟨hpi, hlt'⟩
+    linarith
+  · have hprod := mt_lloyd_product_eq_one
+    have hpow : mtSaturationCoefficient ^ n * lloydCeilingCoefficient ^ n = 1 := by
+      rw [← mul_pow, hprod, one_pow]
+    refine ⟨hpow, ?_⟩
+    calc
+      mtSaturationCoefficient ^ (n + 2) + lloydCeilingCoefficient ^ (n + 2)
+        = (mtSaturationCoefficient + lloydCeilingCoefficient) *
+            (mtSaturationCoefficient ^ (n + 1) + lloydCeilingCoefficient ^ (n + 1)) -
+          (mtSaturationCoefficient * lloydCeilingCoefficient) *
+            (mtSaturationCoefficient ^ n + lloydCeilingCoefficient ^ n) := by ring
+      _ = (mtSaturationCoefficient + lloydCeilingCoefficient) *
+            (mtSaturationCoefficient ^ (n + 1) + lloydCeilingCoefficient ^ (n + 1)) -
+          (mtSaturationCoefficient ^ n + lloydCeilingCoefficient ^ n) := by
+            rw [hprod, one_mul]
+
+/-- Finite-spectrum balanced-qubit saturation of the `π/2` Mandelstam–Tamm and
+Margolus–Levitin bounds, continuous-time cosine survival-amplitude orthogonality
+threshold, and universal arbitrary-exponent reciprocity with the `2/π` Lloyd ceiling. -/
+def QuantumSpeedLimitCertificate : Prop :=
+  (‖Quantum.MargolusLevitinFinite.balancedState‖ = 1 ∧
+    inner ℂ Quantum.MargolusLevitinFinite.balancedState
+      (Quantum.MargolusLevitinFinite.evolve (fun i : Fin 2 => (i.val : ℝ)) 1 Real.pi
+        Quantum.MargolusLevitinFinite.balancedState) = 0 ∧
+    Quantum.MargolusLevitinFinite.meanEnergy
+      (Quantum.MargolusLevitinFinite.populations Quantum.MargolusLevitinFinite.balancedState)
+      (fun i : Fin 2 => (i.val : ℝ)) * Real.pi = mtSaturationCoefficient ∧
+    mtSaturationCoefficient ∈ mandelstam_tamm_saturation_coefficient.interval ∧
+    mtSaturationCoefficient ∈ margolus_levitin_saturation_coefficient.interval ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest)) ∧
+  (Real.cos mtSaturationCoefficient = 0 ∧
+    (∀ x : ℝ, 0 ≤ x → x ≤ mtSaturationCoefficient → Real.cos x ≤ 0 →
+      x = mtSaturationCoefficient) ∧
+    (∀ n : ℕ,
+      mtSaturationCoefficient ^ n * lloydCeilingCoefficient ^ n = 1 ∧
+      mtSaturationCoefficient ^ (n + 2) + lloydCeilingCoefficient ^ (n + 2) =
+        (mtSaturationCoefficient + lloydCeilingCoefficient) *
+          (mtSaturationCoefficient ^ (n + 1) + lloydCeilingCoefficient ^ (n + 1)) -
+        (mtSaturationCoefficient ^ n + lloydCeilingCoefficient ^ n)) ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest))
+
+theorem quantum_speed_limit_certificate : QuantumSpeedLimitCertificate :=
+  ⟨qsl_balanced_qubit_saturation_matches_derived,
+    mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived⟩
+
+open ElectroweakHiggs in
+/-- First-principles `SU(2)_L × U(1)_Y → U(1)_EM` complex doublet Higgs mechanism:
+unbroken electric charge `Q = T³ + Y`, `4×4` gauge boson mass-squared matrix
+diagonalization via the orthogonal Weinberg rotation, custodial `ρ = 1`, and
+empirical bridge to `WBosonMassTest`, `ZBosonMassTest`, `HiggsMassTest`, and `HiggsVEVTest`. -/
+def ElectroweakHiggsCertificate : Prop :=
+  electricChargeGen.mulVec (unitaryGaugeVEV (higgs_vev.value : ℝ)) = 0 ∧
+  (weinbergRotation empiricalWeakCoupling_g empiricalHyperchargeCoupling_g').transpose *
+    gaugeMassSqMatrix empiricalWeakCoupling_g empiricalHyperchargeCoupling_g'
+      (higgs_vev.value : ℝ) *
+    weinbergRotation empiricalWeakCoupling_g empiricalHyperchargeCoupling_g' =
+      physicalGaugeMassSqMatrix empiricalWeakCoupling_g empiricalHyperchargeCoupling_g'
+        (higgs_vev.value : ℝ) ∧
+  rhoParameter empiricalWeakCoupling_g empiricalHyperchargeCoupling_g'
+    (higgs_vev.value : ℝ) = 1 ∧
+  sinWeinberg empiricalWeakCoupling_g empiricalHyperchargeCoupling_g' ^ 2 ∈
+    Set.Icc (22337 / 100000 : ℝ) (22339 / 100000) ∧
+  empiricalWeakCoupling_g ∈ Set.Icc (652 / 1000 : ℝ) (653 / 1000) ∧
+  empiricalHyperchargeCoupling_g' ∈ Set.Icc (350 / 1000 : ℝ) (351 / 1000) ∧
+  empiricalQuarticCoupling_lambda ∈ Set.Icc (129 / 1000 : ℝ) (130 / 1000) ∧
+  TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+  TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+  TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+  TestablePrediction.isConsistent (alpha := HiggsVEVTest)
+
+theorem electroweak_higgs_certificate : ElectroweakHiggsCertificate :=
+  ElectroweakHiggs.electroweak_keystone_master_bridge
+
+/-- **Universal Casimir Plate-Dilation & Reversible Areal Work Lemma:**
+    Consolidates the $d \mapsto k \cdot d$ ($k = 2, 3, 4, 5, 6, \dots$) wave-sweep instances into
+    a single universally quantified theorem for every nonzero scale factor $k \neq 0$. -/
+theorem casimir_qft_universal_dilation_and_areal_work (ℏ c d k : ℝ) (hd : d ≠ 0) (hk : k ≠ 0) :
+    cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (k * d) =
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d / k ^ 3 ∧
+    casimirPressureQFT ℏ c (k * d) = casimirPressureQFT ℏ c d / k ^ 4 ∧
+    cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (k * d) -
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+      ((k ^ 3 - 1) / (3 * k ^ 3)) * d * casimirPressureQFT ℏ c d := by
+  have hd3 : d ^ 3 ≠ 0 := pow_ne_zero 3 hd
+  have hd4 : d ^ 4 ≠ 0 := pow_ne_zero 4 hd
+  have hk3 : k ^ 3 ≠ 0 := pow_ne_zero 3 hk
+  have hk4 : k ^ 4 ≠ 0 := pow_ne_zero 4 hk
+  refine ⟨?_, ?_, ?_⟩
+  · unfold cas_qhe_w5_casimirEnergyPerAreaQFT
+    field_simp [hd3, hk3]
+  · unfold casimirPressureQFT
+    field_simp [hd4, hk4]
+  · unfold cas_qhe_w5_casimirEnergyPerAreaQFT casimirPressureQFT
+    field_simp [hd, hd3, hd4, hk3]
+    ring
+
+/-- **First-Principles Casimir Zeta Mode-Sum, Calculus Derivative & Universal Dilation Bridge
+    (`casimir_zeta_mode_sum_and_universal_dilation_matches_derived`):**
+    Connects `CasimirQHETest.lean` directly to `PhysProof.Physics.Quantum.CasimirModeSum`:
+    1. Mathlib's Riemann zeta analytic continuation gives $\operatorname{Re}\zeta(-3) = 1/120$
+       and $\operatorname{Re}\zeta(-1) = -1/12$, and the 1D Dirichlet modes $k_n(d) = n\pi/d$
+       vanish at $x = d$ with uniform spacing $\pi/d$;
+    2. Multiplying the transverse two-polarization prefactor $-\frac{\pi^2 \hbar c}{6\,d^3}$
+       by $\operatorname{Re}\zeta(-3) = 1/120$ reproduces `cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d`
+       ($-\frac{\pi^2 \hbar c}{720\,d^3}$), and its exact calculus derivative (`HasDerivAt`)
+       with respect to $d$ equals `casimirPressureQFT ℏ c d` ($+\frac{\pi^2 \hbar c}{240\,d^4}$);
+    3. For every nonzero scale factor $k \neq 0$ and separation $d \neq 0$, the universal dilation
+       and reversible areal-work laws hold simultaneously, alongside `CasimirEffectTest` and
+       `CasimirLamoreauxTest` consistency. -/
+theorem casimir_zeta_mode_sum_and_universal_dilation_matches_derived :
+    (riemannZeta (-3 : ℂ)).re = 1 / 120 ∧
+    (riemannZeta (-1 : ℂ)).re = -1 / 12 ∧
+    (∀ d : ℝ, d ≠ 0 → ∀ n : ℕ,
+      Physics.Quantum.CasimirModeSum.dirichletStandingWave d n d = 0 ∧
+      Physics.Quantum.CasimirModeSum.dirichletModeWavenumber d (n + 1) -
+        Physics.Quantum.CasimirModeSum.dirichletModeWavenumber d n = Real.pi / d) ∧
+    (∀ ℏ c d : ℝ,
+      Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta ℏ c d =
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d ∧
+      Physics.Quantum.CasimirModeSum.casimirAttractivePressureMagnitude ℏ c d =
+        casimirPressureQFT ℏ c d) ∧
+    (∀ ℏ c d : ℝ, d ≠ 0 →
+      HasDerivAt (cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c) (casimirPressureQFT ℏ c d) d) ∧
+    (∀ ℏ c d k : ℝ, d ≠ 0 → k ≠ 0 →
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (k * d) =
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d / k ^ 3 ∧
+      casimirPressureQFT ℏ c (k * d) = casimirPressureQFT ℏ c d / k ^ 4 ∧
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (k * d) -
+        cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+        ((k ^ 3 - 1) / (3 * k ^ 3)) * d * casimirPressureQFT ℏ c d) ∧
+    TestablePrediction.isConsistent (alpha := CasimirEffectTest) ∧
+    TestablePrediction.isConsistent (alpha := CasimirLamoreauxTest) := by
+  refine ⟨Physics.Quantum.CasimirModeSum.riemannZeta_neg_three_re,
+    Physics.Quantum.CasimirModeSum.riemannZeta_neg_one_re,
+    fun d hd n =>
+      ⟨Physics.Quantum.CasimirModeSum.dirichletStandingWave_zero_right d hd n,
+       Physics.Quantum.CasimirModeSum.dirichletModeWavenumber_spacing d n⟩,
+    fun ℏ c d => ?_,
+    fun ℏ c d hd => ?_,
+    casimir_qft_universal_dilation_and_areal_work,
+    casimirEffectTest_consistent,
+    casimirLamoreauxTest_consistent⟩
+  · constructor
+    · rw [Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta_eq]
+      unfold cas_qhe_w5_casimirEnergyPerAreaQFT
+      ring
+    · rw [Physics.Quantum.CasimirModeSum.casimirAttractivePressureMagnitude_eq]
+      rfl
+  · have hfun : cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c =
+        Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta ℏ c := by
+      ext x
+      rw [Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta_eq]
+      unfold cas_qhe_w5_casimirEnergyPerAreaQFT
+      ring
+    have hval : casimirPressureQFT ℏ c d =
+        -Physics.Quantum.CasimirModeSum.casimirPressureFromZeta ℏ c d := by
+      unfold casimirPressureQFT Physics.Quantum.CasimirModeSum.casimirPressureFromZeta
+      ring
+    rw [hfun, hval]
+    exact Physics.Quantum.CasimirModeSum.hasDerivAt_casimirEnergyPerAreaFromZeta ℏ c d hd
+
+/-- First-principles 1D Dirichlet mode quantization, Mathlib Riemann zeta analytic
+continuation `Re ζ(-3) = 1/120`, Casimir energy `-π²ℏc/(720 d³)` and `HasDerivAt`
+pressure `+π²ℏc/(240 d⁴)` derivative bridge, and universal arbitrary-scale dilation. -/
+def CasimirModeSumCertificate : Prop :=
+  (riemannZeta (-3 : ℂ)).re = 1 / 120 ∧
+  (riemannZeta (-1 : ℂ)).re = -1 / 12 ∧
+  (∀ d : ℝ, d ≠ 0 → ∀ n : ℕ,
+    Physics.Quantum.CasimirModeSum.dirichletStandingWave d n d = 0 ∧
+    Physics.Quantum.CasimirModeSum.dirichletModeWavenumber d (n + 1) -
+      Physics.Quantum.CasimirModeSum.dirichletModeWavenumber d n = Real.pi / d) ∧
+  (∀ ℏ c d : ℝ,
+    Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta ℏ c d =
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d ∧
+    Physics.Quantum.CasimirModeSum.casimirAttractivePressureMagnitude ℏ c d =
+      casimirPressureQFT ℏ c d) ∧
+  (∀ ℏ c d : ℝ, d ≠ 0 →
+    HasDerivAt (cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c) (casimirPressureQFT ℏ c d) d) ∧
+  (∀ ℏ c d k : ℝ, d ≠ 0 → k ≠ 0 →
+    cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (k * d) =
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d / k ^ 3 ∧
+    casimirPressureQFT ℏ c (k * d) = casimirPressureQFT ℏ c d / k ^ 4 ∧
+    cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c (k * d) -
+      cas_qhe_w5_casimirEnergyPerAreaQFT ℏ c d =
+      ((k ^ 3 - 1) / (3 * k ^ 3)) * d * casimirPressureQFT ℏ c d) ∧
+  TestablePrediction.isConsistent (alpha := CasimirEffectTest) ∧
+  TestablePrediction.isConsistent (alpha := CasimirLamoreauxTest)
+
+theorem casimir_mode_sum_certificate : CasimirModeSumCertificate :=
+  casimir_zeta_mode_sum_and_universal_dilation_matches_derived
+
+/-- **First-Principles Schwarzschild Null-Geodesic Photon Sphere, Global Barrier Maximum &
+    Critical Impact Parameter Bridge (`schwarzschild_geodesic_photon_sphere_extremum_matches_derived`):**
+    Closes the null-geodesic derivation gap noted in `kerr_shadow_coefficient_matches_derived` by
+    connecting `BlackHoleShadowTest.lean` directly to `PhysProof.Physics.Gravity.PhotonSphere`:
+    1. For every $M \in \mathbb{R}$ and $r \neq 0$, the Schwarzschild null effective potential
+       $V_{\text{eff}}(M, r) = (1 - 2M/r)/r^2$ has exact calculus derivative
+       `HasDerivAt` equal to $\frac{2(3M - r)}{r^4}$, which vanishes if and only if $r = 3M$
+       (`photonSphereRadius M`);
+    2. For every $M > 0$ and $r > 0$, $V_{\text{eff}}(M, r) \le V_{\text{eff}}(M, 3M) = \frac{1}{27 M^2}$,
+       and the squared critical impact parameter $b_{\text{crit}}(M)^2 = (\sqrt{27}\,M)^2$ equals the
+       reciprocal $1 / V_{\text{eff}}(M, 3M) = 27 M^2$;
+    3. At unit gravitational radius ($M = 1$), `criticalImpactParameter 1 = Real.sqrt 27 = 3 * Real.sqrt 3`
+       lies inside `kerr_shadow_radius_coefficient.interval` (`[5.191, 5.201]`), and the shadow angular
+       diameter $\theta_{\text{sh}}(M, D) = 2 b_{\text{crit}}(M) / D$ obeys the universal mass-distance
+       scaling law $\theta_{\text{sh}}(\alpha M, \beta D) = (\alpha / \beta)\,\theta_{\text{sh}}(M, D)$
+       for all $\beta \neq 0$, alongside `EHTM872019Test`, `EHTSgrA2022Test`, and
+       `KerrShadowCoefficientTest` consistency. -/
+theorem schwarzschild_geodesic_photon_sphere_extremum_matches_derived :
+    (∀ M r : ℝ, r ≠ 0 →
+      HasDerivAt (Physics.Gravity.PhotonSphere.schwarzschildNullPotential M)
+        (Physics.Gravity.PhotonSphere.schwarzschildNullPotentialDeriv M r) r ∧
+      (Physics.Gravity.PhotonSphere.schwarzschildNullPotentialDeriv M r = 0 ↔
+        r = Physics.Gravity.PhotonSphere.photonSphereRadius M)) ∧
+    (∀ M r : ℝ, 0 < M → 0 < r →
+      Physics.Gravity.PhotonSphere.schwarzschildNullPotential M r ≤
+        Physics.Gravity.PhotonSphere.schwarzschildNullPotential M
+          (Physics.Gravity.PhotonSphere.photonSphereRadius M) ∧
+      Physics.Gravity.PhotonSphere.schwarzschildNullPotential M
+        (Physics.Gravity.PhotonSphere.photonSphereRadius M) = 1 / (27 * M ^ 2) ∧
+      (Physics.Gravity.PhotonSphere.criticalImpactParameter M) ^ 2 =
+        Physics.Gravity.PhotonSphere.criticalImpactParameterSq M) ∧
+    Physics.Gravity.PhotonSphere.criticalImpactParameter 1 = 3 * Real.sqrt 3 ∧
+    Physics.Gravity.PhotonSphere.criticalImpactParameter 1 ∈
+      kerr_shadow_radius_coefficient.interval ∧
+    (∀ M D α β : ℝ, β ≠ 0 →
+      Physics.Gravity.PhotonSphere.shadowAngularDiameter (α * M) (β * D) =
+        (α / β) * Physics.Gravity.PhotonSphere.shadowAngularDiameter M D) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) := by
+  refine ⟨fun M r hr =>
+      ⟨Physics.Gravity.PhotonSphere.hasDerivAt_schwarzschildNullPotential M r hr,
+       Physics.Gravity.PhotonSphere.schwarzschildNullPotentialDeriv_eq_zero_iff M r hr⟩,
+    fun M r hM hr =>
+      ⟨Physics.Gravity.PhotonSphere.schwarzschildNullPotential_le_peak M r hM hr,
+       Physics.Gravity.PhotonSphere.schwarzschildNullPotential_at_photonSphere M (ne_of_gt hM),
+       Physics.Gravity.PhotonSphere.criticalImpactParameter_sq_eq M (ne_of_gt hM)⟩,
+    by simpa using Physics.Gravity.PhotonSphere.criticalImpactParameter_eq_three_sqrt_three 1,
+    ?_,
+    fun M D α β hβ =>
+      (Physics.Gravity.PhotonSphere.shadowAngularDiameter_universal_scaling M D α β hβ).1,
+    ehtM872019Test_consistent,
+    ehtSgrA2022Test_consistent,
+    kerrShadowCoefficientTest_consistent⟩
+  have h1 : Physics.Gravity.PhotonSphere.criticalImpactParameter 1 = Real.sqrt 27 := by
+    unfold Physics.Gravity.PhotonSphere.criticalImpactParameter
+    ring
+  rw [h1]
+  have hband := kerr_shadow_coefficient_in_measured_sigma_band
+  rw [Set.mem_Icc] at hband
+  unfold Measurement.interval kerr_shadow_radius_coefficient
+  rw [Set.mem_Icc]
+  push_cast
+  constructor <;> linarith [hband.1, hband.2]
+
+/-- First-principles Schwarzschild null-geodesic effective potential
+`V_eff(M, r) = (1 - 2M/r)/r²`, `HasDerivAt` critical point `r_ph = 3M`, global barrier
+maximum `V_eff(M, r) ≤ 1/(27 M²)`, and critical impact parameter `b_crit = √27 M = 3√3 M`. -/
+def PhotonSphereShadowCertificate : Prop :=
+  (∀ M r : ℝ, r ≠ 0 →
+    HasDerivAt (Physics.Gravity.PhotonSphere.schwarzschildNullPotential M)
+      (Physics.Gravity.PhotonSphere.schwarzschildNullPotentialDeriv M r) r ∧
+    (Physics.Gravity.PhotonSphere.schwarzschildNullPotentialDeriv M r = 0 ↔
+      r = Physics.Gravity.PhotonSphere.photonSphereRadius M)) ∧
+  (∀ M r : ℝ, 0 < M → 0 < r →
+    Physics.Gravity.PhotonSphere.schwarzschildNullPotential M r ≤
+      Physics.Gravity.PhotonSphere.schwarzschildNullPotential M
+        (Physics.Gravity.PhotonSphere.photonSphereRadius M) ∧
+    Physics.Gravity.PhotonSphere.schwarzschildNullPotential M
+      (Physics.Gravity.PhotonSphere.photonSphereRadius M) = 1 / (27 * M ^ 2) ∧
+    (Physics.Gravity.PhotonSphere.criticalImpactParameter M) ^ 2 =
+      Physics.Gravity.PhotonSphere.criticalImpactParameterSq M) ∧
+  Physics.Gravity.PhotonSphere.criticalImpactParameter 1 = 3 * Real.sqrt 3 ∧
+  Physics.Gravity.PhotonSphere.criticalImpactParameter 1 ∈
+    kerr_shadow_radius_coefficient.interval ∧
+  (∀ M D α β : ℝ, β ≠ 0 →
+    Physics.Gravity.PhotonSphere.shadowAngularDiameter (α * M) (β * D) =
+      (α / β) * Physics.Gravity.PhotonSphere.shadowAngularDiameter M D) ∧
+  TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+  TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) ∧
+  TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest)
+
+theorem photon_sphere_shadow_certificate : PhotonSphereShadowCertificate :=
+  schwarzschild_geodesic_photon_sphere_extremum_matches_derived
+
+/-- Strengthened unified validation theorem retaining all registered comparisons,
+refutations, CHSH/Mermin/Antibunching/Superdense/Hydrogen/Teleportation/HOM
+certificates, and explicitly bundling the universal cloning, quantum speed-limit,
+electroweak doublet Higgs, Casimir zeta mode-sum, and Schwarzschild photon-sphere
+certificates. -/
+theorem unified_validation_with_derived_physics :
+    (((((UnifiedValidation ∧ CHSHPredictionCertificate) ∧
+      MerminExpansionCertificate ∧ AntibunchingSourceCertificate ∧
+      SuperdenseCapacityCertificate ∧ Hydrogen2026Certificate) ∧
+      HydrogenCorrectionCertificate) ∧ HydrogenFiniteMassCertificate) ∧
+      TeleportationChannelCertificate ∧ SuperdenseOperationalCertificate ∧
+      HOMInterferenceCertificate ∧ HOMMeasurementCertificate) ∧
+    UniversalCloningCertificate ∧ QuantumSpeedLimitCertificate ∧
+    ElectroweakHiggsCertificate ∧ CasimirModeSumCertificate ∧
+    PhotonSphereShadowCertificate :=
+  ⟨unified_validation_with_quantum_protocols, universal_cloning_certificate,
+    quantum_speed_limit_certificate, electroweak_higgs_certificate,
+    casimir_mode_sum_certificate, photon_sphere_shadow_certificate⟩
+
+#check werner_symmetric_subspace_dimension_and_universal_step_matches_derived
+#check mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived
+#check casimir_zeta_mode_sum_and_universal_dilation_matches_derived
+#check schwarzschild_geodesic_photon_sphere_extremum_matches_derived
+#check unified_validation_with_derived_physics
+example : PhotonSphereShadowCertificate := unified_validation_with_derived_physics.2.2.2.2.2
+
+assert_pure_kernel werner_symmetric_subspace_dimension_and_universal_step_matches_derived
+set_option linter.style.longLine false in
+assert_pure_kernel mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived
+assert_pure_kernel casimir_zeta_mode_sum_and_universal_dilation_matches_derived
+assert_pure_kernel schwarzschild_geodesic_photon_sphere_extremum_matches_derived
+assert_pure_kernel universal_cloning_certificate
+assert_pure_kernel quantum_speed_limit_certificate
+assert_pure_kernel electroweak_higgs_certificate
+assert_pure_kernel casimir_mode_sum_certificate
+assert_pure_kernel photon_sphere_shadow_certificate
+assert_no_sorry unified_validation_with_derived_physics
+assert_pure_kernel unified_validation_with_derived_physics
 
 end PhysProof

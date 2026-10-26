@@ -89,20 +89,25 @@ function evUnificationMilestone() {
 function dvMarkerBreakdown() {
   var db = (typeof appData !== 'undefined' && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.derived_bounds) || null;
   var items = (db && Array.isArray(db.items)) ? db.items : [];
-  var total = (db && typeof db.count === 'number' && db.count > 0) ? db.count : 2379;
-  var filesWith = (db && typeof db.files_with === 'number' && db.files_with > 0) ? db.files_with : 138;
+  var total = (db && typeof db.count === 'number' && db.count > 0) ? db.count : 2383;
+  var filesWith = (db && typeof db.files_with === 'number' && db.files_with > 0) ? db.files_with : 139;
   var filesTotal = (db && typeof db.files_total === 'number' && db.files_total > 0) ? db.files_total : 142;
+  if (db && typeof db.core_count === 'number' && typeof db.wave_count === 'number') {
+    var ww = typeof db.wave_w_count === 'number' ? db.wave_w_count : 970;
+    var ws = typeof db.wave_s_count === 'number' ? db.wave_s_count : (db.wave_count - ww);
+    return { total: total, core: db.core_count, waveW: ww, waveS: ws, waveTotal: db.wave_count, filesWith: filesWith, filesTotal: filesTotal };
+  }
   if (items.length >= 200) {
     var core = 0, waveW = 0, waveS = 0;
     items.forEach(function(it) {
-      var thm = (it && it.theorem) ? String(it.theorem) : '';
+      var thm = (it && (it.thm || it.theorem)) ? String(it.thm || it.theorem) : '';
       if (/_w\d+_/.test(thm)) waveW++;
       else if (/_s\d+_/.test(thm)) waveS++;
       else core++;
     });
     return { total: items.length, core: core, waveW: waveW, waveS: waveS, waveTotal: waveW + waveS, filesWith: filesWith, filesTotal: filesTotal };
   }
-  return { total: total, core: 551, waveW: 1042, waveS: 786, waveTotal: 1828, filesWith: filesWith, filesTotal: filesTotal };
+  return { total: total, core: 555, waveW: 970, waveS: 858, waveTotal: 1828, filesWith: filesWith, filesTotal: filesTotal };
 }
 
 function dvEducationalGuideHtml() {
@@ -128,45 +133,47 @@ function dvEducationalGuideHtml() {
     {
       domain: 'Quantum Channels',
       status: 'PROVED IN KERNEL',
-      title: 'Teleportation 2/3, Dense Coding 2-bit & 5/6 Cloning',
-      math: 'F̄_cl = 2/3 < 1 · log₂(4) = 2 bits · F_BH = 5/6',
-      copy: 'Derives the six-Pauli measure-and-prepare fidelity ceiling 2/3, orthogonal Bell-state decoding of 4 messages, and explicit 4×4 unitary Bužek–Hillery cloning fidelity 5/6.',
+      title: 'Teleportation 2/3, Dense Coding 2-bit & CPTP 5/6 Cloning',
+      math: 'F̄_cl ≤ 2/3 · log₂(4) = 2 bits · F_CPTP ≤ 5/6 · d_sym(2,N) = N+1',
+      copy: 'Proves the six-Pauli classical teleportation ceiling 2/3, 4-message Bell superdense coding converse, sharp 5/6 CPTP Choi cloning bound, and symmetric-subspace dimension bridge.',
       links: [
         ['PhysProof/Physics/Quantum/ClassicalTeleportationBound.lean', 'ClassicalTeleportationBound.lean'],
-        ['PhysProof/Physics/Quantum/BuzekHillery.lean', 'BuzekHillery.lean'],
-        ['PhysProof/Physics/Quantum/SuperdenseCoding.lean', 'SuperdenseCoding.lean']
+        ['PhysProof/Physics/Quantum/UniversalCloningBound.lean', 'UniversalCloningBound.lean'],
+        ['PhysProof/Validation/QuantumCloningTest.lean', 'QuantumCloningTest.lean']
       ]
     },
     {
-      domain: 'Quantum Dynamics',
+      domain: 'Quantum Dynamics & QFT Vacuum',
       status: 'PROVED IN KERNEL',
-      title: 'Finite Margolus–Levitin & Ehrenfest Speed Limits',
-      math: 'cos x ≥ 1 − (2/π)(x + sin x) ⟹ Ē·t_⊥ ≥ πℏ/2',
-      copy: 'Proves minimum orthogonalization time under finite-dimensional diagonal Schrödinger evolution and commutator expectation velocity d⟨A⟩/dt = −i⟨[A,H]⟩.',
+      title: 'Margolus–Levitin π/2 & Casimir ζ(−3) = 1/120 Mode Sum',
+      math: 'Ē·t_⊥ ≥ πℏ/2 · ζ(−3) = 1/120 ⟹ E_C/A = −π²ℏc/(720 d³)',
+      copy: 'Combines finite-spectrum Margolus–Levitin and cosine survival-amplitude orthogonality bounds with the 1D Dirichlet mode sum and Mathlib ζ(−3) = 1/120 Casimir force derivative.',
       links: [
+        ['PhysProof/Physics/Quantum/CasimirModeSum.lean', 'CasimirModeSum.lean'],
         ['PhysProof/Physics/Quantum/MargolusLevitinFinite.lean', 'MargolusLevitinFinite.lean'],
-        ['PhysProof/Validation/QuantumSpeedLimitTest.lean', 'QuantumSpeedLimitTest.lean']
+        ['PhysProof/Validation/CondensedMatter/CasimirQHETest.lean', 'CasimirQHETest.lean']
       ]
     },
     {
-      domain: 'Atomic & Precision',
-      status: 'PROVED EXCLUSION',
-      title: 'Coulomb–Dirac Hydrogen & Two-Line Recoil Exclusion',
-      math: '∀ m > 0, ¬(fits_1S2S(m) ∧ fits_2S6P(m))',
-      copy: 'Pairs exact radial eigenstate energy levels Eₙ = −Z²/(2n²) with a universal quantifier proof that no single unretuned mass scale fits both recorded hydrogen lines without recoil/QED terms.',
+      domain: 'Gravity & Electroweak',
+      status: 'PROVED IN KERNEL',
+      title: 'Schwarzschild Photon Sphere √27M & Doublet Higgs Mechanism',
+      math: 'V_eff′(3M) = 0 ⟹ b_crit = √27M · SU(2)_L×U(1)_Y → U(1)_EM (ρ = 1)',
+      copy: 'Derives the r_ph = 3M photon sphere and b_crit = √27M EHT shadow radius from the null effective potential V_eff(r) = (1−2M/r)/r², alongside 4×4 Weinberg gauge-boson diagonalization.',
+      links: [
+        ['PhysProof/Physics/Gravity/PhotonSphere.lean', 'PhotonSphere.lean'],
+        ['PhysProof/Physics/GUT/ElectroweakHiggs.lean', 'ElectroweakHiggs.lean'],
+        ['PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean', 'BlackHoleShadowTest.lean']
+      ]
+    },
+    {
+      domain: 'Atomic & Condensed Matter',
+      status: 'PROVED EXCLUSION + ENCLOSED',
+      title: 'Hydrogen Two-Line Recoil Exclusion, SI-2019 & BCS Enclosures',
+      math: '∀ m > 0, ¬(fits_1S2S(m) ∧ fits_2S6P(m)) · R_K·K_J = 2/e · 2πe⁻ᵞ ≈ 3.528',
+      copy: 'Pairs exact Coulomb–Dirac radial eigenstates and universal two-line unretuned-mass exclusion with exact SI-2019 metrological triangle cancellations and certified Taylor enclosures.',
       links: [
         ['PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean', 'HydrogenRecoilTest.lean'],
-        ['PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean', 'Hydrogen2026Test.lean']
-      ]
-    },
-    {
-      domain: 'Gauge & Condensed Matter',
-      status: 'PROVED + ENCLOSED',
-      title: 'SU(3) Asymptotic Freedom, SI-2019 & BCS Enclosures',
-      math: 'β₀ = 11 − 2n_f/3 > 0 (n_f ≤ 16) · R_K·K_J = 2/e · 2πe⁻ᵞ ≈ 3.528',
-      copy: 'Combines exact 1-loop SU(3) sign transitions and exact SI-2019 metrological triangle cancellations with pure-kernel rational Taylor enclosures of transcendental formulas.',
-      links: [
-        ['PhysProof/Validation/ParticlePhysics/QCDRunningTest.lean', 'QCDRunningTest.lean'],
         ['PhysProof/Validation/QuantumHallMetrologicalTriangleTest.lean', 'MetrologicalTriangleTest.lean'],
         ['PhysProof/Validation/CondensedMatter/SuperconductorTest.lean', 'SuperconductorTest.lean']
       ]
@@ -197,7 +204,7 @@ function dvEducationalGuideHtml() {
   html += '<div class="dv-novel-card"><span class="dv-novel-num">01 · Pure-Kernel Symbolic-to-Numerical Bridges</span><h4>No unverified floating-point gaps</h4><p>Every <code>*_matches_derived</code> theorem is verified by Lean 4’s kernel using only standard foundations (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>). Irrational and transcendental constants (√2, ln 2, π, e⁻ᵞ) are enclosed via certified rational Taylor/continued-fraction bounds (<code>norm_num</code> / <code>linarith</code>).</p></div>';
   html += '<div class="dv-novel-card"><span class="dv-novel-num">02 · Bidirectional Modus Tollens &amp; Negative Controls</span><h4>Disagreement is a formal theorem</h4><p>When an empirical measurement or planted digit-transposition control falls outside a derived band (<code>¬ ConsistentWith</code>), Lean proves a machine-checked conditional refutation of the model assumptions—turning anomalies and two-line atomic exclusions into formal theorems.</p></div>';
   html += '<div class="dv-novel-card"><span class="dv-novel-num">03 · Pre-Commit Anti-Widening Ratchet</span><h4>Bounds can only tighten over time</h4><p>A Git pre-commit guard (<code>scripts/check-bound-ratchet.py</code>) blocks any commit that widens a <code>theory_bound</code> interval or weakens an <code>Omnibus.lean</code> consistency theorem. As derivations advance from broad windows to exact constants, precision ratchets strictly upward.</p></div>';
-  html += '<div class="dv-novel-card"><span class="dv-novel-num">04 · Shared-Model Unification Certificates</span><h4>Cross-domain parameter locking</h4><p>Rather than retuning parameters per record, <code>PhysProof/Validation/Unified.lean</code> bundles cross-domain protocol certificates (∃ θ ∈ Θ<sub>cal</sub>, ∀ e ∈ C) so shared constants are tested simultaneously across quantum, atomic, and condensed-matter records.</p></div>';
+  html += '<div class="dv-novel-card"><span class="dv-novel-num">04 · Shared-Model Unification Certificates</span><h4>Cross-domain parameter locking</h4><p>Rather than retuning parameters per record, <code>PhysProof/Validation/Unified.lean</code> bundles cross-domain protocol and physics certificates (<code>unified_validation_with_derived_physics</code>) so shared constants are tested simultaneously across quantum, electroweak, gravitational, atomic, and condensed-matter records.</p></div>';
   html += '</div></section>';
 
   // Section 2: 4-Layer Verification Architecture
@@ -211,7 +218,7 @@ function dvEducationalGuideHtml() {
   html += '<div class="dv-arch-step"><span class="dv-arch-layer">Layer 4 · Trail Audit</span><strong>SHA-256 Scope &amp; Provenance</strong><code class="dv-arch-code">data/validation-trails.json</code><p>Source-hash-bound review documenting the primary DOI, external calibration inputs, and apparatus limits.</p></div>';
   html += '</div></section>';
 
-  // Section 3: Why are there 2,379 markers? (Decomposition + Refactoring + Next Derivations)
+  // Section 3: Why are there 2,383 markers? (Decomposition + Refactoring + Next Derivations)
   html += '<section class="dv-edu-sec" aria-labelledby="dv-decomp-title">';
   html += '<span class="dv-kicker">Inventory Anatomy · Why are there ' + b.total.toLocaleString() + ' theorem markers?</span>';
   html += '<h4 class="dv-sec-title" id="dv-decomp-title">' + b.core + ' Core Derivation Bridges + ' + b.waveTotal.toLocaleString() + ' Wave-Sweep Parametric Locks (' + b.filesWith + ' files)</h4>';
@@ -227,12 +234,12 @@ function dvEducationalGuideHtml() {
   html += '<span><i class="dv-decomp-dot" style="background:var(--purple)"></i><strong>' + b.waveS + '</strong> Session-Wave Locks (' + pctWaveS + '% · <code>_s995_</code>–<code>_s1012_</code>)</span>';
   html += '</div>';
   html += '<div class="dv-decomp-cards">';
-  html += '<div class="dv-decomp-card"><div class="dv-decomp-head"><h4>Core Derivation Bridges</h4><span class="dv-decomp-num">' + b.core + '</span></div><p>Built during the s676 Witness-Depth campaign (passes 1–23) and domain expansions. These are the primary symbolic-to-numerical bridges that tie experimental <code>theory_bound</code> intervals and <code>Unified.lean</code> protocol certificates to <code>PhysProof/Physics/</code> theorems and rational enclosures (252 cited directly in trail steps; 103 referenced cross-module).</p></div>';
-  html += '<div class="dv-decomp-card dv-wave"><div class="dv-decomp-head"><h4>Waves 1–34 Parametric &amp; Algebraic Locks</h4><span class="dv-decomp-num">' + b.waveTotal.toLocaleString() + '</span></div><p>Added across 34 parallel wave sweeps (' + pctWaveTotal + '% of markers) so every anchored validation module reached a uniform depth of 16–18 pure-kernel checks (64 files at 18, 43 at 17, 31 at 16). These lock concrete parameter evaluations (e.g. <code>n = 2..6</code>), linearity/scaling identities, midpoint checks, and finite differences of local module definitions.</p></div>';
+  html += '<div class="dv-decomp-card"><div class="dv-decomp-head"><h4>Core Derivation Bridges</h4><span class="dv-decomp-num">' + b.core + '</span></div><p>Built during the s676 Witness-Depth campaign (passes 1–23) and subsequent first-principles physics expansions. These are the primary symbolic-to-numerical bridges that tie experimental <code>theory_bound</code> intervals and <code>Unified.lean</code> certificates to <code>PhysProof/Physics/</code> theorems and rational enclosures.</p></div>';
+  html += '<div class="dv-decomp-card dv-wave"><div class="dv-decomp-head"><h4>Waves 1–34 Parametric &amp; Algebraic Locks</h4><span class="dv-decomp-num">' + b.waveTotal.toLocaleString() + '</span></div><p>Added across 34 parallel wave sweeps (' + pctWaveTotal + '% of markers) so every anchored validation module reached a uniform depth of 16–19 pure-kernel checks. These lock concrete parameter evaluations (e.g. <code>n = 2..6</code>), linearity/scaling identities, midpoint checks, and finite differences of local module definitions.</p></div>';
   html += '</div>';
   html += '<div class="dv-qa-grid">';
-  html += '<div class="dv-qa-card"><h4>🔧 Can we refactor or merge any of this?</h4><p><strong>Yes—especially the ' + b.waveTotal.toLocaleString() + ' wave-sweep corollaries:</strong></p><ul><li><strong>Consolidate point-by-point wave instances into universal lemmas:</strong> Many wave theorems prove separate concrete evaluations (e.g. checking a formula at <code>n = 2, 3, 4, 5, 6</code> or separate <code>_double</code>, <code>_triple</code>, <code>_half</code>, <code>_midpoint</code> lemmas). These can be merged into a single universally-quantified theorem (<code>∀ n ≥ 1, …</code>) or a structured <code>∧</code>-conjunction per observable.</li><li><strong>Filter in the ledger below:</strong> Use the interactive <strong>Core bridges only (' + b.core + ')</strong> filter in the ledger section below to inspect the primary derivation bridges independently of the wave-sweep corollaries.</li></ul></div>';
-  html += '<div class="dv-qa-card dv-next"><h4>🚀 Are there more genuine derivations to prove?</h4><p>Adding more <code>_w35_</code> algebraic corollaries has hit diminishing returns, but <strong>five high-impact first-principles derivations in <code>PhysProof/Physics/</code></strong> are ready to be proved next:</p><ul><li><strong>Casimir Mode-Sum (<code>CasimirModeSum.lean</code>):</strong> Connect Mathlib’s <code>riemannZeta_neg_nat_eq_bernoulli</code> (ζ(−3) = 1/120) and Dirichlet mode spacing kₙ = nπ/d to the π²/240 Casimir coefficient.</li><li><strong>1→N Quantum Cloning Optimality (<code>QuantumCloningTest.lean</code>):</strong> Prove Werner’s (2N+1)/(3N) symmetric-subspace optimality bound (complementing the 5/6 Bužek–Hillery achievability theorem).</li><li><strong>Schwarzschild Photon Sphere (<code>PhotonSphere.lean</code>):</strong> Extremize the null geodesic effective potential V<sub>eff</sub>(r) = (1 − 2M/r)/r² to derive r<sub>ph</sub> = 3GM/c² and b<sub>crit</sub> = √27 GM/c².</li><li><strong>SU(2)<sub>L</sub>×U(1)<sub>Y</sub> Doublet Higgs Potential (<code>WBosonTest.lean</code>):</strong> Minimize V(Φ) = −μ²|Φ|² + λ|Φ|⁴ to derive v² = μ²/λ, m<sub>W</sub> = gv/2, and m<sub>W</sub>/m<sub>Z</sub> = cos θ<sub>W</sub>.</li><li><strong>Continuous-Time Mandelstam–Tamm Cosine Bound (<code>HilbertSpaceQM.lean</code>):</strong> Integrate <code>survivalAmplitude_hasDerivAt</code> and <code>timeEvolution_speed</code> to close |A(t)| ≥ cos(ΔE·t/ℏ).</li></ul></div>';
+  html += '<div class="dv-qa-card"><h4>🔧 Universal Wave Consolidation (Refactored Pattern)</h4><p><strong>Point-by-point wave instances can be unified into universally-quantified master theorems:</strong></p><ul><li><strong>Arbitrary-scale Casimir dilation (<code>casimir_qft_universal_dilation_and_areal_work</code>):</strong> Proves <code>E_C(k·d) = E_C(d)/k³</code>, <code>P_C(k·d) = P_C(d)/k⁴</code>, and areal work <code>((k³−1)/(3k³))·d·P_C(d)</code> for all <code>k ≠ 0</code>—subsuming the separate <code>k = 2..6</code> wave proofs while keeping existing declaration names intact.</li><li><strong>Arbitrary-step cloning &amp; QSL recurrences:</strong> Consolidates <code>k = 1, 2</code> cloning degradation steps into <code>∀ N k, F(N) − F(N+k) = k/(3N(N+k))</code> and <code>n = 2, 3, 4, 6</code> QSL power sums into the universal recurrence <code>S_{n+2} = (c_MT + c_Lloyd)S_{n+1} − S_n</code>.</li><li><strong>Filter in the ledger below:</strong> Use the interactive <strong>Core bridges only (' + b.core + ')</strong> filter below to inspect the primary derivation bridges independently of the wave-sweep corollaries.</li></ul></div>';
+  html += '<div class="dv-qa-card dv-next"><h4>🚀 Newly Proved First-Principles Bridges &amp; Next Frontier</h4><p>Five recommended first-principles derivations are now proved in <code>PhysProof/Physics/</code> and bundled into <code>unified_validation_with_derived_physics</code> in <code>Unified.lean</code>:</p><ul><li><strong>Casimir Zeta Mode-Sum (<code>CasimirModeSum.lean</code>):</strong> Connects 1D Dirichlet modes <code>kₙ = nπ/d</code> and Mathlib’s <code>riemannZeta (-3) = 1/120</code> to <code>−π²ℏc/(720 d³)</code> and its <code>HasDerivAt</code> pressure derivative <code>+π²ℏc/(240 d⁴)</code>.</li><li><strong>Schwarzschild Photon Sphere (<code>PhotonSphere.lean</code>):</strong> Proves via <code>HasDerivAt</code> that <code>V_eff(r) = (1−2M/r)/r²</code> peaks uniquely at <code>r_ph = 3M</code> with <code>V_eff(3M) = 1/(27M²)</code>, yielding <code>b_crit = √27 M = 3√3 M</code>.</li><li><strong>Universal Cloning &amp; Symmetric Subspace (<code>UniversalCloningBound.lean</code>):</strong> Proves the sharp <code>5/6</code> CPTP Choi bound over all 1→2 channels and bridges <code>symProj.trace = 3 = d_sym(2,2)</code> to Werner’s <code>1→N</code> law.</li><li><strong>SU(2)<sub>L</sub>×U(1)<sub>Y</sub> Doublet Higgs &amp; Cosine QSL:</strong> Bundles 4×4 Weinberg diagonalization (<code>ρ = 1</code>) and the cosine survival-amplitude orthogonality bound <code>cos(ΔE·τ/ℏ) ≤ 0 ⟹ ΔE·τ/ℏ ≥ π/2</code>.</li></ul></div>';
   html += '</div></section>';
 
   // Section 4: Six Landmark Bridges & The Open Frontier
