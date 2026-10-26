@@ -1,0 +1,31 @@
+{
+  "attempt": 1,
+  "task": "finite-quantum-povm-decoding-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-finite-quantum-povm-decoding-2026-10-26",
+  "head": "5b4e76951803adbfb5f0f5ba2aea2185ad763c1c",
+  "tracked_files_dirty": [
+    " M PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean"
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "10,11",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "finite-quantum-povm-decoding-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "seconds": 11.06,
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+  "source_sha256": "ae46d3dfbac09a1bbe0799097d44f80b9b797bd2185a408fba3a713bee5a12ae",
+  "log_sha256": "330b4c03c8c3f45ca047f266e97dc188bc2951823efe79ef791e710ac9fc7ffe",
+  "source_unchanged_during_build": true,
+  "fresh": false,
+  "removed_module_outputs": []
+}
