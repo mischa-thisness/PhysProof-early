@@ -1,0 +1,50 @@
+{
+  "scope": "Only the new actual source; all options are local elaborator transparency settings, not kernel/trust/resource changes.",
+  "sites": [
+    {
+      "line": 373,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem translation_add (x y : MinkowskiSpace) :"
+    },
+    {
+      "line": 392,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem operator_real (x : MinkowskiSpace) :"
+    },
+    {
+      "line": 428,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem correlation_zero (u v : ScalarFockSpace m hm) :"
+    },
+    {
+      "line": 435,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem correlation_real (u v : ScalarFockSpace m hm) (x : MinkowskiSpace) :"
+    },
+    {
+      "line": 516,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem operator_temporal (z : \u2102) (hz : 0 \u2264 z.im) :"
+    },
+    {
+      "line": 542,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem correlation_temporal (u v : ScalarFockSpace m hm) (z : \u2102) (hz : 0 \u2264 z.im) :"
+    },
+    {
+      "line": 562,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem operator_vacuum (z : closedFutureTube) :"
+    },
+    {
+      "line": 590,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem observableCorrelation_real (A B : globalAlgebra m hm) (x : MinkowskiSpace) :"
+    },
+    {
+      "line": 709,
+      "option": "set_option backward.isDefEq.respectTransparency false in",
+      "following_declaration": "theorem operator_imaginary (\u03c4 : \u211d) (h\u03c4 : 0 \u2264 \u03c4) :"
+    }
+  ]
+}

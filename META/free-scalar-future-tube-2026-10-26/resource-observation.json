@@ -1,0 +1,10 @@
+{
+  "cpu_affinity": [
+    22,
+    23
+  ],
+  "environment_threads": 2,
+  "caveat": "LEAN_NUM_THREADS is not evidence of an internal thread cap. All build runners inherit CPU affinity22-23, a scheduling cap not exclusive CPU reservation.",
+  "interrupted_runs": [],
+  "attempt_policy": "Every attempted source, both extant module snapshots, raw log and terminal receipt retained. No source edits during owned compile. Sequential unchanged wrapper with private predecessor cache and LAKE_NO_EMIT=1."
+}
