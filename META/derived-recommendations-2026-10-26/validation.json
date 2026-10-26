@@ -1,11 +1,12 @@
 {
-  "task": "atlas-gravity-route-2026-10-26",
+  "task": "atlas-u16-byte-planes-2026-10-26",
   "owner": "Gemini 4 Argon",
   "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-derived-modal-2026-10-26",
   "branch": "gemini/derived-modal-2026-10-26",
   "scopes": [
-    "scripts/atlas-regions.json",
+    "scripts/atlas_format.py",
+    "dashboard/src/atlas/data/format.js",
     "META/derived-recommendations-2026-10-26"
   ],
-  "summary": "Route PhysProof/Physics/Gravity/ to the general-relativity cluster under the spacetime continent in scripts/atlas-regions.json so Proof Atlas preflight passes."
+  "summary": "Extend ROW_BYTE_PLANE_SECTIONS in PATL v2 (scripts/atlas_format.py and dashboard/src/atlas/data/format.js) to include the per-node and CSR u16 columns (BRTH, CLUS, ETGT, FANI, FANO, LINE, LOC, MODL, PROV, STGT), reducing atlas-*.bin.gz by ~36.8 KiB (~758 KiB vs 786.4 KiB budget) with lossless roundtrip."
 }
