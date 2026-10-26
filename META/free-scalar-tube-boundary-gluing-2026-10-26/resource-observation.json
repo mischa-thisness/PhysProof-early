@@ -1,0 +1,10 @@
+{
+  "cpu_affinity": [
+    22,
+    23
+  ],
+  "environment_threads": 2,
+  "caveat": "LEAN_NUM_THREADS is not evidence of a thread cap. All compiler runners inherit affinity22,23, a resource cap not exclusive reservation.",
+  "interrupted_runs": [],
+  "attempt_policy": "Every exact source and module snapshot, original raw log and terminal result retained; no source edits during a compiler run. Unchanged wrapper/private cache/noemit."
+}
