@@ -1,0 +1,26 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-26T21:30:35.056017+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-tangent-2026-10-26",
+  "base": "12ebe6c994830afd9d7ba4067c1d5cad1c9c210d",
+  "source_sha256": "aad91038db99e9fbb57518f14f16585889c59354fae02847b6edfc319e343eec",
+  "validation_sha256": "ccadd7e38cab007fd3c83ddcc1c5ea79e2aee8e23bf6237feb0a607ef997ea79",
+  "result": "PASS",
+  "source_review": "Read all 308 lines and primary GroupLieAlgebra.bracket_def and VectorField.fderiv_apply_lieBracket APIs. Actual left invariant fields, actual inclusion derivative, chart derivative inverse on earned target and derivative naturality give AB-BA in the correct order. Lie equivalence follows via faithful adjoint, not a defined transported bracket. Topology/metric local instances expose existing model norm topology. Controls exercise nonzero and opposite-sign brackets.",
+  "verified": {
+    "input_sha256": 58,
+    "compiler_artifact_sha256": 12,
+    "document_sha256": 7,
+    "exact_base_and_current_files": 2675,
+    "attempts": 8
+  },
+  "strict_guards": 25,
+  "printed_standard_closures": 8,
+  "dependency_pins_clean": 10,
+  "limits": [
+    "No original opaque E8 carrier or SOConnectivity migration and no original axiom retirement.",
+    "No rank-eight maximal torus or simply-connectedness claim.",
+    "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate."
+  ],
+  "method": "Read-only complete source/API/evidence review, independent hash/base-blob checks; no duplicate compile or external-kernel claim."
+}
