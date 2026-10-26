@@ -1,0 +1,1178 @@
+{
+  "at": "2026-10-25T23:30:01.943567+00:00",
+  "head": "6f193d0f448cffd3495a2fd01ec719bd48384d62",
+  "source_count": 1033,
+  "new_module_count": 19,
+  "fixed_tasks": 16,
+  "strict_guard_count": 484,
+  "printed_closures": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean",
+      "declaration": "PhysProof.RealAxisGluing.differentiableOn_of_off_axis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean",
+      "declaration": "PhysProof.RealAxisGluing.analyticOnNhd_glue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean",
+      "declaration": "PhysProof.RealAxisGluing.identity_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/RealAxisGluing.lean",
+      "declaration": "PhysProof.RealAxisGluing.mismatched_constants_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "declaration": "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "declaration": "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "declaration": "PhysProof.PositiveAdjointMatrixLieAlgebra.killingCompl_eq_center",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "declaration": "PhysProof.PositiveAdjointMatrixLieAlgebra.isSemisimple_of_center_eq_bot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "declaration": "PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo_positive_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+      "declaration": "PhysProof.PositiveAdjointMatrixLieAlgebra.full_matrix_negative_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean",
+      "declaration": "PhysProof.AnalyticCollarDecay.substrip_estimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean",
+      "declaration": "PhysProof.AnalyticCollarDecay.collar_decay",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean",
+      "declaration": "PhysProof.AnalyticCollarDecay.sharp_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/AnalyticCollarDecay.lean",
+      "declaration": "PhysProof.AnalyticCollarDecay.nonanalytic_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "declaration": "PhysProof.E8GeckContravariantForm.form_adjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "declaration": "PhysProof.E8GeckContravariantForm.unweighted_transpose_fails",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "declaration": "PhysProof.E8GeckContravariantForm.adjoint_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "declaration": "PhysProof.E8GeckContravariantForm.raising_lowering_adjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "declaration": "PhysProof.E8GeckContravariantForm.gram_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+      "declaration": "PhysProof.E8GeckContravariantForm.chainBot_zero_of_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "declaration": "PhysProof.E8GeckRealStructure.involution",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "declaration": "PhysProof.E8GeckRealStructure.center_eq_bot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "declaration": "PhysProof.E8GeckRealStructure.decomposition_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "declaration": "PhysProof.E8GeckRealStructure.mixed_bracket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "declaration": "PhysProof.E8GeckRealStructure.symmetric_bracket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "declaration": "PhysProof.E8GeckRealStructure.generator_controls",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "declaration": "PhysProof.E8GeckKillingForm.isKilling",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "declaration": "PhysProof.E8GeckKillingForm.killingForm_nondegenerate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "declaration": "PhysProof.E8GeckKillingForm.isSemisimple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "declaration": "PhysProof.E8GeckKillingForm.killing_dagger_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "declaration": "PhysProof.E8GeckKillingForm.generator_signs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+      "declaration": "PhysProof.E8GeckKillingForm.untwisted_negative_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.block_lie",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.realEquivalence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.compact_center_eq_bot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.compact_isSemisimple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.killing_negative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.opposite_sign_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+      "declaration": "PhysProof.E8GeckCompactDual.compact_nonzero_bracket",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+      "declaration": "PhysProof.SpecialOrthogonalGivensGeneration.mem_of_givens_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+      "declaration": "PhysProof.SpecialOrthogonalGivensGeneration.eq_top_of_givens_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+      "declaration": "PhysProof.SpecialOrthogonalGivensGeneration.quarter_turn_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "declaration": "PhysProof.E8GeckRootIdentification.cartan_triangularizable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "declaration": "PhysProof.E8GeckRootIdentification.rootEquivalence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "declaration": "PhysProof.E8GeckRootIdentification.actual_root_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "declaration": "PhysProof.E8GeckRootIdentification.pairing_controls",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "declaration": "PhysProof.E8GeckRootIdentification.rootDecomposition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+      "declaration": "PhysProof.E8GeckRootIdentification.algebra_dimension",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "declaration": "PhysProof.E8GeckSimplicity.reflection_intertwining",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "declaration": "PhysProof.E8GeckSimplicity.actual_root_irreducible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "declaration": "PhysProof.E8GeckSimplicity.isSimple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "declaration": "PhysProof.E8GeckSimplicity.cartan_generator_ideal_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "declaration": "PhysProof.E8GeckSimplicity.nonabelian_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+      "declaration": "PhysProof.E8GeckSimplicity.product_not_simple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.pencil_full_action",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSquareAction_planePreimage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSquareAction_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSpinLift_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSpinEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.exteriorSpinHomeomorph",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.full_turn_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+      "declaration": "PhysProof.SpecialUnitaryExteriorSquareSurjective.single_reflection_excluded",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_entropy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_eq_holevo",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_le_pointerEntropy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_mutualInfo_eq_pointerEntropy_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_saturation_iff_perfect_readout",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_first_fragment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.cq_second_fragment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.quantum_sbs_iff_local_saturation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.saturation_quantum_approximation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.three_mixed_saturation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.inactive_saturation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.noncommuting_information_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.identical_active_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.constant_prior_saturation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.inactive_entanglement_saturation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "declaration": "PhysProof.QuantumDarwinism.FiniteQuantumHolevoSaturation.parity_saturation_without_sbs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean",
+      "declaration": "PhysProof.FreeScalarAnalyticGluing.norm_continuation_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean",
+      "declaration": "PhysProof.FreeScalarAnalyticGluing.analyticOnNhd_continuation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean",
+      "declaration": "PhysProof.FreeScalarAnalyticGluing.continuation_boundary_value",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean",
+      "declaration": "PhysProof.FreeScalarAnalyticGluing.local_pair_analytic_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean",
+      "declaration": "PhysProof.FreeScalarLocalityDecay.vacuum_covariance_le_legs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean",
+      "declaration": "PhysProof.FreeScalarLocalityDecay.vacuum_covariance_le_norms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean",
+      "declaration": "PhysProof.FreeScalarLocalityDecay.local_pair_decay_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean",
+      "declaration": "PhysProof.FreeScalarLocalityBoundaryMatching.lorentz_distance_does_not_supply_time_collar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "declaration": "PhysProof.FreeScalarSpatialExponentialClustering.translatedBox_time_collar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "declaration": "PhysProof.FreeScalarSpatialExponentialClustering.norm_action",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "declaration": "PhysProof.FreeScalarSpatialExponentialClustering.covariance_le_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "declaration": "PhysProof.FreeScalarSpatialExponentialClustering.covariance_tendsto_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "declaration": "PhysProof.FreeScalarSpatialExponentialClustering.nontrivial_clustering_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "declaration": "PhysProof.FreeScalarLocalityBoundaryMatching.lorentz_distance_does_not_supply_time_collar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.transformed_boxes_collar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.no_common_unit_time_collar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.no_common_frame_time_collar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.singleton_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.singletonBoost_axes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.frameCovariance_le_exp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "declaration": "PhysProof.FreeScalarLorentzFrameClustering.nontrivial_frame_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.distance_le_translation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.positive_distance_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.region_geometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.zero_distance_negative_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.transform_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.invariant_distance_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.uniform_family_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "declaration": "PhysProof.FreeScalarInvariantDistanceClustering.nontrivial_invariant_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.pointerDephase_eq_cq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.dephasing_umegaki",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.state_traceDistance_triangle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_approximation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_commutator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.parity_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.mixed_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.inactive_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.pointer_measurement_information_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.informationLoss_identity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.pointerMarginalCost_zero_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.global_information_sbs_criterion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.global_information_sbs_approximation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.coherent_global_information",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.local_conditions_miss_global_coherence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.marginal_coherence_cancellation_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.mixed_records_zero_loss_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "declaration": "PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.inactive_zero_loss_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "own_warning_headers": [],
+  "original_axioms_preserved": 103,
+  "inherited_panic_occurrences": 15,
+  "inherited_distinct_panic_lines": 7,
+  "inherited_panic_multiset_matches_prior_canonical1014": true,
+  "inherited_panic_lines": [
+    "info: PhysProof/Analysis/ModularTheory/PositiveKernels.lean:64:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+    "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+    "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+    "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+    "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+    "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+    "info: PhysProof/Physics/GUT/GeorgiGlashow.lean:512:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached"
+  ],
+  "full_build_log_sha256": "80a92604b70d4b9aa855b55fee680bd3a76a357ca263ec94592fdecbbe118dd1",
+  "smoke_log_sha256": "ed3d38c5f53e30d884877ef43b6c6fb84b86e4e6a729df93ee39d98f45e9b92c",
+  "lint_result": [
+    "info: PhysProof.lean:1599:0: -- Found 0 errors in 31982 declarations (plus 28676 automatically generated ones) in PhysProof with 6 linters",
+    "-- All linting checks passed!"
+  ],
+  "limits": [
+    "Canonical incremental full wrapper and hard smoke passed; imported compiler PANIC diagnostics remain disclosed.",
+    "No independent clean dependency rebuild, replay or public readback of1033 claimed by this receipt.",
+    "Prior1014 publication and fresh kernel replay are verified separately."
+  ]
+}

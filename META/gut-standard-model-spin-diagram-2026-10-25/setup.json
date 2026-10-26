@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-25T23:52:37.576483+00:00",
+  "task": "gut-standard-model-spin-diagram-2026-10-25",
+  "owner": "Codex GUT common action worker",
+  "session": 1024,
+  "base": "1802cca0208890c4ad582a1f5a38a8a236cba0ea",
+  "base_reason": "Fresh fetched origin/main; exact source objects equal canonical1033 validated checkpoint. Uses existing independently proved native SU5 realification/Spin lift, Pati-Salam product lift, and separate corrected hypercharge candidate.",
+  "branch": "codex/gut-standard-model-spin-diagram-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/gut-standard-model-spin-diagram-2026-10-25",
+  "scope": [
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "META/gut-standard-model-spin-diagram-2026-10-25"
+  ],
+  "baseline_lean_count": 2435,
+  "baseline_sha256": "84ebbdc7f495eecf345e348b3370ed1bcc169a1d9627795ba5233c8427340b79",
+  "managed_creation_requests": 0,
+  "creation": "One ordinary isolated Git worktree after fresh live seats/registry and exact path/branch checks; no other checkout modified.",
+  "private_cache": {
+    "seed": "/home/mischa/projects/PhysProof/.lake",
+    "distinct_inode_verified": true,
+    "not_symlink": true
+  },
+  "cpu_affinity": [
+    16,
+    17
+  ],
+  "planned_result": "Actual corrected Standard Model GUT square, with explicit quaternion/complex coordinate intertwiner and pointed covering uniqueness, or a precisely retained construction boundary.",
+  "limits": [
+    "Original inclSM_PS, inclSU5_Spin10, inclPS_Spin10 and Baez-Huerta axiom remain unchanged.",
+    "No assumption that original incompatible maps commute.",
+    "Private incremental targeted validation; root separately owns canonical lifecycle."
+  ]
+}

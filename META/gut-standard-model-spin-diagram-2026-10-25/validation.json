@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "investigation": "gut-standard-model-spin-diagram-2026-10-25",
+  "author": "Codex GUT common action worker",
+  "session_id": 1024,
+  "created_at": "2026-10-26T00:09:42.883114+00:00",
+  "base": "1802cca0208890c4ad582a1f5a38a8a236cba0ea",
+  "branch": "codex/gut-standard-model-spin-diagram-2026-10-25",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/gut-standard-model-spin-diagram-2026-10-25",
+  "sources": [
+    {
+      "path": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "lines": 372,
+      "sha256": "1d371ff198c1a616621062e07ef04aa73444b83f6ebdebc81c031fff63f38748"
+    }
+  ],
+  "preservation": {
+    "existing_tracked_lean_files": 2435,
+    "existing_configs": 4,
+    "changed": [],
+    "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/baseline.json",
+    "baseline_sha256": "84ebbdc7f495eecf345e348b3370ed1bcc169a1d9627795ba5233c8427340b79",
+    "tracked_baseline_gzip": "META/gut-standard-model-spin-diagram-2026-10-25/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "1402b0f6ed812263c587e9e00b1e0c4f5cc4183e73fe227de9d3a97fad4fd381",
+    "exact_base_git_blob_comparisons": 2439,
+    "config_sha256": {
+      "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+      "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    }
+  },
+  "validation": {
+    "command": [
+      "taskset",
+      "-c",
+      "16,17",
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+    ],
+    "final_attempt": {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 0,
+      "seconds": 26.254361867904663,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "1d371ff198c1a616621062e07ef04aa73444b83f6ebdebc81c031fff63f38748",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-09.log",
+      "raw_sha256": "82af173f79e2762f38e285277f8ef50a3bca8c12834d0a5bad2b3112a79a545a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch"
+    },
+    "reported_jobs": 8323,
+    "guard_names": [
+      "coordinateChange",
+      "inverseCoordinateChange",
+      "coordinateChange_apply",
+      "inverseCoordinateChange_apply",
+      "inverse_coordinateChange",
+      "coordinateChange_inverse",
+      "weakCoordinates",
+      "color_matrix",
+      "color_action",
+      "weak_action",
+      "colorPart",
+      "weakPart",
+      "realCoordinates_three",
+      "realCoordinates_five",
+      "coordinateChange_split",
+      "su5_color_action",
+      "su5_weak_action",
+      "corrected_vector_action",
+      "corrected_projection",
+      "continuous_hypercharge_power",
+      "continuous_inclSM",
+      "continuous_betaPlus",
+      "standardModel_connected",
+      "su5Spin10",
+      "continuous_su5Spin10",
+      "su5Spin10_injective",
+      "corrected_spin_square",
+      "corrected_quotient_square",
+      "old_mismatch_survives",
+      "standard_kernel_control",
+      "coordinate_sign_control",
+      "su5_sign_not_in_range"
+    ],
+    "guard_count": 32,
+    "printed_axiom_closures": {
+      "PhysProof.GUTStandardModelSpinDiagram.color_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.weak_action": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.corrected_projection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.continuous_betaPlus": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.standardModel_connected": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.su5Spin10_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.corrected_spin_square": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.old_mismatch_survives": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.standard_kernel_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.GUTStandardModelSpinDiagram.su5_sign_not_in_range": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "leaf_warnings": [],
+    "inherited_warning_count": 631,
+    "inherited_admission_diagnostics": 2,
+    "inherited_PANIC_occurrences": 5,
+    "scans_path": "META/gut-standard-model-spin-diagram-2026-10-25/scans.json",
+    "scans_sha256": "a710b7b0a507d611401b32866aaff416f825e2e656460971f7fc45407a2308e8"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 36.26398420333862,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "93359f0ff926c608ae0abc28145bb3c52d4fdd6fc50de8ebd9ad3c98a151ad64",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-01.log",
+      "raw_sha256": "097ac4c3a577ef2704189a0b74438872b924df227ec1830d44f5914fd0a65967",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-01.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-01.lean.gz",
+          "sha256": "b8513d257c47bf8b5d7a2823385d94963113c0f5d9ac4cc1df948938a6bf8d00",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-01.lean",
+          "original_sha256": "93359f0ff926c608ae0abc28145bb3c52d4fdd6fc50de8ebd9ad3c98a151ad64"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-01.log.gz",
+          "sha256": "14c2448a5f24e2fcff86831b2b47d786074b644003db2920fdc011137c78fac5",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-01.log",
+          "original_sha256": "097ac4c3a577ef2704189a0b74438872b924df227ec1830d44f5914fd0a65967"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-01.json.gz",
+          "sha256": "1b2f72c6b795bef0e62e88c9c694b928ee7e4dbeeb96d4f8a063c2fc9e27f77f",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-01.json",
+          "original_sha256": "59331749a11d4e96ad9d4c06cf4ec66adc6be317479a12b13026ed941e08e7e2"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 39.17762851715088,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "241bdfd60a31183870732631ceedc917880c080edb0310dbff6eb84210c57fba",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-02.log",
+      "raw_sha256": "aaa3d71bcf5f1fe844f58e23aab9e228a2a6e0c5531fdeedc42efa23e23e2240",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-02.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-02.lean.gz",
+          "sha256": "792c093d436060e312b87df8084350a6fed87fc81831922b384f7ff1b021b453",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-02.lean",
+          "original_sha256": "241bdfd60a31183870732631ceedc917880c080edb0310dbff6eb84210c57fba"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-02.log.gz",
+          "sha256": "c6da15c46106db0918686f6db15d73a8f2e74e6787c6ceb54f450afcc962c213",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-02.log",
+          "original_sha256": "aaa3d71bcf5f1fe844f58e23aab9e228a2a6e0c5531fdeedc42efa23e23e2240"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-02.json.gz",
+          "sha256": "ddc32a8a792ec3d4dfc44a5fb77ee5c4aa227e75951da8ab3ab629d6e7d8b7b8",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-02.json",
+          "original_sha256": "9b9fc2f1ee60dca1ab8e0697dbf9fb0939099f1851b5a533062ff7d9450cc7c5"
+        }
+      }
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 17.177465438842773,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "b8ccd1cdfb2017d2c91b9fbbb3cf49c8dfdaf2307c33cc699485d66ffcc22ed4",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-03.log",
+      "raw_sha256": "99780da39fa7719df60e891b591d30d7fe6f6cc457027165b59eb89b76e7311c",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-03.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-03.lean.gz",
+          "sha256": "d67b24a70b2012fb0eb253803e75297020936b738da3dd699480385fa3ec0881",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-03.lean",
+          "original_sha256": "b8ccd1cdfb2017d2c91b9fbbb3cf49c8dfdaf2307c33cc699485d66ffcc22ed4"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-03.log.gz",
+          "sha256": "8af6a605eb1ba201dafca80136e41929d866410f9c9a5e47232bea73feb387d0",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-03.log",
+          "original_sha256": "99780da39fa7719df60e891b591d30d7fe6f6cc457027165b59eb89b76e7311c"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-03.json.gz",
+          "sha256": "b352955332045da1c60faab1f2461f144169ef9c1288d3794d05ec3c446c7504",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-03.json",
+          "original_sha256": "3eed3a9e59c14ab5185eece2abacb6b0c5f94cd366d111fc62639e9ced5937f0"
+        }
+      }
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 29.795125007629395,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "ae04b3b8074d22d3b2685a06ac2a86574c72f1eea8858ec876dd4aee82885528",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-04.log",
+      "raw_sha256": "1f51394bb254ca4ac50b5ee7ded2bf56529941fd4e188f8c14de631136b9d5ad",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-04.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-04.lean.gz",
+          "sha256": "c2a43a6d4c1c172721a4481e18b75df943d9ebec0720f9ff60de3c6061837792",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-04.lean",
+          "original_sha256": "ae04b3b8074d22d3b2685a06ac2a86574c72f1eea8858ec876dd4aee82885528"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-04.log.gz",
+          "sha256": "2c5a770022d5d868a6447446fcdb0e72392a7202a45a64dfffe9b70e198ad41c",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-04.log",
+          "original_sha256": "1f51394bb254ca4ac50b5ee7ded2bf56529941fd4e188f8c14de631136b9d5ad"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-04.json.gz",
+          "sha256": "caf01a1ec33d41fb12ba0018fbe84c060f750fd532c973ff95565f0ac90da07e",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-04.json",
+          "original_sha256": "11f398d8c8b96ebb1ec184a2fe4aa8cd025390bd180c3bec86fa86918c3ba1ec"
+        }
+      }
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 21.181199312210083,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "40139c29d92066e587ffb2dfb3e62c9a80a01165025903b45a6362392ba7b14f",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-05.log",
+      "raw_sha256": "923ab7523b3d5f9f76d83167bb8df7b8068d54b996ec4b3a85bf7943a4761469",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-05.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-05.lean.gz",
+          "sha256": "49b2e0e1c4b0c066322e2fb694eee563b47f8386d2bc1f6c760d9a5a43fc4e16",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-05.lean",
+          "original_sha256": "40139c29d92066e587ffb2dfb3e62c9a80a01165025903b45a6362392ba7b14f"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-05.log.gz",
+          "sha256": "e5e591d9cf216960cb06d915d79145e92ab165d0d6d10d8e6ebdfcd887ce4608",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-05.log",
+          "original_sha256": "923ab7523b3d5f9f76d83167bb8df7b8068d54b996ec4b3a85bf7943a4761469"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-05.json.gz",
+          "sha256": "b3c53f161ae4af5a4430b29c5734737b62b358cd0183658857a5c982503762ee",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-05.json",
+          "original_sha256": "eaa946d32385a9b482cbf48fb206b165fbe186527deff91830e1c9cab915ee39"
+        }
+      }
+    },
+    {
+      "attempt": 6,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 20.71353816986084,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "c4badb5cdbc57a2aa7df410932a139c49594499a62ae08dd9fdf7c0bc4ceabe1",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-06.log",
+      "raw_sha256": "5f43d010560c24fb7e317fa7e3b328e35d8ae3c2017df529c727169a2e3e243a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-06.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-06.lean.gz",
+          "sha256": "c5d903955b18848239f41f94074469ab1b58838ac77070d34350f67f25d3e3eb",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-06.lean",
+          "original_sha256": "c4badb5cdbc57a2aa7df410932a139c49594499a62ae08dd9fdf7c0bc4ceabe1"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-06.log.gz",
+          "sha256": "f21ae619f95189dc733b0b2e5f7ac7458060f2cbbd8d99a9e10d63c507772c6a",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-06.log",
+          "original_sha256": "5f43d010560c24fb7e317fa7e3b328e35d8ae3c2017df529c727169a2e3e243a"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-06.json.gz",
+          "sha256": "ed968b9151f5b68da51cd7348bb3bc2c7820c06b9c34a9335ae36fff02173e3a",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-06.json",
+          "original_sha256": "b55956a39ebc0eef111d235653619d651bce4a9059752ae25611845cee55c4c6"
+        }
+      }
+    },
+    {
+      "attempt": 7,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 20.963502645492554,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "757667f587e303dc9757aa8351bcd1c22d75486114028c5ed2e5ecdc1183c866",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-07.log",
+      "raw_sha256": "c0aeffed2c9b21985dc77c60267b50d2add10a71a4542aa0db2027af9586386c",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-07.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-07.lean.gz",
+          "sha256": "78602f5740fc44bea90fc72a54d93966980f187e7021465af81223ea9c651505",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-07.lean",
+          "original_sha256": "757667f587e303dc9757aa8351bcd1c22d75486114028c5ed2e5ecdc1183c866"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-07.log.gz",
+          "sha256": "ce481aa96475ec97ffd27b039f694ff6fe5a7389c18683321375d0e82fd1b537",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-07.log",
+          "original_sha256": "c0aeffed2c9b21985dc77c60267b50d2add10a71a4542aa0db2027af9586386c"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-07.json.gz",
+          "sha256": "5235e0f7ae0d643b9b6f60b6e7849011b78ad768a5abdcaf975d528ab907bf37",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-07.json",
+          "original_sha256": "f1c10716ce944f7d33969bccb332e374de1f0a1613978a7886095049bc10618e"
+        }
+      }
+    },
+    {
+      "attempt": 8,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 1,
+      "seconds": 38.35600161552429,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "2751df21c53d56b9ba5d8bab61a3625073a050311d9b18c2beaa00ad920b4c28",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-08.log",
+      "raw_sha256": "e32dc5edbecc315e6330d7f61f358e8fb0eef3faed66c63f4bd69d9888c68b0a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-08.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-08.lean.gz",
+          "sha256": "6390afcabdafcae85abd153d78bc0fa3dacc53f115c70f69f97a319070bf6d90",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-08.lean",
+          "original_sha256": "2751df21c53d56b9ba5d8bab61a3625073a050311d9b18c2beaa00ad920b4c28"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-08.log.gz",
+          "sha256": "df1ff12d611cbabc21b976c5cba5b80e88ba9c4ca873dea3f31b9c5e7b3560ec",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-08.log",
+          "original_sha256": "e32dc5edbecc315e6330d7f61f358e8fb0eef3faed66c63f4bd69d9888c68b0a"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-08.json.gz",
+          "sha256": "bf0cacb75a2f15fad688c168e593c9d8f0a8be4d803c727103f0205a6e941647",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-08.json",
+          "original_sha256": "9f295252f82419fa6089b12708b440e8cfa2c0180fc73e97879466bce516b318"
+        }
+      }
+    },
+    {
+      "attempt": 9,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram"
+      ],
+      "exit_code": 0,
+      "seconds": 26.254361867904663,
+      "source": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "source_sha256": "1d371ff198c1a616621062e07ef04aa73444b83f6ebdebc81c031fff63f38748",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-09.log",
+      "raw_sha256": "82af173f79e2762f38e285277f8ef50a3bca8c12834d0a5bad2b3112a79a545a",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-09.lean",
+      "retained": {
+        "source": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-09.lean.gz",
+          "sha256": "28cbb41dc12932c1fed069d85602d7795ef7695fef137aa627ae784fbfbb98ff",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-09.lean",
+          "original_sha256": "1d371ff198c1a616621062e07ef04aa73444b83f6ebdebc81c031fff63f38748"
+        },
+        "raw": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-09.log.gz",
+          "sha256": "917f9ab4c42c971ca51bc4afbdb02f0b32ef4d40f37d2520d53e99b0ba6f06b9",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-09.log",
+          "original_sha256": "82af173f79e2762f38e285277f8ef50a3bca8c12834d0a5bad2b3112a79a545a"
+        },
+        "receipt": {
+          "path": "META/gut-standard-model-spin-diagram-2026-10-25/attempts/build-09.json.gz",
+          "sha256": "60728f32c8c308a871866f9b8e3f293b4ee3eb8669da5bac03881f2e0d30a42a",
+          "original_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/gut-spin-diagram/build-09.json",
+          "original_sha256": "806b328cfb3ad229ebf5913f4539aaad97d60394ba94e710125ccf83c0ea5493"
+        }
+      }
+    }
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GUT common action worker",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "PHYSPROOF_SESSION_ID": "1024",
+    "PHYSPROOF_INVESTIGATION_ID": "gut-standard-model-spin-diagram-2026-10-25",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "cpu_affinity": [
+      16,
+      17
+    ],
+    "dependency_repositories": {
+      "quantumInfo": {
+        "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "clean": true
+      },
+      "mathlib": {
+        "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "clean": true
+      },
+      "plausible": {
+        "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "clean": true
+      },
+      "LeanSearchClient": {
+        "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "clean": true
+      },
+      "importGraph": {
+        "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "clean": true
+      },
+      "proofwidgets": {
+        "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "clean": true
+      },
+      "aesop": {
+        "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "clean": true
+      },
+      "Qq": {
+        "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "clean": true
+      },
+      "batteries": {
+        "head": "bf597c77bf9b8e66720d724928207f5911533113",
+        "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+        "clean": true
+      },
+      "Cli": {
+        "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "clean": true
+      }
+    },
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "resource_note": "Hard CPU affinity before wrapper launch; LEAN_NUM_THREADS alone is not an internal-thread cap. Final source has no resource or trust settings."
+  },
+  "input_sha256": {
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean": "1d371ff198c1a616621062e07ef04aa73444b83f6ebdebc81c031fff63f38748",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean": "8891e0d722f3385caef537e3ba9b26fada78a9da6a783166b604bd8e8353ea4c",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean": "356a36e2c9e308d4d7cef88dd63af91427b5d351dd38de599a17151d0825059e",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean": "0ff87ff9670cf95b65d6c294400fc6bfea1e90261d31c2ed39cabbb6a64b822f",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean": "cf9f39502ac454ba9a4260be09569b9232ff95125ca5bfa15f896785d8655e85",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean": "b3df9f7fc5199b5ff712c0988f510d37ca0207786e541af65e8dc12a39a10bf6",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean": "054f578645a6b0f0a199b182056a610f69f38395b0ae97d4b56669eeadae333c",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean": "1c2433d5b3efba3e830e0348290f10dbecbf3ba5d1a296665c958bf5c8d11912",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean": "804cacbc358d517fe9eff02fafcd5d58611b8caee70fb6a18129eb61fae00bd2",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean": "03905d5270dfe2e88c4ee467a737a8b28adf2e7271dae5ca67db767481cdf3f4",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryBlock.lean": "2a75e5d0dd98ae4e1ecf89f08e4f04977a463bda9249a57673b1bd7ef928485a",
+    "PhysProof/Topology/TwoChartSimplyConnected.lean": "a9182a6c2ad51fe2865cbae5caa1eb0fccfc9e35806895d25037dcf2de063191",
+    "PhysProof/Topology/PresentationVanKampen.lean": "4ea6f1279e6574580862e491ec6b9e1857c5c7f43787ecba6f26abd44630fc74",
+    "PhysProof/Topology/SphereCover.lean": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean": "30cd065bf87c79643473eff54af9cdaf0d5a2a0f0160c0910ed51d5df0733309",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean": "2b58162e8e07af6b981611819ebc1c37e7a4f633470be52223e09b801d84e624",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean": "f600298f899b4b2d58ed5b2ee47e4f2f0d963400ef2fe8ad6c45b9f155709a9a",
+    "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean": "187a976d250caa4d6d0b755722ad8381fd530b94a5117373571b041fb478db6e",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean": "8f847496aefdfd38507a8c7438479159fc7efead3471d8c7c26ff0ac09b2cc4c",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean": "f02a0cdf61a4dd07f97ba84dec20d25bcd2f52ef9247cff91d93633233d8d6d5",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean": "076a4fcdc3c9df17dce6238917c63da39f3819175c0581f555e732ecb75d543a",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean": "5836853b0eb3a8d633d2c426178fc9459db12b5bdf8fb8614a659b12f6204d51",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7",
+    "PhysProof/Geometry/FiberBundle/Connection.lean": "c5db403aff6a9b31f7a82ce04a37f1263e91db36ff492d098f2d0c02a7b38763",
+    "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean": "f23e8162b1fff57bf520e66b329e3e232f509ff0c8407b50b86e6ff834c35ddd",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryNormalReduction.lean": "8df6f7566dfdc34b31a9f73e93bfa5fccc27e6f785c64d6085637702fac75e85",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean": "b6eee57d1bc04c7c9e3d6c3348e824a199c3a6e10a329983d2e12d20ac070f69",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean": "819d38f252e68a27ae600877e70d022f33e8eb2cfc325b0277e5ed8cc9eccf18",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean": "dc1c1b9fb55ff89f1b4168ebcace7259914a474750643b97024975d4be92b1f6",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean": "a503a2a0e859691563227c31fdcc622f038c215bbba462dca7dc821caaabb68e",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean": "c927cd22866dd0a5e24944cbcbfbf62ac2518de2afa63d714748c72fac8b146a",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalStabilizer.lean": "28aa34a1a57117bfc07250e041b0ecbc22d112fffacab167485bb5711fc6711b",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalCentralizer.lean": "f3140a5b9ca808309297055438b2b526cfcaeaddf72ae3edb0b222b35381bec9",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalCenter.lean": "c05dfdc1d88f92c97a85fb3536cda1c468bdbd1908af02252a12e1f7a4c2ca6a",
+    "PhysProof/Algebra/LieGroup/SU2Sphere.lean": "27788bdf84c6846935e5a5a223ea15fa629ae61f7ec546fdcb7b2206a01798da",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean": "5d723eb5ee8a89c6f871ffcc83cccdc6c6cf610eac8e14b2912e6446d54ab94a",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean": "56da0e0835fe7666c4892f7cf4be0845da4fa61d3a495494b59922d3add1829a",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean": "531c7c44e44982ebd9e79d5eb89e843acd42a0b65cb314ed986732b85d90b67a",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean": "d6f2d4c789c2a52bfed2e14d733b1b9fb769eb56311be36c2d88d7b34259278a",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean": "e8c0120ec40dcb53e92fc74f86cd4aff6ce04a2275c8d29ccd3c3bd734fde1c3",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+    "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean": "602bfe8c2504abfdfa32bc6564dab7e0d795b805d22c4368e6807369f7c3ebc3",
+    "PhysProof/Physics/GUT/GeorgiGlashow.lean": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+    "PhysProof/Physics/GUT/StandardModelGroup.lean": "cc6f4835b129c0460ddefc2798025c976dda2c982b14ffbbffc6be331a12b724",
+    "PhysProof/Algebra/LieGroup/Representations.lean": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95",
+    "PhysProof/Physics/GUT/PatiSalam.lean": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+    ".lake/packages/mathlib/Mathlib/Topology/Homotopy/Lifting.lean": "e47671e27a60b6e7f3699df8b2ba1a3c40bc2c939971e972c8d6acb7bfc73291",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean": "ed9df039c5103a43bfe4c76d2c28bf8a4f1e77a99afaffa1562cc53729184b21",
+    ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean": "2dfa0f0caf069942164b713d331f2350f12fa3e1691ef2145726ff72d6c324bd",
+    ".lake/packages/mathlib/Mathlib/Logic/Equiv/Fin/Basic.lean": "7d0c67b09cf410ce56f3b7cc564709b6775f0cab12c68f6e3719c81f6bcca0e2",
+    ".lake/packages/mathlib/Mathlib/Topology/Instances/Matrix.lean": "3c9eeb1fb486760a99aae00b506002fc201623840a299c4e2b52d479f31c6dbc"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.olean": "14d33ce57c289608a2bac2d0ec9b53bf58f3beff8d9e55fda5beae0c02cc8ed8",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.ilean": "bfecaadb6a57740b2b966a6e281a3c9ad5f6a71e14b3adf7cc52638e2e48e56d",
+    ".lake/build/ir/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.c": "5d8d561d896133879665ed151968521fe8683ce974b7063d8db9836ec9c37fcd",
+    ".lake/build/ir/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.setup.json": "b5a24d2732a77cd8e4b3179f83b89d4618e1c04dc0aa375ef982d7de6577166f",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.olean": "13fc1da280f05d29bac79c2c33ca5e42facd0a83ba1aa2c7a07999b58cf64b6c",
+    ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.ilean": "52071ffd993dedb7d051b30a4a8d532274e3fd375de9e8122fb47828107e6bb1",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.c": "6ebcc05b8fda5e76f8f6ac0e2857df93bce4fe002839f9b46f8062f669cb1258",
+    ".lake/build/ir/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.setup.json": "dbad4a6057096967068f1c53f1fa160ad0e07c3ab5322c0ed9bf39fe87eb494f",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/PatiSalamSpin10Construction.olean": "c937f2d477c4cb43857647fb6fdffed7da9c74e64d09355e7b8f5ad655092623",
+    ".lake/build/lib/lean/PhysProof/Physics/GUT/PatiSalamSpin10Construction.ilean": "0c3a68c4c7022b79fbe3c4196d48eefb4ca70db7d88af66e8b354882ae77402a",
+    ".lake/build/ir/PhysProof/Physics/GUT/PatiSalamSpin10Construction.c": "e474d7a694aa6bbf269cc79e75b23a900836952c6168bbf730b3f431b6887b23",
+    ".lake/build/ir/PhysProof/Physics/GUT/PatiSalamSpin10Construction.setup.json": "44c1e4af2413249b6918bd7747015f705a46c98b8ed8219c0f9ad09f8e105dba"
+  },
+  "document_sha256": {
+    "META/gut-standard-model-spin-diagram-2026-10-25/setup.json": "70865b71bd25e8fdcd8210d7fbe2c8a0e389f115eb2ba2d609195b53b8efb2fc",
+    "META/gut-standard-model-spin-diagram-2026-10-25/report.md": "ccbe7c0c1c5ad88e893a5f92f838edb186a65b093080f4405423f6187af8f359",
+    "META/gut-standard-model-spin-diagram-2026-10-25/outcome.json": "6c389ac6fad4848da53d031ca0ba76c4912efeee2f6d998edeb10908d4ceaf50",
+    "META/gut-standard-model-spin-diagram-2026-10-25/scans.json": "a710b7b0a507d611401b32866aaff416f825e2e656460971f7fc45407a2308e8",
+    "META/gut-standard-model-spin-diagram-2026-10-25/diagnostics.json": "54c0819ef3e9a5740bb50fdfde745340b1c330cc0c17ff991ccebca88c8bd781"
+  },
+  "scope_limits": [
+    "Separate corrected hypercharge candidate and faithful changed-coordinate SU5 lift inside actual Spin10.",
+    "Original incompatible maps and original axiom-bearing source files unchanged.",
+    "No original axiom retirement, fermion representation or public migration.",
+    "Private incremental wrapper build with strict named closures, not independent clean kernel replay.",
+    "Root separately owns canonical integration/lifecycle/publication."
+  ]
+}

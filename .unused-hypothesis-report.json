@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T22:07:07.066918+00:00",
+  "generated": "2026-10-25T23:40:42.361838+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -104,6 +104,18 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by      rw [\u2190 h\u0398_intertwines a w hw]      exact \u0398.antiunitary v (qft.poincareRep (a, 1) w)"
+    },
+    {
+      "name": "decomposition_unique",
+      "file": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+      "line": 182,
+      "unused": [
+        "hx"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   change dagger s = s at hs   change dagger k = -k at hk   subst x   constructor   \u00b7 dsimp [symmetricPart]     rw [dagger_add, hs, hk]     module   \u00b7 dsimp ["
     },
     {
       "name": "eigenvalues\u2080_of_eq_real_smul",
@@ -862,6 +874,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply resolventSet_mem_of_dist_lt A (\u2191s : \u2102) hs_res (\u2191s' : \u2102)         have hdist : \u2016(\u2191s' : \u2102) - (\u2191s : \u2102)\u2016 = |s' - s| := by     rw [\u2190 Complex.ofReal_sub]; e"
+    },
+    {
+      "name": "distance_le_translation",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "line": 33,
+      "unused": [
+        "hL",
+        "hd"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h := hsep _ (centers_mem g L).1 _ (centers_mem g L).2   rw [pointAction_square] at h   have hsq : lorentzInner (0 - (Pi.single 1 L : MinkowskiSpace)) "
     },
     {
       "name": "dynkinType_rank_dim_classifies",
@@ -2156,6 +2181,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   convert paddingTrace bound certificate using 1   omega  example : Trace machine.step 15 (initList machine (inputBits (3, [false, true])))     (haltList mac"
+    },
+    {
+      "name": "box_pair_lower",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "line": 46,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [translatedBox_image] at hy   obtain \u27e8z, hz, rfl\u27e9 := hy   have hx0 := abs_lt.mp (hx 0)   have hx1 := abs_lt.mp (hx 1)   have hz0 := abs_lt.mp (hz 0)   h"
     },
     {
       "name": "bracket_extraction",
@@ -5434,6 +5471,18 @@
       "proof_preview": "by   rw [Finset.eq_empty_iff_forall_notMem]   intro q hq   obtain \u27e8\u27e8x, \u27e8\u27e8\u03bc, \u03bd\u27e9, h\u03bc\u03bd\u27e9\u27e9, _\u27e9 := (mem_torusPlaquettes q).mp hq   have hmn : \u03bc.val < \u03bd.val := h\u03bc\u03bd   h"
     },
     {
+      "name": "translatedBox_time_collar",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "line": 54,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [timeElement, translation_region, translatedBox_image]   rintro _ \u27e8_, \u27e8y, hy, rfl\u27e9, rfl\u27e9 x hx   have hx0 := abs_lt.mp (hx 0)   have hx1 := abs_lt.mp (hx"
+    },
+    {
       "name": "transport_const_eq_exp",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "line": 1702,
@@ -5663,10 +5712,10 @@
     }
   ],
   "stats": {
-    "total_findings": 459,
+    "total_findings": 463,
     "findings_with_3plus": 22,
-    "high_confidence": 15,
-    "low_confidence": 444,
+    "high_confidence": 16,
+    "low_confidence": 447,
     "high_confidence_3plus": 3
   }
 }
