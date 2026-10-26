@@ -28,7 +28,7 @@ export const MAGIC = 'PATL';
 export const VERSION = 2;
 export const SUPPORTED_VERSIONS = [1, 2];
 export const ENCODING = { RAW: 0, ROW_BYTE_PLANE: 1 };
-export const ROW_BYTE_PLANE_SECTIONS = ['EOFF', 'NAME', 'POLR', 'SOFF', 'STRO'];
+export const ROW_BYTE_PLANE_SECTIONS = ['BRTH', 'CLUS', 'EOFF', 'ETGT', 'FANI', 'FANO', 'LINE', 'LOC', 'MODL', 'NAME', 'POLR', 'PROV', 'SOFF', 'STGT', 'STRO'];
 export const HEADER_LEN = 16;
 export const TABLE_ROW = 24;
 
