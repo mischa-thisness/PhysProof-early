@@ -1,0 +1,42 @@
+{
+  "attempt": 9,
+  "task": "finite-quantum-povm-decoding-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-finite-quantum-povm-decoding-2026-10-26",
+  "head": "5b4e76951803adbfb5f0f5ba2aea2185ad763c1c",
+  "tracked_files_dirty": [
+    " M .module-header-report.json",
+    " M .name-claim-report.json",
+    " M PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean"
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "10,11",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "finite-quantum-povm-decoding-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "seconds": 9.12,
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+  "source_sha256": "3d32e7009bc87b55ca595cc2358b69b6781266f24b545c58074001b6343cc96f",
+  "log_sha256": "36bc3d708db4ca1cbcd4a5088a110060dd229d4083c3a73815f7c457fead613e",
+  "source_unchanged_during_build": true,
+  "fresh": true,
+  "removed_module_outputs": [
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.olean",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.ilean",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.olean.hash",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.ilean.hash",
+    ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.trace",
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.setup.json",
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.c",
+    ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.c.hash"
+  ]
+}
