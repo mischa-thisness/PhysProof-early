@@ -1,0 +1,141 @@
+import PhysProof.Algebra.LieGroup.EuclideanSpinConnected
+import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+
+/-!
+# Concrete complex spinors for the actual Euclidean Spin(10)
+
+Signed bit flips give ten Clifford generators on a 32-dimensional complex space.
+Parity will distinguish the two chiral summands. Anomaly cancellation and
+irreducibility are separate obligations.
+-/
+
+namespace PhysProof.EuclideanSpin10Spinor
+
+abbrev BasisIndex := Fin 5 → Bool
+abbrev DiracSpace := BasisIndex → ℂ
+
+def site (i : Fin 10) : Fin 5 := ⟨i.val / 2, by omega⟩
+
+def flip (i : Fin 10) (s : BasisIndex) : BasisIndex :=
+  Function.update s (site i) (!(s (site i)))
+
+def rawPhase (i : Fin 10) (s : BasisIndex) : GaussianInt :=
+  (-1) ^ (∑ j : Fin 5, if j < site i ∧ s j = true then 1 else 0) *
+    if i.val % 2 = 0 then 1 else if s (site i) then ⟨0, 1⟩ else ⟨0, -1⟩
+
+theorem flip_square (i : Fin 10) (s : BasisIndex) : flip i (flip i s) = s := by
+  funext j
+  by_cases h : j = site i <;> simp [flip, h]
+
+theorem flip_commute (i j : Fin 10) (s : BasisIndex) :
+    flip j (flip i s) = flip i (flip j s) := by
+  funext k
+  by_cases hi : k = site i <;> by_cases hj : k = site j <;>
+    simp_all [flip, Function.update_apply]
+
+theorem rawPhase_square : ∀ (i : Fin 10) (s : BasisIndex),
+    rawPhase i s * rawPhase i (flip i s) = 1 := by
+  decide
+
+theorem rawPhase_anticommute : ∀ (i j : Fin 10), i ≠ j → ∀ s : BasisIndex,
+    rawPhase i s * rawPhase j (flip i s) +
+      rawPhase j s * rawPhase i (flip j s) = 0 := by
+  decide
+
+noncomputable section
+
+def gamma (i : Fin 10) : Module.End ℂ DiracSpace where
+  toFun v s := (rawPhase i s : ℂ) * v (flip i s)
+  map_add' v w := by ext s; simp [mul_add]
+  map_smul' c v := by ext s; simp [mul_left_comm]
+
+theorem gamma_square (i : Fin 10) : gamma i * gamma i = 1 := by
+  apply LinearMap.ext
+  intro v
+  funext s
+  change (rawPhase i s : ℂ) * ((rawPhase i (flip i s) : ℂ) * v (flip i (flip i s))) = v s
+  rw [flip_square, ← mul_assoc, ← map_mul GaussianInt.toComplex, rawPhase_square]
+  simp
+
+theorem gamma_anticommute (i j : Fin 10) (hij : i ≠ j) :
+    gamma i * gamma j + gamma j * gamma i = 0 := by
+  apply LinearMap.ext
+  intro v
+  funext s
+  change (rawPhase i s : ℂ) * ((rawPhase j (flip i s) : ℂ) * v (flip j (flip i s))) +
+    (rawPhase j s : ℂ) * ((rawPhase i (flip j s) : ℂ) * v (flip i (flip j s))) = 0
+  rw [flip_commute, ← mul_assoc, ← mul_assoc, ← add_mul,
+    ← map_mul GaussianInt.toComplex, ← map_mul GaussianInt.toComplex,
+    ← map_add GaussianInt.toComplex, rawPhase_anticommute i j hij]
+  simp
+
+/-- The ten generators extend linearly to all actual Euclidean vectors. -/
+def vector : (Fin 10 → ℝ) →ₗ[ℝ] Module.End ℂ DiracSpace :=
+  (Pi.basisFun ℝ (Fin 10)).constr ℝ gamma
+
+@[simp] theorem vector_basis (i : Fin 10) :
+    vector ((Pi.basisFun ℝ (Fin 10)) i) = gamma i := by
+  exact (Pi.basisFun ℝ (Fin 10)).constr_basis ℝ gamma i
+
+theorem vector_square : ∀ v : Fin 10 → ℝ,
+    vector v * vector v = algebraMap ℝ _ (EuclideanSpin.quadraticForm 10 v) := by
+  have h2 : IsUnit (2 : Module.End ℂ DiracSpace) := by
+    simpa using (isUnit_iff_ne_zero.mpr (by norm_num : (2 : ℝ) ≠ 0)).map
+      (algebraMap ℝ (Module.End ℂ DiracSpace))
+  apply (CliffordAlgebra.forall_mul_self_eq_iff
+    (Q := EuclideanSpin.quadraticForm 10) h2 vector).mpr
+  apply (Pi.basisFun ℝ (Fin 10)).ext
+  intro i
+  apply (Pi.basisFun ℝ (Fin 10)).ext
+  intro j
+  change vector ((Pi.basisFun ℝ (Fin 10)) i) *
+      vector ((Pi.basisFun ℝ (Fin 10)) j) +
+    vector ((Pi.basisFun ℝ (Fin 10)) j) *
+      vector ((Pi.basisFun ℝ (Fin 10)) i) =
+    algebraMap ℝ _ (QuadraticMap.polar (EuclideanSpin.quadraticForm 10)
+      ((Pi.basisFun ℝ (Fin 10)) i) ((Pi.basisFun ℝ (Fin 10)) j))
+  rw [vector_basis, vector_basis]
+  change gamma i * gamma j + gamma j * gamma i =
+    algebraMap ℝ _ (QuadraticMap.polar (EuclideanSpin.quadraticForm 10)
+      (EuclideanSpin.axis i) (EuclideanSpin.axis j))
+  by_cases hij : i = j
+  · subst j
+    rw [gamma_square, QuadraticMap.polar_self, EuclideanSpin.quadraticForm_axis]
+    simp
+  · rw [gamma_anticommute i j hij, (EuclideanSpin.axes_orthogonal i j hij).polar_eq_zero]
+    simp
+
+/-- A genuine real Clifford algebra action on a complex 32-dimensional space. -/
+def cliffordRep : EuclideanSpin.Clifford 10 →ₐ[ℝ] Module.End ℂ DiracSpace :=
+  CliffordAlgebra.lift (EuclideanSpin.quadraticForm 10) ⟨vector, vector_square⟩
+
+@[simp] theorem cliffordRep_vector (v : Fin 10 → ℝ) :
+    cliffordRep (CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10) v) = vector v :=
+  CliffordAlgebra.lift_ι_apply _ _ v
+
+/-- Restriction to the actual Spin carrier gives the Dirac action. -/
+def diracRep : EuclideanSpin.Spin 10 →* Module.End ℂ DiracSpace :=
+  cliffordRep.toMonoidHom.comp (CliffordAlgebra.spinGroup
+    (EuclideanSpin.quadraticForm 10)).subtype
+
+theorem dirac_dimension : Module.finrank ℂ DiracSpace = 32 := by
+  simp [DiracSpace, BasisIndex]
+
+theorem dirac_minusOne : diracRep (EuclideanSpin.minusOne (0 : Fin 10)) = -1 := by
+  change cliffordRep (-1) = -1
+  simp
+
+#check cliffordRep
+#check diracRep
+assert_pure_kernel gamma_square
+assert_pure_kernel gamma_anticommute
+assert_pure_kernel vector_square
+assert_pure_kernel cliffordRep
+assert_pure_kernel diracRep
+assert_pure_kernel dirac_dimension
+assert_pure_kernel dirac_minusOne
+#print axioms cliffordRep
+#print axioms diracRep
+#print axioms dirac_minusOne
+end
+end PhysProof.EuclideanSpin10Spinor
