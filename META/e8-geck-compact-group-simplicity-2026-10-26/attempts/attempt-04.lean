@@ -1,0 +1,245 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.GroupTheory.Subgroup.Simple
+import Mathlib.Topology.Algebra.OpenSubgroup
+
+/-!
+# Normal subgroups of the actual compact E8 identity component
+
+The span of the actual differences x-gx is invariant under the identity component.
+Actual exponential derivatives turn it into a Lie ideal. Commutator curves and
+the earned local slice will supply the group-level openness argument.
+The original opaque E8 interfaces are unchanged.
+-/
+
+noncomputable section
+namespace PhysProof.E8GeckCompactGroupSimplicity
+open E8GeckCompactAutomorphism E8GeckCompactDerivation E8GeckCompactExponential
+open E8GeckCompactLocalSlice
+open scoped Topology
+
+abbrev Group := IdentityAut
+
+local instance : NormedAlgebra ℚ Operator := NormedAlgebra.restrictScalars ℚ ℝ _
+
+instance spaceSimple : LieAlgebra.IsSimple ℝ Space := by
+  letI : LieAlgebra.IsSimple ℝ E8GeckCompactDual.Compact := E8GeckCompactSimplicity.isSimple
+  exact inferInstanceAs (LieAlgebra.IsSimple ℝ E8GeckCompactDual.Compact)
+
+/-- The actual faithful action of the actual identity-component subgroup. -/
+def act (g : Group) : Space ≃L[ℝ] Space := equiv g.val
+
+@[simp] theorem act_one (x : Space) : act 1 x = x := rfl
+@[simp] theorem act_mul (g h : Group) (x : Space) : act (g * h) x = act g (act h x) := rfl
+@[simp] theorem act_inv_apply (g : Group) (x : Space) : act g⁻¹ (act g x) = x :=
+  (act g).symm_apply_apply x
+
+theorem act_injective : Function.Injective act := by
+  intro g h he
+  apply Subtype.ext
+  apply Subtype.ext
+  apply Units.ext
+  ext x
+  exact DFunLike.congr_fun he x
+
+/-- Earned exponentials live in the actual identity component for every real parameter. -/
+def expIdentity (x : Space) (t : ℝ) : Group :=
+  ⟨expAut (innerEquiv x) t, expAut_mem_identityComponent _ _⟩
+
+@[simp] theorem act_expIdentity (x : Space) (t : ℝ) (y : Space) :
+    act (expIdentity x t) y = expOperator (innerEquiv x) t y := rfl
+
+/-- Differences from actual subgroup elements, with no closure or density assumption. -/
+def differences (N : Subgroup Group) : Set Space :=
+  {y | ∃ g : Group, g ∈ N ∧ ∃ x : Space, y = x - act g x}
+
+def differenceSpan (N : Subgroup Group) : Submodule ℝ Space :=
+  Submodule.span ℝ (differences N)
+
+theorem difference_mem (N : Subgroup Group) (g : Group) (hg : g ∈ N) (x : Space) :
+    x - act g x ∈ differenceSpan N := Submodule.subset_span ⟨g, hg, x, rfl⟩
+
+theorem differenceSpan_invariant (N : Subgroup Group) [N.Normal] (g : Group)
+    {w : Space} (hw : w ∈ differenceSpan N) : act g w ∈ differenceSpan N := by
+  induction hw using Submodule.span_induction with
+  | mem y hy =>
+    obtain ⟨h, hh, x, rfl⟩ := hy
+    have hm := difference_mem N (g * h * g⁻¹) (Subgroup.Normal.conj_mem inferInstance h hh g)
+      (act g x)
+    simpa only [map_sub, act_mul, act_inv_apply] using hm
+  | zero => simpa only [map_zero] using (differenceSpan N).zero_mem
+  | add x y _ _ hx hy => simpa only [map_add] using (differenceSpan N).add_mem hx hy
+  | smul c x _ hx => simpa only [map_smul] using (differenceSpan N).smul_mem c hx
+
+/-- Closedness of the finite-dimensional span allows genuine exponential derivatives inside it. -/
+theorem differenceSpan_lie (N : Subgroup Group) [N.Normal] (a w : Space)
+    (hw : w ∈ differenceSpan N) : ⁅a, w⁆ ∈ differenceSpan N := by
+  have hd : HasDerivAt (fun t : ℝ => expOperator (innerEquiv a) t w) ⁅a, w⁆ 0 := by
+    simpa only [expOperator_zero, ContinuousLinearMap.one_apply, innerEquiv_apply] using
+      hasDerivAt_expOperator_apply (innerEquiv a) w 0
+  apply (differenceSpan N).closed_of_finiteDimensional.mem_of_tendsto hd.tendsto_slope_zero
+  filter_upwards [] with t
+  simp only [zero_add, expOperator_zero, ContinuousLinearMap.one_apply]
+  apply (differenceSpan N).smul_mem
+  apply (differenceSpan N).sub_mem _ hw
+  exact differenceSpan_invariant N (expIdentity a t) hw
+
+/-- Normality has now earned a genuine Lie ideal of the actual compact algebra. -/
+def differenceIdeal (N : Subgroup Group) [N.Normal] : LieIdeal ℝ Space where
+  __ := differenceSpan N
+  lie_mem {x y} hy := differenceSpan_lie N x y hy
+
+theorem differenceSpan_ne_bot (N : Subgroup Group) (hN : N ≠ ⊥) : differenceSpan N ≠ ⊥ := by
+  intro hW
+  apply hN
+  apply le_antisymm ?_ bot_le
+  intro g hg
+  rw [Subgroup.mem_bot]
+  apply act_injective
+  ext x
+  have hm := difference_mem N g hg x
+  rw [hW, Submodule.mem_bot] at hm
+  exact (sub_eq_zero.mp hm).symm
+
+/-- Every nontrivial normal subgroup supplies actual differences spanning the full algebra. -/
+theorem differences_span_top (N : Subgroup Group) [N.Normal] (hN : N ≠ ⊥) :
+    differenceSpan N = ⊤ := by
+  rcases LieAlgebra.IsSimple.eq_bot_or_eq_top (differenceIdeal N) with h | h
+  · have hz := congrArg LieSubmodule.toSubmodule h
+    exact False.elim (differenceSpan_ne_bot N hN hz)
+  · exact congrArg LieSubmodule.toSubmodule h
+
+/-- The actual faithful ambient operator homomorphism. -/
+def operator : Group →* Operator where
+  toFun g := g.val.val
+  map_one' := rfl
+  map_mul' _ _ := rfl
+
+@[simp] theorem operator_apply (g : Group) (x : Space) : operator g x = act g x := rfl
+
+theorem operator_injective : Function.Injective operator := by
+  intro g h he
+  apply act_injective
+  ext x
+  exact DFunLike.congr_fun he x
+
+theorem continuous_operator : Continuous operator :=
+  Units.continuous_val.comp (continuous_subtype_val.comp continuous_subtype_val)
+
+theorem operator_lie (g : Group) (x y : Space) :
+    operator g ⁅x, y⁆ = ⁅operator g x, operator g y⁆ := g.val.property x y
+
+/-- A genuine subgroup-valued parametrization with the full kernel derivative earns openness.
+This criterion is applied below to actual commutator products. -/
+theorem open_of_parametrization (N : Subgroup Group) (F : Operator → Group)
+    (hF0 : F 0 = 1)
+    (hF : HasStrictFDerivAt (fun T => operator (F T)) projectKernel 0)
+    (hFN : ∀ T, F T ∈ N) : IsOpen (N : Set Group) := by
+  let f : Operator → Operator := fun T => operator (F T)
+  let psi : Operator → Operator := fun T => f T * (1 + projectComplement T)
+  have hf0 : f 0 = 1 := by simp [f, hF0]
+  have hpsi0 : psi 0 = 1 := by simp [psi, hf0]
+  have hp : HasStrictFDerivAt psi
+      (ContinuousLinearEquiv.refl ℝ Operator : Operator →L[ℝ] Operator) 0 := by
+    have hq : HasStrictFDerivAt (fun T => (1 : Operator) + projectComplement T)
+        projectComplement 0 := by
+      simpa using projectComplement.hasStrictFDerivAt.const_add (1 : Operator)
+    convert hF.mul' hq using 1
+    apply ContinuousLinearMap.ext
+    intro T
+    simpa only [hF0, map_one, map_zero, add_zero, one_smul,
+      ContinuousLinearMap.add_apply, MulOpposite.op_one] using
+      (projection_sum T).symm.trans (add_comm _ _)
+  let L := hp.localInverse psi (ContinuousLinearEquiv.refl ℝ Operator) 0
+  have hL0 : L 1 = 0 := by simpa only [hpsi0] using hp.localInverse_apply_image
+  have hLc : ContinuousAt L 1 := by simpa only [hpsi0] using hp.localInverse_continuousAt
+  have hright : ∀ᶠ A in 𝓝 (1 : Operator), psi (L A) = A := by
+    simpa only [hpsi0] using hp.eventually_right_inverse
+  obtain ⟨r,hr,hrigid⟩ := complement_rigidity
+  have hsmall : ∀ᶠ A in 𝓝 (1 : Operator), ‖projectComplement (L A)‖ < r := by
+    have hc := projectComplement.continuous.continuousAt.comp hLc
+    exact hc.norm.eventually (gt_mem_nhds (by
+      simpa only [Function.comp_def, hL0, map_zero, norm_zero] using hr))
+  have hcover : ∀ᶠ A in 𝓝 (1 : Operator),
+      (∀ x y, A ⁅x, y⁆ = ⁅A x, A y⁆) → ∃ T, f T = A := by
+    filter_upwards [hright, hsmall] with A hA hsmall hpres
+    have hz : projectComplement (L A) = 0 := by
+      apply hrigid _ (projectComplement_mem _) hsmall
+      intro x y
+      apply (act (F (L A))).injective
+      change operator (F (L A)) _ = operator (F (L A)) _
+      rw [operator_lie]
+      have hh := hpres x y
+      rw [← hA] at hh
+      exact hh
+    refine ⟨L A, ?_⟩
+    calc
+      f (L A) = psi (L A) := by simp only [psi, hz, add_zero, mul_one]
+      _ = A := hA
+  apply N.isOpen_of_mem_nhds (g := 1)
+  have he := (continuous_operator.continuousAt (x := (1 : Group))).eventually hcover
+  filter_upwards [he] with g hg
+  obtain ⟨T,hT⟩ := hg (operator_lie g)
+  have heq : F T = g := operator_injective hT
+  exact heq ▸ hFN T
+
+@[simp] theorem expIdentity_zero (x : Space) : expIdentity x 0 = 1 := by
+  apply Subtype.ext
+  exact expAut_zero _
+
+theorem expIdentity_neg (x : Space) (t : ℝ) : expIdentity x (-t) = (expIdentity x t)⁻¹ := by
+  apply Subtype.ext
+  exact expAut_neg _ _
+
+theorem expIdentity_conjugation (g : Group) (x : Space) (t : ℝ) :
+    expIdentity (act g x) t = g * expIdentity x t * g⁻¹ := by
+  apply Subtype.ext
+  exact expAut_conjugation g.val x t
+
+@[simp] theorem operator_expIdentity (x : Space) (t : ℝ) :
+    operator (expIdentity x t) = expOperator (innerEquiv x) t := rfl
+
+/-- A product of genuine exponentials equal to the actual commutator below. -/
+def commutatorCurve (x : Space) (g : Group) (t : ℝ) : Group :=
+  expIdentity x t * expIdentity (act g x) (-t)
+
+theorem commutatorCurve_eq (x : Space) (g : Group) (t : ℝ) :
+    commutatorCurve x g t = expIdentity x t * g * (expIdentity x t)⁻¹ * g⁻¹ := by
+  rw [commutatorCurve, expIdentity_conjugation, expIdentity_neg]
+  simp only [mul_assoc]
+
+@[simp] theorem commutatorCurve_zero (x : Space) (g : Group) : commutatorCurve x g 0 = 1 := by
+  simp [commutatorCurve]
+
+theorem commutatorCurve_mem (N : Subgroup Group) [N.Normal]
+    (x : Space) (g : Group) (hg : g ∈ N) (t : ℝ) : commutatorCurve x g t ∈ N := by
+  rw [commutatorCurve_eq]
+  exact N.mul_mem (Subgroup.Normal.conj_mem inferInstance g hg (expIdentity x t)) (N.inv_mem hg)
+
+/-- The signed derivative is the actual adjoint of x-gx, not a postulated tangent vector. -/
+theorem commutatorCurve_strict_derivative (x : Space) (g : Group) :
+    HasStrictDerivAt (fun t => operator (commutatorCurve x g t))
+      (adjointOperator (x - act g x)) 0 := by
+  have hp : HasStrictDerivAt (fun t => operator (expIdentity x t)) (adjointOperator x) 0 := by
+    simpa only [operator_expIdentity, expOperator, continuousOperator_inner,
+      zero_smul, NormedSpace.exp_zero, one_mul] using
+      hasStrictDerivAt_exp_smul_const (adjointOperator x) (0 : ℝ)
+  have hn : HasStrictDerivAt (fun t => operator (expIdentity (act g x) (-t)))
+      (-adjointOperator (act g x)) 0 := by
+    simpa only [operator_expIdentity, expOperator, continuousOperator_inner,
+      smul_neg, neg_smul, zero_smul, neg_zero, NormedSpace.exp_zero, one_mul] using
+      hasStrictDerivAt_exp_smul_const (-adjointOperator (act g x)) (0 : ℝ)
+  simpa only [commutatorCurve, map_mul, neg_zero, expIdentity_zero, map_one,
+    mul_one, one_mul, map_sub, sub_eq_add_neg, map_add, map_neg] using hp.mul hn
+
+#check differenceSpan_lie
+#check differences_span_top
+assert_pure_kernel differenceSpan_lie
+assert_pure_kernel differences_span_top
+assert_pure_kernel open_of_parametrization
+assert_pure_kernel commutatorCurve_strict_derivative
+#print axioms differenceSpan_lie
+#print axioms differences_span_top
+#print axioms open_of_parametrization
+#print axioms commutatorCurve_strict_derivative
+end PhysProof.E8GeckCompactGroupSimplicity
