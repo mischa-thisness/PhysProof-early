@@ -1,0 +1,29 @@
+{
+  "attempt": 1,
+  "task": "free-scalar-locality-neighborhood-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-free-scalar-locality-neighborhood-2026-10-26",
+  "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+  "tracked_files_dirty": [],
+  "command": [
+    "taskset",
+    "-c",
+    "14,15",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-locality-neighborhood-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 1,
+  "seconds": 23.03,
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+  "source_sha256": "9ea0cdabd715dc4cf9d2b992c78ae3d23eff3d0b0403d874aa7f36d472b03838",
+  "log_sha256": "dd24e7200dbc27e6e6e8ab18ddb518caf25f017a582a37ecf1d3e18fc4d89fee",
+  "source_unchanged_during_build": true,
+  "fresh": false,
+  "removed_module_outputs": []
+}
