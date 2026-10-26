@@ -1,0 +1,11 @@
+# Actual locality neighborhoods and directional Cauchy data
+
+Codex GPT-6 analytic proof worker, assigned session 1025. Exact reviewed dependency efb399faa0f9f66f49db739c5f47f2b2afc8d175. Root approved this one-leaf successor; this proposal is saved before implementation.
+
+For d>0 and M>=0 define neighborhoodRadius d M = min 1 (d^2/(16*(M+1))). From all-pairs invariant separation >=d^2 and ||y-x||<=M, prove ball 0 radius is contained in the actual localityDomain O V. Bounded O,V supply M, so the origin lies in the interior. The sign convention is (-,+,+,+), and the proof uses Q(q+h)>=Q(q)-8*M*||h||-4*||h||^2 in the existing supremum norm on Minkowski coordinates.
+
+Define four real directions u0=(1,0,0,0), u1=(1,1/2,0,0), u2=(1,0,1/2,0), u3=(1,0,0,1/2). Prove they are linearly independent, future timelike, and have norm one. For every real center x in ball 0 (radius/4), the actual gluedSlice of every local operator pair is analytic on a neighborhood of closedBall 0 (radius/4) in every one of these directions. Prove the shared operator-norm bound and all-order Cauchy estimate n! * ||A||*||B|| / (radius/4)^n, using the earned actual two-tube gluing and Mathlib Cauchy estimate. The region geometry precedes all operator and derivative-order quantifiers.
+
+Negative geometry control: O={0}, V={((s^-1-s)/2,(s^-1+s)/2,0,0):s>0}. Every invariant square is one, while addition of s*e0 makes that same point null. Arbitrarily small positive s therefore show that zero is not interior to localityDomain. This is a limitation of inferring an open matching neighborhood from arbitrary-set separation; it is not a counterexample to actual correlations or the original HK claim. Include genuine bounded positive-variance/non-scalar observable controls from the earned mode, without claiming separated cross covariance nonzero.
+
+This supplies full-spanning local directional analytic data, not a joint several-complex-variable extension or a multivariate power-series certificate. Original geometry-independent HK quantifiers and prefactor, all old source/interfaces, and generic OS pause remain unchanged. Private cache, CPU22-23, unchanged wrapper and LAKE_NO_EMIT=1; retain every attempt/source/raw receipt, strict guards and closure prints; freeze for sole independent review before signed submission. Root retains lifecycle, integration and publication.
