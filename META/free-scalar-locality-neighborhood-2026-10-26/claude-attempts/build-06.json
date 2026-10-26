@@ -1,0 +1,38 @@
+{
+  "attempt": 6,
+  "task": "free-scalar-locality-neighborhood-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-free-scalar-locality-neighborhood-2026-10-26",
+  "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+  "tracked_files_dirty": [],
+  "command": [
+    "taskset",
+    "-c",
+    "14,15",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-locality-neighborhood-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "seconds": 11.54,
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+  "source_sha256": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+  "log_sha256": "92ef9c1141117e0bbc972c36f9b0b5823b609888cc2686cbb4718e8c8922e9ea",
+  "source_unchanged_during_build": true,
+  "fresh": true,
+  "removed_module_outputs": [
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.olean",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.ilean",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.olean.hash",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.ilean.hash",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.trace",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.setup.json",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.c",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.c.hash"
+  ]
+}
