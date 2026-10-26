@@ -1,0 +1,31 @@
+{
+  "attempt": 1,
+  "task": "euclidean-spin10-spinor-unitary-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-euclidean-spin10-spinor-unitary-2026-10-26",
+  "head": "949e78f87636d2a634a92808f1ba6472e0daaab9",
+  "tracked_files_dirty": [
+    " M PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean"
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "8,9",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorUnitary"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin10-spinor-unitary-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "seconds": 11.26,
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+  "source_sha256": "8c2bb251a3dc51fcaff702b4d1100ec3edbc3668134a915b92a2f3c05dae7cef",
+  "log_sha256": "67b869d3ee917326fd687046b7e1e77f2d77cda188cb215256bd06e196e6fe7b",
+  "source_unchanged_during_build": true,
+  "fresh": false,
+  "removed_module_outputs": []
+}
