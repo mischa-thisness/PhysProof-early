@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T22:12:54.346030+00:00",
+  "generated": "2026-10-25T23:46:47.240807+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5459,13 +5459,13 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 324,
-    "total_occurrences": 14245,
+    "distinct_symbols": 327,
+    "total_occurrences": 14515,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Fin",
-        1255
+        1286
       ],
       [
         "Finset",
@@ -5477,7 +5477,7 @@
       ],
       [
         "Set",
-        812
+        826
       ],
       [
         "Measurable",
@@ -5489,15 +5489,15 @@
       ],
       [
         "Fintype",
-        411
+        412
+      ],
+      [
+        "Matrix",
+        407
       ],
       [
         "MeasurableSet",
         395
-      ],
-      [
-        "Matrix",
-        377
       ],
       [
         "NormedAddCommGroup",
@@ -5520,6 +5520,10 @@
         316
       ],
       [
+        "MState",
+        268
+      ],
+      [
         "TopologicalSpace",
         255
       ],
@@ -5532,6 +5536,10 @@
         229
       ],
       [
+        "\u03b9",
+        188
+      ],
+      [
         "NeZero",
         187
       ],
@@ -5540,20 +5548,16 @@
         184
       ],
       [
-        "MState",
-        177
-      ],
-      [
-        "\u03b9",
-        159
-      ],
-      [
         "Bool",
         134
       ],
       [
         "Group",
         129
+      ],
+      [
+        "ProbDistribution",
+        127
       ],
       [
         "\u03b1",
@@ -5578,16 +5582,12 @@
       [
         "UInt8",
         105
-      ],
-      [
-        "HasDerivWithinAt",
-        95
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 209,
-    "total_occurrences": 6642,
+    "distinct_symbols": 213,
+    "total_occurrences": 6839,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5600,7 +5600,7 @@
       ],
       [
         "L",
-        355
+        357
       ],
       [
         "State",
@@ -5667,6 +5667,10 @@
         78
       ],
       [
+        "PoincareCover",
+        74
+      ],
+      [
         "Spacetime",
         74
       ],
@@ -5695,20 +5699,16 @@
         54
       ],
       [
+        "Spin",
+        52
+      ],
+      [
         "Aut",
         52
       ],
       [
-        "Spin",
-        51
-      ],
-      [
         "G",
         51
-      ],
-      [
-        "SpecialOrthogonalGroup",
-        47
       ]
     ]
   },
@@ -5770,15 +5770,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1014,
-    "declarations_parsed": 31474,
+    "files_scanned": 1033,
+    "declarations_parsed": 32049,
     "prop_valued_defs": 137,
     "prop_def_unfoldings": 157,
-    "definition_sites": 6634,
-    "producer_symbols": 1877,
-    "theorems_with_premises": 12190,
+    "definition_sites": 6725,
+    "producer_symbols": 1890,
+    "theorems_with_premises": 12509,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 6642,
+    "data_alias_premises_skipped": 6839,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 124,

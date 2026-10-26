@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-25T23:40:42.361838+00:00",
+  "generated": "2026-10-26T01:13:03.673293+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2195,6 +2195,18 @@
       "proof_preview": "by   rw [translatedBox_image] at hy   obtain \u27e8z, hz, rfl\u27e9 := hy   have hx0 := abs_lt.mp (hx 0)   have hx1 := abs_lt.mp (hx 1)   have hz0 := abs_lt.mp (hz 0)   h"
     },
     {
+      "name": "box_pair_upper",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+      "line": 22,
+      "unused": [
+        "hL"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [translatedBox_image] at hy   obtain \u27e8z, hz, rfl\u27e9 := hy   have hx1 := abs_lt.mp (hx 1)   have hz1 := abs_lt.mp (hz 1)   have h1 : |x 1 - (z 1 + L)| < L "
+    },
+    {
       "name": "bracket_extraction",
       "file": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
       "line": 128,
@@ -2313,6 +2325,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   classical   induction s using Finset.induction_on generalizing k with   | empty =>     by_cases hk : k = 0     \u00b7 simp [hk]     \u00b7 simp [Polynomial.coeff_one"
+    },
+    {
+      "name": "collarRadius_pos",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean",
+      "line": 27,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs := Real.sqrt_lt_sqrt (sq_nonneg D)     (show D ^ 2 < d ^ 2 + D ^ 2 by nlinarith)   rw [Real.sqrt_sq hD] at hs   exact sub_pos.mpr hs"
     },
     {
       "name": "compressibleAtLength_eq",
@@ -4235,6 +4259,30 @@
       "proof_preview": "by      have h_norm_le : \u2200 x : E, \u2016\u03a6 x\u2016 \u2264 1 := cf_norm_le_one \u03a6 \u03bd h_cf_joint   obtain \u27e8m\u2080, K, hK, h_quad\u27e9 := combined_quadratic_bound \u03a6 \u03bd h_cf_cont h_normalized"
     },
     {
+      "name": "nullMomentum_energy",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
+      "line": 297,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have he := MassShellLorentz.energy_sq hm (nullMomentum m t)   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three] at he   change MassShellLorentz.energ"
+    },
+    {
+      "name": "null_no_positive_frequency_gap",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
+      "line": 329,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "MassShellSpectrum.totalMomentum m 1 (fun _ => p)       q \u2208 massiveBand m \u2227 0 < phasePairing q nullDirection \u2227         phasePairing q nullDirection < \u03b5 := by   l"
+    },
+    {
       "name": "null_orthogonal_vanish",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
       "line": 269,
@@ -4437,6 +4485,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have he := (tangent_gradient_interval F k b z x A C hF hC hb hx hA).1   linarith"
+    },
+    {
+      "name": "positive_sector_mem",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
+      "line": 33,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   refine \u27e8(MassShellSpectrum.totalMomentum_mem_forwardLightCone m n p).1, ?_\u27e9   have hn' : (1 : \u211d) \u2264 n := by exact_mod_cast hn   have hk : 0 < 2 * Real.pi * "
     },
     {
       "name": "potentialTest_relative_bound",
@@ -5231,6 +5291,18 @@
       "proof_preview": "by   linarith"
     },
     {
+      "name": "subregion_distance_le",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+      "line": 56,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8x, hx\u27e9 := hneO   obtain \u27e8y, hy\u27e9 := hneV   have hu := frame_pair_upper g hL x (hO hx) y (hV hy)   have hl := hsep x hx y hy   nlinarith"
+    },
+    {
       "name": "subtract_run",
       "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
       "line": 252,
@@ -5709,13 +5781,25 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [reluMLP_apply_1d_1d]   simp [yarotskyMLP_b\u2082]"
+    },
+    {
+      "name": "zero_not_mem",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
+      "line": 44,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro h   have hk : 0 < (2 * Real.pi * m) ^ 2 := by positivity   have hs := h.2   norm_num [lorentz_square] at hs   linarith"
     }
   ],
   "stats": {
-    "total_findings": 463,
+    "total_findings": 470,
     "findings_with_3plus": 22,
     "high_confidence": 16,
-    "low_confidence": 447,
+    "low_confidence": 454,
     "high_confidence_3plus": 3
   }
 }

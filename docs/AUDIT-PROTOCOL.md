@@ -39,7 +39,7 @@ Four additional analysis tools run during session lifecycle (steps 5g-5j in `mak
 | Check | Script | What it provides | Standalone |
 |-------|--------|-----------------|------------|
 | **Axiom dependency matrix** | `axiom-dependency-matrix.py` | Maps registered validation witnesses to measured Lean axiom closures, with checked receipt reuse. Proof dependence, not experimental confirmation; unregistered rows are unmeasured. Registered-witness dependency coverage: <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct -->. | `make axiom-matrix` |
-| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->103 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 12 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->613<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
+| **Axiom stratification** | `axiom-stratification.py` | Classifies <!-- AUTO-STATE:axioms -->103 axioms<!-- /AUTO-STATE:axioms --> into epistemic levels (kernel/mathlib-debt/physics-standard/physics-extended/placeholder), currently <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 12 · L4 67 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Computes per-node trust scores across <!-- AUTO-STATE:dashboard-nodes -->616<!-- /AUTO-STATE:dashboard-nodes --> nodes. | `make stratification` |
 | **Conditional-form detection** | `detect-conditional-form.py` | Finds tautological theorems (P->P with existential wrapping) that pass `assert_no_sorry` while proving nothing. The s247 run found 22, all of which had been counted as "done" — the finding that split *genuine* from *specified*. Live split: <!-- AUTO-STATE:counts:headline -->650 = 565 genuine + 21 specified + 64 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->. | `make conditional-form` |
 | **Experiment benchmark** | `extract-experiment-benchmark.py` | Extracts <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows to `data/experiment-benchmark.json` across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> files in 7 domains. Rows include measurements, fitted inputs, computational results and exact references. | `make benchmark` |
 
@@ -245,7 +245,7 @@ Prevents weakening type signatures to make a sorry disappear. Detection patterns
 | `synTaut` | Batteries | syntactic tautologies (`a = a`) | 3 |
 | `checkUnivs` | Batteries | bad `max u v` universe levels | 6 |
 
-The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (<!-- AUTO-STATE:nolint-entries -->19<!-- /AUTO-STATE:nolint-entries --> entries).
+The `Suppressed` counts are a snapshot — run `make nolint-audit` for the live tally tracked in `.nolint-registry` (<!-- AUTO-STATE:nolint-entries -->15<!-- /AUTO-STATE:nolint-entries --> entries).
 
 **13 informational linters** (don't block build): unusedArguments (~156), docBlame (~75), simpNF/simpVarHead/simpComm, dupNamespace, defLemma, unusedHavesSuffices, structureInType, checkType/nonClassInstance, deprecatedNoSince/tacticDocs.
 
