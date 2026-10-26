@@ -1,32 +1,11 @@
 {
-  "task": "derived-recommendations-2026-10-26",
-  "agent": "Gemini 4 Argon",
-  "date": "2026-10-26",
-  "branch": "gemini/derived-modal-2026-10-26",
+  "task": "atlas-gravity-route-2026-10-26",
+  "owner": "Gemini 4 Argon",
   "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-derived-modal-2026-10-26",
-  "owned_paths": [
-    "META/derived-recommendations-2026-10-26/validation.json",
-    "PhysProof/Physics/Quantum/CasimirModeSum.lean",
-    "PhysProof/Physics/Gravity/PhotonSphere.lean",
-    "PhysProof/Validation/Unified.lean",
-    "scripts/push-dashboard.sh",
-    "dashboard/src/html/validation-report.js"
+  "branch": "gemini/derived-modal-2026-10-26",
+  "scopes": [
+    "scripts/atlas-regions.json",
+    "META/derived-recommendations-2026-10-26"
   ],
-  "summary": "Executed all recommended suggestions while preserving 365/365 SHA-256 reviewed derivation trails in data/validation-trails.json: (1) Created PhysProof/Physics/Quantum/CasimirModeSum.lean deriving the parallel-plate Casimir vacuum energy -pi^2 hbar c / (720 d^3) and attractive pressure +pi^2 hbar c / (240 d^4) from 1D Dirichlet modes k_n = n*pi/d, Mathlib's riemannZeta (-3) = 1/120, and HasDerivAt calculus. (2) Created PhysProof/Physics/Gravity/PhotonSphere.lean deriving the Schwarzschild photon sphere r_ph = 3M, peak potential V_eff(3M) = 1/(27 M^2), global barrier maximum inequality, and critical impact parameter b_crit = sqrt(27) M = 3*sqrt(3) M from the null geodesic effective potential V_eff(r) = (1 - 2M/r)/r^2 and HasDerivAt. (3) Proved four new first-principles bridge and universal wave-consolidation theorems in PhysProof/Validation/Unified.lean: werner_symmetric_subspace_dimension_and_universal_step_matches_derived, mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived, casimir_qft_universal_dilation_and_areal_work + casimir_zeta_mode_sum_and_universal_dilation_matches_derived, and schwarzschild_geodesic_photon_sphere_extremum_matches_derived. (4) Wired UniversalCloningCertificate, QuantumSpeedLimitCertificate, ElectroweakHiggsCertificate, CasimirModeSumCertificate, and PhotonSphereShadowCertificate into unified_validation_with_derived_physics in PhysProof/Validation/Unified.lean. (5) Updated scripts/push-dashboard.sh and dashboard/src/html/validation-report.js to emit and consume exact core_count (555), wave_w_count (970), wave_s_count (858), and wave_count (1828) across 139/142 validation modules.",
-  "validation_commands": [
-    "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.Quantum.CasimirModeSum PhysProof.Physics.Gravity.PhotonSphere PhysProof.Validation.Unified",
-    "bash scripts/dashboard-yaml-lint.sh",
-    "npm --prefix dashboard run build",
-    "node scripts/validate-dashboard-js.js",
-    "node tests/validation-report-test.mjs",
-    "node tests/header-stats-regression.mjs"
-  ],
-  "results": {
-    "lean_build": "PASS (8554/8554 jobs, 0 sorry, assert_pure_kernel verified on all new theorems and unified_validation_with_derived_physics)",
-    "dashboard_yaml_lint": "PASS (608/608 files valid, 0 errors)",
-    "dashboard_build": "PASS (365/365 reviewed trails preserved)",
-    "validate_dashboard_js": "PASS (all pre-deploy validation checks passed)",
-    "validation_report_test": "PASS (all 12 test suites passed)",
-    "header_stats_regression": "PASS (derived modal suite passed)"
-  }
+  "summary": "Route PhysProof/Physics/Gravity/ to the general-relativity cluster under the spacetime continent in scripts/atlas-regions.json so Proof Atlas preflight passes."
 }

@@ -8,7 +8,8 @@
        {"match": "^(PhysProof/)?Validation/QuantumGravity/",  "cluster": "validation-qgrav"},
        {"match": "^(PhysProof/)?Validation/CosmologyGravity/", "cluster": "validation-cosmo"},
        {"match": "^(PhysProof/)?Validation/CondensedMatter/",  "cluster": "validation-condensed"},
-       {"match": "^(PhysProof/)?Validation/QuantumInfo/",      "cluster": "validation-qinfo"}
+       {"match": "^(PhysProof/)?Validation/QuantumInfo/",      "cluster": "validation-qinfo"},
+       {"match": "^(PhysProof/)?Physics/Gravity/",            "cluster": "general-relativity"}
      ]}
   ],
   "bedrock": {
@@ -46,7 +47,7 @@
      "clusters": ["validation-framework", "validation-particle", "validation-qgrav", "validation-cosmo", "validation-condensed", "validation-qinfo", "validation-sm", "validation-ym", "validation-bootstrap", "validation-pregeom", "validation"]},
     {"id": "spacetime", "name": "Spacetime, Gravity & Cosmology", "gloss": "Where geometry comes from: causal sets, spin networks, holography, cyclic cosmology",
      "chapter": "Suppose spacetime is not fundamental but assembled — out of causal order, out of a network of quantum geometry, out of information written on a boundary surface. This continent collects those constructions together with holographic bounds and cyclic cosmology, and asks what the assembled thing must look like to give gravity back. The proofs here are mostly about whether the recipes are consistent; none of them claims to have derived our universe.",
-     "clusters": ["causal-sets", "regge-cdt", "spin-networks", "dimensional-emergence", "pregeometry", "holography", "jacobson-wdw", "cyclic-universe"]},
+     "clusters": ["causal-sets", "regge-cdt", "spin-networks", "dimensional-emergence", "pregeometry", "holography", "jacobson-wdw", "cyclic-universe", "general-relativity"]},
     {"id": "computation", "name": "Computation & It from Bit", "gloss": "Bits, programs, automata, computable reals: physics from computation up",
      "chapter": "Wheeler's wager was that physical reality is, at bottom, the outcome of yes-or-no questions. This continent takes the wager literally: tiny programs, cellular automata, reversible circuits, computable real numbers, and the boundary where physical questions stop being decidable at all. The It from Bit capstone lives here, and so does the undecidability result marking the far side of that boundary.",
      "clusters": ["it-from-bit", "cellular-automata", "reversible-computation", "computable-analysis", "computable-physics", "wheeler", "combinatorics"]},
