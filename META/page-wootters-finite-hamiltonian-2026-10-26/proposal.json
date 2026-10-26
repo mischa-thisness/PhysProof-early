@@ -1,0 +1,173 @@
+{
+  "kind": "read-only candidate triage and precise next-leaf proposal",
+  "at": "2026-10-26T22:23:48.126210+00:00",
+  "canonical_head": "550ca8b416acad87ded35532162eb8c6aea0af3b",
+  "census": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/next-target-census-exact.json",
+    "sha256": "d4cdd496866bdbe8fa8c6ee18c25eb673dc739c16e2dd9fe014d0de9ecfdd434",
+    "actual_axiom_declarations": 103,
+    "raw_regex_matches": 106,
+    "quoted_string_false_positives": 3,
+    "warning": "Exact Git source census is distinct from canonical publication or proof validation. Root Spin refinement remains a separate candidate at this snapshot."
+  },
+  "registry": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/next-target-registry-fresh.json",
+    "sha256": "f40ca4547743a1a88a9d171e1a982b5b5cb36a0fae270776223c2848eeca37af"
+  },
+  "inputs": [
+    {
+      "path": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersConditioning.lean",
+      "sha256": "4d238002fb27688fdad9a1181802961dcbec4175a6b831632924af5494f0c211"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425"
+    },
+    {
+      "path": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+      "sha256": "8f410220032795bf866c818e2211f51d6b2caccb4bf02fc05dd501aa6e269388"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+      "sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f"
+    }
+  ],
+  "selection": "PageWoottersMechanismHolds.placeholder is the strongest bounded new construction among these candidates. No new source claim or compiler invocation has occurred.",
+  "candidates": [
+    {
+      "rank": 1,
+      "axiom": "PageWoottersMechanismHolds.placeholder",
+      "original_file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "observed_ownership": "unclaimed",
+      "attempt_history": "page_wootters_mechanism lookup reports no recorded attempts; inspect existing finite model separately",
+      "existing_construction": "PageWoottersConditioning proves the actual stationary Fin2 singlet, rotating clock, conditional Born mass/probabilities and local Schrodinger ODE. Clock POVM/two-time/finite-window successors specialize that model.",
+      "missing_layer": "Arbitrary finite rectangular bipartite amplitude matrix and arbitrary Hermitian local Hamiltonians: derive exact conditional evolution from the actual zero-total-energy equation. No generic rectangular exponential-intertwining/constraint endpoint found in existing project sources.",
+      "new_paths": [
+        "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+        "META/page-wootters-finite-hamiltonian-2026-10-26"
+      ],
+      "base_policy": "Fresh fetched origin/main at scope assignment; record exact SHA. Do not reuse a stale canonical worktree or change original WheelerDeWitt/Conditioning sources.",
+      "types": "Finite nonempty decidable C,S; HC:Matrix C C complex and HS:Matrix S S complex, each IsHermitian; Psi:Matrix C S complex. No positive-semidefinite Hamiltonian premise.",
+      "definitions": {
+        "U": "U H t = exp ((-(t:complex)*I) smul H)",
+        "conditioned": "conditioned Psi c = star c vecMul Psi",
+        "constraint": "HC*Psi + Psi*HS.transpose = 0",
+        "clock_mass": "sum_j normSq(conditioned Psi c j)"
+      },
+      "endpoints": [
+        "exp_intertwine: A*Psi=Psi*B -> exp(A)*Psi=Psi*exp(B), for genuinely rectangular Psi.",
+        "constraint_implies_stationary: U HC t * Psi * (U HS t).transpose = Psi.",
+        "conditioned_evolves: conditioned Psi (U HC t mulVec c0) = U HS t mulVec conditioned Psi c0.",
+        "conditioned_hasDerivAt: real time derivative of the actual conditional vector is (-I) smul (HS mulVec conditional_vector).",
+        "clock_mass_constant; if initial mass>0, normalized actual conditional ket has norm one and obeys the same unitary/ODE; if mass=0 the unnormalized ket is identically zero for all times and no normalized-state conclusion is asserted.",
+        "For normalized joint amplitude and normalized clock, earn event mass<=1 rather than stipulating it."
+      ],
+      "proof_route": [
+        "Induct on powers from A*Psi=Psi*B. Map exp_series_hasSum_exp through continuous rectangular right/left multiplication; HasSum.unique yields actual exponential intertwining.",
+        "Scale the constraint with +it: exp(+it HC)*Psi=Psi*exp(-it HS.transpose). Hermitian clock and exp_conjTranspose identify Uc adjoint; exp_transpose identifies Us transpose.",
+        "Use star_mulVec, vecMul_vecMul and vecMul_transpose for the actual bra-contraction.",
+        "Skew-adjoint exponential is unitary; prove normSq mass preservation directly. Derivative uses real-time hasDerivAt_exp_smul_const prime and continuous linear mulVec evaluation."
+      ],
+      "source_checked_apis": [
+        {
+          "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/Exponential.lean",
+          "names": [
+            "NormedSpace.exp_series_hasSum_exp'",
+            "NormedSpace.exp_mem_unitary_of_mem_skewAdjoint"
+          ]
+        },
+        {
+          "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean",
+          "names": [
+            "Matrix.exp_transpose",
+            "Matrix.exp_conjTranspose"
+          ]
+        },
+        {
+          "path": ".lake/packages/mathlib/Mathlib/Topology/Instances/Matrix.lean",
+          "names": [
+            "Continuous.matrix_mul"
+          ]
+        },
+        {
+          "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+          "names": [
+            "HasSum.map",
+            "HasSum.unique"
+          ]
+        },
+        {
+          "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean",
+          "names": [
+            "NormedSpace.hasDerivAt_exp_smul_const'"
+          ]
+        }
+      ],
+      "controls": [
+        "Rectangular Fin3 clock and Fin2 system: HC=diag(-1,1,0), HS=diag(1,-1), Psi00=Psi11=sqrt(2)/2; all remaining entries zero. Normalized entangled state, actual nonzero total operator annihilates Psi. c0=(r,r,0) has event mass1/2 and normalized conditional (r exp(-it),r exp(it)); plus/minus probabilities cos^2(t),sin^2(t), with orthogonal initial and pi/2 states.",
+        "Same joint state with normalized unused clock vector e2 has Born mass zero for every t.",
+        "Stationary product energy-pair control has positive event probability but only global phase, hence no changing measurement probabilities.",
+        "A nonstationary/constraint-failing product superposition shows the constraint cannot be omitted; zero Hamiltonians give static boundary."
+      ],
+      "risks": [
+        "Mathlib signatures have been source-checked but this proposed source has not compiled. Real-vs-complex norm/scalar structures and finite matrix evaluation are the principal elaboration risks.",
+        "A continuum orbit of finite clock kets need not be mutually orthogonal or resolve identity. No perfect continuous clock, time POVM completeness, cosmological WDW construction, interacting theorem, or infinite-dimensional assertion is claimed.",
+        "The opaque original remains unchanged; finite construction advances its documented mechanism but a later semantic refinement is a separate reviewed decision.",
+        "H_total Psi=0 does not mean H_total=0 or contradict Stone. The positive control explicitly separates these."
+      ]
+    },
+    {
+      "rank": 2,
+      "axiom": "MyrheimMeyer2dHolds.placeholder",
+      "original_file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "observed_ownership": "unclaimed",
+      "attempt_history": "myrheimMeyer_2d lookup reports no recorded attempts",
+      "missing_layer": "Actual two independently sampled uniform points in a 1+1-dimensional Alexandrov diamond: earn causal-comparability probability1/2 and strict directed probability1/4 from null-coordinate product measure. Then expected finite-sample comparable-pair count n(n-1)/4 and correctly normalized expected ordering fraction1/2 for n>=2. Existing validation checks a supplied rational formula; it does not integrate actual pairs.",
+      "suggested_leaf": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "proof_route": "Push Lebesgue restriction on a true finite diamond into independent uniform null coordinates. Exchange symmetry and atomless diagonal yield each strict coordinate comparison probability1/2; product independence gives directed probability1/4 and disjoint reverse union gives1/2. Finite sum expectations earn n-pair formula.",
+      "boundary": "Must specify actual sampling region/measure. There is no uniform probability law on all Minkowski space; tangent-cone angular fraction alone is not a probability argument. Do not equate expectation of a ratio with ratio of expectations, or claim empirical convergence without variance/strong-law proof. Original opaque target remains unchanged pending reviewed specification.",
+      "controls": [
+        "Timelike and spacelike actual point pairs both occur with positive probability; null/equality events have measure zero.",
+        "n=0,1 denominator boundary; n>=2 ordering fraction; finite n directed count/n^2 differs from limit1/4."
+      ]
+    },
+    {
+      "rank": 3,
+      "axiom": "ElitzurTheoremHolds.placeholder",
+      "original_file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "observed_ownership": "unclaimed",
+      "attempt_history": "elitzur_theorem_statement lookup reports no recorded attempts",
+      "existing_construction": "WilsonTorusGaugeMeasure proves actual site-gauge measure preservation/integral invariance. WilsonOpenPathSelection proves center-charged open-path zero expectation and positive variance at every real coupling, plus a non-gauge-invariant affine observable with mean1.",
+      "missing_layer": "Actual full compact local-gauge Haar averaging projection on continuous observables, invariant/idempotent with expectation preserved, and vanishing for the zero-invariant-component sector. This generalizes an existing center selection rule without duplicating it.",
+      "suggested_leaf": "PhysProof/Physics/QFT/Constructive/WilsonLocalGaugeProjection.lean",
+      "boundary": "The original prose all gauge-noninvariant observables have zero expectation is false; the existing affine_openPath_not_gaugeInvariant + affine_openPath_mean_one are a formal counterexample. A meaningful corrected sector theorem can support a reviewed refinement, but cannot honestly prove that prose unchanged. No thermodynamic spontaneous-breaking or continuum result follows from a finite torus projector alone.",
+      "controls": [
+        "Existing open path projects to0 and has positive variance.",
+        "Closed Wilson loops remain unchanged under averaging.",
+        "1+openPath projects to1, retaining explicit noninvariant/nonzero-mean countercontrol."
+      ]
+    }
+  ],
+  "excluded_shortcuts": [
+    "Metatheory adapters have opaque agreement/wellformedness relations without the needed bridge; typeCheck_sound is vacuous under the current constant-outOfFuel implementation. No pure unchanged axiom retirement from those interfaces.",
+    "Permanent In-Verse Elephant admissions remain unchanged.",
+    "Do not count the three quoted-string regex matches as project axioms or borrow another active seat's original files."
+  ],
+  "primary_reference_access": {
+    "original_Page_Wootters_1983": "https://doi.org/10.1103/PhysRevD.27.2885",
+    "original_fulltext": "APS harvest returned401; full original paper not verified in this read-only turn.",
+    "accessible_primary_explanation": "https://arxiv.org/abs/1610.04773 documents stationary noninteracting clock/rest conditional dynamics; theorem proposal derived independently from explicit matrix algebra and project finite model."
+  }
+}

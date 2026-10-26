@@ -1,0 +1,46 @@
+[3293/3293] Built PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian (13s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean -o /home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.olean -i /home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/build/lib/lean/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.ilean -c /home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/build/ir/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.c --setup /home/mischa/projects/PhysProof-worktrees/page-wootters-finite-hamiltonian-2026-10-26/.lake/build/ir/PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.setup.json --json
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:574:0: PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned.{u_1, u_2} {C : Type u_1} {S : Type u_2} [Fintype C]
+  (Ψ : Matrix C S ℂ) (c : C → ℂ) : S → ℂ
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:575:0: PhysProof.Quantum.PageWoottersFiniteHamiltonian.evolution.{u_1} {C : Type u_1} [Fintype C] [DecidableEq C]
+  (H : Matrix C C ℂ) (t : ℝ) : Matrix C C ℂ
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:629:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_needed_for_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:630:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.exp_intertwine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:631:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_evolves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:632:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:633:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.normalizedConditioned_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:634:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.clockMass_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:635:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_entangled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:636:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:637:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.product_static_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:638:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_is_needed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:639:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_null_event' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:640:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.clockMass_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean:641:0: 'PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_zero_of_clockMass_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3293 jobs).
