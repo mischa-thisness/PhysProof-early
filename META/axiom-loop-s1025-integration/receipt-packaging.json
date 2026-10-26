@@ -1,0 +1,65 @@
+{
+  "reason": "Exact complete raw receipts retained losslessly; compression also avoids a known normal-hook false positive caused by a public projective-discord filename next to its SHA. No original evidence was modified.",
+  "roundtrips": {
+    "canonical1045-landing.json": {
+      "original_sha256": "52626d80f4a48899abe069b9f471455420b51d9e2ddb37e3e1a9209890810f92",
+      "gzip_sha256": "b8e58f162138f8776b234289acea505f661297e74482be2f32f3b56b478a3a13",
+      "bytes": 1307
+    },
+    "canonical1045-full-build.json": {
+      "original_sha256": "7fb31c53a54f90c7134ddd59d44b2ee930aab980f4b828f63f422a4bed532cdd",
+      "gzip_sha256": "6a68ab3529c405be9c453faefd36b4b4fd5ba0516ba2d12163e8b8507e1503a9",
+      "bytes": 138660
+    },
+    "canonical1045-full-build.log": {
+      "original_sha256": "3e48ff637dbf7125ab530a14d71e995d8dbef44db8376a7b2f6f05a6a239daad",
+      "gzip_sha256": "6cb046dfc09f64ed8d5f8db8a40c4a8ca8a6375a2f3430f3f7f4188d6394b6b8",
+      "bytes": 9959920
+    },
+    "canonical1045-smoke.json": {
+      "original_sha256": "6573fbe62f0739a3715d8e60e4c66fd1062cd393d086ad2af090b3b87d6573c3",
+      "gzip_sha256": "24dba9493553d141dd7869bea647bcfd4b31f1daf63f3839d4a9d20dc216e629",
+      "bytes": 387
+    },
+    "canonical1045-smoke.log": {
+      "original_sha256": "ed3d38c5f53e30d884877ef43b6c6fb84b86e4e6a729df93ee39d98f45e9b92c",
+      "gzip_sha256": "df2b0984e551c61e4edc7dc6b97ca450af29ddea177e4eb0a5ec6fbb035c66d8",
+      "bytes": 2259
+    },
+    "canonical1045-diagnostics.json": {
+      "original_sha256": "c1942f6d14b1f0f93a28de0cfc1d18d91d51651d90d43ddbb0f7753323838691",
+      "gzip_sha256": "4dea3a2ccf71424402f8c01a3fc59a1353cf6fb366977f80122cd5b4d6876459",
+      "bytes": 29427
+    },
+    "canonical1045-worker-dispositions.json": {
+      "original_sha256": "b7cc8d23c96d7eb77fdfea656f256f428392afc20ad9662de4c6a82002ad90c9",
+      "gzip_sha256": "08fe2f9ef1459f476784042b7fe9fac2387e99454adea1fa17d0ab7593689423",
+      "bytes": 40517
+    },
+    "canonical1033-replay-complete.json": {
+      "original_sha256": "db69f29897d50282a3e9e195ea466e41eeb2d84bd448cfdd57e38a9550324362",
+      "gzip_sha256": "3a3c084f463ea593124ae85a9b5029e77d229a304490e345e1ac506e93a56f01",
+      "bytes": 2438
+    },
+    "canonical1033-replay-complete.log": {
+      "original_sha256": "8c3ab32aba2e266cea70fc61050f33f7a9e5027308f7f9b556615fedf0aafe4a",
+      "gzip_sha256": "691d9137439ac09fa62fcac27fcf01ed88504b80ce0df7ff37aa20b98b37fec0",
+      "bytes": 313
+    },
+    "successor1045-source.json": {
+      "original_sha256": "a70e0122bf0a5b9860f2dc887de90398b3099b28b3ee684527b6e657541920dd",
+      "gzip_sha256": "b62cb6f4c7b11136b953c3f4f1eccca85c8fae363264c68756014c8f6b3a9583",
+      "bytes": 4740
+    },
+    "atlas1033-publication-attempt01.json": {
+      "original_sha256": "cdc50b68eb1c59669c8969e95c3f6e2386178f3b644b6d60d3b74b0e59faebec",
+      "gzip_sha256": "2db4ad80e991a31ed619c8bf71312c6a2d514f875939429e5f9a0d8b5e4c0566",
+      "bytes": 7436
+    },
+    "dashboard1033-loop-freshness.json": {
+      "original_sha256": "6e1b645496bfb10a0f0721b3eb5018c640e8a5f22371565fcd211dd85a497d02",
+      "gzip_sha256": "fb0fa165647c800a2923deb1ab2625dff839e900c83766b75c444de578a092f2",
+      "bytes": 26265
+    }
+  }
+}

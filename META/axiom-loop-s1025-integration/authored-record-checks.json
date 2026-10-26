@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-26T01:08:31.238423+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/session-record.py",
+        "add",
+        "--file",
+        "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/capsule1025-input.json"
+      ],
+      "exit_code": 0,
+      "stdout": "/home/mischa/projects/PhysProof-worktrees/axiom-loop-s1025-records-2026-10-26/JOURNAL/continuity/53ec0912-dcd5-4d46-873c-860f7e099f79.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/session-record.py",
+        "check",
+        "--session",
+        "1025"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"ok\": true, \"legacy\": false, \"session_id\": \"1025\", \"errors\": []}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/journal-quality.py",
+        "--content-gate",
+        "JOURNAL/session-1025.md"
+      ],
+      "exit_code": 0,
+      "stdout": "Journal content gate: no mechanical content defects detected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/smoke-session-svg.py",
+        "--strict",
+        "--require-twin",
+        "--require-sketch",
+        "--require-contrast",
+        "JOURNAL/session-1025.svg"
+      ],
+      "exit_code": 0,
+      "stdout": "smoke-session-svg: 1 SVG(s) clean\n",
+      "stderr": ""
+    }
+  ],
+  "proof_source_unchanged": true
+}
