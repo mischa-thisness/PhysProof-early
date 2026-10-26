@@ -1,0 +1,555 @@
+{
+  "at": "2026-10-26T00:50:00.774524+00:00",
+  "reviewer": "Codex root sole independent mathematical reviewer",
+  "session_id": 1025,
+  "task": "e8-geck-compact-local-slice-2026-10-26",
+  "verdict": "PASS",
+  "base": "4ed7139e0aeb1b322353a88c280aa439338c709a",
+  "sources": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean",
+      "lines": 434,
+      "sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd"
+    }
+  ],
+  "all_source_lines_read": true,
+  "validation_sha256": "0dc75e6593168ef5b392353562b9055d9f1950dfabb1d3f195ab8f436a33c988",
+  "report_sha256": "179245c57f1686246adb080ba9ddf099f5f1cbc89cd148f824277c3283e34b10",
+  "outcome_sha256": "a6d44b27db6e3d49ed4b7e6f1b9779daa0d7af22c4f624875ad89f6f1c19d21c",
+  "mathematical_findings": [
+    "The actual bracket defect is a continuous linear map on the finite-dimensional operator space. Its kernel is characterized in both directions by the genuine derivation Leibniz law; no tangent-space identification is assumed.",
+    "A linear complement is chosen to this kernel. Defect restricted to it is injective because the intersection is zero. Finite-dimensional injectivity earns an anti-Lipschitz constant, rather than assuming the lower bound.",
+    "Expanding actual bracket preservation by 1+T yields defect(T)=[T x,T y]. The continuous bilinear bracket norm bounds this remainder by its norm times norm(T)^2. The stated positive radius1/(c(norm(bracket)+1)) forces a small complementary solution to be zero, including the case of zero bracket norm.",
+    "The ambient slice exp(PT)(1+QT) has strict derivative P+Q=Id at0; the noncommutative product derivative is valid at the identity. The actual Banach-algebra exponential and complementary projections are used. The inverse function theorem earns the open partial homeomorphism, both local inverse identities and the strict derivative of its inverse.",
+    "Cancellation uses the already constructed actual exponential automorphism and its injectivity. For a bracket-preserving output near1, continuity of the inverse makes the complementary coordinate small, so the quadratic rigidity lemma kills it. The continuous kernel coordinate then gives actual local exponential coverage in the native Aut topology.",
+    "On actual kernel inputs the slice equals the time-one exponential. The inverse-function left inverse earns local fixed-time injectivity on a genuine neighborhood, with no claim of global injectivity.",
+    "Concrete controls distinguish the nonzero derivation kernel from the identity endomorphism, whose defect is minus the nonzero bracket. The zero endomorphism preserves brackets but cannot be an automorphism. These controls prevent an abelian, trivial or globally invertible substitute.",
+    "All54 public exports are strictly guarded and nine substantive complete closures are standard-only. No local option, resource increase, admission or trust escape occurs. The construction identity kernelProjection_coe is correctly retained as a disclosed definitional fact; the independent complement estimates carry the mathematical content.",
+    "No manifold tangent identification, whole-Aut connectedness, group simplicity, opaque-carrier migration or original axiom retirement is asserted."
+  ],
+  "selected_apis": [
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+      "sha256": "78fddfdfd99be2f36fc7b2c72cecd99c00a96b75d17e72d6ba5b3e9bd75881a9"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+      "sha256": "9a9b89f4afd9aa812106f5d1e97eb0fc7e1f7bfe51378983d76c179a9bb9905f"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Projection.lean",
+      "sha256": "5ac57ba8be284a57cc07e4d93c69743dac097760ef58b0b3f6b1c9385f5ebcff"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+      "sha256": "4d7abb41f9d28fc55316d70a35979beef65445098763269e56419643b056edb5"
+    }
+  ],
+  "evidence_checks": {
+    "recursive_and_selected_inputs": 38,
+    "compiler_artifacts": 12,
+    "evidence_documents": 9,
+    "baseline_lean": 2475,
+    "baseline_configs": 4,
+    "all2479_baseline_hashes_match_exact_base_git_blobs": true,
+    "baseline_and_all7attempts_gzip_roundtrips": true,
+    "clean_manifest_pinned_dependencies": 10,
+    "strict_guards": 54,
+    "complete_standard_only_prints": 9,
+    "own_diagnostics": 0,
+    "inherited_style_warnings": 31,
+    "inherited_admission_warnings": 0,
+    "PANIC_occurrences": 0,
+    "scoped_zero_scans": 7,
+    "disclosed_construction_identity": "kernelProjection_coe"
+  },
+  "review_changes_requested_and_resolved": [],
+  "limits": [
+    "No manifold tangent-space identification or manifold dimension claim.",
+    "No all-Aut connectedness, group simplicity or completed normal-subgroup argument.",
+    "No fixed-time global exponential injectivity.",
+    "No original E8 carrier migration or axiom retirement.",
+    "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate.",
+    "Review rechecked existing source-bound incremental build evidence; no duplicate independent clean build was run.",
+    "Historical absence of canonical1025 capsule is disclosed; worker outcome is separately authored."
+  ],
+  "worker_validation": {
+    "schema_version": 1,
+    "investigation": "e8-geck-compact-local-slice-2026-10-26",
+    "author": "Codex E8 compact local slice worker",
+    "session_id": 1025,
+    "created_at": "2026-10-26T00:47:14.764163+00:00",
+    "base": "4ed7139e0aeb1b322353a88c280aa439338c709a",
+    "base_reason": "Exact reviewed and fixed actual exponential worker result",
+    "branch": "codex/e8-geck-compact-local-slice-2026-10-26",
+    "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-local-slice-2026-10-26",
+    "dependencies": [
+      "e8-geck-compact-exponential-2026-10-26"
+    ],
+    "sources": [
+      {
+        "path": "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean",
+        "lines": 434,
+        "sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd"
+      }
+    ],
+    "preservation": {
+      "existing_tracked_lean_files": 2475,
+      "existing_configs": 4,
+      "changed": [],
+      "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/baseline.json",
+      "baseline_sha256": "ddd9b2a2eb4b4c60124af0d3aeacbba8ac46fb64954760eebc37596d22b64325",
+      "tracked_baseline_gzip": "META/e8-geck-compact-local-slice-2026-10-26/baseline.json.gz",
+      "tracked_baseline_gzip_sha256": "f8b95375737876c76d79fe6c7c900ee1c81f44a548604573de08debf497a18db",
+      "exact_base_git_blob_comparisons": 2479,
+      "config_sha256": {
+        "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+        "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+        "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+        "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+        "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+      }
+    },
+    "validation": {
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice"
+      ],
+      "final_attempt": {
+        "attempt": "07",
+        "started_at": "2026-10-26T00:45:57.579477+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 17.827181239030324,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-07.lean",
+        "source_sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-07.log",
+        "log_sha256": "ff87cff6bf07b83c401efcfe5b3814211b8452fb1e8799bdab1c11ca5f7c0de2"
+      },
+      "reported_jobs": 3071,
+      "guard_names": [
+        "Operator",
+        "Bilinear",
+        "defect",
+        "defect_apply",
+        "kernel",
+        "mem_kernel_iff",
+        "continuousOperator_mem_kernel",
+        "kernelDerivation",
+        "continuousOperator_kernelDerivation",
+        "kernel_eq_derivation_image",
+        "quadratic",
+        "quadratic_apply",
+        "norm_quadratic_le",
+        "defect_eq_quadratic_of_preserves",
+        "complement",
+        "isCompl_kernel_complement",
+        "complement_defect_injective",
+        "complement_defect_bound",
+        "complement_rigidity",
+        "kernelProjection",
+        "projectKernel",
+        "projectComplement",
+        "kernelProjection_coe",
+        "projectComplement_mem",
+        "projection_sum",
+        "slice",
+        "slice_zero",
+        "slice_strict_derivative",
+        "sliceChart",
+        "sliceChart_apply",
+        "zero_mem_sliceChart_source",
+        "one_mem_sliceChart_target",
+        "sliceInverse",
+        "sliceInverse_one",
+        "sliceInverse_strict_derivative",
+        "slice_right_inverse",
+        "slice_exponential_factor",
+        "slice_preserves_implies_complement_preserves",
+        "local_complement_vanishes",
+        "localGenerator",
+        "localGenerator_one",
+        "localGenerator_continuousAt",
+        "local_exponential_formula",
+        "aut_local_exponential",
+        "kernelProjection_left",
+        "projectKernel_left",
+        "projectComplement_left",
+        "slice_kernel",
+        "localGenerator_left_inverse",
+        "exponential_locally_injective",
+        "defect_identity_control",
+        "identity_not_kernel_control",
+        "nonzero_kernel_control",
+        "zero_map_control"
+      ],
+      "guard_count": 54,
+      "public_guard_count": 54,
+      "private_guard_names": [],
+      "printed_axiom_closures": {
+        "PhysProof.E8GeckCompactLocalSlice.kernel_eq_derivation_image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.complement_rigidity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.slice_strict_derivative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.sliceInverse_strict_derivative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.aut_local_exponential": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.exponential_locally_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.identity_not_kernel_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.nonzero_kernel_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PhysProof.E8GeckCompactLocalSlice.zero_map_control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "leaf_warnings": [],
+      "inherited_warning_count": 31,
+      "inherited_warnings": [
+        "warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+      ],
+      "error_count": 0,
+      "panic_count": 0,
+      "scans_path": "META/e8-geck-compact-local-slice-2026-10-26/scans.json",
+      "scans_sha256": "cc7d72084dd0c9409a5f9e36fe446fae320f7ff2c6b73bdb2baacf1562b87d6e",
+      "scan_adjudication": "Seven scans zero; construction-tautology retains one disclosed definitional projection identity. No undisclosed findings. Attempt-06 pre-disclosure scan retained externally.",
+      "previous_scan": {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/scans-attempt-06.json",
+        "sha256": "40285b3ef3f56339b371c15f004a1b66394e2351f3dc1a40c6ce9e71581d9d8a"
+      },
+      "session_record_check": {
+        "ok": false,
+        "legacy": false,
+        "session_id": "1025",
+        "errors": [
+          "Missing authored session capsule for 1025"
+        ]
+      },
+      "session_record_check_limit": "Exact historical base lacks the coordinator-authored 1025 capsule; owned outcome.json records the worker result. No canonical continuity modified."
+    },
+    "attempts": [
+      {
+        "attempt": "01",
+        "started_at": "2026-10-26T00:40:43.451011+00:00",
+        "exit_code": 1,
+        "elapsed_seconds": 14.697251816978678,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-01.lean",
+        "source_sha256": "c7b316c88162e1efb47bf5cd5f6860b3498e8da96ffe9f557f689d60f03d8f6d",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-01.log",
+        "log_sha256": "e1c8f8ed9982bab754c479266d1b0e2e8b0c8f577883a2e6ed241ae5cf40af8c",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-01.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-01.log.gz",
+        "tracked_raw_gzip_sha256": "ed4a8f63ebce55709e4ba8f9a41f8f44e4ff2bc8e4350476c749cb50ceedf437"
+      },
+      {
+        "attempt": "02",
+        "started_at": "2026-10-26T00:41:32.730530+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 13.240587563021109,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-02.lean",
+        "source_sha256": "c2bb591d2e513c7364c16315224af8779e7f15a08e5b7bcb92a4c4d4187aca35",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-02.log",
+        "log_sha256": "f6e31c7ccc376d3ea208f694b1c30d1ec93009bf5a0d6014da26506910a87c1a",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-02.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-02.log.gz",
+        "tracked_raw_gzip_sha256": "07b61b4b0de25a64ef93437c9c4b702a593d824d363c6e5c9c35d8e79f6f18e8"
+      },
+      {
+        "attempt": "03",
+        "started_at": "2026-10-26T00:42:43.969539+00:00",
+        "exit_code": 1,
+        "elapsed_seconds": 13.647705372073688,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-03.lean",
+        "source_sha256": "3b145313e7ed7c598eb6dff99d43554eb9850e153bbcfbc696c0e9dcd86568f9",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-03.log",
+        "log_sha256": "ae58d9d4d132b17b9b93e6190dbaed65b0bbf4b01faa0cecabe4fe4db170bfa2",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-03.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-03.log.gz",
+        "tracked_raw_gzip_sha256": "03bca81c15c471497b2cbff2e2602d8e228b6006ac1720ea30ecd506aea26f78"
+      },
+      {
+        "attempt": "04",
+        "started_at": "2026-10-26T00:43:36.747920+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 17.6098576199729,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-04.lean",
+        "source_sha256": "80495621369f4843b9c1a22a802632cc3bfff9118538ad0d48be752144297ae1",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-04.log",
+        "log_sha256": "c2fca09b19f181a4c63b4153c698be225ae7d958b01a9ff22a5a7c4d2b3653cc",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-04.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-04.log.gz",
+        "tracked_raw_gzip_sha256": "cccc74df3479d1b78268c7e71946d1688a8501c0e87e820a74ef0b9cbc0c6011"
+      },
+      {
+        "attempt": "05",
+        "started_at": "2026-10-26T00:44:47.470967+00:00",
+        "exit_code": 1,
+        "elapsed_seconds": 24.48228838900104,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-05.lean",
+        "source_sha256": "0312ea2b638cef5471e3f494d899a6e98ed00b14b8ceb1150bc609a90b1ec26e",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-05.log",
+        "log_sha256": "0c2beff01e2da2a7547aa7de876eb25a361fc643ad8a58e69540270549c8bd5a",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-05.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-05.log.gz",
+        "tracked_raw_gzip_sha256": "f30fcf09f8c35826a3b05bc3029130a099e18cd1824c4d842ae55e56780b0df1"
+      },
+      {
+        "attempt": "06",
+        "started_at": "2026-10-26T00:45:26.402488+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 21.640390704968013,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-06.lean",
+        "source_sha256": "00eaf0622d2dcc26830206fc0995d4e7125f99fed13fe388294afc293e18132f",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-06.log",
+        "log_sha256": "0b9e8811cb59df02174fd3a5b5f9aadc1cf763b08708a16973f2054f9fe23e80",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-06.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-06.log.gz",
+        "tracked_raw_gzip_sha256": "20f8ff069f40b9f093cdf0c1cc6f3590de17d16c3f74276b9324a5098b1eb4c2"
+      },
+      {
+        "attempt": "07",
+        "started_at": "2026-10-26T00:45:57.579477+00:00",
+        "exit_code": 0,
+        "elapsed_seconds": 17.827181239030324,
+        "cpu_affinity": [
+          20,
+          21
+        ],
+        "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-07.lean",
+        "source_sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd",
+        "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-local-slice/attempt-07.log",
+        "log_sha256": "ff87cff6bf07b83c401efcfe5b3814211b8452fb1e8799bdab1c11ca5f7c0de2",
+        "tracked_source_snapshot": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-07.lean",
+        "tracked_raw_gzip": "META/e8-geck-compact-local-slice-2026-10-26/attempts/attempt-07.log.gz",
+        "tracked_raw_gzip_sha256": "272cc183883eed482baf4a6839eea1e8c094e5525e4a18b6d0b58dada95f627b"
+      }
+    ],
+    "environment": {
+      "PHYSPROOF_AGENT": "Codex E8 compact local slice worker",
+      "PHYSPROOF_COORDINATION_ROLE": "worker",
+      "PHYSPROOF_SESSION_ID": "1025",
+      "PHYSPROOF_INVESTIGATION_ID": "e8-geck-compact-local-slice-2026-10-26",
+      "LAKE_NO_EMIT": "1",
+      "LEAN_NUM_THREADS": "2",
+      "cpu_affinity": [
+        20,
+        21
+      ],
+      "resource_limit": "Every attempt sets hard affinity 20\u201321 before unchanged wrapper invocation. No heartbeat, recursion or memory budget increased. Final source has no set_option command.",
+      "dependency_repositories": {
+        "quantumInfo": {
+          "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+          "clean": true,
+          "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+        },
+        "mathlib": {
+          "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+          "clean": true,
+          "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+        },
+        "plausible": {
+          "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+          "clean": true,
+          "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3"
+        },
+        "LeanSearchClient": {
+          "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+          "clean": true,
+          "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+        },
+        "importGraph": {
+          "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+          "clean": true,
+          "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7"
+        },
+        "proofwidgets": {
+          "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+          "clean": true,
+          "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf"
+        },
+        "aesop": {
+          "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+          "clean": true,
+          "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21"
+        },
+        "Qq": {
+          "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+          "clean": true,
+          "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057"
+        },
+        "batteries": {
+          "head": "bf597c77bf9b8e66720d724928207f5911533113",
+          "clean": true,
+          "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113"
+        },
+        "Cli": {
+          "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+          "clean": true,
+          "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5"
+        }
+      },
+      "toolchain": "leanprover/lean4:v4.30.0-rc1",
+      "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+    },
+    "input_sha256": {
+      "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd",
+      "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean": "4d7abb41f9d28fc55316d70a35979beef65445098763269e56419643b056edb5",
+      "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean": "8773357dcec516ebd0fe4ed06a4d1d47e1106cb99d19769d087bab7de7e97ff2",
+      "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+      "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69",
+      "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b",
+      "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+      "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+      "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+      "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+      "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+      "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+      "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+      "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+      "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+      "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+      "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+      "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+      "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+      "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+      "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+      "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+      "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+      ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/Exponential.lean": "e38a114005b7d7538f9ed037ceae3010607ee882b17cb861f465b245b0297be5",
+      ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean": "1b17427186e1b9f1e6ff3b162436561811e29856890f8e828c2bacae69a95f4b",
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean": "78fddfdfd99be2f36fc7b2c72cecd99c00a96b75d17e72d6ba5b3e9bd75881a9",
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Mul.lean": "69c5868a51b116d1b0e5f206b213a31526890fe5540e60efe01d05fa85f412ed",
+      ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Linear.lean": "df53c9bc6a1b7969ab1169640a608479f7c796e736345ea85646a586f782cc4c",
+      ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean": "9a9b89f4afd9aa812106f5d1e97eb0fc7e1f7bfe51378983d76c179a9bb9905f",
+      ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean": "e6ffd4ff8801a1ffe27100bd2eb24026609db57c4d264bb0b619539e494e7fdf",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/Projection.lean": "5ac57ba8be284a57cc07e4d93c69743dac097760ef58b0b3f6b1c9385f5ebcff",
+      ".lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/VectorSpace.lean": "ed5baf33ce98303c6e5b105b91f1ab9ed00d9bb03601ca773c7c35dfed416b91",
+      ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/Antilipschitz.lean": "024bb2767c15df8ba0c23a570458dd2a4c0251bdfca800111da61c0fd99c1bb9",
+      ".lake/packages/mathlib/Mathlib/Algebra/Lie/Derivation/Basic.lean": "4797513ac91b78be1bab6409555a7b2c452f3722fc0d1ecf698c82e65e23f902",
+      ".lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Units.lean": "3781cb5b068a02b2b2cd60f0684a00f98424881084785ebca0d405b61adc0c58"
+    },
+    "compiler_artifact_sha256": {
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.olean": "40aebee6c5ba826a50a4275abec69bc2c035dde1a589e2e8dace59d14dc154d5",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.ilean": "f99ed32297271173126f61dffaef423edac2ba5eaa9880d06ba6a8c6ec2bcb6f",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.c": "0a42043e9d62335cf3275c0523549f1c511aba8901815ef0e124f2556b26eb95",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.setup.json": "88710f1755be1599b94f86a110f55f07bcdf51f1107cc2f13310717927aa1c2b",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.olean": "4eb3e9fbae2f9d73a7190f048624aacabce83f716408afa85658a84aeea4f17a",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.ilean": "ed3fff601e4eac2da105c95c4a16859e318f77671e850fd9bbd33d65741f53a3",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.c": "2e3b4ecd26bc7b3998e82144b841364000fe1b8e3eb2c0f9fdb48842a8d2dcc5",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.setup.json": "b6309a5864a24385d7ae7a6126b54c9e598eff7e45b56edd8827bc4d846e7a6b",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.olean": "88a6ccd979fd24543a600359729eab027e28c002fa6853c13ebf5f39cdeaf92e",
+      ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.ilean": "a51842fefefde56bc9316a586dd7fcfee66f2ef68952b44323e37fbb5290aac2",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.c": "26fb77162057059384d44c302a2294441581107aae6de9e8603a9bd2f1f5a8d8",
+      ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.setup.json": "af513bd69859343b562910599bd26163b3aff46d29d6858c367206abc339834d"
+    },
+    "document_sha256": {
+      "META/e8-geck-compact-local-slice-2026-10-26/report.md": "179245c57f1686246adb080ba9ddf099f5f1cbc89cd148f824277c3283e34b10",
+      "META/e8-geck-compact-local-slice-2026-10-26/outcome.json": "a6d44b27db6e3d49ed4b7e6f1b9779daa0d7af22c4f624875ad89f6f1c19d21c",
+      "META/e8-geck-compact-local-slice-2026-10-26/setup.json": "7d13d03566f6f782475f1efddd7a6ae74c0b1b971ff54dbeee1d124b858f9029",
+      "META/e8-geck-compact-local-slice-2026-10-26/cache.json": "de364a44c82133d83e48cd567c21a400051a74e31f31f611ee15971da5bca71a",
+      "META/e8-geck-compact-local-slice-2026-10-26/proposal.md": "41d38ffcecad616208372d6424646a84b5da85455891e1b5838cbf81ed4a85e8",
+      "META/e8-geck-compact-local-slice-2026-10-26/scans.json": "cc7d72084dd0c9409a5f9e36fe446fae320f7ff2c6b73bdb2baacf1562b87d6e",
+      "META/e8-geck-compact-local-slice-2026-10-26/session-record-check.json": "7a8f6e9f6500a13a4bbe89c2d891aff8d13135e70d7f5836b39fd234f56cf5fb",
+      "META/e8-geck-compact-local-slice-2026-10-26/axioms.txt": "f97454a088b0525bef5811cc426acc04444aefee28b8f1b7a773eca05a96d6a6",
+      "META/e8-geck-compact-local-slice-2026-10-26/diagnostics.txt": "982a923be4477f0e9747a64e9f5683b0405c260fbccf34fe2128f899eae41cb3"
+    },
+    "scope_limits": [
+      "No manifold tangent-space identification or manifold dimension claim.",
+      "No all-Aut connectedness, group simplicity or completed normal-subgroup argument.",
+      "No fixed-time global exponential injectivity.",
+      "No original E8 carrier migration or axiom retirement.",
+      "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate."
+    ]
+  }
+}
