@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "kind": "integration-validation",
+  "author": "Claude Code integrator (Opus 5.5)",
+  "authorization": "Mischa: 'Do all of this except the lean upgrade' (project chat, 2026-10-26T15:54:05Z, cmsg_015RuM3qAodoF2adBMpa1ERuBvJyUHGdXezd7gATsTiMzo), item 1 = this integration round; main push and deploy wait for 'integrate' typed in the thread.",
+  "base_origin_main": "ba5f0cd1ef876f9016de24a05c96d8188e119f8e",
+  "validated_head": "7abf397b08deb68305d7f3ee2b321e5d6017a490",
+  "branch": "claude/integration-2026-10-26",
+  "merges": [
+    {
+      "task": "e8-geck-compact-exponential-2026-10-26",
+      "owner": "Codex E8 compact exponential worker",
+      "submitted_head": "4ed7139e0aeb1b322353a88c280aa439338c709a",
+      "merge_commit": "50b963c1fc33099474394ecb175fb2f0c2604814",
+      "files_added": 18,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "e8-geck-compact-local-slice-2026-10-26",
+      "owner": "Codex E8 compact local slice worker",
+      "submitted_head": "23e34019efe94dd55d6bab499d24bb85139b2fcd",
+      "merge_commit": "2521f6ee58fff78990d7dc9076e1bf5390ded32a",
+      "files_added": 28,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "e8-geck-compact-group-simplicity-2026-10-26",
+      "owner": "Codex E8 compact group simplicity worker",
+      "submitted_head": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+      "merge_commit": "aac15938ef648e9e78bf4fdc4e9f90c56baecfe5",
+      "files_added": 31,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "claude-e8-geck-compact-simple-2026-10-26",
+      "owner": "Claude Code worker (Opus 5.5)",
+      "submitted_head": "239018b270f2d8cd3b9d5b1602159d5acb78edb3",
+      "merge_commit": "fbf50838b78c6299b12711d61c6959dfaa8be078",
+      "files_added": 35,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "euclidean-spin10-spinor-2026-10-26",
+      "owner": "Codex Spin10 spinor construction worker",
+      "submitted_head": "2a22ee00278a1cdd24e32489e82aea29517c4185",
+      "merge_commit": "ba2231008b4a23b727dabca996c006d55da8ee51",
+      "files_added": 39,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "claude-euclidean-spin10-spinor-unitary-2026-10-26",
+      "owner": "Claude Code worker (Opus 5.5)",
+      "submitted_head": "2ba7ca1ea75908fb4c1f3b990ea0f1e3a61ea0f5",
+      "merge_commit": "c3e0076e3c1d92797d523f0803dedc76739b8405",
+      "files_added": 13,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "spectrum-broadcast-pointer-algebra-2026-10-26",
+      "owner": "Codex quantum pointer algebra worker",
+      "submitted_head": "fc054bf3f819eaddb8077d4f1bb4bb4546927f0c",
+      "merge_commit": "32d71287b5f101de0cb05149d12083556ff4d296",
+      "files_added": 41,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "finite-quantum-povm-information-2026-10-26",
+      "owner": "Codex finite POVM information worker",
+      "submitted_head": "4a7161abbc9f92cd0ed5e35d71e21779158e84a2",
+      "merge_commit": "e08baaf75ccd7f75700da6d16d05f080067f911f",
+      "files_added": 58,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "claude-finite-quantum-povm-decoding-2026-10-26",
+      "owner": "Claude Code worker (Opus 5.5)",
+      "submitted_head": "8245f279a1005a0dee4a5a19e38acb7630ca70b6",
+      "merge_commit": "3e3d5edef3c1108ed00f55842397e41eab952f6b",
+      "files_added": 44,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "free-scalar-future-tube-2026-10-26",
+      "owner": "Codex GPT-6 analytic proof worker",
+      "submitted_head": "b64319390b8f686f5acb08e70203c95c9bc1bc12",
+      "merge_commit": "9e23e845052edf446062b1483d0b4263bc73b20c",
+      "files_added": 89,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "free-scalar-tube-boundary-gluing-2026-10-26",
+      "owner": "Codex GPT-6 analytic proof worker",
+      "submitted_head": "efb399faa0f9f66f49db739c5f47f2b2afc8d175",
+      "merge_commit": "6b1f9de5d9e659acfe5edf7ed5b32ae0cf570ac4",
+      "files_added": 33,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "claude-free-scalar-locality-neighborhood-2026-10-26",
+      "owner": "Claude Code worker (Opus 5.5)",
+      "submitted_head": "bb0ef8897a361b022715557b14c84d95d3b602ab",
+      "merge_commit": "24214f5e69587e8b142bf01ad4beca2686d111d2",
+      "files_added": 23,
+      "files_modified_or_deleted": []
+    },
+    {
+      "task": "codex-recovery-2026-10-26",
+      "owner": "Claude Code (Opus 5.5) recovery recorder",
+      "submitted_head": "6fe6992b64d52a8f005f6c6272eb6315b968ce4b",
+      "merge_commit": "559e9f12735934ae230fddb4328df31e3a8a2610",
+      "files_added": 2,
+      "files_modified_or_deleted": []
+    },
+    {
+      "commit": "7abf397b08deb68305d7f3ee2b321e5d6017a490",
+      "subject": "Expose compact E8 group bundle, Spin10 spinors, POVM decoding and locality neighborhoods"
+    }
+  ],
+  "root_import_modules": {
+    "PhysProof.Algebra.LieGroup.E8GeckCompactExponential": {
+      "source_sha256": "4d7abb41f9d28fc55316d70a35979beef65445098763269e56419643b056edb5",
+      "build_line": "ℹ [9364/9377] Built PhysProof.Algebra.LieGroup.E8GeckCompactExponential (12s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice": {
+      "source_sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd",
+      "build_line": "ℹ [9366/9377] Built PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice (20s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity": {
+      "source_sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a",
+      "build_line": "ℹ [9367/9377] Built PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity (13s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Algebra.LieGroup.E8GeckCompactSimple": {
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "build_line": "ℹ [9370/9377] Built PhysProof.Algebra.LieGroup.E8GeckCompactSimple (6.1s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor": {
+      "source_sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "build_line": "ℹ [9368/9377] Built PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor (48s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorUnitary": {
+      "source_sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+      "build_line": "ℹ [9371/9377] Built PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorUnitary (10s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus": {
+      "source_sha256": "b38a673dd20ee051cb7d85216e298467a3e918f19bf9506e3fb10ce97b1f219b",
+      "build_line": "ℹ [9363/9377] Built PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus (12s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra": {
+      "source_sha256": "5514754515790fde5f92059420f4493ed0a333072e677a9b2e8f473ee2ea24b0",
+      "build_line": "ℹ [9372/9377] Built PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra (59s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMInformation": {
+      "source_sha256": "228872e7ef72880ba1d284bc5384ca9af6bdf8bc07ce55b0be13b5eed1a42fb1",
+      "build_line": "ℹ [9374/9377] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMInformation (10s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding": {
+      "source_sha256": "77ab95020de84e43bba8185c44b97f9e75c8d17e8499bce2b009b8493f4a01cb",
+      "build_line": "ℹ [9375/9377] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding (7.6s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation": {
+      "source_sha256": "7347b09719f7a593fedc5308346bfe5ca874843397c4808a5535044517d8e7cc",
+      "build_line": "ℹ [9365/9377] Built PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation (20s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing": {
+      "source_sha256": "de2db85c6dbc544854c19cadc981b88afaff755fe2b09a1ca47e8c90b319a3c4",
+      "build_line": "ℹ [9369/9377] Built PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing (16s)",
+      "own_warnings_or_errors": 0
+    },
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood": {
+      "source_sha256": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+      "build_line": "ℹ [9373/9377] Built PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood (12s)",
+      "own_warnings_or_errors": 0
+    }
+  },
+  "full_build": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+    "started": "2026-10-26T17:50:44Z",
+    "exit": [
+      "exit=0",
+      "2026-10-26T17:53:00Z"
+    ],
+    "jobs": "9377",
+    "error_lines": 0,
+    "log_sha256": "0fd92b8f5eb0fddcf7518aa0ea176b16f7659483c368864cab32dfeb76cde7e1",
+    "log_gz": "META/claude-integration-2026-10-26/full-build.log.gz",
+    "panic_note": "PANIC lines come only from inherited LCNF code generation in PositiveKernels.lean, quantumInfo CPTP.lean and GeorgiGlashow.lean, as in the previous round.",
+    "grade": "Combined full wrapper build on a reflink copy of the canonical incremental cache; not an independent clean kernel replay."
+  },
+  "detectors": {
+    "detect-conditional-form": {
+      "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form",
+      "conditional_form_count": 24,
+      "tautological_count": 4,
+      "undisclosed_count": 0,
+      "allowlisted_count": 1
+    },
+    "detect-axiom-discharge": {
+      "total_axioms": 106,
+      "total_findings": 56,
+      "findings_count": 56
+    },
+    "detect-exfalso-vacuous": {
+      "total_findings": 1,
+      "high_severity": 0,
+      "findings_count": 1
+    },
+    "detect-unused-hypothesis": {
+      "findings_count": 479
+    },
+    "comparison_with_origin_main_reports": "axiom-discharge 106 axioms/56 findings, conditional-form 24/4/0 undisclosed, exfalso 1 finding (0 high): identical to the reports committed at origin/main. unused-hypothesis 470 -> 479: the 9 new findings are in new modules; the one high-confidence finding (BorelPVM4FunctionalCalculus.boundedOp_congr, h consumed by subst g) and the eight low-confidence ones were inspected and are hypotheses consumed by subst, positivity, linarith or norm_num, or needed for side conditions."
+  },
+  "smoke": {
+    "command": "node esbuild.config.mjs (in dashboard/) then node tests/dashboard-smoke.js",
+    "exit": 0,
+    "log_sha256": "53fb19ef78bbe6e7109b59ad971a0d5fa4a89b19f1df9d6a1d474ab1c9a5edda",
+    "log_gz": "META/claude-integration-2026-10-26/smoke.log.gz",
+    "note": "Same soft WARN VIZ-D3-02 as the previous round; no FAIL."
+  },
+  "pending": [
+    "push to origin/main (needs Mischa's \"integrate\" in the thread)",
+    "coordination.py integrate for the 13 tasks",
+    "canonical checkout fast-forward and deploy with live readback",
+    "kernel replay (envcheck) of the new main"
+  ]
+}
