@@ -1,11 +1,17 @@
 {
-  "generated": "2026-10-25T22:06:59.334686+00:00",
+  "generated": "2026-10-25T23:40:34.336930+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
     "PhysProof.Algebra.LieGroup.E8CartanGeometry",
     "PhysProof.Algebra.LieGroup.E8FiniteRoots",
+    "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
     "PhysProof.Algebra.LieGroup.E8GeckConstruction",
+    "PhysProof.Algebra.LieGroup.E8GeckContravariantForm",
+    "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+    "PhysProof.Algebra.LieGroup.E8GeckRealStructure",
+    "PhysProof.Algebra.LieGroup.E8GeckRootIdentification",
+    "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
     "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate",
     "PhysProof.Algebra.LieGroup.E8RootSystem",
     "PhysProof.Algebra.LieGroup.E8SimpleBase",
@@ -40,12 +46,14 @@
     "PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter",
     "PhysProof.Algebra.LieGroup.OctonionQuaternionNormalSubgroup",
     "PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer",
+    "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra",
     "PhysProof.Algebra.LieGroup.Representations",
     "PhysProof.Algebra.LieGroup.SOConnectivity",
     "PhysProof.Algebra.LieGroup.SU2Irreps",
     "PhysProof.Algebra.LieGroup.SU2Sphere",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
+    "PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
     "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
@@ -56,6 +64,7 @@
     "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareKernel",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
@@ -68,6 +77,7 @@
     "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
     "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
     "PhysProof.Algebra.LieGroup.UnitarySphereSection",
+    "PhysProof.Analysis.ComplexAnalysis.AnalyticCollarDecay",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics",
@@ -81,6 +91,7 @@
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products",
     "PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
+    "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing",
     "PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle",
     "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles",
     "PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField",
@@ -461,6 +472,7 @@
     "PhysProof.Foundations.QuantumDarwinism.Einselection",
     "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
     "PhysProof.Foundations.QuantumDarwinism.Envariance",
+    "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation",
     "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords",
     "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination",
     "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordNondisturbance",
@@ -474,6 +486,8 @@
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
@@ -692,13 +706,18 @@
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
     "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCompactLocalMode",
     "PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation",
     "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet",
     "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
@@ -1051,8 +1070,36 @@
       "to": "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckKillingForm"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.E8GeckConstruction",
       "to": "PhysProof.Algebra.LieGroup.E8SimpleBase"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckContravariantForm",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckConstruction"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckRealStructure"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+      "to": "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckRealStructure",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckContravariantForm"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckRootIdentification",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckKillingForm"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckRootIdentification"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate",
@@ -1219,6 +1266,10 @@
       "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.Representations",
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
     },
@@ -1299,6 +1350,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration",
+      "to": "PhysProof.Algebra.LieGroup.CompactSimple"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
       "to": "PhysProof.Algebra.LieGroup.MatrixLieGroup"
     },
@@ -1373,6 +1432,14 @@
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift",
       "to": "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
+      "to": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
+      "to": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
@@ -1483,6 +1550,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Analysis.ComplexAnalysis.AnalyticCollarDecay",
+      "to": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing"
+    },
+    {
       "from": "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
       "to": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products"
     },
@@ -1548,6 +1619,10 @@
     },
     {
       "from": "PhysProof.Analysis.ComplexAnalysis.PortChecks",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -4483,6 +4558,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation",
+      "to": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation"
+    },
+    {
       "from": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords",
       "to": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination"
     },
@@ -4593,6 +4672,14 @@
     {
       "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss",
+      "to": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing"
+    },
+    {
+      "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
+      "to": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumHolevoSaturation"
     },
     {
       "from": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation",
@@ -6387,6 +6474,14 @@
       "to": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing",
+      "to": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
       "to": "PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity"
     },
@@ -6415,6 +6510,10 @@
       "to": "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
       "to": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport"
     },
@@ -6427,8 +6526,28 @@
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation"
     },
     {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay",
+      "to": "PhysProof.Analysis.ComplexAnalysis.AnalyticCollarDecay"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarAnalyticGluing"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
+      "to": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering",
       "to": "PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialExponentialClustering",
+      "to": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay"
     },
     {
       "from": "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
@@ -9732,29 +9851,29 @@
     }
   ],
   "stats": {
-    "node_count": 1014,
-    "edge_count": 2178,
-    "external_count": 548,
-    "total_bytes": 31533693,
-    "avg_bytes_per_module": 31098.3,
-    "root_count": 161,
+    "node_count": 1033,
+    "edge_count": 2203,
+    "external_count": 557,
+    "total_bytes": 31836550,
+    "avg_bytes_per_module": 30819.5,
+    "root_count": 163,
     "leaf_count": 58,
-    "max_fan_in": 350,
+    "max_fan_in": 353,
     "max_fan_out": 88,
     "subareas": {
-      "Algebra": 66,
-      "Analysis": 151,
+      "Algebra": 75,
+      "Analysis": 153,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 245,
+      "Foundations": 248,
       "Geometry": 55,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 294,
+      "Physics": 299,
       "Targets": 19,
       "Topology": 3,
       "Util": 5,
@@ -9926,7 +10045,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        350
+        353
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -9965,16 +10084,16 @@
         11
       ],
       [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        10
+      ],
+      [
         "PhysProof.Foundations.Awareness.PhysProof",
         10
       ],
       [
         "PhysProof.Validation.ParticleZooTest",
         10
-      ],
-      [
-        "PhysProof.Algebra.LieGroup.CompactSimple",
-        9
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
@@ -10089,8 +10208,10 @@
     ]
   },
   "roots": [
-    "PhysProof.Algebra.LieGroup.E8GeckConstruction",
+    "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+    "PhysProof.Algebra.LieGroup.E8GeckSimplicity",
     "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
     "PhysProof.Analysis.ComplexAnalysis.PortChecks",
     "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
     "PhysProof.Analysis.Measure.Cylindrical",
@@ -10162,7 +10283,7 @@
     "PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge",
     "PhysProof.Foundations.QuantumDarwinism.RegionCapacity",
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation",
-    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss",
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
     "PhysProof.Foundations.TrianglePattern",
     "PhysProof.Geometry.FiberBundle.AssociatedBundle",
@@ -10203,8 +10324,8 @@
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
+    "PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering",
     "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
-    "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching",
     "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",

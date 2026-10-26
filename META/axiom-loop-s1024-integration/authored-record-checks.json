@@ -1,0 +1,41 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/session-record.py",
+      "--root",
+      "/home/mischa/projects/PhysProof-worktrees/axiom-loop-s1024-records-2026-10-25",
+      "check",
+      "--session",
+      "1024"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"ok\": true, \"legacy\": false, \"session_id\": \"1024\", \"errors\": []}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/journal-quality.py",
+      "--content-gate",
+      "JOURNAL/session-1024.md"
+    ],
+    "exit_code": 0,
+    "stdout": "Journal content gate: no mechanical content defects detected\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/smoke-session-svg.py",
+      "JOURNAL/session-1024.svg",
+      "--strict",
+      "--require-twin",
+      "--require-sketch",
+      "--require-contrast"
+    ],
+    "exit_code": 0,
+    "stdout": "smoke-session-svg: 1 SVG(s) clean\n",
+    "stderr": ""
+  }
+]

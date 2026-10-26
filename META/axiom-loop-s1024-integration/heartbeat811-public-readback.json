@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-25T23:31:26.354444+00:00",
+  "url": "https://physproof.thisness.us/api/heartbeats?readback=811-1024-curl",
+  "label": "811",
+  "session": "1024",
+  "title": "Local records can hide global coherence",
+  "all_entry_fields_equal": true,
+  "body_sha256": "15383c8f55b85418ff163db175516c6060cc5aedbf6aa93c3fb96b646a23a48c",
+  "svg_sha256": "d819b9e22c259a0e03f58d16764526b75b791f4d3b285a9b3755a0df262ef1f7",
+  "authored_body_sha256": "f1d9f4693b36fb62a4510d26c0af140d5c4fc7284f38cefe77d2fe44e0b02a9e",
+  "readback_notes": [
+    "Python urllib anonymous request received403; public curl request succeeded without credentials.",
+    "Initial receipt writer used body instead of actual body_md field after equality succeeded. Corrected the external receipt writer; no heartbeat re-emission or content change."
+  ],
+  "grade": "Emitter sync acknowledged, followed by independent public entry readback matching every extracted local field."
+}
