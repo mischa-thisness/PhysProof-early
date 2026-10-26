@@ -1,0 +1,34 @@
+## test-coordination.py
+Ran 42 tests in 4.298s
+
+OK
+## test-coordination-dispositions.py
+Ran 31 tests in 3.321s
+
+OK
+## test-coordination-cleanup.py
+Ran 1 test in 0.291s
+
+OK
+## py_compile
+ok
+## git diff --check
+ok
+## mandatory_docs coordination routing
+AGENTS.md DIRECTIVES.md AUTONOMY.md docs/SESSION-CONTINUITY.md docs/COORDINATION.md 
+## check-doc-freshness
+{scanned: 27} of 27 listed doc files
+All doc files pass numeric-freshness check
+## mutation controls (scratch copy; baseline has errors=1 from a test that needs repo history)
+baseline => FAILED (errors=1)
+no-comma-check => FAILED (failures=1, errors=1)
+first-path-only-comma => FAILED (errors=1)
+no-seat-in-claim => FAILED (failures=5, errors=1)
+no-seat-in-handoff => FAILED (failures=1, errors=1)
+no-gemini-handoff-prefix => FAILED (failures=1, errors=1)
+any-named-seat-passes => FAILED (failures=3, errors=1)
+neutral-handoff-unchecked => FAILED (failures=1, errors=1)
+case-sensitive => FAILED (failures=13, errors=1)
+no-antigravity-word => FAILED (failures=3, errors=1)
+generic-handoff-message => FAILED (failures=1, errors=1)
+first-path-only-comma (rerun) => FAILED (failures=1, errors=1)

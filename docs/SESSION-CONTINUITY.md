@@ -1,8 +1,8 @@
 # Connected session records
 
 Standing workflow from the user's 2026-10-04 session 916 instruction. Claude
-Fable and Codex use this same contract. Read it at session start alongside
-DIRECTIVES.md; inherited summaries do not replace current evidence.
+Fable, Codex and Gemini use this same contract. Read it at session start
+alongside DIRECTIVES.md; inherited summaries do not replace current evidence.
 
 ## Three purposes
 
@@ -32,8 +32,8 @@ Missing capsules on old sessions are labeled legacy, not silently generated.
 
 One coordinator reserves the session number by running `make session`. The
 canonical `.session-number` is shared state, not a concurrent reservation API.
-Subagents and a cooperating Claude Fable/Codex author use that assigned session
-with an explicit `PHYSPROOF_SESSION_ID`; they do not independently run startup
+Subagents and a cooperating Claude Fable, Codex or Gemini author use that
+assigned session with an explicit `PHYSPROOF_SESSION_ID`; they do not independently run startup
 or increment the number. Coordinate separate simultaneous sessions explicitly
 before either writes shared lifecycle state. Immutable records protect authored
 files from overwrite; they do not make global lifecycle commands concurrent-safe.
@@ -59,7 +59,11 @@ edit or delete stored records. Add a dated followup linking the original and
 its evidence. Conflicting authors/outcomes remain visible; time alone does not
 determine which claim wins.
 
-Give the actual agent identity (`Codex` or `Claude Fable`, plus role if useful).
+Give the actual agent identity (`Codex`, `Claude Fable` or `Gemini 4 Argon`,
+plus role if useful), the same seat named by the registry owner and branch
+prefix ([Seats](COORDINATION.md#seats)). The author is the seat whose work the
+record reports; when the integrator records content a worker submitted, it
+credits that worker's seat and says that it recorded it.
 Preserve historical journal/heartbeat/event text. A later result is an additive
 annotation, not knowledge attributed backward. Use session/source links instead
 of ambiguous “yesterday”. Do not backdate a newly written record.
@@ -205,5 +209,6 @@ current diagnostics and new retrospective samples are not quality scores.
 Automatic journal generation supplies only an **unreviewed draft** for new
 sessions. It cannot infer proofs, actual difficulty, capsules or decisions from
 scanner totals. An author checks evidence and writes those claims. Use
-JOURNAL/TEMPLATE.md flexibly; remove unused prompts. AGENTS.md and CLAUDE.md both
-point here, and DIRECTIVES.md records the user's standing authority.
+JOURNAL/TEMPLATE.md flexibly; remove unused prompts. AGENTS.md and GEMINI.md
+point here (CLAUDE.md through AGENTS.md), and DIRECTIVES.md records the user's
+standing authority.

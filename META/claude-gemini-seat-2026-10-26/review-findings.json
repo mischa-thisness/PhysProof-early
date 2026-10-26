@@ -1,0 +1,430 @@
+{
+ "workflow": "gemini-seat-adversarial-review (run wf_314a88dc-94d, 2026-10-26)",
+ "design": "6 reviewer lenses (registry-code, contract-consistency, gemini-operability, fact-check, secrets-safety, honesty-style); each finding judged by 3 skeptics (reproduce, context, impact); survives with >=2 confirmations. The completeness critic did not run (usage limit).",
+ "surviving": [
+  {
+   "n": 0,
+   "lens": "registry-code",
+   "severity": "medium",
+   "title": "An owner text that names two seats passes on either seat's prefix, so an Antigravity chat that mentions Claude can still write under claude/",
+   "file": "scripts/coordination.py",
+   "line": 46,
+   "confirmations": 2
+  },
+  {
+   "n": 1,
+   "lens": "registry-code",
+   "severity": "low",
+   "title": "COORDINATION.md says a seat puts its own prefix on handoff branches it creates, but the code requires the recipient's prefix, and the refusal message gives the sender the wrong fix",
+   "file": "docs/COORDINATION.md",
+   "line": 85,
+   "confirmations": 3
+  },
+  {
+   "n": 2,
+   "lens": "registry-code",
+   "severity": "low",
+   "title": "New tests have two weak spots: the comma check is tested only with a single scope, and one 'seat' regex also matches an unrelated error",
+   "file": "tests/test-coordination.py",
+   "line": 316,
+   "confirmations": 2
+  },
+  {
+   "n": 3,
+   "lens": "contract-consistency",
+   "severity": "high",
+   "title": "GEMINI.md makes worker lifecycle bans depend on having an assigned session",
+   "file": "GEMINI.md",
+   "line": 72,
+   "confirmations": 3
+  },
+  {
+   "n": 4,
+   "lens": "contract-consistency",
+   "severity": "medium",
+   "title": "GEMINI.md permanently sends every Gemini conversation to a one-time handshake",
+   "file": "GEMINI.md",
+   "line": 16,
+   "confirmations": 3
+  },
+  {
+   "n": 5,
+   "lens": "contract-consistency",
+   "severity": "medium",
+   "title": "New continuity rule bans the integrator from recording worker-authored content under the worker's name",
+   "file": "docs/SESSION-CONTINUITY.md",
+   "line": 64,
+   "confirmations": 3
+  },
+  {
+   "n": 6,
+   "lens": "contract-consistency",
+   "severity": "medium",
+   "title": "Seats table worktree homes do not match where any seat actually works, and the card's identity check cannot tell Gemini apart",
+   "file": "docs/COORDINATION.md",
+   "line": 77,
+   "confirmations": 3
+  },
+  {
+   "n": 7,
+   "lens": "contract-consistency",
+   "severity": "low",
+   "title": "Owner-text convention contradicts the table rows, and the Gemini CLI is told to sign as Antigravity",
+   "file": "docs/COORDINATION.md",
+   "line": 90,
+   "confirmations": 3
+  },
+  {
+   "n": 8,
+   "lens": "contract-consistency",
+   "severity": "low",
+   "title": "Handoff branch rules contradict each other, and the neutral prefix is never checked",
+   "file": "docs/COORDINATION.md",
+   "line": 85,
+   "confirmations": 2
+  },
+  {
+   "n": 9,
+   "lens": "contract-consistency",
+   "severity": "low",
+   "title": "GEMINI.md safety rules guard only other seats, but the draft makes every conversation a separate worker; stash advice is wrong",
+   "file": "GEMINI.md",
+   "line": 89,
+   "confirmations": 3
+  },
+  {
+   "n": 10,
+   "lens": "contract-consistency",
+   "severity": "low",
+   "title": "`<task>` placeholder means two different strings across GEMINI.md and the card",
+   "file": "GEMINI.md",
+   "line": 27,
+   "confirmations": 3
+  },
+  {
+   "n": 11,
+   "lens": "contract-consistency",
+   "severity": "low",
+   "title": "Pre-loop integrator check misses the Claude integrator currently in use",
+   "file": "GEMINI.md",
+   "line": 49,
+   "confirmations": 2
+  },
+  {
+   "n": 12,
+   "lens": "gemini-operability",
+   "severity": "medium",
+   "title": "Worker step 4 reads as if a worker with an assigned session may run make end, make loop-start and make deploy",
+   "file": "GEMINI.md",
+   "line": 72,
+   "confirmations": 2
+  },
+  {
+   "n": 13,
+   "lens": "gemini-operability",
+   "severity": "medium",
+   "title": "The claim steps print the token into the Antigravity transcript, repeating audit hazard 8",
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 132,
+   "confirmations": 3
+  },
+  {
+   "n": 14,
+   "lens": "gemini-operability",
+   "severity": "medium",
+   "title": "Role rules depend on facts Gemini cannot see and conflict with 'restarting the loop returns the role to the loop'",
+   "file": "GEMINI.md",
+   "line": 42,
+   "confirmations": 2
+  },
+  {
+   "n": 15,
+   "lens": "gemini-operability",
+   "severity": "low",
+   "title": "Every auto-loaded conversation is told its 'first run' starts with the handshake",
+   "file": "GEMINI.md",
+   "line": 16,
+   "confirmations": 3
+  },
+  {
+   "n": 16,
+   "lens": "fact-check",
+   "severity": "medium",
+   "title": "Counting by owner text misses a Gemini row that was signed as Claude, which makes the 199, 109 and 'Two' counts wrong",
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 36,
+   "confirmations": 3
+  },
+  {
+   "n": 17,
+   "lens": "fact-check",
+   "severity": "low",
+   "title": "The integrator incident of 2026-10-15 is described as one instruction leaking across chats; the audit shows Mischa told each of the three chats separately",
+   "file": "docs/COORDINATION.md",
+   "line": 38,
+   "confirmations": 2
+  },
+  {
+   "n": 18,
+   "lens": "fact-check",
+   "severity": "low",
+   "title": "The comma-joined s983 scopes block more than the whole PhysProof/Validation directory",
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 54,
+   "confirmations": 3
+  },
+  {
+   "n": 19,
+   "lens": "fact-check",
+   "severity": "low",
+   "title": "The seat table's worktree homes don't match registry practice, and the change to Gemini's home is not flagged",
+   "file": "docs/COORDINATION.md",
+   "line": 79,
+   "confirmations": 3
+  },
+  {
+   "n": 20,
+   "lens": "fact-check",
+   "severity": "low",
+   "title": "The owner template hard-codes Antigravity for a seat that may also run in the Gemini CLI",
+   "file": "GEMINI.md",
+   "line": 22,
+   "confirmations": 3
+  },
+  {
+   "n": 21,
+   "lens": "fact-check",
+   "severity": "low",
+   "title": "The rewritten SESSION-CONTINUITY sentence says CLAUDE.md points to it; CLAUDE.md does not",
+   "file": "docs/SESSION-CONTINUITY.md",
+   "line": 211,
+   "confirmations": 2
+  },
+  {
+   "n": 22,
+   "lens": "fact-check",
+   "severity": "low",
+   "title": "\"No document named its seat\" is imprecise",
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 25,
+   "confirmations": 2
+  },
+  {
+   "n": 23,
+   "lens": "secrets-safety",
+   "severity": "high",
+   "title": "The one-integrator rule would not have stopped the 2026-10-15 incident",
+   "file": "GEMINI.md",
+   "line": 40,
+   "confirmations": 3
+  },
+  {
+   "n": 24,
+   "lens": "secrets-safety",
+   "severity": "medium",
+   "title": "The card starts Gemini in the main checkout, and nothing forbids worker writes there",
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 97,
+   "confirmations": 2
+  },
+  {
+   "n": 25,
+   "lens": "secrets-safety",
+   "severity": "medium",
+   "title": "Following the worker steps as written prints the claim token into Antigravity's command log",
+   "file": "GEMINI.md",
+   "line": 69,
+   "confirmations": 3
+  },
+  {
+   "n": 26,
+   "lens": "secrets-safety",
+   "severity": "medium",
+   "title": "The Never list is scoped by place and by seat, but stash and branches are shared, and the incident was Gemini against Gemini",
+   "file": "GEMINI.md",
+   "line": 89,
+   "confirmations": 3
+  },
+  {
+   "n": 27,
+   "lens": "honesty-style",
+   "severity": "medium",
+   "title": "GEMINI.md worker step 4 makes the lifecycle ban depend on a session assignment, softer than the contract",
+   "file": "GEMINI.md",
+   "line": 73,
+   "confirmations": 3
+  },
+  {
+   "n": 28,
+   "lens": "honesty-style",
+   "severity": "medium",
+   "title": "The 2026-10-15 integrator incident is described as propagation between chats, but Mischa messaged each chat",
+   "file": "docs/COORDINATION.md",
+   "line": 37,
+   "confirmations": 3
+  },
+  {
+   "n": 29,
+   "lens": "honesty-style",
+   "severity": "low",
+   "title": "Byline templates name a harness or model that may not be the one running",
+   "file": "docs/COORDINATION.md",
+   "line": 79,
+   "confirmations": 2
+  },
+  {
+   "n": 30,
+   "lens": "honesty-style",
+   "severity": "low",
+   "title": "Card's motivation section has two small factual slips",
+   "file": "META/claude-project/gemini-seat-2026-10-26.md",
+   "line": 25,
+   "confirmations": 3
+  },
+  {
+   "n": 31,
+   "lens": "honesty-style",
+   "severity": "low",
+   "title": "Worktree-home table is incomplete for Claude and gives Gemini's stricter rule no reason",
+   "file": "docs/COORDINATION.md",
+   "line": 77,
+   "confirmations": 3
+  },
+  {
+   "n": 32,
+   "lens": "honesty-style",
+   "severity": "low",
+   "title": "Voice and wrapping slips where Gemini was inserted",
+   "file": "docs/COORDINATION.md",
+   "line": 25,
+   "confirmations": 2
+  }
+ ],
+ "refuted": [
+  {
+   "lens": "registry-code",
+   "title": "Neutral handoff/<seat>/<task> branches bypass the seat rule, and a test locks that in",
+   "confirmations": 0
+  },
+  {
+   "lens": "registry-code",
+   "title": "Branch prefix matching is case-sensitive while owner matching is not, so Claude/x, CLAUDE/x and Gemini/x skip the check",
+   "confirmations": 1
+  },
+  {
+   "lens": "registry-code",
+   "title": "No test pins the claim-time detached-HEAD refusal on the line the draft moved, and the error order changed silently",
+   "confirmations": 1
+  },
+  {
+   "lens": "contract-consistency",
+   "title": "Draft says main-checkout claims can only be released from the integrator's checkout; code allows it from nested worktrees",
+   "confirmations": 1
+  },
+  {
+   "lens": "contract-consistency",
+   "title": "GEMINI.md lets Mischa name a Gemini chat integrator while the loop is stopped; the 2026-10-11 rule says a Claude thread",
+   "confirmations": 0
+  },
+  {
+   "lens": "contract-consistency",
+   "title": "Unverified auto-loading stated as fact; other standing Gemini instructions not addressed",
+   "confirmations": 0
+  },
+  {
+   "lens": "contract-consistency",
+   "title": "Card and survey already out of date: a Gemini worker on the old conventions is running now",
+   "confirmations": 0
+  },
+  {
+   "lens": "contract-consistency",
+   "title": "Two-seat wording left in places that matter, and the approval is not recorded in DIRECTIVES",
+   "confirmations": 1
+  },
+  {
+   "lens": "gemini-operability",
+   "title": "Gemini's worktree home sits outside the Antigravity workspace, where Antigravity's own run_command rules push Gemini back into the main checkout",
+   "confirmations": 1
+  },
+  {
+   "lens": "gemini-operability",
+   "title": "PHYSPROOF_AGENT and the working directory do not persist between Antigravity commands",
+   "confirmations": 1
+  },
+  {
+   "lens": "gemini-operability",
+   "title": "The six s983/s1011 claims are harder to release than the card says only from a worker worktree; from the main checkout anyone can reissue the s983 rows",
+   "confirmations": 1
+  },
+  {
+   "lens": "gemini-operability",
+   "title": "Worker commit and evidence steps fail or are incomplete as written",
+   "confirmations": 1
+  },
+  {
+   "lens": "gemini-operability",
+   "title": "The status output is about 2.5 MB of JSON, yet the card asks Gemini to read 'columns' from it",
+   "confirmations": 1
+  },
+  {
+   "lens": "gemini-operability",
+   "title": "The pre-paste check reads origin/main, but Antigravity loads rules from the workspace working tree, which may lack GEMINI.md; global Gemini rules were not reconciled",
+   "confirmations": 0
+  },
+  {
+   "lens": "fact-check",
+   "title": "The card and its prompt say six Gemini claims are active, but the live registry now has seven, and a Gemini conversation is working right now",
+   "confirmations": 0
+  },
+  {
+   "lens": "secrets-safety",
+   "title": "The committed acknowledgement relies on manual token redaction; the pre-commit secret scan catches only some forms",
+   "confirmations": 0
+  },
+  {
+   "lens": "secrets-safety",
+   "title": "The integrator steps omit the dirty-main guard and session-number rule, and a repo skill tells Antigravity to deploy",
+   "confirmations": 0
+  },
+  {
+   "lens": "secrets-safety",
+   "title": "seat_conflict can be satisfied while impersonating; the neutral handoff form is not checked",
+   "confirmations": 0
+  },
+  {
+   "lens": "secrets-safety",
+   "title": "The check word is not actually hidden from Claude threads; a user-global GEMINI.md also loads and was not reviewed",
+   "confirmations": 1
+  },
+  {
+   "lens": "honesty-style",
+   "title": "Seats intro says the records show which seat did what, which the draft's own card contradicts",
+   "confirmations": 1
+  },
+  {
+   "lens": "honesty-style",
+   "title": "The claim/handoff refusal is stated without its limits, and it passes the exact session 956 case",
+   "confirmations": 1
+  },
+  {
+   "lens": "honesty-style",
+   "title": "Antigravity auto-loading is stated as fact, but the evidence is documentation strings in the binary",
+   "confirmations": 0
+  },
+  {
+   "lens": "honesty-style",
+   "title": "GEMINI.md \"## Never\" section: half its items have an affirmative form",
+   "confirmations": 1
+  },
+  {
+   "lens": "honesty-style",
+   "title": "Check-word guarantee overstated: every seat can read Antigravity's conversation store",
+   "confirmations": 1
+  },
+  {
+   "lens": "honesty-style",
+   "title": "Paste prompt states paste-time facts in the present tense and calls the integrator role a \"seat\"",
+   "confirmations": 0
+  }
+ ]
+}
