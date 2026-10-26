@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "task": "euclidean-spin10-irreducible-2026-10-26",
+  "author": "Codex Spin10 irreducibility worker",
+  "session": null,
+  "base_commit": "bd28ac96e03c79daf4a31f8c5b4850435474d715",
+  "branch": "codex/euclidean-spin10-irreducible-2026-10-26",
+  "validated_at": "2026-10-26T21:10:49.136999+00:00",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+  "source_sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+  "source_git_blob": "a6d735e84ea4191d001ffaa17edfd981b268931d",
+  "source_lines": 215,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "16,17",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex Spin10 irreducibility worker",
+    "PHYSPROOF_INVESTIGATION_ID": "euclidean-spin10-irreducible-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "16,17 inherited before each wrapper launch.",
+  "exit_code": 0,
+  "jobs": 8286,
+  "new_module_seconds": 33.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "pairPhase_value",
+    "Invariant",
+    "bitFilter",
+    "bitFilter_apply",
+    "bitFilter_mem",
+    "coordinateFilter",
+    "coordinateFilter_eq",
+    "coordinateFilter_mem",
+    "single_mem_of_coordinate_ne_zero",
+    "rawPhase_complex_ne_zero",
+    "diracRep_pairSpin",
+    "single_mem_flip_pair",
+    "route",
+    "routeIndex",
+    "route_matches",
+    "single_mem_route",
+    "single_mem_same_parity",
+    "chiral_le_of_invariant_nonzero",
+    "chiralRep_isIrreducible"
+  ],
+  "all_named_declarations_guarded": true,
+  "printed_axioms": {
+    "coordinateFilter_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_mem_of_coordinate_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "single_mem_same_parity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "chiralRep_isIrreducible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible"
+      ],
+      "exit_code": 1,
+      "seconds": 27.26816725730896,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+      "source_sha256": "b5f6c9e99a368b4e75efa99d8405edd1ebc6f127d2ecda7a3647676091fd9fe5",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.log",
+      "raw_sha256": "ae428bc00c3e86e05d0b833e46035b13a2d7bb61493188068b78b93c4cae73c0",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-01.json",
+      "attempt_receipt_sha256": "ee76cd8ccecd2089a7c583e26e660c84b93ccd1c7c1d1db2d702a6f72b075dd9",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:37:75: unsolved goals",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:41:10: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:41:13: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:41:38: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:59:2: unsolved goals",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:63:61: This simp argument is unused:",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:63:64: This simp argument is unused:",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:75:14: Unknown identifier `Pi.smul_single`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:75:2: Type mismatch: After simplification, term",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:82:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.bitFilter_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:85:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.coordinateFilter_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:87:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_of_coordinate_ne_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:91:0: Unexpected name `PhysProof.EuclideanSpin10SpinorIrreducible` after `end`: The current section is unnamed",
+        "warning: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:92:0: unclosed sections or namespaces; expected: '"
+      ]
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible"
+      ],
+      "exit_code": 1,
+      "seconds": 77.59259128570557,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+      "source_sha256": "ccbcb28b127b9e918d2fd80b481692bbc134e7d4e5a3ac2a3e143c3120c1138e",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.log",
+      "raw_sha256": "f649cc396db1387393692b32ebc6db1460ea6f0bd9cb333e0b48a47edcb9ef2c",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-02.json",
+      "attempt_receipt_sha256": "8c6f092abbd0a95a8be6837478a9704b213bccd62e8626059e5a8da41d786a72",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:37:75: unsolved goals",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:82:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.bitFilter_apply' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:85:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.coordinateFilter_eq' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:87:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_of_coordinate_ne_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible"
+      ],
+      "exit_code": 1,
+      "seconds": 88.27937436103821,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+      "source_sha256": "cab52a77e2677fc0ed6a2ef145167600eb7b488aca779e8428ed10fa80fba36c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.log",
+      "raw_sha256": "7079ec0b4dc47f5068ab5669ba44297c2a0c62a1fb66aecaf5d4602bf21b30a1",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-03.json",
+      "attempt_receipt_sha256": "e45b15da10ae55d5645ba9d96483d181aa550f45a679c3ae13f02a429c166fb6",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:81:8: Unknown identifier `ne_zero_of_mul_eq_one`",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:86:2: Type mismatch",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:140:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.rawPhase_complex_ne_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:141:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.diracRep_pairSpin' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:142:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_flip_pair' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:146:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_route' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean:147:0: assert_pure_kernel failed: 'PhysProof.EuclideanSpin10SpinorIrreducible.single_mem_same_parity' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible"
+      ],
+      "exit_code": 0,
+      "seconds": 40.504045724868774,
+      "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+      "source_sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+      "raw_sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac",
+      "cache": "private reflink seed from exact predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.json",
+      "attempt_receipt_sha256": "fb10d3e54f8fcc9372d2001b593f9d60ebc23192b4bdbe174467d070cdf8f107",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.ilean",
+      "sha256": "200a1b0fc771fd624d7ca0d46c2898f931a80cb56bb46fef082d0ae9f4737dd0",
+      "bytes": 37835
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.ilean.hash",
+      "sha256": "58b0a1d4e5e1d8d6f47a65a56303edb31a7ac5b43774623f9dc2ca01693ab1fc",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.olean",
+      "sha256": "6e0ac8c12852c474c167ed21c846d381e3ac2fbc7b281b5194f81775ad1fef39",
+      "bytes": 451872
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.olean.hash",
+      "sha256": "e3c71141cb2e11b87d4576df261c17414da2c2e87948267096d384c42e353f57",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.trace",
+      "sha256": "4b614d5eb6e2b5060cfbfe5f159bda35e4ef82f45d946a4951171e017ca1c671",
+      "bytes": 5864
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.c",
+      "sha256": "352c46b64ff7180f2efd7c224387928ed63d283f931d0efcef2eb38f842ffadf",
+      "bytes": 16723
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.c.hash",
+      "sha256": "00fe3cd52eec8d8fc2e219c01f32f5fedd50e66514e06a31918ddcccf49d0e54",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.setup.json",
+      "sha256": "592f5fa7db5f41d3dbc64f965c5b9e46472da913b985e3b89951e6591bbd1835",
+      "bytes": 6340723
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+      "sha256": "531c562848ac72820d8bf9da2f01e2f4e03dced1779013119b9aadde600a60f1",
+      "bytes": 26748
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+      "sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+      "bytes": 17407
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+      "sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+      "bytes": 15638
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+      "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+      "bytes": 10317
+    },
+    {
+      "path": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "sha256": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+      "bytes": 19121
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/RepresentationTheory/Irreducible.lean",
+      "sha256": "6de670df9b66d220dc8315e233113c1614e2523e5377e686d39ec82ab7ab8a4d",
+      "bytes": 3900
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/RepresentationTheory/Subrepresentation.lean",
+      "sha256": "76012798d00577130deda766cac1b30cbfe80733142c93483f491b66800ac54b",
+      "bytes": 7063
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Lattice.lean",
+      "sha256": "fe1a9ef429724a96b4c46558250d7f85f81b54942ced1efe4130137c737cba21",
+      "bytes": 16161
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Map.lean",
+      "sha256": "dd2c3074b372d270b86516724a27dfc07e4cfcf53b794a452975634aef71f5d7",
+      "bytes": 29057
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Algebra/GroupWithZero/Action/Pi.lean",
+      "sha256": "1a6813f168139b620c2fab901f654d09808aef0e2a9c3564842cbb56130ab6e0",
+      "bytes": 5006
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean",
+      "sha256": "03324d5569abec9bb63e95a79b959245064c6df6970f33ad62d581214ae984fe",
+      "bytes": 23256
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/NumberTheory/Zsqrtd/GaussianInt.lean",
+      "sha256": "0b64c16580e123e3173e4db3c49e91d09a50785e69079249648d13fe9007d8b4",
+      "bytes": 9335
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+    "sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/run-build.py",
+    "sha256": "52d204a550dd950a5760b169cf5af26670a83db521b61a8b780967ae101fff3f"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2659,
+      "tracked_lean": 2655,
+      "lean_under_PhysProof": 1059,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/baseline.json",
+    "sha256": "e906487406138e0a768fe77fbb807925c0b2ad5060e4b2a35bb78fc1e9669d36",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 0,
+    "panics": [],
+    "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/spin10-irreducible/build-04.log",
+    "raw_sha256": "9a1d869d187a948f109bc3249e742341507c97fa1106b200bd60ffa58a2292ac",
+    "new_leaf_panic_count": 0,
+    "warning_count": 184,
+    "sorry_diagnostic_count": 0,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "claim.json",
+      "sha256": "3dcd8042ae0754366aa8d671806186686d21b9393500f3ab93f3875795bda686"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "1983efa66a583ea37b9c15599058097f67dead7ae0e8edd6875b8b2e7de60372"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "2f0c0dea65ac18aa4b16ee54b0a4feaff76eb70c5f02b075d19c2d03d42824e7"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "c9ccffe2ed821aeebf71c781c9f61f04a164aec596e7d6a85bc5bd807a4c27fd"
+    },
+    {
+      "path": "preserved-sources.json",
+      "sha256": "4a88614cf6de14384026dca8473309873c022f9ce477cc919f30c3d6269f44ff"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "8af70a4d673f59de2eff0978adeecc6b5ce368e2e2258d2ae5a55e41c1522cba"
+    },
+    {
+      "path": "report.md",
+      "sha256": "7d322bb6eb50bfd80fbd7d69bb3cd9aa15800849bbb47d98c7b6509bdb340962"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "4fb65c6a2b58d740ca55cabdeaacdc80e9b0d57a0cb8a80149a0d18df547e392"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "bbd6f26e9b24ad63f0aeea924b24a530b77ff9bc64e6debda31e9c5738208946"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "edd45a02449f17ff7313688842ff9fd1fd2ab63af73bc10f21a18107057261a3"
+    }
+  ],
+  "independent_review": "Pending independent frozen evidence binding; full source review already requested.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper build, not clean replay or external kernel verification of the new leaf.",
+    "Actual group representation irreducibility proved; no full canonical tangent or Lie algebra identification.",
+    "No global anomaly statement, original opaque-interface migration or axiom retirement.",
+    "All2659 prior Lean/config sources preserved, including historical evidence. Canonical checkout and other claims unchanged.",
+    "Heuristic scoped scans supplement mathematical and strict closure review; findings require individual reading.",
+    "No full integration, canonical lifecycle, deployment or public readback is claimed."
+  ]
+}
