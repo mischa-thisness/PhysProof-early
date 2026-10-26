@@ -1,0 +1,38 @@
+{
+  "author": "Codex root independent reviewer",
+  "recorded_at": "2026-10-26T22:07:16.442367+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-general-state-approximation-2026-10-26",
+  "base": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+  "source_sha256": "1ec3cad88e4b6f4119231f19efa7fabb000de1121da3bb2f71dcea40da516514",
+  "validation_sha256": "9b971d916be53ca04e947d3300202bb742ba575345349d52d91d6d9ef9646bd9",
+  "result": "PASS",
+  "source_review": "Read all 488 final source lines and actual predecessor density matrix/isometry/dephasing APIs. Full arbitrary state is embedded without discarding offdiagonal blocks. Actual Born weights and every conditional transport, including the zero-weight marginal fallback. Dephasing covariance and entropy/distance invariance are earned. The sharper bound keeps actual coherence distance; separate entropy bound uses earned Umegaki support-sensitive theorem. The LocalPointerFixed refinement explicitly pays for coherence plus dephased correlation and requires no exact measurement saturation. Product-of-embedded-marginals reference remains the predecessor genuine SBS construction. Coherent, parity, noisy, mixed and inactive controls distinguish three real error sources and show canonical zero-weight conditional differs from supplied invisible entangled state. Original-dimension impossibility remains guarded.",
+  "verified": {
+    "primary_inputs": 24,
+    "artifacts": 8,
+    "configs": 4,
+    "evidence": 12,
+    "exact_base_and_current_files": 2660,
+    "complete_attempts": 7,
+    "gzip_roundtrips": 21
+  },
+  "strict_guards": 32,
+  "own_named_declarations": 31,
+  "printed_standard_closures": 9,
+  "dependency_pins_clean": 10,
+  "inherited_diagnostics": "99 inherited warnings,19 admission diagnostics,5 cached CPTP native PANIC replays disclosed; zero own diagnostics. Named standard-only closures do not certify clean whole imported environment.",
+  "limits": [
+    "Targeted incremental private-cache wrapper validation; no clean replay, external kernel verification, full-project validation, integration, deployment or public readback.",
+    "Five inherited CPTP native compiler PANIC replays,99 package warnings and19 admission diagnostics retained; zero own diagnostics.",
+    "All tracked prior Lean/config sources match observed baseline and exact base Git blobs; ten package tracked trees clean at pinned revisions.",
+    "The specified pointer is fixed. Local MAP-derived POVMs depend on the prior and whole conditional ensemble; each resulting isometry is shared by every input label and acts on the original full state.",
+    "The actual dephasing-distance cost is the first sharper theorem. The entropy-gap bound and LocalPointerFixed-only sqrt(2Cq) refinement are separate earned corollaries; Cq is the original quantum conditional total correlation.",
+    "Output dimensions are enlarged; reference need not lie in the isometry image. Original-dimensional obstruction remains unchanged.",
+    "Half trace norm and natural logs; nonsharp square-root constants are stated exactly.",
+    "The zero-prior canonical conditional is the actual opposite marginal; it can differ from a user-supplied inactive cq conditional. Weighted identities and fallback covariance are proved explicitly.",
+    "No admitted generic trace-norm triangle or generic quantum DPI is used; strict named closures supply dependency evidence.",
+    "No optimized measurement, common-pointer discovery, original opaque-interface migration or axiom retirement.",
+    "Nine source heuristics have zero findings; explicit primary input list is not the complete transitive import graph."
+  ],
+  "method": "Read-only full source/API/evidence review and independent immutable base/hash/pin/attempt checks; no duplicate build or external-kernel claim."
+}
