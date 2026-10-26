@@ -1,0 +1,32 @@
+{
+  "author": "Codex general-state SBS worker",
+  "session": null,
+  "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+  "base_commit": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+  "dependency": "spectrum-broadcast-isometric-approximation-2026-10-26",
+  "source_sha256": "1ec3cad88e4b6f4119231f19efa7fabb000de1121da3bb2f71dcea40da516514",
+  "result": "Actual full-state shared-isometry SBS reference with distance at most the actual pointer dephasing distance plus sqrt(full dephased conditional correlation) plus sqrt(sum of actual measurement information deficits); entropy-gap and LocalPointerFixed original-Cq corollaries earned separately.",
+  "controls": [
+    "coherent GHZ-type full state has zero correlation and measurement deficits but strictly positive actual coherence cost",
+    "parity full state has zero coherence and measurement deficits but strictly positive conditional-correlation cost and actual distance",
+    "noisy full-support product family has actual full-state enlarged distance tending to zero",
+    "mixed orthogonal records give actual full-state equality with the SBS reference",
+    "zero-prior actual conditional is the opposite marginal, differs from the supplied inactive entangled state, and transports under every environment isometry",
+    "unchanged original-dimensional Fin1 obstruction strictly rechecked"
+  ],
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "next_boundary": "No original-fragment dimensional theorem, optimized measurement or pointer discovery, original opaque StrongQD migration, global lifecycle or canonical publication.",
+  "failed_attempts": [
+    1,
+    3,
+    5
+  ],
+  "baseline_counts": {
+    "all_tracked_baseline": 2660,
+    "tracked_lean": 2656,
+    "lean_under_PhysProof": 1060,
+    "historical_META_lean": 1543,
+    "configs": 4
+  }
+}

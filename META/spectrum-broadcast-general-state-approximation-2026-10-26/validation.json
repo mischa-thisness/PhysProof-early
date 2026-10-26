@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "task": "spectrum-broadcast-general-state-approximation-2026-10-26",
+  "author": "Codex general-state SBS worker",
+  "session": null,
+  "base_commit": "6fd2375ac4f9e8c05b97650605f4c7071dd350e7",
+  "dependency_tasks": [
+    "spectrum-broadcast-isometric-approximation-2026-10-26"
+  ],
+  "branch": "codex/spectrum-broadcast-general-state-approximation-2026-10-26",
+  "validated_at": "2026-10-26T22:06:05.445533+00:00",
+  "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean",
+  "source_sha256": "1ec3cad88e4b6f4119231f19efa7fabb000de1121da3bb2f71dcea40da516514",
+  "source_git_blob": "f8d3a2a9d07213a67412fd2939b0b74df448b54e",
+  "source_lines": 488,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "18,19",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex general-state SBS worker",
+    "PHYSPROOF_INVESTIGATION_ID": "spectrum-broadcast-general-state-approximation-2026-10-26",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "18,19 inherited before each wrapper; environment alone is not claimed to cap threads.",
+  "exit_code": 0,
+  "jobs": 8339,
+  "new_module_seconds": 12.0,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "pointerEmbedding",
+    "pointerEmbedding_block",
+    "principalBlock_embedding",
+    "pointerPrior_embedding",
+    "pointerConditional_embedding",
+    "pointerDephase_embedding",
+    "dephasingGap_embedding",
+    "dephasingDistance_embedding",
+    "pointerConditional_cq_active",
+    "threeSpaceDecidableEq",
+    "cqThreeSpaceDecidableEq",
+    "decodedJointEmbedding",
+    "decodedJointEmbedding_distance",
+    "decodedJointEmbedding_cq",
+    "arbitrary_isometricSBS_distance",
+    "arbitrary_isometricSBS_approximation",
+    "locally_fixed_isometricSBS_approximation",
+    "pointerConditional_cq_positive",
+    "canonical_correlation_cq",
+    "coherent_conditionals",
+    "coherent_measurement_deficit",
+    "coherent_full_state_control",
+    "coherent_original_correlation_control",
+    "parity_full_state_control",
+    "noisy_full_state_control",
+    "noisy_full_state_distance_tendsto",
+    "mixed_full_state_control",
+    "inactive_canonical_conditionals",
+    "inactive_canonical_distinct",
+    "inactive_fallback_embedding",
+    "inactive_full_state_control",
+    "FiniteQuantumPOVMOrthogonalization.original_dimension_boundary"
+  ],
+  "own_declarations": [
+    "pointerEmbedding",
+    "pointerEmbedding_block",
+    "principalBlock_embedding",
+    "pointerPrior_embedding",
+    "pointerConditional_embedding",
+    "pointerDephase_embedding",
+    "dephasingGap_embedding",
+    "dephasingDistance_embedding",
+    "pointerConditional_cq_active",
+    "threeSpaceDecidableEq",
+    "cqThreeSpaceDecidableEq",
+    "decodedJointEmbedding",
+    "decodedJointEmbedding_distance",
+    "decodedJointEmbedding_cq",
+    "arbitrary_isometricSBS_distance",
+    "arbitrary_isometricSBS_approximation",
+    "locally_fixed_isometricSBS_approximation",
+    "pointerConditional_cq_positive",
+    "canonical_correlation_cq",
+    "coherent_conditionals",
+    "coherent_measurement_deficit",
+    "coherent_full_state_control",
+    "coherent_original_correlation_control",
+    "parity_full_state_control",
+    "noisy_full_state_control",
+    "noisy_full_state_distance_tendsto",
+    "mixed_full_state_control",
+    "inactive_canonical_conditionals",
+    "inactive_canonical_distinct",
+    "inactive_fallback_embedding",
+    "inactive_full_state_control"
+  ],
+  "all_own_declarations_guarded": true,
+  "additional_guard": "Unchanged predecessor original_dimension_boundary",
+  "printed_axioms": {
+    "pointerConditional_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dephasingGap_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "arbitrary_isometricSBS_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "arbitrary_isometricSBS_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "locally_fixed_isometricSBS_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coherent_full_state_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "noisy_full_state_distance_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_full_state_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inactive_fallback_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "recorded_at": "2026-10-26T21:54:07.216564+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 43.68690924299881,
+      "source_sha256": "641f03a7b36d373ddbb88d9906d9db4f02d43e7bc5103b973e36769d46a40e49",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-01.log",
+      "raw_sha256": "8d843f6e0be64b78a6ad0218ca6eedde4ced91ea2f2c039a608b83bba9fb22b8",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-01.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-01.json",
+      "attempt_receipt_sha256": "a88b201302b56adf8cae334197fc15a750eec26c30eaec707bc939f97a0c8946",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:38:62: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:70:2: unsolved goals",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:73:28: This simp argument is unused:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:73:44: This simp argument is unused:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:81:2: `simp` made no progress",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:101:73: unsolved goals",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:110:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerEmbedding_block' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:111:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.principalBlock_embedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:112:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerPrior_embedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:113:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerConditional_embedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:114:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerDephase_embedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:115:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.dephasingGap_embedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:116:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.dephasingDistance_embedding' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:117:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.pointerConditional_cq_active' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "recorded_at": "2026-10-26T21:55:49.457469+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 41.23364416498225,
+      "source_sha256": "0e637b79682b214fdb072a91a4e9467c54acfb23dda8e10f3d3a430ec9701317",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-02.log",
+      "raw_sha256": "d659c92c26447be55c901db0fb178fdbce5ef340ff29557cebe024ad772b7026",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-02.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-02.json",
+      "attempt_receipt_sha256": "fb458e45a03f9eeac9e8e002403a253aa563035bbb8aaa57f9c0132162c46f77",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 3,
+      "recorded_at": "2026-10-26T21:57:35.440792+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 56.37213138991501,
+      "source_sha256": "1c7eb5240d6c9360ff1cf6cbfabc94c501bfcbc48116c1dc70871f41b8f35229",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-03.log",
+      "raw_sha256": "26a24502e2645d0766e46534622b24697bfafc20fe53d5b7c0a7252ad91f62cc",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-03.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-03.json",
+      "attempt_receipt_sha256": "cdaf27b9e87f449efdc289857f8c0adb46fc0eba7d875299729b720953b4b51f",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:155:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.decodedJointEmbedding_distance`:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:160:29: don't know how to synthesize placeholder for argument `hV`",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:155:0: `decodedJointEmbedding_distance` does not use the following hypotheses in its type:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:162:0: automatically included section variable(s) unused in theorem `PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.decodedJointEmbedding_cq`:",
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:162:0: `decodedJointEmbedding_cq` does not use the following hypotheses in its type:",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:206:21: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:221:22: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:240:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.decodedJointEmbedding_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:242:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.arbitrary_isometricSBS_distance' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:243:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.arbitrary_isometricSBS_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:244:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.locally_fixed_isometricSBS_approximation' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 4,
+      "recorded_at": "2026-10-26T21:58:19.591080+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 17.47331358504016,
+      "source_sha256": "81741dac0421bbd08f170af2b6cff24e9de30f66c46f150c409212562ca964b0",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-04.log",
+      "raw_sha256": "5e3cf223e84b8c2952159b5d47dcd3003fa67ffd2354621cb4e4bcb5a099062b",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-04.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-04.json",
+      "attempt_receipt_sha256": "1adb43c6fb9dbe43c9eb7c3ff53b536d6f04af5e9815bc329d3879fcf64bba7a",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 5,
+      "recorded_at": "2026-10-26T21:59:39.408663+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 1,
+      "seconds": 16.762599842972122,
+      "source_sha256": "497aad3806f655d858fd3c4722248e67be02e377d883b920e91c05b12a973b8a",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-05.log",
+      "raw_sha256": "6e342410b5b103674fc56b0da72ed8f3b1a9372d23eb0d2c2e4c47512be83d04",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-05.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-05.json",
+      "attempt_receipt_sha256": "71ba5bb98387f65078aed6530d275f7783a029330485769db6b38bfa01f57f8f",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:344:30: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:402:0: assert_pure_kernel failed: 'PhysProof.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation.coherent_original_correlation_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 6,
+      "recorded_at": "2026-10-26T22:01:02.909563+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 27.1138396570459,
+      "source_sha256": "493d9d1be2c7d74a8557b4bea7ba8a43449ad165dff915e3952ff31073ca97a3",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-06.log",
+      "raw_sha256": "d5107488feb673f585ea14c64da2870088d2d269231076d26af43d953d564fc6",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-06.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-06.json",
+      "attempt_receipt_sha256": "c3cce515e83037a1279df64528318f62c8fc4cc32258d3c0e526405d1ca4c956",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean:344:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 7,
+      "recorded_at": "2026-10-26T22:02:03.282668+00:00",
+      "command": [
+        "taskset",
+        "-c",
+        "18,19",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation"
+      ],
+      "session": null,
+      "noemit": true,
+      "cpu_affinity": "18,19 inherited before wrapper",
+      "exit_code": 0,
+      "seconds": 17.403206016984768,
+      "source_sha256": "1ec3cad88e4b6f4119231f19efa7fabb000de1121da3bb2f71dcea40da516514",
+      "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-07.log",
+      "raw_sha256": "d89fe5884f5784686cf682378cd30dec2bb799049015f3b8fb8eb55c0268d339",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-07.lean",
+      "source_unchanged_during_build": true,
+      "cache": "private matching predecessor reflink seed, incremental",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-07.json",
+      "attempt_receipt_sha256": "cfc969a496e8739d568f938aeff327d41da71023dc4c038a99b216b61056f2d0",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.ilean",
+      "sha256": "088d86e0bc0e80cc673964d8aa2d02d65e9873c744b2582700f39d56f2d01956",
+      "bytes": 130108
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.ilean.hash",
+      "sha256": "b333cb3f3d770f859b82497d3eaf8ca34ebaf20100cc357e10378cea23434aa5",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.olean",
+      "sha256": "11046486d32fe44ed90b3501aeae4c05250526f6abd82ea5b2758cdcfc78d9cb",
+      "bytes": 946280
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.olean.hash",
+      "sha256": "5bf6a7507e4acbe815f917b6045301c41a3f5e220842b7c55709b2768cf8ab8b",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.trace",
+      "sha256": "5e0fd277008de3a21ea3beb7c0db7e93ddcda12d0923a7c5c98a2a5dd98b1b09",
+      "bytes": 10885
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.c",
+      "sha256": "2ca95f7753037198c31e2c961e4a35a2258b0a3abff79be64e7ebcba1c27d1e0",
+      "bytes": 28822
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.c.hash",
+      "sha256": "2bb2873789ddf127d67a4bff9f80c86f62c9cda7bd6d2bdb6a8836cda761fcb0",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.setup.json",
+      "sha256": "2d3b9f46f95c7253972fafd602061741c1c4e61bf164f95d615692f74492aa61",
+      "bytes": 6948167
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIsometricApproximation.lean",
+      "sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5",
+      "bytes": 41403
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3",
+      "bytes": 24327
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+      "sha256": "5ec4f2c53a9447aa8e614a7c04addbe0ab72c9e316f18f7e78eb1d58cf376451",
+      "bytes": 23050
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "228872e7ef72880ba1d284bc5384ca9af6bdf8bc07ce55b0be13b5eed1a42fb1",
+      "bytes": 35497
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "sha256": "77ab95020de84e43bba8185c44b97f9e75c8d17e8499bce2b009b8493f4a01cb",
+      "bytes": 52552
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+      "bytes": 38921
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+      "bytes": 40377
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+      "bytes": 27261
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+      "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598",
+      "bytes": 26625
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+      "sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811",
+      "bytes": 34821
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+      "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0",
+      "bytes": 21043
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f",
+      "bytes": 16173
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+      "sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0",
+      "bytes": 23935
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+      "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc",
+      "bytes": 31900
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "sha256": "bb577a07a481a9bf83a6dcf707afe669d3ff2b02f167963914338f43c0bbfd01",
+      "bytes": 28201
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "75c2d2ebcabd43b6a4e15595d1aa73091893fc1dba50bb5bb2d48dfaa6511c73",
+      "bytes": 64280
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/Matrix.lean",
+      "sha256": "61c7f012e7e80bb673b72d0a28bd7f97bb1aad4d01536c9555e5d4b4086fe173",
+      "bytes": 76341
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+      "sha256": "ff9c8ae4a1ad80c2938c425e1bd076d1d4a0f28e32baacc60d555c0ff05c456b",
+      "bytes": 27518
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean",
+      "sha256": "2c4b61199e841877205b66fb29bf32e75c45060925e8f10f59ed861f56331fa9",
+      "bytes": 8733
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Kronecker.lean",
+      "sha256": "21677bef1ed3ce63be1263e7d0e416bf28339b15a3108cc15dd93598f5717131",
+      "bytes": 26500
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "2dfa0f0caf069942164b713d331f2350f12fa3e1691ef2145726ff72d6c324bd",
+      "bytes": 46200
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Trace.lean",
+      "sha256": "8053b04dc1c67b3a7d14262acc43b574e521940085e031726947f3c2241b7a73",
+      "bytes": 8734
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/ContinuousFunctionalCalculus/Rpow/Basic.lean",
+      "sha256": "15682610e2e9f2b9a7b8ea79116df0006312f68f3216b1bbb07bc7c4c401a672",
+      "bytes": 37244
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-07.log",
+    "sha256": "d89fe5884f5784686cf682378cd30dec2bb799049015f3b8fb8eb55c0268d339"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/run-build.py",
+    "sha256": "b6b325695a7938e151d39b809b2c89904c4868af228c2a3ae10efada626adc53"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2660,
+      "tracked_lean": 2656,
+      "lean_under_PhysProof": 1060,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/baseline.json",
+    "sha256": "8562fe342c6b5437b64dd9033508c2196ad5530823949cf45aa6e59112744681",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 9563,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9629,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9694,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9764,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9834,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8339] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-general-state-approximation-2026-10-26/build-07.log",
+    "raw_sha256": "d89fe5884f5784686cf682378cd30dec2bb799049015f3b8fb8eb55c0268d339",
+    "new_leaf_panic_count": 0,
+    "warning_count": 99,
+    "sorry_diagnostic_count": 19,
+    "clean_dependency_replay": false
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "cache-seed.json",
+      "sha256": "750e5e667a22cdcf6b6951dadef5943c088bc991db89ba68afb8293422f1d6ce"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "32901ac425220ac9762497ba22d96ecd0c4b13082ed569339b903de9f1d8d0fd"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "241c7beb07558ee9b50cf48cf365eb2fdc866f6c278bdf6be58b20488344a5b1"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "677fa59f4445452c97d0cb7ce1d726bdcf8cfab3d8bcad85737eb8b1f6ad62b5"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "e301ea34eb688c4c9e71269df4b39975e57262ad4201413e0623ed7f6f5b8996"
+    },
+    {
+      "path": "preserved-sources.json",
+      "sha256": "f8c24527deccd5aebd8c4f92aa2ec4ae7504679cf5081a1963559e4be8d7d0ab"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "b58670adab378828d5ae09420fbdf9c7a73e1fada36adf8df3fd081f0128c694"
+    },
+    {
+      "path": "proposal.json",
+      "sha256": "b49e8e4f5a4ed5bf17ef6da7e3d7bd0ffb217a03e7bf608a007a4b66a6b76476"
+    },
+    {
+      "path": "report.md",
+      "sha256": "08de73686d5d87e58750c54c3a64d421630c921f8de60c4c0b09632e1ee41daf"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "9077aec24299c7322a06e6350084795ce53babe0cd255b64e47b87f6bb1f1be3"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "158ee6df03087ef402a0a7fecc0b6d4cf50d2602076924b73e5d738976296aeb"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "5dcf95835392ea4d88e2456cc5b82bb64f50e56b42512b8473a776ab29997b50"
+    }
+  ],
+  "independent_review": "Pending frozen root full source/API/evidence review before signed submission.",
+  "limitations": [
+    "Targeted incremental private-cache wrapper validation; no clean replay, external kernel verification, full-project validation, integration, deployment or public readback.",
+    "Five inherited CPTP native compiler PANIC replays,99 package warnings and19 admission diagnostics retained; zero own diagnostics.",
+    "All tracked prior Lean/config sources match observed baseline and exact base Git blobs; ten package tracked trees clean at pinned revisions.",
+    "The specified pointer is fixed. Local MAP-derived POVMs depend on the prior and whole conditional ensemble; each resulting isometry is shared by every input label and acts on the original full state.",
+    "The actual dephasing-distance cost is the first sharper theorem. The entropy-gap bound and LocalPointerFixed-only sqrt(2Cq) refinement are separate earned corollaries; Cq is the original quantum conditional total correlation.",
+    "Output dimensions are enlarged; reference need not lie in the isometry image. Original-dimensional obstruction remains unchanged.",
+    "Half trace norm and natural logs; nonsharp square-root constants are stated exactly.",
+    "The zero-prior canonical conditional is the actual opposite marginal; it can differ from a user-supplied inactive cq conditional. Weighted identities and fallback covariance are proved explicitly.",
+    "No admitted generic trace-norm triangle or generic quantum DPI is used; strict named closures supply dependency evidence.",
+    "No optimized measurement, common-pointer discovery, original opaque-interface migration or axiom retirement.",
+    "Nine source heuristics have zero findings; explicit primary input list is not the complete transitive import graph."
+  ]
+}
