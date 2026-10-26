@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-26T01:05:35.462742+00:00",
+  "source_sha256": "ace5f1adfc1e6ee06866cdba95e5b3b8598b940afe29f4fcf80ae915826067bf",
+  "validation_sha256": "54a7a5e56701925dad032a8ccc75371f697f1528e61b8e451aadf0a7668a68e6",
+  "zero_scans": 6,
+  "construction_tautology_findings_retained": [
+    {
+      "name": "dirac_dimension",
+      "assessment": "The coordinate space is deliberately functions on five bits. Its dimension32 is a construction fact computed from Mathlib finite-function dimension, not an independently derived spinor-dimension classification. The mathematical action and parity preservation are separate earned theorems."
+    },
+    {
+      "name": "volume_phase",
+      "assessment": "The full32-case Gaussian-integer phase identity is explicit in the theorem statement and proved by ordinary kernel decide. This is actual finite computation on signed bit flips, not an opaque premise or external native oracle. dirac_volume separately connects it to the actual Clifford representation."
+    }
+  ],
+  "preservation": "Both findings and all raw scanner output remain unchanged; no suppression or reinterpretation as a clear scan."
+}
