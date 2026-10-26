@@ -1,0 +1,65 @@
+{
+  "task": "spectrum-broadcast-common-pointer-2026-10-25",
+  "kind": "Reviewer-authorized representation-only evidence followup",
+  "original_artifacts": {
+    "preserved-sources.json": {
+      "sha256": "e94475104786b1c150bdb80c0d39fa2a6577d27882f999a680aa17f6125809c6",
+      "retained_path": "preserved-sources-original.json.gz",
+      "retained_sha256": "14c735fe93b5c5e36f375c2bf87c732b37da3338d2167f47ef7454c03cdf264b",
+      "roundtrip_verified": true
+    },
+    "validation.json": {
+      "sha256": "903b119a4336d5c6dec56bb9861dccf4a2d1dfbb699a12ac1b85dd258a80b033",
+      "retained_path": "validation-original.json.gz",
+      "retained_sha256": "1a2ee26b2de5e39003a611befc1086995d211a25ec862336cf28e1bcf3757a6c",
+      "roundtrip_verified": true
+    },
+    "retention-manifest.json": {
+      "sha256": "6cc0ac829d4966c5914999ab5eb75232fd22cdf836f579f0bd9290cd52817f35",
+      "retained_path": "retention-manifest-original.json.gz",
+      "retained_sha256": "ff1bfbbf07b0fffdcf25850010be80dc5d6930b89da1beadfe8630411ae08a13",
+      "roundtrip_verified": true
+    }
+  },
+  "transformed_artifacts": [
+    {
+      "path": "preserved-sources.json",
+      "sha256": "74a2f1b994d6f68a891086195657d35b1a34988fc023def220c81b3fbad8553a"
+    },
+    {
+      "path": "validation.json",
+      "sha256": "bd53e4db4c323d1eb33c3d275470001314d526c2610ab68d8dc22ff84de9862f"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "18297fa59be68538f7bb89533e785e3cbb32174602477139fac8c1eb160b349c"
+    }
+  ],
+  "semantic_preserved_source_mapping": {
+    "entries": 2310,
+    "reconstructed_mapping_exactly_equal": true,
+    "other_fields_unchanged": true
+  },
+  "validation_difference_check": "Removed new provenance field and restored the two evidence hashes; complete JSON equals original.",
+  "retention_difference_check": "Attempt01 exact original source bytes now gzip encoded; all three original source/raw/receipt hashes and full byte roundtrips rechecked.",
+  "unchanged_frozen_artifacts": [
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+      "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+    },
+    {
+      "path": "report.md",
+      "sha256": "6391562752f7c76c5e6a2ece7d350f8e7a2122d88f0c7bb3d9b4738bae640d63"
+    },
+    {
+      "path": "peer-review.json",
+      "sha256": "b0e217640df6865d06c3138aa23013366ed25cb0162f390a296c540a39a0d1f8"
+    }
+  ],
+  "commit_hook_failure": {
+    "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/commit-01.log",
+    "sha256": "ce002553516a62e751c27a1704b7a03437bf373678f9b16ef5e8d394e13831b8",
+    "reason": "Public ProjectiveDiscord source filename adjacent to its verified hash matched discord-api-token; no secret or hook bypass."
+  },
+  "source_rebuild": "None needed: source and all compiled input bytes unchanged."
+}
