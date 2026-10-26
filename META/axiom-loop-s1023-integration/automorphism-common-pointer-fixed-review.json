@@ -1,0 +1,1271 @@
+{
+  "at": "2026-10-26T00:06:57.559853+00:00",
+  "session_id": 1024,
+  "reviewer": "Codex axiom loop integrator",
+  "rows": [
+    {
+      "task": "e8-geck-compact-automorphism-2026-10-25",
+      "head": "d50927bc27ff0c8873b8356b4f97c571dd3cf393",
+      "base": "24fe279315228ff08fb0fc87f55042e3e9e22e67",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-automorphism-2026-10-25",
+      "branch": "codex/e8-geck-compact-automorphism-2026-10-25",
+      "signature": "G",
+      "remote_tip_matches": true,
+      "registry_submitted": true,
+      "clean": true,
+      "sources": [
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+          "lines": 335,
+          "sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+        }
+      ],
+      "validation_sha256": "8b69b23b3f0e66bced71f7e469317aad1294a960deb41eb526e04a4329cf83a0",
+      "peer_review_path": "META/e8-geck-compact-automorphism-2026-10-25/peer-review.json",
+      "peer_review_sha256": "ca1eb2b1ff8302bd4f005cd1d0f530fdbe8e1ee091fd6e48275579dd28558edd",
+      "all_changed_paths": [
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-01.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-01.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-02.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-02.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-03.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-03.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-04.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-04.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-05.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-05.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-06.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-06.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-07.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-07.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-08.lean",
+        "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-08.log.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/axioms.txt",
+        "META/e8-geck-compact-automorphism-2026-10-25/baseline.json.gz",
+        "META/e8-geck-compact-automorphism-2026-10-25/diagnostics.txt",
+        "META/e8-geck-compact-automorphism-2026-10-25/outcome.json",
+        "META/e8-geck-compact-automorphism-2026-10-25/peer-review.json",
+        "META/e8-geck-compact-automorphism-2026-10-25/report.md",
+        "META/e8-geck-compact-automorphism-2026-10-25/review-completion.json",
+        "META/e8-geck-compact-automorphism-2026-10-25/scans.json",
+        "META/e8-geck-compact-automorphism-2026-10-25/session-record-check.json",
+        "META/e8-geck-compact-automorphism-2026-10-25/setup.json",
+        "META/e8-geck-compact-automorphism-2026-10-25/validation.json",
+        "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean"
+      ],
+      "attempts_checked": [
+        {
+          "number": "01",
+          "exit_code": 1,
+          "raw_sha256": "f0ff5dcf39f84d29a7605afd37c77a05d4093b3320a6ddc4ed325f30356ae9d7",
+          "source_sha256": "f00c1868aebe0b53121c256789f3d38fbf7d8729cadf3f049c2f02b33784b289"
+        },
+        {
+          "number": "02",
+          "exit_code": 1,
+          "raw_sha256": "4e05d82a48c5da65f68e1eb0bd7faedfadd2c1cf95e173d197002ffb797c6037",
+          "source_sha256": "b09f065621c27ad1f57558886f7dbc56fa9da1cb8d754a9cb7906ddb7dc42238"
+        },
+        {
+          "number": "03",
+          "exit_code": 1,
+          "raw_sha256": "e0f0c10ab0114eb36af2efb77995db804402304298571e56605eec0dcaeeaf6a",
+          "source_sha256": "8cbd54ad995e352fe69ead84de1312539ed68d862cdf81bfdc5f3e9109c7e61a"
+        },
+        {
+          "number": "04",
+          "exit_code": 0,
+          "raw_sha256": "d4bf99fa99b920a0fbbcfbe504627ea25fcb20210a6753c668e0408279c48b5d",
+          "source_sha256": "24ac154944ecea668c731555f5b17e9f5999454c94f5ead5756e89cdcde2bf2d"
+        },
+        {
+          "number": "05",
+          "exit_code": 1,
+          "raw_sha256": "acfb8f3c0eca797be2820fe160311e28a5d260ced002180c16954b4e5eae93f9",
+          "source_sha256": "b260fa4b535276c250ec26f0548a8c629ce0a5ed977c5d36ba0ca6bc7b79cf0d"
+        },
+        {
+          "number": "06",
+          "exit_code": 1,
+          "raw_sha256": "687817c31706b6e7d14234d59ebb276d360c6740154de74dfffb454d088169c9",
+          "source_sha256": "f1b0d8493834fb63ba2e34d05033f624f07d0449fd8aa91d48f1049f7570be60"
+        },
+        {
+          "number": "07",
+          "exit_code": 1,
+          "raw_sha256": "89e4e519b3062c5c0382f9e9450d0e8338955225f9905cd6ac7388b067918265",
+          "source_sha256": "18c2fc8e1d8ac6fba2dafd31e5381a73d68724dd3d9054009ce130a24155e0bf"
+        },
+        {
+          "number": "08",
+          "exit_code": 0,
+          "raw_sha256": "1ebe12dbd6dd5e4151a09632e323050eb400267cc21250c6c89436fc30c20f75",
+          "source_sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+        }
+      ],
+      "grade": "Root fixed-commit/source/raw binding of the named independent full mathematical reviews. No claim that root repeated each peer source review or performed an independent clean replay.",
+      "review": {
+        "at": "2026-10-26T00:04:22.656665+00:00",
+        "reviewer": "Codex root sole independent mathematical reviewer",
+        "session_id": 1024,
+        "task": "e8-geck-compact-automorphism-2026-10-25",
+        "verdict": "PASS",
+        "base": "24fe279315228ff08fb0fc87f55042e3e9e22e67",
+        "sources": [
+          {
+            "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+            "lines": 335,
+            "sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+          }
+        ],
+        "all_source_lines_read": true,
+        "validation_sha256": "8b69b23b3f0e66bced71f7e469317aad1294a960deb41eb526e04a4329cf83a0",
+        "report_sha256": "f02ed5b5653a49568e919904322b123de3761d39ceb118d2c7a4783e52ec6063",
+        "outcome_sha256": "8b585f81bfeaad881d1e5c65f89d525a090bff1f0b3759620d318fa8ae96df17",
+        "mathematical_findings": [
+          "The named Space copy retains the actual compact Lie algebra and bracket. Positive definiteness of the already earned negative Killing form supplies its inner product; an actual Lie equivalence and finite-dimensional continuous linear equivalence bind it to the existing matrix-subspace topology.",
+          "The automorphism carrier is the subgroup of units in the actual continuous-endomorphism algebra preserving the Lie bracket. The inverse law is earned from the genuine inverse linear equivalence. Both conversion maps between this carrier and all Lie equivalences are inverse, avoiding a proper surrogate subgroup.",
+          "Killing-form invariance under actual Lie equivalences earns preservation of the named norm and an operator bound at most one for each map and its inverse.",
+          "Finite-dimensional bracket bilinearity supplies continuity, making preservation equations closed. The inverse-graph closed embedding of units makes the preimage of the compact product of closed unit balls compact; the actual subgroup is closed inside that preimage.",
+          "The faithful continuous representation into a complete real normed endomorphism algebra satisfies the existing generic Banach-algebra no-small-subgroups theorem. No manifold, connectedness or classification hypothesis is smuggled into the carrier.",
+          "The sign flip is initially defined only as a linear equivalence via the split decomposition. Its Lie law is proved separately from the compact block bracket, correctly respecting the changed sign in the compact construction.",
+          "The flip fixes skew generators and negates actual nonzero Cartan generators, so it is a nonidentity automorphism with square one. A nonzero Cartan vector has strictly positive earned norm; the controls rule out a trivial carrier or degenerate inner product.",
+          "All41 public exports are guarded; eight complete standard-only closures validate the substantive carrier, topology, compactness, NSS and sign controls. The final source has no elaborator, heartbeat, recursion or trust-option changes.",
+          "The result establishes the full compact algebra automorphism topological group and NSS. It does not establish connectedness, connected-normal simplicity, the derivation/exponential bridge, or the original opaque E8 group axioms."
+        ],
+        "selected_apis": [
+          {
+            "path": ".lake/packages/mathlib/Mathlib/Algebra/Lie/Killing.lean",
+            "sha256": "aafc1dc53a4a92d11fc926ad64f1e25e57236ca6c810bbb6bf6339e869516e47"
+          },
+          {
+            "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+            "sha256": "6f15a4daa4b1e414dcc252aaedb20c073ade8f5d259c097b1d348340b9fc0b7c"
+          },
+          {
+            "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Basic.lean",
+            "sha256": "e3653ffdcaf41da4a67bbd47a16ab41ef77e38049ff9ef4c86ffa7c9edc83494"
+          },
+          {
+            "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+            "sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab"
+          },
+          {
+            "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+            "sha256": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb"
+          }
+        ],
+        "evidence_checks": {
+          "recursive_and_selected_inputs": 34,
+          "compiler_artifacts": 12,
+          "evidence_documents": 7,
+          "baseline_lean": 2458,
+          "baseline_configs": 4,
+          "all2462_baseline_hashes_match_exact_base_git_blobs": true,
+          "baseline_and_all8attempts_gzip_roundtrips": true,
+          "clean_manifest_pinned_dependencies": 10,
+          "strict_guards": 41,
+          "complete_standard_only_prints": 8,
+          "own_diagnostics": 0,
+          "inherited_style_warnings": 31,
+          "inherited_admission_warnings": 0,
+          "PANIC_occurrences": 0,
+          "scoped_zero_scans": 8
+        },
+        "review_changes_requested_and_resolved": [],
+        "limits": [
+          "Actual full compact-E8-algebra automorphism carrier, compact Hausdorff topological group and no small subgroups.",
+          "Actual correspondence with all Lie equivalences and nonidentity involution with generator/norm controls.",
+          "No connectedness, identity component, connected-normal simplicity, derivation bridge or manifold claim.",
+          "No original source or axiom removed; no original E8 carrier migration.",
+          "Private incremental targeted build and named strict declaration closures; no independent full-environment clean replay, integration or publication.",
+          "Review rechecked existing source-bound incremental build evidence; no duplicate independent clean build was run.",
+          "Historical absence of canonical1024 capsule is disclosed; worker outcome is separately authored."
+        ],
+        "worker_validation": {
+          "schema_version": 1,
+          "investigation": "e8-geck-compact-automorphism-2026-10-25",
+          "author": "Codex E8 compact automorphism worker",
+          "session_id": 1024,
+          "created_at": "2026-10-26T00:02:32.959879+00:00",
+          "base": "24fe279315228ff08fb0fc87f55042e3e9e22e67",
+          "base_reason": "Exact signed submitted independently reviewed compact simplicity predecessor. New target must compile actual imported E8 and generic NSS dependencies; predecessor submission is not canonical full-build certification.",
+          "branch": "codex/e8-geck-compact-automorphism-2026-10-25",
+          "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-automorphism-2026-10-25",
+          "dependencies": [
+            "e8-geck-compact-simplicity-2026-10-25"
+          ],
+          "sources": [
+            {
+              "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+              "lines": 335,
+              "sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+            }
+          ],
+          "preservation": {
+            "existing_tracked_lean_files": 2458,
+            "existing_configs": 4,
+            "changed": [],
+            "baseline_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/baseline.json",
+            "baseline_sha256": "66c89658edfbac7c5e5643fa1064fe0b7859e1d6633e83caaa4231e3923f7220",
+            "tracked_baseline_gzip": "META/e8-geck-compact-automorphism-2026-10-25/baseline.json.gz",
+            "tracked_baseline_gzip_sha256": "cc6ea91249f23154cbddbee66bcd59e7cc9f9194e2aa8bf559e8fa5d9abef64e",
+            "exact_base_git_blob_comparisons": 2462,
+            "config_sha256": {
+              "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+              "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+              "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+              "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+              "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+            }
+          },
+          "validation": {
+            "command": [
+              "bash",
+              "scripts/lake-build.sh",
+              "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism"
+            ],
+            "final_attempt": {
+              "attempt": "08",
+              "started_at": "2026-10-26T00:00:36.186114+00:00",
+              "exit_code": 0,
+              "elapsed_seconds": 12.936807701014914,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.lean",
+              "source_sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.log",
+              "log_sha256": "1ebe12dbd6dd5e4151a09632e323050eb400267cc21250c6c89436fc30c20f75"
+            },
+            "reported_jobs": 3057,
+            "guard_names": [
+              "Space",
+              "spaceLieRing",
+              "spaceLieAlgebra",
+              "spaceFinite",
+              "toCompact",
+              "space_dimension",
+              "killingCore",
+              "spaceNormedAddCommGroup",
+              "spaceInnerProduct",
+              "spaceComplete",
+              "toCompactContinuous",
+              "automorphismSubgroup",
+              "Aut",
+              "equiv",
+              "lieEquiv",
+              "equiv_inner",
+              "equiv_norm",
+              "aut_opNorm_le",
+              "continuousBracket",
+              "continuous_lie",
+              "isClosed_automorphismSubgroup",
+              "isCompact_automorphismSubgroup",
+              "autCompactSpace",
+              "autT2Space",
+              "autTopologicalGroup",
+              "noSmallSubgroups",
+              "flipLinear",
+              "flipLinear_element",
+              "flipLinear_involutive",
+              "flipLinear_lie",
+              "flipLieEquiv",
+              "ofLieEquiv",
+              "equiv_ofLieEquiv",
+              "flipAut",
+              "flipAut_square",
+              "flip_cartan",
+              "flip_skew",
+              "flipAut_ne_one",
+              "ofLieEquiv_lieEquiv",
+              "lieEquiv_ofLieEquiv",
+              "cartan_norm_positive"
+            ],
+            "guard_count": 41,
+            "public_guard_count": 41,
+            "printed_axiom_closures": {
+              "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.equiv_inner": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.isCompact_automorphismSubgroup": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.noSmallSubgroups": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.flipLinear_lie": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.flipAut_square": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.flipAut_ne_one": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "PhysProof.E8GeckCompactAutomorphism.ofLieEquiv_lieEquiv": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            "leaf_warnings": [],
+            "inherited_warning_count": 31,
+            "inherited_warnings": [
+              "warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+              "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+            ],
+            "error_count": 0,
+            "panic_count": 0,
+            "scans_path": "META/e8-geck-compact-automorphism-2026-10-25/scans.json",
+            "scans_sha256": "a7396b407f8f7fe0de8ae998f6bebb9772f5e1faa8ee86849083af6667394432",
+            "session_record_check": {
+              "ok": false,
+              "legacy": false,
+              "session_id": "1024",
+              "errors": [
+                "Missing authored session capsule for 1024"
+              ]
+            },
+            "session_record_check_limit": "Exact historical base lacks the coordinator-authored1024 capsule; owned outcome.json records the worker result. No canonical continuity modified."
+          },
+          "attempts": [
+            {
+              "attempt": "01",
+              "started_at": "2026-10-25T23:54:16.630003+00:00",
+              "exit_code": 1,
+              "elapsed_seconds": 14.142935240990482,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-01.lean",
+              "source_sha256": "f00c1868aebe0b53121c256789f3d38fbf7d8729cadf3f049c2f02b33784b289",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-01.log",
+              "log_sha256": "f0ff5dcf39f84d29a7605afd37c77a05d4093b3320a6ddc4ed325f30356ae9d7",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-01.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-01.log.gz",
+              "tracked_raw_gzip_sha256": "bcfac5f7534aab3d5ff9469adc75343279130a7d81d9bfc428cb767b0d9a7ad0"
+            },
+            {
+              "attempt": "02",
+              "started_at": "2026-10-25T23:54:57.716308+00:00",
+              "exit_code": 1,
+              "elapsed_seconds": 8.383046091999859,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-02.lean",
+              "source_sha256": "b09f065621c27ad1f57558886f7dbc56fa9da1cb8d754a9cb7906ddb7dc42238",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-02.log",
+              "log_sha256": "4e05d82a48c5da65f68e1eb0bd7faedfadd2c1cf95e173d197002ffb797c6037",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-02.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-02.log.gz",
+              "tracked_raw_gzip_sha256": "87db7eb768ca39f5403fc046c3337e7386c046b6e4d0125db4428a7ff57c959d"
+            },
+            {
+              "attempt": "03",
+              "started_at": "2026-10-25T23:55:19.469864+00:00",
+              "exit_code": 1,
+              "elapsed_seconds": 8.169534811982885,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-03.lean",
+              "source_sha256": "8cbd54ad995e352fe69ead84de1312539ed68d862cdf81bfdc5f3e9109c7e61a",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-03.log",
+              "log_sha256": "e0f0c10ab0114eb36af2efb77995db804402304298571e56605eec0dcaeeaf6a",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-03.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-03.log.gz",
+              "tracked_raw_gzip_sha256": "7c58bc2642d5a84f28a51969fe1ddb8d15bef5990c67b55ad6c7331818b2b672"
+            },
+            {
+              "attempt": "04",
+              "started_at": "2026-10-25T23:55:38.422778+00:00",
+              "exit_code": 0,
+              "elapsed_seconds": 8.510203373036347,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-04.lean",
+              "source_sha256": "24ac154944ecea668c731555f5b17e9f5999454c94f5ead5756e89cdcde2bf2d",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-04.log",
+              "log_sha256": "d4bf99fa99b920a0fbbcfbe504627ea25fcb20210a6753c668e0408279c48b5d",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-04.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-04.log.gz",
+              "tracked_raw_gzip_sha256": "d3e3a8d476419e1821432dd90b1185d83c823412da862fc320228e156e500c7b"
+            },
+            {
+              "attempt": "05",
+              "started_at": "2026-10-25T23:56:57.067754+00:00",
+              "exit_code": 1,
+              "elapsed_seconds": 16.40765482909046,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-05.lean",
+              "source_sha256": "b260fa4b535276c250ec26f0548a8c629ce0a5ed977c5d36ba0ca6bc7b79cf0d",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-05.log",
+              "log_sha256": "acfb8f3c0eca797be2820fe160311e28a5d260ced002180c16954b4e5eae93f9",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-05.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-05.log.gz",
+              "tracked_raw_gzip_sha256": "041219c4a221e0e80dea834e5933a9f1ed4afb793d245f29de5fd1de0bea2d17"
+            },
+            {
+              "attempt": "06",
+              "started_at": "2026-10-25T23:57:42.305917+00:00",
+              "exit_code": 1,
+              "elapsed_seconds": 14.849814053042792,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-06.lean",
+              "source_sha256": "f1b0d8493834fb63ba2e34d05033f624f07d0449fd8aa91d48f1049f7570be60",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-06.log",
+              "log_sha256": "687817c31706b6e7d14234d59ebb276d360c6740154de74dfffb454d088169c9",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-06.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-06.log.gz",
+              "tracked_raw_gzip_sha256": "25af8a00f3f36ca9f8f55cdb227a76b2e42db0d34c40a9cdb66fdd3746fa6b37"
+            },
+            {
+              "attempt": "07",
+              "started_at": "2026-10-25T23:59:57.984850+00:00",
+              "exit_code": 1,
+              "elapsed_seconds": 15.03669615299441,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-07.lean",
+              "source_sha256": "18c2fc8e1d8ac6fba2dafd31e5381a73d68724dd3d9054009ce130a24155e0bf",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-07.log",
+              "log_sha256": "89e4e519b3062c5c0382f9e9450d0e8338955225f9905cd6ac7388b067918265",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-07.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-07.log.gz",
+              "tracked_raw_gzip_sha256": "ba939bdb59e8c8c99830cfdbb2f1fcadb70db6119253f79322dd0167b8861563"
+            },
+            {
+              "attempt": "08",
+              "started_at": "2026-10-26T00:00:36.186114+00:00",
+              "exit_code": 0,
+              "elapsed_seconds": 12.936807701014914,
+              "cpu_affinity": [
+                20,
+                21
+              ],
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.lean",
+              "source_sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+              "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-automorphism/attempt-08.log",
+              "log_sha256": "1ebe12dbd6dd5e4151a09632e323050eb400267cc21250c6c89436fc30c20f75",
+              "tracked_source_snapshot": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-08.lean",
+              "tracked_raw_gzip": "META/e8-geck-compact-automorphism-2026-10-25/attempts/attempt-08.log.gz",
+              "tracked_raw_gzip_sha256": "ddb661ab9a2db87a7cb98602c06e70ce7f96c8c9b8a96c9cf0c216ba8b3fd799"
+            }
+          ],
+          "environment": {
+            "PHYSPROOF_AGENT": "Codex E8 compact automorphism worker",
+            "PHYSPROOF_COORDINATION_ROLE": "worker",
+            "PHYSPROOF_SESSION_ID": "1024",
+            "PHYSPROOF_INVESTIGATION_ID": "e8-geck-compact-automorphism-2026-10-25",
+            "LAKE_NO_EMIT": "1",
+            "LEAN_NUM_THREADS": "2",
+            "cpu_affinity": [
+              20,
+              21
+            ],
+            "resource_limit": "Every attempt sets hard affinity20\u201321 before unchanged wrapper invocation. No heartbeat, recursion or memory budget increased. Final source has no set_option command.",
+            "dependency_repositories": {
+              "quantumInfo": {
+                "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+                "clean": true,
+                "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773"
+              },
+              "mathlib": {
+                "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+                "clean": true,
+                "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+              },
+              "plausible": {
+                "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+                "clean": true,
+                "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3"
+              },
+              "LeanSearchClient": {
+                "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+                "clean": true,
+                "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+              },
+              "importGraph": {
+                "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+                "clean": true,
+                "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7"
+              },
+              "proofwidgets": {
+                "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+                "clean": true,
+                "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf"
+              },
+              "aesop": {
+                "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+                "clean": true,
+                "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21"
+              },
+              "Qq": {
+                "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+                "clean": true,
+                "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057"
+              },
+              "batteries": {
+                "head": "bf597c77bf9b8e66720d724928207f5911533113",
+                "clean": true,
+                "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113"
+              },
+              "Cli": {
+                "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+                "clean": true,
+                "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5"
+              }
+            },
+            "toolchain": "leanprover/lean4:v4.30.0-rc1",
+            "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7"
+          },
+          "input_sha256": {
+            "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+            "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69",
+            "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b",
+            "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+            "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+            "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+            "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+            "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+            "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+            "PhysProof/Algebra/LieGroup/E8RootSystem.lean": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4",
+            "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+            "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28",
+            "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8",
+            "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1",
+            "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+            "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+            "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+            "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+            "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+            "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+            "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb",
+            "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+            "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+            ".lake/packages/mathlib/Mathlib/Algebra/Lie/Basic.lean": "0a07b7b21d5b172504b622f1afd0c4e94f9ff92b7c5aedd01bd9e1c6039f07ee",
+            ".lake/packages/mathlib/Mathlib/Algebra/Lie/Killing.lean": "aafc1dc53a4a92d11fc926ad64f1e25e57236ca6c810bbb6bf6339e869516e47",
+            ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Defs.lean": "a023749056eb8415f074b7b0a66bc21dc3f1491db27c78b64997be21d48c3013",
+            ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/LinearMap.lean": "e1e7305fbf6ac17146475fffd056631c78f128d85314af4fdde87345a1d5747b",
+            ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean": "9a9b89f4afd9aa812106f5d1e97eb0fc7e1f7bfe51378983d76c179a9bb9905f",
+            ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/ContinuousLinearMap.lean": "bb26ac2b8a771841cb6dc83fd8d04865da3e1d66eb68249056a51a0d3b283272",
+            ".lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Basic.lean": "e3653ffdcaf41da4a67bbd47a16ab41ef77e38049ff9ef4c86ffa7c9edc83494",
+            ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/Equiv.lean": "b7649989a966fda339c4d688232cda7308aed3e5dc8486306032116e02e59d58",
+            ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean": "6f15a4daa4b1e414dcc252aaedb20c073ade8f5d259c097b1d348340b9fc0b7c",
+            ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean": "1b17427186e1b9f1e6ff3b162436561811e29856890f8e828c2bacae69a95f4b",
+            ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean": "78fddfdfd99be2f36fc7b2c72cecd99c00a96b75d17e72d6ba5b3e9bd75881a9"
+          },
+          "compiler_artifact_sha256": {
+            ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.olean": "9f5e3d8af7e398391f950fdb1d647e2e94587869c0c4f3b3523fb3b05aff9439",
+            ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.ilean": "224a776a08f74e03c11962b8a14a50dedd3908123c88f850cf37dd5af70b5d3d",
+            ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.c": "c3a8dad77e62c725f53aeceeb8c73a19b53e91d4b659f25404124b82ec061e6c",
+            ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.setup.json": "7714aec613d4fa7b19a195fce7a06bfccbec14c236b565ad856bd3835bdc424b",
+            ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.olean": "f7330592690f7c88cabbac0db4599df40d8e1e1537685da25210d1107b42eb76",
+            ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.ilean": "e65d801b02644b650d36dbc1b154188135aab3ba926d15cc93b3d10b24f612e0",
+            ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.c": "de478903192972d45745f7d3603671de16fe38ba5c7911d77d5fe66545ffdf8b",
+            ".lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.setup.json": "87243d47b279e6a2975e9415a7962e57b1ebe21a4c372d895866ab4f717354bb",
+            ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.olean": "d24d2143c3be1f49676ecaefedf80eb5a7d65414fcff987bfd58a110e2e8ea71",
+            ".lake/build/lib/lean/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.ilean": "bbd27c6cc90a9a9bbd283ca8dc95ebaf1002979de865761a5aeae1083c7a5c57",
+            ".lake/build/ir/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.c": "5241ff4c0a8e40db24b06e5e14a3c370fe52a65c31794c3c534c13aa337badb0",
+            ".lake/build/ir/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.setup.json": "8269b688dbe306ed89395ac08937b3d907105ae84708a5594e25e204d2653478"
+          },
+          "document_sha256": {
+            "META/e8-geck-compact-automorphism-2026-10-25/report.md": "f02ed5b5653a49568e919904322b123de3761d39ceb118d2c7a4783e52ec6063",
+            "META/e8-geck-compact-automorphism-2026-10-25/outcome.json": "8b585f81bfeaad881d1e5c65f89d525a090bff1f0b3759620d318fa8ae96df17",
+            "META/e8-geck-compact-automorphism-2026-10-25/setup.json": "144dc7256de74c2ac08eb1ab5d33c909fee050d72464d33f8948c39ef1e588a8",
+            "META/e8-geck-compact-automorphism-2026-10-25/scans.json": "a7396b407f8f7fe0de8ae998f6bebb9772f5e1faa8ee86849083af6667394432",
+            "META/e8-geck-compact-automorphism-2026-10-25/session-record-check.json": "e227503a630bfd88524b4142e92ae33af100f3e52dc187341c62e5ccf09bf71c",
+            "META/e8-geck-compact-automorphism-2026-10-25/axioms.txt": "425d484abf79cd3b01ccdf14499d80b434e94c8c8efea49f079aaa8f78b3fbe6",
+            "META/e8-geck-compact-automorphism-2026-10-25/diagnostics.txt": "57f07f7014f2c0a754479ad7ec7495ae2f0e5e8dfed54971a54183e31e1e7043"
+          },
+          "scope_limits": [
+            "Actual full compact-E8-algebra automorphism carrier, compact Hausdorff topological group and no small subgroups.",
+            "Actual correspondence with all Lie equivalences and nonidentity involution with generator/norm controls.",
+            "No connectedness, identity component, connected-normal simplicity, derivation bridge or manifold claim.",
+            "No original source or axiom removed; no original E8 carrier migration.",
+            "Private incremental targeted build and named strict declaration closures; no independent full-environment clean replay, integration or publication."
+          ]
+        }
+      }
+    },
+    {
+      "task": "spectrum-broadcast-common-pointer-2026-10-25",
+      "head": "4acf65af0d0730c35267e2fd718181887fa5f507",
+      "base": "44587e35f43ec0a128187a2f9ce819fc078819c4",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-common-pointer-2026-10-25",
+      "branch": "codex/spectrum-broadcast-common-pointer-2026-10-25",
+      "signature": "G",
+      "remote_tip_matches": true,
+      "registry_submitted": true,
+      "clean": true,
+      "sources": [
+        {
+          "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+          "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+          "lines": 460
+        }
+      ],
+      "validation_sha256": "bd53e4db4c323d1eb33c3d275470001314d526c2610ab68d8dc22ff84de9862f",
+      "peer_review_path": "META/spectrum-broadcast-common-pointer-2026-10-25/peer-review.json",
+      "peer_review_sha256": "b0e217640df6865d06c3138aa23013366ed25cb0162f390a296c540a39a0d1f8",
+      "all_changed_paths": [
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-01.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-01.lean.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-01.log.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-02.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-02.lean",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-02.log.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-03.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-03.lean",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/attempts/build-03.log.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/cache-seed.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/claim.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/evidence-format-repair.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/honesty.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/imported-diagnostics.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/outcome.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/peer-review.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/preserved-sources-original.json.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/preserved-sources.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/report.md",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/retention-manifest-original.json.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/retention-manifest.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/review-and-submission.md",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/setup.json",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/validation-original.json.gz",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/validation-output.txt",
+        "META/spectrum-broadcast-common-pointer-2026-10-25/validation.json",
+        "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean"
+      ],
+      "attempts_checked": [
+        {
+          "number": 1,
+          "exit_code": 0,
+          "raw_sha256": "a16e0f7209e90b38597c7c2e2b236da137aeaa7ecb8f3add4f3dd2527b755928",
+          "source_sha256": "0518809a62649d6d7aa41b57ae872b3ba58a9b4bd61c4fc6ea29e907675c478a"
+        },
+        {
+          "number": 2,
+          "exit_code": 0,
+          "raw_sha256": "4aa287853bbe9914dd8bee5b0f2eea3151562ed93a4991d49a4ec137646d412c",
+          "source_sha256": "0cc3e315feef0c2c9744d476add93934073af714360e98f32a1cc994c38e315b"
+        },
+        {
+          "number": 3,
+          "exit_code": 0,
+          "raw_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+          "source_sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+        }
+      ],
+      "grade": "Root fixed-commit/source/raw binding of the named independent full mathematical reviews. No claim that root repeated each peer source review or performed an independent clean replay.",
+      "review": {
+        "at": "2026-10-25T23:58:34.918192+00:00",
+        "reviewer": "Codex root independent mathematical reviewer",
+        "session_id": 1024,
+        "task": "spectrum-broadcast-common-pointer-2026-10-25",
+        "verdict": "PASS",
+        "base": "44587e35f43ec0a128187a2f9ce819fc078819c4",
+        "sources": [
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+            "lines": 460,
+            "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+          }
+        ],
+        "all_source_lines_read": true,
+        "worker_validation_sha256": "903b119a4336d5c6dec56bb9861dccf4a2d1dfbb699a12ac1b85dd258a80b033",
+        "report_sha256": "6391562752f7c76c5e6a2ece7d350f8e7a2122d88f0c7bb3d9b4738bae640d63",
+        "retention_manifest_sha256": "6cc0ac829d4966c5914999ab5eb75232fd22cdf836f579f0bd9290cd52817f35",
+        "raw_log_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+        "mathematical_findings": [
+          "The admissible set is the actual marginal stationarity condition for the rotated density matrix. Hermitian spectral decomposition with the adjoint eigenvector unitary supplies a witness, including singular and degenerate spectra. No eigenvalue division or continuous eigenbasis choice is assumed.",
+          "Continuous partial traces and dephasing make the admissible set closed in the actual compact unitary group. The continuous sum of the three actual projective losses has an attained minimum; boundedness and nonemptiness justify the real sInf equalities.",
+          "Entrywise partial-trace calculations prove that the same system unitary rotates all three reductions. Entropy and mutual-information invariance earn invariance of original local saturation and original conditional total correlation.",
+          "Admissibility passes to each actual fragment marginal. The existing support-sensitive dephasing faithfulness theorem converts zero loss to fixedness only after this stationarity is proved. Nonnegative individual losses make zero sum equivalent to simultaneous fixedness.",
+          "The reverse zero-common-loss direction first proves admissibility from actual local fixedness. It does not silently assume arbitrary system bases are admissible.",
+          "Under original local mutual-information saturation, basis-existential actual SBS is equivalent to zero attained common loss and zero original conditional total correlation, by the already proved fixed-pointer theorem. This is a substantial actual-state criterion, not an opaque predicate repackaging.",
+          "GHZ and parity have zero common loss and positive original correlation, preventing SBS in every system basis. Three active mixed records and a zero-prior entangled block give nonvacuous positive cases without purity or full-support assumptions.",
+          "The coherent product has positive coordinate dephasing cost and fails coordinate local fixedness, but has an admissible SBS basis. The Bell pair with two nonempty spectators has common loss log2 in every basis and zero conditional correlation; its report correctly discloses failure of local saturation.",
+          "The optimization is eigenbasis-constrained and shares one system basis across fragments. It is not unrestricted discord, separately optimized fragment discord, environment-measured discord, arbitrary-POVM optimization, or an approximation theorem.",
+          "All36 new declarations are strictly guarded; eleven full printed closures contain only propext, Classical.choice and Quot.sound. No original axiom or opaque interface changes."
+        ],
+        "reviewed_apis": [
+          {
+            "path": ".lake/packages/mathlib/Mathlib/Analysis/Matrix/Spectrum.lean",
+            "sha256": "30875b579ec6bf1fdb8b859637049afd19b83b96fc7555bed7af58accc63c098"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+            "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+            "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+            "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79"
+          }
+        ],
+        "recursive_PhysProof_inputs": [
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+            "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+            "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+            "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+            "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+            "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+            "sha256": "a548556b0b44b2e8f8e10d2be565f6ec885c76946ff468bef08ebf9fcf53b811"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+            "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+            "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordNondisturbance.lean",
+            "sha256": "8333e3517b7467e72382516be9a030f5e939d522e2fc29db9a328be6e0901fe0"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+            "sha256": "08d2010ebcbd21b2444dd10ad215806271d8c50175fdbcee0de01f5ceab58ae0"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+            "sha256": "d84906829bc6a8314c7a7f15b410acbe3506a58fc6943a30155bdf589d0f4a8f"
+          },
+          {
+            "path": "PhysProof/Util/AssertPureKernel.lean",
+            "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+            "sha256": "6372924f0fc41a380aef14764ba877df7110d5a8f0fc83250682dc9b741b6598"
+          },
+          {
+            "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+            "sha256": "63a6df885ca75b816cf856cc00339c37e1b9c49e6ffb12922a6451eab8ffe2fc"
+          },
+          {
+            "path": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
+            "sha256": "b952316f1928405b40916c664c1ac6a4642766cbd0c5044b54b0e3628e5fec0d"
+          },
+          {
+            "path": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+            "sha256": "1d6d015a44fef440d8aeb081060506bc1d64e7da0569d48a7750c8f688e9db29"
+          }
+        ],
+        "evidence_checks": {
+          "baseline_total_lean_and_configs": 2310,
+          "baseline_lean": 2307,
+          "exact_base_blobs_match": true,
+          "configuration_and_wrapper_hashes": 4,
+          "artifacts": 8,
+          "worker_evidence_files": 10,
+          "attempts": 3,
+          "all_retained_gzip_roundtrips": true,
+          "dependency_repositories_clean_pinned": 10,
+          "strict_guards": 36,
+          "standard_closures_parsed_from_raw": 11,
+          "own_diagnostics": 0,
+          "inherited_warnings": 99,
+          "inherited_admission_diagnostics": 19,
+          "inherited_CPTP_PANIC_occurrences": 5,
+          "scoped_scans": 9,
+          "zero_finding_scans": 9
+        },
+        "review_changes_requested_and_resolved": [],
+        "limits": [
+          "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+          "No full-project validation, canonical integration, deployment or public readback.",
+          "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+          "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+          "One system unitary acts on all three actual fragment reductions.",
+          "The constrained eigenbasis optimization is not identified with independently optimized, unrestricted or environment-side discord, or arbitrary-POVM optimization.",
+          "No general measurement-DPI equality classification, optimizer continuity in the state, or approximation from local discord is asserted.",
+          "The admissible set retains every diagonalizing basis, including singular and degenerate cases; no continuous eigenvector selection is used.",
+          "Natural logarithms; no new quantitative trace-distance estimate is claimed.",
+          "No original axiom removed or opaque statement changed.",
+          "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+          "Claude-specific reading transcript tools do not certify Codex reading coverage.",
+          "Independent review used the existing source-bound incremental target build without a separate reviewer build or fresh kernel replay."
+        ],
+        "worker_receipt": {
+          "schema_version": 1,
+          "task": "spectrum-broadcast-common-pointer-2026-10-25",
+          "author": "Codex quantum common pointer worker",
+          "session": 1024,
+          "base_commit": "44587e35f43ec0a128187a2f9ce819fc078819c4",
+          "dependency_tasks": [
+            "finite-quantum-projective-discord-2026-10-25"
+          ],
+          "branch": "codex/spectrum-broadcast-common-pointer-2026-10-25",
+          "validated_at": "2026-10-25T23:55:20.898167+00:00",
+          "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+          "source_sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+          "source_git_blob": "2cc283f32d7f1da82df48685362b37f16918abf3",
+          "source_lines": 460,
+          "toolchain": "leanprover/lean4:v4.30.0-rc1",
+          "configs": {
+            "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+            "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+            "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+            "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+          },
+          "packages": [
+            {
+              "name": "quantumInfo",
+              "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+              "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+              "tracked_status": ""
+            },
+            {
+              "name": "mathlib",
+              "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+              "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+              "tracked_status": ""
+            },
+            {
+              "name": "plausible",
+              "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+              "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+              "tracked_status": ""
+            },
+            {
+              "name": "LeanSearchClient",
+              "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+              "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+              "tracked_status": ""
+            },
+            {
+              "name": "importGraph",
+              "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+              "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+              "tracked_status": ""
+            },
+            {
+              "name": "proofwidgets",
+              "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+              "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+              "tracked_status": ""
+            },
+            {
+              "name": "aesop",
+              "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+              "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+              "tracked_status": ""
+            },
+            {
+              "name": "Qq",
+              "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+              "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+              "tracked_status": ""
+            },
+            {
+              "name": "batteries",
+              "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+              "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+              "tracked_status": ""
+            },
+            {
+              "name": "Cli",
+              "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+              "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+              "tracked_status": ""
+            }
+          ],
+          "command": [
+            "taskset",
+            "-c",
+            "18,19",
+            "bash",
+            "scripts/lake-build.sh",
+            "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+          ],
+          "environment": {
+            "PHYSPROOF_AGENT": "Codex quantum common pointer worker",
+            "PHYSPROOF_INVESTIGATION_ID": "spectrum-broadcast-common-pointer-2026-10-25",
+            "PHYSPROOF_SESSION_ID": "1024",
+            "PHYSPROOF_COORDINATION_ROLE": "worker",
+            "LAKE_NO_EMIT": "1",
+            "LEAN_NUM_THREADS": "2"
+          },
+          "cpu_affinity": "18,19 inherited before every wrapper launch; environment variable alone is not claimed to cap internal threads.",
+          "exit_code": 0,
+          "jobs": 8333,
+          "new_module_seconds": 15.0,
+          "new_module_warnings": 0,
+          "pure_kernel_assertions": [
+            "AdmissiblePointer",
+            "admissible_nonempty",
+            "admissible_closed",
+            "admissible_compact",
+            "first_reduction_rotated",
+            "other_reduction_rotated",
+            "fragment_rotated",
+            "conditionalTotalCorrelation_rotated",
+            "original_saturation_rotated",
+            "localLossSum",
+            "localLossSum_nonneg",
+            "localLossSum_continuous",
+            "exists_common_minimum",
+            "commonPointerLoss",
+            "common_loss_attained",
+            "common_loss_nonneg",
+            "common_loss_le",
+            "fragment_stationary",
+            "localLossSum_eq_information_losses",
+            "local_loss_zero_iff",
+            "common_loss_zero_iff",
+            "common_loss_zero_of_local_fixed",
+            "sbs_local_fixed",
+            "exists_basis_sbs_iff",
+            "ghz_every_basis_obstruction",
+            "parity_every_basis_obstruction",
+            "mixed_common_pointer_control",
+            "inactive_common_pointer_control",
+            "projectiveLoss_product",
+            "coherent_product_basis_control",
+            "lastTwo_assoc_product",
+            "bellSpectators",
+            "bell_spectator_fragments",
+            "bell_spectator_loss",
+            "bell_spectator_correlation",
+            "bell_spectator_positive_control"
+          ],
+          "all_new_declarations_guarded": true,
+          "printed_axioms": {
+            "admissible_nonempty": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "common_loss_attained": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "fragment_rotated": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "common_loss_zero_iff": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exists_basis_sbs_iff": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "ghz_every_basis_obstruction": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "parity_every_basis_obstruction": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "mixed_common_pointer_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "inactive_common_pointer_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "coherent_product_basis_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "bell_spectator_positive_control": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          "attempts": [
+            {
+              "attempt": 1,
+              "command": [
+                "taskset",
+                "-c",
+                "18,19",
+                "bash",
+                "scripts/lake-build.sh",
+                "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+              ],
+              "exit_code": 0,
+              "seconds": 46.454596281051636,
+              "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+              "source_sha256": "0518809a62649d6d7aa41b57ae872b3ba58a9b4bd61c4fc6ea29e907675c478a",
+              "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-01.log",
+              "raw_sha256": "a16e0f7209e90b38597c7c2e2b236da137aeaa7ecb8f3add4f3dd2527b755928",
+              "cache": "private reflink seed from exact predecessor; incremental",
+              "affinity": "18,19 inherited from taskset before wrapper launch",
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-01.lean",
+              "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-01.json",
+              "attempt_receipt_sha256": "cb1f0dd0b51848f0075606cf0d0cc58d5d6dda795c36d983bde7c2c1b2f67088",
+              "new_leaf_diagnostics": [
+                "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:195:0: unclosed sections or namespaces; expected: '"
+              ]
+            },
+            {
+              "attempt": 2,
+              "command": [
+                "taskset",
+                "-c",
+                "18,19",
+                "bash",
+                "scripts/lake-build.sh",
+                "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+              ],
+              "exit_code": 0,
+              "seconds": 21.7859628200531,
+              "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+              "source_sha256": "0cc3e315feef0c2c9744d476add93934073af714360e98f32a1cc994c38e315b",
+              "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-02.log",
+              "raw_sha256": "4aa287853bbe9914dd8bee5b0f2eea3151562ed93a4991d49a4ec137646d412c",
+              "cache": "private reflink seed from exact predecessor; incremental",
+              "affinity": "18,19 inherited from taskset before wrapper launch",
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-02.lean",
+              "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-02.json",
+              "attempt_receipt_sha256": "e019f36b5fc39e16ad501190bd62bc58025dd2e692b39622a9730145e2747477",
+              "new_leaf_diagnostics": [
+                "warning: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean:341:100: This line exceeds the 100 character limit, please shorten it!"
+              ]
+            },
+            {
+              "attempt": 3,
+              "command": [
+                "taskset",
+                "-c",
+                "18,19",
+                "bash",
+                "scripts/lake-build.sh",
+                "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer"
+              ],
+              "exit_code": 0,
+              "seconds": 21.22330069541931,
+              "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+              "source_sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+              "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+              "raw_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+              "cache": "private reflink seed from exact predecessor; incremental",
+              "affinity": "18,19 inherited from taskset before wrapper launch",
+              "source_snapshot": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.lean",
+              "attempt_receipt": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.json",
+              "attempt_receipt_sha256": "b06c7a9bba4c0ea8ef7bbc8af40780b46a5c4d792117cc69cc278e694f02fdcd",
+              "new_leaf_diagnostics": []
+            }
+          ],
+          "artifacts": {
+            ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.ilean": {
+              "sha256": "67e5520d479f8038f25d3d86c2b071310d1aed2228b8c1dff94a8b2a7c75c7f7",
+              "bytes": 114062
+            },
+            ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.ilean.hash": {
+              "sha256": "1dc540ceb16f123099aae919da27769cae6a2839f0e0416029c9218eacb88af9",
+              "bytes": 16
+            },
+            ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.olean": {
+              "sha256": "bee51f2863ac20d984dffe43c31cf10871e9c66d893bd858eb8055e6b58a4d4b",
+              "bytes": 634008
+            },
+            ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.olean.hash": {
+              "sha256": "f097c7f29511da6fbbb2d16fe68c27b68824796153853f3dfdbbc51132e6bef0",
+              "bytes": 16
+            },
+            ".lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.trace": {
+              "sha256": "093f7189fa8305abc3f1d7cd572d331e7a1ef7947bab59543172f3429ae8134c",
+              "bytes": 9270
+            },
+            ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.c": {
+              "sha256": "0eb50d1ca04d77f032ae5ebc35e39981bb5bb38bc8468520c28e25ec37ee471d",
+              "bytes": 1407
+            },
+            ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.c.hash": {
+              "sha256": "791dfe9464678341d5b77082bca81e6b79b1326c5f543ad60fecc4c7d131a863",
+              "bytes": 16
+            },
+            ".lake/build/ir/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.setup.json": {
+              "sha256": "e3124220a0ae5d1038e6d23e1d08416ce36ebde4725fe8648daab8f5f3fe85d9",
+              "bytes": 6516687
+            }
+          },
+          "retained_raw": {
+            "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+            "sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a"
+          },
+          "build_runner": {
+            "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/run-build.py",
+            "sha256": "7e103eef6b5c9c87625cc717798b8190a3ada1f6fbf33ac462fe39b88f435bb4"
+          },
+          "baseline": {
+            "count": 2310,
+            "path": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/baseline.json",
+            "sha256": "fe7ff80c2f98771f807f5442974e9a8784bd244117e4fa54b8d89d994edffdf4",
+            "all_rechecked_unchanged": true
+          },
+          "inherited_compiler_diagnostics": {
+            "panic_count": 5,
+            "panics": [
+              {
+                "line": 9563,
+                "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+                "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+              },
+              {
+                "line": 9629,
+                "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+                "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+              },
+              {
+                "line": 9694,
+                "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+                "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+              },
+              {
+                "line": 9764,
+                "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+                "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+              },
+              {
+                "line": 9834,
+                "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+                "section": "\u26a0 [8308/8333] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+              }
+            ],
+            "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-common-pointer-2026-10-25/build-03.log",
+            "raw_sha256": "696ea9d90532af9aec691a21cc588536d0814577c02d994ad1289fecb871f88a",
+            "new_leaf_panic_count": 0,
+            "warning_count": 99,
+            "sorry_diagnostic_count": 19,
+            "clean_dependency_replay": false
+          },
+          "new_axioms": 0,
+          "retired_axioms": 0,
+          "evidence": {
+            "cache-seed.json": "dd58ced58b066ff314b6c12d7e252ddf3d304362a5ac92ee8372b814cf977ba1",
+            "claim.json": "80b2e00f7697896b8b180238f34b6e5fe50686b051b3861b5879e08ac1f9ce90",
+            "honesty.json": "821bfcc2e69228c82669c3f4e36eb1567216adecd1f6ccc4f3e7b4ba3ca55f2f",
+            "imported-diagnostics.json": "6e3fe113355d2dc4ad6c9c740bc5e0debe10c3f427b114e0016cdea2efb07685",
+            "outcome.json": "e16b0891d9fd046ebb308c343011e1f91cec1f9cc66c7d02a31b427a4892765a",
+            "preserved-sources.json": "e94475104786b1c150bdb80c0d39fa2a6577d27882f999a680aa17f6125809c6",
+            "report.md": "6391562752f7c76c5e6a2ece7d350f8e7a2122d88f0c7bb3d9b4738bae640d63",
+            "retention-manifest.json": "6cc0ac829d4966c5914999ab5eb75232fd22cdf836f579f0bd9290cd52817f35",
+            "setup.json": "bca2f1f3bc2bb23966629b81998e85ad1df2144b2df3aacf25d4ed662b78a19b",
+            "validation-output.txt": "294716ddfbac6efc3e730eb4776534cb58f3edd8d881a73455986430857998af"
+          },
+          "independent_review": "Pending frozen external source/evidence review before signed submission. Review receipt will remain separately source-bound; no claim of an independent build.",
+          "limitations": [
+            "Targeted incremental private-cache wrapper build, not independent clean or multi-kernel replay.",
+            "No full-project validation, canonical integration, deployment or public readback.",
+            "Inherited CPTP native compiler PANIC replays and imported admitted-declaration warnings are retained separately; no own warnings/errors/PANIC.",
+            "All pre-existing Lean/config files unchanged; package tracked sources clean at pinned manifest commits.",
+            "One system unitary acts on all three actual fragment reductions.",
+            "The constrained eigenbasis optimization is not identified with independently optimized, unrestricted or environment-side discord, or arbitrary-POVM optimization.",
+            "No general measurement-DPI equality classification, optimizer continuity in the state, or approximation from local discord is asserted.",
+            "The admissible set retains every diagonalizing basis, including singular and degenerate cases; no continuous eigenvector selection is used.",
+            "Natural logarithms; no new quantitative trace-distance estimate is claimed.",
+            "No original axiom removed or opaque statement changed.",
+            "Heuristic source scans do not replace strict declaration closure guards and mathematical review.",
+            "Claude-specific reading transcript tools do not certify Codex reading coverage."
+          ]
+        }
+      }
+    }
+  ],
+  "limits": [
+    "All original interfaces and axioms preserved; no retirement claimed.",
+    "Targeted private incremental builds; inherited admission and compiler diagnostics remain disclosed in the bound receipts.",
+    "Private combined build, canonical integration and public verification pending."
+  ]
+}

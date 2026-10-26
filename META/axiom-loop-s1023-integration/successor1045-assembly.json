@@ -1,0 +1,125 @@
+{
+  "at": "2026-10-26T00:20:15.438622+00:00",
+  "author": "Codex axiom loop integrator",
+  "session": 1025,
+  "previous_validated_source": "6f193d0f448cffd3495a2fd01ec719bd48384d62",
+  "private_predecessor": "5eab8371dcf11fd28382a1300a443e81f85d63d0",
+  "assembly_before_import_commit": "9467c77b6dcea451dae551c0dc9c0cfd93750232",
+  "tasks": [
+    {
+      "task": "e8-geck-compact-complexification-2026-10-25",
+      "head": "3caefc92708db213d058fc506cdae4c1851b5944"
+    },
+    {
+      "task": "e8-geck-scalar-centroid-2026-10-25",
+      "head": "756e91bf9ba79d0e194de55dc6416702aead3590"
+    },
+    {
+      "task": "spectrum-broadcast-conditional-independence-2026-10-25",
+      "head": "2807bc89ad934de238d91a69ba20ad2414268380"
+    },
+    {
+      "task": "free-scalar-subregion-clustering-2026-10-25",
+      "head": "4ffa29b878e55412336e328bae93ebd5af552452"
+    },
+    {
+      "task": "finite-quantum-projective-discord-2026-10-25",
+      "head": "44587e35f43ec0a128187a2f9ce819fc078819c4"
+    },
+    {
+      "task": "e8-geck-compact-simplicity-2026-10-25",
+      "head": "24fe279315228ff08fb0fc87f55042e3e9e22e67"
+    },
+    {
+      "task": "free-scalar-time-width-clustering-2026-10-25",
+      "head": "d972159ee33ebc15c6c7a58882254a82fb812837"
+    },
+    {
+      "task": "e8-geck-compact-automorphism-2026-10-25",
+      "head": "d50927bc27ff0c8873b8356b4f97c571dd3cf393"
+    },
+    {
+      "task": "spectrum-broadcast-common-pointer-2026-10-25",
+      "head": "4acf65af0d0730c35267e2fd718181887fa5f507"
+    },
+    {
+      "task": "free-scalar-massive-joint-support-2026-10-25",
+      "head": "2da32b76994446e4ce38a79f046f787147c89f50"
+    },
+    {
+      "task": "gut-standard-model-spin-diagram-2026-10-25",
+      "head": "6fc4550cc216f9fb6b5e88293f010ad093175e4d"
+    },
+    {
+      "task": "e8-geck-compact-derivation-2026-10-25",
+      "head": "ba5ee5ebb7b87e593396a070db8ba5154c4b423f"
+    }
+  ],
+  "new_modules": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+      "lines": 320,
+      "sha256": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+      "sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+      "lines": 130
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+      "sha256": "803167e291a74e910cd1633b70f4808fe27096d5d3c3be7609466399837b90d3",
+      "lines": 460
+    },
+    {
+      "sha256": "7d13e45f184214b2cce588b854f8d0f5e98a6f2f3f38ea37411427d69c49cf40",
+      "lines": 499,
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean",
+      "sha256": "35196880ec3855143db40aeb37d9d0841d5212d57965f1fb59230b0dc4a19b79",
+      "lines": 474
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+      "lines": 368,
+      "sha256": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69"
+    },
+    {
+      "sha256": "f728e48e77bac2ccb1d31e41f9a848a65360f842d1919657ef6a9d7c0301faea",
+      "lines": 374,
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+      "lines": 335,
+      "sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean",
+      "sha256": "7641080aa9d415cfedf617dd0c8a3efb20446d264526cf25a5e9eb4b54f805a6",
+      "lines": 460
+    },
+    {
+      "sha256": "e016a514c8c4d473ef75021d1206e1bb34e7ac5aba91997b0c32c22839b86806",
+      "lines": 390,
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean"
+    },
+    {
+      "path": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "lines": 372,
+      "sha256": "1d371ff198c1a616621062e07ef04aa73444b83f6ebdebc81c031fff63f38748"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+      "lines": 188,
+      "sha256": "8773357dcec516ebd0fe4ed06a4d1d47e1106cb99d19769d087bab7de7e97ff2"
+    }
+  ],
+  "previous_lean_preserved": 1033,
+  "original_axiom_count": 103,
+  "strict_guard_count": 362,
+  "print_count": 96,
+  "grade": "Private reviewed twelve-leaf source assembly; combined full wrapper and hard smoke pending. Canonical1033 published with exact public Atlas/readback and full freshness, frozen for active fresh replay. No original axiom retirement."
+}
