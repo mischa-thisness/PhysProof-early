@@ -65,6 +65,23 @@ import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer
 import PhysProof.Physics.GUT.GUTStandardModelSpinDiagram
 import PhysProof.Physics.QFT.FreeField.FreeScalarMassiveJointSupport
 
+-- Reviewed compact E8 exponential, local slice, group simplicity and compact-simple bundle;
+-- Spin10 spinors and unitary actions; pointer algebra and POVM information/decoding;
+-- free-scalar future tube, tube gluing and locality neighborhoods (integration 2026-10-26)
+import PhysProof.Algebra.LieGroup.E8GeckCompactExponential
+import PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice
+import PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimple
+import PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor
+import PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorUnitary
+import PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus
+import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMInformation
+import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding
+import PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation
+import PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing
+import PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood
+
 -- Foundations
 import PhysProof.Foundations.Units
 import PhysProof.Foundations.PhysicalConstants

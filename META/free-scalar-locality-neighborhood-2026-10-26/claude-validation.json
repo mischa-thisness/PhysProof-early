@@ -1,0 +1,387 @@
+{
+  "task": "free-scalar-locality-neighborhood-2026-10-26",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_codex_predecessor": "efb399faa0f9f66f49db739c5f47f2b2afc8d175",
+  "preservation_commit": "485603b5e",
+  "branch": "claude/free-scalar-locality-neighborhood-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-free-scalar-locality-neighborhood-2026-10-26",
+  "module": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+  "codex_draft_sha256": null,
+  "codex_draft_note": "none: no Lean draft existed. Preservation commit 485603b5e adds only META/free-scalar-locality-neighborhood-2026-10-26/proposal.md and setup.json; Codex wrote no Lean in this module.",
+  "found_untracked_draft": {
+    "author": "earlier Claude worker on this branch",
+    "lines": 606,
+    "sha256": "9ea0cdabd715dc4cf9d2b992c78ae3d23eff3d0b0403d874aa7f36d472b03838",
+    "snapshot": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-01.lean"
+  },
+  "final_source_sha256": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+  "final_source_lines": 645,
+  "final_build_attempt": 6,
+  "final_build_exit_code": 0,
+  "final_build_fresh": true,
+  "last_receipt_matches_current_source": true,
+  "builds": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "seconds": 23.03,
+      "fresh": false,
+      "source_sha256": "9ea0cdabd715dc4cf9d2b992c78ae3d23eff3d0b0403d874aa7f36d472b03838",
+      "log_sha256": "dd24e7200dbc27e6e6e8ab18ddb518caf25f017a582a37ecf1d3e18fc4d89fee",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-01.log.gz",
+      "log_gz_sha256": "6f54b52bed002028478624c1f4528d0cc88904cbe92bee2608b7f7185e48358b",
+      "jobs": 8399,
+      "build_completed_successfully": false,
+      "own_diagnostics": {
+        "info": 14,
+        "warning": 0,
+        "error": 1
+      },
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "tracked_files_dirty": [],
+      "cpu_pinning": "14,15",
+      "removed_module_outputs": 0,
+      "note": "draft as found (earlier Claude worker's untracked 606-line file); one error: example at line 549 unsolved goals (norm_num left ![..] 2 and ![..] 3 unevaluated)"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "seconds": 15.59,
+      "fresh": false,
+      "source_sha256": "7c9e7f3c92b475fcda9547143693307c4bcd5352f048042fa11fb8e8724a790d",
+      "log_sha256": "d1464676c5ba2afbc10d2cfbcec0aae919257a275322d2df3a3bf509802acc7f",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-02.log.gz",
+      "log_gz_sha256": "1f134adb8ebc40f449d1e93a62154e2a4300f9901e5c7d9f46bc3dc560e6e6cd",
+      "jobs": 8399,
+      "build_completed_successfully": true,
+      "own_diagnostics": {
+        "info": 14,
+        "warning": 0,
+        "error": 0
+      },
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "tracked_files_dirty": [],
+      "cpu_pinning": "14,15",
+      "removed_module_outputs": 0,
+      "note": "after example repair, docstrings and hyperbola_control strengthening; implementer"
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "seconds": 14.02,
+      "fresh": true,
+      "source_sha256": "7c9e7f3c92b475fcda9547143693307c4bcd5352f048042fa11fb8e8724a790d",
+      "log_sha256": "b91af1e0175a48ad7ac1bdd293c193de805d3d0df41f1bff3164162deeab630d",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-03.log.gz",
+      "log_gz_sha256": "0874835dfd88d735ed0629e47de2fbe84cdd0e9853646df27a9ae8975351f699",
+      "jobs": 8399,
+      "build_completed_successfully": true,
+      "own_diagnostics": {
+        "info": 14,
+        "warning": 0,
+        "error": 0
+      },
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "tracked_files_dirty": [],
+      "cpu_pinning": "14,15",
+      "removed_module_outputs": 8,
+      "note": "--fresh, 8 own module outputs removed first, module re-elaborated (Built 11s); implementer's final"
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "seconds": 12.93,
+      "fresh": true,
+      "source_sha256": "7c9e7f3c92b475fcda9547143693307c4bcd5352f048042fa11fb8e8724a790d",
+      "log_sha256": "684dc6aaf5de20d2e8e401612cb2f64c10f85f6c83233e6a48743e2c81b8b7b8",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-04.log.gz",
+      "log_gz_sha256": "8cdab1c87b7ce675705c59b1cf7dfd788c8c01ffbb6742b775c2e887b1116e0c",
+      "jobs": 8399,
+      "build_completed_successfully": true,
+      "own_diagnostics": {
+        "info": 14,
+        "warning": 0,
+        "error": 0
+      },
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "tracked_files_dirty": [],
+      "cpu_pinning": "14,15",
+      "removed_module_outputs": 8,
+      "note": "--fresh, 8 own module outputs removed first, module re-elaborated (Built 10s); run independently by the kernel-lens reviewer on the same source"
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "seconds": 12.8,
+      "fresh": true,
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "source_sha256": "a2305f33665b427ae6500e14b7e59ce7553e299327024293f78cf43cb6c1db3b",
+      "log_sha256": "34b3aa17320c7bd7f283e131481cd6788569830539379850290416d11831d1ec",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-05.log.gz",
+      "log_gz_sha256": "28d6d3b6c37c316090c260cd47822e1f544fe3e7ad334dabe916d4a468668340",
+      "receipt": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-05.json",
+      "jobs": 8399,
+      "own_warnings_or_errors": 0,
+      "leaf_job": "\u2139 [8399/8399] Built PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood (9.7s)",
+      "run_by": "orchestrating Claude session, after the docstring follow-up"
+    },
+    {
+      "attempt": 6,
+      "exit_code": 0,
+      "seconds": 11.54,
+      "fresh": true,
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "source_sha256": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+      "log_sha256": "92ef9c1141117e0bbc972c36f9b0b5823b609888cc2686cbb4718e8c8922e9ea",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-06.log.gz",
+      "log_gz_sha256": "eb22038b63c939916d499ac44b1c1d3519193b29bff200fe705bf1ea7ca9bd6f",
+      "receipt": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-06.json",
+      "jobs": 8399,
+      "own_warnings_or_errors": 0,
+      "run_by": "orchestrating Claude session, after the hyperbolaPoint docstring fix"
+    }
+  ],
+  "guards": {
+    "assert_pure_kernel": 43,
+    "public_declarations": 43,
+    "declaration_and_guard_sets_equal": true,
+    "guard_semantics": "PhysProof/Util/AssertPureKernel.lean throws an error on any axiom outside {propext, Classical.choice, Quot.sound}; zero own errors in build-04 means all 43 passed",
+    "print_axioms": 10,
+    "inline_check": 4,
+    "examples": 8,
+    "forbidden_tokens": "none of sorry, admit, axiom (outside #print axioms), native_decide, unsafe, implemented_by, extern, set_option in the final source",
+    "own_warnings_final_build": 0,
+    "own_errors_final_build": 0,
+    "upstream_sorry_warning_in_log": "build-04.log line 15824: pre-existing 'declaration uses sorry' at PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068 (upstream module, not this one; none of the 10 printed closures contains sorryAx)"
+  },
+  "print_axioms": [
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.locality_neighborhood_directional_data",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.closedBall_subset_localityDomain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.zero_mem_interior_localityDomain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.lorentz_add_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.linearIndependent_direction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.norm_iteratedDeriv_neighborhood_slice_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.hasSum_directional_taylor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.hyperbola_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.obstruction_neighborhood_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    },
+    {
+      "declaration": "PhysProof.FreeScalarLocalityNeighborhood.local_pair_neighborhood_control",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source": "build-04.log"
+    }
+  ],
+  "detectors": [
+    {
+      "tool": "detect-conditional-form.py",
+      "run_by": "kernel-lens reviewer, --root on a sha-verified copy",
+      "result": "39 theorems, 0 conditional, 0 tautological"
+    },
+    {
+      "tool": "detect-exfalso-vacuous.py",
+      "run_by": "kernel-lens reviewer",
+      "result": "0 findings"
+    },
+    {
+      "tool": "detect-unused-hypothesis.py",
+      "run_by": "kernel-lens reviewer",
+      "result": "6 low-confidence findings: 5 false positives (h\u03c1 closedBall_subset_collarDomain, hd closedBall_subset_localityDomain, hs hyperbola_square, hq lorentz_add_lower, hM neighborhoodRadius_pos, all consumed by automation); 1 genuine: hM in neighborhoodRadius_mul_le is superfluous (inequality holds for every real M under Lean division conventions); harmless, an extra hypothesis on a true lemma"
+    },
+    {
+      "tool": "detect-axiom-discharge.py",
+      "run_by": "kernel-lens reviewer",
+      "result": "0 axioms, 0 findings"
+    },
+    {
+      "tool": "grep forbidden tokens + declaration/guard set diff",
+      "run_by": "evidence step (this worker) and reviewers",
+      "result": "no forbidden tokens; 43 declarations = 43 guards"
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "status": "verified",
+      "lenses": [
+        {
+          "lens": "honesty",
+          "refuted": false,
+          "blocking": [],
+          "nonblocking": [
+            "'Cauchy estimate of radius one quarter' (header lines 21-22, docstring line 283) can be read as absolute radius 1/4; proved radius is neighborhoodRadius d M / 4 (25/704 for the boxes)",
+            "local_pair_neighborhood_control docstring and header say 'its spatial translate' but the statement drops the conjunct action ... spaceElement (embed box A) = embed rightBox B that local_pair_control supplies",
+            "positive control states analytic/Cauchy data only at x = 0, c = 0; those clauses would also hold for an identically zero slice; it certifies genuine observables, not nontrivial analytic data (matches stated scope)",
+            "descriptive wording not formally backed: hyperbolaPoint 'runs off to infinity along the light cone' (only unboundedness proved); 'translated covariances' are connected correlations",
+            "several public helper theorems have no docstring (predecessor convention; no linter warnings)",
+            "deviations are all strengthenings and should be listed in the report; CPU pinning 14,15 in receipts vs CPU22-23 named in proposal",
+            "root PhysProof.lean does not import the module (nor the predecessor)"
+          ],
+          "checks": "independent re-elaboration of a module copy (exit 0, no errors or warnings, 10 standard closures); 43=43 guards; mutation probe: M-free radius min 1 (d^2/16) is false for bounded singleton V={hyperbolaPoint (1/20)}; satisfiability with nonempty bounded regions; iteratedDeriv is complex (rfl probe); hand check of all constants"
+        },
+        {
+          "lens": "kernel",
+          "refuted": false,
+          "blocking": [],
+          "nonblocking": [
+            "detect-unused-hypothesis: 6 low-confidence, 5 false positives, 1 harmless superfluous hM in neighborhoodRadius_mul_le",
+            "missing docstrings on helper lemmas (predecessor convention)",
+            "formatting: missing space after colon in 'theorem span_direction :Submodule.span' (line 183) and 'theorem obstruction_pair_bound :\u2200' (line 468)",
+            "'radius one quarter' header wording ambiguity",
+            "module not imported from root PhysProof.lean",
+            "no deviation list in META; receipts were under claude-artifacts rather than META (this evidence step copies them to claude-attempts/)"
+          ],
+          "checks": "ran build-04 --fresh itself: exit 0, module Built (10s), predecessor Replayed; 14 own info lines (4 #check, 10 #print axioms), no warnings, no errors; read AssertPureKernel.lean; grep for forbidden tokens; four detectors; git status shows only the untracked module"
+        },
+        {
+          "lens": "preservation",
+          "refuted": false,
+          "blocking": [],
+          "nonblocking": [
+            "module still untracked; must be committed before submission",
+            "strengthening: closed ball in localityDomain, open-ball form derived",
+            "strengthening: centers in closedBall 0 (rho/4) instead of ball",
+            "form: analyticity on explicit open collarDomain (3 rho/4) shown to contain closedBall 0 (rho/2); rho/4 containment follows but is not stated literally",
+            "strengthening: Cauchy estimate at every c in closedBall 0 (rho/4)",
+            "extras: span_direction, hasSum_directional_taylor, obstruction_neighborhood_control, half_separation_of_mem_closedBall, boxes radius 25/176; hyperbola control adds no pair bound and not bounded",
+            "positive control uses local_pair_control (box/rightBox), discards the translate conjunct while its docstring still says 'spatial translate'; data only at x = 0, c = 0",
+            "'radius one quarter' wording ambiguity"
+          ],
+          "result_text_truncated": true,
+          "truncation_note": "the preservation lens result handed to this evidence step was cut off during its eighth non-blocking item; its refuted=false and empty blocking list were visible, its checks list was not"
+        }
+      ],
+      "resolution": "No blocking issue in any lens. Non-blocking items are recorded, not fixed: the Lean source is frozen for this evidence step (sha 7c9e7f3c...790d), and no earlier review round exists (no prior claude-report.md)."
+    }
+  ],
+  "deviations_from_proposal": [
+    "closedBall 0 rho in localityDomain proved; open-ball form kept as ball_subset_localityDomain",
+    "centers quantified over closedBall 0 (rho/4) instead of ball 0 (rho/4)",
+    "analyticity on one explicit open set collarDomain (3 rho/4), fixed before operators, centers and directions, shown to contain closedBall 0 (rho/2)",
+    "Cauchy estimate at every c in closedBall 0 (rho/4), not only at 0",
+    "extra declarations: hasSum_directional_taylor, obstruction_neighborhood_control, span_direction, half_separation_of_mem_closedBall, neighborhoodRadius_boxes",
+    "hyperbola_control additionally proves 0 in the domain, no coordinate bound M, V unbounded",
+    "process: runner pins CPUs 14,15; the proposal named CPU22-23"
+  ],
+  "limits": [
+    "one-variable directional data only: no joint several-complex-variable extension, no multivariate power-series certificate",
+    "the radius depends on the coordinate bound M; the hyperbola control shows separation alone does not give an interior point, and the obstruction control shows the radius is local (1/36), not the invariant distance",
+    "positive control certifies genuine centered, positive-variance, nonscalar observables, not nonzero separated cross covariance; its analytic clauses are stated at x = 0, c = 0 only",
+    "local_pair_neighborhood_control does not export the translate relation between A and B that its docstring mentions",
+    "header/docstring phrase 'Cauchy estimate of radius one quarter' means radius neighborhoodRadius d M / 4",
+    "'translated covariances' in the headline docstring are connected correlations <A alpha(B)> - <A><B>",
+    "hM in neighborhoodRadius_mul_le is superfluous (harmless)",
+    "two formatting typos (missing space after colon, lines 183 and 468)",
+    "module not in root PhysProof.lean, so a whole-project build does not yet cover it",
+    "the implementation summary reported 9 concrete examples; the final source has 8"
+  ],
+  "not_delivered": [
+    {
+      "item": "Registering the new module in the root PhysProof.lean import list",
+      "reason": "PhysProof.lean is outside the owned paths; the predecessor FreeScalarTubeBoundaryGluing is not imported there either; requested from the integrator"
+    },
+    {
+      "item": "A joint several-complex-variable extension or multivariate power-series certificate",
+      "reason": "excluded by the proposal on purpose; docstrings say so"
+    },
+    {
+      "item": "Fixes for the non-blocking review wording items (radius one quarter, spatial translate conjunct, typos)",
+      "reason": "the Lean source is frozen for this evidence step; left for a follow-up edit"
+    }
+  ],
+  "stage": "worker branch claude/free-scalar-locality-neighborhood-2026-10-26; module untracked and uncommitted at evidence time (orchestrator commits); not integrated, not published; root PhysProof.lean import requested from the integrator",
+  "orchestrator_followup": {
+    "note": "Edits after the verified round, made by the orchestrating Claude session to close nonblocking reviewer points. (1) local_pair_neighborhood_control is strengthened by one conjunct, action m hm spaceElement (embed m hm box A) = embed m hm rightBox B, taken from FreeScalarLocalityBoundaryMatching.local_pair_control; its docstring and the header call the pair 'the earned bounded mode and its spatial translate', which the statement now proves. (2) Wording: the Cauchy estimate is described as having radius neighborhoodRadius d M / 4 (not 'radius one quarter'), the headline's real-slice clause is described as the vacuum-subtracted correlation, and hyperbolaPoint's docstring no longer claims motion 'along the light cone'. (3) Two missing spaces after colons. No other statement changed.",
+    "final_build": {
+      "attempt": 6,
+      "exit_code": 0,
+      "seconds": 11.54,
+      "fresh": true,
+      "head": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+      "source_sha256": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+      "log_sha256": "92ef9c1141117e0bbc972c36f9b0b5823b609888cc2686cbb4718e8c8922e9ea",
+      "log_gz": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-06.log.gz",
+      "log_gz_sha256": "eb22038b63c939916d499ac44b1c1d3519193b29bff200fe705bf1ea7ca9bd6f",
+      "receipt": "META/free-scalar-locality-neighborhood-2026-10-26/claude-attempts/build-06.json",
+      "jobs": 8399,
+      "own_warnings_or_errors": 0,
+      "run_by": "orchestrating Claude session, after the hyperbolaPoint docstring fix"
+    },
+    "review_status_before_followup": "verified, round 1, no blocking issues (workflow wf_0b322bed-942)",
+    "re_review": "Independent read-only reviewer (Claude Code, Opus 5.5) compared build-04.lean with the build-05 bytes: only the claimed conjunct and wording changed, each matches its statement, build-05 clean; not refuted. Its one wording note (hyperbolaPoint is on the hyperbola only for s \u2260 0) and a rewrap were then fixed in build-06, a doc-comment-only change."
+  }
+}

@@ -1,0 +1,19 @@
+# Actual compact E8 identity-component simplicity
+
+The existing actual compact automorphism identity component is now an abstract simple group. Every normal subgroup is either trivial or the whole group, with no closedness assumption. The same carrier has trivial center and two actual noncommuting exponential elements. All original E8 interfaces and axioms are preserved.
+
+For a normal subgroup N, the real span of the differences x-gx is invariant under the actual group action. Differentiating the earned exponential action puts every bracket [a,w] in that span: finite dimensionality closes the span under the genuine slope limit. Actual compact Lie algebra simplicity and faithfulness then make the span all of the algebra whenever N is nontrivial. Closedness of N is never assumed or inferred from a derivative.
+
+The actual curve exp(t ad x) exp(-t ad(gx)) equals the group commutator exp(t ad x) g exp(-t ad x) g^-1, lies in N, and has strict derivative ad(x-gx) at zero. A basis chosen from these actual differences supplies finitely many such curves. Composing their parameters with continuous coordinates of the proved derivation-kernel projection and taking an ordered product gives a genuine N-valued map whose strict derivative is exactly that projection. The one private finite-product derivative lemma is explicitly guarded along with every named export.
+
+To earn openness, multiply this map by I plus the complementary projection. Its strict derivative is the identity on the ambient operator space, so the inverse function theorem gives local coverage. For an actual bracket-preserver, cancellation of the subgroup-valued factor and the preceding leaf's quantitative quadratic rigidity force the complementary coordinate to vanish. Thus N contains a neighborhood of the identity. Only then do connectedness and the closedness of an open subgroup give N equal to the whole group.
+
+The nonzero bracket control from the actual compact algebra supplies an exponential that moves the Cartan vector. The signed commutator derivative is therefore nonzero, so an actual commutator is nonidentity and two earned exponentials do not commute. Simplicity now gives trivial center. The identity commutator and the fact that the trivial subgroup is not open provide explicit degenerate controls.
+
+Final attempt 09 passes 3073 jobs with 47 strict guards (46 public names and one private helper), nine complete printed closures using only propext, Classical.choice and Quot.sound, zero own diagnostics, and 31 inherited style warnings. All nine attempted sources and raw logs are retained with exact tracked source/gzip copies. Eight scoped heuristic scans have zero findings; they supplement full source review and declaration closure guards.
+
+All 2483 preexisting tracked Lean files and four configuration/wrapper files match both the immutable baseline and exact predecessor Git blobs. Ten dependency repositories are clean at their manifest revisions. Every build uses the unchanged wrapper with a private reflink-seeded cache, LAKE_NO_EMIT=1, two Lean threads and hard CPU affinity 20-21. No heartbeat, recursion or memory budget was increased. This is an incremental targeted build, not an independent cache-free replay.
+
+The exact historical predecessor lacks the coordinator-authored session 1025 lifecycle capsule; the retained session-record check reports that limitation. The owned outcome records this worker result. No canonical lifecycle or continuity files were changed.
+
+No manifold tangent identification, manifold dimension, global fixed-time exponential injectivity, all-automorphism connectedness, original opaque-carrier migration or axiom retirement is claimed. The actual carrier's compactness and connectedness come from its existing construction. Independent review, signed worker submission, canonical integration and publication remain distinct stages.

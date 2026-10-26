@@ -1,0 +1,59 @@
+[8335/8335] Built PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMInformation (22s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean -o /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.olean -i /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/build/lib/lean/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.ilean -c /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.c --setup /home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-information-2026-10-26/.lake/build/ir/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.setup.json --json
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:705:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.embedState_entropy.{u_2, u_3} {d : Type u_2} {e : Type u_3}
+  [Fintype d] [DecidableEq d] [Fintype e] [DecidableEq e] (V : Matrix e d ℂ) (hV : Vᴴ * V = 1) (ρ : MState d) :
+  Sᵥₙ (embedState V hV ρ) = Sᵥₙ ρ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:706:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.measuredInformation_le_holevo.{u_1, u_2, u_4} {ι : Type u_1}
+  {d : Type u_2} {X : Type u_4} [Fintype ι] [DecidableEq ι] [Fintype d] [DecidableEq d] [Fintype X] [DecidableEq X]
+  (p : ProbDistribution ι) (ρ : ι → MState d) (Λ : POVM X d) : measuredInformation p ρ Λ ≤ holevoInformation p ρ
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:707:0: PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.quantum_sbs_iff_local_povm.{u_1, u_5, u_6, u_7} {ι : Type u_1}
+  [Fintype ι] [DecidableEq ι] {a : Type u_5} {b : Type u_6} {c : Type u_7} [Fintype a] [DecidableEq a] [Fintype b]
+  [DecidableEq b] [Fintype c] [DecidableEq c] (p : ProbDistribution ι) (τ : ι → MState (a × b × c)) :
+  FixedPointerSBS3 p (cqState p τ) ↔
+    ((∃ Λ, measuredInformation p (fun i ↦ (τ i).traceRight) Λ = Hₛ p) ∧
+        (∃ Λ, measuredInformation p (fun i ↦ (τ i).traceLeft.traceRight) Λ = Hₛ p) ∧
+          ∃ Λ, measuredInformation p (fun i ↦ (τ i).traceLeft.traceLeft) Λ = Hₛ p) ∧
+      quantumConditionalCorrelation p τ = 0
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:770:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.embedState_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:771:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.povmDilation_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:772:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.povmEmbedded_retained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:773:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.measuredInformation_le_holevo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:774:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.measuredInformation_shannon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:775:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.exists_saturating_povm_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:776:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.quantum_sbs_iff_local_povm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:777:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.halfZX_information_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:778:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.halfZX_operator_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:779:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.noisy_information_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:780:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.noncommuting_povm_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:781:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.inactive_povm_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:782:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.deterministic_prior_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean:783:0: 'PhysProof.QuantumDarwinism.FiniteQuantumPOVMInformation.parity_local_povm_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8335 jobs).

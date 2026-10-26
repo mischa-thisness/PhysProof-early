@@ -1,0 +1,542 @@
+{
+  "task": "e8-geck-compact-simple-2026-10-26",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_codex_predecessor": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+  "preservation_commit": "5f6b91c76",
+  "branch": "claude/e8-geck-compact-simple-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-e8-geck-compact-simple-2026-10-26",
+  "source": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+  "codex_draft_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+  "final_source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+  "source_changed_by_claude": false,
+  "final_build_attempt": 6,
+  "last_receipt_source_matches_current_file": true,
+  "codex_meta_manifest_check": "sha256sum -c codex-meta-manifest.txt: 14/14 OK after writing these files",
+  "builds": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "seconds": 5.89,
+      "fresh": false,
+      "head": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "source_unchanged_during_build": true,
+      "log_sha256": "09321ad5b3e4f352b3f981b3fd2f4bf2566105ce4c0ac3f677e9261c41cc258a",
+      "log_gz": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-01.log.gz",
+      "log_gz_sha256": "cb8e8ab580f13e491a67631f73ac8fa932f7786a51f57512ea220a6edc7f0f96",
+      "receipt": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-01.json",
+      "receipt_sha256": "bd6682fcd48e8020fd89d13af8d28d9e40bbb2cc2b6d56c0d385de526616c6cc",
+      "source_snapshot": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-01.lean",
+      "source_snapshot_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "reported_jobs": 8305,
+      "leaf_job": "Replayed",
+      "modules_built_not_replayed": 0,
+      "warning_lines_total": 304,
+      "error_lines_total": 0,
+      "panic_lines": 0,
+      "inherited_sorry_warnings": 2,
+      "own_warnings_or_errors": 0,
+      "own_info_messages": 11,
+      "assert_pure_kernel_failures": 0
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "seconds": 21.16,
+      "fresh": true,
+      "head": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "source_unchanged_during_build": true,
+      "log_sha256": "c205cdca3198bf3de0aae7750833c2260290d2c257e1ff2a445fc3c444ed959e",
+      "log_gz": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-02.log.gz",
+      "log_gz_sha256": "4401a9a6727e9c76006bcce819fe0d3d0acfbba6fe7117fa793433cb69591107",
+      "receipt": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-02.json",
+      "receipt_sha256": "4f006b72e130325663f7a6fcb9e16824052a3c75d610411543b3aefc0d93a3a7",
+      "source_snapshot": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-02.lean",
+      "source_snapshot_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "reported_jobs": 8305,
+      "leaf_job": "Built",
+      "modules_built_not_replayed": 1,
+      "warning_lines_total": 304,
+      "error_lines_total": 0,
+      "panic_lines": 0,
+      "inherited_sorry_warnings": 2,
+      "own_warnings_or_errors": 0,
+      "own_info_messages": 11,
+      "assert_pure_kernel_failures": 0
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "seconds": 14.16,
+      "fresh": true,
+      "head": "5f6b91c760ebfabd17f0f5eb4dfbb319c7023616",
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "source_unchanged_during_build": true,
+      "log_sha256": "b35523f6aff705fb0f59b57dd06862809bf14c797f65d4b1f8ca4ed0239d3045",
+      "log_gz": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-03.log.gz",
+      "log_gz_sha256": "1c716ad01bcaccdda59d9ac49a46c94c8a6b8401045218fd66a149ee4b0503e1",
+      "receipt": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-03.json",
+      "receipt_sha256": "70adc40d7277d71db00b3756a3016c85b225d1cd50ceb969002a41fb6eddd6f6",
+      "source_snapshot": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-03.lean",
+      "source_snapshot_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "reported_jobs": 8305,
+      "leaf_job": "Built",
+      "modules_built_not_replayed": 1,
+      "warning_lines_total": 304,
+      "error_lines_total": 0,
+      "panic_lines": 0,
+      "inherited_sorry_warnings": 2,
+      "own_warnings_or_errors": 0,
+      "own_info_messages": 11,
+      "assert_pure_kernel_failures": 0
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "seconds": 7.63,
+      "fresh": true,
+      "head": "5f6b91c760ebfabd17f0f5eb4dfbb319c7023616",
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "source_unchanged_during_build": true,
+      "log_sha256": "5b7184c5df0eed0a441d717131bf78fb8e97254dce450b7788353e2dde103c62",
+      "log_gz": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-04.log.gz",
+      "log_gz_sha256": "64e52c194b10bd73194419bb943161a2c4c0fe38c1e34ad2f599709a05056d4a",
+      "receipt": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-04.json",
+      "receipt_sha256": "9098fcdaf862ce79da5d72d738dbf4fef0d697d022b0bb6b2d90642ddcb0143f",
+      "source_snapshot": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-04.lean",
+      "source_snapshot_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "reported_jobs": 8305,
+      "leaf_job": "Built",
+      "modules_built_not_replayed": 1,
+      "warning_lines_total": 304,
+      "error_lines_total": 0,
+      "panic_lines": 0,
+      "inherited_sorry_warnings": 2,
+      "own_warnings_or_errors": 0,
+      "own_info_messages": 11,
+      "assert_pure_kernel_failures": 0
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "seconds": 7.56,
+      "fresh": true,
+      "head": "5f6b91c760ebfabd17f0f5eb4dfbb319c7023616",
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "source_unchanged_during_build": true,
+      "log_sha256": "f3c60783c6976f8eba754d2e8a335cec68565ffbca1ed4b6f3c8e689699142e8",
+      "log_gz": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-05.log.gz",
+      "log_gz_sha256": "da9e1a9079d011cb915ba0c68a68c22911855ad7a4221beb62e28647b38b60e8",
+      "receipt": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-05.json",
+      "receipt_sha256": "66d0f9b471556fc4ec9a52ff8607167aec5f64ac9ad0cca2b3014b324d9bd1e1",
+      "source_snapshot": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-05.lean",
+      "source_snapshot_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "reported_jobs": 8305,
+      "leaf_job": "Built",
+      "modules_built_not_replayed": 1,
+      "warning_lines_total": 304,
+      "error_lines_total": 0,
+      "panic_lines": 0,
+      "inherited_sorry_warnings": 2,
+      "own_warnings_or_errors": 0,
+      "own_info_messages": 11,
+      "assert_pure_kernel_failures": 0
+    },
+    {
+      "attempt": 6,
+      "exit_code": 0,
+      "seconds": 8.02,
+      "fresh": true,
+      "head": "5f6b91c760ebfabd17f0f5eb4dfbb319c7023616",
+      "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "source_unchanged_during_build": true,
+      "log_sha256": "819b3aeddf45fe4d76da38aa78a5cc640662f44fce646f6e4968fdc7ba1c9c49",
+      "log_gz": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-06.log.gz",
+      "log_gz_sha256": "855fbe2aa47b1e33abb2046dfc7f0a2e83b75b7fd3d6e492f0a585a0ce846733",
+      "receipt": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-06.json",
+      "receipt_sha256": "69b9dc4f5bb4b5e2a98c19f57f0fca2e75894cc2acefd4375fecc20cbe70aff9",
+      "source_snapshot": "META/e8-geck-compact-simple-2026-10-26/claude-attempts/build-06.lean",
+      "source_snapshot_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+      "reported_jobs": 8305,
+      "leaf_job": "Built",
+      "modules_built_not_replayed": 1,
+      "warning_lines_total": 304,
+      "error_lines_total": 0,
+      "panic_lines": 0,
+      "inherited_sorry_warnings": 2,
+      "own_warnings_or_errors": 0,
+      "own_info_messages": 11,
+      "assert_pure_kernel_failures": 0
+    }
+  ],
+  "build_notes": [
+    "Build command: python3 claude-artifacts/claude-build.py e8-geck-compact-simple-2026-10-26 [--fresh] (taskset -c 12,13, LAKE_NO_EMIT=1, LEAN_NUM_THREADS=2).",
+    "Attempt 1 was not fresh: Lake replayed the leaf from the cache, and the replayed trace shows the lean command in the Codex worktree path, so attempt 1 is not an elaboration in this checkout.",
+    "Attempts 2-6 were fresh: only the leaf module was re-elaborated (one Built line); the other 8304 jobs were replayed from cache. None of the attempts is a cache-free replay.",
+    "Attempts 1-2 recorded head 8255a9c9d (Codex files untracked); attempts 3-6 recorded head 5f6b91c76. The source sha256 is the same in all six."
+  ],
+  "guards": [
+    "Carrier",
+    "noSmallSubgroups",
+    "compactSimple",
+    "normal_control",
+    "center_control",
+    "motion_control",
+    "identity_neighborhood_control",
+    "abelian_excluded"
+  ],
+  "guard_count": 8,
+  "print_axioms": {
+    "PhysProof.E8GeckCompactSimple.noSmallSubgroups": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.E8GeckCompactSimple.compactSimple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.E8GeckCompactSimple.normal_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.E8GeckCompactSimple.center_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.E8GeckCompactSimple.motion_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.E8GeckCompactSimple.identity_neighborhood_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.E8GeckCompactSimple.abelian_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "print_axioms_note": "From the final log. Carrier has a guard but no #print axioms line; the round 3 honesty probe collectAxioms gives [propext, Classical.choice, Quot.sound] for it.",
+  "detectors": {
+    "scope": "scripts/detect-*.py run on a private scan root holding a byte-identical copy of the leaf (detector-root and detector-root-kernel copies both cmp-identical to codex-original.lean). Heuristic scans; they do not replace source review or the kernel guards.",
+    "claude_run_1": {
+      "axiom-discharge": {
+        "generated": "2026-10-26T02:36:45.254457+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "flagged": []
+      },
+      "conditional-form": {
+        "generated": "2026-10-26T02:36:45.151479+00:00",
+        "total_theorems": 6,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "flagged": []
+      },
+      "exfalso-vacuous": {
+        "generated": "2026-10-26T02:36:45.187927+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "flagged": []
+      },
+      "unused-hypothesis": {
+        "generated": "2026-10-26T02:36:45.220053+00:00",
+        "total_findings": 0,
+        "flagged": []
+      }
+    },
+    "claude_run_2_round3": {
+      "axiom-discharge": {
+        "generated": "2026-10-26T02:41:50.945932+00:00",
+        "total_axioms": 0,
+        "total_findings": 0,
+        "flagged": []
+      },
+      "conditional-form": {
+        "generated": "2026-10-26T02:41:50.839295+00:00",
+        "total_theorems": 6,
+        "conditional_count": 0,
+        "tautological_count": 0,
+        "flagged": []
+      },
+      "exfalso-vacuous": {
+        "generated": "2026-10-26T02:41:50.875907+00:00",
+        "total_findings": 0,
+        "high_severity": 0,
+        "flagged": []
+      },
+      "unused-hypothesis": {
+        "generated": "2026-10-26T02:41:50.908850+00:00",
+        "total_findings": 0,
+        "flagged": []
+      }
+    },
+    "mutant_control_A": {
+      "planted": [
+        "r3_conditional (P -> P)",
+        "r3_unused (three unused hypotheses, rfl)",
+        "r3_vacuous (absurd from 1 = 2)",
+        "r3_discharged (proof is a planted axiom)"
+      ],
+      "results": {
+        "axiom-discharge": {
+          "total_axioms": 1,
+          "total_findings": 1,
+          "flagged": [
+            "r3_discharged"
+          ]
+        },
+        "conditional-form": {
+          "total_theorems": 10,
+          "conditional_count": 0,
+          "tautological_count": 0,
+          "flagged": []
+        },
+        "exfalso-vacuous": {
+          "total_findings": 0,
+          "high_severity": 0,
+          "flagged": []
+        },
+        "unused-hypothesis": {
+          "total_findings": 0,
+          "flagged": []
+        }
+      },
+      "reading": "Only axiom-discharge flagged its mutant; conditional-form, exfalso-vacuous and unused-hypothesis each missed the planted term-mode case."
+    },
+    "mutant_control_B": {
+      "planted": [
+        "r3_cond (anonymous constructor from hypotheses)",
+        "r3_ex (exfalso from False)",
+        "r3_unused (two unused hypotheses, tactic proof)"
+      ],
+      "results": {
+        "conditional-form": {
+          "total_theorems": 9,
+          "conditional_count": 1,
+          "tautological_count": 0,
+          "flagged": [
+            "r3_cond"
+          ]
+        },
+        "exfalso-vacuous": {
+          "total_findings": 1,
+          "high_severity": 1,
+          "flagged": [
+            "r3_ex"
+          ]
+        },
+        "unused-hypothesis": {
+          "total_findings": 1,
+          "flagged": [
+            "r3_unused"
+          ]
+        }
+      },
+      "reading": "All three detectors flagged their planted mutant."
+    },
+    "assert_pure_kernel_mutant_control": {
+      "probe": "scratch-review-kernel/r3/R3Mutant.lean",
+      "result": [
+        "R3Mutant.lean:5:0: error: assert_pure_kernel failed: 'r3_bad' depends on non-standard axiom(s) [r3_bad_axiom] (only propext, Classical.choice, Quot.sound are allowed).",
+        "R3Mutant.lean:8:0: error: assert_pure_kernel failed: 'r3_sorry' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "R3Mutant.lean:13:0: error: assert_pure_kernel failed: 'r3_uses_fake' depends on non-standard axiom(s) [r3_fake] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "reading": "The guard rejects a planted axiom, sorryAx and an axiom-backed fake CompactSimpleLieGroup instance."
+    },
+    "codex_scans_json": {
+      "axiom-discharge": 0,
+      "conditional-form": 0,
+      "exfalso-vacuous": 0,
+      "unused-hypothesis": 0,
+      "vacuous": 0,
+      "kernel-trust-extension": 0,
+      "degenerate-witness": 0,
+      "construction-tautology": 0
+    },
+    "codex_scans_json_note": "Codex scans.json records eight scans, each exit 0 with zero findings (copied here as exit codes only)."
+  },
+  "reviews": [
+    {
+      "round": 1,
+      "lens": "honesty",
+      "refuted": false,
+      "blocking": [],
+      "source": "supplied verification result, round 1",
+      "nonblocking": [
+        {
+          "issue": "normal_control, center_control, motion_control and identity_neighborhood_control restate predecessor theorems verbatim; only Carrier, noSmallSubgroups, compactSimple and abelian_excluded are new wiring.",
+          "resolution": "Disclosed in claude-report.md; no source change (accurate as worded: the file says it exposes them)."
+        },
+        {
+          "issue": "motion_control is stated at the Aut level, not on Carrier, so it does not by itself control the carrier definition.",
+          "resolution": "Disclosed as a limit; the docstring does not claim Carrier membership."
+        },
+        {
+          "issue": "abelian_excluded tests the CompactSimpleLieGroup interface (non_abelian field), not Carrier.",
+          "resolution": "Disclosed as a limit."
+        },
+        {
+          "issue": "PhysProof.E8GeckCompactSimple.noSmallSubgroups duplicates the name E8GeckCompactAutomorphism.noSmallSubgroups in an opened namespace; ambiguous for a client opening both.",
+          "resolution": "Disclosed; not renamed, to preserve Codex declarations unchanged."
+        },
+        {
+          "issue": "The leaf (and predecessors from E8GeckCompactAutomorphism on) is not imported by root PhysProof.lean, so root-keyed gates and scans do not cover it.",
+          "resolution": "Root import requested from the integrator; outside owned paths."
+        },
+        {
+          "issue": "Two disclosed limits: session-record check fails (missing 1025 capsule); evidence is an incremental targeted build, not a cache-free replay.",
+          "resolution": "Kept as limits."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "lens": "preservation",
+      "refuted": false,
+      "blocking": [],
+      "source": "supplied verification result, round 1",
+      "nonblocking": [
+        {
+          "issue": "No completion diff yet: branch held only the preserved Codex files; Claude receipts lived outside the repo.",
+          "resolution": "This step adds tracked evidence (claude-report.md, claude-validation.json, claude-attempts/) for the orchestrator to commit."
+        },
+        {
+          "issue": "Commit 5f6b91c76 title says \"unfinished draft\" while the leaf builds and needed only review.",
+          "resolution": "Wording noted; content claim accurate; commit not amended (no git writes by this worker)."
+        },
+        {
+          "issue": "Base 8255a9c9d is not an ancestor of main; predecessor tasks exponential, local-slice and group-simplicity are submitted, not integrated.",
+          "resolution": "Kept as a limit: this leaf lands only after that chain."
+        },
+        {
+          "issue": "Module not imported by root PhysProof.lean and not listed in docs/ARCHITECTURE.md.",
+          "resolution": "Requested from the integrator."
+        },
+        {
+          "issue": "Absent scope deliverables (LieAlgebraOf identification, dimension 248 claim, global exponential injectivity, SOConnectivity migration, full Aut connectedness, cache-free replay, submission/integration/publication, 1025 capsule) are all reported as not delivered.",
+          "resolution": "Carried into not_delivered."
+        },
+        {
+          "issue": "CompactSimple import brings the two inherited admissions at Connection.lean:1598 and 1620; Codex validation raw_log/source_snapshot paths are under private ~/.codex.",
+          "resolution": "Guarded declarations do not depend on them (assert_pure_kernel passes); tracked gzip copies match recorded log sha256."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "lens": "interface",
+      "refuted": false,
+      "blocking": [],
+      "source": "supplied verification result, round 1 (text truncated inside this lens checks_run)",
+      "nonblocking": [
+        {
+          "issue": "Leaf and its immediate predecessors not imported by root PhysProof.lean.",
+          "resolution": "Integration step, requested from the integrator."
+        },
+        {
+          "issue": "Local name noSmallSubgroups shadows the opened E8GeckCompactAutomorphism.noSmallSubgroups.",
+          "resolution": "Disclosed; elaborates correctly because the field type is fixed."
+        },
+        {
+          "issue": "Codex report.md/diagnostics.txt \"0 own diagnostics\" means 0 own warnings/errors; the leaf emits 4 #check and 7 #print axioms info messages.",
+          "resolution": "Clarified in claude-report.md with counts from the logs."
+        },
+        {
+          "issue": "outcome.json changed_belief says only an interface migration remains before replacing the SOConnectivity E8 axioms; the original E8 axiom docstring also promises a 248-dimensional manifold and E8 Dynkin type at group level, which this leaf does not prove.",
+          "resolution": "Kept as a limit: migration would also need that docstring adjusted."
+        },
+        {
+          "issue": "session-record-check.json ok=false (missing 1025 capsule).",
+          "resolution": "Kept as a limit (lifecycle, not interface)."
+        }
+      ]
+    },
+    {
+      "round": "1-3",
+      "lens": "kernel and later rounds",
+      "refuted": null,
+      "blocking": null,
+      "source": "The supplied verification result text was cut off inside round 1; it states status \"verified\" after 3 rounds but its per-lens round 2 and 3 entries (and any round 1 kernel entry) are not in the text this worker received.",
+      "artifacts_observed": [
+        "scratch-review-kernel/KernelReview.lean, r3/R3Kernel.lean -> R3Kernel.out: no SOConnectivity constants, no LieAlgebraOf mentions, no sorryAx in the closures of the 8 declarations; implemented_by hits are only Lean.Name constructors. Its closure walker lists [Quot.sound, Classical.choice] and omits propext, unlike #print axioms; #print axioms is taken as authoritative. One probe error (R3Kernel.lean:80, unknown constant E8GeckCompactExponential.Aut) is a probe typo; Aut lives in E8GeckCompactAutomorphism.",
+        "scratch-review-kernel/r3/R3Mutant.out: assert_pure_kernel rejects planted axiom, sorryAx and an axiom-backed fake instance.",
+        "scratch-review-honesty/R2Honesty.lean, R3Honesty.lean -> r3-probe.log: collectAxioms is [propext, Classical.choice, Quot.sound] for all 8 declarations including Carrier; the module adds exactly 8 constants; old E8 axiom present in env: false; space_dimension = 248 and spaceSimple checked.",
+        "scratch-review-honesty/HonestyCheck02.lean: the same group with the discrete topology is proved not CompactSimpleLieGroup.",
+        "scratch-review-interface/InterfaceRound2.out: compactSimple found as the instance; the one error (line 63, unknown identifier PhysProof.E\u2088) is consistent with SOConnectivity not being imported.",
+        "scratch-review-preservation/decls-codex.txt and decls-current.txt are identical (8 declarations)."
+      ],
+      "overall_status": "verified",
+      "rounds": 3
+    }
+  ],
+  "limits": [
+    "Actual CompactSimpleLieGroup instance on IdentityAut; no original E8 carrier/topology/group/property axiom changed.",
+    "No identification with the public placeholder LieAlgebraOf, manifold tangent-space identification or manifold dimension claim.",
+    "No fixed-time global exponential injectivity.",
+    "No original E8 carrier migration or axiom retirement.",
+    "Private incremental target build and named strict declaration closures; canonical integration, independent cache-free replay and publication remain separate.",
+    "Session-record check ok=false: missing authored session 1025 capsule (Codex session-record-check.json).",
+    "Not imported by root PhysProof.lean; root-environment gates and scans do not cover the leaf until integration.",
+    "Depends on an unintegrated chain: base 8255a9c9d is not an ancestor of main; predecessors exponential, local-slice and group-simplicity are submitted, not integrated.",
+    "Claude builds are targeted: only the leaf is re-elaborated, 8304 jobs replayed from cache; attempt 1 replayed the leaf too.",
+    "The CompactSimple import graph carries the two inherited admissions at Connection.lean:1598 and 1620 (present in every log); the guarded declarations do not depend on them.",
+    "Four of the controls re-export predecessor theorems; motion_control is stated on Aut, not Carrier; abelian_excluded tests the interface, not Carrier.",
+    "Public name noSmallSubgroups duplicates E8GeckCompactAutomorphism.noSmallSubgroups (ambiguous if a client opens both namespaces).",
+    "The original SOConnectivity E8 axiom docstring promises a 248-dimensional manifold and E8 Dynkin type; replacing it needs more than an interface migration.",
+    "The four detectors are heuristic: in mutant control A three of them missed planted term-mode cases, so zero findings on the leaf is weak evidence.",
+    "The supplied verification result was truncated; per-lens verdicts for rounds 2 and 3 are not recorded here beyond the overall status \"verified\"."
+  ],
+  "not_delivered": [
+    "Identification of the actual compact algebra with the placeholder LieAlgebraOf.",
+    "A tangent-space or manifold-dimension (248) claim at group level.",
+    "Fixed-time global exponential injectivity.",
+    "Migration of the opaque SOConnectivity E8 carrier and retirement of instCompactSimpleLieGroupE\u2088 or any other original E8 axiom.",
+    "Connectedness of the full automorphism group.",
+    "Independent cache-free replay.",
+    "Root import in PhysProof.lean and docs/ARCHITECTURE.md listing (requested from the integrator).",
+    "Signed worker submission, canonical integration and publication.",
+    "The session 1025 lifecycle capsule."
+  ],
+  "stage": "Worker branch only; not integrated, not published. The orchestrator commits; the integrator owns the root import.",
+  "reviews_summary": {
+    "status": "verified",
+    "rounds": 3,
+    "lenses": [
+      "honesty",
+      "kernel",
+      "preservation",
+      "interface"
+    ],
+    "verdicts": {
+      "round1": {
+        "preservation": "not refuted",
+        "honesty": "not refuted",
+        "interface": "not refuted",
+        "kernel": "reviewer lost to API error"
+      },
+      "round2": {
+        "preservation": "not refuted",
+        "kernel": "not refuted",
+        "interface": "not refuted",
+        "honesty": "reviewer lost to API error"
+      },
+      "round3": {
+        "interface": "not refuted",
+        "preservation": "not refuted",
+        "kernel": "not refuted",
+        "honesty": "not refuted"
+      }
+    },
+    "blocking_issues_total": 0,
+    "source": "orchestrator, from workflow journal wf_c757e860-430"
+  }
+}
