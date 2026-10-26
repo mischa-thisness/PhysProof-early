@@ -1,0 +1,75 @@
+{
+  "reviewer": "Codex root independent reviewer",
+  "timestamp": "2026-10-26T21:38:35.808565+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/spectrum-broadcast-isometric-approximation-2026-10-26",
+  "base": "47fc46550e38221e079a0cdcd2f56615daa62bbd",
+  "source_sha256": "d838d67c14fceb5cd84ace75e836fd24351b80a68a0b1d2acf0f36e3e3932dc5",
+  "validation_sha256": "1499d0ab652f1b4d57ff5b1e8947c70d254e246c20d1e6850b3d207cf5da2768",
+  "result": "PASS",
+  "mathematical_review": "Read all770 lines. Genuine rectangular positive square root and trace cycle preserve norm; actual shared tensor/cq embedding and entropy/marginal invariance. Product of embedded marginals intermediate, product projection only there. Zero Born normalized fallback uses D<=1 with no division. Weighted single square-root and MAP deficit give advertised bound. Actual mixed/parity/noisy/inactive/rectangular/zeroBorn controls preserve dimensional scope.",
+  "verified": {
+    "primary_inputs": 22,
+    "artifacts": 8,
+    "configs": 4,
+    "evidence": 12,
+    "exact_base_and_current_files": 2659,
+    "retention_roundtrips": 33
+  },
+  "attempts": 11,
+  "strict_guards": 55,
+  "printed_standard_closures": 10,
+  "ten_clean_package_pins": true,
+  "supplementary_math_review": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-tangent/sbs-isometric-mathematical-review.json",
+    "sha256": "e897205a1c40da7d7f09ecb3351ba0e715b277c2b72eedb5efc387991c787f54"
+  },
+  "limits": [
+    "Targeted incremental private-cache wrapper validation; no clean replay, external kernel verification, full-project validation, integration, deployment or public readback.",
+    "Five inherited CPTP native compiler PANIC replays,99 package warnings and19 admission diagnostics retained; zero own diagnostics.",
+    "All tracked prior Lean/config sources match observed baseline and exact base Git blobs; ten package tracked trees clean at pinned revisions.",
+    "Local MAP-derived POVMs depend on the prior and whole local ensemble; each resulting isometry is shared by every input label.",
+    "The product of embedded marginals is the actual intermediate; correlated postselection is never identified with a product.",
+    "Output dimensions are enlarged; reference need not lie in the isometry image. Original-dimensional obstruction remains unchanged.",
+    "Half trace norm and natural logs; nonsharp sqrt(C) rather than claimed sharp sqrt(C/2).",
+    "Zero Born branches remain actual normalized supported states; inactive labels remain unrestricted.",
+    "No admitted generic trace-norm triangle, rectangular CFC transport or generic quantum DPI is used; strict named closures supply dependency evidence.",
+    "No optimized measurement, common-pointer discovery, arbitrary-state coherence extension, original opaque-interface migration or axiom retirement.",
+    "Nine source heuristics have zero findings; explicit primary input list is not the complete transitive import graph."
+  ],
+  "inherited_diagnostics": {
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 9563,
+        "diagnostic": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9629,
+        "diagnostic": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9694,
+        "diagnostic": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9764,
+        "diagnostic": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      },
+      {
+        "line": 9834,
+        "diagnostic": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table",
+        "section": "\u26a0 [8308/8338] Replayed QuantumInfo.Finite.CPTPMap.CPTP"
+      }
+    ],
+    "raw_log": "/home/mischa/.codex/task-artifacts/spectrum-broadcast-isometric-approximation-2026-10-26/build-11.log",
+    "raw_sha256": "3ddbcba72fb01300033643664d3c39fc6ab019f4bc3497edba0bfde094c3c7aa",
+    "new_leaf_panic_count": 0,
+    "warning_count": 99,
+    "sorry_diagnostic_count": 19,
+    "clean_dependency_replay": false
+  }
+}
