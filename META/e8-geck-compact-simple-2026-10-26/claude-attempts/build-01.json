@@ -1,0 +1,27 @@
+{
+  "attempt": 1,
+  "task": "e8-geck-compact-simple-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-e8-geck-compact-simple-2026-10-26",
+  "head": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+  "tracked_files_dirty": [],
+  "command": [
+    "taskset",
+    "-c",
+    "12,13",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Algebra.LieGroup.E8GeckCompactSimple"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+    "PHYSPROOF_INVESTIGATION_ID": "e8-geck-compact-simple-2026-10-26",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "exit_code": 0,
+  "seconds": 5.89,
+  "source": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+  "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+  "log_sha256": "09321ad5b3e4f352b3f981b3fd2f4bf2566105ce4c0ac3f677e9261c41cc258a",
+  "source_unchanged_during_build": true
+}
