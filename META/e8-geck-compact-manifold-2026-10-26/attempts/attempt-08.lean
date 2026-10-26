@@ -1,0 +1,234 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimple
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+import Mathlib.Geometry.Manifold.Algebra.LieGroup
+
+/-!
+# A smooth manifold on the constructed compact E8 group
+
+The charts below restrict the proved ambient complement slice to the actual
+bracket-preserving group. Their inverse is the actual exponential of derivations.
+The original opaque interfaces and placeholder Lie algebra remain unchanged.
+-/
+
+noncomputable section
+namespace PhysProof.E8GeckCompactManifold
+open E8GeckCompactAutomorphism E8GeckCompactDerivation E8GeckCompactExponential
+open E8GeckCompactLocalSlice E8GeckCompactGroupSimplicity
+open scoped Topology Manifold ContDiff
+
+abbrev Carrier := E8GeckCompactSimple.Carrier
+abbrev Model : Type := kernel
+
+local instance : _root_.Group Carrier := inferInstanceAs (_root_.Group IdentityAut)
+
+local instance : NormedAlgebra ℚ Operator := NormedAlgebra.restrictScalars ℚ ℝ _
+
+/-- The actual exponential of a derivation, in the actual identity component. -/
+def exponential (X : Model) : Carrier :=
+  ⟨expAut (kernelDerivation X) 1, expAut_mem_identityComponent _ _⟩
+
+@[simp] theorem operator_exponential (X : Model) :
+    operator (exponential X) = NormedSpace.exp (X : Operator) := by
+  change NormedSpace.exp (1 • (X : Operator)) = NormedSpace.exp (X : Operator)
+  rw [one_smul]
+
+@[simp] theorem exponential_zero : exponential 0 = 1 := by
+  apply operator_injective
+  simp
+
+/-- Exponentiation varies continuously in every actual infinitesimal direction. -/
+theorem continuous_exponential : Continuous exponential := by
+  have hc : Continuous (NormedSpace.exp : Operator → Operator) :=
+    continuous_iff_continuousAt.mpr fun X => (NormedSpace.exp_analytic (𝕂 := ℝ) X).continuousAt
+  apply Continuous.subtype_mk
+  apply Continuous.subtype_mk
+  apply Units.continuous_iff.mpr
+  constructor
+  · change Continuous (fun X : Model => NormedSpace.exp (1 • (X : Operator)))
+    simpa only [one_smul] using
+      (hc.comp continuous_subtype_val)
+  · change Continuous (fun X : Model => NormedSpace.exp ((-1 : ℝ) • (X : Operator)))
+    exact hc.comp (continuous_const.smul continuous_subtype_val)
+
+/-- The ambient slice is real analytic, hence smooth. -/
+theorem slice_contDiff : ContDiff ℝ ω slice := by
+  have he : ContDiff ℝ ω (NormedSpace.exp : Operator → Operator) :=
+    contDiff_iff_contDiffAt.mpr fun X => (NormedSpace.exp_analytic (𝕂 := ℝ) X).contDiffAt
+  exact (he.comp projectKernel.contDiff).mul (contDiff_const.add projectComplement.contDiff)
+
+/-- The earned inverse-function inverse is analytic near the identity. -/
+theorem sliceInverse_contDiffAt : ContDiffAt ℝ ω sliceInverse (1 : Operator) := by
+  have h := slice_contDiff.contDiffAt.to_localInverse
+    slice_strict_derivative.hasFDerivAt (by simp : (ω : WithTop ℕ∞) ≠ 0)
+  simpa only [slice_zero] using h
+
+/-- Restrict to one open neighborhood where the inverse is smooth and the
+actual bracket-preserving equation kills the complementary coordinate. -/
+theorem neighborhood_exists : ∃ V : Set Operator, IsOpen V ∧ (1 : Operator) ∈ V ∧
+    ∀ A ∈ V, A ∈ sliceChart.target ∧ ContDiffAt ℝ ω sliceInverse A ∧
+      ((∀ x y, A ⁅x, y⁆ = ⁅A x, A y⁆) → projectComplement (sliceInverse A) = 0) := by
+  have ht : ∀ᶠ A in 𝓝 (1 : Operator), A ∈ sliceChart.target :=
+    sliceChart.open_target.mem_nhds one_mem_sliceChart_target
+  have hs := sliceInverse_contDiffAt.eventually (by simp : (ω : WithTop ℕ∞) ≠ ∞)
+  have hh : ∀ᶠ A in 𝓝 (1 : Operator), A ∈ sliceChart.target ∧
+      ContDiffAt ℝ ω sliceInverse A ∧
+      ((∀ x y, A ⁅x, y⁆ = ⁅A x, A y⁆) → projectComplement (sliceInverse A) = 0) := by
+    filter_upwards [ht, hs, local_complement_vanishes] with A hA hS hQ
+    exact ⟨hA,hS,hQ⟩
+  obtain ⟨V,hV,hVo,hV1⟩ := mem_nhds_iff.mp hh
+  exact ⟨V,hVo,hV1,hV⟩
+
+/-- A fixed open ambient neighborhood satisfying the proved inverse estimates. -/
+def neighborhood : Set Operator := Classical.choose neighborhood_exists
+
+theorem neighborhood_spec : IsOpen neighborhood ∧ (1 : Operator) ∈ neighborhood ∧
+    ∀ A ∈ neighborhood, A ∈ sliceChart.target ∧ ContDiffAt ℝ ω sliceInverse A ∧
+      ((∀ x y, A ⁅x, y⁆ = ⁅A x, A y⁆) → projectComplement (sliceInverse A) = 0) :=
+  Classical.choose_spec neighborhood_exists
+
+/-- The inverse coordinate of an actual automorphism has no discarded component. -/
+theorem coordinate_coe (g : Carrier) (hg : operator g ∈ neighborhood) :
+    (localGenerator (operator g) : Operator) = sliceInverse (operator g) := by
+  have hQ := (neighborhood_spec.2.2 _ hg).2.2 (operator_lie g)
+  simpa only [localGenerator, kernelProjection_coe, hQ, add_zero] using
+    projection_sum (sliceInverse (operator g))
+
+/-- The identity chart is a genuine open partial homeomorphism of the actual group. -/
+def identityChart : OpenPartialHomeomorph Carrier Model where
+  toFun g := localGenerator (operator g)
+  invFun := exponential
+  source := operator ⁻¹' neighborhood
+  target := {X | (X : Operator) ∈ sliceChart.source ∧
+    operator (exponential X) ∈ neighborhood}
+  map_source' g hg := by
+    have h := neighborhood_spec.2.2 _ hg
+    have hi : sliceInverse (operator g) ∈ sliceChart.source := sliceChart.map_target h.1
+    refine ⟨?_, ?_⟩
+    · simpa only [coordinate_coe g hg] using hi
+    · have hr : slice (sliceInverse (operator g)) = operator g := sliceChart.right_inv h.1
+      have hP : projectKernel (sliceInverse (operator g)) = sliceInverse (operator g) :=
+        coordinate_coe g hg
+      have he : NormedSpace.exp (sliceInverse (operator g)) = operator g := by
+        simpa only [slice, h.2.2 (operator_lie g), hP, add_zero, mul_one] using hr
+      rw [operator_exponential, coordinate_coe g hg, he]
+      exact hg
+  map_target' X hX := hX.2
+  left_inv' g hg := by
+    apply operator_injective
+    have h := neighborhood_spec.2.2 _ hg
+    have hr : slice (sliceInverse (operator g)) = operator g := sliceChart.right_inv h.1
+    rw [operator_exponential, coordinate_coe g hg]
+    have hP : projectKernel (sliceInverse (operator g)) = sliceInverse (operator g) :=
+      coordinate_coe g hg
+    simpa only [slice, h.2.2 (operator_lie g), hP, add_zero, mul_one] using hr
+  right_inv' X hX := by
+    have hi : sliceInverse (slice (X : Operator)) = X := sliceChart.left_inv hX.1
+    change kernelProjection (sliceInverse (operator (exponential X))) = X
+    have he : operator (exponential X) = slice (X : Operator) := by
+      rw [slice_kernel]
+      rfl
+    rw [he, hi, kernelProjection_left]
+  open_source := neighborhood_spec.1.preimage continuous_operator
+  open_target := (sliceChart.open_source.preimage continuous_subtype_val).inter
+    (neighborhood_spec.1.preimage (continuous_operator.comp continuous_exponential))
+  continuousOn_toFun := by
+    intro g hg
+    exact (kernelProjection.continuous.continuousAt.comp
+      ((neighborhood_spec.2.2 _ hg).2.1.continuousAt.comp
+        continuous_operator.continuousAt)).continuousWithinAt
+  continuousOn_invFun := continuous_exponential.continuousOn
+
+@[simp] theorem identityChart_one : identityChart 1 = 0 := by
+  change localGenerator (operator 1) = 0
+  simp
+
+theorem one_mem_identityChart_source : (1 : Carrier) ∈ identityChart.source := by
+  exact neighborhood_spec.2.1
+
+theorem zero_mem_identityChart_target : (0 : Model) ∈ identityChart.target := by
+  simpa only [identityChart_one] using identityChart.map_source one_mem_identityChart_source
+
+/-- The chart model is continuously linearly equivalent to the actual compact algebra. -/
+def modelEquiv : Model ≃L[ℝ] Space :=
+  (({
+    toFun := kernelDerivation
+    invFun D := ⟨continuousOperator D, continuousOperator_mem_kernel D⟩
+    left_inv X := by apply Subtype.ext; rfl
+    right_inv D := by ext x; rfl
+    map_add' X Y := by ext x; rfl
+    map_smul' c X := by ext x; rfl
+  } : Model ≃ₗ[ℝ] Derivation).trans innerEquiv.symm.toLinearEquiv).toContinuousLinearEquiv
+
+theorem model_dimension : Module.finrank ℝ Model = 248 :=
+  modelEquiv.toLinearEquiv.finrank_eq.trans space_dimension
+
+/-- Left translation moves the earned identity chart to every actual group element. -/
+def chart (g : Carrier) : OpenPartialHomeomorph Carrier Model :=
+  (Homeomorph.mulLeft g⁻¹).toOpenPartialHomeomorph.trans identityChart
+
+@[simp] theorem chart_apply (g h : Carrier) :
+    chart g h = localGenerator (operator (g⁻¹ * h)) := rfl
+
+@[simp] theorem chart_symm_apply (g : Carrier) (X : Model) :
+    (chart g).symm X = g * exponential X := by
+  change g⁻¹⁻¹ * exponential X = _
+  exact congrArg (fun z : Carrier => z * exponential X)
+    (inv_inv (g : IdentityAut))
+
+@[simp] theorem chart_center (g : Carrier) : chart g g = 0 := by simp
+
+theorem mem_chart_source (g : Carrier) : g ∈ (chart g).source := by
+  change g ∈ Set.univ ∧ g⁻¹ * g ∈ identityChart.source
+  exact ⟨Set.mem_univ _, by simpa using one_mem_identityChart_source⟩
+
+theorem chart_source_iff (g h : Carrier) :
+    h ∈ (chart g).source ↔ operator (g⁻¹ * h) ∈ neighborhood := by
+  change (h ∈ Set.univ ∧ operator (g⁻¹ * h) ∈ neighborhood) ↔ _
+  simp only [Set.mem_univ, true_and]
+
+/-- The atlas uses the existing topology on the actual identity component. -/
+instance chartedSpace : ChartedSpace Model Carrier where
+  atlas := Set.range chart
+  chartAt := chart
+  mem_chart_source := mem_chart_source
+  chart_mem_atlas g := ⟨g,rfl⟩
+
+/-- The ambient operator of the inverse chart is analytic in all model directions. -/
+theorem exponential_contDiff : ContDiff ℝ ω (fun X : Model => operator (exponential X)) := by
+  have he : ContDiff ℝ ω (NormedSpace.exp : Operator → Operator) :=
+    contDiff_iff_contDiffAt.mpr fun X => (NormedSpace.exp_analytic (𝕂 := ℝ) X).contDiffAt
+  simpa only [operator_exponential] using he.comp kernel.subtypeL.contDiff
+
+theorem coordinate_contDiffAt {A : Operator} (hA : A ∈ neighborhood) :
+    ContDiffAt ℝ ω localGenerator A :=
+  kernelProjection.contDiff.contDiffAt.comp A (neighborhood_spec.2.2 _ hA).2.1
+
+/-- Each actual chart transition is analytic on its actual overlap. -/
+theorem transition_contDiffOn (g h : Carrier) :
+    ContDiffOn ℝ ω ((chart g).symm.trans (chart h))
+      ((chart g).symm.trans (chart h)).source := by
+  intro X hX
+  have hm : operator (h⁻¹ * (g * exponential X)) ∈ neighborhood :=
+    (chart_source_iff _ _).mp hX.2
+  have hf : ContDiff ℝ ω (fun X : Model =>
+      operator (h⁻¹ * g) * operator (exponential X)) :=
+    contDiff_const.mul exponential_contDiff
+  have hc := (coordinate_contDiffAt (by simpa only [map_mul, mul_assoc] using hm)).comp X
+    hf.contDiffAt
+  convert hc.contDiffWithinAt using 1
+
+/-- The constructed group is an analytic manifold in the actual exponential charts. -/
+instance analyticManifold : @IsManifold ℝ _ Model _ _ Model _ 𝓘(ℝ, Model) ω Carrier _ chartedSpace := by
+  letI : ChartedSpace Model Carrier := chartedSpace
+  apply @isManifold_of_contDiffOn ℝ _ Model _ _ Model _ 𝓘(ℝ, Model) ω Carrier _ chartedSpace
+  rintro _ _ ⟨g,rfl⟩ ⟨h,rfl⟩
+  simpa only [mfld_simps] using transition_contDiffOn g h
+
+set_option pp.explicit true in
+#check @chartedSpace
+#check @extChartAt
+#check @modelWithCornersSelf
+#synth ChartedSpace Model Carrier
+set_option trace.Meta.synthInstance true in
+#check extChartAt 𝓘(ℝ, Model) (1 : Carrier)
+end PhysProof.E8GeckCompactManifold
