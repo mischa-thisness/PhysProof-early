@@ -1,0 +1,85 @@
+{
+  "at": "2026-10-26T20:48:44.597399+00:00",
+  "reviewer": "Codex primary coordinator review",
+  "task": "finite-quantum-povm-orthogonalization-2026-10-26",
+  "base_commit": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMOrthogonalization.lean",
+  "source_sha256": "5ec4f2c53a9447aa8e614a7c04addbe0ab72c9e316f18f7e78eb1d58cf376451",
+  "source_lines_read": 469,
+  "validation_sha256": "6b4c0a7a83bb55708b1f080a07ff120424d59cf82f436fc4f6d74d92232f6cbc",
+  "report_sha256": "26254cb6a2b98cc7d7cc0ec5c19edf7ed6d946e1c3198280e7904317a7b2dfe9",
+  "checked": {
+    "configs": 4,
+    "primary_inputs": 20,
+    "artifacts": 8,
+    "evidence": 12,
+    "retained_roundtrips": 42,
+    "baseline_exact_git_and_current": 2658,
+    "pinned_clean_packages": 10
+  },
+  "public_declarations": 28,
+  "guards": 28,
+  "printed_closures": {
+    "traceDistance_sq_le_factor_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "traceDistance_projected_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pointerRecord_gentle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decoded_shared_isometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decodedRecord_supports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "decodedRecord_cq_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zeroBorn_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coherent_sharp_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "original_dimension_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "grade": "Independent full source and exact evidence review; no independent rebuild or external kernel replay of this new leaf.",
+  "findings": [],
+  "mathematical_review": [
+    "Actual HS factor overlap bound uses Hermitian unitary Helstrom sign and actual density normalization. The factor-reconstruction premises are concrete identities, not the target inequality.",
+    "Sharp normalized projection proof derives the Born trace from q\u03c3=P\u03c1P, handles q>0 explicitly, and pointerRecord handles q=0 by a normalized marginal fallback.",
+    "All outputs share one MAP-coarsened POVM isometry. The map may depend on ensemble/prior, not input label. Distinct coordinate sectors prove simultaneous orthogonality even for inactive labels.",
+    "Weighted Cauchy-Schwarz and the existing MAP-error/deficit estimate give the genuine enlarged cq distance bound with the original half trace norm and natural logarithms.",
+    "Coherent sharpness, nonprojective readout, inactive-overlap, zero-Born and original-dimensional obstruction controls substantiate normalization and scope."
+  ],
+  "limitations": [
+    "The output environment has dimension card(iota)^2*card(d); no original-dimension SBS construction.",
+    "No tensoring three fragment maps, whole-state correlation transport, full canonical original opaque assertion, axiom retirement, integration or publication.",
+    "Five inherited CPTP compiler PANIC replays,99 warnings and19 admissions remain in raw log; no own diagnostic and all new exports standard-only.",
+    "Failed attempt05 included a temporary resource diagnostic; final source has no resource override, and all failed artifacts remain retained."
+  ],
+  "decision": "Accept the frozen additive construction for normal signed worker submission; fixed-commit binding remains to be checked after commit."
+}
