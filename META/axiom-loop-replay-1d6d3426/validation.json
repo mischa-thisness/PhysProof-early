@@ -1,0 +1,132 @@
+{
+  "at": "2026-10-26T21:22:41.866432+00:00",
+  "task": "axiom-loop-replay-1d6d3426",
+  "base_commit": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+  "session": null,
+  "source_and_artifact_inventory_modules": 1059,
+  "project_leaves": 1058,
+  "full_build": {
+    "at": "2026-10-26T20:31:38.561319+00:00",
+    "head": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+    "command": [
+      "taskset",
+      "-c",
+      "14,15",
+      "bash",
+      "scripts/lake-build.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 7.014421834028326,
+    "log_sha256": "7d5b7195bb3fb1c74762f093080ad4585be94c16854b56e2a177e537646023cb",
+    "source_unchanged": true,
+    "cache": "private reflink of exact integrated source build, distinct inode; incremental validation, not clean-cache bootstrap"
+  },
+  "replay": {
+    "at": "2026-10-26T21:17:26.982779+00:00",
+    "head": "1d6d342646a9b8c829c40eb39190b1b4d040ea76",
+    "command": [
+      "taskset",
+      "-c",
+      "14,15",
+      "bash",
+      "scripts/envcheck.sh",
+      "--force"
+    ],
+    "exit_code": 0,
+    "seconds": 2746.745203705039,
+    "log_sha256": "ea50b445597d27afae5eb0570a0f8a275a824a73c5d7381c1ac713ce15d1b0e2",
+    "start_receipt_sha256": "664b227254c25fe1f83370661af40be9cecf83e47f25117cfe653e82b07a177c",
+    "fingerprint_before": "f86358986af2e2f51a7b39a25cb89fca61cfc9fc6145749c94ba0aaed73a2821",
+    "fingerprint_after": "f86358986af2e2f51a7b39a25cb89fca61cfc9fc6145749c94ba0aaed73a2821",
+    "source_unchanged": true,
+    "result_text": "f86358986af2e2f51a7b39a25cb89fca61cfc9fc6145749c94ba0aaed73a2821\n2026-10-26T21:17:20Z\nEnvironment replay: CLEAN (1059 modules verified)\n",
+    "grade": "Fresh isolated lean4checker kernel replay of the source-bound full incremental build; no clean-cache bootstrap or public readback claim."
+  },
+  "checker_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+  "checker_binary_sha256": "423d0401789c8411e16599675aa2800c9b99f74904e9c05c21dcdf99584f01d1",
+  "root_olean_sha256": "77d48ab43bf917b098965d5cb1a08c1c214ea70e8a8c333078ae1cf08c0cba3e",
+  "baseline_count": 2660,
+  "baseline_original_sha256": "712cad7cf39c99e52a9453f5b2f92118e68e4e21dd86be60e8b9d3eb90027c22",
+  "environment": {
+    "LAKE_NO_EMIT": "1",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "ENVCHECK_TIMEOUT": "3600",
+    "ENVCHECK_WORKERS": "2",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": [
+    14,
+    15
+  ],
+  "evidence": [
+    {
+      "path": "baseline.json.gz",
+      "sha256": "59024e44ae9f8b97e00ad42d80378cd17a236b4174396a584657de3cbaa2c7ae"
+    },
+    {
+      "path": "envcheck-result.txt",
+      "sha256": "de7cbdcc61c20ea652a013bb8ec933331d18a894adcb72dad987a13d265d4876"
+    },
+    {
+      "path": "full-build-02.json.gz",
+      "sha256": "27f18127aadf966beb1f555b7b6165b05700bd96b625dbf7056f6e9b9eefa4f1"
+    },
+    {
+      "path": "full-build-02.log.gz",
+      "sha256": "8ba8a70659f538e864e172f684330106421bc531e3ec5d08428062dce41c2dee"
+    },
+    {
+      "path": "full-build.json.gz",
+      "sha256": "94c939f0f402017ca259fe0e27edee1e79a12b6bcb51031223e87694ee4e6c23"
+    },
+    {
+      "path": "full-build.log.gz",
+      "sha256": "551f1d2d7debb7a6a4857a54610e9f20262e4d31cbbf6a68402816b62a5be1ce"
+    },
+    {
+      "path": "modules.json",
+      "sha256": "19effe13a0da88ca839dcbd8cd9d42e174f8d6a550ce34b512956362264f9ce5"
+    },
+    {
+      "path": "package-evidence.py",
+      "sha256": "99496bc138aaef4685224893fe590cb0f2be6b09521144dd85cb4569185b124a"
+    },
+    {
+      "path": "preservation.json",
+      "sha256": "10aae2bc38c8f3445ce8bc769b4be8f922b4d2fbba4232bfa251e0190975450e"
+    },
+    {
+      "path": "replay-result.json.gz",
+      "sha256": "61180457ef2ce6e07f1f7d68c4edc5a599c64046acfd3e65b77fdc66fc4630d8"
+    },
+    {
+      "path": "replay-start.json.gz",
+      "sha256": "3cd62095e3efca0561baf9593a45421e902abe8b561c9b640ce9380ec51bb13b"
+    },
+    {
+      "path": "replay.log.gz",
+      "sha256": "5646eeb65b7967ad05ac0f3e6692e578b724917ba2f4cae83f6c67d102cf9790"
+    },
+    {
+      "path": "report.md",
+      "sha256": "07ace491719228857e1443a7be1c0bb359fcbb20f5fc58b505613e19a753f8d6"
+    },
+    {
+      "path": "retention.json",
+      "sha256": "cd1fc05195683f73d41f533833b7f3379a959e3628cbf59120fe71b060fe773b"
+    },
+    {
+      "path": "runner-final.py",
+      "sha256": "77a52eed92c949c23cdbc07faf876deb4d8a1150f6677515fb4bd09be01fb038"
+    },
+    {
+      "path": "runner-first.py",
+      "sha256": "82c36fb601d9dd01771e66aee28a166ec83227cd08338b6c43ea21c828967b4f"
+    },
+    {
+      "path": "setup.json.gz",
+      "sha256": "8e1d3ad604ab1b7167c64a0255c2d7c9317a029739598a2d8910252a6e9bc262"
+    }
+  ],
+  "grade": "Fresh isolated default replayFromImports kernel verification of all1059 project modules; incremental cache, declared axioms retained, no new worker leaf, clean-cache bootstrap, independent kernel implementation, integration or publication claim."
+}
