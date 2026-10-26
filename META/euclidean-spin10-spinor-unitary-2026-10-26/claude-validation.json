@@ -1,0 +1,315 @@
+{
+  "task": "euclidean-spin10-spinor-unitary-2026-10-26",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_codex_predecessor": "2a22ee00278a1cdd24e32489e82aea29517c4185",
+  "preservation_commit": "949e78f87",
+  "branch": "claude/euclidean-spin10-spinor-unitary-2026-10-26",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-euclidean-spin10-spinor-unitary-2026-10-26",
+  "source": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+  "codex_draft_sha256": "f9e6dd38209cf13a6c650bea2b9ae457c1b49555f7717687f22f8ee7a05d0242",
+  "final_source_sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+  "final_build_attempt": 3,
+  "stage": "worker branch; not integrated, not published; root import in PhysProof.lean requested from the integrator",
+  "builds": [
+    {
+      "attempt": 1,
+      "exit_code": 0,
+      "seconds": 11.26,
+      "fresh": false,
+      "source_sha256": "8c2bb251a3dc51fcaff702b4d1100ec3edbc3668134a915b92a2f3c05dae7cef",
+      "log_sha256": "67b869d3ee917326fd687046b7e1e77f2d77cda188cb215256bd06e196e6fe7b",
+      "log_gz": "META/euclidean-spin10-spinor-unitary-2026-10-26/claude-attempts/build-01.log.gz",
+      "log_gz_sha256": "3611bfe7b97f3d20eaca6450757f9cf0840641ac6fe0781dcb257ada0b794b20",
+      "receipt_sha256": "62c0525e0579dba3f6124f0419f27a4d37187862d169ea10aae69606ccdfe97c",
+      "source_unchanged_during_build": true,
+      "removed_module_outputs": 0,
+      "jobs": 8284,
+      "module_elaborated_seconds": 7.0,
+      "own_diagnostics": {
+        "info": 13,
+        "warning": 0,
+        "error": 0
+      },
+      "run_by": "implementation worker (incremental, after the edits)"
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "seconds": 12.11,
+      "fresh": true,
+      "source_sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+      "log_sha256": "1a8c5d9268a512ddd37280574149c323952e7480e6e92e8464d00c5a3074d275",
+      "log_gz": "META/euclidean-spin10-spinor-unitary-2026-10-26/claude-attempts/build-02.log.gz",
+      "log_gz_sha256": "7e8e4f4c761837415f7f48fa7c5c948c6b02e35e0f9c7ed7715c50f88044de24",
+      "receipt_sha256": "0c81bf0c16b0c564517fc2773fa46837e1ca9ecc06b42ce7d7a0b5f2f03ebe38",
+      "source_unchanged_during_build": true,
+      "removed_module_outputs": 8,
+      "jobs": 8284,
+      "module_elaborated_seconds": 9.0,
+      "own_diagnostics": {
+        "info": 13,
+        "warning": 0,
+        "error": 0
+      },
+      "run_by": "implementation worker (final fresh rebuild)"
+    },
+    {
+      "attempt": 3,
+      "exit_code": 0,
+      "seconds": 10.71,
+      "fresh": true,
+      "source_sha256": "44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585",
+      "log_sha256": "e7fe97cf1c303d6208f041f3668e4b06128b0ae874ac28e1bce38c221dae316e",
+      "log_gz": "META/euclidean-spin10-spinor-unitary-2026-10-26/claude-attempts/build-03.log.gz",
+      "log_gz_sha256": "550205fa1b3974e09abf59e4c0283dc218fed25958912125d3f21e0aaf9cdd09",
+      "receipt_sha256": "cb445d374cd10191b29ffeecfebeae01cb31602689405aa6f0e6d00afbfb1d89",
+      "source_unchanged_during_build": true,
+      "removed_module_outputs": 8,
+      "jobs": 8284,
+      "module_elaborated_seconds": 7.6,
+      "own_diagnostics": {
+        "info": 13,
+        "warning": 0,
+        "error": 0
+      },
+      "run_by": "kernel-lens reviewer, round 1 (independent fresh rebuild)"
+    }
+  ],
+  "guards": {
+    "public_declarations": 30,
+    "assert_pure_kernel": 30,
+    "assert_pure_kernel_covers_every_public_declaration": true,
+    "assert_pure_kernel_semantics": "PhysProof.Util.AssertPureKernel throws an error on any axiom outside propext, Classical.choice, Quot.sound (incl. sorryAx, Lean.ofReduceBool); 0 errors in every receipt, so all 30 passed",
+    "inline_examples": 10,
+    "inline_examples_from_codex": 4,
+    "check_commands": 1,
+    "lines_over_100_chars": 0
+  },
+  "print_axioms": {
+    "count": 12,
+    "from_codex": 7,
+    "added_by_claude": [
+      "continuous_diracUnitary",
+      "dirac_inner_preserved",
+      "diracMatrix_minusOne",
+      "chiralMatrix_minusOne",
+      "chiralMatrix_volume"
+    ],
+    "results": {
+      "continuous_chiralUnitary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chiral_inner_preserved": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chiralUnitary_nontrivial": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "continuous_diracUnitary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "dirac_inner_preserved": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "diracMatrix_minusOne": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chiralMatrix_minusOne": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chiralMatrix_volume": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "chiralUnitary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "gamma_hermitian": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "diracMatrix_unitary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "diracUnitary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "source_of_results": "build-03.log (identical in every receipt on this source)"
+  },
+  "detectors": [
+    {
+      "detector": "scripts/detect-conditional-form.py",
+      "run_by": "kernel-lens reviewer, round 1",
+      "root": "claude-artifacts/.../detector-root2-kernel (copy of the leaf, sha256 44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585)",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "theorems_scanned": 24,
+      "conditional": 0,
+      "tautological": 0
+    },
+    {
+      "detector": "scripts/detect-exfalso-vacuous.py",
+      "run_by": "kernel-lens reviewer, round 1",
+      "root": "claude-artifacts/.../detector-root2-kernel (copy of the leaf, sha256 44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585)",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "findings": 0,
+      "high_severity": 0
+    },
+    {
+      "detector": "scripts/detect-unused-hypothesis.py",
+      "run_by": "kernel-lens reviewer, round 1",
+      "root": "claude-artifacts/.../detector-root2-kernel (copy of the leaf, sha256 44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585)",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "findings": 0
+    },
+    {
+      "detector": "scripts/detect-axiom-discharge.py",
+      "run_by": "kernel-lens reviewer, round 1",
+      "root": "claude-artifacts/.../detector-root2-kernel (copy of the leaf, sha256 44b9d2b2d843e25082217e0d335c5bef38b988f3db150e5a5c2a756fbed65585)",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "axioms": 0,
+      "findings": 0
+    },
+    {
+      "detector": "grep (this evidence step) for sorry, admit, native_decide, unsafe, implemented_by, extern, opaque, set_option, maxHeartbeats, maxRecDepth, synthInstance, axiom",
+      "findings": 0,
+      "note": "the only 'axiom' hits are #print axioms lines and the prose 'no original axiom is retired'"
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "lens": "honesty",
+      "refuted": false,
+      "blocking": [],
+      "nonblocking": [
+        {
+          "issue": "Verified source (44b9d2b2) is an uncommitted working-tree change; HEAD 949e78f87 holds Codex's failing draft (f9e6dd38).",
+          "resolution": "Open: the orchestrator commits. This record binds the commit to final_source_sha256."
+        },
+        {
+          "issue": "Public lemma flip_eq_iff collides with Mathlib's _root_.flip_eq_iff; a downstream file that opens the namespace gets 'Ambiguous term' (probe h1).",
+          "resolution": "Not changed: renaming a Codex declaration is outside this worker's rules. Usability limit recorded; a follow-up could add a non-colliding alias."
+        },
+        {
+          "issue": "Ten public helpers have no docstring (matrixOf, flip_eq_iff, gamma_entry, vector_sum, matrixOf_real_smul, vectorWord_unitary, ChiralIndex, chiral_single_coe, chiralMatrix_entry, diracMatrix_entry_zero).",
+          "resolution": "Not changed; Codex's draft had none either and none misstates anything. Recorded as a limit."
+        },
+        {
+          "issue": "Two inline examples are not discriminating (Continuous restatements; rfl coercion).",
+          "resolution": "Accepted; the other examples (cardinalities, generator unitarity, entrywise minusOne not identity, volume per b) are genuine controls."
+        },
+        {
+          "issue": "setup.json planned_result 'preserve the preceding orbit topology' is a plan, not a claim.",
+          "resolution": "Read as: predecessor unchanged (git diff) and the new maps continuous for the same subtype topology (continuous_* theorems). No report restates it as a result."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "lens": "kernel",
+      "refuted": false,
+      "blocking": [],
+      "nonblocking": [
+        {
+          "issue": "Fix not committed (same as honesty lens).",
+          "resolution": "Open: orchestrator commits."
+        },
+        {
+          "issue": "PhysProof.lean imports neither this module nor its predecessor EuclideanSpin10Spinor.",
+          "resolution": "Requested from the integrator; PhysProof.lean is outside the owned paths."
+        },
+        {
+          "issue": "--fresh re-elaborates this module only; EuclideanSpin10Spinor was 'Replayed' from a hash-matched olean built in worktree euclidean-spin10-spinor-2026-10-26.",
+          "resolution": "Recorded as a limit: the fresh receipts cover this module alone."
+        },
+        {
+          "issue": "#print axioms covers 12 of 30 declarations.",
+          "resolution": "All 30 carry assert_pure_kernel, which fails the build on any non-standard axiom; no gap in the guard."
+        },
+        {
+          "issue": "Disclosure: reviewer briefly wrote two comparison lists to /tmp/claude-1000/ and deleted them.",
+          "resolution": "No checkout affected; disclosed here."
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "lens": "preservation",
+      "refuted": false,
+      "blocking": [],
+      "nonblocking": [
+        {
+          "issue": "META task directory held only Codex's setup.json; no Claude evidence yet.",
+          "resolution": "Resolved by this step: claude-report.md, claude-validation.json, claude-attempts/."
+        },
+        {
+          "issue": "Root PhysProof.lean does not import the module (matches the predecessor's convention at base 2a22ee002).",
+          "resolution": "Requested from the integrator."
+        },
+        {
+          "issue": "Ten helpers lack docstrings (same as honesty lens).",
+          "resolution": "Recorded as a limit."
+        },
+        {
+          "issue": "#print axioms on 12 of 30 (same as kernel lens).",
+          "resolution": "assert_pure_kernel covers all 30."
+        },
+        {
+          "issue": "Rewritten module docstring drops Codex's word 'involution' for a unit vector's action (a fact, not a limitation; the predecessor's vector_square still gives it).",
+          "resolution": "Not changed in this stage; nothing true was retracted from any statement."
+        },
+        {
+          "issue": "Irreducibility, branching rule, anomaly cancellation and original-axiom retirement are absent by design.",
+          "resolution": "Disclaimed in the module docstring and Codex's setup.json limits."
+        }
+      ]
+    }
+  ],
+  "review_rounds": 1,
+  "review_verdict": "verified: no lens refuted the leaf, no blocking issue",
+  "limits": [
+    "Unitarity, continuity, sesquilinear-form preservation, the minusOne and volume actions are proved for the predecessor's Dirac and chiral actions only; no irreducibility, branching rule, anomaly cancellation or original-axiom retirement is claimed.",
+    "Fresh receipts (attempts 2 and 3) re-elaborate this module only; the predecessor EuclideanSpin10Spinor is replayed from a hash-matched olean built in worktree euclidean-spin10-spinor-2026-10-26.",
+    "Not root-imported: PhysProof.lean imports neither this module nor its predecessor, so root builds and root-level environment scans do not cover it until the integrator adds the import.",
+    "Public lemma flip_eq_iff collides with Mathlib's _root_.flip_eq_iff when the namespace is opened (usability, not soundness).",
+    "Ten public helper declarations have no docstring.",
+    "#print axioms is shown for 12 of the 30 declarations; assert_pure_kernel guards all 30.",
+    "Two of the ten inline examples restate theorems (Continuous) or hold by rfl; they are not discriminating controls.",
+    "Worker branch only: the verified source is uncommitted at the time of this record, and nothing is integrated or published."
+  ],
+  "not_delivered": [
+    "Root import of the module in PhysProof.lean (outside the owned paths; requested from the integrator).",
+    "No new mathematics beyond Codex's planned declarations (declarations_added is empty); irreducibility, branching rule and anomaly cancellation were never in scope."
+  ],
+  "corrections_to_upstream_summaries": [
+    "The implementation summary says '#print axioms runs on 13 headline results' but lists 12 names; the file and every log show 12 #print axioms lines (7 from Codex, 5 added).",
+    "Codex's draft cited chiral_minusOne_nontrivial, which does not exist; the proof now cites the predecessor's chiral_minusOne_ne_one with the identical statement."
+  ]
+}
