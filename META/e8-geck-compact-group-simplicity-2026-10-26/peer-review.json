@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex GPT-6 analytic proof worker (/root/physics_analytic)",
+  "reviewed_at": "2026-10-26T01:20:23.714270+00:00",
+  "verdict": "PASS",
+  "changes_requested": [],
+  "author_worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26",
+  "base": "23e34019efe94dd55d6bab499d24bb85139b2fcd",
+  "scope": "Full independent source and selected supporting API review, plus source-bound evidence verification; read-only in author checkout, no rebuild.",
+  "source": {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "lines": 460,
+    "sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a"
+  },
+  "package_sha256": {
+    "validation.json": "ea5e2b6c4ca84ad9eaf61aa8fd0087330cad77a7e967985c0a306b078b4dc7c8",
+    "report.md": "200b03d9d8f714bdcbb49df1f79101e1f4222db87aaeea8cc3a8829a637ea352",
+    "outcome.json": "86be6d41886b262311a75a103172cfbfe781711f05a55f173391e54426fd63f1"
+  },
+  "final_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-09.log",
+    "sha256": "17794105470b5fcba18f9f7b869b5325d0f883103fae9c512ecd0ef6dbfb8cb7"
+  },
+  "mathematical_findings": [
+    {
+      "claim": "Actual group and Lie algebra",
+      "assessment": "Group is the connected identity component of the bracket-preserving invertible continuous operators on the actual compact E8 algebra. Space is the earned Killing-normed copy, with actual Lie equivalence and compact Lie simplicity. The action and operator homomorphism are faithful by extensionality."
+    },
+    {
+      "claim": "Normal-subgroup difference span",
+      "assessment": "For arbitrary N, the span of x-gx is invariant by conjugation when N is normal. Exponential differentiation and closedness of this finite-dimensional vector subspace earn bracket stability. No topological closedness of N is assumed. Faithfulness gives a nonzero span for N nontrivial; actual Lie simplicity then gives the entire algebra."
+    },
+    {
+      "claim": "Commutator derivative and finite product",
+      "assessment": "exp(t ad x) exp(-t ad(gx)) is proved to equal the group commutator and belongs to N. Its strict derivative has the correct sign ad(x-gx). A genuine finite basis selected from the differences yields continuous scalar coordinates and a fixed ordered finite product. The derivative at identity is the sum of coordinate directions and is exactly projectKernel, with no commuting-factor assumption."
+    },
+    {
+      "claim": "Openness from local rigidity",
+      "assessment": "The actual ambient map f(T)(1+projectComplement T) has strict derivative identity. Mathlib strict inverse-function theorem supplies a local inverse with the required value, continuity, and right-inverse neighborhood. Actual bracket preservation, invertibility of f(T), and the predecessor quadratic complement-rigidity theorem force the complementary component to vanish. Faithfulness then gives a neighborhood of identity contained in N. All parametrization hypotheses are discharged by the actual commutator product."
+    },
+    {
+      "claim": "Abstract simplicity",
+      "assessment": "Openness is earned before connectedness is used. Every open subgroup is closed; connectedness makes each nontrivial normal subgroup the whole group. Mathlib IsSimpleGroup quantifies over all normal subgroups without a closedness premise. Nontriviality is supplied by actual exponential motion."
+    },
+    {
+      "claim": "Controls",
+      "assessment": "The concrete compact skew generator moves a concrete Cartan vector. The nonzero derivative and injective adjoint produce a nonconstant actual commutator and two noncommuting actual exponentials. This rules out total center and earns trivial center. Identity commutator and trivial-subgroup-not-open controls cover the degenerate cases."
+    }
+  ],
+  "supporting_api_review": [
+    "E8GeckCompactLocalSlice: actual linear defect/kernel, derivative-to-kernel identification, projections, quadratic complement rigidity, strict ambient local inverse",
+    "E8GeckCompactExponential: bracket-preserving exponential, signed inverse, conjugation, actual identity component, connectedness and nonidentity motion",
+    "E8GeckCompactDerivation: genuine adjoint Lie equivalence, kernel/adjoint identifications and nonzero bracket",
+    "E8GeckCompactAutomorphism: actual compact algebra copy, Killing norm, actual automorphism subgroup and action",
+    "E8GeckCompactSimplicity: actual ideal dichotomy and nonabelian simple algebra",
+    "Mathlib strict inverse function theorem, simple group definition, open subgroup closedness, and finite-dimensional subspace/slope interfaces"
+  ],
+  "evidence": {
+    "verifier": "/home/mischa/.codex/task-artifacts/free-scalar-tube-boundary-review-2026-10-26/verify-e8.py",
+    "verifier_sha256": "0215b696b1bf7f05487dbfb88428ae5163999c225cb68d9cbbbc5953d092fd50",
+    "result": "/home/mischa/.codex/task-artifacts/free-scalar-tube-boundary-review-2026-10-26/e8-evidence-check.json",
+    "result_sha256": "e01a058fc7086e4a6085604d9c300725fe65626d31bccc1de1f0d198fec8c39d",
+    "explicit_hash_checks": 111,
+    "input_hashes": 46,
+    "compiler_artifacts": 12,
+    "evidence_documents": 8,
+    "baseline_lean_current_and_exact_base_blobs": 2483,
+    "baseline_configs_current_and_exact_base_blobs": 4,
+    "attempts_original_tracked_source_and_raw_gzip": 9,
+    "clean_manifest_pinned_dependency_repositories": 10,
+    "active_guards": 47,
+    "public_named_declarations": 46,
+    "private_guarded_declarations": 1,
+    "raw_parsed_standard_only_closures": {
+      "PhysProof.E8GeckCompactGroupSimplicity.differenceSpan_lie": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.differences_span_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.commutatorCurve_strict_derivative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.normal_parametrization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.normal_isOpen": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.groupSimple": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.noncommuting_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.center_eq_bot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.trivial_subgroup_not_open": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "wrapper_jobs": 3073,
+    "leaf_diagnostics": 0,
+    "inherited_style_warnings": 31,
+    "inherited_admissions": 0,
+    "panic_headers": 0,
+    "scoped_scans": 8,
+    "scan_findings": 0
+  },
+  "limitations": [
+    "No independent duplicate build performed; the final unchanged-wrapper successful build is source-bound and its complete raw printed closures were parsed independently.",
+    "Scoped scans are lexical and cannot establish theorem integrity alone. Their missing full-project anchors reflect the isolated scan root. Full source review and active declaration closure guards supply distinct checks.",
+    "The historical exact base lacks the canonical coordinator-authored session 1025 capsule; this is explicitly disclosed and no canonical lifecycle records were modified.",
+    "No identification with original opaque E8 interfaces, no axiom retirement, no full automorphism-group connectedness, and no canonical integration/publication is asserted."
+  ],
+  "author_checkout_writes": false,
+  "builds_run": false,
+  "evidence_detail": {
+    "checked_at": "2026-10-26T01:19:28.999973+00:00",
+    "status": "PASS",
+    "base": "23e34019efe94dd55d6bab499d24bb85139b2fcd",
+    "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26",
+    "hash_checks": [
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/validation.json",
+        "sha256": "ea5e2b6c4ca84ad9eaf61aa8fd0087330cad77a7e967985c0a306b078b4dc7c8"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+        "sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean",
+        "sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+        "sha256": "4d7abb41f9d28fc55316d70a35979beef65445098763269e56419643b056edb5"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+        "sha256": "8773357dcec516ebd0fe4ed06a4d1d47e1106cb99d19769d087bab7de7e97ff2"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+        "sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+        "sha256": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+        "sha256": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+        "sha256": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+        "sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+        "sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+        "sha256": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+        "sha256": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+        "sha256": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+        "sha256": "7e2af6ac39e69f8e4455ec4786ae94a0444bfb0f62bb383fa3d07444e4d970e4"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+        "sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+        "sha256": "8feed5230b0a29ee7fdc46f339d2e6ec0d980e6b77189a78a7e6d875942fcd28"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+        "sha256": "6fdf5ac6b59a690d9b585e4fee6c40f234841de8e7a3b27773c4a932264a6ab8"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+        "sha256": "e97eceef77031bd09131819fa503440e68d9c6d897079cef4bcacf3fdcbec9e1"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Util/AssertPureKernel.lean",
+        "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+        "sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+        "sha256": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+        "sha256": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+        "sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+        "sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+        "sha256": "0342c28cae90600444a318e6e8fb3bb8b81525824bd706eb67726b9b50623ffb"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+        "sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+        "sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/Exponential.lean",
+        "sha256": "e38a114005b7d7538f9ed037ceae3010607ee882b17cb861f465b245b0297be5"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exponential.lean",
+        "sha256": "1b17427186e1b9f1e6ff3b162436561811e29856890f8e828c2bacae69a95f4b"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+        "sha256": "78fddfdfd99be2f36fc7b2c72cecd99c00a96b75d17e72d6ba5b3e9bd75881a9"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Mul.lean",
+        "sha256": "69c5868a51b116d1b0e5f206b213a31526890fe5540e60efe01d05fa85f412ed"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Linear.lean",
+        "sha256": "df53c9bc6a1b7969ab1169640a608479f7c796e736345ea85646a586f782cc4c"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+        "sha256": "9a9b89f4afd9aa812106f5d1e97eb0fc7e1f7bfe51378983d76c179a9bb9905f"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean",
+        "sha256": "e6ffd4ff8801a1ffe27100bd2eb24026609db57c4d264bb0b619539e494e7fdf"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/LinearAlgebra/Projection.lean",
+        "sha256": "5ac57ba8be284a57cc07e4d93c69743dac097760ef58b0b3f6b1c9385f5ebcff"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/VectorSpace.lean",
+        "sha256": "ed5baf33ce98303c6e5b105b91f1ab9ed00d9bb03601ca773c7c35dfed416b91"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Topology/MetricSpace/Antilipschitz.lean",
+        "sha256": "024bb2767c15df8ba0c23a570458dd2a4c0251bdfca800111da61c0fd99c1bb9"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Algebra/Lie/Derivation/Basic.lean",
+        "sha256": "4797513ac91b78be1bab6409555a7b2c452f3722fc0d1ecf698c82e65e23f902"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Topology/Algebra/Group/Units.lean",
+        "sha256": "3781cb5b068a02b2b2cd60f0684a00f98424881084785ebca0d405b61adc0c58"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+        "sha256": "9e2efc757712c3c858f6b0ed4cd9966786093430e29b0937e60cd42d64445b8b"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/GroupTheory/Subgroup/Simple.lean",
+        "sha256": "754c78c7d957b8b2798fe4365b9137543b7a5f5fbc4304dba8726d7b1dbc73e2"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/GroupTheory/Subgroup/Center.lean",
+        "sha256": "2b565d9192c9ae73c88541e263822dd41d6c26b2ab87a940e4de000a6648c834"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Topology/Algebra/OpenSubgroup.lean",
+        "sha256": "3702dd2c07d24729af9cbc97966be9d658cd0f3439e6faba32fc0b2399020854"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/Topology/Connected/Clopen.lean",
+        "sha256": "54d80b2a659f52d0448a43424b4c77c6e726ca2627f8744d58a263960e41dfad"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/Defs.lean",
+        "sha256": "1d6d6bcf25e37893c0ed98829808f3f78f3ab92a54651fd9e552c5c3446a0395"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean",
+        "sha256": "46939ba300636cfec7de817549459764453e8ebaed44426753d751149c8e5430"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.olean",
+        "sha256": "037c59856c6641d8a0a661f5566c496f62046cd11eef49ba986bb99950dd9d94"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.ilean",
+        "sha256": "7172ce187008c81ed5c26d146f487ae581c34cd2531578845da2582c414397fa"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.c",
+        "sha256": "9d7795b62ffa6a33760a59b9b990df1d821e7a142b68806da4d1a987034fa773"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.setup.json",
+        "sha256": "429512efc98e097d9a7e213a6c2123ad128c4fdbf9ace32a7fc72e344b88bd34"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.olean",
+        "sha256": "40aebee6c5ba826a50a4275abec69bc2c035dde1a589e2e8dace59d14dc154d5"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.ilean",
+        "sha256": "f99ed32297271173126f61dffaef423edac2ba5eaa9880d06ba6a8c6ec2bcb6f"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.c",
+        "sha256": "0a42043e9d62335cf3275c0523549f1c511aba8901815ef0e124f2556b26eb95"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.setup.json",
+        "sha256": "88710f1755be1599b94f86a110f55f07bcdf51f1107cc2f13310717927aa1c2b"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.olean",
+        "sha256": "4eb3e9fbae2f9d73a7190f048624aacabce83f716408afa85658a84aeea4f17a"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/lib/lean/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.ilean",
+        "sha256": "ed3fff601e4eac2da105c95c4a16859e318f77671e850fd9bbd33d65741f53a3"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.c",
+        "sha256": "2e3b4ecd26bc7b3998e82144b841364000fe1b8e3eb2c0f9fdb48842a8d2dcc5"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/.lake/build/ir/PhysProof/Algebra/LieGroup/E8GeckCompactExponential.setup.json",
+        "sha256": "b6309a5864a24385d7ae7a6126b54c9e598eff7e45b56edd8827bc4d846e7a6b"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/report.md",
+        "sha256": "200b03d9d8f714bdcbb49df1f79101e1f4222db87aaeea8cc3a8829a637ea352"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/outcome.json",
+        "sha256": "86be6d41886b262311a75a103172cfbfe781711f05a55f173391e54426fd63f1"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/setup.json",
+        "sha256": "33d32e349fb84ae924805243401aafeae6c6667b543bf14167319e7c4ad2f3fa"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/cache.json",
+        "sha256": "c2ccf52caaf2c684fd2b22bcf5e01b1657f102890288f01c55c96e859b611879"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/scans.json",
+        "sha256": "2229922d686ff39c4423a95adeb3bf50002f9255845705a988714ca1a59667c3"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/session-record-check.json",
+        "sha256": "7a8f6e9f6500a13a4bbe89c2d891aff8d13135e70d7f5836b39fd234f56cf5fb"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/axioms.txt",
+        "sha256": "dfee0901cc269726351b54db8e09d79323d9ad38c48efd71bade35c9b2780ad5"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/diagnostics.txt",
+        "sha256": "18bd8ae8985fef64a43da99146d81ea97d710b32a89cb102e1781e0884bae4e4"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+        "sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/baseline.json",
+        "sha256": "b4230c00185afd38ef9d602604a26ab87cea8ef307323798e3322fd7ca10ce58"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/baseline.json.gz",
+        "sha256": "ab941509202f27a9242299ab430d1aa60ee2b60d2195ad8f6b3e2350fce20ca1"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/lean-toolchain",
+        "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/lakefile.toml",
+        "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/lake-manifest.json",
+        "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/scripts/lake-build.sh",
+        "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/PhysProof/Util/AssertPureKernel.lean",
+        "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-01.lean",
+        "sha256": "9a0dfd18c497713dee391a4540bf0e434ab148da34479d2f3f2e38b49a106daa"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-01.log",
+        "sha256": "acf12d740f3a50d763ad5ad957c9afc4b66d4466c4d02869a6cd9ed23697df6a"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-01.lean",
+        "sha256": "9a0dfd18c497713dee391a4540bf0e434ab148da34479d2f3f2e38b49a106daa"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-01.log.gz",
+        "sha256": "3ed5745a3a41963ecfeb15713750fb01d237e29311ab313087f8f2db8fb36e2c"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-02.lean",
+        "sha256": "876d2cc56a8b7b70307efd3ad3a6f5f179ecad471d1bdc836da2a7eddc1471b8"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-02.log",
+        "sha256": "64e5bd22ec1d577bb206b18e1a19ccc6626e1aba62452f9abdeec4802c843edf"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-02.lean",
+        "sha256": "876d2cc56a8b7b70307efd3ad3a6f5f179ecad471d1bdc836da2a7eddc1471b8"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-02.log.gz",
+        "sha256": "80f866d1ebbf023a25ff86852bdd75aa51bddd6e7f441997c4ed0257345a1669"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-03.lean",
+        "sha256": "66f846d7ecc2068107c91864d9546f675a20d9a4334b45b46b110c4bd177f2c5"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-03.log",
+        "sha256": "22efacd944327ab8bde008719ec62af19f38581c4c1f9022a4b44a4c981c30ab"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-03.lean",
+        "sha256": "66f846d7ecc2068107c91864d9546f675a20d9a4334b45b46b110c4bd177f2c5"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-03.log.gz",
+        "sha256": "d9f007515faa74fc3f76d7de8f726dd2b0183f42ef2a73b090f3608e5cc866a2"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-04.lean",
+        "sha256": "2775b8b02b563ea4ea5a7007b6b6e2776ab556a270f0a78d91cc2e891ddf461e"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-04.log",
+        "sha256": "3d9cc2de2892f2cd77961078288fb610a6012862a7e79223c034c7aba5ee09bd"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-04.lean",
+        "sha256": "2775b8b02b563ea4ea5a7007b6b6e2776ab556a270f0a78d91cc2e891ddf461e"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-04.log.gz",
+        "sha256": "463107f445f0f9f5eba221a599e7e71d3dd171545505eaae565332a013d4ed80"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-05.lean",
+        "sha256": "39c47229ccfbcb94efaed54a6345a186fe37f39b82d04cd1c59808327c7d35e0"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-05.log",
+        "sha256": "f7d1df1f8d27673b2fbe1fa91aef6d2f6b79022d489955e0e5a729e35debbdfe"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-05.lean",
+        "sha256": "39c47229ccfbcb94efaed54a6345a186fe37f39b82d04cd1c59808327c7d35e0"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-05.log.gz",
+        "sha256": "3400f8dbf18ae97773e0ea48b3a7f7ffaadbf4b2868214b9698468b8389a9641"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-06.lean",
+        "sha256": "830b51d001405bc977072585631a0723c85bb2dec411a32ae967fa4519fd412f"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-06.log",
+        "sha256": "6ee663f1f396e3b51b8cae75bec0ae4576bff5b7cb57b105bb97994da6fc710f"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-06.lean",
+        "sha256": "830b51d001405bc977072585631a0723c85bb2dec411a32ae967fa4519fd412f"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-06.log.gz",
+        "sha256": "ad5b70b9786e8ddd0936358f271b41b9d82671484b092bfec867a41df4fa21ae"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-07.lean",
+        "sha256": "3fa77dbc1ce510ddc50d285225375d8c2b6e49492f4cf22a204210433b5bd8af"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-07.log",
+        "sha256": "9be95db00cc4af89dd5423f9915952531086a6cacd494cb6209f540b8b00f78b"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-07.lean",
+        "sha256": "3fa77dbc1ce510ddc50d285225375d8c2b6e49492f4cf22a204210433b5bd8af"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-07.log.gz",
+        "sha256": "922f0de04e2581f7e7c179654dce18047055ac83ab4b4e36735e4b1902cb7bfb"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-08.lean",
+        "sha256": "c03085d5069e65b4dad53e6f2ff79f9dded33df7c64f18b32e96c09cd43daaf3"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-08.log",
+        "sha256": "2de1f28ba00f5c10fa5a98b5dedc1b321ff8620b4f3b8f3c66f0f070adb873fb"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-08.lean",
+        "sha256": "c03085d5069e65b4dad53e6f2ff79f9dded33df7c64f18b32e96c09cd43daaf3"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-08.log.gz",
+        "sha256": "5f923322dbc3e12ee9f9e7c0ba7f243c24108d37ee5173adecd09678ee4a3787"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-09.lean",
+        "sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a"
+      },
+      {
+        "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/e8-compact-group-simplicity/attempt-09.log",
+        "sha256": "17794105470b5fcba18f9f7b869b5325d0f883103fae9c512ecd0ef6dbfb8cb7"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-09.lean",
+        "sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a"
+      },
+      {
+        "path": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-group-simplicity-2026-10-26/META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-09.log.gz",
+        "sha256": "8b93f8471a2184a76353d634a1264a9b046b5e1f12cee043d6ec75064708faf9"
+      }
+    ],
+    "baseline_current_and_exact_git_blobs": 2487,
+    "baseline_lean": 2483,
+    "dependencies": {
+      "quantumInfo": {
+        "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+        "clean": true
+      },
+      "mathlib": {
+        "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+        "clean": true
+      },
+      "plausible": {
+        "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+        "clean": true
+      },
+      "LeanSearchClient": {
+        "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "clean": true
+      },
+      "importGraph": {
+        "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+        "clean": true
+      },
+      "proofwidgets": {
+        "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+        "clean": true
+      },
+      "aesop": {
+        "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+        "clean": true
+      },
+      "Qq": {
+        "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+        "clean": true
+      },
+      "batteries": {
+        "head": "bf597c77bf9b8e66720d724928207f5911533113",
+        "clean": true
+      },
+      "Cli": {
+        "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+        "clean": true
+      }
+    },
+    "attempts_verified": 9,
+    "guards": [
+      "Group",
+      "spaceSimple",
+      "act",
+      "act_one",
+      "act_mul",
+      "act_inv_apply",
+      "act_injective",
+      "expIdentity",
+      "act_expIdentity",
+      "differences",
+      "differenceSpan",
+      "difference_mem",
+      "differenceSpan_invariant",
+      "differenceSpan_lie",
+      "differenceIdeal",
+      "differenceSpan_ne_bot",
+      "differences_span_top",
+      "operator",
+      "operator_apply",
+      "operator_injective",
+      "continuous_operator",
+      "operator_lie",
+      "open_of_parametrization",
+      "expIdentity_zero",
+      "expIdentity_neg",
+      "expIdentity_conjugation",
+      "operator_expIdentity",
+      "commutatorCurve",
+      "commutatorCurve_eq",
+      "commutatorCurve_zero",
+      "commutatorCurve_mem",
+      "commutatorCurve_strict_derivative",
+      "kernelGenerator",
+      "kernelGenerator_adjoint",
+      "strict_product_at_one",
+      "normal_parametrization",
+      "normal_isOpen",
+      "open_subgroup_eq_top",
+      "normal_subgroup_dichotomy",
+      "groupNontrivial",
+      "groupSimple",
+      "adjointOperator_injective",
+      "nontrivial_commutator_control",
+      "noncommuting_control",
+      "center_eq_bot",
+      "identity_commutator_control",
+      "trivial_subgroup_not_open"
+    ],
+    "declarations": [
+      "Group",
+      "spaceSimple",
+      "act",
+      "act_one",
+      "act_mul",
+      "act_inv_apply",
+      "act_injective",
+      "expIdentity",
+      "act_expIdentity",
+      "differences",
+      "differenceSpan",
+      "difference_mem",
+      "differenceSpan_invariant",
+      "differenceSpan_lie",
+      "differenceIdeal",
+      "differenceSpan_ne_bot",
+      "differences_span_top",
+      "operator",
+      "operator_apply",
+      "operator_injective",
+      "continuous_operator",
+      "operator_lie",
+      "open_of_parametrization",
+      "expIdentity_zero",
+      "expIdentity_neg",
+      "expIdentity_conjugation",
+      "operator_expIdentity",
+      "commutatorCurve",
+      "commutatorCurve_eq",
+      "commutatorCurve_zero",
+      "commutatorCurve_mem",
+      "commutatorCurve_strict_derivative",
+      "kernelGenerator",
+      "kernelGenerator_adjoint",
+      "strict_product_at_one",
+      "normal_parametrization",
+      "normal_isOpen",
+      "open_subgroup_eq_top",
+      "normal_subgroup_dichotomy",
+      "groupNontrivial",
+      "groupSimple",
+      "adjointOperator_injective",
+      "nontrivial_commutator_control",
+      "noncommuting_control",
+      "center_eq_bot",
+      "identity_commutator_control",
+      "trivial_subgroup_not_open"
+    ],
+    "printed_axiom_closures": {
+      "PhysProof.E8GeckCompactGroupSimplicity.differenceSpan_lie": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.differences_span_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.commutatorCurve_strict_derivative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.normal_parametrization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.normal_isOpen": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.groupSimple": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.noncommuting_control": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.center_eq_bot": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.E8GeckCompactGroupSimplicity.trivial_subgroup_not_open": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "warnings": [
+      "warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:82:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!"
+    ],
+    "build_success_jobs": 3073,
+    "source_admission_or_option_tokens": 0,
+    "git_status": "?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-01.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-01.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-02.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-02.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-03.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-03.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-04.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-04.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-05.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-05.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-06.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-06.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-07.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-07.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-08.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-08.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-09.lean\n?? META/e8-geck-compact-group-simplicity-2026-10-26/attempts/attempt-09.log.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/axioms.txt\n?? META/e8-geck-compact-group-simplicity-2026-10-26/baseline.json.gz\n?? META/e8-geck-compact-group-simplicity-2026-10-26/cache.json\n?? META/e8-geck-compact-group-simplicity-2026-10-26/diagnostics.txt\n?? META/e8-geck-compact-group-simplicity-2026-10-26/outcome.json\n?? META/e8-geck-compact-group-simplicity-2026-10-26/report.md\n?? META/e8-geck-compact-group-simplicity-2026-10-26/scans.json\n?? META/e8-geck-compact-group-simplicity-2026-10-26/session-record-check.json\n?? META/e8-geck-compact-group-simplicity-2026-10-26/setup.json\n?? META/e8-geck-compact-group-simplicity-2026-10-26/validation.json\n?? PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean\n"
+  }
+}
