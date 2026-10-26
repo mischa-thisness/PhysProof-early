@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "kind": "codex-claim-recovery-preservation-receipt",
+  "recorded_at": "2026-10-26T02:28:28.651076+00:00",
+  "author": "Claude Code (Opus 5.5)",
+  "tasks": [
+    {
+      "task": "euclidean-spin10-spinor-unitary-2026-10-26",
+      "prior_registry_state": {
+        "owner": "Codex Spin10 unitary spinor worker",
+        "state": "active",
+        "branch": "codex/euclidean-spin10-spinor-unitary-2026-10-26",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-unitary-2026-10-26",
+        "base": "2a22ee00278a1cdd24e32489e82aea29517c4185",
+        "scopes": [
+          "META/euclidean-spin10-spinor-unitary-2026-10-26",
+          "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean"
+        ],
+        "heartbeat_at": "2026-10-26T01:13:52.204802+00:00",
+        "session_id": "1025",
+        "dependencies": []
+      },
+      "codex_worktree": "/home/mischa/projects/PhysProof-worktrees/euclidean-spin10-spinor-unitary-2026-10-26",
+      "codex_branch": "codex/euclidean-spin10-spinor-unitary-2026-10-26",
+      "codex_head": "2a22ee00278a1cdd24e32489e82aea29517c4185",
+      "codex_tracked_changes": [],
+      "codex_untracked_files": [
+        {
+          "path": "META/euclidean-spin10-spinor-unitary-2026-10-26/setup.json",
+          "sha256": "b3f9855c3f9b84623b8e1677e0b24580ab623f9896e035110de0861daacbf739",
+          "preserved_blob": "2606f566ac4972ae480ddbc5c786e0dcf290e53b",
+          "byte_identical": true
+        },
+        {
+          "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+          "sha256": "f9e6dd38209cf13a6c650bea2b9ae457c1b49555f7717687f22f8ee7a05d0242",
+          "preserved_blob": "0da0b14484d77f0bbd9cb44bff60d731848fa4f1",
+          "byte_identical": true
+        }
+      ],
+      "preservation": {
+        "branch": "claude/euclidean-spin10-spinor-unitary-2026-10-26",
+        "commit": "949e78f87636d2a634a92808f1ba6472e0daaab9",
+        "parent": "2a22ee00278a1cdd24e32489e82aea29517c4185",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-euclidean-spin10-spinor-unitary-2026-10-26",
+        "signature": "G"
+      },
+      "codex_worktree_left_untouched": true,
+      "intended_next_owner": "Claude Code worker (Opus 5.5), new task id claude-euclidean-spin10-spinor-unitary-2026-10-26, worktree /home/mischa/projects/PhysProof-worktrees/claude-euclidean-spin10-spinor-unitary-2026-10-26"
+    },
+    {
+      "task": "finite-quantum-povm-decoding-2026-10-26",
+      "prior_registry_state": {
+        "owner": "Codex finite POVM decoding worker",
+        "state": "active",
+        "branch": "codex/finite-quantum-povm-decoding-2026-10-26",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-decoding-2026-10-26",
+        "base": "4a7161abbc9f92cd0ed5e35d71e21779158e84a2",
+        "scopes": [
+          "META/finite-quantum-povm-decoding-2026-10-26",
+          "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean"
+        ],
+        "heartbeat_at": "2026-10-26T01:21:17.846192+00:00",
+        "session_id": "1025",
+        "dependencies": [
+          "finite-quantum-povm-information-2026-10-26"
+        ]
+      },
+      "codex_worktree": "/home/mischa/projects/PhysProof-worktrees/finite-quantum-povm-decoding-2026-10-26",
+      "codex_branch": "codex/finite-quantum-povm-decoding-2026-10-26",
+      "codex_head": "4a7161abbc9f92cd0ed5e35d71e21779158e84a2",
+      "codex_tracked_changes": [],
+      "codex_untracked_files": [
+        {
+          "path": "META/finite-quantum-povm-decoding-2026-10-26/scope.json",
+          "sha256": "bb24d6879dc948ae05a56a2b2764a17a2dfddee84bb542db16dee55fd595cdca",
+          "preserved_blob": "e7ba3ebbaa74c0fa170e4a60b08152ac93830292",
+          "byte_identical": true
+        },
+        {
+          "path": "META/finite-quantum-povm-decoding-2026-10-26/setup.json",
+          "sha256": "20446bef97e2d2838f23b27c4b07bc11048876355b7c20118838ff66916015d8",
+          "preserved_blob": "e7f5999199dce98374d11f74121ba87200b1a5fa",
+          "byte_identical": true
+        },
+        {
+          "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+          "sha256": "4e57a780c8b645cc9bd69b9937cadf1b3c15517536a9ebf4dfb876cce097d8bd",
+          "preserved_blob": "ee8e9beba782abdd61a42ec0d395033cfdb5c6b3",
+          "byte_identical": true
+        }
+      ],
+      "preservation": {
+        "branch": "claude/finite-quantum-povm-decoding-2026-10-26",
+        "commit": "5b4e76951803adbfb5f0f5ba2aea2185ad763c1c",
+        "parent": "4a7161abbc9f92cd0ed5e35d71e21779158e84a2",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-finite-quantum-povm-decoding-2026-10-26",
+        "signature": "G"
+      },
+      "codex_worktree_left_untouched": true,
+      "intended_next_owner": "Claude Code worker (Opus 5.5), new task id claude-finite-quantum-povm-decoding-2026-10-26, worktree /home/mischa/projects/PhysProof-worktrees/claude-finite-quantum-povm-decoding-2026-10-26"
+    },
+    {
+      "task": "e8-geck-compact-simple-2026-10-26",
+      "prior_registry_state": {
+        "owner": "Codex E8 compact simple bundle worker",
+        "state": "active",
+        "branch": "codex/e8-geck-compact-simple-2026-10-26",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-simple-2026-10-26",
+        "base": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+        "scopes": [
+          "META/e8-geck-compact-simple-2026-10-26",
+          "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean"
+        ],
+        "heartbeat_at": "2026-10-26T01:23:23.602460+00:00",
+        "session_id": "1025",
+        "dependencies": [
+          "e8-geck-compact-group-simplicity-2026-10-26"
+        ]
+      },
+      "codex_worktree": "/home/mischa/projects/PhysProof-worktrees/e8-geck-compact-simple-2026-10-26",
+      "codex_branch": "codex/e8-geck-compact-simple-2026-10-26",
+      "codex_head": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+      "codex_tracked_changes": [],
+      "codex_untracked_files": [
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/attempts/attempt-01.lean",
+          "sha256": "bf96aad626dea1c4228780151d588635dc71ea66b34f91f7955ae408c66d5e6f",
+          "preserved_blob": "ac2f1895e71f061a531ee2bba4832a9eaa265d6d",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/attempts/attempt-01.log.gz",
+          "sha256": "2f84a7e786991882920cd40e9af38e48aac5936054b5154970e1645bf5a8be3f",
+          "preserved_blob": "29292acb364bc3dab816a840ab8c394ae317850e",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/attempts/attempt-02.lean",
+          "sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+          "preserved_blob": "25f5c5cad693fba15e30ffac60d84d7bc6ad423f",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/attempts/attempt-02.log.gz",
+          "sha256": "a55b3c25a5c34cfb093a09fb2b75ccd715b6575d46c200277cdbd5b97a75b72a",
+          "preserved_blob": "84ca7ad59f2b302d89c1c9cb23c0a8c9ac99d602",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/axioms.txt",
+          "sha256": "9b8bd18838298a1a465a618cba7fd62e94b68490f7f0883cf5c35b7fc147bc90",
+          "preserved_blob": "5f5515fe2669dc1b582e5ccd84306a24becd8114",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/baseline.json.gz",
+          "sha256": "c94762c7a7bfbc1562365a2cf6e4f6f5279d5f149871b64d9a4a9bee62d0a264",
+          "preserved_blob": "abfb68d3a0d011ae9ce0933b21e76ccc8ea046d8",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/cache.json",
+          "sha256": "44ddffdf3b91ef572dc8dcbc6aa777949cda28e1362b122950bbf974a860db61",
+          "preserved_blob": "69df69f60dfd812a6c08393c769ea205820ba429",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/diagnostics.txt",
+          "sha256": "e2305393914bc6e55a4561a83e3c7a771f90e8eb8d336dc9a7d3682501a8b097",
+          "preserved_blob": "dde6b69a77c51c7645e564d8f78314bb2c4618d2",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/outcome.json",
+          "sha256": "8d05c29aebbbd820e6659faf139e4895e380510e4c0df3ddcd5ed131142c8eaf",
+          "preserved_blob": "88b9daafa6021cbcb39343ff5a1bfc0e46d468df",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/report.md",
+          "sha256": "1eb832d4b79276153125dec2ea2ca57eb636eca742d72f192d306fa676fc83ec",
+          "preserved_blob": "792392cb0dd79ec9c2d0ee5ecee5f81ddf21d6c5",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/scans.json",
+          "sha256": "9820d832ef7675a602406126cffb700c5dfec197ebbb0c28692f4fcf6d15d7ab",
+          "preserved_blob": "c5184153778b7d2d7c54b24034af5864f3e9f926",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/session-record-check.json",
+          "sha256": "7a8f6e9f6500a13a4bbe89c2d891aff8d13135e70d7f5836b39fd234f56cf5fb",
+          "preserved_blob": "4fd9965b3e51142d75bf8ba797919a2d0f5a0e4a",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/setup.json",
+          "sha256": "5827fffad68064d263f90f036fddeb46e1550ec36968e0f85676da31be2586a8",
+          "preserved_blob": "fb110b8af7fc4684a38f4e29c1eed0338bba3d9f",
+          "byte_identical": true
+        },
+        {
+          "path": "META/e8-geck-compact-simple-2026-10-26/validation.json",
+          "sha256": "c08d5be9c6100511785772e4456e98e2b13be6d308cecafceaa827498455a40c",
+          "preserved_blob": "b5237d625a408a94031a24f618c4186b59d64846",
+          "byte_identical": true
+        },
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+          "sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+          "preserved_blob": "25f5c5cad693fba15e30ffac60d84d7bc6ad423f",
+          "byte_identical": true
+        }
+      ],
+      "preservation": {
+        "branch": "claude/e8-geck-compact-simple-2026-10-26",
+        "commit": "5f6b91c760ebfabd17f0f5eb4dfbb319c7023616",
+        "parent": "8255a9c9d8f56c868d68764d567e45662d303fb2",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-e8-geck-compact-simple-2026-10-26",
+        "signature": "G"
+      },
+      "codex_worktree_left_untouched": true,
+      "intended_next_owner": "Claude Code worker (Opus 5.5), new task id claude-e8-geck-compact-simple-2026-10-26, worktree /home/mischa/projects/PhysProof-worktrees/claude-e8-geck-compact-simple-2026-10-26"
+    },
+    {
+      "task": "free-scalar-locality-neighborhood-2026-10-26",
+      "prior_registry_state": {
+        "owner": "Codex GPT-6 analytic proof worker",
+        "state": "active",
+        "branch": "codex/free-scalar-locality-neighborhood-2026-10-26",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-neighborhood-2026-10-26",
+        "base": "efb399faa0f9f66f49db739c5f47f2b2afc8d175",
+        "scopes": [
+          "META/free-scalar-locality-neighborhood-2026-10-26",
+          "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean"
+        ],
+        "heartbeat_at": "2026-10-26T01:26:33.417279+00:00",
+        "session_id": "1025",
+        "dependencies": [
+          "free-scalar-tube-boundary-gluing-2026-10-26"
+        ]
+      },
+      "codex_worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-locality-neighborhood-2026-10-26",
+      "codex_branch": "codex/free-scalar-locality-neighborhood-2026-10-26",
+      "codex_head": "efb399faa0f9f66f49db739c5f47f2b2afc8d175",
+      "codex_tracked_changes": [],
+      "codex_untracked_files": [
+        {
+          "path": "META/free-scalar-locality-neighborhood-2026-10-26/proposal.md",
+          "sha256": "fe8d6ff697e5091ae7a03536ef1a33bd4bf1657ac8f76a9b5dc6e2b3236eb054",
+          "preserved_blob": "4abf21f7466ce190563477ed06a2ca24fc4f939e",
+          "byte_identical": true
+        },
+        {
+          "path": "META/free-scalar-locality-neighborhood-2026-10-26/setup.json",
+          "sha256": "c55b2a39de6961e5029612cb7d330d815359b6e7e48e71cc082c9bd20b1b8541",
+          "preserved_blob": "8ae5dfbe4b4345ca2d460391e7b6f769f7529ea0",
+          "byte_identical": true
+        }
+      ],
+      "preservation": {
+        "branch": "claude/free-scalar-locality-neighborhood-2026-10-26",
+        "commit": "485603b5e22b749c23ef3e6ccb41e4635ebe0710",
+        "parent": "efb399faa0f9f66f49db739c5f47f2b2afc8d175",
+        "worktree": "/home/mischa/projects/PhysProof-worktrees/claude-free-scalar-locality-neighborhood-2026-10-26",
+        "signature": "G"
+      },
+      "codex_worktree_left_untouched": true,
+      "intended_next_owner": "Claude Code worker (Opus 5.5), new task id claude-free-scalar-locality-neighborhood-2026-10-26, worktree /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-locality-neighborhood-2026-10-26"
+    }
+  ]
+}
