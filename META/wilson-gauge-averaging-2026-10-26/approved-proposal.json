@@ -1,0 +1,123 @@
+{
+  "at": "2026-10-26T22:59:24.494193+00:00",
+  "kind": "Read-only original-statement and next-scope audit; no new writing claim or proof source",
+  "fixed_submission": "bf6c021dd14de71fdeee775505fb11263f5a3c7c",
+  "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "inputs": [
+    {
+      "path": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "sha256": "9d89d80925d5c9c33bb6968683f52ec503308eabfd89d62c884449212dd99b30"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersClockPOVM.lean",
+      "sha256": "555bfa56264bc75ade86d3c7619cd4d61b1f80ad41b79d2a6c93545b2c1ba412"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean",
+      "sha256": "8e8634c7f3f36e750b7f8fd4db914db6aacf8b9ca474aa1a7f56973d059fd040"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
+      "sha256": "01cfca8e19a600edba6c876e1e528dc72ab85bec1fffcfae3076be0800bc9a9e"
+    },
+    {
+      "path": "PhysProof/Targets/PregeometryTarget.lean",
+      "sha256": "d2edc64d6ad26d379cb74b778ed14c83ffab36673c95f1e13dc317598de60c11"
+    },
+    {
+      "path": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "sha256": "e9f135c890eea06a29f54412ef212a0381cae9ad833daa6f158d245d80531c75"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOpenPathSelection.lean",
+      "sha256": "8f410220032795bf866c818e2211f51d6b2caccb4bf02fc05dd501aa6e269388"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGaugeMeasure.lean",
+      "sha256": "779ba55730ab4b4378c412c21273d2d154c9b39e4cc6ee7a7e0269b3065c985f"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusGauge.lean",
+      "sha256": "f3dee22c29b091872097bf027ef84797457431672c4d3e9a474912996649ab85"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonConfiguration.lean",
+      "sha256": "0f760c2394e1d0be8267b74fcdc7cb4b61cf4120d989c56d4275d638cd26280a"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean",
+      "sha256": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Integral.lean",
+      "sha256": "8bac6b63be4cb30003383b0f96be5ccd55347b325076a47b7f3e1401ac5b6e8f"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+      "sha256": "6a52999baddf905bf669f754fcef9c037518cb0d7e79f3d7f9cf80a9e45c93b9"
+    }
+  ],
+  "page_wootters": {
+    "original": "Nullary opaque PageWoottersMechanismHolds and placeholder at WheelerDeWitt.lean238\u2013252. No Hamiltonian/Hilbert/clock/premise fields.",
+    "consumers": "No external typed application/binder found. MathLibDebt only names axiom in a string; PregeometryTarget imports/narrates WDW but actual target fields do not reference this atom.",
+    "history": "Helper read-only git/attempt audit: introduced ffcc86f6fdd5e7e819292432e5a9479833542c72 in s244 replacing True; sorry-db zero attempts/emptyhistory.",
+    "earned": "The displayed conditional-vector formula and Schrodinger derivative for arbitrary finite rectangular dimensions, with actual constraint, conjugate bra, probability mass and positive normalization.",
+    "specification_decision": "A public finite-Hamiltonian statement is scientifically meaningful and faithfully captures that finite mechanism, but replacing the old broad nullary atom is a reviewed scope/specification migration, not logical equivalence to an opaque proposition. Do not label this a cosmological or arbitrary-Hilbert theorem.",
+    "missing": [
+      "Actual relation to WheelerDeWittEquation minisuperspace ODE/square-integrability structure, nonzero state and tensor decomposition.",
+      "Unbounded self-adjoint Hamiltonian/domain and generalized physical-state treatment for ideal continuous clocks.",
+      "Complete covariant clock measurement/resolution of identity; current ClockPOVM has two outcomes at each externally fixed setting, not outcomes over all real times.",
+      "Arbitrary given Hamiltonians need not admit nonzero zero-energy entangled state; present theorem does not assume this always exists.",
+      "Not every stationary constrained state gives changing observables; product controls show the boundary."
+    ],
+    "bounded_hilbert_generalization": "Would generalize exponential intertwining but does not solve unbounded minisuperspace operator or complete ideal-clock gap; not recommended merely as another wrapper for retirement.",
+    "possible_constructive_finite_followup": "For every finite nonempty system, Hermitian HS and normalized psi, explicitly construct HC=-HS.transpose, normalized maximally entangled amplitude identity/sqrt(card S), and c0=star psi. Then clock mass=1/card S>0 and normalized conditioning equals Us(t)psi. This earns universal finite realization without assuming a joint constrained witness, but still not complete continuum clock. Not claimed or authorized here."
+  },
+  "primary_scope_sources": [
+    {
+      "url": "https://arxiv.org/html/1504.04215v3",
+      "title": "Giovannetti, Lloyd, Maccone, Quantum Time",
+      "read": "Section I equations1\u201314: particle-on-line clock, generalized physical vectors, time/energy resolutions and conditional Schrodinger equation. This establishes a real ideal-clock gap beyond finite matrices."
+    },
+    {
+      "url": "https://arxiv.org/html/1610.04773v2",
+      "title": "Marletto, Vedral, Evolution without evolution, and without ambiguities",
+      "read": "Section2: stationary noninteracting system, good clock/distinguishability, ideal continuous conjugate observable; finite approximations mentioned but paper exposition confines to ideal case."
+    }
+  ],
+  "preferred_next_proposal": {
+    "task": "wilson-gauge-averaging-2026-10-26",
+    "paths": [
+      "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+      "META/wilson-gauge-averaging-2026-10-26"
+    ],
+    "base_policy": "Fresh fetched origin/main at authorization; pinned existing gauge sources read-only.",
+    "original_boundary": "SymmetryBreaking.lean673\u2013690 prose says every gauge-noninvariant observable has mean0; actual WilsonOpenPathSelection already refutes this with1+openPathTrace mean1. Opaque atom itself cannot be formally refuted or proved by that counterexample. Correct sector is zero orbit average, or no invariant component.",
+    "definition": "P F U = integral_g F(siteGauge g U) under actual normalized product SU(N) Haar on all lattice sites; F is continuous real-valued on actual finite Wilson configuration space.",
+    "assumptions": "Natural N,d,L with NeZero L; real beta; actual compact SU(N) finite product, actual normalized full-torus Wilson law. Continuous F earns boundedness and all relevant integrability. No invariance/zero-expectation conclusion is taken as a new model field.",
+    "endpoints": [
+      "Earn joint continuity/integrability of (g,U)\u21a6F(siteGauge g U).",
+      "P F is continuous and gauge invariant; P(P F)=P F by actual Haar normalization and action composition.",
+      "Integral(P F) dWilson=Integral F dWilson by proved finite-volume gauge invariance and justified Fubini.",
+      "Every actual fluctuation F-P F has zero mean; P F=0 sector therefore has zero expectation. This is different from mere noninvariance.",
+      "Earn pointwise P(openPathTrace)=0 from actual one-endpoint center action for distinct endpoints, with positive original variance; P(1+openPathTrace)=1 while that affine observable remains noninvariant."
+    ],
+    "apis": [
+      "WilsonConfiguration.configMeasure N (Site d L), suHaar_isProbability",
+      "WilsonTorusGauge.siteGauge_mul and coordinate continuity",
+      "WilsonTorusGaugeMeasure.suHaar_right_invariant, measurePreserving_siteGauge_wilsonGibbs, integral_siteGauge",
+      "MeasureTheory.integral_mul_right_eq_self; integral_eq_zero_of_mul_left_eq_neg; measurePreserving_pi",
+      "MeasureTheory.integral_integral_swap with earned product integrability",
+      "MeasureTheory.continuous_parametric_integral_of_continuous"
+    ],
+    "why_new": "Existing source proves fixed-gauge law invariance and SU2 center-charged open-path selection, not a full orbit-average projection for every continuous observable. No gaugeAverage/Reynolds source construction found.",
+    "controls": [
+      "Actual side4 four-dimensional backtracking open path has P F=0 and positive variance.",
+      "Affine1+F remains noninvariant but P(1+F)=1 and Wilson mean1.",
+      "Gauge-invariant closed/empty loop is fixed by P; no false universal vanishing.",
+      "All real beta allowed on finite compact probability law; no strong-coupling or absent-edge premise."
+    ],
+    "remaining": "Finite-volume compact-gauge averaging is not a thermodynamic-limit no-spontaneous-symmetry-breaking theorem, gauge fixing, continuum construction, or equivalence with opaque ElitzurTheoremHolds. Any original replacement requires reviewed specification correction.",
+    "ownership": "At inspected registry, new leaf unclaimed. Existing WilsonTorusGauge/WilsonTorusGaugeMeasure and many constructive inputs have foreign Lean436 migration claims; only read their pinned content, no source edits."
+  }
+}
