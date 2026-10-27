@@ -1,0 +1,81 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 1,
+    "raw_sha256": "b374a1b83f0f8afa25392a36f5e930cf1d401e4dc12a39df8d3edbb36ce3d0b3",
+    "warnings": [],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:162:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:162:30: `fun_prop` was unable to prove `Measurable ?m.148`",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 2,
+    "exit_code": 1,
+    "raw_sha256": "8c36b3affc89a0f2847b6f200cdf603f439aa9eeb3a581b675850110c52867df",
+    "warnings": [],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:164:26: Unknown constant `MeasureTheory.Measure.map_add_left_eq_self`",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 3,
+    "exit_code": 1,
+    "raw_sha256": "372260a158f32378f3615dda954f649692a0c3a8f565d054c95b348c674ef600",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:162:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:199:34: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:199:62: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:214:34: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:214:62: This simp argument is unused:"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:197:82: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:212:65: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:270:6: Failed to rewrite using equation theorems for `causalFraction`",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 4,
+    "exit_code": 1,
+    "raw_sha256": "4f9212ca6126c7adba30feabf5060f12556dc0d8af821b450f2dec743d443be6",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:200:73: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:215:73: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:283:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:200:34: Unknown constant `Prod.fst_map`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:200:47: Unknown constant `Prod.snd_map`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:198:82: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:215:34: Unknown constant `Prod.fst_map`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:215:47: Unknown constant `Prod.snd_map`",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean:213:65: unsolved goals",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 5,
+    "exit_code": 0,
+    "raw_sha256": "12d5c93087653b562c401c440134b8b30b917f188bfbc2b3d95dd9810933b683",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  }
+]
