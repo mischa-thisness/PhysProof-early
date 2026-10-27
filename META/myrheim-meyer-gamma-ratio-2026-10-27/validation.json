@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "task": "myrheim-meyer-gamma-ratio-2026-10-27",
+  "author": "Codex Myrheim Meyer Gamma ratio worker",
+  "session": null,
+  "base_commit": "3656a7786020c69f3e13bb7e3d48f218e6e70ec4",
+  "branch": "codex/myrheim-meyer-gamma-ratio-2026-10-27",
+  "recorded_at": "2026-10-27T22:51:32.969438+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+  "source_sha256": "13528d501d7111c1661c972ec2b4b6f784447c1c8858be67282fcc587b8a2bb7",
+  "source_lines": 294,
+  "config_sha256": {
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+  },
+  "manual_sha256": {
+    "AGENTS.md": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06",
+    "DIRECTIVES.md": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363",
+    "AUTONOMY.md": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+    "docs/SESSION-CONTINUITY.md": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+    "PROTOCOLS.md": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+    "docs/EFFORT-PROTOCOL.md": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+    "docs/GOTCHAS.md": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7",
+    "docs/AUDIT-PROTOCOL.md": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c",
+    "docs/WITNESS-DEPTH.md": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5",
+    "docs/COORDINATION.md": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184",
+    "docs/ARCHITECTURE.md": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0",
+    "docs/YANG-MILLS-CONSTRUCTION.md": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+  },
+  "dependency_pins": [
+    {
+      "name": "quantumInfo",
+      "head": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "manifest_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "status": ""
+    },
+    {
+      "name": "mathlib",
+      "head": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "manifest_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "status": ""
+    },
+    {
+      "name": "plausible",
+      "head": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "manifest_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "head": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "manifest_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "status": ""
+    },
+    {
+      "name": "importGraph",
+      "head": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "manifest_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "head": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "manifest_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "status": ""
+    },
+    {
+      "name": "aesop",
+      "head": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "manifest_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "status": ""
+    },
+    {
+      "name": "Qq",
+      "head": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "manifest_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "status": ""
+    },
+    {
+      "name": "batteries",
+      "head": "bf597c77bf9b8e66720d724928207f5911533113",
+      "manifest_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "status": ""
+    },
+    {
+      "name": "Cli",
+      "head": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "manifest_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "status": ""
+    }
+  ],
+  "input_sha256": {
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean": "83959379984246cc33bb6c3ebe1a00bc028db477ce8b8caefd972ec0b2b876ee",
+    "PhysProof/Validation/QuantumGravity/MyrheimMeyerHighDimTest.lean": "8bc0726ac6d10819e9eb66d05dd984331c0dd10ee378e42acaa351d70d8b92b0",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/UnitInterval.lean": "4e28a0b5c043c641855ad1e417e65859e2d934b1554d65e1c0a2d4fc77aceb12",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Map.lean": "948b3bb9dca5b02de5cead153508ac68f24bf6c67f962a406548841414487416",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean": "b67b9e4928958783e9c57c3d61c37ab106adc9f3395f99221fde6f1e7b457f0c",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean": "657056c8597b7cc5b251fd8e952f93cfc039e9daf50fc79737055e926c97c451",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Pi.lean": "fc458dc8dcc870458fbd4f6146cc3b4494cf08fdb9db78b657584c3eba894a9e",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Basic.lean": "f075726f5a8e8357b23cc95e0938ae9790a49801e6e6f48c9e9e9b6bcd606ec3",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e",
+    "PhysProof/Foundations/Pregeometry/PoissonCount.lean": "f074a66ee94e90419a4555162446e00b672ab600074351cd986c45014f58c71c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean": "6561dec4f2fe9050ffeb44c07c2a74d92706959b275b18a24c8eb08d833d5c16",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "0b50b384d6caf24eb6c5d76277e43794413ec5da9fa105ef11120ebd413173a6",
+    ".lake/packages/mathlib/Mathlib/Probability/ProductMeasure.lean": "5f90deb8a7679e5a5631f6dca5615ddefa80ae0776978b9ab1107f256a42d485",
+    ".lake/packages/mathlib/Mathlib/Probability/Independence/Basic.lean": "67f71d5c3d32371ad4822fc29f0db84bb0cffbbab24f82ae2f88702152ffe33b",
+    ".lake/packages/mathlib/Mathlib/Probability/Distributions/Poisson/Basic.lean": "5156e31584e22055ccca4e11023e18aa7abf8208776235854e3abfa955976660",
+    ".lake/packages/mathlib/Mathlib/Probability/ConditionalProbability.lean": "c3e6b20df733dd6e50267cd5c6b84ad0d0df362e2ea19de6e8efa9b2e18c90f3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Prod.lean": "36d26062c62d498d98cc6766fff0fc0b1e5d6b0269cd4064c44a146129d436d3",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Real.lean": "73d4563de66b47351874859ba7b693c9f8dc3d6f6e6d1007623ad2b02e291d75",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Dirac.lean": "01ebd0ae57e37a96a316ef76507bcc7b008834884a32dd12e23e2cfca1d8b92a",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Typeclasses/NoAtoms.lean": "00c911ddff66ff8cee84a136785326a441ad91e6f4f8373f000f5a931c05a5d9",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean": "ffb02bd9a0bc2ba657e874dadb7c52143b28f469de96663e02e80f711dbd3a44",
+    ".lake/packages/mathlib/Mathlib/Probability/Moments/Variance.lean": "920c022075149257307335beccbc8a62c7360fb3d9d73571b8240093dc2d72f0",
+    ".lake/packages/mathlib/Mathlib/Probability/Moments/Covariance.lean": "dec05ba2b2cc26c0079c12308c87b754f96806d111e595bd5490c206953f6d3a",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConvergenceInMeasure.lean": "e68fd1096341ee60352f196b9619badf7e8270ce6942570b249543c182cf466d",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSeminorm/Basic.lean": "e849c1fa8b9b499c93dada90025449c07d1b07126edd80f05f5c456b27ffc652",
+    ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean": "8e8cb48629c6f4d736b4949b09daa3d726a8a1ed9dcf6d76eb12beee3cb5cb26",
+    ".lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean": "c8b97e94fe5bc9fd2b613a7c976fbd13763d75676346efac6215ee36cf3ed587",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean": "115f4467241a4dd54a6b0fb5f464cd13f93dc4fa009f07c95dfdff4a426dc9a0",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean": "5333ddfca25cf8abfa2002cb743afb4436287109ae072604ce5b6c5bc1e96ceb",
+    ".lake/packages/mathlib/Mathlib/Topology/Instances/NNReal/Lemmas.lean": "3ac93c853330a7e2852eebb4f09955c9d6bf81cec69692b55c38cf0f4cc5179a",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Set.lean": "6a52999baddf905bf669f754fcef9c037518cb0d7e79f3d7f9cf80a9e45c93b9",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/Basic.lean": "fbcc6dcfd40cb62e9b071a75d42577e62c3bbe4f3d60a71579b14c0c3646ae9f",
+    ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean": "34bdbdb79e43624ab484bcf99165cf3e1922a761d9b42c71d4a6bc75ec0031a4",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean": "3a8f7a1ef031ede31cd581ef488c398ee6f73bf104f6fd39505eff6d642cc4ee",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Gamma/BohrMollerup.lean": "18edd4edf511bc0e01db416523948c2e1076ed0a55180612d9858ab214d6262a",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Gamma/Deriv.lean": "664415b3a7fb76eb30712b75b394499760784763d51db069d1ea62cbfa2b4c11",
+    ".lake/packages/mathlib/Mathlib/Analysis/Convex/Deriv.lean": "c0434c4df1a7e8cd3729d9ecbe599e2fffddb9ef9e9588f60459b58fc627a0f3",
+    ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean": "d8f87e3ffe1b75c9cce46e49a9eeafb488145727b11d73c182c2ddca611e8074",
+    ".lake/packages/mathlib/Mathlib/Topology/Order/IntermediateValue.lean": "cfa4c897696242691c5545e03d4b9794a1aa8e35c3e7abf9b36b30dfd666f260",
+    ".lake/packages/mathlib/Mathlib/Topology/MetricSpace/Pseudo/Lemmas.lean": "5b110f34ab30aecaf0045e26e327232da37ecd565e05f1a1f1f69a3e8e5625ff"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.trace": "73f706b3b869cb0134268f4248dd5b1667cab85a1c5a247beb1b6cf67fe64b48",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.olean": "c30d2317f44c25550cfbbb14cf43240c4788b304ce7a6041594de1479227b04f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.ilean": "b907d9c664ed74c7ab0b8e239192159e4fdde69cb4c9529f065e990555bc1f29",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.olean.hash": "16b9de2638f1116d94ee6d0ff10cf21361e8a22f98c94acc584d30873b4b8b15",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.ilean.hash": "d29abb9d7f9a0e650efe4487499501c1c95e579b60057a497f58ca12bca1cd19",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.setup.json": "acce6ed8095a86f9076483432042c927bde0b4b9131e34428391a488ce30a522",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.c": "03693a9bf554a9108bafc87ab5da7b758327d602976a8156bed01e4ebc569999",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.c.hash": "be17fecb46588387ebf2a2f0163da164b07b008c704a577ea9b4e583c57adddc",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.trace": "9622d3155de235dcc05d01777caf00819e5ba75e4a79c8ad0f52f4c297905e99",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.olean": "fbb92e4c2441144f3ca655ba4437c891ed347e7dcc38bcab67a4d27795812e01",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.ilean": "598b11af428e3509d4543d657a75fa8b85dc7f789cec963e2f12e6fc7cd665cc",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.olean.hash": "1c6aafa58600ffa6c0dead3a9ae7fcc42cca02149ba09c7fa5b4828e57538a74",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.ilean.hash": "557e8d77b0eceaefe98e4bfdb5727b94bee705332bdb7c3b19959c5d52d5071b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.setup.json": "8deb865ae3a20038d80249d67ed6742f423087613dbf0b51891dc0749bdec858",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.c": "7cd2a9a9f2520f2507a0f3c2bf7cb2997896252f7948309b196392e35c643add",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.c.hash": "d5dd1d8aa0d3fe28e9c23f5b4b5d1d766f1a2595e223cd109dfd8159df1800e8",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.trace": "59acd155d390f15a3ed7af02091d3dad618e6b297055ef8a95b24c9916cd8271",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.olean": "5b4dd47d79a81c33e4135170d5232123641e09a4923c34f075507004c02f1db7",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.ilean": "ef8878c0e47e9bc2d7b15c993c6d89b59fe29cb72cd080851f864afff4d5342e",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.olean.hash": "a3c1223eb4f65231bfd63886ef2d07307e805593bcd1171a0b68ba85498c2cbd",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.ilean.hash": "d7f72786cf1d45f483fa0f9847ebb14030d7b8523ab81ec6748429c492725be1",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.setup.json": "56e62e98da6ca318a2c5974078eb9e7163e39d6e6142f29486c17837001b65cc",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.c": "3bfe71699fb1d7617e6fe6ccb7be07aaf80df8305d4243d97ab9328aca369d70",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.c.hash": "1028a29c1922b7130c4aff45ea576e374b6effa9e09c88208221de5c4bb1b2dd",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.trace": "9cbd5824f30ce3d78c58d9134a0139bfce63e1a3b03cdd4e94a965562a29b32f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.olean": "9daf784f932b0fd718a248aa8b05db47ef0029dfe3f9ca9c9f566091290b36c2",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.ilean": "ad44b8e335f7ba3383edd642300585aff7e6d4c41abda7df04adaff657e82949",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.olean.hash": "04c8f33ca45d18c3ff18bc5426fc56bb31136aec3abfac24783260ad12bad0dd",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.ilean.hash": "c83864900f976820cbfc672510b7f22fd77922b7aa3eb17ee28a24995dfb6e2b",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.setup.json": "d29c3d0d3b50297c8e3ba52a984b34e3e99866209ce1497e05aed05f8d49b71f",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.c": "131bad20d195229fddc8d8dd2c637cda7a62f26a6de29c40f244339327f9a202",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.c.hash": "3b6543148d523d5b8c43fb7389715080d478c86417815e0557a0d24231b93ffe",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.olean": "ed3d3c849556c6d1d7c71fbeefdca045aad18ee30e34cfb7b7b2e5d9654a3df3",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.ilean": "101b6f5042e6758d641e006c2c62827be70559c408f6d15990d42926629b8931",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.olean.hash": "9ee0606938d328657158e184c1097c2c9b93585051ec68db89c0f1c9af8d9e5f",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.ilean.hash": "d5554d4bc1b341f0bfce1633bba997b9a1a6d1c8425165339f3b5b3ac845e8a3",
+    ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.trace": "6996c0241574a6f9b5732b4fb974356ed3d0e6b88518bc7d14234aa1c484bb69",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.setup.json": "5caa595aa9902f491c35a2b2b68b9f06c8aa610bc52ade02a1a5190c7b643d02",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.c": "b1a5bc4b93c385a61fe2287d24dc6917ea4c7f7e693b192dad1f8c5d6aec9927",
+    ".lake/build/ir/PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.c.hash": "5880327d96dda09c01796c7d157a20f7a7d7985239ac48bccf0ebc63eb545cb7"
+  },
+  "builds": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio"
+      ],
+      "exit_code": 1,
+      "seconds": 10.325752258300781,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "source_sha256": "80bef29cb67b2dfa8b19e4e25dbdba21a8c10a6e4535c007c7b8b83a8001ba34",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-01.log",
+      "raw_sha256": "1c0d12f966ab65ba176c521fd2a0aa365de04b7708b4a25353b0dadcad15b875",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-01.lean"
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio"
+      ],
+      "exit_code": 0,
+      "seconds": 4.090786933898926,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "source_sha256": "b2774c6983aff3417251457af560c0d4d805e225969b234ac3418d08e241eb45",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-02.log",
+      "raw_sha256": "de21d75c873de20d266510788b24b8ac21eaba4dcf3679a6cadea91198e40a7b",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-02.lean"
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio"
+      ],
+      "exit_code": 1,
+      "seconds": 4.780290603637695,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "source_sha256": "cd3bc43d58d426443686523bc2ac460455d1e938a529eb57f4de13e1d677256f",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-03.log",
+      "raw_sha256": "cf4d150584c1956e5a8a532f611a88c6a58ca869c1ee145d215e5a75325fd627",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-03.lean"
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio"
+      ],
+      "exit_code": 0,
+      "seconds": 4.652154445648193,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "source_sha256": "cb38d7442a741c8c908f68e50829910f0d9fa35113e1c37633454a735471e32c",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-04.log",
+      "raw_sha256": "c19d9f36621ce0be9fee1015f6828e8ceb903007fef987bc648484faafe560bb",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-04.lean"
+    },
+    {
+      "attempt": 5,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio"
+      ],
+      "exit_code": 0,
+      "seconds": 4.4172422885894775,
+      "source": "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+      "source_sha256": "13528d501d7111c1661c972ec2b4b6f784447c1c8858be67282fcc587b8a2bb7",
+      "raw_log": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-05.log",
+      "raw_sha256": "300d28a1d59bfb2fc02e8db8bc9d8e1e347bd25ae8598f752f80597216801b3f",
+      "cache": "private reflink seed; reviewed predecessor source; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-gamma-ratio-2026-10-27/build-05.lean"
+    }
+  ],
+  "guards": [
+    "ratio",
+    "gammaLog",
+    "gammaLog_differentiable",
+    "gammaLog_recurrence",
+    "gammaLog_deriv_recurrence",
+    "gammaLog_deriv_monotone",
+    "logRatio",
+    "logSlope",
+    "logRatio_hasDeriv",
+    "logSlope_le",
+    "ratio_pos",
+    "ratio_eq_exp_logRatio",
+    "ratio_hasDeriv",
+    "ratio_deriv_le",
+    "ratio_strictAnti",
+    "ratio_two",
+    "ratio_four",
+    "dimension_mul_ratio_antitone",
+    "ratio_le_reciprocal",
+    "ratio_tendsto_zero",
+    "existsUnique_dimension",
+    "ratio_four_ne_one_sixtieth",
+    "ratio_image",
+    "ae_normalized_count_tendsto_ratio_two",
+    "ratio_eq_quarter_iff",
+    "ratio_eq_twentieth_iff"
+  ],
+  "printed_axioms": {
+    "gammaLog_deriv_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "logSlope_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ratio_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ratio_le_reciprocal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ratio_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "existsUnique_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ratio_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ae_normalized_count_tendsto_ratio_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ratio_eq_twentieth_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ratio_four_ne_one_sixtieth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "initial_count": 2665,
+    "unchanged_count": 2665,
+    "unchanged_all_match_initial_and_exact_base": true
+  },
+  "diagnostics": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "raw_sha256": "1c0d12f966ab65ba176c521fd2a0aa365de04b7708b4a25353b0dadcad15b875",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:73:15: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:73:33: This simp argument is unused:",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:72:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:73:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:44:32: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:49:38: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:86:2: linarith failed to find a contradiction",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:111:30: Application type mismatch: The argument",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:116:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.logSlope_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:117:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.ratio_hasDeriv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 2,
+      "exit_code": 0,
+      "raw_sha256": "de21d75c873de20d266510788b24b8ac21eaba4dcf3679a6cadea91198e40a7b",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "raw_sha256": "cf4d150584c1956e5a8a532f611a88c6a58ca869c1ee145d215e5a75325fd627",
+      "warnings": [
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:129:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:181:64: missing space in the source"
+      ],
+      "errors": [
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:146:76: unsolved goals",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:167:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:178:24: `simp` made no progress",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:201:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.ratio_tendsto_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:202:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.existsUnique_dimension' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: Lean exited with code 1",
+        "error: build failed"
+      ],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 4,
+      "exit_code": 0,
+      "raw_sha256": "c19d9f36621ce0be9fee1015f6828e8ceb903007fef987bc648484faafe560bb",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    },
+    {
+      "attempt": 5,
+      "exit_code": 0,
+      "raw_sha256": "300d28a1d59bfb2fc02e8db8bc9d8e1e347bd25ae8598f752f80597216801b3f",
+      "warnings": [],
+      "errors": [],
+      "admission_diagnostic_count": 0,
+      "panic_count": 0
+    }
+  ],
+  "new_axioms": 0,
+  "old_axioms_removed": 0,
+  "evidence_sha256": {
+    "setup.json": "f013e97ce6af63c2b60ba63826971e834cdc89b855265a15654e8fe061cb3ee1",
+    "retention-manifest.json": "c420c583e02f95a44ce6b773acf1222efcc11794b39de32b46dddb62314b88b0",
+    "baseline.json.gz": "b5f78c2359788443c53a01819df04e0e8878366a88aeb0989f866453870ae9a6",
+    "preservation.json": "682a6d1fb7d4569927b83a70726a7642a313454306012bb2d96fe3c653fac493",
+    "manuals.json": "45645ef118da436fc8a57a2aca815d4e3bfea8a97ab9c4405353617f2cc0757a",
+    "primary-inputs.json": "ff22fcd192a8901f2926d9cb1aa0bdb3f152a0a77c2f0d76f86ad2f8e164da23",
+    "honesty.json": "7fa551db942f2842b0ca709511d6607bacf7c1a45703063dff31de9cf1dd3718",
+    "diagnostics.json": "0c71a77a790830e6e03d91a14a906f858e0ba8aad2be643611133cc23e4a61aa",
+    "outcome.json": "fc328a321e70bf38403ccbbdbcd653d2b99a094fc7b166ab4a5afcedbddfa2d9",
+    "report.md": "7e59709ee6c9abb891b643c0a7ed4fdfd0dcdf3377c5fbb802b0e1e9a22126c5",
+    "honesty-review.json": "3ab8acfec1fb21b5900338f9322f7884c9730a6509cc18e7ab6769be0c5b8bc3"
+  },
+  "limits": [
+    "Original opaque interfaces unchanged; no axiom retired.",
+    "The analytic Gamma formula is defined on real dimensions; only the proved2D normalized-count result is linked to actual sampling. No higher-dimensional geometric integral or sampling convergence is claimed.",
+    "Strict decrease and exact inverse range are on dimensions at least2. This does not prove a probabilistic inverse estimator consistent, nor equate the untouched rational validation formula with the Gamma expression.",
+    "Incremental targeted wrapper build only; no full build, external kernel, integration or publication."
+  ]
+}
