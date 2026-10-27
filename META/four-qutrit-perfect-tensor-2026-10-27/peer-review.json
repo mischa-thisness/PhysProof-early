@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root/triage_other, sole independent reviewer",
+  "recorded_at": "2026-10-27T23:33:15.622126+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "author_worktree": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27",
+  "base_commit": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+  "review_grade": "Full frozen source, load-bearing primary APIs, scientific scope and source-bound evidence review. No reviewer build or external-kernel replay.",
+  "frozen_bindings": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27/PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+      "sha256": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27/META/four-qutrit-perfect-tensor-2026-10-27/validation.json",
+      "sha256": "053844c4928c58eb2fa6ab67cf453615ef5bb382f6bc05d48cac8344ea94c425"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27/META/four-qutrit-perfect-tensor-2026-10-27/report.md",
+      "sha256": "9f0c943c331544dc4b1ce206f5e398a1537c83405a4ab2a3a73d31827c44646a"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27/META/four-qutrit-perfect-tensor-2026-10-27/outcome.json",
+      "sha256": "3d2f362268a12466cafcb280c45cb0b4e4df9644b0374672e8878a8fa22a67eb"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27/META/four-qutrit-perfect-tensor-2026-10-27/retention-manifest.json",
+      "sha256": "29a86532800d55057a97410626b7fb4e23306c23781c6129129da7861a070cf4"
+    }
+  ],
+  "mechanical_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/four-qutrit-evidence-verification.json",
+    "sha256": "ccc48137b03a4a17fb61a69655b4032041b2ae1bbea55e91494bb793952998d4",
+    "script": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/verify-four-qutrit.py",
+    "script_sha256": "4c65ac36d6e43577235f2c36a08ff11b1e9a3d642c863c7906ca26def81f4c84",
+    "result": {
+      "result": "PASS",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/four-qutrit-perfect-tensor-2026-10-27",
+      "base": "71075c2de64a2f19572daa6a0bfb891a76cd7e59",
+      "source_sha256": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225",
+      "validation_sha256": "053844c4928c58eb2fa6ab67cf453615ef5bb382f6bc05d48cac8344ea94c425",
+      "counts": {
+        "config_sha256": 4,
+        "manual_sha256": 12,
+        "input_sha256": 20,
+        "compiler_artifact_sha256": 56,
+        "evidence": 11,
+        "baseline_exact_git_and_current": 2660,
+        "retained_roundtrips": 15,
+        "clean_pins": 10,
+        "terminal_attempts": 5,
+        "inherited_warnings": 86,
+        "inherited_admission_diagnostics": 19,
+        "inherited_cached_panic_lines": 5,
+        "guards": 34,
+        "printed_standard_closures": 9,
+        "scan_entries": 11
+      },
+      "final_raw_sha256": "bd8ff6f902553e3f2e384a56234084b4859022ef87ef28f31a61752b4a2302d0",
+      "artifact_boundaries": "Read-only existing exact artifacts and logs, no rebuild or external kernel replay."
+    }
+  },
+  "mathematics": [
+    "Read all 269 frozen source lines. Qutrit is genuinely ZMod 3; Pair and Quad give the actual 9 and 81 dimensional bases. permutationKet earns unit norm from finite squared complex norms, with exactly nine coefficients of magnitude 1/3.",
+    "state_amplitude identifies the actual ket support with (a,b,a+b,a+2b). The abCD, acBD and adBC bijections are kernel-decided finite equivalences, not assumed maximal-entanglement properties.",
+    "Checked wire direction carefully: crossCut maps AC|BD coordinates into AB|CD, and lastCut maps AD|BC coordinates into AB|CD. The latter has the distinct stated inverse. cut_support earns equality of supports for the same original tensor; cut_state transports its actual pure density by MState.relabel.",
+    "Both actual partial traces of every permutation ket are uniform: direct amplitude-product summation and inverse-equivalence change of variables prove diagonal 1/9 and zero off-diagonal entries. Three balanced cuts and both sides cover AB, CD, AC, BD, AD, BC.",
+    "uniform_pair_marginals computes actual partial traces of I9/9; all_single_marginals therefore covers A, B, C and D, each I3/3. There is no count-only or defined-entropy substitute.",
+    "uniform_entropy uses the actual von Neumann spectral entropy, the proved diagonal classical-state entropy identity and Shannon uniform entropy. Balanced entropies are 2 log 3, single entropies log 3, and the global pure-state entropy is zero, with natural logarithms.",
+    "scaledFlattening is the actual regrouped original amplitude multiplied by 3, not an unrelated unitary witness. Its permutation entries and product with the conjugate transpose prove Matrix.unitaryGroup membership. Mathlib mem_unitaryGroup_iff legitimately recovers both inverse identities for the square matrices.",
+    "Product negative control is an actual normalized basis-product density. Its pair marginal has the (00,00) entry 1, contradicting uniform 1/9; actual entropy is zero while 2 log 3 is positive. Allowed and forbidden codeword controls inspect genuine amplitudes."
+  ],
+  "load_bearing_apis_read": [
+    "QuantumInfo/Finite/Braket.lean: Ket normalized squared-norm structure, basis and product conventions.",
+    "QuantumInfo/Finite/MState.lean: pure outer-product positivity and trace, pure_apply, pure_prod_pure, uniform, traceLeft/traceRight, traceRight_prod_eq, relabel and relabel_m.",
+    "QuantumInfo/ForMathlib/Matrix.lean and HermitianMat/Trace.lean: actual partial-trace summation and Hermitian lifts.",
+    "QuantumInfo/Finite/Entropy/VonNeumann.lean: Sᵥₙ spectral definition and Sᵥₙ_of_pure_zero.",
+    "QuantumInfo/Finite/Entanglement.lean: Sᵥₙ_ofClassical through proved continuous-functional-calculus diagonal trace.",
+    "ClassicalInfo/Entropy.lean: Hₛ_uniform and natural-log convention.",
+    "Mathlib/LinearAlgebra/UnitaryGroup.lean: mem_unitaryGroup_iff and the square-matrix inverse equivalence.",
+    "PhysProof/Util/AssertPureKernel.lean: transitive collectAxioms rejects every axiom except propext, Classical.choice and Quot.sound.",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean: existing IsPerfectHaPPY opaque universal placeholder and network interfaces remain unchanged."
+  ],
+  "primary_literature": [
+    {
+      "url": "https://arxiv.org/html/1506.08857v1",
+      "section": "III.2, equation 11",
+      "assessment": "The formal state matches the explicit modular nine-term four-qutrit construction and its maximally mixed two-site marginals."
+    },
+    {
+      "url": "https://arxiv.org/html/1503.06237v2",
+      "section": "2, Definition 2 and following explanation",
+      "assessment": "Perfect tensors are proportional to isometries across every cut with the smaller side as input. Balanced unitarity is sufficient mathematically; finite network contractions are a separate construction."
+    }
+  ],
+  "scope_limits": [
+    "No original opaque predicate, theorem signature or axiom is modified or retired. This is one explicit AME(4,3) tensor, not a universal all-parameter HaPPY result, hyperbolic tiling, boundary contraction, six-qubit identification or Ryu-Takayanagi theorem.",
+    "The Lean API enumerates the three balanced cuts and all four one-site marginals; it does not export an arbitrary-Finset marginal equivalence or a separate 1|3 isometry. A normalized 1|3 flattening would require sqrt(3), whereas the proved balanced flattenings require 3.",
+    "The finite bijection/support calculations use ordinary kernel decide; no native_decide, unsafe proof escape, new axiom or proof-budget change appears in the leaf.",
+    "The 11 scoped scanners report no findings. Missing external anchors in the one-file scanner are scope limitations, not evidence about unrelated project modules; conjunction independence is not inferred from scanner silence.",
+    "All 34 named exports pass strict guards and nine named endpoints print only standard axioms. This does not make the full imported QuantumInfo environment admission-free.",
+    "The final raw log contains 86 inherited warning lines, 19 unchanged admission diagnostics, and five cached CPTP PANIC-at lines. The original cached CPTP trace message was independently matched byte-for-byte in the final raw log; the new leaf build has no warnings, errors, admissions or panic diagnostics.",
+    "Targeted incremental wrapper evidence uses a private cache and author affinity 16,17. Selected source/artifact hashes are not a complete transitive artifact replay. No reviewer compilation, cache-free native compiler replay, full build, external-kernel acceptance, integration or publication is claimed."
+  ],
+  "evidence_assessment": {
+    "all_preexisting_files_match_exact_base_and_current": 2660,
+    "configs": 4,
+    "selected_inputs": 20,
+    "compiler_artifacts": 56,
+    "evidence_files": 11,
+    "routed_manual_hashes": 12,
+    "clean_manifest_pins": 10,
+    "attempts": 5,
+    "failed_attempts": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "successful_attempts": [
+      5
+    ],
+    "retained_gzip_roundtrips": 15,
+    "guards_cover_all_named_declarations": 34,
+    "complete_standard_only_prints": 9,
+    "scans": 11,
+    "final_reported_jobs": 8316,
+    "final_seconds": 6.528514623641968,
+    "final_raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/four-qutrit-perfect-tensor-2026-10-27/build-05.log",
+    "final_raw_sha256": "bd8ff6f902553e3f2e384a56234084b4859022ef87ef28f31a61752b4a2302d0",
+    "final_exit_code": 0,
+    "author_worktree_untouched": true
+  },
+  "review_conclusion": "PASS with no requested edits. The source proves the stated nondegenerate four-qutrit construction and its actual reductions, entropies and scaled balanced unitaries; the frozen evidence and diagnostic boundaries accurately support that scope."
+}
