@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "author": "Codex GPT-6 analytic proof worker /root/physics_analytic",
+  "session_id": null,
+  "task": "free-scalar-uniform-covariance-transfer-2026-10-27",
+  "base_commit": "00363bf7dd8a9fdbd14a736a9854d5cda8b35f15",
+  "dependency": "Exact independently reviewed, signed and submitted norm-controlled construction00363bf7dd8a9fdbd14a736a9854d5cda8b35f15, explicitly authorized as a dependent predecessor.",
+  "branch": "codex/free-scalar-uniform-covariance-transfer-2026-10-27",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-uniform-covariance-transfer-2026-10-27",
+  "sources": {
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": {
+      "sha256": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+      "lines": 296
+    }
+  },
+  "build": {
+    "cpu_affinity": [
+      22,
+      23
+    ],
+    "attempt": "08",
+    "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+    "started_at": "2026-10-27T22:31:26.610540+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 7.905963358000008,
+    "source_sha256": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+    "log_sha256": "4654ac0385471f20fd05ded0d1eaa22a11b7d80d1459059f2037167822b1aedd",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer"
+    ],
+    "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-08.log",
+    "tracked_log": "META/free-scalar-uniform-covariance-transfer-2026-10-27/build-final.log",
+    "reported_jobs": 8387,
+    "source_snapshot_unchanged": true,
+    "compilation": "The owned leaf compiled at the final source text in attempt08 and are source-bound to the final wrapper result. Exact reviewed predecessor artifacts reused incrementally.",
+    "resource_limits": "Inherited actual CPU affinity 22-23 throughout. LEAN_NUM_THREADS=2 is an environment setting, not proof of a thread count. Affinity is a CPU cap, not an exclusive reservation. All failed/successful diagnostics and their complete source snapshots and terminal receipts are retained."
+  },
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex GPT-6 analytic proof worker",
+    "PHYSPROOF_SESSION_ID": null,
+    "PHYSPROOF_INVESTIGATION_ID": "free-scalar-uniform-covariance-transfer-2026-10-27",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_QUIET": "1"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "mathlib_commit": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+  "input_sha256": {
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean": "26fd71b544df215afa49cf516f58ea7bbd991d58e3fcaece9085084083d23fe6",
+    "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean": "e5ba4e4f25e3772dcc642e424f43739c2bf868a2f84ebff73fec716307e2a39c",
+    "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean": "5b6cb514c4e7ac5efc195eaeec166698a6ede4d42aaee1513987fc47c18f509a",
+    "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean": "077e185f06fdf5c83a4ff55da1054a7c0f39bf58f1e574452fc09fc1276234d0",
+    "PhysProof/Analysis/Distribution/SchwartzSpace.lean": "58f526ae8830c97da0082ee29690b865c8b0613c3822ec4b0fc76785ec4bd14c",
+    "PhysProof/Analysis/Distribution/TemperedDistribution.lean": "0ccab33c374f4ce2ba8c6aa1b8d9c365a8ade87287ac8f80974d0f51fae761b8",
+    "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean": "3141188fc9ae6e34ff3f6d3ddb47e190bd120964da6fbc9a7b52aacf793f3e6d",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean": "02533f0e66a13d61bbdf9f87b2a981e2640e8dde50307e8b08be5402a7b7ee01",
+    "PhysProof/Analysis/MargolusLevitinBound.lean": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+    "PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean": "33b0710b94fe09c869c96fbf70debcaeaa1ba27fdbe2c3916be892d0e73ccb08",
+    "PhysProof/Analysis/SpectralTheory/BorelPVM4SubspaceInvariance.lean": "0f73f52eb2148b766d4f1c822898774b036562751f1b86389fd53836a7b3187d",
+    "PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean": "aefd4a83b55b40be98461d83429a141fbf1b4db04059e8ef9c865ce3d629f7c3",
+    "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean": "becaee6be270b9c962c3e0cd120837e537dc04f5aefc03473322773f106f5de2",
+    "PhysProof/Analysis/SpectralTheory/BoundedBorelIntegration.lean": "09b3bd420ee66fa6fffd93cc9da2105103a225914d694ce7e4a3ac83f90b48fe",
+    "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelCalculus.lean": "8b3378827f4b7fc3d05959c4d71b7768c4e0fd0523cee18401c8809061c38708",
+    "PhysProof/Analysis/SpectralTheory/DirectSumBorelPVM.lean": "c85072b9ae56696f7389c151eb0e0b8eaca493f193118ad9060584c33faa1938",
+    "PhysProof/Analysis/SpectralTheory/PVMBridge.lean": "1433ce09c119de856a77aad4c19bea820c4d96e638140fffbd6240f377db7732",
+    "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean": "de994515d5c8028981f255aad4faab785ade24d454fcde8cfb7da01de8ddb2f8",
+    "PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean": "56442933dbd662e6db326f29342f8fa04064b331d8a1df1427c89d6b7dd77bd2",
+    "PhysProof/Analysis/UnboundedOperator/Adjoint.lean": "6d7fa9fb669d833a4bf84e1094db69fe6f9738ed4cf4aa432abc85c18dcf65e7",
+    "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": "d53541f2e51df5b11914532012ccd37d9ea2184dcfc3e1b17f641541dbee6aed",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean": "9cc307e63a988c7e4ee30ec213eb245dcb9b0e2ad1ef5963cf35a6c466476f29",
+    "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean": "2a82e5b0aa04a238be9252389205c5d1e58287009dfd28dc607be124d241948c",
+    "PhysProof/Analysis/UnboundedOperator/Basic.lean": "b99bfed7b5d5c56e1a4a4e0b0f2ca273611e5a4b93cc412cda5cda5ad4c78ea9",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean": "ffc6151079c2ca7c8412008f82323a754af896d50f6315d64ae8a6a63677ffe2",
+    "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean": "e255274045b97959534045075ec7c0cba2baecbf8763fd2c49388a0f2070003c",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean": "ca1a9b7ff58b6fb42db12405dd24e29f7bd1a817a120a3e513bad39f671d100b",
+    "PhysProof/Analysis/UnboundedOperator/BorelPVMInvariantSubspace.lean": "06221fd56e8cda0f2a02ea2bead142d58aa0b438d29e18dd094ace9b7602af72",
+    "PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean": "c51b03e902953fb251a4cb442f9a6942efd91e04001296dc347dd13fba2cdb41",
+    "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean": "8e6efab6a7f8a6b4311be3c7fce57678b43a3b33174e5bf0b007a47ab1641333",
+    "PhysProof/Analysis/UnboundedOperator/Closure.lean": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+    "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean": "e3a3de1f09a50636de1abfcd57ea848309e02e4e0cd2ad6959afce2410b40b28",
+    "PhysProof/Analysis/UnboundedOperator/CyclicCovariance.lean": "3518e661111fd7a7e09db0a60debbdd24420bcfbdb44be03e9a57f8b5a982025",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean": "55cb23751e93036c12c380f2d620f8e39f3d858f5b22bdb5249f27cd252b671a",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalFunctionalCalculus.lean": "d2b958022393c78735e74c3cf525a33bb99ec2b1c247111336c01a98e0c17b08",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean": "b59b9f570cb3cc5c8cc57eef6ac12809f7f3957b7af1ba4bf81687fbe00544af",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean": "714918233f07de5ff672062e322bd6d4b803d85f227529f44d5ce4e47f1ebaf7",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean": "d93e3b814333fb9c4674c30508118f98dbb8ba60fafe5cbaefb3c08078ec2171",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean": "14dce26d8f54502969bbbd1f0fbb930e0b60834864ecb132c5d9493c23d29b0d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean": "3774212232020d2d7bcab88db438acab36885aac51cc86433dec01e0d2f3217d",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean": "35cb899c460a0f709e3e2ce77cfda441447be0a4396433ca21528011ca35a417",
+    "PhysProof/Analysis/UnboundedOperator/DiagonalSpectrumOnHilbertBasis.lean": "f470582c570589f2f5a47ad8211334de32663d62bb1b5eb2815b0373c31e7892",
+    "PhysProof/Analysis/UnboundedOperator/MeasurableMapPVMOnL2.lean": "4417c7fd806cf11a696e68cb035ea0a691c868a6966e6a526985a0e20cf1d506",
+    "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean": "3dcc826795e3a5ffa7f1b260353a4a53690051e0f1e5b3355c4455657b070839",
+    "PhysProof/Analysis/UnboundedOperator/PVMMeasureIntegration.lean": "487d553ec4d445776fe73fd29347c9201999a823f61988ba48a00ca34f18b7d6",
+    "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+    "PhysProof/Analysis/UnboundedOperator/Semigroup.lean": "47fff8a9960e3437ddc393e0831a47d8bb71c24ceda6ad905b2cb94cefcb5e97",
+    "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean": "ffce8f2422325c825ea673eda07584383d786f5bfcc7974120f37e185156e188",
+    "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean": "01ba74aa3efb5908549709b044c53e6591ed34e9d427e9bdff90d3e7a4c04ed4",
+    "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": "c476a7a32300bb575cb409d375b0eb1b0ea9ae119e9b8d9913c588f302cd7e3d",
+    "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": "87f01d36235932e66c0567bdf8ae7c0e97c3094b373033a772292cf171aac65d",
+    "PhysProof/Analysis/UnboundedOperator/UnitaryBorelConjugation.lean": "38f8d4237aa751bd7f0e3bab33ee43dd57789175d2d4eb3f624357ca651c0ef6",
+    "PhysProof/Analysis/UnboundedOperator/WeightedPhaseWeakMixing.lean": "f8079162680a53f56ecf16806cb887f573e70ffb67bbed085d84eab22bad51e1",
+    "PhysProof/Axioms/MathLibDebt.lean": "b6be1206fd54a9e988e65d2ea4df9d5b50e37bd6386b03e0949d15ce2e6564eb",
+    "PhysProof/Foundations/Convention.lean": "85059f104a3432e928359d5aef2218a2b8c8ce0c5885e4a835d0742eb40e8efc",
+    "PhysProof/Foundations/PhysicalConstants.lean": "a3e5786505f92504b61913e7fefd2dd44f2c4c4bda9c043133c0993eb7de5ac2",
+    "PhysProof/Foundations/Units.lean": "98fa13e39e15d1f231f3805d86dd653530586469bbe95f69c3a3619b23d50bbc",
+    "PhysProof/Linter.lean": "5ff28896591a16c6267a9a3fba829f0b7f3e614f74dd2d2ffb03aa3ad9c78675",
+    "PhysProof/Mathlib/HilbertTensorProduct.lean": "8395ba05405062f8a7f22c231f01aca4389033310253fbc405fcc82114012e65",
+    "PhysProof/Mathlib/IteratedTensor.lean": "8b971b912e1c55af5da86449fe848c4a1dc9eb3605df4d3c3593dd4e899c440a",
+    "PhysProof/Mathlib/LpSeparable.lean": "c5546c8da903e15e6ec0588432ab9eb002e36d5165c5d2cf8a412827b04b53f7",
+    "PhysProof/Mathlib/PermanentPosSemidef.lean": "410ba0cb1adb2f1b7a17361bde33b8fc78631642d7cada6621d502ae76b2aea9",
+    "PhysProof/Mathlib/SymMapDescent.lean": "8590c7d359e460e614569cc94c7874993406b8add692746a5303772efc490abd",
+    "PhysProof/Mathlib/ULiftInnerProduct.lean": "6179984f2abf12100ba691153eb3cd47d2ae1429de3f99d6830dde28fec73fd0",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": "e6dafa5d47689985683c2588ee08752adc3eb0614dd0861e64d0268419db660c",
+    "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "9ca0bbc9a2a06e7dada81da1f6a598f3ae419d3f08aca8c08a5f1794a601f337",
+    "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean": "d5e3cf8d01549834e01d7704616714b06ad39f66d827940f780a2ab84de7475e",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "fb6137f654fd1d846db839e6589ea5349a724000c8cde150f28eda11c13164ec",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean": "f6ae0f325f4700a9144db7dc62fbd75ee7e5f284366fe7d62128c487271c4481",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean": "d51b043c1039aeebba97fc686192e1c78867d71f9f7e96229fcc606933e2032f",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean": "c0dfde9171f8b8e918585bf0f86cfecf35218cc1d68a6b6da2dc82470ed62165",
+    "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+    "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean": "96187f60e4168872807435043ea960c0419f3af49baacbda9967263e99663b45",
+    "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+    "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean": "88ecb81fc416d804d461a0b345573a3f4b458b3729d4f9da907f2a42f065e58a",
+    "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean": "4a545556fc5cde12b11f818a525d6065573ee8d6833347351805b2c0e5714cfe",
+    "PhysProof/Physics/QFT/FreeField/FockSpace.lean": "fbefb5c901ddad6e7ca9232a3e451a140fd2750d16f59ca5d3789724d79c51b1",
+    "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean": "16d7200aa2ae508570211910b9c8bfceaba82a212fed1478f0924c46bf38d012",
+    "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean": "b4ea0da0153e39179ac90e7164c5617c96208e76f2a8ffeffa5feeac6e4fe522",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean": "bad4ebbf5ad28e444365365b289e360f697e9c6107b1df82af72bfd5deefca75",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean": "fb4462fc0b6e5944e8111c5ecdc6aa8558b27766d19aa57570f6d83861eca9c4",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean": "3c219d0992e2c69689e20923f9f278e2ebb4d17a94fa928684893242a75e15a0",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean": "25de005c211962a64d77929ce47560c2ae8d7e0c37dcfee4cbe0e3efbbfc10ce",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean": "2c503589c5b97098c367ccc4019878c87ff91ddcce3bffcc38dda1ebbfe8198a",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean": "48299ddd08cfefccae2b429f2da40d1df76a195d495f1134823755ccd160190c",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean": "2985334e1602a92a2564f4bb5133d7c7e0387db2b281db16eb4e1f22873b21bb",
+    "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean": "6a490e51141125ed84af3531d21bb8b18851628c2a1c09b15e9780a5dfe2a6a8",
+    "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+    "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordan.lean": "a3699b1d9bc11b50a1ac8f4d31b2f7791f8cfe31343cde2223e1ec73581c81d5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean": "459e390c890c4abf179f2837f3c64cbc452f76f5f4d7cc7202274bb660f8d296",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean": "90f12f74861aed31b7638d9c928d2bddd8f8a6a514f2740bbd59ad3346b94173",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean": "2c8a9dd2eb989177ef2335fc90edc11e564dcbbd737421caaa1b957bdcd385c9",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean": "38a25bacdf56c777bce1803b6a2ef348a5c0b2f267fea7f8902c5ddd2817a387",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean": "02415a6985c143e92a93f09c3c8a7e2be382fe0279e6123c1e08e626045943b5",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean": "174689bb9499868e67b2251f2f965597cdf160e717fdca82b1f9cfa8d84606c7",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean": "533dd74f37a34b6f380dc8e037d0686ba48d021f36021e4fdb6d5660481c5953",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean": "b163194c43657459395c33ea28cd8ce65c0a61417b6c16f1a70fce88e270528d",
+    "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+    "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean": "26e63d8434d0feaf5a4cca5c62ac1f9c952e6f310f3e2c58bc316c1cf7bff4ce",
+    "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean": "82df7bbce1d725c580bcd6a54b1458d1399f0967db3038daeb0a4f3aade88f5a",
+    "PhysProof/Physics/QFT/FreeField/ScalarField.lean": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean": "b27e36ebbebdb3a61d3a0098468b5ac181e1984c775ae54bd51c9213f7e33406",
+    "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean": "09aa2f290138e23a4f78866a00498fd15c598cf821f079664ff0136b1723f281",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean": "6f292c4e357a42ac7293fd8ecf39ac8435e81a6aaa5795b44f2ef4846ab734b9",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean": "a1989d09b30830a6046dcc515886cd72a5a9e27108f2f26f8f662ee1750fdb97",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean": "cc0eefd6ab6881aeb94d3e9f2f6eac21c5f98eb1132b129a6e18fabaa15bb649",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean": "838a77319914800458918bb2388ffcedb6ee0fe66aa55ca0f08181ee71e2902f",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean": "44d80a981304b6c752ba3c6340601907a3b56f19a6c6952e4d8cce4747e55f5b",
+    "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+    "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean": "f399a5399e726e6baa360be37623def2727dd849538aae4b7f34ca95d08e757f",
+    "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean": "c0e26ab69f54e7a33628f26b35f029371df1608b7e99e10528f59df890e82761",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+    "PhysProof/Util/AssertNotAxiom.lean": "bf1493dc43c74bbfae359deabbc9d15a2aad9c50f2300c705db20e10e12e484a",
+    "PhysProof/Util/AssertPureKernel.lean": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Unitary/Span.lean": "b01b732202416bf0a44f625401d63ce7179733c5b3f1fdc86717a3a7d9571ebf",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Unitary/Connected.lean": "572bfefefa08ab5273e00480685f2044b56c7eae869b8b3f341ee57d5f1562e2",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Exponential.lean": "e4c4c555682db6af08e99833832f522cd581d61ac0aa67eb941eb7b4a816fbd7",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Basic.lean": "5b6e47505e9c64cc65fb95a273e353643af75e990967ae14fb8929e9949ecba2",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/Classes.lean": "adb65ab58ddf0e837cab29e5bc5f09ebd8198f82a40bede7d45158ec3746b37a",
+    ".lake/packages/mathlib/Mathlib/Analysis/CStarAlgebra/ContinuousLinearMap.lean": "2b2b035539f6bf80d208dcb0a1636f0f58362655b9018ef4b2d29c443c6b819f",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Algebra/Exponential.lean": "e38a114005b7d7538f9ed037ceae3010607ee882b17cb861f465b245b0297be5",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Group/Tannery.lean": "289eb41785938be3e2e7b5944dd0a0ab1ad1f924f12897fec84b54d5ea3b788e",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Basic.lean": "2d1eef097c8020b483e772e8665cd68c52f81cb6f0995e5e4140c1c940b48082",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Bilinear.lean": "e6ffd4ff8801a1ffe27100bd2eb24026609db57c4d264bb0b619539e494e7fdf",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Adjoint.lean": "08218f9c59623e93818c293000810a2d15a9b543340feaba3b1a58b4749831a6",
+    ".lake/packages/mathlib/Mathlib/Algebra/Star/Subalgebra.lean": "58ea80576fff5cf74278bdc21b958c5cac3254d63ae9b46fed83a83c61e9407a",
+    ".lake/packages/mathlib/Mathlib/LinearAlgebra/Complex/Module.lean": "ca73134270bfa2973baf2545708bcbd78f161f90ef49b8d36aec29f52d45edf7",
+    ".lake/packages/mathlib/Mathlib/Topology/ClusterPt.lean": "d74bce7fac3a0e1a719732ae4d8bc70aa0847ac8eaad8c4b60a86a19455afc19",
+    ".lake/packages/mathlib/Mathlib/Order/Filter/Finite.lean": "db4f87a43357228a56ed4f84d61687e3f8319478738580b334bdec516a129f0b",
+    ".lake/packages/mathlib/Mathlib/Topology/Bornology/Basic.lean": "197d804e2bef63a5972e185592002d2074c206fec5220699b9d8b8ba9a406c04",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/PiLp.lean": "56d013276e1231acd6bd29fb8eb5113690f47b413c0ec46cbf5c70dbdb886980",
+    ".lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/Basic.lean": "610f7383f9487ad6a68c0e27eeedc98236f5cb5cffed8bfbbf78cf2c43b521ca",
+    ".lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/Continuous.lean": "53269b5b57378d4fe7dd88091d4df115455663302af19b056b290a38dbc8ade5"
+  },
+  "compiler_artifact_sha256": {
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.olean": "4cf31dcfb347d8852510facab57403c8dfa401aea2f28d6e415282feffb6a9b0",
+    ".lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.ilean": "c2345846a74efe69e2e1d870ae05d65d20a0c398d6206c31d1accabed948c9ef",
+    ".lake/build/ir/PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.c": "690676cbcd587a0a85d841451702eae433994d0c9d5f2fa43f285a12dfb85901"
+  },
+  "pure_kernel_guards": {
+    "FreeScalarUniformCovarianceTransfer.lean": [
+      "vacuumCovariance",
+      "vacuumCovariance_eq_public",
+      "theoryOperator",
+      "theoryOperator_mem",
+      "theory_embed_norm",
+      "theory_covariance",
+      "vacuumCovariance_eq_inner_star",
+      "bounded_region_approximation",
+      "vacuum_approximation_sequence",
+      "vacuumCovariance_tendsto",
+      "BoundedCovarianceEstimate",
+      "uniform_covariance_of_bounded",
+      "public_uniform_covariance_of_bounded",
+      "hasMassGap_of_bounded_estimate",
+      "zero_covariance_control",
+      "identity_covariance_control",
+      "positive_variance_limit_control"
+    ]
+  },
+  "guard_count": 17,
+  "anonymous_local_instance_count": 0,
+  "printed_axiom_closures": {
+    "PhysProof.FreeScalarUniformCovarianceTransfer.bounded_region_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.vacuum_approximation_sequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.vacuumCovariance_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.uniform_covariance_of_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.theory_embed_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.public_uniform_covariance_of_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.hasMassGap_of_bounded_estimate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.FreeScalarUniformCovarianceTransfer.positive_variance_limit_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "preservation": {
+    "existing_tracked_lean_count": 2920,
+    "existing_PhysProof_lean_count": 1069,
+    "config_count": 4,
+    "changed": [],
+    "exact_base_git_blob_equality": true,
+    "baseline_path": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/baseline.json",
+    "baseline_sha256": "02376edb1a23b3234242f6abd6597f15d5f7f2f08a136531340cd9414b49ee8d",
+    "tracked_baseline_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/baseline.json.gz",
+    "tracked_baseline_gzip_sha256": "2efb3475e54be38a1346ea1cb1e35d1a23d4a105e7202044585746d5c3ca32e2"
+  },
+  "warnings": {
+    "own": [],
+    "inherited_count": 1056,
+    "inherited_sorry_warnings": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_headers": []
+  },
+  "session_record_check": {
+    "status": "not_applicable",
+    "explanation": "Explicitly unassigned investigation. No session number borrowed, session record check/emitter/global lifecycle invoked, or canonical continuity written."
+  },
+  "attempts": [
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "01",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:16:37.070515+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 40.77738828400015,
+      "source_sha256": "9b7d5ac7a90738e1a3927ceb1d42dfbaec31c19214cc34275de7d9432195bfb8",
+      "log_sha256": "f87357d20066f92527345882328d89dce26f86b6c0cd748b421d12007257ef8b",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-01.json",
+      "terminal_receipt_sha256": "e9a27079c6d3cc60a9907cbb7b6a8602dd6a027cd86a17b993655eb643144659",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-01.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-01.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-01-FreeScalarUniformCovarianceTransfer.lean": "9b7d5ac7a90738e1a3927ceb1d42dfbaec31c19214cc34275de7d9432195bfb8"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-01.json",
+      "tracked_terminal_receipt_sha256": "e9a27079c6d3cc60a9907cbb7b6a8602dd6a027cd86a17b993655eb643144659",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-01-FreeScalarUniformCovarianceTransfer.lean": "9b7d5ac7a90738e1a3927ceb1d42dfbaec31c19214cc34275de7d9432195bfb8"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-01.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-01.log.gz",
+      "tracked_raw_gzip_sha256": "142b6f7bf8b49192bf142300586570738149e4f223023731992dfcd05a17533c"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "02",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:17:56.292715+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 136.21249801900012,
+      "source_sha256": "8ac176426e97ced505201f14caeb24df8ddd4bcf1280cab75b19bf148c6f1089",
+      "log_sha256": "4db727bc1ae06ede026c321f384894cfd5482ddc3fd617fcf7def93e6db61ca9",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-02.json",
+      "terminal_receipt_sha256": "2072e79429f9c657132d1dfeae87baf00b01f4bd723b2ec4c384481c4efed6e3",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-02.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-02.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-02-FreeScalarUniformCovarianceTransfer.lean": "8ac176426e97ced505201f14caeb24df8ddd4bcf1280cab75b19bf148c6f1089"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-02.json",
+      "tracked_terminal_receipt_sha256": "2072e79429f9c657132d1dfeae87baf00b01f4bd723b2ec4c384481c4efed6e3",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-02-FreeScalarUniformCovarianceTransfer.lean": "8ac176426e97ced505201f14caeb24df8ddd4bcf1280cab75b19bf148c6f1089"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-02.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-02.log.gz",
+      "tracked_raw_gzip_sha256": "038c534e146bfcd1cdbd9fd0dc285bdcfc792dab58e0284e3dc102a7c34dabb6"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "03",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:22:04.663846+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 12.380147249000402,
+      "source_sha256": "816903fd3483e2241c42204752a13468d7d9c9f6a9a51d82ba6353ee2768f97d",
+      "log_sha256": "02b2ad847e46892651f84d0ec148f73ecf31640f22eedb1f4db416d791152408",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-03.json",
+      "terminal_receipt_sha256": "9fb77a0ca9a1178bd04bdf1b9e9dc5e51b5aa37c5edce53a31b4824363dc760c",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-03.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-03.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-03-FreeScalarUniformCovarianceTransfer.lean": "816903fd3483e2241c42204752a13468d7d9c9f6a9a51d82ba6353ee2768f97d"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-03.json",
+      "tracked_terminal_receipt_sha256": "9fb77a0ca9a1178bd04bdf1b9e9dc5e51b5aa37c5edce53a31b4824363dc760c",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-03-FreeScalarUniformCovarianceTransfer.lean": "816903fd3483e2241c42204752a13468d7d9c9f6a9a51d82ba6353ee2768f97d"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-03.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-03.log.gz",
+      "tracked_raw_gzip_sha256": "2fb59a7416cbfd37672c04164900e44f13a45144cc7a3e728e6606faf4c5b6ad"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "04",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:23:23.713208+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 6.961993652000274,
+      "source_sha256": "995f46a833978d70387c73209b9c02ed07fc5ce92a3873ff75e58b21e1548748",
+      "log_sha256": "085487331375cc8110e879d068ad32ced1a2c213b6c7210017199bdc4cd99625",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-04.json",
+      "terminal_receipt_sha256": "6db2cc791d6853056ac81d7147fe14c975cad8a0e4d6d3a0aff12e2e639e21d4",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-04.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-04.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-04-FreeScalarUniformCovarianceTransfer.lean": "995f46a833978d70387c73209b9c02ed07fc5ce92a3873ff75e58b21e1548748"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-04.json",
+      "tracked_terminal_receipt_sha256": "6db2cc791d6853056ac81d7147fe14c975cad8a0e4d6d3a0aff12e2e639e21d4",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-04-FreeScalarUniformCovarianceTransfer.lean": "995f46a833978d70387c73209b9c02ed07fc5ce92a3873ff75e58b21e1548748"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-04.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-04.log.gz",
+      "tracked_raw_gzip_sha256": "47cc416d077b0c772e110637597815b5cce88b009051caab2154be349c884629"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "05",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:25:07.396328+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 7.695090899000206,
+      "source_sha256": "f5f8ff4bf566df96c5f74079a4aa372c78191a41a9b5279be236846c6d2e682f",
+      "log_sha256": "d7e096b68378f5f38ce8eb04f45de878c71fca460b87f128757136af85a10934",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-05.json",
+      "terminal_receipt_sha256": "6c513a307652def2d5e4ce2504c74c24fd65abe30a83e3c3e68d7207542b0de7",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-05.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-05.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-05-FreeScalarUniformCovarianceTransfer.lean": "f5f8ff4bf566df96c5f74079a4aa372c78191a41a9b5279be236846c6d2e682f"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-05.json",
+      "tracked_terminal_receipt_sha256": "6c513a307652def2d5e4ce2504c74c24fd65abe30a83e3c3e68d7207542b0de7",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-05-FreeScalarUniformCovarianceTransfer.lean": "f5f8ff4bf566df96c5f74079a4aa372c78191a41a9b5279be236846c6d2e682f"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-05.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-05.log.gz",
+      "tracked_raw_gzip_sha256": "990fc3067d20ee41936f64d106f9859e2ed16755c963ba30c20b5a567807a0e9"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "06",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:28:27.396990+00:00",
+      "exit_code": 1,
+      "elapsed_seconds": 29.25178435199996,
+      "source_sha256": "44a134f32f0b42f6f15a7e14a080761e12e35824c5f5c747bbd792c060dc8caf",
+      "log_sha256": "5069c1788f4861dc29e665cd7151d95d1042e74b2971ee0cd56da2347ce118b1",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-06.json",
+      "terminal_receipt_sha256": "794c8897d99276b4cac0a12bb8c94cedecefea25380161c6aa711247db48736a",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-06.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-06.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-06-FreeScalarUniformCovarianceTransfer.lean": "44a134f32f0b42f6f15a7e14a080761e12e35824c5f5c747bbd792c060dc8caf"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-06.json",
+      "tracked_terminal_receipt_sha256": "794c8897d99276b4cac0a12bb8c94cedecefea25380161c6aa711247db48736a",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-06-FreeScalarUniformCovarianceTransfer.lean": "44a134f32f0b42f6f15a7e14a080761e12e35824c5f5c747bbd792c060dc8caf"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-06.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-06.log.gz",
+      "tracked_raw_gzip_sha256": "89ff525aef6e2dad76409db994d42c3b41e0f079413a56b3ab28dfe86ce847ed"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "07",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:29:31.761976+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 9.145846681999501,
+      "source_sha256": "d7b8b04ff4bde417deec5851524f23fdcd503771f738a526d6e706b659905d6c",
+      "log_sha256": "80076151ad70c939f768fc2bb88aa84b87dec0c42fad97f54abaa79bae756c56",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-07.json",
+      "terminal_receipt_sha256": "c49a12e94ac63feb2014d388acd3d07ae9273d4078a90da60ecc83c096e47954",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-07.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-07.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-07-FreeScalarUniformCovarianceTransfer.lean": "d7b8b04ff4bde417deec5851524f23fdcd503771f738a526d6e706b659905d6c"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-07.json",
+      "tracked_terminal_receipt_sha256": "c49a12e94ac63feb2014d388acd3d07ae9273d4078a90da60ecc83c096e47954",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-07-FreeScalarUniformCovarianceTransfer.lean": "d7b8b04ff4bde417deec5851524f23fdcd503771f738a526d6e706b659905d6c"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-07.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-07.log.gz",
+      "tracked_raw_gzip_sha256": "e8dd1aba41271a714b6d7239140947a7485a3e530dcbb8d0fd12ff9a15154230"
+    },
+    {
+      "cpu_affinity": [
+        22,
+        23
+      ],
+      "attempt": "08",
+      "leaf": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
+      "started_at": "2026-10-27T22:31:26.610540+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 7.905963358000008,
+      "source_sha256": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02",
+      "log_sha256": "4654ac0385471f20fd05ded0d1eaa22a11b7d80d1459059f2037167822b1aedd",
+      "terminal_receipt": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-08.json",
+      "terminal_receipt_sha256": "ef9d7a0ae30254cb5e8ff9587ba963d060318c797b04cb94c82c9905b6897db1",
+      "source_snapshot": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-08.lean",
+      "raw_log": "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-08.log",
+      "module_snapshots": {
+        "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/attempt-08-FreeScalarUniformCovarianceTransfer.lean": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02"
+      },
+      "tracked_terminal_receipt": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-08.json",
+      "tracked_terminal_receipt_sha256": "ef9d7a0ae30254cb5e8ff9587ba963d060318c797b04cb94c82c9905b6897db1",
+      "tracked_module_snapshots": {
+        "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-08-FreeScalarUniformCovarianceTransfer.lean": "69804b35399b1c064a76e11fda810020b9aec699f7a4274d8546e47f77005f02"
+      },
+      "tracked_source_snapshot": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-08.lean",
+      "tracked_raw_gzip": "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts/attempt-08.log.gz",
+      "tracked_raw_gzip_sha256": "ca795f057fef5c6ea02cf30dc6de3dd3c6f85c164a3b7bc89a0796ae3066a955"
+    }
+  ],
+  "evidence_sha256": {
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/setup.json": "c2052b00328ab34d24288af8941b03aae00025481ecd54b08970d00883c73a34",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/proposal.md": "d25fc5117bfc7fd15c4c4c908947f1eb3e9a8c2bae28a2eceacd945f41e50e60",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/report.md": "55ba6d1285c3a7ce4513483a2ecc0ece0dd9d466efafd23e98af31bf12fdbbef",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/next-step.md": "652ee57fff03566222fdcc3ff69b50577a177a5669b2ef41529fd432972a5d44",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/outcome.json": "58284f79c5e85b6e3b68ec35a1e5ad4053897ccb6b99263ab7ac03c01dcbbc1c",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/attempts.json": "47c96a263db39a41e199429c73726c2f62e70700d2b1cfb3baa9ca6f852b1dd9",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/scans.json": "da90596e036859464d605aba5918a46062e5767fd0ab0739f3dcacaf89cdece7",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/build-final.log": "4654ac0385471f20fd05ded0d1eaa22a11b7d80d1459059f2037167822b1aedd",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/history-check.json": "9ed58587741aab21d9eb56f1ae17b046d330d1e3f9de2de392ec02552ee85339",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/dependency-repositories.json": "2b630b528bd54c234a7f5f168266c636bab820537605889ea9fd9b705578e412",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/resource-observation.json": "c448cbfdd523709e43c454cfcdfb2870f0445506db11a91e480ccc607a08a4d5",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/option-sites.json": "c5e626efa1d95170d6ed22b1cb4ceddb5d876b50859bc2cb8e8299cf044861de",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/guard-coverage.json": "cbbf42b6d60de86d1d5c240d6d66f2b8686a7a83a2fcf49e66e990e4be5dc94a",
+    "META/free-scalar-uniform-covariance-transfer-2026-10-27/conditional-contract.md": "db3ba60d3157efc99e3cfd25599b6adff53ca2aecc11870a6b0fe2bfaac03cb4"
+  },
+  "scope_limits": [
+    "No old axiom or source modified; no signature weakened.",
+    "Actual bounded-subregion approximation is transported from L2 coordinates to public Minkowski coordinates without claiming their norms are equal.",
+    "Only the forward and adjoint vacuum images receive a chosen sequence; no common strong sequence on all vectors or separability is assumed.",
+    "The actual vector-state covariance limit is earned from those images.",
+    "A geometry-independent bounded-region premise implies the arbitrary-region bound with prefactor16C and identical d and rate, including the original stored public HK interface.",
+    "The bounded-region premise is explicitly unproved. No unconditional mass gap, axiom retirement or generic OS result is asserted.",
+    "Zero/identity controls and a genuine centered local observable with positive variance and eventually positive-variance approximants are proved. No nonzero separated cross coefficient is claimed.",
+    "Incremental targeted private wrapper build, not cache-free clean replay. Named Claude integrator owns canonical integration, validation and publication; root coordinates worker review/submission."
+  ],
+  "scanner_assessment": {
+    "six_other_scans": "zero findings",
+    "unused-hypothesis": "One low lexical finding: hC in uniform_covariance_of_bounded is consumed by gcongr to preserve order under multiplication.",
+    "construction-tautology": "Three construction-identity/zero-control findings are explicitly disclosed in their docstrings. They are interface bridges or zero controls, not the analytic restriction-removal proof."
+  },
+  "reproduction_helpers": {
+    "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/run.py": "9c754e0680b42aeed849e074fbf57826b7e21854e93c93f42f4abc19840aad6b",
+    "/home/mischa/.codex/free-scalar-uniform-covariance-transfer-attempts/package.py": "bd79e2e6e559d60265b4fc18f3d71609d318546e6e5e07b96e788eab6e5839b0"
+  }
+}
