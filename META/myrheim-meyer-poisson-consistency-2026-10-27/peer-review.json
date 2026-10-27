@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "task": "myrheim-meyer-poisson-consistency-2026-10-27",
+  "reviewer": "Codex /root/triage_other",
+  "status": "PASS",
+  "changes_requested": [],
+  "reviewed_at": "2026-10-27T22:40:43.854449+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-consistency-2026-10-27",
+  "base_commit": "c8c6f1c24763fc77c64aafbc5d6ca72de3842293",
+  "source": {
+    "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoissonConsistency.lean",
+    "sha256": "e3dd9da4b603e5dae795aa3f870daaf24573af9cec631aab1dcbcb2cad3ced2c",
+    "lines": 255,
+    "reading": "All255 frozen source lines read, alongside actual probability/concentration/diamond and Mathlib APIs."
+  },
+  "frozen_package": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-consistency-2026-10-27/META/myrheim-meyer-poisson-consistency-2026-10-27/validation.json",
+      "sha256": "ef9ed63e81d2d7de4a0fce2ea9b70561f563cb916fd3eb2879d5b1126567dea1"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-consistency-2026-10-27/META/myrheim-meyer-poisson-consistency-2026-10-27/report.md",
+      "sha256": "01b1cac1eecd1098312a69cffbde82080d739315b2bbbc6ebc6dd604d932ee1f"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-poisson-consistency-2026-10-27/META/myrheim-meyer-poisson-consistency-2026-10-27/outcome.json",
+      "sha256": "858b9f809f5f3e43bb825396f0ab00fb5d3ad3ff4ee07f74009af5ffc98e0a11"
+    }
+  ],
+  "raw_final": {
+    "path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/myrheim-meyer-poisson-consistency-2026-10-27/build-05.log",
+    "sha256": "19043bca5d8586c9e63a1ba94c54f891241926d9f15c5829afd27295e176edaa",
+    "exit_code": 0,
+    "reported_jobs": 3494,
+    "seconds": 3.4444944858551025,
+    "own_and_inherited_diagnostics": 0
+  },
+  "mathematical_findings": [
+    "The sampling law is genuinely the independent product of a Poisson natural count and an infinite iid placement sequence from the actual normalized-volume law on a nondegenerate1+1 diamond. Prefix fractions are the same actual finite causal ordering observable; zero and singleton sizes retain their explicit totalized value zero.",
+    "The deviation event is measurable. Its indicator is integrable under the actual probability law, and Fubini earns the exact mixture of placement-prefix deviation probabilities. Slice probabilities are measurably bounded in[0,1] and integrable, so no Bochner fallback is used.",
+    "For K>=2, the small-size part is bounded by P(N<K); the large-size part uses the independently earned fixed-size Chebyshev bound64/(n epsilon^2), monotonic in n, giving P(N<K)+64/(K epsilon^2). Overlapping prefixes are never assumed independent.",
+    "Each fixed finite Poisson lower tail is a finite sum of actual atom probabilities. The proved exponential-dominates-polynomial limit makes that tail vanish as real nonnegative intensity grows. Choosing K first and intensity second proves the probability limit without exchanging limits.",
+    "Actual geometric density times the diamond positive finite volume diverges. The previously earned equality with finiteVolumeLaw transports the result to the genuine geometric construction. Nondegeneracy is inhabited, for example by the predecessor tiltedDiamond; no zero-volume or full-rank surrogate is introduced.",
+    "The mean limit uses the exact integrable unconditional mean(1-exp(-r)*(1+r))/2. It retains the finite-size correction rather than replacing the law by conditioning on N>=2.",
+    "The empty sample has actual mass exp(-r)>0 and lies in the quarter-error event. Thus deviation probability is strictly positive at every finite intensity, the finite mean stays below1/2, and zero intensity gives probability one and mean zero. These are meaningful boundary controls."
+  ],
+  "evidence_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/poisson-minkowski-infinite-region-2026-10-27/myrheim-poisson-consistency-evidence-verification.json",
+    "sha256": "7eae490d975781aa8ebf953676325bf1cd4b8b04a97a74c9cadb54b777ae9e6e",
+    "exact_base_and_current_baseline_files": 2664,
+    "baseline_lean": 2660,
+    "configs": 4,
+    "manual_bindings": 12,
+    "primary_inputs": 38,
+    "compiled_artifacts": 32,
+    "evidence_files": 10,
+    "clean_manifest_pins": 10,
+    "complete_attempts": 5,
+    "deterministic_gzip_roundtrips": 15,
+    "strict_guards": 18,
+    "complete_standard_only_closures": 9,
+    "zero_finding_scans": 9,
+    "terminal_receipt_comparison": "Each original terminal receipt equals its validation build entry after excluding only the separately added source_snapshot field; all snapshots independently hash-verified.",
+    "failed_attempts": "All three failed and two successful full source/raw/terminal sets preserved; diagnostics extracted from actual raw logs matched the recorded diagnostics."
+  },
+  "inspected_primary_sources": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean",
+      "sha256": "115f4467241a4dd54a6b0fb5f464cd13f93dc4fa009f07c95dfdff4a426dc9a0"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "sha256": "ffb02bd9a0bc2ba657e874dadb7c52143b28f469de96663e02e80f711dbd3a44"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "sha256": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+      "sha256": "38c1018fb86945aae92781baafb6068c67c9b2e4fc3fe89f266ccf6a97495e59"
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Exp.lean",
+      "sha256": "5333ddfca25cf8abfa2002cb743afb4436287109ae072604ce5b6c5bc1e96ceb"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Prod.lean",
+      "sha256": "3f695c14e45e3e97e28df9e90bd6db4d0283ced3db5572c67ca67f4297f0e1f9"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+      "sha256": "6a52999baddf905bf669f754fcef9c037518cb0d7e79f3d7f9cf80a9e45c93b9"
+    }
+  ],
+  "limitations": [
+    "This is convergence of probabilities under varying intensity/density laws. No almost-sure cross-intensity coupling, common-process monotonicity or almost-sure limit is asserted.",
+    "Only the actual nondegenerate1+1 diamond model is covered; no generic-dimensional inverse estimator or arbitrary-manifold sampling theorem follows.",
+    "Original opaque predicates and all prior source signatures remain unchanged; no original axiom retirement or pending specification-refinement equivalence is claimed.",
+    "Private incremental targeted wrapper and named strict standard-only closures are not independent clean/full build or external-kernel replay.",
+    "Reviewed worktree was read only. No compiler or lifecycle action was run; only external review artifacts were written."
+  ]
+}
