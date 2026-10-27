@@ -1,0 +1,72 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 1,
+    "raw_sha256": "1c0d12f966ab65ba176c521fd2a0aa365de04b7708b4a25353b0dadcad15b875",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:73:15: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:73:33: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:72:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:73:52: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:44:32: Application type mismatch: The argument",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:49:38: Application type mismatch: The argument",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:86:2: linarith failed to find a contradiction",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:111:30: Application type mismatch: The argument",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:116:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.logSlope_le' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:117:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.ratio_hasDeriv' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 2,
+    "exit_code": 0,
+    "raw_sha256": "de21d75c873de20d266510788b24b8ac21eaba4dcf3679a6cadea91198e40a7b",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 3,
+    "exit_code": 1,
+    "raw_sha256": "cf4d150584c1956e5a8a532f611a88c6a58ca869c1ee145d215e5a75325fd627",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:129:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:181:64: missing space in the source"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:146:76: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:167:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:178:24: `simp` made no progress",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:201:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.ratio_tendsto_zero' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean:202:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerGammaRatio.existsUnique_dimension' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 4,
+    "exit_code": 0,
+    "raw_sha256": "c19d9f36621ce0be9fee1015f6828e8ceb903007fef987bc648484faafe560bb",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 5,
+    "exit_code": 0,
+    "raw_sha256": "300d28a1d59bfb2fc02e8db8bc9d8e1e347bd25ae8598f752f80597216801b3f",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  }
+]
