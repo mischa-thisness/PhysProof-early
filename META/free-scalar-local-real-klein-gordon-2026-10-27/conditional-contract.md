@@ -1,0 +1,3 @@
+# Conditional-form interpretation
+
+This leaf proves a substantive equivalence between real Hilbert closure inclusion and annihilator implication, using continuity, compact cutoff convergence and double orthogonal complement. It proves neither finite-tube density nor its dual unique-continuation side. The specialized iff is a reduction of the missing mathematical obligation, not a theorem repackaging density as an existential or claiming an original axiom discharged. An unconditional density companion would assert a separate unearned target, so none is introduced in this bounded interface task. The report names the missing implication explicitly. No new axiom, sorry, assumption of the conclusion or original statement change is introduced.
