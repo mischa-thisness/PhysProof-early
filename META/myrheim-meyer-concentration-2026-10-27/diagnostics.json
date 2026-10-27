@@ -1,0 +1,103 @@
+[
+  {
+    "attempt": 1,
+    "exit_code": 1,
+    "raw_sha256": "c4afde7a451e38feaae709e708bc1125f1f3dadd844ee270fa131b3959c42225",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:34:24: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:102:77: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:106:85: This simp argument is unused:",
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:113:21: This simp argument is unused:"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:35:2: Tactic `split_ifs` failed: no if-then-else conditions to split",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:60:8: linarith failed to find a contradiction",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:100:83: not a positivity goal",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:102:87: not a positivity goal",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:106:55: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:112:60: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:119:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerConcentration.sum_overlapBound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 2,
+    "exit_code": 1,
+    "raw_sha256": "9a173b19b1639c37d709c69ca7aa9421b93fd08902222bd42d5619c4c95553ae",
+    "warnings": [
+      "warning: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:114:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+    ],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:120:60: unsolved goals",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:129:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerConcentration.sum_overlapBound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 3,
+    "exit_code": 1,
+    "raw_sha256": "981092d05d1cf0883dbb5895c820809bbd5eb8f283d947b23483315589689429",
+    "warnings": [],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:123:11: `simp` made no progress",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:179:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerConcentration.causalCount_variance_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:181:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerConcentration.causalFraction_variance_bound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:186:0: assert_pure_kernel failed: 'PhysProof.MyrheimMeyerConcentration.sum_overlapBound' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 4,
+    "exit_code": 0,
+    "raw_sha256": "e231f5e5cb93ab5ac55960c99e21b7b3f35fd0b0179f05c11cf9867dde2ec713",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 5,
+    "exit_code": 1,
+    "raw_sha256": "fe650494fb8717ae05a937080db8e53d5f1295e13a9e3e485953f61aa84dc4d6",
+    "warnings": [],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:196:2: Tactic `apply` failed: could not unify the type of `squeeze_zero' (ae_of_all ?m.126 fun x \u21a6 measureReal_nonneg) ?m.149",
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:216:82: Invalid field `abs`: The environment does not contain `Function.abs`, so it is not possible to project the field `abs` from an expression",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 6,
+    "exit_code": 1,
+    "raw_sha256": "8f745a392b35e4b292e33c02b29726e9909dab83e03eeb7a007031a3f43dbc50",
+    "warnings": [],
+    "errors": [
+      "error: PhysProof/Foundations/Pregeometry/MyrheimMeyerConcentration.lean:217:7: Unknown identifier `measurable_abs.comp`",
+      "error: Lean exited with code 1",
+      "error: build failed"
+    ],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  },
+  {
+    "attempt": 7,
+    "exit_code": 0,
+    "raw_sha256": "cd17de3bbf3bf9e7fd6f9a9360d81217fe3b05e6723e4c4bed1f3c03ee68845c",
+    "warnings": [],
+    "errors": [],
+    "admission_diagnostic_count": 0,
+    "panic_count": 0
+  }
+]
