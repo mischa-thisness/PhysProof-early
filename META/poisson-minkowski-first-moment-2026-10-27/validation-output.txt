@@ -1,0 +1,26 @@
+[8331/8331] Built PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment (5.3s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean -o /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.olean -i /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/build/lib/lean/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.ilean -c /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.c --setup /home/mischa/projects/PhysProof-worktrees/poisson-minkowski-first-moment-2026-10-27/.lake/build/ir/PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.setup.json --json
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:254:0: extendedDistinctCount : Set Spacetime → Sample → ℝ≥0∞
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:255:0: expected_mass : ∀ (ρ : ℝ≥0) (A : Set Spacetime),
+  MeasurableSet A → ∫⁻ (ω : Sample), (sampleMeasure ω) A ∂samplingLaw ρ = ↑ρ * ℙ A
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:256:0: expected_distinctCount_of_volume_ne_top : ∀ (ρ : ℝ≥0) (A : Set Spacetime),
+  MeasurableSet A → ℙ A ≠ ∞ → ∫ (ω : Sample), ↑(distinctCount A ω) ∂samplingLaw ρ = ↑ρ * ℙ.real A
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:285:0: 'PhysProof.PoissonMinkowskiFirstMoment.expected_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:286:0: 'PhysProof.PoissonMinkowskiFirstMoment.expected_extendedDistinctCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:287:0: 'PhysProof.PoissonMinkowskiFirstMoment.expected_distinctCount_of_volume_ne_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:288:0: 'PhysProof.PoissonMinkowskiFirstMoment.positive_total_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:289:0: 'PhysProof.PoissonMinkowskiFirstMoment.timeLattice_ae_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:290:0: 'PhysProof.PoissonMinkowskiFirstMoment.unboundedWindow_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:291:0: 'PhysProof.PoissonMinkowskiFirstMoment.duplicate_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean:292:0: 'PhysProof.PoissonMinkowskiFirstMoment.infinite_cardinality_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (8331 jobs).
