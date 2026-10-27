@@ -1,0 +1,71 @@
+{
+  "reviewer": "Codex /root/su4_kernel, independent of author /root/physics_analytic",
+  "timestamp_utc": "2026-10-27T22:07:59.793905+00:00",
+  "result": "PASS",
+  "task": "free-scalar-norm-controlled-approximation-2026-10-27",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/free-scalar-norm-controlled-approximation-2026-10-27",
+  "base": "157081aa296fa19d3d654db3c9cf0a337a7c08fa",
+  "authoritative_package_hashes": {
+    "validation.json": "b7b3823ecd22cfe6a34dce048c1056ec3b3409e3e6cf4d1b199d1e98f2d1d7a9",
+    "report.md": "9273f252ec1fae7a011b0f05efc90d054a874020e104685ec3d84e32d4782f9b",
+    "outcome.json": "d12c8efc78267c13427c42fa8cee458e222e622eb4e4c3b4252e2567a79bb9ef",
+    "attempts.json": "93d321cc998d2cbefe916d6aa816d3aff27e312c233507fbf1298fb3d370358c"
+  },
+  "sources": {
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean": {
+      "sha256": "d77fb45babb758d3edc7a89f4140ba58f697bac73ed48f33c73be03facf52b8a",
+      "lines": 134
+    },
+    "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean": {
+      "sha256": "26fd71b544df215afa49cf516f58ea7bbd991d58e3fcaece9085084083d23fe6",
+      "lines": 210
+    },
+    "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean": {
+      "sha256": "4d3bbc535b0d3e729d9d8abb921d9d20bf65c02df61c903d06e717aabef55e87",
+      "lines": 293
+    }
+  },
+  "final_raw_sha256": "d285cf428804c610050815f475c2a41cba56f59f01429ca35df0d818ed4ebe1b",
+  "review_scope": "Full637 source lines and load-bearing CFC/logarithm chart, exponential series/Tannery, actual generated norm-closed local algebra, cutoff/Stone continuity and actual mode/vacuum APIs. Independent source-bound evidence verification, no builds or author checkout writes.",
+  "mathematical_findings": [
+    "Four exponentials are constructed in the same arbitrary unital C-star algebra using actual normalized real/imaginary parts. Their concrete unitaries satisfy the strict logarithm chart by norm-square <=3; zero and the excluded negative identity are handled honestly. No logarithm of an arbitrary unitary is assumed.",
+    "The arbitrary-filter exponential limit uses earned uniform operator bounds for varying vectors, powers and a summable factorial majorant. Both strong and star-strong convergence are used to symmetrize; subtype exponentiation compatibility is proved.",
+    "Induction on actual star-polynomial membership earns a sequence in bounded subregions and its polynomial-dependent uniform bound. Norm closure chooses only one polynomial for the prescribed finite-vector neighborhood, then a finite eventual conjunction selects a cutoff. No common sequence for every operator/vector or separability assumption is introduced.",
+    "The same-algebra four-exponential decomposition, finite bounded union and isotony earn an actual local approximant with norm<=4||A|| and both vector/adjoint errors. The coefficient bound controls the final norm independently of region, accuracy and vector set.",
+    "Zero and empty-region identity controls are valid. The actual nonzero compact mode and its vacuum motion, with an epsilon smaller than both half the unit norm and half the motion distance, force the endpoint witness vacuum image to be neither zero nor the vacuum.",
+    "The conditional factor16 transfer, geometry-independent bounded-region correlation estimate, generic HK/Borchers and OS obligations remain unclaimed. Original statements are unchanged."
+  ],
+  "evidence_checks": {
+    "input_artifact_document_helper_hashes": 167,
+    "inputs": 143,
+    "artifacts": 9,
+    "evidence_documents": 13,
+    "baseline_lean_files": 2841,
+    "baseline_configs": 4,
+    "exact_base_and_current_hashes": 2845,
+    "manuals_current_and_base": 12,
+    "clean_manifest_pinned_dependency_repos": 10,
+    "complete_original_and_tracked_attempts": 19,
+    "all_three_module_snapshots_each_attempt": true,
+    "raw_gzip_roundtrips": 19,
+    "final_three_owned_modules_compiled": true,
+    "strict_named_guards": 30,
+    "complete_raw_standard_only_prints": 10,
+    "seven_scans_zero": true,
+    "two_unused_hypothesis_flags": "Correctly adjudicated: hC is consumed by positivity for C+1; h\u03b5 by positivity for delta. No unused conclusion premise.",
+    "own_diagnostics": 0,
+    "inherited_warning_count": 1056,
+    "inherited_admission_diagnostics": [
+      "warning: PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2068:8: declaration uses `sorry`"
+    ],
+    "panic_count": 0,
+    "resource_scope": "Runner/receipts bind inherited affinity22-23; thread environment not overstated; no independent cache-free replay claim."
+  },
+  "blockers": [],
+  "requested_edits": [],
+  "limits": [
+    "No duplicate compile or external-kernel run performed by reviewer.",
+    "Declared input list is recursive project sources plus selected Mathlib APIs, not an independently exhaustive transitive Mathlib source inventory.",
+    "Worker branch evidence does not establish canonical integration/publication."
+  ]
+}
