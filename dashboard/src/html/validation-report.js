@@ -155,27 +155,27 @@ function dvEducationalGuideHtml() {
       ]
     },
     {
-      domain: 'Gravity & Electroweak',
+      domain: 'Gravity, BH Thermo & Electroweak',
       status: 'PROVED IN KERNEL',
-      title: 'Schwarzschild Photon Sphere √27M & Doublet Higgs Mechanism',
-      math: 'V_eff′(3M) = 0 ⟹ b_crit = √27M · SU(2)_L×U(1)_Y → U(1)_EM (ρ = 1)',
-      copy: 'Derives the r_ph = 3M photon sphere and b_crit = √27M EHT shadow radius from the null effective potential V_eff(r) = (1−2M/r)/r², alongside 4×4 Weinberg gauge-boson diagonalization.',
+      title: 'Photon Sphere √27M, Bekenstein First Law dS/dM = 1/T_H & Higgs ρ = 1',
+      math: 'V_eff′(3M) = 0 ⟹ b_crit = √27M · dS_BH/dM = 8πM = 1/T_H · ρ = 1',
+      copy: 'Derives the r_ph = 3M photon sphere and b_crit = √27M shadow radius, the Clausius–Hawking First Law dS_BH/dM = 8πM = 1/T_H(M) and Smarr relation, plus 4×4 Weinberg gauge-boson diagonalization.',
       links: [
         ['PhysProof/Physics/Gravity/PhotonSphere.lean', 'PhotonSphere.lean'],
-        ['PhysProof/Physics/GUT/ElectroweakHiggs.lean', 'ElectroweakHiggs.lean'],
-        ['PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean', 'BlackHoleShadowTest.lean']
+        ['PhysProof/Validation/QuantumGravity/BekensteinTest.lean', 'BekensteinTest.lean'],
+        ['PhysProof/Physics/GUT/ElectroweakHiggs.lean', 'ElectroweakHiggs.lean']
       ]
     },
     {
-      domain: 'Atomic & Condensed Matter',
-      status: 'PROVED EXCLUSION + ENCLOSED',
-      title: 'Hydrogen Two-Line Recoil Exclusion, SI-2019 & BCS Enclosures',
-      math: '∀ m > 0, ¬(fits_1S2S(m) ∧ fits_2S6P(m)) · R_K·K_J = 2/e · 2πe⁻ᵞ ≈ 3.528',
-      copy: 'Pairs exact Coulomb–Dirac radial eigenstates and universal two-line unretuned-mass exclusion with exact SI-2019 metrological triangle cancellations and certified Taylor enclosures.',
+      domain: 'QCD RG, Landauer & Josephson',
+      status: 'PROVED IN KERNEL',
+      title: '1-Loop QCD RG with Quark Loops, Landauer H₂(1/2) = ln 2 & Josephson Winding',
+      math: 'b₀(3,5) = 23/3 · μ d(α_s⁻¹)/dμ = b₀/(2π) · H₂(p) ≤ ln 2 · exp(i(2e/ℏ)Φ)=1',
+      copy: 'Proves the Gross–Wilczek–Politzer 1-loop QCD beta function with N_f quark flavors and calculus RG running, binary Shannon entropy maximization H₂(p) ≤ H₂(1/2) = ln 2 for Landauer erasure, and Cooper-pair flux quantization.',
       links: [
-        ['PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean', 'HydrogenRecoilTest.lean'],
-        ['PhysProof/Validation/QuantumHallMetrologicalTriangleTest.lean', 'MetrologicalTriangleTest.lean'],
-        ['PhysProof/Validation/CondensedMatter/SuperconductorTest.lean', 'SuperconductorTest.lean']
+        ['PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean', 'AsymptoticFreedomTest.lean'],
+        ['PhysProof/Validation/LandauerTest.lean', 'LandauerTest.lean'],
+        ['PhysProof/Physics/CondensedMatter/JosephsonRelation.lean', 'JosephsonRelation.lean']
       ]
     },
     {
