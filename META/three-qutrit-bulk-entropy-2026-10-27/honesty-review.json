@@ -1,0 +1,38 @@
+{
+  "source_sha256": "06ff5ec2af29b2ed78773b94d476578445dc854253d59259484b505a5f44dfd0",
+  "raw_scan_sha256": "6ad33ff8219658205067fe218a38521a94b51c9211e56dda1482868b2b4fa8d6",
+  "previous_scan_sha256": "fd7447bbcac459f1f00cecf13176d80590e265d6eb7a117a0c7445c261f42982",
+  "retained_previous_scan_sha256": "95e163d8c1c4b316a753873b3100390068cdefdc339f26c4c2c24a1152297499",
+  "disposition": "Ten scoped scanners have no findings. One low construction-computation advisory on the inline example remains explicitly adjudicated, not suppressed. The source now states that the kernel evaluates the finite subset enumeration removing site zero and retaining one/two; the lexical disclosure recognizer does not mark that sentence as disclosed.",
+  "finding": {
+    "name": "example@209",
+    "kind": "example",
+    "file": "../../../.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/honesty-input/ThreeQutritBulkEntropy.lean",
+    "line": 209,
+    "closer": "decide",
+    "locality": 1.0,
+    "unfold_locality": 1.0,
+    "project_symbols": 2,
+    "same_file_symbols": [
+      "boundarySubset",
+      "pairMissing"
+    ],
+    "same_dir_symbols": [],
+    "elsewhere_symbols": [],
+    "external_symbol_count": 0,
+    "stipulation_span": 175,
+    "stipulation_symbol": "PhysProof.ThreeQutritBulkEntropy.boundarySubset",
+    "disclosed": false,
+    "disclosure_scope": null,
+    "disclosure_terms": [],
+    "severity": "low",
+    "opaque_computation": true,
+    "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test); NOT a stipulation: the local definition `boundarySubset` performs an exhaustive enumeration, so the closure is real computation. The honest fix is to make the statement self-describing, not to add a stipulation disclosure",
+    "statement_preview": "boundarySubset (.pairMissing 0) = {1, 2}",
+    "proof_preview": "by decide",
+    "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.ThreeQutritBulkEntropy.boundarySubset` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+  },
+  "interpretation": "The example tests the enumerated boundarySubset only, not a physical entropy assertion. All load-bearing entropy identities independently use density matrices. Existing finite enumeration docstrings also describe the eight-region bijection and actual crossing-edge computations.",
+  "scanners_are_heuristics": true,
+  "phantom_parser_limit": "Four non-type-former parse failures reported by phantom-enforcement; no complete semantic audit claimed. Named closures and independent human source review are distinct."
+}

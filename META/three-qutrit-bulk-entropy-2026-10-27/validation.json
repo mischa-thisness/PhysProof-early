@@ -1,0 +1,876 @@
+{
+  "schema_version": 1,
+  "task": "three-qutrit-bulk-entropy-2026-10-27",
+  "author": "Codex triage_other bulk entropy worker",
+  "session": null,
+  "base_commit": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+  "dependency_tasks": [
+    "three-qutrit-erasure-code-2026-10-27"
+  ],
+  "base_reason": "Explicit reviewed signed predecessor for actual tensor encoder and erasure recovery.",
+  "branch": "codex/three-qutrit-bulk-entropy-2026-10-27",
+  "validated_at": "2026-10-28T00:44:43.559013+00:00",
+  "source": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+  "source_sha256": "06ff5ec2af29b2ed78773b94d476578445dc854253d59259484b505a5f44dfd0",
+  "source_git_blob": "91c057d95f0946c4a3f0b62d4102e074fb3d5bbd",
+  "source_lines": 247,
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "configs": [
+    {
+      "path": "lean-toolchain",
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76"
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf"
+    },
+    {
+      "path": "scripts/lake-build.sh",
+      "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  ],
+  "packages": [
+    {
+      "name": "quantumInfo",
+      "expected_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "actual_rev": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "tracked_status": ""
+    },
+    {
+      "name": "mathlib",
+      "expected_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "actual_rev": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "tracked_status": ""
+    },
+    {
+      "name": "plausible",
+      "expected_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "actual_rev": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "tracked_status": ""
+    },
+    {
+      "name": "LeanSearchClient",
+      "expected_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "actual_rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "tracked_status": ""
+    },
+    {
+      "name": "importGraph",
+      "expected_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "actual_rev": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "tracked_status": ""
+    },
+    {
+      "name": "proofwidgets",
+      "expected_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "actual_rev": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "tracked_status": ""
+    },
+    {
+      "name": "aesop",
+      "expected_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "actual_rev": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "tracked_status": ""
+    },
+    {
+      "name": "Qq",
+      "expected_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "actual_rev": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "tracked_status": ""
+    },
+    {
+      "name": "batteries",
+      "expected_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "actual_rev": "bf597c77bf9b8e66720d724928207f5911533113",
+      "tracked_status": ""
+    },
+    {
+      "name": "Cli",
+      "expected_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "actual_rev": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "tracked_status": ""
+    }
+  ],
+  "command": [
+    "taskset",
+    "-c",
+    "16,17",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex triage_other bulk entropy worker",
+    "PHYSPROOF_INVESTIGATION_ID": "three-qutrit-bulk-entropy-2026-10-27",
+    "PHYSPROOF_SESSION_ID": "unset",
+    "PHYSPROOF_COORDINATION_ROLE": "worker",
+    "LAKE_NO_EMIT": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "cpu_affinity": "16,17 inherited before wrapper, not an environment-only thread cap.",
+  "exit_code": 0,
+  "jobs": 8333,
+  "new_module_seconds": 3.9,
+  "new_module_warnings": 0,
+  "pure_kernel_assertions": [
+    "Region",
+    "boundarySubset",
+    "boundarySubset_bijective",
+    "boundaryEquiv",
+    "Carrier",
+    "carrierFintype",
+    "carrierDecidableEq",
+    "emptySplit",
+    "reduced",
+    "entropy_encode",
+    "entropy_pair",
+    "entropy_single",
+    "entropy_reduced",
+    "Vertex",
+    "starEdges",
+    "inside",
+    "capacity",
+    "starEdges_card",
+    "capacity_values",
+    "generalizedCost",
+    "logical_entropy_bounds",
+    "entropy_eq_min_generalizedCost",
+    "pair_pure_control",
+    "pair_uniform_control",
+    "no_input_independent_pair_entropy",
+    "pair_uniform_cost_tie"
+  ],
+  "own_declarations": [
+    "Region",
+    "boundarySubset",
+    "boundarySubset_bijective",
+    "boundaryEquiv",
+    "Carrier",
+    "carrierFintype",
+    "carrierDecidableEq",
+    "emptySplit",
+    "reduced",
+    "entropy_encode",
+    "entropy_pair",
+    "entropy_single",
+    "entropy_reduced",
+    "Vertex",
+    "starEdges",
+    "inside",
+    "capacity",
+    "starEdges_card",
+    "capacity_values",
+    "generalizedCost",
+    "logical_entropy_bounds",
+    "entropy_eq_min_generalizedCost",
+    "pair_pure_control",
+    "pair_uniform_control",
+    "no_input_independent_pair_entropy",
+    "pair_uniform_cost_tie"
+  ],
+  "all_own_declarations_guarded": true,
+  "printed_axioms": {
+    "entropy_encode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "entropy_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "entropy_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "boundarySubset_bijective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "capacity_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "entropy_eq_min_generalizedCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_input_independent_pair_entropy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "pair_uniform_cost_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy"
+      ],
+      "exit_code": 1,
+      "seconds": 33.40125250816345,
+      "source": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+      "source_sha256": "0ddd4cc08551698d28863a065fd6a64e74fbd6801435a7f8aba04091b0e6f148",
+      "raw_log": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-01.log",
+      "raw_sha256": "f4404f16f2c6f1b235288b2ecfeea029461260599af220bf06301c602a9d6879",
+      "cache": "private reflink seed from fixed predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "session": null,
+      "LAKE_NO_EMIT": "1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-01.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-01.json",
+      "attempt_receipt_sha256": "0424bfbea5eac17baf60d270275358b4792942c9d672c7b3ecd073105c175e37",
+      "new_leaf_diagnostics": [
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:101:19: failed to synthesize instance of type class",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:159:6: Unknown constant `Bool.true_eq_true`",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:159:6: Unknown constant `Bool.true_eq_true`",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:159:6: Unknown constant `Bool.true_eq_true`",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:159:6: Unknown constant `Bool.true_eq_true`",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:221:0: assert_pure_kernel failed: 'PhysProof.ThreeQutritBulkEntropy.entropy_reduced' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:230:0: assert_pure_kernel failed: 'PhysProof.ThreeQutritBulkEntropy.entropy_eq_min_generalizedCost' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:231:0: assert_pure_kernel failed: 'PhysProof.ThreeQutritBulkEntropy.pair_pure_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:232:0: assert_pure_kernel failed: 'PhysProof.ThreeQutritBulkEntropy.pair_uniform_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:233:0: assert_pure_kernel failed: 'PhysProof.ThreeQutritBulkEntropy.no_input_independent_pair_entropy' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ]
+    },
+    {
+      "attempt": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy"
+      ],
+      "exit_code": 0,
+      "seconds": 15.995672225952148,
+      "source": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+      "source_sha256": "219b39dc42dffbb0b700b77e4e9019ba8e7707d69605d79e85c86e61b7c38e92",
+      "raw_log": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-02.log",
+      "raw_sha256": "9304ffa9539aa72b4a183717c475ce441eb4944bba45bbf5f84625901db188f0",
+      "cache": "private reflink seed from fixed predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "session": null,
+      "LAKE_NO_EMIT": "1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-02.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-02.json",
+      "attempt_receipt_sha256": "75b0d4171011ed61046d7909faaf5bf042a9e8c9cb80d5aab616e4ca850b4314",
+      "new_leaf_diagnostics": []
+    },
+    {
+      "attempt": 3,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy"
+      ],
+      "exit_code": 0,
+      "seconds": 7.78715443611145,
+      "source": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+      "source_sha256": "f9eab3b3fce3e5f3681f1bfd3ae48320d37cf710478eabf9ef4871d192fdaabf",
+      "raw_log": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-03.log",
+      "raw_sha256": "fca24885a0baa94cf9beeefcad38e934a5f1b4f14ed34e560080162874d4ff5c",
+      "cache": "private reflink seed from fixed predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "session": null,
+      "LAKE_NO_EMIT": "1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-03.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-03.json",
+      "attempt_receipt_sha256": "bc093737e4570050446ed8e5a23ed3def32930029ee587ee82a21038556011a7",
+      "new_leaf_diagnostics": [
+        "warning: PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean:207:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "attempt": 4,
+      "command": [
+        "taskset",
+        "-c",
+        "16,17",
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy"
+      ],
+      "exit_code": 0,
+      "seconds": 6.790341854095459,
+      "source": "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean",
+      "source_sha256": "06ff5ec2af29b2ed78773b94d476578445dc854253d59259484b505a5f44dfd0",
+      "raw_log": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-04.log",
+      "raw_sha256": "5f1ccdc173c25385eed84624090fee0d9184fa1c91f385e09a5cd6e503cc09e2",
+      "cache": "private reflink seed from fixed predecessor; incremental",
+      "affinity": "16,17 inherited from taskset before wrapper launch",
+      "session": null,
+      "LAKE_NO_EMIT": "1",
+      "source_snapshot": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-04.lean",
+      "attempt_receipt": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-04.json",
+      "attempt_receipt_sha256": "df53c682f8d36597f97e658bdeafa8dafe51d022a2a1144bd2259914d7dbabe4",
+      "new_leaf_diagnostics": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.ilean",
+      "sha256": "34d847d685c83199051958e00b3e1986bb58b930317fd3b89ed0ba98f50461ea",
+      "bytes": 35667
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.ilean.hash",
+      "sha256": "f994d446a2af36f567e66b923a1b27c6553e3736234451645b848a575e23ca94",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.olean",
+      "sha256": "5750fc2afb2660ad32e340662e70eb419ebabe73950c8d8d478be59e1b889ee9",
+      "bytes": 487192
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.olean.hash",
+      "sha256": "52d5bf467b73b2c2cee05b0c42d4b9d745589ef847b5fdcd331d0189bec011a2",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.trace",
+      "sha256": "df206243b14763f5bbf4f35e4a2999cd6191d5e174e1557873cd6b948b1e5293",
+      "bytes": 6671
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.c",
+      "sha256": "13370632933f199edc5d71cf3a661b1150ad806207ded748839463d6a0af7c1e",
+      "bytes": 73560
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.c.hash",
+      "sha256": "4adf48864a3cfaa81d445654abb01777e53310d73bd554afdeecfcf3965958b1",
+      "bytes": 16
+    },
+    {
+      "path": ".lake/build/ir/PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.setup.json",
+      "sha256": "17c758cbf5737e732b6766caf78cbc3b69c11312ee959eda10ec771c2ab6a56c",
+      "bytes": 6252123
+    }
+  ],
+  "primary_inputs": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+      "sha256": "249e0ba7798903bc5ce003416b47919560c386fd9a94d960f44e149b193a30cd",
+      "bytes": 15646
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+      "sha256": "6afc150fb0a5c79aad14d9ac6421dbdaff544483559ed3f02cdc1697e27be225",
+      "bytes": 10588
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+      "sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4",
+      "bytes": 18264
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastInformationLoss.lean",
+      "sha256": "6ea063fa53280fded9086dfd7a54893dcb543f771022b8aa81e7f43058469f2b",
+      "bytes": 25362
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "sha256": "734b92bc79d9fd89fe88e18f427c9eb7d3b0a96a117d39fe697a72b41c415958",
+      "bytes": 27261
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+      "sha256": "de709a65114ebab2020242394d83ad58aecc19cc236c7c00868763326a363cd3",
+      "bytes": 40377
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+      "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872",
+      "bytes": 38921
+    },
+    {
+      "path": "PhysProof/Util/AssertPureKernel.lean",
+      "sha256": "3a155ea5941cc419bf2721394b2dabf1c321ecc956bb60d36e96e9d9aad95618",
+      "bytes": 5972
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "75c2d2ebcabd43b6a4e15595d1aa73091893fc1dba50bb5bb2d48dfaa6511c73",
+      "bytes": 64280
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Braket.lean",
+      "sha256": "2c3100a30a002c8cdb26baad6c4f4c24f7d4fc357ad6e841a3b6d07d0189cab3",
+      "bytes": 16627
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/VonNeumann.lean",
+      "sha256": "6c636b71e01efc588e4446e14b352f2dc3ec57b33fb7fd4d284348594180c056",
+      "bytes": 14678
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/Entropy/Relative.lean",
+      "sha256": "db3c477a0219cb9b9238a0e749de79da3bfecac093e43257d122e173a17de23d",
+      "bytes": 141856
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "5e590e42d5be961c1ae67862550b9960d0006d5e926985da4e7e4d1f7ef851b9",
+      "bytes": 35754
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+      "sha256": "ff9c8ae4a1ad80c2938c425e1bd076d1d4a0f28e32baacc60d555c0ff05c456b",
+      "bytes": 27518
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/Filter.lean",
+      "sha256": "d6c2b8d6f8d8959ebcf9aeb6fdd5c19ad6ba99894470789c06eec9bffa8b7e40",
+      "bytes": 8776
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/Card.lean",
+      "sha256": "5566f2afb81cb80e2aa7349d8b04214f3667d84e4b81d965f85714ec5a8f0e27",
+      "bytes": 37547
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Fintype/Powerset.lean",
+      "sha256": "273ea100981f4567acc82d9f8794a39903fb90154bca059c7735a134ce3487da",
+      "bytes": 2115
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "sha256": "d6caebfcc45de74cf22aeff92815e30596697c39ddb2bd83927b06dccf14e216",
+      "bytes": 24546
+    }
+  ],
+  "manuals": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e4452722855aed8563a7b39684ae8be4984e0d12379300da43074fbbbf3bbf06"
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "17c67cabeeff9518d4e272cfc84a1b5ea94f15b6eee070dd79df66a025563363"
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001"
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856"
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "84f98b4ac6b714db3277bbd3f397c2b4a28eeb395a6b9b5c971b2fcbe2319da7"
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "6d87fd641aa06ab272696c88aca2d771639f0ce3d245944d8c080fd05669e21c"
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "342e5b92588f770c4a92703b6c1709f3a943dbfdafa8903020b8450a651152d5"
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "48503a021c4095f944347c85967d80a6ca540ac44a9ed9c2dfe29b16a6fd2184"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "d07cd8d034dce394813fc0bfd23ebfd892ba4d39c9b3cd1e77d7e558391860f0"
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b"
+    }
+  ],
+  "retained_raw": {
+    "path": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-04.log",
+    "sha256": "5f1ccdc173c25385eed84624090fee0d9184fa1c91f385e09a5cd6e503cc09e2"
+  },
+  "build_runner": {
+    "path": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/run-build.py",
+    "sha256": "3fee418706fd3cbbadea248036292290ce1ba8e0d40c0decdd3f45b82c1a81b1"
+  },
+  "baseline": {
+    "counts": {
+      "all_tracked_baseline": 2662,
+      "tracked_lean": 2658,
+      "lean_under_PhysProof": 1062,
+      "historical_META_lean": 1543,
+      "configs": 4
+    },
+    "path": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/baseline.json",
+    "sha256": "5f3021f131cc31f3937fe1580b739e7545ce332c47efb9b3ba8784b8c63c3995",
+    "all_rechecked_unchanged": true,
+    "all_match_exact_base_git_blobs": true
+  },
+  "inherited_compiler_diagnostics": {
+    "raw_log": "/home/mischa/.codex/task-artifacts/three-qutrit-bulk-entropy-2026-10-27/build-04.log",
+    "raw_sha256": "5f1ccdc173c25385eed84624090fee0d9184fa1c91f385e09a5cd6e503cc09e2",
+    "warning_count": 99,
+    "own_warning_count": 0,
+    "inherited_warning_files": {
+      "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean": 4,
+      "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean": 7,
+      "QuantumInfo/Finite/Braket.lean": 1,
+      "QuantumInfo/Finite/CPTPMap/CPTP.lean": 5,
+      "QuantumInfo/Finite/CPTPMap/Dual.lean": 2,
+      "QuantumInfo/Finite/CPTPMap/MatrixMap.lean": 2,
+      "QuantumInfo/Finite/CPTPMap/Unbundled.lean": 1,
+      "QuantumInfo/Finite/Ensemble.lean": 1,
+      "QuantumInfo/Finite/Entanglement.lean": 2,
+      "QuantumInfo/Finite/Entropy/DPI.lean": 3,
+      "QuantumInfo/Finite/Entropy/Relative.lean": 6,
+      "QuantumInfo/Finite/MState.lean": 3,
+      "QuantumInfo/Finite/POVM.lean": 2,
+      "QuantumInfo/ForMathlib/HermitianMat/Basic.lean": 1,
+      "QuantumInfo/ForMathlib/HermitianMat/Inner.lean": 5,
+      "QuantumInfo/ForMathlib/HermitianMat/NonSingular.lean": 1,
+      "QuantumInfo/ForMathlib/HermitianMat/Proj.lean": 9,
+      "QuantumInfo/ForMathlib/HermitianMat/Rpow.lean": 2,
+      "QuantumInfo/ForMathlib/HermitianMat/Schatten.lean": 2,
+      "QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean": 1,
+      "QuantumInfo/ForMathlib/Isometry.lean": 26,
+      "QuantumInfo/ForMathlib/Majorization.lean": 2,
+      "QuantumInfo/ForMathlib/Matrix.lean": 5,
+      "QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean": 1,
+      "QuantumInfo/ForMathlib/Minimax.lean": 1,
+      "QuantumInfo/ForMathlib/SionMinimax.lean": 1,
+      "QuantumInfo/ForMathlib/Unitary.lean": 3
+    },
+    "warnings": [
+      "warning: QuantumInfo/ForMathlib/Matrix.lean:323:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Matrix.lean:323:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Matrix.lean:1243:2: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/ForMathlib/Matrix.lean:1320:48: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Matrix.lean:1427:10: `IsSelfAdjoint.spectrum_nonempty` has been deprecated: Use `ContinuousFunctionalCalculus.spectrum_nonempty a ha` instead.",
+      "warning: QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean:6:7: 'Mathlib.Analysis.Matrix' has been deprecated: please replace this import by",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Basic.lean:452:2: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:276:17: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:278:17: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:351:0: Definition `HermitianMat.InnerProductCore` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:515:22: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Inner.lean:515:42: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:293:15: `Matrix.ofLp_toEuclideanLin_apply` has been deprecated: Use `Matrix.ofLp_toLpLin` instead",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:333:0: Definition `Commute.isSymmetric_directSumDecomposition` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:469:30: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:470:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:489:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:490:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:495:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:496:5: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:503:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:503:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:513:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:513:6: `Matrix.isHermitian_iff_isSymmetric` has been deprecated: use isSymmetric_toEuclideanLin_iff.symm",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:532:189: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:534:58: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:534:73: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:538:30: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:538:52: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:538:63: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:538:73: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:549:13: `Matrix.toEuclideanLin_apply` has been deprecated: Use `Matrix.toLpLin_apply` instead",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:550:4: `EuclideanSpace.ofLp_single` has been deprecated: Use `PiLp.ofLp_single` instead",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:571:47: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:574:44: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:577:55: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:578:59: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Isometry.lean:578:84: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/NonSingular.lean:103:10: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Unitary.lean:25:20: `unitary.mem_iff` has been deprecated: Use `Unitary.mem_iff` instead",
+      "warning: QuantumInfo/ForMathlib/Unitary.lean:30:20: `unitary.mem_iff` has been deprecated: Use `Unitary.mem_iff` instead",
+      "warning: QuantumInfo/ForMathlib/Unitary.lean:71:4: declaration uses `sorry`",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:99:35: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:106:51: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:102: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:128: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:143: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:107:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:134:96: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:139:130: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Proj.lean:146:42: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Rpow.lean:668:6: declaration uses `sorry`",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Rpow.lean:686:6: declaration uses `sorry`",
+      "warning: QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean:166:8: declaration uses `sorry`",
+      "warning: QuantumInfo/ForMathlib/SionMinimax.lean:11:7: 'Mathlib.Topology.Semicontinuous' has been deprecated: please replace this import by",
+      "warning: QuantumInfo/ForMathlib/Minimax.lean:12:7: 'Mathlib.Topology.Algebra.Module.StrongTopology' has been deprecated: please replace this import by",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:10:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:11:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:12:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:47:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:49:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:50:100: This line exceeds the 100 character limit, please shorten it!",
+      "warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:405:56: This simp argument is unused:",
+      "warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:425:56: This simp argument is unused:",
+      "warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:456:56: This simp argument is unused:",
+      "warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:474:56: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/Majorization.lean:463:6: declaration uses `sorry`",
+      "warning: QuantumInfo/ForMathlib/Majorization.lean:540:6: declaration uses `sorry`",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:47:37: This simp argument is unused:",
+      "warning: QuantumInfo/ForMathlib/HermitianMat/Schatten.lean:102:53: unused variable `hp`",
+      "warning: QuantumInfo/Finite/Braket.lean:327:2: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/Finite/MState.lean:563:40: This simp argument is unused:",
+      "warning: QuantumInfo/Finite/MState.lean:647:10: `IsSelfAdjoint.spectrum_nonempty` has been deprecated: Use `ContinuousFunctionalCalculus.spectrum_nonempty a ha` instead.",
+      "warning: QuantumInfo/Finite/MState.lean:651:10: `IsSelfAdjoint.spectrum_nonempty` has been deprecated: Use `ContinuousFunctionalCalculus.spectrum_nonempty a ha` instead.",
+      "warning: QuantumInfo/Finite/Ensemble.lean:188:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/MatrixMap.lean:124:4: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/MatrixMap.lean:362:21: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/Unbundled.lean:771:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:359:4: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:364:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:564:4: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:559:4: This simp argument is unused:",
+      "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:559:27: This simp argument is unused:",
+      "warning: QuantumInfo/Finite/CPTPMap/Dual.lean:38:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/CPTPMap/Dual.lean:50:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/Entropy/Relative.lean:1173:23: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/Finite/Entropy/Relative.lean:1253:39: `EuclideanSpace.ofLp_single` has been deprecated: Use `PiLp.ofLp_single` instead",
+      "warning: QuantumInfo/Finite/Entropy/Relative.lean:1341:8: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/Finite/Entropy/Relative.lean:1900:4: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/Finite/Entropy/Relative.lean:2099:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/Entropy/Relative.lean:2114:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/Entropy/DPI.lean:327:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/Entropy/DPI.lean:367:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/Entropy/DPI.lean:416:8: declaration uses `sorry`",
+      "warning: QuantumInfo/Finite/Entanglement.lean:95:2: `push_neg` has been deprecated. Prefer using `push Not` instead.",
+      "warning: QuantumInfo/Finite/Entanglement.lean:202:34: This simp argument is unused:",
+      "warning: QuantumInfo/Finite/POVM.lean:115:32: this tactic is never executed",
+      "warning: QuantumInfo/Finite/POVM.lean:115:32: 'norm_num' tactic does nothing"
+    ],
+    "error_count": 0,
+    "panic_count": 5,
+    "panics": [
+      {
+        "line": 9566,
+        "text": "info: QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached"
+      },
+      {
+        "line": 9632,
+        "text": "PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached"
+      },
+      {
+        "line": 9697,
+        "text": "PANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map"
+      },
+      {
+        "line": 9767,
+        "text": "PANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none"
+      },
+      {
+        "line": 9837,
+        "text": "PANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table"
+      }
+    ],
+    "sorry_diagnostic_count": 19,
+    "admissions": [
+      {
+        "line": 9298,
+        "text": "warning: QuantumInfo/ForMathlib/Unitary.lean:71:4: declaration uses `sorry`"
+      },
+      {
+        "line": 9380,
+        "text": "warning: QuantumInfo/ForMathlib/HermitianMat/Rpow.lean:668:6: declaration uses `sorry`"
+      },
+      {
+        "line": 9381,
+        "text": "warning: QuantumInfo/ForMathlib/HermitianMat/Rpow.lean:686:6: declaration uses `sorry`"
+      },
+      {
+        "line": 9384,
+        "text": "warning: QuantumInfo/ForMathlib/MatrixNorm/TraceNorm.lean:166:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9496,
+        "text": "warning: QuantumInfo/ForMathlib/Majorization.lean:463:6: declaration uses `sorry`"
+      },
+      {
+        "line": 9497,
+        "text": "warning: QuantumInfo/ForMathlib/Majorization.lean:540:6: declaration uses `sorry`"
+      },
+      {
+        "line": 9552,
+        "text": "warning: QuantumInfo/Finite/Ensemble.lean:188:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9555,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/MatrixMap.lean:124:4: declaration uses `sorry`"
+      },
+      {
+        "line": 9556,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/MatrixMap.lean:362:21: declaration uses `sorry`"
+      },
+      {
+        "line": 9559,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/Unbundled.lean:771:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9900,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:359:4: declaration uses `sorry`"
+      },
+      {
+        "line": 9901,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/CPTP.lean:364:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9925,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/Dual.lean:38:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9926,
+        "text": "warning: QuantumInfo/Finite/CPTPMap/Dual.lean:50:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9966,
+        "text": "warning: QuantumInfo/Finite/Entropy/Relative.lean:2099:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9967,
+        "text": "warning: QuantumInfo/Finite/Entropy/Relative.lean:2114:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9970,
+        "text": "warning: QuantumInfo/Finite/Entropy/DPI.lean:327:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9971,
+        "text": "warning: QuantumInfo/Finite/Entropy/DPI.lean:367:8: declaration uses `sorry`"
+      },
+      {
+        "line": 9972,
+        "text": "warning: QuantumInfo/Finite/Entropy/DPI.lean:416:8: declaration uses `sorry`"
+      }
+    ],
+    "cached_panic_trace": {
+      "path": ".lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/Finite/CPTPMap/CPTP.trace",
+      "sha256": "f7a34fbc28a5fdc4ff8b7a245baca4b1b624922a3872c3849a810d9b06ae279f",
+      "panic_messages_byte_match_final_raw": true,
+      "messages": [
+        "QuantumInfo/Finite/CPTPMap/CPTP.lean:237:4: PANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType Lean.Compiler.LCNF.ExplicitBoxing:301:45: unreachable code has been reached\nbacktrace:\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType+0x6d2) [0x7f45a40962c2]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.tryCorrectLetDeclType [private]+0x521) [0x7f45a4096bd1]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x78) [0x7f45a4099498]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x9c) [0x7f45a409c39c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x33a) [0x7f45a40a008a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x45) [0x7f45a40a07a5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f45a40a084d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [\u03bb, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [\u03bb, private]+0x2e) [0x7f45a3d8442e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, \u03bb, private]+0x77) [0x7f45a3d84817]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [\u03bb, arity\u2193]+0xb) [0x7f45a372d5cb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity\u2193]+0x82) [0x7f45a372d782]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity\u2193]+0xb5) [0x7f45a3eefc95]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [\u03bb, private]+0xfd) [0x7f45a39c8a7d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, \u03bb, private]+0x15) [0x7f45a39c8db5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity\u2193] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [\u03bb]+0x41) [0x7f45a39cb771]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, \u03bb]+0x24) [0x7f45a39cba44]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x44e) [0x7f45a39c174e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity\u2193] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x7d) [0x7f45a39c37ed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x34) [0x7f45a39b6cb4]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity\u2193] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [\u03bb, arity\u2193]+0x462) [0x7f45a39b7152]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x6a) [0x7f45a39b741a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x1b) [0x7f45a39c386b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x9) [0x7f45a39c3ad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]\n/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]\n/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]\nPANIC at _private.Lean.Compiler.LCNF.ExplicitBoxing.0.Lean.Compiler.LCNF.Code.explicitBoxing.visitLet Lean.Compiler.LCNF.ExplicitBoxing:336:45: unreachable code has been reached\nbacktrace:\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(panic spec at Lean.Compiler.LCNF.Code.explicitBoxing.visitLet+0x6de) [0x7f45a4097aee]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing.visitLet [private]+0x4b2) [0x7f45a40998d2]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitBoxing [private]+0x9c) [0x7f45a409c39c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.foldlMUnsafe.fold [private] spec at Lean.Compiler.LCNF.run+0x33a) [0x7f45a40a008a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [private]+0x45) [0x7f45a40a07a5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.run [boxed, private]+0x1d) [0x7f45a40a084d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [\u03bb, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [\u03bb, private]+0x2e) [0x7f45a3d8442e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, \u03bb, private]+0x77) [0x7f45a3d84817]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [\u03bb, arity\u2193]+0xb) [0x7f45a372d5cb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity\u2193]+0x82) [0x7f45a372d782]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity\u2193]+0xb5) [0x7f45a3eefc95]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [\u03bb, private]+0xfd) [0x7f45a39c8a7d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, \u03bb, private]+0x15) [0x7f45a39c8db5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity\u2193] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [\u03bb]+0x41) [0x7f45a39cb771]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, \u03bb]+0x24) [0x7f45a39cba44]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x44e) [0x7f45a39c174e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity\u2193] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x7d) [0x7f45a39c37ed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x34) [0x7f45a39b6cb4]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity\u2193] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [\u03bb, arity\u2193]+0x462) [0x7f45a39b7152]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x6a) [0x7f45a39b741a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x1b) [0x7f45a39c386b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x9) [0x7f45a39c3ad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]\n/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]\n/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]\nPANIC at Std.DTreeMap.Internal.Impl.Const.get! Std.Data.DTreeMap.Internal.Queries:227:13: Key is not present in map\nbacktrace:\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0x617) [0x7f45a4087a07]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f45a408aad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [\u03bb, private]+0x1da) [0x7f45a408b4ca]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, \u03bb, private]+0x28) [0x7f45a408b758]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x66a) [0x7f45a43aea4a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity\u2193] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f45a408af30]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f45a408b918]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f45a408bb59]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0xef) [0x7f45a3e44d0f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, \u03bb]+0x2c) [0x7f45a3e4516c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x8e3) [0x7f45a43aecc3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [\u03bb, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [\u03bb, private]+0x2e) [0x7f45a3d8442e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, \u03bb, private]+0x77) [0x7f45a3d84817]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [\u03bb, arity\u2193]+0xb) [0x7f45a372d5cb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity\u2193]+0x82) [0x7f45a372d782]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity\u2193]+0xb5) [0x7f45a3eefc95]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [\u03bb, private]+0xfd) [0x7f45a39c8a7d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, \u03bb, private]+0x15) [0x7f45a39c8db5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity\u2193] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [\u03bb]+0x41) [0x7f45a39cb771]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, \u03bb]+0x24) [0x7f45a39cba44]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x44e) [0x7f45a39c174e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity\u2193] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x7d) [0x7f45a39c37ed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x34) [0x7f45a39b6cb4]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity\u2193] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [\u03bb, arity\u2193]+0x462) [0x7f45a39b7152]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x6a) [0x7f45a39b741a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x1b) [0x7f45a39c386b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x9) [0x7f45a39c3ad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]\n/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]\n/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]\nPANIC at Option.get! Init.Data.Option.BasicAux:22:14: value is none\nbacktrace:\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Code.explicitRc [private]+0xf17) [0x7f45a4088307]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc.go [private]+0xc9) [0x7f45a408aad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [\u03bb, private]+0x1da) [0x7f45a408b4ca]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, \u03bb, private]+0x28) [0x7f45a408b758]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x66a) [0x7f45a43aea4a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.DeclValue.mapCodeM [arity\u2193] spec at Lean.Compiler.LCNF.Decl.explicitRc+0x110) [0x7f45a408af30]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [private]+0xb8) [0x7f45a408b918]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Decl.explicitRc [boxed, private]+0x19) [0x7f45a408bb59]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x1a6) [0x7f45a43ae586]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.mapMUnsafe.map [private] spec at Lean.Compiler.LCNF.Pass.mkPerDeclaration+0xef) [0x7f45a3e44d0f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.Pass.mkPerDeclaration [boxed, \u03bb]+0x2c) [0x7f45a3e4516c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/6>+0x8e3) [0x7f45a43aecc3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [\u03bb, private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x88) [0x7f45a3d807d8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run.runPassManagerPart+0x2e8) [0x7f45a3d82c78]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [\u03bb, private]+0x2e) [0x7f45a3d8442e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run.runPassManagerPart [boxed, \u03bb, private]+0x77) [0x7f45a3d84817]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xf02) [0x7f45a43a7342]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [\u03bb, arity\u2193]+0xb) [0x7f45a372d5cb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity\u2193]+0x82) [0x7f45a372d782]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x18b) [0x7f45a3d87eeb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity\u2193]+0xb5) [0x7f45a3eefc95]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [\u03bb, private]+0xfd) [0x7f45a39c8a7d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, \u03bb, private]+0x15) [0x7f45a39c8db5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity\u2193] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [\u03bb]+0x41) [0x7f45a39cb771]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, \u03bb]+0x24) [0x7f45a39cba44]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x44e) [0x7f45a39c174e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity\u2193] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x7d) [0x7f45a39c37ed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x34) [0x7f45a39b6cb4]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity\u2193] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [\u03bb, arity\u2193]+0x462) [0x7f45a39b7152]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x6a) [0x7f45a39b741a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x1b) [0x7f45a39c386b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x9) [0x7f45a39c3ad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]\n/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]\n/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]\nPANIC at Std.DHashMap.Internal.AssocList.get! Std.Data.DHashMap.Internal.AssocList.Basic:163:11: key is not present in hash table\nbacktrace:\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a36c5) [0x7f45a43a36c5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x859a493) [0x7f45a439a493]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f45a439a61b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.getJoinPointValue [arity\u2193]+0x37) [0x7f45a3be5927]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerCode+0xab2) [0x7f45a3bea772]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl+0x43c) [0x7f45a3bf0c8c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.lowerDecl [boxed]+0x13) [0x7f45a3bf10d3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0xbb7) [0x7f45a43ac0c7]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.IR.ToIR.M.run [arity\u2193]+0x7f) [0x7f45a3be4c9f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.IR.toIR+0xb2) [0x7f45a3bf1202]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [\u03bb, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1c) [0x7f45a3d8783c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [boxed, \u03bb, private] spec at Lean.Compiler.LCNF.PassManager.run+0x1d) [0x7f45a3d87a7d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xe27) [0x7f45a43a7267]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [\u03bb, arity\u2193]+0xb) [0x7f45a372d5cb]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb53) [0x7f45a43a6f93]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(lean_profileit+0x83) [0x7f45a4377ac3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [arity\u2193]+0x82) [0x7f45a372d782]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Array.forIn'Unsafe.loop [private] spec at Lean.Compiler.LCNF.PassManager.run+0x3a5) [0x7f45a3d88105]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run+0x16a3) [0x7f45a3d8c4e3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.PassManager.run [boxed]+0x1d) [0x7f45a3d8cbed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/5>+0xa0c) [0x7f45a43ad73c]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.CompilerM.run [arity\u2193]+0xb5) [0x7f45a3eefc95]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Compiler.LCNF.main [boxed]+0xf) [0x7f45a3d8f9df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x160) [0x7f45a43ab670]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [\u03bb, private]+0xfd) [0x7f45a39c8a7d]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls.doCompile [boxed, \u03bb, private]+0x15) [0x7f45a39c8db5]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x8ff) [0x7f45a43aa47f]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.withExporting [arity\u2193] spec at Lean.withoutExporting spec at Lean.compileDecls.doCompile+0x2d8) [0x7f45a39c9418]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [\u03bb]+0x41) [0x7f45a39cb771]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.compileDecls [boxed, \u03bb]+0x24) [0x7f45a39cba44]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x114e) [0x7f45a43ac65e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x44e) [0x7f45a39c174e]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2552]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStderr [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c28ab]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2e82]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdout [boxed] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x1b) [0x7f45a39c31db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.withStdin [arity\u2193] spec at IO.FS.withIsolatedStreams spec at Lean.Core.wrapAsyncAsSnapshot+0x52) [0x7f45a39c2a32]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(IO.FS.withIsolatedStreams [arity\u2193] spec at Lean.Core.wrapAsyncAsSnapshot+0x106) [0x7f45a39c3346]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x7d) [0x7f45a39c37ed]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/4>+0x1184) [0x7f45a43ac694]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x34) [0x7f45a39b6cb4]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x7f45a43aa4f0]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.withCurrHeartbeats [arity\u2193] spec at Lean.Core.wrapAsync+0x6) [0x7f45a39b6a56]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [\u03bb, arity\u2193]+0x462) [0x7f45a39b7152]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsync [boxed, \u03bb, arity\u2193]+0x6a) [0x7f45a39b741a]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x2e5) [0x7f45a43a8135]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [\u03bb, arity\u2193]+0x1b) [0x7f45a39c386b]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(Lean.Core.wrapAsyncAsSnapshot [boxed, \u03bb, arity\u2193]+0x9) [0x7f45a39c3ad9]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/2>+0x1273) [0x7f45a43a90c3]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85c02db) [0x7f45a43c02db]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x1204) [0x7f45a43a7644]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(<apply/1>+0x119f) [0x7f45a43a75df]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a4cc8) [0x7f45a43a4cc8]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85a5fb1) [0x7f45a43a5fb1]\n/home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/../lib/lean/libleanshared.so(+0x85983d5) [0x7f45a43983d5]\n/usr/lib/libc.so.6(+0xaba58) [0x7f459baaba58]\n/usr/lib/libc.so.6(+0x149fdc) [0x7f459bb49fdc]"
+      ]
+    },
+    "clean_dependency_replay": false,
+    "meaning": "99 inherited cached warnings include19 unchanged dependency admission diagnostics; five PANIC-at lines replay cached CPTP native-compiler diagnostics. No own diagnostics or PANIC. Named standard-only closure checks do not certify every imported declaration or a clean native/compiler replay."
+  },
+  "new_axioms": 0,
+  "retired_axioms": 0,
+  "evidence": [
+    {
+      "path": "baseline.json.gz",
+      "sha256": "45c1f1f6acd37e1158d2292ba057513263e8095d333863768570efc4997c5c90"
+    },
+    {
+      "path": "claim.json",
+      "sha256": "e1233c3a45ed04dfd1508459eec5c412886c552be4169f644e1f4aa40448ddf7"
+    },
+    {
+      "path": "honesty-before-disclosure.json.gz",
+      "sha256": "95e163d8c1c4b316a753873b3100390068cdefdc339f26c4c2c24a1152297499"
+    },
+    {
+      "path": "honesty-review.json",
+      "sha256": "09d7a06c0eb72dd9f10eb78901699d0539238f6b451ff626b11e2e4a78b170cf"
+    },
+    {
+      "path": "honesty.json",
+      "sha256": "6ad33ff8219658205067fe218a38521a94b51c9211e56dda1482868b2b4fa8d6"
+    },
+    {
+      "path": "imported-diagnostics.json",
+      "sha256": "d6a79f34df7f3c5b0b1bc21493140013e36e38a8938e26c36a959b0b356a8ccc"
+    },
+    {
+      "path": "literature.json",
+      "sha256": "abf106766b98db9958108e8d8fee2084dc26e30fec39bd3e26e42dcc97dcf682"
+    },
+    {
+      "path": "manuals.json",
+      "sha256": "5e18a3e6ddcf8151b61c5eee09cca3706d606a23d463d051980806049027f8c8"
+    },
+    {
+      "path": "original-audit.json",
+      "sha256": "0f2d41eeeed89b086b1c512282175ecefff80667521125ff9848ac46f7f05878"
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "655b332e56f2eca0a92b799ed995f1ece585ecb8e5faaf2bdc9150c26a6b9a6c"
+    },
+    {
+      "path": "preserved-sources-format.json",
+      "sha256": "ae78a872995dd7df017ebd72a17c823ccdaed5f2175bc4d808583f2afe193912"
+    },
+    {
+      "path": "preserved-sources.json.gz",
+      "sha256": "37af8c84e57b3ed4ed1c0524782a4049ee99db1734f3bbf0044e55e6d99903d4"
+    },
+    {
+      "path": "primary-inputs.json",
+      "sha256": "aaf56e8d5c2317947587e305c9c3c2e92985faaab4a1dc67ede2c006e6a8249c"
+    },
+    {
+      "path": "report.md",
+      "sha256": "abd4172dcb7cac544890aacba0f9e13899859edc5a183a7372e7a05c9765b59f"
+    },
+    {
+      "path": "retention-manifest.json",
+      "sha256": "c02e86b2456424f81d40077d52586e4050a1b9d91a47239ed9b9369587a9896a"
+    },
+    {
+      "path": "setup.json",
+      "sha256": "3f2fb3f644147b374a653f2ad87ad23cb2524b7d0e65be647f2157e89dd09669"
+    },
+    {
+      "path": "statement-boundary.json",
+      "sha256": "ffaf60711129bcc5467150239fe6172b46d46bd63167f07a4cda977512f98f75"
+    },
+    {
+      "path": "validation-output.txt",
+      "sha256": "41df316ef4d6104815789e837f2d9042eae65a6cd3415c64c347ddfae43d7376"
+    }
+  ],
+  "independent_review": "Pending assigned sole full source/API/evidence review by su4_kernel before signed submission.",
+  "limitations": [
+    "Actual subsystem von Neumann entropy; mixed-state entropy is not asserted to be pure-state entanglement.",
+    "Only this concrete finite code and star graph; no continuum/general RT/operator-algebra-center/HaPPY claim.",
+    "No opaque predicate migration/equivalence or axiom retirement; original sources unchanged.",
+    "Pair minimizers tie at maximal mixing; no unique geometry or minimizer transition.",
+    "Targeted incremental private-cache validation, not clean/full build or external kernel replay.",
+    "No canonical integration/publication.",
+    "Selected input bindings do not claim complete transitive artifact-source correspondence.",
+    "99 inherited warnings include19 admission diagnostics and five cached CPTP native compiler PANIC lines; zero own diagnostics.",
+    "Four complete attempts retained, including one failed elaboration candidate and one successful comment-only candidate with a warning.",
+    "One low inline-computation advisory explicitly adjudicated; ten other scoped scanners zero. Phantom scanner reports four non-type-former parse failures."
+  ]
+}
