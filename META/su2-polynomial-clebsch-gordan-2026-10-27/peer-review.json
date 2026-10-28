@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "reviewer": "Codex /root/triage_other, sole independent reviewer",
+  "recorded_at": "2026-10-28T00:07:12.980166+00:00",
+  "result": "PASS",
+  "changes_requested": [],
+  "author_worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27",
+  "base": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+  "grade": "Full mathematical source, load-bearing primary API, frozen evidence and scope review; no reviewer build.",
+  "frozen_bindings": [
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27/PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+      "sha256": "4bbc6d0685f713ab018f9b68b3885c99d0adb6e0444c9e4849b8750e90e74264"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27/META/su2-polynomial-clebsch-gordan-2026-10-27/validation.json",
+      "sha256": "7bdc210f263c5aaa70a55ef2558b66b6147b217f32d7262bb952539cdde22d34"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27/META/su2-polynomial-clebsch-gordan-2026-10-27/report.md",
+      "sha256": "cf6ae3e9d1a5bdbac6f3736f1ce940ad891d81991f02dce871ef015095196d9f"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27/META/su2-polynomial-clebsch-gordan-2026-10-27/outcome.json",
+      "sha256": "6c6ff90b9fd8ed52a926bf45e13c62d50abd2c797fa9eb93058b762034281cba"
+    },
+    {
+      "path": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27/META/su2-polynomial-clebsch-gordan-2026-10-27/retention-manifest.json",
+      "sha256": "38f87b55297775030f35975bcc6fa12ed1e743edb95c0f85651134241d53586c"
+    }
+  ],
+  "mechanical_verification": {
+    "path": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/su2-cg-evidence-verification.json",
+    "sha256": "ab4165a26a5dc84776c87c4af96dc287adc58c620b591bd70cf1ddb798967ef0",
+    "script": "/home/mischa/.codex/task-artifacts/sprinkling-expected-count-boundary-2026-10-27/verify-su2-cg.py",
+    "script_sha256": "9e9f0854c30e39977b908d31d973c06862dc32ba76eff0eec58c480993e3acc6",
+    "details": {
+      "result": "PASS",
+      "worktree": "/home/mischa/projects/PhysProof-worktrees/su2-polynomial-clebsch-gordan-2026-10-27",
+      "base": "5b250bf99ec174b7f67a89da62ff8891fbca707d",
+      "source_sha256": "4bbc6d0685f713ab018f9b68b3885c99d0adb6e0444c9e4849b8750e90e74264",
+      "validation_sha256": "7bdc210f263c5aaa70a55ef2558b66b6147b217f32d7262bb952539cdde22d34",
+      "counts": {
+        "input_sha256": 52,
+        "compiler_artifact_sha256": 28,
+        "document_sha256": 12,
+        "config_and_guard_bindings": 5,
+        "manuals": 12,
+        "baseline_exact_git_and_current": 2664,
+        "retained_roundtrips": 42,
+        "clean_pins": 10,
+        "terminal_attempts": 14,
+        "failed_attempts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "declaration_local_transparency_scopes": 3,
+        "guards": 48,
+        "printed_standard_closures": 10,
+        "inherited_warnings": 533,
+        "inherited_admission_diagnostics": 2,
+        "scans": 8
+      },
+      "final_raw_sha256": "3a5ba4e38ecb4731f06b4c1c2235ce2a681f3cfd5236b68f4b15e77697d13bb1",
+      "artifact_boundaries": "Read-only verification of existing exact artifacts and raw logs; no rebuild or external kernel replay."
+    }
+  },
+  "mathematics": [
+    "Read all 470 frozen lines. The component index is Fin(min(n,m)+1), the actual polynomial degree is n+m-2r, and the explicit bounds ensure natural subtraction never conflates distinct allowed degrees.",
+    "componentInjection is exactly the reviewed determinant-polarization injection in normalized native SU(2) coordinates. Its group-algebra lift uses equivLinearMapAsModule, whose underlying function is the actual intertwiner; injectivity is retained.",
+    "The range is genuinely simple over C[SU2], because the actual irreducible source is linearly equivalent to its image. Restricting this group-algebra equivalence to complex scalars earns image finrank d+1. Pairwise nonequivalence follows from distinct earned dimensions, not a classification axiom.",
+    "componentImage_independent proves disjointness against the entire supremum of all other images. A nonzero intersection with the simple image forces containment in that supremum. The pinned Submodule.linearEquiv_of_le_sSup only needs the simple source and simple summands; it constructs semisimplicity of their sum internally and requires no ambient semisimplicity premise. Its resulting equivalence contradicts distinct image dimensions.",
+    "sumMap is DirectSum.toModule of the actual injections, with earned lof and finite-sum formulas. Whole-sum independence forces every component of a kernel vector to vanish, and each actual component injection is injective. Thus this exact sum map is injective before any dimension comparison.",
+    "component_dimension_sum is a separate induction with explicitly parenthesized summands. Module.finrank_directSum and the prior tensor coordinate equivalence give equal finite source and target dimensions. The standard injective-iff-surjective theorem then earns actual bijectivity.",
+    "Native directSum and tprod actions are used. Component equivariance proves sumMap_equivariant, and ofBijective bundles this very map as Representation.Equiv. Unique decomposition and both inverse laws therefore concern the actual tensor product, not an existential unrelated equivalence.",
+    "The finite reversal r -> min(n,m)-r identifies the actual descending degrees exactly with the existing transparent ascending clebschGordanRange. No opaque representation-isomorphism assertion is used.",
+    "Controls include both scalar-unit tensor inclusions, a nonzero degree-zero tensor, every singlet/triplet matrix entry, squared norms 2 and 4, and an explicit nonzero alternating singlet outside the triplet range. The proper-triplet-range proof tests that the full family is necessary."
+  ],
+  "primary_apis_reviewed": [
+    "Mathlib/RingTheory/SimpleModule/Isotypic.lean: Submodule.linearEquiv_of_le_sSup and its internal semisimple-sum construction.",
+    "Mathlib/RingTheory/SimpleModule/Basic.lean: simple-module versus atom correspondence.",
+    "Mathlib/RepresentationTheory/Irreducible.lean: actual IsIrreducible definition and group-algebra equivalence/instance.",
+    "Mathlib/RepresentationTheory/Intertwining.lean: equivLinearMapAsModule and IntertwiningMap.ofBijective.",
+    "Mathlib/RepresentationTheory/Basic.lean: native directSum action.",
+    "Mathlib/LinearAlgebra/DFinsupp.lean: iSupIndep_iff_finset_sum_eq_zero_imp_eq_zero.",
+    "Mathlib/LinearAlgebra/Dimension/Constructions.lean: finrank_directSum.",
+    "Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean: injective_iff_surjective_of_finrank_eq_finrank.",
+    "Reviewed predecessor SU2PolynomialTensorIntertwiners: actual injection, native equivariance, nonzero/injective proof, normalized direction and scalar/fundamental controls; immutable exact predecessor preserved.",
+    "SU2PolynomialUnitarity: normalizedRepresentation_irreducible. SU2Irreps: transparent clebschGordanRange, unchanged opaque interface boundary."
+  ],
+  "options_review": {
+    "declaration_local_transparency_scopes": [
+      "componentImage_simple",
+      "componentImage_independent",
+      "sumMap_injective"
+    ],
+    "setting": "backward.isDefEq.respectTransparency false",
+    "assessment": "Matches the pinned primary simple-module and representation-module APIs. Only elaboration transparency changes; no trust escape, native_decide, tactic/kernel resource increase, new axiom or admitted proof is introduced. autoImplicit false is the only other setting."
+  },
+  "evidence": {
+    "source_lines": 470,
+    "baseline_exact_git_and_current": 2664,
+    "existing_lean_files": 2660,
+    "configs": 4,
+    "guard_implementation_bound": true,
+    "inputs": 52,
+    "artifacts": 28,
+    "documents": 12,
+    "manuals": 12,
+    "clean_manifest_pins": 10,
+    "complete_attempts": 14,
+    "retained_deterministic_gzip_roundtrips": 42,
+    "failed_attempts": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "passed_attempts": [
+      11,
+      13,
+      14
+    ],
+    "final_reported_jobs": 8298,
+    "final_seconds": 7.922227197999746,
+    "guards": 48,
+    "complete_standard_only_prints": 10,
+    "scans_without_findings": 8,
+    "inherited_warnings": 533,
+    "inherited_Connection_admissions": 2,
+    "own_diagnostics": 0,
+    "panics": 0,
+    "final_raw_path": "/home/mischa/.codex/task-artifacts/axiom-loop-2026-10-23/su2-polynomial-clebsch-gordan-2026-10-27/attempt-14.log",
+    "final_raw_sha256": "3a5ba4e38ecb4731f06b4c1c2235ce2a681f3cfd5236b68f4b15e77697d13bb1"
+  },
+  "boundaries": [
+    "This is algebraic Clebsch-Gordan decomposition of the constructed native normalized polynomial representation family for all natural twice-spin labels. It does not prove a classification of all SU(2) representations.",
+    "Orthogonality and isometric/unitary rescaling are not asserted. The retained actual squared norms 2 and 4 make that distinction inspectable.",
+    "Original opaque SU2Irreps/Representations interfaces and all 2664 preexisting baseline files remain byte-identical to the exact predecessor and current checkout. No original axiom retirement is claimed.",
+    "All 48 named declarations are covered by strict transitive standard-axiom guards; ten endpoints have complete raw standard-only prints. This is not admission-free import-wide verification.",
+    "All failed sources/raw logs/terminal receipts are retained. Attempt04 diagnostic tracing and failed elaboration-induced sorryAx consequences are historical failures, not accepted endpoints.",
+    "Author used unchanged wrapper, private cache, no emission and inherited CPU20,21 affinity. Targeted incremental build is not a clean cache-free/full build or external-kernel replay.",
+    "Eight isolated scanners have zero findings with missing external anchors and registry limitations explicitly retained; scanner silence does not independently prove mathematical strength or dependency purity.",
+    "No reviewer compilation, author-worktree mutation, integration or publication occurred."
+  ],
+  "conclusion": "PASS with no changes requested. The actual whole-sum proof and map construction earn the advertised algebraic native decomposition, and frozen evidence supports the stated scope."
+}
