@@ -1,0 +1,7 @@
+# The next missing coercive estimate
+
+This package makes the time-Gaussian leakage precise in actual L2 and identifies the smoothing on the physical Hilbert space. It does not prove the weighted H1 coercivity in Laurent–Léautaud Theorem 3.4, local noncharacteristic uniqueness, or cylinder propagation. The next proof-bearing proposal should target the actual conjugated constant-coefficient KG operator and its quadratic-weight commutator/Poisson-bracket positivity, including the time-Gaussian multiplier and an earned norm estimate. Any purely formal conjugation identity must be labeled as such; the local coercive inequality remains necessary.
+
+Before claiming a successor, verify the chosen quadratic phase and domain against the exact pseudoconvexity assumptions of Theorem 3.4 (https://arxiv.org/pdf/2307.02155, p.25 and Section 3.3.3). A linear spatial weight alone cannot be assumed coercive: its conjugated Fourier symbol has characteristic zeros. The existing positive leakage control likewise rules out treating Gaussian smoothing as exact support preservation. Derivative cutoff terms and H1 bounds must be earned, not inferred from this L2 theorem.
+
+After actual local uniqueness and propagation, the earlier strict closed target margin can support compact-test reconstruction and real density. Norm-controlled operator approximation and the original uniform-region HK statement are still separate. This record authorizes no new scope or source edits.
