@@ -1,12 +1,16 @@
 {
-  "task": "atlas-u16-byte-planes-2026-10-26",
-  "owner": "Gemini 4 Argon",
-  "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-derived-modal-2026-10-26",
-  "branch": "gemini/derived-modal-2026-10-26",
-  "scopes": [
-    "scripts/atlas_format.py",
-    "dashboard/src/atlas/data/format.js",
-    "META/derived-recommendations-2026-10-26"
-  ],
-  "summary": "Extend ROW_BYTE_PLANE_SECTIONS in PATL v2 (scripts/atlas_format.py and dashboard/src/atlas/data/format.js) to include the per-node and CSR u16 columns (BRTH, CLUS, ETGT, FANI, FANO, LINE, LOC, MODL, PROV, STGT), reducing atlas-*.bin.gz by ~36.8 KiB (~758 KiB vs 786.4 KiB budget) with lossless roundtrip."
+  "task": "derived-wave2-2026-10-26",
+  "status": "passed",
+  "checks": [
+    {
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Validation.Unified",
+      "exit_code": 0,
+      "summary": "Build completed successfully (8554 jobs), 0 sorry, assert_pure_kernel passed on all 4 new *_matches_derived bridges, 4 new domain certificates, and unified_validation_with_derived_physics"
+    },
+    {
+      "command": "node tests/atlas-format-roundtrip.mjs",
+      "exit_code": 0,
+      "summary": "ALL OK (contract mirrors agree, v1/v2 roundtrip passed)"
+    }
+  ]
 }
