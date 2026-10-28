@@ -1,0 +1,68 @@
+{
+  "reviewer": "Codex triage_other",
+  "recorded_at": "2026-10-27T21:45:14.388325+00:00",
+  "verdict": "PASS for mathematical and scientific scope as an explicitly reviewed specification refinement; no claim of equivalence to the old opaque proposition.",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/myrheim-meyer-2d-refinement-review-2026-10-27",
+  "base_commit": "15f3a1d754edf76c27396a677452cc8468f95677",
+  "source": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+  "source_sha256": "dd1bc94233c1be7e8ae72735c377355a48ed1318f157106f46af37eac52af4e3",
+  "base_source_sha256": "f8133d5d128d5bf4055a0ca12bc8ad906aebecdc8e895376be56d70f9d352425",
+  "diff_sha256": "0c59a532f37dde014a0e6d3ec9e0b28346a387784d5be64341c5caed6cd46d4f",
+  "review_scope": "Entire original-versus-candidate diff, full new proposition/proof/controls/guards, relevant actual diamond geometry, Poisson conditioning/integrability and finite-volume law APIs. Read-only; no build, source edit, package-evidence verification or semantic-change authorization performed.",
+  "findings": [
+    {
+      "severity": "pass",
+      "topic": "Actual nonvacuous geometric scope",
+      "detail": "Diamond carries chronological endpoints in actual real time-space coordinates. The normalized law is proved equal to ordinary ambient volume restricted to the actual causal diamond. Positive finite volume and a concrete tiltedDiamond exclude empty/degenerate hypotheses."
+    },
+    {
+      "severity": "pass",
+      "topic": "Statistical correction of old prose",
+      "detail": "Pair comparability probability and fixed-size expected ordering fraction are one half; the Poisson fraction includes the exact P[N<2] correction. Conditioning N>=2 requires positive r, and the event probability is earned. Realized fraction controls 1 and 0 correctly rule out the old pointwise reading."
+    },
+    {
+      "severity": "pass",
+      "topic": "Actual random process and integrability",
+      "detail": "poissonLaw is the existing product Poisson-size/iid-placement construction; prefix marginals, quadratic pair-count domination, fraction integrability, atomlessness and retained injectivity are separately proved. The public Bochner equalities do not rely on nonintegrable fallback values."
+    },
+    {
+      "severity": "pass",
+      "topic": "Normalization",
+      "detail": "pairCount counts each related distinct pair once in its causal orientation almost surely, so E[pairCount]=r^2/4 and fraction=2*pairCount/(N(N-1)). This agrees with the old documented distinction between chain abundance 1/4 and ordering fraction 1/2."
+    },
+    {
+      "severity": "pass",
+      "topic": "Compatibility",
+      "detail": "Public proposition and theorem names remain, and placeholder becomes a theorem. Other two opaque declarations and their proof bodies remain unchanged. No typed external consumer of the old 2D predicate was found beyond local wrapper/guard; MathLibDebt contains a name string. The direct importing target build remains coordinator-owned validation."
+    },
+    {
+      "severity": "pass",
+      "topic": "Meaning change disclosed",
+      "detail": "Old proposition was nullary opaque and its prose suggested an incorrect exact realized fraction. The new definition explicitly selects nondegenerate 1+1 Minkowski causal diamonds and actual statistical laws. It does not prove formal equivalence, arbitrary manifold/general-dimension formulas, estimator convergence or a pointwise half fraction. Explicit semantic approval is still a separate decision."
+    },
+    {
+      "severity": "nonblocking-clarification",
+      "topic": "Total Poisson mean versus density",
+      "detail": "The parameter r in r^2/4 and the exponential correction is total Poisson mean, not geometric density. The imported source already proves intensity(D,density)=density*volume(D.region) and poissonLaw_eq_finiteVolume. Calling r total Poisson intensity/mean in the new public docstring, or pointing to that bridge, would remove any density-versus-volume ambiguity; formulas and proof are already correct."
+    }
+  ],
+  "inputs": [
+    {
+      "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+      "sha256": "ffb02bd9a0bc2ba657e874dadb7c52143b28f469de96663e02e80f711dbd3a44"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+      "sha256": "9f8639dcb8a630488042c658d0448ab9576c0c4ff192cda2d4c05fbb22b2301e"
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/MyrheimMeyerTwoDimensional.lean",
+      "sha256": "bd8caa8ff330bd4bcfdf1a697350eecde7324966f6ee828945de86b5d0e7a9e1"
+    }
+  ],
+  "limits": [
+    "This is a read-only semantic/source/API review of a candidate, not final source-bound build/evidence acceptance.",
+    "No formal relation can be proved to the formerly opaque meaning from its hidden body.",
+    "No canonical integration, source axiom-count decrease, publication or user semantic-change approval is asserted."
+  ]
+}
