@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-28T00:37:36.927648+00:00",
+  "task": "three-qutrit-operator-reconstruction-2026-10-27",
+  "author": "Codex three qutrit operator reconstruction worker",
+  "session": null,
+  "base": "6274849ca9d43f56f659777484fb5dd2095bf9a1",
+  "base_reason": "Exact independently reviewed signed submitted three-qutrit erasure code6274849ca9d43f56f659777484fb5dd2095bf9a1; fresh origin observed separately, explicit dependent checkpoint.",
+  "scope": [
+    "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+    "META/three-qutrit-operator-reconstruction-2026-10-27"
+  ],
+  "private_cache_seed": "/home/mischa/projects/PhysProof-worktrees/three-qutrit-erasure-code-2026-10-27/.lake",
+  "distinct_inode_verified": true,
+  "baseline_files": 2662,
+  "baseline_sha256": "dcc96c029eec69f8e772b0531a0226adbf8ca720c4ebc691f699615045f0f916",
+  "cpu_affinity": [
+    18,
+    19
+  ],
+  "intended_result": "Construct explicit physical pair operators for arbitrary logical matrices and prove they act identically through the actual encoder, for all three surviving pairs. Compute the compression of every one-site observable as trace divided by three times identity, and exhibit noncommuting logical observables. Preserve actual matrices and the original code without assuming operator reconstruction.",
+  "limits": [
+    "Original opaque TensorNetwork declarations remain unchanged.",
+    "One actual three-qutrit erasure code is not a HaPPY tiling, arbitrary network code, or proof of an unknown opaque specification.",
+    "Private incremental wrapper build; canonical integration and publication belong to named integrator."
+  ]
+}
