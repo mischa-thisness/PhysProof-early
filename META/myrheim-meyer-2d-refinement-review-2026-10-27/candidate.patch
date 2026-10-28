@@ -1,0 +1,149 @@
+diff --git a/PhysProof/Foundations/Pregeometry/Sprinkling.lean b/PhysProof/Foundations/Pregeometry/Sprinkling.lean
+index 77ebc364a..839fb5663 100644
+--- a/PhysProof/Foundations/Pregeometry/Sprinkling.lean
++++ b/PhysProof/Foundations/Pregeometry/Sprinkling.lean
+@@ -20,18 +20,30 @@ Sprinkling is the fundamental bridge between causal sets (discrete) and Lorentzi
+ manifolds (continuum): a Poisson point process at density rho generates random spacetime
+ events whose causal order is inherited from the manifold. The resulting random partial
+ order is a causal set that, with high probability, faithfully represents the original
+-spacetime. This file axiomatizes the Sprinkling structure (since Mathlib lacks Poisson
+-point processes on manifolds), defines the induced causal order on sprinkled points, and
+-proves it inherits reflexivity, transitivity, and antisymmetry from the manifold. The
+-Myrheim-Meyer dimension estimator recovers the spacetime dimension from the fraction of
+-causally related pairs, with f(d) = Gamma(d+1)*Gamma(d/2)/(4*Gamma(3d/2)). Sprinkling is
++spacetime. This file records a deterministic finite Sprinkling skeleton, defines its
++induced causal order, and proves reflexivity, transitivity, and antisymmetry. General
++manifold expected counts and the generic-dimensional estimator remain opaque assumptions.
++For every nondegenerate 1+1 Minkowski diamond, the actual volume-based Poisson construction
++proves the 2D ordering-fraction statistics, including the finite-intensity correction.
++The proposed generic formula is f(d) = Gamma(d+1)*Gamma(d/2)/(4*Gamma(3d/2)). Sprinkling is
+ essential for extracting predictions and proving the BD action's continuum limit.
+ -/
+ 
+ /- PLAIN
+-Imagine scattering poppy seeds at random across a tilted sheet, then for every pair asking whether a marble could roll downhill from one seed to the other. This file's **sprinkling** does the spacetime version: it drops points into a curved background and inherits a 'comes-before' order from it (the green arrow), and the genuine proofs check that this order behaves sensibly — every seed relates to itself, the relation chains along, two seeds that each precede the other must be one seed, no two seeds share a spot, and any patch holds only finitely many seeds. What it does not yet derive — only writes down as named assumptions (the dashed amber patch) — is how many seeds land in a region on average and how to read the sheet's dimension off the fraction of related pairs.
++Imagine scattering poppy seeds at random across a tilted sheet, then for every pair asking whether
++a marble could roll downhill from one seed to the other. This file's **sprinkling** does the
++spacetime version: it drops points into a curved background and inherits a 'comes-before' order
++from it (the green arrow), and the genuine proofs check that this order behaves sensibly — every
++seed relates to itself, the relation chains along, two seeds that each precede the other must be
++one seed, no two seeds share a spot, and any patch holds only finitely many seeds. For actual
++Poisson samples in a 2D Minkowski diamond, the mean fraction of related pairs is now proved: it is
++one half after conditioning on at least two points, with an explicit correction before
++conditioning. Average counts on general manifolds and the generic dimension estimator remain named
++assumptions (the dashed amber patch).
+ confidence: 72
+-breaks: the 'marble rolls downhill' arrow flattens lightcone causality into a single slope, and the dashed-patch headline claims (average count per region, dimension from related-pair fraction) are named axioms, not proved.
++breaks: the 'marble rolls downhill' arrow flattens lightcone causality into a single slope. The
++proved 2D claim is statistical and uses an actual volume law; the finite Sprinkling skeleton
++itself carries no probability measure.
+ <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+   <polygon points="16,36 58,24 68,50 26,60" stroke="var(--text2)"/>
+   <circle cx="24" cy="46" r="1.8" fill="var(--text2)" stroke="var(--text2)"/>
+@@ -61,6 +73,7 @@ PAPER: Myrheim, "Statistical geometry", CERN preprint TH-2538 (1978)
+ import PhysProof.Linter
+ import PhysProof.Foundations.Pregeometry.CausalSet
+ import PhysProof.Foundations.Pregeometry.FaithfulEmbedding
++import PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson
+ import Mathlib.Data.Finset.Basic
+ import Mathlib.Util.AssertNoSorry
+ import PhysProof.Util.AssertPureKernel
+@@ -301,23 +314,83 @@ theorem myrheimMeyerDimension : MyrheimMeyerDimensionHolds :=
+   -- DIFFICULTY: Hard (needs Gamma function asymptotics + probability)
+   -- REFERENCE: Myrheim (1978); Reid (2003); Surya (2019), Section 5
+ 
+-/-- Opaque placeholder for 2D causal fraction = 1/2. -/
+-opaque MyrheimMeyer2dHolds : Prop
+-axiom MyrheimMeyer2dHolds.placeholder : MyrheimMeyer2dHolds
+-
+-/-- The causal fraction for a 2D sprinkling is 1/2.
+-
+-In 2-dimensional Minkowski spacetime, exactly half of all pairs of
+-points are causally related. This is because the lightcone occupies
+-exactly half of the tangent plane at each point.
+-
+-Upgraded (session 244) from `True := by trivial` to opaque
+-`MyrheimMeyer2dHolds`. -/
++open MeasureTheory
++open scoped NNReal ENNReal
++open MyrheimMeyerTwoDimensional (Event Precedes)
++open MyrheimMeyerDiamondTransport (Diamond)
++
++/-- Concrete statistical specification for every nondegenerate 1+1-dimensional
++Minkowski causal diamond. The law is the constructed normalized ambient volume,
++not an arbitrary finite `Sprinkling` skeleton.
++
++Two independent points are comparable with probability one half. A fixed iid
++sample of at least two points has mean ordering fraction one half. For an actual
++Poisson sample, the mean pair count is `r²/4`, the unconditional mean fraction
++includes the empty/singleton correction, and conditioning on at least two points
++at positive intensity gives mean one half.
++
++This explicitly refines the former nullary opaque predicate. It does not assert
++an equivalence to the inaccessible old predicate, a fixed realized fraction,
++a generic-dimensional formula, or estimator convergence. -/
++def MyrheimMeyer2dHolds : Prop :=
++  ∀ D : Diamond,
++    (D.law.prod D.law) {p | Precedes p.1 p.2 ∨ Precedes p.2 p.1} = 1/2 ∧
++    (∀ n : ℕ, 2 ≤ n →
++      (∫ ω, Diamond.causalFraction ω ∂D.iidLaw n) = 1/2) ∧
++    (∀ r : ℝ≥0,
++      (∫ ω, MyrheimMeyerPoisson.pairCount ω ∂MyrheimMeyerPoisson.poissonLaw D r) =
++        (r:ℝ)^2/4) ∧
++    (∀ r : ℝ≥0,
++      (∫ ω, MyrheimMeyerPoisson.fraction ω ∂MyrheimMeyerPoisson.poissonLaw D r) =
++        (1-Real.exp (-(r:ℝ))*(1+r))/2) ∧
++    (∀ r : ℝ≥0, 0 < r →
++      (∫ ω, MyrheimMeyerPoisson.fraction ω ∂ProbabilityTheory.cond
++        (MyrheimMeyerPoisson.poissonLaw D r)
++        (Set.Ici 2 ×ˢ (Set.univ : Set (ℕ → Event)))) = 1/2)
++
++/-- Compatibility name for the proved concrete specification; no axiom remains
++at this name. The proof is built from the actual diamond and Poisson laws. -/
++theorem MyrheimMeyer2dHolds.placeholder : MyrheimMeyer2dHolds := by
++  intro D
++  exact ⟨D.law_comparable, D.expected_causalFraction,
++    MyrheimMeyerPoisson.expected_pairCount D, MyrheimMeyerPoisson.expected_fraction D,
++    fun r hr => MyrheimMeyerPoisson.expected_fraction_conditioned D hr⟩
++
++/-- The 2D ordering fraction equals one half in the proved statistical senses:
++iid pair probability, mean at fixed size at least two, and mean for the actual
++Poisson process conditional on at least two points. The unconditional correction
++is part of the same statement. Individual realized fractions need not be half. -/
+ theorem myrheimMeyer_2d : MyrheimMeyer2dHolds :=
+   MyrheimMeyer2dHolds.placeholder
+-  -- SORRY STATUS: 2D causal fraction
+-  -- DIFFICULTY: Medium (explicit integral in 2D Minkowski)
+-  -- REFERENCE: Myrheim (1978)
++
++/-- Every finite intensity has unconditional mean strictly below one half. -/
++theorem myrheimMeyer_2d_finite_poisson_bias (D : Diamond) (r : ℝ≥0) :
++    (∫ ω, MyrheimMeyerPoisson.fraction ω ∂MyrheimMeyerPoisson.poissonLaw D r) < 1/2 :=
++  MyrheimMeyerPoisson.unconditional_fraction_lt_half D r
++
++/-- Every actual diamond has concrete two-point realizations with fractions one
++and zero; these disprove a pointwise reading of the former prose. -/
++theorem myrheimMeyer_2d_realized_controls (D : Diamond) :
++    Diamond.causalFraction (D.sampleMap MyrheimMeyerTwoDimensional.timelikeSample) = 1 ∧
++    Diamond.causalFraction (D.sampleMap MyrheimMeyerTwoDimensional.spacelikeSample) = 0 :=
++  D.finite_sample_control
++
++#check MyrheimMeyer2dHolds
++#check myrheimMeyer_2d
++example :
++    Diamond.causalFraction (MyrheimMeyerDiamondTransport.tiltedDiamond.sampleMap
++      MyrheimMeyerTwoDimensional.timelikeSample) = 1 :=
++  (myrheimMeyer_2d_realized_controls MyrheimMeyerDiamondTransport.tiltedDiamond).1
++
++assert_pure_kernel MyrheimMeyer2dHolds
++assert_pure_kernel MyrheimMeyer2dHolds.placeholder
++assert_pure_kernel myrheimMeyer_2d
++assert_pure_kernel myrheimMeyer_2d_finite_poisson_bias
++assert_pure_kernel myrheimMeyer_2d_realized_controls
++#print axioms MyrheimMeyer2dHolds.placeholder
++#print axioms myrheimMeyer_2d
++#print axioms myrheimMeyer_2d_finite_poisson_bias
++#print axioms myrheimMeyer_2d_realized_controls
+ 
+ end PhysProof.Pregeometry
+ 
