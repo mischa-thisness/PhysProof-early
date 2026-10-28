@@ -1076,13 +1076,182 @@ def JosephsonMetrologyCertificate : Prop :=
 theorem josephson_metrology_certificate : JosephsonMetrologyCertificate :=
   josephson_winding_and_metrology_triangle_matches_derived
 
+/-- **First-Principles Page–Wootters Relational Time Derivative & Internal-Observer Timelessness
+    Bridge (`page_wootters_relational_time_calculus_and_stationarity_matches_derived`):**
+    Formalizes the core duality of Page & Wootters (1983) "Evolution without evolution" and
+    Moreva et al. (2014):
+    1. **Conditioned on the entangled clock (`θ_C`):** the rest-subsystem Malus probability
+       `pw_time_malusProb θ_R θ_C = (1 + cos(θ_R - θ_C)) / 2` evolves with exact relational
+       clock derivative $\frac{\partial}{\partial \theta_C} P(\theta_R \mid \theta_C) = \frac{1}{2}\sin(\theta_R - \theta_C)$
+       (`HasDerivAt`) and unit peak-to-trough visibility
+       `pw_time_malusProb θ_C θ_C - pw_time_malusProb (θ_C + π) θ_C = 1`;
+    2. **Unconditioned (tracing over orthogonal clock states `θ_C` and `θ_C + π`):** the
+       marginal rest-subsystem probability `(pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + π)) / 2`
+       is identically `1 / 2` with **zero derivative** (`HasDerivAt ... 0 θ_C`), proving that
+       relational dynamics and global timelessness coexist on the same entangled state;
+    3. Certifies `Moreva2014ExternalVisibilityTest`, `Moreva2014InternalStationarityTest`,
+       `PageWoottersQMCeilingTest`, and the decoherence falsifier `sub_coherence_visibility_falsified`. -/
+theorem page_wootters_relational_time_calculus_and_stationarity_matches_derived :
+    (∀ θ_R θ_C : ℝ,
+      HasDerivAt (fun x : ℝ => pw_time_malusProb θ_R x)
+        (Real.sin (θ_R - θ_C) / 2) θ_C ∧
+      pw_time_malusProb θ_C θ_C - pw_time_malusProb (θ_C + Real.pi) θ_C =
+        (page_wootters_qm_ceiling.value : ℝ)) ∧
+    (∀ θ_R θ_C : ℝ,
+      (pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + Real.pi)) / 2 = 1 / 2 ∧
+      HasDerivAt (fun x : ℝ =>
+        (pw_time_malusProb θ_R x + pw_time_malusProb θ_R (x + Real.pi)) / 2) 0 θ_C) ∧
+    ¬ moreva_2014_external_visibility.consistentWith (Set.Iic (2 / 10 : ℝ)) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) := by
+  refine ⟨?_, ?_,
+    sub_coherence_visibility_falsified,
+    moreva2014ExternalVisibilityTest_consistent,
+    moreva2014InternalStationarityTest_consistent,
+    pageWoottersQMCeilingTest_consistent⟩
+  · intro θ_R θ_C
+    refine ⟨?_, pw_time_malus_visibility_matches_derived.1 θ_C⟩
+    unfold pw_time_malusProb quantumCorrelation_singlet
+    have hsub : HasDerivAt (fun x : ℝ => θ_R - x) (-1) θ_C := by
+      simpa using (hasDerivAt_const θ_C θ_R).sub (hasDerivAt_id θ_C)
+    have hcos : HasDerivAt (fun x : ℝ => Real.cos (θ_R - x))
+        (-Real.sin (θ_R - θ_C) * (-1)) θ_C := by
+      simpa [Function.comp_def] using (Real.hasDerivAt_cos (θ_R - θ_C)).comp θ_C hsub
+    have hprob : HasDerivAt (fun x : ℝ => (1 - -Real.cos (θ_R - x)) / 2)
+        ((0 - -(-Real.sin (θ_R - θ_C) * (-1))) / 2) θ_C :=
+      ((hasDerivAt_const θ_C (1 : ℝ)).sub hcos.neg).div_const 2
+    convert hprob using 1
+    ring
+  · intro θ_R θ_C
+    have hstat := pw_time_internal_stationarity_matches_derived.1 θ_R
+    refine ⟨hstat θ_C, ?_⟩
+    have hfun : (fun x : ℝ =>
+        (pw_time_malusProb θ_R x + pw_time_malusProb θ_R (x + Real.pi)) / 2) =
+        fun _ : ℝ => (1 / 2 : ℝ) := by
+      ext x
+      exact hstat x
+    rw [hfun]
+    exact hasDerivAt_const θ_C (1 / 2 : ℝ)
+
+/-- First-principles Page–Wootters relational clock derivative, unconditioned internal-observer
+    timelessness (`HasDerivAt ... 0`), and Moreva 2014 dual-observer validation. -/
+def PageWoottersRelationalTimeCertificate : Prop :=
+  (∀ θ_R θ_C : ℝ,
+    HasDerivAt (fun x : ℝ => pw_time_malusProb θ_R x)
+      (Real.sin (θ_R - θ_C) / 2) θ_C ∧
+    pw_time_malusProb θ_C θ_C - pw_time_malusProb (θ_C + Real.pi) θ_C =
+      (page_wootters_qm_ceiling.value : ℝ)) ∧
+  (∀ θ_R θ_C : ℝ,
+    (pw_time_malusProb θ_R θ_C + pw_time_malusProb θ_R (θ_C + Real.pi)) / 2 = 1 / 2 ∧
+    HasDerivAt (fun x : ℝ =>
+      (pw_time_malusProb θ_R x + pw_time_malusProb θ_R (x + Real.pi)) / 2) 0 θ_C) ∧
+  ¬ moreva_2014_external_visibility.consistentWith (Set.Iic (2 / 10 : ℝ)) ∧
+  TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+  TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) ∧
+  TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest)
+
+theorem page_wootters_relational_time_certificate : PageWoottersRelationalTimeCertificate :=
+  page_wootters_relational_time_calculus_and_stationarity_matches_derived
+
+/-- Normalized Aharonov–Bohm electron interference cosine $\cos((e/\hbar)\Phi)$ as a function
+    of enclosed magnetic flux $\Phi$. -/
+noncomputable def abInterferenceCosine (e ℏ Φ : ℝ) : ℝ :=
+  Real.cos ((e / ℏ) * Φ)
+
+/-- **First-Principles Aharonov–Bohm Gauge Holonomy, Flux-Derivative Stationarity & Cooper-Pair
+    Parity Dichotomy Bridge (`aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived`):**
+    Unites $U(1)$ gauge holonomy (`AharonovBohmTest.lean`) with superconducting Cooper-pair
+    condensate winding (`JosephsonRelation.lean`):
+    1. Proves via `HasDerivAt` that the electron interference cosine
+       `abInterferenceCosine e ℏ Φ = cos((e/ℏ)Φ)` has flux derivative
+       `-(e / ℏ) * sin((e / ℏ) * Φ)`;
+    2. Proves that at every Cooper-pair quantized flux $\Phi_n = n \cdot \Phi_0(2e)$
+       (`n : ℤ`), the electron holonomy phase is $n\pi$, the flux derivative of
+       `abInterferenceCosine` vanishes identically (every superconducting fluxon sits at a
+       stationary extremum of the electron hologram), and the parity of the Cooper-pair winding
+       number $n$ splits the electron interference into Tonomura's exact $\pm 1$ dichotomy:
+       `Even n → abInterferenceCosine = 1` (in-phase) and `Odd n → abInterferenceCosine = -1`
+       (half-fringe anti-phase);
+    3. Certifies `(e / ℏ) * Φ₀(2e) / π = aharonov_bohm_phase_ratio.value`, `AharonovBohmTest`
+       consistency, and the zero-holonomy refutation `aharonov_bohm_no_effect_falsified`. -/
+theorem aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived :
+    (∀ e ℏ Φ : ℝ,
+      HasDerivAt (abInterferenceCosine e ℏ)
+        (-Real.sin ((e / ℏ) * Φ) * (e / ℏ)) Φ) ∧
+    (∀ (n : ℤ) (e ℏ : ℝ), e ≠ 0 → ℏ ≠ 0 →
+      HasDerivAt (abInterferenceCosine e ℏ) 0
+        ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) ∧
+      (Even n →
+        abInterferenceCosine e ℏ ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) = 1) ∧
+      (Odd n →
+        abInterferenceCosine e ℏ ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) = -1)) ∧
+    (∀ e ℏ : ℝ, e ≠ 0 → ℏ ≠ 0 →
+      ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / Real.pi =
+        (aharonov_bohm_phase_ratio.value : ℝ)) ∧
+    ¬ aharonov_bohm_phase_ratio.consistentWith (Set.Icc (0 : ℝ) (1 / 2)) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) := by
+  have hderiv : ∀ e ℏ Φ : ℝ,
+      HasDerivAt (abInterferenceCosine e ℏ)
+        (-Real.sin ((e / ℏ) * Φ) * (e / ℏ)) Φ := by
+    intro e ℏ Φ
+    unfold abInterferenceCosine
+    have hmul : HasDerivAt (fun x : ℝ => (e / ℏ) * x) (e / ℏ) Φ := by
+      simpa using (hasDerivAt_id Φ).const_mul (e / ℏ)
+    simpa [Function.comp_def] using
+      (Real.hasDerivAt_cos ((e / ℏ) * Φ)).comp Φ hmul
+  refine ⟨hderiv, ?_,
+    fun e ℏ he hℏ => (ab_one_fluxon_phase_ratio_matches_derived e ℏ he hℏ).1,
+    aharonov_bohm_no_effect_falsified,
+    aharonovBohmTest_consistent⟩
+  intro n e ℏ he hℏ
+  have hnflux := ab_phase_n_fluxons n e ℏ he hℏ
+  refine ⟨?_, ?_, ?_⟩
+  · have hd := hderiv e ℏ ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ)
+    rw [hnflux, Real.sin_int_mul_pi n, neg_zero, zero_mul] at hd
+    exact hd
+  · intro heven
+    unfold abInterferenceCosine
+    rw [hnflux]
+    obtain ⟨k, hk⟩ := ab_phase_even_fluxons_trivial n heven
+    rw [hk]
+    exact Real.cos_int_mul_two_pi k
+  · intro hodd
+    unfold abInterferenceCosine
+    rw [hnflux]
+    obtain ⟨k, hk⟩ := ab_phase_odd_fluxons_pi n hodd
+    rw [hk, Real.cos_add_pi, Real.cos_int_mul_two_pi k]
+
+/-- First-principles Aharonov–Bohm gauge-holonomy flux derivative, superconducting fluxon
+    stationary-extremum theorem, and Tonomura $\pm 1$ parity dichotomy. -/
+def AharonovBohmGaugeHolonomyCertificate : Prop :=
+  (∀ e ℏ Φ : ℝ,
+    HasDerivAt (abInterferenceCosine e ℏ)
+      (-Real.sin ((e / ℏ) * Φ) * (e / ℏ)) Φ) ∧
+  (∀ (n : ℤ) (e ℏ : ℝ), e ≠ 0 → ℏ ≠ 0 →
+    HasDerivAt (abInterferenceCosine e ℏ) 0
+      ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) ∧
+    (Even n →
+      abInterferenceCosine e ℏ ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) = 1) ∧
+    (Odd n →
+      abInterferenceCosine e ℏ ((n : ℝ) * fluxQuantumNatural (2 * e) ℏ) = -1)) ∧
+  (∀ e ℏ : ℝ, e ≠ 0 → ℏ ≠ 0 →
+    ((e / ℏ) * fluxQuantumNatural (2 * e) ℏ) / Real.pi =
+      (aharonov_bohm_phase_ratio.value : ℝ)) ∧
+  ¬ aharonov_bohm_phase_ratio.consistentWith (Set.Icc (0 : ℝ) (1 / 2)) ∧
+  TestablePrediction.isConsistent (alpha := AharonovBohmTest)
+
+theorem aharonov_bohm_gauge_holonomy_certificate : AharonovBohmGaugeHolonomyCertificate :=
+  aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived
+
 /-- Strengthened unified validation theorem retaining all registered comparisons,
 refutations, CHSH/Mermin/Antibunching/Superdense/Hydrogen/Teleportation/HOM
-certificates, and explicitly bundling the 9 derived-physics domain certificates:
+certificates, and explicitly bundling the 11 derived-physics domain certificates:
 universal cloning, quantum speed limit, electroweak doublet Higgs, Casimir zeta
 mode sum, Schwarzschild photon sphere, 1-loop QCD asymptotic freedom with quark
 flavors, Bekenstein–Hawking black-hole thermodynamics, Landauer Shannon-entropy
-erasure floor, and Josephson–von Klitzing quantum metrology. -/
+erasure floor, Josephson–von Klitzing quantum metrology, Page–Wootters relational
+time emergence, and Aharonov–Bohm gauge holonomy. -/
 theorem unified_validation_with_derived_physics :
     (((((UnifiedValidation ∧ CHSHPredictionCertificate) ∧
       MerminExpansionCertificate ∧ AntibunchingSourceCertificate ∧
@@ -1094,12 +1263,15 @@ theorem unified_validation_with_derived_physics :
     ElectroweakHiggsCertificate ∧ CasimirModeSumCertificate ∧
     PhotonSphereShadowCertificate ∧ QCDAsymptoticFreedomCertificate ∧
     BlackHoleThermodynamicsCertificate ∧ LandauerThermodynamicsCertificate ∧
-    JosephsonMetrologyCertificate :=
+    JosephsonMetrologyCertificate ∧ PageWoottersRelationalTimeCertificate ∧
+    AharonovBohmGaugeHolonomyCertificate :=
   ⟨unified_validation_with_quantum_protocols, universal_cloning_certificate,
     quantum_speed_limit_certificate, electroweak_higgs_certificate,
     casimir_mode_sum_certificate, photon_sphere_shadow_certificate,
     qcd_asymptotic_freedom_certificate, black_hole_thermodynamics_certificate,
-    landauer_thermodynamics_certificate, josephson_metrology_certificate⟩
+    landauer_thermodynamics_certificate, josephson_metrology_certificate,
+    page_wootters_relational_time_certificate,
+    aharonov_bohm_gauge_holonomy_certificate⟩
 
 #check werner_symmetric_subspace_dimension_and_universal_step_matches_derived
 #check mandelstam_tamm_cosine_orthogonality_and_universal_power_reciprocity_matches_derived
@@ -1109,9 +1281,11 @@ theorem unified_validation_with_derived_physics :
 #check bekenstein_hawking_first_law_and_universal_scaling_matches_derived
 #check landauer_shannon_entropy_max_and_universal_scaling_matches_derived
 #check josephson_winding_and_metrology_triangle_matches_derived
+#check page_wootters_relational_time_calculus_and_stationarity_matches_derived
+#check aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived
 #check unified_validation_with_derived_physics
-example : JosephsonMetrologyCertificate :=
-  unified_validation_with_derived_physics.2.2.2.2.2.2.2.2.2
+example : AharonovBohmGaugeHolonomyCertificate :=
+  unified_validation_with_derived_physics.2.2.2.2.2.2.2.2.2.2.2
 
 assert_pure_kernel werner_symmetric_subspace_dimension_and_universal_step_matches_derived
 set_option linter.style.longLine false in
@@ -1122,6 +1296,8 @@ assert_pure_kernel qcd_one_loop_rg_calculus_and_flavor_threshold_matches_derived
 assert_pure_kernel bekenstein_hawking_first_law_and_universal_scaling_matches_derived
 assert_pure_kernel landauer_shannon_entropy_max_and_universal_scaling_matches_derived
 assert_pure_kernel josephson_winding_and_metrology_triangle_matches_derived
+assert_pure_kernel page_wootters_relational_time_calculus_and_stationarity_matches_derived
+assert_pure_kernel aharonov_bohm_gauge_holonomy_and_fluxon_parity_matches_derived
 assert_pure_kernel universal_cloning_certificate
 assert_pure_kernel quantum_speed_limit_certificate
 assert_pure_kernel electroweak_higgs_certificate
@@ -1131,6 +1307,8 @@ assert_pure_kernel qcd_asymptotic_freedom_certificate
 assert_pure_kernel black_hole_thermodynamics_certificate
 assert_pure_kernel landauer_thermodynamics_certificate
 assert_pure_kernel josephson_metrology_certificate
+assert_pure_kernel page_wootters_relational_time_certificate
+assert_pure_kernel aharonov_bohm_gauge_holonomy_certificate
 assert_no_sorry unified_validation_with_derived_physics
 assert_pure_kernel unified_validation_with_derived_physics
 

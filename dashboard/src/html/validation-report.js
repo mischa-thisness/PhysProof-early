@@ -143,15 +143,15 @@ function dvEducationalGuideHtml() {
       ]
     },
     {
-      domain: 'Quantum Dynamics & QFT Vacuum',
+      domain: 'Relational Time, Casimir & QSL',
       status: 'PROVED IN KERNEL',
-      title: 'Margolus–Levitin π/2 & Casimir ζ(−3) = 1/120 Mode Sum',
-      math: 'Ē·t_⊥ ≥ πℏ/2 · ζ(−3) = 1/120 ⟹ E_C/A = −π²ℏc/(720 d³)',
-      copy: 'Combines finite-spectrum Margolus–Levitin and cosine survival-amplitude orthogonality bounds with the 1D Dirichlet mode sum and Mathlib ζ(−3) = 1/120 Casimir force derivative.',
+      title: 'Page–Wootters Time Duality, Margolus–Levitin π/2 & Casimir ζ(−3) = 1/120',
+      math: '∂P/∂θ_C = ½sin(θ_R−θ_C) vs ∂P̄/∂θ_C = 0 · Ē·t_⊥ ≥ πℏ/2 · ζ(−3) = 1/120',
+      copy: 'Proves that conditioning on an entangled clock yields ∂P/∂θ_C = ½sin(θ_R−θ_C) while tracing out the clock yields exact timelessness (∂P̄/∂θ_C = 0), alongside Margolus–Levitin and Casimir ζ(−3) = 1/120.',
       links: [
+        ['PhysProof/Validation/PageWoottersTimeEmergenceTest.lean', 'PageWoottersTimeEmergenceTest.lean'],
         ['PhysProof/Physics/Quantum/CasimirModeSum.lean', 'CasimirModeSum.lean'],
-        ['PhysProof/Physics/Quantum/MargolusLevitinFinite.lean', 'MargolusLevitinFinite.lean'],
-        ['PhysProof/Validation/CondensedMatter/CasimirQHETest.lean', 'CasimirQHETest.lean']
+        ['PhysProof/Physics/Quantum/MargolusLevitinFinite.lean', 'MargolusLevitinFinite.lean']
       ]
     },
     {
@@ -167,15 +167,15 @@ function dvEducationalGuideHtml() {
       ]
     },
     {
-      domain: 'QCD RG, Landauer & Josephson',
+      domain: 'QCD RG, Gauge Holonomy & Landauer',
       status: 'PROVED IN KERNEL',
-      title: '1-Loop QCD RG with Quark Loops, Landauer H₂(1/2) = ln 2 & Josephson Winding',
-      math: 'b₀(3,5) = 23/3 · μ d(α_s⁻¹)/dμ = b₀/(2π) · H₂(p) ≤ ln 2 · exp(i(2e/ℏ)Φ)=1',
-      copy: 'Proves the Gross–Wilczek–Politzer 1-loop QCD beta function with N_f quark flavors and calculus RG running, binary Shannon entropy maximization H₂(p) ≤ H₂(1/2) = ln 2 for Landauer erasure, and Cooper-pair flux quantization.',
+      title: '1-Loop QCD RG, Aharonov–Bohm (−1)ⁿ Holonomy & Landauer H₂(1/2) = ln 2',
+      math: 'b₀(3,5) = 23/3 · cos((e/ℏ)nΦ₀(2e)) = (−1)ⁿ · H₂(p) ≤ H₂(1/2) = ln 2',
+      copy: 'Proves 1-loop QCD RG running with quark flavors, Cooper-pair 2e winding splitting electron Aharonov–Bohm holonomy into stationary ±1 extrema, and binary Shannon entropy maximization for Landauer erasure.',
       links: [
         ['PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean', 'AsymptoticFreedomTest.lean'],
-        ['PhysProof/Validation/LandauerTest.lean', 'LandauerTest.lean'],
-        ['PhysProof/Physics/CondensedMatter/JosephsonRelation.lean', 'JosephsonRelation.lean']
+        ['PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean', 'AharonovBohmTest.lean'],
+        ['PhysProof/Validation/LandauerTest.lean', 'LandauerTest.lean']
       ]
     },
     {
