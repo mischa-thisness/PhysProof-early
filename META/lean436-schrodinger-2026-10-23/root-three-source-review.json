@@ -1,0 +1,136 @@
+{
+  "status": "Independent source review complete; exact bytes match the passing cached local build52.",
+  "reviewer": "Codex upgrade_surface worker, independent of root patch author",
+  "baseline_commit": "5799b84ecbffd37de88574e42b9813aa874ae759",
+  "observed_root_head": "5799b84ecbffd37de88574e42b9813aa874ae759",
+  "reviewed_worktree": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "files": [
+    {
+      "path": "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
+      "baseline_sha256": "a7e6b8daff51a097d3e5449069406ced6fc7db8cd8b33d04e4670e1085b19caf",
+      "reviewed_sha256": "651be2e00859370b30cfbff4e9aa3c92528b85b4fc69d4a3dfd736c28c9a1fa0",
+      "exact_whole_file_transform_verified": true,
+      "declaration_headers_preserved": 23,
+      "non_theorem_declaration_segments": 10,
+      "proof_only_changes_within_definitions": [
+        "cubicClock",
+        "backtrackingClock"
+      ],
+      "other_non_theorem_segments_unchanged": 8,
+      "guards_preserved": 13,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build52_log_line": "\u26a0 [18328/18331] Built PhysProof.Geometry.FiberBundle.PlanarAtlasExamples (27s)"
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean",
+      "baseline_sha256": "36225956e04902f8d0648203193fca081c66f31431088e47a595c1380dfe9241",
+      "reviewed_sha256": "a403e445ec5b8148a3e55d431e0dca12d72e16912db743218af6182c40e61e91",
+      "exact_whole_file_transform_verified": true,
+      "declaration_headers_preserved": 19,
+      "non_theorem_declaration_segments": 4,
+      "proof_only_changes_within_definitions": [],
+      "other_non_theorem_segments_unchanged": 4,
+      "guards_preserved": 15,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build52_log_line": "\u26a0 [18330/18331] Built PhysProof.Geometry.FiberBundle.NormedBaseGeometry (31s)"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean",
+      "baseline_sha256": "fb6137f654fd1d846db839e6589ea5349a724000c8cde150f28eda11c13164ec",
+      "reviewed_sha256": "d0e4ea5995e74f8d74d42caea55306ccc55db190964496f756c5b3ba28ac34d5",
+      "exact_whole_file_transform_verified": true,
+      "declaration_headers_preserved": 52,
+      "non_theorem_declaration_segments": 10,
+      "proof_only_changes_within_definitions": [],
+      "other_non_theorem_segments_unchanged": 10,
+      "guards_preserved": 36,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build52_log_line": "\u26a0 [18326/18331] Built PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay (26s)"
+    }
+  ],
+  "findings": [],
+  "conclusion": "No statement, computational data, physical/model scope, guard, option, or trust weakening found.",
+  "clock_field_review": {
+    "interface_path": "PhysProof/Geometry/FiberBundle/PathReparameterization.lean",
+    "interface_sha256": "e60c637d31f57a45761768ba3c341770c498de484ea26925024bcd3f0d30e5df",
+    "interface_unchanged_from_base": true,
+    "deriv_type": "forall t in Icc a b, HasDerivWithinAt time (speed t) (Icc a b) t",
+    "deriv_is_proposition_valued": true,
+    "changed_fields": [
+      "cubicClock.deriv",
+      "backtrackingClock.deriv"
+    ],
+    "unchanged": [
+      "time",
+      "speed",
+      "interval endpoints",
+      "maps proof",
+      "cont_speed proof",
+      "all authored examples",
+      "all theorem statements",
+      "all other model definitions"
+    ],
+    "cubic_time": "(t ^ 3 + 1) / 2",
+    "cubic_speed": "3 * t ^ 2 / 2",
+    "backtracking_time": "t * (4 * t - 3) ^ 2",
+    "backtracking_speed": "48 * t ^ 2 - 48 * t + 9"
+  },
+  "manual_review": [
+    "PlanarAtlasExamples: three convert proofs now try reflexivity on every generated goal, then retain the original norm_num or simp/ring. Two changes are proof-valued clock deriv fields; the third is overlap_derivative. Nonlinear/backtracking clocks, noncommutative model, inhabited examples and endpoint assertions remain unchanged.",
+    "NormedBaseGeometry.comp_fderiv: Pi.mul_def unfolds pointwise function multiplication in the existing derivative proof. The multiplication order, frame data, connection and theorem type remain unchanged.",
+    "SpectralCorrelationDecay.TwoLevel.proj_eq_zero: remove rfl after simp now closes the goal. PVM data, spectral hypotheses, explicit two-level model and all stated physical limitations remain unchanged."
+  ],
+  "build_binding": {
+    "scope": "cached local wrapper build",
+    "receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build52-geometry-spectral-followers-command.json",
+    "receipt_sha256": "97a78bf21f7f602380f4620fdc7da99651694e98fe03604411bee8c5af519f70",
+    "log": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build52-geometry-spectral-followers.log",
+    "log_sha256": "df1c40951a4223cec7ad21540e005ae5fc94ac7c7f5bc6f2caf7ced0a7cdc54d",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "PhysProof.Geometry.FiberBundle.NormedBaseGeometry",
+      "PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay"
+    ],
+    "head_before_and_after": "5799b84ecbffd37de88574e42b9813aa874ae759",
+    "all_recorded_inputs_unchanged": true,
+    "all_three_hashes_match_before_and_after": true,
+    "exit_code": 0,
+    "elapsed_seconds": 43.762,
+    "jobs": 18331
+  },
+  "limitations": [
+    "Source audit combines exact whole-file edit reconstruction, named-declaration/header/guard/option census and manual semantic review. It is not itself a proof checker.",
+    "Reviewer did not edit root files or execute a build; build evidence is the existing root-owned cached local wrapper run.",
+    "This receipt binds the uncommitted passing source bytes at baseline HEAD; integration must compare these hashes to its eventual signed source commit.",
+    "No clean full-project build, independent kernel replay, canonical integration, deployment or public verification is asserted."
+  ]
+}

@@ -302,7 +302,7 @@ noncomputable def conjPVM (E : ProjectionValuedMeasure H) : ProjectionValuedMeas
     have h := E.proj_iUnion_disjoint f hf (Θ.toFun x)
     have hcont := (Θ.continuous.tendsto _).comp h
     simp only [Function.comp_def] at hcont
-    convert hcont using 1
+    convert hcont using 1 <;> try rfl
     funext n
     rw [Θ.map_sum]
     rfl

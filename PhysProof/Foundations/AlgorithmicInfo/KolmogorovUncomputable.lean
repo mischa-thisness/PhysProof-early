@@ -421,7 +421,7 @@ theorem no_computable_unbounded_lower_bound (L : ℕ → ℕ) (hL : Computable L
   obtain ⟨x₀, hx₀⟩ := hunb (encode c)
   have hdom : (f c 0).Dom := by
     change (Nat.rfind _).Dom
-    rw [Nat.rfind_dom]
+    apply Nat.rfind_dom.mpr
     exact ⟨x₀, by simpa using hx₀, fun _ => trivial⟩
   have hymem : (f c 0).get hdom ∈ f c 0 := Part.get_mem hdom
   have hspec : encode c < L ((f c 0).get hdom) := by
@@ -770,7 +770,8 @@ theorem halting_indicator_not_upperSemicomputable :
       Nat.rfind (fun t => (Part.some (decide (g c t = 0)) : Part Bool))) :=
     Partrec.rfind hdec.partrec₂
   refine hp.dom_re.of_eq (fun c => ?_)
-  rw [Nat.rfind_dom, ← hiff]
+  refine Nat.rfind_dom.trans ?_
+  rw [← hiff]
   constructor
   · rintro ⟨t, ht, _⟩
     exact ⟨t, by simpa using ht⟩
@@ -819,7 +820,7 @@ theorem generic_modulus_of_decidable (g : ℕ → ℕ → ℕ)
   have hdomx : ∀ x,
       (Nat.rfind (fun s => (Part.some (@decide _ (inst (s, x))) : Part Bool))).Dom := by
     intro x
-    rw [Nat.rfind_dom]
+    apply Nat.rfind_dom.mpr
     obtain ⟨s, hs⟩ := hstab x
     exact ⟨s, by simpa using hs, fun _ => Part.some_dom _⟩
   refine ⟨fun x =>
@@ -963,7 +964,8 @@ theorem not_permanent_re :
       Nat.rfind (fun k => (Part.some (decide (KcFuel (p.1 + k) p.2 < KcFuel p.1 p.2)) : Part Bool))) :=
     Partrec.rfind hdec.partrec₂
   refine hp.dom_re.of_eq (fun p => ?_)
-  rw [Nat.rfind_dom, not_permanent_iff_witness]
+  refine Nat.rfind_dom.trans ?_
+  rw [not_permanent_iff_witness]
   constructor
   · rintro ⟨k, hk, _⟩
     exact ⟨p.1 + k, Nat.le_add_right _ _, by simpa using hk⟩
@@ -1038,7 +1040,9 @@ theorem Kc_comp_not_computable (f : ℕ → ℕ) (hf : Computable f) (hinj : Fun
   · exact Computable.encode.comp
       (primrec₂_comp.to_comp.comp (Computable.const cf) (Computable.ofNat Code))
   · have h := Part.eq_some_iff.mpr (Kc_spec n)
-    simp [eval, h, hcf]
+    simp only [eval, h, hcf]
+    change f n ∈ (Part.some n).bind (fun x => Part.some (f x))
+    exact Part.mem_bind (Part.mem_some n) (Part.mem_some (f n))
 
 /-- **No computable boredom time along any infinite computable family.** The
     case `f = id` is `no_computable_boredom_time`; a computable guess cannot
@@ -1395,7 +1399,6 @@ theorem K_not_computable_of_simulates (U : UniversalInterpreter)
     exact Nat.find_min' (hex x) (hsim _ _ (Kc_spec x))
   refine no_computable_injection_below_slack s _ hs hK (fun x y hxy => ?_) hκle
   have hx := hκspec x
-  simp only at hxy
   rw [hxy] at hx
   exact hd (Option.some.inj (hx.symm.trans (hκspec y)))
 

@@ -151,7 +151,8 @@ noncomputable def mulL2 (hφ : Measurable φ) (hM : ∀ᵐ x ∂μ, ‖φ x‖ �
       rw [Lp.norm_def, Lp.norm_def,
         eLpNorm_congr_ae (MemLp.coeFn_toLp (mulL2_memLp hφ hM f))]
       have hbound : eLpNorm (fun x => φ x * f x) 2 μ ≤ ENNReal.ofReal M * eLpNorm f 2 μ := by
-        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul ?_ 2
+        refine eLpNorm_le_mul_eLpNorm_of_ae_le_mul
+          (mulL2_memLp hφ hM f).aestronglyMeasurable ?_ 2
         filter_upwards [hM] with x hx
         rw [norm_mul]
         exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
@@ -353,7 +354,8 @@ theorem mulL2_essRange_subset_spectrum [IsFiniteMeasure μ] (hφ : Measurable φ
   have hbnd : ‖(algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ‖
       ≤ (k / 2) * ‖ψ‖ := by
     rw [Lp.norm_def, Lp.norm_def]
-    refine le_trans (ENNReal.toReal_mono ?_ (eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2)) ?_
+    refine le_trans (ENNReal.toReal_mono ?_
+      (eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2)) ?_
     · exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (Lp.memLp ψ).eLpNorm_ne_top
     · rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)]
   calc ‖(algebraMap ℂ (Lp ℂ 2 μ →L[ℂ] Lp ℂ 2 μ) z - mulL2 hφ hM hM0) ψ‖
@@ -500,7 +502,7 @@ theorem mulL2_le_opNorm_of_lt [IsFiniteMeasure μ] (hφ : Measurable φ)
         _ ≤ a⁻¹ * ‖φ x‖ := mul_le_mul_of_nonneg_left hax.le (by positivity)
     · simp [Set.indicator_of_notMem hxS]
   have he : eLpNorm (⇑ψ) 2 μ ≤ ENNReal.ofReal a⁻¹ * eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ :=
-    eLpNorm_le_mul_eLpNorm_of_ae_le_mul hae 2
+    eLpNorm_le_mul_eLpNorm_of_ae_le_mul (Lp.aestronglyMeasurable _) hae 2
   have hfin : eLpNorm (⇑(mulL2 hφ hM hM0 ψ)) 2 μ ≠ ∞ := (Lp.memLp _).eLpNorm_ne_top
   have hnorm : ‖ψ‖ ≤ a⁻¹ * ‖mulL2 hφ hM hM0 ψ‖ := by
     rw [Lp.norm_def, Lp.norm_def]

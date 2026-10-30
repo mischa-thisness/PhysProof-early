@@ -2101,6 +2101,10 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
           -- Step 4: Show the evaluation commutes with ℝ-smul and sub:
           -- (c • (f - g)) v = c • (f v - g v) for c : ℝ, f g : H →L[ℂ] H
           convert hslope_v using 1
+          funext h
+          simp only [Function.comp_apply, ContinuousLinearMap.smul_apply,
+            ContinuousLinearMap.sub_apply, one_apply_eq_self]
+          rfl
         rw [Metric.tendsto_nhdsWithin_nhds] at hderiv_met
         obtain ⟨δ, hδ_pos, hδ⟩ := hderiv_met (ε / 3) (by linarith)
         -- Now combine. For 0 < h < δ:
@@ -2284,7 +2288,7 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
         -- Apply the filter limit: if f_n → L and g is continuous, then g(f_n) → g(L).
         -- We need: Re⟨hx_mem.choose, x⟩ ≤ 0
         suffices h : ((@inner ℂ H _ hx_mem.choose x) : ℂ).re ≤ 0 by
-          convert h using 1
+          exact h
         -- The function t ↦ Re⟨h⁻¹(T(h)x - x), x⟩ for h > 0 is ≤ 0, and tends to
         -- Re⟨Gx, x⟩. By le_of_tendsto, Re⟨Gx, x⟩ ≤ 0.
         apply le_of_tendsto

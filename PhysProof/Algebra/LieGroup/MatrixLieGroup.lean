@@ -164,24 +164,28 @@ def soLinearEquiv' (n : ℕ) (soN : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ))
         · have := h ⟨(j, i), hji⟩
           have hXe : X i j = -X j i := by
             have := congr_fun (congr_fun hX j) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           have hYe : Y i j = -Y j i := by
             have := congr_fun (congr_fun hY j) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           linarith
         · have : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij); subst this
           have hXd : X i i = 0 := by
             have := congr_fun (congr_fun hX i) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           have hYd : Y i i = 0 := by
             have := congr_fun (congr_fun hY i) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           linarith
     , by
       intro f
-      refine ⟨⟨fun i j => if h : i < j then f ⟨(i, j), h⟩
-        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0, (hsoN _).mpr ?_⟩, ?_⟩
-      · ext i j; simp only [transpose_apply, neg_apply]
+      refine ⟨⟨Matrix.of (fun i j => if h : i < j then f ⟨(i, j), h⟩
+        else if h' : j < i then -f ⟨(j, i), h'⟩ else 0), (hsoN _).mpr ?_⟩, ?_⟩
+      · ext i j
+        change (if h : j < i then f ⟨(j, i), h⟩
+          else if h' : i < j then -f ⟨(i, j), h'⟩ else 0) =
+          -(if h : i < j then f ⟨(i, j), h⟩
+            else if h' : j < i then -f ⟨(j, i), h'⟩ else 0)
         by_cases hij : i < j
         · simp only [dif_pos hij, dif_neg (not_lt.mpr (le_of_lt hij))]
         · by_cases hji : j < i
@@ -196,7 +200,7 @@ lemma skewHerm_entry_conj {n : ℕ} {X : Matrix (Fin n) (Fin n) ℂ}
     (hX : conjTranspose X = -X) (i j : Fin n) :
     starRingEnd ℂ (X i j) = -X j i := by
   have := congr_fun (congr_fun hX j) i
-  simp [conjTranspose_apply, neg_apply] at this; exact this
+  simp [conjTranspose_apply, Matrix.neg_apply] at this; exact this
 
 lemma skewHerm_diag_re {n : ℕ} {X : Matrix (Fin n) (Fin n) ℂ}
     (hX : conjTranspose X = -X) (i : Fin n) : (X i i).re = 0 := by
@@ -272,7 +276,7 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
       let diagIm : Fin (m + 1) → ℝ := fun k =>
         if h : k.val < m then f (Sum.inr ⟨k.val, by omega⟩)
         else -(∑ j : Fin m, f (Sum.inr ⟨j.val, by omega⟩))
-      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := fun i j =>
+      let X : Matrix (Fin (m + 1)) (Fin (m + 1)) ℂ := Matrix.of fun i j =>
         if h : i < j then ⟨f (Sum.inl (Sum.inl ⟨(i, j), h⟩)),
                            f (Sum.inl (Sum.inr ⟨(i, j), h⟩))⟩
         else if h' : j < i then
@@ -280,7 +284,9 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
                            f (Sum.inl (Sum.inr ⟨(j, i), h'⟩))⟩)
         else ⟨0, diagIm i⟩
       refine ⟨⟨X, (hsuN X).mpr ⟨?_, ?_⟩⟩, ?_⟩
-      · ext i j; simp only [conjTranspose_apply, neg_apply, X]
+      · ext i j
+        change star (X j i) = -(X i j)
+        simp only [X, Matrix.of_apply]
         by_cases hij : i < j
         · simp only [dif_pos hij, dif_neg (not_lt.mpr hij.le), dif_pos hij]
           simp
@@ -291,7 +297,7 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
             simp only [dif_neg (lt_irrefl i)]
             apply Complex.ext <;> simp [Complex.conj_re, Complex.conj_im]
       · change ∑ k : Fin (m + 1), X k k = 0
-        simp only [X, dif_neg (lt_irrefl _)]
+        simp only [X, Matrix.of_apply, dif_neg (lt_irrefl _)]
         apply Complex.ext
         · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).re = 0; rw [re_sum]; simp
         · change (∑ k : Fin (m + 1), (⟨0, diagIm k⟩ : ℂ)).im = 0; rw [im_sum]
@@ -301,7 +307,7 @@ private def suLinearEquiv' (n : ℕ) (hn : 1 ≤ n)
           simp only [Fin.val_castSucc, Fin.val_last, dif_neg (lt_irrefl m)]
           have : ∀ k : Fin m, k.val < m := fun k => k.isLt
           simp_rw [dif_pos (this _)]; simp
-      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X]
+      · ext idx; simp only [LinearMap.coe_mk, AddHom.coe_mk, suExtract, X, Matrix.of_apply]
         rcases idx with (⟨⟨i, j⟩, hij⟩ | ⟨⟨i, j⟩, hij⟩) | ⟨k, hk⟩
         · simp [dif_pos hij]
         · simp [dif_pos hij]
@@ -393,7 +399,9 @@ instance (n : ℕ) : TopologicalSpace (SpecialUnitaryGroup n) :=
 same subspace topology. This identity homeomorphism preserves every matrix entry. -/
 def nativeHomeomorph (n : ℕ) :
     SpecialUnitaryGroup n ≃ₜ Matrix.specialUnitaryGroup (Fin n) ℂ :=
-  Homeomorph.setCongr (by
+  Homeomorph.setCongr (s := {A : Matrix (Fin n) (Fin n) ℂ |
+      A * A.conjTranspose = 1 ∧ A.det = 1})
+    (t := (Matrix.specialUnitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))) (by
     apply Set.ext
     intro A
     change (A * A.conjTranspose = 1 ∧ A.det = 1) ↔
@@ -686,8 +694,8 @@ theorem simultaneous_diag_commuting_hermitian (n : ℕ)
   -- Step 1: Convert to symmetric linear maps
   set T_A := A.toEuclideanLin with hT_A_def
   set T_B := B.toEuclideanLin with hT_B_def
-  have hTA : T_A.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hA
-  have hTB : T_B.IsSymmetric := Matrix.isHermitian_iff_isSymmetric.mp hB
+  have hTA : T_A.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  have hTB : T_B.IsSymmetric := Matrix.isSymmetric_toEuclideanLin_iff.mpr hB
   -- Step 2: Show the linear maps commute
   have hcommLin : Commute T_A T_B := by
     rw [Commute, SemiconjBy]
@@ -704,7 +712,10 @@ theorem simultaneous_diag_commuting_hermitian (n : ℕ)
     (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥ }
   -- JointEig is Fintype: there are finitely many eigenvalue pairs
   letI : Fintype JointEig := by
-    apply Set.Finite.fintype
+    change Fintype {p : ℂ × ℂ //
+      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
+    apply Set.Finite.fintype (s := {p : ℂ × ℂ |
+      (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥})
     show Set.Finite {p : ℂ × ℂ |
       (Module.End.eigenspace T_A p.2 ⊓ Module.End.eigenspace T_B p.1) ≠ ⊥}
     apply Set.Finite.subset (s := Set.range (fun (p : Module.End.Eigenvalues T_A ×
@@ -858,7 +869,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
   open Matrix Complex in
   -- Hermitian decomposition: U = A_re + I • A_im where both are Hermitian and commute.
   -- Then apply simultaneous_diag_commuting_hermitian and recover eigenvalues on unit circle.
-  set M := U.val with hM_def
+  set M : Matrix (Fin n) (Fin n) ℂ := U.val with hM_def
   have hUU : star M * M = 1 := Unitary.coe_star_mul_self U
   have hMU : M * star M = 1 := Unitary.coe_mul_star_self U
   -- Step 1: Define Hermitian decomposition
@@ -888,7 +899,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     rw [neg_smul, smul_sub, neg_sub]
     -- Goal: 2⁻¹ • I • star M - 2⁻¹ • I • M = 2⁻¹ • I • (star M - M)
     ext i j
-    simp only [smul_apply, sub_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [Matrix.smul_apply, Matrix.sub_apply, Pi.smul_apply, smul_eq_mul]
     ring
   -- Step 4: A_re and A_im commute
   have hcomm : A_re * A_im = A_im * A_re := by
@@ -933,8 +944,8 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
   have hU_reconstr : M = A_re + Complex.I • A_im := by
     simp only [hA_re_def, hA_im_def]
     ext i j
-    simp only [add_apply, smul_apply, Pi.smul_apply, smul_eq_mul,
-      star_apply, sub_apply, starRingEnd_apply]
+    simp only [Matrix.add_apply, Matrix.smul_apply, Pi.smul_apply, smul_eq_mul,
+      star_apply, Matrix.sub_apply, starRingEnd_apply]
     -- Goal: M i j = 2⁻¹ * (M i j + star(M j i)) + I * (2⁻¹ * (I * (star(M j i) - M i j)))
     -- The key is I*I = -1. Rearrange to use it.
     have hI2 : Complex.I * Complex.I = -1 := I_mul_I
@@ -950,7 +961,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     rw [hU_reconstr, hA_re_diag, hA_im_diag]
     -- Both sides are V * (some diagonal) * V*. Work entirely entry-level.
     ext i j
-    simp only [mul_apply, add_apply, smul_apply, diagonal_apply,
+    simp only [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, diagonal_apply,
       Pi.smul_apply, smul_eq_mul, hf_def, star_apply]
     -- Reduce: combine the two sums via distributivity
     -- LHS: ∑_k (∑_l V_il * δ_lk * a_l) * V*_kj + I * ∑_k (∑_l V_il * δ_lk * b_l) * V*_kj
@@ -1008,7 +1019,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     have h4 : starRingEnd ℂ (f j) * f j = 1 := by
       have := congr_fun (congr_fun h3 j) j
       simp only [diagonal_mul_diagonal, Pi.mul_apply, diagonal_apply,
-        eq_self_iff_true, if_true, one_apply] at this
+        eq_self_iff_true, if_true, Matrix.one_apply] at this
       exact this
     -- ‖f j‖ = 1 from conj(f j) * f j = 1
     -- ‖f j‖² = normSq(f j), and normSq(f j) = (conj(f j) * f j).re = 1

@@ -43,6 +43,9 @@ def machine (accept : Bool → Bool → Bool) : Machine where
   initial := (false,false)
   code := code accept
 
+-- Expose the bundled machine types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] machine cfg
+
 variable (accept : Bool → Bool → Bool)
 
 theorem startStep (bits : List Bool) :
@@ -99,7 +102,7 @@ theorem headerTrace (n m : ℕ) (bits output : List Bool) :
       (cfg (some 1) (natBits n ++ bits) (natBits m) output)
       (cfg (some 2) bits (natBits (n + m)) output) := by
   induction n generalizing m with
-  | zero => simpa using Trace.cons (headerFalse accept bits (natBits m) output) (.refl _)
+  | zero => simpa [natBits] using Trace.cons (headerFalse accept bits (natBits m) output) (.refl _)
   | succ n ih =>
     simpa [natBits, List.replicate_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
       Trace.cons (headerTrue accept (natBits n ++ bits) (natBits m) output) (ih (m + 1))
@@ -158,13 +161,13 @@ theorem initialCfg_eq (bits : List Bool) :
     (machine accept).initialCfg bits = cfg (some 0) bits [] [] := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.initialCfg, Machine.single, machine, cfg]
 
 theorem finalCfg_eq (bits : List Bool) :
     (machine accept).finalCfg bits = cfg none [] [] bits := by
   apply cfg_ext <;> try rfl
   funext k
-  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg] <;> exact List.map_id bits
+  fin_cases k <;> simp [Machine.finalCfg, Machine.single, machine, cfg]
 
 theorem run (a b : ℕ) :
     Trace (machine accept).step (steps a b)
@@ -179,7 +182,7 @@ theorem run (a b : ℕ) :
   have h := Trace.cons (startStep accept (inputBits (a,b)))
     (h1.trans (h2.trans (h3.trans h4)))
   rw [initialCfg_eq, finalCfg_eq]
-  convert h using 1
+  convert h using 1 <;> try rfl
   simp only [steps]; omega
 
 noncomputable def rawProgram : PolyProgram inputBits (fun b : Bool => [b]) (result accept) where

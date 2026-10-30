@@ -413,8 +413,11 @@ private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by
   -- The image lands in rootsOfUnity because α⁶ = 1.
   set f : inclSM.ker → rootsOfUnity 6 ℂ := fun ⟨⟨h, g, α⟩, hmem⟩ =>
     ⟨Units.mk0 (α : ℂ) (Circle.coe_ne_zero α),
-     by rw [mem_rootsOfUnity]; ext; simp [Units.val_pow_eq_pow_val, ← zpow_natCast,
-        (inclSM_ker_extract h g α hmem).1]⟩ with hf_def
+     by
+       rw [mem_rootsOfUnity]
+       apply Units.ext
+       change (α : ℂ) ^ (6 : ℕ) = 1
+       exact (zpow_natCast (α : ℂ) (6 : ℕ)).symm.trans (inclSM_ker_extract h g α hmem).1⟩ with hf_def
   have hf_inj : Function.Injective f := by
     intro ⟨⟨h₁, g₁, α₁⟩, hm1⟩ ⟨⟨h₂, g₂, α₂⟩, hm2⟩ heq
     -- Extract α₁ = α₂ from f(x₁) = f(x₂)
@@ -434,7 +437,6 @@ private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by
     have h1 : Nat.card inclSM.ker ≤ Nat.card (rootsOfUnity 6 ℂ) :=
       Nat.card_le_card_of_injective f hf_inj
     have h2 : Nat.card (rootsOfUnity 6 ℂ) = 6 := by
-      rw [@Nat.card_eq_fintype_card (rootsOfUnity 6 ℂ)]
       exact Complex.card_rootsOfUnity 6
     linarith
   -- Step 3: SMKernel ≤ inclSM.ker and |inclSM.ker| ≤ 6 = |SMKernel|
@@ -771,7 +773,8 @@ instance SU5_is_compact_simple : CompactSimpleLieGroup SU5 where
       intro x hx
       have hxH : e x ∈ (H : Set SU5) := hx
       have hxU := hH_sub hxH
-      simpa [Set.mem_preimage] using hxU
+      change x ∈ U₀ at hxU
+      exact hxU
     have hH'_bot : H' = ⊥ := hU₀_nss H' hH'_sub
     ext x
     simp only [Subgroup.mem_bot]

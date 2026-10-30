@@ -1,0 +1,62 @@
+{
+  "status": "Independent source review complete; exact source bytes match passing cached build54.",
+  "reviewer": "Codex upgrade_surface worker, independent of root patch author",
+  "baseline_commit": "ce1bd65848bcd2a4cd5fa207f2d1d87a8bffd3ca",
+  "reviewed_worktree": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "file": "PhysProof/Geometry/FiberBundle/NormedBaseAtlas.lean",
+  "baseline_sha256": "a06cdb30836469764005fdc98318599d349460797265cc55924e8a67c1e37327",
+  "reviewed_sha256": "6d192e082ea71f3cdb0de95f2ca432807ff4fd862f8a1a695b4b65f295fe720f",
+  "exact_whole_file_six_hunk_transform_verified": true,
+  "declaration_headers_preserved": 72,
+  "non_theorem_declaration_segments": 26,
+  "only_changed_definition_segment": "BaseIntervalPath.reverse: proposition-valued deriv field only",
+  "other_definition_segments_unchanged": 25,
+  "guards_preserved": 43,
+  "options_preserved": [
+    "set_option autoImplicit false"
+  ],
+  "code_tokens_baseline_and_reviewed": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0
+  },
+  "manual_review": [
+    "BaseIntervalPath.reverse keeps exactly pos t = \u03b3.pos (a+b-t), vel t = -\u03b3.vel (a+b-t), original interval endpoints and cont_vel proof; only its proposition-valued derivative proof unfolds Function.comp_def.",
+    "Horizontal.reverse and IsHorizontal.reverse use the same chain rule after explicit function-composition normalization. The latter also unfolds its existing proof-local q; chart, bounds, order, contains proof, g witness and reverseLift remain unchanged.",
+    "OpenBaseFrameChange.horizontal tries reflexivity on conversion goals, preserving original noncommutative cancellation/order and ODE.",
+    "Piece.map_refl applies congrArg of the same endpoint coordinate inverse to the same OpenBaseConnection.transport_refl theorem, then the same inverse law. Piece.map, transport, endpoints and equality statement are unchanged.",
+    "Piece.map_unique normalizes the goal and converts the same h.symm with reflexivity. Chart transport, coordinate transition and uniqueness statement remain unchanged.",
+    "All six hunks are restricted to existing proof bodies, including the proof-valued reverse.deriv field. All anonymous examples, definitions outside this proof field, imports, physical/model scope text, guards and options remain byte-preserved."
+  ],
+  "findings": [],
+  "conclusion": "No statement, data, endpoint/order/map semantics, model scope, guard, option or trust weakening found.",
+  "previous_three_reviewed_sources_unchanged": {
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "651be2e00859370b30cfbff4e9aa3c92528b85b4fc69d4a3dfd736c28c9a1fa0",
+    "PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean": "a403e445ec5b8148a3e55d431e0dca12d72e16912db743218af6182c40e61e91",
+    "PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean": "d0e4ea5995e74f8d74d42caea55306ccc55db190964496f756c5b3ba28ac34d5"
+  },
+  "build_binding": {
+    "scope": "cached local wrapper build",
+    "receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build54-normed-atlas-command.json",
+    "receipt_sha256": "19b181097b3d7e63806e00b409395612657440157461f66a0bdcfa56076fc857",
+    "log": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build54-normed-atlas.log",
+    "log_sha256": "d3e2bed563d882c23e8b5e978441502be8845c3d70416e72c07f22ac3c176571",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Geometry.FiberBundle.NormedBaseAtlas"
+    ],
+    "head_before_and_after": "ce1bd65848bcd2a4cd5fa207f2d1d87a8bffd3ca",
+    "inputs_unchanged": true,
+    "reviewed_hash_matches_before_and_after": true,
+    "exit_code": 0,
+    "jobs": 18163,
+    "elapsed_seconds": 47.383
+  },
+  "limitations": [
+    "No root edits or builds executed by reviewer. Existing root-owned cached wrapper build is not an independent clean build or kernel replay.",
+    "Passing source bytes were uncommitted at the recorded build HEAD; integrator must compare this hash to the final signed source commit. No canonical integration, deployment or public verification asserted."
+  ]
+}

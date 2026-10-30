@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "scope": "Kernel verification tooling and small independent fixture, not PhysProof theorem replay",
+  "base_commit": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "fixture_commit": "61910901381dd903e61203bb8344d26e97de3fa7",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "runner_sha256": "cb8af820c0feab27af15325268c4c70c8112fc700f5e1dd223b47d4e49bb1638",
+  "unit_tests": {
+    "kernel_wrapper": 21,
+    "repository_maintenance": 16,
+    "passed": true
+  },
+  "real_fixtures": [
+    {
+      "case": "result",
+      "passed": true,
+      "steps": [
+        {
+          "name": "freshness",
+          "exit_code": 0
+        },
+        {
+          "name": "export",
+          "exit_code": 0
+        },
+        {
+          "name": "paranoid",
+          "exit_code": 0
+        }
+      ],
+      "receipt": "META/lean436-kernel-verification-2026-10-23/fixtures/result/receipt.json",
+      "receipt_sha256": "836b1b30c3dca4679da292fea28186a0faab661054caa5745058cfce8d863a27"
+    },
+    {
+      "case": "by_axiom",
+      "passed": false,
+      "steps": [
+        {
+          "name": "freshness",
+          "exit_code": 0
+        },
+        {
+          "name": "export",
+          "exit_code": 0
+        },
+        {
+          "name": "paranoid",
+          "exit_code": 1
+        }
+      ],
+      "receipt": "META/lean436-kernel-verification-2026-10-23/fixtures/by_axiom/receipt.json",
+      "receipt_sha256": "2febe9163b41d08817ab7d0cf836bae08544e3eea4a93b99fb1c5a8c658bb8c2"
+    },
+    {
+      "case": "by_sorry",
+      "passed": false,
+      "steps": [
+        {
+          "name": "freshness",
+          "exit_code": 0
+        },
+        {
+          "name": "export",
+          "exit_code": 0
+        },
+        {
+          "name": "paranoid",
+          "exit_code": 1
+        }
+      ],
+      "receipt": "META/lean436-kernel-verification-2026-10-23/fixtures/by_sorry/receipt.json",
+      "receipt_sha256": "4ca0d1ab39b131476d4cc1cc64654cb9e69f721f8bb77fe3a11a44296825e775"
+    },
+    {
+      "case": "by_native",
+      "passed": false,
+      "steps": [
+        {
+          "name": "freshness",
+          "exit_code": 0
+        },
+        {
+          "name": "export",
+          "exit_code": 0
+        },
+        {
+          "name": "paranoid",
+          "exit_code": 1
+        }
+      ],
+      "receipt": "META/lean436-kernel-verification-2026-10-23/fixtures/by_native/receipt.json",
+      "receipt_sha256": "b7d175e62d18a55ebc514be535799e6baac161ebda54084243012269a437a7a3"
+    },
+    {
+      "case": "absent",
+      "passed": false,
+      "steps": [
+        {
+          "name": "freshness",
+          "exit_code": 0
+        },
+        {
+          "name": "export",
+          "exit_code": 134
+        }
+      ],
+      "receipt": "META/lean436-kernel-verification-2026-10-23/fixtures/absent/receipt.json",
+      "receipt_sha256": "f3f3b5ce9951447e10bbefd41721d16b4f4ab3cf21d8719c67e971af6de5aab4"
+    },
+    {
+      "case": "stale",
+      "passed": false,
+      "steps": [
+        {
+          "name": "freshness",
+          "exit_code": 3
+        }
+      ],
+      "receipt": "META/lean436-kernel-verification-2026-10-23/fixtures/stale/receipt.json",
+      "receipt_sha256": "18d3f01441b49875b316ab5872ab23c716b6f4bb95999314fc620ed83afcdc97"
+    }
+  ],
+  "remaining": "Apply these tooling changes with the upgrade pins and run real named PhysProof theorem closures after their fresh build. Full-project ordinary replay is a separate worker scope."
+}

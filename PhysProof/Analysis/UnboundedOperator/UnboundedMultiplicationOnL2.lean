@@ -183,7 +183,8 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
       = fun n : ℕ => (∫⁻ x, ({x | (n : ℝ) < ‖φ x‖}.indicator (fun y => ‖g y‖ₑ ^ (2 : ℝ))) x ∂μ)
           ^ ((1 : ℝ) / 2) := by
     funext n
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)]
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num) (by norm_num)
+      (hg.aestronglyMeasurable.indicator (measurableSet_lt measurable_const hφ.norm))]
     have h2 : (2 : ℝ≥0∞).toReal = 2 := by norm_num
     rw [h2]
     congr 1
@@ -204,7 +205,7 @@ theorem eLpNorm_indicator_normGt_tendsto_zero {φ : α → ℂ} (hφ : Measurabl
       filter_upwards with x
       by_cases hx : x ∈ {x | (n : ℝ) < ‖φ x‖}
       · rw [Set.indicator_of_mem hx]
-      · rw [Set.indicator_of_notMem hx]; exact zero_le _
+      · rw [Set.indicator_of_notMem hx]; exact zero_le
     · exact (lintegral_rpow_enorm_lt_top_of_eLpNorm_lt_top (by norm_num) (by norm_num)
         hg.eLpNorm_lt_top).ne
     · filter_upwards with x
@@ -248,7 +249,7 @@ theorem unbdMulDomain_dense {φ : α → ℂ} (hφ : Measurable φ) :
   rw [mem_closure_iff_seq_limit]
   have hex : ∀ n : ℕ, ∃ g : Lp ℂ 2 μ,
       (g : α → ℂ) =ᵐ[μ] {x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ) := fun n =>
-    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)) (Lp.memLp f)).toLp
+    ⟨(MemLp.indicator (measurableSet_normLe hφ (n : ℝ)).nullMeasurableSet (Lp.memLp f)).toLp
         ({x | ‖φ x‖ ≤ (n : ℝ)}.indicator (f : α → ℂ)), MemLp.coeFn_toLp _⟩
   choose g hgcoe using hex
   have hgmem : ∀ n, g n ∈ unbdMulDomain (μ := μ) φ := by

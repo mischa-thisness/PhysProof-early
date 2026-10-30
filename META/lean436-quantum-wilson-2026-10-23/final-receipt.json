@@ -1,0 +1,92 @@
+{
+  "task": "lean436-quantum-wilson-consumers-2026-10-23",
+  "evidence_task": "lean436-quantum-wilson-evidence-2026-10-23",
+  "base_commit": "eb9a18d5ca966d773dbf852a0cfb208b3f87b110",
+  "branch": "codex/handoff/quantum/lean436-quantum-wilson-followers-2026-10-23",
+  "owned_source": [
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
+    "PhysProof/Physics/Quantum/CoulombDomain.lean",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean",
+    "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
+    "PhysProof/Physics/Quantum/GridEntropy.lean",
+    "PhysProof/Physics/Quantum/UniversalCloningBound.lean"
+  ],
+  "source_sha256": {
+    "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean": "1a0e66e03dae92fca4ac08bcde41d36550151c32ee9ab763e3cfcde3322892d9",
+    "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean": "133df564ddfc02eb1c3e00d37ff1639619246418438d2eb9ac011b7ac399ef8b",
+    "PhysProof/Physics/Quantum/CoulombDomain.lean": "8420e0c8650e8cea23394b843d8e5214605237f3e41ad6e7006019013f3d46a0",
+    "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean": "03db29f5dfbabdd63868c58e44e3671282e88c9e9789226e1cd056e215e2c956",
+    "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "0ca86ff8c20652c5824efdd327d96c189d3d263ee852221f695b4a88af160210",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+    "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "bd3c8fb7a085724243bf425529b787b14c4f531cf5e5baba7687239c22ff1415"
+  },
+  "pins": {
+    "lean": "leanprover/lean4:v4.36.0-rc1",
+    "mathlib": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+    "quantumInfo": "abd2e3686654ea4790e44209f53e0404e7414c1e"
+  },
+  "build": {
+    "wrapper": "/home/mischa/.codex/worktrees/lean436-quantum-wilson/PhysProof/scripts/lake-build.sh",
+    "cwd": "/home/mischa/.codex/worktrees/lean436-quantum-wilson/PhysProof/.lake/quantum-wilson-preview",
+    "targets": [
+      "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+      "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
+      "PhysProof.Physics.Quantum.CoulombDomain",
+      "PhysProof.Physics.Quantum.HOMMeasurementBridge",
+      "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
+      "PhysProof.Physics.Quantum.GridEntropy",
+      "PhysProof.Physics.Quantum.UniversalCloningBound"
+    ],
+    "environment": {
+      "LEAN_NUM_THREADS": "4",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "PHYSPROOF_AGENT": "Codex Quantum Wilson compatibility worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-quantum-wilson-2026-10-23"
+    },
+    "exit_code": 0,
+    "jobs": 18280,
+    "log": "build03-consumers.log",
+    "log_sha256": "af2ac299a68a13098e2f41fecdc2b805ed3627a545ad019f1df8a8d42a43a5b6",
+    "all_seven_source_hashes_equal_before_after": true,
+    "all_other_baseline_inputs_unchanged": 905,
+    "warnings": "Existing style, deprecated-name and Mathlib module-system import warnings remain."
+  },
+  "preservation": {
+    "reviewer": "/root/upgrade_surface/qi_final_review",
+    "base_commit": "eb9a18d5ca966d773dbf852a0cfb208b3f87b110",
+    "source_sha256": {
+      "PhysProof/Physics/QFT/Constructive/WilsonActivatedDomination.lean": "1a0e66e03dae92fca4ac08bcde41d36550151c32ee9ab763e3cfcde3322892d9",
+      "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean": "133df564ddfc02eb1c3e00d37ff1639619246418438d2eb9ac011b7ac399ef8b",
+      "PhysProof/Physics/Quantum/CoulombDomain.lean": "8420e0c8650e8cea23394b843d8e5214605237f3e41ad6e7006019013f3d46a0",
+      "PhysProof/Physics/Quantum/HOMMeasurementBridge.lean": "03db29f5dfbabdd63868c58e44e3671282e88c9e9789226e1cd056e215e2c956",
+      "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean": "0ca86ff8c20652c5824efdd327d96c189d3d263ee852221f695b4a88af160210",
+      "PhysProof/Physics/Quantum/GridEntropy.lean": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e",
+      "PhysProof/Physics/Quantum/UniversalCloningBound.lean": "bd3c8fb7a085724243bf425529b787b14c4f531cf5e5baba7687239c22ff1415"
+    },
+    "declaration_headers_preserved": 185,
+    "assert_no_sorry_preserved": 7,
+    "assert_pure_kernel_preserved": 98,
+    "new_options": 0,
+    "code_tokens_baseline_and_final": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0
+    },
+    "computational_content": "All computational content is unchanged. reducedMState changes only its trace proof; its matrix and positivity fields are unchanged. All other edits are theorem/lemma proof bodies.",
+    "mathematical_review": "Wilson product normalization only reassociates/commutes ENNReal factors; no cancellation, division or positivity premise added. Zero-mass uses existing domination plus nonnegativity. HOM unfolds its original normalization premise; Grid trace change is definitional. Pauli entry normalization retains scalar weight, indices and conjugation order.",
+    "review_method": "Exact reverse-delta source comparison plus declaration/header and guard census. Final Wilson Nat.cast_id delta independently reviewed."
+  },
+  "input_provenance": {
+    "baseline_manifest": "baseline-inputs.json",
+    "manifest_sha256": "b449262008e2ea73d8203366023dca71cb76cc07b8371d7a818f95be37527866",
+    "final_delta": "final-input-delta.json",
+    "private_package_revisions": "package-revisions.json",
+    "note": "Private copy of parent frozen 155-port preview after build25; all seven owned files initially matched committed worker base. No shared package cache or root input was edited."
+  },
+  "evidence_grade": "Incremental local seven-target elaboration with existing axiom guards in the private combined preview; not a full-project build, independent clean build, strict external-kernel replay, canonical integration or publication.",
+  "remaining_work": "Parent combines exact worker commit with other migration submissions and performs final full validation/replay."
+}

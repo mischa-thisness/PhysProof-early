@@ -34,11 +34,11 @@ open Encodable
 
 theorem primrec_int_ofNat : Primrec (fun n : ℕ => (n : ℤ)) := by
   apply Primrec.encode_iff.mp
-  simpa only [encode_int_ofNat] using Primrec.nat_mul.comp (Primrec.const 2) Primrec.id
+  simpa only [encode_int_ofNat, id_eq] using Primrec.nat_mul.comp (Primrec.const 2) Primrec.id
 
 theorem primrec_int_negSucc : Primrec Int.negSucc := by
   apply Primrec.encode_iff.mp
-  simpa only [encode_int_negSucc] using
+  simpa only [encode_int_negSucc, id_eq, Nat.succ_eq_add_one] using
     Primrec.succ.comp (Primrec.nat_mul.comp (Primrec.const 2) Primrec.id)
 
 theorem primrec_int_natAbs : Primrec Int.natAbs := by
@@ -214,8 +214,9 @@ theorem primrec_rawRatRank : Primrec rawRatRank := by
   congr 1
   apply List.filter_congr
   intro k hk
-  apply Bool.eq_iff_iff.mpr
-  simpa only [decide_eq_true_eq] using rawRatValid_iff k
+  exact (@decide_eq_decide (RawRatValid k) (k ∈ Set.range rawRatCode)
+    inferInstance (@Encodable.decidableRangeEncode ℚ Rat.instEncodable k)).mpr
+      (rawRatValid_iff k)
 
 assert_pure_kernel encode_rat_eq_rank
 assert_pure_kernel primrec_rawRatValid

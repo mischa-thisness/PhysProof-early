@@ -130,10 +130,11 @@ def reflectConfig (ν : Fin d) (U : ConfigSpace N (Edge d L)) :
 
 /-- Each reflected coordinate is an evaluation, possibly followed by inversion. -/
 theorem measurable_reflectConfig (ν : Fin d) : Measurable (reflectConfig (N := N) (L := L) ν) := by
-  apply measurable_pi_lambda
+  apply Measurable.of_eval
   intro e
   by_cases h : e.2 = ν
-  · simpa only [reflectConfig, if_pos h] using (measurable_pi_apply (reflectEdge ν e)).inv
+  · simp only [reflectConfig, if_pos h]
+    exact measurable_inv.comp (measurable_pi_apply (reflectEdge ν e))
   · simpa only [reflectConfig, if_neg h] using measurable_pi_apply (reflectEdge ν e)
 
 /-- The actual reflection is a measurable equivalence with itself as inverse. -/
@@ -149,8 +150,9 @@ def reflectConfigEquiv (ν : Fin d) : ConfigSpace N (Edge d L) ≃ᵐ ConfigSpac
 theorem suHaar_inv_invariant (N : ℕ) : (suHaar N).IsInvInvariant := by
   letI : (suHaar N).IsHaarMeasure := by unfold suHaar; infer_instance
   letI := suHaar_right_invariant N
-  letI : IsProbabilityMeasure (suHaar N).inv :=
-    Measure.isProbabilityMeasure_map measurable_inv.aemeasurable
+  letI : IsProbabilityMeasure (suHaar N).inv := by
+    unfold Measure.inv
+    infer_instance
   letI : (suHaar N).inv.IsHaarMeasure := {}
   exact ⟨Measure.isHaarMeasure_eq_of_isProbabilityMeasure _ _⟩
 
@@ -170,7 +172,9 @@ theorem measurePreserving_reflectConfig_haar [NeZero L] (ν : Fin d) :
     intro e
     by_cases h : e.2 = ν
     · simpa only [if_pos h] using Measure.measurePreserving_inv (suHaar N)
-    · simpa only [if_neg h] using MeasurePreserving.id (suHaar N)
+    · simp only [if_neg h]
+      change MeasurePreserving id (suHaar N) (suHaar N)
+      exact MeasurePreserving.id (suHaar N)
   convert hi.comp hr using 1
   funext U e
   simp [MeasurableEquiv.piCongrLeft, Equiv.piCongrLeft_apply,
@@ -217,7 +221,7 @@ theorem isWalk_reflectWalk (ν : Fin d) {l : List (Edge d L × Bool)}
   | nil => exact congrArg (reflectSite ν) h
   | cons e t ih =>
     exact ⟨(edgeSrc_reflect ν e).trans (congrArg (reflectSite ν) h.1),
-      by simpa only [edgeTgt_reflect] using ih h.2⟩
+      by simpa only [edgeTgt_reflect, reflectWalk] using ih h.2⟩
 
 /-- The group element read on a reflected traversal equals its pulled-back reading. -/
 theorem edgeFactor_reflect (ν : Fin d) (U : ConfigSpace N (Edge d L))
@@ -340,7 +344,7 @@ theorem measurePreserving_reflectConfig_wilsonGibbs [NeZero L] (ν : Fin d) (β 
       (measurePreserving_reflectConfig_haar ν).setLIntegral_comp_preimage hs hρ
   refine ⟨measurable_reflectConfig ν, ?_⟩
   unfold wilsonGibbs gibbsMeasure
-  rw [Measure.map_smul]
+  rw [Measure.map_smul _ (measurable_reflectConfig ν).aemeasurable]
   exact congrArg (fun μ => (ENNReal.ofReal (partitionZ (configMeasure N (Edge d L))
     (wilsonGibbsAction (torusPlaquettes d L)) β))⁻¹ • μ) hmap
 

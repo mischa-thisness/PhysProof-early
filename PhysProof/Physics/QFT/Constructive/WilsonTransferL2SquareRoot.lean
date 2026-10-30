@@ -1,5 +1,6 @@
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2
 import Mathlib.Analysis.InnerProductSpace.StarOrder
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
 /-!
@@ -25,10 +26,14 @@ open scoped InnerProductSpace
 
 variable {N : ℕ} (ν : Fin 4)
 
+local instance : NonUnitalIsometricContinuousFunctionalCalculus ℝ
+    (State N ν →L[ℂ] State N ν) IsSelfAdjoint :=
+  IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus
+
 /-- The reflection Gram operator `transfer` is nonnegative in the Loewner order. -/
 theorem transfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
     0 ≤ transfer (N := N) ν hβ :=
-  (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (transfer_isPositive ν hβ)
+  ContinuousLinearMap.nonneg_iff_isPositive.mpr (transfer_isPositive ν hβ)
 
 /-- The positive square root on the actual complex L² Hilbert space. -/
 def sqrtTransfer {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State N ν :=
@@ -42,7 +47,7 @@ theorem sqrtTransfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
 /-- The square root is positive as a bounded operator on the whole L² space. -/
 theorem sqrtTransfer_isPositive {β : ℝ} (hβ : 0 ≤ β) :
     (sqrtTransfer (N := N) ν hβ).IsPositive :=
-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp (sqrtTransfer_nonneg ν hβ)
+  ContinuousLinearMap.nonneg_iff_isPositive.mp (sqrtTransfer_nonneg ν hβ)
 
 /-- Positivity makes the square root self-adjoint. -/
 theorem sqrtTransfer_isSelfAdjoint {β : ℝ} (hβ : 0 ≤ β) :
@@ -76,7 +81,7 @@ theorem norm_sqrtTransfer_le_one {β : ℝ} (hβ : 0 ≤ β) :
 theorem sqrtTransfer_unique {β : ℝ} (hβ : 0 ≤ β)
     (A : State N ν →L[ℂ] State N ν) (hA : A.IsPositive)
     (hsq : A * A = transfer ν hβ) : sqrtTransfer ν hβ = A :=
-  CFC.sqrt_unique hsq ((ContinuousLinearMap.nonneg_iff_isPositive A).mpr hA)
+  CFC.sqrt_unique hsq ((ContinuousLinearMap.nonneg_iff_isPositive (f := A)).mpr hA)
 
 /-- At zero coupling the mean projection is its own positive square root. -/
 theorem sqrtTransfer_zero_eq_transfer :
@@ -98,14 +103,14 @@ theorem norm_sqrtTransfer_zero :
 theorem neg_transfer_zero_mul_self :
     (-transfer (N := N) ν (le_refl (0 : ℝ))) *
       (-transfer ν (le_refl (0 : ℝ))) = transfer ν (le_refl (0 : ℝ)) := by
-  simpa only [neg_mul_neg] using (transfer_zero_idempotent (N := N) ν)
+  simpa only [neg_mul_neg] using (transfer_zero_idempotent (N := N) ν).eq
 
 /-- The negative zero-coupling square root is not a positive operator. -/
 theorem neg_transfer_zero_not_isPositive :
     ¬(-transfer (N := N) ν (le_refl (0 : ℝ))).IsPositive := by
   intro hneg
   have hzero : transfer (N := N) ν (le_refl (0 : ℝ)) = 0 :=
-    le_antisymm (neg_nonneg.mp ((ContinuousLinearMap.nonneg_iff_isPositive _).mpr hneg))
+    le_antisymm (neg_nonneg.mp (ContinuousLinearMap.nonneg_iff_isPositive.mpr hneg))
       (transfer_nonneg ν _)
   have hnorm := norm_transfer_zero (N := N) ν
   rw [hzero, norm_zero] at hnorm
@@ -915,7 +920,7 @@ theorem fluctuationTransfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
 /-- The compression `fluctuationTransfer` is a positive bounded operator on $L^2$. -/
 theorem fluctuationTransfer_isPositive {β : ℝ} (hβ : 0 ≤ β) :
     (fluctuationTransfer (N := N) ν hβ).IsPositive :=
-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp (fluctuationTransfer_nonneg ν hβ)
+  ContinuousLinearMap.nonneg_iff_isPositive.mp (fluctuationTransfer_nonneg ν hβ)
 
 /-- The compression `fluctuationTransfer` is self-adjoint. -/
 theorem fluctuationTransfer_isSelfAdjoint {β : ℝ} (hβ : 0 ≤ β) :

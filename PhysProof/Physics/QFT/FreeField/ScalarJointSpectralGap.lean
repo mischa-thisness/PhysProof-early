@@ -116,12 +116,13 @@ theorem above_threshold_vacuum (m : ℝ) (hm : 0 < m) :
   change ((DirectSumBorelPVM.directSum (sectorPVM m)).proj
     ((fun q : Fin 4 → ℝ => q 0) ⁻¹' Set.Ici (2 * Real.pi * m)) _).toClm
     (lp.single 2 0 _) = 0
-  rw [DirectSumBorelPVM.directSum_single]
+  refine (DirectSumBorelPVM.directSum_single (sectorPVM m) _ _ 0 _).trans ?_
   change lp.single 2 0
     ((((sectorPVM m 0).marginalPVMB 0).proj (Set.Ici (2 * Real.pi * m))
       measurableSet_Ici).toClm _) = 0
   rw [vacuum_sector_above_threshold_zero m hm]
-  simp [OrthogonalProjection.zero]
+  change lp.single (E := Sector m) 2 0 0 = 0
+  exact lp.single_zero 2 0
 
 /-- The vacuum used in the preceding control is normalized, not a zero witness. -/
 theorem vacuum_control_nonzero (m : ℝ) : BoseFockSpace.vacuum (OneParticle m) ≠ 0 := by

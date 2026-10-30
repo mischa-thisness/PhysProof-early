@@ -344,7 +344,7 @@ theorem dysonSecond_add_rev {A : ℝ → 𝔸} (hA : Continuous A) (T : ℝ) :
       (fun a b => (hA.intervalIntegrable a b)) 0
   have hsq : ∀ t : ℝ, HasDerivAt (fun s => P s * P s) (A t * P t + P t * A t) t := by
     intro t
-    simpa using (hPderiv t).mul (hPderiv t)
+    convert (hPderiv t).mul (hPderiv t) using 1 <;> rfl
   have hint : IntervalIntegrable (fun t => A t * P t + P t * A t) volume 0 T :=
     ((hA.mul hPcont).add (hPcont.mul hA)).intervalIntegrable 0 T
   have hftc : (∫ t in (0 : ℝ)..T, (A t * P t + P t * A t))

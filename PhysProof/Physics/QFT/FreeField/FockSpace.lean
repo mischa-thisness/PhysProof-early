@@ -391,7 +391,7 @@ private noncomputable def bosonZeroPiTensorToℂ (h : Type u) [NormedAddCommGrou
 private lemma bosonZeroPiTensorToℂ_respects (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] :
     addConGen (SymmetricPower.Rel ℂ (Fin 0) h) ≤ AddCon.ker (bosonZeroPiTensorToℂ h) := by
-  apply AddCon.addConGen_le; intro a b hab
+  apply AddCon.addConGen_le.mpr; intro a b hab
   cases hab with | perm σ g =>
     change bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g i) = bosonZeroPiTensorToℂ h (⨂ₜ[ℂ] i, g (σ i))
     simp [bosonZeroPiTensorToℂ, PiTensorProduct.isEmptyEquiv_apply_tprod]
@@ -539,7 +539,7 @@ private lemma bosonGramPerm_abs_le (h : Type u) [NormedAddCommGroup h]
     calc ‖∏ i, @inner ℂ h _ (f i) (g (σ i))‖
         = ∏ i, ‖@inner ℂ h _ (f i) (g (σ i))‖ := norm_prod _ _
       _ ≤ ∏ i, ‖f i‖ * ‖g (σ i)‖ :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
             (fun _ _ => norm_inner_le_norm _ _)
       _ = (∏ i, ‖f i‖) * (∏ i, ‖g (σ i)‖) := Finset.prod_mul_distrib
       _ = (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
@@ -621,7 +621,7 @@ private lemma bosonGramOnPiTensor_right_respects_sym (h : Type u) [NormedAddComm
     [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
     addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
     AddCon.ker (bosonGramOnPiTensor_right h f).toAddMonoidHom := by
-  apply AddCon.addConGen_le
+  apply AddCon.addConGen_le.mpr
   intro a b hab
   cases hab with
   | perm σ g =>
@@ -954,7 +954,7 @@ private lemma conjGramOnPiTensor_left_respects_sym (h : Type u) [NormedAddCommGr
     [InnerProductSpace ℂ h] {n : ℕ} (y : Sym[ℂ]^n h) :
     addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
     AddCon.ker (conjGramOnPiTensor_left h y) := by
-  apply AddCon.addConGen_le
+  apply AddCon.addConGen_le.mpr
   intro a b hab
   cases hab with
   | perm σ g =>
@@ -1052,6 +1052,7 @@ private lemma conjGramOnPiTensor_left_add_right (h : Type u) [NormedAddCommGroup
   · -- a = x₁ + x₂
     rw [map_add, map_add, map_add, ih₁, ih₂, add_add_add_comm]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Conjugate symmetry of the bosonic inner product:
     `star(conjGramOnSym_left h x y) = conjGramOnSym_left h y x`.
     Proof by double quotient induction, then double PiTensorProduct induction.
@@ -1273,6 +1274,7 @@ private example (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h]
     0 ≤ RCLike.re (inner ℂ (PhysProof.symMap ℂ h n a) (PhysProof.symMap ℂ h n a)) :=
   inner_self_nonneg
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Bilinear bridge (session 232)**: for any `a, b : ⨂[ℂ] Fin n, h`, the
     lift of the Gram permanent pairing through the symmetric quotient equals
     `1/n!` times the inner product of the symmetrized tensors in `IterTensor`.
@@ -2176,7 +2178,7 @@ private lemma fermionGramDet_abs_le (h : Type u) [NormedAddCommGroup h]
     calc ‖∏ i, @inner ℂ h _ (f i) (g (ρ i))‖
         = ∏ i, ‖@inner ℂ h _ (f i) (g (ρ i))‖ := norm_prod _ _
       _ ≤ ∏ i, ‖f i‖ * ‖g (ρ i)‖ :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
             (fun _ _ => norm_inner_le_norm _ _)
       _ = (∏ i, ‖f i‖) * (∏ i, ‖g (ρ i)‖) := Finset.prod_mul_distrib
       _ = (∏ i, ‖f i‖) * (∏ i, ‖g i‖) := by
@@ -2657,7 +2659,7 @@ where `σ' = decomposeFin.symm (0, σ)` fixes 0 and acts as σ on the tail. -/
 private lemma creationOnPiTensor_respects (f : h) (n : ℕ) :
     addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
     AddCon.ker (creationOnPiTensor h f n).toAddMonoidHom := by
-  apply AddCon.addConGen_le
+  apply AddCon.addConGen_le.mpr
   intro a b hab
   cases hab with
   | perm σ g =>
@@ -2836,7 +2838,7 @@ private noncomputable def annihilationOnPiTensor (f : h) (n : ℕ) :
 private lemma annihilationOnPiTensor_respects (f : h) (n : ℕ) :
     addConGen (SymmetricPower.Rel ℂ (Fin (n + 1)) h) ≤
     AddCon.ker (annihilationOnPiTensor h f n).toAddMonoidHom := by
-  apply AddCon.addConGen_le
+  apply AddCon.addConGen_le.mpr
   intro a b hab
   cases hab with
   | perm σ g =>
@@ -3333,6 +3335,7 @@ private lemma bosonSectorInner_smul_right (n : ℕ) (r : ℂ)
   -- h3: star(inner y x) = inner x y
   rw [← h1, h2, map_mul, Complex.conj_conj, h3]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The annihilation component is the adjoint of the creation component:
     ⟨creationComponent f n ψ, φ⟩_{S^(n+1)} = ⟨ψ, annihilationComponent f n φ⟩_{S^n}
 
@@ -3740,6 +3743,7 @@ private lemma bosonSectorInner_sum_right {ι : Type*} (n : ℕ) (s : Finset ι)
     rw [Finset.sum_insert ha, Finset.sum_insert ha,
         bosonSectorInner_add_right, ih]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Sesquilinear expansion of `bosonSectorInner` of two annihilation results
     on the same pure tensor.**
 
@@ -3837,6 +3841,7 @@ private lemma bosonSectorInner_annihilation_self_pure_tensor
     congr 1
     exact hexpand_right kk
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Off-diagonal sesquilinear expansion of `bSI ∘ annihilation` on pure tensors**.
 
     Polarization of `bosonSectorInner_annihilation_self_pure_tensor`:
@@ -4421,6 +4426,7 @@ lemma creationComponent_norm_sq_decomp {n : ℕ}
   rw [h_im_zero]
   ring
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Structural lemma at sector 0**: every `ψ : BosonNParticleSpaceAlg h 0`
     is a scalar multiple of `SymmetricPower.tprod ℂ Fin.elim0`.
 
@@ -4832,6 +4838,7 @@ noncomputable def annihilation (f : h) : BoseFockSpace h → BoseFockSpace h :=
     -- square-summable.  Total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Annihilation of the vacuum is zero: a(f)|0⟩ = 0.
 
     The vacuum has all components zero except at sector 0. The annihilation operator
@@ -4859,6 +4866,7 @@ theorem vacuum_annihilation (f : h) :
   · simp only [hvac n, map_zero]
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Creation at sector 0 is always zero: (a†(f)Ψ)₀ = 0.
 
     The creation operator maps sector n to sector n+1, so it never contributes
@@ -4868,6 +4876,7 @@ theorem creation_sector0 (f : h) (Ψ : BoseFockSpace h) :
   simp only [creation]
   split <;> rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Annihilation of zero is zero: a(f)(0) = 0.
 
     The zero element of the Fock space has all components zero. Annihilation reads
@@ -4884,6 +4893,7 @@ theorem annihilation_zero (f : h) :
   · simp only [h0, map_zero]
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Creation of zero is zero: a†(f)(0) = 0.
 
     The zero element of the Fock space has all components zero. Creation reads
@@ -4902,6 +4912,7 @@ theorem creation_zero (f : h) :
     | n + 1 => simp only [h0, map_zero]
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Applying bosonic creation to the vacuum produces a one-particle state.
     Each component of a†(g)|0⟩ is determined:
     - Sector 0: always 0 (creation never contributes to sector 0)
@@ -4932,7 +4943,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
       change creationH h g (k + 1) ((vacuum h).1 (k + 1)) = 0
       rw [hvac_succ]; exact map_zero _
   have hmem : Memℓp component 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge zero_le
     apply (Set.finite_singleton 1).subset
     intro k hk
     simp only [Set.mem_setOf_eq, Ne] at hk
@@ -4948,6 +4959,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     change creationH h g (n + 1) ((vacuum h).1 (n + 1)) = 0
     rw [hvac_succ]; exact map_zero _
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Helper: each component of bosonic `creation h f Ψ` at sector n+1 is either 0
 (when the output is not square-summable) or `creationH h f n (Ψ.1 n)`.
 At sector 0, it is always 0. This factorizes the dite branching.
@@ -4962,6 +4974,7 @@ theorem creation_component_eq (f : h) (Ψ : BoseFockSpace h) (n : ℕ) :
   · right; rfl
   · left; rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Helper: each component of bosonic `annihilation h f Ψ` at sector n is either 0
 (when the output is not square-summable) or `annihilationH h f n (Ψ.1 (n+1))`.
 This factorizes the dite branching.
@@ -5021,6 +5034,7 @@ private theorem fock_inner_eq_tsum (F G : BoseFockSpace h) :
       = ∑' n, @inner ℂ _ _ (F.1 n) (G.1 n) :=
   lp.inner_eq_tsum F G
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Creation is the formal adjoint of annihilation, on the operators' domains**
     (session 650 — corrected from the FALSE session-239 axiom; see NOTE below).
 
@@ -5084,6 +5098,7 @@ theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h)
   refine tsum_congr (fun n => ?_)
   exact creationH_adjoint h f n (Φ.1 n) (Ψ.1 (n + 1))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **CCR on the vacuum (special case):**
     a(f)a†(g)|0⟩ - a†(g)a(f)|0⟩ = ⟨f, g⟩|0⟩.
 
@@ -5127,7 +5142,7 @@ theorem ccr_vacuum (f g : h) :
       rw [hm]; exact hcv (m + 2) ▸ rfl
     rw [this, map_zero]
   have hmem : Memℓp ann_comp 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge zero_le
     apply (Set.finite_singleton 0).subset
     intro k hk
     simp only [Set.mem_setOf_eq, Ne] at hk
@@ -5384,7 +5399,7 @@ private lemma ccr_sectorH_zero (f g : h) (y : BosonNParticleSpace h 0) :
   refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
   · exact isClosed_eq
       ((annihilationH h f 0).continuous.comp (creationH h g 0).continuous)
-      (continuous_const.smul continuous_id)
+      (continuous_id.const_smul (inner ℂ f g))
   · rw [show creationH h g 0 ((a : BosonNParticleSpaceAlg h 0) :
             UniformSpace.Completion (BosonNParticleSpaceAlg h 0))
           = ((creationComponentL h g 0 a : BosonNParticleSpaceAlg h 1) :
@@ -5410,7 +5425,7 @@ private lemma ccr_sectorH_succ (f g : h) (m : ℕ) (y : BosonNParticleSpace h (m
   · exact isClosed_eq
       (((annihilationH h f (m + 1)).continuous.comp (creationH h g (m + 1)).continuous).sub
         ((creationH h g m).continuous.comp (annihilationH h f m).continuous))
-      (continuous_const.smul continuous_id)
+      (continuous_id.const_smul (inner ℂ f g))
   · rw [show creationH h g (m + 1) ((a : BosonNParticleSpaceAlg h (m + 1)) :
             UniformSpace.Completion (BosonNParticleSpaceAlg h (m + 1)))
           = ((creationComponentL h g (m + 1) a : BosonNParticleSpaceAlg h (m + 2)) :
@@ -5457,7 +5472,7 @@ lemma creation_memℓp_of_finite (g : h) (Ψ : BoseFockSpace h) (N : ℕ)
     Memℓp (fun n => match n with
       | 0 => (0 : BosonNParticleSpace h 0)
       | k + 1 => creationH h g k (Ψ.1 k)) 2 := by
-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply (memℓp_zero ?_).of_exponent_ge zero_le
   apply Set.Finite.subset (Set.finite_Iic N)
   intro n hn
   simp only [Set.mem_setOf_eq, ne_eq] at hn
@@ -5476,7 +5491,7 @@ lemma creation_memℓp_of_finite (g : h) (Ψ : BoseFockSpace h) (N : ℕ)
 lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N : ℕ)
     (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
     Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply (memℓp_zero ?_).of_exponent_ge zero_le
   apply Set.Finite.subset (Set.finite_Iic N)
   intro n hn
   simp only [Set.mem_setOf_eq, ne_eq] at hn
@@ -5485,6 +5500,7 @@ lemma annihilation_memℓp_of_finite (f : h) (Ψ : BoseFockSpace h) (N : ℕ)
   rw [not_le] at hgt
   exact hn (by rw [hΨ (n + 1) (by omega), map_zero])
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Canonical Commutation Relations (CCR), on the finite-particle domain**
     (session 651 — corrected from the FALSE session-239 `ccr_axiom`; see NOTE).
 
@@ -5631,6 +5647,7 @@ theorem finiteParticle_dense :
   refine mem_closure_of_tendsto hsum (Filter.Eventually.of_forall fun s => ?_)
   exact Submodule.sum_mem _ fun i _ => single_mem_finiteParticle h i (Ψ.1 i)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- On a finite-particle state, `creation` takes its good `dite` branch. -/
 theorem creation_eq_of_finite (g : h) {Ψ : BoseFockSpace h} (N : ℕ)
     (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
@@ -5642,6 +5659,7 @@ theorem creation_eq_of_finite (g : h) {Ψ : BoseFockSpace h} (N : ℕ)
   · rfl
   · rename_i hneg; exact absurd (creation_memℓp_of_finite h g Ψ N hΨ) hneg
 
+set_option backward.isDefEq.respectTransparency false in
 theorem annihilation_eq_of_finite (f : h) {Ψ : BoseFockSpace h} (N : ℕ)
     (hΨ : ∀ n, N ≤ n → Ψ.1 n = 0) :
     annihilation h f Ψ
@@ -5733,6 +5751,7 @@ variable {h}
 
 
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Off the summable class, `creation` returns the default `0`. -/
 theorem creation_eq_zero_of_not_memℓp (f : h) (Ψ : BoseFockSpace h)
     (hnm : ¬ Memℓp (fun n => match n with
@@ -5781,7 +5800,7 @@ theorem creComp_add_vacuum_memℓp_iff (f : h) (Φ : BoseFockSpace h) :
     simp only [vacuum]
     exact lp.single_apply_ne 2 0 _ (by omega : n + 1 ≠ 0)
   have hCmem : Memℓp C 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge zero_le
     apply Set.Finite.subset (Set.finite_Iic 1)
     intro n hn
     simp only [Set.mem_setOf_eq, ne_eq] at hn
@@ -5866,7 +5885,7 @@ lemma creMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
       | 0 => (0 : BosonNParticleSpace h 0)
       | k + 1 => creationH h f k (Ψ.1 k)) 2 := by
   obtain ⟨N, hN⟩ := hΨ
-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply (memℓp_zero ?_).of_exponent_ge zero_le
   apply Set.Finite.subset (Set.finite_Iic N)
   intro n hn
   simp only [Set.mem_setOf_eq, ne_eq] at hn
@@ -5883,7 +5902,7 @@ lemma creMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
 lemma annMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
     Memℓp (fun n => annihilationH h f n (Ψ.1 (n + 1))) 2 := by
   obtain ⟨N, hN⟩ := hΨ
-  apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+  apply (memℓp_zero ?_).of_exponent_ge zero_le
   apply Set.Finite.subset (Set.finite_Iic N)
   intro n hn
   simp only [Set.mem_setOf_eq, ne_eq] at hn
@@ -5892,6 +5911,7 @@ lemma annMem (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) :
   rw [not_le] at hgt
   exact hn (by rw [hN (n + 1) (by omega), map_zero])
 
+set_option backward.isDefEq.respectTransparency false in
 lemma creation_coe_succ (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) (n : ℕ) :
     (creation h f Ψ).1 (n + 1) = creationH h f n (Ψ.1 n) := by
   simp only [creation]
@@ -5899,6 +5919,7 @@ lemma creation_coe_succ (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) (n : ℕ) :
   · rfl
   · rename_i hmem; exact absurd (creMem f Ψ hΨ) hmem
 
+set_option backward.isDefEq.respectTransparency false in
 lemma annihilation_coe (f : h) (Ψ : BoseFockSpace h) (hΨ : FP Ψ) (n : ℕ) :
     (annihilation h f Ψ).1 n = annihilationH h f n (Ψ.1 (n + 1)) := by
   simp only [annihilation]
@@ -6206,6 +6227,7 @@ private lemma fin_cons_update_zero {α : Type*} {n : ℕ} (f g : α) (v : Fin n 
     Function.update (Fin.cons f v : Fin (n + 1) → α) 0 g = (Fin.cons g v : Fin (n + 1) → α) := by
   ext j; refine Fin.cases ?_ (fun i => ?_) j <;> simp
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma creationComponent_add_left (f g : h) (n : ℕ) (x : BosonNParticleSpaceAlg h n) :
     creationComponent h (f + g) n x =
     creationComponent h f n x + creationComponent h g n x := by
@@ -6223,6 +6245,7 @@ private lemma creationComponent_add_left (f g : h) (n : ℕ) (x : BosonNParticle
     (Fin.cons f v) 0 f g
   simpa [fin_cons_update_zero] using h1
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma creationComponent_smul_left (c : ℂ) (f : h) (n : ℕ)
     (x : BosonNParticleSpaceAlg h n) :
     creationComponent h (c • f) n x = c • creationComponent h f n x := by
@@ -6297,7 +6320,7 @@ private lemma creationH_smul_left (c : ℂ) (f : h) (n : ℕ) (y : BosonNParticl
     creationH h (c • f) n y = c • creationH h f n y := by
   refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
   · exact isClosed_eq (creationH h (c • f) n).continuous
-      (continuous_const.smul (creationH h f n).continuous)
+      ((creationH h f n).continuous.const_smul c)
   · rw [show creationH h (c • f) n ((a : BosonNParticleSpaceAlg h n) :
             UniformSpace.Completion (BosonNParticleSpaceAlg h n))
           = ((creationComponentL h (c • f) n a : BosonNParticleSpaceAlg h (n + 1)) :
@@ -6388,6 +6411,7 @@ private lemma annihilationH_comm (f g : h) (n : ℕ) (y : BosonNParticleSpace h 
 theorem annihilation_vacuum (f : h) : annihilation h f (vacuum h) = 0 :=
   vacuum_annihilation h f
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Creation of the zero test function vanishes on all of Fock space: `a†(0)Ψ = 0`. -/
 theorem creation_zero_left (Ψ : BoseFockSpace h) : creation h (0 : h) Ψ = 0 := by
   apply Subtype.ext; funext n
@@ -6399,6 +6423,7 @@ theorem creation_zero_left (Ψ : BoseFockSpace h) : creation h (0 : h) Ψ = 0 :=
     | k + 1 => exact creationH_zero_left k (Ψ.1 k)
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Annihilation of the zero test function vanishes on all of Fock space: `a(0)Ψ = 0`. -/
 theorem annihilation_zero_left (Ψ : BoseFockSpace h) : annihilation h (0 : h) Ψ = 0 := by
   apply Subtype.ext; funext n
@@ -6506,6 +6531,7 @@ theorem creation_adjoint_of_finite (f : h) {Φ Ψ : BoseFockSpace h}
     (creation_memℓp_of_finite h f Φ NΦ hNΦ)
     (annihilation_memℓp_of_finite h f Ψ NΨ hNΨ)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Conjugate formal adjointness `⟨a(f)Φ, Ψ⟩ = ⟨Φ, a†(f)Ψ⟩` on the finite-particle domain. -/
 theorem annihilation_adjoint_of_finite (f : h) {Φ Ψ : BoseFockSpace h}
     (hΦ : hasFiniteParticles Φ) (hΨ : hasFiniteParticles Ψ) :
@@ -6628,6 +6654,7 @@ theorem segalField_map_sub (f : h) {Ψ₁ Ψ₂ : BoseFockSpace h}
   rw [sub_eq_add_neg, segalField_map_add f h₁ (hasFiniteParticles_neg h₂),
       segalField_map_neg f h₂, ← sub_eq_add_neg]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Symmetry of the Segal field operator on the finite-particle domain:**
     `⟨Φ(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, Φ(f)Ψ₂⟩`.
     Follows immediately from `⟨a(f)Ψ₁, Ψ₂⟩ = ⟨Ψ₁, a†(f)Ψ₂⟩` and
@@ -6651,12 +6678,14 @@ theorem segalField_vacuum (f : h) :
   unfold segalField
   rw [annihilation_vacuum, zero_add]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The vacuum is normalized to unit inner product with itself: `⟨Ω, Ω⟩ = 1`. -/
 theorem vacuum_inner_self :
     @inner ℂ (BoseFockSpace h) _ (vacuum h) (vacuum h) = 1 := by
   rw [inner_self_eq_norm_sq_to_K, vacuum_norm]
   simp
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Any creation image of a finite-particle state is orthogonal to the vacuum:
     `⟨Ω, a†(f)Ψ⟩ = ⟨a(f)Ω, Ψ⟩ = 0`. -/
 theorem vacuum_inner_creation (f : h) {Ψ : BoseFockSpace h}
@@ -6680,6 +6709,7 @@ theorem annihilation_creation_vacuum (f g : h) :
   rw [vacuum_annihilation, creation_zero, sub_zero] at hccr
   exact hccr
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **2-point vacuum expectation value of the abstract Segal field:**
     `⟨Ω, Φ(f) Φ(g) Ω⟩ = ⟨f, g⟩_h`.
     The two-point Wightman function of the Segal field on Fock space equals
@@ -6703,6 +6733,7 @@ theorem segalField_vacuum_inner_eq (f g : h) :
         (segalField_preserve_finiteParticles g vacuum_hasFiniteParticles)]
   exact segalField_twoPoint_vacuum f g
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Squared norm of a one-particle Segal excitation: `‖Φ(f)Ω‖² = ‖f‖²`. -/
 theorem segalField_vacuum_norm_sq (f : h) :
     ‖segalField f (vacuum h)‖ ^ 2 = ‖f‖ ^ 2 := by
@@ -7618,6 +7649,7 @@ already gave the version where φ is general. By conjugating Stage 4a:
 So at ιMulti, the conjugated form holds for all φ. Then lift in ψ via
 `linearMap_ext`. Then conjugate back to recover the standard form. -/
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma fermionicCreationComponent_adjoint_general
     {n : ℕ} (f : h) (ψ : FermionNParticleSpaceAlg h n) (φ : FermionNParticleSpaceAlg h (n + 1)) :
     @inner ℂ _ (FermionNParticleSpaceAlg.instInnerProductSpace h (n + 1)).toInner
@@ -8199,6 +8231,7 @@ noncomputable def annihilation (f : h) :
     -- c(f) is unbounded: total definition via Classical.dec on Memℓp.
     if hmem : Memℓp component 2 then ⟨component, hmem⟩ else 0
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Fermionic creation at sector 0 is always zero: (c†(f)Ψ)₀ = 0.
 
     The creation operator maps sector n to sector n+1, so it never contributes
@@ -8208,6 +8241,7 @@ theorem creation_sector0 (f : h) (Ψ : FermiFockSpace h) :
   simp only [creation]
   split <;> rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Fermionic annihilation of zero is zero: c(f)(0) = 0. -/
 theorem annihilation_zero (f : h) :
     annihilation h f (0 : FermiFockSpace h) = 0 := by
@@ -8221,6 +8255,7 @@ theorem annihilation_zero (f : h) :
   · simp only [h0, map_zero]
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Fermionic creation of zero is zero: c†(f)(0) = 0. -/
 theorem creation_zero (f : h) :
     creation h f (0 : FermiFockSpace h) = 0 := by
@@ -8236,6 +8271,7 @@ theorem creation_zero (f : h) :
     | n + 1 => simp only [h0, map_zero]
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Helper: each component of fermionic `annihilation h f Ψ` at sector n is either 0
 (when the output is not square-summable) or `fermionicAnnihilationH h f n (Ψ.1 (n+1))`.
 This factorizes the dite branching.
@@ -8283,6 +8319,7 @@ noncomputable def vacuum : FermiFockSpace h :=
     ((UniformSpace.Completion.toComplL :
         FermionNParticleSpaceAlg h 0 →L[ℂ] FermionNParticleSpace h 0) (vacuumAlg h))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Fermionic annihilation of the vacuum is zero: c(f)|0⟩ = 0.
 
     The vacuum has all components zero except at sector 0. The annihilation operator
@@ -8304,6 +8341,7 @@ theorem vacuum_annihilation (f : h) :
     simp only [hvac n, map_zero]
   · rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Applying creation to the vacuum produces a one-particle state at sector 1.
     More precisely, each component of c†(g)|0⟩ is determined:
     - Sector 0: always 0 (creation never contributes to sector 0)
@@ -8339,7 +8377,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
       rw [hvac_succ]; exact map_zero _
   -- Show Memℓp
   have hmem : Memℓp component 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge zero_le
     apply (Set.finite_singleton 1).subset
     intro k hk
     simp only [Set.mem_setOf_eq, Ne] at hk
@@ -8357,6 +8395,7 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     change fermionicCreationH h g (n + 1) ((vacuum h).1 (n + 1)) = 0
     rw [hvac_succ]; exact map_zero _
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **CAR on the vacuum (special case):**
     c(f)c†(g)|0⟩ + c†(g)c(f)|0⟩ = ⟨f, g⟩|0⟩.
 
@@ -8397,7 +8436,7 @@ theorem car_vacuum (f g : h) :
       rw [hm]; exact hcv (m + 2) ▸ rfl
     rw [this, map_zero]
   have hmem : Memℓp ann_comp 2 := by
-    apply (memℓp_zero ?_).of_exponent_ge (zero_le 2)
+    apply (memℓp_zero ?_).of_exponent_ge zero_le
     apply (Set.finite_singleton 0).subset
     intro k hk
     simp only [Set.mem_setOf_eq, Ne] at hk
@@ -8657,7 +8696,7 @@ private lemma car_sectorH_zero (f g : h) (y : FermionNParticleSpace h 0) :
   refine UniformSpace.Completion.induction_on y ?_ (fun a => ?_)
   · exact isClosed_eq
       ((fermionicAnnihilationH h f 0).continuous.comp (fermionicCreationH h g 0).continuous)
-      (continuous_const.smul continuous_id)
+      (continuous_id.const_smul (inner ℂ f g))
   · rw [show fermionicCreationH h g 0 ((a : FermionNParticleSpaceAlg h 0) :
             UniformSpace.Completion (FermionNParticleSpaceAlg h 0))
           = ((fermionicCreationComponentL h g 0 a : FermionNParticleSpaceAlg h 1) :
@@ -8685,7 +8724,7 @@ private lemma car_sectorH_succ (f g : h) (m : ℕ) (y : FermionNParticleSpace h 
       (((fermionicAnnihilationH h f (m + 1)).continuous.comp
           (fermionicCreationH h g (m + 1)).continuous).add
         ((fermionicCreationH h g m).continuous.comp (fermionicAnnihilationH h f m).continuous))
-      (continuous_const.smul continuous_id)
+      (continuous_id.const_smul (inner ℂ f g))
   · rw [show fermionicCreationH h g (m + 1) ((a : FermionNParticleSpaceAlg h (m + 1)) :
             UniformSpace.Completion (FermionNParticleSpaceAlg h (m + 1)))
           = ((fermionicCreationComponentL h g (m + 1) a : FermionNParticleSpaceAlg h (m + 2)) :
@@ -8721,6 +8760,7 @@ private lemma car_sectorH_succ (f g : h) (m : ℕ) (y : FermionNParticleSpace h 
           = (inner (𝕜 := ℂ) f g : ℂ) • a from car_sectorAlg_succ h f g m a]
     exact UniformSpace.Completion.coe_smul (inner (𝕜 := ℂ) f g) a
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Mathlib debt axiom (session 239):** Canonical Anti-Commutation Relations
     on the fermionic Fock space `F_−(h)`.
 
@@ -8804,6 +8844,7 @@ theorem car (f g : h) (Ψ : FermiFockSpace h) :
     exact car_sectorH_succ h f g k (Ψ.1 (k + 1))
 
 open Classical in
+set_option backward.isDefEq.respectTransparency false in
 /-- Helper: each component of `creation h f Φ` is either 0 (at sector 0, or when the
 output is not square-summable) or `fermionicCreationH h f n (Φ.1 n)` at sector n+1.
 
@@ -8821,6 +8862,7 @@ private lemma creation_component_eq (f : h) (Φ : FermiFockSpace h) (n : ℕ) :
   simp only [creation]
   split <;> rfl
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Pauli exclusion: c†(f)² = 0** for fermionic creation.
 
     This is a direct consequence of `(ι f)² = 0` in the exterior algebra
@@ -8925,6 +8967,7 @@ theorem pauli_exclusion (f : h) (Ψ : FermiFockSpace h) :
       · rw [h2]; exact map_zero _
       · rw [h2]; exact H_pauli n (Ψ.1 n)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Annihilation squared is zero:** c(f)² = 0 for fermionic annihilation.
 
     This is the dual of `pauli_exclusion` (c†(f)² = 0). It follows from
@@ -9162,8 +9205,10 @@ theorem inner_pureTensor (h : Type*) [NormedAddCommGroup h]
       (SymmetricPower.tprod ℂ v))
     (UniformSpace.Completion.coe' (α := BosonNParticleSpaceAlg h n)
       (SymmetricPower.tprod ℂ w)) = _
-  simp only [UniformSpace.Completion.inner_coe, BosonNParticleSpaceAlg.inner_eq,
-    bosonSectorInner_tprod_tprod, bosonGramPerm]
+  exact (UniformSpace.Completion.inner_coe (𝕜 := ℂ) (E := BosonNParticleSpaceAlg h n)
+    (SymmetricPower.tprod ℂ v) (SymmetricPower.tprod ℂ w)).trans
+      ((BosonNParticleSpaceAlg.inner_eq h n _ _).trans
+        (bosonSectorInner_tprod_tprod h n v w))
 
 assert_pure_kernel inner_pureTensor
 end PhysProof.BoseFockSpace

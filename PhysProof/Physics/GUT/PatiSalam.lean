@@ -561,8 +561,11 @@ private theorem inclSM_PS_ker_eq_smPSKernel : inclSM_PS.ker = smPSKernel := by
   -- Step 1: Construct injection inclSM_PS.ker → rootsOfUnity 3 ℂ
   set f : inclSM_PS.ker → rootsOfUnity 3 ℂ := fun ⟨⟨h, g, α⟩, hmem⟩ =>
     ⟨Units.mk0 (α : ℂ) (Circle.coe_ne_zero α),
-     by rw [mem_rootsOfUnity]; ext; simp [← zpow_natCast,
-        (inclSM_PS_ker_extract h g α hmem).1]⟩ with hf_def
+     by
+       rw [mem_rootsOfUnity]
+       apply Units.ext
+       change (α : ℂ) ^ (3 : ℕ) = 1
+       exact (zpow_natCast (α : ℂ) (3 : ℕ)).symm.trans (inclSM_PS_ker_extract h g α hmem).1⟩ with hf_def
   have hf_inj : Function.Injective f := by
     intro ⟨⟨h₁, g₁, α₁⟩, hm1⟩ ⟨⟨h₂, g₂, α₂⟩, hm2⟩ heq
     have hαℂ : (α₁ : ℂ) = (α₂ : ℂ) := by
@@ -581,7 +584,6 @@ private theorem inclSM_PS_ker_eq_smPSKernel : inclSM_PS.ker = smPSKernel := by
     have h1 : Nat.card inclSM_PS.ker ≤ Nat.card (rootsOfUnity 3 ℂ) :=
       Nat.card_le_card_of_injective f hf_inj
     have h2 : Nat.card (rootsOfUnity 3 ℂ) = 3 := by
-      rw [@Nat.card_eq_fintype_card (rootsOfUnity 3 ℂ)]
       exact Complex.card_rootsOfUnity 3
     linarith
   -- Step 3: smPSKernel ≤ inclSM_PS.ker and |inclSM_PS.ker| ≤ 3 = |smPSKernel|

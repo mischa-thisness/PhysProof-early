@@ -146,14 +146,14 @@ theorem fourOriginObservable_centerFlip :
   have h := plaqObservable_centerFlip_mul (fourOriginSquare.1, (0 : Fin 4))
     (plaqTuple fourOriginSquare) rfl (by decide) (by decide) (by decide)
     (1 : ConfigSpace 2 (Edge 4 4))
-  simpa only [mul_one, plaqObservable_one (N := 2) (by decide)] using h
+  simpa only [fourOriginObservable, mul_one, plaqObservable_one (N := 2) (by decide)] using h
 
 theorem fourDisplacedObservable_centerFlip :
     fourDisplacedObservable (centerFlip (fourDisplacedSquare.1, (0 : Fin 4))) = -1 := by
   have h := plaqObservable_centerFlip_mul (fourDisplacedSquare.1, (0 : Fin 4))
     (plaqTuple fourDisplacedSquare) rfl (by decide) (by decide) (by decide)
     (1 : ConfigSpace 2 (Edge 4 4))
-  simpa only [mul_one, plaqObservable_one (N := 2) (by decide)] using h
+  simpa only [fourDisplacedObservable, mul_one, plaqObservable_one (N := 2) (by decide)] using h
 
 /-- Both four-dimensional local traces are pointwise nonconstant. -/
 theorem four_square_observables_nonconstant :

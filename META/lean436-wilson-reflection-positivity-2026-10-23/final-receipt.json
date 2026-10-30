@@ -1,0 +1,70 @@
+{
+  "status": "Owned module migration passed cached local target build; ready for coordinator integration.",
+  "owner": "Codex Wilson reflection positivity migration worker",
+  "claim": "lean436-wilson-reflection-positivity-2026-10-23",
+  "branch": "codex/lean436-wilson-reflection-positivity-2026-10-23",
+  "base": "ad49c0e6797f827e5cde13965a2617496838b796",
+  "initial_claim_base": "30ba6ed8f50598343a10a1b7c88a8acfd779cbee",
+  "dependencies": [
+    "lean436-torus-reflection-2026-10-23"
+  ],
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean",
+    "sha256": "75f51bdf809aa0250d68ff8a1e705d6f5bf2f6077986e06cdfab56eec176355b"
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wilson-reflection-positivity/scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wilson-reflection-positivity/.lake/reflection-positivity-preview",
+    "build": "build03",
+    "exit_code": 0,
+    "jobs": 7363,
+    "elapsed_seconds": 11.29,
+    "inputs_unchanged": true,
+    "threads": 2,
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1"
+  },
+  "preservation": {
+    "declaration_headers": 53,
+    "guards": 53,
+    "non_theorem_segments": 19,
+    "only_proof_valued_definition_fields_changed": [
+      "orientEquiv.measurable_toFun",
+      "orientEquiv.measurable_invFun"
+    ],
+    "options": [
+      "set_option autoImplicit false",
+      "set_option maxRecDepth 10000 in"
+    ],
+    "trust_tokens": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0
+    },
+    "statement_or_computational_data_changes": false
+  },
+  "source_closure": {
+    "project_modules": 32,
+    "other31_modules_exact_signed_base": true,
+    "clean_pinned_packages": 10
+  },
+  "evidence": {
+    "build03-command.json": "1b48f6c9b99502e2fe8ab9cb663e23a2f43ec3e93fe0824225d02bb67c8aebf8",
+    "build03.log": "03cc6bba846d09c12d47a317be5bda0d216c94c22c891d1a200e6f77847dc5d5",
+    "source-preservation.json": "c63c581d4e7dac2ae9d9dea2a22214ad78ff07658f6ca0753ea2997aadfb18b1",
+    "closure-package-audit.json": "a26d6936e9b6937aecd35743e634ca1de6abd06fa3b9d22a8a9a458bed62f76a",
+    "seed-receipt.json": "27d9d46ead20f5da3713dfa4f1ed889a05699b0f47b7f9c2897d7af372ae22ae",
+    "audit-source.py": "1a23bc6d7aa3a8b0d8e33e13be57129c8baedc5c51a3bd0e27afaa3da17a5488"
+  },
+  "remaining": [
+    "Coordinator integration and full-project validation.",
+    "Independent kernel replay remains separate; the existing local assert_pure_kernel guards passed.",
+    "No canonical publication or deployment performed."
+  ]
+}

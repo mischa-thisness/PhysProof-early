@@ -1,0 +1,23 @@
+{
+  "base": "cf19f93c82517b6aa11e585c8144057f384b3099",
+  "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
+  "source_sha256": "df633cb1a10b94a6971d4b82d21c308ab8e199841b2e2eadb48a1f459c5dd569",
+  "declaration_headers_preserved": 38,
+  "complete_non_theorem_segments_preserved": 6,
+  "guards_preserved": 36,
+  "options_preserved": [
+    "set_option autoImplicit false"
+  ],
+  "trust_tokens_baseline_and_final": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0
+  },
+  "manual_review": [
+    "norm_sq_decomposition applies the same Submodule.norm_sq_eq_add_norm_sq_starProjection, rewrites with the same starProjection_orthogonal_val, then explicitly converts by reflexivity to the original block operator representation.",
+    "integral_blockOperator applies the same integral_condExpL2_eq with identical arguments, simplifies setIntegral_univ, then explicitly converts by reflexivity.",
+    "Only these two proof bodies change. Original State/outsideSubspace/blockOperator and constant/retained-observable data, hypotheses, scope prose, anonymous examples, guards and options remain unchanged. No new axioms/admissions/options."
+  ]
+}

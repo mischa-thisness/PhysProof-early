@@ -1,0 +1,61 @@
+{
+  "status": "Owned even-torus reflection module migration passed cached local target build; ready for coordinator integration.",
+  "claim": "lean436-wilson-even-torus-reflection-2026-10-23",
+  "base": "ec6d2f75f84faf9af6b1af5d4fb473c88abc5828",
+  "dependencies": [
+    "lean436-wilson-reflection-positivity-2026-10-23"
+  ],
+  "source": {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusReflection.lean",
+    "sha256": "35b096c985df97d6be96643f826ec82b6d3d2e68bc62ab03d08b6bb3e0aa4b12"
+  },
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wilson-even-torus-reflection/scripts/lake-build.sh",
+      "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-wilson-even-torus-reflection/.lake/even-torus-reflection-preview",
+    "exit_code": 0,
+    "elapsed_seconds": 17.83,
+    "inputs_unchanged": true
+  },
+  "jobs": 7365,
+  "threads": 2,
+  "LAKE_NO_EMIT": "1",
+  "preservation": {
+    "declaration_headers": 69,
+    "non_theorem_segments": 23,
+    "only_definition_field_changes": [
+      "orientEquiv_even.measurable_toFun",
+      "orientEquiv_even.measurable_invFun"
+    ],
+    "guards": 27,
+    "options": [
+      "set_option autoImplicit false",
+      "set_option maxRecDepth 10000 in"
+    ],
+    "trust_tokens": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0
+    }
+  },
+  "project_closure_modules": 33,
+  "other32_modules_and_three_configs_exact_base": true,
+  "clean_pinned_packages": 10,
+  "evidence": {
+    "source-preservation.json": "23df75b3572569126f46691d31be5129eb402cff602c984a95fcea075e45a451",
+    "closure-package-audit.json": "98132b461660fd2319dc539d33acea08068ce2565a9aec9e8121616b6cdf4f1b",
+    "seed-receipt.json": "328548683950458e9b93312721833b669d23b8e7f21315972d9b486eae26a59c",
+    "build01-command.json": "ec1626be620ca5aa282e3fa819274648f41f370cb5094a54ff33eb77b2080b02",
+    "build01.log": "395201b151bd200c3ab9e7937019b2ea68868724f5ba25ee279739c2bf7c0f30",
+    "audit-source.py": "37f4dadcca9ea0ae05f7a3ea00e027273103c0f2e8bf4fd64459e088ca373be4"
+  },
+  "remaining": [
+    "Coordinator integration and downstream/full-project validation.",
+    "Independent multi-kernel replay, deployment and public readback are separate and not asserted."
+  ]
+}

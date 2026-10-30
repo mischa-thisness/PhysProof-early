@@ -1,0 +1,16 @@
+{
+  "docstring_cherry_pick": "c179f5b36eabc1f9378bd051435dffa34193fbef",
+  "original_owner_commit": "2a4cce5461d9a93702ea9a1c27582669bde58b48",
+  "reviewed_candidates_applied": {
+    "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean": "d916cd1766e8f10e6e7e61e72cf18525a9d1a82c505f237bcb21f13d41366beb",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryDiagonalReduction.lean": "6d264450c73613173589bfa64cca984f6850abe67a082c12d6421f9d1896b6bd",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlane.lean": "3b263116e11a773e744edcbd06b4addb0db0a3d8a3219d3779bb59f0737ef8e3"
+  },
+  "massgap_additional_fix": {
+    "before_sha256": "f613f4f20341dab76b2b36faaa8e3c22833c16cca9b5d990aff12ddf569ce4c2",
+    "after_sha256": "238c0a53f33951a2135be2a8a4f29fa317a0a1e3b81e0036f83bb507aa57d116",
+    "reason": "Supply existing h\u03c8meas to eLpNorm_one_eq_lintegral_enorm, whose explicit measurability premise otherwise remains as an unsolved rewrite side goal.",
+    "reviewer": "/root/rc2_dependency_assessment"
+  },
+  "validation": "Pending RC2 compilation; no statement, option or trust changes."
+}

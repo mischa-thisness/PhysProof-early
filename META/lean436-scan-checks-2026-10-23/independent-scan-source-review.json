@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-10-24T02:33:57.184107+00:00",
+  "reviewer": "/root/kernel_semantics/scalarfield_lean436",
+  "scope": "Independent read-only source review; no writes, builds, or new probes",
+  "baseline": "a1d06480e13dea3567d1dcbd09f6568e8ef533b6",
+  "reviewed_commit": "a369a128bb43e71985160b2d1419c48641086c83",
+  "commit_signature": "G",
+  "source_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+  "baseline_source_sha256": "af1c5073432f98e9469ab0f761684307f3abba2b0605d5541adecd34120356c6",
+  "signed_worker_preview_sources_match": true,
+  "preservation": {
+    "declaration_names_and_headers": 53,
+    "native_decide_bodies": 19,
+    "all_nonproof_computational_bodies_unchanged": true,
+    "imports_options_scopes_attributes_guards_unchanged": true,
+    "guards": [
+      "assert_no_sorry scanBodyPrefix_run",
+      "assert_no_sorry scanBody_postState_single"
+    ],
+    "code_tokens_zero_before_after": [
+      "sorry",
+      "admit",
+      "axiom",
+      "unsafe",
+      "partial",
+      "opaque"
+    ]
+  },
+  "changed_proof_bodies": [
+    "bfExecOne_noInput_preserves_inputBuf",
+    "scanBodyPrefix_run"
+  ],
+  "findings": [],
+  "semantic_review": [
+    "Loop cases split the existing Bool test; both interpreter branches retain state s, so hexec.2 gives the original inputBuf preservation conclusion.",
+    "Prefix proof moves beq_iff_eq before split_ifs, normalizing the same Int tape-cell comparisons. Fuel, tape values, hypotheses, hctr and conclusions remain unchanged."
+  ],
+  "probe_evidence": {
+    "scope": "Previously executed extracted probe only",
+    "jobs": 1802,
+    "log_sha256": "459d4e6bc71aec36795bbfc00253900acbceb122768dabcfe5f7bb618635a7ab"
+  },
+  "build_status_at_review": "Full ScanChecks target still running; no module completion or strict-kernel certification claim"
+}

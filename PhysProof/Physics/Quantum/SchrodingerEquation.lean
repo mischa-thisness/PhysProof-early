@@ -182,8 +182,8 @@ private lemma hasDerivAt_clm_apply_const (F : ℝ → H →L[ℂ] H) (F' : H →
     reduces to multiplication in the operator algebra. -/
 private lemma smul_smulRight_apply_eq_mul (F : H →L[ℂ] H) (A : H →L[ℂ] H) :
     (F • ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) A) (1 : ℝ) = F * A := by
-  ext x; simp [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply,
-                ContinuousLinearMap.mul_apply, ContinuousLinearMap.one_apply]
+  change F * ((1 : ℝ) • A) = F * A
+  rw [one_smul]
 
 /-- The operator exponential `t ↦ exp(t • A)` has derivative `exp(t • A) * A`
     with respect to the real parameter `t`, where `A : H →L[ℂ] H`. -/
@@ -192,7 +192,7 @@ private lemma exp_smul_hasDerivAt (A : H →L[ℂ] H) (t : ℝ) :
       (NormedSpace.exp (t • A) * A) t := by
   letI : IsScalarTower ℝ ℝ (H →L[ℂ] H) := IsScalarTower.left ℝ
   have h := (hasFDerivAt_exp_smul_const ℝ A t).hasDerivAt
-  rw [smul_smulRight_apply_eq_mul] at h; exact h
+  exact h.congr_deriv (smul_smulRight_apply_eq_mul _ A)
 
 /-! ### Abstract Schrödinger equation -/
 

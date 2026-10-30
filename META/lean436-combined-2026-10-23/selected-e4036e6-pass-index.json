@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "started_at": "2026-10-24T02:01:24.517130+00:00",
+  "finished_at": "2026-10-24T02:42:40.573931+00:00",
+  "passed": true,
+  "errors": [],
+  "scope": "Only the explicitly selected theorem dependency closures; not the entire project",
+  "source_binding": "Fresh private rebuild of selected module import closures from recorded sources; no project or dependency build caches",
+  "trust_boundary": "Installed Lean compiler, runtime and standard-library artifacts; source-controlled build logic and exporter; host sandbox implementation",
+  "resources": {
+    "subprocess_timeout_seconds": 7200,
+    "lean_num_threads": 4,
+    "lock_timeout_seconds": 600,
+    "network": false,
+    "artifact_cache": false
+  },
+  "sandbox": true,
+  "required_checkers": {
+    "Lean paranoid": "leanchecker-paranoid",
+    "lean4lean": "lean4lean",
+    "nanoda": "nanoda_bin",
+    "con-leche": "con-leche",
+    "con-ron": "con-ron",
+    "Lean default": "leanchecker"
+  },
+  "manifest": {
+    "schema_version": 1,
+    "modules": [
+      "PhysProof.Validation.TheoPhysEvalGPT6Test",
+      "PhysProof.Physics.Quantum.MargolusLevitinFinite",
+      "PhysProof.Physics.Quantum.IdentityChannelCapacity",
+      "PhysProof.Algebra.LieGroup.UnitarySphereSection"
+    ],
+    "theorems": [
+      "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+      "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+      "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+      "PhysProof.SpecialUnitarySphere.firstColumn_surjective"
+    ]
+  },
+  "manifest_sha256": "6c7f24c7afd8367b4c710c66837d61a813f70c5ffce7354a086456bdc010187d",
+  "commit_bound": true,
+  "inputs_unchanged": true,
+  "checker_acceptance": {
+    "Lean paranoid": true,
+    "lean4lean": true,
+    "nanoda": true,
+    "con-leche": true,
+    "con-ron": true,
+    "Lean default": true
+  },
+  "index_only": true,
+  "full_original_receipt": "/home/mischa/.codex/verification/lean436-selected-e4036e6-2026-10-24/receipt.json",
+  "full_original_receipt_sha256": "fd501d23d4bcadec327d6489c04f4ff8dca676a77a4b1430d54c57980747609e",
+  "source_commit": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "source_tree": "6a89d9203b3d7b35b13a28d9e355269ff86f8081",
+  "export_sha256": "086b02a46cde14fdebd53475ce4a1cdf12fb4c496964b5cbfd710c88ff3be337",
+  "steps": [
+    {
+      "name": "rebuild",
+      "exit_code": 0,
+      "elapsed_seconds": 2190.428,
+      "log": "rebuild.log",
+      "log_sha256": "3b7e1d03fbc7e30593c18af495fa57fd32d18f2faa19e1e29b624e92b621c588"
+    },
+    {
+      "name": "export",
+      "exit_code": 0,
+      "elapsed_seconds": 16.067,
+      "log": "export.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "paranoid",
+      "exit_code": 0,
+      "elapsed_seconds": 208.609,
+      "log": "paranoid.log",
+      "log_sha256": "dd38a1b21dea4b2fe5164005a9d4f0657ae72d900a4f624bd65f3436c2d57381"
+    }
+  ],
+  "claim": "Partial index to the preserved full external receipt; this index is not a replacement certificate. No later source commit or whole-project verification is implied."
+}

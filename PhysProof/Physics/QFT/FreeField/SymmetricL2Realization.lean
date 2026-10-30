@@ -163,10 +163,12 @@ theorem denseRange_tensorSource (n : ℕ) : DenseRange (tensorSource μ n) := by
   let W := (LinearMap.range (tensorSource μ n)).topologicalClosure
   have hp (v : Fin n → Lp ℂ 2 μ) : BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v ∈ W := by
     apply Submodule.le_topologicalClosure
-    exact ⟨Finsupp.single v 1, by simp [tensorSource]⟩
+    exact ⟨Finsupp.single v 1, by
+      simp only [tensorSource, Finsupp.linearCombination_single]
+      exact one_smul ℂ (BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v)⟩
   have ha (a : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n) :
-      (UniformSpace.Completion.toComplL (𝕜 := ℂ) a :
-        BosonNParticleSpace (Lp ℂ 2 μ) n) ∈ W := by
+      ((UniformSpace.Completion.toComplL : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n →L[ℂ]
+        BosonNParticleSpace (Lp ℂ 2 μ) n) a : BosonNParticleSpace (Lp ℂ 2 μ) n) ∈ W := by
     let J : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n →L[ℂ]
         BosonNParticleSpace (Lp ℂ 2 μ) n := UniformSpace.Completion.toComplL
     have hsp : Submodule.span ℂ (Set.range (fun v : Fin n → Lp ℂ 2 μ =>

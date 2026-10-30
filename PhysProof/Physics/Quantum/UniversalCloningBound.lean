@@ -85,9 +85,10 @@ theorem pauliInput_outer (s : Fin 6) :
     pauliInput s = (pauliWeight s : ℂ) •
       vecMulVec (pauliVector s) (star (pauliVector s)) := by
   ext i j
+  change pauliInput s i j =
+    (pauliWeight s : ℂ) * (pauliVector s i * star (pauliVector s j))
   fin_cases s <;> fin_cases i <;> fin_cases j <;>
-    norm_num [pauliInput, pauliWeight, pauliVector, Matrix.vecMulVec_apply,
-      Matrix.smul_apply] <;> ring
+    norm_num [pauliInput, pauliWeight, pauliVector] <;> ring
 
 /-- Every member of the test ensemble is a physical pure input. -/
 theorem pauliInput_pure (s : Fin 6) : IsPureInput (pauliInput s) := by
@@ -168,7 +169,8 @@ theorem choi_pairing (C : Channel) (P : QMatrix) (O : Matrix Pair Pair ℂ) :
     _ = _ := by
       simp only [MatrixMap.of_choi_matrix, Matrix.trace, Matrix.diag,
         Matrix.mul_apply, Matrix.kronecker_apply, Matrix.transpose_apply,
-        Fintype.sum_prod_type, Fin.sum_univ_two, LinearMap.coe_mk, AddHom.coe_mk]
+        Fintype.sum_prod_type, Fin.sum_univ_two, LinearMap.coe_mk, AddHom.coe_mk,
+        Matrix.of_apply]
       ring
 
 /-- The operational six-state score equals the Choi linear functional. -/

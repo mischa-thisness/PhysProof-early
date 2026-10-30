@@ -230,6 +230,7 @@ def causalComplement (O : Set MinkowskiSpace) : Set MinkowskiSpace :=
 
 /-! ### Net of algebras -/
 
+set_option linter.checkUnivs false in
 /-- A local algebra net: a covariant functor from open subsets of Minkowski
 space to C*-algebras, with injective star-homomorphisms on inclusions and
 embeddings into a global quasilocal algebra.
@@ -247,7 +248,7 @@ carries the global structure of the theory.
 This is the fundamental data of algebraic quantum field theory (AQFT).
 
 Reference: Haag, Local Quantum Physics, Ch. III.1. -/
-@[nolint checkUnivs] -- w, x only appear together (algebra : Type w, representation : Type x)
+-- w, x only appear together (algebra : Type w, representation : Type x).
 structure LocalAlgebraNet.{w, x} where
   /-- The C*-algebra associated to each open region. -/
   algebra : Set MinkowskiSpace → Type w
@@ -280,11 +281,12 @@ SO⁺(1,3) covering map, we extract the Lorentz transformation via
 `sl2c_to_lorentz` and translate.
 
 Reference: Haag, Local Quantum Physics, Ch. III.2. -/
-def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
+noncomputable def poincareActOnRegion (g : PoincareCover) (O : Set MinkowskiSpace) :
     Set MinkowskiSpace :=
   let (a, A) := g
   (fun x => lorentzAction (sl2c_to_lorentz A) x + a) '' O
 
+set_option linter.checkUnivs false in
 /-- A quantum field theory satisfying the Haag-Kastler axioms (AQFT).
 
 The Haag-Kastler axioms package five requirements on a local algebra net:
@@ -307,7 +309,7 @@ appear) and superselection sectors (via inequivalent representations of
 the net, studied by Doplicher-Haag-Roberts).
 
 Reference: Haag, Local Quantum Physics, Ch. III. -/
-@[nolint checkUnivs] -- inherits universe structure from LocalAlgebraNet
+-- Inherits universe structure from LocalAlgebraNet.
 structure HKTheory.{w, x} where
   /-- The local algebra net. -/
   net : LocalAlgebraNet.{w, x}

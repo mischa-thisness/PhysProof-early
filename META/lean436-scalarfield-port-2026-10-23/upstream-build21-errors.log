@@ -1,0 +1,277 @@
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:498:46: Application type mismatch: The argument
+  ContinuousLinearEquiv.contDiff (EuclideanSpace.equiv (Fin 3) ℝ)
+has type
+  ContDiff ℝ ?m.649 ⇑(EuclideanSpace.equiv (Fin 3) ℝ)
+but is expected to have type
+  ContDiff ℝ ?m.635 ?m.637
+in the application
+  ContDiff.comp (contDiff_apply ℝ ?m.620 ?m.623) (ContinuousLinearEquiv.contDiff (EuclideanSpace.equiv (Fin 3) ℝ))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:498:46: Application type mismatch: The argument
+  ContinuousLinearEquiv.contDiff (EuclideanSpace.equiv (Fin 3) ℝ)
+has type
+  ContDiff ℝ ?m.649 ⇑(EuclideanSpace.equiv (Fin 3) ℝ)
+but is expected to have type
+  ContDiff ℝ ?m.635 ?m.637
+in the application
+  ContDiff.comp (contDiff_apply ℝ ?m.620 ?m.623) (ContinuousLinearEquiv.contDiff (EuclideanSpace.equiv (Fin 3) ℝ))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:498:46: Application type mismatch: The argument
+  ContinuousLinearEquiv.contDiff (EuclideanSpace.equiv (Fin 3) ℝ)
+has type
+  ContDiff ℝ ?m.649 ⇑(EuclideanSpace.equiv (Fin 3) ℝ)
+but is expected to have type
+  ContDiff ℝ ?m.635 ?m.637
+in the application
+  ContDiff.comp (contDiff_apply ℝ ?m.620 ?m.623) (ContinuousLinearEquiv.contDiff (EuclideanSpace.equiv (Fin 3) ℝ))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1042:4: Type mismatch: After simplification, term
+  massShellRestriction_coordinateTranslation_eq_phaseL2 m hm i.succ t g
+ has type
+  @Eq (OneParticleSpace m hm) (massShellRestriction m hm (poincareActTestFn (Pi.single i.succ t, 1) g))
+    ((UnboundedOperator.phaseL2 (fun p ↦ 2 * Real.pi * inner ℝ p (EuclideanSpace.single i 1)) ⋯ t)
+      (massShellRestriction m hm g))
+but is expected to have type
+  @Eq (OneParticleSpace m hm) (massShellRestriction m hm (poincareActTestFn (Pi.single i.succ t, 1) g))
+    ((UnboundedOperator.phaseL2 (fun p ↦ 2 * Real.pi * inner ℝ p (EuclideanSpace.single i 1)) ⋯ t) v)
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1377:40: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(MeasureTheory.Lp.compMeasurePreserving ?m.117 ?hf) ?g‖
+in the target expression
+  ‖(MeasureTheory.Lp.compMeasurePreserving (scalarPoincareShellMap m g) ⋯) f‖ = ‖f‖
+
+m : ℝ
+hm : 0 < m
+g : PoincareCover
+f : OneParticleSpace m hm
+⊢ ‖(MeasureTheory.Lp.compMeasurePreserving (scalarPoincareShellMap m g) ⋯) f‖ = ‖f‖
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    f
+  has type
+    OneParticleSpace m hm
+  but is expected to have type
+    ↥(MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
+  in the application
+    (MeasureTheory.Lp.compMeasurePreserving (scalarPoincareShellMap m g) ⋯) f
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1540:4: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case neg
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+g : h
+c : ℂ
+Ψ : BoseFockSpace h
+hc : ¬c = 0
+hcomp :
+  (fun n ↦
+      match n with
+      | 0 => 0
+      | k.succ => (BoseFockSpace.creationH h g k) (↑(c • Ψ) k)) =
+    c • fun n ↦
+      match n with
+      | 0 => 0
+      | k.succ => (BoseFockSpace.creationH h g k) (↑Ψ k)
+hiff :
+  Memℓp
+      (fun n ↦
+        match n with
+        | 0 => 0
+        | k.succ => (BoseFockSpace.creationH h g k) (↑(c • Ψ) k))
+      2 ↔
+    Memℓp
+      (fun n ↦
+        match n with
+        | 0 => 0
+        | k.succ => (BoseFockSpace.creationH h g k) (↑Ψ k))
+      2
+⊢ (if hmem :
+        Memℓp
+          (fun n ↦
+            match n with
+            | 0 => 0
+            | n.succ => (BoseFockSpace.creationH h g n) (↑(c • Ψ) n))
+          2 then
+      ⟨fun n ↦
+        match n with
+        | 0 => 0
+        | n.succ => (BoseFockSpace.creationH h g n) (↑(c • Ψ) n),
+        hmem⟩
+    else 0) =
+    c •
+      if hmem :
+          Memℓp
+            (fun n ↦
+              match n with
+              | 0 => 0
+              | n.succ => (BoseFockSpace.creationH h g n) (↑Ψ n))
+            2 then
+        ⟨fun n ↦
+          match n with
+          | 0 => 0
+          | n.succ => (BoseFockSpace.creationH h g n) (↑Ψ n),
+          hmem⟩
+      else 0
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1569:4: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+case neg
+h : Type u_1
+inst✝² : NormedAddCommGroup h
+inst✝¹ : InnerProductSpace ℂ h
+inst✝ : CompleteSpace h
+g : h
+c : ℂ
+Ψ : BoseFockSpace h
+hc : ¬c = 0
+hcomp :
+  (fun n ↦ (BoseFockSpace.annihilationH h g n) (↑(c • Ψ) (n + 1))) =
+    c • fun n ↦ (BoseFockSpace.annihilationH h g n) (↑Ψ (n + 1))
+hiff :
+  Memℓp (fun n ↦ (BoseFockSpace.annihilationH h g n) (↑(c • Ψ) (n + 1))) 2 ↔
+    Memℓp (fun n ↦ (BoseFockSpace.annihilationH h g n) (↑Ψ (n + 1))) 2
+⊢ (if hmem : Memℓp (fun n ↦ (BoseFockSpace.annihilationH h g n) (↑(c • Ψ) (n + 1))) 2 then
+      ⟨fun n ↦ (BoseFockSpace.annihilationH h g n) (↑(c • Ψ) (n + 1)), hmem⟩
+    else 0) =
+    c •
+      if hmem : Memℓp (fun n ↦ (BoseFockSpace.annihilationH h g n) (↑Ψ (n + 1))) 2 then
+        ⟨fun n ↦ (BoseFockSpace.annihilationH h g n) (↑Ψ (n + 1)), hmem⟩
+      else 0
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1673:2: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq (BoseFockSpace (OneParticleSpace m hm))
+    ((BoseFockSpace.secondQuantization (OneParticleSpace m hm) (scalarOneParticlePoincare m hm g))
+      (BoseFockSpace.segalField (massShellRestriction m hm f) x))
+    (BoseFockSpace.segalField (massShellRestriction m hm (poincareActTestFn g f))
+      ((BoseFockSpace.secondQuantization (OneParticleSpace m hm) (scalarOneParticlePoincare m hm g)) x))
+but is expected to have type
+  @Eq (ScalarFockSpace m hm) ((freeScalarField_poincareRep_axiom m hm g) (segalFieldFn m hm f x))
+    (segalFieldFn m hm (poincareActTestFn g f) ((freeScalarField_poincareRep_axiom m hm g) x))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1739:4: Type mismatch: After simplification, term
+  freeScalarField_covariance_axiom m hm a () f z hz
+ has type
+  @Eq (ScalarFockSpace m hm) ((freeScalarField_poincareRep_axiom m hm a) (segalFieldFn m hm f z))
+    (segalFieldFn m hm (poincareActTestFn a f) ((freeScalarField_poincareRep_axiom m hm a) z))
+but is expected to have type
+  @Eq (ScalarFockSpace m hm) ((U a) (BoseFockSpace.segalField (R f) z))
+    (BoseFockSpace.segalField (R (poincareActTestFn a f)) ((U a) z))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1864:32: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.78 0 ?x
+in the target expression
+  inner ℂ 0 0 = inner ℂ (x - y) (x - y)
+
+m : ℝ
+hm : 0 < m
+x y : ScalarFockSpace m hm
+hxy : (freeScalarField_poincareRep_axiom m hm 1) x = (freeScalarField_poincareRep_axiom m hm 1) y
+h : inner ℂ 0 0 = inner ℂ (x - y) (x - y)
+⊢ inner ℂ (x - y) (x - y) = 0
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:1947:4: Type mismatch: After simplification, term
+  freeScalarField_covariance_axiom m hm a () f z hz
+ has type
+  @Eq (ScalarFockSpace m hm) ((freeScalarField_poincareRep_axiom m hm a) (segalFieldFn m hm f z))
+    (segalFieldFn m hm (poincareActTestFn a f) ((freeScalarField_poincareRep_axiom m hm a) z))
+but is expected to have type
+  @Eq (ScalarFockSpace m hm) ((U a) (BoseFockSpace.segalField (R f) z))
+    (BoseFockSpace.segalField (R (poincareActTestFn a f)) ((U a) z))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:2003:4: Type mismatch: After simplification, term
+  freeScalarField_covariance_axiom m hm a () f z hz
+ has type
+  @Eq (ScalarFockSpace m hm) ((freeScalarField_poincareRep_axiom m hm a) (segalFieldFn m hm f z))
+    (segalFieldFn m hm (poincareActTestFn a f) ((freeScalarField_poincareRep_axiom m hm a) z))
+but is expected to have type
+  @Eq (ScalarFockSpace m hm) ((U a) (BoseFockSpace.segalField (R f) z))
+    (BoseFockSpace.segalField (R (poincareActTestFn a f)) ((U a) z))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:2172:2: Type mismatch: After simplification, term
+  DFunLike.congr_fun (scalarOneParticle_coordinateTranslation_phase m hm i t) x
+ has type
+  @Eq (OneParticleSpace m hm)
+    ((scalarOneParticlePoincare m hm (scalarCoordinateTranslation i t)).toContinuousLinearMap x)
+    ((UnboundedOperator.phaseL2 (massShellCoordinateFrequency m hm i) ⋯ t) x)
+but is expected to have type
+  @Eq (OneParticleSpace m hm) ((scalarOneParticlePoincare m hm (scalarCoordinateTranslation i t)) x)
+    ((UnboundedOperator.phaseL2 (massShellCoordinateFrequency m hm i) ⋯ t) x)
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:2430:4: Type mismatch: After simplification, term
+  this
+ has type
+  @Eq ℂ
+    ((FourierTransformInv.fourierInv a + Complex.I • FourierTransformInv.fourierInv b).toFun (massShellEmbed m hm 0))
+    (h.toFun (massShellEmbed m hm 0))
+but is expected to have type
+  @Eq ℂ
+    ((FourierTransformInv.fourierInv a) (massShellEmbed m hm 0) +
+      Complex.I * (FourierTransformInv.fourierInv b) (massShellEmbed m hm 0))
+    (h (massShellEmbed m hm 0))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:2489:56: unsolved goals
+m : ℝ
+hm : 0 < m
+f : SchwartzSpace4
+⊢ BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)) =
+    BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm))
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:2704:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.226 ?x ?x
+in the target expression
+  inner ℂ vac vac = 1
+
+m : ℝ
+hm : 0 < m
+f g : SchwartzSpace4
+cc : ℂ := inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)
+Y : BoseFockSpace (OneParticleSpace m hm) :=
+  BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f)
+    (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)))
+vac : BoseFockSpace (OneParticleSpace m hm) := BoseFockSpace.vacuum (OneParticleSpace m hm)
+hccr :
+  BoseFockSpace.annihilation (OneParticleSpace m hm) (massShellRestriction m hm f)
+      (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g) vac) =
+    cc • vac
+v₀ : BosonNParticleSpace (OneParticleSpace m hm) 0 :=
+  UniformSpace.Completion.toComplL (BoseFockSpace.vacuumAlg (OneParticleSpace m hm))
+hvac_norm : ‖vac‖ = 1
+⊢ inner ℂ vac vac = 1
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:3010:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.56 v u
+in the target expression
+  inner ℂ u v - inner ℂ v u = 2 * Complex.I * ↑(inner ℂ u v).im
+
+m : ℝ
+hm : 0 < m
+u v : OneParticleSpace m hm
+h : ∀ (z : ℂ), z - (starRingEnd ℂ) z = 2 * Complex.I * ↑z.im
+⊢ inner ℂ u v - inner ℂ v u = 2 * Complex.I * ↑(inner ℂ u v).im
+
+error: PhysProof/Physics/QFT/FreeField/ScalarField.lean:3057:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.97 ?x (?r • ?y)
+in the target expression
+  inner ℂ vac (cc • vac) = cc
+
+m : ℝ
+hm : 0 < m
+f g : SchwartzSpace4
+vac : BoseFockSpace (OneParticleSpace m hm) := BoseFockSpace.vacuum (OneParticleSpace m hm)
+cc : ℂ := 2 * Complex.I * ↑(inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)).im
+hcomm : segalFieldFn m hm f (segalFieldFn m hm g vac) - segalFieldFn m hm g (segalFieldFn m hm f vac) = cc • vac
+⊢ inner ℂ vac (cc • vac) = cc

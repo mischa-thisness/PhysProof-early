@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-10-24T02:56:42.268934+00:00",
+  "pid": 904632,
+  "clock_ticks_per_second": 100,
+  "thread_count": 24,
+  "active_threads_one_second": [
+    {
+      "tid": 905594,
+      "comm": "lean",
+      "state": "R",
+      "user_ticks": 299370,
+      "system_ticks": 56,
+      "cpu_ticks_in_one_second": 100
+    }
+  ],
+  "child_pids": [],
+  "process_status": {
+    "State": "S (sleeping)",
+    "VmRSS": "11740 kB",
+    "VmSwap": "156808 kB",
+    "Threads": "24"
+  },
+  "ps": "PID     ELAPSED     TIME %CPU   RSS STAT\n 904632    01:42:32 01:38:04 95.6 11740 S<l",
+  "log_bytes": 113962,
+  "interpretation": "Read-only /proc counters show CPU activity, not which theorem or number of native checks completed. No compiler instrumentation, signal, debugger attachment, duplicate build or source mutation. Historical16-minute comment is not a comparable benchmark."
+}

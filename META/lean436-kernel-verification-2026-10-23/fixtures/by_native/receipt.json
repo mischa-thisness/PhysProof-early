@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-10-23T23:18:29.815023+00:00",
+  "passed": false,
+  "steps": [
+    {
+      "name": "freshness",
+      "command": [
+        "/usr/bin/bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--tmpfs",
+        "/home",
+        "--tmpfs",
+        "/root",
+        "--tmpfs",
+        "/run",
+        "--tmpfs",
+        "/var",
+        "--tmpfs",
+        "/tmp",
+        "--dir",
+        "/tmp/home",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--clearenv",
+        "--ro-bind",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture",
+        "--ro-bind",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1",
+        "--bind",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture/.lake",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture/.lake",
+        "--setenv",
+        "PATH",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin:/usr/bin:/bin",
+        "--setenv",
+        "HOME",
+        "/tmp/home",
+        "--setenv",
+        "LANG",
+        "C.UTF-8",
+        "--setenv",
+        "LEAN_ABORT_ON_PANIC",
+        "1",
+        "--setenv",
+        "COMPARATOR_BWRAP",
+        "/usr/bin/bwrap",
+        "--setenv",
+        "LAKE_NO_LOCK",
+        "1",
+        "--setenv",
+        "LAKE_NO_EMIT",
+        "1",
+        "--setenv",
+        "LAKE_QUIET",
+        "1",
+        "--setenv",
+        "LAKE_BUILD_LOG",
+        "/tmp/freshness.log",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--chdir",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture",
+        "--",
+        "/bin/bash",
+        "scripts/lake-build.sh",
+        "--no-build",
+        "--rehash",
+        "--offline",
+        "Fixture"
+      ],
+      "started_at": "2026-10-23T23:18:29.901734+00:00",
+      "timed_out": false,
+      "log": "freshness.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-23T23:18:30.266438+00:00",
+      "log_sha256": "1f5c37d72ae3bb2208ee048e817a84176b5e9f35c8f6dac72529910f55b7d855"
+    },
+    {
+      "name": "export",
+      "command": [
+        "/usr/bin/bwrap",
+        "--ro-bind",
+        "/",
+        "/",
+        "--tmpfs",
+        "/home",
+        "--tmpfs",
+        "/root",
+        "--tmpfs",
+        "/run",
+        "--tmpfs",
+        "/var",
+        "--tmpfs",
+        "/tmp",
+        "--dir",
+        "/tmp/home",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--clearenv",
+        "--ro-bind",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture",
+        "--ro-bind",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1",
+        "--setenv",
+        "PATH",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin:/usr/bin:/bin",
+        "--setenv",
+        "HOME",
+        "/tmp/home",
+        "--setenv",
+        "LANG",
+        "C.UTF-8",
+        "--setenv",
+        "LEAN_ABORT_ON_PANIC",
+        "1",
+        "--setenv",
+        "COMPARATOR_BWRAP",
+        "/usr/bin/bwrap",
+        "--setenv",
+        "LAKE_NO_LOCK",
+        "1",
+        "--setenv",
+        "LAKE_NO_EMIT",
+        "1",
+        "--setenv",
+        "LAKE_QUIET",
+        "1",
+        "--setenv",
+        "LAKE_BUILD_LOG",
+        "/tmp/freshness.log",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--chdir",
+        "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture",
+        "--",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lake",
+        "--offline",
+        "env",
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport",
+        "Fixture",
+        "--",
+        "Fixture.by_native"
+      ],
+      "started_at": "2026-10-23T23:18:30.267847+00:00",
+      "timed_out": false,
+      "log": "export.log",
+      "exit_code": 0,
+      "finished_at": "2026-10-23T23:18:31.084359+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "paranoid",
+      "command": [
+        "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lake",
+        "check",
+        "--paranoid",
+        "--from-export=/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/final-by_native-receipt/selected.ndjson"
+      ],
+      "started_at": "2026-10-23T23:18:31.088834+00:00",
+      "timed_out": false,
+      "log": "paranoid.log",
+      "exit_code": 1,
+      "finished_at": "2026-10-23T23:18:31.353319+00:00",
+      "log_sha256": "5a5173327666a317c39698a9cc70bda6ab50bdef6cbe77cb31572c94f313b9d1"
+    }
+  ],
+  "errors": [
+    "ValueError: paranoid failed (exit 1); see paranoid.log"
+  ],
+  "scope": "Only the explicitly selected theorem dependency closures; not the entire project",
+  "source_binding": "Lake --no-build --rehash freshness plus unchanged source/artifact snapshots; not a clean rebuild",
+  "sandbox": true,
+  "required_checkers": {
+    "Lean paranoid": "leanchecker-paranoid",
+    "lean4lean": "lean4lean",
+    "nanoda": "nanoda_bin",
+    "con-leche": "con-leche",
+    "con-ron": "con-ron",
+    "Lean default": "leanchecker"
+  },
+  "platform": "Linux-7.2.9-1-cachyos-x86_64-with-glibc2.44",
+  "runner": {
+    "path": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/verify-kernels.py",
+    "sha256": "cb8af820c0feab27af15325268c4c70c8112fc700f5e1dd223b47d4e49bb1638"
+  },
+  "manifest": {
+    "schema_version": 1,
+    "modules": [
+      "Fixture"
+    ],
+    "theorems": [
+      "Fixture.by_native"
+    ]
+  },
+  "manifest_sha256": "64a6d73e4fcf6433e5bcdfacbd100eee19fccaaa4f9a68e1fe274da5cd11c39f",
+  "source_before": {
+    "commit": "61910901381dd903e61203bb8344d26e97de3fa7",
+    "tree": "ba27fae58bc05f6ca4961a84665b348dedaf8d62",
+    "files": {
+      ".gitignore": "50a57fcaebd7b194d0fc2a23ccd962924e8f7a3eb82f6b27d29c53261c4cc45c",
+      "Fixture.lean": "13d9a3fccd663446b4fd8c216e785ac346a0fd89842c9e555ce0de7c7d76caa9",
+      "lake-manifest.json": "147b8a0be1197e62cbc4028340078c4dd5a8a3e689484fa0c31e42f2e375ab44",
+      "lakefile.toml": "503a58745c165ee49957734895355c10500dcb872351dd7be49f4c5b5050d25a",
+      "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+      "scripts/build-status.py": "4fcb4fc8004770923fb6c9e307daddd7bd5353fceba4c2105f06162cc2268384",
+      "scripts/lake-build.sh": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f"
+    }
+  },
+  "initial_status": "",
+  "commit_bound": true,
+  "dependencies": [],
+  "toolchain": {
+    "pin": "leanprover/lean4:v4.36.0-rc1",
+    "version": "Lean (version 4.36.0-rc1, x86_64-unknown-linux-gnu, commit c9afcddf514a6772bd4d649f7cfc04eff0b9f15e, Release)",
+    "lean": {
+      "version": "4.36.0-rc1",
+      "githash": "c9afcddf514a6772bd4d649f7cfc04eff0b9f15e"
+    },
+    "binaries": {
+      "lean": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean",
+        "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+      },
+      "lake": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lake",
+        "sha256": "42678ccbc2605e2f892540dc7236e009fdd1224e823d104dfd72725d2f1a52d2"
+      },
+      "leanexport": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport",
+        "sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5"
+      },
+      "leanchecker-paranoid": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanchecker-paranoid",
+        "sha256": "a53ba2f4ce2445d77ef7b1434df8aca1d63c6320ea13a0399135ba709c091917"
+      },
+      "lean4lean": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean4lean",
+        "sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+      },
+      "nanoda_bin": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/nanoda_bin",
+        "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+      },
+      "con-leche": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/con-leche",
+        "sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193"
+      },
+      "con-ron": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/con-ron",
+        "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+      },
+      "leanchecker": {
+        "path": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanchecker",
+        "sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798"
+      },
+      "bwrap": {
+        "path": "/usr/bin/bwrap",
+        "sha256": "abda037eddc51437253932c85806f3b876948f5dd5b62f2a296289e06550ae3e"
+      }
+    }
+  },
+  "artifacts_before": {
+    ".lake/build/lib/lean/Fixture.olean": "d4a1820a718b9c1e2e7a21cf0588eb30aa89498e21d455810ca5e5c2be88b67d",
+    ".lake/build/lib/lean/Fixture.olean.hash": "c6d88ab02144d2de7797949be966bf15e11b24859c4ae7c646413bf49b7b5a88"
+  },
+  "export": {
+    "file": "selected.ndjson",
+    "sha256": "17cc51debb2e9b7d7f5b59f08982afaf8e02964539b4c0fae80c304eb100027b",
+    "metadata": {
+      "exporter": {
+        "name": "lean4export",
+        "version": "3.1.0"
+      },
+      "format": {
+        "version": "3.1.0"
+      },
+      "lean": {
+        "githash": "c9afcddf514a6772bd4d649f7cfc04eff0b9f15e",
+        "version": "4.36.0-rc1"
+      }
+    },
+    "selected_theorems": [
+      {
+        "name": "Fixture.by_native",
+        "declaration": {
+          "all": [
+            418
+          ],
+          "levelParams": [],
+          "name": 418,
+          "type": 1714,
+          "value": 1726
+        }
+      }
+    ],
+    "type_reference": "declaration.type indexes the exact expression DAG in this retained NDJSON"
+  },
+  "finished_at": "2026-10-23T23:18:31.353497+00:00"
+}

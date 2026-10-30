@@ -143,7 +143,7 @@ theorem bracket_extraction {ε : ℝ} (hε : 0 < ε) :
     edge_concentrates (g := fun t s => P.A₁ s t) (by
       have : Continuous (Function.uncurry fun t s => P.A₁ s t) := by
         have h := P.cont₁.comp continuous_swap
-        simpa [Function.uncurry, Function.comp] using h
+        convert h using 1 <;> rfl
       exact this) hηpos
   refine ⟨min δ₁ δ₂, lt_min hδ₁ hδ₂, fun S T hS0 hSδ hT0 hTδ => ?_⟩
   have hSδ₁ : S ≤ δ₁ := hSδ.trans (min_le_left _ _)

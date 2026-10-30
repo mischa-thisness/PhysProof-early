@@ -74,6 +74,8 @@ theorem variableIndex_val (H S w : Nat) (p : TracePosition H S) (b : Fin w) :
     (variableIndex H S w (p,b)).val = (p.1.val*(S+1)+p.2.val)*w+b.val := by
   simp [variableIndex,finProdFinEquiv,Nat.mul_comm,Nat.add_comm]
 
+attribute [local implicit_reducible] queryNumber eventCount
+
 def canonicalVerifier (V : NPVerifier) (input : List Bool) :
     NumberedCSP (queryNumber V) :=
   let H := horizon V input.length
@@ -83,6 +85,8 @@ def canonicalVerifier (V : NPVerifier) (input : List Bool) :
     events := eventCount H S
     query := fun e i => variableIndex H S _ (C.query (decodeEvent H S e) ((slotIndex V).symm i))
     accepts := fun e p => C.accepts (decodeEvent H S e) (p ∘ slotIndex V) }
+
+attribute [local implicit_reducible] canonicalVerifier
 
 theorem canonicalVerifier_satisfiable_iff (V : NPVerifier) (input : List Bool) :
     (∃ A, ∀ e, NumberedCSP.eventValue (canonicalVerifier V input) A e = true) ↔ V.Accepts input := by
@@ -97,10 +101,10 @@ theorem canonicalVerifier_satisfiable_iff (V : NPVerifier) (input : List Bool) :
       intro e
       obtain ⟨i,hi⟩ := decodeEvent_surjective H S e
       have hh := hA i
-      simp only [canonicalVerifier,NumberedCSP.eventValue,Function.comp_def,
-        Equiv.symm_apply_apply] at hh
       change C.accepts (decodeEvent H S i)
-        (fun s => A (variableIndex H S _ (C.query (decodeEvent H S i) s))) = true at hh
+        ((A ∘ fun j => variableIndex H S _
+          (C.query (decodeEvent H S i) ((slotIndex V).symm j))) ∘ slotIndex V) = true at hh
+      simp only [Function.comp_def, Equiv.symm_apply_apply] at hh
       rw [hi] at hh
       exact hh
     · rintro ⟨A,hA⟩

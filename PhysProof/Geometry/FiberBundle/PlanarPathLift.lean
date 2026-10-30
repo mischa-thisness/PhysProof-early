@@ -64,8 +64,12 @@ def circle : BoundedC1Path where
   cont_vx := Real.continuous_cos
   cont_vy := Real.continuous_sin.neg
   bound := 1
-  bound_vx := fun t => by simpa using Real.abs_cos_le_one t
-  bound_vy := fun t => by simpa using Real.abs_sin_le_one t
+  bound_vx := fun t => by
+    rw [← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one]
+    exact Real.abs_cos_le_one t
+  bound_vy := fun t => by
+    rw [nnnorm_neg, ← NNReal.coe_le_coe, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one]
+    exact Real.abs_sin_le_one t
 
 /-- The curve actually changes its base point. -/
 theorem circle_nonconstant :
@@ -311,8 +315,7 @@ theorem exists_horizontalAlong_from (P : ContinuousPlanarConnection 𝔸) {T : �
   have hc : ∀ x : 𝔸, ContinuousOn
       (fun t => -(ContinuousLinearMap.mul ℝ 𝔸 (P.along γ t) x)) (Icc (0 : ℝ) T) := by
     intro x
-    simpa only [ContinuousLinearMap.mul_apply'] using
-      ((P.along_continuousOn γ).mul continuousOn_const).neg
+    convert ((P.along_continuousOn γ).mul continuousOn_const).neg using 1 <;> rfl
   obtain ⟨g, hg0, hgd⟩ := exists_horizontalLift_Icc_of_linear (E := 𝔸)
     (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (P.along γ t)) hT C hA hc (a : 𝔸)
   have hg : P.HorizontalAlong γ g := fun t ht => by
@@ -357,7 +360,9 @@ def C1PathOn.parabola (T : ℝ) : C1PathOn T where
   y := id
   vx := fun t => 2 * t
   vy := fun _ => 1
-  dx := fun t _ => by simpa using ((hasDerivAt_id t).pow 2).hasDerivWithinAt
+  dx := fun t _ => by
+    convert ((hasDerivAt_id t).pow 2).hasDerivWithinAt using 1 <;> try rfl
+    norm_num [id]
   dy := fun t _ => (hasDerivAt_id t).hasDerivWithinAt
   cont_vx := (continuous_const.mul continuous_id).continuousOn
   cont_vy := continuousOn_const
@@ -477,7 +482,8 @@ theorem HorizontalAlong.mul_const {P : ContinuousPlanarConnection 𝔸} {T : ℝ
     P.HorizontalAlong γ (fun t => g t * c) := by
   intro t ht
   have h1 := (hg t ht).mul (hasDerivWithinAt_const t (Icc (0 : ℝ) T) c)
-  simpa only [mul_zero, add_zero, neg_mul, mul_assoc] using h1
+  simp only [mul_zero, add_zero, neg_mul, mul_assoc] at h1
+  convert h1 using 1 <;> rfl
 
 /-- **Fundamental-solution factorization.** Any horizontal lift `h` along `γ`
 agrees on `[0, T]` with the unit-initial horizontal lift `g` (`g 0 = 1`) right-multiplied

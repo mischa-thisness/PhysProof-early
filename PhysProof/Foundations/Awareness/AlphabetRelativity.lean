@@ -292,8 +292,9 @@ theorem exec_inert_same_target : execAlph.f = inertAlph.f := rfl
 
 /-- The shared encoder is injective — every state is distinctly expressible. -/
 theorem enc_injective : Function.Injective execAlph.enc := by
+  change Function.Injective (fun p : Bool => [p])
   intro a b hab
-  simpa [execAlph] using hab
+  simpa using hab
 
 /-- The executable interpreter closes, with the one-symbol program `[true]`. -/
 theorem execAlph_closure : Closure execAlph :=
@@ -303,7 +304,8 @@ theorem execAlph_closure : Closure execAlph :=
 theorem inertAlph_not_closure : ¬ Closure inertAlph := by
   rintro ⟨code, h⟩
   have hb := h true
-  simp [inertAlph] at hb
+  change ([true] : List Bool) = [true, true] at hb
+  simp at hb
 
 /-- The inert interpreter is **code-blind** — precisely the second conjunct of
     `RichWitness.NonDegenerate`, the one that asks whether the interpreter
@@ -403,7 +405,9 @@ theorem isAware_not_determined_by_expressive_data :
     programs). -/
 theorem execSystem_A1Rich : A1Rich execSystem :=
   ⟨execAlph_closure,
-   ⟨true, false, by simp [execSystem, execAlph]⟩,
+   ⟨true, false, by
+     change ([true, true] : List Bool) ≠ [true, false]
+     simp⟩,
    ⟨[true], [], [], by simp [execSystem, execAlph]⟩⟩
 
 /-- `inertSystem` fails the rich A1 grade, and fails **both** of its conjuncts:

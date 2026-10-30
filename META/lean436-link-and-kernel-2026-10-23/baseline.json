@@ -1,0 +1,33 @@
+{
+  "task": "lean436-link-and-kernel-2026-10-23",
+  "base": "ad49c0e6797f827e5cde13965a2617496838b796",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkReflection.lean",
+      "sha256": "3ed17a5c1e4422adfcf2a6c73e89e863f869a6bea3ed0708364db54e2c9442b6"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "sha256": "d089deb2ce8b55879748abb087b5885a187f883b4b1b00a3956194f74b21a0d8"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+      "sha256": "74f87b7ec237bf6faadf8658aaf480e7fca0f38ba9882ec20fcb42d1e6a973ad",
+      "task": "lean436-integral-finsetsum-consumers-2026-10-23"
+    }
+  ],
+  "validation_targets": [
+    "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "PhysProof.Algebra.LieGroup.Representations",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+    "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+    "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+    "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+    "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection",
+    "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection"
+  ],
+  "reason": "Coordinator approved same-lane constructive prerequisites; existing original consumer claim branch restored and fast-forwarded to signed TorusReflection checkpoint. Link has new exact claim; PositiveKernel belongs to the existing integral-finsetsum-consumers task."
+}

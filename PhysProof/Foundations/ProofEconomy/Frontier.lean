@@ -378,7 +378,7 @@ theorem provableWithin_finite (concl : List α → Option S) (k : ℕ) :
 theorem frontier_infinite {concl : List α → Option S} (hinf : {s | Provable concl s}.Infinite)
     (k : ℕ) : {s | Provable concl s ∧ ¬ ProvableWithin concl k s}.Infinite := by
   have := hinf.diff (provableWithin_finite concl k)
-  simpa [Set.diff_eq, Set.setOf_and] using this
+  convert this using 1 <;> ext s <;> simp
 
 /-- **Difficulty is unbounded.** For every budget, some provable statement lies
     beyond it. Over a finite alphabet this is equivalent to its hypothesis

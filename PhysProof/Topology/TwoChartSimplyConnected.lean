@@ -65,13 +65,14 @@ theorem loops_nullhomotopic_of_mem (U V : Set X)
     (by simpa only [iUnion_const] using hcover)
     (fun _ _ h => False.elim (h (Subsingleton.elim _ _)))
     (fun _ => hUV) (fun _ => inferInstance) b
-  obtain ⟨q, hq⟩ := hs (Path.Homotopic.Quotient.mk p)
+  obtain ⟨q, hq⟩ := hs (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p))
   have hq' : q = 1 := by
-    change q = Path.Homotopic.Quotient.refl b
+    apply CategoryTheory.End.ext
     exact @Subsingleton.elim (Path.Homotopic.Quotient b b) _ _ _
+  have hp : FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p) = 1 := by
+    rw [← hq, hq', map_one]
   apply Path.Homotopic.Quotient.eq.mp
-  rw [← hq, hq', map_one]
-  rfl
+  exact congrArg FundamentalGroup.toPath hp
 
 /-- A two-open-cover form of the simply connected van Kampen criterion.
 The intersection hypothesis includes nonemptiness. -/

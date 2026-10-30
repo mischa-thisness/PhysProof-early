@@ -1,0 +1,11 @@
+{
+  "reviewer": "/root/trust_audit_port",
+  "role": "Independent sibling worker; not author of ElectroweakHiggs proof edit",
+  "status": "Independent read-only review received before signing; bound to exact source hash",
+  "source": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
+  "source_sha256": "4cf9d6971202102f68af388b8e89c5a2aee15ee3f36d0b9a46b4f6466db56b1f",
+  "baseline_commit": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+  "review_statement": "Exact diff only adds Fin.reduceFinMk to the existing simp-only list after fin_cases; theorem inputs/conclusion, matrix definitions, couplings/masses and remaining algebra proof steps are unchanged. Passing receipt binds 18,197 jobs/28.20 seconds with unchanged inputs. 61 headers, 29 computational segments, 16 guards, options and trust tokens preserved. No weakening found.",
+  "basis": "Direct collaboration message from named reviewer after read-only source and receipt inspection; final signed SHA will be sent back for final binding",
+  "limitation": "Peer source review plus author cached target build; not independent clean compilation or strict multi-kernel certification"
+}

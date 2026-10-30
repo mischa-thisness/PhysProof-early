@@ -111,6 +111,7 @@ lemma joint_complete (θ : ℝ) :
       (1 : Matrix (Fin 2) (Fin 2) ℂ) i k := by
     have hc := congrArg (fun M : HermitianMat (Fin 2) ℂ => M.mat i k)
       (basis_complete θ)
+    simp only [HermitianMat.mat_finset_sum, HermitianMat.mat_one] at hc
     simpa [HermitianMat.mat_one, rankOne, Matrix.vecMulVec,
       -HermitianMat.mat_apply] using hc
   fin_cases j <;> fin_cases l

@@ -1,0 +1,574 @@
+⚠ [5671/6293] Replayed PhysProof.Linter
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5672/6293] Ran PhysProof.Linter:irArts
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7060/7063] Replayed PhysProof.Validation.TheoPhysEvalGPT6Test
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.ODE.ExistUnique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:56:0: PhysProof.TheoPhysEvalGPT6.analyticAlpha (C0 C1 t : ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:57:0: PhysProof.TheoPhysEvalGPT6.analyticBeta (C0 C1 t : ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:225:0: PhysProof.TheoPhysEvalGPT6.weightedNormSq.{u_1} {ι : Type u_1} [Fintype ι] (w x y z : ι → ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:226:0: PhysProof.TheoPhysEvalGPT6.particleAlpha.{u_1} {ι : Type u_1} [Fintype ι] (w : ι → ℝ) (γ : ℝ) (x y z : ι → ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:525:0: PhysProof.TheoPhysEvalGPT6.a3aFlowAlpha (t : ℝ) : ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:659:0: PhysProof.TheoPhysEvalGPT6.a2dPayoffMatrix : Fin 3 → Fin 3 → ℝ
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:660:0: PhysProof.TheoPhysEvalGPT6.a2dSimplex (p : Fin 3 → ℝ) : Prop
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:661:0: PhysProof.TheoPhysEvalGPT6.a2dExpectedPayoff (p q : Fin 3 → ℝ) : ℝ
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:727:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1105:0: a3a_global_flow_bracket_matches_derived : a3aFlowAlpha 2 = analyticAlpha (3 / 4) (1 / 4) 2 ∧
+  a3aFlowAlpha 2 = 7 / 19 ∧ 3684210526 / 10 ^ 10 < a3aFlowAlpha 2 ∧ a3aFlowAlpha 2 < 3684210527 / 10 ^ 10
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1106:0: a11a_and_a2d_certificates_matches_derived : a11aEllSq = 4 + 16 * √13 / 13 ∧
+  reducedCurvatureEquations 3 2 (3 / 4) 1 a11aEllSq a11aRadiusSq ∧ a2dExpectedPayoff a2dPStar a2dQStar = 2 / 3
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1107:0: tpe_gpt6_w7_a3a_moments_and_trajectory_matches_derived : (∀ (t : ℝ),
+    (weightedNormSq (fun x ↦ 1) (fun x ↦ a3aFlowX t) (fun x ↦ a3aFlowY t) fun x ↦ a3aFlowZ t) = 22) ∧
+  a3aFlowAlpha 0 = 3 / 4 ∧
+    a3aFlowAlpha 1 = 17 / 31 ∧
+      a3aFlowAlpha 2 = 7 / 19 ∧ analyticBeta (3 / 4) (1 / 4) 0 = 11 / 8 ∧ analyticBeta (3 / 4) (1 / 4) 2 = 11 / 76
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1108:0: tpe_gpt6_w7_a11a_root_selection_and_a2d_bounds_matches_derived : 14 / 3 < a11aRadiusSq ∧
+  a11aRadiusSq < 16 / 3 ∧
+    0 < a11aEllSq ∧
+      (¬normalizedCurvature 3 ∧ ¬normalizedCurvature 2) ∧
+        (∀ (q : Fin 3 → ℝ), a2dSimplex q → a2dExpectedPayoff a2dPStar q = 2 / 3) ∧
+          ∀ (p : Fin 3 → ℝ), a2dSimplex p → a2dExpectedPayoff p a2dQStar ≤ 2 / 3
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1109:0: tpe_gpt6_s989_a3a_denominator_and_invariant_product_matches_derived : initialBeta (3 / 4) (1 / 4) = 11 / 8 ∧
+  thermostatDenominator (3 / 4) (1 / 4) 0 = 1 ∧
+    thermostatDenominator (3 / 4) (1 / 4) 1 = 31 / 8 ∧
+      thermostatDenominator (3 / 4) (1 / 4) 2 = 19 / 2 ∧
+        a3aFlowScale 2 ^ 2 = 2 / 19 ∧
+          analyticBeta (3 / 4) (1 / 4) 1 = 11 / 31 ∧
+            ∀ (t : ℝ), analyticBeta (3 / 4) (1 / 4) t * thermostatDenominator (3 / 4) (1 / 4) t = 11 / 8
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1110:0: tpe_gpt6_s989_a11a_ell_bounds_and_a2d_column_payoff_matches_derived : 108 / 13 < a11aEllSq ∧
+  a11aEllSq < 332 / 39 ∧
+    (∀ (p : Fin 3 → ℝ), a2dExpectedPayoff p a2dQStar = 2 / 3 * (p 0 + p 1)) ∧
+      ¬HasDerivAt (fun x ↦ 3 / 4) (1 / 4) 0 ∧ analyticAlpha (3 / 4) (1 / 4) 2 ≠ 3 / 4
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1111:0: tpe_gpt6_w15_a3a_linear_invariant_and_particle_ratios_matches_derived : (∀ (C0 C1 t : ℝ),
+    analyticAlpha C0 C1 t - t * analyticBeta C0 C1 t = C0 / thermostatDenominator C0 C1 t) ∧
+  (∀ (t : ℝ),
+      11 * (analyticAlpha (3 / 4) (1 / 4) t - t * analyticBeta (3 / 4) (1 / 4) t) =
+        6 * analyticBeta (3 / 4) (1 / 4) t) ∧
+    (∀ (t : ℝ), a3aFlowX t = (-3 - 11 / 2 * t) * a3aFlowY t ∧ a3aFlowZ t ^ 2 = 12 * a3aFlowY t ^ 2) ∧
+      thermostatDenominator (3 / 4) (1 / 4) 3 = 143 / 8 ∧
+        analyticAlpha (3 / 4) (1 / 4) 3 = 3 / 11 ∧ analyticBeta (3 / 4) (1 / 4) 3 = 1 / 13 ∧ a3aFlowScale 1 ^ 2 = 8 / 31
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1112:0: tpe_gpt6_w15_a11a_minimal_polynomials_and_a2d_simplex_slack_matches_derived : 3 * a11aRadiusSq ^ 2 - 16 * a11aRadiusSq +
+      4 =
+    0 ∧
+  13 * a11aEllSq = 24 * a11aRadiusSq - 12 ∧
+    13 * a11aEllSq ^ 2 - 104 * a11aEllSq - 48 = 0 ∧
+      (∀ (p : Fin 3 → ℝ), a2dSimplex p → 2 / 3 - a2dExpectedPayoff p a2dQStar = 2 / 3 * p 2) ∧
+        ∀ (q : Fin 3 → ℝ), a2dExpectedPayoff a2dPStar q = 2 / 3 * (q 0 + q 1 + q 2)
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1113:0: tpe_gpt6_s997_a3a_four_and_five_step_and_scale_decay_matches_derived : thermostatDenominator (3 / 4) (1 / 4) 4 = 29 ∧
+  analyticAlpha (3 / 4) (1 / 4) 4 = 25 / 116 ∧
+    analyticBeta (3 / 4) (1 / 4) 4 = 11 / 232 ∧
+      thermostatDenominator (3 / 4) (1 / 4) 5 = 343 / 8 ∧
+        analyticAlpha (3 / 4) (1 / 4) 5 = 61 / 343 ∧
+          a3aFlowScale 4 ^ 2 = 1 / 29 ∧
+            a3aFlowScale 5 ^ 2 = 8 / 343 ∧
+              analyticAlpha (3 / 4) (1 / 4) 5 < analyticAlpha (3 / 4) (1 / 4) 4 ∧
+                analyticAlpha (3 / 4) (1 / 4) 4 < analyticAlpha (3 / 4) (1 / 4) 3 ∧
+                  0.215517 < analyticAlpha (3 / 4) (1 / 4) 4 ∧ analyticAlpha (3 / 4) (1 / 4) 4 < 0.215518
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1114:0: tpe_gpt6_s997_a11a_vieta_relations_and_a2d_pure_columns_matches_derived : a11aRadiusSq + (8 - 2 * √13) / 3 = 16 / 3 ∧
+  a11aRadiusSq * ((8 - 2 * √13) / 3) = 4 / 3 ∧
+    a11aEllSq + (4 - 16 * √13 / 13) = 8 ∧
+      a11aEllSq * (4 - 16 * √13 / 13) = -48 / 13 ∧
+        a2dExpectedPayoff a2dPStar ![1, 0, 0] = 2 / 3 ∧
+          a2dExpectedPayoff a2dPStar ![0, 1, 0] = 2 / 3 ∧ a2dExpectedPayoff a2dPStar ![0, 0, 1] = 2 / 3
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1115:0: tpe_gpt6_s1001_a3a_six_and_seven_step_and_scale_decay_matches_derived : thermostatDenominator (3 / 4) (1 / 4) 6 =
+    119 / 2 ∧
+  analyticAlpha (3 / 4) (1 / 4) 6 = 18 / 119 ∧
+    analyticBeta (3 / 4) (1 / 4) 6 = 11 / 476 ∧
+      thermostatDenominator (3 / 4) (1 / 4) 7 = 631 / 8 ∧
+        analyticAlpha (3 / 4) (1 / 4) 7 = 83 / 631 ∧
+          a3aFlowScale 6 ^ 2 = 2 / 119 ∧
+            a3aFlowScale 7 ^ 2 = 8 / 631 ∧
+              analyticAlpha (3 / 4) (1 / 4) 7 < analyticAlpha (3 / 4) (1 / 4) 6 ∧
+                analyticAlpha (3 / 4) (1 / 4) 6 < analyticAlpha (3 / 4) (1 / 4) 5 ∧
+                  0.151260 < analyticAlpha (3 / 4) (1 / 4) 6 ∧ analyticAlpha (3 / 4) (1 / 4) 6 < 0.151261
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1116:0: tpe_gpt6_s1001_a11a_discriminant_and_a2d_pure_rows_matches_derived : a11aRadiusSq - (8 - 2 * √13) / 3 = 4 * √13 / 3 ∧
+  (a11aRadiusSq - (8 - 2 * √13) / 3) ^ 2 = 208 / 9 ∧
+    a11aEllSq - (4 - 16 * √13 / 13) = 32 * √13 / 13 ∧
+      (a11aEllSq - (4 - 16 * √13 / 13)) ^ 2 = 1024 / 13 ∧
+        a2dExpectedPayoff ![1, 0, 0] a2dQStar = 2 / 3 ∧
+          a2dExpectedPayoff ![0, 1, 0] a2dQStar = 2 / 3 ∧
+            a2dExpectedPayoff ![0, 0, 1] a2dQStar = 0 ∧ a2dExpectedPayoff a2dPStar a2dQStar = 2 / 3
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1117:0: tpe_gpt6_s1005_a3a_eight_and_nine_step_and_alpha7_bracket_matches_derived : analyticBeta (3 / 4) (1 / 4) 7 = 11 / 631 ∧
+  thermostatDenominator (3 / 4) (1 / 4) 8 = 101 ∧
+    analyticAlpha (3 / 4) (1 / 4) 8 = 47 / 404 ∧
+      analyticBeta (3 / 4) (1 / 4) 8 = 11 / 808 ∧
+        thermostatDenominator (3 / 4) (1 / 4) 9 = 1007 / 8 ∧
+          analyticAlpha (3 / 4) (1 / 4) 9 = 105 / 1007 ∧
+            a3aFlowScale 8 ^ 2 = 1 / 101 ∧
+              a3aFlowScale 9 ^ 2 = 8 / 1007 ∧
+                analyticAlpha (3 / 4) (1 / 4) 9 < analyticAlpha (3 / 4) (1 / 4) 8 ∧
+                  analyticAlpha (3 / 4) (1 / 4) 8 < analyticAlpha (3 / 4) (1 / 4) 7 ∧
+                    0.131537 < analyticAlpha (3 / 4) (1 / 4) 7 ∧ analyticAlpha (3 / 4) (1 / 4) 7 < 0.131538
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1118:0: tpe_gpt6_s1005_a11a_sum_of_squares_and_a2d_equal_first_two_matches_derived : a11aRadiusSq ^ 2 +
+      ((8 - 2 * √13) / 3) ^ 2 =
+    232 / 9 ∧
+  a11aEllSq ^ 2 + (4 - 16 * √13 / 13) ^ 2 = 928 / 13 ∧
+    (3 * a11aRadiusSq - 8) ^ 2 = 52 ∧
+      (13 * a11aEllSq - 52) ^ 2 = 3328 ∧
+        (∀ (p : Fin 3 → ℝ), a2dSimplex p → p 2 = 0 → a2dExpectedPayoff p a2dQStar = 2 / 3) ∧
+          a2dExpectedPayoff ![1 / 3, 1 / 3, 1 / 3] a2dQStar = 4 / 9 ∧
+            a2dExpectedPayoff a2dPStar ![1 / 3, 1 / 3, 1 / 3] = 2 / 3 ∧
+              a2dExpectedPayoff ![1 / 3, 1 / 3, 1 / 3] a2dQStar < a2dExpectedPayoff a2dPStar a2dQStar
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1119:0: tpe_gpt6_s1009_a3a_ten_step_matches_derived : analyticBeta (3 / 4) (1 / 4) 9 = 11 / 1007 ∧
+  thermostatDenominator (3 / 4) (1 / 4) 10 = 307 / 2 ∧
+    analyticAlpha (3 / 4) (1 / 4) 10 = 29 / 307 ∧
+      analyticBeta (3 / 4) (1 / 4) 10 = 11 / 1228 ∧
+        a3aFlowScale 10 ^ 2 = 2 / 307 ∧
+          analyticAlpha (3 / 4) (1 / 4) 10 < analyticAlpha (3 / 4) (1 / 4) 9 ∧
+            analyticAlpha (3 / 4) (1 / 4) 9 < analyticAlpha (3 / 4) (1 / 4) 8 ∧
+              0.116336 < analyticAlpha (3 / 4) (1 / 4) 8 ∧ analyticAlpha (3 / 4) (1 / 4) 8 < 0.116337
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1120:0: tpe_gpt6_s1009_a11a_inv_a2d_matches_derived : 3 * a11aRadiusSq * ((8 - 2 * √13) / 3) = 4 ∧
+  13 * a11aEllSq * (4 - 16 * √13 / 13) = -48 ∧
+    3 * a11aRadiusSq * (16 / 3 - a11aRadiusSq) = 4 ∧
+      13 * a11aEllSq * (8 - a11aEllSq) = -48 ∧
+        a2dExpectedPayoff ![1 / 2, 1 / 2, 0] a2dQStar = 2 / 3 ∧
+          a2dExpectedPayoff ![1 / 2, 0, 1 / 2] a2dQStar = 1 / 3 ∧
+            a2dExpectedPayoff ![0, 1 / 2, 1 / 2] a2dQStar = 1 / 3 ∧
+              a2dExpectedPayoff a2dPStar ![1 / 2, 1 / 2, 0] = 2 / 3
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1245:0: 'PhysProof.TheoPhysEvalGPT6.a2d_saddle_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1247:0: 'PhysProof.TheoPhysEvalGPT6.a3a_global_flow_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1249:0: 'PhysProof.TheoPhysEvalGPT6.a3a_global_flow_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1251:0: 'PhysProof.TheoPhysEvalGPT6.a3a_particle_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1253:0: 'PhysProof.TheoPhysEvalGPT6.a3a_unique_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1255:0: 'PhysProof.TheoPhysEvalGPT6.a11a_real_coefficient_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Validation/TheoPhysEvalGPT6Test.lean:1257:0: 'PhysProof.TheoPhysEvalGPT6.a11a_domain_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [7061/7063] Ran PhysProof.Validation.TheoPhysEvalGPT6Test:irArts
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.ODE.ExistUnique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Validation/TheoPhysEvalGPT6Test.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7062/7063] Built PhysProof.Geometry.FiberBundle.HorizontalLiftPicard (6.7s)
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.ODE.PicardLindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.ODE.ExistUnique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.TangentCone.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:148:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1:0: * `/- @dashboard`:
+Malformed or missing copyright header: `/-` should be alone on its own line.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:2:0: * `id: horizontal_l`:
+Copyright line should start with 'Copyright (c) YYYY'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:2:4: * `horizontal_lift_picard`:
+Copyright line should end with '. All rights reserved.'
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:4:0: * `phase: 2
+difficulty: hard
+blocks:
+blockedBy: connection
+desc: Smooth chart-local horizontal-lift existence over a Banach model, via Mathlib Picard-Lindelöf
+relevance: Genuinely-smooth horizontal-lift existence built beside the mis-stated topological marker
+diffRationale: Lift ODE interfaced with Mathlib IsPicardLindelof + derivWithin-uniqueness on [0,1]
+ref: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara §10.3
+url: https://en.wikipedia.org/wiki/Parallel_transport
+links:
+  - Wikipedia: Parallel transport | https://en.wikipedia.org/wiki/Parallel_transport | wikipedia
+  - Mathlib: Picard-Lindelöf | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/ODE/PicardLindelof.html | mathlib
+  - Nakahara, Geometry, Topology and Physics §10.3 | https://doi.org/10.1201/9781315275826 | textbook
+  - Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I | https://doi.org/10.1002/9781118165584 | textbook
+integrity: 90
+findings: 0
+contagion: 0
+auditDate: 2026-06-18
+---
+# Smooth horizontal-lift existence (chart-local, Picard-Lindelöf)
+
+This module builds a **genuinely-stated, genuinely-proved** smooth horizontal-lift
+existence theorem, sitting *beside* — and explicitly NOT closing — the topological
+placeholder `horizontalLift_exists_unconditional`
+(`Geometry/FiberBundle/Connection.lean`).
+
+## Why a new file, not an in-place discharge
+
+The topological `_unconditional` marker quantifies over an *arbitrary* topological
+bundle (`[TopologicalSpace P]`, `LieAlgebraOf G = {coords : ℕ → ℝ}` with no bracket,no norm, no vector-space structure, `pathVelocity_coords` a `Classical.choose`
+projection). Over that model the horizontality conclusion is vacuous-or-false —
+session 252/573/576/605/670 established it is *provably unprovable as a theorem in
+place* and softening it would be dishonest. So that 11-line sorry remains an honest
+open marker; the real mathematics gets built here, over a genuinely smooth model.
+
+## The smooth model
+
+In a local trivialization `π⁻¹(U) ≅ U × G`, model the base chart by a Banach space
+`B` and the group/fibre chart by a Banach space `E` (the Lie algebra in the
+exponential chart, or the matrix algebra for a matrix group). A connection in the
+chart is a gauge potential `A : B → (B →L[ℝ] (E →L[ℝ] E))`; pulled back along a path
+`γ` with velocity `γ'`, the horizontal-lift ODE is
+
+  `ġ(t) = -(A(γ(t)) (γ'(t))) (g(t))`   (the field `liftField`).
+
+The trivialized connection 1-form is `ω(b,g)(v_b, v_g) = v_g + (A b v_b) g`
+(`connFormApply`); the lift `t ↦ (γ(t), g(t))` is horizontal iff `ω` annihilates its
+velocity `(γ'(t), ġ(t))`, which is *exactly* the ODE.
+
+## Honest status (what this does and does NOT do)
+
+* `horizontalLift_chartLocal_of_picardLindelof` — **proved**, but **conditional on a
+  `IsPicardLindelof` hypothesis** (the name discloses this). For the general *linear*
+  gauge field discharging this unconditionally over the whole unit interval is genuinely
+  multi-session: Mathlib's `IsPicardLindelof.mul_max_le` field bundles a smallness
+  condition (`L·max ≤ a−r`), which for a linear field `M(t)·g` forces the operator bound
+  `< 1` over `[0,1]` — the unconditional general case needs Gronwall global existence /
+  interval gluing. Both halves have since landed below: the *gluing* seam lemma
+  (`hasDerivWithinAt_Icc_glue`, s784) and the subdivision induction that consumes it
+  (`exists_hasDerivWithinAt_Icc_of_windows`, s786), giving the **unconditional general-
+  linear existence** `exists_horizontalLift_Icc_of_linear` on any `[a,b]` (s786–787), and
+  — s850 — its **uniqueness** companion `horizontalLift_Icc_unique_of_linear` by Gronwall
+  (`ODE_solution_unique_of_mem_Icc_right`), so the chart-local linear lift is now an
+  existence-AND-uniqueness result (`horizontalLift_Icc_existsUnique_of_linear`).
+* `flatHorizontalLift_constDrift_exists` — **unconditional** and **non-degenerate**:
+  the flat connection with constant fibre drift `v`, whose lift `g(t) = g₀ + t·v`
+  genuinely moves. The `IsPicardLindelof` hypothesis is discharged in-house via
+  `of_time_independent`.
+* `abelianHorizontalLift_exists` — **unconditional**, **non-degenerate**, and strictly
+  more general than `constDrift`: the abelian / g-independent connection (E-valued gauge
+  potential), whose lift ODE `ġ = -a(t)` is a pure continuous drift solved *directly by
+  the fundamental theorem of calculus* — **no Picard-Lindelöf, no Lipschitz, no
+  smallness**. Genuine horizontality is pinned to the actual derivative. For a
+  non-constant continuous `a` the lift is genuinely non-affine.
+* `abelianHorizontalLift_unique` — **uniqueness** companion of the abelian existence:
+  any two solutions agreeing at `t = 0` agree on all of `[0,1]` (`Set.EqOn`). At this
+  g-independent layer this is the elementary FTC uniqueness (zero-derivative difference
+  is constant), not Gronwall; with existence it gives existence-and-uniqueness of the
+  abelian lift on the unit interval.
+* **Abelian holonomy + cocycle patching** (`holonomy`, `holonomy_add_adjacent`, `abelianHorizontalLift_eq_holonomy`, `transitionHolonomy`, `transitionHolonomy_cocycle`, `abelianLift_transition_law`) — the chart-level equivariant-patching layer. The Wilson
+  line `hol(s,t) = ∫ₛᵗ liftField` composes additively along the path (path-composition
+  cocycle), every lift is `g 0 + hol(0,·)` (uniqueness-backed canonical form), and two
+  trivialization-lifts over a common base path differ by the initial offset plus a
+  transition holonomy that satisfies the Čech 1-cocycle condition on triple overlaps and
+  is an explicit coboundary — so the abelian lifts patch with no holonomy obstruction.
+  All axiom-clean (`propext`/`Classical.choice`/`Quot.sound` only).
+* **Interval gluing across a seam** (`hasDerivWithinAt_Icc_glue`, `abelianLift_shiftedFTC_hasDerivWithinAt`, `abelianHorizontalLift_concat`, `abelianHorizontalLift_concat_exists`) — the subdivision layer that defeats
+  Picard-Lindelöf's smallness clause. Two solutions of the *same* field on `[0,t*]` and
+  `[t*,1]` with agreeing seam states splice into one solution on `[0,1]`; at the abelian
+  layer two *different* charts do the same provided their lift fields agree at the
+  handover time, and the spliced lift's endpoint is the **concatenated Wilson line**
+  `g₀ + hol₁(0,t*) + hol₂(t*,1)`. The seam hypothesis is load-bearing, not bookkeeping:
+  without it the splice has a corner and no two-sided within-`[0,1]` derivative exists
+  there at all — **proved since s855**, not asserted, by
+  `no_hasDerivWithinAt_of_seam_velocity_mismatch`. Unconditional (FTC witnesses only), with genuine horizontality on
+  whichever chart owns each time.
+* It does **NOT** close `horizontalLift_exists_unconditional` (different, non-smooth types — bare `B × E` chart, no bundle; the holonomy patching is chart-level
+  over a *common* base path, and the gluing is along a subdivided *time* interval, not
+  across overlapping *base* charts).
+
+Charter Layer 7 (Differential geometry / principal bundles),`docs/YANG-MILLS-CONSTRUCTION.md`.
+
+REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1; Nakahara §10.3.`:
+If an authors line spans multiple lines, each line but the last must end with a trailing comma
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:4:0: * `phase: 2
+`:
+The authors line should begin with 'Authors: '
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:14:0: * `  `:
+Double spaces are not allowed.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:16:32: * ` and `:
+Please, do not use 'and'; use ',' instead.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:11:28: * `.`:
+Please, do not end the authors' line with a period.
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:3:0: * `label: Horizontal Lift (smooth, Picard-Lindelöf)`:
+Second copyright line should be "Released under Apache 2.0 license as described in the file LICENSE."
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:510:50: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:510:50: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:758:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:764:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:767:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:843:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:849:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:852:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:871:0: @no_hasDerivWithinAt_of_seam_velocity_mismatch : ∀ {E : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {g₁ g₂ : ℝ → E} {v₁ v₂ : E} {a b c : ℝ},
+  a < b →
+    b < c →
+      HasDerivWithinAt g₁ v₁ (Icc a b) b →
+        HasDerivWithinAt g₂ v₂ (Icc b c) b →
+          g₁ b = g₂ b → v₁ ≠ v₂ → ¬∃ v, HasDerivWithinAt (fun u ↦ if u ≤ b then g₁ u else g₂ u) v (Icc a c) b
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:953:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:962:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:967:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1049:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1049:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1052:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1052:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1060:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1155:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1268:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1270:15: This simp argument is unused:
+  NNReal.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [NNReal.coe_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1555:0: @horizontalLift_chartLocal_of_picardLindelof : ∀ {B : Type u_3} {E : Type u_4} [inst : NormedAddCommGroup B]
+  [inst_1 : NormedSpace ℝ B] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E]
+  (D : TrivConnectionData B E) (g₀ : E) (a L K : ℝ≥0),
+  IsPicardLindelof D.liftField ⟨0, ⋯⟩ g₀ a 0 L K →
+    ∃ g,
+      g 0 = g₀ ∧
+        (∀ t ∈ Icc 0 1, HasDerivWithinAt g (D.liftField t (g t)) (Icc 0 1) t) ∧
+          ∀ t ∈ Icc 0 1,
+            ∀ (v : E), HasDerivWithinAt g v (Icc 0 1) t → D.connFormApply (D.basePath t) (g t) (D.baseVel t) v = 0
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1556:0: @flatHorizontalLift_constDrift_exists : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [CompleteSpace E] (g₀ v : E), ‖v‖ ≤ 1 → ∃ g, g 0 = g₀ ∧ ∀ t ∈ Icc 0 1, HasDerivWithinAt g v (Icc 0 1) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1557:0: @abelianHorizontalLift_exists : ∀ {B : Type u_3} {E : Type u_4} [inst : NormedAddCommGroup B] [inst_1 : NormedSpace ℝ B]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E] (D : AbelianTrivConnectionData B E),
+  Continuous D.drift →
+    ∀ (g₀ : E),
+      ∃ g,
+        g 0 = g₀ ∧
+          (∀ t ∈ Icc 0 1, HasDerivWithinAt g (D.liftField t) (Icc 0 1) t) ∧
+            ∀ t ∈ Icc 0 1,
+              ∀ (v : E), HasDerivWithinAt g v (Icc 0 1) t → D.connFormApply (D.basePath t) (D.baseVel t) v = 0
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1558:0: @abelianHorizontalLift_unique : ∀ {B : Type u_3} {E : Type u_4} [inst : NormedAddCommGroup B] [inst_1 : NormedSpace ℝ B]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] (D : AbelianTrivConnectionData B E) (f g : ℝ → E),
+  (∀ t ∈ Icc 0 1, HasDerivWithinAt f (D.liftField t) (Icc 0 1) t) →
+    (∀ t ∈ Icc 0 1, HasDerivWithinAt g (D.liftField t) (Icc 0 1) t) → f 0 = g 0 → EqOn f g (Icc 0 1)
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1559:0: @hasDerivWithinAt_Icc_glue : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : ℝ → E → E}
+  {g₁ g₂ : ℝ → E} {tStar : ℝ},
+  0 ≤ tStar →
+    tStar ≤ 1 →
+      (∀ t ∈ Icc 0 tStar, HasDerivWithinAt g₁ (f t (g₁ t)) (Icc 0 tStar) t) →
+        (∀ t ∈ Icc tStar 1, HasDerivWithinAt g₂ (f t (g₂ t)) (Icc tStar 1) t) →
+          g₁ tStar = g₂ tStar →
+            ∀ t ∈ Icc 0 1,
+              HasDerivWithinAt (fun u ↦ if u ≤ tStar then g₁ u else g₂ u)
+                (f t ((fun u ↦ if u ≤ tStar then g₁ u else g₂ u) t)) (Icc 0 1) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1560:0: @abelianHorizontalLift_concat : ∀ {B : Type u_3} {E : Type u_4} [inst : NormedAddCommGroup B] [inst_1 : NormedSpace ℝ B]
+  [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] (D₁ D₂ : AbelianTrivConnectionData B E) {tStar : ℝ},
+  0 ≤ tStar →
+    tStar ≤ 1 →
+      D₁.liftField tStar = D₂.liftField tStar →
+        ∀ (g₁ g₂ : ℝ → E),
+          (∀ t ∈ Icc 0 tStar, HasDerivWithinAt g₁ (D₁.liftField t) (Icc 0 tStar) t) →
+            (∀ t ∈ Icc tStar 1, HasDerivWithinAt g₂ (D₂.liftField t) (Icc tStar 1) t) →
+              g₁ tStar = g₂ tStar →
+                ∀ t ∈ Icc 0 1,
+                  HasDerivWithinAt (fun u ↦ if u ≤ tStar then g₁ u else g₂ u)
+                    (if t ≤ tStar then D₁.liftField t else D₂.liftField t) (Icc 0 1) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1561:0: @abelianHorizontalLift_concat_exists : ∀ {B : Type u_3} {E : Type u_4} [inst : NormedAddCommGroup B]
+  [inst_1 : NormedSpace ℝ B] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [CompleteSpace E]
+  (D₁ D₂ : AbelianTrivConnectionData B E),
+  Continuous D₁.drift →
+    Continuous D₂.drift →
+      ∀ {tStar : ℝ},
+        0 ≤ tStar →
+          tStar ≤ 1 →
+            D₁.liftField tStar = D₂.liftField tStar →
+              ∀ (g₀ : E),
+                ∃ g,
+                  g 0 = g₀ ∧
+                    (∀ t ∈ Icc 0 1,
+                        HasDerivWithinAt g (if t ≤ tStar then D₁.liftField t else D₂.liftField t) (Icc 0 1) t) ∧
+                      (∀ t ∈ Icc 0 1,
+                          ∀ (v : E),
+                            HasDerivWithinAt g v (Icc 0 1) t →
+                              (if t ≤ tStar then D₁.connFormApply (D₁.basePath t) (D₁.baseVel t) v
+                                else D₂.connFormApply (D₂.basePath t) (D₂.baseVel t) v) =
+                                0) ∧
+                        g 1 = g₀ + D₁.holonomy 0 tStar + D₂.holonomy tStar 1
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1631:9: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1632:9: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1662:0: @hasDerivWithinAt_singleton_any : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (g : ℝ → E)
+  (v : E) (x : ℝ), HasDerivWithinAt g v {x} x
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1663:0: @hasDerivWithinAt_Icc_glue_gen : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f : ℝ → E → E} {g₁ g₂ : ℝ → E} {a b c : ℝ},
+  a ≤ b →
+    b ≤ c →
+      (∀ t ∈ Icc a b, HasDerivWithinAt g₁ (f t (g₁ t)) (Icc a b) t) →
+        (∀ t ∈ Icc b c, HasDerivWithinAt g₂ (f t (g₂ t)) (Icc b c) t) →
+          g₁ b = g₂ b →
+            ∀ t ∈ Icc a c,
+              HasDerivWithinAt (fun u ↦ if u ≤ b then g₁ u else g₂ u) (f t ((fun u ↦ if u ≤ b then g₁ u else g₂ u) t))
+                (Icc a c) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1664:0: @exists_hasDerivWithinAt_Icc_of_windows : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {f : ℝ → E → E} {T : ℕ → ℝ},
+  Monotone T →
+    T 0 = 0 →
+      ∀ (g₀ : E),
+        (∀ (n : ℕ) (x : E),
+            ∃ g, g (T n) = x ∧ ∀ t ∈ Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Icc (T n) (T (n + 1))) t) →
+          ∀ (N : ℕ), ∃ g, g 0 = g₀ ∧ ∀ t ∈ Icc 0 (T N), HasDerivWithinAt g (f t (g t)) (Icc 0 (T N)) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1665:0: @exists_hasDerivWithinAt_Icc_zero_one_of_windows : ∀ {E : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {f : ℝ → E → E} {T : ℕ → ℝ} {N : ℕ},
+  Monotone T →
+    T 0 = 0 →
+      T N = 1 →
+        ∀ (g₀ : E),
+          (∀ (n : ℕ) (x : E),
+              ∃ g,
+                g (T n) = x ∧ ∀ t ∈ Icc (T n) (T (n + 1)), HasDerivWithinAt g (f t (g t)) (Icc (T n) (T (n + 1))) t) →
+            ∃ g, g 0 = g₀ ∧ ∀ t ∈ Icc 0 1, HasDerivWithinAt g (f t (g t)) (Icc 0 1) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1666:0: @exists_isPicardLindelof_of_linear : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {A : ℝ → E →L[ℝ] E} {tmin tmax : ℝ} (t₀ : ↑(Icc tmin tmax)) (x₀ : E) (M : ℝ≥0),
+  (∀ t ∈ Icc tmin tmax, ‖A t‖ ≤ ↑M) →
+    (∀ (x : E), ContinuousOn (fun t ↦ -(A t) x) (Icc tmin tmax)) →
+      ↑M * (tmax - tmin) ≤ 1 / 2 → ∃ a L, IsPicardLindelof (fun t x ↦ -(A t) x) t₀ x₀ a 0 L M
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1667:0: @exists_horizontalLift_Icc_zero_one_of_linear : ∀ {E : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] {A : ℝ → E →L[ℝ] E} (M : ℝ≥0),
+  (∀ t ∈ Icc 0 1, ‖A t‖ ≤ ↑M) →
+    (∀ (x : E), ContinuousOn (fun t ↦ -(A t) x) (Icc 0 1)) →
+      ∀ (g₀ : E), ∃ g, g 0 = g₀ ∧ ∀ t ∈ Icc 0 1, HasDerivWithinAt g (-(A t) (g t)) (Icc 0 1) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1668:0: @exists_horizontalLift_Icc_of_linear : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [CompleteSpace E] {A : ℝ → E →L[ℝ] E} {a b : ℝ},
+  a ≤ b →
+    ∀ (M : ℝ≥0),
+      (∀ t ∈ Icc a b, ‖A t‖ ≤ ↑M) →
+        (∀ (x : E), ContinuousOn (fun t ↦ -(A t) x) (Icc a b)) →
+          ∀ (g₀ : E), ∃ g, g a = g₀ ∧ ∀ t ∈ Icc a b, HasDerivWithinAt g (-(A t) (g t)) (Icc a b) t
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1669:0: @horizontalLift_Icc_unique_of_linear : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {A : ℝ → E →L[ℝ] E} {a b : ℝ} (M : ℝ≥0),
+  (∀ t ∈ Ico a b, ‖A t‖ ≤ ↑M) →
+    ∀ {g₁ g₂ : ℝ → E},
+      (∀ t ∈ Icc a b, HasDerivWithinAt g₁ (-(A t) (g₁ t)) (Icc a b) t) →
+        (∀ t ∈ Icc a b, HasDerivWithinAt g₂ (-(A t) (g₂ t)) (Icc a b) t) → g₁ a = g₂ a → EqOn g₁ g₂ (Icc a b)
+info: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:1670:0: @horizontalLift_Icc_existsUnique_of_linear : ∀ {E : Type u_3} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [CompleteSpace E] {A : ℝ → E →L[ℝ] E} {a b : ℝ},
+  a ≤ b →
+    ∀ (M : ℝ≥0),
+      (∀ t ∈ Icc a b, ‖A t‖ ≤ ↑M) →
+        (∀ (x : E), ContinuousOn (fun t ↦ -(A t) x) (Icc a b)) →
+          ∀ (g₀ : E),
+            ∃ g,
+              g a = g₀ ∧
+                (∀ t ∈ Icc a b, HasDerivWithinAt g (-(A t) (g t)) (Icc a b) t) ∧
+                  ∀ (g' : ℝ → E),
+                    g' a = g₀ → (∀ t ∈ Icc a b, HasDerivWithinAt g' (-(A t) (g' t)) (Icc a b) t) → EqOn g' g (Icc a b)
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:103:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:117:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:119:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:120:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:121:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7063/7063] Ran PhysProof.Geometry.FiberBundle.HorizontalLiftPicard:irArts
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.ODE.PicardLindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.ODE.Gronwall` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.ODE.ExistUnique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.TangentCone.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (7063 jobs).

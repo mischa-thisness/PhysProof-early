@@ -1,0 +1,52 @@
+Built 6 application cards; verified 10 CHSH transcriptions; generated HTML, claim audit and text edition.
+{
+  "source_commit": "b39ee34c44d445a109ff535c854bdd04e3283d76",
+  "source_signature": "G",
+  "prior_paper_commit": "c4f363fd4e596ac9f328811181ceb0377f5b7b0a",
+  "audited_source_hashes": {
+    "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean": "4c4412479ed0c603d94f6978d66baff3f56139dbf5acb40dbc4cd4585b977947",
+    "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+    "PhysProof/Physics/Quantum/DirichletBox.lean": "3d7e348d0847e8d83801b5cfeb4314c6f0bc2aa61fc810ce837b55257102eec7",
+    "PhysProof/Physics/Quantum/GridBellGate.lean": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+    "PhysProof/Physics/Quantum/GridEdgeCircuit.lean": "50d567b7d6af9da71808f6c802108af345387fd8fdb7e4d223f885847f346e19",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+    "PhysProof/Targets/GridAreaLaw.lean": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+    "PhysProof/Targets/GridCircuitBoundary.lean": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+    "PhysProof/Validation/LandauerLadderTest.lean": "dba434260ecbc5dcbe322f43f480091c0ac181522aa3370da3818a259f0ca64c",
+    "PhysProof/Validation/ParticlePhysics/BellTest.lean": "efdbbfabdf926467b68bc164dcaa6e999020bdaf0ca98c358992c66a897f07ab",
+    "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "50e13f30774dc178a359d22f4755f9d48b7772119898228288f76d7ea7e394d3",
+    "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "0112e1652f6b6d023d5fea3d71e9cd2dbf14adfcc61aed758c8b141fc6f159ad",
+    "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "11b886147d3812c58d9856fa535b154e84880ebf3daf28648399a2d4f9f8adaa",
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean": "42a2f154ed6482624b75624e00a76c9bfef4c9bce350ceb6d78ff4dcc9d9df42"
+  },
+  "changed_source_files": [
+    "PhysProof/Physics/Quantum/GridEdgeCircuit.lean"
+  ],
+  "source_change": "Only an anonymous example adds EdgeSites/bellEdge simp unfolding. All named declarations and their proofs, gate data, guards, options and application assumptions remain byte-unchanged.",
+  "prior_review_entries_preserved": true,
+  "prior_application_claims_and_measurements_preserved": true,
+  "generator_deterministic": true,
+  "generated_sha256": {
+    "index.html": "cfe5bd58a0748dcc923eba0eb4e5ba7a515a6d39871d88d3edfb364616099e25",
+    "paper.md": "844c853b84a4db8f4002170b990abb2d6f18fd9e4e408303a1ab395906665f6f",
+    "claim-audit.json": "923426727e92b53ec96217051b302cfbb3a30dbab00a826e68cf56130826a0c9"
+  },
+  "freshness_mutations_rejected": [
+    "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+    "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+    "PhysProof/Physics/Quantum/DirichletBox.lean",
+    "PhysProof/Physics/Quantum/GridBellGate.lean",
+    "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+    "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+    "PhysProof/Targets/GridAreaLaw.lean",
+    "PhysProof/Targets/GridCircuitBoundary.lean",
+    "PhysProof/Validation/LandauerLadderTest.lean",
+    "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+    "PhysProof/Validation/QuantumSpeedLimitTest.lean"
+  ],
+  "unchanged_inline_scripts_node_syntax_pass": 2,
+  "card_count": 6,
+  "chsh_count": 10,
+  "build42_source_hash_link": true,
+  "evidence_grade": "Source/generator/syntax validation linked to author cached build42. No new Lean build, independent kernel replay, dashboard browser smoke or publication."
+}

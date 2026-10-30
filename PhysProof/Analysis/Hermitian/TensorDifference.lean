@@ -76,8 +76,8 @@ theorem eigenvalues_sub_isRoot_tensorDifference {A : Matrix n n ℂ}
   apply isRoot_charpoly_tensorDifference
       ((WithLp.ofLp_eq_zero 2).ne.mpr (hA.eigenvectorBasis.orthonormal.ne_zero i))
       ((WithLp.ofLp_eq_zero 2).ne.mpr (hA.eigenvectorBasis.orthonormal.ne_zero j))
-  · simpa only [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis i
-  · simpa only [RCLike.real_smul_eq_coe_smul] using hA.mulVec_eigenvectorBasis j
+  · convert hA.mulVec_eigenvectorBasis i using 1
+  · convert hA.mulVec_eigenvectorBasis j using 1
 
 theorem charpoly_tensorDifference_ne_zero (A : Matrix n n ℂ) :
     (tensorDifference A).charpoly ≠ 0 :=

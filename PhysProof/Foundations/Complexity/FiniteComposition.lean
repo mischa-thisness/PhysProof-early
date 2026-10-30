@@ -211,6 +211,7 @@ def left : Embedding M.Γ M.Label M.State (Alphabet M N) (Label M N) (State M N)
         simp only [Function.update_self]
         exact (List.map_id x).symm
       · simp [Function.update_of_ne h, Function.update_of_ne (mt Sum.inl.inj h)]
+        rfl
     · simp
   label := Sum.inl
   halted := some (phaseLabel M N false)
@@ -241,6 +242,7 @@ def right : Embedding N.Γ N.Label N.State (Alphabet M N) (Label M N) (State M N
         exact (List.map_id x).symm
       · simp [Function.update_of_ne h,
           Function.update_of_ne (mt (fun e => Sum.inr.inj (Sum.inr.inj e)) h)]
+        rfl
   label l := .inr (.inr l)
   halted := none
   stop := .halt

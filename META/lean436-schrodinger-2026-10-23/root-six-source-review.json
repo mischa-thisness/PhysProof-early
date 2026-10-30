@@ -1,0 +1,138 @@
+{
+  "status": "Independent source-preservation review complete for exact frozen bytes; final all-six target build and signed source checkpoint pending.",
+  "reviewed_worktree": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "base": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/ModularTheory/CanonicalPolar.lean",
+      "sha256": "413073c1ee5ea9270154fb2f5f90bb3b82bb9cac19373e1328a723bb1cea8d3b",
+      "declaration_headers_preserved": 32,
+      "computational_declarations_preserved": 6,
+      "guards_preserved": 0,
+      "options_preserved": [
+        "set_option backward.isDefEq.respectTransparency false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build47_built_message": true
+    },
+    {
+      "path": "PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean",
+      "sha256": "7f6c66e83710b82d9e2773998266208cf35a7dbbc6605ebb3d600f3029bac17a",
+      "declaration_headers_preserved": 50,
+      "computational_declarations_preserved": 10,
+      "guards_preserved": 0,
+      "options_preserved": [],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build47_built_message": true
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+      "sha256": "451560cff4439d4001784fd565446cc129f3cbdbf65b5b1a04ae40dfe7028996",
+      "declaration_headers_preserved": 135,
+      "computational_declarations_preserved": 4,
+      "guards_preserved": 256,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build47_built_message": false
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
+      "sha256": "3d7f200240d2c8216850897ce3be3770fe6fe3c152b0b8acb43f54875303f322",
+      "declaration_headers_preserved": 23,
+      "computational_declarations_preserved": 1,
+      "guards_preserved": 22,
+      "options_preserved": [],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build47_built_message": true
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "sha256": "843db24532f39dec786410ae383b4105470bccbc9cb80e71971ff45679cab37c",
+      "declaration_headers_preserved": 16,
+      "computational_declarations_preserved": 3,
+      "guards_preserved": 5,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build47_built_message": true
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean",
+      "sha256": "a8ec40bc561eebd1ab16605910ce664591fb31ee4635b5133953ced71cb6fe4b",
+      "declaration_headers_preserved": 30,
+      "computational_declarations_preserved": 11,
+      "guards_preserved": 14,
+      "options_preserved": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_baseline_and_reviewed": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "build47_built_message": true
+    }
+  ],
+  "counts": {
+    "declarations": 286,
+    "computational_declarations": 35,
+    "guards": 297
+  },
+  "findings": [],
+  "conclusion": "No statement, computational-content, guard, option or trust weakening found. All hunks are inside existing proof bodies.",
+  "manual_review": [
+    "CanonicalPolar (2), CanonicalCalculus (2), WilsonTransferL2SquareRoot (4): eight obsolete explicit underscore arguments removed from ContinuousLinearMap.nonneg_iff_isPositive. Current Mathlib statement at Positive.lean:482 takes the operator implicitly; mathematical equivalence and polarity (.mp/.mpr) unchanged.",
+    "SpecialOrthogonalNormal: normalize the existing submodule equality in h, then use convert with reflexivity to identify representations. Reflection/commutator definitions and theorem statement unchanged.",
+    "GluedHorizontalLift: explicitly unfold proof-local q and Function.comp_def in the existing reversed-ODE derivative proof. The interval, dependent fiber, reversed path and witness remain unchanged.",
+    "QuaternionBaseManifold: normalize the horizontal-connection equation before applying existing tangent uniqueness by definitional conversion; unfold OpenBaseConnection.along in the existing sphere-extension derivative proof. Geometry, tangent map, connection data, existence/uniqueness claims and interval scope unchanged."
+  ],
+  "build_binding": {
+    "receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build47-six-followers-command.json",
+    "receipt_sha256": "15d09a6b93af79f470fdc21a692e3c4a6b1627516c1543157500b59193f7c91e",
+    "all_six_hashes_match_before_and_after": true,
+    "inputs_unchanged": true,
+    "exit_code": 1,
+    "five_targets_passed": true,
+    "remaining": "WilsonTransferL2SquareRoot target awaits separately owned WilsonGibbsResponse dependency port. This review does not claim all-six build success."
+  },
+  "limitations": [
+    "Owner-authored declarations are compared using repository nested comment/string stripper and canonical named-declaration matcher, supplemented by manual full-diff and relevant context review.",
+    "No root files edited and no builds run by this reviewer.",
+    "Final passing receipt and signed source checkpoint must be bound after the dependency port."
+  ]
+}

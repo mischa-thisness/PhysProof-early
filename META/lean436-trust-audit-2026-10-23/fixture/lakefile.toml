@@ -1,0 +1,9 @@
+name = "trustFixture"
+defaultTargets = ["TrustFixture"]
+
+[[lean_lib]]
+name = "TrustFixture"
+
+[[lean_lib]]
+name = "EnvcheckCoverage"
+srcDir = "../../../scripts"

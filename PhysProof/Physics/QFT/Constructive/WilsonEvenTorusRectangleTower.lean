@@ -242,7 +242,7 @@ theorem stapleHolonomy_eq_of_internalEven (x : Site d (2 * m)) (μ ν : Fin d) (
     (U V : ConfigSpace N (Edge d (2 * m)))
     (hUV : ∀ e, InternalEven m ν e → U e = V e) :
     stapleHolonomy x μ ν I a U = stapleHolonomy x μ ν I a V :=
-  loopHolonomy_eq_of_eqOn _ U V (fun e he => hUV e he) _
+  loopHolonomy_eq_of_eqOn {e | InternalEven m ν e} U V (fun e he => hUV e he) _
     (fun _ h => staple_internalEven x μ ν hμ hx I a ha h)
 
 theorem stapleHolonomy_glueEven (x : Site d (2 * m)) (μ ν : Fin d) (hμ : μ ≠ ν)
@@ -488,12 +488,11 @@ theorem wilsonW_one_one_pos_even {β : ℝ} (hβ : 0 < β)
           ((shift x ν, μ), false), ((x, ν), false)] =
         plaqExpectation (N := 2) (torusPlaquettes d (2 * m)) β
           (plaqTuple (x, ⟨(ν, μ), h⟩)) := by
-      unfold plaqExpectation
-      congr 1
-      funext U
-      change normalizedTrace (squareHolonomy U x μ ν) =
-        normalizedTrace (squareHolonomy U x ν μ)
-      rw [squareHolonomy_swap U x μ ν, normalizedTrace_inv]
+      apply integral_congr_ae
+      exact Filter.Eventually.of_forall fun U => by
+        change normalizedTrace (squareHolonomy U x μ ν) =
+          normalizedTrace (squareHolonomy U x ν μ)
+        rw [squareHolonomy_swap U x μ ν, normalizedTrace_inv]
     rw [heq]
     exact WilsonFiniteTorusSign.plaqExpectation_pos hd hL hβ (x, ⟨(ν, μ), h⟩)
 
@@ -587,12 +586,11 @@ theorem wilsonW_one_one_zero_even (x : Site d (2 * m)) (μ ν : Fin d) (hμν : 
           ((shift x ν, μ), false), ((x, ν), false)] =
         plaqExpectation (N := 2) (torusPlaquettes d (2 * m)) 0
           (plaqTuple (x, ⟨(ν, μ), h⟩)) := by
-      unfold plaqExpectation
-      congr 1
-      funext U
-      change normalizedTrace (squareHolonomy U x μ ν) =
-        normalizedTrace (squareHolonomy U x ν μ)
-      rw [squareHolonomy_swap U x μ ν, normalizedTrace_inv]
+      apply integral_congr_ae
+      exact Filter.Eventually.of_forall fun U => by
+        change normalizedTrace (squareHolonomy U x μ ν) =
+          normalizedTrace (squareHolonomy U x ν μ)
+        rw [squareHolonomy_swap U x μ ν, normalizedTrace_inv]
     rw [heq]
     exact WilsonFiniteTorusSign.plaqExpectation_zero hL _ (x, ⟨(ν, μ), h⟩)
 

@@ -1,0 +1,14 @@
+PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant Fixture.absent not found in environment.
+backtrace:
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/libleanshared.so(+0x9a8b365) [0x7f5d50c8b365]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/libleanshared.so(+0x9a81f97) [0x7f5d50c81f97]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x7f5d50c8207b]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport(panic spec at LeanExport.dumpConstant+0x279) [0x556d95141f49]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport(List.forIn'.loop [arity↓] spec at LeanExport.dumpEnv+0x262) [0x556d9515ac12]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport(LeanExport.dumpEnv [λ]+0x167) [0x556d9515b087]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport(LeanExport.dumpEnv [boxed, λ]+0x13) [0x556d9515b2e3]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/leanexport(LeanExport.M.run [arity↓]+0x33) [0x556d95133c43]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/libleanshared.so(+0x9a80137) [0x7f5d50c80137]
+/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/lib/lean/libleanshared.so(+0x9a80525) [0x7f5d50c80525]
+/usr/lib/libc.so.6(+0xac93f) [0x7f5d46eac93f]
+/usr/lib/libc.so.6(+0x14eeec) [0x7f5d46f4eeec]

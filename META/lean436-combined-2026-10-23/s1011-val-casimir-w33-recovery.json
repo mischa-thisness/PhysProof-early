@@ -1,0 +1,48 @@
+{
+  "base": "5237f6af1082f681ca98496b706cb9910ca02af7",
+  "branch": "gemini/s1011-val-casimir-w33",
+  "created_at": "2026-10-23T13:42:25.162545+00:00",
+  "dependencies": [],
+  "evidence": [],
+  "expires_at": 1792764745.162557,
+  "heartbeat_at": "2026-10-23T13:42:25.162554+00:00",
+  "history": [
+    {
+      "at": "2026-10-24T01:31:15.282090+00:00",
+      "action": "release",
+      "disposition": "recovered",
+      "owner": "Gemini 4 Argon",
+      "worktree": "/home/mischa/projects/PhysProof/.worktrees/s1011-val-casimir-w33",
+      "previous_state": "active",
+      "actor": "Codex user-authorized reservation recovery (two tasks only)",
+      "role": "integrator",
+      "actor_worktree": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+      "actor_branch": "codex/handoff/upgrade/lean436-combined-2026-10-23",
+      "authorization": "Direct user reply in this upgrade chat: Recover both reservations and apply the three fixes. Recovery limited to s1011-val-metrology-w33 and s1011-val-casimir-w33; no canonical integrator takeover.",
+      "reason": "Recorded owner worktree and branch are absent; user explicitly authorized recovery; preserve registry history and Git objects.",
+      "evidence": [
+        {
+          "path": "META/lean436-combined-2026-10-23/ownership-recovery-authorized.json",
+          "sha256": "0f052bd42b0d99230564cca27b73af784141b9495594ed1ddea721d3c8f2cf20"
+        }
+      ]
+    }
+  ],
+  "owner": "Gemini 4 Argon",
+  "scopes": [
+    "PhysProof/Validation/CognitiveArchitectureTest.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirCalibrationBridge.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirEnergyBridge.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirFiniteMotionBridge.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirLocalGapBridge.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirPotentialBridge.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+    "PhysProof/Validation/CondensedMatter/CasimirResonanceBridge.lean"
+  ],
+  "session_id": "1011",
+  "state": "released",
+  "task": "s1011-val-casimir-w33",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/s1011-val-casimir-w33",
+  "disposition": "recovered",
+  "released_at": "2026-10-24T01:31:15.282090+00:00"
+}

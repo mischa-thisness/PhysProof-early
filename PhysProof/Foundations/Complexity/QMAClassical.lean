@@ -11,6 +11,9 @@ states, its Born acceptance is the sum of accepted classical certificate weights
 This proves all-witness soundness and basis-witness completeness for that interface.
 Constructing a uniform polynomial-time circuit generator remains a separate task.
 -/
+-- Expose matrix function types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] Matrix
+
 namespace PhysProof.Complexity.Quantum
 open Matrix
 open scoped BigOperators
@@ -163,6 +166,8 @@ theorem cnot_implements (work witness : ℕ) (control target : Fin (work + 1))
 /-- A one-bit classical certificate copied into the output ancilla. -/
 def copyWitnessCircuit : QMACircuit := ⟨1, 1, [.controlledNot 0 1]⟩
 
+attribute [local implicit_reducible] copyWitnessCircuit
+
 theorem copyWitness_wellFormed : copyWitnessCircuit.WellFormed := by
   simp [copyWitnessCircuit, QMACircuit.WellFormed, QMAGate.WellFormed]
 
@@ -185,8 +190,9 @@ theorem copyWitness_basis (b : Fin 2) :
       if b = 1 then 1 else 0 := by
   have h := basisWitness_acceptance copyWitnessCircuit copyWitness_wellFormed
     (qmaCNOTPermutation 1 0 1 (by decide)) (cnot_implements 1 1 0 1 (by decide)) (fun _ => b)
+  simp only [qmaCNOTPermutation_apply] at h
   fin_cases b <;>
-    simpa [qmaCNOTPermutation, qmaControlledNot, qmaBasisPad, copyWitnessCircuit] using h
+    simpa [qmaControlledNot, qmaBasisPad, copyWitnessCircuit] using h
 
 example : qmaAcceptance copyWitnessCircuit copyWitness_wellFormed
     (qmaBasisWitness 1 (fun _ => 0)) = 0 := by simp [copyWitness_basis]

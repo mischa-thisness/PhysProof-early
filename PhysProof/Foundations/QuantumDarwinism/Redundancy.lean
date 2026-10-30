@@ -86,6 +86,7 @@ import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 /- REFERENCES
 PAPER: Zurek 2009

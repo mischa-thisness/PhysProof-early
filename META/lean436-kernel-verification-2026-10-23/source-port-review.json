@@ -1,0 +1,2339 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-10-23T23:55:59.128676+00:00",
+  "reviewer": "Codex kernel verification worker",
+  "root_checkout": "/home/mischa/.codex/worktrees/lean436-upgrade/PhysProof",
+  "base_commit": "dd3145b01284f9eedb8b447060609db2d50f29f5",
+  "observed_head": "4d89209fc0d1ca6ffcdad3ca970c1c00a06edea3",
+  "mathlib_commit": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "source_diff_sha256": "76a3f7af25383448cb418ab480b1d91f533d2690ec5922de73431a2a611387c2",
+  "pending_patch_sha256": "6dcd38f7820c702944c69b07b51e33ef077e1c844eb3b4a07479de415c54665d",
+  "source_files": 53,
+  "pending_files": 17,
+  "files": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/UnitarySphereSection.lean",
+      "old_sha256": "7abbc9e0d5edab640549677d81a19ef8902c9bd56ce71f77d78e3f323daa6c47",
+      "new_sha256": "b9c3960a2313bfc54d68ae689c6951cb537f8a4010f7920425de47cd76e4c2aa",
+      "headers_before": 31,
+      "headers_after": 31,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          10,
+          10
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
+      "old_sha256": "5179a35e3c1b1317a5053ae17e4583b25ad4d5f9c036e078bc39a7ea6ace3450",
+      "new_sha256": "07f0e4d6578dbec8a7536b8685bacfbff5ab7a17c4a2dd72e36e04542038cfae",
+      "headers_before": 28,
+      "headers_after": 28,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
+      "old_sha256": "382cb2897c7b5c65b46b7b106feb6519ffdd0b9062f53b79d2443375be55322a",
+      "new_sha256": "7de03b12c3420de5d7b06d4204c6bef9f588fa5ba737a7f50f8478eecf6f634c",
+      "headers_before": 41,
+      "headers_after": 41,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean",
+      "old_sha256": "d5e3bbd6c0aea41cda3b20885096ff30b383ed1c33cfd1bf488eb8cea9ce1391",
+      "new_sha256": "b3cc82d8b47c3f5fccf88ec313f846394011bef6d1772eb5183879d1d2fc8021",
+      "headers_before": 24,
+      "headers_after": 24,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean",
+      "old_sha256": "1abd5147e606233abd35f6fd1f3fc61d49ae8caf3a825e1b63e749efc6c24af2",
+      "new_sha256": "a51f550ac60af669241936368a4e49bbccd23d0d8d9937f09848fc84e50a657a",
+      "headers_before": 1,
+      "headers_after": 1,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "old_sha256": "3141188fc9ae6e34ff3f6d3ddb47e190bd120964da6fbc9a7b52aacf793f3e6d",
+      "new_sha256": "77dfc8d3465d27156b7bba43090449377f01d279f95ebdeb558df39bc3c28bf3",
+      "headers_before": 25,
+      "headers_after": 25,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          12,
+          12
+        ],
+        "no_sorry_guard": [
+          12,
+          12
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+      "old_sha256": "1148b3a02d1dca4739d697f5bd09a082c66a6bd93b857f2c63dbfa02a3998b11",
+      "new_sha256": "1dd9ae8eefca8e0d17f0240d3989a3f75d823e70e72c1e60a318bcc7936a0f1d",
+      "headers_before": 44,
+      "headers_after": 44,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          11,
+          11
+        ],
+        "no_sorry_guard": [
+          11,
+          11
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+      "old_sha256": "24e4ddb87b8151684fff0a6eaec1d35ffe8913a424f24644f675774dedb0c5ab",
+      "new_sha256": "b493c4b42f92b2ccec2703954e4c5f4ae10da5ff9267513feb7e6b3e405c0b96",
+      "headers_before": 30,
+      "headers_after": 30,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          2,
+          2
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/MargolusLevitinBound.lean",
+      "old_sha256": "9bcdaba17dd4d7306a6c747744aa7868705678323db19c0eede1a852cd45e49d",
+      "new_sha256": "fbc314816085c27dac9d6618efd697aa927814c7312c8b256927fbbd6370d752",
+      "headers_before": 8,
+      "headers_after": 8,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          6,
+          6
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Matrix/DeterminantDerivative.lean",
+      "old_sha256": "0b7d25a959ef5a0ca56721e8602b26c46ac1c7f02e1bedc14d6a33a4366a056a",
+      "new_sha256": "1eda614be6060a5c17084747fe9f2a404f0df00c8900d352edc45c7b49ec93fb",
+      "headers_before": 9,
+      "headers_after": 9,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          8,
+          8
+        ],
+        "no_sorry_guard": [
+          8,
+          8
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+      "old_sha256": "7673968ce4e427ffb50857e7f6446a69edad07d0ce240522f3ab3889a52ef59d",
+      "new_sha256": "d13a6386b0ed5cdef593a7b11450a73187d75196beb2cd60dcb8362fb6896f4f",
+      "headers_before": 9,
+      "headers_after": 9,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          7,
+          7
+        ],
+        "no_sorry_guard": [
+          7,
+          7
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "old_sha256": "bca5d467a9299c9e5b3c3d57e87cd50f06018b004ec1e11659d9c353f20011e4",
+      "new_sha256": "eab019620f4312dcc1465e4ba7598e6d1a355549a820be56be02546baccb8669",
+      "headers_before": 17,
+      "headers_after": 17,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          3,
+          3
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+      "old_sha256": "c41ad1af357e3ad13697524014ae82b507186d3351e3a120a9f2326213966e60",
+      "new_sha256": "8f894bd6cabcb8ddc72700860247c3b4f62ec6d64d37e275cd4d3f1f4c336a9b",
+      "headers_before": 45,
+      "headers_after": 45,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          2,
+          2
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/ModularTheory/TomitaFundamental.lean",
+      "old_sha256": "2fbda5a0ec89f1cd2de4a13adf75aae08e8646c77e97bd3e331b8028c5f7ff3f",
+      "new_sha256": "822cbb6ad9aa294a4446a1bb096e41067c6a4c0a47fc71a7a9a507fe82626758",
+      "headers_before": 17,
+      "headers_after": 17,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/Polynomial/RationalComplexRootBounds.lean",
+      "old_sha256": "7ddfb23cfe02407aae84c9895275ae9c38bd270f4f79eccaaef69f8b7133aa81",
+      "new_sha256": "34c47deb47b1a2ee95cc79f3ae1d1820e2b6e83718e340d011701c3018d28857",
+      "headers_before": 11,
+      "headers_after": 11,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          9,
+          9
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "old_sha256": "6d7fa9fb669d833a4bf84e1094db69fe6f9738ed4cf4aa432abc85c18dcf65e7",
+      "new_sha256": "c946719f3c8b0639deb1b3600d7c245c979f2d02c262f8cb086fe988c653cf27",
+      "headers_before": 7,
+      "headers_after": 7,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          3,
+          3
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+      "old_sha256": "e3a3de1f09a50636de1abfcd57ea848309e02e4e0cd2ad6959afce2410b40b28",
+      "new_sha256": "1b8fa34c4f225876cae9f57d300fb1d2e509a5f6cc181b81ea2fbf6e0633a8de",
+      "headers_before": 23,
+      "headers_after": 23,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          21,
+          21
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "old_sha256": "f6f7dce45d2a0f0bb91269c9d186ee642d37633bb97419daf1ad72a1efe4f259",
+      "new_sha256": "28953f7d8ceedb478dd5dc75505af0afb1502f7bb682d6fd0ee43e84731515a7",
+      "headers_before": 6,
+      "headers_after": 6,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/LossUniqueness.lean",
+      "old_sha256": "4060c1357648333243da0f0ed783f9988f15cb402bc04708dee222bdf75765ec",
+      "new_sha256": "0ad01aac8b5f2a93d8e5dfecdae99d5307337f6ec8ecb9199ad90dc05c4ec2b2",
+      "headers_before": 6,
+      "headers_after": 6,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          4,
+          4
+        ],
+        "no_sorry_guard": [
+          6,
+          6
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+      "old_sha256": "463ab0de6936c722bc13c41eba899dd7e82ea083e253c80d848fefed3f78ebd2",
+      "new_sha256": "03ef90409be791a87314789bf6478373bfe132ba573d66d861482d42a110998f",
+      "headers_before": 51,
+      "headers_after": 51,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          51,
+          51
+        ],
+        "no_sorry_guard": [
+          51,
+          51
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "old_sha256": "b12a55dad9aa2e373ca2c557f0219a6727bf444f5cfc09c35cc76ebf4517120e",
+      "new_sha256": "09f515746ee4df5fcf1e3ddb94ffbfad22d4b463d1eb8e66f2ee2fa91d1222d9",
+      "headers_before": 30,
+      "headers_after": 30,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          8,
+          8
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          1,
+          1
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+      "old_sha256": "d0f1631c8592ed5839e6a8bfdc165e1a1e232e3b1a192587fa305501ce968e6d",
+      "new_sha256": "cc9b22b2448e5a72789886393bdad20b6968e78d3e6cea77615c6cded7854760",
+      "headers_before": 7,
+      "headers_after": 7,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          2,
+          2
+        ],
+        "axiom": [
+          2,
+          2
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          3,
+          3
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "old_sha256": "e22ecec8aaeab2491d619c0c1cb619eabaf42dc025e09159d89cdd11dbb1c2fb",
+      "new_sha256": "76d05cb24debfacbcf81922cd11686205f8e9175f80c6a1a38163c04a80bdd7e",
+      "headers_before": 4,
+      "headers_after": 4,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          1,
+          1
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          1,
+          1
+        ],
+        "no_sorry_guard": [
+          2,
+          2
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
+      "old_sha256": "3ade305f49f557c1b283f86c4e7a6e598d2fe4bb48b9f07f62314a3b03655ea0",
+      "new_sha256": "44665da8e796f6bd60b9cfddc0ab7b89997dc77f6a47ee334cec76c80afe3802",
+      "headers_before": 12,
+      "headers_after": 12,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          2,
+          2
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          2,
+          2
+        ],
+        "no_sorry_guard": [
+          4,
+          4
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/FilterPrecision.lean",
+      "old_sha256": "fcd061dbba93289356cf057ec9b47161003da8c18a514fcce4ea39d5a698ffd9",
+      "new_sha256": "05eaa3abfc892e153de2fa2b6b7741e2dce7dfad2a93cc76264459c51a0265d0",
+      "headers_before": 28,
+      "headers_after": 28,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          28,
+          28
+        ],
+        "no_sorry_guard": [
+          28,
+          28
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+      "old_sha256": "c1ad6cb0a418d3d9e59af99d4db026217c2b8b7fef97519dd98bfe53bcce777e",
+      "new_sha256": "e8b3390e20e36a0ea1da0725e2f249cf516ec525da62d1cd0c849139540222a4",
+      "headers_before": 28,
+      "headers_after": 28,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          28,
+          28
+        ],
+        "no_sorry_guard": [
+          28,
+          28
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/LivingNetwork.lean",
+      "old_sha256": "82b532dc1548044bf4de8be6140e2c88cfe155989c64c13a0bdad51a43f3783b",
+      "new_sha256": "eb5810e8aac47f67247b298deed270fca9412a5628fef9b458df5ef37e5f510f",
+      "headers_before": 9,
+      "headers_after": 9,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          9,
+          9
+        ],
+        "no_sorry_guard": [
+          9,
+          9
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
+      "old_sha256": "9b511360213416fe622e8204d8389f587f1f5993cbd718732e09a63ad5672a68",
+      "new_sha256": "a5f0903714ec2778cdac1910c12f5aac0f19173cc131a4f0619801b2d4138cfa",
+      "headers_before": 48,
+      "headers_after": 48,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          48,
+          48
+        ],
+        "no_sorry_guard": [
+          48,
+          48
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/TrianglePattern.lean",
+      "old_sha256": "27bedbbdc3cea3f2464c44a9336ea03030c930cc61c7f490c69be391186f362c",
+      "new_sha256": "b12afb3f610854c51f5a3715f1abe0abade0b31efd18238236d3d742b8776949",
+      "headers_before": 9,
+      "headers_after": 9,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+      "old_sha256": "d7c25c196bc1d92a3aa5b478a8bc36f17cc540cc1a2312f55ff759f2f74708d2",
+      "new_sha256": "0024faacbbfca814398628ab8b5c6dbf58a8b7472f22e164909d294606a450a2",
+      "headers_before": 34,
+      "headers_after": 34,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          6,
+          6
+        ],
+        "no_sorry_guard": [
+          26,
+          26
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+      "old_sha256": "f23e8162b1fff57bf520e66b329e3e232f509ff0c8407b50b86e6ff834c35ddd",
+      "new_sha256": "d56fa193a00cdbd83bde7b416f9de8f09b06f4868493278be269c0449590ca47",
+      "headers_before": 10,
+      "headers_after": 10,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          4,
+          4
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Mathlib/SchurHadamard.lean",
+      "old_sha256": "abaac661bf08cce42917b34f34909525d015c8c1e2d4270f7b2cbcc2bfa14fa1",
+      "new_sha256": "7be0253873cb9c19c1f4a24e9638520353f30d8fcaabfeb4f44165753d409e30",
+      "headers_before": 7,
+      "headers_after": 2,
+      "headers_equal": false,
+      "removed_or_changed": [
+        [
+          "map_diagonal_star",
+          "theorem map_diagonal_star (d : n \u2192 \u03b1) : (diagonal d).map (star : \u03b1 \u2192 \u03b1) = diagonal (star d)"
+        ],
+        [
+          "IsHermitian.hadamard",
+          "theorem IsHermitian.hadamard [CommMonoid \u03b1] [StarMul \u03b1] {A B : Matrix n n \u03b1} (hA : A.IsHermitian) (hB : B.IsHermitian) : (A \u2299 B).IsHermitian"
+        ],
+        [
+          "subtype_mem_eq_attach",
+          "theorem subtype_mem_eq_attach (s : Finset \u03b1) [DecidablePred (\u00b7 \u2208 s)] : s.subtype (\u00b7 \u2208 s) = s.attach"
+        ],
+        [
+          "PosSemidef.hadamard",
+          "theorem PosSemidef.hadamard {A B : Matrix \u03b9 \u03b9 \ud835\udd5c} (hA : A.PosSemidef) (hB : B.PosSemidef) : (A \u2299 B).PosSemidef"
+        ],
+        [
+          "PosDef.hadamard",
+          "theorem PosDef.hadamard {A B : Matrix \u03b9 \u03b9 \ud835\udd5c} (hA : A.PosDef) (hB : B.PosDef) : (A \u2299 B).PosDef"
+        ]
+      ],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Classical/Lagrangian.lean",
+      "old_sha256": "afb6b7430ce8b6919e8415e155e17a24f3b23c084a63ccac0b0f04e35e07002c",
+      "new_sha256": "4fc3697475749c5a46d340a44e209c47809f7e81cb85d90075b05e62e533d0bd",
+      "headers_before": 5,
+      "headers_after": 5,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          5,
+          5
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "old_sha256": "900f2a6187637aaa835ab9e154fc0c3db23871046c517a9ec965ce69ec4a2ef1",
+      "new_sha256": "00c72160d8cc9c4cae817d81ca4ca0d93a2eb3495ba00f16577cb6e2c445b56d",
+      "headers_before": 8,
+      "headers_after": 8,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          2,
+          2
+        ],
+        "no_sorry_guard": [
+          7,
+          7
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
+      "old_sha256": "ee0e2aadf2693349d0b9413a1e3a8f81d1683cccee65b311427dd07af60dd881",
+      "new_sha256": "c3f4ff665d6796747c9055132d826cd95c097d7cd03bf975374d522548930e62",
+      "headers_before": 26,
+      "headers_after": 26,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          13,
+          13
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
+      "old_sha256": "023929ca60fc1985a7a868486be71f0c0c4634dba037fd10ad236554613cb284",
+      "new_sha256": "6930842501bceb1c2eb8397d4dcf66d9eced61db28f72ddf56ccda64689406e8",
+      "headers_before": 17,
+      "headers_after": 17,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          13,
+          13
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "old_sha256": "9cf7fbf170407403bc70c76f775f1d1612a2f23a1e61c00b165b3724defa610f",
+      "new_sha256": "86fe6fda5c15d8525b4b18e7bae34d6f151199591319192ab33b6e7258f3a439",
+      "headers_before": 56,
+      "headers_after": 56,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          10,
+          10
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "old_sha256": "2cd4a66321e5f2b1fce81ee40920bd58ea12206e7f68ff83837736a833ae81b0",
+      "new_sha256": "8633f3d0939d38ef6d3b2b1ba427fe107f0ee90ed619e36f075f8fde5ae8523f",
+      "headers_before": 173,
+      "headers_after": 173,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          184,
+          184
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonGibbsMeasure.lean",
+      "old_sha256": "5a76f92b26e039fc2627bab046d4ee87c79082930167778dbc048b8cb15016a2",
+      "new_sha256": "f0179f440d35ebf7a045bbc1599b65235f7b16ecf1802dcc673b2ebe3c6fb832",
+      "headers_before": 10,
+      "headers_after": 10,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          6,
+          6
+        ],
+        "no_sorry_guard": [
+          6,
+          6
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionKernel.lean",
+      "old_sha256": "dc06de463cea4c985bfe3d47fe29bbaa757885d07329bb7db2db609000173ee5",
+      "new_sha256": "59cd4ff41ed9c8100afb7a1f03ee1da65f540d98a309aee9518c88bcc2a8ef71",
+      "headers_before": 4,
+      "headers_after": 4,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          4,
+          4
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/BranchingStateCuts.lean",
+      "old_sha256": "8b20306ce5dfdd34d77ceabd2945265530e2e4cce4f14eb31d949cf9d70953bf",
+      "new_sha256": "1f44ebc923fb0e1ead7148c415f1e07ed943f445232c05da101acbdc7a6c3844",
+      "headers_before": 15,
+      "headers_after": 15,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          11,
+          11
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "old_sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+      "new_sha256": "c309a6e6de822062deaca3e244faae7ab8f0925a79a5a78425c2c364f10a29d9",
+      "headers_before": 11,
+      "headers_after": 11,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          3,
+          3
+        ],
+        "no_sorry_guard": [
+          1,
+          1
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "old_sha256": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
+      "new_sha256": "3d7e348d0847e8d83801b5cfeb4314c6f0bc2aa61fc810ce837b55257102eec7",
+      "headers_before": 7,
+      "headers_after": 7,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          5,
+          5
+        ],
+        "no_sorry_guard": [
+          6,
+          6
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "old_sha256": "5af927a4d939d3ec71cfc67bf249d520bf5a937c78fd0e9fd51773d170cb9edc",
+      "new_sha256": "d4b5018e5e9408f9f6b622b7bb47cd3028b0eea124df368a5669ff1bd642b0ea",
+      "headers_before": 47,
+      "headers_after": 47,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          32,
+          32
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+      "old_sha256": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
+      "new_sha256": "39cd670963a53c9798402ddfe3a63d15c70419cf91317de8330565dd38b3341c",
+      "headers_before": 14,
+      "headers_after": 14,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          6,
+          6
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/MargolusLevitinFinite.lean",
+      "old_sha256": "c1fffe78f34b58c6e7f7a2c4f1a8ba0507159b66759ce1eaa004ad75159b9c4f",
+      "new_sha256": "153f0eea3a6647d97ebd74164330347db34ff68c68b8b8a67d78514705be5220",
+      "headers_before": 11,
+      "headers_after": 11,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          8,
+          8
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
+      "old_sha256": "9246f468a45c40d69344187a7dc44812ed1bc25c1b75b0306c937a8b237b3935",
+      "new_sha256": "d591bc4cfb8aaa431f37a0e050f0cd5d8c1ddc7d8083afede515cd842f77d8a1",
+      "headers_before": 26,
+      "headers_after": 26,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          19,
+          19
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/SemiclassicalPhotonCounting.lean",
+      "old_sha256": "7ba6b3a805ec048ce461cda82a585ae91bb292646572bcbf01e7e1cca65514bb",
+      "new_sha256": "766cb082c2680ad659f38b319ee37e81dd95884990c5c000cfce36c3a956670e",
+      "headers_before": 27,
+      "headers_after": 27,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          7,
+          7
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Targets/GridAreaLaw.lean",
+      "old_sha256": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+      "new_sha256": "2ab5de3e735e390185a159fd5b69c52a1541c9f095eafaecc764e0bcaf8b778f",
+      "headers_before": 2,
+      "headers_after": 2,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          1,
+          1
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          1,
+          1
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Topology/PresentationVanKampen.lean",
+      "old_sha256": "4ea6f1279e6574580862e491ec6b9e1857c5c7f43787ecba6f26abd44630fc74",
+      "new_sha256": "a1d32832e0331c76f14a65edb15ecfd3c456a976230b235f3c0a2b5109fe0a13",
+      "headers_before": 25,
+      "headers_after": 25,
+      "headers_equal": false,
+      "removed_or_changed": [
+        [
+          "fundamentalGroup_mul_def",
+          "theorem fundamentalGroup_mul_def (b : X) (p q : FundamentalGroup X b) : p * q = q.trans p"
+        ],
+        [
+          "basedPathClass_loop",
+          "theorem basedPathClass_loop (b : X) (s : \u2200 a : X, Path b a) (hs : (s b).Homotopic (Path.refl b)) (p : Path b b) : basedPathClass b s p = Path.Homotopic.Quotient.mk p"
+        ]
+      ],
+      "added_or_changed": [
+        [
+          "fundamentalGroup_mul_def",
+          "theorem fundamentalGroup_mul_def (b : X) (p q : FundamentalGroup X b) : p * q = FundamentalGroup.fromPath (q.toPath.trans p.toPath)"
+        ],
+        [
+          "basedPathClass_loop",
+          "theorem basedPathClass_loop (b : X) (s : \u2200 a : X, Path b a) (hs : (s b).Homotopic (Path.refl b)) (p : Path b b) : basedPathClass b s p = FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)"
+        ]
+      ],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          0,
+          0
+        ],
+        "no_sorry_guard": [
+          0,
+          0
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/HiddenZero.lean",
+      "old_sha256": "bb10280c6e37b37a764ad8c8e5b09303e574144aa321c3fa7bab10604049ba84",
+      "new_sha256": "62c9716c9d8aa103128480140b970aaaab062b6b29e0a1a55dc6dde275843029",
+      "headers_before": 39,
+      "headers_after": 39,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          39,
+          39
+        ],
+        "no_sorry_guard": [
+          39,
+          39
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalClaude/SLLOD.lean",
+      "old_sha256": "38b800afb97dd86fb731d579589eb42ff931553894dd5a5e4c01ce7393836848",
+      "new_sha256": "a6150cf7935ba3247550f97063284f44e9c38308bf6ae0c6b205cdd5ab1f72a1",
+      "headers_before": 36,
+      "headers_after": 36,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          36,
+          36
+        ],
+        "no_sorry_guard": [
+          36,
+          36
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
+      "old_sha256": "4a4033c67d0427c85d73a40dc6e1a1aafd932cd879bde70150f2da609599b05c",
+      "new_sha256": "8fd8961ccd606a7a10ced4e00b1192306b0e5ad790347fa54c6877086c46c882",
+      "headers_before": 59,
+      "headers_after": 59,
+      "headers_equal": true,
+      "removed_or_changed": [],
+      "added_or_changed": [],
+      "tokens": {
+        "sorry": [
+          0,
+          0
+        ],
+        "axiom": [
+          0,
+          0
+        ],
+        "native_decide": [
+          0,
+          0
+        ],
+        "unsafe": [
+          0,
+          0
+        ],
+        "pure_kernel_guard": [
+          59,
+          59
+        ],
+        "no_sorry_guard": [
+          59,
+          59
+        ],
+        "backward_option": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "findings": [
+    "Original pending LiveV hunk puts local set_option between declaration docstring and inductive; parser-source review recommends moving option above docstring.",
+    "SchurHadamard preserves original two helper statements in a new namespace; five other declarations supplied by pinned upstream.",
+    "PresentationVanKampen representation changes preserve loop quotient and multiplication order through End wrapper."
+  ],
+  "limitations": [
+    "Read-only source review, no compilation or kernel replay.",
+    "Named headers and token counts are lexical evidence, not equivalence of all imported definitions.",
+    "Pending patch handled separately; files need final compilation after application."
+  ],
+  "pending_file_comparisons": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySphereCharts.lean",
+      "before_sha256": "c6330f0f8e821e05ba8fe7126e0cf9d0ece30933dd196fe2fa55306663e0e3ea",
+      "after_in_memory_sha256": "c29868b05dcaa87d8719b2c8d4329bc2a6dddb3bc19f6712e7e383598a057b92",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 4,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Topology/SphereCover.lean",
+      "before_sha256": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "after_in_memory_sha256": "95c6380f1e99bae12a46f4584d79e752d611b4fbb3578827af8d315bad3d5809",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 8,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "before_sha256": "ffce8f2422325c825ea673eda07584383d786f5bfcc7974120f37e185156e188",
+      "after_in_memory_sha256": "0945144e1d349b596d7ce9838e33161c3f6b71fa025bd24aa03451da288ca5b3",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 202,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "before_sha256": "e3bc2a36d13c62e23f2125c30ea197caf21cc7e790095f426d57356c523e16d8",
+      "after_in_memory_sha256": "6852bfea2c0e166e549232697d77b33aa1c62284fe14d893012b3345c7e9e06f",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 80,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+      "before_sha256": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+      "after_in_memory_sha256": "46cf8325e2858118677406281fee072708bc7d8e73c804c97da84f06baf553d4",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 20,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
+      "before_sha256": "9ea36b22f4dde05559cf2b06c8b3b28509777302a528580037e5c9691f8186b1",
+      "after_in_memory_sha256": "feecad9282a924b994ef4fcfe3587d6fdd78dfc0e2fb8a90dd8d5a64fc08c23e",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 15,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PhotonCountingBackground.lean",
+      "before_sha256": "72b86d02465886bf103429f00d5c54d062797bf580df1686992bb92feffab00c",
+      "after_in_memory_sha256": "03a64e79de37f374deff8ab058431ac0d59f81da73dde16ed70de958c2a4e653",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 33,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+      "before_sha256": "4b711ec729602c6bfe7fe17db4d6faf4568763f26e3225c025ae88fc4373fad3",
+      "after_in_memory_sha256": "b93c06a55fb51e8307fd6af94c9f2a640741717d9a53324c5d324109c69e0efc",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 20,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/UnboundedOperator/PhaseMultiplicationOnL2.lean",
+      "before_sha256": "420a67923fd324b7d9d84cd10d9f7c4b91b5bf7e386a2b97b835e70b2332065c",
+      "after_in_memory_sha256": "7309dfe4199512ce738eee7bfd4cc4574b5c234b5d831b0073f802a359de8b75",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 19,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "before_sha256": "25725280fdd19aae79bf663e75ae5eaba48cca06bd8bfb3648b397a1d3604802",
+      "after_in_memory_sha256": "f72d28579432809577a66e1d9be344c542ba3a23afecb76eef88d5e0481bd6a7",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 35,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/FiniteMetrologyEstimator.lean",
+      "before_sha256": "64f4b43e615657862a4b0246f37f13dd3b080c4b48b3ce7e34bc7848b3cd44c4",
+      "after_in_memory_sha256": "85a347e6e07cc437b3b35a90f3d5756119feda32a61235b0fdfe80b9e91756df",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 13,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/Hermitian/ComplexJacobiCount.lean",
+      "before_sha256": "05e066ba72ae7eac2b2d9c26aceccb1fe070f58f38ee68e8917b0ccacf257477",
+      "after_in_memory_sha256": "03b5ffd84e3dc3ea000ef7d169752be8ea2bc926a046fb41e11cca6f9f8c3d82",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 20,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean",
+      "before_sha256": "f03e84b67ca3e7d373e9801f7a09904662ef48e90c12262acba80d3200749301",
+      "after_in_memory_sha256": "f7d177ed23d9088e9afb6ab8b654b7ab1cf32ba86911a1702dfc59de8e7c3db8",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 2,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Analysis/Hermitian/TensorDifference.lean",
+      "before_sha256": "5b7a68ecb7ce8e51eb6e7e461338ea768405027f775067beaab03e2e8452c80b",
+      "after_in_memory_sha256": "5df474bd95a895e61e4c88d99441c5415f6bfb7dbbbe13ae562fef6054db1089",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 18,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/PlaquetteExpectation.lean",
+      "before_sha256": "49c029792f996b48049dc5d197a4a6e98be801af535dbd240ceeded2b92aa255",
+      "after_in_memory_sha256": "9a978bd507848e96e66f499a4db1e4a940553e2e7ee853bd674146ca0b92da5c",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 8,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+      "before_sha256": "5912eb31d461b420242fb62e90c8576a587dd69a67fad25a3853738a99531719",
+      "after_in_memory_sha256": "8899595abd7eacebe256a4ad42da9ecdea616c01033064772dd4ad6a161d1f44",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 22,
+      "backward_options_before": 0,
+      "backward_options_after": 0
+    },
+    {
+      "path": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+      "before_sha256": "9c7b6e272eea9965cdc36f83406663bde28cc09610d7bf282b059cc2816b02cf",
+      "after_in_memory_sha256": "d379382902fb4e8230998f60ac4f34ab07a50b67f67962e6ff4f778ca2f4b148",
+      "named_proof_headers_equal": true,
+      "named_proof_headers_count": 23,
+      "backward_options_before": 0,
+      "backward_options_after": 1
+    }
+  ]
+}

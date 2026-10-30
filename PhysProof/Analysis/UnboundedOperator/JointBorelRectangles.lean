@@ -47,12 +47,17 @@ theorem commuting_constant (E : BorelPVM H) : Commuting (fun _ : ι => E) := by
   rw [← E.proj_inter, ← E.proj_inter]
   exact congrArg OrthogonalProjection.toClm (E.proj_congr (Set.inter_comm S T) _ _)
 
+private theorem rectangle_pairwise (E : ι → BorelPVM H) (hE : Commuting E)
+    (s : Finset ι) (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
+    (↑s : Set ι).Pairwise (Commute on fun i => ((E i).proj (S i) (hS i)).toClm) :=
+  fun i _ j _ _ => hE i j _ _ _ _
+
 /-- The operator assigned to a rectangle, restricting the coordinates in `s`.
 The finite noncommutative product is independent of enumeration. -/
 def rectangleOp (E : ι → BorelPVM H) (hE : Commuting E) (s : Finset ι)
     (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) : H →L[ℂ] H :=
   s.noncommProd (fun i => ((E i).proj (S i) (hS i)).toClm)
-    (fun i _ j _ _ => hE i j _ _ _ _)
+    (rectangle_pairwise E hE s S hS)
 
 @[simp] theorem rectangleOp_empty (E : ι → BorelPVM H) (hE : Commuting E)
     (S : ι → Set ℝ) (hS : ∀ i, MeasurableSet (S i)) :
@@ -206,10 +211,9 @@ theorem rectangleOp_iUnion_coordinate [DecidableEq ι] (E : ι → BorelPVM H)
     (rectangleOp_update E hE s i hi S hS (T k) (hT k))
   have hlim := congrArg (fun L : H →L[ℂ] H => L x)
     (rectangleOp_update E hE s i hi S hS (⋃ k, T k) (MeasurableSet.iUnion hT))
-  dsimp only at hterm hlim
   rw [hlim]
   convert (E i).proj_iUnion_disjoint T hT hdis
-    (rectangleOp E hE (s.erase i) S hS x) using 1
+    (rectangleOp E hE (s.erase i) S hS x) using 1 <;> try rfl
   funext n
   apply Finset.sum_congr rfl
   intro k _
@@ -339,7 +343,8 @@ theorem mixed_rectangle_zero :
   simp only [rectangleOp, Finset.univ_fin2, Finset.noncommProd_insert_of_notMem,
     Finset.mem_singleton, Fin.zero_eq_one_iff, Nat.reduceEqDiff, not_false_eq_true,
     Finset.noncommProd_singleton]
-  change (twoLevel.proj {0} _).toClm.comp (twoLevel.proj {1} _).toClm = 0
+  change (twoLevel.proj {0} (MeasurableSet.singleton 0)).toClm.comp
+    (twoLevel.proj {1} (MeasurableSet.singleton 1)).toClm = 0
   rw [← twoLevel.proj_inter]
   have h : ({0} : Set ℝ) ∩ {1} = ∅ := by ext x; simp
   rw [twoLevel.proj_congr h _ MeasurableSet.empty, twoLevel.proj_empty]

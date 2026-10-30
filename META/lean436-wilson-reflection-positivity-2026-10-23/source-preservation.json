@@ -1,0 +1,36 @@
+{
+  "base": "ad49c0e6797f827e5cde13965a2617496838b796",
+  "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPositivity.lean",
+  "source_sha256": "75f51bdf809aa0250d68ff8a1e705d6f5bf2f6077986e06cdfab56eec176355b",
+  "exact_whole_file_transform_verified": true,
+  "declaration_headers_preserved": 53,
+  "non_theorem_declaration_segments": 19,
+  "changed_non_theorem_segments": [
+    "orientEquiv"
+  ],
+  "unchanged_non_theorem_segments": 18,
+  "guards_preserved": 53,
+  "options_preserved": [
+    "set_option autoImplicit false",
+    "set_option maxRecDepth 10000 in"
+  ],
+  "trust_tokens_baseline_and_final": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0
+  },
+  "manual_review": [
+    "Two calls use the renamed continuous_finsetSum; boundary/positive action data unchanged.",
+    "orientEquiv changes only proposition-valued measurable_toFun/measurable_invFun proof fields. Its toFun, invFun, inverse proofs, orient function and all underlying measurable/configuration spaces remain byte-identical. Explicit change presents the same identity function to measurable_id.",
+    "measurePreserving_splitConfig similarly presents the existing identity map explicitly before using the same MeasurePreserving.id theorem. Product Haar laws and orientation map unchanged.",
+    "scalar_reflection_positive unfolds existing glue and proof-local \u03bc and \u03b7 when matching hpos. The positivity argument, coupling quantifier over all real \u03b2, bounded measurability hypothesis and closed-half support assumption remain unchanged.",
+    "integrable_reflected_pairing unfolds pointwise multiplication and composition before the original absolute-value estimate. The integral, normalized Gibbs law, bound and measurability assumptions remain unchanged.",
+    "No added admissions, axioms, options, noncomputable annotations, imports or weakened guards. All original authored scope prose and examples are byte-identical."
+  ],
+  "limitations": [
+    "Named source census and exact edit reconstruction supplement manual review; Lean target build is recorded separately.",
+    "No full-project build or independent kernel replay claimed."
+  ]
+}

@@ -576,7 +576,7 @@ private lemma toEuclideanLin_apply_eigenvectorBasis {A : Matrix n n ℂ}
     (hA : A.IsHermitian) (j : n) :
     Matrix.toEuclideanLin A (hA.eigenvectorBasis j)
       = (hA.eigenvalues j : ℂ) • hA.eigenvectorBasis j := by
-  rw [Matrix.toEuclideanLin_apply, hA.mulVec_eigenvectorBasis j,
+  rw [Matrix.toLpLin_apply, hA.mulVec_eigenvectorBasis j,
     WithLp.toLp_smul, WithLp.toLp_ofLp]
   ext i
   exact Complex.real_smul.symm

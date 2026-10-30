@@ -92,7 +92,7 @@ lemma vectorState_star_mul (xi : H) (a : H →L[ℂ] H) :
 omit [CompleteSpace H] in
 lemma re_vectorState_mono (xi : H) {a b : H →L[ℂ] H} (hab : a ≤ b) :
     (vectorStateLM xi a).re ≤ (vectorStateLM xi b).re := by
-  have hp := ((ContinuousLinearMap.le_def a b).mp hab).re_inner_nonneg_right xi
+  have hp := (ContinuousLinearMap.le_def.mp hab).re_inner_nonneg_right xi
   change 0 ≤ (inner ℂ xi ((b - a) xi)).re at hp
   change (inner ℂ xi (a xi)).re ≤ (inner ℂ xi (b xi)).re
   simpa only [ContinuousLinearMap.sub_apply, inner_sub_right, Complex.sub_re, sub_nonneg] using hp

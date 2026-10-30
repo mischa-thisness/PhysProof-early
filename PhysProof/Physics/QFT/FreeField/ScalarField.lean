@@ -495,7 +495,9 @@ theorem massShellEmbed_contDiff (m : ℝ) (hm : 0 < m) :
   apply contDiff_pi.mpr
   intro i; fin_cases i
   · exact onShellEnergy_contDiff m hm
-  all_goals exact (contDiff_apply ℝ ℝ _).comp (EuclideanSpace.equiv (Fin 3) ℝ).contDiff
+  all_goals
+    exact (contDiff_apply ℝ (fun _ : Fin 3 => ℝ) _).comp
+      (EuclideanSpace.equiv (Fin 3) ℝ).contDiff
 
 /-- Embed a real-valued Schwartz function into a complex-valued Schwartz function
     via Complex.ofReal. This is needed because the Fourier transform produces
@@ -1039,8 +1041,9 @@ theorem massShellRestriction_spatialTranslation_weakMixing (m : ℝ) (hm : 0 < m
           MeasureTheory.Lp ℂ 2 (massShellMeasure m hm)) =
         UnboundedOperator.phaseL2 (fun p => 2 * Real.pi *
           inner ℝ p (EuclideanSpace.single i 1)) (by fun_prop) t v := by
-    simpa only [massShellCoordinateFrequency_spatial] using
-      massShellRestriction_coordinateTranslation_eq_phaseL2 m hm i.succ t g
+    have hphase := massShellRestriction_coordinateTranslation_eq_phaseL2 m hm i.succ t g
+    simp only [massShellCoordinateFrequency_spatial] at hphase
+    exact hphase
   change Filter.Tendsto (fun t : ℝ => inner ℂ u
     (massShellRestriction m hm
       (poincareActTestFn ((Pi.single i.succ t : MinkowskiSpace), (1 : SL2C)) g) :
@@ -1374,8 +1377,10 @@ private noncomputable def scalarOneParticlePoincare (m : ℝ) (hm : 0 < m)
       (scalarPoincareFrequency_measurable m hm g) 1
         (MeasureTheory.Lp.compMeasurePreserving (scalarPoincareShellMap m g)
           (scalarPoincareShellMap_measurePreserving m hm g) f)‖ = ‖f‖
-    rw [UnboundedOperator.phaseL2_norm, MeasureTheory.Lp.norm_compMeasurePreserving]
-    rfl
+    rw [UnboundedOperator.phaseL2_norm]
+    exact MeasureTheory.Lp.norm_compMeasurePreserving
+      (f : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
+      (scalarPoincareShellMap_measurePreserving m hm g)
 
 /-- Exact scalar restriction formula for every Poincaré transformation. The
     Fourier identity and Lorentz geometry are independent of any Fock assumption. -/
@@ -1536,18 +1541,18 @@ private lemma creation_smul_full {h : Type*} [NormedAddCommGroup h] [InnerProduc
         | 0 => (0 : BosonNParticleSpace h 0)
         | k + 1 => BoseFockSpace.creationH h g k (Ψ.1 k)) 2 := by
       rw [hcomp]; exact memℓp_two_smul_iff hc
-    simp only [BoseFockSpace.creation]
-    split
-    · rename_i h1
-      split
-      · rename_i h2
-        apply Subtype.ext; funext n
-        exact congrFun hcomp n
-      · rename_i h2; exact absurd (hiff.mp h1) h2
-    · rename_i h1
-      split
-      · rename_i h2; exact absurd (hiff.mpr h2) h1
-      · rw [smul_zero]
+    by_cases h2 : Memℓp (fun n : ℕ => match n with
+        | 0 => (0 : BosonNParticleSpace h 0)
+        | k + 1 => BoseFockSpace.creationH h g k (Ψ.1 k)) 2
+    · have hleft : BoseFockSpace.creation h g (c • Ψ) = ⟨_, hiff.mpr h2⟩ :=
+        dif_pos (hiff.mpr h2)
+      have hright : BoseFockSpace.creation h g Ψ = ⟨_, h2⟩ := dif_pos h2
+      rw [hleft, hright]
+      apply Subtype.ext
+      exact hcomp
+    · have hleft : BoseFockSpace.creation h g (c • Ψ) = 0 := dif_neg (mt hiff.mp h2)
+      have hright : BoseFockSpace.creation h g Ψ = 0 := dif_neg h2
+      rw [hleft, hright, smul_zero]
 
 /-- **Annihilation is homogeneous on the whole Fock space** (s904). Same
     mechanism as `creation_smul_full`, with `annihilation_zero` for `c = 0`. -/
@@ -1565,18 +1570,17 @@ private lemma annihilation_smul_full {h : Type*} [NormedAddCommGroup h] [InnerPr
     have hiff : Memℓp (fun n : ℕ => BoseFockSpace.annihilationH h g n ((c • Ψ).1 (n + 1))) 2 ↔
         Memℓp (fun n : ℕ => BoseFockSpace.annihilationH h g n (Ψ.1 (n + 1))) 2 := by
       rw [hcomp]; exact memℓp_two_smul_iff hc
-    simp only [BoseFockSpace.annihilation]
-    split
-    · rename_i h1
-      split
-      · rename_i h2
-        apply Subtype.ext; funext n
-        exact congrFun hcomp n
-      · rename_i h2; exact absurd (hiff.mp h1) h2
-    · rename_i h1
-      split
-      · rename_i h2; exact absurd (hiff.mpr h2) h1
-      · rw [smul_zero]
+    by_cases h2 : Memℓp
+        (fun n : ℕ => BoseFockSpace.annihilationH h g n (Ψ.1 (n + 1))) 2
+    · have hleft : BoseFockSpace.annihilation h g (c • Ψ) = ⟨_, hiff.mpr h2⟩ :=
+        dif_pos (hiff.mpr h2)
+      have hright : BoseFockSpace.annihilation h g Ψ = ⟨_, h2⟩ := dif_pos h2
+      rw [hleft, hright]
+      apply Subtype.ext
+      exact hcomp
+    · have hleft : BoseFockSpace.annihilation h g (c • Ψ) = 0 := dif_neg (mt hiff.mp h2)
+      have hright : BoseFockSpace.annihilation h g Ψ = 0 := dif_neg h2
+      rw [hleft, hright, smul_zero]
 
 /-- The Segal field is homogeneous on the whole Fock space (s904):
     `φ(f)(c • Ψ) = c • φ(f) Ψ`. Composition of the two full-domain lemmas. -/
@@ -1670,7 +1674,8 @@ private theorem freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
       (BoseFockSpace.secondQuantization (OneParticleSpace m hm)
         (scalarOneParticlePoincare m hm g) x))
     (scalarOneParticlePoincare_restriction m hm g f))
-  simpa only [Fintype.sum_unique, one_smul] using hh
+  simp only [Fintype.sum_unique, one_smul]
+  exact hh
 
 assert_pure_kernel freeScalarField_covariance_axiom
 #print axioms freeScalarField_poincareRep_axiom
@@ -1736,7 +1741,9 @@ private theorem freeScalarField_poincareRep_unitary_axiom (m : ℝ) (hm : 0 < m)
       (hz : z ∈ BoseFockSpace.finiteParticle (OneParticleSpace m hm)) :
       U a (BoseFockSpace.segalField (R f) z) =
         BoseFockSpace.segalField (R (poincareActTestFn a f)) (U a z) := by
-    simpa using freeScalarField_covariance_axiom m hm a () f z hz
+    have hcov := freeScalarField_covariance_axiom m hm a () f z hz
+    simp only [Fintype.sum_unique, one_smul] at hcov
+    exact hcov
   let T := BoseFockSpace.oneParticleIsometryOfCovariance (OneParticleSpace m hm)
     R hR (U g) (U g⁻¹) (poincareActTestFn g) (poincareActTestFn g⁻¹)
     (poincareActTestFn_inv_act g)
@@ -1861,8 +1868,8 @@ private theorem freeScalarField_poincareRep_one_axiom (m : ℝ) (hm : 0 < m) :
     apply sub_eq_zero.mp
     apply (inner_self_eq_zero (𝕜 := ℂ)).mp
     have h := freeScalarField_poincareRep_unitary_axiom m hm 1 (x - y) (x - y)
-    rw [map_sub, hxy, sub_self, inner_zero_left] at h
-    exact h.symm
+    rw [map_sub, hxy, sub_self] at h
+    exact h.symm.trans (inner_zero_left (𝕜 := ℂ) (0 : ScalarFockSpace m hm))
   ext x
   apply hinj
   have h := congrArg (fun T : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm => T x)
@@ -1944,7 +1951,9 @@ private theorem freeScalarField_vacuum_unique_axiom (m : ℝ) (hm : 0 < m) :
       (hz : z ∈ BoseFockSpace.finiteParticle (OneParticleSpace m hm)) :
       U a (BoseFockSpace.segalField (R f) z) =
         BoseFockSpace.segalField (R (poincareActTestFn a f)) (U a z) := by
-    simpa using freeScalarField_covariance_axiom m hm a () f z hz
+    have hcov := freeScalarField_covariance_axiom m hm a () f z hz
+    simp only [Fintype.sum_unique, one_smul] at hcov
+    exact hcov
   let T (g : PoincareCover) := BoseFockSpace.oneParticleIsometryOfCovariance
     (OneParticleSpace m hm) R hR (U g) (U g⁻¹)
     (poincareActTestFn g) (poincareActTestFn g⁻¹) (poincareActTestFn_inv_act g)
@@ -2000,7 +2009,9 @@ private theorem freeScalarField_coordinateTranslation_continuous (m : ℝ) (hm :
       (hz : z ∈ BoseFockSpace.finiteParticle (OneParticleSpace m hm)) :
       U a (BoseFockSpace.segalField (R f) z) =
         BoseFockSpace.segalField (R (poincareActTestFn a f)) (U a z) := by
-    simpa using freeScalarField_covariance_axiom m hm a () f z hz
+    have hcov := freeScalarField_covariance_axiom m hm a () f z hz
+    simp only [Fintype.sum_unique, one_smul] at hcov
+    exact hcov
   let T (g : PoincareCover) := BoseFockSpace.oneParticleIsometryOfCovariance
     (OneParticleSpace m hm) R hR (U g) (U g⁻¹)
     (poincareActTestFn g) (poincareActTestFn g⁻¹) (poincareActTestFn_inv_act g)
@@ -2169,8 +2180,9 @@ private theorem scalarOneParticle_coordinateTranslation_isometry (m : ℝ) (hm :
   change scalarOneParticlePoincare m hm (scalarCoordinateTranslation i t) x =
     UnboundedOperator.phaseL2 (ScalarJointSpectralConstruction.frequency m i)
       (ScalarJointSpectralConstruction.measurable_frequency m i) t x
-  simpa only [scalarJoint_frequency_eq m hm i] using
-    DFunLike.congr_fun (scalarOneParticle_coordinateTranslation_phase m hm i t) x
+  have hphase := DFunLike.congr_fun (scalarOneParticle_coordinateTranslation_phase m hm i t) x
+  simp only [← scalarJoint_frequency_eq m hm i] at hphase
+  exact hphase
 
 /-- The actual coordinate translation group is the constructed marginal spectral group. -/
 private theorem freeScalarField_translationGroup_eq_spectral (m : ℝ) (hm : 0 < m)
@@ -2427,7 +2439,10 @@ theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
       Complex.I * (FourierTransform.fourierInv b) (massShellEmbed m hm 0) =
       h (massShellEmbed m hm 0) := by
     have := congr_fun (congr_arg SchwartzMap.toFun hFg) (massShellEmbed m hm 0)
-    simpa [smul_eq_mul] using this
+    change (FourierTransform.fourierInv a) (massShellEmbed m hm 0) +
+      Complex.I • (FourierTransform.fourierInv b) (massShellEmbed m hm 0) =
+      h (massShellEmbed m hm 0) at this
+    simpa only [smul_eq_mul] using this
   by_cases hre : (FourierTransform.fourierInv a) (massShellEmbed m hm 0) ≠ 0
   · exact ⟨g_re, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_re 0 hre⟩
   · push_neg at hre
@@ -2487,9 +2502,7 @@ theorem segalFieldFn_vacuum (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
     BoseFockSpace.creation (OneParticleSpace m hm)
       (massShellRestriction m hm f)
       (BoseFockSpace.vacuum (OneParticleSpace m hm)) := by
-  unfold segalFieldFn
-  rw [BoseFockSpace.vacuum_annihilation]
-  simp [zero_add]
+  exact BoseFockSpace.segalField_vacuum (massShellRestriction m hm f)
 
 /-- **The free scalar field is a nontrivial Wightman theory.**
 
@@ -2700,8 +2713,7 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   -- inner vac vac = 1 (real, as a complex number)
   have hvac_sq : @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac vac =
       (1 : ℂ) := by
-    change @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac vac = 1
-    rw [inner_self_eq_norm_sq_to_K, hvac_norm]; simp
+    exact BoseFockSpace.vacuum_inner_self (h := OneParticleSpace m hm)
   -- The full computation
   -- inner vac (cc • vac + Y) = cc * inner vac vac + inner vac Y
   -- where inner vac Y = inner v₀ (Y.1 0) = inner v₀ 0 = 0
@@ -3007,8 +3019,9 @@ theorem oneParticle_inner_sub_swap_eq_two_I_mul_im (m : ℝ) (hm : 0 < m)
     · simp [Complex.sub_re, Complex.mul_re, Complex.mul_im]
     · simp [Complex.sub_im, Complex.mul_re, Complex.mul_im]
       ring
-  rw [← inner_conj_symm v u]
-  exact h (@inner ℂ (OneParticleSpace m hm) _ u v)
+  exact (congrArg (fun z : ℂ => @inner ℂ (OneParticleSpace m hm) _ u v - z)
+    (inner_conj_symm (𝕜 := ℂ) v u).symm).trans
+      (h (@inner ℂ (OneParticleSpace m hm) _ u v))
 
 /-- Two one-particle vectors `u, v` have symmetric inner product `⟨u, v⟩ = ⟨v, u⟩`
     if and only if `Im ⟨u, v⟩ = 0`. -/
@@ -3054,9 +3067,9 @@ theorem segalFieldFn_commutator_vacuum_vev (m : ℝ) (hm : 0 < m) (f g : Schwart
       (BoseFockSpace.vacuum_mem_finiteParticle (OneParticleSpace m hm))
   rw [hcomm]
   change @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac (cc • vac) = cc
-  rw [inner_smul_right, inner_self_eq_norm_sq_to_K,
-    BoseFockSpace.vacuum_norm (OneParticleSpace m hm)]
-  simp
+  exact (inner_smul_right (𝕜 := ℂ) vac vac cc).trans
+    ((congrArg (cc * ·) (BoseFockSpace.vacuum_inner_self (h := OneParticleSpace m hm))).trans
+      (mul_one cc))
 
 /-- **Necessary and sufficient condition for smeared Segal fields to commute
     on `scalarFPDomain m hm`:**

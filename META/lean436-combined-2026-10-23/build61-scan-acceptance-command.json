@@ -1,0 +1,24 @@
+{
+  "scope": "Lake cache/trace acceptance only; actual native computation is recorded by worker full01",
+  "command": [
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "timeout_seconds": 60,
+  "elapsed_seconds": 4.525,
+  "before": {
+    "head": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+    "source_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+    "olean_sha256": "071a4f611fe19571cfd1152e2fb7080c3d0a3e2b91e5e7b2a944be2d370a6390"
+  },
+  "after": {
+    "head": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+    "source_sha256": "166c9ca804b23a41ae368eacabeb356bbfa2f248d2211006cb175b2ffc583461",
+    "olean_sha256": "071a4f611fe19571cfd1152e2fb7080c3d0a3e2b91e5e7b2a944be2d370a6390"
+  },
+  "inputs_and_olean_unchanged": true,
+  "passed": true
+}

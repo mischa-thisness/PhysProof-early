@@ -1,0 +1,60 @@
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1415:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1419:0: @WightmanTheory.spectralMeasureH_vanishes_below_zero : ∀ {FieldIndex : Type u_1} [inst : DecidableEq FieldIndex]
+  [inst_1 : Fintype FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] [Nontrivial H] (qft : WightmanTheory FieldIndex H),
+  qft.spectralMeasureH.pvm.proj (Set.Iio 0) ⋯ = OrthogonalProjection.zero
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:28:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:112:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:135:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:137:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:160:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:183:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:196:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:197:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:233:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:242:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:267:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [18227/18229] Ran PhysProof.Physics.QFT.Axioms.WightmanAxioms:irArts
+warning: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [18228/18229] Built PhysProof.Physics.QFT.FreeField.PoincareActionLaw (8.8s)
+info: PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean:96:0: PhysProof.poincareActTestFn_mul (g₁ g₂ : PoincareCover) (f : SchwartzSpace4) :
+  poincareActTestFn (g₁ * g₂) f = poincareActTestFn g₁ (poincareActTestFn g₂ f)
+info: PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean:97:0: 'PhysProof.poincareActTestFn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18229 jobs).

@@ -15,6 +15,9 @@ The actual H/T/CNOT matrices, their tensor lifts and their ordered circuit
 product are unitary. This validates the existing Born acceptance formula;
 it supplies no circuit generator or reversible simulation of NP verifiers.
 -/
+-- Expose matrix function types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] Matrix
+
 namespace PhysProof.Complexity.Quantum
 open Matrix
 open scoped BigOperators

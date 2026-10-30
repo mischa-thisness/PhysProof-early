@@ -34,7 +34,7 @@ theorem comp_fderiv (v u : BaseUnitaryFrame E 𝔸) (x a : E) :
       fderiv ℝ v.val x a * u.val x + v.val x * fderiv ℝ u.val x a := by
   have h := congrArg (fun L : E →L[ℝ] 𝔸 => L a)
     ((v.hasFDerivAt x).mul' (u.hasFDerivAt x)).fderiv
-  simpa [comp, add_comm] using h
+  simpa [comp, Pi.mul_def, add_comm] using h
 
 /-- Connection transformation composes in the same order as the coordinates. -/
 theorem gauge_comp_form (v u : BaseUnitaryFrame E 𝔸) (P : OpenBaseConnection E 𝔸)

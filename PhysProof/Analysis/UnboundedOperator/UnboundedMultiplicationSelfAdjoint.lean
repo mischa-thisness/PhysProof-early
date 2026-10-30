@@ -109,7 +109,7 @@ theorem eLpNorm_le_of_eLpNorm_indicator_le {f : α → ℂ} {S : ℕ → Set α}
       · rw [Set.indicator_of_mem ha, Set.indicator_of_mem ha, hh]
       · rw [Set.indicator_of_notMem ha, Set.indicator_of_notMem ha, enorm_zero,
           ENNReal.zero_rpow_of_pos (by norm_num : (0 : ℝ) < 2)]
-    rw [hpt, eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t, htoReal]
+    rw [hpt, eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t (hf.indicator (hSmeas n)), htoReal]
     rw [← ENNReal.rpow_mul]
     norm_num
   -- Bound each truncation integral by `C ^ 2`.
@@ -117,13 +117,13 @@ theorem eLpNorm_le_of_eLpNorm_indicator_le {f : α → ℂ} {S : ℕ → Set α}
     rw [hindic n]; exact ENNReal.rpow_le_rpow (hbound n) (by norm_num)
   -- The truncations increase monotonically and converge pointwise to `h`.
   have hmono : ∀ a, Monotone fun n => (S n).indicator h a := fun a m n hmn =>
-    Set.indicator_le_indicator_of_subset (hSmono hmn) (fun _ => zero_le _) a
+    Set.indicator_le_indicator_of_subset (hSmono hmn) (fun _ => zero_le) a
   have hsup : ∀ a, ⨆ n, (S n).indicator h a = h a := by
     intro a
     refine le_antisymm (iSup_le fun k => ?_) ?_
     · by_cases hk : a ∈ S k
       · rw [Set.indicator_of_mem hk]
-      · rw [Set.indicator_of_notMem hk]; exact zero_le _
+      · rw [Set.indicator_of_notMem hk]; exact zero_le
     · obtain ⟨n, hn⟩ := Set.mem_iUnion.1 (hScover ▸ Set.mem_univ a)
       exact le_iSup_of_le n (by rw [Set.indicator_of_mem hn])
   -- Monotone convergence: `∫⁻ h ≤ C ^ 2`.
@@ -133,7 +133,7 @@ theorem eLpNorm_le_of_eLpNorm_indicator_le {f : α → ℂ} {S : ℕ → Set α}
     rw [e1, lintegral_iSup' (fun n => hh_meas.indicator (hSmeas n))
       (ae_of_all μ fun a => hmono a)]
     exact iSup_le hkey
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t, htoReal, ← hh]
+  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal h2z h2t hf, htoReal, ← hh]
   calc (∫⁻ a, h a ∂μ) ^ (1 / (2 : ℝ))
       ≤ (C ^ (2 : ℝ)) ^ (1 / (2 : ℝ)) := ENNReal.rpow_le_rpow hI (by norm_num)
     _ = C := by rw [← ENNReal.rpow_mul]; norm_num
@@ -241,7 +241,7 @@ theorem memLp_smul_of_mem_adjoint_domain {φ : α → ℂ} (hφ : Measurable φ)
       nlinarith [norm_nonneg xn, hC0.le, hb]
     -- `eLpNorm (1_{S n}·(φ·g)) = eLpNorm x_n` (equal a.e. norms: `|φ·g| = |φ̄·g|`).
     have heLp_eq : eLpNorm ((S n).indicator f) 2 μ = eLpNorm xn 2 μ := by
-      refine eLpNorm_congr_enorm_ae ?_
+      refine eLpNorm_congr_enorm_ae (hfmeas.indicator (hSmeas n)) (Lp.aestronglyMeasurable xn) ?_
       filter_upwards [hxn_coe] with a hca
       rw [hca, hf, hψ]
       by_cases ha : a ∈ S n
@@ -252,9 +252,9 @@ theorem memLp_smul_of_mem_adjoint_domain {φ : α → ℂ} (hφ : Measurable φ)
     rw [heLp_eq, ENNReal.le_ofReal_iff_toReal_le hxn_lt_top hC0.le, ← Lp.norm_def]
     exact hnorm_le
   -- Step 3: monotone convergence (`eLpNorm_le_of_eLpNorm_indicator_le`) gives `φ·g ∈ L²`.
-  exact ⟨hfmeas, lt_of_le_of_lt
+  exact lt_of_le_of_lt
     (eLpNorm_le_of_eLpNorm_indicator_le hSmeas hSmono hScover hfmeas hbound)
-    ENNReal.ofReal_lt_top⟩
+    ENNReal.ofReal_lt_top
 
 /-! ### Assembly — `M_φ† = M_{φ̄}` and self-adjointness -/
 

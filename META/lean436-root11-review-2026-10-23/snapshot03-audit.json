@@ -1,0 +1,341 @@
+{
+  "baseline": "5f91241f9d0a57df30a5faef747b3d055d30cff5",
+  "source_worktree": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof",
+  "review_stage": "Reviewed snapshot; final source hashes/build receipt await parent freeze",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/ModularTheory/FourierLocalization.lean",
+      "sha256": "ed6965952b4cb83a8a79f47143e49aff71b169ced5025f17df986aebf1d23eca",
+      "declaration_headers": 38,
+      "guards_preserved": 0,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option backward.isDefEq.respectTransparency false"
+      ],
+      "options_after": [
+        "set_option backward.isDefEq.respectTransparency false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "bump0_fourier",
+          "kind": "lemma"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryTwoPlaneGeneration.lean",
+      "sha256": "23988b4b93d578c535f8af5f61690ee522f8c5b63ab542bb99cddb04e0fa651c",
+      "declaration_headers": 20,
+      "guards_preserved": 8,
+      "imports_preserved": true,
+      "options_before": [],
+      "options_after": [],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "mul_star_of_norm_one",
+          "kind": "theorem"
+        },
+        {
+          "name": "phaseProduct_complexPhase_ne_one",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Foundations/Complexity/QMAGateAction.lean",
+      "sha256": "7deb0dc919f5424ce28a982269dfcc21f6580a8a2364861e2e73398f0da268ed",
+      "declaration_headers": 7,
+      "guards_preserved": 5,
+      "imports_preserved": true,
+      "options_before": [],
+      "options_after": [],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "controlledNot_basis",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean",
+      "sha256": "7f8c5a72f97b0aa63386fa3905b1f721c3aa264867724f23a81e5291d54b7332",
+      "declaration_headers": 28,
+      "guards_preserved": 11,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option autoImplicit false"
+      ],
+      "options_after": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "exists_horizontal",
+          "kind": "theorem"
+        },
+        {
+          "name": "path",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean",
+      "sha256": "568d3080c30b234850d2930f904f7045ff93be99632dcfdc282d7a75f6d4b6cf",
+      "declaration_headers": 7,
+      "guards_preserved": 4,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option autoImplicit false"
+      ],
+      "options_after": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "horizontal",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "sha256": "b2091a79b95f2e3fadb906d3afde84bacdec86bf91c36afd76532b702dd3bd67",
+      "declaration_headers": 40,
+      "guards_preserved": 33,
+      "imports_preserved": true,
+      "options_before": [],
+      "options_after": [
+        "set_option linter.checkUnivs false in",
+        "set_option linter.checkUnivs false in"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 2,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "causalComplement",
+          "kind": "def"
+        },
+        {
+          "name": "poincareActOnRegion",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombRelativeBound.lean",
+      "sha256": "87756dd1aec0d367ec895f4876e41ef0197bc73093eed3859495bbce6730d69a",
+      "declaration_headers": 4,
+      "guards_preserved": 4,
+      "imports_preserved": true,
+      "options_before": [],
+      "options_after": [],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "schwartz_kinetic_energy",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersTwoTimeInstrument.lean",
+      "sha256": "d51d1b5a5437f29b663d2ac5bb0a7e4337f1c807e98c024b52d332d43086dae2",
+      "declaration_headers": 65,
+      "guards_preserved": 18,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option autoImplicit false"
+      ],
+      "options_after": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "inputDensity_valid",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/AharonovBohmLocalMeasurement.lean",
+      "sha256": "81a2381b6e0402f4c55580dc96bc65ec554daddf83e8a5f965f9c072a1a5567a",
+      "declaration_headers": 31,
+      "guards_preserved": 14,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option autoImplicit false"
+      ],
+      "options_after": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "localReadout",
+          "kind": "def"
+        },
+        {
+          "name": "agreement",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+      "sha256": "50d567b7d6af9da71808f6c802108af345387fd8fdb7e4d223f885847f346e19",
+      "declaration_headers": 7,
+      "guards_preserved": 3,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option autoImplicit false"
+      ],
+      "options_after": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "entropy_edge_circuit_product_le",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/AharonovBohmPhaseChannelBridge.lean",
+      "sha256": "80030de7e0c86f085f4b51efc949eabfb636392a53791e1f0fe5a32a3dee594b",
+      "declaration_headers": 44,
+      "guards_preserved": 38,
+      "imports_preserved": true,
+      "options_before": [
+        "set_option autoImplicit false"
+      ],
+      "options_after": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "jointReadout",
+          "kind": "def"
+        },
+        {
+          "name": "portReadout",
+          "kind": "def"
+        },
+        {
+          "name": "control_port_probability",
+          "kind": "theorem"
+        },
+        {
+          "name": "coherent_joint_probability",
+          "kind": "theorem"
+        },
+        {
+          "name": "classical_joint_probability",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalReflections.lean",
+      "sha256": "9b0e18beb103e606a7704fbf7b2fd4f9802abe7ef67eef94187efa6108ac9869",
+      "declaration_headers": 25,
+      "guards_preserved": 18,
+      "imports_preserved": true,
+      "options_before": [],
+      "options_after": [],
+      "code_tokens_preserved": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      },
+      "changed_declaration_segments": [
+        {
+          "name": "matrixHom_orthogonal",
+          "kind": "theorem"
+        },
+        {
+          "name": "exists_even_reflection_factorization",
+          "kind": "theorem"
+        }
+      ]
+    }
+  ],
+  "header_comparison_exception": "HaagKastler: removed two obsolete nolint attributes; poincareActOnRegion gains noncomputable annotation, preserving the declaration name, type and body.",
+  "declared_axioms_and_admissions": "No additions/removals in these reviewed files. Existing declarations remain.",
+  "evidence_grade": "Source review only; no new builds or verified-kernel replay by reviewer."
+}

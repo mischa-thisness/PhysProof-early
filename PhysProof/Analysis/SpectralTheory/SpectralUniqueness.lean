@@ -189,7 +189,6 @@ theorem integral_scalarPVMMeasureB_dirac (a : ℝ) (x : H) (f : ℝ → ℂ) :
     ∫ t, f t ∂(scalarPVMMeasureB (dirac a) x) = (‖x‖ * ‖x‖ : ℝ) • f a := by
   rw [scalarPVMMeasureB_dirac, integral_smul_measure, integral_dirac,
     ENNReal.toReal_ofReal (mul_self_nonneg _)]
-  rfl
 
 /-- **The off-diagonal spectral integral of the Dirac PVM is
 `f(a) · ⟪x, y⟫`** — the four-diagonal polarization combination collapses to
@@ -852,7 +851,6 @@ theorem tendsto_stepApprox_id_of_representsBW (T : UnboundedOperator H)
       (fun n => mul_self_nonneg _)
       ?_ ?_
     · intro n
-      simp only []
       rw [window_diff_sq_eq T hsa E hbw x n]
       have h := hY_le n
       linarith
@@ -1423,7 +1421,7 @@ private theorem tendsto_integral_arctan_diff (μ : Measure ℝ)
     rcases lt_trichotomy t a with hta | hta | hta
     · have hfval : f t = 0 := by
         simp only [hf_def]
-        rw [Set.indicator_of_notMem (fun h => lt_asymm hta h.1),
+        rw [Set.indicator_of_notMem (fun (h : t ∈ Set.Ioo a b) => lt_asymm hta h.1),
           Set.indicator_of_notMem
             (by simp only [Set.mem_singleton_iff]; exact hta.ne),
           Set.indicator_of_notMem
@@ -1436,7 +1434,7 @@ private theorem tendsto_integral_arctan_diff (μ : Measure ℝ)
     · subst hta
       have hfval : f t = Real.pi / 2 := by
         simp only [hf_def]
-        rw [Set.indicator_of_notMem (fun h => lt_irrefl t h.1),
+        rw [Set.indicator_of_notMem (fun (h : t ∈ Set.Ioo t b) => lt_irrefl t h.1),
           Set.indicator_of_mem (Set.mem_singleton t),
           Set.indicator_of_notMem
             (by simp only [Set.mem_singleton_iff]; exact hab.ne)]
@@ -1467,7 +1465,7 @@ private theorem tendsto_integral_arctan_diff (μ : Measure ℝ)
       · subst htb
         have hfval : f t = Real.pi / 2 := by
           simp only [hf_def]
-          rw [Set.indicator_of_notMem (fun h => lt_irrefl t h.2),
+          rw [Set.indicator_of_notMem (fun (h : t ∈ Set.Ioo a t) => lt_irrefl t h.2),
             Set.indicator_of_notMem
               (by simp only [Set.mem_singleton_iff]; exact hab.ne'),
             Set.indicator_of_mem (Set.mem_singleton t)]
@@ -1484,7 +1482,7 @@ private theorem tendsto_integral_arctan_diff (μ : Measure ℝ)
         exact h3
       · have hfval : f t = 0 := by
           simp only [hf_def]
-          rw [Set.indicator_of_notMem (fun h => lt_asymm htb h.2),
+          rw [Set.indicator_of_notMem (fun (h : t ∈ Set.Ioo a b) => lt_asymm htb h.2),
             Set.indicator_of_notMem
               (by simp only [Set.mem_singleton_iff]
                   exact (hab.trans htb).ne'),
@@ -1627,7 +1625,7 @@ theorem measure_ext_of_integral_resolvent_eq (μ ν : Measure ℝ)
         exact measure_ne_top ρ _
       have h0 := ENNReal.tendsto_atTop_zero_of_tsum_ne_top htsum
       have h1 := (ENNReal.tendsto_toReal (by simp)).comp h0
-      simpa using h1
+      simpa only [Function.comp_def, ENNReal.toReal_zero] using h1
     have hinjA : Function.Injective
         (fun n : ℕ => a - 1 / ((n : ℝ) + 1)) := by
       intro m n hmn
@@ -1778,7 +1776,6 @@ theorem spectral_uniqueBW (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   rw [E₁.inner_proj_collapse x x hS, E₂.inner_proj_collapse x x hS,
     inner_self_complex, inner_self_complex]
   have h1 := congrArg (fun ρ : MeasureTheory.Measure ℝ => ρ S) (hμ x)
-  simp only at h1
   rw [BorelPVM.scalarPVMMeasureB_apply E₁ x S hS,
     BorelPVM.scalarPVMMeasureB_apply E₂ x S hS] at h1
   have h2 : ‖(E₁.proj S hS).toClm x‖ * ‖(E₁.proj S hS).toClm x‖

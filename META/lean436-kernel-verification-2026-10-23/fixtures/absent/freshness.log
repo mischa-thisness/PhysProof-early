@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture/scripts/build-status.py", line 21, in <module>
+    write(path,{'state':'running','pid':a.pid,'process_started_at':psutil.Process(a.pid).create_time(),'log':a.log,'target':a.target,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'revision':revision,'source_fingerprint':fingerprint(),'sources_clean':not dirty})
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture/scripts/build-status.py", line 14, in write
+    fd,tmp=tempfile.mkstemp(dir=ROOT,prefix='.build-status-')
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/tempfile.py", line 354, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+  File "/usr/lib/python3.14/tempfile.py", line 255, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+OSError: [Errno 30] Read-only file system: '/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/META/lean436-kernel-verification-2026-10-23/scratch/fixture/.build-status-6jhlqm2k'
+⚠ [2/4] Replayed Fixture
+warning: Fixture.lean:5:8: declaration uses `sorry`
+All targets up-to-date (4 jobs).
+Build status owner mismatch

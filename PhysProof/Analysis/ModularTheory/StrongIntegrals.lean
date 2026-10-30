@@ -111,7 +111,7 @@ lemma integral_comp_simple {X : Type uX} {Y : Type uY} {E : Type uE} [Measurable
       simp [Ne.symm hy]
     · intro hn
       exact (hn (q.mem_range_self x)).elim
-  rw [he,integral_finset_sum]
+  rw [he,integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro y _
     rw [integral_indicator (q.measurableSet_preimage _),setIntegral_const]
@@ -167,7 +167,6 @@ lemma integral_positive_kernel {X : Type uX} [PseudoMetricSpace X] [SecondCounta
   simp_rw [hs] at hp
   convert hp using 1
   simp only [Finset.smul_sum, Complex.real_smul, mul_assoc]
-  congr 1
 
 end BoundedRecovery
 

@@ -1,0 +1,135 @@
+diff --git a/PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean b/PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean
+index b4b4ee16d..4c19b1183 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean
+@@ -100,7 +100,8 @@ theorem lineCommutator_eq (f : E ≃ₗᵢ[ℝ] E) (v : E) :
+     simp
+   ext x
+   have h := Submodule.reflection_map_apply f (ℝ ∙ v) ((ℝ ∙ v).reflection x)
+-  simpa only [hm] using h.symm
++  simp only [hm] at h
++  convert h.symm using 1 <;> rfl
+ 
+ /-- Moving the line makes the line-reflection commutator nonidentity. -/
+ theorem lineCommutator_ne_one (f : E ≃ₗᵢ[ℝ] E) (v : E)
+diff --git a/PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean b/PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean
+index 19ed9871d..fd08d189e 100644
+--- a/PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean
++++ b/PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean
+@@ -150,7 +150,7 @@ variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Complete
+ 
+ lemma norm_apply_le_of_star_mul_self_le (a b : H →L[ℂ] H) (hab : star a*a ≤ star b*b) (x : H) :
+     ‖a x‖ ≤ ‖b x‖ := by
+-  have hh := ((ContinuousLinearMap.nonneg_iff_isPositive _).mp (sub_nonneg.mpr hab)).re_inner_nonneg_right x
++  have hh := (ContinuousLinearMap.nonneg_iff_isPositive.mp (sub_nonneg.mpr hab)).re_inner_nonneg_right x
+   change 0 ≤ (inner ℂ x (star b (b x)-star a (a x))).re at hh
+   simp only [inner_sub_right,Complex.sub_re,ContinuousLinearMap.star_eq_adjoint,
+     ContinuousLinearMap.adjoint_inner_right] at hh
+@@ -257,7 +257,7 @@ lemma logCalculusOp_mul (S : CyclicSeparatingData H) (f g : BoundedContinuousFun
+   rw [← S.intervalCalculus_weight,← map_mul,← map_mul,weightedPullback_mul,mul_comm]
+ 
+ lemma K_selfAdjoint (S : CyclicSeparatingData H) : IsSelfAdjoint S.K :=
+-  ((ContinuousLinearMap.nonneg_iff_isPositive _).mp S.K_positive).isSelfAdjoint
++  (ContinuousLinearMap.nonneg_iff_isPositive.mp S.K_positive).isSelfAdjoint
+ 
+ lemma logCalculusOp_star (S : CyclicSeparatingData H) (f : BoundedContinuousFunction ℝ ℂ) :
+     S.logCalculusOp (star f)=star (S.logCalculusOp f) := by
+diff --git a/PhysProof/Analysis/ModularTheory/CanonicalPolar.lean b/PhysProof/Analysis/ModularTheory/CanonicalPolar.lean
+index 6c01a4d72..ef9b3fca0 100644
+--- a/PhysProof/Analysis/ModularTheory/CanonicalPolar.lean
++++ b/PhysProof/Analysis/ModularTheory/CanonicalPolar.lean
+@@ -145,7 +145,7 @@ lemma K_injective (S : CyclicSeparatingData H) : Function.Injective S.K := by
+ 
+ lemma Q_positive (S : CyclicSeparatingData H) : 0 ≤ S.Q := CFC.sqrt_nonneg _
+ lemma Q_selfAdjoint (S : CyclicSeparatingData H) : IsSelfAdjoint S.Q :=
+-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp S.Q_positive |>.isSelfAdjoint
++  ContinuousLinearMap.nonneg_iff_isPositive.mp S.Q_positive |>.isSelfAdjoint
+ 
+ lemma Q_sq (S : CyclicSeparatingData H) : S.Q*S.Q=S.K :=
+   CFC.sqrt_mul_sqrt_self _ S.K_positive
+@@ -171,7 +171,7 @@ lemma Q_dense (S : CyclicSeparatingData H) : DenseRange S.Q :=
+   selfAdjoint_denseRange _ S.Q_selfAdjoint S.Q_injective
+ 
+ lemma K_dense (S : CyclicSeparatingData H) : DenseRange S.K :=
+-  selfAdjoint_denseRange _ ((ContinuousLinearMap.nonneg_iff_isPositive _).mp S.K_positive).isSelfAdjoint S.K_injective
++  selfAdjoint_denseRange _ (ContinuousLinearMap.nonneg_iff_isPositive.mp S.K_positive).isSelfAdjoint S.K_injective
+ 
+ lemma norm_B_eq_Q (S : CyclicSeparatingData H) (x : H) : ‖S.B x‖ = ‖S.Q x‖ := by
+   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+diff --git a/PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean b/PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean
+index 461f21d9a..e081616a4 100644
+--- a/PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean
++++ b/PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean
+@@ -140,7 +140,7 @@ theorem IsHorizontal.reverse {f : (t : Icc a b) → F (γ.pos t)}
+     constructor <;> linarith [ht.1, ht.2]
+   refine ⟨fun t => g (a + b - t), ?_, ?_⟩
+   · intro t ht
+-    simpa only [Function.comp_apply, neg_one_smul, OpenPlanarConnection.along,
++    simpa only [q, Function.comp_def, neg_one_smul, OpenPlanarConnection.along,
+       IntervalPath.restrict, IntervalPath.reverse, map_neg, neg_mul, neg_neg] using
+       (hg _ (hmaps ht)).scomp t
+         ((hasDerivWithinAt_id t (Icc c d)).const_sub (a + b)) hmaps
+diff --git a/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean b/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean
+index 9635b6a24..a4b3e6d4c 100644
+--- a/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean
++++ b/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean
+@@ -88,7 +88,8 @@ theorem unique_horizontal (P : OpenBaseConnection E (Quaternion ℝ))
+     simp only [SmoothPlanarConnection.IsUnitaryTangent, star_neg, star_mul, P.anti x hx v]
+     noncomm_ring
+   have h := existsUnique_tangent g _ ht
+-  simpa only [connectionForm_apply, ambientForm_eq_zero_iff, dInclude] using h
++  simp only [connectionForm_apply, ambientForm_eq_zero_iff]
++  convert h using 1 <;> rfl
+ 
+ def totalInclude : Total E → Ambient E := Prod.map id ((↑) : QuaternionSphere → Quaternion ℝ)
+ 
+@@ -264,7 +265,8 @@ theorem exists_horizontal {a b : ℝ} (P : OpenBaseConnection E (Quaternion ℝ)
+   let k := sphereExtend (Icc a b) g hs
+   have hk (t : ℝ) (ht : t ∈ Icc a b) : HasDerivWithinAt (fun r => (k r : Quaternion ℝ))
+       (-(P.form (γ.pos t) (γ.vel t) * (k t : Quaternion ℝ))) (Icc a b) t := by
+-    simpa only [k, coe_sphereExtend hs ht] using sphereExtend_derivative hs ht (hd t ht)
++    simpa only [k, coe_sphereExtend hs ht, OpenBaseConnection.along] using
++      sphereExtend_derivative hs ht (hd t ht)
+   refine ⟨k, ?_, fun t ht => ⟨?_, ?_⟩⟩
+   · apply Subtype.ext
+     exact (coe_sphereExtend hs ⟨le_rfl, hab.le⟩).trans h0
+diff --git a/PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean b/PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean
+index b40651d94..5c31f2cb4 100644
+--- a/PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean
++++ b/PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean
+@@ -28,7 +28,7 @@ variable {N : ℕ} (ν : Fin 4)
+ /-- The reflection Gram operator `transfer` is nonnegative in the Loewner order. -/
+ theorem transfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
+     0 ≤ transfer (N := N) ν hβ :=
+-  (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (transfer_isPositive ν hβ)
++  ContinuousLinearMap.nonneg_iff_isPositive.mpr (transfer_isPositive ν hβ)
+ 
+ /-- The positive square root on the actual complex L² Hilbert space. -/
+ def sqrtTransfer {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State N ν :=
+@@ -42,7 +42,7 @@ theorem sqrtTransfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
+ /-- The square root is positive as a bounded operator on the whole L² space. -/
+ theorem sqrtTransfer_isPositive {β : ℝ} (hβ : 0 ≤ β) :
+     (sqrtTransfer (N := N) ν hβ).IsPositive :=
+-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp (sqrtTransfer_nonneg ν hβ)
++  ContinuousLinearMap.nonneg_iff_isPositive.mp (sqrtTransfer_nonneg ν hβ)
+ 
+ /-- Positivity makes the square root self-adjoint. -/
+ theorem sqrtTransfer_isSelfAdjoint {β : ℝ} (hβ : 0 ≤ β) :
+@@ -105,7 +105,7 @@ theorem neg_transfer_zero_not_isPositive :
+     ¬(-transfer (N := N) ν (le_refl (0 : ℝ))).IsPositive := by
+   intro hneg
+   have hzero : transfer (N := N) ν (le_refl (0 : ℝ)) = 0 :=
+-    le_antisymm (neg_nonneg.mp ((ContinuousLinearMap.nonneg_iff_isPositive _).mpr hneg))
++    le_antisymm (neg_nonneg.mp (ContinuousLinearMap.nonneg_iff_isPositive.mpr hneg))
+       (transfer_nonneg ν _)
+   have hnorm := norm_transfer_zero (N := N) ν
+   rw [hzero, norm_zero] at hnorm
+@@ -915,7 +915,7 @@ theorem fluctuationTransfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
+ /-- The compression `fluctuationTransfer` is a positive bounded operator on $L^2$. -/
+ theorem fluctuationTransfer_isPositive {β : ℝ} (hβ : 0 ≤ β) :
+     (fluctuationTransfer (N := N) ν hβ).IsPositive :=
+-  (ContinuousLinearMap.nonneg_iff_isPositive _).mp (fluctuationTransfer_nonneg ν hβ)
++  ContinuousLinearMap.nonneg_iff_isPositive.mp (fluctuationTransfer_nonneg ν hβ)
+ 
+ /-- The compression `fluctuationTransfer` is self-adjoint. -/
+ theorem fluctuationTransfer_isSelfAdjoint {β : ℝ} (hβ : 0 ≤ β) :
