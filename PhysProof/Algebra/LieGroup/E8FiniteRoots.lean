@@ -54,7 +54,12 @@ def simple : Matrix (Fin 8) (Fin 8) ℤ :=
      0, 0, 0, 0, -2, 2, 0, 0;
      0, 0, 0, 0, 0, -2, 2, 0]
 
-theorem simple_mem : ∀ i, simple i ∈ doubledRoots := by decide +kernel
+-- RC2: instance search eta-reduces `fun i => simple i` to `simple : Matrix ..`, and assignment
+-- types are now checked at `.implicit` transparency, where `Matrix` does not unfold to a function
+-- type; the eta-expanded (definitionally equal) form lets `Decidable` synthesize as in 4.30.
+theorem simple_mem : ∀ i, simple i ∈ doubledRoots := by
+  change ∀ i : Fin 8, (fun j => simple i j) ∈ doubledRoots
+  decide +kernel
 
 /-- Integral form of reflection on doubled root coordinates. -/
 def reflect (i : Fin 8) (x : Fin 8 → ℤ) : Fin 8 → ℤ :=

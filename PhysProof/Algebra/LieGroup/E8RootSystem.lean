@@ -217,6 +217,7 @@ instance pairing_reduced : pairing.IsReduced where
     rcases mul_eq_zero.mp hz with hp | hn
     · have : a = 1 := by linarith
       left
+      change x.val = y.val
       simpa only [this, one_smul] using ha
     · have : a = -1 := by linarith
       right
