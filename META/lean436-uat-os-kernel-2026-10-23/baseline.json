@@ -1,0 +1,19 @@
+{
+  "task": "lean436-uat-os-kernel-2026-10-23",
+  "base": "65c68f3c20120a69c312dffe8f71fbf4e0810b7d",
+  "base_reason": "Reviewed frozen combined migration checkpoint selected by parent after full build66 exposed these two modules.",
+  "files": [
+    {
+      "path": "PhysProof/Targets/ItFromBitUAT.lean",
+      "sha256": "741eca0f62dd7c4a12b22975f5c4b91f8899dc75439d32ef4703e55b07ad03c2"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonOSTransferKernel.lean",
+      "sha256": "4a8f1e50684728d12a422e514d15227b48098de6955606aec804aafd7a80aad8"
+    }
+  ],
+  "validation_targets": [
+    "PhysProof.Targets.ItFromBitUAT",
+    "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel"
+  ]
+}
