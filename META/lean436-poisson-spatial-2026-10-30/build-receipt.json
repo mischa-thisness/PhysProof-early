@@ -1,0 +1,31 @@
+{
+  "task": "lean436-poisson-spatial-2026-10-30",
+  "owner": "Gemini 4 Argon",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-lean436-poisson-spatial-2026-10-30",
+  "base": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "command": [
+    "env",
+    "PHYSPROOF_AGENT=Gemini 4 Argon",
+    "PHYSPROOF_INVESTIGATION_ID=lean436-poisson-spatial-2026-10-30",
+    "LAKE_NO_EMIT=1",
+    "bash",
+    "scripts/lake-build.sh",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+  ],
+  "targets": [
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure"
+  ],
+  "jobs": 6479,
+  "exit_code": 0,
+  "log_sha256": "e20e3ec8ba6138a3a850a6429a0f2dd4890b95513b43a28ced2aa8b94cc1076e",
+  "inputs": {
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean": "0317e79a234fb43ca4c26a70d31c748bcee8dd9640c91a990e0998b41e1d5f3c",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialIndependence.lean": "aad03e86891f5561466ea9ca02eaf785154d527b280d8dca181e1274e1db0634",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean": "2326a39598685c0cdefe0a8cfbd599c10c102f4d9c0d7b70244d24140123c962",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialCountingMeasure.lean": "842b49adf074837ac74dac36c37daa8d064952b59452193a943e10c704980ca2"
+  }
+}

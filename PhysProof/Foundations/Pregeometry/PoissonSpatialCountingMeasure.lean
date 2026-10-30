@@ -71,14 +71,14 @@ noncomputable def sampleFiniteMeasure (ω : ℕ × (ℕ → X)) : FiniteMeasure 
 /-- Total mass counts retained positions even when their locations coincide. -/
 theorem sampleCountingMeasure_total_mass (ω : ℕ × (ℕ → X)) :
     sampleCountingMeasure ω Set.univ = (ω.1 : ℝ≥0∞) := by
-  simp [sampleCountingMeasure, Measure.finset_sum_apply]
+  simp [sampleCountingMeasure, Measure.finsetSum_apply]
 
 /-- Each measurable region is evaluated by the same finite indicator sum as `countIn`. -/
 theorem sampleCountingMeasure_eval (ω : ℕ × (ℕ → X))
     (A : Set X) (hA : MeasurableSet A) :
     (sampleCountingMeasure ω).real A = countIn A ω := by
   classical
-  rw [measureReal_def, sampleCountingMeasure, Measure.finset_sum_apply,
+  rw [measureReal_def, sampleCountingMeasure, Measure.finsetSum_apply,
     ENNReal.toReal_sum (fun i _ => measure_ne_top (Measure.dirac (ω.2 i)) A)]
   unfold countIn
   apply Finset.sum_congr rfl
@@ -126,7 +126,7 @@ noncomputable def countingMeasureLaw (r : ℝ≥0) (μ : Measure X) [IsProbabili
 instance countingMeasureLaw_isProbabilityMeasure
     (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ] :
     IsProbabilityMeasure (countingMeasureLaw r μ) :=
-  Measure.isProbabilityMeasure_map sampleFiniteMeasure_measurable.aemeasurable
+  inferInstanceAs (IsProbabilityMeasure ((spatialLaw r μ).map sampleFiniteMeasure))
 
 /-- A measurable-region evaluation has its actual Poisson law under the measure-valued model. -/
 theorem countingMeasure_region_law
@@ -147,7 +147,7 @@ theorem countingMeasure_family_law {ι : Type*} [Fintype ι]
       Measure.pi (fun i => (poissonMeasure (r * (μ (A i)).toNNReal)).map
         (fun n : ℕ => (n : ℝ))) := by
   rw [countingMeasureLaw, Measure.map_map
-    (measurable_pi_lambda _ (fun i => finiteMeasure_eval_measurable (A i) (hA i)))
+    (Measurable.of_eval (fun i => finiteMeasure_eval_measurable (A i) (hA i)))
     sampleFiniteMeasure_measurable]
   simpa only [Function.comp_def, sampleFiniteMeasure_eval _ _ (hA _)] using
     countIn_family_law_of_pairwise_disjoint r μ A hA hdisj

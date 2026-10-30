@@ -132,7 +132,7 @@ theorem charFun_count_fixed_size (μ : Measure X) [IsProbabilityMeasure μ]
     (measurable_const.indicator hA).comp (measurable_pi_apply i)
   change charFun ((placementLaw μ).map (fun x : ℕ → X =>
     ∑ i ∈ Finset.range n, A.indicator (fun _ => (1 : ℝ)) (x i))) t = _
-  rw [(hi.restrict (Finset.range n)).charFun_map_fun_finset_sum_eq_prod
+  rw [(hi.restrict (Finset.range n)).charFun_map_fun_finsetSum_eq_prod
     (fun i _ => (hm i).aemeasurable)]
   simp [charFun_position_indicator μ A hA]
 
@@ -159,8 +159,6 @@ theorem charFun_countIn (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ]
   · congr 1
     ring
   · rw [← charFun_region_indicator μ A hA t]
-    haveI : IsProbabilityMeasure (μ.map (A.indicator (fun _ => (1 : ℝ)))) :=
-      Measure.isProbabilityMeasure_map (measurable_const.indicator hA).aemeasurable
     exact norm_charFun_le_one t
 
 /-- The characteristic function of the ordinary Poisson count viewed as real-valued. -/
@@ -183,11 +181,6 @@ theorem countIn_law (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ]
     (A : Set X) (hA : MeasurableSet A) :
     (spatialLaw r μ).map (countIn A) =
       (poissonMeasure (r * (μ A).toNNReal)).map (fun n : ℕ => (n : ℝ)) := by
-  haveI : IsProbabilityMeasure ((spatialLaw r μ).map (countIn A)) :=
-    Measure.isProbabilityMeasure_map (countIn_measurable A hA).aemeasurable
-  haveI : IsProbabilityMeasure
-      ((poissonMeasure (r * (μ A).toNNReal)).map (fun n : ℕ => (n : ℝ))) :=
-    Measure.isProbabilityMeasure_map (measurable_of_countable _).aemeasurable
   apply Measure.ext_of_charFun
   funext t
   rw [charFun_countIn r μ A hA, charFun_poisson_count]
