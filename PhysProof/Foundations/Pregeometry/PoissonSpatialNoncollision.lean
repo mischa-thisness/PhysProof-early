@@ -53,7 +53,7 @@ namespace PhysProof.Pregeometry.PoissonSpatial
 variable {X : Type*} [MeasurableSpace X] [MeasurableEq X]
 
 /-- Two independent positions with atomless marginals almost surely differ. -/
-theorem positions_ae_ne (μ : Measure X) [IsProbabilityMeasure μ] [NoAtoms μ]
+theorem positions_ae_ne (μ : Measure X) [IsProbabilityMeasure μ] [NullSingletonClass μ]
     {i j : ℕ} (hij : i ≠ j) :
     ∀ᵐ x ∂placementLaw μ, x i ≠ x j := by
   have hpair : (placementLaw μ).map (fun x => (x i, x j)) = μ.prod μ := by
@@ -70,7 +70,7 @@ theorem positions_ae_ne (μ : Measure X) [IsProbabilityMeasure μ] [NoAtoms μ]
   rwa [hpair]
 
 /-- Countably many pairs suffice to prove injectivity of the whole placement sequence. -/
-theorem placementLaw_ae_injective (μ : Measure X) [IsProbabilityMeasure μ] [NoAtoms μ] :
+theorem placementLaw_ae_injective (μ : Measure X) [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     ∀ᵐ x ∂placementLaw μ, Function.Injective x := by
   have hp : ∀ i j : ℕ, ∀ᵐ x ∂placementLaw μ, i ≠ j → x i ≠ x j := by
     intro i j
@@ -83,7 +83,7 @@ theorem placementLaw_ae_injective (μ : Measure X) [IsProbabilityMeasure μ] [No
 
 /-- Every retained position is distinct, at the actual random Poisson cutoff. -/
 theorem spatialLaw_ae_noCollisions (r : ℝ≥0) (μ : Measure X)
-    [IsProbabilityMeasure μ] [NoAtoms μ] :
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     ∀ᵐ ω ∂spatialLaw r μ, Function.Injective (fun i : Fin ω.1 => ω.2 i) := by
   have h : ∀ᵐ ω ∂spatialLaw r μ, Function.Injective ω.2 :=
     Measure.quasiMeasurePreserving_snd.ae (placementLaw_ae_injective μ)
@@ -111,14 +111,14 @@ theorem sampleCountingMeasure_singleton_le_one_of_injective
 
 /-- On the sample space, all singleton masses are simultaneously at most one almost surely. -/
 theorem spatialLaw_ae_simple (r : ℝ≥0) (μ : Measure X)
-    [IsProbabilityMeasure μ] [NoAtoms μ] :
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     ∀ᵐ ω ∂spatialLaw r μ, ∀ x, sampleCountingMeasure ω {x} ≤ 1 := by
   filter_upwards [spatialLaw_ae_noCollisions r μ] with ω hω x
   exact sampleCountingMeasure_singleton_le_one_of_injective ω hω x
 
 /-- The two-distinct-points event has exactly the Poisson probability of a sample size of two. -/
 theorem probability_two_distinct (r : ℝ≥0) (μ : Measure X)
-    [IsProbabilityMeasure μ] [NoAtoms μ] :
+    [IsProbabilityMeasure μ] [NullSingletonClass μ] :
     (spatialLaw r μ).real {ω | ω.1 = 2 ∧ ω.2 0 ≠ ω.2 1} =
       (poissonMeasure r).real {2} := by
   have hne : ∀ᵐ ω ∂spatialLaw r μ, ω.2 0 ≠ ω.2 1 :=
