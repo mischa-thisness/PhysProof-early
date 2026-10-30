@@ -14,6 +14,10 @@ namespace PhysProof.E8GeckCompactDual
 open Matrix E8RootSystem E8SimpleBase E8GeckConstruction E8GeckContravariantForm
 open E8GeckRealStructure
 local instance : DecidableEq Root := Classical.decEq _
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:45-63); restore the 4.30 instance locally,
+-- at the priority 4.30 gave it, exactly as Mathlib's own consumers do.
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 abbrev Doubled := Coordinate ⊕ Coordinate
 

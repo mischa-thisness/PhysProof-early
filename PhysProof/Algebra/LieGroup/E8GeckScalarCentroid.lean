@@ -43,7 +43,9 @@ theorem scalar_on_root (T : AdjointEnd) :
   have hv : v ≠ 0 := by
     intro h
     exact (generators.sl2 (baseIndex 0)).e_ne_zero (congrArg Subtype.val h)
-  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_nonzero' v hv).mp
+  -- RC2: `finrank_eq_one_iff_of_nonzero'` is a deprecated alias of `finrank_eq_one_iff_of_ne_zero'`
+  -- (Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean:605,610-611); same statement.
+  obtain ⟨t, ht⟩ := (finrank_eq_one_iff_of_ne_zero' v hv).mp
     (actual_rootSpace_dimension α) ⟨T (generators.e (baseIndex 0)), map_root_generator_mem T⟩
   exact ⟨t, (congrArg Subtype.val ht).symm⟩
 

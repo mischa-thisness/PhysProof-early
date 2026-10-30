@@ -14,6 +14,10 @@ noncomputable section
 namespace PhysProof.E8GeckConstruction
 open Matrix E8RootSystem E8SimpleBase
 local instance : DecidableEq Root := Classical.decEq _
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:45-63); restore the 4.30 instance locally,
+-- at the priority 4.30 gave it, exactly as Mathlib's own consumers do.
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- The bipartition signs of the actual E8 Dynkin tree. -/
 def treeSign : Fin 8 → ℤ := ![1, -1, -1, 1, -1, 1, -1, 1]
@@ -40,7 +44,7 @@ theorem actual_complementary_cartan_det : (4 - base.cartanMatrix).det = 1 := by
     simp only [Matrix.submatrix_apply, Matrix.sub_apply]
     change (4 : Matrix base.support base.support ℤ) (baseIndex i) (baseIndex j) -
       base.cartanMatrix (baseIndex i) (baseIndex j) =
-      (4 : Matrix (Fin 8) (Fin 8) ℤ) i j - CartanMatrix.E₈ i j
+      (4 : Matrix (Fin 8) (Fin 8) ℤ) i j - CartanMatrix.E 8 i j
     rw [cartan_matrix]
     by_cases hij : i = j
     · subst j; simp [Matrix.ofNat_apply]
@@ -64,18 +68,40 @@ abbrev Algebra := ↥matrixAlgebra
 
 #check matrixAlgebra
 
+-- RC2 STATEMENT CHANGE (approved by Mischa, 2026-10-30): was `abbrev Cartan := generators.cartan`
+-- (declared after `generators`). RC2 `LieAlgebra.Basis` takes the Cartan subalgebra as a
+-- parameter instead of a `cartan` field (Mathlib/Algebra/Lie/Basis/Basic.lean:52-62), so
+-- `Cartan` must be named before `generators`. In 4.30 `generators.cartan` is by definition
+-- (`RootPairing.GeckConstruction.basis`, field `cartan := cartanSubalgebra' b`) this term.
+abbrev Cartan : LieSubalgebra ℝ Algebra := RootPairing.GeckConstruction.cartanSubalgebra' base
+
+-- RC2 STATEMENT CHANGE (approved by Mischa, 2026-10-30): was
+-- `def generators : LieAlgebra.Basis base.support ℝ Algebra :=`
+-- (RC2 signature `Basis (ι : Type*) {R L : Type*} ... (H : LieSubalgebra R L)`); same body.
 /-- Chevalley generators and relations, not a vector-space basis of the whole algebra. -/
-def generators : LieAlgebra.Basis base.support ℝ Algebra :=
+def generators : LieAlgebra.Basis base.support Cartan :=
   RootPairing.GeckConstruction.basis base
 
-abbrev Cartan := generators.cartan
+-- RC2 STATEMENT CHANGE (approved by Mischa, 2026-10-30): new instance. 4.30 provided it globally as
+-- `instance [IsNoetherian R L] : b.cartan.IsCartanSubalgebra` (Mathlib/Algebra/Lie/Basis.lean:480);
+-- RC2 demoted it to `theorem LieAlgebra.Basis.isCartanSubalgebra` (Basis/Basic.lean:490), and the
+-- Geck instance on `cartanSubalgebra' b` is stated over `↥(lieAlgebra b)`, which instance search
+-- does not see through the plain `def matrixAlgebra`.
+instance cartan_isCartanSubalgebra : Cartan.IsCartanSubalgebra :=
+  generators.isCartanSubalgebra
+
+-- RC2 STATEMENT CHANGE (approved by Mischa, 2026-10-30): new instance. 4.30 provided it globally as
+-- `instance : IsLieAbelian b.cartan` (Mathlib/Algebra/Lie/Basis.lean:94); RC2 demoted it to
+-- `theorem LieAlgebra.Basis.isLieAbelian_cartan` (Basis/Basic.lean:93).
+instance cartan_isLieAbelian : IsLieAbelian Cartan :=
+  generators.isLieAbelian_cartan
 
 theorem defining_dimension : Module.finrank ℝ DefiningSpace = 248 := by
   change Module.finrank ℝ (base.support ⊕ Root → ℝ) = 248
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_sum, base_card, root_type_card]
 
 theorem cartan_dimension : Module.finrank ℝ Cartan = 8 := by
-  change Module.finrank ℝ ↥generators.cartan.toSubmodule = 8
+  change Module.finrank ℝ ↥Cartan.toSubmodule = 8
   rw [generators.coe_cartan_eq_span, finrank_span_eq_card generators.linInd, base_card]
 
 theorem actual_cartan_matrix (i j : Fin 8) :
@@ -110,7 +136,7 @@ theorem adjacent_control :
 theorem orthogonal_control :
     ⁅generators.h (baseIndex 1), generators.e (baseIndex 0)⁆ = 0 := by
   rw [generators.lie_h_e, actual_cartan_matrix]
-  norm_num [CartanMatrix.E₈]
+  norm_num [CartanMatrix.E]
 
 example : Module.finrank ℝ DefiningSpace = 248 := defining_dimension
 example : Module.finrank ℝ Cartan = 8 := cartan_dimension
