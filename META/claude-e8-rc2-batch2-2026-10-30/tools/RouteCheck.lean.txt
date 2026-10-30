@@ -1,0 +1,12 @@
+import PhysProof.Algebra.LieGroup.E8GeckScalarCentroid
+import PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra
+/-! Instance-route check: print every constant used in the TYPE of the listed declarations,
+sorted. Run once against the Lean 4.30 build of the cutoff and once against the RC2 port; a
+statement elaborated through the same instances uses the same PhysProof/Lie/Bracket constants. -/
+open Lean in
+#eval show CoreM Unit from do
+  for n in [``PhysProof.PositiveAdjointMatrixLieAlgebra.adjoint_lie, ``PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie,
+            ``PhysProof.E8GeckContravariantForm.adjoint_lie, ``PhysProof.E8GeckScalarCentroid.AdjointEnd] do
+    let ci ← getConstInfo n
+    let cs := (ci.type.getUsedConstants.map toString).qsort (· < ·)
+    IO.println s!"{n} : levelParams={ci.levelParams} : {cs.toList}"

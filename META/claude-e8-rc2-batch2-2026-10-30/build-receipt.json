@@ -1,0 +1,364 @@
+{
+ "schema": 1,
+ "task": "claude-e8-rc2-batch2-2026-10-30",
+ "agent": "Claude Code worker (Opus 5.5)",
+ "investigation_id": "claude-e8-rc2-batch2-2026-10-30",
+ "session_id": null,
+ "branch": "claude/e8-rc2-batch2-2026-10-30",
+ "base": "b8939d0e90247e1d63c2680bda0bcfbd3f516402",
+ "candidate": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+ "dependency": "claude-e8-rc2-batch1-2026-10-30",
+ "source_commit": "39c818b937af8f6ba6ee139fec444706a71d4ddf",
+ "built_tree": "working tree byte-identical to source_commit for the eleven owned paths (sha256 below); the source commit was amended only in its message after the build",
+ "owned_source_sha256": {
+  "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+  "PhysProof/Algebra/LieGroup/E8SimpleBase.lean": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+  "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean": "175ab1df4cc8a179be134e038eb3e1d6ed5dfad3322ee50d54a5fbf2738e3f97",
+  "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5",
+  "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean": "22a010d50fc9b77c0667c159cb5fc409db3f2672a0574ec8e803cc22f3c107df",
+  "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+  "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean": "797087b44b6f73c3871a10313152bfcaab78886c9e684c973e7a467e067898bb",
+  "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+  "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c",
+  "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355"
+ },
+ "toolchain": "leanprover/lean4:v4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a)",
+ "packages_at_build": {
+  "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+  "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+  "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+  "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+  "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+  "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+  "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+  "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+  "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680"
+ },
+ "lake_seed": "same checkout as batch 1: .lake/packages reflink copy of Codex RC2-prep packages at the candidate manifest revisions; .lake/build carried batch-1 outputs",
+ "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.E8GeckScalarCentroid PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+ "environment": {
+  "LAKE_NO_EMIT": "1",
+  "PHYSPROOF_AGENT": "Claude Code worker (Opus 5.5)",
+  "PHYSPROOF_INVESTIGATION_ID": "claude-e8-rc2-batch2-2026-10-30",
+  "PHYSPROOF_SESSION_ID": "unset"
+ },
+ "started_utc": "2026-10-30T22:49:42Z",
+ "finished_utc": "2026-10-30T22:50:30Z",
+ "wall": "0:48.0",
+ "exit_code": 0,
+ "result_line": "Build completed successfully (6557 jobs).",
+ "errors": 0,
+ "assert_pure_kernel_guards_passing": 187,
+ "print_axioms": [
+  {
+   "decl": "PhysProof.E8CartanGeometry.factorization",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8CartanGeometry.integer_det",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8CartanGeometry.positive_definite",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8CartanGeometry.quadratic_pos",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8FiniteRoots.real_reflection_mem_iff",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8FiniteRoots.real_roots_span",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8FiniteRoots.root_count",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.block_lie",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.compact_center_eq_bot",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.compact_isSemisimple",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.compact_nonzero_bracket",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.killing_negative",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.opposite_sign_control",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckCompactDual.realEquivalence",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckConstruction.cartan_dimension",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckConstruction.defining_action_irreducible",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckConstruction.generators",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckConstruction.nonzero_bracket_control",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckContravariantForm.adjoint_mem",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckContravariantForm.chainBot_zero_of_sum",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckContravariantForm.form_adjoint",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckContravariantForm.gram_positive",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckContravariantForm.raising_lowering_adjoint",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckContravariantForm.unweighted_transpose_fails",
+   "axioms": "propext,\n Classical.choice,\n Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckKillingForm.generator_signs",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckKillingForm.isKilling",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckKillingForm.isSemisimple",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckKillingForm.killingForm_nondegenerate",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckKillingForm.killing_dagger_pos",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckKillingForm.untwisted_negative_control",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRealStructure.center_eq_bot",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRealStructure.decomposition_unique",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRealStructure.generator_controls",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRealStructure.involution",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRealStructure.mixed_bracket",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRealStructure.symmetric_bracket",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRootIdentification.actual_root_card",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRootIdentification.algebra_dimension",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRootIdentification.cartan_triangularizable",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRootIdentification.pairing_controls",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRootIdentification.rootDecomposition",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckRootIdentification.rootEquivalence",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckScalarCentroid.exists_scalar",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckScalarCentroid.idempotent_dichotomy",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckScalarCentroid.scalar_on_root",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckScalarCentroid.two_scalar_not_idempotent",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckScalarCentroid.unique_scalar",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckSimplicity.actual_root_irreducible",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckSimplicity.cartan_generator_ideal_control",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckSimplicity.isSimple",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckSimplicity.nonabelian_control",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckSimplicity.product_not_simple",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8GeckSimplicity.reflection_intertwining",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootOrbitCertificate.node_injective",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootOrbitCertificate.node_step",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.all_reflections_closed",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_crystallographic",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_irreducible",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_isRootSystem",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8RootSystem.pairing_reduced",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleBase.base",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleBase.cartan_matrix",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleBase.root_mem_or_neg_mem",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleBaseCertificate.reconstruction",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleBaseCertificate.same_sign",
+   "axioms": "propext, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.gram",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.reflection_dot",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.reflection_lattice_iff",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.E8SimpleRootGeometry.roots_linearIndependent",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.PositiveAdjointMatrixLieAlgebra.full_matrix_negative_control",
+   "axioms": "propext,\n Classical.choice,\n Quot.sound"
+  },
+  {
+   "decl": "PhysProof.PositiveAdjointMatrixLieAlgebra.isSemisimple_of_center_eq_bot",
+   "axioms": "propext,\n Classical.choice,\n Quot.sound"
+  },
+  {
+   "decl": "PhysProof.PositiveAdjointMatrixLieAlgebra.killingCompl_eq_center",
+   "axioms": "propext,\n Classical.choice,\n Quot.sound"
+  },
+  {
+   "decl": "PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo_positive_control",
+   "axioms": "propext,\n Classical.choice,\n Quot.sound"
+  },
+  {
+   "decl": "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  },
+  {
+   "decl": "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_pos",
+   "axioms": "propext, Classical.choice, Quot.sound"
+  }
+ ],
+ "full_log_sha256": "6744c36945e11eb2d7c28838b531658e85fd6834bdaeb1270b4a2b78f63feb7c",
+ "full_log_lines": 7294,
+ "committed_log": "build.log = full log minus trace: lines and dependency-package Replayed/Built/Ran lines",
+ "committed_log_sha256": "ee2797457229a70c79646ddfd042f3dad480fd21d012d9803d0e195412fba1db"
+}
