@@ -61,8 +61,6 @@ theorem charFunDual_real_eq_charFun (ν : Measure ℝ) (L : StrongDual ℝ ℝ) 
 theorem norm_charFunDual_pair_le_one (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     (L : StrongDual ℝ (ℝ × ℝ)) : ‖charFunDual ν L‖ ≤ 1 := by
   rw [charFunDual_eq_charFun_map_one]
-  haveI : IsProbabilityMeasure (ν.map L) :=
-    Measure.isProbabilityMeasure_map L.measurable.aemeasurable
   exact norm_charFun_le_one 1
 
 variable {X : Type*} [MeasurableSpace X]
@@ -121,7 +119,7 @@ theorem charFunDual_count_pair_fixed_size (μ : Measure X) [IsProbabilityMeasure
       fun x => ∑ i ∈ Finset.range n, mark (x i) := by
     funext x
     apply Prod.ext <;> simp [countIn, mark, Prod.fst_sum, Prod.snd_sum]
-  rw [hpairs, (hi.restrict (Finset.range n)).charFunDual_map_fun_finset_sum_eq_prod
+  rw [hpairs, (hi.restrict (Finset.range n)).charFunDual_map_fun_finsetSum_eq_prod
     (fun i _ => (hcoordmeas i).aemeasurable)]
   have hcoord (i : ℕ) :
       (placementLaw μ).map (fun x : ℕ → X => mark (x i)) = μ.map mark := by
@@ -156,10 +154,6 @@ theorem charFunDual_countIn_pair (r : ℝ≥0) (μ : Measure X) [IsProbabilityMe
     rw [← charFunDual_count_pair_fixed_size μ A B hA hB n L, charFunDual_apply,
       integral_map_of_stronglyMeasurable hmeas (by fun_prop)]
   simp_rw [hfixed]
-  haveI : IsProbabilityMeasure (μ.map (fun x =>
-      (A.indicator (fun _ => (1 : ℝ)) x, B.indicator (fun _ => (1 : ℝ)) x))) :=
-    Measure.isProbabilityMeasure_map
-      ((measurable_const.indicator hA).prodMk (measurable_const.indicator hB)).aemeasurable
   rw [integral_poisson_power r _ (norm_charFunDual_pair_le_one _ L),
     charFunDual_disjoint_indicators μ A B hA hB hAB L]
   congr 1
