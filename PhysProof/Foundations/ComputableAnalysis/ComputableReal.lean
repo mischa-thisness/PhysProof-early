@@ -409,6 +409,7 @@ theorem ComputableReal.error_bound (x : ComputableReal) (n : ℕ) :
   change |Real.mk ⟨x.approx, _⟩ - ↑(x.approx n)| ≤ _
   apply Real.mk_near_of_forall_near
   refine ⟨n, fun j hj => ?_⟩
+  change |(x.approx j : ℝ) - (x.approx n : ℝ)| ≤ 1 / ((n : ℝ) + 1)
   -- Need: |(x.approx j : ℝ) - (x.approx n : ℝ)| ≤ 1 / ((n : ℝ) + 1)
   have hcr := x.cauchy_rate j n
   rw [min_eq_right hj] at hcr

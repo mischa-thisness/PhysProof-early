@@ -1,0 +1,38 @@
+{
+  "scope": "Independent source review against df154638e1d3e03aae81fe3c9601f491a29500ae, not a build or external-kernel result",
+  "reviewer": "upgrade_recovery_audit",
+  "verdict": "accepted",
+  "inventory": "final-source-inventory.json",
+  "changed_lean_files": 17,
+  "changed_source_config_files": 23,
+  "all_inventory_hashes_match": true,
+  "unchanged_command_counts": {
+    "theorem_lemma_headers": 1126,
+    "assert_pure_kernel": 805,
+    "assert_no_sorry": 810,
+    "set_option": 17
+  },
+  "imports_before": 88,
+  "imports_after": 91,
+  "added_imports": [
+    "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+    "Lean.Util.CollectLevelParams",
+    "Lean.Util.ForEachExpr"
+  ],
+  "new_source_admissions_axioms_native_decide_unsafe": false,
+  "root_unchanged": true,
+  "root_sha256": "062335325bd72907037baa436ffc0156e420fcd95baf41c6565e1b321fc77741",
+  "explicit_exceptions": [
+    "Generic SU instance becomes a def; concrete SU3/SU5 instances remain",
+    "Local Prop-valued real CFC specialization of existing Mathlib instance; additional import exposes existing CStarAlgebra data instance",
+    "Equivalent coefficient API inside polyEvalBound and proof arguments inside existing data definitions",
+    "Legacy environment universe linter restored with exactly three historical exceptions and current framework generated-name policy"
+  ],
+  "limitations": [
+    "Token/header comparison is source review, not a semantic-equivalence theorem",
+    "All inherited assumptions and admissions remain; no whole-project external-kernel claim"
+  ],
+  "inventory_sha256": "da913a6180d3f5bc87abfce8031c1d8a73d12c179aa6f30e0057b2f7fd271e10",
+  "header_comparison": "Comment-aware, whitespace-normalized theorem/lemma declarations",
+  "existing_placeholder_axiom_preserved": "BekensteinVerificationBoundHolds.placeholder"
+}

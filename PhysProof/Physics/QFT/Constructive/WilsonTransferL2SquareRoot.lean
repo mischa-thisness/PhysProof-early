@@ -1,5 +1,6 @@
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2
 import Mathlib.Analysis.InnerProductSpace.StarOrder
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric
 
 /-!
@@ -24,6 +25,10 @@ namespace PhysProof.WilsonTransferL2
 open scoped InnerProductSpace
 
 variable {N : ℕ} (ν : Fin 4)
+
+local instance : NonUnitalIsometricContinuousFunctionalCalculus ℝ
+    (State N ν →L[ℂ] State N ν) IsSelfAdjoint :=
+  IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus
 
 /-- The reflection Gram operator `transfer` is nonnegative in the Loewner order. -/
 theorem transfer_nonneg {β : ℝ} (hβ : 0 ≤ β) :
@@ -76,7 +81,7 @@ theorem norm_sqrtTransfer_le_one {β : ℝ} (hβ : 0 ≤ β) :
 theorem sqrtTransfer_unique {β : ℝ} (hβ : 0 ≤ β)
     (A : State N ν →L[ℂ] State N ν) (hA : A.IsPositive)
     (hsq : A * A = transfer ν hβ) : sqrtTransfer ν hβ = A :=
-  CFC.sqrt_unique hsq ((ContinuousLinearMap.nonneg_iff_isPositive A).mpr hA)
+  CFC.sqrt_unique hsq ((ContinuousLinearMap.nonneg_iff_isPositive (f := A)).mpr hA)
 
 /-- At zero coupling the mean projection is its own positive square root. -/
 theorem sqrtTransfer_zero_eq_transfer :
@@ -98,7 +103,7 @@ theorem norm_sqrtTransfer_zero :
 theorem neg_transfer_zero_mul_self :
     (-transfer (N := N) ν (le_refl (0 : ℝ))) *
       (-transfer ν (le_refl (0 : ℝ))) = transfer ν (le_refl (0 : ℝ)) := by
-  simpa only [neg_mul_neg] using (transfer_zero_idempotent (N := N) ν)
+  simpa only [neg_mul_neg] using (transfer_zero_idempotent (N := N) ν).eq
 
 /-- The negative zero-coupling square root is not a positive operator. -/
 theorem neg_transfer_zero_not_isPositive :

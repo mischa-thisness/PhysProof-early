@@ -137,7 +137,7 @@ private theorem time_sq (m : ℝ) (hm : 0 < m) (Λ : RestrictedLorentzGroup)
 theorem transformed_time_pos (m : ℝ) (hm : 0 < m) (Λ : RestrictedLorentzGroup)
     (p : Momentum) : 0 < (Λ.val *ᵥ WithLp.ofLp (shell m p)) 0 := by
   have hrow := congr_fun (congr_fun (lorentz_transpose_metric Λ) 0) 0
-  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+  simp only [Matrix.mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
     Fin.sum_univ_four] at hrow
   simp (config := { decide := true }) only [Fin.isValue, if_true, if_false] at hrow
   have he := energy_sq hm p
@@ -226,7 +226,7 @@ private theorem jacobianMatrix_eq_minor (m : ℝ) (Λ : RestrictedLorentzGroup)
     (p : Momentum) : jacobianMatrix m Λ p =
       (Λ.val * shear (fun j => p j / energy m p)).submatrix Fin.succ Fin.succ := by
   ext i j
-  simp [jacobianMatrix, shear, submatrix_apply, mul_apply, Fin.sum_univ_succ,
+  simp [jacobianMatrix, shear, submatrix_apply, Matrix.mul_apply, Fin.sum_univ_succ,
     Matrix.updateRow, Function.update, Matrix.one_apply, add_comm]
 
 private theorem det_minor_eq_inv_entry (A : Matrix (Fin 4) (Fin 4) ℝ)

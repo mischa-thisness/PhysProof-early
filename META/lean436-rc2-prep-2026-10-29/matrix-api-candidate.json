@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-10-30T01:39:26.803042+00:00",
+  "changes": [
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "substitutions": {
+        "mul_apply": 11,
+        "one_apply": 3
+      },
+      "before_sha256": "86fe6fda5c15d8525b4b18e7bae34d6f151199591319192ab33b6e7258f3a439",
+      "after_sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "substitutions": {
+        "neg_apply": 5,
+        "mul_apply": 1,
+        "one_apply": 1
+      },
+      "before_sha256": "bc6c9cd0fb5068bdcc6b37af70a7192d87ed0c194458230ce34b45d899e46ddf",
+      "after_sha256": "2db23e52bcbd65e686050e71a77706b5d7d92224ffefabc4991137e55d904b07"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+      "substitutions": {
+        "mul_apply": 1
+      },
+      "before_sha256": "27788bdf84c6846935e5a5a223ea15fa629ae61f7ec546fdcb7b2206a01798da",
+      "after_sha256": "ee6cba7f09bb52d0c6cff72d0b79869caf7647ff7a09ef6366771397854d5b5f"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "substitutions": {
+        "mul_apply": 2
+      },
+      "before_sha256": "f071cf21b866b0f8fff8ee6ae460f985dfbd3c57e1c4a9f540b027821c0dbe65",
+      "after_sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50"
+    }
+  ],
+  "review": "Independent read-only reviewers confirmed all24 references are existing matrix-entry proof steps and the corresponding RC2 declarations became protected. Statements, definitions, options and trust guards unchanged. Targeted build pending."
+}

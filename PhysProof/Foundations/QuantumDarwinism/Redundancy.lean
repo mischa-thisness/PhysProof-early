@@ -86,6 +86,7 @@ import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 /- REFERENCES
 PAPER: Zurek 2009
@@ -194,6 +195,7 @@ instance). The von Neumann reading above is the intended physical
 interpretation, and `hsystem_entropy` pins the system entropy to it.
 
 Reference: Zurek (2009), §1, Fig. 1. -/
+@[nolint checkUnivs] -- H_S and H_E universes only appear together in max
 structure QDarwinismSetup (N : ℕ) where
   /-- The system Hilbert space. -/
   H_S : Type*

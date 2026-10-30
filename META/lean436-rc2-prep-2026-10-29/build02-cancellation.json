@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-30T01:39:07.603813+00:00",
+  "reason": "Already-failed build stopped to apply diagnosed Matrix API fixes before repeating the long scan module. Lake exited 130; remaining owned child processes explicitly terminated before source edits.",
+  "terminated": [
+    {
+      "pid": 281692,
+      "executable": "lean"
+    }
+  ],
+  "completed_native_artifact_retained": true,
+  "build_acceptance": false,
+  "final_log_sha256": "17fa838a2511bd50fc2a01a1cb840dac96ea0467018e3231b5d9b9c3cb622e84",
+  "original_receipt_log_hash_still_matches": true,
+  "note": "Failed interrupted attempt only. Final log recorded after terminating orphaned compiler children; no pass claim derives from this attempt."
+}

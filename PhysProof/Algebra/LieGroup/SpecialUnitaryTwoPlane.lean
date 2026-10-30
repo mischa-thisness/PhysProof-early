@@ -314,7 +314,7 @@ theorem noncentral_comap_of_diagonal
     change embed e C ∈ N
     rw [hcomm]
     have h := N.mul_mem hmem
-      (Subgroup.Normal.conj_mem inferInstance D⁻¹ (N.inv_mem hmem) (embed e rotation))
+      (Subgroup.Normal.conj_mem D⁻¹ (N.inv_mem hmem) (embed e rotation))
     simpa only [mul_assoc] using h
   have hentry : C.val 0 1 = (12/25 : ℂ) * (1 - f (e 0) * star (f (e 1))) := by
     change ((Matrix.diagonal (fun i => f (e i)) * rotation.val *

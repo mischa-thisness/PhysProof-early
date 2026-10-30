@@ -180,7 +180,8 @@ theorem transfer_coeFn {β : ℝ} (hβ : 0 ≤ β) (f : State N ν) :
 theorem norm_transfer_le_one {β : ℝ} (hβ : 0 ≤ β) : ‖transfer (N := N) ν hβ‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
   intro f
-  simpa only [one_mul] using norm_transferLinear_le ν hβ f
+  simpa only [transfer, LinearMap.mkContinuous_apply, one_mul] using
+    norm_transferLinear_le ν hβ f
 
 /-- Exchanging both reflected half configurations leaves the Wilson kernel unchanged. -/
 theorem kernel_symm (β : ℝ) (X Y : HalfConfig N ν) :
@@ -279,7 +280,8 @@ theorem transfer_isPositive {β : ℝ} (hβ : 0 ≤ β) :
     (transfer (N := N) ν hβ).IsPositive := by
   refine ⟨transfer_isSymmetric ν hβ, ?_⟩
   intro f
-  simpa only [ContinuousLinearMap.reApplyInnerSelf_apply, inner_re_symm] using
+  simpa only [ContinuousLinearMap.reApplyInnerSelf_apply, inner_re_symm,
+    RCLike.re_eq_complex_re] using
     re_inner_transfer_nonneg ν hβ f
 
 /-- The constant unit state, normalized by probability Haar. -/

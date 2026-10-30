@@ -63,7 +63,7 @@ theorem mem_of_unitary_conj {n : ℕ} (hn : 0 < n) (N : Subgroup (SU n)) [N.Norm
     change B.val = W.val * A.val * W.val.conjTranspose
     exact hB.trans (hW A.val)
   rw [he]
-  exact Subgroup.Normal.conj_mem inferInstance A hA W
+  exact Subgroup.Normal.conj_mem A hA W
 
 /-- A noncentral normal subgroup contains a diagonal matrix with two distinct
 entries. The diagonalization is performed inside the same subgroup. -/
@@ -106,7 +106,7 @@ theorem exists_diagonal_mem_of_noncentral {n : ℕ} (hn : 0 < n)
   apply hAc
   change A ∈ Subgroup.center (SU n)
   have h := Subgroup.Normal.conj_mem
-    (inferInstance : (Subgroup.center (SU n)).Normal) D hDc W
+    (H := Subgroup.center (SU n)) D hDc W
   simpa only [D, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using h
 
 /-- Spectral diagonalization with the diagonal itself in SU(n). -/

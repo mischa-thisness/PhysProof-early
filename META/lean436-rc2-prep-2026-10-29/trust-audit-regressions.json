@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-10-30T02:04:19.265070+00:00",
+  "executed_and_reported_by": "/root/rc2_dependency_assessment",
+  "environment": "PYTHONDONTWRITEBYTECODE=1",
+  "results": [
+    {
+      "command": "python3 tests/lean436-trust-scan.py",
+      "result": "7 tests, 0.003 seconds, OK"
+    },
+    {
+      "command": "python3 tests/lean436-envcheck-regression.py",
+      "result": "18 tests, 5.169 seconds, OK"
+    },
+    {
+      "command": "python3 scripts/compiler-trust-scan.py --self-test",
+      "result": "PASSED, 6 assertions"
+    },
+    {
+      "command": "python3 scripts/detect-kernel-trust-extension.py --self-test",
+      "result": "6 positives, 7 negatives, advisory and window-isolation PASS"
+    }
+  ],
+  "source_stability": "HEAD and all 16 watched source, pin, report and envcheck-cache paths unchanged; no real Lean invocation or root writes.",
+  "installed_source_comparison": "Native.lean, Decide.lean, BVDecide.lean, Parser/Tactic.lean, LeanChecker.lean, Replay.lean and Environment.lean are byte-identical RC1 versus RC2.",
+  "scope": "Isolated fixture regressions and source comparison, not actual RC2 environment replay or external-kernel certification. Envcheck test RC1 literal is a mock fingerprint label."
+}

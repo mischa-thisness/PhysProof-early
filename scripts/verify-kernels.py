@@ -32,7 +32,7 @@ CHECKERS = {
 # Reviewed source-output exception: Lake hashes this retained, tracked target even
 # when its tracked trace is current. Re-review the target rule on a pin change.
 SOURCE_HASH_SIDECARS = {
-    "proofwidgets": ("17137fad38a2cc782ff00b323a13c3a991d085ab",
+    "proofwidgets": ("16259c0d07d61ee37d999d05b5cf96338b8daa11",
                      ("widget/package-lock.json",)),
 }
 NAME = re.compile(r"(?:[^\W\d]|_)(?:\w|')*(?:\.(?:[^\W\d]|_)(?:\w|')*)*\Z")

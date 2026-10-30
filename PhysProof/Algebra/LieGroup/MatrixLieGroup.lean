@@ -164,18 +164,18 @@ def soLinearEquiv' (n : ℕ) (soN : Submodule ℝ (Matrix (Fin n) (Fin n) ℝ))
         · have := h ⟨(j, i), hji⟩
           have hXe : X i j = -X j i := by
             have := congr_fun (congr_fun hX j) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           have hYe : Y i j = -Y j i := by
             have := congr_fun (congr_fun hY j) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           linarith
         · have : i = j := le_antisymm (not_lt.mp hji) (not_lt.mp hij); subst this
           have hXd : X i i = 0 := by
             have := congr_fun (congr_fun hX i) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           have hYd : Y i i = 0 := by
             have := congr_fun (congr_fun hY i) i
-            simp [transpose_apply, neg_apply] at this; linarith
+            simp [transpose_apply, Matrix.neg_apply] at this; linarith
           linarith
     , by
       intro f
@@ -200,7 +200,7 @@ lemma skewHerm_entry_conj {n : ℕ} {X : Matrix (Fin n) (Fin n) ℂ}
     (hX : conjTranspose X = -X) (i j : Fin n) :
     starRingEnd ℂ (X i j) = -X j i := by
   have := congr_fun (congr_fun hX j) i
-  simp [conjTranspose_apply, neg_apply] at this; exact this
+  simp [conjTranspose_apply, Matrix.neg_apply] at this; exact this
 
 lemma skewHerm_diag_re {n : ℕ} {X : Matrix (Fin n) (Fin n) ℂ}
     (hX : conjTranspose X = -X) (i : Fin n) : (X i i).re = 0 := by
@@ -961,7 +961,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     rw [hU_reconstr, hA_re_diag, hA_im_diag]
     -- Both sides are V * (some diagonal) * V*. Work entirely entry-level.
     ext i j
-    simp only [mul_apply, Matrix.add_apply, Matrix.smul_apply, diagonal_apply,
+    simp only [Matrix.mul_apply, Matrix.add_apply, Matrix.smul_apply, diagonal_apply,
       Pi.smul_apply, smul_eq_mul, hf_def, star_apply]
     -- Reduce: combine the two sums via distributivity
     -- LHS: ∑_k (∑_l V_il * δ_lk * a_l) * V*_kj + I * ∑_k (∑_l V_il * δ_lk * b_l) * V*_kj
@@ -1019,7 +1019,7 @@ theorem unitary_diag (n : ℕ) (U : Matrix.unitaryGroup (Fin n) ℂ) :
     have h4 : starRingEnd ℂ (f j) * f j = 1 := by
       have := congr_fun (congr_fun h3 j) j
       simp only [diagonal_mul_diagonal, Pi.mul_apply, diagonal_apply,
-        eq_self_iff_true, if_true, one_apply] at this
+        eq_self_iff_true, if_true, Matrix.one_apply] at this
       exact this
     -- ‖f j‖ = 1 from conj(f j) * f j = 1
     -- ‖f j‖² = normSq(f j), and normSq(f j) = (conj(f j) * f j).re = 1

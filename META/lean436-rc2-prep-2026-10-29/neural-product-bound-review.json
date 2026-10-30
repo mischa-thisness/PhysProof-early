@@ -1,0 +1,9 @@
+{
+  "reviewer": "/root/rc2_dependency_assessment",
+  "status": "Reviewed candidate, not yet applied or built",
+  "before_sha256": "d916cd1766e8f10e6e7e61e72cf18525a9d1a82c505f237bcb21f13d41366beb",
+  "candidate_sha256": "478ac72fb158455bc8cd6c59eb080421629f319068a86a9724b3398dc92e7d9d",
+  "change": "Finset.prod_le_prod to Finset.prod_le_prod\u2080 at the sole explicit apply site. Existing two bullets prove nonnegative real factors and pointwise comparison.",
+  "preservation": "No changed declaration headers, definitions, options, guards or trust assumptions.",
+  "classification": "Exposed unfinished migration repair; the relevant Mathlib declarations are identical in RC1 and RC2, so this is not a new RC2 API change."
+}

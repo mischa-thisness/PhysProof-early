@@ -1,0 +1,8 @@
+{
+  "scope": "RC2 explicit import for restored historical linter annotation",
+  "path": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+  "sha256": "97e7ae7f1d958a8cd448698d595a92f7d3afc012353cdb3e0a34836339c7e4f9",
+  "delta_from_origin_main": "Only import PhysProof.Linter; restored annotation and all other bytes match main",
+  "build18_failure": "Restored attribute could not resolve checkUnivs in this module without the compatibility import; exit 1, stable inputs, 8.303s",
+  "source_review": "Both independent reviewers identified all five original suppressions; Spinfoam already imported Linter, Redundancy needs the explicit import."
+}
