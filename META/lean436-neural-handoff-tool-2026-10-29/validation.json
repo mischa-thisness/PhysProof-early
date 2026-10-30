@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-10-30T01:49:09.054955+00:00",
+  "worker_branch": "codex/coordination-single-file-handoff-2026-10-29",
+  "base_commit": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "claim": "lean436-neural-handoff-tool-2026-10-29",
+  "python": "3.14.8",
+  "sha256": {
+    "scripts/coordination-split.py": "c30c7416bc1efe0e64a80552261709755cd78ec260781aafc0d37a1b4612f635",
+    "tests/test-coordination-split.py": "7676e97f281e33f967e985a44fbe5c37c54aef4cadb21a4cdcbf31efe8fedf5b",
+    "scripts/coordination.py": "282748ecefa6f84306852936edddecf3e16486cb30b4e2254463e10b7e104083"
+  },
+  "checks": [
+    {
+      "command": "python3 tests/test-coordination-split.py",
+      "exit_code": 0,
+      "tests": 21,
+      "seconds": 1.249,
+      "summary": "Ran 21 tests; OK"
+    },
+    {
+      "command": "python3 tests/test-coordination.py",
+      "exit_code": 0,
+      "tests": 38,
+      "seconds": 3.671,
+      "summary": "Ran 38 tests; OK"
+    },
+    {
+      "command": "python3 tests/test-coordination-dispositions.py",
+      "exit_code": 0,
+      "tests": 31,
+      "seconds": 2.463,
+      "summary": "Ran 31 tests; OK"
+    },
+    {
+      "command": "python3 tests/test-coordination-cleanup.py",
+      "exit_code": 0,
+      "tests": 1,
+      "seconds": 0.192,
+      "summary": "Ran 1 test; OK"
+    },
+    {
+      "command": "python3 scripts/coordination-split.py --help",
+      "exit_code": 0
+    }
+  ],
+  "independent_review": {
+    "reviewer": "Codex rc2_poincare_delta worker",
+    "finding": "Reject submitted source tasks so an old fixed revision is not left integrator-ready after a scope split.",
+    "resolution": "Active-only source guard and submitted-source rollback test added; reviewer accepted corrected hash.",
+    "compatibility": "Reviewer reports existing coordinator at RC2 prep df154638e1d3e03aae81fe3c9601f491a29500ae is byte-identical to tooling dependency; both readers accepted a simulated real-row split."
+  },
+  "live_companion_execution": false,
+  "lean_build": false,
+  "scope": "Local tooling tests in isolated disposable Git repositories; no source transfer, integration, publication or Lean/kernel validation."
+}
