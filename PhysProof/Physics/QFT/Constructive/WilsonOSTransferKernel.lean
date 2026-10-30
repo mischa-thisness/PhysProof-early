@@ -399,7 +399,6 @@ theorem wilsonOSKernelDecomposition_kineticAction_ge_two :
       (f := fun p : TorusPlaq 4 4 =>
         if CrossingPlaq 0 p then plaqAction (plaqTuple p) (glue 0 kineticWitnessHalf 1) else 0)
       (fun p _ => by
-        dsimp only
         split_ifs
         · exact plaqAction_nonneg (plaqTuple p) (glue 0 kineticWitnessHalf 1)
         · exact le_rfl)
@@ -472,7 +471,6 @@ theorem wilsonOSKernelDecomposition_spatialAction_ge_four :
       (f := fun p : TorusPlaq 4 4 =>
         if PositivePlaq 0 p then plaqAction (plaqTuple p) (completion 0 spatialWitnessHalf) else 0)
       (fun p _ => by
-        dsimp only
         split_ifs
         · exact plaqAction_nonneg (plaqTuple p) (completion 0 spatialWitnessHalf)
         · exact le_rfl)
