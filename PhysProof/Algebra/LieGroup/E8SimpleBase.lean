@@ -101,7 +101,7 @@ theorem base_card : Fintype.card base.support = 8 := by
 theorem cartan_matrix (i j : Fin 8) :
     base.cartanMatrix (baseIndex i) (baseIndex j) = CartanMatrix.E₈ i j := by
   suffices h : (base.cartanMatrix (baseIndex i) (baseIndex j) : ℝ) =
-      (CartanMatrix.E₈ i j : ℝ) by exact_mod_cast h
+      (CartanMatrix.E 8 i j : ℝ) by exact_mod_cast h
   have h := base.algebraMap_cartanMatrixIn_apply ℤ (baseIndex i) (baseIndex j)
   change (base.cartanMatrix (baseIndex i) (baseIndex j) : ℝ) =
     E8SimpleRootGeometry.roots i ⬝ᵥ E8SimpleRootGeometry.roots j at h

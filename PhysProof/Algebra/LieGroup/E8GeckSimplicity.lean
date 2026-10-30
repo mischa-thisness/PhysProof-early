@@ -40,7 +40,11 @@ theorem reflection_intertwining (i : Root) (x : Fin 8 → ℝ) :
 
 /-- Irreducibility is transported by the earned reflection intertwining, not assumed. -/
 theorem actual_root_irreducible : (Q).IsIrreducible := by
-  let e := RootPairing.Equiv.weightEquiv pairing Q rootEquivalence
+  -- RC2: `RootPairing.Equiv.weightEquiv` now takes `P Q` implicitly (`variable {P Q}` in
+  -- `namespace Equiv`, Mathlib/LinearAlgebra/RootSystem/Hom.lean:282,285; same body as 4.30
+  -- :272); both are inferred from `rootEquivalence`'s type (`(Q := _)` cannot parse: `Q` is
+  -- a local notation token here).
+  let e := RootPairing.Equiv.weightEquiv rootEquivalence
   letI : Nontrivial (Module.Dual ℝ Cartan) := e.symm.nontrivial
   apply RootPairing.IsIrreducible.mk'
   intro q hstable hne
