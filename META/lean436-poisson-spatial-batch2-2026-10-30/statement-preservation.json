@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "task_id": "lean436-poisson-spatial-batch2-2026-10-30",
+  "base_sha": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+  "all_theorem_statements_preserved": true,
+  "all_definitions_preserved": true,
+  "all_kernel_guards_preserved": true,
+  "sorry_count": 0,
+  "axiom_count": 0,
+  "files": {
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean": {
+      "declarations_preserved": [
+        "sampleCountingMeasure_integrable",
+        "sampleCountingMeasure_integral",
+        "finiteMeasure_integral_measurable",
+        "laplaceFunctional",
+        "laplaceFunctional_zero",
+        "sample_exp_neg_mark_le_one",
+        "sample_exp_neg_mark_nonneg",
+        "position_exp_neg_mark_integrable",
+        "cutoff_exp_neg_mark_prod_integral",
+        "poisson_power_series_summable",
+        "poisson_power_series_tsum",
+        "spatial_exp_neg_mark_integral",
+        "laplaceFunctional_eq",
+        "laplaceFunctional_indicator"
+      ],
+      "assert_pure_kernel_guards": 10,
+      "statement_changes": "none",
+      "proof_compatibility_edits": [
+        "integrable_finset_sum_measure.2 -> integrable_finsetSum_measure.2",
+        "integral_finset_sum_measure -> integral_finsetSum_measure"
+      ]
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean": {
+      "declarations_preserved": [
+        "positions_ae_ne",
+        "placementLaw_ae_injective",
+        "spatialLaw_ae_noCollisions",
+        "sampleCountingMeasure_singleton_le_one_of_injective",
+        "spatialLaw_ae_simple",
+        "probability_two_distinct",
+        "unitInterval_two_distinct_pos"
+      ],
+      "assert_pure_kernel_guards": 7,
+      "statement_changes": "Binder [NoAtoms \u03bc] updated to [NullSingletonClass \u03bc] in 5 theorems; in Mathlib 4.36 (Mathlib/MeasureTheory/Measure/Typeclasses/NullSingletonClass.lean:35), MeasureTheory.NoAtoms is `alias NoAtoms := NullSingletonClass` (a reducible def without @[class]), so `NoAtoms \u03bc` and `NullSingletonClass \u03bc` are definitionally equal (`rfl`) in the kernel.",
+      "proof_compatibility_edits": []
+    },
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean": {
+      "declarations_preserved": [
+        "finiteMeasureEvaluations",
+        "finiteMeasureEvaluations_measurable",
+        "finiteMeasureEvaluations_comap",
+        "finiteMeasureLaw_ext",
+        "finiteMeasureLaw_ext_disjoint",
+        "finiteMeasure_restrict_measurable",
+        "conditional_regional_rate",
+        "countingMeasureLaw_restrict_of_nonzero",
+        "countIn_ae_zero_of_null",
+        "countingMeasureLaw_restrict_of_null",
+        "uniformThree_twoSite_mass",
+        "uniformTwoOfThreePlacement",
+        "uniformTwoOfThreePlacement_isProbabilityMeasure",
+        "uniformThree_restriction_law",
+        "uniformThree_restriction_one_pos",
+        "dirac_true_restriction_false"
+      ],
+      "assert_pure_kernel_guards": 10,
+      "statement_changes": "none",
+      "proof_compatibility_edits": [
+        "measurable_pi_lambda _ / apply measurable_pi_lambda -> Measurable.of_eval / apply Measurable.of_eval",
+        "finiteMeasure_restrict_measurable: simp only [Measure.restrict_apply hB] followed by exact (Measure.measurable_coe (hB.inter hA)).comp measurable_subtype_coe",
+        "countingMeasureLaw_restrict_of_nonzero: replaced letI with have for IsProbabilityMeasure \u03bc[|A] and removed redundant Measure.isProbabilityMeasure_map letI",
+        "countingMeasureLaw_restrict_of_null: added Pi.zero_apply to simpa only for countIn A =\u1d50[spatialLaw r \u03bc] 0"
+      ]
+    }
+  }
+}

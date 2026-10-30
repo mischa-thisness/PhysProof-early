@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "task_id": "lean436-poisson-spatial-batch2-2026-10-30",
+  "owner": "Gemini 4 Argon",
+  "branch": "gemini/lean436-poisson-spatial-batch2-2026-10-30",
+  "base_sha": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+  "dependency_task_id": "lean436-poisson-spatial-2026-10-30",
+  "dependency_batch1_sha": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+  "dependency_batch1_log_sha256": "e20e3ec8ba6138a3a850a6429a0f2dd4890b95513b43a28ced2aa8b94cc1076e",
+  "shared_candidate_sha": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+  "main_cutoff_sha": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "dependency_pins": {
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+    "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+    "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+    "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+    "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+    "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+    "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+    "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b"
+  },
+  "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+  "targets": [
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
+    "PhysProof.Foundations.Pregeometry.PoissonSpatialRestriction"
+  ],
+  "exit_code": 0,
+  "jobs_total": 6497,
+  "log_path": "META/lean436-poisson-spatial-batch2-2026-10-30/build-batch2.log",
+  "log_bytes": 472169,
+  "log_sha256": "ac9673570258adcc5ce5a5dea51bc88b4dadefee1d9fb37acaabfe708c96878f",
+  "source_sha256": {
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaplace.lean": "f35bbab68eb35cb6c95cdfbf2fc74534467df5605ffaaf26a6c6da72c6d40641",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean": "6895df93e857bb5a446f466512160d58d9aea3ecc9f4bc0679354bbb7210e484",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialRestriction.lean": "349445e56d7a54b63963c90c7992988e5206af8e73f31cd390058f11aa16feae"
+  },
+  "sorry_count": 0,
+  "axiom_count": 0,
+  "assert_pure_kernel_count": 27
+}
