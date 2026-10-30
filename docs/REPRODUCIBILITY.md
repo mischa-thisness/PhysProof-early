@@ -50,7 +50,7 @@ Receipts and their SHA-256 live outside the source commit to avoid self-referenc
 
 ## Selected theorem verification with the bundled kernels
 
-Lean 4.36.0-rc1 provides `lake check --paranoid`. Its strict axiom policy permits
+Lean 4.36.0-rc2 provides `lake check --paranoid`. Its strict axiom policy permits
 only `propext`, `Classical.choice` and `Quot.sound`. A full default-target export
 also includes imported declarations: an import-only wrapper does not isolate a
 clean theorem. PhysProof intentionally retains open statements, physical axioms
@@ -109,7 +109,7 @@ The original manifest bytes are preserved. The sandbox disables
 network access and the artifact cache, gives the build two Lean threads by default, mounts
 source files read-only and permits writes to fresh `.lake` directories. One
 reviewed exception is ProofWidgets revision
-`17137fad38a2cc782ff00b323a13c3a991d085ab`'s
+`16259c0d07d61ee37d999d05b5cf96338b8daa11`'s
 `widget/package-lock.json.hash`: Lake computes this adjacent hash even when the
 tracked lockfile and its tracked trace are current. The runner creates an empty
 hash file and makes only that file writable during rebuilding. Its parent,

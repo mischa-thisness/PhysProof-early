@@ -152,7 +152,7 @@ private lemma lorentz_col0_sq (Λ : Matrix (Fin 4) (Fin 4) ℝ)
     (hm : Λ.transpose * minkowskiMetric * Λ = minkowskiMetric) :
     Λ 0 0 ^ 2 = 1 + Λ 1 0 ^ 2 + Λ 2 0 ^ 2 + Λ 3 0 ^ 2 := by
   have h := congr_fun (congr_fun hm 0) 0
-  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+  simp only [Matrix.mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
     Fin.sum_univ_four] at h
   simp (config := { decide := true }) only [Fin.isValue, if_true, if_false] at h
   nlinarith
@@ -190,7 +190,7 @@ private lemma lorentz_row0_sq (Λ : Matrix (Fin 4) (Fin 4) ℝ)
       _ = minkowskiMetric := by rw [mul_nonsing_inv _ hunit, one_mul]
   -- Now extract the (0,0) entry of Λ η Λᵀ = η
   have h := congr_fun (congr_fun hm' 0) 0
-  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+  simp only [Matrix.mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
     Fin.sum_univ_four] at h
   simp (config := { decide := true }) only [Fin.isValue, if_true, if_false] at h
   nlinarith
@@ -213,7 +213,7 @@ private lemma orthochronous_mul
     (h₂m : Λ₂.transpose * minkowskiMetric * Λ₂ = minkowskiMetric)
     (_h₂d : Λ₂.det = 1) (h₂o : 0 < Λ₂ 0 0) :
     0 < (Λ₁ * Λ₂) 0 0 := by
-  simp only [mul_apply, Fin.sum_univ_four]
+  simp only [Matrix.mul_apply, Fin.sum_univ_four]
   set a := Λ₁ 0 0
   set b := Λ₂ 0 0
   set s := Λ₁ 0 1 * Λ₂ 1 0 + Λ₁ 0 2 * Λ₂ 2 0 + Λ₁ 0 3 * Λ₂ 3 0
@@ -266,7 +266,7 @@ private lemma lorentz_inv_00 (Λ : Matrix (Fin 4) (Fin 4) ℝ)
     (hd : Λ.det = 1) :
     Λ⁻¹ 0 0 = Λ 0 0 := by
   rw [lorentz_inv_eq Λ hm hd]
-  simp only [mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
+  simp only [Matrix.mul_apply, transpose_apply, minkowskiMetric, diagonal_apply,
     Fin.sum_univ_four]
   simp (config := { decide := true }) only [Fin.isValue, if_true, if_false]
   ring
@@ -456,7 +456,7 @@ private theorem sl2cToLorentzMatrix_one : sl2cToLorentzMatrix 1 = 1 := by
   ext μ ν
   simp only [sl2cToLorentzMatrix, of_apply, sl2cAct_one]
   conv_lhs => rw [fromHermitian2_toHermitian2]
-  simp [one_apply]
+  simp [Matrix.one_apply]
 
 -- Linearity lemmas for the covering map proof
 
@@ -573,9 +573,9 @@ private theorem sl2cToLorentzMatrix_mul (A B : SL2C) :
     rw [toHermitian2_fromHermitian2 _ (sl2cAct_hermitian B _ (toHermitian2_hermitian x))]
   ext μ ν
   have hlhs := congr_fun (hmv (basisVec4 ν)) μ
-  simp only [mulVec, dotProduct, Fin.sum_univ_four, mul_apply] at hlhs
+  simp only [mulVec, dotProduct, Fin.sum_univ_four, Matrix.mul_apply] at hlhs
   simp only [basisVec4] at hlhs
-  simp only [mul_apply, Fin.sum_univ_four]
+  simp only [Matrix.mul_apply, Fin.sum_univ_four]
   fin_cases ν <;>
     simp (config := { decide := true }) only [ite_true, ite_false, mul_one, mul_zero,
       add_zero, zero_add, Fin.isValue, basisVec4] at hlhs <;>
@@ -637,7 +637,7 @@ private lemma symmetric_quadratic_zero_imp_zero (M : Matrix (Fin 4) (Fin 4) ℝ)
   by_cases hij : i = j
   · subst hij
     have := hQ (fun k => if k = i then 1 else 0)
-    simp only [mulVec, dotProduct, Fin.sum_univ_four, mul_apply] at this
+    simp only [mulVec, dotProduct, Fin.sum_univ_four, Matrix.mul_apply] at this
     fin_cases i <;> simp_all (config := { decide := true })
   · have hii := hQ (fun k => if k = i then 1 else 0)
     have hjj := hQ (fun k => if k = j then 1 else 0)
@@ -645,7 +645,7 @@ private lemma symmetric_quadratic_zero_imp_zero (M : Matrix (Fin 4) (Fin 4) ℝ)
     have hMsym : M i j = M j i := by
       have := congr_fun (congr_fun hS i) j
       simp [transpose_apply] at this; exact this.symm
-    simp only [mulVec, dotProduct, Fin.sum_univ_four, mul_apply] at hii hjj hij_sum
+    simp only [mulVec, dotProduct, Fin.sum_univ_four, Matrix.mul_apply] at hii hjj hij_sum
     fin_cases i <;> fin_cases j <;> simp_all (config := { decide := true }) <;> nlinarith
 
 private theorem sl2cToLorentzMatrix_preserves_metric (A : SL2C) :
@@ -658,7 +658,7 @@ private theorem sl2cToLorentzMatrix_preserves_metric (A : SL2C) :
   · -- M is symmetric
     ext i j
     have hη := minkowskiMetric_symm
-    simp only [hM_def, transpose_apply, Matrix.sub_apply, mul_apply, Fin.sum_univ_four]
+    simp only [hM_def, transpose_apply, Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_four]
     fin_cases i <;> fin_cases j <;> simp_all (config := { decide := true }) <;> ring
   · -- x^T M x = 0 for all x
     intro x
@@ -707,8 +707,8 @@ private lemma sl2c_cayley_hamilton (A : SL2C) :
   have hdet : A.val 0 0 * A.val 1 1 - A.val 0 1 * A.val 1 0 = 1 := by
     have := A.prop; rw [det_fin_two] at this; exact this
   ext i j
-  simp only [mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
-    Matrix.sub_apply, one_apply]
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul,
+    Matrix.sub_apply, Matrix.one_apply]
   fin_cases i <;> fin_cases j <;> simp (config := { decide := true })
   · linear_combination -hdet
   · ring
@@ -746,7 +746,7 @@ private lemma sl2c_has_sqrt_of_trace (A : SL2C)
       simp [Matrix.add_mul, Matrix.mul_add]; abel
     rw [expand, hCH, add_smul]
     ext i j
-    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, one_apply]
+    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
     ring
   rw [hAI_sq, smul_smul, inv_mul_cancel₀ htr, one_smul]
 
@@ -785,7 +785,7 @@ private lemma sl2cToLorentzMatrix_00_eq (A : SL2C) :
   simp (config := { decide := true }) only [ite_true, ite_false, Fin.isValue]
   simp only [Complex.ofReal_one, Complex.ofReal_zero, add_zero, sub_zero,
     zero_mul]
-  simp only [mul_apply, conjTranspose_apply, Fin.sum_univ_two,
+  simp only [Matrix.mul_apply, conjTranspose_apply, Fin.sum_univ_two,
     of_apply, cons_val_zero, cons_val_one]
   simp only [mul_one, mul_zero, add_zero, zero_add]
   simp only [show (Star.star : ℂ → ℂ) = starRingEnd ℂ from Complex.star_def,

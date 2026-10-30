@@ -1,0 +1,33 @@
+{
+  "owner_transitions": [
+    {
+      "previous_task": "lean436-darwinism-followers-2026-10-23",
+      "state": "released",
+      "preserved_sources": {
+        "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean": "67097a7892cb2867cf76e9251665a5d30f73dda43e84f103992d69f814061636",
+        "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean": "fbf78b886c3bdd5ab139c07de40e4688940e431bd02092f0fa7c4da64233f538"
+      }
+    },
+    {
+      "previous_task": "lean436-seventh-gut-spin-followers-2026-10-23",
+      "state": "released",
+      "preserved_sources": {
+        "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": "82e82d356050f5c7814468343c88a39e0916387ed502999dad421a533e013b51",
+        "PhysProof/Physics/GUT/GeorgiGlashow.lean": "80021056663cf128c39385ae7bbae8cd0cf17e392e1fe5a4f49779e4936d6941",
+        "PhysProof/Physics/GUT/PatiSalam.lean": "258aadb3bd05f3119f9c092e64fb3aa1c07ca26aab090f20baa3cc14e97affd1"
+      }
+    }
+  ],
+  "new_task": "lean436-rc2-universe-annotations-2026-10-29",
+  "new_scopes": [
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+    "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean"
+  ],
+  "restored_from": "origin/main at 52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "repair": "Restore the two exact historical site-specific nolint annotations removed in RC1; current files now byte-identical to origin/main",
+  "sources": {
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+    "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean": "b3216a5d7011ebe2ebb6a11bca38835b03687afcb4828eb0cf048fce8b0d2dda"
+  },
+  "build17": "All library modules passed; root gate failed only because these two historical annotations had been omitted from the initial suppression inventory."
+}

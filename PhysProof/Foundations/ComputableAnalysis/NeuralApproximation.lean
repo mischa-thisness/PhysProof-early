@@ -824,7 +824,7 @@ variable (K : Set (Fin n → ℝ))
 /-- The ridge cosine `x ↦ cos (w·x + c)` on `K`, for `p = (w, c)`. -/
 noncomputable def cosRidge (p : (Fin n → ℝ) × ℝ) : C(K, ℝ) :=
   ⟨fun x => Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2),
-    Real.continuous_cos.comp ((continuous_finset_sum _ fun l _ =>
+    Real.continuous_cos.comp ((continuous_finsetSum _ fun l _ =>
       continuous_const.mul ((continuous_apply l).comp continuous_subtype_val)).add
         continuous_const)⟩
 
@@ -1631,7 +1631,7 @@ lemma toothIter_continuous (s : ℕ) : Continuous (toothIter s) := by
 lemma yarotskyApprox_continuous (m : ℕ) : Continuous (yarotskyApprox m) := by
   unfold yarotskyApprox
   apply Continuous.sub continuous_id
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro s _
   -- Each summand is `toothIter (s+1) x / 4^(s+1)`.
   exact (toothIter_continuous (s + 1)).div_const _
@@ -5475,7 +5475,7 @@ lemma exists_yarotsky_precision (C ε : ℝ) (hC : 0 ≤ C) (hε : 0 < ε) :
     than recursive matching on `induction_on`, and gives a trivial
     pointwise bound proof via `MvPolynomial.eval` expansion. -/
 noncomputable def polyEvalBound (n : ℕ) (M : ℝ) (p : MvPolynomial (Fin n) ℝ) : ℝ :=
-  p.support.sum (fun s => |MvPolynomial.coeff s p| * M^(s.sum (fun _ e => e)))
+  p.support.sum (fun s => |p.coeff s| * M^(s.sum (fun _ e => e)))
 
 /-- The polynomial bound is non-negative whenever `M ≥ 0`. -/
 lemma polyEvalBound_nonneg (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
@@ -5502,18 +5502,18 @@ lemma polyEvalBound_pointwise (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
     |MvPolynomial.eval x p| ≤ polyEvalBound n M p := by
   unfold polyEvalBound
   rw [MvPolynomial.eval_eq]
-  calc |∑ s ∈ p.support, MvPolynomial.coeff s p *
+  calc |∑ s ∈ p.support, p.coeff s *
           ∏ i ∈ s.support, x i ^ s i|
       ≤ ∑ s ∈ p.support,
-          |MvPolynomial.coeff s p * ∏ i ∈ s.support, x i ^ s i| :=
+          |p.coeff s * ∏ i ∈ s.support, x i ^ s i| :=
         Finset.abs_sum_le_sum_abs _ _
     _ = ∑ s ∈ p.support,
-          |MvPolynomial.coeff s p| * |∏ i ∈ s.support, x i ^ s i| := by
+          |p.coeff s| * |∏ i ∈ s.support, x i ^ s i| := by
         apply Finset.sum_congr rfl
         intro s _
         exact abs_mul _ _
     _ ≤ ∑ s ∈ p.support,
-          |MvPolynomial.coeff s p| * M^(s.sum (fun _ e => e)) := by
+          |p.coeff s| * M^(s.sum (fun _ e => e)) := by
         apply Finset.sum_le_sum
         intro s _
         apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
@@ -5524,7 +5524,7 @@ lemma polyEvalBound_pointwise (n : ℕ) (M : ℝ) (hM : 0 ≤ M)
               intro i _
               exact (pow_abs (x i) (s i)).symm
           _ ≤ ∏ i ∈ s.support, M^(s i) := by
-              apply Finset.prod_le_prod
+              apply Finset.prod_le_prod₀
               · intro i _; exact pow_nonneg (abs_nonneg _) _
               · intro i _
                 exact pow_le_pow_left₀ (abs_nonneg _) (hx i) _

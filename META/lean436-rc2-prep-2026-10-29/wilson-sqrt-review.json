@@ -1,0 +1,16 @@
+{
+  "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
+  "before_sha256": "451560cff4439d4001784fd565446cc129f3cbdbf65b5b1a04ae40dfe7028996",
+  "after_sha256": "adda7c2d64c0d6758e5ebcfa3131947e932c309d4ee476764368e1a2834c5851",
+  "reviewers": [
+    "/root/rc2_dependency_assessment",
+    "/root/rc2_poincare_delta"
+  ],
+  "repairs": [
+    "Explicit import of the bounded-operator CStarAlgebra instance module, privately imported by StarOrder and therefore not reexported.",
+    "Supply the same operator A through the newly implicit f binder of nonneg_iff_isPositive.",
+    "Expose the existing idempotence proof as the multiplication equality through IsIdempotentElem.eq."
+  ],
+  "preservation": "sqrtTransfer definition, all theorem headers, assumptions, parameters, guards and resource options unchanged. No new axiom or admission.",
+  "validation": "Pending targeted RC2 build."
+}

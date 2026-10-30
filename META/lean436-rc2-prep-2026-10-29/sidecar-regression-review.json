@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-10-30T01:20:44.211078+00:00",
+  "command": [
+    "python3",
+    "tests/test-verify-kernels.py"
+  ],
+  "exit_code": 0,
+  "tests_run": 33,
+  "result": "OK, including expected negative-control failures",
+  "evidence_kind": "Recorded tool execution in this chat; no selected-kernel execution claimed",
+  "files": {
+    "scripts/verify-kernels.py": "6d642ad84e560650dac52c5c43a72d9893c9e45af6a5ea5a7ce59f8ba3c96d6c",
+    "tests/test-verify-kernels.py": "2b090b6211a559bd979da47db7916f7f2e63f3edb3cc071dc53b31bb269b0995",
+    "docs/REPRODUCIBILITY.md": "f2f600862cec0d7b73dcd08b6be2ba703b9b47def14810d8ca1ccee0c59f6460"
+  },
+  "proofwidgets_old_revision": "17137fad38a2cc782ff00b323a13c3a991d085ab",
+  "proofwidgets_new_revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+  "review": "Independent source review confirms widget package, lockfile, and trace unchanged; lakefile delta only adds demos dependency to test target; Lake file-hash implementation unchanged between RC1 and RC2."
+}

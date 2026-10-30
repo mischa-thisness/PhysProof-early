@@ -14,14 +14,14 @@ maxHeartbeats = 500000
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.36.0-rc1"
+rev = "v4.36.0-rc2"
 
 # Public compatibility fork; pinned alongside the Lean/Mathlib migration.
 # See docs/REPRODUCIBILITY.md for a credential-free checkout verification.
 [[require]]
 name = "quantumInfo"
 git = "https://git.sr.ht/~thisness-us/Lean-QuantumInfo"
-rev = "abd2e3686654ea4790e44209f53e0404e7414c1e"
+rev = "9eed7dc0387f29f24f6f746163d4d9613de0c680"
 
 [[lean_lib]]
 name = "PhysProof"

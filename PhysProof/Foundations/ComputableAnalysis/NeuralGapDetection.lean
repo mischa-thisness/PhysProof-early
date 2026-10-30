@@ -361,7 +361,8 @@ theorem count_eq_count₀ {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) 
           (fun j : Fin (Fintype.card (Fin n)) => hA.eigenvalues₀ j < t)).card := by
   refine Finset.card_equiv (Fintype.equivOfCardEq (Fintype.card_fin _)).symm ?_
   intro i
-  simp [Matrix.IsHermitian.eigenvalues]
+  simp only [Finset.mem_filter_univ, Matrix.IsHermitian.eigenvalues]
+  exact Finset.mem_filter_univ i
 
 /-- For an antitone sequence, `α k < t` iff at least `m - k` terms are below `t`. -/
 theorem antitone_lt_iff {m : ℕ} (α : Fin m → ℝ) (hα : Antitone α) (k : Fin m) (t : ℝ) :
@@ -738,6 +739,9 @@ private lemma continuous_uncurry_unnormalized_rayleigh (n : ℕ) :
     -- toEuclideanLin pq.1.1 pq.2 = toLp 2 (pq.1.1 *ᵥ ofLp pq.2)
     -- since LinearMap.toContinuousLinearMap is the identity on coercion
     convert (PiLp.continuous_toLp 2 _).comp h_mulVec using 1
+    funext pq
+    simp only [LinearMap.coe_toContinuousLinearMap', Matrix.toEuclideanLin,
+      Matrix.toLpLin_apply, Function.comp_apply]
   -- Step 6. Joint continuity of inner product `(u, v) ↦ ⟪u, v⟫`.
   have h_inner : Continuous
       (fun pq : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } ×
@@ -1185,7 +1189,7 @@ theorem hermitian_eigenvalues₀_continuous_n3_middle :
     -- `eigenvalues₀ 0 + eigenvalues₀ 1 + eigenvalues₀ 2 = eigenvalues₀ i0 + ...`,
     -- and `congr 1` (followed by closing each subgoal) establishes the index
     -- equalities via `Fin.ext rfl` since the underlying `.val`s match.
-    rw [Fin.sum_univ_three]
+    erw [Fin.sum_univ_three]
     congr 1
   rw [h_three] at h_sum
   -- h_sum : trace = eigenvalues₀ i0 + eigenvalues₀ i1 + eigenvalues₀ i2.
@@ -1453,7 +1457,7 @@ theorem hermitian_n4_middle_pair_product_continuous :
       ∑ i : Fin (Fintype.card (Fin 4)), f i = f i0 + f i1 + f i2 + f i3 := by
     intro f
     show ∑ i : Fin 4, f i = _
-    rw [Fin.sum_univ_four]
+    erw [Fin.sum_univ_four]
     -- The literal Fin 4 elements `0, 1, 2, 3` match `i0, i1, i2, i3` modulo `Fin.ext rfl`.
     congr 1
   rw [h_expand] at h_trace_sum h_trace_sq_sum
@@ -1533,7 +1537,7 @@ theorem hermitian_eigenvalues₀_continuous_n4_k1 :
       ∑ i : Fin (Fintype.card (Fin 4)), f i = f i0 + f i1 + f i2 + f i3 := by
     intro f
     show ∑ i : Fin 4, f i = _
-    rw [Fin.sum_univ_four]
+    erw [Fin.sum_univ_four]
     congr 1
   rw [h_expand] at h_trace_sum
   -- h_trace_sum : trace = l0 + l1 + l2 + l3
@@ -1600,7 +1604,7 @@ theorem hermitian_eigenvalues₀_continuous_n4_k2 :
       ∑ i : Fin (Fintype.card (Fin 4)), f i = f i0 + f i1 + f i2 + f i3 := by
     intro f
     show ∑ i : Fin 4, f i = _
-    rw [Fin.sum_univ_four]
+    erw [Fin.sum_univ_four]
     congr 1
   rw [h_expand] at h_trace_sum
   have h_anti : l2 ≤ l1 := by

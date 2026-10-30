@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-10-30T01:58:44.725793+00:00",
+  "reviewer": "/root/rc2_poincare_delta",
+  "baseline": "df154638e1d3e03aae81fe3c9601f491a29500ae",
+  "scope": "Eight currently changed Lean files only; unrelated historical migration not re-audited. Neural and two SU candidates remain unapplied.",
+  "project_modules": 909,
+  "under_PhysProof_directory": 908,
+  "changed_Lean_files": 8,
+  "before_after_executable_token_census": {
+    "sorry": [
+      0,
+      0
+    ],
+    "sorryAx": [
+      0,
+      0
+    ],
+    "axiom": [
+      1,
+      1
+    ],
+    "native_decide": [
+      0,
+      0
+    ],
+    "unsafe": [
+      0,
+      0
+    ]
+  },
+  "retained_axiom": "BekensteinVerificationBoundHolds.placeholder in GrandUnification",
+  "options_and_guards": "All set_option, #guard, #guard_msgs and assert_* command lines unchanged.",
+  "exceptions": [
+    "Generic instCompactSimpleLieGroupSU_mathlib changes from instance to def, preserving parameters, mathematical result and fields; concrete SU3 and SU5 instances remain registered.",
+    "QDRepeatedWitnessBridge changes a nonnegativity proof argument; all computational data preserved.",
+    "Some MatrixLieGroup qualifications occur in proof fields of an existing definition; computational fields preserved."
+  ],
+  "pins": "All 10 dependency HEADs match manifest; RC2 toolchain and ProofWidgets sidecar pin changes only, with corresponding reproducibility documentation.",
+  "validation_scope": "Read-only independent source inventory, not a new compilation or external-kernel certificate."
+}

@@ -103,7 +103,7 @@ theorem boundary_allSuccess (n : ℕ) :
 def highPowerDensity : MState (Fin 6 → Bool) :=
   mixture (fun j : Fin 2 => if j=0 then 99/100 else 1/100)
     (fun j => if j=0 then density targetB targetB_norm else density flippedTarget flippedTarget_norm)
-    (by intro j; dsimp; split_ifs <;> norm_num) (by norm_num [Fin.sum_univ_two])
+    (by intro j; split_ifs <;> norm_num) (by norm_num [Fin.sum_univ_two])
 
 theorem highPower_acceptance : acceptance targetB targetB_norm highPowerDensity = 99/100 := by
   rw [highPowerDensity, acceptance_mixture]
