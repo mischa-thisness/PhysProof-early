@@ -1,0 +1,23 @@
+{
+  "task": "lean436-torus-reflection-2026-10-23",
+  "base": "30ba6ed8f50598343a10a1b7c88a8acfd779cbee",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusReflection.lean",
+      "sha256": "53ec12613f670de99f1328e39f09ff88c2f3d498955fb5f5d4f1aca042c6d482"
+    }
+  ],
+  "reason": "Coordinator authorized same-lane prerequisite successor; prior nine ports are signed checkpoint dependency, not borrowed sources.",
+  "validation_targets": [
+    "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "PhysProof.Algebra.LieGroup.Representations",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+    "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+    "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+    "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+    "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection"
+  ]
+}

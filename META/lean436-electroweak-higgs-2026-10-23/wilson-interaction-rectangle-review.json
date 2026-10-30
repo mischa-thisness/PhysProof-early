@@ -1,0 +1,61 @@
+{
+  "status": "Independent exact-commit review found no statement/data/guard/option/trust weakening",
+  "reviewer": "Codex upgrade_surface worker",
+  "base": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+  "reviewed_signed_commit": "f36558a1260eccb28158584f9af619e782448597",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkInteraction.lean",
+      "base_sha256": "04193cf23ecb40ceba153e05a9e1ab729b32d3c1259431bd41b6e7d5980d3ea3",
+      "reviewed_sha256": "4bf94bfea6115c9030eb04556605be8327fa839e67d4c8df97dceffbc894c5c7",
+      "headers_preserved": 20,
+      "complete_non_theorem_segments_preserved": 5,
+      "guards_preserved": 20,
+      "options": [
+        "set_option autoImplicit false",
+        "set_option maxRecDepth 10000 in"
+      ],
+      "code_tokens_before_and_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkRectangle.lean",
+      "base_sha256": "e8231db5e5dcc41937b39046fcd1dbf40acee3caead470cf2e92f491d542eb44",
+      "reviewed_sha256": "1a2e39d23db6d5f13997ac0066fdf0744592a0a16d68b046933b501eb496793d",
+      "headers_preserved": 19,
+      "complete_non_theorem_segments_preserved": 1,
+      "guards_preserved": 19,
+      "options": [
+        "set_option autoImplicit false"
+      ],
+      "code_tokens_before_and_after": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "manual_review": [
+    "Both WilsonLinkInteraction changes specialize the same glue_negative_internal fact using the existing h\u03bc before unfolding tangentEdge; the geometric edge, orientation, square holonomy and assertions are unchanged.",
+    "WilsonLinkRectangle explicitly supplies the same internal-edge set already expressed by hUV and discharged by staple_internal; no support restriction or locality premise changes.",
+    "Exactly three hunks affect existing proof terms; all computational definitions, headers, physical/model scope, options, guards and trust tokens are unchanged."
+  ],
+  "author_build_binding": {
+    "receipt": "META/lean436-wilson-interaction-rectangle-2026-10-23/build-receipt.json",
+    "sha256": "eb274d3df8378a2f7a1940bc87489077bba045ecb05b57e4344aec3f6ffb75b7",
+    "exit_code": 0,
+    "inputs_stable": true,
+    "scope": "Author cached target build, not a clean full-project build or strict certificate"
+  },
+  "limitations": [
+    "No peer source edits or builds performed by reviewer; submission is not canonical integration/publication.",
+    "Lexical census supports manual whole-diff review; it is not an independent proof checker."
+  ]
+}

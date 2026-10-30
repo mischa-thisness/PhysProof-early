@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task": "lean436-bounded-transform-2026-10-23",
+  "base_commit": "bb6186ae3609cb431421eda2c88d4089e3f0a467",
+  "build": {
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview",
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/lake-build.sh",
+      "PhysProof.Analysis.SpectralTheory.BoundedTransformLift"
+    ],
+    "environment": {
+      "ELAN_TOOLCHAIN": "leanprover/lean4:v4.36.0-rc1",
+      "PHYSPROOF_AGENT": "Codex kernel verification worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-bounded-transform-2026-10-23",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_LOCK_WAIT": "60"
+    },
+    "log": "META/lean436-bounded-transform-2026-10-23/build02.log",
+    "exit_code": 0,
+    "jobs": 6247,
+    "all_906_manifest_entries_unchanged": true,
+    "cached": true,
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "preservation": {
+    "source": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+    "base_commit": "bb6186ae3609cb431421eda2c88d4089e3f0a467",
+    "base_sha256": "4cd4d47bf41e21d7061e9bc4d0220ab78f5b4458ec41962993d6e185958d30f7",
+    "source_sha256": "1ed453db95329ed6056e2dfaf14970233cdd286d25fc04f91fda228628cee0e9",
+    "declaration_headers_compared": 71,
+    "declaration_headers_equal": true,
+    "declaration_headers_sha256": "1c4ce2c6bf229c686c2a83b3a2d5ee5ac584dd31848cf87a17a54c354d86f3d4",
+    "options_guards_axiom_namespaces_variables_equal": true,
+    "admission_and_trust_tokens": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "opaque": 0,
+      "unsafe": 0,
+      "partial": 0,
+      "native_decide": 0
+    },
+    "preview_source_equal": true,
+    "trust_worker_original_matches_base": true,
+    "scope": "source header and token checks plus manual diff review; not cross-version proof term equivalence"
+  },
+  "existing_assert_no_sorry_commands": 60,
+  "evidence_hashes": {
+    "META/lean436-bounded-transform-2026-10-23/build01-launch.log": "65ac68994fdb6a5a899460f1f07d4a38d97f33870688bb9b688519223d61f7de",
+    "META/lean436-bounded-transform-2026-10-23/build01.log": "65ac68994fdb6a5a899460f1f07d4a38d97f33870688bb9b688519223d61f7de",
+    "META/lean436-bounded-transform-2026-10-23/build01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-bounded-transform-2026-10-23/build01.log.target": "8f60e80c2b121624c08431835b0f6862872c7b593e72358e611b4c97ca36d87a",
+    "META/lean436-bounded-transform-2026-10-23/build02-launch.log": "013cfb50fd46fa7b84660cf42ae754688be050a82c3a678f267b91b7003ca962",
+    "META/lean436-bounded-transform-2026-10-23/build02.log": "013cfb50fd46fa7b84660cf42ae754688be050a82c3a678f267b91b7003ca962",
+    "META/lean436-bounded-transform-2026-10-23/build02.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/lean436-bounded-transform-2026-10-23/build02.log.target": "eccb77fc75739cd3850c8c3f029459bd6c64ea990d915b555860fc3e64cdae3d",
+    "META/lean436-bounded-transform-2026-10-23/preservation.json": "342edb61817abfc6f91962086e83f008dcb53e68321e3c8666d3500b3c2fff42",
+    "META/lean436-bounded-transform-2026-10-23/preview-source-manifest.json": "fa1b11e4ec1a72c83826b1bc1ff605179616f26e88c46c480f5c32e43c53ba82",
+    "META/lean436-bounded-transform-2026-10-23/report.md": "5ebf66f451df80906ac059cb13aca76e479e1e27168416496dae6a3c956e5be0",
+    "META/lean436-bounded-transform-2026-10-23/tested-lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+    "META/lean436-bounded-transform-2026-10-23/tested-lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "META/lean436-bounded-transform-2026-10-23/tested-lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "META/lean436-bounded-transform-2026-10-23/validation-dependencies.json": "f3bb08c1813e103ec6ec0676b63ab1f47f591fa2a58375c35ef61f0821919a54"
+  }
+}

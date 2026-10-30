@@ -1,0 +1,37 @@
+Merge made by the 'ort' strategy.
+ .../baseline.json                                  |   23 +
+ .../build-final-console.log                        | 9137 ++++++++++++++++++++
+ .../build-final.log                                | 9137 ++++++++++++++++++++
+ .../build-final.log.exit                           |    1 +
+ .../build-final.log.target                         |    1 +
+ .../build-receipt.json                             |   67 +
+ .../build01-build-final-console.log                | 8746 +++++++++++++++++++
+ .../build01-build-final.log                        | 8746 +++++++++++++++++++
+ .../build01-build-final.log.exit                   |    1 +
+ .../build01-build-final.log.target                 |    1 +
+ .../build01-build-receipt.json                     |   67 +
+ .../build01-statement-audit.json                   |   15 +
+ .../dependency-inputs.json                         |   13 +
+ META/lean436-torus-reflection-2026-10-23/report.md |    9 +
+ .../source-hashes.json                             |    3 +
+ .../statement-audit.json                           |   15 +
+ .../validate.py                                    |   70 +
+ .../QFT/Constructive/WilsonTorusReflection.lean    |   18 +-
+ 18 files changed, 36063 insertions(+), 7 deletions(-)
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/baseline.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build-final-console.log
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build-final.log
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build-final.log.exit
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build-final.log.target
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build-receipt.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build01-build-final-console.log
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build01-build-final.log
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build01-build-final.log.exit
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build01-build-final.log.target
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build01-build-receipt.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/build01-statement-audit.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/dependency-inputs.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/report.md
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/source-hashes.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/statement-audit.json
+ create mode 100644 META/lean436-torus-reflection-2026-10-23/validate.py

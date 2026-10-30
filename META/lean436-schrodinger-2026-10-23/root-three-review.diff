@@ -1,0 +1,50 @@
+--- 5799b84ecbffd37de88574e42b9813aa874ae759:PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean
++++ reviewed:PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean
+@@ -174,7 +174,7 @@
+     have hhi := hmono ht.2
+     constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+   deriv := fun t _ => by
+-    convert (((hasDerivWithinAt_id t (Icc (-1) 1)).pow 3).add_const 1).div_const 2 using 1
++    convert (((hasDerivWithinAt_id t (Icc (-1) 1)).pow 3).add_const 1).div_const 2 using 1 <;> try rfl
+     norm_num
+   cont_speed := by fun_prop
+ 
+@@ -219,7 +219,7 @@
+     nlinarith
+   deriv := fun t _ => by
+     convert (hasDerivWithinAt_id t (Icc 0 1)).mul
+-      ((((hasDerivWithinAt_id t (Icc 0 1)).const_mul 4).sub_const 3).pow 2) using 1
++      ((((hasDerivWithinAt_id t (Icc 0 1)).const_mul 4).sub_const 3).pow 2) using 1 <;> try rfl
+     simp only [Pi.pow_apply, id_eq]
+     ring
+   cont_speed := by fun_prop
+@@ -260,7 +260,7 @@
+     (f := fun t : ℝ => (t, 1 / 2)) 0 hd
+   have h' : HasDerivAt (fun t : ℝ => SmoothUnitaryFrame.rotating.val (t, 1 / 2)) quatI 0 := by
+     convert ((Real.hasDerivAt_cos 0).smul_const (1 : Quaternion ℝ)).add
+-      ((Real.hasDerivAt_sin 0).smul_const quatI) using 1
++      ((Real.hasDerivAt_sin 0).smul_const quatI) using 1 <;> try rfl
+     simp
+   exact h.unique h'
+ 
+--- 5799b84ecbffd37de88574e42b9813aa874ae759:PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean
++++ reviewed:PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean
+@@ -34,7 +34,7 @@
+       fderiv ℝ v.val x a * u.val x + v.val x * fderiv ℝ u.val x a := by
+   have h := congrArg (fun L : E →L[ℝ] 𝔸 => L a)
+     ((v.hasFDerivAt x).mul' (u.hasFDerivAt x)).fderiv
+-  simpa [comp, add_comm] using h
++  simpa [comp, Pi.mul_def, add_comm] using h
+ 
+ /-- Connection transformation composes in the same order as the coordinates. -/
+ theorem gauge_comp_form (v u : BaseUnitaryFrame E 𝔸) (P : OpenBaseConnection E 𝔸)
+--- 5799b84ecbffd37de88574e42b9813aa874ae759:PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean
++++ reviewed:PhysProof/Physics/QFT/Constructive/SpectralCorrelationDecay.lean
+@@ -443,7 +443,6 @@
+   apply basis.repr.injective
+   ext i
+   simp [pvm, diagProj_repr_apply, indSymbol_apply_notMem (h i), OrthogonalProjection.zero]
+-  rfl
+ 
+ theorem nonnegative_support :
+     pvm.proj (Iio 0) measurableSet_Iio = OrthogonalProjection.zero := by

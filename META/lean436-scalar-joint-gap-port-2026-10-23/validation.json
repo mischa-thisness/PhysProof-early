@@ -1,0 +1,46 @@
+{
+  "task": "lean436-scalar-joint-gap-port-2026-10-23",
+  "author": "Codex ScalarField compatibility worker",
+  "reviewed_base": "71174b7b648c2a111abb3ee9d7536d10ed3ff4b8",
+  "source_path": "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean",
+  "source_sha256": "171f415aa283ce616677e31e8d807758d0c473d1033992d65eb87412962699a6",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "target": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
+  "result": "PASS",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-scalarfield-port/PhysProof/scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/lean436-scalarfield-port/PhysProof/.lake/scalarfield-preview",
+  "exit_code": 0,
+  "elapsed_seconds": 22.137044379021972,
+  "lake_jobs": 18247,
+  "inputs_stable": true,
+  "hashed_inputs": 912,
+  "project_import_closure_modules": 69,
+  "all_project_closure_sources_match_worker": true,
+  "dependency_packages_clean_pinned": 10,
+  "declaration_headers_unchanged": 9,
+  "kernel_guards_unchanged_and_passed": 8,
+  "admissions_before_after": 0,
+  "declared_axioms_before_after": 0,
+  "printed_gap_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "baseline_direct_errors": 1,
+  "baseline_guard_cascades": 1,
+  "evidence_sha256": {
+    "baseline.json": "5e9d63773208c927b95fd9847602e7db4148debea33056553db8bb9af9b18350",
+    "build03-port-receipt.json": "ebdb71c71d711d20b7266e7f7aa7f01e827674c7fffc2e7d7baf1f3998ac9fa0",
+    "build03-port.log": "5d11c165925c5bdb52692899bd28326f025a3bb5198656b2ea5e1c5b9d993969",
+    "preservation.json": "7c23b98551a7e0df776a101aa4f9607a6ee879628cee81fd31b49ba22a35d920",
+    "project-import-closure.json": "2fef25395589d2edc633aff92edc01af77f4ff216aca9fc87a0e1a83e8e94e1c",
+    "dependency-pins.json": "a4240855d94b8614d9f9c141c0bcf47a164eaa0cd2de4096880d013f240f6917",
+    "final-source-review.json": "6d28697d4471d8e1a6c90ea6d23a264df99d99a47fbfd5e848953b414adcd9a1",
+    "final-axiom-output.log": "b19541c9543797944f2b79cf942cad10d2b096927417b9bedbd516e19fb27bf0"
+  },
+  "scope": "Incremental local target build in private preview with exact closure sources matching worker checkout. Full root build, integration, independent verified-kernel replay and publication are separate integrator stages."
+}

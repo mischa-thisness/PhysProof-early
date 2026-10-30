@@ -245,8 +245,8 @@ private theorem scanBody_prefix_step (c8 c9 c10 counter v : UInt8) (buf : List U
   apply BFState.eq_of_all_eq
   · -- tape equality: nested writes at 12, 13 over mkBitmapScanState = flat if-chain
     funext j
-    simp only [BFState.write, BFState.current, mkBitmapScanState]
-    split_ifs <;> simp_all [beq_iff_eq]
+    simp only [BFState.write, BFState.current, mkBitmapScanState, beq_iff_eq]
+    split_ifs <;> simp_all
   · -- pointer = 12
     simp [BFState.write, mkBitmapScanState]
   · -- inputBuf = buf

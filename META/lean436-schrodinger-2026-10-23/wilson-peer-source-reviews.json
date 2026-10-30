@@ -1,0 +1,143 @@
+{
+  "status": "Independent exact-commit source review complete; no statement/data/guard/option/trust weakening found",
+  "reviewer": "Codex upgrade_surface worker",
+  "reviewed_repository": "/home/mischa/.codex/worktrees/lean436-wilson-two-copy/PhysProof",
+  "reviews": [
+    {
+      "commit": "9d6fc350184c132383720e817a88b8d194353ac5",
+      "parent": "b0c3570e9094fda1d3097d665582e8924f09e650",
+      "local_signature_status": "G",
+      "files": [
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusLinkReflection.lean",
+          "baseline_sha256": "a7c7d3ab612343198e939c5f30709f694ab880f575fd0772370c6953552bb2b7",
+          "reviewed_sha256": "c72de4d7661852ab181e188f328c57add74fb3f81bb6fd09119fa0cc0b59d8d4",
+          "declaration_headers_preserved": 128,
+          "non_theorem_complete_segments_preserved": 47,
+          "guards_preserved": 137,
+          "options": [
+            "set_option autoImplicit false",
+            "set_option maxRecDepth 10000"
+          ],
+          "code_tokens_before_and_after": {
+            "sorry": 0,
+            "admit": 0,
+            "axiom": 0,
+            "native_decide": 0,
+            "unsafe": 0
+          },
+          "diff_sha256": "d35b5a51dbabc2c0a519c59b2760923cedca57d627960a0396e686292432b549",
+          "hunks": 5
+        }
+      ],
+      "manual_review": [
+        "Two theorem proofs normalize the identity function explicitly after the same negative branch; continuity and measure preservation remain for the same maps and Haar measures.",
+        "The Gibbs transport proof supplies the existing measurable_glueEven theorem as the new map_smul aemeasurability premise; maps, scalar, partition function and all-real beta statement remain unchanged.",
+        "Two finite-sum continuity proofs use the renamed continuous_finsetSum lemma; no declaration or model data changes."
+      ],
+      "findings": [],
+      "build_binding": {
+        "receipt": "META/lean436-wilson-even-link-2026-10-23/build-receipt.json",
+        "receipt_sha256": "24c2ce2b2fa521e20487e41746340fd9e6ee6a7473056b24c2a4bd75bfebf157",
+        "exit_code": 0,
+        "inputs_stable": true,
+        "scope": "Incremental local build with private reused dependency artifacts; not a clean build or strict multi-kernel certificate.",
+        "command": [
+          "taskset",
+          "-c",
+          "2,3",
+          "bash",
+          "/home/mischa/.codex/worktrees/lean436-wilson-two-copy/PhysProof/scripts/lake-build.sh",
+          "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign",
+          "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+          "PhysProof.Algebra.LieGroup.Representations",
+          "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+          "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+          "PhysProof.Physics.QFT.Constructive.WilsonPositivePairing",
+          "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+          "PhysProof.Physics.QFT.Constructive.WilsonTorusSymmetry",
+          "PhysProof.Physics.QFT.Constructive.WilsonRectangleAudit",
+          "PhysProof.Physics.QFT.Constructive.WilsonTorusReflection",
+          "PhysProof.Physics.QFT.Constructive.WilsonLinkReflection",
+          "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
+          "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
+          "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
+          "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection"
+        ]
+      }
+    },
+    {
+      "commit": "8e42c9d1349f50be6de5322e0ed2d253b1f03c1b",
+      "parent": "9d6fc350184c132383720e817a88b8d194353ac5",
+      "local_signature_status": "G",
+      "files": [
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonLinkHaar.lean",
+          "baseline_sha256": "391da993766159179e3df9a6e447732f15a7b3cd829fbf7e8facd433783ca559",
+          "reviewed_sha256": "04c65c03c825531022ced9fde8dca95bca3cf072abc93a15021094fd6014e171",
+          "declaration_headers_preserved": 69,
+          "non_theorem_complete_segments_preserved": 28,
+          "guards_preserved": 74,
+          "options": [
+            "set_option autoImplicit false"
+          ],
+          "code_tokens_before_and_after": {
+            "sorry": 0,
+            "admit": 0,
+            "axiom": 0,
+            "native_decide": 0,
+            "unsafe": 0
+          },
+          "diff_sha256": "42d7c36930dabc5c7513f9f2c0969f6a1b80e92953eb055b8de050e38f0d38c6",
+          "hunks": 3
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionBounds.lean",
+          "baseline_sha256": "7d41d77cc7275d44d4a0dd8226a5096727ebd1959de75d9b1b516bf2597d9f83",
+          "reviewed_sha256": "e8d03e150f1cf254db15f265cefbdb1055db1c0d545747a8d6fcea941c7b887f",
+          "declaration_headers_preserved": 15,
+          "non_theorem_complete_segments_preserved": 1,
+          "guards_preserved": 18,
+          "options": [
+            "set_option autoImplicit false"
+          ],
+          "code_tokens_before_and_after": {
+            "sorry": 0,
+            "admit": 0,
+            "axiom": 0,
+            "native_decide": 0,
+            "unsafe": 0
+          },
+          "diff_sha256": "9ada64d61627aa0a85f972a5e6eb7c7bb9ee778fe1ae489c8a4098b4e402d88f",
+          "hunks": 1
+        }
+      ],
+      "manual_review": [
+        "WilsonLinkHaar has the same two explicit identity proof normalizations and existing-measurability map_smul premise. The side-four torus, actual Gibbs law, partition factor and all-real beta scope remain unchanged.",
+        "WilsonReflectionBounds.staple_dependsOn introduces the edge and membership arguments of the same Set.EqOn goal, then applies the unchanged locality hypothesis h after the same closedPositiveLinks_eq rewrite. This uncurries the existing function equality; the support, premise and conclusion do not change."
+      ],
+      "findings": [],
+      "build_binding": {
+        "receipt": "META/lean436-wilson-haar-bounds-2026-10-23/build-receipt.json",
+        "receipt_sha256": "566790295af3857e790925aca2c8bececc3d5c97ca84f88a10575946b4b4b2ea",
+        "exit_code": 0,
+        "inputs_stable": true,
+        "scope": "Incremental local build with private reused dependency artifacts; not a clean build or strict multi-kernel certificate.",
+        "command": [
+          "taskset",
+          "-c",
+          "2,3",
+          "bash",
+          "/home/mischa/.codex/worktrees/lean436-wilson-two-copy/PhysProof/scripts/lake-build.sh",
+          "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar",
+          "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "No peer/root source edits or builds executed by reviewer.",
+    "Whole-file diffs were manually reviewed; lexical header/data/guard/option/token census is supporting evidence, not an independent theorem checker.",
+    "Build receipts are those of the author and are bound to the exact reviewed source hashes; no clean build, strict replay, canonical integration or publication asserted."
+  ]
+}

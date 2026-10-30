@@ -88,8 +88,10 @@ theorem exists_horizontal [CompleteSpace 𝔸] [StarModule ℝ 𝔸] [Continuous
     (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (P.along γ t)) hab C
     (fun t ht => (ContinuousLinearMap.opNorm_mul_apply_le ℝ 𝔸 _).trans
       (by exact_mod_cast hC t ht))
-    (fun x => by simpa only [ContinuousLinearMap.mul_apply'] using
-      ((P.along_continuousOn γ h).mul continuousOn_const).neg) (z : 𝔸)
+    (fun x => by
+      convert ((P.along_continuousOn γ h).mul
+        (continuousOn_const : ContinuousOn (fun _ : ℝ => x) (Icc a b))).neg using 1 <;> rfl)
+    (z : 𝔸)
   have hg : P.Horizontal γ g := fun t ht => by
     simpa only [ContinuousLinearMap.mul_apply'] using hgd t ht
   exact ⟨g, hg0, hg, matrixLift_mem_unitary_Icc _ g C hC
@@ -165,7 +167,9 @@ def path : BaseIntervalPath Base 0 1 where
   pos := fun t i => t ^ (i.val + 1)
   vel := fun t i => (i.val + 1 : ℝ) * t ^ i.val
   deriv := fun t _ => hasDerivWithinAt_pi.mpr fun i => by
-    simpa using ((hasDerivAt_id t).pow (i.val + 1)).hasDerivWithinAt
+    have h := ((hasDerivAt_id t).pow (i.val + 1)).hasDerivWithinAt (s := Icc 0 1)
+    simp only [Nat.cast_add, Nat.cast_one, Nat.add_sub_cancel, id_eq, mul_one] at h
+    convert h using 1 <;> rfl
   cont_vel := by fun_prop
 
 theorem path_each_coordinate_moves (i : Fin 4) : path.pos 0 i ≠ path.pos 1 i := by

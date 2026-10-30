@@ -110,8 +110,9 @@ theorem not_implements (work witness : ℕ) (target : Fin (work + 1)) :
   have hr : ∀ t, (fun i => r i (t i)) = qmaNOTPermutation work target t := by
     intro t
     funext i
-    by_cases hi : i = target <;> simp [r, qmaNOTPermutation, qmaBitFlip, hi]
-  simp only [hr]
+    change r i (t i) = qmaBitFlip work target t i
+    by_cases hi : i = target <;> simp [r, qmaBitFlip, hi]
+  simp only [hr] <;> rfl
 
 theorem not_wellFormed (work witness : ℕ) (hw : witness ≤ work)
     (target : Fin (work + 1)) :
@@ -147,7 +148,9 @@ theorem append_implements (work witness : ℕ) (first second : List QMAGate)
   unfold QMACircuit.ImplementsPermutation at *
   rw [circuitMatrix_append, hr, hq]
   ext s t
-  simp [Matrix.mul_apply, Equiv.trans_apply]
+  change (∑ k, (if s = q k then (1 : ℂ) else 0) *
+    (if k = r t then 1 else 0)) = if s = q (r t) then 1 else 0
+  simp
 
 /-- Flipping the measured zero ancilla accepts with the entire witness mass.
 The statement includes arbitrary complex witnesses and the zero-qubit case. -/
@@ -158,7 +161,11 @@ theorem not_output_acceptance (work witness : ℕ) (hw : witness ≤ work)
   rw [permutation_acceptance _ _ (qmaNOTPermutation work (Fin.last work))
     (not_implements work witness (Fin.last work))]
   have hpad : ¬ work < witness := Nat.not_lt.mpr hw
-  simp [qmaNOTPermutation, qmaBitFlip, qmaBasisPad, hpad, EuclideanSpace.norm_sq_eq,
+  change (∑ x : SourceSpinBasis witness,
+    if qmaBitFlip work (Fin.last work)
+      (qmaBasisPad ⟨work, witness, qmaNotGates work⟩ x) (Fin.last work) = 1
+    then Complex.normSq (ψ.ofLp x) else 0) = ‖ψ‖ ^ 2
+  simp [qmaBitFlip, qmaBasisPad, hpad, EuclideanSpace.norm_sq_eq,
     Complex.normSq_eq_norm_sq]
 
 #check not_implements

@@ -1,0 +1,76 @@
+{
+  "task": "lean436-scalarfield-port-2026-10-23",
+  "author": "Codex ScalarField compatibility worker",
+  "source_path": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+  "source_sha256": "a08b9780f23683089d10b58d195fd6d39a1d972dcd5f0d1b3410f5d8af773c20",
+  "reviewed_base": "5f91241f9d0a57df30a5faef747b3d055d30cff5",
+  "prerequisite": "f2abe9f4b642dc9b57ff27c21d4eefe61fc6d51c",
+  "post_dependency_merge_head": "82721d9b269301fd197e4d501d8932634ac21cb2",
+  "result": "PASS",
+  "target": "PhysProof.Physics.QFT.FreeField.ScalarField",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-scalarfield-port/PhysProof/scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.ScalarField"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/lean436-scalarfield-port/PhysProof/.lake/scalarfield-preview",
+  "exit_code": 0,
+  "elapsed_seconds": 34.219584349077195,
+  "lake_jobs": 18267,
+  "inputs_stable": true,
+  "hashed_inputs": 912,
+  "project_import_closure_modules": 79,
+  "all_project_import_closure_sources_match_worker": true,
+  "borrowed_sources_outside_target_import_closure": 59,
+  "pinned_packages_clean_and_matching": 10,
+  "preservation": {
+    "path": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+    "declaration_headers": 177,
+    "headers_textually_unchanged": true,
+    "controls_textually_unchanged": true,
+    "guard_count": 198,
+    "tokens_before": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 1,
+      "opaque": 0,
+      "unsafe": 0,
+      "partial": 0,
+      "native_decide": 0
+    },
+    "tokens_after": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 1,
+      "opaque": 0,
+      "unsafe": 0,
+      "partial": 0,
+      "native_decide": 0
+    },
+    "before_sha256": "81b476b692b5e1c6143ca0db2b0222392ebae18e1f5618c0784fadceecd67e3a",
+    "after_sha256": "a08b9780f23683089d10b58d195fd6d39a1d972dcd5f0d1b3410f5d8af773c20",
+    "scope": "Lexical preservation audit plus manual proof-diff review; not a substitute for target compilation or kernel replay."
+  },
+  "baseline_direct_errors": 18,
+  "baseline_unique_error_lines": 16,
+  "capstone_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound",
+    "freeScalarField_locality_axiom"
+  ],
+  "reviewer": "/root/kernel_semantics",
+  "evidence_sha256": {
+    "baseline.json": "f7d038b98bc20c7430103c3f5edddfdb24f09c2c0d149c4fae78d16668112225",
+    "build03-port-receipt.json": "938372c24e16da34ce1bf24ba6738f0a065fc191da21c62494bf48c376529cc9",
+    "build03-port.log": "789d5e93d0f473a6712a67361c58ae613c42db79e0e6b5a3803d7a8fae57bdc7",
+    "preservation.json": "01d075d1154d01e99dbc787ab6870a225eb050ed29d2c56cd3c292dfc9abb6a2",
+    "project-import-closure.json": "cd03c4ad7cc80459e37168732f29a37955557e1c6b4ffe5efe153a1c10c46b4e",
+    "dependency-pins.json": "a4240855d94b8614d9f9c141c0bcf47a164eaa0cd2de4096880d013f240f6917",
+    "seed-receipt.json": "0a018ed1889e0226631f439d81c38d6f22c13dce7d38ba8db53c8ab5e2ab0cb5",
+    "final-axiom-output.log": "a082200b61b0613651efe0e8820ee0a0086164dda6a73f660530daff36e2c4f1",
+    "final-source-review.json": "e9f21f0f0eae40f13e75b727d78078d72410c60e2a7cb6b7eeea2d6a11d60493"
+  },
+  "scope": "Incremental local target compilation from a private frozen source/cache copy. No clean/full-root build, independent verified-kernel replay, integration, or publication claimed. Parent integrator owns those stages."
+}

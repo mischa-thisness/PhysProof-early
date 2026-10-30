@@ -1,0 +1,81 @@
+{
+  "task": "lean436-scalar-sign-port-2026-10-23",
+  "author": "Codex ScalarField compatibility worker",
+  "reviewed_base": "92d917fdaea011bc24627db98adddf59031e3214",
+  "source_path": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
+  "source_sha256": "5cfeb18a92cea1f845f3f5f56a8216af205d8292d92afdc53101dec962e0870f",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "target": "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
+  "result": "PASS",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-scalarfield-port/PhysProof/scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/lean436-scalarfield-port/PhysProof/.lake/scalarfield-preview",
+  "exit_code": 0,
+  "elapsed_seconds": 40.39278017601464,
+  "lake_jobs": 18269,
+  "inputs_stable": true,
+  "hashed_inputs": 912,
+  "project_import_closure_modules": 80,
+  "all_project_closure_sources_match_worker": true,
+  "dependency_packages_clean_pinned": 10,
+  "declaration_headers_unchanged": 50,
+  "computational_definitions_unchanged": 10,
+  "kernel_guards_unchanged_and_passed": 26,
+  "pure_kernel_guards": 20,
+  "no_sorry_guards": 6,
+  "admissions_before_after": 0,
+  "declared_axioms_before_after": 0,
+  "printed_axiom_closures": {
+    "pre_s919_free_scalar_axioms_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "massShellRestrictionFn_not_forwardPhase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "repaired_oneParticle_energy_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "repaired_oneParticle_energy_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "stone_oneParticle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L2_quot_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "fwdShellFn_timeShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "baseline_direct_errors": 9,
+  "baseline_guard_cascades": 14,
+  "evidence_sha256": {
+    "baseline.json": "0726ebcd19ded8d45e494714f9d5a065906cbd2454dbd229e2586531ecb80363",
+    "build04-port-receipt.json": "760f2bfc3b23d0e2c4b9b1adf587de62fd9a0c1ac0c7abfa2627a56fda2805c6",
+    "build04-port.log": "d9e75a6b8cd506f319c16992b766c8d1e38570fe3106aeafe264ae78f146fa02",
+    "preservation.json": "121a53e25bf990244f5ea8b66ac3823b5da58ee9dd821f990cdc034d180b284f",
+    "project-import-closure.json": "70a7f2ad47c9a8e11efb2abaf9b67712dd0946549b8b8f40a1517485498ca9a6",
+    "dependency-pins.json": "a4240855d94b8614d9f9c141c0bcf47a164eaa0cd2de4096880d013f240f6917",
+    "final-source-review.json": "dafc8c81b29428bbe7a3ff2d8bac9ebdeb96d76c2b5a91cb381e63da723dd968",
+    "final-axiom-output.json": "57d1d7f22dd94b0cb647219243d272c11cbaf680bb317f1732eb89df8ea5f903"
+  },
+  "scope": "Incremental local target build in private preview with exact closure sources matching worker checkout. Full root build, integration, independent verified-kernel replay and publication remain separate integrator stages."
+}

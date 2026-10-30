@@ -70,8 +70,10 @@ theorem stepAux_within (q : TM2.Stmt Γ Λ σ) {A : Set (Sigma Γ)}
   | load f q ih => exact ih hA _ _ hS
   | branch f q r ihq ihr =>
     cases hv : f v
-    · simpa only [TM2.stepAux, hv] using ihr (fun _ hx => hA (Or.inr hx)) v S hS
-    · simpa only [TM2.stepAux, hv] using ihq (fun _ hx => hA (Or.inl hx)) v S hS
+    · simpa only [TM2.stepAux, hv, Bool.cond_false] using
+        ihr (fun _ hx => hA (Or.inr hx)) v S hS
+    · simpa only [TM2.stepAux, hv, Bool.cond_true] using
+        ihq (fun _ hx => hA (Or.inl hx)) v S hS
   | goto f => exact hS
   | halt => exact hS
 
@@ -160,21 +162,29 @@ theorem erase_stepAux (A : Set (Sigma Γ)) (q : TM2.Stmt Γ Λ σ) (hq : written
       TM2.stepAux q v (eraseStacks S) := by
   induction q generalizing v S with
   | push k f q ih =>
-    simp only [restrictStmt, TM2.stepAux, ih, eraseStacks_update]
+    simp only [restrictStmt, TM2.stepAux]
+    erw [ih]
+    simp only [eraseStacks_update]
     rfl
   | peek k f q ih =>
-    simp only [restrictStmt, TM2.stepAux, ih, eraseStacks, List.head?_map]
+    simp only [restrictStmt, TM2.stepAux]
+    erw [ih]
+    simp only [eraseStacks]
+    erw [List.head?_map]
     rfl
   | pop k f q ih =>
-    simp only [restrictStmt, TM2.stepAux, ih, eraseStacks_update, eraseStacks,
-      List.head?_map]
-    congr 2
-    exact List.map_tail ..
+    simp only [restrictStmt, TM2.stepAux]
+    erw [ih]
+    simp only [eraseStacks_update, eraseStacks]
+    erw [List.head?_map, List.map_tail]
+    rfl
   | load f q ih => exact ih hq _ _
   | branch f q r ihq ihr =>
     cases hv : f v
-    · simpa only [restrictStmt, TM2.stepAux, hv] using ihr (fun _ hx => hq (Or.inr hx)) v S
-    · simpa only [restrictStmt, TM2.stepAux, hv] using ihq (fun _ hx => hq (Or.inl hx)) v S
+    · simpa only [restrictStmt, TM2.stepAux, hv, Bool.cond_false] using
+        ihr (fun _ hx => hq (Or.inr hx)) v S
+    · simpa only [restrictStmt, TM2.stepAux, hv, Bool.cond_true] using
+        ihq (fun _ hx => hq (Or.inl hx)) v S
   | goto f => rfl
   | halt => rfl
 
@@ -296,7 +306,7 @@ def outputEquiv (tm : FinTM2) [Finite (tm.Γ tm.k₁)] :
 theorem erase_initList (tm : FinTM2) [Finite (tm.Γ tm.k₁)] (L : List (tm.Γ tm.k₀)) :
     eraseCfg (initList (restrictMachine tm) (L.map (inputEquiv tm).symm)) = initList tm L := by
   change TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
-  rw [TM2.Cfg.mk.injEq]
+  erw [TM2.Cfg.mk.injEq]
   refine ⟨rfl, rfl, ?_⟩
   funext k
   dsimp only [initList, eraseStacks, restrictMachine]
@@ -309,7 +319,7 @@ theorem erase_initList (tm : FinTM2) [Finite (tm.Γ tm.k₁)] (L : List (tm.Γ t
 theorem erase_haltList (tm : FinTM2) [Finite (tm.Γ tm.k₁)] (L : List (tm.Γ tm.k₁)) :
     eraseCfg (haltList (restrictMachine tm) (L.map (outputEquiv tm).symm)) = haltList tm L := by
   change TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
-  rw [TM2.Cfg.mk.injEq]
+  erw [TM2.Cfg.mk.injEq]
   refine ⟨rfl, rfl, ?_⟩
   funext k
   dsimp only [haltList, eraseStacks, restrictMachine]
@@ -339,11 +349,13 @@ noncomputable def restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ]
         ((eb (f a)).map (((outputEquiv h.tm).trans h.outputAlphabet).symm))
       apply restrictExecution (allowed h.tm) h.tm.m (allowed_written h.tm) c (some d)
       have hc : eraseCfg c = initList h.tm ((ea a).map h.inputAlphabet.symm) := by
-        simpa only [c, Equiv.coe_trans, Function.comp_def,
-          List.map_map] using erase_initList h.tm ((ea a).map h.inputAlphabet.symm)
+        dsimp only [c]
+        erw [← List.map_map (f := h.inputAlphabet.symm) (g := (inputEquiv h.tm).symm)]
+        exact erase_initList h.tm ((ea a).map h.inputAlphabet.symm)
       have hd : eraseCfg d = haltList h.tm ((eb (f a)).map h.outputAlphabet.symm) := by
-        simpa only [d, Equiv.coe_trans, Function.comp_def,
-          List.map_map] using erase_haltList h.tm ((eb (f a)).map h.outputAlphabet.symm)
+        dsimp only [d]
+        erw [← List.map_map (f := h.outputAlphabet.symm) (g := (outputEquiv h.tm).symm)]
+        exact erase_haltList h.tm ((eb (f a)).map h.outputAlphabet.symm)
       change EvalsToInTime _ (eraseCfg c) (some (eraseCfg d)) _
       rw [hc, hd]
       exact h.outputsFun a }
@@ -396,7 +408,7 @@ noncomputable def natWorkIdentityComputable : TM2ComputableInPolyTime
     change some (TM2.stepAux _ () _) = some (haltList natWorkIdentity _)
     congr 1
     change TM2.Cfg.mk _ _ _ = TM2.Cfg.mk _ _ _
-    rw [TM2.Cfg.mk.injEq]
+    erw [TM2.Cfg.mk.injEq]
     refine ⟨rfl, rfl, ?_⟩
     funext k
     cases k <;> rfl

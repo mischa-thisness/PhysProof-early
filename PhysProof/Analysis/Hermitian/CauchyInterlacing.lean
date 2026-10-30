@@ -796,7 +796,7 @@ private lemma check_count_two (s : ℝ) :
     (Finset.univ.filter (fun j : Fin 2 => ![(0:ℝ), 1] j < s)).card
       = (if (0:ℝ) < s then 1 else 0) + (if (1:ℝ) < s then 1 else 0) := by
   rw [Finset.card_filter, Fin.sum_univ_two]
-  simp
+  simp <;> rfl
 
 -- non-degeneracy: the common value is `1`, not `0`, so the equality below has content.
 example : (Finset.univ.filter (fun j : Fin 2 => ![(0:ℝ), 1] j < 1)).card = 1 := by

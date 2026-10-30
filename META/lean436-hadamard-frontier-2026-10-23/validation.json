@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "task": "lean436-hadamard-frontier-2026-10-23",
+  "base_commit": "308f6377f0ead68892648852b309a9a22c56b2dd",
+  "build": {
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview",
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/lake-build.sh",
+      "PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization",
+      "PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds"
+    ],
+    "environment": {
+      "ELAN_TOOLCHAIN": "leanprover/lean4:v4.36.0-rc1",
+      "PHYSPROOF_AGENT": "Codex kernel verification worker",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-hadamard-frontier-2026-10-23",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_LOCK_WAIT": "60"
+    },
+    "exit_code": 0,
+    "jobs": 7349,
+    "log": "META/lean436-hadamard-frontier-2026-10-23/build02.log",
+    "all_906_manifest_entries_unchanged": true,
+    "cached": true,
+    "full_project_build": false,
+    "independent_multi_kernel_replay": false
+  },
+  "preservation": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean",
+      "source_sha256": "f02b4da806684b99e24f2207c4bbbc4e31c667a3e73f43ad37331d8cca4376d3",
+      "declaration_headers_compared": 10,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_namespaces_variables_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "assert_no_sorry": 0,
+      "assert_pure_kernel": 0,
+      "preview_matches_owned_source": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
+      "source_sha256": "a27e08319077762ce60aff0e9b5b6d1e6c7c9572d094defb62b3f173135d6ebb",
+      "declaration_headers_compared": 24,
+      "declaration_headers_equal": true,
+      "options_guards_axiom_namespaces_variables_equal": true,
+      "admission_and_trust_tokens": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "opaque": 0,
+        "unsafe": 0,
+        "partial": 0,
+        "native_decide": 0
+      },
+      "assert_no_sorry": 0,
+      "assert_pure_kernel": 0,
+      "preview_matches_owned_source": true
+    }
+  ],
+  "evidence_hashes": {
+    "META/lean436-hadamard-frontier-2026-10-23/build01-launch.log": "e9fa262b79a4879c8ce6f895aab4bba3ecb265092edbd36f10dc01a3b689b93c",
+    "META/lean436-hadamard-frontier-2026-10-23/build01.log": "e9fa262b79a4879c8ce6f895aab4bba3ecb265092edbd36f10dc01a3b689b93c",
+    "META/lean436-hadamard-frontier-2026-10-23/build01.log.exit": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "META/lean436-hadamard-frontier-2026-10-23/build01.log.target": "14daa99bfb4e9417e27617399289f2ce556148d4b19d2a95ba0ab2573fa54d01",
+    "META/lean436-hadamard-frontier-2026-10-23/build02-launch.log": "236a2b55414b8fcef4e225c9e802c1fd00716ee8bd8f61cfd99cf1ef7357d720",
+    "META/lean436-hadamard-frontier-2026-10-23/build02.log": "236a2b55414b8fcef4e225c9e802c1fd00716ee8bd8f61cfd99cf1ef7357d720",
+    "META/lean436-hadamard-frontier-2026-10-23/build02.log.exit": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "META/lean436-hadamard-frontier-2026-10-23/build02.log.target": "14daa99bfb4e9417e27617399289f2ce556148d4b19d2a95ba0ab2573fa54d01",
+    "META/lean436-hadamard-frontier-2026-10-23/preservation.json": "0ad7ba6d06fffef774016a85b94d78c415fa607ccf043a4d8aaa89dd89cb1c31",
+    "META/lean436-hadamard-frontier-2026-10-23/preview-source-manifest.json": "686c35eee8f09d11c0f84b8124b9a9345719799e5954cf90a3b490f9a7c7288b",
+    "META/lean436-hadamard-frontier-2026-10-23/report.md": "1ec589f385ff3df81b6a91f8d7e76e199fae7916ee131cba7ef808c47c854e36",
+    "META/lean436-hadamard-frontier-2026-10-23/tested-lake-manifest.json": "2d06df84cdb6a3dfd36cc743a2a522d4ae60cc03fd9a35317af091f3beaa069d",
+    "META/lean436-hadamard-frontier-2026-10-23/tested-lakefile.toml": "d5a3af88762e1a6d86300cf17670a71353325d0a571791296f027dc1f65b5d69",
+    "META/lean436-hadamard-frontier-2026-10-23/tested-lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "META/lean436-hadamard-frontier-2026-10-23/validation-dependency.json": "937604fccf06dd90af41426e62243b4e92dd6164b0d80f1743520d726028ff16"
+  }
+}

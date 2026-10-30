@@ -34,13 +34,28 @@ private theorem inner_tensorTarget (T : h →ₗᵢ[ℂ] h)
     inner ℂ (tensorTarget h T a) (tensorTarget h T b) =
       inner ℂ (tensorSource h a) (tensorSource h b) := by
   classical
-  simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum,
-    sum_inner, inner_sum, inner_smul_left, inner_smul_right,
-    FockIsometricIntertwiner.inner_pureFock_map]
+  have expand {F : Type _} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
+      (f g : TensorIndex h → F) :
+      inner ℂ (∑ i ∈ a.support, a i • f i) (∑ j ∈ b.support, b j • g j) =
+        ∑ j ∈ b.support, b j *
+          ∑ i ∈ a.support, starRingEnd ℂ (a i) * inner ℂ (f i) (g j) := by
+    simp only [sum_inner, inner_sum, inner_smul_left, inner_smul_right]
+  simp only [tensorTarget, tensorSource, Finsupp.linearCombination_apply, Finsupp.sum]
+  refine (expand (F := BoseFockSpace h) _ _).trans
+    (Eq.trans ?_ (expand (F := BoseFockSpace h) _ _).symm)
+  apply Finset.sum_congr rfl
+  intro j _
+  apply congrArg (fun z : ℂ => b j * z)
+  apply Finset.sum_congr rfl
+  intro i _
+  exact congrArg (fun z : ℂ => starRingEnd ℂ (a i) * z)
+    (FockIsometricIntertwiner.inner_pureFock_map h T i.1 j.1 i.2 j.2)
 
 private theorem norm_tensorTarget (T : h →ₗᵢ[ℂ] h) (a : TensorIndex h →₀ ℂ) :
     ‖tensorTarget h T a‖ = ‖tensorSource h a‖ := by
-  rw [@norm_eq_sqrt_re_inner ℂ, @norm_eq_sqrt_re_inner ℂ, inner_tensorTarget]
+  exact (norm_eq_sqrt_re_inner (𝕜 := ℂ) (E := BoseFockSpace h) (tensorTarget h T a)).trans
+    ((congrArg (fun z : ℂ => Real.sqrt z.re) (inner_tensorTarget h T a a)).trans
+      (norm_eq_sqrt_re_inner (𝕜 := ℂ) (E := BoseFockSpace h) (tensorSource h a)).symm)
 
 private theorem denseRange_tensorSource : DenseRange (tensorSource h) := by
   have he : LinearMap.range (tensorSource h) = FockIsometricIntertwiner.pureSpan h Set.univ := by
@@ -303,9 +318,12 @@ theorem quarterTurn_oneParticle_control :
   intro he
   have hi := congrArg (fun y => inner ℂ x y) (ha.symm.trans he)
   change inner ℂ x (Complex.I • x) = inner ℂ x x at hi
-  rw [inner_smul_right, inner_self_eq_norm_sq_to_K, hn] at hi
-  norm_num at hi
-  have him := congrArg Complex.im hi
+  have hself : inner ℂ x x = 1 := by
+    exact (inner_self_eq_norm_sq_to_K (𝕜 := ℂ) (E := BoseFockSpace ℂ) x).trans
+      (by norm_num [hn])
+  have heq := ((congrArg (fun z : ℂ => Complex.I * z) hself).symm.trans
+    ((inner_smul_right (𝕜 := ℂ) (E := BoseFockSpace ℂ) x x Complex.I).symm.trans hi)).trans hself
+  have him := congrArg Complex.im heq
   norm_num at him
 
 /-- Two genuine particles acquire the square of the phase, so a quarter-turn
@@ -325,7 +343,14 @@ theorem quarterTurn_twoParticle_control :
     have ha := annihilation_pureFock_succ ℂ (1 : ℂ) 1 (fun _ => (1 : ℂ))
     rw [hz, annihilation_zero] at ha
     have he : (2 : ℂ) • pureFock ℂ 1 (fun _ => (1 : ℂ)) = 0 := by
-      simpa [inner_self_eq_norm_sq_to_K, two_smul] using ha.symm
+      have hsum : pureFock ℂ 1 (fun _ => (1 : ℂ)) +
+          pureFock ℂ 1 (fun _ => (1 : ℂ)) = 0 := by
+        have hunit : inner ℂ (1 : ℂ) (1 : ℂ) = 1 := by norm_num
+        have ha' := ha.symm
+        change (∑ j : Fin 2, inner ℂ (1 : ℂ) (1 : ℂ) •
+          pureFock ℂ 1 (fun _ => (1 : ℂ))) = 0 at ha'
+        simpa only [Fin.sum_univ_two, hunit, one_smul] using ha'
+      exact (two_smul ℂ (pureFock ℂ 1 (fun _ => (1 : ℂ)))).trans hsum
     exact h1 ((smul_eq_zero.mp he).resolve_left (by norm_num))
   refine ⟨h2, ?_⟩
   simpa only [Complex.I_sq, neg_one_smul] using

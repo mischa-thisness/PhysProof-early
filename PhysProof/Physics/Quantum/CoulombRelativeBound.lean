@@ -47,7 +47,7 @@ theorem schwartz_kinetic_energy (f : SchwartzMap Space ℂ) :
     change _ = -inner ℂ (f.toLp 2 volume)
       ((∂_{EuclideanSpace.single a (1 : ℝ)}
         (∂_{EuclideanSpace.single a (1 : ℝ)} f) : SchwartzMap Space ℂ).toLp 2 volume)
-    simpa only [SchwartzMap.inner_toL2_toL2_eq, RCLike.inner_apply'] using
+    simpa only [SchwartzMap.inner_toL2_toL2_eq, RCLike.inner_apply', starRingEnd_apply] using
       schwartz_gradient_energy f (EuclideanSpace.single a (1 : ℝ))
   have hc :
       ((∑ a : Fin 3, ∫ x, ‖(∂_{EuclideanSpace.single a (1 : ℝ)} f) x‖ ^ 2 : ℝ) : ℂ) =

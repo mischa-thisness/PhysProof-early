@@ -1,0 +1,60 @@
+warning: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:137:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:137:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:165:84: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:165:84: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:265:0: PhysProof.UnitaryBundleLift.OpenPlanarConnection.exists_horizontal.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸]
+  [NormedAlgebra ℝ 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] {a b : ℝ} [CompleteSpace 𝔸]
+  (P : OpenPlanarConnection 𝔸) (γ : IntervalPath a b) (hab : a ≤ b) (h : P.Contains γ) (z : ↥(unitary 𝔸)) :
+  ∃ g, g a = ↑z ∧ P.Horizontal γ g ∧ ∀ t ∈ Icc a b, g t ∈ unitary 𝔸
+info: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:266:0: PhysProof.UnitaryBundleLift.OpenPlanarConnection.transport_split.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
+  [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] {a b c : ℝ} [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
+  (γ : IntervalPath a b) (h : P.Contains γ) (hac : a ≤ c) (hcb : c ≤ b) (z : ↥(unitary 𝔸)) :
+  P.transport (γ.restrict ⋯) hcb ⋯ (P.transport (γ.restrict ⋯) hac ⋯ z) = P.transport γ ⋯ h z
+info: PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:267:0: PhysProof.UnitaryBundleLift.OpenPlanarConnection.transportEquiv.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
+  [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] {a b : ℝ} [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
+  (γ : IntervalPath a b) (hab : a ≤ b) (h : P.Contains γ) : ↥(unitary 𝔸) ≃ ↥(unitary 𝔸)
+⚠ [18134/18135] Built PhysProof.Geometry.FiberBundle.QuaternionSphere (48s)
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean: imports `Mathlib.Geometry.Manifold.Instances.Sphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:4:0: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:101:6: `range_mfderiv_coe_sphere` has been deprecated: Use `range_mvfderiv_subtypeVal` instead
+
+Note: The updated constant has a different type:
+  ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {n : ℕ}
+    [inst_2 : Fact (Module.finrank ℝ E = n + 1)] (v : ↑(sphere 0 1)), (↑(d% Subtype.val v)).range = (ℝ ∙ ↑v)ᗮ
+instead of
+  ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {n : ℕ}
+    [inst_2 : Fact (Module.finrank ℝ E = n + 1)] (v : ↑(sphere 0 1)), (↑(mfderiv% Subtype.val v)).range = (ℝ ∙ ↑v)ᗮ
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:113:28: `mfderiv_coe_sphere_injective` has been deprecated: Use `injective_mvfderiv_subtypeVal_sphere` instead
+
+Note: The updated constant has a different type:
+  ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {n : ℕ}
+    [inst_2 : Fact (Module.finrank ℝ E = n + 1)] (v : ↑(sphere 0 1)), Function.Injective ⇑(d% Subtype.val v)
+instead of
+  ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {n : ℕ}
+    [inst_2 : Fact (Module.finrank ℝ E = n + 1)] (v : ↑(sphere 0 1)), Function.Injective ⇑(mfderiv% Subtype.val v)
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:154:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:154:45: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:179:0: PhysProof.UnitaryBundleLift.QuaternionSphere.unitaryEquiv : ↥(unitary (Quaternion ℝ)) ≃* ↑QuaternionSphere
+info: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:180:0: PhysProof.UnitaryBundleLift.QuaternionSphere.tangent_range (g : ↑QuaternionSphere) (w : Quaternion ℝ) :
+  w ∈ (↑(mfderiv% Subtype.val g)).range ↔ SmoothPlanarConnection.IsUnitaryTangent (↑g) w
+info: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:181:0: PhysProof.UnitaryBundleLift.QuaternionSphere.connectionForm (P : SmoothPlanarConnection (Quaternion ℝ)) (x : ℝ × ℝ)
+  (g : ↑QuaternionSphere) : (ℝ × ℝ) × TangentSpace (𝓡 3) g →L[ℝ] Quaternion ℝ
+⚠ [18135/18135] Ran PhysProof.Geometry.FiberBundle.QuaternionSphere:irArts
+warning: PhysProof/Geometry/FiberBundle/QuaternionSphere.lean: imports `Mathlib.Geometry.Manifold.Instances.Sphere` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18135 jobs).

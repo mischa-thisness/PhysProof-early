@@ -169,8 +169,8 @@ lemma norm_kernelAverage_of_nonneg (S : StandardModularData H) (n : ℕ) (t : �
   have hle : b ≤ (‖b‖:ℂ) • (1:S.M.commutant.toStarSubalgebra) := by
     rw [← heq]
     exact hb.isSelfAdjoint.le_algebraMap_norm_self
-  apply (CStarAlgebra.norm_le_norm_of_nonneg_of_le (S.kernelAverage_nonneg n t b hb)
-    (S.kernelAverage_mono n t hle)).trans
+  apply (CStarAlgebra.norm_le_norm_of_le_of_nonneg (S.kernelAverage_mono n t hle)
+    (S.kernelAverage_nonneg n t b hb)).trans
   rw [S.kernelAverage_smul,norm_smul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg b)]
   nlinarith [S.norm_kernelAverage_one_le n t,norm_nonneg b]
 

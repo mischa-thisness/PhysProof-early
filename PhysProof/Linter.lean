@@ -74,6 +74,8 @@ PAPER: Ringer et al., "QED at Large: A Survey of Engineering of Formally Verifie
 -/
 
 import Mathlib.Tactic.Linter.Lint
+import Lean.Util.CollectLevelParams
+import Lean.Util.ForEachExpr
 
 /-! # PhysProof Compile-Time Linters
 
@@ -100,7 +102,8 @@ dependent theorems trivially satisfiable. Fields that are relations
 content via the caller's choice of instance and are **not** flagged.
 Matches the patterns detected by `scripts/vacuous-axiom-audit.py`.
 
-All linters only check `PhysProof.*` declarations; skip auto-generated names.
+The three project-specific linters only check `PhysProof.*` declarations and
+skip auto-generated names.
 -/
 
 public meta section
@@ -330,5 +333,106 @@ Use `@[nolint barePropField]` to suppress for intentional cases. -/
   noErrorsFound := "No structures with bare Prop fields found in PhysProof."
   errorsFound := "BARE PROP FIELDS FOUND. These structure fields have type `Prop` \
     with no mathematical content."
+
+/-! ## Legacy environment universe gate
+
+Lean 4.36 moved universe checking to the default-on declaration linter
+`linter.checkUnivs`. Keep the imported-environment, error-producing `#lint`
+gate used by `PhysProof.lean` as well. This adapter preserves the old algorithm
+and normal `@[nolint checkUnivs]` handling, using RC2's generated-name classifier.
+
+The three exact-name exceptions below preserve the existing 4.30 suppressions:
+`PhysProof.LocalAlgebraNet`, `PhysProof.HKTheory`, and
+`TrianglePattern.TriangleFamily` intentionally bundle multiple universes. Their
+old attributes were removed during the RC1 migration; the first two also keep
+their declaration-local built-in linter options. No new exception is added.
+The built-in declaration linter remains enabled independently.
+
+Adapted from Batteries `Batteries/Tactic/Lint/Misc.lean` at
+`bf597c77bf9b8e66720d724928207f5911533113`.
+Copyright (c) 2020 Floris van Doorn. All rights reserved.
+Released under the Apache 2.0 license, reproduced in
+`META/lean436-rc2-prep-2026-10-29/BATTERIES-APACHE-2.0.txt`.
+Authors: Floris van Doorn, Robert Y. Lewis, Arthur Paulino, Gabriel Ebner.
+-/
+
+/--
+`univParamsGrouped e` computes for each `level` `u` of `e` the parameters that occur in `u`,
+and returns the corresponding set of lists of parameters.
+In pseudo-mathematical form, this returns `{{p : parameter | p ∈ u} | (u : level) ∈ e}`
+FIXME: We use `Array Name` instead of `HashSet Name`, since `HashSet` does not have an equality
+instance. It will ignore `nm₀.proof_i` declarations.
+-/
+private def univParamsGrouped (e : Expr) (nm₀ : Name) : Std.HashSet (Array Name) :=
+  runST fun σ => do
+    let res ← ST.mkRef (σ := σ) {}
+    e.forEach fun
+      | .sort u =>
+        res.modify (·.insert (CollectLevelParams.visitLevel u {}).params)
+      | .const n us => do
+        if let .str n s .. := n then
+          if n == nm₀ && s.startsWith "proof_" then
+            return
+        res.modify <| us.foldl (·.insert <| CollectLevelParams.visitLevel · {} |>.params)
+      | _ => pure ()
+    res.get
+
+/--
+The good parameters are the parameters that occur somewhere in the set as a singleton or
+(recursively) with only other good parameters.
+All other parameters in the set are bad.
+-/
+private partial def badParams (l : Array (Array Name)) : Array Name :=
+  let goodLevels := l.filterMap fun
+    | #[u] => some u
+    | _ => none
+  if goodLevels.isEmpty then
+    l.flatten.toList.eraseDups.toArray
+  else
+    badParams <| l.map (·.filter (!goodLevels.contains ·))
+
+/-- A linter for checking that there are no bad `max u v` universe levels.
+Checks whether all universe levels `u` in the type of `d` are "good".
+This means that `u` either occurs in a `level` of `d` by itself, or (recursively)
+with only other good levels.
+When this fails, usually this means that there is a level `max u v`, where neither `u` nor `v`
+occur by themselves in a level. It is ok if *one* of `u` or `v` never occurs alone. For example,
+`(α : Type u) (β : Type (max u v))` is a occasionally useful method of saying that `β` lives in
+a higher universe level than `α`.
+-/
+@[env_linter] public def checkUnivs : Batteries.Tactic.Lint.Linter where
+  noErrorsFound :=
+    "All declarations have good universe levels."
+  errorsFound := "THE STATEMENTS OF THE FOLLOWING DECLARATIONS HAVE BAD UNIVERSE LEVELS. \
+    This usually means that there is a `max u v` in the type where neither `u` nor `v` \
+    occur by themselves. Solution: Find the type (or type bundled with data) that has this \
+    universe argument and provide the universe level explicitly. If this happens in an implicit \
+    argument of the declaration, a better solution is to move this argument to a `variables` \
+    command (then it's not necessary to provide the universe level).\n\n\
+    It is possible that this linter gives a false positive on definitions where the value of the \
+    definition has the universes occur separately, and the definition will usually be used with \
+    explicit universe arguments. In this case, feel free to add `@[nolint checkUnivs]`."
+  isFast := true
+  test declName := do
+    if [(`PhysProof.LocalAlgebraNet), (`PhysProof.HKTheory),
+        (`TrianglePattern.TriangleFamily)].contains declName then return none
+    if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
+    let bad := badParams (univParamsGrouped (← getConstInfo declName).type declName).toArray
+    if bad.isEmpty then return none
+    return m!"universes {bad} only occur together."
+
+-- Preserve both sides of the legacy universe criterion without introducing
+-- deliberately malformed universe-polymorphic declarations into the environment.
+run_elab do
+  let u := Level.param `u
+  let v := Level.param `v
+  let grouped := univParamsGrouped (.sort (.max u v)) `legacyUniverseRegression
+  let bad := badParams grouped.toArray
+  unless bad.size == 2 && bad.contains `u && bad.contains `v do
+    throwError "Legacy universe gate missed two universes occurring only together"
+  let good := univParamsGrouped
+    (.forallE `x (.sort u) (.sort (.max u v)) .default) `legacyUniverseRegression
+  unless (badParams good.toArray).isEmpty do
+    throwError "Legacy universe gate rejected a universe paired with a good parameter"
 
 end PhysProof.Linter

@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root/upgrade_surface/qi_final_review",
+  "base_commit": "d3fff597f61ecfbe120b1193d84f6c631d217cb8",
+  "source_sha256": "f57d5013d86cfe3027f059912324090d411da03c8efeabe9248b714351ccd609",
+  "result": "pass",
+  "declaration_headers_preserved": 31,
+  "assert_pure_kernel_preserved": 20,
+  "computational_definitions_unchanged": true,
+  "code_tokens_baseline_and_final": {
+    "sorry": 0,
+    "admit": 0,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe": 0,
+    "set_option": 0
+  },
+  "review": "Only four theorem bodies change. Local expansion preserves coefficients, conjugation and inner-product identity. Explicit F := BoseFockSpace h fixes the intended carrier. Both nonzero controls retain their original claims and arguments. No preservation findings."
+}

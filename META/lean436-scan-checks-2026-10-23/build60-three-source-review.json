@@ -1,0 +1,83 @@
+{
+  "reviewer": "/root/kernel_semantics/scalarfield_lean436",
+  "recorded_by": "/root/kernel_semantics",
+  "recorded_at": "2026-10-24T03:05:42.879773+00:00",
+  "baseline_commit": "f2da08a64c8ee22a29d7b4736b6d5c8dcdf9ae33",
+  "files": {
+    "PhysProof/Physics/GUT/GeorgiGlashow.lean": {
+      "baseline_sha256": "edaf2b38b81742dff4443aba6c69b6c94a346e2617c9cca1b3dc6a196be8f060",
+      "reviewed_sha256": "80021056663cf128c39385ae7bbae8cd0cf17e392e1fe5a4f49779e4936d6941",
+      "diff_sha256": "d697020b3460cd4ad81993d25a78c286317e551b00f3f5ebabae0a1be874e733",
+      "preserved_headers": 38,
+      "preserved_guards": 35,
+      "preserved_data_declarations": 7
+    },
+    "PhysProof/Physics/GUT/PatiSalam.lean": {
+      "baseline_sha256": "88888327e331d0f56cc56be2177b8deb847ced01ca0d4da3c2299346373a87a1",
+      "reviewed_sha256": "258aadb3bd05f3119f9c092e64fb3aa1c07ca26aab090f20baa3cc14e97affd1",
+      "diff_sha256": "4b1f38808394ccef49b75f9666f9abb1cc4b54a671eddc424131370218236ab0",
+      "preserved_headers": 28,
+      "preserved_guards": 4,
+      "preserved_data_declarations": 9
+    },
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": {
+      "baseline_sha256": "3823cc6782e44730ea80246eeea9d9ec2235a540a1fe7aad26fc1490f2547adf",
+      "reviewed_sha256": "82e82d356050f5c7814468343c88a39e0916387ed502999dad421a533e013b51",
+      "diff_sha256": "0dfbef39abcffb4affce785952a28570e06bf4ed223709c170129f29f6284b03",
+      "preserved_headers": 30,
+      "preserved_guards": 10,
+      "preserved_data_declarations": 7
+    }
+  },
+  "source_review_result": "No source-review blockers in final build60 variants",
+  "preserved_totals": {
+    "declaration_headers": 96,
+    "guards": 49,
+    "data_declaration_bodies": 23
+  },
+  "semantic_findings": {
+    "GeorgiGlashow_and_PatiSalam": "Units.ext/change expose same natural-power target. zpow_natCast.symm.trans with original inclSM extraction proves same roots-of-unity membership, preserving injection data and kernel-cardinality argument. Current Complex.card_rootsOfUnity already returns Nat.card.",
+    "GeorgiGlashow_preimage": "Only same SU5 instance Prop proof field changed: nativeHomeomorph is identity on matrices, so inverse-image membership reduces to x in U0; model/data/API unchanged.",
+    "SpinfoamModel": "Only obsolete Batteries @[nolint checkUnivs] lookup removed. Batteries/Tactic/Lint/Basic.lean lookup uses batteriesLinterExt; Lean4.36 still registers builtin linter.checkUnivs. TwoComplex universes/fields/instances unchanged; current builtin linter remains enabled."
+  },
+  "trust_preservation": "All existing admissions preserved: Georgi0 axioms/0 opaques, Pati1 axiom/1 opaque, Spinfoam7 axioms/7 opaques. No sorry/admit/unsafe/partial/native_decide added. All imports/options/scopes unchanged; only attached nolint attribute removed.",
+  "source_diff_check": "passed",
+  "historical_label_correction": {
+    "initial_report": "Reviewer initially labeled current hash observations as build59, but root repaired sources between initial diff reading and hashing. The initial hash/diff observations already describe final build60.",
+    "corrected_failed_build59_hashes": {
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean": "abf984e380fa22f913ed2fa53db48638bfb57f39a7cc8715fde9ac2b348150d6",
+      "PhysProof/Physics/GUT/PatiSalam.lean": "39f15a5de9d9b07df0eb7b6d7beeb4e89afb251072effa724e66bfb183d6c260",
+      "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean": "82e82d356050f5c7814468343c88a39e0916387ed502999dad421a533e013b51"
+    },
+    "failed_receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build59-gut-spin-followers-command.json",
+    "failed_receipt_sha256": "cb9351744275bb665fcdf76961d82e312820eaabbe718150e48472e8a8f2b408",
+    "correction_method": "Read actual failed59 and successful60 before/after receipts; reviewer reconstructed prior simpa-only variant and matched failed hashes. No final60 source is attributed to failed59."
+  },
+  "coordinator_build_binding": {
+    "scope": "cached local wrapper build",
+    "receipt": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build60-gut-spin-followers-command.json",
+    "receipt_sha256": "631cc0e1c6d61d9a019cd725dab8c6159140457ea7b109ddec5e5d3c01906a25",
+    "log": "/home/mischa/.codex/worktrees/lean436-combined/PhysProof/META/lean436-combined-2026-10-23/build60-gut-spin-followers.log",
+    "log_sha256": "ac789aeda44272a513ee0c9bc9e3437649e5a5392365259fa02f129f11f4b77d",
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Physics.GUT.GeorgiGlashow",
+      "PhysProof.Physics.GUT.PatiSalam",
+      "PhysProof.Foundations.Pregeometry.SpinfoamModel"
+    ],
+    "head_before": "64a0d21aab884362a09b2ded11b6c430e5c57c52",
+    "head_after": "64a0d21aab884362a09b2ded11b6c430e5c57c52",
+    "exit_code": 0,
+    "elapsed_seconds": 27.638,
+    "jobs": 18181,
+    "recorded_input_count": 913,
+    "inputs_unchanged": true,
+    "all_reviewed_hashes_match_before_after_and_current": true
+  },
+  "limits": [
+    "Independent reviewer performed no writes or builds",
+    "Coordinator cached target build is distinct from source review, full-project build and strict selected six-checker certification",
+    "Raw patch archive preserves exact diff context whitespace"
+  ]
+}

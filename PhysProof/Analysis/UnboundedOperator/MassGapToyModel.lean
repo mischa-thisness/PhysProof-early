@@ -427,7 +427,7 @@ private lemma gappedOperator_range_orthogonal_eq_zero (Δ : ℝ) (hΔ : 0 < Δ) 
       intro n
       have h1 : (Set.Icc (-(n : ℝ)) n).indicator h
           =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] h :=
-        indicator_ae_eq_restrict measurableSet_Icc
+        indicator_ae_eq_restrict measurableSet_Icc.nullMeasurableSet
       have h2 : (Set.Icc (-(n : ℝ)) n).indicator h
           =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] 0 :=
         ae_restrict_of_ae (hwindow n)

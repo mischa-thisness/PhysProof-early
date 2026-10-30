@@ -1089,8 +1089,9 @@ theorem resolventFun_bdd {z : ℂ} (hz : z.im ≠ 0) :
 theorem resolventFun_continuous {z : ℂ} (hz : z.im ≠ 0) : Continuous (resolventFun z) := by
   show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
   apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
-  intro t; simp only [sub_ne_zero]
-  exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+  intro t
+  change (t : ℂ) - z ≠ 0
+  exact sub_ne_zero.mpr (ne_of_apply_ne Complex.im (by simpa using hz.symm))
 
 /-- The resolvent function is measurable when Im(z) != 0. -/
 theorem resolventFun_measurable {z : ℂ} (hz : z.im ≠ 0) : Measurable (resolventFun z) :=
@@ -1546,7 +1547,7 @@ private lemma integral_bochnerStepFun_eq_sum
     apply Integrable.const_mul
     refine Integrable.indicator ?_ (riemannIco_measurable n k)
     exact integrable_const 1
-  rw [MeasureTheory.integral_finset_sum _ hint_each]
+  rw [MeasureTheory.integral_finsetSum _ hint_each]
   apply Finset.sum_congr rfl
   intro k _
   -- Goal: ∫ t, g val_k * indicator (I_k) 1 t dμ = g val_k * (‖E(I_k)x‖²)

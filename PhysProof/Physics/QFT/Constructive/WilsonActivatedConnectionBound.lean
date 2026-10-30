@@ -229,7 +229,8 @@ theorem activePathEvent_zero (p : TorusPlaq d L) :
   · intro hp
     refine ⟨p, .nil, ?_, ?_⟩
     · simp [simplePaths, SimpleGraph.finsetWalkLength]
-    · simpa [pathTuples] using hp
+    · change plaqTuple p ∈ C.val at hp
+      simpa [pathTuples] using hp
 
 /-- The stationary event retains exponent one under arbitrary measurable pair-link conditioning. -/
 theorem unionJoint_stationary_le {β : ℝ} (hβ : 0 ≤ β)

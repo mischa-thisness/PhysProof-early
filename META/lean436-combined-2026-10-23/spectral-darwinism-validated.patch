@@ -1,0 +1,58 @@
+--- a/PhysProof/Analysis/ModularTheory/FourierKernels.lean
++++ b/PhysProof/Analysis/ModularTheory/FourierKernels.lean
+@@ -169,8 +169,8 @@
+   have hle : b ≤ (‖b‖:ℂ) • (1:S.M.commutant.toStarSubalgebra) := by
+     rw [← heq]
+     exact hb.isSelfAdjoint.le_algebraMap_norm_self
+-  apply (CStarAlgebra.norm_le_norm_of_nonneg_of_le (S.kernelAverage_nonneg n t b hb)
+-    (S.kernelAverage_mono n t hle)).trans
++  apply (CStarAlgebra.norm_le_norm_of_le_of_nonneg (S.kernelAverage_mono n t hle)
++    (S.kernelAverage_nonneg n t b hb)).trans
+   rw [S.kernelAverage_smul,norm_smul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg b)]
+   nlinarith [S.norm_kernelAverage_one_le n t,norm_nonneg b]
+ 
+--- a/PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
++++ b/PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean
+@@ -425,6 +425,10 @@
+     funext k
+     simp only [lp.coeFn_sub, Pi.sub_apply, mulLp_apply, smul_eq_mul, hy₀,
+       maxImage_apply, hχ]
++    change (lam k : ℂ) * x k - clampId N (lam k) * x k =
++      (if (N : ℝ) < |lam k| then
++        ((lam k : ℂ) - clampId N (lam k)) * ((lam k : ℂ))⁻¹ else 0) *
++        ((lam k : ℂ) * x k)
+     rcases le_or_gt |lam k| (N : ℝ) with hle | hlt
+     · -- inside the window: the clamp is exact, both sides vanish
+       rw [clampId_of_abs_le N hle, if_neg (not_lt.mpr hle)]
+--- a/PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean
++++ b/PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean
+@@ -427,7 +427,7 @@
+       intro n
+       have h1 : (Set.Icc (-(n : ℝ)) n).indicator h
+           =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] h :=
+-        indicator_ae_eq_restrict measurableSet_Icc
++        indicator_ae_eq_restrict measurableSet_Icc.nullMeasurableSet
+       have h2 : (Set.Icc (-(n : ℝ)) n).indicator h
+           =ᵐ[volume.restrict (Set.Icc (-(n : ℝ)) n)] 0 :=
+         ae_restrict_of_ae (hwindow n)
+--- a/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean
+@@ -240,7 +240,7 @@
+       nonneg := HermitianMat.zero_le_iff.mpr hpsd
+       tr := by
+         -- HermitianMat trace for ℂ equals Matrix trace (via trace_eq_trace_rc)
+-        simp only [HermitianMat.trace_eq_re_trace, HermitianMat.mat_mk]
++        change (Matrix.trace M).re = 1
+         -- Matrix trace equals LinearMap trace via the basis
+         have h : Matrix.trace M = LinearMap.trace ℂ _ ρ.op :=
+           (LinearMap.trace_eq_matrix_trace ℂ b.toBasis ρ.op).symm
+--- a/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
++++ b/PhysProof/Foundations/QuantumDarwinism/Redundancy.lean
+@@ -194,7 +194,6 @@
+ interpretation, and `hsystem_entropy` pins the system entropy to it.
+ 
+ Reference: Zurek (2009), §1, Fig. 1. -/
+-@[nolint checkUnivs] -- H_S and H_E universes only appear together in max
+ structure QDarwinismSetup (N : ℕ) where
+   /-- The system Hilbert space. -/
+   H_S : Type*

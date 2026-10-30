@@ -233,7 +233,6 @@ theorem scan_indexed (counter : K) (c : Code K Bool) (n : Nat)
       (by simpa [Store.put] using hb 0 (by omega)) hh
     convert h using 1
     rw [Finset.sum_range_succ']
-    dsimp only
     omega
 
 @[reducible] def pushN (k : K) : Nat → Code K Bool

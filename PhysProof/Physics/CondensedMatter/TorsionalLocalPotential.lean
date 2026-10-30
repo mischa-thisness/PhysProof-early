@@ -190,7 +190,7 @@ theorem inverseCube_regular (γ : ℝ) : ContDiffOn ℝ 2 (inverseCube γ) (Ioi 
 lemma inverseCube_derivative (γ d : ℝ) (hd : d ≠ 0) :
     HasDerivAt (inverseCube γ) (3*γ/d^4) d := by
   change HasDerivAt (fun x : ℝ => -γ/x^3) _ d
-  convert (hasDerivAt_const d (-γ)).div ((hasDerivAt_id d).pow 3) (pow_ne_zero _ hd) using 1
+  convert (hasDerivAt_const d (-γ)).div ((hasDerivAt_id d).pow 3) (pow_ne_zero _ hd) using 1 <;> try rfl
   simp only [Pi.pow_apply,id_eq]
   field_simp
   ring
@@ -204,7 +204,7 @@ theorem inverseCube_second (γ d : ℝ) (hd : 0 < d) :
   rw [he.deriv_eq]
   have hg : HasDerivAt (fun x : ℝ => 3*γ/x^4) (-12*γ/d^5) d := by
     convert (hasDerivAt_const d (3*γ)).div ((hasDerivAt_id d).pow 4)
-      (pow_ne_zero _ (ne_of_gt hd)) using 1
+      (pow_ne_zero _ (ne_of_gt hd)) using 1 <;> try rfl
     simp only [Pi.pow_apply,id_eq]
     field_simp
     ring

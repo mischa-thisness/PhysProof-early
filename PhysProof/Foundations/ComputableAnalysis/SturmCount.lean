@@ -70,6 +70,9 @@ import Mathlib.Util.AssertNoSorry
 open Finset Matrix Polynomial
 open PhysProof.Hermitian
 
+-- Expose matrix function types to Lean 4.36 finite decidability synthesis.
+attribute [local implicit_reducible] Matrix
+
 namespace PhysProof
 
 section T1

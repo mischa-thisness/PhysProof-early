@@ -139,7 +139,10 @@ def localReadout : POVM Pair Pair where
   nonneg o := HermitianMat.zero_le_iff.mpr (Matrix.posSemidef_conjTranspose_mul_self _)
   normalized := by
     apply HermitianMat.ext
-    simpa only [HermitianMat.mat_finset_sum, HermitianMat.mat_one] using joint_complete
+    exact (HermitianMat.mat_finset_sum
+      (fun o : Pair => (⟨(jointK o)ᴴ * jointK o,
+        (Matrix.posSemidef_conjTranspose_mul_self _).1⟩ : HermitianMat Pair ℂ))
+      Finset.univ).trans joint_complete
 
 /-- Branch trace and the constructed POVM agree for every density. -/
 theorem sequential_probability (o : Pair) (ρ : MState Pair) :
@@ -154,7 +157,7 @@ theorem sequential_probability (o : Pair) (ρ : MState Pair) :
 def agreement (D : ProbDistribution Pair) : ProbDistribution Qubit :=
   ProbDistribution.mk'
     (fun b => if b = 0 then (D (0,0) : ℝ) + D (1,1) else (D (0,1) : ℝ) + D (1,0))
-    (by intro b; dsimp only; split_ifs <;> exact add_nonneg Prob.zero_le_coe Prob.zero_le_coe)
+    (by intro b; split_ifs <;> exact add_nonneg Prob.zero_le_coe Prob.zero_le_coe)
     (by
       have h := D.normalized
       simp only [Fintype.sum_prod_type, Fin.sum_univ_two] at h

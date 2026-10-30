@@ -57,9 +57,10 @@ def reverse (γ : IntervalPath a b) : IntervalPath a b where
   pos := fun t => γ.pos (a + b - t)
   vel := fun t => -γ.vel (a + b - t)
   deriv := fun t ht => by
-    simpa only [Function.comp_apply, neg_one_smul] using
-      (γ.deriv _ (reverseTime_mapsTo a b ht)).scomp t
-        ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b)) (reverseTime_mapsTo a b)
+    have h := (γ.deriv _ (reverseTime_mapsTo a b ht)).scomp t
+      ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b)) (reverseTime_mapsTo a b)
+    simp only [Function.comp_apply, neg_one_smul] at h
+    convert h using 1 <;> rfl
   cont_vel := (γ.cont_vel.comp (continuous_const.sub continuous_id).continuousOn
     (reverseTime_mapsTo a b)).neg
 
@@ -128,10 +129,12 @@ theorem Horizontal.reverse {P : OpenPlanarConnection 𝔸} {γ : IntervalPath a 
     {g : ℝ → 𝔸} (hg : P.Horizontal γ g) :
     P.Horizontal γ.reverse (fun t => g (a + b - t)) := by
   intro t ht
-  simpa only [Function.comp_apply, neg_one_smul, along_reverse, neg_mul, neg_neg] using
-    (hg _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
-      ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
-      (IntervalPath.reverseTime_mapsTo a b)
+  have h := (hg _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
+    ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
+    (IntervalPath.reverseTime_mapsTo a b)
+  simp only [Function.comp_apply, neg_one_smul, neg_neg] at h
+  simp only [along_reverse, neg_mul, neg_neg]
+  convert h using 1 <;> rfl
 
 omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 /-- Local smoothness and the base path give a continuous pulled-back coefficient. -/
@@ -157,8 +160,10 @@ theorem exists_horizontal [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
     (A := fun t => ContinuousLinearMap.mul ℝ 𝔸 (P.along γ t)) hab C
     (fun t ht => (ContinuousLinearMap.opNorm_mul_apply_le ℝ 𝔸 _).trans
       (by exact_mod_cast hC t ht))
-    (fun x => by simpa only [ContinuousLinearMap.mul_apply'] using
-      ((P.along_continuousOn γ h).mul continuousOn_const).neg) (z : 𝔸)
+    (fun x => by
+      convert ((P.along_continuousOn γ h).mul
+        (continuousOn_const : ContinuousOn (fun _ : ℝ => x) (Icc a b))).neg using 1 <;> rfl)
+    (z : 𝔸)
   have hg : P.Horizontal γ g := fun t ht => by
     simpa only [ContinuousLinearMap.mul_apply'] using hgd t ht
   exact ⟨g, hg0, hg, matrixLift_mem_unitary_Icc _ g C hC

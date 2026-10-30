@@ -134,6 +134,7 @@ theorem abs_plaqExpectation_le_one (P : Finset (Fin 4 → E × Bool)) (β : ℝ)
     (Filter.Eventually.of_forall fun U => by
       rw [Real.norm_eq_abs]; exact abs_plaqObservable_le_one p U)
   rw [Real.norm_eq_abs] at h
+  change |∫ U, plaqObservable p U ∂wilsonGibbs P β| ≤ 1
   simpa [probReal_univ] using h
 
 /-- Upper half of the two-sided bound. -/

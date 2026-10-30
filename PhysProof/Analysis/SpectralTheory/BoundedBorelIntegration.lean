@@ -1703,9 +1703,6 @@ theorem offDiagIntegralB_id_proj_self (E : BorelPVM H) (w : H) {S : Set ℝ}
         ((hintC.restrict (s := S)).smul_measure ENNReal.ofReal_ne_top)
         (hintC.restrict (s := Sᶜ)),
       integral_smul_measure, ENNReal.toReal_ofReal (mul_self_nonneg _)]
-    -- +- the two sides differ only in the `SMul ℝ ℂ` instance path
-    -- +- (NormedSpace-derived vs elaborator default); definitionally equal
-    with_unfolding_all rfl
   have hn2 : ‖(2 : ℂ)‖ * ‖(2 : ℂ)‖ = (4 : ℝ) := by norm_num
   have hn0 : ‖(0 : ℂ)‖ * ‖(0 : ℂ)‖ = (0 : ℝ) := by norm_num
   have hn3 : ‖(1 - Complex.I)‖ * ‖(1 - Complex.I)‖ = (2 : ℝ) := by
@@ -1828,7 +1825,7 @@ theorem tendsto_pvmSumB_self_integral_of_continuous (E : BorelPVM H)
   have hsum_eq : ∀ n, pvmSumB E f n x x = ∫ t, g n t ∂μ := by
     intro n
     simp only [hg_def]
-    rw [MeasureTheory.integral_finset_sum _ (fun k _ =>
+    rw [MeasureTheory.integral_finsetSum _ (fun k _ =>
       (MeasureTheory.integrable_const _).indicator measurableSet_Ico)]
     simp only [pvmSumB]
     apply Finset.sum_congr rfl

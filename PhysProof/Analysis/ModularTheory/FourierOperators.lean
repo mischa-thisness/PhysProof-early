@@ -118,9 +118,9 @@ lemma fourierKernel_gram_vector_nonneg (S : StandardModularData H)
       ((S.kernelAverage n t (star (b j)*b i):H →L[ℂ] H) (h j))) atTop
       (𝓝 (∑ i,∑ j,inner ℂ (h i)
         ((S.fourierKernel t (star (b j)*b i):H →L[ℂ] H) (h j)))) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro i _
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro j _
     exact tendsto_const_nhds.inner (S.fourierKernel_strong_tendsto t _ _)
   exact ge_of_tendsto (Complex.continuous_re.continuousAt.tendsto.comp ht)

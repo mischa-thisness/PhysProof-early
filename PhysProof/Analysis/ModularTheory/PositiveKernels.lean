@@ -563,8 +563,8 @@ lemma norm_modularKernel_of_nonneg (S : StandardModularData H) (r : ℝ)
   have hle : b ≤ (‖b‖:ℂ) • (1:S.M.commutant.toStarSubalgebra) := by
     rw [← heq]
     exact hb.isSelfAdjoint.le_algebraMap_norm_self
-  have hn := CStarAlgebra.norm_le_norm_of_nonneg_of_le (S.kernelMatrix_nonneg rs b hb)
-    (S.kernelMatrix_mono rs hle)
+  have hn := CStarAlgebra.norm_le_norm_of_le_of_nonneg (S.kernelMatrix_mono rs hle)
+    (S.kernelMatrix_nonneg rs b hb)
   have he : ‖S.modularKernel r b‖ ≤ ‖S.kernelMatrix rs b‖ := by
     simpa only [kernelMatrix_apply,rs,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,
       sub_zero] using (CStarMatrix.norm_entry_le_norm (M := S.kernelMatrix rs b) (i := 0) (j := 1))

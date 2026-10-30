@@ -160,7 +160,8 @@ private theorem linkReach_eq_or_walk {C : Activation (torusPlaquettes d L)}
     · by_cases hqr : q = r
       · subst r
         exact Or.inr ⟨p, q, w, hep, hcr, hw⟩
-      · refine Or.inr ⟨p, r, w.concat ⟨hqr, b, hbq, hbr⟩, hep, hcr, ?_⟩
+      · have hqr' : (plaqGraph d L).Adj q r := ⟨hqr, b, hbq, hbr⟩
+        refine Or.inr ⟨p, r, w.concat hqr', hep, hcr, ?_⟩
         intro z hz
         rw [SimpleGraph.Walk.support_concat, List.mem_append, List.mem_singleton] at hz
         rcases hz with hz | rfl
@@ -178,7 +179,7 @@ private theorem linkReach_of_walk (C : Activation (torusPlaquettes d L))
     exact linkReach_of_active (hw _ (by simp)) he hf
   | @cons p r q hpr w ih =>
     intro hw e f he hf
-    obtain ⟨_, g, hgp, hgr⟩ := hpr
+    obtain ⟨g, hgp, hgr⟩ := hpr.2
     have hp : Active C p := hw p (by simp)
     have htail : ∀ z ∈ w.support, Active C z := by
       intro z hz

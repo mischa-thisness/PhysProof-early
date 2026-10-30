@@ -1,0 +1,77 @@
+{
+  "status": "Passing worker two-module submission; final aggregate validation and integration remain separate",
+  "base": "313fa34f7597c0f6667aa07c68a3831653e282de",
+  "branch": "codex/lean436-alphabet-relativity-2026-10-23",
+  "owned_sources": [
+    {
+      "path": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+      "sha256": "e1e8041527ab6cbc8e3d0323bf27e837dd43e11c1bdf0d1b8c875db00fe17a53",
+      "declaration_headers_preserved": 29,
+      "computational_declarations_preserved": 10,
+      "assert_pure_kernel_preserved": 9,
+      "assert_no_sorry_preserved": 10,
+      "option_lines_preserved": [
+        "set_option autoImplicit false",
+        "set_option relaxedAutoImplicit false",
+        "set_option linter.style.longLine false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    },
+    {
+      "path": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+      "sha256": "c09b6a3c9e659fb40f794bbee208c57738168c166d71db412e0908ab498997f5",
+      "declaration_headers_preserved": 31,
+      "computational_declarations_preserved": 12,
+      "assert_pure_kernel_preserved": 13,
+      "assert_no_sorry_preserved": 0,
+      "option_lines_preserved": [],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "repairs": [
+    "AlphabetRelativity: normalize enc_injective to the identical Bool singleton function, expose the existing impossible inert equality as List Bool, and expose the existing target-distinguishing Bool-list inequality before simp.",
+    "CertifiedSuperoptimization: unfold the existing search definition alongside gapProblem when applying the same search_preserves cost bound to the already-unfolded foldl goal."
+  ],
+  "preservation": "Exactly four proof hunks. All physical/executable/inert system fields, encoder/target/interpreter data, search/accept/run/cost definitions, hypotheses, conclusions, imports, options, guards and model/empirical scope preserved. No new admissions, axioms, native evaluation or unsafe declarations.",
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-alphabet-relativity/scripts/lake-build.sh",
+      "PhysProof.Foundations.Awareness.AlphabetRelativity",
+      "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-alphabet-relativity/.lake/alphabet-relativity-preview",
+    "threads": 2,
+    "exit_code": 0,
+    "jobs": 2031,
+    "elapsed_seconds": 29.04,
+    "inputs_unchanged": true,
+    "fingerprinted_input_count": 913,
+    "command_receipt": "build01-command.json",
+    "command_receipt_sha256": "4d700368f2e01b5b1bc3650e1abd3363cdbc21f3a537662c3c6743347f1dbe5f",
+    "log": "build01.log",
+    "log_sha256": "30e35a64f8ad783369970833a8b1fc0bf97b30bca3705ca87514d636661254a4",
+    "project_module_closure": 18,
+    "prerequisites_matching_exact_base": 16,
+    "clean_pinned_packages": 10,
+    "completed_Scan_artifacts_copied_privately_and_unchanged_before_after": 4440
+  },
+  "limitations": [
+    "Cached local wrapper validation, not a clean whole-project build or strict multi-kernel certification.",
+    "Existing imported compiled-evaluation trust in the Scan closure remains disclosed and unchanged. No new native evaluation was introduced by these edits.",
+    "All completed donor artifacts were copied to independent filesystem objects; no donor/root/main source or cache mutations.",
+    "Submission and independent review do not establish canonical integration or publication."
+  ]
+}

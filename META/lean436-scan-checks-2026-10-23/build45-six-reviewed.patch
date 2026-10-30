@@ -1,0 +1,118 @@
+diff --git a/PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean b/PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean
+index 94e8a86af..34288632a 100644
+--- a/PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean
++++ b/PhysProof/Algebra/LieGroup/SpecialOrthogonalSubspace.lean
+@@ -163,7 +163,8 @@ theorem extend_conjugate (K : Submodule ℝ E) (e : E ≃ₗᵢ[ℝ] F)
+     rw [e.symm_apply_apply]
+     exact h.trans (congr_arg e (extend_apply_mem K f ⟨y, hy⟩).symm)
+   · intro x hx
+-    rw [extend_apply_orthogonal _ _ x hx]
++    refine (extend_apply_orthogonal (K.map e.toLinearMap)
++      ((eK.symm.trans f).trans eK) x hx).trans ?_
+     rw [← K.map_orthogonal_equiv e] at hx
+     obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp hx
+     simp [LinearIsometryEquiv.trans_apply, extend_apply_orthogonal K f y hy]
+diff --git a/PhysProof/Analysis/ModularTheory/CanonicalGraph.lean b/PhysProof/Analysis/ModularTheory/CanonicalGraph.lean
+index 8a87b04c5..7bf50989f 100644
+--- a/PhysProof/Analysis/ModularTheory/CanonicalGraph.lean
++++ b/PhysProof/Analysis/ModularTheory/CanonicalGraph.lean
+@@ -327,7 +327,7 @@ lemma B_selfAdjoint (S : CyclicSeparatingData H) : IsSelfAdjoint S.B :=
+   LinearMap.IsSymmetric.isSelfAdjoint (S.B_symmetric_real)
+ 
+ lemma A_positive (S : CyclicSeparatingData H) : 0 ≤ S.A := by
+-  apply (ContinuousLinearMap.nonneg_iff_isPositive _).mpr
++  apply ContinuousLinearMap.nonneg_iff_isPositive.mpr
+   apply ContinuousLinearMap.isPositive_def'.mpr
+   refine ⟨S.A_selfAdjoint,fun x => ?_⟩
+   change 0 ≤ inner ℝ (S.diagonalBlock x) x
+diff --git a/PhysProof/Foundations/Complexity/QMAToffoli.lean b/PhysProof/Foundations/Complexity/QMAToffoli.lean
+index e90d479cc..784cbba86 100644
+--- a/PhysProof/Foundations/Complexity/QMAToffoli.lean
++++ b/PhysProof/Foundations/Complexity/QMAToffoli.lean
+@@ -234,8 +234,9 @@ theorem toffoli_basis (work witness : ℕ) (w : Fin 3 → Fin (work + 1))
+     (hw : Function.Injective w) (s : SourceSpinBasis (work + 1)) :
+     qmaCircuitMatrix ⟨work, witness, qmaToffoliGates (w 0).val (w 1).val (w 2).val⟩ *ᵥ
+         qmaBasisVector s = qmaBasisVector (qmaToffoliMap work w s) := by
+-  simpa only [paintThree_original, qmaToffoliMap] using
+-    toffoli_paintThree_basis s w hw (fun i => s (w i))
++  have h := toffoli_paintThree_basis s w hw (fun i => s (w i))
++  simp only [paintThree_original] at h
++  convert h using 1 <;> rfl
+ 
+ /-- The actual 33-gate word is the exact Toffoli permutation matrix on arbitrary
+ distinct wires, with every phase and spectator coordinate preserved. -/
+@@ -251,8 +252,8 @@ theorem toffoli_implements (work witness : ℕ) (w : Fin 3 → Fin (work + 1))
+   change _ *ᵥ qmaBasisVector s = _
+   rw [toffoli_basis work witness w hw]
+   funext t
+-  simp [qmaBasisVector, Matrix.mulVec_single_one, Matrix.col_apply,
+-    Pi.single_apply, qmaToffoliPermutation]
++  simp [qmaBasisVector, Pi.single_apply, qmaToffoliPermutation, Matrix.mulVec, dotProduct]
++  rfl
+ 
+ theorem toffoli_wellFormed (work witness : ℕ) (hwitness : witness ≤ work)
+     (w : Fin 3 → Fin (work + 1)) (hw : Function.Injective w) :
+diff --git a/PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean b/PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean
+index 52b0d3702..1dac644bb 100644
+--- a/PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean
++++ b/PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean
+@@ -85,8 +85,10 @@ theorem map_bijective [CompleteSpace 𝔸] (p : B.Piece γ c d) : Function.Bijec
+ /-- A zero-length chart window is the identity on its actual fibre. -/
+ theorem map_refl [CompleteSpace 𝔸] (p : B.Piece γ c c) (z : F (γ.pos c)) : p.map z = z := by
+   unfold map
+-  rw [OpenPlanarConnection.transport_refl]
+-  exact (B.coord p.chart (γ.pos c)).symm_apply_apply z
++  exact (congrArg (B.coord p.chart (γ.pos c)).symm
++    (OpenPlanarConnection.transport_refl (B.connection p.chart)
++      (γ.restrict p.subset) p.contains (B.coord p.chart (γ.pos c) z))).trans
++    ((B.coord p.chart (γ.pos c)).symm_apply_apply z)
+ 
+ /-- On an overlap, separately solved chart ODEs give the same final fibre point.
+ This is the local law used by finite assembly, proved from actual derivatives. -/
+@@ -106,7 +108,7 @@ theorem map_unique [CompleteSpace 𝔸] (p q : B.Piece γ c d) (z : F (γ.pos c)
+   have h := (B.change p.chart q.chart).transport (γ.restrict p.subset)
+     p.ordered p.contains q.contains (B.coord p.chart (γ.pos c) z)
+   rw [hstart] at h
+-  simpa only [map, Equiv.apply_symm_apply] using h.symm
++  simpa only [map, Equiv.apply_symm_apply, IntervalPath.restrict] using h.symm
+ 
+ /-- Splitting inside one chart preserves the fibre map; intermediate coordinate
+ conversion cancels, and the ODE split theorem supplies the substantive equality. -/
+diff --git a/PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean b/PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean
+index 880c9f35b..b4365204b 100644
+--- a/PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean
++++ b/PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean
+@@ -41,7 +41,7 @@ theorem mdifferentiableWithinAt_of_coe {g : ℝ → QuaternionSphere}
+     have h : DifferentiableAt ℝ U (stereoToFun (-(v : Quaternion ℝ)) (g t)) :=
+       (U.contDiff.differentiable (show (1 : WithTop ℕ∞) ≠ 0 by norm_num)).differentiableAt
+     have hc := (h.comp _ (hs.differentiableAt (by decide))).comp_differentiableWithinAt t hg
+-    convert hc.mdifferentiableWithinAt using 1
++    convert hc.mdifferentiableWithinAt using 1 <;> rfl
+ 
+ /-- The inclusion of the actual manifold velocity is the proved ambient velocity. -/
+ theorem dInclude_mfderivWithin {g : ℝ → QuaternionSphere} {s : Set ℝ} {t : ℝ}
+@@ -176,7 +176,8 @@ theorem exists_horizontal {a b : ℝ} (P : SmoothPlanarConnection (Quaternion 
+   let k := sphereExtend (Icc a b) g hs
+   have hk (t : ℝ) (ht : t ∈ Icc a b) : HasDerivWithinAt (fun r => (k r : Quaternion ℝ))
+       (-(P.baseForm (γ.pos t) (γ.vel t) * (k t : Quaternion ℝ))) (Icc a b) t := by
+-    simpa only [k, coe_sphereExtend hs ht] using sphereExtend_derivative hs ht (hd t ht)
++    simpa only [k, coe_sphereExtend hs ht, OpenPlanarConnection.along,
++      SmoothPlanarConnection.onDomain] using sphereExtend_derivative hs ht (hd t ht)
+   refine ⟨k, ?_, fun t ht => ⟨?_, ?_⟩⟩
+   · apply Subtype.ext
+     exact (coe_sphereExtend hs ⟨le_rfl, hab.le⟩).trans h0
+diff --git a/PhysProof/Physics/QFT/Axioms/CausalMixin.lean b/PhysProof/Physics/QFT/Axioms/CausalMixin.lean
+index 1ba45d191..c6d639a25 100644
+--- a/PhysProof/Physics/QFT/Axioms/CausalMixin.lean
++++ b/PhysProof/Physics/QFT/Axioms/CausalMixin.lean
+@@ -440,7 +440,9 @@ theorem canonical_covariance (A : LocCovQFTTheory) {g : MinkowskiSpace → Minko
+       = A.push (causalSymmetryMorphism hg) (canonicalEmbed A O x) := by
+   change A.push (minkowskiRegionEmbed (g '' O)) (A.push (causalSymmetryOnRegion hg O) x)
+       = A.push (causalSymmetryMorphism hg) (A.push (minkowskiRegionEmbed O) x)
+-  rw [← A.push_comp, causalSymmetry_embed_comm hg O, A.push_comp]
++  exact (A.push_comp (minkowskiRegionEmbed (g '' O))
++    (causalSymmetryOnRegion hg O) x).symm.trans
++      (A.push_comp (causalSymmetryMorphism hg) (minkowskiRegionEmbed O) x)
+ 
+ /-- **The restated Haag-Kastler recovery — the honest companion, now stateable and
+ proved at its declared grade.**

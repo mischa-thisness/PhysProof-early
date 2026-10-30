@@ -20,6 +20,9 @@ These are primitive-recursive functions, without an efficiency claim: the
 permutation enumeration grows factorially. No spectral-gap assertion is made here.
 -/
 
+-- Expose matrix function types to Lean 4.36 tactic matching.
+attribute [local implicit_reducible] Matrix
+
 namespace PhysProof.EncodedGaussianMatrix
 
 open EncodedIntegerRational
@@ -247,7 +250,7 @@ def permutationList {n : ℕ} (σ : Equiv.Perm (Fin n)) : List ℕ :=
 
 theorem permutationList_perm {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     List.Perm (permutationList σ) (List.range n) := by
-  simpa [permutationList, List.ofFn_eq_map] using σ.ofFn_comp_perm Fin.val
+  simpa [permutationList, List.ofFn_eq_map, Function.comp_def] using σ.ofFn_comp_perm Fin.val
 
 private theorem prod_range_eq_fin {M : Type*} [CommMonoid M] (n : ℕ) (f : ℕ → M) :
     ((List.range n).map f).prod = ∏ i : Fin n, f i := by
@@ -276,7 +279,6 @@ theorem permutationSign_eq {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     permutationSign (permutationList σ) = (σ.sign : ℤ) := by
   rw [permutationSign, permutationList_length, prod_range_eq_fin]
   have hsign := congrArg (fun u : ℤˣ => (u : ℤ)) σ.sign_eq_prod_prod_Iio
-  dsimp only at hsign
   rw [hsign]
   simp only [Units.coe_prod]
   apply Finset.prod_congr rfl
@@ -436,6 +438,8 @@ theorem determinant_re_ne_zero_iff (d : Data) :
       (Matrix.det ((toMatrix d).map GaussianInt.toComplex)).re ≠ 0 := by
   rw [← determinant_re]
   exact_mod_cast (Iff.rfl : (determinant d).1 ≠ 0 ↔ (determinant d).1 ≠ 0)
+
+attribute [local implicit_reducible] leadingShift
 
 /-- The complex matrix of the shifted data, with the precise leading-submatrix convention. -/
 theorem toComplexMatrix_leadingShift (d : Data) (k : ℕ) (a b : ℤ) :

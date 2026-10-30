@@ -1,0 +1,82 @@
+Source and copied source inventories match
+Artifact and installed toolchain manifests match
+{
+  "reviewer": "/root/kernel_semantics",
+  "reviewed_at": "2026-10-24T02:49:03.033580+00:00",
+  "scope": "Independent retained-artifact and source review of the completed selected certificate; no repeated build or checker execution",
+  "passed": true,
+  "external_receipt": "/home/mischa/.codex/verification/lean436-selected-e4036e6-2026-10-24/receipt.json",
+  "receipt_sha256": "fd501d23d4bcadec327d6489c04f4ff8dca676a77a4b1430d54c57980747609e",
+  "source_commit": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "source_tree": "6a89d9203b3d7b35b13a28d9e355269ff86f8081",
+  "runner_sha256": "b9528af66b3f48188242a840e4cfc9121556e80a2eaed9896fb66adbd59c74c9",
+  "export_sha256": "086b02a46cde14fdebd53475ce4a1cdf12fb4c496964b5cbfd710c88ff3be337",
+  "checker_log_sha256": "dd38a1b21dea4b2fe5164005a9d4f0657ae72d900a4f624bd65f3436c2d57381",
+  "checkers": {
+    "Lean paranoid": true,
+    "lean4lean": true,
+    "nanoda": true,
+    "con-leche": true,
+    "con-ron": true,
+    "Lean default": true
+  },
+  "selected_theorems": [
+    "PhysProof.TheoPhysEvalGPT6.a3a_exact_answer",
+    "PhysProof.Quantum.MargolusLevitinFinite.action_bound",
+    "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
+    "PhysProof.SpecialUnitarySphere.firstColumn_surjective"
+  ],
+  "actual_export_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "source_snapshot_file_counts": {
+    ".": 30640,
+    ".lake/packages/quantumInfo": 93,
+    ".lake/packages/mathlib": 9410,
+    ".lake/packages/plausible": 35,
+    ".lake/packages/LeanSearchClient": 15,
+    ".lake/packages/importGraph": 105,
+    ".lake/packages/proofwidgets": 114,
+    ".lake/packages/aesop": 258,
+    ".lake/packages/Qq": 35,
+    ".lake/packages/batteries": 300,
+    ".lake/packages/Cli": 12
+  },
+  "rebuilt_artifacts_rehashed": 21718,
+  "installed_toolchain_files_rehashed": 15614,
+  "export_theorem_records": 32050,
+  "steps": [
+    {
+      "name": "rebuild",
+      "exit_code": 0,
+      "elapsed_seconds": 2190.428,
+      "log_sha256": "3b7e1d03fbc7e30593c18af495fa57fd32d18f2faa19e1e29b624e92b621c588"
+    },
+    {
+      "name": "export",
+      "exit_code": 0,
+      "elapsed_seconds": 16.067,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "paranoid",
+      "exit_code": 0,
+      "elapsed_seconds": 208.609,
+      "log_sha256": "dd38a1b21dea4b2fe5164005a9d4f0657ae72d900a4f624bd65f3436c2d57381"
+    }
+  ],
+  "sandbox_source_review": {
+    "wrapper": "Rebuild and export use bubblewrap with cleared environment, unshared namespaces/network, read-only source snapshots and trusted toolchain. Rebuild writes only copied .lake paths plus the pin-reviewed ProofWidgets package-lock hash sidecar; export has no writable binds.",
+    "checker": "Installed Lake/CLI/Check.lean runExternalKernel invokes each checker through bubblewrap, grants read-only export/config/executable/toolchain paths, no writable paths, and does not enable network. Lake itself parses the export outside that checker sandbox.",
+    "lake_check_source_sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b"
+  },
+  "limits": [
+    "Only four named theorem dependency closures at e403 are certified; no whole-project certification or final-commit correspondence is asserted.",
+    "Installed compiler/runtime/standard-library artifacts, exporter and source-controlled build logic, operating system and sandbox remain trusted inputs; installed bootstrap was not rebuilt.",
+    "The six checker runs are distinct; this review does not describe all six implementations as formally verified.",
+    "Rebuild log retains a missing read-only .build-status.json telemetry traceback after the successful Lake conclusion; wrapper returned 0. No telemetry success is claimed.",
+    "Raw receipt/export/build tree remain external and are referenced by hash rather than copied into Git."
+  ]
+}

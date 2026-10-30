@@ -80,9 +80,6 @@ theorem rotatedProduct_halfAngles : rotatedProduct halfAngles =
   simp only [Fin.prod_univ_succ]
   simp only [funext_iff, Fin.forall_fin_succ]
   norm_num [halfAngles, localRotation, excitedAssignment, Fin.ext_iff]
-  simp only [show (2 : Fin 5).succ = 3 from rfl,
-    show (2 : Fin 4).succ.succ = 4 from rfl,
-    show (2 : Fin 3).succ.succ.succ = 5 from rfl]
   by_cases h0 : z 0 = true <;> simp [h0]
   by_cases h1 : z 1 = true <;> simp [h1]
   by_cases h2 : z 2 = true <;> simp [h2]

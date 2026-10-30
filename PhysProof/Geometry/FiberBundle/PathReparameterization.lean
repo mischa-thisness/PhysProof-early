@@ -89,7 +89,7 @@ theorem Horizontal.reparam {P : OpenPlanarConnection 𝔸} {γ : IntervalPath a 
     {g : ℝ → 𝔸} (hg : P.Horizontal γ g) (θ : IntervalClock c d a b) :
     P.Horizontal (γ.reparam θ) (fun t => g (θ.time t)) := by
   intro t ht
-  simpa only [Function.comp_apply, along, IntervalPath.reparam, map_smul,
+  simpa only [Function.comp_def, along, IntervalPath.reparam, map_smul,
     smul_mul_assoc, smul_neg] using
     (hg _ (θ.maps ht)).scomp t (θ.deriv t ht) θ.maps
 

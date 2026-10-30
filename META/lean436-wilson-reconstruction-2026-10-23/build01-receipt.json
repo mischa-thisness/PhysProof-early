@@ -1,0 +1,44 @@
+{
+  "base": "e4036e68416bb19ebc35301af2ab526afba8c4c0",
+  "command": [
+    "taskset",
+    "-c",
+    "2,3",
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-wilson-two-copy/PhysProof/scripts/lake-build.sh",
+    "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation",
+    "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "codex-trust-audit",
+    "PHYSPROOF_INVESTIGATION_ID": "lean436-wilson-reconstruction-2026-10-23",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LEAN_NUM_THREADS": "2",
+    "LAKE_BUILD_LOG": "/home/mischa/.codex/worktrees/lean436-wilson-two-copy/PhysProof/META/lean436-wilson-reconstruction-2026-10-23/build-final.log"
+  },
+  "started_at": "2026-10-24T02:05:58.930815+00:00",
+  "finished_at": "2026-10-24T02:07:20.961531+00:00",
+  "exit_code": 1,
+  "inputs_before": {
+    "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean": "620d3ca63c9ea2416e732a29616272ce335bb0c28525b34a7e101bc11e5a7f6c",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "ab3168766b650668dd0d1f85ce702c471002b82dace87f9b4680cd13d71392ca",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean": "e180e38413d796d2d4c0c9485114188005381adb2a4d7056175c0a34d2526244",
+    "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "lakefile.toml": "71a16acd766dd13ed22967dbe397d1eaa562684049c334a585cbd61a951d5277",
+    "lake-manifest.json": "f4de0d8ccf6a3076f2b355de9b8b02717fc4309584c82f81d09bbb591b37455e"
+  },
+  "inputs_after": {
+    "PhysProof/Physics/QFT/Constructive/WilsonLatticeSeparation.lean": "620d3ca63c9ea2416e732a29616272ce335bb0c28525b34a7e101bc11e5a7f6c",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean": "ab3168766b650668dd0d1f85ce702c471002b82dace87f9b4680cd13d71392ca",
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean": "e180e38413d796d2d4c0c9485114188005381adb2a4d7056175c0a34d2526244",
+    "lean-toolchain": "d581a24b57a4ae9e0b2132ca8ac7cc3ac336a9fc2751fe6b29414e2d434d54c4",
+    "lakefile.toml": "71a16acd766dd13ed22967dbe397d1eaa562684049c334a585cbd61a951d5277",
+    "lake-manifest.json": "f4de0d8ccf6a3076f2b355de9b8b02717fc4309584c82f81d09bbb591b37455e"
+  },
+  "inputs_stable": true,
+  "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+  "borrowed_input_count": 0,
+  "scope": "Incremental local build with private reused dependency artifacts; not a clean build or strict multi-kernel certificate."
+}

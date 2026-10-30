@@ -1021,7 +1021,7 @@ noncomputable def cexBundle : PrincipalBundleWithoutDivision CexG CexP Unit wher
     ⟨(show Equiv.Perm ℚ from q) * (show Equiv.Perm ℚ from p)⁻¹, by
       change (show Equiv.Perm ℚ from q) * (show Equiv.Perm ℚ from p)⁻¹ *
         (show Equiv.Perm ℚ from p) = q
-      group⟩
+      exact inv_mul_cancel_right (G := Equiv.Perm ℚ) q p⟩
 
 /-- `p ↦ p σ⁻¹`: a continuous, fibre-preserving, equivariant automorphism. -/
 noncomputable def cexGauge : GaugeTransformationWithoutDivision cexBundle where
@@ -1035,7 +1035,9 @@ noncomputable def cexGauge : GaugeTransformationWithoutDivision cexBundle where
     change (show Equiv.Perm ℚ from x) * doubling⁻¹ * (doubling * h * doubling⁻¹) ∈ U at this
     change (show Equiv.Perm ℚ from x) * h * doubling⁻¹ ∈ U
     convert this using 1
-    group
+    have hmul (a b c : Equiv.Perm ℚ) :
+        a * c * b⁻¹ = a * b⁻¹ * (b * c * b⁻¹) := by group
+    exact hmul x doubling h
   covers_id := fun _ => rfl
   equivariant := fun p g => by
     change (show Equiv.Perm ℚ from g) * (show Equiv.Perm ℚ from p) * doubling⁻¹ =
@@ -1050,7 +1052,8 @@ theorem cexGauge_gaugeElement (p : CexP) :
   apply GaugeTransformationWithoutDivision.gaugeElement_unique
   change (show Equiv.Perm ℚ from p) * doubling⁻¹ * (show Equiv.Perm ℚ from p)⁻¹ *
     (show Equiv.Perm ℚ from p) = (show Equiv.Perm ℚ from p) * doubling⁻¹
-  group
+  exact inv_mul_cancel_right (G := Equiv.Perm ℚ)
+    ((show Equiv.Perm ℚ from p) * doubling⁻¹) p
 
 /-- The map the retired axiom called continuous is `p ↦ p σ` on the counter-model. -/
 theorem cexGauge_inv_map :
@@ -1059,7 +1062,8 @@ theorem cexGauge_inv_map :
   rw [cexGauge_gaugeElement]
   change ((show Equiv.Perm ℚ from p) * doubling⁻¹ * (show Equiv.Perm ℚ from p)⁻¹)⁻¹ *
     (show Equiv.Perm ℚ from p) = (show Equiv.Perm ℚ from p) * doubling
-  group
+  have hinv (a b : Equiv.Perm ℚ) : (a * b⁻¹ * a⁻¹)⁻¹ * a = a * b := by group
+  exact hinv p doubling
 
 /-- `p ↦ p σ` is not continuous on the counter-model. -/
 theorem rmul_doubling_not_continuous : ¬ Continuous (fun p : CexP => rmul p doubling) := by

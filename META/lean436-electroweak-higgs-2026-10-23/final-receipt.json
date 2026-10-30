@@ -1,0 +1,66 @@
+{
+  "status": "Passing worker target submission; canonical integration and full-project validation remain separate",
+  "base": "eabea5e3fc8216bd6639b0f24c7e11c2f51c6212",
+  "base_reason": "Explicit root-assigned remaining full-build proof repair on reviewed combined source checkpoint",
+  "branch": "codex/lean436-electroweak-higgs-2026-10-23",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-electroweak-higgs",
+  "owned_sources": [
+    {
+      "path": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
+      "sha256": "4cf9d6971202102f68af388b8e89c5a2aee15ee3f36d0b9a46b4f6466db56b1f",
+      "declaration_headers_preserved": 61,
+      "computational_declarations_preserved": 29,
+      "assert_pure_kernel_preserved": 8,
+      "assert_no_sorry_preserved": 8,
+      "option_lines_preserved": [
+        "set_option autoImplicit false",
+        "set_option relaxedAutoImplicit false",
+        "set_option linter.style.longLine false"
+      ],
+      "code_tokens_baseline_and_final": {
+        "sorry": 0,
+        "admit": 0,
+        "axiom": 0,
+        "native_decide": 0,
+        "unsafe": 0
+      }
+    }
+  ],
+  "repair": "Add built-in Fin.reduceFinMk to one existing simp-only list after fin_cases. This normalizes concrete Fin constructors so the unchanged Weinberg/gauge/physical matrix pattern matches reduce. Existing ring, field_simp and nlinarith steps are unchanged.",
+  "preservation": "Exactly one proof-line addition; theorem hypotheses/conclusions, computational definitions and numerical parameters, imports, model/empirical scope, options and all guards unchanged. No new declarations, admissions, axioms, native evaluation or unsafe code.",
+  "validation": {
+    "command": [
+      "bash",
+      "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-electroweak-higgs/scripts/lake-build.sh",
+      "PhysProof.Physics.GUT.ElectroweakHiggs"
+    ],
+    "cwd": "/home/mischa/projects/PhysProof/.worktrees/codex-lean436-electroweak-higgs/.lake/electroweak-higgs-preview",
+    "threads": 2,
+    "exit_code": 0,
+    "jobs": 18197,
+    "elapsed_seconds": 28.2,
+    "inputs_unchanged": true,
+    "command_receipt": "build02-command.json",
+    "command_receipt_sha256": "313ac120fd6be9398c714dcfdaef888823901b0373b0a58d683c614a240bff0e",
+    "log": "build02.log",
+    "log_sha256": "636604637638f9dd83c2b2a7a37ba87163c566a9e397ea7176069f2ef5d87369",
+    "source_preservation": "source-preservation.json",
+    "source_preservation_sha256": "ec9df3b77ccf246124750158b46c56c4bb3018ec15b6fff4fc1c36b453855f59",
+    "closure": "closure-audit.json",
+    "project_closure_modules": 44,
+    "prerequisites_matching_exact_base": 43,
+    "packages": "package-revisions.json",
+    "clean_pinned_dependencies": 10
+  },
+  "failed_attempts": [
+    {
+      "receipt": "build01-command.json",
+      "explanation": "Fin.isValue only recognizes already-normal numeric literals and does not convert Fin.mk terms. It failed the same six matrix goals and resulting guards; retained honestly."
+    }
+  ],
+  "limitations": [
+    "Cached local target build with privately copied completed dependency artifacts, not an independent clean build or strict multi-kernel certificate.",
+    "No main/root/peer source edits, lifecycle, deployment or public verification performed.",
+    "Source claim/submission is not canonical integration; final aggregate validation remains with the named integrator."
+  ]
+}

@@ -145,6 +145,7 @@ lemma gaussDensity_mul_charFun_re_integrable' (μ : ProbabilityMeasure V)
     (((by fun_prop : Measurable (gaussDensity (V := V) σ)).mul
       (Measurable.re measurable_charFun)).aestronglyMeasurable)
   filter_upwards with x
+  simp only [Pi.mul_apply]
   rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (gaussDensity_nonneg' σ x)]
   exact mul_le_of_le_one_right (gaussDensity_nonneg' σ x)
     (abs_re_le_norm _ |>.trans (norm_charFun_le_one (μ := μ.toMeasure) x))
@@ -160,7 +161,7 @@ private lemma gaussDensity_mul_charFun_integrable' (μ : ProbabilityMeasure V)
     ((Complex.measurable_ofReal.comp (by fun_prop : Measurable (gaussDensity (V := V) σ))
       |>.mul measurable_charFun).aestronglyMeasurable)
   filter_upwards with x
-  simp only [Function.comp_apply, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+  simp only [Pi.mul_apply, Function.comp_apply, norm_mul, Complex.norm_real, Real.norm_eq_abs,
     abs_of_nonneg (gaussDensity_nonneg' σ x)]
   exact mul_le_of_le_one_right (gaussDensity_nonneg' σ x)
     (norm_charFun_le_one (μ := μ.toMeasure) x)
@@ -489,7 +490,7 @@ theorem gaussian_quadForm_integral_le
   have hint_eq : ∫ x, gaussDensity σ x * quadForm S x =
       ∑ i, ev i * ∫ x, gaussDensity σ x * (@inner ℝ V _ (b i) x) ^ 2 := by
     simp_rw [hqf, Finset.mul_sum]
-    rw [integral_finset_sum]
+    rw [integral_finsetSum]
     · congr 1; ext i; rw [← integral_const_mul]; congr 1; ext x; ring
     · intro i _
       exact (gaussDensity_mul_inner_sq_integrable' σ hσ (b i)).const_mul (ev i) |>.congr
@@ -762,7 +763,7 @@ theorem isHilbertNuclear_real : IsHilbertNuclear ℝ := by
     refine ⟨le_refl _, 1, ?_⟩
     intro m e he
     have hunit (i : Fin m) : (normSeminorm ℝ ℝ) (e i) ^ 2 = 1 := by
-      simpa only [Seminorm.innerProd_self, if_pos rfl] using he i i
+      simpa only [Seminorm.innerProd_self, ite_true] using he i i
     have hm : m ≤ 1 := by
       by_contra hm
       have hm2 : 2 ≤ m := by omega

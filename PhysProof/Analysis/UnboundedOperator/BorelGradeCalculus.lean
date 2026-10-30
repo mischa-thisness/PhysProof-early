@@ -1243,7 +1243,7 @@ example (E : BorelPVM ℂ) :
 symbol is nonzero and uses an arbitrary valid bound. -/
 example (E : BorelPVM H) (f : ℝ → ℂ) {C : ℝ}
     (hm : Measurable f) (hb : ∀ t, ‖f t‖ ≤ C) :
-    offDiagOpB E (fun t => (0 : ℂ) • f t) (measurable_const.smul hm)
+    offDiagOpB E (fun t => (0 : ℂ) • f t) (measurable_const.fun_smul hm)
       (C := 0) (fun _ => by simp) = 0 := by
   rw [offDiagOpB_const_smul E 0 f hm hb, zero_smul]
 
@@ -1966,7 +1966,7 @@ example (E : BorelPVM ℂ) :
       atTop (nhds 0) := by
   have hlim : ∀ t : ℝ, Tendsto (fun n : ℕ => Complex.ofReal ((1 / 2 : ℝ) ^ n)) atTop
       (nhds (0 : ℂ)) := fun _ => by
-    simpa only [Function.comp_apply, Complex.ofReal_zero] using
+    simpa only [Function.comp_def, Complex.ofReal_zero] using
       (Complex.continuous_ofReal.tendsto 0).comp
       (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
         (by norm_num : (1 / 2 : ℝ) < 1))

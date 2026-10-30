@@ -1,0 +1,351 @@
+⚠ [7203/7259] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.Products
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:37:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎open scoped BigOperators in⏎⏎lemma neg_log_one_sub_eq_tsum {z : ℂ} (hz : ‖z‖ < 1) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:312:71: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:312:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [7204/7259] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.Products:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7205/7259] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Distribution.TemperateGrowth` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Calculus.LogDerivUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:16:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:105:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:143:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:158:34: `Set.Finite.diff` has been deprecated: Use `Set.Finite.sdiff` instead
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:347:89: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:350:73: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:350:77: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:356:39: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:350:77: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:347:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:356:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:470:31: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:470:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:549:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                     ↓
+  ⏎    have : Fintype S := hS.fintype⏎⏎    let e : S ≃ Fin n :=⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [7206/7259] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Distribution.TemperateGrowth` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Calculus.LogDerivUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7207/7259] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:15:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:85:80: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:85:80: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:402:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:456:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:402:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:456:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:523:62: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:523:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:538:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:631:20: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+⚠ [7208/7259] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7340/7349] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Algebra.Order.Ring.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean:12:0: 'Mathlib.Data.Real.StarOrdered' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Star.Real
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean:15:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+⚠ [7341/7349] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Algebra.Order.Ring.Star` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7342/7349] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.Complex.AbsMax` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrability.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.PosLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.MeasureTheory.Order.Group.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:12:0: 'Mathlib.Data.Real.StarOrdered' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Star.Real
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:18:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:76:45: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:76:49: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:76:49: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:147:46: The following tactic starts with 2 goals and ends with 1 goal, 1 of which is not operated on.
+  norm_num
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:564:11: `Set.diff_eq` has been deprecated: Use `Set.sdiff_eq` instead
+
+Hint: Replace the deprecated name:
+  Set.s̲diff_eq
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:565:7: `MeasureTheory.measure_diff_null` has been deprecated: Use `MeasureTheory.measure_sdiff_null` instead
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵T̵h̵e̵o̵r̵y̵.̵m̵e̵a̵s̵u̵r̵e̵_̵d̵i̵f̵f̵_̵n̵u̵l̵l̵m̲e̲a̲s̲u̲r̲e̲_̲s̲d̲i̲f̲f̲_̲n̲u̲l̲l̲
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:697:11: `intervalIntegral.integral_lt_integral_of_ae_le_of_measure_setOf_lt_ne_zero` has been deprecated: Use `intervalIntegral.integral_lt_integral_of_ae_le_of_measure_setOfPred_lt_ne_zero` instead
+
+Hint: Replace the deprecated name:
+  i̵n̵t̵e̵r̵v̵a̵l̵I̵n̵t̵e̵g̵r̵a̵l̵.̵i̵n̵t̵e̵g̵r̵a̵l̵_̵l̵t̵_̵i̵n̵t̵e̵g̵r̵a̵l̵_̵o̵f̵_̵a̵e̵_̵l̵e̵_̵o̵f̵_̵m̵e̵a̵s̵u̵r̵e̵_̵s̵e̵t̵O̵f̵_̵l̵t̵_̵n̵e̵_̵z̵e̵r̵o̵i̲n̲t̲e̲g̲r̲a̲l̲_̲l̲t̲_̲i̲n̲t̲e̲g̲r̲a̲l̲_̲o̲f̲_̲a̲e̲_̲l̲e̲_̲o̲f̲_̲m̲e̲a̲s̲u̲r̲e̲_̲s̲e̲t̲O̲f̲P̲r̲e̲d̲_̲l̲t̲_̲n̲e̲_̲z̲e̲r̲o̲
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:730:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [7343/7349] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.Complex.AbsMax` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Integrability.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.PosLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.MeasureTheory.Order.Group.Lattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [7344/7349] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits (5.9s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean:40:15: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  Set.mem_s̲diff
+⚠ [7345/7349] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Analysis.Analytic.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Analysis.Complex.LocallyUniformLimit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [7346/7349] Building PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization (2.9s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean: imports `Mathlib.Analysis.Complex.CauchyIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean: imports `Mathlib.Analysis.Meromorphic.NormalForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean /home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean -o /home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/build/lib/lean/PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.olean -i /home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/build/lib/lean/PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.ilean -c /home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/build/ir/PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.c --setup /home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/analysis-frontier-preview/.lake/build/ir/PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.setup.json --json
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:14:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:48:78: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:48:78: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:166:31: Tactic `rfl` failed: The left-hand side
+  analyticOrderNatAt f 0
+is not definitionally equal to the right-hand side
+  analyticOrderNatAt f 0 • 1
+
+case e'_3
+m : ℕ
+f : ℂ → ℂ
+hf : Differentiable ℂ f
+h_sum : Summable fun p ↦ ‖divisorZeroIndex₀Val p‖⁻¹ ^ (m + 1)
+hpowA : AnalyticAt ℂ (fun z ↦ z ^ analyticOrderNatAt f 0) 0
+hpow_not_top : analyticOrderAt (fun z ↦ z ^ analyticOrderNatAt f 0) 0 ≠ ⊤
+hcprodA : AnalyticAt ℂ (divisorCanonicalProduct m f univ) 0
+hcprod0 : analyticOrderNatAt (divisorCanonicalProduct m f univ) 0 = 0
+hid0 : analyticOrderNatAt (fun z ↦ z) 0 = 1
+hidA : AnalyticAt ℂ (fun z ↦ z) 0
+hpow : analyticOrderNatAt ((fun z ↦ z) ^ analyticOrderNatAt f 0) 0 = analyticOrderNatAt f 0 • 1
+⊢ analyticOrderNatAt f 0 = analyticOrderNatAt f 0 • 1
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:165:23: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hid0, mul_one] at hpow
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:165:32: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hid0, one_mul] at hpow
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean:340:4: No goals to be solved
+⚠ [7348/7349] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds (6.3s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Analysis.Complex.BorelCaratheodory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:11:0: 'Mathlib.Data.Real.StarOrdered' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Star.Real
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:17:0: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `namespace PhysProof.ComplexAnalysis.HadamardSupport`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:33:59: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:40:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:515:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                          ↓
+  ⏎          have hmul := mul_le_mul_of_nonneg_left hsum_small_rpow_le hm0⏎⏎          simpa [htsum_bmτ, mul_assoc, mul_left_comm, mul_comm] using hmul⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:713:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+⚠ [7349/7349] Ran PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds:irArts
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Analysis.CStarAlgebra.Classes` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Analysis.Complex.BorelCaratheodory` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Analysis.Meromorphic.Divisor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Data.Real.StarOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Some required targets logged failures:
+- PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization
+error: build failed

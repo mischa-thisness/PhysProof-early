@@ -2521,8 +2521,9 @@ noncomputable def offDiagSesq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
         exact offDiagIntegral_add_left_of_bounded E x₁ x₂ y hf_meas hf_bdd
       map_smul' := fun c x => by
         ext y
-        simpa [smul_eq_mul] using
-          offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
+        change offDiagIntegral E f (c • x) y =
+          (starRingEnd ℂ) c * offDiagIntegral E f x y
+        exact offDiagIntegral_conj_smul_left E c x y hf_meas hf_bdd }
     (2 * C)
     (fun x => by
       have hC : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hf_bdd 0)

@@ -613,6 +613,7 @@ theorem discounted_hasSum {P₀ s r δ : ℝ} (h : |δ * renewalRatio s r| < 1) 
   have hg := (hasSum_geometric_of_abs_lt_one h).mul_left (s * P₀)
   convert hg using 1
   · funext t; rw [harvest_eq]; simp only [mul_pow]; ring
+  · exact div_eq_mul_inv _ _
 
 /-- The discounted closed forms, compared. With `δ < 1`, a positive stock,
     `s < s'` and both denominators positive, the faster harvester's closed form
@@ -706,6 +707,7 @@ theorem harvestA_hasSum {P₀ s r a : ℝ} (h₀ : 0 < s * (1 - r) - a)
   rw [hne] at hg
   convert hg using 1
   · funext t; simp only [harvestA, poolA]; ring
+  · exact div_eq_mul_inv _ _
 
 /-- **Effective renewal.** For `s ≠ 0`, the attempt model's closed form is the
     per-solution model's closed form `P₀ / (1 − r_eff)` at the effective
@@ -954,7 +956,7 @@ theorem pool_tendsto_zero {P₀ s r : ℝ} (h₀ : 0 < s * (1 - r)) (h₂ : s * 
   have habs : |renewalRatio s r| < 1 := by
     rw [abs_lt]; unfold renewalRatio; constructor <;> linarith
   have := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one habs).const_mul P₀
-  simpa [pool] using this
+  convert this using 1 <;> first | rfl | simp
 
 /-! ## The renewable cycle (`r = 1`) -/
 

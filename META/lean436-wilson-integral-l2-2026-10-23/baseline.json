@@ -1,0 +1,47 @@
+{
+  "task": "lean436-wilson-integral-l2-2026-10-23",
+  "base": "ebc8a2fcc0d871fd84399707c6574c987a87da84",
+  "files": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonFullPlaquetteSign.lean",
+      "sha256": "403a4d2ff94f952ebc61d1a5980b5ee7c110b942760586a5cd0e44407a3a7f74"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean",
+      "sha256": "474aabcede5def2161c7eef79ab1fd2cecf160000367010ebb49956c0a031ab9"
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "sha256": "b88da5f8053d2b0124fdfae5e5f94448624d10aee2141b64802a9b26fffcdb95"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferSquareRoot.lean",
+      "sha256": "7d92abce499cd84129f8b8b6216817d2a5196212d64add38e8cff77383e8c30d"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonReflectionPairing.lean",
+      "sha256": "79b067a7a24680a9eda32dd4877f57e6fe72b7e8bd3be0b1d1f14471601c1ffe"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositivePairing.lean",
+      "sha256": "1c1ceec1e8b19c0738193ef8e0c0e0e741fb6ad2fc88b9c7ae08d69279e7747f"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
+      "sha256": "631ff4ac6de1f9f8942cc59e9c5d8dd263eda703bef0a88f912443137382d21b"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTorusSymmetry.lean",
+      "sha256": "6cbdff67893a02ced536987d9947460487750294e6a41b2c97a813e024de0ed1",
+      "task": "lean436-torus-symmetry-2026-10-23"
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonRectangleAudit.lean",
+      "sha256": "2ad28edbfc6400f2076ec2d9af3bf79dd8a3b2797ae0cb3b6d3a244ebb33e792",
+      "task": "lean436-rectangle-audit-2026-10-23"
+    }
+  ],
+  "reason": "Coordinator-approved reviewed combined predecessor in isolated existing worker; no borrowed tracked sources.",
+  "validation_dependency_head": "31db2b4019ffeab2c3294a68108b5bc7e7422584",
+  "validation_dependency_reason": "Reviewed signed coordinator checkpoint supplies SpecialOrthogonalNormal prerequisite; fast-forwarded before final build, with no borrowed tracked files."
+}

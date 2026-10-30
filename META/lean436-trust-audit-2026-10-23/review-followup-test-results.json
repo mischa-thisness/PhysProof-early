@@ -1,0 +1,45 @@
+[
+  {
+    "label": "bundled-tests",
+    "command": [
+      "python3",
+      "tests/lean436-envcheck-regression.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "scanner-tests",
+    "command": [
+      "python3",
+      "tests/lean436-trust-scan.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "legacy-tests",
+    "command": [
+      "bash",
+      "tests/envcheck-wrapper-regression.sh"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "compiler-self-test",
+    "command": [
+      "python3",
+      "scripts/compiler-trust-scan.py",
+      "--self-test"
+    ],
+    "exit_code": 0
+  },
+  {
+    "label": "scanner-self-test",
+    "command": [
+      "python3",
+      "scripts/detect-kernel-trust-extension.py",
+      "--self-test",
+      "--json"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "reviewer": "Codex isolated read-only qi_final_review",
+  "base": "c7770dfa6249fa1f2365644b0254ddc1a8adf91e",
+  "file": "QuantumInfo/Finite/ResourceTheory/SteinsLemma.lean",
+  "sha256": "888001da89d427d2f51ca2e4a706edf8e07de930f1a9f9903a1aa6902c0ed842",
+  "findings": "No preservation findings",
+  "existing_declarations": 59,
+  "new_or_removed_declarations": 0,
+  "textual_header_changes": "Five equivalent IsFree predicate-application to set-membership substitutions",
+  "admissions": {
+    "sorry": 3,
+    "axiom": 0,
+    "native_decide": 0,
+    "unsafe_tokens": 0,
+    "preserved_obligations": [
+      "EquationS88 nonnegativity",
+      "EquationS88 later algebraic matching",
+      "liminf/coercion bridge under same convert; complement-cast side goal explicitly proved"
+    ]
+  },
+  "new_options_or_attributes": false,
+  "diff_check": "pass",
+  "limitation": "Source review only; build60 outcome recorded separately",
+  "followup": "Final review confirms two explicit NNReal.mk constructor spellings preserve the same values/proofs and reproduce prior reviewed hash when reversed"
+}

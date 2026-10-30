@@ -113,7 +113,7 @@ theorem population_hasDerivAt {a : ℝ → ℂ} {da : ℂ} {t : ℝ}
     HasDerivAt (fun s => population (a s)) (2 * (star (a t) * da).re) t := by
   have hr := (hasDerivAt_re ha).mul (hasDerivAt_re ha)
   have hi := (hasDerivAt_im ha).mul (hasDerivAt_im ha)
-  convert hr.add hi using 1
+  convert hr.add hi using 1 <;> try rfl
   simp [mul_re]
   ring
 
@@ -139,7 +139,8 @@ theorem population_transfer {h EL ER K t : ℝ} {a b : ℝ → ℂ}
 theorem total_population_hasDerivAt {h EL ER K t : ℝ} {a b : ℝ → ℂ}
     (hab : CoupledAt h EL ER K a b t) :
     HasDerivAt (fun s => population (a s) + population (b s)) 0 t := by
-  simpa using (population_transfer hab).1.add (population_transfer hab).2
+  convert (population_transfer hab).1.add (population_transfer hab).2 using 1 <;>
+    first | rfl | simp
 
 theorem total_population_conserved {h EL ER K : ℝ} {a b : ℝ → ℂ}
     (hab : ∀ t, CoupledAt h EL ER K a b t) (s t : ℝ) :
@@ -229,7 +230,7 @@ noncomputable def resonant (a₀ b₀ : ℂ) (t : ℝ) : ℂ :=
 theorem resonant_hasDerivAt (a₀ b₀ : ℂ) (t : ℝ) :
     HasDerivAt (resonant a₀ b₀) (I * resonant b₀ a₀ t) t := by
   convert ((Real.hasDerivAt_cos t).ofReal_comp.mul_const a₀).add
-    (((Real.hasDerivAt_sin t).ofReal_comp.const_mul I).mul_const b₀) using 1
+    (((Real.hasDerivAt_sin t).ofReal_comp.const_mul I).mul_const b₀) using 1 <;> try rfl
   simp [resonant]
   ring_nf
   simp [I_sq, sub_eq_add_neg]

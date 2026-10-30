@@ -1,0 +1,58 @@
+--- a/PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean
++++ b/PhysProof/Analysis/SpectralTheory/BorelPVMIsometricCompression.lean
+@@ -89,8 +89,9 @@
+     have h := J.toContinuousLinearMap.adjoint.continuous.tendsto
+       ((E.proj (⋃ i, f i) (MeasurableSet.iUnion hf)).toClm (J x))
+         |>.comp (E.proj_iUnion_disjoint f hf hd (J x))
+-    simpa only [compressProjection, compressCLM, ContinuousLinearMap.comp_apply,
+-      Function.comp_def, map_sum] using h
++    simp only [Function.comp_def, map_sum] at h
++    simp only [compressProjection, compressCLM, ContinuousLinearMap.comp_apply]
++    convert h using 1 <;> rfl
+ 
+ /-- Exact operator intertwining on every measurable set. -/
+ theorem compress_intertwine (E : BorelPVM4 K) (J : H →ₗᵢ[ℂ] K)
+--- a/PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean
++++ b/PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean
+@@ -129,9 +129,10 @@
+     have hcont := (Θ.continuous.tendsto _).comp h
+     simp only [Function.comp_def] at hcont
+     convert hcont using 1
+-    funext n
+-    rw [Θ.map_sum]
+-    rfl
++    · funext n
++      rw [Θ.map_sum]
++      rfl
++    · rfl
+ 
+ @[simp] theorem conjBorelPVM_proj (E : BorelPVM H) (S : Set ℝ)
+     (hS : MeasurableSet S) :
+--- a/PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean
++++ b/PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean
+@@ -80,6 +80,7 @@
+     poincareActTestFn (a, (1 : SL2C)) f x =
+       f ((WithLp.equiv 2 (Fin 4 → ℝ)).symm
+         ((WithLp.equiv 2 (Fin 4 → ℝ)) x - a)) := by
++  change poincareActTestFn (show PoincareCover from (a, (1 : SL2C))) f x = _
+   rw [poincareActTestFn_apply, poincareInverseCoordinate_translation]
+ 
+ /-- A nonzero time translation moves the origin to negative time under pullback. -/
+--- a/PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean
++++ b/PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean
+@@ -163,10 +163,12 @@
+   let W := (LinearMap.range (tensorSource μ n)).topologicalClosure
+   have hp (v : Fin n → Lp ℂ 2 μ) : BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v ∈ W := by
+     apply Submodule.le_topologicalClosure
+-    exact ⟨Finsupp.single v 1, by simp [tensorSource]⟩
++    exact ⟨Finsupp.single v 1, by
++      simp only [tensorSource, Finsupp.linearCombination_single]
++      exact one_smul ℂ (BoseFockSpace.pureTensor (Lp ℂ 2 μ) n v)⟩
+   have ha (a : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n) :
+-      (UniformSpace.Completion.toComplL (𝕜 := ℂ) a :
+-        BosonNParticleSpace (Lp ℂ 2 μ) n) ∈ W := by
++      ((UniformSpace.Completion.toComplL : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n →L[ℂ]
++        BosonNParticleSpace (Lp ℂ 2 μ) n) a : BosonNParticleSpace (Lp ℂ 2 μ) n) ∈ W := by
+     let J : BosonNParticleSpaceAlg (Lp ℂ 2 μ) n →L[ℂ]
+         BosonNParticleSpace (Lp ℂ 2 μ) n := UniformSpace.Completion.toComplL
+     have hsp : Submodule.span ℂ (Set.range (fun v : Fin n → Lp ℂ 2 μ =>

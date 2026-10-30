@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-10-24T03:02:21.880639+00:00",
+  "collector_sha256": "31dfb031455875af7edc9dc599a1f1227d3fdaa6a0d1c8560f519b5a94bcf712",
+  "current_real_configs_equal_except_explicit_quantuminfo_revisions": true,
+  "valid_manifest_packagesDir_mutation_rejected": true,
+  "valid_toml_maxHeartbeats_mutation_rejected": true,
+  "toml_boolean_integer_mutation_rejected": true,
+  "json_boolean_integer_mutation_rejected": true,
+  "pending_full_run_refused": true,
+  "optimized_python_refused": true,
+  "prior_test_harness_note": "Initial TOML negative-control draft appended duplicate leanOptions table and was rejected as invalid TOML. Replaced with valid single-option mutation; no source/build input changed.",
+  "independent_review_followup": "Initial Python dict equality conflated bool/int; canonical type-preserving JSON comparison now distinguishes both negative controls."
+}

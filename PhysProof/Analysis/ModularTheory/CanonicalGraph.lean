@@ -327,7 +327,7 @@ lemma B_selfAdjoint (S : CyclicSeparatingData H) : IsSelfAdjoint S.B :=
   LinearMap.IsSymmetric.isSelfAdjoint (S.B_symmetric_real)
 
 lemma A_positive (S : CyclicSeparatingData H) : 0 ≤ S.A := by
-  apply (ContinuousLinearMap.nonneg_iff_isPositive _).mpr
+  apply ContinuousLinearMap.nonneg_iff_isPositive.mpr
   apply ContinuousLinearMap.isPositive_def'.mpr
   refine ⟨S.A_selfAdjoint,fun x => ?_⟩
   change 0 ≤ inner ℝ (S.diagonalBlock x) x

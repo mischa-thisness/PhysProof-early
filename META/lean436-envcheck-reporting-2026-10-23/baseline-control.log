@@ -1,0 +1,44 @@
+FFFF
+======================================================================
+FAIL: test_clean_summary_and_cache_retain_replay_scope (__main__.BundledReplayTests.test_clean_summary_and_cache_retain_replay_scope) (force=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/lean436-envcheck-reporting/PhysProof/META/lean436-envcheck-reporting-2026-10-23/baseline-control/tests/lean436-envcheck-regression.py", line 222, in test_clean_summary_and_cache_retain_replay_scope
+    self.assertIn("Environment replay: CLEAN (4 modules covered;", output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Environment replay: CLEAN (4 modules covered;' not found in 'Environment replay: CLEAN (4 modules verified)\n'
+
+======================================================================
+FAIL: test_clean_summary_and_cache_retain_replay_scope (__main__.BundledReplayTests.test_clean_summary_and_cache_retain_replay_scope) (force=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/lean436-envcheck-reporting/PhysProof/META/lean436-envcheck-reporting-2026-10-23/baseline-control/tests/lean436-envcheck-regression.py", line 222, in test_clean_summary_and_cache_retain_replay_scope
+    self.assertIn("Environment replay: CLEAN (4 modules covered;", output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Environment replay: CLEAN (4 modules covered;' not found in 'Environment replay: CLEAN (4 modules verified) [cached 2026-10-24T02:07:54Z — oleans unchanged since]\n'
+
+======================================================================
+FAIL: test_silent_process_failure_never_passes_summary_or_cache (__main__.BundledReplayTests.test_silent_process_failure_never_passes_summary_or_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/lean436-envcheck-reporting/PhysProof/META/lean436-envcheck-reporting-2026-10-23/baseline-control/tests/lean436-envcheck-regression.py", line 231, in test_silent_process_failure_never_passes_summary_or_cache
+    self.assertIn("process exit 3; 0 diagnosed errors", normal)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'process exit 3; 0 diagnosed errors' not found in '============================================================\n  Environment Replay (lean4checker)\n============================================================\n\n  !! ERRORS DETECTED (0):\n\n    (no matching diagnostic text — raw replay output follows)\n    fixture process stopped\n\nReplaying PhysProof environment through bundled kernel checker (timeout 0s)...\n'
+
+======================================================================
+FAIL: test_classifier_rejects_legacy_zero_error_failure_text (__main__.BundledReplayTests.test_classifier_rejects_legacy_zero_error_failure_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/lean436-envcheck-reporting/PhysProof/META/lean436-envcheck-reporting-2026-10-23/baseline-control/tests/lean436-envcheck-regression.py", line 244, in test_classifier_rejects_legacy_zero_error_failure_text
+    self.assertEqual(INTEGRITY.classify("Environment replay: 0 ERRORS detected"), "critical")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'pass' != 'critical'
+- pass
++ critical
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.589s
+
+FAILED (failures=4)

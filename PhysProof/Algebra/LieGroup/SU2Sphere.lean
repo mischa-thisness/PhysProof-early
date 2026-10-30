@@ -283,7 +283,7 @@ theorem toR4_surjective_sphere (x : EuclideanSpace ℝ (Fin 4)) (hx : ‖x‖ = 
   have hU : M * Mᴴ = 1 := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, mul_apply, of_apply, cons_val',
+      simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, Matrix.mul_apply, of_apply, cons_val',
         cons_val_fin_one, cons_val_zero, cons_val_one, conjTranspose_apply, RCLike.star_def,
         Fin.sum_univ_two, map_neg, RingHomCompTriple.comp_apply, RingHom.id_apply, mul_neg,
         neg_mul, neg_neg, ne_eq, zero_ne_one, one_ne_zero, not_false_eq_true, one_apply_ne,

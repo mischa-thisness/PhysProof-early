@@ -543,7 +543,7 @@ example (x : Site 4 4) (μ ν : Fin 4) : (rectangleEdges x μ ν 1 1).card ≤ 4
   card_rectangleEdges_le x μ ν 1 1
 
 /-- The engine's `SeparatedAt … 0` is trivially true: the exponent collapses. -/
-example (S T : Finset (Edge 4 4)) : SeparatedAt S T 0 := fun _ _ _ _ => zero_le _
+example (S T : Finset (Edge 4 4)) : SeparatedAt S T 0 := fun _ _ _ _ => bot_le
 
 /-- The `2 × 1` support is `rectangleEdges` by definition. -/
 example : walkEdges fourRectangleA = rectangleEdges (![0, 0, 0, 0] : Site 4 4) 0 1 2 1 := rfl

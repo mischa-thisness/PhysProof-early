@@ -1,0 +1,182 @@
+python3: can't open file '/home/mischa/.codex/worktrees/lean436-kernel-sidecars/proofwidgets-probe03/generated-hash/rebuild/scripts/build-status.py': [Errno 2] No such file or directory
+✔ [0/6] Ran job computation
+✔ [1/6] Ran widgetPackageJson
+ℹ [2/6] Replayed proofwidgets/widgetPackageLock
+trace: /Users/wjn/ProofWidgets4/widget> npm install
+trace: stdout:
+added 6 packages, and audited 364 packages in 5s
+
+67 packages are looking for funding
+  run `npm fund` for details
+
+10 vulnerabilities (4 moderate, 6 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+trace: stderr:
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+✔ [3/6] Ran widgetJsSrcs
+✔ [4/6] Ran widgetRollupConfig
+✔ [5/6] Ran widgetTsconfig
+ℹ [6/6] Replayed proofwidgets/widgetJsAll
+trace: /Users/wjn/ProofWidgets4/widget> npm clean-install
+trace: stdout:
+added 363 packages, and audited 364 packages in 11s
+
+67 packages are looking for funding
+  run `npm fund` for details
+
+10 vulnerabilities (4 moderate, 6 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+trace: stderr:
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated three-mesh-bvh@0.7.8: Deprecated due to three.js version incompatibility. Please use v0.8.0, instead.
+npm warn deprecated mathjax-full@3.2.2: Version 4 replaces this package with the scoped package @mathjax/src
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+trace: /Users/wjn/ProofWidgets4/widget> npm run build
+trace: stdout:
+> @leanprover-community/proofwidgets4@0.2.0 build
+> npx tsc && rollup --environment NODE_ENV:production --config
+trace: stderr:
+[36m
+[1mdist/rubiks.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m11s[22m[39m
+[36m
+[1mdist/recharts.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-interpolate/src/value.js -> node_modules/d3-interpolate/src/array.js -> node_modules/d3-interpolate/src/value.js
+node_modules/d3-interpolate/src/value.js -> node_modules/d3-interpolate/src/object.js -> node_modules/d3-interpolate/src/value.js
+node_modules/recharts/es6/util/ChartUtils.js -> node_modules/recharts/es6/util/getLegendProps.js -> node_modules/recharts/es6/util/ChartUtils.js
+[32mcreated [1m./js[22m in [1m7.3s[22m[39m
+[36m
+[1mdist/rbTree.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/select.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/selectAll.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/filter.js -> node_modules/d3-selection/src/selection/index.js
+...and 12 more
+[32mcreated [1m./js[22m in [1m1.4s[22m[39m
+[36m
+[1mdist/presentSelection.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m194ms[22m[39m
+[36m
+[1mdist/penroseDisplay.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/true-myth/dist/es/maybe.js -> node_modules/true-myth/dist/es/result.js -> node_modules/true-myth/dist/es/maybe.js
+node_modules/@penrose/core/dist/engine/EngineUtils.js -> node_modules/@penrose/core/dist/utils/Util.js -> node_modules/@penrose/core/dist/engine/EngineUtils.js
+node_modules/@penrose/core/dist/engine/BBox.js -> node_modules/@penrose/core/dist/contrib/Queries.js -> node_modules/@penrose/core/dist/engine/BBox.js
+...and 14 more
+[32mcreated [1m./js[22m in [1m14.2s[22m[39m
+[36m
+[1mdist/penroseCanvas.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/true-myth/dist/es/maybe.js -> node_modules/true-myth/dist/es/result.js -> node_modules/true-myth/dist/es/maybe.js
+node_modules/@penrose/core/dist/engine/EngineUtils.js -> node_modules/@penrose/core/dist/utils/Util.js -> node_modules/@penrose/core/dist/engine/EngineUtils.js
+node_modules/@penrose/core/dist/engine/BBox.js -> node_modules/@penrose/core/dist/contrib/Queries.js -> node_modules/@penrose/core/dist/engine/BBox.js
+...and 14 more
+[32mcreated [1m./js[22m in [1m14.1s[22m[39m
+[36m
+[1mdist/ofRpcMethod.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m216ms[22m[39m
+[36m
+[1mdist/maximizable.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m145ms[22m[39m
+[36m
+[1mdist/makeEditLink.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m127ms[22m[39m
+[36m
+[1mdist/interactiveSvg.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m194ms[22m[39m
+[36m
+[1mdist/interactiveExpr.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m150ms[22m[39m
+[36m
+[1mdist/index.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/select.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/selectAll.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/filter.js -> node_modules/d3-selection/src/selection/index.js
+...and 12 more
+[32mcreated [1m./js[22m in [1m4.4s[22m[39m
+[36m
+[1mdist/htmlDisplayPanel.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m160ms[22m[39m
+[36m
+[1mdist/htmlDisplay.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m144ms[22m[39m
+[36m
+[1mdist/graphvizDisplay.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/select.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/selectAll.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/filter.js -> node_modules/d3-selection/src/selection/index.js
+...and 12 more
+[32mcreated [1m./js[22m in [1m3.5s[22m[39m
+[36m
+[1mdist/goalTypePanel.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m204ms[22m[39m
+[36m
+[1mdist/forceGraphDisplay.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/select.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/selectAll.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/filter.js -> node_modules/d3-selection/src/selection/index.js
+...and 12 more
+[32mcreated [1m./js[22m in [1m2.6s[22m[39m
+[36m
+[1mdist/filterDetails.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m158ms[22m[39m
+[36m
+[1mdist/exprPresentation.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m168ms[22m[39m
+[36m
+[1mdist/dotGraph.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/select.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/selectAll.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/filter.js -> node_modules/d3-selection/src/selection/index.js
+...and 12 more
+[32mcreated [1m./js[22m in [1m2.8s[22m[39m
+[36m
+[1mdist/d3Graph.js[22m → [1m./js[22m...[39m
+[1m[33m(!) Circular dependencies[39m[22m
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/select.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/selectAll.js -> node_modules/d3-selection/src/selection/index.js
+node_modules/d3-selection/src/selection/index.js -> node_modules/d3-selection/src/selection/filter.js -> node_modules/d3-selection/src/selection/index.js
+...and 12 more
+[32mcreated [1m./js[22m in [1m2.5s[22m[39m
+[36m
+[1mdist/cancellable.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m130ms[22m[39m
+[36m
+[1mdist/animatedHtml.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m148ms[22m[39m
+[36m
+[1mdist/RefreshComponent.js[22m → [1m./js[22m...[39m
+[32mcreated [1m./js[22m in [1m150ms[22m[39m
+Build completed successfully (6 jobs).
+python3: can't open file '/home/mischa/.codex/worktrees/lean436-kernel-sidecars/proofwidgets-probe03/generated-hash/rebuild/scripts/build-status.py': [Errno 2] No such file or directory
