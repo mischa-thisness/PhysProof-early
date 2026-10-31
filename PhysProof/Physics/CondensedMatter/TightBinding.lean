@@ -7,7 +7,7 @@ blocks: band_gap
 blockedBy: crystal_lattice
 desc: Tight-binding Hamiltonian as Hermitian matrix, wraps to UnboundedOperator
 relevance: Simplest model producing band structure -- bounded operator on C^N with domain=top
-diffRationale: 6 sorrys (sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues). Key bridge from finite-dim to spectral framework.
+diffRationale: Sorry-free. assert_no_sorry guards sshModel, matrix_isHermitian, toCLM, toUnboundedOperator, isSelfAdjoint, spectrum_eq_eigenvalues, toCLM_isSelfAdjoint and exists_global_isometry. Key bridge from finite-dim to spectral framework.
 ref: Ashcroft & Mermin, Solid State Physics, Ch. 10
 url: https://en.wikipedia.org/wiki/Tight_binding
 links:
@@ -59,7 +59,8 @@ instance of the spectral gap framework.
 The key insight for PhysProof: a tight-binding Hamiltonian is a
 BOUNDED operator, so it wraps into UnboundedOperator with domain = top.
 Its [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
-(= band gap) is exactly `HasMassGap` applied to this operator.
+(= band gap) can then be stated with `HasMassGap`; this file does not do so,
+`BandGap.lean` does (as `HasBandGap`, for `sshModel` with N ≥ 2 and t1 ≠ t2).
 
 The [Hubbard model](https://en.wikipedia.org/wiki/Hubbard_model)
 generalizes tight-binding by adding electron-electron interactions, but
@@ -70,8 +71,9 @@ the non-interacting case here already captures band gaps.
 This file bridges finite-dimensional linear algebra to the unbounded
 operator spectral framework used for the
 [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
-The `toUnboundedOperator` wrapper shows that `HasMassGap` applies
-uniformly from a 2-site SSH chain to infinite-dimensional QFT Hamiltonians.
+The `toUnboundedOperator` wrapper puts these finite-dimensional
+Hamiltonians in the same `UnboundedOperator` type that `HasMassGap` takes,
+so the predicate can be stated for them (`BandGap.lean` does this).
 -/
 
 /- PLAIN
@@ -144,14 +146,17 @@ star-algebra structure of ContinuousLinearMap to inner-product symmetry, then ve
 domain equality and value agreement for the unbounded operator adjoint; the spectral
 characterization uses rank-nullity to establish that injectivity of the shifted operator
 is equivalent to the absence of eigenvalues. The SSH model instantiation, with its
-alternating hopping amplitudes t1 and t2 producing a topological band gap of size 2|t1 -
-t2|, directly describes the solitonic excitations observed in polyacetylene and serves as
-the prototypical topological insulator studied by Asboth, Oroszlany, and Palyi (2016).
-All six declarations in the file are fully proved with no remaining sorry's, making this
+alternating hopping amplitudes t1 and t2, is the open-chain model whose infinite-chain
+(bulk) band gap is 2||t1| - |t2|| (2|t1 - t2| for same-sign hoppings); no gap size is
+proved for this finite chain (BandGap.lean's ssh_has_band_gap gives only an existential
+gap, for N >= 2 unit cells and t1 /= t2). It describes the solitonic excitations observed in
+polyacetylene and serves as the prototypical topological insulator studied by Asboth,
+Oroszlany, and Palyi (2016).
+All eleven declarations in the file are sorry-free (eight carry assert_no_sorry guards), making this
 a complete verification of the bridge from finite-dimensional condensed matter
-Hamiltonians to the unbounded operator spectral framework -- the same HasMassGap
-predicate that will ultimately characterize the Yang-Mills mass gap applies here to the
-humblest two-site chain.
+Hamiltonians to the unbounded operator spectral framework. No declaration in this file
+uses HasMassGap; BandGap.lean applies that predicate (as HasBandGap) to sshModel's operator
+for chains of N >= 2 unit cells with t1 /= t2.
 -/
 
 import PhysProof.Physics.CondensedMatter.CrystalLattice
@@ -194,7 +199,10 @@ topological band gap.
 The chain has 2N sites with hopping pattern:
   --t1--t2--t1--t2--t1--t2--
 
-When t1 /= t2, there is a band gap of size 2|t1 - t2|. -/
+In the infinite-chain (bulk) limit the band gap is 2||t1| - |t2|| (2|t1 - t2| for
+same-sign hoppings). For this finite open chain no gap size is proved here:
+`ssh_has_band_gap` (in `BandGap.lean`) gives only an existential gap, for N ≥ 2 and
+t1 ≠ t2, and when |t2| > |t1| edge modes sit near zero energy. -/
 def sshModel (N : ℕ) (t1 t2 : ℝ) : TightBindingHamiltonian (2 * N) where
   hopping := fun i j =>
     if j.val = i.val + 1 ∨ i.val = j.val + 1 then

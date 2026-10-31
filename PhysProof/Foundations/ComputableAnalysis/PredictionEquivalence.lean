@@ -29,7 +29,7 @@ to arbitrary precision without Classical.choice.
 - `physical_predictions_are_computable` : the main theorem
 - `digital_physics_prediction_bootstrap` : self-referential closure
 - `bekenstein_limits_prediction_precision` : information bound
-- `computable_physics_complete_bridge` : full Layer 1 ↔ Layer 3 bridge
+- `computable_physics_complete_bridge` : structural Layer 2 → Layer 1 bridge (diagonal-entry placeholder spectrum; no Layer 3 agreement yet)
 
 ## The argument
 
@@ -295,25 +295,27 @@ theorem bekenstein_limits_prediction_precision
     0 < bekensteinBound R E ∧ 0 < bekensteinMaxStates R E :=
   ⟨bekensteinBound_pos R E hR hE, bekensteinMaxStates_pos R E⟩
 
-/-! ### Full bridge: Layer 1 ↔ Layer 3 -/
+/-! ### Structural bridge: Layer 2 → Layer 1 (no Layer 3 agreement stated) -/
 
 /-- **Computable physics complete bridge.**
 
-    The full picture connecting all five layers:
+    The intended picture connecting the layers:
 
-    Layer 1 (BF gap detector, 95 chars)
+    Layer 1 (BF gap detector, 102 chars)
       ↕ FiniteSpectrum encoding
     Layer 2 (ComputableReal spectral gap)
       ↕ toReal embedding (the ONE Classical.choice crossing)
     Layer 3 (Mathlib ℝ eigenvalues, spectral theorem)
 
-    This theorem states the bridge exists: for any RatHermitian,
-    the computable spectral analysis (Layer 2) produces a
-    FiniteSpectrum that the BF gap detector (Layer 1) can process,
-    and the computable gap approximation agrees (up to embedding)
-    with the classical eigenvalues (Layer 3).
-
-    Currently sorry'd because it depends on the full chain. -/
+    The diagram above is the intended picture. What this theorem proves
+    (no `sorryAx`; axioms propext, Classical.choice, Quot.sound) is the
+    structural Layer 2 → Layer 1 part only: for any RatHermitian `H` and
+    `scale`, `H.toFiniteSpectrum scale` has length `n` and its `i`-th entry
+    is `⌊H_{ii} · scale⌋.toNat`; a `FiniteSpectrum` is what the BF gap
+    detector (Layer 1) encodes as its tape input. `toFiniteSpectrum`
+    currently uses the diagonal entries as a placeholder spectrum, and the
+    statement asserts no agreement with the classical eigenvalues
+    (Layer 3); see the comment below. -/
 -- Session 206: Strengthened statement (was vacuous in session 204).
 -- The previous version `∃ spec, spec = H.toFiniteSpectrum scale` was
 -- trivially provable by `⟨H.toFiniteSpectrum scale, rfl⟩` and carried no
@@ -322,23 +324,25 @@ theorem bekenstein_limits_prediction_precision
 --
 -- The new statement is **strictly stronger**: it preserves the old existence
 -- claim (first conjunct) AND adds two concrete, physically meaningful facts
--- about the structure of the BF tape produced by the computable pipeline:
---   (a) The tape has exactly `n` cells — one per Hilbert-space basis state.
---       This connects Layer 2's dimension to Layer 1's tape structure.
---   (b) The i-th cell encodes the discretized i-th diagonal entry of the
---       Hamiltonian — `⌊H_{ii} · scale⌋.toNat`. This is exactly what the
---       Layer 1 BF gap detector consumes as input, so the pointwise equation
+-- about the FiniteSpectrum produced by the computable pipeline (the BF tape
+-- itself is `encodeUnary spec`, a `List UInt8` of length max level + 1 for a
+-- nonempty list, so its cells are not the list's entries):
+--   (a) The list has exactly `n` entries — one per Hilbert-space basis state.
+--   (b) The i-th entry is the discretized i-th diagonal entry of the
+--       Hamiltonian — `⌊H_{ii} · scale⌋.toNat`. The Layer 1 BF gap detector
+--       consumes this list through `encodeUnary`, so the pointwise equation
 --       witnesses that the pipeline's Layer 1 input IS the placeholder
 --       spectrum encoded from Layer 2's rational data.
 --
 -- PHYSICS CONTENT: For any RatHermitian Hamiltonian of dimension n and any
--- discretization scale, the computable pipeline produces a BF tape of length n
--- whose i-th cell is exactly the discretized diagonal. This is a genuine
--- structural bridge from the ℚ-level Hamiltonian data (Layer 2) to the
--- List Nat tape consumed by the BF gap detector (Layer 1), even though
--- the current placeholder uses diagonal entries as a crude spectrum estimate
--- rather than true eigenvalues (which are blocked on Sylvester/Sturm — see
--- `gapDetector_agrees` false-statement audit, session 203).
+-- discretization scale, the computable pipeline produces a FiniteSpectrum
+-- (`List Nat`) of length n whose i-th entry is exactly the discretized
+-- diagonal. This is a structural bridge from the ℚ-level Hamiltonian data
+-- (Layer 2) to the input of the BF gap detector (Layer 1), even though the
+-- current placeholder uses diagonal entries as a crude spectrum estimate
+-- rather than true eigenvalues (as of session 206 the eigenvalue route was
+-- blocked on Sylvester/Sturm — see the `gapDetector_agrees` false-statement
+-- audit, session 203; the upgrade path below gives the current state).
 --
 -- Honest upgrade path: once `toFiniteSpectrum` is redesigned to use
 -- `H.computableEigenvalues`, this theorem's third conjunct should state
@@ -351,6 +355,9 @@ theorem bekenstein_limits_prediction_precision
 -- through the in-house Sturm count `sturm_count_of_unreducedTridiagonal`
 -- (FiniteDimSpectral.lean). What remains open is the redesign of
 -- `toFiniteSpectrum` itself; we close the *structural* bridge here.
+--
+-- `hn : 2 ≤ n` is not used by the statement's conclusion or the proof; the
+-- theorem holds for every `n`.
 theorem computable_physics_complete_bridge
     (n : ℕ) (hn : 2 ≤ n)
     (H : RatHermitian n) (scale : ℕ) :
@@ -367,7 +374,7 @@ theorem computable_physics_complete_bridge
   refine ⟨H.toFiniteSpectrum scale, rfl, ?_, ?_⟩
   · -- Length: `(finRange n).map f` has length `n`.
     simp [RatHermitian.toFiniteSpectrum]
-  · -- Pointwise: the i-th cell is `⌊H_{ii}·scale⌋.toNat`.
+  · -- Pointwise: the i-th entry is `⌊H_{ii}·scale⌋.toNat`.
     intro i
     have hlen : (H.toFiniteSpectrum scale).length = n := by
       simp [RatHermitian.toFiniteSpectrum]

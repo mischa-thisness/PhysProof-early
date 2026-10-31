@@ -54,7 +54,7 @@ but did not complete the mass gap. This remains the frontier.
 * `RGFlow` -- renormalization group flow for the gauge coupling g(a)
 * `AsymptoticFreedom` -- g(a) -> 0 as a -> 0+
 * `ContinuumLimitExists` -- Schwinger functions converge as a -> 0
-* `ContinuumMassGap` -- the mass gap Delta survives the limit
+* `ContinuumMassGap` -- some arbitrary positive gap function tends to Delta > 0 (equivalent to `0 < Delta`)
 -/
 
 /- PLAIN
@@ -131,18 +131,21 @@ via a renormalization group flow as a tends to zero, and show that both the Schw
 functions and the spectral mass gap converge to well-defined continuum limits. Asymptotic
 freedom -- the 2004 Nobel Prize-winning discovery by Gross, Wilczek, and Politzer that
 the coupling vanishes at short distances -- is encoded as a Filter.Tendsto statement in
-Mathlib's topological filter library, while ContinuumMassGap requires the lattice gaps to
-converge to a strictly positive limit Delta. The UV stability half of this program was
-addressed by Balaban's monumental multi-scale renormalization group analysis (1984-1989),
+Mathlib's topological filter library, while ContinuumMassGap asks only that some
+existentially quantified gap function (intended to be the lattice gaps, but
+unconstrained) converge to a strictly positive limit Delta, so it is equivalent to
+0 < Delta. The UV stability half of this program was addressed by Balaban's monumental
+multi-scale renormalization group analysis (1984-1989),
 and lattice QCD simulations consistently measure a mass gap of roughly 1 GeV for SU(3),
 providing strong empirical evidence that the continuum limit should exist with the
 desired properties. The two definition-level components -- ContinuumLimitExists and
-ContinuumMassGap -- are fully proved and protected by assert_no_sorry guards, cleanly
-separating the well-typed structural framework from the single remaining sorry: the
-theorem yang_mills_continuum_limit itself, which asserts that for any compact gauge group
-a continuum mass gap exists. That sorry is, by design, the Millennium Prize problem, and
-its resolution would require combining Balaban's UV control with non-perturbative
-infrared bounds that no one has yet achieved.
+ContinuumMassGap -- are sorry-free definitions protected by assert_no_sorry guards. The
+theorem yang_mills_continuum_limit has no sorry either: it is conditional form
+(specification, not proof), taking an arbitrary gap function and its positivity and
+convergence as hypotheses, and its conclusion is equivalent to the existence of a
+positive real (continuumMassGap_iff_pos). The Millennium Prize problem is not stated in
+this file; its resolution would require combining Balaban's UV control with
+non-perturbative infrared bounds that no one has yet achieved.
 -/
 
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
@@ -264,42 +267,53 @@ def ContinuumLimitExists (rg : RGFlow) (schwinger : SchwingerFamily) : Prop :=
   ∃ (S_cont : ℝ),
     Filter.Tendsto schwinger.atSpacing (nhdsWithin 0 (Set.Ioi 0)) (nhds S_cont)
   -- SORRY STATUS: None (this is now a definition, not a proof)
-  -- NOTE: The sorrys have been lifted into the theorem yang_mills_continuum_limit,
-  --   which asserts that such a convergent family exists for Yang-Mills theory.
+  -- NOTE: no theorem in this file asserts ContinuumLimitExists.
   -- REFERENCE: Jaffe & Witten, Clay Millennium Problem Statement
 
-/-- The mass gap survives the continuum limit: lim_{a -> 0} Delta(a) = Delta > 0.
+/-- Positive limit of some gap function: `0 < Delta` and some
+`gapAtSpacing : ℝ → ℝ`, positive at every positive spacing, tends to `Delta`
+as a -> 0+.
 
-The lattice mass gap Delta(a) is the spectral gap of the transfer matrix
-at lattice spacing a. This definition asserts that as a -> 0, the gaps
-converge to a positive limit Delta, meaning the continuum theory also has
-a mass gap. Establishing this requires uniform (in lattice volume and
-lattice spacing) lower bounds on the spectral gap, which is the central
-technical challenge of the Yang-Mills mass gap problem.
+The function `gapAtSpacing` is existentially quantified and arbitrary: it is
+not tied to the transfer matrix or the Wilson action, so the predicate is
+equivalent to `0 < Delta` (`continuumMassGap_iff_pos`) and does not say that
+any continuum theory has a mass gap. The intended reading, with
+`gapAtSpacing` the spectral gap of the transfer matrix at spacing a, needs
+uniform (in lattice volume and lattice spacing) lower bounds on that gap,
+the central technical challenge of the Yang-Mills mass gap problem.
 
 Reference: Jaffe & Witten, Clay Millennium Problem Statement (2000). -/
 def ContinuumMassGap (Delta : ℝ) : Prop :=
   0 < Delta ∧
   ∃ (gapAtSpacing : ℝ → ℝ),
-    /- The lattice mass gap is positive at every finite spacing -/
+    /- gapAtSpacing (intended: the lattice mass gap) is positive at every positive spacing -/
     (∀ a, 0 < a → 0 < gapAtSpacing a) ∧
-    /- The lattice mass gaps converge to Delta as a -> 0+ -/
+    /- gapAtSpacing converges to Delta as a -> 0+ -/
     Filter.Tendsto gapAtSpacing (nhdsWithin 0 (Set.Ioi 0)) (nhds Delta)
   -- SORRY STATUS: None (this is now a well-typed definition)
-  -- NOTE: The sorry has been lifted into yang_mills_continuum_limit,
-  --   which asserts this property holds for Yang-Mills theory.
-  -- The gapAtSpacing function represents the lattice mass gap
+  -- NOTE: yang_mills_continuum_limit does not assert this for Yang-Mills
+  --   theory; its gap function is an arbitrary hypothesis.
+  -- The gapAtSpacing function is intended to represent the lattice mass gap
   --   Delta(a) = -log(lambda_1/lambda_0)/a from LatticeGaugeTheory.LatticeMassGap.
   -- REFERENCE: Jaffe & Witten, Clay Millennium Problem Statement
 
-/-- **The Yang-Mills continuum limit theorem (Millennium Prize Problem).**
+/-- **Continuum mass gap from a supplied gap function -- conditional form
+(specification, not proof); the conclusion is equivalent to `∃ Δ', 0 < Δ'`.**
 
-For any compact gauge group G, the lattice Yang-Mills theory has a
-continuum limit that satisfies the Osterwalder-Schrader axioms (and hence,
-by OS reconstruction, the Wightman axioms) with a positive mass gap Delta > 0.
+The value `Δ` with `hΔ : 0 < Δ`, the function `gap` and its two properties
+are hypotheses, and the proof returns them
+(`⟨Δ, hΔ, gap, hgap_pos, hgap_tendsto⟩`).
+`gap : ℝ → ℝ` is arbitrary: nothing ties it to the Wilson action, a transfer
+matrix, or the gauge group `_G`, which the statement does not use. Since
+`ContinuumMassGap Δ' ↔ 0 < Δ'` (`continuumMassGap_iff_pos`), the conclusion
+holds with no hypotheses (`yang_mills_continuum_limit_unconditional`). This
+theorem states nothing about Yang-Mills theory.
 
-This is precisely the Clay Millennium Prize problem, approached from the
-lattice direction. The strategy is:
+Background (not formalized here): the lattice route to the Clay Millennium
+Prize problem would show that, for a compact simple gauge group G, lattice
+Yang-Mills theory has a continuum limit that satisfies the
+Osterwalder-Schrader axioms (and hence, by OS reconstruction, the Wightman
+axioms) with a positive mass gap Delta > 0. The strategy is:
 1. Start with lattice Yang-Mills at finite spacing a and volume V.
 2. Show the mass gap Delta(a, V) > 0 uniformly in V (infinite volume limit).
 3. Show Delta(a) has a positive limit as a -> 0 (continuum limit).
@@ -312,23 +326,22 @@ No complete proof combining all steps currently exists.
 Reference: Jaffe & Witten, Clay Millennium Problem Statement (2000). -/
 theorem yang_mills_continuum_limit
     (_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G]
-    -- Millennium-level hypothesis: the family of lattice mass gaps at
-    -- vanishing spacing converges to a positive limit. Axiomatizes the
-    -- output of Balaban's UV stability + cluster expansion — the
-    -- ~1500 pages of work one would need to rigorously construct
-    -- `gap` and prove it converges. Once this infrastructure exists
-    -- in Lean, the hypothesis can be discharged.
+    -- Intended reading: `gap` is the family of lattice mass gaps and the
+    -- hypotheses are what a completed constructive programme (Balaban's UV
+    -- stability plus infrared control no one has achieved) would supply. As stated, `gap` is an arbitrary function, so these
+    -- hypotheses carry no Yang-Mills content.
     (Δ : ℝ) (hΔ : 0 < Δ)
     (gap : ℝ → ℝ)
     (hgap_pos : ∀ a, 0 < a → 0 < gap a)
     (hgap_tendsto :
       Filter.Tendsto gap (nhdsWithin 0 (Set.Ioi 0)) (nhds Δ)) :
     ∃ (Δ' : ℝ), ContinuumMassGap Δ' :=
-  -- Given the axiomatized lattice-to-continuum gap data, `ContinuumMassGap`
+  -- Given the supplied gap data, `ContinuumMassGap`
   -- follows by unfolding: `Δ' := Δ`, witness function `gap`, positivity
   -- from `hgap_pos`, convergence from `hgap_tendsto`.
   ⟨Δ, hΔ, gap, hgap_pos, hgap_tendsto⟩
-  -- SORRY STATUS: conditional form — premise is the Millennium-level content.
+  -- SORRY STATUS: conditional form (specification, not proof); the premise is
+  --   an arbitrary gap function, not the Millennium-level content.
   -- REFERENCE: Jaffe & Witten (2000), Clay Millennium Problem Statement;
   --   Balaban, Commun. Math. Phys. 95–119 (1984–1989);
   --   Glimm-Jaffe-Spencer (cluster expansion for infinite volume).
@@ -343,11 +356,14 @@ theorem yang_mills_continuum_limit
     **This is the existential-inhabitation form, not the Yang-Mills
     content.** The predicate is parameterised over an *arbitrary* gap
     function, so inhabitation reduces to "∃ positive real converging to
-    itself." The Millennium-level claim — that the specific lattice
-    Yang-Mills mass gap `Δ_YM(a)` arising from Wilson action converges
-    to a positive continuum limit — is the conditional-form
-    `yang_mills_continuum_limit` above, and requires Balaban's UV
-    stability + cluster expansion (~1500 pages of constructive QFT).
+    itself." No Millennium-level claim is stated in this file: the
+    conditional-form `yang_mills_continuum_limit` above also takes an
+    arbitrary gap function and has this theorem's conclusion. Stating
+    that the lattice Yang-Mills mass gap `Δ_YM(a)` arising from the
+    Wilson action converges to a positive continuum limit needs
+    `gapAtSpacing` derived from the Wilson action (charter Layer 14);
+    proving it would need Balaban's UV stability plus non-perturbative
+    infrared bounds that no one has achieved.
 
     The type signature is parameterised over a compact gauge group `_G`
     but the proof ignores it: the inhabitation claim is independent of
@@ -393,9 +409,10 @@ Three consequences worth having as theorems rather than as a note:
   phantom — the predicate does not mention it, so no instantiation can
   strengthen or weaken the claim (a fact of the signature, not a theorem; see
   the note below the lemmas);
-* the Millennium content is entirely in the conditional-form
-  `yang_mills_continuum_limit`, which ties `gapAtSpacing` to the Wilson
-  action.
+* the Millennium content is not stated in this file: the conditional-form
+  `yang_mills_continuum_limit` takes an arbitrary `gap : ℝ → ℝ` and has the
+  same conclusion, so it does not tie `gapAtSpacing` to the Wilson action
+  either.
 
 This is rung 1 of the s855 statement ladder, and it is the third member of
 that class after `uv_stability` and

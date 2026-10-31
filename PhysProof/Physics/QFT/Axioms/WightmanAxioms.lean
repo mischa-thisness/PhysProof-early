@@ -168,19 +168,21 @@ of a QFT must produce a structure satisfying these axioms.
 - `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)
 - `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs
 - `smearedWightmanFunction` : the smeared n-point function (fully defined)
-- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)
 - `applyFieldOps`           : iterate field operators on a domain vector
-- `fourthHaarMoment_SUN`    : C_4(N) = <|tr U|^4>_Haar for SU(N), group-theoretic witness
+- `fourthHaarMoment_SUN`    : the constant 2, recorded as the literature value of <|tr U|^4>_Haar for SU(N), N >= 2 (no Haar integral is formalized)
 
 ## Sorry status
 
 The `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).
-The `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.
+No pointwise `wightmanFunction` is defined: the sorry'd def was removed in session 194.
+The n-point function exists here only in smeared form (`smearedWightmanFunction`);
+no distributional kernel W_n on S(R^{4n}) is constructed (building one from the multilinear
+smeared form needs the Schwartz kernel theorem, not formalized here).
 The `schwingerDysonCondition` is a genuine Prop since s799: the smeared field
 equation W₂(D f, g) = -i ∫ f·g with the D-applied test function pinned pointwise
 (the pre-s799 form was universally true via a junk witness — 2026-08-06 audit P0 §1).
 The `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition`.
-The `isNonGaussian_implies_isNontrivial` theorem is FALSE (counterexample: 1D Hilbert space with scalar field). The correct version is `isNonGaussian_implies_field_nonzero` (proved).
+The `isNonGaussian_implies_isNontrivial` statement was FALSE (counterexample: 1D Hilbert space with scalar field) and was removed in session 193; the correct version is `isNonGaussian_implies_field_nonzero` (proved).
 The remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,
 `smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.
 -/
@@ -264,7 +266,7 @@ PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
 -/
 
 /- NARRATIVE
-This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction for SU(3) Yang-Mills with a spectral gap is precisely what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN recording the non-abelian C_4(N)=2 Weingarten literature value as a hard-coded constant (no Haar measure is formalized; the kurtosis theorem haarKurtosis_ne_gaussian is arithmetic over that constant). As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian (value-level), and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; four assert_no_sorry guards lock in the result.
+This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction with a mass gap by quantum Yang-Mills theory on R^4, for every compact simple gauge group (SU(3) included), is what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN recording the non-abelian C_4(N)=2 Weingarten literature value as a hard-coded constant (no Haar measure is formalized; the kurtosis theorem haarKurtosis_ne_gaussian is arithmetic over that constant). As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian (value-level), and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; assert_no_sorry and assert_pure_kernel guards at the end of the file lock in the result.
 -/
 
 import Mathlib
@@ -1093,8 +1095,9 @@ noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq
 
 -- REMOVED (session 194): wightmanFunction was a dead def-level sorry.
 -- The pointwise Wightman function W_n(x₁,...,xₙ) is a distribution, not a
--- function of spacetime points, and evaluating distributions at points requires
--- delta-function infrastructure (Schwartz nuclear theorem) not yet formalized.
+-- function of spacetime points, so it has no pointwise values in general; no
+-- distributional kernel W_n on S(R^{4n}) is constructed in this file (that would
+-- need the Schwartz kernel theorem).
 -- `smearedWightmanFunction` (above) is the rigorous smeared version used by
 -- all downstream theorems. The removed def had no real callers — only a
 -- `#check` reference, which is also removed below.
@@ -1162,8 +1165,10 @@ theorem WightmanTheory.applyFieldOps_cons {FI : Type*}
     is strictly positive for non-abelian groups (N >= 2). For SU(2),
     C_4 = 2 (exact, by Weingarten calculus). For SU(3), C_4 = 2 (exact).
     The non-vanishing of C_4(N) is a manifestation of the non-abelian
-    structure of the gauge group, and enters the tree-level term of the
-    connected 4-point function: T_tree = C_4(N)/N^4 * g_tilde^4 * Gamma.
+    structure of the gauge group. In Eriksson's mass-gap programme (Paper 86,
+    Thm 8.7; a preprint argument) it enters the tree-level term of the
+    connected 4-point function, T_tree = C_4(N)/N^4 * g_tilde^4 * Gamma; nothing
+    here uses it that way.
 
     Reference: Glimm & Jaffe, Quantum Physics, Ch. 6;
     Eriksson, Master Map audit (Paper 86), Thm 8.7;
@@ -1317,8 +1322,10 @@ theorem WightmanTheory.isNonGaussian_implies_field_nonzero
     (build-queue item).
 
     The non-vanishing of C_4 is a group-theoretic fact independent of
-    the field theory. It enters the mass gap proof through the tree-level
-    term of the connected 4-point function: T_tree = C_4(N)/N^4 * g~^4 * Gamma.
+    the field theory. In Eriksson's mass-gap programme (Paper 86, Thm 8.7,
+    cited below; a preprint argument, not established literature) it would
+    enter through the tree-level term of the connected 4-point function,
+    T_tree = C_4(N)/N^4 * g~^4 * Gamma; no declaration here uses it that way.
 
     Reference: Collins, Moments and cumulants of polynomial random variables
     on unitary groups, Internat. Math. Res. Notices 2003 (17);
