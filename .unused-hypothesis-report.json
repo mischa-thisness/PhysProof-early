@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-26T01:13:03.673293+00:00",
+  "generated": "2026-10-31T21:31:23.676569+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -82,6 +82,18 @@
       "proof_preview": "by   rfl"
     },
     {
+      "name": "boundedOp_congr",
+      "file": "PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean",
+      "line": 108,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "high",
+      "self_annotated": false,
+      "proof_preview": "by   subst g   exact BorelPVM.offDiagOpB_bound_irrel _ _ _ _ _ _"
+    },
+    {
       "name": "compactSelfAdjoint_spectralDecomp",
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
       "line": 420,
@@ -156,7 +168,7 @@
     {
       "name": "norm_transport_sub_one_le'",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 2297,
+      "line": 2298,
       "unused": [
         "hMnn"
       ],
@@ -168,14 +180,14 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5478,
+      "line": 5500,
       "unused": [
         "hM"
       ],
       "total_hypotheses": 5,
       "confidence": "high",
       "self_annotated": true,
-      "proof_preview": "by   unfold polyEvalBound   rw [MvPolynomial.eval_eq]   calc |\u2211 s \u2208 p.support, MvPolynomial.coeff s p *           \u220f i \u2208 s.support, x i ^ s i|       \u2264 \u2211 s \u2208 p.su"
+      "proof_preview": "by   unfold polyEvalBound   rw [MvPolynomial.eval_eq]   calc |\u2211 s \u2208 p.support, p.coeff s *           \u220f i \u2208 s.support, x i ^ s i|       \u2264 \u2211 s \u2208 p.support,       "
     },
     {
       "name": "spectralGenerator_extends_borel",
@@ -333,7 +345,7 @@
     {
       "name": "prodErr_nonneg",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3191,
+      "line": 3192,
       "unused": [
         "hrA",
         "hmA",
@@ -432,7 +444,7 @@
     {
       "name": "prodErr_le_of_le",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3104,
+      "line": 3105,
       "unused": [
         "h\u03b51",
         "hrA0",
@@ -446,7 +458,7 @@
     {
       "name": "prodErr_le_of_le'",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3156,
+      "line": 3157,
       "unused": [
         "h\u03b51",
         "hrA0",
@@ -852,7 +864,7 @@
     {
       "name": "contamination_yield_lt_stock",
       "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
-      "line": 904,
+      "line": 906,
       "unused": [
         "hP",
         "hr"
@@ -865,7 +877,7 @@
     {
       "name": "dissipative_resolvent_doubling",
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
-      "line": 2618,
+      "line": 2622,
       "unused": [
         "hs'",
         "hs'_lt"
@@ -904,7 +916,7 @@
     {
       "name": "eigenvalues_in_top_range_ge_bottom",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1205,
+      "line": 1204,
       "unused": [
         "hm",
         "hm_pos"
@@ -956,7 +968,7 @@
     {
       "name": "eq_iff_even_iff_even",
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 187,
+      "line": 190,
       "unused": [
         "h1",
         "h2"
@@ -969,7 +981,7 @@
     {
       "name": "event_probability_valid",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 151,
+      "line": 153,
       "unused": [
         "he1",
         "hv1"
@@ -1086,7 +1098,7 @@
     {
       "name": "information_efficiency_ceiling",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 236,
+      "line": 239,
       "unused": [
         "hv",
         "hv1"
@@ -1099,7 +1111,7 @@
     {
       "name": "information_eq",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 194,
+      "line": 197,
       "unused": [
         "hp",
         "hp1"
@@ -1138,7 +1150,7 @@
     {
       "name": "local_sql_gain",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 210,
+      "line": 213,
       "unused": [
         "hp1",
         "hs"
@@ -1177,7 +1189,7 @@
     {
       "name": "neg_log_wilsonW_even_box_div_IJ_bounds",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 651,
+      "line": 649,
       "unused": [
         "hI1",
         "hJ1"
@@ -1190,7 +1202,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 6237,
+      "line": 6270,
       "unused": [
         "hn",
         "h\u03b5"
@@ -1255,7 +1267,7 @@
     {
       "name": "polar_phase_correction",
       "file": "PhysProof/Physics/CondensedMatter/JosephsonTwoMode.lean",
-      "line": 215,
+      "line": 216,
       "unused": [
         "hr",
         "hs"
@@ -1307,7 +1319,7 @@
     {
       "name": "redundancy_scales_linearly",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 337,
+      "line": 338,
       "unused": [
         "h\u03b4",
         "h\u03b41"
@@ -1320,7 +1332,7 @@
     {
       "name": "renewal_beats_speed",
       "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
-      "line": 842,
+      "line": 844,
       "unused": [
         "hr",
         "hr1"
@@ -1333,7 +1345,7 @@
     {
       "name": "restSchedule_end",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1776,
+      "line": 1785,
       "unused": [
         "h\u03b5",
         "hT"
@@ -1346,7 +1358,7 @@
     {
       "name": "restSchedule_hasDerivAt",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1796,
+      "line": 1805,
       "unused": [
         "h\u03b5",
         "hT"
@@ -1359,7 +1371,7 @@
     {
       "name": "restSchedule_mapsTo",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1784,
+      "line": 1793,
       "unused": [
         "h\u03b5",
         "hT"
@@ -1372,7 +1384,7 @@
     {
       "name": "restSchedule_zero",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1768,
+      "line": 1777,
       "unused": [
         "h\u03b5",
         "hT"
@@ -1385,7 +1397,7 @@
     {
       "name": "restsAtEnds_concat",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1482,
+      "line": 1491,
       "unused": [
         "hT\u2081",
         "hT\u2082"
@@ -1502,7 +1514,7 @@
     {
       "name": "square_subset_square",
       "file": "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
-      "line": 261,
+      "line": 263,
       "unused": [
         "hc\u2081",
         "hc"
@@ -1541,7 +1553,7 @@
     {
       "name": "tooth_eq_right",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1437,
+      "line": 1455,
       "unused": [
         "hx0",
         "hx1"
@@ -1619,7 +1631,7 @@
     {
       "name": "wilsonW_half_box_lower",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 535,
+      "line": 534,
       "unused": [
         "hI",
         "hJ"
@@ -1632,7 +1644,7 @@
     {
       "name": "wilsonW_half_box_pos",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonEvenTorusRectangleTower.lean",
-      "line": 544,
+      "line": 543,
       "unused": [
         "hI",
         "hJ"
@@ -1693,7 +1705,7 @@
     {
       "name": "AnalyticOrbit.summable_unitary_smul",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 5524,
+      "line": 5525,
       "unused": [
         "hs"
       ],
@@ -1897,7 +1909,7 @@
     {
       "name": "anchor_activationWeight_pos",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedMeasure.lean",
-      "line": 289,
+      "line": 290,
       "unused": [
         "h\u03b2"
       ],
@@ -1909,7 +1921,7 @@
     {
       "name": "anchor_unionWeight_pos",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonActivatedTwoCopy.lean",
-      "line": 701,
+      "line": 695,
       "unused": [
         "h\u03b2"
       ],
@@ -1921,7 +1933,7 @@
     {
       "name": "approx_of_continuous",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 930,
+      "line": 940,
       "unused": [
         "hf"
       ],
@@ -1955,18 +1967,6 @@
       "proof_preview": "by      set \u03b2\u2080 := betaCoefficient_SUN N with h\u03b2\u2080_def   have h\u03b2\u2080 : 0 < \u03b2\u2080 := betaCoefficient_SUN_pos N (Nat.one_le_iff_ne_zero.mpr (by omega))            set cou"
     },
     {
-      "name": "average_cosine",
-      "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
-      "line": 61,
-      "unused": [
-        "hn"
-      ],
-      "total_hypotheses": 5,
-      "confidence": "low",
-      "self_annotated": false,
-      "proof_preview": "by   have hd (s : \u211d) : HasDerivAt (fun \u03c6 => Real.sin (n*\u03c6+d)/n)       (Real.cos (n*s+d)) s := by     convert ((((hasDerivAt_id s).const_mul n).add_const d).sin)"
-    },
-    {
       "name": "axes_orthogonal",
       "file": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
       "line": 143,
@@ -1989,6 +1989,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold bakryEmeryCurvature_SUN   positivity  example : bakryEmeryCurvature_SUN 2 = 1 / 2 := bakryEmeryCurvature_SU2 example : bakryEmeryCurvature_SUN 3 = 3"
+    },
+    {
+      "name": "basisRecord_orthogonal",
+      "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+      "line": 428,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   ext x y   simp only [Matrix.mul_apply, Fin.sum_univ_two, basisRecord,     SpectrumBroadcastIndependenceBoundary.classical_apply, Matrix.zero_apply]   fin_c"
     },
     {
       "name": "bekensteinHawkingEntropy_pos",
@@ -2053,7 +2065,7 @@
     {
       "name": "bisectInterval_sub_interval",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 237,
+      "line": 240,
       "unused": [
         "hle"
       ],
@@ -2065,7 +2077,7 @@
     {
       "name": "bisectStepsNeeded_mono",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 375,
+      "line": 378,
       "unused": [
         "hw"
       ],
@@ -2089,7 +2101,7 @@
     {
       "name": "blockCount_mono",
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
-      "line": 218,
+      "line": 221,
       "unused": [
         "hst"
       ],
@@ -2101,7 +2113,7 @@
     {
       "name": "blockRecord_orthogonal",
       "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
-      "line": 421,
+      "line": 426,
       "unused": [
         "hij"
       ],
@@ -2125,7 +2137,7 @@
     {
       "name": "bottom_eigenspace_is_T_invariant",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 549,
+      "line": 548,
       "unused": [
         "hk"
       ],
@@ -2161,7 +2173,7 @@
     {
       "name": "boundedPaddedTrace",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
-      "line": 410,
+      "line": 415,
       "unused": [
         "h"
       ],
@@ -2173,7 +2185,7 @@
     {
       "name": "boundedPaddingTrace",
       "file": "PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean",
-      "line": 274,
+      "line": 281,
       "unused": [
         "h"
       ],
@@ -2197,7 +2209,7 @@
     {
       "name": "box_pair_upper",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
-      "line": 22,
+      "line": 25,
       "unused": [
         "hL"
       ],
@@ -2221,7 +2233,7 @@
     {
       "name": "calibrated_bound",
       "file": "PhysProof/Physics/Quantum/RepeatedMeasurementWitness.lean",
-      "line": 93,
+      "line": 95,
       "unused": [
         "hideal"
       ],
@@ -2303,6 +2315,30 @@
       "proof_preview": "by   have hS : 0 < vonNeumannEntropy mixedQubit := mixedQubit_entropy_pos   have hN0 : 0 < N := hN   have hN_pos : (0 : \u211d) < (N : \u211d) := Nat.cast_pos.mpr hN0    "
     },
     {
+      "name": "closedBall_subset_collarDomain",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 237,
+      "unused": [
+        "h\u03c1"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro z hz   apply ball_subset_collarDomain   have hc' : \u2016c\u2016 \u2264 \u03c1 / 4 := by simpa using hc   have hz' : \u2016z - c\u2016 \u2264 \u03c1 / 4 := by simpa [dist_eq_norm] using hz "
+    },
+    {
+      "name": "closedBall_subset_localityDomain",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 120,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   intro h hh   change poincareActOnRegion (translationElement h) V \u2286 causalComplement O   rw [translationElement, translation_region]   rintro _ \u27e8y, hy, rfl\u27e9"
+    },
+    {
       "name": "cluster_expansion_exponentialDecay",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
       "line": 490,
@@ -2365,7 +2401,7 @@
     {
       "name": "concatLift_end",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1211,
+      "line": 1219,
       "unused": [
         "hT\u2082"
       ],
@@ -2425,7 +2461,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1319,
+      "line": 1329,
       "unused": [
         "h\u03b5"
       ],
@@ -2437,7 +2473,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_zero",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1118,
+      "line": 1128,
       "unused": [
         "h\u03b5"
       ],
@@ -2461,7 +2497,7 @@
     {
       "name": "cosSq_le_of_arccos_le",
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 799,
+      "line": 800,
       "unused": [
         "h\u03b80"
       ],
@@ -2509,7 +2545,7 @@
     {
       "name": "courantFischerValue_ge_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1334,
+      "line": 1333,
       "unused": [
         "hk"
       ],
@@ -2521,7 +2557,7 @@
     {
       "name": "courantFischerValue_le_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1091,
+      "line": 1090,
       "unused": [
         "hk"
       ],
@@ -2653,7 +2689,7 @@
     {
       "name": "denominator_from_particle_moments",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 335,
+      "line": 345,
       "unused": [
         "hQ"
       ],
@@ -2665,7 +2701,7 @@
     {
       "name": "derivativeSymbol_bound",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
-      "line": 71,
+      "line": 74,
       "unused": [
         "hz"
       ],
@@ -2677,7 +2713,7 @@
     {
       "name": "det_surjective_onto_U1",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1403,
+      "line": 1414,
       "unused": [
         "hn"
       ],
@@ -2725,7 +2761,7 @@
     {
       "name": "doubledActivation_nonneg",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
-      "line": 230,
+      "line": 232,
       "unused": [
         "h\u03b2"
       ],
@@ -2737,7 +2773,7 @@
     {
       "name": "doubled_degree_four_lt_one",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
-      "line": 239,
+      "line": 241,
       "unused": [
         "h\u03b2"
       ],
@@ -2749,7 +2785,7 @@
     {
       "name": "drop_run",
       "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
-      "line": 268,
+      "line": 267,
       "unused": [
         "hne"
       ],
@@ -2809,7 +2845,7 @@
     {
       "name": "eigenvalues_in_bottom_range_le_top",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 509,
+      "line": 508,
       "unused": [
         "hk"
       ],
@@ -2869,7 +2905,7 @@
     {
       "name": "eq_top_of_all_range_le",
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
-      "line": 332,
+      "line": 333,
       "unused": [
         "hk"
       ],
@@ -2881,7 +2917,7 @@
     {
       "name": "eq_top_of_noncommuting_fixed_pair",
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
-      "line": 401,
+      "line": 402,
       "unused": [
         "hn"
       ],
@@ -2905,7 +2941,7 @@
     {
       "name": "event_probability_regular",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 168,
+      "line": 171,
       "unused": [
         "hv1"
       ],
@@ -2989,7 +3025,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5420,
+      "line": 5442,
       "unused": [
         "hC"
       ],
@@ -3013,7 +3049,7 @@
     {
       "name": "finiteLaguerre_constant_ne_zero",
       "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
-      "line": 129,
+      "line": 130,
       "unused": [
         "hg"
       ],
@@ -3025,7 +3061,7 @@
     {
       "name": "finrank_span_bottom_eigenvectors",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 453,
+      "line": 452,
       "unused": [
         "hk"
       ],
@@ -3037,7 +3073,7 @@
     {
       "name": "finrank_span_top_eigenvectors",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
-      "line": 1166,
+      "line": 1165,
       "unused": [
         "hm"
       ],
@@ -3121,7 +3157,7 @@
     {
       "name": "fuelCostMin_le",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
-      "line": 1165,
+      "line": 1169,
       "unused": [
         "ht"
       ],
@@ -3133,7 +3169,7 @@
     {
       "name": "full_periods_exact",
       "file": "PhysProof/Physics/Quantum/PageWoottersFiniteWindow.lean",
-      "line": 151,
+      "line": 150,
       "unused": [
         "hN"
       ],
@@ -3193,7 +3229,7 @@
     {
       "name": "gaussDensity_mul_quadForm_integrable'",
       "file": "PhysProof/Analysis/Measure/MinlosSupport.lean",
-      "line": 534,
+      "line": 535,
       "unused": [
         "h\u03c3"
       ],
@@ -3205,7 +3241,7 @@
     {
       "name": "gaussian_cancels_norm_rate",
       "file": "PhysProof/Validation/TheoPhysEvalGPT6Test.lean",
-      "line": 273,
+      "line": 281,
       "unused": [
         "hQ"
       ],
@@ -3217,7 +3253,7 @@
     {
       "name": "generic_quantum_darwinism",
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
-      "line": 504,
+      "line": 505,
       "unused": [
         "hsys"
       ],
@@ -3289,7 +3325,7 @@
     {
       "name": "gradient_recovered",
       "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
-      "line": 164,
+      "line": 166,
       "unused": [
         "hb"
       ],
@@ -3491,6 +3527,18 @@
       "proof_preview": "by                     set YA : (n : \u2115) \u2192 H \u2192L[\u2102] H := fun n =>     yosidaApprox A ((n : \u211d) + 1) (by positivity) (hres ((n : \u211d) + 1) (by positivity))   set E : "
     },
     {
+      "name": "hyperbola_square",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 380,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [lorentzInner_apply]   norm_num [hyperbolaPoint, Matrix.cons_val_two, Matrix.cons_val_three]   field_simp   ring"
+    },
+    {
       "name": "initialAccepts_all_iff",
       "file": "PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean",
       "line": 678,
@@ -3529,7 +3577,7 @@
     {
       "name": "integrable_balanceIntegrand",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
-      "line": 269,
+      "line": 273,
       "unused": [
         "hMF"
       ],
@@ -3565,7 +3613,7 @@
     {
       "name": "integral_exp_coefficient_nonneg",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
-      "line": 126,
+      "line": 127,
       "unused": [
         "ht"
       ],
@@ -3589,7 +3637,7 @@
     {
       "name": "interlace_step_core",
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 2224,
+      "line": 2227,
       "unused": [
         "hb0"
       ],
@@ -3608,7 +3656,7 @@
       "total_hypotheses": 1,
       "confidence": "low",
       "self_annotated": false,
-      "proof_preview": "by   have hA_le : A \u2264 2 * A := by nlinarith   have hconst : IntervalIntegrable (fun _ : \u211d => (Real.log 2 : \u211d)) volume A (2 * A) :=     intervalIntegral.interval"
+      "proof_preview": "by   have hA_le : A \u2264 2 * A := by nlinarith   have hconst : IntervalIntegrable (fun _ : \u211d => (Real.log 2 : \u211d)) volume A (2 * A) :=     _root_.intervalIntegrable"
     },
     {
       "name": "key",
@@ -3625,7 +3673,7 @@
     {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1334,
+      "line": 1345,
       "unused": [
         "hn"
       ],
@@ -3721,7 +3769,7 @@
     {
       "name": "lattice_massGap_uniform_hbound_unsatisfiable",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1556,
+      "line": 1557,
       "unused": [
         "h\u0394\u2080"
       ],
@@ -3769,7 +3817,7 @@
     {
       "name": "lifetime_yield_strictMono_stock",
       "file": "PhysProof/Foundations/ProofEconomy/Renewal.lean",
-      "line": 852,
+      "line": 854,
       "unused": [
         "hr"
       ],
@@ -3803,6 +3851,18 @@
       "proof_preview": "by   rw [log_gibbs, log_gibbs]   unfold work freeEnergy   field_simp   ring"
     },
     {
+      "name": "lorentz_add_lower",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 86,
+      "unused": [
+        "hq"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [lorentz_add_expand]   have hb := neg_le_of_abs_le (abs_lorentzInner_le q h)   have hh := neg_le_of_abs_le (abs_lorentzInner_le h h)   have hqM : 4 * \u2016q"
+    },
+    {
       "name": "massCoefficient_pos",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
       "line": 27,
@@ -3827,6 +3887,18 @@
       "proof_preview": "by   have hb := ratio_mem_of_bounded_offset hmodel hobs hoffset   have hlow : ratio \u2264 ratio * factor := by     simpa using mul_le_mul_of_nonneg_left hfactor.1 h"
     },
     {
+      "name": "massive_phase_lower_closed",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+      "line": 70,
+      "unused": [
+        "hm"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hk : 0 \u2264 2 * Real.pi * m := by positivity   have hq' := hq.2   rw [lorentz_eq_time_spatial] at hq'   have hc : 0 \u2264 y 0 := (norm_nonneg _).trans hy   h"
+    },
+    {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
       "line": 590,
@@ -3841,7 +3913,7 @@
     {
       "name": "matrixLift_concat_Icc",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1412,
+      "line": 1420,
       "unused": [
         "hT\u2082"
       ],
@@ -3849,6 +3921,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hcoeff := concatCoeff_eqOn_left A\u2081 A\u2082 T\u2081 hseam      have hL : \u2200 t \u2208 Set.Icc (0 : \u211d) T\u2081,       HasDerivWithinAt g\u2081 (-(concatCoeff A\u2081 A\u2082 T\u2081 t * g\u2081 t))  "
+    },
+    {
+      "name": "maxLabel_error_lt_entropy",
+      "file": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMDecoding.lean",
+      "line": 755,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hex : \u2203 i, 0 < (r i : \u211d) \u2227 (r i : \u211d) < 1 := by     by_contra hno     have hno' : \u2200 i, 0 < (r i : \u211d) \u2192 1 \u2264 (r i : \u211d) :=       fun i h0 => le_of_not_gt "
     },
     {
       "name": "meanConditionalScore_le_of_uniform",
@@ -3889,7 +3973,7 @@
     {
       "name": "measurable_totalFrequency",
       "file": "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean",
-      "line": 242,
+      "line": 244,
       "unused": [
         "h\u03c9"
       ],
@@ -4021,7 +4105,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5948,
+      "line": 5970,
       "unused": [
         "hn"
       ],
@@ -4029,6 +4113,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by      have hn1 : 1 \u2264 n := by omega      have hf_i : \u2200 i : Fin k, Continuous (fun x => f x i) := by     intro i     exact (continuous_apply i).comp hf         "
+    },
+    {
+      "name": "neighborhoodRadius_mul_le",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 53,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "(le_div_iff\u2080 (by positivity)).mp (min_le_right _ _)"
+    },
+    {
+      "name": "neighborhoodRadius_pos",
+      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "line": 47,
+      "unused": [
+        "hM"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "lt_min one_pos (div_pos (pow_pos hd 2) (by positivity))"
     },
     {
       "name": "no_broadcast_superposition",
@@ -4177,7 +4285,7 @@
     {
       "name": "normal_le_center_or_eq_top",
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalNormal.lean",
-      "line": 458,
+      "line": 459,
       "unused": [
         "hn"
       ],
@@ -4261,7 +4369,7 @@
     {
       "name": "nullMomentum_energy",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
-      "line": 297,
+      "line": 296,
       "unused": [
         "ht"
       ],
@@ -4273,7 +4381,7 @@
     {
       "name": "null_no_positive_frequency_gap",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
-      "line": 329,
+      "line": 328,
       "unused": [
         "h\u03b5"
       ],
@@ -4321,7 +4429,7 @@
     {
       "name": "orthProj_ext",
       "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
-      "line": 2485,
+      "line": 2486,
       "unused": [
         "h"
       ],
@@ -4357,7 +4465,7 @@
     {
       "name": "pathCount_eq_zero_of_card_le",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquettePaths.lean",
-      "line": 126,
+      "line": 128,
       "unused": [
         "hn"
       ],
@@ -4381,7 +4489,7 @@
     {
       "name": "petzRecoveryBound_antitone",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1181,
+      "line": 1183,
       "unused": [
         "hm"
       ],
@@ -4429,7 +4537,7 @@
     {
       "name": "point_derivative_insufficient",
       "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
-      "line": 187,
+      "line": 188,
       "unused": [
         "hM"
       ],
@@ -4525,7 +4633,7 @@
     {
       "name": "pow_div_one_sub_le_two_mul",
       "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
-      "line": 22,
+      "line": 23,
       "unused": [
         "hrhalf"
       ],
@@ -4597,7 +4705,7 @@
     {
       "name": "program_within",
       "file": "PhysProof/Foundations/Computability/CounterUniversality/RecursiveEnumeration.lean",
-      "line": 59,
+      "line": 60,
       "unused": [
         "hinit"
       ],
@@ -4609,7 +4717,7 @@
     {
       "name": "proper_block_not_strict_contraction",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockOperator.lean",
-      "line": 314,
+      "line": 316,
       "unused": [
         "hr"
       ],
@@ -4669,7 +4777,7 @@
     {
       "name": "quadratic_symmetric",
       "file": "PhysProof/Physics/CondensedMatter/TorsionalFiniteMotion.lean",
-      "line": 179,
+      "line": 180,
       "unused": [
         "hh"
       ],
@@ -4681,7 +4789,7 @@
     {
       "name": "quadrature_information",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 255,
+      "line": 258,
       "unused": [
         "he1"
       ],
@@ -4825,7 +4933,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5285,
+      "line": 5307,
       "unused": [
         "hM"
       ],
@@ -4837,7 +4945,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3251,
+      "line": 3272,
       "unused": [
         "hc"
       ],
@@ -4849,7 +4957,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4713,
+      "line": 4735,
       "unused": [
         "hM"
       ],
@@ -4873,7 +4981,7 @@
     {
       "name": "resolventSet_mem_of_dist_lt",
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
-      "line": 2538,
+      "line": 2542,
       "unused": [
         "hw"
       ],
@@ -4885,7 +4993,7 @@
     {
       "name": "restScheduleDeriv_restsAtEnds",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1816,
+      "line": 1825,
       "unused": [
         "hT"
       ],
@@ -4909,7 +5017,7 @@
     {
       "name": "restsAtEnds_covers_of_lt",
       "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
-      "line": 1726,
+      "line": 1735,
       "unused": [
         "hlt"
       ],
@@ -4945,7 +5053,7 @@
     {
       "name": "satProb_le",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 475,
+      "line": 486,
       "unused": [
         "hn"
       ],
@@ -4993,7 +5101,7 @@
     {
       "name": "score_is_log_derivative",
       "file": "PhysProof/Physics/Quantum/MetrologySensitivity.lean",
-      "line": 186,
+      "line": 189,
       "unused": [
         "hp1"
       ],
@@ -5012,7 +5120,7 @@
       "total_hypotheses": 2,
       "confidence": "low",
       "self_annotated": false,
-      "proof_preview": "by   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)   have h' := (tendsto_const_nhds (x := (1 : \u211d))).sub h   simpa"
+      "proof_preview": "by   have h := tendsto_pow_atTop_nhds_zero_of_lt_one (sub_nonneg.2 hp1) (by linarith : 1 - p < 1)   have h' := (tendsto_const_nhds (x := (1 : \u211d))).sub h   conve"
     },
     {
       "name": "separatedAt_axisSupports",
@@ -5041,7 +5149,7 @@
     {
       "name": "shortTrace",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
-      "line": 324,
+      "line": 328,
       "unused": [
         "h"
       ],
@@ -5053,7 +5161,7 @@
     {
       "name": "shortTrace",
       "file": "PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean",
-      "line": 210,
+      "line": 221,
       "unused": [
         "h"
       ],
@@ -5065,7 +5173,7 @@
     {
       "name": "signFeature_integral_neg",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
-      "line": 338,
+      "line": 341,
       "unused": [
         "ht"
       ],
@@ -5077,7 +5185,7 @@
     {
       "name": "signFeature_integral_pos",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonPositiveKernel.lean",
-      "line": 330,
+      "line": 333,
       "unused": [
         "ht"
       ],
@@ -5089,7 +5197,7 @@
     {
       "name": "simplyConnected",
       "file": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
-      "line": 56,
+      "line": 57,
       "unused": [
         "hn"
       ],
@@ -5173,7 +5281,7 @@
     {
       "name": "sq_mul_norm_sq_le_re_inner_transfer_pow_two_mul_of_le",
       "file": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2SquareRoot.lean",
-      "line": 741,
+      "line": 746,
       "unused": [
         "hc0"
       ],
@@ -5209,7 +5317,7 @@
     {
       "name": "sqrt_remainder_bounds",
       "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
-      "line": 149,
+      "line": 151,
       "unused": [
         "hx"
       ],
@@ -5221,7 +5329,7 @@
     {
       "name": "sqrt_remainder_identity",
       "file": "PhysProof/Physics/CondensedMatter/TorsionalResonance.lean",
-      "line": 140,
+      "line": 142,
       "unused": [
         "hx"
       ],
@@ -5245,7 +5353,7 @@
     {
       "name": "squareBound_le",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 3210,
+      "line": 3211,
       "unused": [
         "hL"
       ],
@@ -5293,7 +5401,7 @@
     {
       "name": "subregion_distance_le",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
-      "line": 56,
+      "line": 59,
       "unused": [
         "hd"
       ],
@@ -5305,7 +5413,7 @@
     {
       "name": "subtract_run",
       "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
-      "line": 252,
+      "line": 251,
       "unused": [
         "hne"
       ],
@@ -5341,7 +5449,7 @@
     {
       "name": "survivalAngle_hasDerivAt_lobe",
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
-      "line": 977,
+      "line": 978,
       "unused": [
         "hlt"
       ],
@@ -5353,7 +5461,7 @@
     {
       "name": "symbol_bound",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
-      "line": 46,
+      "line": 49,
       "unused": [
         "hz"
       ],
@@ -5365,7 +5473,7 @@
     {
       "name": "symbol_le_one",
       "file": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
-      "line": 56,
+      "line": 59,
       "unused": [
         "h\u0394"
       ],
@@ -5473,7 +5581,7 @@
     {
       "name": "tendsto_inner_pureFock",
       "file": "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean",
-      "line": 62,
+      "line": 63,
       "unused": [
         "hm"
       ],
@@ -5509,7 +5617,7 @@
     {
       "name": "tooth_eq_left",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1426,
+      "line": 1444,
       "unused": [
         "hx1"
       ],
@@ -5521,7 +5629,7 @@
     {
       "name": "tooth_on_right_dyadic_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1482,
+      "line": 1500,
       "unused": [
         "hj_hi"
       ],
@@ -5557,7 +5665,7 @@
     {
       "name": "transport_const_eq_exp",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 1702,
+      "line": 1703,
       "unused": [
         "hT"
       ],
@@ -5581,7 +5689,7 @@
     {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3651,
+      "line": 3672,
       "unused": [
         "hj"
       ],
@@ -5593,7 +5701,7 @@
     {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2972,
+      "line": 2993,
       "unused": [
         "hxM"
       ],
@@ -5605,7 +5713,7 @@
     {
       "name": "uniformPLApprox_two_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3042,
+      "line": 3063,
       "unused": [
         "hxM"
       ],
@@ -5617,7 +5725,7 @@
     {
       "name": "uniformPLApprox_zero_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2923,
+      "line": 2944,
       "unused": [
         "hxM"
       ],
@@ -5665,7 +5773,7 @@
     {
       "name": "unitaryStep",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 7347,
+      "line": 7349,
       "unused": [
         "hs"
       ],
@@ -5773,7 +5881,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4429,
+      "line": 4451,
       "unused": [
         "fun"
       ],
@@ -5796,10 +5904,10 @@
     }
   ],
   "stats": {
-    "total_findings": 470,
+    "total_findings": 479,
     "findings_with_3plus": 22,
-    "high_confidence": 16,
-    "low_confidence": 454,
+    "high_confidence": 17,
+    "low_confidence": 462,
     "high_confidence_3plus": 3
   }
 }

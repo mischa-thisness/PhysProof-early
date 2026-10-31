@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-26T01:11:19.838430+00:00",
+  "generated": "2026-10-31T21:31:10.109362+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -22,7 +22,7 @@
     {
       "name": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 187,
+      "line": 197,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
       "self_annotated": true,
@@ -49,7 +49,7 @@
     {
       "name": "isTransport_endpoint",
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
-      "line": 700,
+      "line": 701,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/10 elements from hypotheses: T, C, A, g, hT, hC, ...",
       "self_annotated": true,
@@ -76,7 +76,7 @@
     {
       "name": "wightman_to_haagKastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 620,
+      "line": 622,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap",
       "self_annotated": true,
@@ -139,7 +139,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1613,
+      "line": 1614,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -211,7 +211,7 @@
     {
       "name": "yang_mills_3d_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 735,
+      "line": 734,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -231,7 +231,7 @@
     {
       "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 969,
+      "line": 979,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 6 hypotheses to `ShallowRelu.approx_of_continuous` with existential conclusion",
       "self_annotated": false,
@@ -258,7 +258,7 @@
     }
   ],
   "stats": {
-    "total_theorems": 22226,
+    "total_theorems": 22779,
     "conditional_count": 24,
     "tautological_count": 4,
     "done_counted": 21,
