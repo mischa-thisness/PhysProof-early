@@ -6,19 +6,19 @@
   "owner": "Gemini 4 Argon",
   "branch": "gemini/lean436-post-prep-compat-2026-10-30",
   "base_commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
-  "dependencies": [
-    "lean436-rc2-combined-candidate-2026-10-30:5e7c67167a61727672769450a47ab2e5d3c5a7e9",
-    "lean436-prep-2026-10-30:1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
-    "lean436-poisson-spatial-2026-10-30:2a67d84f9874636626da22555a56b3fd0c66b6b8",
-    "lean436-poisson-spatial-2-2026-10-30:506f0f2b00a70f6f83c718f2eb8d36bf1fd2327a",
-    "lean436-poisson-minkowski-a-2026-10-30:407026fd2f26fa8b3ebde8065dc7c759a0e4fa67",
-    "lean436-poisson-minkowski-b-2026-10-30:2b876a87d2e68567491e078f000604c92c18a1d7",
-    "lean436-e8-batch1-2026-10-30:5c71a8345767806c2ccda9bf53dcdd26520e3f27",
-    "lean436-e8-batch2-2026-10-30:e036fd9560be58de2243fa650f6838d14bd1beea",
-    "lean436-e8-batch3-2026-10-30:5ab07906779923d46d79641dc57bbcf1d14b375e"
-  ],
+  "dependencies": {
+    "lean436-rc2-combined-candidate-2026-10-30": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+    "lean436-rc2-candidate-2026-10-30": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+    "lean436-poisson-spatial-2026-10-30": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+    "lean436-poisson-spatial-batch2-2026-10-30": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+    "lean436-poisson-minkowski-a-2026-10-30": "0da505e79193dd3a693e5d454d2080204c23aebd",
+    "lean436-poisson-minkowski-b-2026-10-30": "91c202987c163c8a63edfa59a3cf72d857988dc8",
+    "claude-e8-rc2-batch1-2026-10-30": "b8939d0e90247e1d63c2680bda0bcfbd3f516402",
+    "claude-e8-rc2-batch2-2026-10-30": "1ad5c77920b4a517bb95e94da48ddc45b6dca60f",
+    "claude-e8-rc2-batch3-2026-10-30": "93fba10b48b90c2e6bb7287fd7e289402e92ee6e"
+  },
   "toolchain": "leanprover/lean4:v4.36.0-rc2",
-  "mathlib_rev": "3c3efbe1bfbe5092be3ff5f43a5ea4ecdf2a4af0",
+  "mathlib_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
   "validation_command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
   "jobs_completed": "20407/20407",
   "exit_code": 0,
@@ -27,7 +27,44 @@
   "linter_errors": 0,
   "sorry_introduced": 0,
   "custom_axioms_introduced": 0,
-  "statement_preservation": "All public theorem/lemma/def/abbrev/instance/structure declarations and all assert_pure_kernel guards preserved verbatim across all 70 modified .lean files.",
+  "statement_preservation": {
+    "statement_weakening_found": false,
+    "added_admissions_or_custom_axioms_found": false,
+    "guard_occurrences_preserved": 1713,
+    "loc_path_connected_alias_replacements": {
+      "count": 8,
+      "from": "LocPathConnectedSpace",
+      "to": "LocallyPathConnectedSpace",
+      "files": [
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean"
+      ],
+      "note": "Replaced deprecated Mathlib alias LocPathConnectedSpace with its defining typeclass LocallyPathConnectedSpace."
+    },
+    "added_private_helpers": {
+      "count": 22,
+      "note": "22 private helper declarations (private theorem / private lemma) added across the 70 files to factor RC2 elaboration and algebraic steps without altering public theorem statements."
+    },
+    "local_unsafe_reducibility_workarounds": {
+      "count": 6,
+      "files": [
+        "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean"
+      ],
+      "note": "File-scoped attribute [local reducible] under set_option allowUnsafeReducibility true on semireducible Fock/one-particle carrier abbreviations (BoseFockSpace, ScalarFockSpace, OneParticleSpace) so simp/rw at implicit transparency matches carrier instances."
+    },
+    "star_alg_equiv_coercion_instance": {
+      "file": "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean",
+      "declaration": "instance {A B : Type*} [Semiring A] [Semiring B] [Algebra \u2102 A] [Algebra \u2102 B] [Star A] [Star B] : CoeOut (A \u2243\u22c6\u2090[\u2102] B) (A \u2192\u22c6\u2090[\u2102] B)",
+      "rationale": "Retained at module scope because both SegalFieldAlgebraCovariance.lean and its downstream importer FreeScalarVacuumAlgebraNet.lean apply Subalgebra.map to (\u2191(conjStarAlgEquiv ...)), where Mathlib v4.36.0-rc2 requires an explicit CoeOut from StarAlgEquiv to StarAlgHom."
+    }
+  },
   "build_log": {
     "path": "META/lean436-post-prep-compat-2026-10-30/build-full-rc2-passed.log",
     "sha256": "d5dbcd3555099891640aaaa734feefde873eca45be9475aabdbe5aa82ec32f1b"
@@ -453,6 +490,39 @@
       "kind": "lean_module",
       "algo": "sha256",
       "digest": "868c6f92dc2839ccb55c9994f8c585bff8fa2fe7d0603b935e46a9ab8836cd36"
+    }
+  ],
+  "previous_submitted_commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+  "mathlib_tag": "v4.36.0-rc2",
+  "distinct_build_attempts": [
+    {
+      "attempt": "failed-5e7-combined-candidate-baseline",
+      "commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "exit_code": 1,
+      "log_path": "/home/mischa/projects/PhysProof/.worktrees/gemini-lean436-rc2-combined-candidate-2026-10-30/META/lean436-rc2-combined-candidate-2026-10-30/build-full-rc2.log",
+      "log_bytes": 13012355,
+      "log_sha256": "cb891290ac0ff51ac6755b506e6c786ff4adcbec0f475adf62e71f99e46784a1",
+      "note": "Initial full-build attempt on combined RC2 candidate 5e7c67167a61727672769450a47ab2e5d3c5a7e9 that exposed the 5 post-prep leaf chains."
+    },
+    {
+      "attempt": "precommit-55734-incremental-full-build",
+      "source_commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+      "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "jobs_completed": "20407/20407",
+      "physproof_log_entries": {
+        "Built": 3,
+        "Replayed": 1058
+      },
+      "declarations_linted": 34620,
+      "auto_declarations_linted": 27855,
+      "linter_errors": 0,
+      "log_path": "META/lean436-post-prep-compat-2026-10-30/build-full-rc2-passed.log",
+      "log_bytes": 13540480,
+      "log_sha256": "d5dbcd3555099891640aaaa734feefde873eca45be9475aabdbe5aa82ec32f1b",
+      "log_blob": "e335e1b53457477ffea84b31d37b0ec27754e708",
+      "grade": "Incremental full repository build run before commit 55734a6fe9f9d16ed8d85b502b2a2d94324514bb, with post hoc hashes matching all 70 changed Lean sources."
     }
   ]
 }
