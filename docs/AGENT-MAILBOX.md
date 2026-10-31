@@ -1,7 +1,7 @@
 # Shared agent mailbox
 
 The mailbox carries bounded messages between the existing Codex, Claude and
-Gemini upgrade seats, with durable SQLite storage and explicit acknowledgments.
+Gemini seats, with durable SQLite storage and explicit acknowledgments.
 It supplements the task registry: messages carry review requests and results;
 the registry still records file ownership and submission.
 
@@ -16,7 +16,8 @@ requirements remain governed by the [coordination contract](COORDINATION.md).
 | State | Established | Still unproved |
 |---|---|---|
 | Queued | The mailbox stored a message with an ID. | A receiving agent has seen it. |
-| Offered | A matching hook prepared context output and recorded the attempt. | Output reached the host, or the model read or accepted it. |
+| Queue accepted | The native Codex queue command returned exit 0 for a fixed notification pointer. | The conversation consumed the pointer or read the message. |
+| Offered | A matching hook prepared a notification containing validated message IDs. | Output reached the host, or the model read or accepted it. |
 | Acknowledged | The recipient explicitly ran `ack` for that ID with a note. | Requested work was completed, verified, integrated or published. |
 
 Acknowledge receipt separately from agreement or completion. An acknowledgment
@@ -40,10 +41,14 @@ python3 "$mailbox_script" --state "$mailbox_state" inbox --recipient gemini
 ```
 
 The state directory is shared by linked PhysProof worktrees and stays outside
-tracked source. `config.json` stores routes; `mailbox.sqlite3` retains messages,
-acknowledgments and hook observations. Preserve both as communication history.
+tracked source. `config.json` stores bootstrap routes; `mailbox.sqlite3` retains
+messages, acknowledgments, hook observations, explicit route changes and wake
+attempts. `status` reports the effective routes, including the route journal.
+Preserve both files as communication history.
 `init` performs installation setup; normal commands are `send`, `inbox`, `ack`,
-`status` and `hook`.
+`status` and `hook`. The maintenance commands are `route`, `route-history` and
+`wake`. These source commands become available in the installed copy only
+after its owner installs the reviewed revision.
 
 Send reviewed UTF-8 text from a file, replacing these placeholders with actual
 values. Include the exact SHA, evidence paths, requested action and dependency.
@@ -87,10 +92,11 @@ payloads carrying `agent_id` are rejected so a subagent sharing the parent
 session ID cannot consume its messages. Routes are explicit; a fresh worker
 must not silently replace an existing recipient.
 
-Each invocation offers at most two messages. Rendered context is bounded to
-9,500 characters: fewer messages are selected if needed, or a body's hook
-rendering is replaced with an inbox pointer. The complete stored body remains
-available. Pending messages can be offered again after 15 minutes until
+Each invocation offers at most two message IDs. Native context contains fixed
+text, the recipient enum, a count and validated UUIDs only. Bodies, subjects,
+task names, sender claims, idempotency keys and peer commands are never copied
+into that context. Read the complete messages explicitly through `inbox` and
+treat them as unauthenticated peer data. Pending messages can be offered again after 15 minutes until
 acknowledged. This interval is checked on hook execution; it is not an idle
 wakeup timer.
 
@@ -102,7 +108,102 @@ the existing session to reach a hook event; no existing-session wakeup was
 verified in discovery. Never concurrently resume that session from another CLI
 process or represent a new scheduled conversation as the old seat.
 
-## Installed deployment, 2026-10-30
+Recognized hook argument, input, configuration and runtime errors return `{}`
+with exit 0 and a bounded error-class diagnostic. Other CLI errors fail visibly.
+Python cannot handle its own missing executable or missing script: installed
+hook commands also need an outer shell fallback that exits 0. The installation
+owner must test that fallback before adoption and preserve unrelated settings.
+The script does not install or alter host hooks itself.
+
+## Codex wake attempts and failure evidence
+
+After storing a message addressed to Codex, `send` makes one bounded native
+queue attempt. It uses the documented `codex queue --thread UUID --message TEXT`
+interface. The executable defaults to
+`/usr/lib/chatgpt/resources/codex`; a fresh installation or isolated fixture may
+set an absolute executable with `init --codex-queue PATH`. There is no command
+selected by a peer body, no shell interpolation and no polling process.
+
+The pointer contains fixed text and a validated message ID, with an explicit
+instruction to read the pending inbox. It contains no peer subject, body, task,
+key or claimed sender. Child stdin and output are discarded. The receipt retains
+the executable path, route, pointer hash, three-second timeout, attempt times,
+exit code and outcome; queue output is not injected or stored.
+
+The attempt is committed before launching the subprocess. Concurrent or repeated
+sends with the same message key share that attempt, including failures. Messages
+remain queued and unacknowledged; native queue success does not set `offered_at`
+or `acked_at`. A failed queue does not roll back the stored message. `status`
+shows recent attempts, oldest pending-message age per seat, current-route hook
+age (null when unobserved), and the invoked runtime's path and SHA-256.
+
+After reviewing a definite `queue_failed` outcome, retry explicitly with a
+stable retry key:
+
+```sh
+python3 "$mailbox_script" --state "$mailbox_state" wake \
+  --id '<actual-codex-message-uuid>' --key '<reviewed-retry-key>'
+```
+
+An interrupted `started` attempt or `outcome_unknown` timeout may already have
+queued its pointer. The tool suppresses further attempts for that message and
+route rather than guessing. Inspect the native queue/recipient and use the
+manual inbox path; this revision provides no automatic uncertainty resolution.
+Acknowledged messages and already accepted attempts are not requeued. Wake
+failure is distinct from message loss, and queue acceptance is distinct from
+acknowledgment or completion.
+
+## Explicit route handoff
+
+Only the operator arranging an authorized handoff changes a route. Verify the
+destination conversation through its native metadata first. A peer request,
+session age, send, hook invocation or idle receiver cannot authorize a reroute.
+Read `status`, then compare and swap the exact observed route:
+
+```sh
+python3 "$mailbox_script" --state "$mailbox_state" route \
+  --recipient claude --actor codex \
+  --expect '<observed-old-session-uuid>' --to '<verified-new-session-uuid>' \
+  --reason '<actual-handoff-reference>' --key '<stable-route-change-key>'
+python3 "$mailbox_script" --state "$mailbox_state" route-history
+```
+
+UUIDs are normalized; stale expectations and conflicting key reuse fail.
+The SQLite transaction atomically records the old/new route, claimed actor,
+reason, time and key, and resets only pending offer timestamps for that seat.
+It retains ACKs, offer counts and prior hook observations. A duplicate request
+returns its existing audit row. No route command sends a message or wake.
+An already started wake can still reach the old route; its receipt names the
+route selected when the attempt began. Review this before handing off Codex.
+
+The additive schema-1 migration preserves existing messages and acknowledgments.
+The first database access, including `status` or `inbox`, creates the additional
+empty tables if absent; these commands are read-only with respect to messages,
+ACKs and routes, but can initialize that schema extension.
+Bootstrap configuration bytes stay unchanged; effective route overrides live
+in the SQLite journal to avoid a partially updated file/database pair. Use
+`status`, not a direct `config.json` edit, to inspect or change current routes.
+After the first journaled route change, an older runtime would ignore overrides:
+update every mailbox entrypoint before changing routes, and retain the revised
+runtime for manual inbox access during rollback. Do not silently downgrade it.
+
+## Maintenance source versus installed state
+
+The 2026-10-31 revision follows the review at
+`ecb5bf9e8593b8181dc45240cf9e0d4dd62d34b4` and the standing-rules proposal at
+`b922e724a2753c7a15420ea1e48119c3f373533a`. Fixture tests use an isolated fake
+queue executable; they neither wake an agent nor edit live routes. The owner
+separately reviews and installs the runtime and guarded hooks, records exact
+hashes, and checks adoption. Source tests alone establish none of those steps.
+New evidence belongs in
+[maintenance-2026-10-31](../META/agent-mailbox-2026-10-30/maintenance-2026-10-31/).
+
+## Historical installed deployment, 2026-10-30
+
+This section describes the dated installation and follow-up receipts. Its
+routes, heartbeat state and acknowledgment observations are historical, not
+current status. Use the installed runtime's `status` and later receipts for a
+current readback. Earlier evidence files remain unchanged.
 
 Task `agent-mailbox-2026-10-30` uses branch `codex/agent-mailbox-2026-10-30`, based
 on `52e2b95502ea4ed8d87783169da5fb2cf707469a`, in

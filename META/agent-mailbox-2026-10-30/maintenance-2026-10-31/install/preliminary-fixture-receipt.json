@@ -1,0 +1,35 @@
+{
+  "helper_sha256": "b9c146eb56e1ccee2fbf80ceb44af32b4bc147a1a36e584effd7454ff8af326e",
+  "command": "python3 inline fixture harness (retained test source in command history)",
+  "checks": [
+    {
+      "check": "claude unrelated settings preserved and transform idempotent",
+      "passed": true
+    },
+    {
+      "check": "gemini unrelated settings preserved and transform idempotent",
+      "passed": true
+    },
+    {
+      "check": "missing hook returns empty JSON and exit 0",
+      "passed": true
+    },
+    {
+      "check": "argument-error hook returns empty JSON and exit 0",
+      "passed": true
+    },
+    {
+      "check": "timeout hook returns empty JSON and exit 0",
+      "passed": true
+    },
+    {
+      "check": "success hook returns empty JSON and exit 0",
+      "passed": true
+    },
+    {
+      "check": "concurrent settings drift refused without overwriting",
+      "passed": true
+    }
+  ],
+  "passed": true
+}
