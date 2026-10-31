@@ -22,7 +22,17 @@ let old = await request(ROUTES.legacyManifest), fresh = await request(ROUTES.man
 assert.equal(await old.text(), v1);
 assert.equal(await fresh.text(), v2);
 assert.deepEqual(reads, [KV_KEYS.legacyManifest, KV_KEYS.manifest]);
-assert.equal((await request(ROUTES.manifest, { 'If-None-Match': fresh.headers.get('ETag') })).status, 304);
+const etag = fresh.headers.get('ETag');
+assert.equal((await request(ROUTES.manifest, { 'If-None-Match': etag })).status, 304);
+// Production revalidations carry the tag Cloudflare weakened on compression.
+const weak = await request(ROUTES.manifest, { 'If-None-Match': 'W/' + etag });
+assert.equal(weak.status, 304);
+assert.equal(weak.headers.get('ETag'), etag);
+assert.equal(weak.headers.get('Cache-Control'), fresh.headers.get('Cache-Control'));
+assert.equal((await request(ROUTES.manifest, { 'If-None-Match': '"atlas0-0", W/' + etag })).status, 304);
+assert.equal((await request(ROUTES.manifest, { 'If-None-Match': '*' })).status, 304);
+assert.equal((await request(ROUTES.manifest, { 'If-None-Match': 'W/"atlas0-0"' })).status, 200);
+assert.equal((await request(ROUTES.manifest, { 'If-None-Match': etag.slice(0, -1) + '0"' })).status, 200);
 assert.equal((await request('/api/atlas/manifest/v3')).status, 404);
 store.delete(KV_KEYS.manifest);
 assert.deepEqual(await (await request(ROUTES.manifest)).json(), { published: false });
@@ -34,6 +44,11 @@ assert.equal((await request(ROUTES.legacyManifest)).status, 503);
 store.set(KV_KEYS.legacyManifest, '{broken');
 assert.equal((await request(ROUTES.legacyManifest)).status, 503);
 const html = buildAtlasHtml({ scriptSrc: '/atlas/atlas.123456789abc.js' });
-assert.ok(html.includes('href="/api/atlas/manifest/v2" as="fetch"'));
+assert.ok(html.includes('href="/api/atlas/manifest/v2" as="fetch" crossorigin>'));
 assert.ok(!html.includes('href="/api/atlas/manifest" as="fetch"'));
-console.log('ALL OK: isolated v1/v2 manifest keys/routes, missing/version/corruption handling, v2 preload');
+// fetch() defaults to mode cors + credentials same-origin; a fetch preload
+// without crossorigin is no-cors + include, which Chrome refuses to reuse.
+assert.ok(buildAtlasHtml({ binHash: 'f469d9bfb670' }).includes('href="/api/atlas/bin/f469d9bfb670" as="fetch" crossorigin>'));
+// The script preload must NOT carry it: the <script defer> it serves has none.
+assert.ok(html.includes('href="/atlas/atlas.123456789abc.js" as="script">'));
+console.log('ALL OK: isolated v1/v2 manifest keys/routes, weak/list/* If-None-Match, missing/version/corruption handling, v2 + bin preloads match fetch()');

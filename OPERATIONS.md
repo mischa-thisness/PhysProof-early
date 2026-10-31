@@ -29,10 +29,10 @@ gate work are documented in the coordination contract.
 
 Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at session start.
 The journal explains verified outcomes, heartbeat retains reflection, and
-activity records observable changes. Claude Fable and Codex share explicit
-attribution, immutable records and dated evidence-backed followups. An authored
-capsule is required from session 916; closeout checks actual placeholders and
-gloss defects. Current journal output is diagnostic: no length/prediction/bullet
+activity records observable changes. Claude Fable, Codex and Gemini share
+explicit attribution, immutable records and dated evidence-backed followups.
+An authored capsule is required from session 916; closeout checks actual
+placeholders and gloss defects. Current journal output is diagnostic: no length/prediction/bullet
 floor and no scientific STUCK for editorial advice. Old scores stay historical.
 
 ## Dashboard / JavaScript / HTML Editing

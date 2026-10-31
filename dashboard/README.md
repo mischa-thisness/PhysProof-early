@@ -2,66 +2,92 @@
 
 Live at **https://physproof.thisness.us/**
 
+A Cloudflare Worker that serves the single-page dashboard (`/`, `/live`,
+`/sorrys`, `/papers` and the other SPA routes), standalone pages and papers,
+the WebGL Proof Atlas (`/atlas`), the Argon 3D client (`/argon`) and the
+`/api/*` routes. [docs/DASHBOARD-GUIDE.md](../docs/DASHBOARD-GUIDE.md) is the
+full reference; [DESIGN.md](DESIGN.md) is the design contract.
+
 ## Architecture
 
 ```
-Your machine                          Cloudflare Edge
-───────────────                       ─────────────────────────
-Claude Code session                   Worker (physproof-dash)
-  → make end                            ├─ GET  /         → dependency graph
-  → push-dashboard.sh                   ├─ GET  /table    → sorry database
-    → curl POST ────────────────────►   ├─ GET  /live     → activity feed
-  → emit.sh (during session)            ├─ POST /api/sync → receive state
-    → curl POST ────────────────────►   ├─ POST /api/event→ receive events
-                                        └─ KV store       → persist data
+Your machine                           Cloudflare edge
+───────────────                        ─────────────────────────────────
+make deploy (named integrator)         Worker physproof-dash (dist/index.js)
+  → scripts/deploy-dashboard.sh  ───►    Workers API upload; KV writes for
+                                         Lean source, decl index, papers, Atlas
+make sync / session start and end
+  → scripts/push-dashboard.sh    ───►    POST /api/sync   → KV state
+scripts/emit.sh (during sessions) ──►    POST /api/event  → live feed
+                                         KV namespace PHYSPROOF
 ```
+
+`dashboard/esbuild.config.mjs` bundles `src/` into `dist/index.js`
+(gitignored). `src/index.js` routes requests; `src/api/` serves `/api/*`.
 
 ## Deploying
 
 ```bash
-make deploy    # uses Cloudflare API via 1Password
+make deploy    # named integrator only
 ```
 
-This runs `scripts/deploy-dashboard.sh` which:
-1. Reads the Global API Key from 1Password
-2. Uploads `dashboard/src/index.js` as an ES module to the zone account
-3. Binds the PHYSPROOF KV namespace
-4. Verifies the deployment
+`scripts/deploy-dashboard.sh` builds, runs the pre-deploy gates, publishes the
+Atlas data, uploads `dist/index.js` through the Cloudflare API and verifies the
+live site. It prefers a scoped `CF_API_TOKEN`; the Global API Key is a
+deprecated fallback. The guide's "Deploy Pipeline" and credential sections
+give the details.
 
-**Do NOT use `npx wrangler deploy`** — the wrangler OAuth token targets a different
-Cloudflare account than the one hosting the `thisness.us` zone.
+Never deploy with `wrangler deploy`: it skips every gate, and the wrangler
+OAuth token targets a different Cloudflare account than the one hosting the
+`thisness.us` zone.
 
-## Cloudflare Config
+## Cloudflare config
 
 | Setting | Value |
 |---------|-------|
 | Account | `0e9177e2217d7e43ef702b28ef906314` (thisness.us zone account) |
 | Worker | `physproof-dash` |
 | KV namespace | `PHYSPROOF` (`3997ceb3dec04d4b87bfbaaa20262a23`) |
-| Domain | `physproof.thisness.us` (CNAME → workers.dev, route on zone) |
-| Secret | `SYNC_KEY` (set via API, value in `.env`) |
+| Domain | `physproof.thisness.us` (route on the zone) |
 
-## Data Sync
+Worker secrets: `SYNC_KEY` authorizes the write endpoints (the client side is
+`PHYSPROOF_SYNC_KEY` in `.env`). `CF_ANALYTICS_TOKEN` is bound by the deploy
+when it resolves one; `CF_ACCOUNT_TAG` and `CF_SITE_TAG` are set separately
+with `wrangler secret put`. `/api/analytics` needs all three. The optional
+`CF_WORKER_NAME` (default `physproof-dash`) names the Worker for the
+analytics service view.
 
-State is pushed automatically:
-- **`make end`** → `push-dashboard.sh` → POST `/api/sync` (sorry-db, build status, lessons)
-- **`emit.sh`** → POST `/api/event` (live activity events during sessions)
+## Data
 
-Config in `.env` (git-ignored):
+- `push-dashboard.sh` sends sorry-db, audit, intelligence, references,
+  heartbeats, progress and docs to `/api/sync`, and the session journals to
+  `/api/session`.
+- `emit.sh` sends live activity events to `/api/event`.
+- `make deploy` also writes the Lean source files, the declaration index,
+  papers and the Proof Atlas to KV. The Lean source is public: `/api/file`
+  serves it.
+
+Client config in `.env` (git-ignored):
+
 ```
 PHYSPROOF_DASH_URL=https://physproof.thisness.us
 PHYSPROOF_SYNC_KEY=<secret>
 ```
 
-## Local Development
+## Local development
 
 ```bash
 cd dashboard
-npx wrangler dev    # local dev server (uses wrangler.toml, works despite account mismatch)
+npm run dev    # builds dist/index.js, then runs wrangler dev --config ./wrangler.toml
 ```
+
+The build's prebuild regenerates tracked files (for example
+`src/html/glossary.js` and the generated glossary markdown), so review
+`git status` before committing. `wrangler dev` alone serves whatever
+`dist/index.js` already exists. `node ../scripts/validate-dashboard-js.js`
+checks the source in about a second without a build.
 
 ## Security
 
-- Dashboard views are public (anyone with the URL can view)
-- Sync/event endpoints require `X-Sync-Key` header
-- No source code is transmitted — only sorry metadata, stats, and activity events
+- Dashboard views are public.
+- Write endpoints require the `X-Sync-Key` header and are rate-limited.

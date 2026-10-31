@@ -142,8 +142,8 @@ managed worktrees, absent inputs, scoped plans, and remote-file preservation.
    - Sync key (`X-Sync-Key`): generate a new value, set it as the worker secret (`wrangler secret put SYNC_KEY`) and in `.env`.
    - Recreate `.env` from `.env.example`; `chmod 600 .env`.
 5. **Lean toolchain:** `lake exe cache get` before the first build (hours vs minutes).
-6. **Lean-QuantumInfo sibling:** clone it next to PhysProof (`../Lean-QuantumInfo`) — the lakefile requires it by path (see audit finding on pinning).
-7. **Daemons + worktree symlink:** `bash scripts/start-daemons.sh`; the worktree quantumInfo symlink is recreated by `setup-worktree.sh`.
+6. **Lean-QuantumInfo:** no sibling checkout is needed. `lakefile.toml` requires the public compatibility fork `https://git.sr.ht/~thisness-us/Lean-QuantumInfo` at an exact revision (recorded in `lake-manifest.json`), and Lake fetches it into `.lake/packages/quantumInfo`.
+7. **Daemons + worktree build cache:** `bash scripts/start-daemons.sh`; in a worker worktree without a `.lake`, `scripts/setup-worktree.sh` copies the main checkout's `.lake` (copy-on-write where the filesystem supports it) and refuses a symlinked `.lake`. No quantumInfo symlink is involved.
 
 ## Restore: single corrupted state DB
 

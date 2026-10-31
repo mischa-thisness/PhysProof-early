@@ -1,7 +1,7 @@
 // Paper rendering CSS — theorem environments, Latin Modern font, open problems
 // Used by the paper modal for PhD-level mathematical document rendering
 
-export const PAPER_CSS = `
+export const PAPER_CSS = String.raw`
 .paper-body {
   font-family: var(--font-reading);
   font-size: 14px;
@@ -37,7 +37,7 @@ export const PAPER_CSS = `
 
 .thm-proof { margin: 16px 0; padding: 12px 16px; }
 .thm-proof::before { content: "Proof. "; font-style: italic; }
-.thm-proof::after { content: "\\25A0"; float: right; color: var(--text3); }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
 
 /* Collapsible proofs */
 details.proof-collapsible { margin: 16px 0; }
@@ -49,11 +49,11 @@ details.proof-collapsible summary {
   list-style: none;
   user-select: none;
 }
-details.proof-collapsible summary::before { content: "\\25B6  Proof. "; font-style: italic; }
-details.proof-collapsible[open] summary::before { content: "\\25BC  Proof. "; }
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
 details.proof-collapsible summary::-webkit-details-marker { display: none; }
 details.proof-collapsible .proof-content { padding: 8px 16px; }
-details.proof-collapsible .proof-content::after { content: "\\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
 
 /* Cross-reference links to other papers */
 a.paper-xref {

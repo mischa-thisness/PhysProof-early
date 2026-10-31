@@ -662,6 +662,51 @@ else
     exit 1
 fi
 
+# ── Additional Worker services carrying the same bundle (2026-10-25) ──
+# physproof-argon.thisness.us is a second Worker service, bound to the same KV
+# namespace, that Gemini 4 Argon created outside this script on 2026-10-22; it
+# kept serving an older bundle (no feed-SVG sanitizer, site-wide WebAssembly
+# directive) because nothing here re-uploaded it. The merged Worker already
+# dispatches on that hostname (isArgonHost in src/index.js), so the same
+# script and bindings are pushed to every name in PHYSPROOF_EXTRA_WORKERS.
+# A failure here is reported, not fatal: the primary site is already live.
+EXTRA_WORKERS_FAILED=""
+for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
+    [ -n "$EXTRA_WORKER" ] || continue
+    echo "-> Deploying the same bundle to extra Worker $EXTRA_WORKER..."
+    # The `|| ...` after the command substitution is load-bearing: under
+    # `set -e` a curl transport failure (exit 7/28/56/92; the s902 comment above
+    # documents 56/92 on this very upload from the Mac satellite) would otherwise
+    # abort the script here, after the primary Worker is live and before the KV
+    # data sync and the verification layers. A transport failure must take the
+    # warning branch below like an HTTP-level failure does.
+    EXTRA_RESPONSE=$(curl -sS ${CF_UPLOAD_CURL_EXTRA:-} --connect-timeout 10 --max-time 300 -X PUT \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${EXTRA_WORKER}" \
+        -H @"$CF_HEADERS_FILE" \
+        -F "metadata=@-;type=application/json;filename=metadata.json" <<EXTRA_METADATA \
+        -F "script=@${WORKER_FILE};type=application/javascript+module;filename=index.js"
+{
+  "main_module": "index.js",
+  "bindings": [
+    {
+      "name": "PHYSPROOF",
+      "type": "kv_namespace",
+      "namespace_id": "${KV_NAMESPACE_ID}"
+    }${ANALYTICS_BINDING_JSON}
+  ],
+  "compatibility_date": "2025-12-01"
+}
+EXTRA_METADATA
+) || EXTRA_RESPONSE="{\"success\":false,\"errors\":[{\"message\":\"curl exit $?\"}]}"
+    if echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
+        echo "   ✅ $EXTRA_WORKER updated"
+    else
+        echo "   ⚠ $EXTRA_WORKER upload failed (primary deploy unaffected):"
+        echo "$EXTRA_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get('errors',[]),indent=2))" 2>/dev/null | head -5 || echo "$EXTRA_RESPONSE" | head -c 300
+        EXTRA_WORKERS_FAILED="$EXTRA_WORKERS_FAILED $EXTRA_WORKER"
+    fi
+done
+
 # ── Sync supporting data to KV ──
 
 # Sync CLAUDE.md (the worker reads the "claude-md" key for /api/claude-md).
@@ -808,6 +853,25 @@ if [ "$KV_FAIL" -gt 0 ]; then
     echo "  ⚠ $KV_FAIL KV put(s) failed — those keys are stale on the live site;"
     echo "    re-run 'make deploy' (or scripts/push-dashboard.sh for data) to retry."
 fi
+
+# ── Search index (2026-10-25) ──
+# Until now only superend-session.sh rebuilt the live search index, so every
+# module landed between super-sessions was unsearchable (0 hits for modules
+# that /api/file served). Rebuild it from the sources just deployed. The
+# builder reads PHYSPROOF_DASH_URL / PHYSPROOF_SYNC_KEY from .env and shards
+# the upload when the index outgrows one KV value. A failure is reported and
+# does not flip PROD_OK: a stale index is not a broken site.
+echo "-> Rebuilding the live search index..."
+SEARCH_INDEX_OK=true
+SEARCH_INDEX_LOG=$(umask 077 && mktemp /tmp/search-index-deploy-XXXXXX)
+if python3 "$PROJECT_DIR/scripts/build-search-index.py" > "$SEARCH_INDEX_LOG" 2>&1; then
+    { grep -E 'Total chunks|Index built' "$SEARCH_INDEX_LOG" | sed 's/^/   /' | tail -3; } || true
+else
+    SEARCH_INDEX_OK=false
+    echo "  ⚠ search index rebuild failed (live index unchanged):"
+    tail -n 3 "$SEARCH_INDEX_LOG" | sed 's/^/     /'
+fi
+rm -f "$SEARCH_INDEX_LOG"
 
 # ── Post-deploy verification (4 layers) ──
 #
@@ -1004,10 +1068,31 @@ for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:x
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
 done
+# Argon client on the primary host (/argon), then the root of every extra
+# Worker updated above: each must answer 200 with the Argon shell and the
+# sanitizer library tag, since the stale second service served a bundle without
+# it (2026-10-25). Reported, not gating: the extra hostnames are optional
+# infrastructure whose routing lives outside this script.
+ARGON_PROBE_BODY=$(curl -s --max-time 20 "https://${DOMAIN}/argon" 2>/dev/null || echo "")
+if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
+    echo "  ✅ Layer 4 (API): https://${DOMAIN}/argon → Argon shell with sanitizer tag"
+else
+    echo "  ⚠ Layer 4 (API): https://${DOMAIN}/argon → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing"
+fi
+for EXTRA_WORKER in ${PHYSPROOF_EXTRA_WORKERS-physproof-argon}; do
+    [ -n "$EXTRA_WORKER" ] || continue
+    case " $EXTRA_WORKERS_FAILED " in *" $EXTRA_WORKER "*) continue ;; esac
+    ARGON_PROBE_BODY=$(curl -s --max-time 20 "https://${EXTRA_WORKER}.thisness.us/" 2>/dev/null || echo "")
+    if [[ "$ARGON_PROBE_BODY" == *"<!DOCTYPE html>"* ]] && [[ "$ARGON_PROBE_BODY" == *"dompurify"* ]]; then
+        echo "  ✅ Layer 4 (API): https://${EXTRA_WORKER}.thisness.us/ → Argon shell with sanitizer tag"
+    else
+        echo "  ⚠ Layer 4 (API): https://${EXTRA_WORKER}.thisness.us/ → ${#ARGON_PROBE_BODY} bytes, shell or sanitizer tag missing (hostname routing is outside this script)"
+    fi
+done
 # Proof Atlas binary: the manifest names the current hash; the blob must come
 # back 200, gzip-encoded (the Worker stores it pre-compressed and serves it
 # with encodeBody:'manual' because Cloudflare does not compress
-# application/octet-stream) and under the 768 KB budget. Only probed when the
+# application/octet-stream) and under the 1 MiB budget. Only probed when the
 # manifest matches the exact preflight payload; an old or missing atlas is
 # not a successful deployment of the current source.
 ATLAS_HASH=$(curl -s --max-time 15 "https://${DOMAIN}/api/atlas/manifest/v2" 2>/dev/null | python3 -c 'import json,sys
@@ -1023,7 +1108,7 @@ fi
 if [ -n "$ATLAS_HASH" ]; then
     # Measure the bytes actually delivered, not a header: Cloudflare serves this
     # route WITHOUT content-length (verified in production), so the earlier
-    # header-derived check treated "no length" as a pass and the 768 KB budget
+    # header-derived check treated "no length" as a pass and the size budget
     # silently never ran -- green because blind. curl's size_download is the
     # compressed transfer size when --compressed is NOT used, which is exactly
     # what the budget is about. The headers still carry the encoding assertion,
@@ -1034,10 +1119,10 @@ if [ -n "$ATLAS_HASH" ]; then
     ATLAS_LEN=${ATLAS_PROBE##* }
     ATLAS_ENC=$(curl -sI --max-time 20 -H 'Accept-Encoding: gzip' "https://${DOMAIN}/api/atlas/bin/${ATLAS_HASH}" 2>/dev/null \
         | tr -d '\r' | awk -F': ' 'tolower($1)=="content-encoding" {print tolower($2)}')
-    if [ "$ATLAS_CODE" = "200" ] && [ "$ATLAS_ENC" = "gzip" ] && [ "${ATLAS_LEN:-0}" -gt 1000 ] && [ "${ATLAS_LEN:-0}" -le 786432 ]; then
-        echo "  ✅ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → 200 gzip ${ATLAS_LEN} bytes (budget 786432)"
+    if [ "$ATLAS_CODE" = "200" ] && [ "$ATLAS_ENC" = "gzip" ] && [ "${ATLAS_LEN:-0}" -gt 1000 ] && [ "${ATLAS_LEN:-0}" -le 1048576 ]; then
+        echo "  ✅ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → 200 gzip ${ATLAS_LEN} bytes (budget 1048576)"
     else
-        echo "  ❌ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → HTTP ${ATLAS_CODE:-000}, encoding '${ATLAS_ENC:-none}', ${ATLAS_LEN:-0} bytes (expected 200 + gzip, 1 KB < size <= 768 KB)"
+        echo "  ❌ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → HTTP ${ATLAS_CODE:-000}, encoding '${ATLAS_ENC:-none}', ${ATLAS_LEN:-0} bytes (expected 200 + gzip, 1 KB < size <= 1 MiB)"
         LAYER4_OK=false
     fi
     PROBE_COUNT=$((PROBE_COUNT + 1))

@@ -25,7 +25,7 @@ SHELL := /bin/bash
 # Validation bound-widening guard (validation-as-proof methodology)
 .PHONY: check-bounds
 # Audit 2026-06-10 wiring: test umbrella + gate self-tests + hooks installer
-.PHONY: test test-bound-widening honesty-self-test install-hooks
+.PHONY: test test-dashboard test-bound-widening honesty-self-test install-hooks
 .PHONY: audit-session test-session
 # Audit 2026-06: recipe-only targets that were missing from .PHONY. A root
 # `research/` directory (hyperresearch tooling) made `make research` a silent
@@ -75,8 +75,11 @@ help:
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make integrity         Run ALL $(words $(INTEGRITY_CHECKS)) standalone checks"
-	@echo "  make test              Fail-fast test umbrella: bound-widening gate +"
-	@echo "                         honesty-detector self-test"
+	@echo "  make test              Fail-fast umbrella: gate self-tests plus lifecycle,"
+	@echo "                         coordination and dashboard regressions; builds the"
+	@echo "                         dashboard, needs Chromium + dashboard/node_modules"
+	@echo "  make test-dashboard    Fast offline dashboard tests, also run by make test"
+	@echo "                         (no build, browser or network)"
 	@echo "  make install-hooks     git config core.hooksPath .githooks (once per clone)"
 	@echo "  make check-bounds      Fail if a validation bound widened across a commit"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
@@ -526,6 +529,9 @@ test-bound-widening:
 # Fail-fast umbrella: the single fail-able entry point for the wired test
 # corpus (audit 2026-06-10 found 12/15 tests/ files orphaned). Stops at
 # the first red test; honesty-self-test is defined under Honest-count.
+# test-dashboard runs after the gate self-tests and before the end-session,
+# emission, build and browser steps; it needs no build or network (its
+# validator also scans dashboard/dist when one exists).
 test: test-bound-widening honesty-self-test
 	@python3 tests/test-session-daemons.py
 	@python3 tests/test-session-make-boundaries.py
@@ -549,6 +555,7 @@ test: test-bound-widening honesty-self-test
 	@bash .claude/hooks/plg-emit-guard.sh --self-test
 	@$(MAKE) docs-gate-selftest --no-print-directory
 	@$(MAKE) rigor-selftest --no-print-directory
+	@$(MAKE) test-dashboard --no-print-directory
 	@bash tests/end-session-proof-delta.sh
 	@bash tests/end-session-deploy-notice.sh
 	@bash tests/emission-compliance-record-guard.sh
@@ -559,6 +566,7 @@ test: test-bound-widening honesty-self-test
 	@bash tests/deploy-atlas-freshness.sh
 	@python3 tests/deploy-browser-gate.py
 	@node tests/dashboard-browser-selection.js
+	@node tests/svg-style-isolation.js
 	@python3 tests/test-backup-offsite.py
 	@python3 tests/header-producers-regression.py
 	@python3 tests/session-vitals-regression.py
@@ -570,6 +578,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-census-contract-root-module.py
 	@python3 tests/test-root-module-lifecycle.py
 	@python3 tests/test-unified-build-receipts.py
+	@python3 tests/validation-axiom-evidence.py
 	@python3 tests/test-unified-validation.py
 	@python3 tests/test-gitleaks-config.py
 	@python3 tests/test-deploy-ordering-guard.py
@@ -591,7 +600,10 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/test-progress-observatory.py
 	@python3 tests/test-session-continuity.py
 	@python3 tests/test-emission-identity.py
+	@python3 tests/test-emission-header-currency.py
 	@python3 tests/test-heartbeat-publication.py
+	@python3 tests/test-heartbeat-labels.py
+	@python3 tests/test-session-publication.py
 	@python3 tests/test-continuity-staging.py
 	@python3 tests/test-session-workflow.py
 	@python3 tests/test-next-priority.py
@@ -603,7 +615,40 @@ test: test-bound-widening honesty-self-test
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
 	@echo ""
-	@echo "Test umbrella green (gate, lifecycle and release-planning checks)"
+	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
+
+# Fast offline dashboard regressions: Worker routes, the Atlas contract,
+# budget and publication, heartbeats, papers, validation and metrics views.
+# Nothing here needs network (publication checks use loopback fixtures), a
+# browser, a build or dashboard/dist; the validator scans dist only if one
+# exists. The round-trip's per-check ok lines are dropped, its FAIL lines and
+# verdict are not. Browser, Worker and build tests stay in `test`.
+test-dashboard:
+	@node scripts/validate-dashboard-js.js
+	@node tests/atlas-budget-agreement.mjs
+	@node tests/atlas-format-roundtrip.mjs | grep -v '^  ok '
+	@node tests/atlas-api-compat.mjs
+	@node tests/render-md-escaping.mjs
+	@node tests/atlas-camera.mjs
+	@node tests/atlas-spatial.mjs
+	@node tests/atlas-state.mjs
+	@python3 tests/test-atlas-publication.py
+	@python3 scripts/tests/test_atlas_compression.py
+	@python3 scripts/tests/test_atlas_legacy_retention.py
+	@node tests/heartbeats-summary.mjs
+	@node tests/heartbeat-loading.mjs
+	@node tests/lean-refs-resolution.mjs
+	@node tests/dashboard-reader-freshness.mjs
+	@node tests/paper-currentness.mjs
+	@python3 tests/paper-currentness.py
+	@node tests/validation-report-test.mjs
+	@node tests/physics-metrics-ui.mjs
+	@python3 tests/physics-metrics.py
+	@node tests/dashboard-surfaces.mjs
+	@node tests/validation-as-proof-test.js
+	@node tests/search-index-shards.mjs
+	@python3 tests/search-index-upload.py
+	@echo "Dashboard tests green"
 
 # Safe audit entrypoints: neither reserves sessions nor runs production lifecycle.
 audit-session:
@@ -851,8 +896,10 @@ vacuous-axioms:
 citation-lint:
 	@bash scripts/citation-lint.sh || true
 
+# GATE since 2026-10-31, when every header passed: a schema error or a crashed
+# run now fails `make integrity` instead of scrolling past behind `|| true`.
 dashboard-yaml-lint:
-	@bash scripts/dashboard-yaml-lint.sh || true
+	@bash scripts/dashboard-yaml-lint.sh
 
 proof-chain-lint:
 	@python3 scripts/proof-chain-lint.py || true
@@ -1000,6 +1047,7 @@ dashboard-freshness:
 
 # Planted-stale drill (design §4.2): slow, real-shape, needs a quiet window
 # (no concurrent build or publish; memory integrity_needs_a_quiet_window).
+# The drill is not built yet; this target stays as its open admission.
 dashboard-freshness-selftest:
 	@if [ -f tests/dashboard-freshness-drill.py ]; then \
 		python3 tests/dashboard-freshness-drill.py; \
@@ -1354,12 +1402,13 @@ module-graph-md: ; @python3 scripts/export-module-import-graph.py --markdown
 # plus the honesty databases (see docs/DASHBOARD-GUIDE.md "Proof Atlas");
 # --allow-stale degrades modules whose ilean is older than the source instead
 # of failing (run scripts/lake-build.sh first for a clean report). `atlas-check`
-# validates the artefact against the frozen binary contract and prints the
-# self-report thresholds; `atlas-render` runs the offline headless render harness.
+# validates the artefact against the frozen binary contract (failing the target
+# when it does not hold) and prints the self-report thresholds, which stay
+# informational; `atlas-render` runs the offline headless render harness.
 # make deploy runs the build + KV sync itself (scripts/deploy-dashboard.sh).
 atlas: ; @python3 scripts/build-proof-atlas.py --out .proof-atlas --allow-stale --summary
 atlas-force: ; @python3 scripts/build-proof-atlas.py --out .proof-atlas --allow-stale --summary --force
-atlas-check: ; @node tests/atlas-format-roundtrip.mjs .proof-atlas && python3 scripts/graph-audit.py | grep -E '^\s*[·⚠✗] atlas' || true
+atlas-check: ; @node tests/atlas-format-roundtrip.mjs .proof-atlas && { python3 scripts/graph-audit.py | grep -E '^\s*[·⚠✗] atlas' || true; }
 atlas-render: ; @node tests/atlas-render.mjs
 # orphan-check (2026-05-29; joined INTEGRITY_CHECKS s850): a module unreachable from
 # PhysProof.lean is never built, so its assert_* guards never run. It had been wired

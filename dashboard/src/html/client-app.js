@@ -5530,6 +5530,7 @@ var VIEW_IDS = {
   '/roadmap': 'roadmap',
   '/papers': 'papers',
   '/': 'graph',
+  '/classic': 'graph',     // served by the Worker as the 2D home view; linked from the Argon shell
   '/live': 'live',
   '/sorrys': 'sorrys',
   '/awareness/live': 'awareness-live',
