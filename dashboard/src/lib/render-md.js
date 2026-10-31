@@ -32,17 +32,26 @@ function slugify(text, used) {
 }
 
 export function inlineMd(s) {
+  // One escape pass for the whole line. Text the regexes capture from the
+  // escaped source (alt, src, href, label) is already attribute-safe, so it is
+  // emitted as captured: a second esc() would turn ?a=1&b=2 into &amp;amp;.
+  // The scheme allowlists are the guard against javascript: and friends.
+  // After that pass a raw double quote can only come from an image emitted
+  // here. A whole image tag holds an even number of them, so a linked image
+  // still links; a label with an odd number starts inside an image attribute
+  // and would break out of it, so that match is left as text.
   s = esc(s);
   // images before links (an image is a link with a bang)
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-    if (!/^(\/|https:\/\/|data:image\/)/.test(src)) return esc(alt);
-    return '<img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy">';
+    if (!/^(\/|https:\/\/|data:image\/)/.test(src)) return alt;
+    return '<img src="' + src + '" alt="' + alt + '" loading="lazy">';
   });
   s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_, label, href) {
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (match, label, href) {
+    if (label.split('"').length % 2 === 0) return match;
     if (!/^(\/|#|https?:\/\/|mailto:)/.test(href)) return label;
     const ext = /^https?:\/\//.test(href) ? ' target="_blank" rel="noopener noreferrer"' : '';
-    return '<a href="' + esc(href) + '"' + ext + '>' + label + '</a>';
+    return '<a href="' + href + '"' + ext + '>' + label + '</a>';
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
