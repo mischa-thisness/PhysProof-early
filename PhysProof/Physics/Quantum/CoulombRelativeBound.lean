@@ -6,8 +6,9 @@ import PhysProof.Physics.Quantum.CoulombSymmetry
 Hardy's inequality bounds the potential by the gradient. Green's identity
 expresses that gradient energy as the free kinetic pairing. Cauchy-Schwarz
 and a scalar square estimate give an arbitrarily small kinetic coefficient.
-The statements concern the existing concrete Schwartz restriction; extending
-the estimate to a self-adjoint kinetic domain remains separate work.
+The statements concern the existing concrete Schwartz restriction. The same
+estimate on the full free kinetic graph is `coulombPotentialGraph_relative_bound`
+(CoulombGraphExtension), obtained there by density, not here.
 
 PLAIN: The singular part can be kept below any chosen fraction of the kinetic
 output, provided the permitted multiple of the input size is increased.

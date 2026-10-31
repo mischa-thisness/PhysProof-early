@@ -24,7 +24,7 @@ blockedBy: wightman, mass_gap_def, ym_equations, compact_simple, continuum, bf_b
 milestone: true
 desc: THE Clay Millennium Prize Problem: existence of a non-trivial Yang-Mills QFT with mass gap > 0
 relevance: The ultimate target of the entire project. Worth $1,000,000. Every module, every theorem, every sorry exists because of this problem. The formal statement in Lean is itself a contribution to mathematics -- it pins down what "mass gap" means rigorously.
-diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 — but read that closure precisely: the main theorem and the 3D theorem are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (3D, trivial vacuum); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files. bf_bridge sits in blockedBy as the import feeding the yang_mills_it_from_bit corollary; it is not a prerequisite of the gap theorems' proofs.
+diffRationale: Millennium. This is an unsolved problem in mathematics. No one knows how to prove it. 0 open sorrys since s250 — but read that closure precisely: the main theorem and the theorem named for 3D are conditional-form, and their _unconditional companions discharge against the explicit Mathlib-debt axiom constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom (the 3D-named companion, trivial vacuum, stated over 4D); the axioms, not proofs, carry the millennium content. yang_mills_lattice_mass_gap is an arithmetic interface stub with no spectral content (the genuine result is lattice_massGap_pos in MassGapFromLattice.lean). free_scalar_has_mass_gap and yang_mills_it_from_bit delegate to other files. bf_bridge sits in blockedBy as the import feeding the yang_mills_it_from_bit corollary; it is not a prerequisite of the gap theorems' proofs.
 integrity: 67
 findings: 1
 contagion: 3
@@ -97,7 +97,7 @@ is non-perturbative and remains unproven.
 ## Partial results
 
 * `PhysProof.yang_mills_lattice_mass_gap` -- arithmetic interface stub (genuine lattice result: `lattice_massGap_pos`, MassGapFromLattice.lean)
-* `PhysProof.yang_mills_3d_mass_gap` -- mass gap in 3D (known, not formalized)
+* `PhysProof.yang_mills_3d_mass_gap` -- named for the 3D mass gap (known, not formalized); conditional form whose Lean statement is over 4D, the same proposition as `lattice_to_wightman`
 * `PhysProof.free_scalar_has_mass_gap` -- free field mass gap (sanity check)
 * `PhysProof.yang_mills_it_from_bit` -- Wheeler's "It from Bit" for Yang-Mills
 
@@ -159,16 +159,16 @@ gluons), 12 for SU(2) -- and requiring the full Wightman axiom package (W0-W7) r
 than the weaker Osterwalder-Schrader reconstruction. Alongside the main 4D theorem, the
 file states two partial results: an interface stub for the finite-lattice mass gap (the
 physical statement, provable via Perron-Frobenius for the compact transfer matrix, lives
-in MassGapFromLattice.lean) and the 3D Yang-Mills mass gap
-(established by Magnen, Rivasseau, and Seneor in 1993 but never formalized). The mass gap
+in MassGapFromLattice.lean) and a statement named for the 3D Yang-Mills mass gap
+(established by Magnen, Rivasseau, and Seneor in 1993 but never formalized), whose Lean statement is over 4D. The mass gap
 is the mechanism behind quark confinement: it explains why the strong force has finite
 range, why isolated quarks are never observed, and ultimately why protons and neutrons --
 and thus all ordinary matter -- have mass. The file now contains zero open sorrys, and
-that closure is honest only when read precisely: the main 4D theorem and the 3D theorem
+that closure is honest only when read precisely: the main 4D theorem and the theorem named for 3D
 survive as conditional forms (their premises axiomatize the unconstructed QFT), while
 their _unconditional companions discharge against the explicit Mathlib-debt axiom
 constructive_yang_mills_existence_axiom (4D) and the OS-reconstruction axiom with the
-trivial vacuum (3D) -- the axioms, not the proofs, carry the unsolved millennium content.
+trivial vacuum (3D-named companion) -- the axioms, not the proofs, carry the unsolved millennium content.
 The finite-lattice statement is an elementary-arithmetic interface stub with no spectral
 content (the genuine lattice result lives in MassGapFromLattice.lean), and the "It from
 Bit" bridge theorem -- stated since s648 against the theory's own Hamiltonian, the time
@@ -256,6 +256,20 @@ noncomputable instance yangMillsFieldContent_decidableEq (G : Type*)
        L = -(1/4g^2) Tr(F wedge star F).
 
     **STATUS: OPEN -- Millennium Prize Problem**
+
+    This Lean theorem is conditional form (specification, not proof): the
+    Wightman theory, nontriviality, mass gap and classical limit are
+    hypotheses and the proof returns them. `classicalAction` and
+    `eulerLagrangeOp` are arbitrary inputs, so item 4 is not stated for the
+    Yang-Mills Lagrangian. The companion
+    `yang_mills_existence_and_mass_gap_unconditional` takes no Wightman-theory
+    or mass-gap hypotheses; its conclusion rests on the axiom
+    `constructive_yang_mills_existence_axiom` (both theorems also depend on
+    `compact_simple_classification` through `yangMillsFieldContent`). Its
+    `classicalAction` is likewise an arbitrary input, constrained only by
+    four hypotheses (Euler-Lagrange operator, bounded below, a minimizer, not
+    identically zero), so it does not state item 4 for the Yang-Mills
+    Lagrangian either.
 
     Partial results formalised in PhysProof:
     - [ ] Mass gap on a finite lattice (MassGapFromLattice.lean)
@@ -721,17 +735,29 @@ theorem yang_mills_lattice_mass_gap
   -- DEPENDENCIES (for the substantive form): transferMatrix_contraction,
   --   transferMatrix_secondEigenvalue_pos, transferMatrix_eigenvalue_gap
 
-/-- Yang-Mills mass gap in 3 spacetime dimensions (R^3).
+/-- Yang-Mills mass gap, intended 3D case (R^3). The Lean statement below is
+    over 4D, not 3D; see the dimension disclosure.
 
     The 3D case is known (Magnen-Rivasseau-Seneor 1993) and serves as a
-    test bed for 4D methods. **Conditional form** (session 209): the proof
-    axiomatizes the MRS construction output — a Hilbert space `H_space`, a
+    test bed for 4D methods. **Conditional form** (specification, not
+    proof; session 209): the statement takes as hypotheses the intended MRS
+    construction output — a Hilbert space `H_space`, a
     `WightmanTheory` structure, nontriviality, a positive mass gap `Δ`, and
     the actual mass gap property. These hypotheses encode the ~1000 pages of
     constructive QFT infrastructure (lattice discretization, UV stability,
     cluster expansion, continuum limit) that Magnen-Rivasseau-Seneor
-    developed for 3D YM. Once the Lean formalization of MRS is complete, the
-    hypotheses can be discharged. -/
+    developed for 3D YM. A Lean formalization of MRS would not discharge
+    these hypotheses as stated: MRS construct a 3D theory, and the hypotheses
+    ask for a `WightmanTheory` over 4D test functions.
+
+    **Dimension disclosure.** Nothing in this statement is three-dimensional:
+    `WightmanTheory` smears its fields against `SchwartzSpace4` (Schwartz
+    functions on `EuclideanSpace ℝ (Fin 4)`) and carries a representation of
+    `PoincareCover := MinkowskiSpace × SL2C` with `MinkowskiSpace := Fin 4 → ℝ`, and
+    `yangMillsFieldContent G = Fin 4 × Fin (lieDim G)`. The conclusion is the
+    same proposition as `lattice_to_wightman`'s. Stating the 3D case would
+    need a dimension parameter on `WightmanTheory`, which is a statement
+    change. -/
 theorem yang_mills_3d_mass_gap
     (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G]
@@ -751,15 +777,20 @@ theorem yang_mills_3d_mass_gap
       qft.isNontrivial ∧
       ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ :=
   ⟨H_space, hnag, hips, hcs, qft, hnt, Δ, hΔ, hgap⟩
-  -- SORRY STATUS: conditional form — premises axiomatize the 3D MRS construction.
+  -- SORRY STATUS: conditional form — premises stand in for the 3D MRS construction but are stated over 4D (see the dimension disclosure).
   -- REFERENCE: Magnen, Rivasseau & Seneor (1993)
 
-/-- **UNCONDITIONAL 3D Yang-Mills mass gap — OPEN** (formalization).
+/-- **UNCONDITIONAL companion of `yang_mills_3d_mass_gap` — axiom-discharged, stated over 4D (the 3D formalization is OPEN).**
 
-    For any compact simple gauge group, there exists a nontrivial 3-dimensional
-    Wightman Yang-Mills QFT with a positive mass gap. Magnen-Rivasseau-Seneor
-    (1993) proved this in classical mathematics; the Lean formalization of
-    their ~1000 pages of constructive QFT is still open work.
+    For any compact simple gauge group, there exists a nontrivial Wightman
+    theory with Yang-Mills field content and a positive mass gap (over 4D
+    `MinkowskiSpace`; see the dimension disclosure on `yang_mills_3d_mass_gap`).
+    Magnen-Rivasseau-Seneor (1993) proved the 3D result in classical
+    mathematics; the Lean formalization of their ~1000 pages of constructive
+    QFT is still open work. The Lean proof here is axiom-discharged: it feeds
+    the trivial OS theory `trivialOSTheory` into the axiom
+    `os_reconstruction_with_mass_gap_and_nontriviality_axiom` (see the
+    classification note in the proof).
 
     Companion to the conditional-form `yang_mills_3d_mass_gap` above. -/
 theorem yang_mills_3d_mass_gap_unconditional

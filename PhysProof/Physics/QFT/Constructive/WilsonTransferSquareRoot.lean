@@ -12,7 +12,8 @@ import PhysProof.Util.AssertNotAxiom
 /-!
 # Gram Factorizations of Wilson Kernels and Degenerate Operator Square Roots
 
-Despite the module name, no declaration here is a square root of a Wilson transfer operator,
+Despite the module name, no theorem here is stated for `WilsonTransferL2.transfer` or for the
+`transferMatrix` of an action that couples adjacent slices, as a Wilson temporal action does,
 and nothing here retires the axiom `transferMatrix_spectral_square_root_exists` or removes it
 from `transferMatrix_positive_unconditional`; Part 3 proves the axiom's bare-function conclusion
 without it only for a decoupled action `s(U) + s(V)` with positive slice norm.
@@ -57,9 +58,11 @@ reflection-positivity kernel and is not identified with a transfer matrix. The f
    (`integral_mul_heatBath_eq_inner_heatBath`, from `detailed_balance` and
    `heatBath_idempotent`). Being idempotent, the heat bath is its own square root; on bounded
    measurable observables it agrees a.e. with an L² conditional expectation
-   (`WilsonBlockL2.heatBath_ae_eq_condExpL2`). This degenerate projection case is not a square
-   root of any transfer operator. Specializing $B$ to the open-halves block
-   `openHalvesBlock d m ν` on the general even-length torus $(\mathbb{Z}/2m\mathbb{Z})^d$,
+   (`WilsonBlockL2.heatBath_ae_eq_condExpL2`). The heat bath is a square root of no other
+   operator, since its square is itself (the degenerate projection case), and no statement in
+   Part 2 involves `transferMatrix` or `WilsonTransferL2.transfer`. Specializing $B$ to the
+   open-halves block `openHalvesBlock d m ν` on the general even-length torus
+   $(\mathbb{Z}/2m\mathbb{Z})^d$,
    we prove that its complement is the reflection boundary `{e | BoundaryEven m ν e}` of
    `WilsonEvenTorusReflection` (`coe_openHalvesBlock_compl`) and that every boundary observable
    is fixed pointwise (`heatBath_openHalvesBlock_fixes_boundary`). The bundled statement
@@ -436,7 +439,8 @@ measurable $F, G$. The proof uses nothing about `openHalvesBlock`; the same hold
 block. This only says that the idempotent heat bath, which on bounded
 measurable observables agrees a.e. with an L² conditional expectation
 (`WilsonBlockL2.heatBath_ae_eq_condExpL2`), is its own square root: the degenerate projection
-case. It uses no reflection and is not a square root of any transfer operator. -/
+case. It uses no reflection, and neither `transferMatrix` nor `WilsonTransferL2.transfer`
+appears in it. -/
 theorem openHalvesBlock_heatBath_projection {d m : ℕ} [NeZero m] (ν : Fin d) (β : ℝ)
     {F G : ConfigSpace N (Edge d (2 * m)) → ℝ} (hF : Measurable F) (hG : Measurable G)
     {MF MG : ℝ} (hMF : 0 ≤ MF) (hMG : 0 ≤ MG)
@@ -567,8 +571,8 @@ omit [IsTopologicalGroup G] in
 on the raw function type `SpatialLatticeHilbert d L G`; it squares to `T` when $Z_2 > 0$
 (`separatedTransferSqrt_comp_self`). Only homogeneity is proved
 (`separatedTransferSqrt_smul`); additivity need not hold on raw functions, where the Bochner
-integral is 0 on non-integrable integrands. This is not a square root of the Wilson transfer
-operator. -/
+integral is 0 on non-integrable integrands. No theorem here relates it to the `transferMatrix`
+of an action that couples adjacent slices, such as a Wilson temporal action. -/
 def separatedTransferSqrt (L : ℕ) (β : ℝ) (μ : Measure G)
     (s : SliceConfig d L G → ℝ) :
     SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G :=

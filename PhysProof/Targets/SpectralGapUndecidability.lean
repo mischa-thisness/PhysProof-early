@@ -8,7 +8,7 @@ blockedBy: bf_turing_complete, bf_it_from_bit
 milestone: true
 desc: Spectral gap undecidability (Cubitt-Perez-Garcia-Wolf 2015)
 relevance: MILESTONE: The irony -- transistors exist because of a spectral gap, but computation cannot decide spectral gaps in general
-diffRationale: 4 open sorrys (spectral_gap_undecidable, spectral_gap_halting_reduction, gap_detector_correct_but_not_universal, finite_lattice_gap_decidable). The original paper is 146 pages. Encodable/Primcodable now genuinely proved via ℚ×ℚ refactoring.
+diffRationale: No sorry. spectral_gap_undecidable, spectral_gap_halting_reduction and gap_detector_correct_but_not_universal take as hypotheses a computable encode from Nat.Partrec.Code to LatticeHamiltonianDesc with (eval c 0).Dom ↔ ¬ hasSpectralGap. spectral_gap_undecidable derives ¬ ComputablePred hasSpectralGap from them through Mathlib's halting problem. spectral_gap_halting_reduction returns its hypotheses as an existential. The same encoding is also declared as three axioms (cubitt_perez_wolf_encoding, cubitt_perez_wolf_encoding_computable, cubitt_perez_wolf_encoding_halting), from which cubittPerezWolfEncodingProperty and spectral_gap_halting_reduction_unconditional are derived. Their halting ↔ gapless orientation is the mirror image of CPW Theorem 1 (halting ⇒ gapped; s803 note on cubitt_perez_wolf_encoding_halting). finite_lattice_gap_decidable (each fixed L) is proved pure-kernel (2026-10-19). The original paper is 146 pages. Encodable/Primcodable proved via ℚ×ℚ refactoring.
 integrity: 0
 findings: 2
 contagion: 2
@@ -32,7 +32,7 @@ links:
 
 **What it is:** A breakthrough theorem from quantum information theory which proves that determining if an arbitrary 2D quantum lattice spin model has a spectral gap (or is gapless) is Turing-undecidable.
 
-**Role in PhysProof:** Lives in the `ItFromBit` folder. *Note: Per your project rules, this track is currently deprioritized as a large enumerator trap, but it represents the theoretical limit of automated physics proving.*
+**Role in PhysProof:** Lives in `PhysProof/Targets/`. It marks the theoretical limit of automated physics proving.
 
 This file states the theorem that determining whether an arbitrary
 lattice Hamiltonian has a [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))
@@ -45,12 +45,16 @@ is algorithmically [undecidable](https://en.wikipedia.org/wiki/Undecidable_probl
 
 ## Main results
 
-* `PhysProof.spectral_gap_undecidable` -- no computable function can decide the
-  spectral gap for all translation-invariant 2D lattice Hamiltonians
-* `PhysProof.spectral_gap_halting_reduction` -- the Cubitt-Perez-Garcia-Wolf
-  reduction from the halting problem to the spectral gap problem
+* `PhysProof.spectral_gap_undecidable` -- given a computable halting-to-gaplessness
+  encoding (hypotheses `encode`, `h_comp`, `h_halting`), no computable function decides
+  the spectral gap for all translation-invariant 2D lattice Hamiltonians
+* `PhysProof.spectral_gap_halting_reduction` -- conditional form: returns the reduction
+  it is given; the hypothesis-free form `spectral_gap_halting_reduction_unconditional`
+  rests on three axioms (`cubitt_perez_wolf_encoding`,
+  `cubitt_perez_wolf_encoding_computable`, `cubitt_perez_wolf_encoding_halting`)
 * `PhysProof.gap_detector_correct_but_not_universal` -- the BF gap detector
-  correctly decides finite spectra, but no computable function decides all lattice gaps
+  correctly decides finite spectra, and, under the same reduction hypotheses, no
+  computable function decides all lattice gaps
 * `PhysProof.finite_lattice_gap_decidable` -- finite-volume lattice gaps ARE
   computably decidable (ComputablePred)
 
@@ -69,14 +73,17 @@ spectral gaps.
 ## The proof structure
 
 The proof reduces from the [halting problem](https://en.wikipedia.org/wiki/Halting_problem):
-given a Turing machine M, construct a Hamiltonian H_M such that
-- If M halts, H_M is gapless
-- If M does not halt, H_M is gapped
+given a Turing machine M, construct a Hamiltonian H_M whose gap depends on
+whether M halts. In the [Cubitt-Perez-Garcia-Wolf paper](https://arxiv.org/abs/1502.04573)
+(146 pages, Theorem 1) H_M is gapped if M halts and gapless if M does not
+halt; H_M is built from aperiodic tilings and quantum phase estimation.
 
 Since the halting problem is undecidable (Turing, 1936), so is the
-spectral gap. The [Cubitt-Perez-Garcia-Wolf paper](https://arxiv.org/abs/1502.04573)
-(146 pages) constructs H_M using aperiodic tilings and quantum phase
-estimation.
+spectral gap. This file does not construct H_M. It takes the encoding as
+hypotheses (`encode`, `h_comp`, `h_halting`), or as three named axioms
+for the hypothesis-free form, and both state the mirror orientation
+(M halts iff H_M is gapless); see the s803 note on
+`cubitt_perez_wolf_encoding_halting`.
 
 ## Connection to Yang-Mills
 
@@ -90,7 +97,7 @@ problem is undecidable, but specific instances can be resolved.
 -/
 
 /- PLAIN
-Picture a machine that promises to tell you whether a **wallpaper pattern**, tiled out to infinity, ever leaves a permanent step between its two lowest tiles. This file shows you can secretly hide a running computer program -- a loop that may never stop -- inside the pattern's tiling rules, so the step appears exactly when the program never finishes. Since no universal method can foresee whether any program halts, no universal method can foresee whether the **spectral gap** survives either, even though every finite swatch is perfectly checkable.
+Picture a machine that promises to tell you whether a **wallpaper pattern**, tiled out to infinity, ever leaves a permanent step between its two lowest tiles. The cited paper shows you can secretly hide a running computer program -- a loop that may never stop -- inside the pattern's tiling rules, so whether the step appears depends on whether the program finishes; this file assumes that hiding step rather than building it. Since no universal method can foresee whether any program halts, no universal method can foresee whether the **spectral gap** survives either, even though every finite swatch is perfectly checkable.
 confidence: 72
 breaks: The green 'step' is the energy difference between the two lowest quantum states (an eigenvalue property), not a feature actually visible in a wallpaper, and this file axiomatizes the program-to-Hamiltonian encoding drawn as the amber loop.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -178,8 +185,8 @@ PAPER: Standard linear algebra; effectivity of algebraic number arithmetic
 -/
 
 /- NARRATIVE
-This file formalizes the remarkable 2015 result of Cubitt, Perez-Garcia, and Wolf showing
-that no algorithm can determine whether an arbitrary quantum material has a spectral gap
+This file formalizes, in conditional form, the remarkable 2015 result of Cubitt,
+Perez-Garcia, and Wolf showing that no algorithm can determine whether an arbitrary quantum material has a spectral gap
 -- the energy difference between ground and first excited states that governs whether a
 material is a conductor or insulator. The formalization follows the Nature 528 paper and
 its 146-page arXiv companion (1502.04573), structuring the problem around a concrete
@@ -191,11 +198,16 @@ substantial: the Primcodable encoding, the tensor-product embedding of bond inte
 into the full d^(L^2)-dimensional Hilbert space, preservation of Hermiticity through that
 embedding, the finite-volume Hamiltonian as a Finset.sum over periodic lattice bonds, and
 the thermodynamic-limit gap definition are all sorry-free, with regression guards
-enforcing this. The three open sorrys are the headline results themselves: the
-halting-problem reduction (constructing a computable encode : Code ->
-LatticeHamiltonianDesc such that halting corresponds to gaplessness), the undecidability
-theorem that follows from it, and finite-lattice decidability (blocked by missing Mathlib
-infrastructure for computable polynomial root isolation). This result bears directly on
+enforcing this. No sorry remains, but the halting-problem reduction itself (a computable
+encode : Code -> LatticeHamiltonianDesc such that halting on input 0 corresponds to
+gaplessness) is not constructed. The undecidability theorem takes that encoding as
+hypotheses and derives from them, through Mathlib's halting problem, that no computable
+predicate decides the thermodynamic-limit gap. The same encoding is also declared as three
+axioms, from which spectral_gap_halting_reduction_unconditional follows. Their
+halting-iff-gapless orientation is the mirror image of the cited paper's Theorem 1
+(halting implies gapped), as the file's s803 note on cubitt_perez_wolf_encoding_halting
+records. Finite-lattice decidability for each fixed lattice size is proved without
+project axioms (finite_lattice_gap_decidable). This result bears directly on
 the Yang-Mills mass gap problem -- but as the file carefully notes, undecidability
 applies to the uniform decision problem over all lattice Hamiltonians, not to specific
 Hamiltonians like Yang-Mills, whose gauge symmetry and asymptotic freedom may well permit
@@ -542,11 +554,17 @@ noncomputable def LatticeHamiltonianDesc.finiteVolumeGap
 def LatticeHamiltonianDesc.hasSpectralGap (desc : LatticeHamiltonianDesc) : Prop :=
   ∃ (Δ : ℝ), 0 < Δ ∧ ∃ (L₀ : ℕ), ∀ (L : ℕ), L₀ ≤ L → desc.finiteVolumeGap L ≥ Δ
 
-/-- **Spectral Gap Undecidability** (Cubitt, Perez-Garcia & Wolf, 2015)
+/-- **Spectral gap undecidability, conditional on a halting-to-gaplessness
+reduction** (cf. Cubitt, Perez-Garcia & Wolf, 2015)
 
-There is no algorithm that, given a description of a translation-invariant
-nearest-neighbour Hamiltonian on Z^2, determines whether the Hamiltonian
-has a spectral gap in the thermodynamic limit.
+Given a computable `encode` with halting on input 0 equivalent to
+`¬ hasSpectralGap` (`h_halting`), no computable predicate decides
+`hasSpectralGap`, i.e. no algorithm, given a description of a
+translation-invariant nearest-neighbour Hamiltonian on Z^2, determines
+whether the Hamiltonian has a spectral gap in the thermodynamic limit.
+The proof is a genuine reduction to Mathlib's
+`ComputablePred.halting_problem`; the reduction itself is a hypothesis and
+is not constructed here.
 
 This uses Mathlib's `ComputablePred` to express undecidability precisely:
 no computable function can serve as a decision procedure for
@@ -554,14 +572,15 @@ no computable function can serve as a decision procedure for
 function always exists (by excluded middle), so the key word is
 *computable*.
 
-The proof reduces from the halting problem:
-given a Turing machine M, construct a Hamiltonian H_M such that
-- If M halts, H_M is gapless
-- If M doesn't halt, H_M is gapped
-(or vice versa, depending on the construction)
+Cubitt-Perez-Garcia-Wolf's proof (not formalized here) reduces from the
+halting problem: given a Turing machine M, it constructs a Hamiltonian H_M
+that is gapped if M halts and gapless if M does not halt
+(arXiv:1502.04573, Theorem 1, as quoted in the s803 note on
+`cubitt_perez_wolf_encoding_halting`). The hypothesis `h_halting` here
+states the mirror orientation (M halts iff H_M is gapless).
 
-Since the halting problem is undecidable (Turing 1936), so is the
-spectral gap. -/
+Since the halting problem is undecidable (Turing 1936), the hypotheses give
+undecidability of the spectral gap. -/
 theorem spectral_gap_undecidable
     (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
     (h_comp : Computable encode)
@@ -594,19 +613,28 @@ theorem spectral_gap_undecidable
   -- proof is a genuine reduction, not a tautology.
   -- REFERENCE: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573
 
-/-- **Cubitt-Perez-Garcia-Wolf reduction.**
+/-- **Halting-to-gaplessness reduction — conditional form (specification, not proof).**
 
-The core of the undecidability proof: there exists a computable encoding
+The hypotheses `encode`, `h_comp`, `h_halting` are exactly the components
+of the conclusion, and the proof returns them (`⟨encode, h_comp, h_halting⟩`).
+The statement records the shape of the reduction: a computable encoding
 from partial recursive function codes to lattice Hamiltonian descriptions
 such that halting of the program on input 0 is equivalent to the encoded
-Hamiltonian being gapless (i.e., NOT having a spectral gap).
+Hamiltonian being gapless (i.e., NOT having a spectral gap). This
+orientation is the mirror image of Theorem 1 of the cited paper (halting
+implies gapped); see the s803 note on `cubitt_perez_wolf_encoding_halting`.
 
-This is the Lean formalization of the 146-page construction in
-[arXiv:1502.04573](https://arxiv.org/abs/1502.04573), which builds
-the Hamiltonian H_M from:
+None of the 146-page construction in
+[arXiv:1502.04573](https://arxiv.org/abs/1502.04573) is formalized here.
+That construction builds the Hamiltonian H_M from:
 - An aperiodic tiling (Wang tiles encoding the computation)
 - Quantum phase estimation circuits
-- A ground state energy that depends on whether M halts -/
+- A ground state energy that depends on whether M halts
+
+The hypothesis-free `spectral_gap_halting_reduction_unconditional` obtains
+the same conclusion from the axioms `cubitt_perez_wolf_encoding`,
+`cubitt_perez_wolf_encoding_computable` and
+`cubitt_perez_wolf_encoding_halting`. -/
 theorem spectral_gap_halting_reduction
     (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
     (h_comp : Computable encode)
@@ -618,11 +646,14 @@ theorem spectral_gap_halting_reduction
         (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap :=
   ⟨encode, h_comp, h_halting⟩
   -- NOTE: Conditional form (session 210 iter3). The body is a pure
-  -- anonymous-constructor closure — the three hypotheses encode the
-  -- 146-page Cubitt-Perez-Garcia-Wolf construction. Once that construction
-  -- is formalized in Lean (Wang-tile aperiodic tilings + quantum phase
-  -- estimation circuits + ground-state-energy ↔ halting correspondence),
-  -- the premises discharge and the theorem becomes unconditional.
+  -- anonymous-constructor closure — the three hypotheses stand in for the
+  -- 146-page Cubitt-Perez-Garcia-Wolf construction, in the mirror
+  -- orientation (halting ↔ gapless; CPW Theorem 1 has halting ⇒ gapped,
+  -- see the s803 note on `cubitt_perez_wolf_encoding_halting`). Formalizing
+  -- that construction (Wang-tile aperiodic tilings + quantum phase
+  -- estimation circuits + ground-state-energy ↔ halting correspondence)
+  -- would not discharge `h_halting` as stated; the hypothesis would first
+  -- have to be restated in CPW's orientation.
   -- SORRY STATUS: Cubitt-Perez-Garcia-Wolf reduction
   -- DIFFICULTY: Millennium-adjacent (146-page paper)
   -- STRATEGY: Construct the encoding function following the paper:
@@ -636,8 +667,9 @@ theorem spectral_gap_halting_reduction
 The unconditional halting-reduction theorem requires the full 146-page
 Cubitt-Perez-Garcia-Wolf construction (arXiv:1502.04573, *Nature* 528,
 207-211, 2015) of a Hamiltonian `H_M` encoding a Turing machine `M`
-such that the spectral gap of `H_M` in the thermodynamic limit is
-equivalent to the non-halting of `M` on input 0.
+such that `H_M` is gapped in the thermodynamic limit if `M` halts on
+input 0 and gapless if it does not (Theorem 1). The axioms below state the
+mirror orientation; see the s803 note on `cubitt_perez_wolf_encoding_halting`.
 
 The construction has four absent-from-Mathlib pillars:
 
@@ -648,8 +680,7 @@ The construction has four absent-from-Mathlib pillars:
       aperiodic tile set or a modern variant (Kari-Culik).
   (b) **Quantum phase estimation encoding.** The ground-state energy
       depends on the output of a quantum phase estimation circuit
-      simulating `M`; halting leaves the energy at 0, non-halting
-      shifts it by a fixed spectral gap Δ > 0.
+      simulating `M`.
   (c) **Frustration-free stability and MBL analysis.** The encoding
       uses locally commuting terms to ensure the thermodynamic limit
       is well-defined and either gapped or gapless as dictated by `M`.
@@ -1112,12 +1143,15 @@ theorem CubittPerezWolfEncodingProperty.toExistential
   ⟨h.encode, h.computable, h.halting⟩
 
 /-- The BF gap detector correctly decides finite spectra (from ItFromBit),
-but no computable function can decide the spectral gap for all infinite
-lattice Hamiltonians.
+and, given the reduction hypotheses `encode`, `h_comp`, `h_halting`, no
+computable function decides the spectral gap for all infinite lattice
+Hamiltonians. Part 1 is proved; Part 2 is `spectral_gap_undecidable` under
+those hypotheses.
 
 This is the precise statement of the irony: finite spectra are decidable
 (and the BF gap detector is a correct decision procedure for them), but
-the infinite-lattice spectral gap is computationally undecidable. -/
+the infinite-lattice spectral gap is computationally undecidable, here
+conditional on the reduction hypotheses. -/
 theorem gap_detector_correct_but_not_universal
     (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
     (h_comp : Computable encode)
@@ -1651,7 +1685,10 @@ leading-minor zeros. Positive scaling preserves ordering and multiplicity.
 
 The original descriptor, assembled matrix and gap definition are unchanged. This
 finite-size decision theorem is distinct from the thermodynamic-limit undecidability
-result and does not prove any uniform gap as the lattice size tends to infinity. -/
+result and does not prove any uniform gap as the lattice size tends to infinity.
+
+Despite the `_axiom` suffix, which is kept from the former axiom's name, this is a
+theorem, not an axiom (guarded by `assert_pure_kernel` below). -/
 private theorem finite_lattice_gap_decidable_axiom (L : ℕ) (_hL : 0 < L) :
     ComputablePred (fun desc : LatticeHamiltonianDesc =>
       desc.finiteVolumeHasGap L) :=
