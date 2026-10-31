@@ -10,7 +10,7 @@ entry keeps its own license or copyright.
 | Material | Location | License | Notes |
 |----------|----------|---------|-------|
 | Mathlib PR #37297 material (Schur product theorem, by TJHeeringa) | `PhysProof/Mathlib/SchurHadamard.lean` | Apache-2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) | Partial backport retained: the current Mathlib pin (v4.36.0-rc2) supplies the positive-semidefinite and positive-definite Schur product theorem from PR #37297; the file keeps the original backport's two nonassociative Kronecker bilinear identities and their proofs under `PhysProof.SchurHadamard`. |
-| JetBrains Mono v21 (latin subset: regular, 600, 700) | `dashboard/src/fonts/*.woff2` | SIL OFL 1.1 — [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt) | Copyright 2020 The JetBrains Mono Project Authors. Bundled into the deployed dashboard worker and served at `/fonts/`. |
+| JetBrains Mono v21 (latin subset: regular) | `dashboard/src/fonts/*.woff2` | SIL OFL 1.1 — [LICENSES/OFL-1.1.txt](LICENSES/OFL-1.1.txt) | Copyright 2020 The JetBrains Mono Project Authors. Bundled into the deployed dashboard worker and served at `/fonts/`. |
 
 ## Dependencies (linked, not redistributed here)
 
@@ -30,7 +30,6 @@ their code is checked into or served from this repository.
 | DOMPurify | 3.2.4 | Apache-2.0 OR MPL-2.0 |
 | KaTeX (+ auto-render) | 0.16.21 | MIT |
 | MathJax | 3 (tex-chtml) | Apache-2.0 |
-| scrollama | 3.2.0 | MIT |
 | shiki | 3.4.2 | MIT |
 | Latin Modern Roman (via cdnfonts.com) | — | GUST Font License |
 

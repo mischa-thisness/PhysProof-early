@@ -646,6 +646,8 @@ test-dashboard:
 	@python3 tests/physics-metrics.py
 	@node tests/dashboard-surfaces.mjs
 	@node tests/validation-as-proof-test.js
+	@node tests/search-index-shards.mjs
+	@python3 tests/search-index-upload.py
 	@echo "Dashboard tests green"
 
 # Safe audit entrypoints: neither reserves sessions nor runs production lifecycle.
