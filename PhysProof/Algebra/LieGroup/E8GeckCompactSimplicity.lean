@@ -151,16 +151,22 @@ def idealProjection (I : LieIdeal ℝ Compact) : Compact →ₗ⁅ℝ, Compact�
   map_lie' := by
     intro x y
     let h := ideal_complement I
-    change h.projection ⁅x,y⁆ = ⁅x,h.projection y⁆
-    have hp : h.projection ⁅x,h.projection y⁆ = ⁅x,h.projection y⁆ :=
+    -- RC2: 4.30 `Submodule.IsCompl.projection` (implicit `{p q}`, Projection.lean:144,150) is now
+    -- `Submodule.projection p q hpq` with `p q` explicit (RC2 Projection.lean:38,137, same body
+    -- up to the `linearProjOfIsCompl` -> `projectionOnto` rename). Its deprecated alias (:795)
+    -- keeps `p q` explicit, so dot notation (Lean Elab/App.lean addLValArg) places `h` as a
+    -- named argument and `h.projection y` feeds `y` to `p`; name the successor instead.
+    change projection _ _ h ⁅x,y⁆ = ⁅x,projection _ _ h y⁆
+    have hp : projection _ _ h ⁅x,projection _ _ h y⁆ = ⁅x,projection _ _ h y⁆ :=
       (h.projection_eq_self_iff _).mpr (I.lie_mem (h.projection_apply_mem y))
-    have hq : h.projection ⁅x,h.symm.projection y⁆ = 0 :=
+    have hq : projection _ _ h ⁅x,projection _ _ h.symm y⁆ = 0 :=
       h.projection_apply_eq_zero_iff.mpr (I.killingCompl.lie_mem
         (h.symm.projection_apply_mem y))
     calc
-      h.projection ⁅x,y⁆ = h.projection ⁅x,h.projection y + h.symm.projection y⁆ := by
+      projection _ _ h ⁅x,y⁆ =
+          projection _ _ h ⁅x,projection _ _ h y + projection _ _ h.symm y⁆ := by
         rw [h.projection_add_projection_eq_self]
-      _ = ⁅x,h.projection y⁆ := by rw [lie_add, map_add, hp, hq, add_zero]
+      _ = ⁅x,projection _ _ h y⁆ := by rw [lie_add, map_add, hp, hq, add_zero]
 
 theorem idealProjection_idempotent (I : LieIdeal ℝ Compact) (x : Compact) :
     idealProjection I (idealProjection I x) = idealProjection I x :=

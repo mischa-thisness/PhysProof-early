@@ -16,6 +16,13 @@ noncomputable section
 namespace PhysProof.E8GeckCompactDerivation
 open E8GeckCompactAutomorphism E8GeckCompactDual E8SimpleBase
 open scoped InnerProductSpace
+-- RC2: `LieRing.ofAssociativeRing` is an `@[instance_reducible] def`, no longer a global
+-- instance (Mathlib/Algebra/Lie/OfAssociative.lean:45-63); restore the 4.30 instance locally,
+-- at the priority 4.30 gave it. Needed for `LieRing (Module.End ℝ Space)` in the proof of
+-- `adjointOperator_lie` (`(LieAlgebra.ad ℝ Space).map_lie`). Being file-scoped, it also makes the
+-- bracket in that statement elaborate through the 4.30 instance; without it RC2 would pick
+-- `Ring.instBracket`, a definitionally equal commutator.
+attribute [local instance 100] LieRing.ofAssociativeRing
 
 abbrev Derivation := LieDerivation ℝ Space Space
 
@@ -99,7 +106,9 @@ theorem derivation_adjoint (D : Derivation) :
   symm
   apply (ContinuousLinearMap.eq_adjoint_iff _ _).mpr
   intro y z
-  simp only [ContinuousLinearMap.neg_apply, inner_neg_left]
+  -- RC2: `ContinuousLinearMap.neg_apply` is a deprecated alias of `_root_.neg_apply`
+  -- (Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean:827).
+  simp only [neg_apply, inner_neg_left]
   linarith [derivation_inner_skew D y z]
 
 /-- Actual automorphisms transport both the adjoint generator and its acted-on vector. -/

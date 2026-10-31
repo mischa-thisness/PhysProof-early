@@ -131,8 +131,14 @@ theorem forward_backward (x : SplitComplex) : forward (backward x) = x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul z x =>
+    -- RC2: metavariable assignments are now type-checked at `.implicit`, not `.default`
+    -- (`backward.isDefEq.respectTransparency.types`, Lean/Meta/ExprDefEq.lean:57-61,533-544,
+    -- 662-675), so `rw [forward_element]` can no longer match its membership argument against a
+    -- `dagger _ = _` proof; name the two proofs at their membership types first.
+    have hs : skewPart x ∈ skewAlgebra := dagger_skewPart x
+    have hp : symmetricPart x ∈ symmetricSpace := dagger_symmetricPart x
     rw [backward_tmul, map_sub,
-      realMap_skew (dagger_skewPart x), realMap_symmetric (dagger_symmetricPart x),
+      realMap_skew hs, realMap_symmetric hp,
       forward_element, forward_element]
     simp only [tmul_zero, add_zero, zero_add]
     have hi : Complex.I * (Complex.I * z) = -z := by rw [← mul_assoc, Complex.I_mul_I]; ring
@@ -199,8 +205,13 @@ theorem compact_complex_dimension : Module.finrank ℂ CompactComplex = 248 := b
 theorem cartan_generator_control (z : ℂ) (i : base.support) :
     lieEquivalence (z ⊗ₜ[ℝ] compactCartanGenerator i) =
       (Complex.I*z) ⊗ₜ[ℝ] generators.h i := by
-  change forward _ = _
-  simp only [compactCartanGenerator, forward_element, tmul_zero, zero_add]
+  -- RC2: `compactCartanGenerator` carries `dagger_h i : dagger _ = _` as its membership proof, and
+  -- metavariable assignments are now type-checked at `.implicit` (`backward.isDefEq.
+  -- respectTransparency.types`, Lean/Meta/ExprDefEq.lean:57-61,533-544,662-675), so `simp` cannot
+  -- instantiate `forward_element` on it; restate the unfolded goal with a membership-typed proof.
+  have hh : generators.h i ∈ symmetricSpace := dagger_h i
+  change forward (z ⊗ₜ[ℝ] element 0 (generators.h i) skewAlgebra.zero_mem hh) = _
+  simp only [forward_element, tmul_zero, zero_add]
 
 /-- Every actual skew generator remains real under the complex Lie equivalence. -/
 theorem skew_generator_control (z : ℂ) (i : base.support) :
