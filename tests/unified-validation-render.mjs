@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
 import worker from '../dashboard/dist/index.js';
 import { buildAtlasHtml } from '../dashboard/src/atlas/shell.js';
+import { ROUTES as ATLAS_ROUTES } from '../dashboard/src/atlas/data/format.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.UV_RENDER_OUT || '/tmp/physproof-unified-render';
@@ -36,7 +37,7 @@ try {
       if (p === '/api/unified-validation' && failCatalogue) return req.respond({ status: 503, body: 'unavailable' });
       if (p === '/atlas') return req.respond({ status: 200, contentType: 'text/html', body: atlasHTML });
       if (p === '/atlas-test.js') return req.respond({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(path.join(ROOT, 'dashboard/dist/atlas/atlas.js')) });
-      if (p === '/api/atlas/manifest') return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(manifest) });
+      if (p === ATLAS_ROUTES.manifest) return req.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(manifest) });
       const bin = p.match(/^\/api\/atlas\/bin\/([\da-f]{12})$/), detail = p.match(/^\/api\/atlas\/detail\/([\da-f]{12})\/(d\d+)$/);
       if (bin || detail) { const file = path.join(ATLAS, bin ? 'atlas-' + bin[1] + '.bin' : 'detail-' + detail[1] + '-' + detail[2] + '.json'); return req.respond({ status: fs.existsSync(file) ? 200 : 404, contentType: bin ? 'application/octet-stream' : 'application/json', body: fs.existsSync(file) ? fs.readFileSync(file) : '{}' }); }
       if (p === '/api/decl-index') return req.respond({ status: 200, contentType: 'application/json', body: '{}' });

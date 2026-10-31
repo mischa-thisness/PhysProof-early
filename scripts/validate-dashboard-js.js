@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 // validate-dashboard-js.js — Pre-deploy validation for dashboard client-side JS
 //
-// Validates the SOURCE template (shell.js) for known classes of bugs that
+// Validates the SOURCE template literals for known classes of bugs that
 // cause blank pages when template-literal escaping goes wrong:
 //   1. Comment-eating-code: // ===...function on a single line
 //   2. Unescaped apostrophes: \u0027 (single backslash) in template literal
-//   3. Broken regex escapes: \s, \d, \] (single backslash) in template literal
+//   3. Broken regex escapes: an odd backslash run before s d w b S D W B or .
 //   4. Unclosed functions: brace mismatch in the client-side JS
 //   5. Array bracket mismatch: unbalanced [] in data structures (Session 163)
 //   6. esbuild config guard: minify must be true (Session 163)
-//   7. V8 syntax check: parse built output through vm.Script (Session 163)
+//   7. V8 syntax check: every inline <script> of the rendered SPA (Session 163)
+//   8. Stray backtick inside a client-JS template literal
+//   9. Template exports: every *_JS fragment parses, every *_CSS is a real string
 //
-// Checks the SOURCE file (not the minified build) because the escaping bugs
-// exist at the source level and are invisible after minification.
+// Checks the SOURCE modules (not the minified build) because the escaping bugs
+// exist at the source level and are invisible after minification. Nothing here
+// needs dashboard/dist; the optional dist argument adds a bad-pattern scan of
+// the built worker.
 //
 // Exit 0 = clean, Exit 1 = errors found.
 //
@@ -21,10 +25,20 @@
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
+const { pathToFileURL } = require('url');
 
-const { spawnSync } = require('child_process');
+// The dashboard modules are ESM in a package.json without "type", so importing
+// them prints MODULE_TYPELESS_PACKAGE_JSON once per module. Drop only that one.
+{
+  const defaultWarning = process.listeners('warning');
+  process.removeAllListeners('warning');
+  process.on('warning', w => {
+    if (w.code !== 'MODULE_TYPELESS_PACKAGE_JSON') for (const l of defaultWarning) l(w);
+  });
+}
 
 const shellFile = path.join(__dirname, '..', 'dashboard', 'src', 'html', 'shell.js');
+const srcDir = path.join(__dirname, '..', 'dashboard', 'src');
 const distFile = process.argv[2] || path.join(__dirname, '..', 'dashboard', 'dist', 'index.js');
 
 // Source-level checks 1-4 and 8 scan the inside of a template literal, because
@@ -52,7 +66,7 @@ let errors = 0;
 // check is in a known-broken state. (audit 2026-07-28)
 const inconclusiveChecks = [];
 
-// ── Source-level checks (shell.js) ──
+// ── Source-level checks (template literals) ──
 
 for (const target of SOURCE_TARGETS) {
  if (!fs.existsSync(target.file)) {
@@ -102,21 +116,19 @@ for (const target of SOURCE_TARGETS) {
     }
 
     // Check 3: Regex escapes eaten by template literal
-    // Inside template literal in a JS regex: /\s/ → /s/ (wrong)
-    // Must be: /\\s/ → /\s/ (correct)
-    //
-    // Look for regex patterns with single-backslash escapes
-    // Match: .match(/...pattern...) where pattern contains \s, \d, \w, \], \(, \)
-    // but NOT \\s, \\d, etc.
-    const regexMatch = line.match(/\.match\(\/(.+?)\//);
-    if (regexMatch) {
-      const pattern = regexMatch[1];
-      // Check for single backslash before s, d, w, D, W, S, b, B, [, ], (, )
-      if (/[^\\]\\[sdwDWSbB\[\]\(\)]/.test(pattern) && !/\\\\[sdwDWSbB\[\]\(\)]/.test(pattern)) {
-        console.error(`FAIL [regex-escape] line ${lineNum}: single-backslash in regex inside template literal`);
-        console.error(`  ${line.substring(0, 100)}`);
-        console.error(`  Fix: double the backslashes (\\\\s, \\\\d, etc.)`);
-        errors++;
+    // Inside a template literal, \s cooks to s and \. cooks to ., so the served
+    // regex /\s+/ becomes /s+/ (valid JS that V8 cannot flag), and \b cooks to
+    // a backspace. Each pair of backslashes cooks to one, so the hazard is an
+    // odd-length run before one of these letters. Must be: /\\s/ -> /\s/.
+    // Comment-only lines are skipped: an eaten escape there changes nothing.
+    if (!/^\s*(\/\/|\/\*|\*)/.test(line)) {
+      for (const m of line.matchAll(/(\\+)([sdwbSDWB.])/g)) {
+        if (m[1].length % 2 === 1) {
+          console.error(`FAIL [regex-escape] line ${lineNum}: odd backslash run before '${m[2]}' inside template literal`);
+          console.error(`  ${line.substring(0, 100)}`);
+          console.error(`  Fix: double the backslashes (\\\\s, \\\\d, \\\\. etc.)`);
+          errors++;
+        }
       }
     }
 
@@ -286,93 +298,134 @@ for (const target of SOURCE_TARGETS) {
   }
 }
 
-// ── Build output check ──
+// Check 7: V8 syntax of every inline <script> the SPA actually serves.
+//
+// Session 163 shipped a worker whose inline <script> had a syntax error. The
+// original check regex-sliced <script> blocks out of the minified bundle and
+// paired tags from different embedded paper documents; the next version parsed
+// only CLIENT_APP_JS, in a child process with a 15 s timeout and a blind retry
+// (the "hangs then clears" behaviour, a Node 26 teardown stall). Rendering
+// buildSpaHtml in-process and parsing each inline script covers all of them
+// (theme bootstrap, client app, hypotheses panel, Lean refs) with no child.
+async function checkServedSpaScripts() {
+  let html;
+  try {
+    const { buildSpaHtml } = await import(pathToFileURL(shellFile).href);
+    html = buildSpaHtml({});
+  } catch (e) {
+    console.error('  ERROR: shell.js could not be imported and rendered: ' + e.message);
+    errors++;
+    return;
+  }
+  let parsed = 0, chars = 0, n = 0;
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+    n++;
+    const attrs = m[1];
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    if (/\btype\s*=/i.test(attrs) && !/\btype\s*=\s*["']?(text|application)\/javascript/i.test(attrs)) {
+      inconclusiveChecks.push(`V8 syntax of SPA <script${attrs}> (non-classic script type)`);
+      continue;
+    }
+    try {
+      new vm.Script(m[2], { filename: `spa-inline-script-${n}.js` });
+      parsed++;
+      chars += m[2].length;
+    } catch (e) {
+      console.error(`  ERROR: SPA inline <script> #${n} fails V8 parse: ${e.message}`);
+      errors++;
+    }
+  }
+  if (parsed === 0) {
+    console.error('  ERROR: rendered SPA has no inline script to parse; the scan looks broken');
+    errors++;
+  } else {
+    console.log(`  SPA inline scripts: V8 syntax OK (${parsed} scripts, ${chars.toLocaleString()} chars)`);
+  }
+}
 
-if (!fs.existsSync(distFile)) {
-  console.error('WARNING: Built worker not found at ' + distFile);
-} else {
+// Check 9: template exports. A stray backtick pair inside a plain template
+// literal splits it into an expression: the build stays green while the module
+// throws a ReferenceError at import, or the value silently becomes a number
+// (s469 in animations.js, s584 in responsive.js blanked the stylesheet). So
+// import every module that exports a template and require each *_CSS to be a
+// non-trivial string and each *_JS fragment to parse.
+async function checkTemplateExports() {
+  let modules = 0, css = 0, js = 0;
+  for (const dir of ['styles', 'html', 'lib']) {
+    for (const f of fs.readdirSync(path.join(srcDir, dir)).filter(f => f.endsWith('.js')).sort()) {
+      const file = path.join(srcDir, dir, f);
+      const names = [...fs.readFileSync(file, 'utf8').matchAll(/^export const ([A-Z0-9_]+_(?:CSS|JS))\s*=/gm)].map(m => m[1]);
+      if (!names.length) continue;
+      let mod;
+      try {
+        mod = await import(pathToFileURL(file).href);
+      } catch (e) {
+        console.error(`  ERROR: ${dir}/${f} throws on import: ${e.message}`);
+        errors++;
+        continue;
+      }
+      modules++;
+      for (const name of names) {
+        const v = mod[name];
+        if (typeof v !== 'string' || v.trim().length < 64) {
+          console.error(`  ERROR: ${dir}/${f} ${name} is ${typeof v === 'string' ? 'a ' + v.trim().length + '-char string' : 'a ' + typeof v}, not a stylesheet or script (stray backtick?)`);
+          errors++;
+        } else if (name.endsWith('_JS')) {
+          try { new vm.Script(v, { filename: `${dir}/${f}:${name}` }); js++; }
+          catch (e) { console.error(`  ERROR: ${dir}/${f} ${name} fails V8 parse: ${e.message}`); errors++; }
+        } else {
+          css++;
+        }
+      }
+    }
+  }
+  console.log(`  Template exports: ${css} stylesheets and ${js} script fragments OK across ${modules} modules`);
+}
+
+// Optional: the built worker must not carry the comment-eats-code pattern.
+function checkBuiltWorker() {
+  if (!fs.existsSync(distFile)) {
+    inconclusiveChecks.push('bad-pattern scan of the built worker (' + path.relative(process.cwd(), distFile) + ' not found; build first to include it)');
+    return;
+  }
   const dist = fs.readFileSync(distFile, 'utf8');
-
-  // Verify the build output doesn't contain known bad patterns
   const badPatterns = [
     { pattern: /\/\/ =+function /, desc: 'comment-eating-function in build output' },
     { pattern: /\/\/ =+var /, desc: 'comment-eating-var in build output' },
   ];
-
+  let bad = 0;
   for (const { pattern, desc } of badPatterns) {
     if (pattern.test(dist)) {
       console.error(`FAIL [build] ${desc}`);
-      errors++;
+      bad++;
     }
   }
-
-  // Check 7: V8 syntax validation of the REAL client JS.
-  //
-  // Session 163 shipped a worker whose inline <script> had a syntax error, and
-  // this check exists to catch that pre-deploy. Until 2026-07-29 it could not:
-  // it regex-sliced `<script>…</script>` out of the MINIFIED bundle, and
-  // dist/index.js contains 25 `<script>` opening tags, all of them inside
-  // bundled paper-HTML string literals. The non-greedy match therefore paired
-  // an opening tag from one embedded document with a closing tag from another
-  // and handed vm.Script a fragment that was never a program — so the check
-  // warned on every single run, and the 2026-07-28 audit downgraded it to
-  // INCONCLUSIVE to stop it crying wolf.
-  //
-  // Extracting the client JS from shell.js into its own module made a CORRECT
-  // check possible: html/client-app.js is an ES module exporting the client
-  // code as a template literal, so it can simply be IMPORTED and parsed. No
-  // slicing, no guessing which block is which. That evaluates the actual
-  // 1.71 MB of client JS rather than a 6 KB fragment.
-  //
-  // Run in a subprocess because this file is CommonJS and the target is ESM
-  // (a dynamic import() here would make the whole check async for no gain).
-  const clientAppPath = path.join(__dirname, '..', 'dashboard', 'src', 'html', 'client-app.js');
-  if (fs.existsSync(clientAppPath)) {
-    const probe = [
-      "import { CLIENT_APP_JS } from " + JSON.stringify('file://' + clientAppPath) + ";",
-      "import vm from 'vm';",
-      "new vm.Script(CLIENT_APP_JS, { filename: 'client-app.js' });",
-      "console.log(CLIENT_APP_JS.length);",
-    ].join('\n');
-    let res = spawnSync(process.execPath,
-      ['--input-type=module', '--no-warnings', '-e', probe],
-      { encoding: 'utf8', timeout: 15000 });
-    if (res.error && res.error.code === 'ETIMEDOUT') {
-      res = spawnSync(process.execPath,
-        ['--input-type=module', '--no-warnings', '-e', probe],
-        { encoding: 'utf8', timeout: 15000 });
-    }
-    if (res.status === 0) {
-      const n = parseInt((res.stdout || '').trim(), 10);
-      console.log(`  Build output: V8 syntax OK (${n.toLocaleString()} chars of client JS)`);
-    } else {
-      const msg = ((res.stderr || '').split('\n').find(l => /Error|error/.test(l)) || '').trim();
-      console.error(`  ERROR: client JS fails V8 parse: ${msg}`);
-      errors++;
-    }
-  } else {
-    inconclusiveChecks.push('V8 syntax of client JS (html/client-app.js not found)');
-  }
-
-  if (errors === 0) {
-    console.log('  Build output: no known bad patterns');
-  }
+  errors += bad;
+  if (bad === 0) console.log('  Build output: no known bad patterns');
 }
 
 // ── Result ──
-if (errors === 0) {
-  if (inconclusiveChecks.length) {
-    for (const c of inconclusiveChecks) {
-      console.log(`  ~ INCONCLUSIVE: ${c}`);
+(async () => {
+  await checkServedSpaScripts();
+  await checkTemplateExports();
+  checkBuiltWorker();
+  if (errors === 0) {
+    if (inconclusiveChecks.length) {
+      for (const c of inconclusiveChecks) {
+        console.log(`  ~ INCONCLUSIVE: ${c}`);
+      }
+      console.log(`  ✅ Pre-deploy validation passed `
+        + `(${inconclusiveChecks.length} check(s) inconclusive, see above)`);
+    } else {
+      console.log('  ✅ All pre-deploy validation checks passed');
     }
-    console.log(`  ✅ Pre-deploy validation passed `
-      + `(${inconclusiveChecks.length} check(s) inconclusive, see above)`);
+    process.exitCode = 0;
   } else {
-    console.log('  ✅ All pre-deploy validation checks passed');
+    console.error('\n❌ ' + errors + ' validation error(s) — deploy blocked.');
+    console.error('Fix the issues above, rebuild, then re-run: make deploy');
+    process.exitCode = 1;
   }
-  process.exitCode = 0;
-} else {
-  console.error('\n❌ ' + errors + ' validation error(s) — deploy blocked.');
-  console.error('Fix the issues above, rebuild, then re-run: make deploy');
+})().catch(e => {
+  console.error('❌ validator crashed: ' + (e && e.stack || e));
   process.exitCode = 1;
-}
+});

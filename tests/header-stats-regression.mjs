@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const { CLIENT_APP_JS } = await import(process.env.PHYSPROOF_CLIENT_MODULE || '../dashboard/src/html/client-app.js');
 import { PHYSICS_METRICS_JS } from '../dashboard/src/html/physics-metrics.js';
 import { VALIDATION_REPORT_JS } from '../dashboard/src/html/validation-report.js';
+import { ROUTES as ATLAS_ROUTES } from '../dashboard/src/atlas/data/format.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -444,7 +445,7 @@ test('L2: Layer 4 probes the header routes as non-empty JSON objects', () => {
   const list = DEPLOY.match(/for spec in ((?:"[^"]+"\s*(?:\\\n\s*)?)+); do/);
   assert.ok(list, 'Layer 4 probe list located');
   const specs = [...list[1].matchAll(/"([^"]+)"/g)].map(m => m[1]);
-  for (const spec of ['/api/state?include=:json', '/api/heartbeats:json', '/heartbeats.xml:xml', '/api/atlas/manifest:json',
+  for (const spec of ['/api/state?include=:json', '/api/heartbeats:json', '/heartbeats.xml:xml', ATLAS_ROUTES.manifest + ':json',
     '/api/intelligence:jsonobj', '/api/progress:jsonobj', '/api/roadmap:jsonobj', '/api/session-continuity:jsonobj', '/api/universe-metrics:jsonobj']) {
     assert.ok(specs.includes(spec), 'probe list carries ' + spec);
   }
