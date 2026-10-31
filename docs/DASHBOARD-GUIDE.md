@@ -431,8 +431,10 @@ puppeteer.launch({
 8. **Credentials** (the four layers above); `atlas_legacy_retention.py` then pins the frozen v1 Atlas bundle, and an authorized Workers API GET checks the credential.
 9. **Atlas publication.** The v2 blobs and finally `atlas:manifest:v2` are written; any failure, here or in the v1 retention, blocks the Worker upload.
 10. **Worker upload.** The ordering check runs again, then a `PUT` to the Workers scripts API uploads `dist/index.js`. That second check comes after step 9, so a refusal here leaves the new v2 manifest live.
-11. **Supporting KV data:** CLAUDE.md, changed `.lean` files (incremental via `.last-lean-sync`; `FORCE_FULL_LEAN_SYNC=1` re-sends all, `SKIP_LEAN_SYNC=1` skips them), the declaration index and papers.
-12. **Post-deploy verification** (next section), with `push-dashboard.sh` running between Layers 3 and 4.
+11. **Extra Workers.** The same bundle and KV binding go to each Worker named in `PHYSPROOF_EXTRA_WORKERS` (default `physproof-argon`, which serves `physproof-argon.thisness.us`); set it empty to skip. A failure only warns.
+12. **Supporting KV data:** CLAUDE.md, changed `.lean` files (incremental via `.last-lean-sync`; `FORCE_FULL_LEAN_SYNC=1` re-sends all, `SKIP_LEAN_SYNC=1` skips them), the declaration index and papers.
+13. **Search index.** `build-search-index.py` rebuilds the live index from the deployed sources, sharding it through `POST /api/search-index-shard` once it outgrows one KV value. A failure only warns and leaves the old index live.
+14. **Post-deploy verification** (next section), with `push-dashboard.sh` running between Layers 3 and 4.
 
 ## Post-Deploy Verification
 
@@ -443,7 +445,7 @@ After the Cloudflare API upload, the deploy script runs five layers against prod
 | **Layer 1** | `curl` HTML structure | `app-shell`, `header`, `content` IDs present (informational only) |
 | **Layer 2** | Extract the largest inline `<script>` from the live page, run it through V8 `vm.Script` | No syntax errors |
 | **Layer 3** | Puppeteer smoke test against production (`--skip-server`) | Exit 0, no hard failure, one PASS for each core shell check, completion summary |
-| **Layer 4** | API probes after the data sync | `/api/state`, `/api/heartbeats`, `/heartbeats.xml`, `/api/atlas/manifest/v2`, `/api/intelligence`, `/api/progress`, `/api/roadmap`, `/api/session-continuity`, `/api/universe-metrics` and the newest `/api/session/<n>` answer 200 with the right shape; the v2 manifest hash equals the preflight hash; `/api/atlas/bin/<hash>` answers 200, `Content-Encoding: gzip`, within the gzip budget |
+| **Layer 4** | API probes after the data sync | `/api/state`, `/api/heartbeats`, `/heartbeats.xml`, `/api/atlas/manifest/v2`, `/api/intelligence`, `/api/progress`, `/api/roadmap`, `/api/session-continuity`, `/api/universe-metrics` and the newest `/api/session/<n>` answer 200 with the right shape; the v2 manifest hash equals the preflight hash; `/api/atlas/bin/<hash>` answers 200, `Content-Encoding: gzip`, within the gzip budget; `/argon` and each extra Worker's host are probed, warning only |
 | **Layer 5** | Header freshness, `check-dashboard-freshness.py --tier full` | Every header stat live equals what was shipped and a fresh re-derivation |
 
 Layer 1 warnings are expected during edge propagation. A Layer 2 syntax error, any Layer 3–5 failure, a failed data sync or any failed KV write fails the verdict, and the script exits 2. The atlas gzip budget lives in three places that must agree: `GZ_BUDGET` in `build-proof-atlas.py`, `graph-audit.py` and this Layer 4 check; `tests/atlas-budget-agreement.mjs` compares them.
@@ -629,7 +631,8 @@ Key endpoints. Most live in `handleApiRequest` in `dashboard/src/api/routes.js`;
 | `/api/history` | GET | Sorry count history over time |
 | `/api/file` | GET | Lean source file content (accepts the root `PhysProof.lean`) |
 | `/api/decl-index` | GET | Declaration index — name → file:line, outlines, axiom levels, detector marks, import graph, provenance (lazy) |
-| `/api/search?q=` | GET | Full-text search over the KV `search-index` |
+| `/api/search?q=` | GET | Full-text search: the sharded index named by `search-index-meta` (`search-index-part-*`), else the single key `search-index` |
+| `/api/search-index-shard` | POST | One shard of a sharded search-index upload (`build-search-index.py`) |
 | `/api/doc?name=` | GET | One allowlisted reference doc (for example `DASHBOARD-GUIDE`), as synced |
 | `/api/atlas/manifest/v2` | GET | Current Proof Atlas manifest (payload hash, counts, enums, continents, shard URLs, sources); `{"published":false}` (200) when none has been synced |
 | `/api/atlas/manifest` | GET | Frozen v1 manifest, retained for cached v1 clients (see [ATLAS-COMPRESSION.md](ATLAS-COMPRESSION.md)) |

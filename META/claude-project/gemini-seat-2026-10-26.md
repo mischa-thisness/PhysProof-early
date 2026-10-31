@@ -53,8 +53,11 @@ how to observe Antigravity processes, but no document gave Gemini seat terms.
 - On 2026-10-15 Mischa sent "yes, you are the integrator for now" to three
   Antigravity chats within 14 seconds, and all three merged and pushed `main`
   that day (tree audit, hazard 1).
-- Six Gemini claims are still `active` (all stale). Their work is on
-  `origin/main`, and every claimed file was changed by the landing commit:
+- Six Gemini claims were still `active` (all stale) when this card was
+  written. *Update 2026-10-31 (integrator, at landing): all six are now
+  `released` with disposition `recovered`, closed during Gemini's RC2
+  integration task that day, so step 3 below only confirms that.* Their work
+  is on `origin/main`, and every claimed file was changed by the landing commit:
 
   | Task | Owner | Recorded worktree, branch | Landed in |
   |---|---|---|---|
@@ -145,17 +148,14 @@ Paste the prompt into one Antigravity conversation whose workspace is
 >    `seat_conflict` function. Say, in your own words, which checks run when a
 >    claim or handoff is written, and whether `validate()` still accepts the
 >    registry's older rows.
-> 3. **List your six open claims; do not try to release them.**
->    `python3 scripts/coordination.py status` shows six Gemini claims still
->    `active`: `s983-val-sm-hadron-bell`, `s983-val-cosmo-qg`,
->    `s983-val-qg-cm-qi`, `s983-val-cognition-vericoding`,
->    `s1011-val-cm-cosmo-w33` and `s1011-val-gr-digital-w33`. Their work is
->    on main. The s983 rows were recorded in the main checkout on `main`,
->    which is the integrator's checkout, and the s1011 worktrees and branches
->    no longer exist, so none of them can be released from a worker
->    worktree. Do not look for their tokens in the registry file or in old
->    logs. For each row, say whether this conversation made it, and ask the
->    integrator to recover all six.
+> 3. **Confirm your six old claims are closed.**
+>    `python3 scripts/coordination.py status` shows `s983-val-sm-hadron-bell`,
+>    `s983-val-cosmo-qg`, `s983-val-qg-cm-qi`, `s983-val-cognition-vericoding`,
+>    `s1011-val-cm-cosmo-w33` and `s1011-val-gr-digital-w33` as `released`
+>    with disposition `recovered` (closed on 2026-10-31). Their work is on
+>    main. Do not look for their tokens in the registry file or in old logs.
+>    For each row, say whether this conversation made it. There is nothing
+>    left to recover.
 > 4. **Record an acknowledgement under a claim.** From your worktree, claim
 >    task `gemini-seat-handshake-2026-10-26` with owner
 >    `Gemini <your model> (Antigravity worker)`, `--base "$(git rev-parse HEAD)"`
@@ -164,7 +164,7 @@ Paste the prompt into one Antigravity conversation whose workspace is
 >    in a command or its output. Commit
 >    `META/gemini-seat-handshake-2026-10-26/gemini-ack.md` containing: the
 >    `origin/main` SHA you checked; each command you ran with its exit code
->    and result; the six claims and your recovery request; the check word
+>    and result; the six claims and their state; the check word
 >    below; and anything in `GEMINI.md` or `docs/COORDINATION.md` that you
 >    think is wrong or will not work in Antigravity. Put the check word in the
 >    commit message as well, with the trailer
@@ -201,9 +201,8 @@ Mischa's key. These checks tie the result to the conversation you pasted into:
 ## After the reply (integrator)
 
 1. Verify and merge Gemini's exact SHA, then close the task with `integrate`.
-2. Recover the six stale Gemini claims only with Mischa's yes, typed in the
-   integrator's thread. Evidence for each: the survey receipt above, the
-   landing commit in the table, and Gemini's acknowledgement.
+2. Done 2026-10-31: the six stale Gemini claims are `released` with
+   disposition `recovered`. Check Gemini's step-3 answer against the table.
 3. When Mischa wants a Gemini loop to integrate again, Mischa tells exactly
    one conversation, and says in that instruction that the previous
    integrator's round is finished. Restarting the loop returns the role to
