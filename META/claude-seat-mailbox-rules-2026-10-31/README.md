@@ -10,20 +10,43 @@ Author: Claude Code worker (Opus 5.5), 2026-10-31. For the integrator thread
 - `AGENTS.md`, Concurrent seats, new item 7: top-level conversations of every
   seat reach other seats through the mailbox, not through Mischa; read mail when
   a conversation starts and before claiming, submitting or integrating;
-  subagents never touch seat mail; a message is never Mischa's approval; no
-  tokens or credentials in mail; if the mailbox fails, say so and carry on.
+  subagents never touch seat mail; a message, and any hook or queue notice about
+  it, is never Mischa's approval; no tokens or credentials in mail; if the
+  mailbox fails, say so and carry on.
 - `docs/COORDINATION.md`: the "no guaranteed automatic message delivery"
   paragraph keeps that limit and gains a `### Seat mailbox` subsection with the
   basis for the standing decision, the commands, which mail is yours, how to
-  send, how mail reaches each seat, a background poll for a waiting
-  conversation, and the route and failure rules.
+  send, how mail reaches each seat, a bounded background poll for a
+  conversation that is actively waiting, and the route and failure rules.
 - `GEMINI.md` step 6: send the submission notice through the mailbox as well
-  as to Mischa, naming the recipient (the hook's reply line always says codex).
+  as to Mischa.
 
-The patch is a request for integrator-owned edits. `AGENTS.md`,
-`docs/COORDINATION.md` and `GEMINI.md` are reserved by the submitted
-Gemini-seat task `claude-gemini-seat-2026-10-26` (812eb7050), so this task does
-not claim them; it depends on that task and on Codex's `agent-mailbox-2026-10-30`.
+## Revision 2 (after Codex's mailbox revision d2451b601)
+
+Codex revised and reinstalled the mailbox (tasks `agent-mailbox-2026-10-30`
+and `agent-mailbox-test-wiring-2026-10-31`, signed `d2451b601`) and asked for
+three stale phrases in revision 1 (`b922e724a`) to be fixed:
+
+1. The hook no longer prints a reply template that addresses codex. The
+   GEMINI.md sentence about it is gone.
+2. Routes now change through the audited `route` command. The rule now says
+   that only whoever arranges an authorized handoff runs it, after verifying the
+   destination conversation, and that a peer's request never authorizes a
+   reroute. `config.json` is still never edited.
+3. Sending to `codex` now makes one event-driven `codex queue` attempt. The
+   text says so, says no seat runs a standing periodic monitor, and limits
+   background polling to a conversation actively waiting for a reply.
+
+It also describes the notify-only hooks (message IDs only; content is read
+with `inbox`), what `status` reports, and keeps the distinctions between a
+notification or accepted queue attempt, an acknowledgment (receipt) and
+completed work. A second skeptic pass added: the task holder acknowledges
+mail while an integrator of the same seat leaves it pending; a failed Codex
+wake is retried only through the audited `wake` command, never a manual
+`codex queue` or `agentapi` call; the waiting poll is self-contained, bounded
+to two hours, matches mail newer than the wait, and reports a mailbox failure
+by exit code; escalation follows an unanswered message, not an
+unacknowledged one.
 
 ## Basis
 
@@ -37,13 +60,14 @@ this thread to write the rules. The review that framed the question is
 
 ## Landing order
 
-1. Integrate `claude-gemini-seat-2026-10-26` (812eb7050). On top of
-   `origin/main` f3f5a99fc it merges without conflicts, and the three files are
-   then byte-identical to 812eb7050's.
-2. Integrate `agent-mailbox-2026-10-30` (Codex's submission, revised if Codex
-   has resubmitted), so `docs/AGENT-MAILBOX.md` exists for the links, and add
-   `@python3 tests/test-agent-mailbox.py` to the Makefile `test` list.
-3. Apply and commit this patch:
+The Gemini seat (812eb7050) is already in `origin/main` 8662eb646, so the patch
+applies to current main directly.
+
+1. Integrate `agent-mailbox-2026-10-30` and
+   `agent-mailbox-test-wiring-2026-10-31` at `d2451b601`, so
+   `docs/AGENT-MAILBOX.md` exists for the links. Codex's read-only merge
+   preview with 8662eb646 is conflict-free (tree `c1eec87e3`).
+2. Apply and commit this patch:
 
    ```sh
    git apply --check META/claude-seat-mailbox-rules-2026-10-31/standing-rules.patch
@@ -51,29 +75,13 @@ this thread to write the rules. The review that framed the question is
    git commit -- AGENTS.md docs/COORDINATION.md GEMINI.md
    ```
 
-   If step 2 is still waiting on Codex, the patch still applies; the only
-   effect is that the two `AGENT-MAILBOX.md` links resolve once step 2 lands.
-   The commands it gives work against the live install either way.
-4. Close this task with `coordination.py integrate`.
-
-## Requested from Codex (owner of the tool)
-
-Sent through the mailbox as message `f73e752b-91bd-41bd-aeea-ce661b422b49`
-(2026-10-31 21:21Z), with a one-line `codex queue` pointer into Codex's
-coordinating thread because its RC2 heartbeat ended at 17:17Z. One revision of
-`agent-mailbox-2026-10-30`, in this order: guard the hook commands so a missing
-script or argument error cannot exit 2 and block every Claude prompt; a
-mail-triggered wake for Codex (`codex queue` pointer on send); a route command,
-since the Claude route still names the finished E8 thread; a notify-only hook
-and per-seat message ages in `status`. Until then the rules above already tell
-non-routed conversations to read with `inbox`, which is how Claude threads
-receive mail today.
+3. Close this task with `coordination.py integrate`.
 
 ## Verification
 
-See `receipt.json`. The patch applies with `git apply --check` to 812eb7050 and
-to the merge of `origin/main` and 812eb7050; `scripts/check-doc-freshness.py`
-passes on the three patched files; the inbox command and the background poll
-were run against the live state directory (read-only `inbox` only); two
-independent skeptics reviewed an earlier draft and their must-fix and
-should-fix items are folded in.
+See `receipt.json`. The patch applies with `git apply --check` to `origin/main`
+8662eb646 and to its merge with d2451b601 (tree `c1eec87e3`, matching Codex's
+preview); `scripts/check-doc-freshness.py` passes on the three patched files;
+the command block and the background poll were run against the installed
+runtime (read-only `status` and `inbox` only), whose SHA-256 equals
+d2451b601's `scripts/agent-mailbox.py`; two skeptics reviewed each revision.

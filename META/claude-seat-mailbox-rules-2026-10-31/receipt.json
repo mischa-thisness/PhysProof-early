@@ -4,7 +4,7 @@
   "author": "Claude Code worker (Opus 5.5)",
   "patch": {
     "path": "META/claude-seat-mailbox-rules-2026-10-31/standing-rules.patch",
-    "sha256": "75026a0c21e8011c1d8b39908a573d62211627684117756fa8c47de2d88f9ea4",
+    "sha256": "cc3f3c48b039e4a40848e3904a6b85cf44697b688f97408c789edcaf34842252",
     "files": [
       "AGENTS.md",
       "docs/COORDINATION.md",
@@ -12,40 +12,43 @@
     ]
   },
   "applies_to": {
-    "gemini_seat_head": "812eb705079302746bf947183e5066942180cc55",
-    "origin_main": "f3f5a99fc4a8668c28effdeffdadf22759811178",
-    "merge_tree_origin_main_plus_gemini_seat": "230f95521465ff793fcfbc4d9e2b578d705cabfe",
+    "origin_main": "8662eb646037bcf304b973d225dbe65f7fb7b19a",
+    "merge_tree_origin_main_plus_d2451b601": "c1eec87e3ae0464900890517baf7d52f2aa7ad48",
     "merge_conflicts": false,
     "check": "GIT_INDEX_FILE=<tmp> git read-tree <tree>; git apply --cached --check <patch>: passes for both trees",
-    "bare_origin_main": "does not apply (GEMINI.md absent, COORDINATION.md differs): land the Gemini seat first"
+    "note": "docs/AGENT-MAILBOX.md exists only after d2451b601 lands; land that first"
   },
   "depends_on": [
-    "claude-gemini-seat-2026-10-26",
-    "agent-mailbox-2026-10-30"
+    "agent-mailbox-2026-10-30",
+    "agent-mailbox-test-wiring-2026-10-31"
   ],
   "doc_freshness": "python3 scripts/check-doc-freshness.py on the three patched files: All doc files pass numeric-freshness check",
   "live_command_checks": {
-    "inbox": "inbox --recipient <seat> --pending returned JSON for claude, codex, gemini (read-only)",
-    "background_poll": "until-loop exits at once for a task with pending mail (gemini-rc2-integration-2026-10-31) and keeps waiting for an absent task (timeout 124)"
+    "status_and_inbox": "read-only status and inbox ran against the installed runtime; inbox rows carry task and created_at",
+    "background_poll": "self-contained bounded loop tested in bash and zsh: mail on task -> exit 0; absent task -> still waiting at 4 s timeout; missing script -> exit 1"
   },
   "review": {
-    "skeptics": 2,
-    "workflow": "wf_3368d1b9-84e",
-    "must_fix_folded": [
-      "subagents never touch seat mail",
-      "which mail is yours by task",
-      "failure path when the mailbox is missing"
-    ],
-    "should_fix_folded": [
-      "ack is receipt not completion",
-      "one-line fenced commands",
-      "delivery not guaranteed kept",
-      "basis for standing recorded",
-      "host-only scope",
-      "never edit routes",
-      "integrator reads before integrating",
-      "codex queue pointer only"
-    ]
+    "revision_1": {
+      "skeptics": 2,
+      "workflow": "wf_3368d1b9-84e"
+    },
+    "revision_2": {
+      "skeptics": 2,
+      "workflow": "wf_81832452-da1",
+      "folded": [
+        "self-contained bounded poll with distinct exit codes and python3 -I",
+        "poll matches created_at after the wait began, not --pending",
+        "ownership: holder acknowledges, integrator reads and leaves pending",
+        "manual codex queue / agentapi replaced by audited wake retry",
+        "no standing periodic monitor as a directive; Codex relies on queue wake",
+        "unanswered, not unacknowledged, triggers escalation",
+        "subagents never send either",
+        "per-message-and-recipient --key",
+        "offer is not a read; at most two IDs per notice",
+        "GEMINI.md: unless that seat is your own",
+        "AGENT-MAILBOX.md link hedged until it lands"
+      ]
+    }
   },
   "decision_basis": {
     "message": "cmsg_015RuM3qAodoF2adBMpa1ERu8XXkUCd7R3uTC2GMt4zG9e",
@@ -56,5 +59,14 @@
   "codex_request": {
     "mailbox_message": "f73e752b-91bd-41bd-aeea-ce661b422b49",
     "codex_queue_pointer": "01a193d6-c525-76a2-91dd-f6ba0841f8dd"
+  },
+  "revision": 2,
+  "revision_1": {
+    "head": "b922e724a2753c7a15420ea1e48119c3f373533a",
+    "superseded_because": "Codex mailbox revision d2451b601 made three phrases stale (reply template, route command, periodic monitor)"
+  },
+  "mailbox_runtime": {
+    "installed_sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55",
+    "d2451b601_sha256": "a7fb11f610699d7c221f340d46a0e32f3ee36117353fce08939cd2259128bc55"
   }
 }
