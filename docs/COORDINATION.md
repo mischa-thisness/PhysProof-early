@@ -1,6 +1,7 @@
 # Shared coordination contract
 
-Codex, Claude Code, and the autonomous loop use this contract for concurrent
+Claude Code, Codex, Gemini (Antigravity or the Gemini CLI) and the autonomous
+loop use this contract for concurrent
 theorem proving, paper writing and dashboard work. Mischa requested the joint
 review and concurrent proof test on 2026-10-11. The original
 [Claude proposal](../META/claude-project/claude-codex-coordination-2026-10-11.md)
@@ -21,7 +22,7 @@ One explicitly designated **integrator** owns the canonical checkout, session
 allocation, integration, canonical generated stores, pushes to `main`, and
 publication. The already assigned loop keeps that role while active; another
 seat takes it only through explicit assignment/handoff. A process inventory
-shows activity, not ownership or permission. Either model can be integrator,
+shows activity, not ownership or permission. Any seat can be integrator,
 worker or reviewer.
 
 Mischa set the seat rule on 2026-10-11. While the autonomous loop runs, the
@@ -30,6 +31,16 @@ thread, assigned in the project thread, is the integrator. That thread merges
 only fixed SHAs submitted through the registry, runs the integration checks
 below, pushes `main`, publishes, and closes each submission with
 `integrate`. Restarting the loop returns the role to the loop.
+
+The role belongs to one conversation, never to a seat as a whole: the
+conversation that runs the loop in the main checkout, or the one Mischa names.
+A seat can run several conversations at once (Antigravity does), so Mischa
+names exactly one. On 2026-10-15 Mischa sent "yes, you are the integrator for
+now" to three Antigravity chats within 14 seconds, and all three merged and
+pushed `main` that day. A named conversation therefore checks that no other
+conversation is integrating before its first integrator write of a round
+(GEMINI.md lists the checks), and keeps the role out of persistent rules,
+skills and memory. Every other conversation is a worker under the rules below.
 
 Every **worker** has its own worktree, branch and path claim. Workers commit and
 push scoped changes, supply evidence and submit them for integration. They do
@@ -53,6 +64,62 @@ The user may already have approved a task's scope. State the goal, approach
 and owned files, then proceed within that authorization. Role separation adds
 no requirement to ask the user again for already approved work.
 
+## Seats
+
+Three seats work this repository, and each signs its work under its own
+names, so the registry, Git history and session records show which seat did
+what. A seat is defined by its harness: every Antigravity or Gemini CLI
+conversation belongs to the Gemini seat, whatever model it runs. Mischa
+approved Gemini's seat on 2026-10-26 in the Claude project chat ("Do all of
+this except the lean upgrade", answering a menu whose item 3 was this seat);
+its one-time setup handshake is
+[META/claude-project/gemini-seat-2026-10-26.md](../META/claude-project/gemini-seat-2026-10-26.md).
+
+| Seat | Harnesses | Entry file | Branch prefix | Worktree homes | Owner text (also `PHYSPROOF_AGENT` and bylines) |
+|---|---|---|---|---|---|
+| Claude | Claude Code (desktop threads, CLI) | `CLAUDE.md` | `claude/` | `.claude/worktrees/<name>`, `.worktrees/claude-<task>`, `~/projects/PhysProof-worktrees/claude-<task>` | `Claude Code worker (<model>)` |
+| Codex | OpenAI Codex app | `AGENTS.md` | `codex/` | `~/.codex/worktrees/<task>/PhysProof`, `~/projects/PhysProof-worktrees/<task>`, `.worktrees/codex-<task>` | `Codex <role>` |
+| Gemini | Antigravity, Gemini CLI | `GEMINI.md` | `gemini/` | `.worktrees/<task>` (task ids start `gemini-`), `~/.gemini/worktrees/<name>/PhysProof` | `Gemini <model> (<harness> <role>)` |
+
+Relative worktree paths are inside the main checkout `~/projects/PhysProof`.
+Gemini's homes are the ones Antigravity has used: it writes inside its
+workspace and its own worktree directory. The strings in Antigravity's
+`language_server` binary name `GEMINI.md`, `AGENTS.md` and `.agents/rules/*.md`
+as rule files it loads; the Gemini CLI loads `GEMINI.md` by default.
+
+- **Branch prefix.** A work branch starts with its own seat's prefix. A
+  handoff branch carries the recipient seat's prefix (`claude/handoff/…`,
+  `codex/handoff/…`, `gemini/handoff/…`) or the neutral
+  `handoff/<recipient-seat>/<task>`, even though the sender creates it.
+  `claim` and `handoff` refuse an owner whose text names a different seat
+  first than the seat of the branch. Owner text that names no seat is not
+  checked, so start it with yours.
+- **Names.** Owner text starts with the seat name (`Claude`, `Codex`,
+  `Gemini`) and names no other seat as its own; examples are in the table and
+  in `GEMINI.md`. Keep one text per role and conversation, and put worker and
+  session numbers in the task id rather than the owner. The registry owner,
+  `PHYSPROOF_AGENT`, the commit trailer (Gemini writes `Agent: Gemini 4 Argon (…)`)
+  and every journal, heartbeat, continuity and event byline name the same seat.
+- **Task ids** are lowercase kebab-case, never reused, and end with the UTC
+  date: `<seat>-<topic>-YYYY-MM-DD`. Claude and Gemini start them with the
+  seat (`claude-`, `gemini-`); Codex's unprefixed ids remain valid.
+- **Scopes.** Pass one `--scope` per file or directory. A comma-joined string
+  is a single literal path that fences none of the files it lists; `claim`
+  refuses commas, and rows recorded before that rule still load.
+- **Worktree before the first write.** Create it from fetched `origin/main`
+  (or a recorded predecessor), run `bash scripts/setup-worktree.sh` inside it,
+  and claim from inside it. A claim made from the main checkout on `main`
+  records that checkout as its owner location, so it can only be renewed,
+  submitted or released from the integrator's checkout. Nothing in
+  `coordination.py` refuses such a claim yet; the rule is this text.
+- **Several conversations.** Each conversation of a seat is a separate worker
+  with its own worktree, claim and private token, unless it holds the
+  integrator role (Roles and scope).
+
+These checks run only in checkouts whose `coordination.py` contains them, and
+owner text is still free text: a seat can mislabel itself. They catch honest
+mistakes, not deliberate impersonation.
+
 ## Before writing
 
 1. Read the core documents and the routed manuals:
@@ -65,7 +132,7 @@ no requirement to ask the user again for already approved work.
    from a freshly fetched `origin/main`. Dependency work and handoffs may
    start from a reviewed predecessor commit when its task/branch, exact base
    SHA and reason are recorded. Do not silently use a dirty local `main` or
-   ambient `HEAD`. Use the harness's branch prefix (`codex/` for Codex).
+   ambient `HEAD`. Use your seat's branch prefix and worktree home (Seats).
 4. Acquire a shared claim for exact files or directory scopes before editing.
    Pass the actual worktree directory to every command and subagent. Worktrees
    must not live in `/tmp`. Read-only reviewers need no write claim.
@@ -81,6 +148,7 @@ prevent semantic conflicts. Review whole-file results at integration.
 
 ### Observing Gemini and Antigravity seats
 
+Gemini's seat terms are in Seats above; what follows is observation only.
 `scripts/seats.py` recognizes Gemini CLI and Antigravity executable ancestry
 alongside Codex and Claude Code. A process is associated with a checkout only
 when its observed working directory is inside that checkout. An app process
@@ -146,8 +214,8 @@ integrator's audited recovery before a new claim can own the scope.
 
 The owner can hand off to a recipient's separately prepared worktree. Commit
 the owned scope, push the exact tip to `origin`, and create the recipient's
-`handoff/<seat>/<task>` branch (or `codex/handoff/...` / `claude/handoff/...`)
-at that exact tip first:
+`handoff/<seat>/<task>` branch (or the recipient seat's `claude/handoff/...`,
+`codex/handoff/...` or `gemini/handoff/...`) at that exact tip first:
 
 ```sh
 python3 scripts/coordination.py handoff --task spectral-lemma --token <claim-token> \
@@ -192,7 +260,7 @@ Every dispatched writer also needs the shared registry claim. Registry
 dependencies document ordering; the integrator still verifies the predecessor
 commit and the consumer's actual imported interface.
 
-There is no guaranteed automatic Codex-to-Claude message delivery. Registry
+There is no guaranteed automatic message delivery between seats. Registry
 state, submitted commits and evidence are the inspectable handoff surface.
 Check them when choosing/resuming work and before integration. A recorded
 handoff is not evidence that the recipient has read or accepted it.
