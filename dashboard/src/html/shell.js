@@ -5,7 +5,6 @@ import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, APP_DESIGN_CSS } from '../styles/design-system.js';
 import { BASE_CSS } from '../styles/base.js';
 import { GRAPH_CSS } from '../styles/graph.js';
-import { LIVE_CSS } from '../styles/live.js';
 import { COMPONENT_CSS } from '../styles/components.js';
 import { ANIMATION_CSS } from '../styles/animations.js';
 import { PAPER_CSS } from '../styles/paper.js';
@@ -767,7 +766,6 @@ export function buildSpaHtml(opts) {
     + BASE_CSS + '\n'
     + ANIMATION_CSS + '\n'
     + GRAPH_CSS + '\n'
-    + LIVE_CSS + '\n'
     + COMPONENT_CSS + '\n'
     + PAPER_CSS + '\n'
     + LEAN_REFS_CSS + '\n'
