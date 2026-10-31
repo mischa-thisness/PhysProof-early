@@ -363,7 +363,6 @@ theorem bounded_zero_probability (ρ : ℝ≥0) (A : Set Spacetime)
     (samplingLaw ρ).real {ω | (sampleMeasure ω).real A = 0} =
       Real.exp (-((ρ : ℝ) * volume.real A)) := by
   have hmap := congrArg (fun μ : Measure ℝ => μ.real {0}) (bounded_count_law ρ A hA hb)
-  dsimp only at hmap
   rw [measureReal_def, Measure.map_apply (bounded_count_measurable A hA)
     (measurableSet_singleton _)] at hmap
   rw [measureReal_def, Measure.map_apply (measurable_of_countable _)
