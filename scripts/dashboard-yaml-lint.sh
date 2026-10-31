@@ -94,7 +94,7 @@ while IFS= read -r file; do
 
     # Check required fields
     for field in $REQUIRED_FIELDS; do
-        if ! grep -qE "^${field}\s*:" <<< "$yaml_block"; then
+        if ! grep -qE "^${field}[[:space:]]*:" <<< "$yaml_block"; then
             echo "  ERROR [$short_file]: missing required field '$field'" >> "$TMPFILE_ERRORS"
             ERROR_COUNT=$((ERROR_COUNT + 1))
             file_ok=false
@@ -103,14 +103,14 @@ while IFS= read -r file; do
 
     # Check recommended fields
     for field in $RECOMMENDED_FIELDS; do
-        if ! grep -qE "^${field}\s*:" <<< "$yaml_block"; then
+        if ! grep -qE "^${field}[[:space:]]*:" <<< "$yaml_block"; then
             echo "  WARN  [$short_file]: missing recommended field '$field'" >> "$TMPFILE_WARNS"
             WARN_COUNT=$((WARN_COUNT + 1))
         fi
     done
 
-    # Validate phase value (must be 0-10)
-    phase_val=$(grep -E "^phase\s*:" <<< "$yaml_block" | head -1 | sed 's/^phase\s*:\s*//' | tr -d '[:space:]' || true)
+    # Validate phase value (must be 0..MAX_PHASE)
+    phase_val=$(grep -E "^phase[[:space:]]*:" <<< "$yaml_block" | head -1 | sed 's/^phase[[:space:]]*:[[:space:]]*//' | tr -d '[:space:]' || true)
     if [[ -n "$phase_val" ]]; then
         if ! [[ "$phase_val" =~ ^[0-9]+$ ]] || [[ "$phase_val" -gt "$MAX_PHASE" ]]; then
             echo "  ERROR [$short_file]: phase '$phase_val' must be 0-${MAX_PHASE}" >> "$TMPFILE_ERRORS"
@@ -120,7 +120,7 @@ while IFS= read -r file; do
     fi
 
     # Validate difficulty value
-    diff_val=$(grep -E "^difficulty\s*:" <<< "$yaml_block" | head -1 | sed 's/^difficulty\s*:\s*//' | tr -d '[:space:]' || true)
+    diff_val=$(grep -E "^difficulty[[:space:]]*:" <<< "$yaml_block" | head -1 | sed 's/^difficulty[[:space:]]*:[[:space:]]*//' | tr -d '[:space:]' || true)
     if [[ -n "$diff_val" ]]; then
         valid=false
         for d in $VALID_DIFFICULTIES; do
@@ -137,7 +137,7 @@ while IFS= read -r file; do
     fi
 
     # Validate id (snake_case, no spaces)
-    id_val=$(grep -E "^id\s*:" <<< "$yaml_block" | head -1 | sed 's/^id\s*:\s*//' | tr -d '[:space:]' || true)
+    id_val=$(grep -E "^id[[:space:]]*:" <<< "$yaml_block" | head -1 | sed 's/^id[[:space:]]*:[[:space:]]*//' | tr -d '[:space:]' || true)
     if [[ -n "$id_val" ]]; then
         if [[ "$id_val" =~ [[:space:]] ]] || [[ "$id_val" =~ [A-Z] ]]; then
             echo "  ERROR [$short_file]: id '$id_val' should be snake_case (no spaces, no uppercase)" >> "$TMPFILE_ERRORS"
