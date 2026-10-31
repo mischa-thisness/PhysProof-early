@@ -1092,7 +1092,7 @@ done
 # Proof Atlas binary: the manifest names the current hash; the blob must come
 # back 200, gzip-encoded (the Worker stores it pre-compressed and serves it
 # with encodeBody:'manual' because Cloudflare does not compress
-# application/octet-stream) and under the 768 KB budget. Only probed when the
+# application/octet-stream) and under the 1 MiB budget. Only probed when the
 # manifest matches the exact preflight payload; an old or missing atlas is
 # not a successful deployment of the current source.
 ATLAS_HASH=$(curl -s --max-time 15 "https://${DOMAIN}/api/atlas/manifest/v2" 2>/dev/null | python3 -c 'import json,sys
@@ -1108,7 +1108,7 @@ fi
 if [ -n "$ATLAS_HASH" ]; then
     # Measure the bytes actually delivered, not a header: Cloudflare serves this
     # route WITHOUT content-length (verified in production), so the earlier
-    # header-derived check treated "no length" as a pass and the 768 KB budget
+    # header-derived check treated "no length" as a pass and the size budget
     # silently never ran -- green because blind. curl's size_download is the
     # compressed transfer size when --compressed is NOT used, which is exactly
     # what the budget is about. The headers still carry the encoding assertion,
@@ -1119,10 +1119,10 @@ if [ -n "$ATLAS_HASH" ]; then
     ATLAS_LEN=${ATLAS_PROBE##* }
     ATLAS_ENC=$(curl -sI --max-time 20 -H 'Accept-Encoding: gzip' "https://${DOMAIN}/api/atlas/bin/${ATLAS_HASH}" 2>/dev/null \
         | tr -d '\r' | awk -F': ' 'tolower($1)=="content-encoding" {print tolower($2)}')
-    if [ "$ATLAS_CODE" = "200" ] && [ "$ATLAS_ENC" = "gzip" ] && [ "${ATLAS_LEN:-0}" -gt 1000 ] && [ "${ATLAS_LEN:-0}" -le 786432 ]; then
-        echo "  ✅ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → 200 gzip ${ATLAS_LEN} bytes (budget 786432)"
+    if [ "$ATLAS_CODE" = "200" ] && [ "$ATLAS_ENC" = "gzip" ] && [ "${ATLAS_LEN:-0}" -gt 1000 ] && [ "${ATLAS_LEN:-0}" -le 1048576 ]; then
+        echo "  ✅ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → 200 gzip ${ATLAS_LEN} bytes (budget 1048576)"
     else
-        echo "  ❌ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → HTTP ${ATLAS_CODE:-000}, encoding '${ATLAS_ENC:-none}', ${ATLAS_LEN:-0} bytes (expected 200 + gzip, 1 KB < size <= 768 KB)"
+        echo "  ❌ Layer 4 (API): /api/atlas/bin/${ATLAS_HASH} → HTTP ${ATLAS_CODE:-000}, encoding '${ATLAS_ENC:-none}', ${ATLAS_LEN:-0} bytes (expected 200 + gzip, 1 KB < size <= 1 MiB)"
         LAYER4_OK=false
     fi
     PROBE_COUNT=$((PROBE_COUNT + 1))

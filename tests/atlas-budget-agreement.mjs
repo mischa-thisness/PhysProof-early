@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..');
 
-// An integer literal or a product of them: `786432`, `768 * 1024`.
+// An integer literal or a product of them: `1048576`, `1024 * 1024`.
 const NUM = String.raw`\d[\d_]*(?:\s*\*\s*\d[\d_]*)*`;
 const value = expr => expr.split('*').reduce((n, f) => n * Number(f.trim().replaceAll('_', '')), 1);
 
