@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "task_id": "lean436-poisson-minkowski-a-2026-10-30",
+  "owner": "Gemini 4 Argon",
+  "branch": "gemini/lean436-poisson-minkowski-a-2026-10-30",
+  "base_sha": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+  "dependency_task_id": "lean436-poisson-spatial-batch2-2026-10-30",
+  "dependency_batch2_sha": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+  "dependency_batch2_log_path": "META/lean436-poisson-spatial-batch2-2026-10-30/build-batch2.log",
+  "dependency_batch2_log_sha256": "ac9673570258adcc5ce5a5dea51bc88b4dadefee1d9fb37acaabfe708c96878f",
+  "dependency_batch2_log_bytes": 472169,
+  "dependency_batch1_sha": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+  "dependency_batch1_log_sha256": "e20e3ec8ba6138a3a850a6429a0f2dd4890b95513b43a28ced2aa8b94cc1076e",
+  "shared_candidate_sha": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+  "main_cutoff_sha": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "lean_toolchain_sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+  "lake_manifest_sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+  "lakefile_sha256": "a7674c7d94f99d544841b76bf4925789313bc4655b3c40d1d2f72524915f9eab",
+  "dependency_pins": {
+    "quantumInfo": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "plausible": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+    "LeanSearchClient": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+    "importGraph": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+    "proofwidgets": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+    "aesop": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+    "Qq": "b0256621cb88178e9ad932a53633077b3029e621",
+    "batteries": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+    "Cli": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b"
+  },
+  "command": "PHYSPROOF_AGENT=\"Gemini 4 Argon\" PHYSPROOF_INVESTIGATION_ID=\"lean436-poisson-minkowski-a-2026-10-30\" LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
+  "targets": [
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw",
+    "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw"
+  ],
+  "exit_code": 0,
+  "jobs_total": 18289,
+  "log_path": "META/lean436-poisson-minkowski-a-2026-10-30/build-minkowski-a.log",
+  "log_bytes": 2093637,
+  "log_sha256": "61c9b20c43a2d638923173a8353f381a660c04d2caf3e1845fe0e5370f375cc6",
+  "source_sha256": {
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947"
+  },
+  "owned_sources": {
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean": {
+      "before_sha256": "2d4a983b399d76d3558fbaeabac5f8595d2cb63edfb57c799eb9cf88d21f6c64",
+      "before_bytes": 14246,
+      "after_sha256": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+      "after_bytes": 13826,
+      "assert_pure_kernel_count": 9
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean": {
+      "before_sha256": "b3f4d2c8c11b12a3e85adc5b317e0b942c5fc8bcc8469fadcdd4b20c593a7b6a",
+      "before_bytes": 18381,
+      "after_sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+      "after_bytes": 18384,
+      "assert_pure_kernel_count": 11
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean": {
+      "before_sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb",
+      "before_bytes": 18294,
+      "after_sha256": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+      "after_bytes": 17828,
+      "assert_pure_kernel_count": 14
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean": {
+      "before_sha256": "9a6f5bec654546069df0c7f51c23b5ff314e9dfdb84f4ee8b5e2093ccf37bdc6",
+      "before_bytes": 13787,
+      "after_sha256": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+      "after_bytes": 13788,
+      "assert_pure_kernel_count": 12
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean": {
+      "before_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82",
+      "before_bytes": 13785,
+      "after_sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+      "after_bytes": 13639,
+      "assert_pure_kernel_count": 12
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean": {
+      "before_sha256": "79ae232ac2c3ac6a22652b3b3f603ec2978ecfc51a7d306af1e44715f2de46e0",
+      "before_bytes": 19477,
+      "after_sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+      "after_bytes": 19266,
+      "assert_pure_kernel_count": 22
+    }
+  },
+  "sorry_count": 0,
+  "axiom_count": 0,
+  "assert_pure_kernel_count": 80,
+  "batch2_readme_provenance_correction": {
+    "batch2_submitted_sha": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+    "note": "In META/lean436-poisson-spatial-batch2-2026-10-30/README.md at c668fe113b93ca5e9ce76af4242cb8f53d91c8b0, line 7 listed 0016143d2df879a8d8e1a9d8d3540a575b0a2b86d64b90497fd90ee27b78c74a instead of the authoritative Batch 1 log SHA-256 e20e3ec8ba6138a3a850a6429a0f2dd4890b95513b43a28ced2aa8b94cc1076e from META/lean436-poisson-spatial-2026-10-30/build-receipt.json, and line 43 listed 477,850 bytes instead of the authoritative Batch 2 log size 472,169 bytes from META/lean436-poisson-spatial-batch2-2026-10-30/build-receipt.json.",
+    "batch1_log_authoritative_sha256": "e20e3ec8ba6138a3a850a6429a0f2dd4890b95513b43a28ced2aa8b94cc1076e",
+    "batch2_log_authoritative_path": "META/lean436-poisson-spatial-batch2-2026-10-30/build-batch2.log",
+    "batch2_log_authoritative_sha256": "ac9673570258adcc5ce5a5dea51bc88b4dadefee1d9fb37acaabfe708c96878f",
+    "batch2_log_authoritative_bytes": 472169
+  }
+}

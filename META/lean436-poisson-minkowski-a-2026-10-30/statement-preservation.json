@@ -1,0 +1,181 @@
+{
+  "task_id": "lean436-poisson-minkowski-a-2026-10-30",
+  "base_sha": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+  "main_cutoff_sha": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "all_theorem_and_def_signatures_preserved": true,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "total_assert_pure_kernel_guards": 80,
+  "modules": {
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean": {
+      "before_sha256": "2d4a983b399d76d3558fbaeabac5f8595d2cb63edfb57c799eb9cf88d21f6c64",
+      "after_sha256": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+      "assert_pure_kernel_count": 9,
+      "assert_pure_kernel_guards": [
+        "assert_pure_kernel Pregeometry.PoissonSpatial.countingMeasureLaw_map",
+        "assert_pure_kernel lorentz_window_volume",
+        "assert_pure_kernel lorentz_window_placement_map",
+        "assert_pure_kernel windowLaw_lorentz",
+        "assert_pure_kernel unitCube_volume",
+        "assert_pure_kernel rationalBoost_moves_unitCube",
+        "assert_pure_kernel windowLaw_one_pos",
+        "assert_pure_kernel rationalBoost_unitCube_law",
+        "assert_pure_kernel rationalBoost_unitCube_one_pos"
+      ]
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean": {
+      "before_sha256": "b3f4d2c8c11b12a3e85adc5b317e0b942c5fc8bcc8469fadcdd4b20c593a7b6a",
+      "after_sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+      "assert_pure_kernel_count": 11,
+      "assert_pure_kernel_guards": [
+        "assert_pure_kernel shell_volume_pos",
+        "assert_pure_kernel shell_cover",
+        "assert_pure_kernel shells_independent",
+        "assert_pure_kernel sampleMeasure_measurable",
+        "assert_pure_kernel sampleMeasure_isLocallyFinite",
+        "assert_pure_kernel sampleMeasure_compact_count",
+        "assert_pure_kernel compact_count_integrable",
+        "assert_pure_kernel expected_compact_count",
+        "assert_pure_kernel countingMeasureLaw_compact_integrable",
+        "assert_pure_kernel countingMeasureLaw_expected_compact",
+        "assert_pure_kernel two_shells_one_pos"
+      ]
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean": {
+      "before_sha256": "312136cc06f43d093c90a3d7976db24a1595a7538fee1591567a3ebf4fae4ceb",
+      "after_sha256": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+      "assert_pure_kernel_count": 14,
+      "assert_pure_kernel_guards": [
+        "assert_pure_kernel bounded_count_integrable",
+        "assert_pure_kernel bounded_volume_partition",
+        "assert_pure_kernel shell_regional_rate",
+        "assert_pure_kernel bounded_family_charFun",
+        "assert_pure_kernel bounded_count_family_law",
+        "assert_pure_kernel bounded_counts_iIndepFun",
+        "assert_pure_kernel countingMeasureLaw_bounded_family",
+        "assert_pure_kernel expected_bounded_count",
+        "assert_pure_kernel countingMeasureLaw_bounded_integrable",
+        "assert_pure_kernel annulus_lower_shell_pos",
+        "assert_pure_kernel annulus_upper_shell_pos",
+        "assert_pure_kernel three_annuli_one_pos",
+        "assert_pure_kernel zero_density_three_annuli",
+        "assert_pure_kernel origin_zero_count"
+      ]
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean": {
+      "before_sha256": "9a6f5bec654546069df0c7f51c23b5ff314e9dfdb84f4ee8b5e2093ccf37bdc6",
+      "after_sha256": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+      "assert_pure_kernel_count": 12,
+      "assert_pure_kernel_guards": [
+        "assert_pure_kernel sampleWindow_measurable",
+        "assert_pure_kernel countingMeasureLaw_restrict_bounded",
+        "assert_pure_kernel window_regional_rate",
+        "assert_pure_kernel sampleWindowLaw_eq_windowLaw",
+        "assert_pure_kernel sampleWindowLaw_eq_dirac_of_zero_mean",
+        "assert_pure_kernel sampleWindowLaw_of_null",
+        "assert_pure_kernel sampleWindowLaw_zero_density",
+        "assert_pure_kernel sampleWindowLaw_lorentz",
+        "assert_pure_kernel cross_shell_window_one_pos",
+        "assert_pure_kernel rationalBoost_cube_law",
+        "assert_pure_kernel rationalBoost_cube_one_pos",
+        "assert_pure_kernel origin_window_dirac"
+      ]
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean": {
+      "before_sha256": "0177846344922ee087f3f0628153d3d4a4b90ae708cadef6fd3f185ac4b04b82",
+      "after_sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+      "assert_pure_kernel_count": 12,
+      "assert_pure_kernel_guards": [
+        "assert_pure_kernel measure_eq_iSup_bounded",
+        "assert_pure_kernel boundedEvaluations_comap",
+        "assert_pure_kernel measureLaw_ext_bounded",
+        "assert_pure_kernel measureLaw_ext_of_bounded_restrictions",
+        "assert_pure_kernel countingMeasureLaw_lorentz",
+        "assert_pure_kernel infiniteAtom_singleton",
+        "assert_pure_kernel infiniteAtom_real_evaluations",
+        "assert_pure_kernel infiniteAtom_ne_zero",
+        "assert_pure_kernel countingMeasureLaw_zero",
+        "assert_pure_kernel countingMeasureLaw_one_pos",
+        "assert_pure_kernel countingMeasureLaw_ne_dirac_zero",
+        "assert_pure_kernel rationalBoost_law"
+      ]
+    },
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean": {
+      "before_sha256": "79ae232ac2c3ac6a22652b3b3f603ec2978ecfc51a7d306af1e44715f2de46e0",
+      "after_sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+      "assert_pure_kernel_count": 22,
+      "assert_pure_kernel_guards": [
+        "assert_pure_kernel sampleWindowLaw_transport",
+        "assert_pure_kernel countingMeasureLaw_transport",
+        "assert_pure_kernel translation_measurePreserving",
+        "assert_pure_kernel countingMeasureLaw_translation",
+        "assert_pure_kernel sampleWindowLaw_translation",
+        "assert_pure_kernel poincarePoint_one",
+        "assert_pure_kernel poincarePoint_mul",
+        "assert_pure_kernel poincare_measure_mul",
+        "assert_pure_kernel coverPoint_inverse_coordinate",
+        "assert_pure_kernel coverPoint_testFn",
+        "assert_pure_kernel countingMeasureLaw_poincare",
+        "assert_pure_kernel sampleWindowLaw_poincare",
+        "assert_pure_kernel coverPoint_one",
+        "assert_pure_kernel coverPoint_mul",
+        "assert_pure_kernel countingMeasureLaw_cover",
+        "assert_pure_kernel sampleWindowLaw_cover",
+        "assert_pure_kernel translation_moves_unitCube",
+        "assert_pure_kernel translated_cube_one_pos",
+        "assert_pure_kernel translated_boost_law",
+        "assert_pure_kernel boost_translation_noncommute",
+        "assert_pure_kernel poincare_zero_density",
+        "assert_pure_kernel translated_origin_window"
+      ]
+    }
+  },
+  "rc2_compatibility_adjustments": [
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+      "changes": [
+        "countingMeasureLaw_map: replaced explicit Measure.isProbabilityMeasure_map letI in statement and proof with inferInstance (definitionally equal rfl by proof irrelevance of IsProbabilityMeasure) and Measurable.of_eval.",
+        "lorentz_window_placement_map: supplied (lorentzEuclidean_measurePreserving \u039b).measurable.aemeasurable to Measure.map_smul _.",
+        "windowLaw_lorentz and windowLaw_one_pos: replaced proof-body letI with have for linter.style.haveILetI."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "changes": [
+        "countingMeasureLaw_probability: replaced Measure.isProbabilityMeasure_map proof body with inferInstanceAs.",
+        "compact_count_integrable and expected_compact_count: updated integrable_finset_sum -> integrable_finsetSum and integral_finset_sum -> integral_finsetSum."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "changes": [
+        "bounded_count_integrable and expected_bounded_count: updated integrable_finset_sum -> integrable_finsetSum and integral_finset_sum -> integral_finsetSum.",
+        "shell_vector_measurable, bounded_count_marginal, countingMeasureLaw_bounded_family: updated measurable_pi_lambda _ -> Measurable.of_eval.",
+        "bounded_family_charFun: updated charFunDual_map_fun_finset_sum_eq_prod -> charFunDual_map_fun_finsetSum_eq_prod.",
+        "bounded_count_family_law, bounded_count_marginal, bounded_counts_iIndepFun: removed redundant haveI for IsProbabilityMeasure (Measure.map ...) and replaced letI := Fintype.ofFinite \u03b9 with let _ := Fintype.ofFinite \u03b9."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean",
+      "changes": [
+        "sampleWindowLaw_probability: replaced Measure.isProbabilityMeasure_map proof body with inferInstanceAs.",
+        "sampleWindowLaw_eq_windowLaw: replaced proof-body letI with have and measurable_pi_lambda _ with Measurable.of_eval."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "changes": [
+        "boundedEvaluations_measurable and measureLaw_ext_of_bounded_restrictions: updated measurable_pi_lambda _ -> Measurable.of_eval.",
+        "countingMeasureLaw_lorentz: removed redundant proof-body letI for IsProbabilityMeasure (Measure.map ...)."
+      ]
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+      "changes": [
+        "window_placement_map: supplied hT.measurable.aemeasurable to Measure.map_smul _.",
+        "sampleWindowLaw_transport and countingMeasureLaw_transport: replaced proof-body letI with have and removed redundant IsProbabilityMeasure (Measure.map ...) letI bindings.",
+        "translated_boost_law and boost_translation_noncommute: replaced dsimp only with intro g (and intro g h) and rewrote poincarePoint_apply before norm_num so g, h retain PoincareGroup type."
+      ]
+    }
+  ]
+}

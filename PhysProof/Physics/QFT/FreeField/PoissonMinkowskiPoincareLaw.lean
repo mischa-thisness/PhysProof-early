@@ -74,7 +74,7 @@ theorem window_placement_map (T : Spacetime ≃ₜ Spacetime)
     (hT : MeasurePreserving T volume volume) (W : Set Spacetime) (hW : MeasurableSet W) :
     (volume[|W] : Measure Spacetime).map T = volume[|T '' W] := by
   unfold ProbabilityTheory.cond
-  rw [Measure.map_smul, window_image_volume T hT W hW]
+  rw [Measure.map_smul _ hT.measurable.aemeasurable, window_image_volume T hT W hW]
   congr 1
   have h := T.toMeasurableEquiv.restrict_map (volume : Measure Spacetime) (T '' W)
   change (volume.map T).restrict (T '' W) =
@@ -99,14 +99,12 @@ theorem sampleWindowLaw_transport (ρ : ℝ≥0) (T : Spacetime ≃ₜ Spacetime
     exact Measure.map_zero _
   · rw [sampleWindowLaw_eq_windowLaw ρ W hW hbW h0,
       sampleWindowLaw_eq_windowLaw ρ _ _ _ (by rwa [window_image_volume T hT W hW])]
-    letI : IsProbabilityMeasure (volume[|W] : Measure Spacetime) :=
+    have : IsProbabilityMeasure (volume[|W] : Measure Spacetime) :=
       cond_isProbabilityMeasure_of_finite h0 hbW.measure_lt_top.ne
-    letI : IsProbabilityMeasure (volume[|T '' W] : Measure Spacetime) :=
+    have : IsProbabilityMeasure (volume[|T '' W] : Measure Spacetime) :=
       cond_isProbabilityMeasure_of_finite
         (by rwa [window_image_volume T hT W hW])
         (by rw [window_image_volume T hT W hW]; exact hbW.measure_lt_top.ne)
-    letI : IsProbabilityMeasure ((volume[|W] : Measure Spacetime).map T) :=
-      Measure.isProbabilityMeasure_map hT.measurable.aemeasurable
     unfold windowLaw
     calc
       _ = Pregeometry.PoissonSpatial.countingMeasureLaw (ρ * (volume W).toNNReal)
@@ -124,8 +122,6 @@ theorem countingMeasureLaw_transport (ρ : ℝ≥0) (T : Spacetime ≃ₜ Spacet
       countingMeasureLaw ρ := by
   have hmT : Measurable (fun ν : Measure Spacetime => ν.map T) :=
     Measure.measurable_map T hT.measurable
-  letI : IsProbabilityMeasure ((countingMeasureLaw ρ).map (fun ν => ν.map T)) :=
-    Measure.isProbabilityMeasure_map hmT.aemeasurable
   apply measureLaw_ext_of_bounded_restrictions
   intro W hW hbW
   let V := T ⁻¹' W
@@ -332,22 +328,24 @@ theorem translated_boost_law :
     poincarePoint g 0 ≠ 0 ∧
       (countingMeasureLaw 1).map (fun ν : Measure Spacetime => ν.map (poincarePoint g)) =
         countingMeasureLaw 1 := by
-  dsimp only
-  refine ⟨?_, countingMeasureLaw_poincare 1 _⟩
+  intro g
+  refine ⟨?_, countingMeasureLaw_poincare 1 g⟩
   intro h
   have hc := congrArg (fun x : Spacetime => x 0) h
-  norm_num [poincarePoint_apply] at hc
+  rw [poincarePoint_apply] at hc
+  norm_num [g] at hc
 
 /-- Order matters for the actual boost/translation action used above. -/
 theorem boost_translation_noncommute :
     let g : PoincareGroup := (0, rationalBoost)
     let h : PoincareGroup := (![2, 0, 0, 0], 1)
     poincarePoint (g * h) 0 ≠ poincarePoint (h * g) 0 := by
-  dsimp only
+  intro g h
   rw [poincarePoint_mul, poincarePoint_mul]
-  intro h
-  have hc := congrArg (fun x : Spacetime => x 0) h
-  norm_num [poincarePoint_apply, lorentzEuclidean_apply, rationalBoost_matrix,
+  intro heq
+  have hc := congrArg (fun x : Spacetime => x 0) heq
+  simp only [poincarePoint_apply] at hc
+  norm_num [g, h, lorentzEuclidean_apply, rationalBoost_matrix,
     Matrix.mulVec, dotProduct, Fin.sum_univ_four, RestrictedLorentzGroup.one_val] at hc
 
 /-- Zero density remains the entire zero-measure law under every Poincare map. -/

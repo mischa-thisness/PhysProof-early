@@ -61,17 +61,13 @@ theorem finiteMeasure_map_measurable (f : X → Y) (hf : Measurable f) :
 No injectivity is required: coincident images retain their multiplicity. -/
 theorem countingMeasureLaw_map (r : ℝ≥0) (μ : Measure X) [IsProbabilityMeasure μ]
     (f : X → Y) (hf : Measurable f) :
-    letI : IsProbabilityMeasure (μ.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
+    letI : IsProbabilityMeasure (μ.map f) := inferInstance
     (countingMeasureLaw r μ).map (fun ν : FiniteMeasure X => ν.map f) =
       countingMeasureLaw r (μ.map f) := by
-  letI : IsProbabilityMeasure (μ.map f) := Measure.isProbabilityMeasure_map hf.aemeasurable
   have hm := finiteMeasure_map_measurable f hf
-  letI : IsProbabilityMeasure ((countingMeasureLaw r μ).map
-      (fun ν : FiniteMeasure X => ν.map f)) :=
-    Measure.isProbabilityMeasure_map hm.aemeasurable
   apply finiteMeasureLaw_ext_disjoint
   intro ι _ A hA hd
-  rw [Measure.map_map (measurable_pi_lambda _
+  rw [Measure.map_map (Measurable.of_eval
     (fun i => finiteMeasure_eval_measurable (A i) (hA i))) hm]
   have heval : (fun (ν : FiniteMeasure X) i => (ν.map f : Measure Y).real (A i)) =
       fun (ν : FiniteMeasure X) i => (ν : Measure X).real (f ⁻¹' A i) := by
@@ -135,7 +131,8 @@ theorem lorentz_window_placement_map (Λ : RestrictedLorentzGroup)
     (volume[|A] : Measure Spacetime).map (lorentzEuclidean Λ) =
       volume[|(lorentzEuclidean Λ) '' A] := by
   unfold ProbabilityTheory.cond
-  rw [Measure.map_smul, lorentz_window_volume Λ A hA]
+  rw [Measure.map_smul _ (lorentzEuclidean_measurePreserving Λ).measurable.aemeasurable,
+    lorentz_window_volume Λ A hA]
   congr 1
   have h := (lorentzEuclidean Λ).toHomeomorph.toMeasurableEquiv.restrict_map
     (volume : Measure Spacetime) ((lorentzEuclidean Λ) '' A)
@@ -162,14 +159,12 @@ theorem windowLaw_lorentz (ρ : ℝ≥0) (Λ : RestrictedLorentzGroup)
       windowLaw ρ ((lorentzEuclidean Λ) '' A)
         (by rwa [lorentz_window_volume Λ A hA])
         (by rwa [lorentz_window_volume Λ A hA]) := by
-  letI : IsProbabilityMeasure (volume[|A] : Measure Spacetime) :=
+  have : IsProbabilityMeasure (volume[|A] : Measure Spacetime) :=
     cond_isProbabilityMeasure_of_finite h0 hfin
-  letI : IsProbabilityMeasure (volume[|(lorentzEuclidean Λ) '' A] : Measure Spacetime) :=
+  have : IsProbabilityMeasure (volume[|(lorentzEuclidean Λ) '' A] : Measure Spacetime) :=
     cond_isProbabilityMeasure_of_finite
       (by rwa [lorentz_window_volume Λ A hA])
       (by rwa [lorentz_window_volume Λ A hA])
-  letI : IsProbabilityMeasure ((volume[|A] : Measure Spacetime).map (lorentzEuclidean Λ)) :=
-    Measure.isProbabilityMeasure_map (lorentzEuclidean_measurePreserving Λ).measurable.aemeasurable
   unfold windowLaw
   calc
     _ = countingMeasureLaw (ρ * (volume A).toNNReal)
@@ -224,7 +219,7 @@ theorem windowLaw_one_pos {ρ : ℝ≥0} (hρ : 0 < ρ) (A : Set Spacetime)
     (h0 : volume A ≠ 0) (hfin : volume A ≠ ∞) :
     0 < ((windowLaw ρ A h0 hfin).map
       (fun ν : FiniteMeasure Spacetime => (ν : Measure Spacetime).real Set.univ)).real {1} := by
-  letI : IsProbabilityMeasure (volume[|A] : Measure Spacetime) :=
+  have : IsProbabilityMeasure (volume[|A] : Measure Spacetime) :=
     cond_isProbabilityMeasure_of_finite h0 hfin
   unfold windowLaw
   rw [countingMeasure_region_law _ _ Set.univ MeasurableSet.univ]

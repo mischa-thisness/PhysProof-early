@@ -90,7 +90,7 @@ noncomputable def sampleWindowLaw (ρ : ℝ≥0) (W : Set Spacetime) (hW : Measu
 instance sampleWindowLaw_probability (ρ : ℝ≥0) (W : Set Spacetime)
     (hW : MeasurableSet W) (hbW : Bornology.IsBounded W) :
     IsProbabilityMeasure (sampleWindowLaw ρ W hW hbW) :=
-  Measure.isProbabilityMeasure_map (sampleWindow_measurable W hW hbW).aemeasurable
+  inferInstanceAs (IsProbabilityMeasure ((samplingLaw ρ).map (sampleWindow W hW hbW)))
 
 /-- The bundled law is the actual restriction of the infinite measure-valued law. -/
 theorem countingMeasureLaw_restrict_bounded (ρ : ℝ≥0) (W : Set Spacetime)
@@ -120,12 +120,12 @@ theorem window_regional_rate (ρ : ℝ≥0) (W : Set Spacetime) (hW : Measurable
 theorem sampleWindowLaw_eq_windowLaw (ρ : ℝ≥0) (W : Set Spacetime)
     (hW : MeasurableSet W) (hbW : Bornology.IsBounded W) (h0 : volume W ≠ 0) :
     sampleWindowLaw ρ W hW hbW = windowLaw ρ W h0 hbW.measure_lt_top.ne := by
-  letI : IsProbabilityMeasure (volume[|W] : Measure Spacetime) :=
+  have : IsProbabilityMeasure (volume[|W] : Measure Spacetime) :=
     cond_isProbabilityMeasure_of_finite h0 hbW.measure_lt_top.ne
   apply finiteMeasureLaw_ext_disjoint
   intro ι _ B hB hd
   rw [sampleWindowLaw, Measure.map_map
-    (measurable_pi_lambda _ (fun i => finiteMeasure_eval_measurable (B i) (hB i)))
+    (Measurable.of_eval (fun i => finiteMeasure_eval_measurable (B i) (hB i)))
     (sampleWindow_measurable W hW hbW)]
   change (samplingLaw ρ).map (fun ω i =>
     (sampleWindow W hW hbW ω : Measure Spacetime).real (B i)) = _
