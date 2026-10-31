@@ -1,0 +1,2100 @@
+{
+  "schema_version": 1,
+  "task": "gemini-rc2-integration-2026-10-31",
+  "owner": "Gemini 4 Argon",
+  "canonical_landing_commit": "f3f5a99fc4a8668c28effdeffdadf22759811178",
+  "canonical_landing_tree": "edbf8f09eed90f5ca2444a98a590c32ec609d624",
+  "repair_commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+  "combined_candidate_commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+  "previous_main_commit": "52e2b95502ea4ed8d87783169da5fb2cf707469a",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
+  "merge_order": [
+    {
+      "step": 1,
+      "task": "lean436-rc2-prep-2026-10-29",
+      "commit": "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab",
+      "parents": [
+        "52e2b95502ea4ed8d87783169da5fb2cf707469a"
+      ],
+      "role": "Codex RC2 preparation base (Lean v4.36.0-rc2 + Mathlib 9d581dfff2e41de989072ea63abf3daf69311520 + 86 Oct-23/24/29 migration tasks)"
+    },
+    {
+      "step": 2,
+      "task": "lean436-rc2-candidate-2026-10-30",
+      "commit": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
+      "parents": [
+        "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab"
+      ],
+      "role": "Codex RC2 candidate assembly"
+    },
+    {
+      "step": 3,
+      "task": "lean436-poisson-spatial-2026-10-30",
+      "commit": "2a67d84f9874636626da22555a56b3fd0c66b6b8",
+      "parents": [
+        "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5"
+      ],
+      "role": "Gemini PoissonSpatial Batch 1 (4 modules: PoissonSpatialPointProcess, PoissonSpatialCylinder, PoissonSpatialCampbell, PoissonSpatialFactorialMoment)"
+    },
+    {
+      "step": 4,
+      "task": "lean436-poisson-spatial-batch2-2026-10-30",
+      "commit": "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0",
+      "parents": [
+        "2a67d84f9874636626da22555a56b3fd0c66b6b8"
+      ],
+      "role": "Gemini PoissonSpatial Batch 2 (3 modules: PoissonSpatialLaplace, PoissonSpatialNoncollision, PoissonSpatialRestriction)"
+    },
+    {
+      "step": 5,
+      "task": "lean436-poisson-minkowski-a-2026-10-30",
+      "commit": "0da505e79193dd3a693e5d454d2080204c23aebd",
+      "parents": [
+        "c668fe113b93ca5e9ce76af4242cb8f53d91c8b0"
+      ],
+      "role": "Gemini PoissonMinkowski Batch A (2 modules: PoissonMinkowskiPointProcess, PoissonMinkowskiSprinkling)"
+    },
+    {
+      "step": 6,
+      "task": "lean436-poisson-minkowski-b-2026-10-30",
+      "commit": "91c202987c163c8a63edfa59a3cf72d857988dc8",
+      "parents": [
+        "0da505e79193dd3a693e5d454d2080204c23aebd"
+      ],
+      "role": "Gemini PoissonMinkowski Batch B (7 modules: SprinklingExpectedCountBoundary, MyrheimMeyerTwoDimensional, MyrheimMeyerIntervalVolume, PoissonMinkowskiFirstMoment, PoissonMinkowskiInfiniteRegion, MyrheimMeyerPoissonConsistency, MyrheimMeyerStrongLaw)"
+    },
+    {
+      "step": 7,
+      "task": "claude-e8-rc2-batch1-2026-10-30",
+      "commit": "b8939d0e90247e1d63c2680bda0bcfbd3f516402",
+      "parents": [
+        "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5"
+      ],
+      "role": "Claude E8 Batch 1 (4 modules: E8CartanGeometry, E8SimpleRootGeometry, E8RootReflection, E8ChevalleyBasis)"
+    },
+    {
+      "step": 8,
+      "task": "claude-e8-rc2-batch2-2026-10-30",
+      "commit": "1ad5c77920b4a517bb95e94da48ddc45b6dca60f",
+      "parents": [
+        "b8939d0e90247e1d63c2680bda0bcfbd3f516402"
+      ],
+      "role": "Claude E8 Batch 2 (5 modules: E8GeckGenerators, E8GeckRelations, E8GeckSerre, E8GeckDerivation, E8GeckAdjoint)"
+    },
+    {
+      "step": 9,
+      "task": "claude-e8-rc2-batch3-2026-10-30",
+      "commit": "93fba10b48b90c2e6bb7287fd7e289402e92ee6e",
+      "parents": [
+        "1ad5c77920b4a517bb95e94da48ddc45b6dca60f"
+      ],
+      "role": "Claude E8 Batch 3 (7 modules: E8KillingForm, E8CompactForm, E8GeckCompactGroup, E8GeckCompactManifold, E8GeckCompactTorus, E8GeckCompactRootDecomposition, E8GeckCompactSimple)"
+    },
+    {
+      "step": 10,
+      "task": "lean436-rc2-combined-candidate-2026-10-30",
+      "commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+      "parents": [
+        "91c202987c163c8a63edfa59a3cf72d857988dc8",
+        "93fba10b48b90c2e6bb7287fd7e289402e92ee6e"
+      ],
+      "role": "Gemini combined merge of Poisson/Minkowski chain (91c202987c16) and Claude E8 chain (93fba10b48b9); initial full build exposed the 13 failing post-prep modules"
+    },
+    {
+      "step": 11,
+      "task": "lean436-post-prep-compat-2026-10-30 / lean436-post-prep-compat-downstream-2026-10-30",
+      "commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+      "parents": [
+        "5e7c67167a61727672769450a47ab2e5d3c5a7e9"
+      ],
+      "role": "Gemini repair of the 13 failing modules from 5e7c67167a61 plus 57 unblocked downstream modules (70 .lean files total); full 20,407-job RC2 build passed with 0 errors"
+    },
+    {
+      "step": 12,
+      "task": "lean436-post-prep-compat-2026-10-30 (canonical landing commit)",
+      "commit": "f3f5a99fc4a8668c28effdeffdadf22759811178",
+      "tree": "edbf8f09eed90f5ca2444a98a590c32ec609d624",
+      "parents": [
+        "55734a6fe9f9d16ed8d85b502b2a2d94324514bb"
+      ],
+      "role": "Gemini metadata follow-up recording authoritative dependency SHAs, Mathlib 9d581dfff2e4, and qualified RC2 compatibility scope; fast-forwarded onto main and origin/main"
+    }
+  ],
+  "thirteen_module_fix_in_55734a6fe": {
+    "failed_baseline_commit": "5e7c67167a61727672769450a47ab2e5d3c5a7e9",
+    "failed_log_sha256": "cb891290ac0ff51ac6755b506e6c786ff4adcbec0f475adf62e71f99e46784a1",
+    "repaired_commit": "55734a6fe9f9d16ed8d85b502b2a2d94324514bb",
+    "passed_log_path": "META/lean436-post-prep-compat-2026-10-30/build-full-rc2-passed.log",
+    "passed_log_sha256": "d5dbcd3555099891640aaaa734feefde873eca45be9475aabdbe5aa82ec32f1b",
+    "failing_modules_count": 13,
+    "downstream_unblocked_modules_count": 57,
+    "total_modified_lean_modules_in_55734a6fe": 70,
+    "modules": [
+      {
+        "module": "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+        "before_errors": [
+          "error: PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean:53:2: Type mismatch: After simplification, term\n  h\n has type\n  @Membership.mem (CliffordAlgebra (quadraticForm n)) (Submodule \u211d (CliffordAlgebra (quadraticForm n)))\n    SetLike.instMembership (\u03b9 (quadraticForm n)).range\n    (\u2191(spinGroup.toUnits g) * (\u03b9 (quadraticForm n)) v * \u2191(spinGroup.toUnits g)\u207b\u00b9)\nbut is expected to have type\n  @Membership.mem (Clifford n) (Submodule \u211d (CliffordAlgebra (quadraticForm n))) SetLike.instMembership\n    (\u03b9 (quadraticForm n)).range ((cliffordConjugation g) ((\u03b9 (quadraticForm n)) v))"
+        ],
+        "after_build_line": "\u26a0 [4775/5413] Replayed PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean b/PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean\nindex b01247f9a..9e3be51f4 100644\n--- a/PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean\n+++ b/PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean\n@@ -50,7 +50,8 @@ theorem cliffordConjugation_iota_mem {n : \u2115} (g : Spin n) (v : Fin n \u2192 \u211d)\n       LinearMap.range (\u03b9 (quadraticForm n)) := by\n   have h := spinGroup.conjAct_smul_\u03b9_mem_range_\u03b9\n     (x := spinGroup.toUnits g) g.property v\n-  simpa only [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct] using h\n+  rw [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct] at h\n+  exact h\n \n /-- Restriction of actual conjugation to the embedded vector space. -/\n def vectorActionLinear {n : \u2115} (g : Spin n) : (Fin n \u2192 \u211d) \u2192\u2097[\u211d] (Fin n \u2192 \u211d) :=\n"
+      },
+      {
+        "module": "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+        "before_errors": [
+          "error: PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean:227:2: Tactic `apply` failed: could not unify the conclusion of `isPathConnected_iff_pathConnectedSpace.mp`\n  PathConnectedSpace \u2191?m.5\nwith the goal\n  PathConnectedSpace UnitQuaternion\n\nNote: The full type of `isPathConnected_iff_pathConnectedSpace.mp` is\n  IsPathConnected ?m.5 \u2192 PathConnectedSpace \u2191?m.5\n\n\u22a2 PathConnectedSpace UnitQuaternion"
+        ],
+        "after_build_line": "\u26a0 [18622/19267] Replayed PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean b/PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean\nindex ad1643387..473e574af 100644\n--- a/PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean\n+++ b/PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean\n@@ -224,8 +224,7 @@ theorem unitQuaternion_set_eq_sphere :\n \n /-- Unit real quaternions form a three-sphere and are path connected. -/\n instance instPathConnectedSpaceUnitQuaternion : PathConnectedSpace UnitQuaternion := by\n-  apply isPathConnected_iff_pathConnectedSpace.mp\n-  change IsPathConnected {q : Quaternion \u211d | Quaternion.normSq q = 1}\n+  apply isPathConnected_iff_pathConnectedSpace (F := {q : Quaternion \u211d | Quaternion.normSq q = 1}).mp\n   rw [unitQuaternion_set_eq_sphere]\n   apply isPathConnected_sphere ?_ 0 (by norm_num)\n   rw [\u2190 Module.finrank_eq_rank, Quaternion.finrank_eq_four]\n"
+      },
+      {
+        "module": "PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean",
+        "before_errors": [
+          "error: PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean:26:26: Type mismatch\n  E.proj_inter ?m.80 ?m.81 ?m.82 ?m.83\nhas type\n  @OrthogonalProjection.toClm H inst\u271d\u00b2 inst\u271d\u00b9 inst\u271d (E.proj (?m.80 \u2229 ?m.81) \u22ef) =\n    (E.proj ?m.80 ?m.82).toClm \u2218SL (E.proj ?m.81 ?m.83).toClm\nbut is expected to have type\n  @OrthogonalProjection.toClm H inst\u271d\u00b2 inst\u271d\u00b9 inst\u271d (E.proj (f \u207b\u00b9' (S \u2229 T)) \u22ef) =\n    (E.proj (f \u207b\u00b9' S) \u22ef).toClm \u2218SL (E.proj (f \u207b\u00b9' T) \u22ef).toClm",
+          "error: PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean:65:2: 'change' tactic failed, pattern\n  ENNReal.ofReal (\u2016(E.proj ?m.93 ?m.94).toClm v\u2016 ^ 2) = ?m.107\nis not definitionally equal to target\n  ENNReal.ofReal (\u2016(E.encoded.proj (decode \u207b\u00b9' S) \u22ef).toClm v\u2016 ^ 2) = ENNReal.ofReal (\u2016(E.proj S hS).toClm v\u2016 ^ 2)",
+          "error: PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean:134:2: 'change' tactic failed, pattern\n  (E.proj ?m.136 ?m.137).toClm = ?m.143\nis not definitionally equal to target\n  (E.encoded.proj (decode \u207b\u00b9' S) \u22ef).toClm = (E.proj S hS).toClm",
+          "error: PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean:169:93: unsolved goals\nH : Type u_1\ninst\u271d\u00b2 : NormedAddCommGroup H\ninst\u271d\u00b9 : InnerProductSpace \u2102 H\ninst\u271d : CompleteSpace H\nE : BorelPVM4 H\nf : (Fin 4 \u2192 \u211d) \u2192 \u211d\nhf : Measurable f\nv : H\nS : Set \u211d\nhS : MeasurableSet S\n\u22a2 ENNReal.ofReal (\u2016((sorry E f hf).proj S hS).toClm v\u2016 * \u2016((sorry E f hf).proj S hS).toClm v\u2016) =\n    ENNReal.ofReal (\u2016(E.proj (f \u207b\u00b9' S) \u22ef).toClm v\u2016 * \u2016(E.proj (f \u207b\u00b9' S) \u22ef).toClm v\u2016)",
+          "error: PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean:196:2: Type mismatch\n  boundedOp_pushforward E (fun q \u21a6 q i) (measurable_pi_apply i) f hf hb\nhas type\n  E.boundedOp (f \u2218 fun q \u21a6 q i) \u22ef \u22ef = (E.pushforward (fun q \u21a6 q i) \u22ef).offDiagOpB f hf hb\nbut is expected to have type\n  E.boundedOp (fun q \u21a6 f (q i)) \u22ef \u22ef = (E.marginalPVMB i).offDiagOpB f hf hb"
+        ],
+        "after_build_line": "\u26a0 [18444/19267] Replayed PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean b/PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean\nindex 8a61dfaf6..fbb66d4ea 100644\n--- a/PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean\n+++ b/PhysProof/Analysis/SpectralTheory/BorelPVM4FunctionalCalculus.lean\n@@ -23,7 +23,7 @@ def pushforward (E : BorelPVM4 H) (f : (Fin 4 \u2192 \u211d) \u2192 \u211d) (hf : Measurable\n   proj S hS := E.proj (f \u207b\u00b9' S) (hS.preimage hf)\n   proj_empty := (E.proj_congr preimage_empty _ _).trans E.proj_empty\n   proj_univ := (E.proj_congr preimage_univ _ _).trans E.proj_univ\n-  proj_inter S T hS hT := E.proj_inter _ _ _ _\n+  proj_inter S T hS hT := E.proj_inter (f \u207b\u00b9' S) (f \u207b\u00b9' T) (hS.preimage hf) (hT.preimage hf)\n   proj_iUnion_disjoint s hs hd v := by\n     have h := E.proj_iUnion_disjoint (fun i => f \u207b\u00b9' s i)\n       (fun i => (hs i).preimage hf) (fun i j hij => (hd hij).preimage f) v\n"
+      },
+      {
+        "module": "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+        "before_errors": [
+          "error: PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean:80:2: unsolved goals\ncase refine_2.\u00ab0\u00bb.\u00ab0\u00bb\nhn : phase ^ (-3) = 1\n\u22a2 phase ^ 3 = 1"
+        ],
+        "after_build_line": "\u26a0 [19751/20407] Replayed PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean b/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean\nindex ac17ad089..2640a5da1 100644\n--- a/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean\n+++ b/PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean\n@@ -82,7 +82,7 @@ theorem mismatch_maps_to_one_PS : inclSM_PS kernelMismatch = 1 := by\n       (1 : Matrix (Fin 2) (Fin 2) \u2102)\n     have hn : phase ^ (-3 : \u2124) = 1 := by rw [zpow_neg, phase_zpow_three, inv_one]\n     ext i j\n-    fin_cases i <;> fin_cases j <;> simp [phase_zpow_three, hn, Matrix.diagonal]\n+    fin_cases i <;> fin_cases j <;> simp [phase_cube, phase_zpow_three, hn, Matrix.diagonal]\n \n /-- Exact SU(5) image: a nonidentity scalar color block and the identity weak block. -/\n theorem mismatch_SU5_matrix : (inclSM kernelMismatch).val =\n"
+      },
+      {
+        "module": "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean",
+        "before_errors": [
+          "error: PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean:96:2: Type mismatch: After simplification, term\n  lp.norm_rpow_eq_tsum\n    (of_eq_true\n      (Eq.trans (Eq.trans (congrArg (LT.lt 0) (ENNReal.toReal_ofNat 2)) Nat.ofNat_pos._simp_1) (eq_true True.intro)))\n    \u03a8\n has type\n  @Eq \u211d (\u2016\u03a8\u2016 ^ 2) (\u2211' (i : \u2115), \u2016\u2191\u03a8 i\u2016 ^ 2)\nbut is expected to have type\n  @Eq \u211d (\u2016\u03a8\u2016 ^ 2) (\u2211' (n : \u2115), \u2016\u2191\u03a8 n\u2016 ^ 2)"
+        ],
+        "after_build_line": "\u26a0 [19477/20407] Replayed PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean b/PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean\nindex 68bc1d200..488ae63e9 100644\n--- a/PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean\n+++ b/PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean\n@@ -93,8 +93,9 @@ theorem annihilationH_norm_le (f : h) (n : \u2115) (y : BosonNParticleSpace h (n +\n /-- The actual Fock norm is the square sum of the sector norms. -/\n theorem norm_sq_eq_tsum_sector (\u03a8 : BoseFockSpace h) :\n     \u2016\u03a8\u2016 ^ 2 = \u2211' n, \u2016\u03a8.1 n\u2016 ^ 2 := by\n-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using\n-    lp.norm_rpow_eq_tsum (by norm_num : 0 < (2 : ENNReal).toReal) \u03a8\n+  have H := lp.norm_rpow_eq_tsum (by norm_num : 0 < (2 : ENNReal).toReal) \u03a8\n+  simp only [ENNReal.toReal_ofNat, Real.rpow_two] at H\n+  exact H\n \n /-- Sector squared norms are summable for every actual Fock vector. -/\n theorem summable_norm_sq_sector (\u03a8 : BoseFockSpace h) :\n"
+      },
+      {
+        "module": "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean",
+        "before_errors": [
+          "error: PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean:52:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  inner ?m.29 ?f ?g\nin the target expression\n  inner \u2102 ((conjugate m hm) u) ((conjugate m hm) v) = inner \u2102 v u\n\nm : \u211d\nhm : 0 < m\nu v : OneParticleSpace m hm\n\u22a2 inner \u2102 ((conjugate m hm) u) ((conjugate m hm) v) = inner \u2102 v u\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    (conjugate m hm) u\n  has type\n    OneParticleSpace m hm\n  but is expected to have type\n    \u21a5(Lp \u2102 2 (massShellMeasure m hm))"
+        ],
+        "after_build_line": "\u26a0 [19549/20407] Replayed PhysProof.Physics.QFT.FreeField.MassShellConjugation",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean b/PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean\nindex 17f48310a..8bde02850 100644\n--- a/PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean\n+++ b/PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean\n@@ -47,12 +47,15 @@ theorem conjugate_eq_star (m : \u211d) (hm : 0 < m) (u : OneParticleSpace m hm) :\n theorem conjugate_inner (m : \u211d) (hm : 0 < m) (u v : OneParticleSpace m hm) :\n     @inner \u2102 (OneParticleSpace m hm) _ (conjugate m hm u) (conjugate m hm v) =\n       @inner \u2102 (OneParticleSpace m hm) _ v u := by\n-  change @inner \u2102 (Lp \u2102 2 (massShellMeasure m hm)) _ _ _ =\n-    @inner \u2102 (Lp \u2102 2 (massShellMeasure m hm)) _ v u\n+  let u' : Lp \u2102 2 (massShellMeasure m hm) := conjugate m hm u\n+  let v' : Lp \u2102 2 (massShellMeasure m hm) := conjugate m hm v\n+  let u0 : Lp \u2102 2 (massShellMeasure m hm) := u\n+  let v0 : Lp \u2102 2 (massShellMeasure m hm) := v\n+  change inner \u2102 u' v' = inner \u2102 v0 u0\n   rw [L2.inner_def, L2.inner_def]\n   apply integral_congr_ae\n   filter_upwards [conjugate_coeFn m hm u, conjugate_coeFn m hm v] with p hu hv\n-  simp [hu, hv, RCLike.inner_apply, mul_comm]\n+  simp [u', v', u0, v0, hu, hv, RCLike.inner_apply, mul_comm]\n \n @[simp] theorem conjugate_conjugate (m : \u211d) (hm : 0 < m) (u : OneParticleSpace m hm) :\n     conjugate m hm (conjugate m hm u) = u := by\n"
+      },
+      {
+        "module": "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+        "before_errors": [
+          "error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:104:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  \u222b (x : EuclideanSpace \u211d (Fin 3)),\n    ?g\n      x \u2202Measure.withDensity ?m.41 fun x \u21a6 ENNReal.ofReal (((fun x \u21a6 ?m.52) / ((fun x \u21a6 ?m.65) * onShellEnergy m hm)) x)\nin the target expression\n  (\u222b (p : EuclideanSpace \u211d (Fin 3)), g p \u2202volume.withDensity fun p \u21a6 ENNReal.ofReal (1 / (2 * onShellEnergy m hm p))) =\n    \u222b (p : EuclideanSpace \u211d (Fin 3)), (1 / (2 * onShellEnergy m hm p)) \u2022 g p\n\nm : \u211d\nhm : 0 < m\ng : Momentum \u2192 \u2102\n\u22a2 (\u222b (p : EuclideanSpace \u211d (Fin 3)), g p \u2202volume.withDensity fun p \u21a6 ENNReal.ofReal (1 / (2 * onShellEnergy m hm p))) =\n    \u222b (p : EuclideanSpace \u211d (Fin 3)), (1 / (2 * onShellEnergy m hm p)) \u2022 g p",
+          "error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:137:2: Type mismatch: After simplification, term\n  hi\n has type\n  @Eq \u2102 (\u222b (v : Momentum), (\ud835\udcd5\u207b ((SchwartzMap.postcompCLM Complex.ofRealCLM) h)) v) \u2191(h 0)\nbut is expected to have type\n  @Eq \u2102 (\u222b (p : Momentum), (spatialInverseFourier h) p) \u2191(h 0)",
+          "error: PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean:186:66: unsolved goals\ncase e'_8\nm : \u211d\nhm : 0 < m\ng : SchwartzMap Momentum \u2102\nt : \u211d\np : Momentum\nhd :\n  HasDerivAt (fun x \u21a6 Complex.exp (\u2191(2 * Real.pi * id x * onShellEnergy m hm p) * Complex.I))\n    (Complex.exp (\u2191(2 * Real.pi * id t * onShellEnergy m hm p) * Complex.I) *\n      (\u2191(2 * Real.pi * 1 * onShellEnergy m hm p) * Complex.I))\n    t\nhd' :\n  HasDerivAt\n    (fun y \u21a6\n      \u2191(1 / (2 * onShellEnergy m hm p)) *\n        (Complex.exp (\u2191(2 * Real.pi * id y * onShellEnergy m hm p) * Complex.I) * g p))\n    (\u2191(1 / (2 * onShellEnergy m hm p)) *"
+        ],
+        "after_build_line": "\u26a0 [19529/20407] Replayed PhysProof.Physics.QFT.FreeField.PauliJordanInitialData",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean b/PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean\nindex 18cb30e87..9a1061981 100644\n--- a/PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean\n+++ b/PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean\n@@ -101,14 +101,14 @@ theorem integral_massShell_eq_density (m : \u211d) (hm : 0 < m) (g : Momentum \u2192 \n     (\u222b p, g p \u2202massShellMeasure m hm) =\n       \u222b p, (1 / (2 * onShellEnergy m hm p) : \u211d) \u2022 g p := by\n   unfold massShellMeasure\n-  rw [integral_withDensity_eq_integral_toReal_smul\n-    (Measurable.ennreal_ofReal (measurable_const.div\n-      (measurable_const.mul (onShellEnergy_contDiff m hm).continuous.measurable)))\n+  have hm_meas : Measurable (fun p => ENNReal.ofReal (1 / (2 * onShellEnergy m hm p))) :=\n+    Measurable.ennreal_ofReal (measurable_const.div\n+      (measurable_const.mul (onShellEnergy_contDiff m hm).continuous.measurable))\n+  rw [integral_withDensity_eq_integral_toReal_smul hm_meas\n     (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)]\n   congr 1\n   ext p\n   rw [ENNReal.toReal_ofReal (massShellDensity_pos m hm p).le]\n-  rfl\n \n /-- Reality of spatial tests gives conjugate inverse Fourier values at opposite momenta. -/\n theorem spatialInverseFourier_neg (h : SpatialSchwartz) (p : Momentum) :\n@@ -134,7 +134,8 @@ theorem integral_spatialInverseFourier (h : SpatialSchwartz) :\n   change fourier (fourierInv (SchwartzMap.postcompCLM Complex.ofRealCLM h) :\n     SchwartzMap Momentum \u2102) 0 = (h 0 : \u2102) at hi\n   rw [SchwartzMap.fourier_coe, Real.fourier_eq] at hi\n-  simpa only [inner_zero_right, neg_zero, AddChar.map_zero_eq_one, one_smul] using hi\n+  simp only [inner_zero_right, neg_zero, AddChar.map_zero_eq_one, one_smul] at hi\n+  exact hi\n \n /-- Zero displacement at time zero, proved by momentum reflection and real tests. -/\n theorem timeKernel_zero (m : \u211d) (hm : 0 < m) : timeKernel m hm 0 = 0 := by\n@@ -188,7 +189,7 @@ private theorem hasDerivAt_densityTimeIntegrand (m : \u211d) (hm : 0 < m)\n     (onShellEnergy m hm p)).ofReal_comp.mul_const Complex.I).cexp\n   have hd' := (hd.mul_const (g p)).const_mul\n     ((1 / (2 * onShellEnergy m hm p) : \u211d) : \u2102)\n-  convert hd' using 1\n+  refine (hd'.congr_of_eventuallyEq (Filter.Eventually.of_forall fun s => rfl)).congr_deriv ?_\n   simp only [mul_one, id_eq, timePhase]\n   have hw : (onShellEnergy m hm p : \u2102) \u2260 0 :=\n     Complex.ofReal_ne_zero.mpr (ne_of_gt (onShellEnergy_pos m hm p))\n"
+      },
+      {
+        "module": "PhysProof/Validation/Unified.lean",
+        "before_errors": [
+          "error: PhysProof/Validation/Unified.lean:951:8: Type mismatch: After simplification, term\n  HasDerivAt.sub (hasDerivAt_const p 1) (hasDerivAt_id p)\n has type\n  @HasDerivAt \u211d DenselyNormedField.toNontriviallyNormedField \u211d Real.normedAddCommGroup.toAddCommGroup\n    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace \u22ef ((fun x \u21a6 1) - id)\n    (-1) p\nbut is expected to have type\n  @HasDerivAt \u211d DenselyNormedField.toNontriviallyNormedField \u211d Real.instAddCommGroup Semiring.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace \u22ef (fun x \u21a6 1 - x) (-1) p",
+          "error: PhysProof/Validation/Unified.lean:961:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  -p * p\u207b\u00b9\nin the target expression\n  binaryShannonEntropy = (fun x \u21a6 -x * Real.log x) - fun x \u21a6 (1 - x) * Real.log (1 - x)\n\ncase e'_8\nhhalf : binaryShannonEntropy (1 / 2) = Real.log 2\np : \u211d\nhp0 : 0 < p\nhp1 : p < 1\nh1p : 0 < 1 - p\nhp_ne : p \u2260 0\nh1p_ne : 1 - p \u2260 0\nhd1 : HasDerivAt (fun x \u21a6 -x * Real.log x) (-1 * Real.log p + -p * p\u207b\u00b9) p\nhsub : HasDerivAt (fun x \u21a6 1 - x) (-1) p\nhd2 : HasDerivAt (fun x \u21a6 (1 - x) * Real.log (1 - x)) (-1 * Real.log (1 - p) + (1 - p) * ((1 - p)\u207b\u00b9 * -1)) p\nhtot :\n  HasDerivAt ((fun x \u21a6 -x * Real.log x) - fun x \u21a6 (1 - x) * Real.log (1 - x))",
+          "error: PhysProof/Validation/Unified.lean:1117:6: Type mismatch: After simplification, term\n  HasDerivAt.sub (hasDerivAt_const \u03b8_C \u03b8_R) (hasDerivAt_id \u03b8_C)\n has type\n  @HasDerivAt \u211d DenselyNormedField.toNontriviallyNormedField \u211d Real.normedAddCommGroup.toAddCommGroup\n    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace \u22ef ((fun x \u21a6 \u03b8_R) - id)\n    (-1) \u03b8_C\nbut is expected to have type\n  @HasDerivAt \u211d DenselyNormedField.toNontriviallyNormedField \u211d Real.instAddCommGroup Semiring.toModule\n    PseudoMetricSpace.toUniformSpace.toTopologicalSpace \u22ef (fun x \u21a6 \u03b8_R - x) (-1) \u03b8_C",
+          "error: PhysProof/Validation/Unified.lean:1312:0: unified_validation_with_derived_physics contains sorry"
+        ],
+        "after_build_line": "\u26a0 [20355/20407] Replayed PhysProof.Validation.Unified",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Validation/Unified.lean b/PhysProof/Validation/Unified.lean\nindex a3339de9a..375b5727b 100644\n--- a/PhysProof/Validation/Unified.lean\n+++ b/PhysProof/Validation/Unified.lean\n@@ -948,12 +948,17 @@ theorem landauer_shannon_entropy_max_and_universal_scaling_matches_derived :\n           ((-1) * Real.log p + (-p) * p\u207b\u00b9) p :=\n         (hasDerivAt_id p).neg.mul (Real.hasDerivAt_log hp_ne)\n       have hsub : HasDerivAt (fun x : \u211d => 1 - x) (-1) p := by\n-        simpa using (hasDerivAt_const p (1 : \u211d)).sub (hasDerivAt_id p)\n+        have h := (hasDerivAt_const p (1 : \u211d)).sub (hasDerivAt_id p)\n+        norm_num at h\n+        exact h\n       have hd2 : HasDerivAt (fun x : \u211d => (1 - x) * Real.log (1 - x))\n           ((-1) * Real.log (1 - p) + (1 - p) * ((1 - p)\u207b\u00b9 * (-1))) p :=\n         hsub.mul ((Real.hasDerivAt_log h1p_ne).comp p hsub)\n-      have htot := hd1.sub hd2\n-      convert htot using 1\n+      have htot : HasDerivAt binaryShannonEntropy\n+          ((-1) * Real.log p + (-p) * p\u207b\u00b9 -\n+            ((-1) * Real.log (1 - p) + (1 - p) * ((1 - p)\u207b\u00b9 * (-1)))) p :=\n+        hd1.sub hd2\n+      refine htot.congr_deriv ?_\n       have hcancel1 : (-p) * p\u207b\u00b9 = -1 := by\n         rw [neg_mul, mul_inv_cancel\u2080 hp_ne]\n       have hcancel2 : (1 - p) * ((1 - p)\u207b\u00b9 * (-1)) = -1 := by\n@@ -1114,15 +1119,16 @@ theorem page_wootters_relational_time_calculus_and_stationarity_matches_derived\n     refine \u27e8?_, pw_time_malus_visibility_matches_derived.1 \u03b8_C\u27e9\n     unfold pw_time_malusProb quantumCorrelation_singlet\n     have hsub : HasDerivAt (fun x : \u211d => \u03b8_R - x) (-1) \u03b8_C := by\n-      simpa using (hasDerivAt_const \u03b8_C \u03b8_R).sub (hasDerivAt_id \u03b8_C)\n+      have h := (hasDerivAt_const \u03b8_C \u03b8_R).sub (hasDerivAt_id \u03b8_C)\n+      norm_num at h\n+      exact h\n     have hcos : HasDerivAt (fun x : \u211d => Real.cos (\u03b8_R - x))\n         (-Real.sin (\u03b8_R - \u03b8_C) * (-1)) \u03b8_C := by\n       simpa [Function.comp_def] using (Real.hasDerivAt_cos (\u03b8_R - \u03b8_C)).comp \u03b8_C hsub\n     have hprob : HasDerivAt (fun x : \u211d => (1 - -Real.cos (\u03b8_R - x)) / 2)\n         ((0 - -(-Real.sin (\u03b8_R - \u03b8_C) * (-1))) / 2) \u03b8_C :=\n       ((hasDerivAt_const \u03b8_C (1 : \u211d)).sub hcos.neg).div_const 2\n-    convert hprob using 1\n-    ring\n+    exact hprob.congr_deriv (by ring)\n   \u00b7 intro \u03b8_R \u03b8_C\n     have hstat := pw_time_internal_stationarity_matches_derived.1 \u03b8_R\n     refine \u27e8hstat \u03b8_C, ?_\u27e9\n"
+      },
+      {
+        "module": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+        "before_errors": [
+          "error: PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean:142:26: `simp` made no progress",
+          "error: PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean:150:6: unsolved goals\ncase refine_2.refine_2\nm : \u2115\nC : SpecialOrthogonalGroup (m + 1)\nhcol : \u2200 (i : Fin (m + 1)), \u2191C i 0 = if i = 0 then 1 else 0\nhrow : \u2200 (j : Fin (m + 1)), \u2191C 0 j = if j = 0 then 1 else 0\nB : Matrix (Fin m) (Fin m) \u211d := fun i j \u21a6 \u2191C i.succ j.succ\nhBorth : B * B\u1d40 = 1\ni j : Fin (m + 1)\ni' j' : Fin m\n\u22a2 \u2191C i'.succ j'.succ = blockEmbedMatrix (fun i j \u21a6 \u2191C i.succ j.succ) i'.succ j'.succ",
+          "error: PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean:159:6: unsolved goals\ncase refine_2.refine_2\nm : \u2115\nC : SpecialOrthogonalGroup (m + 1)\nhcol : \u2200 (i : Fin (m + 1)), \u2191C i 0 = if i = 0 then 1 else 0\nhrow : \u2200 (j : Fin (m + 1)), \u2191C 0 j = if j = 0 then 1 else 0\nB : Matrix (Fin m) (Fin m) \u211d := fun i j \u21a6 \u2191C i.succ j.succ\nhBorth : B * B\u1d40 = 1\nhBdet : B.det = 1\ni j : Fin (m + 1)\ni' j' : Fin m\n\u22a2 \u2191C i'.succ j'.succ = blockEmbedMatrix (fun i j \u21a6 \u2191C i.succ j.succ) i'.succ j'.succ"
+        ],
+        "after_build_line": "\u26a0 [19649/20407] Replayed PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean b/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean\nindex 5a49ed9d8..5191cd26c 100644\n--- a/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean\n+++ b/PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean\n@@ -138,8 +138,8 @@ private lemma first_col_e0_eq_blockEmbed {m : \u2115} (C : SpecialOrthogonalGroup (\n     have := congr_fun (congr_fun hOT i.succ) j.succ\n     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] at this\n     rw [Fin.sum_univ_succ] at this\n-    simp only [hcol, Fin.succ_ne_zero, ite_false, zero_mul, zero_add] at this\n-    convert this using 1; simp [Fin.succ_inj]\n+    simp only [hcol, Fin.succ_ne_zero, ite_false, zero_mul, zero_add, Fin.succ_inj] at this\n+    exact this\n   have hBdet : B.det = 1 := by\n     have hCeq : C.val = blockEmbedMatrix B := by\n       ext i j\n@@ -147,7 +147,7 @@ private lemma first_col_e0_eq_blockEmbed {m : \u2115} (C : SpecialOrthogonalGroup (\n       \u00b7 simp [hrow]\n       \u00b7 simp [hrow, Fin.succ_ne_zero]\n       \u00b7 simp [hcol, Fin.succ_ne_zero]\n-      \u00b7 simp [B]\n+      \u00b7 rw [blockEmbedMatrix_succ_succ]\n     have := C.prop.2; rw [hCeq, blockEmbedMatrix_det] at this; exact this\n   exact \u27e8\u27e8B, hBorth, hBdet\u27e9,\n     Subtype.ext (by\n@@ -156,7 +156,7 @@ private lemma first_col_e0_eq_blockEmbed {m : \u2115} (C : SpecialOrthogonalGroup (\n       \u00b7 simp [blockEmbedSO, hrow]\n       \u00b7 simp [blockEmbedSO, hrow, Fin.succ_ne_zero]\n       \u00b7 simp [blockEmbedSO, hcol, Fin.succ_ne_zero]\n-      \u00b7 simp [blockEmbedSO, B])\u27e9\n+      \u00b7 dsimp only [blockEmbedSO]; rw [blockEmbedMatrix_succ_succ])\u27e9\n \n private lemma givens_zero_entry (a b : \u211d) (hab : 0 < a ^ 2 + b ^ 2) :\n     \u2203 \u03b8 : \u211d, Real.cos \u03b8 * a + Real.sin \u03b8 * b = Real.sqrt (a ^ 2 + b ^ 2) \u2227\n"
+      },
+      {
+        "module": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+        "before_errors": [
+          "error: PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean:192:4: Type mismatch: After simplification, term\n  hd\n has type\n  @Eq \u2102 (\u2191U 0 0) 1\nbut is expected to have type\n  @Eq \u2102 (\u2191U \u27e80, \u22ef\u27e9 \u27e80, \u22ef\u27e9) (\u21911 \u27e80, \u22ef\u27e9 \u27e80, \u22ef\u27e9)"
+        ],
+        "after_build_line": "\u26a0 [19651/20407] Replayed PhysProof.Algebra.LieGroup.SpecialUnitaryRealification",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean b/PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean\nindex 843caebe7..c24e0316a 100644\n--- a/PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean\n+++ b/PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean\n@@ -189,7 +189,8 @@ theorem realification_one_control (U : SU 1) : U = 1 \u2227 realification 1 U = 1 :\n     fin_cases i\n     fin_cases j\n     have hd : U.val.det = 1 := U.prop.2\n-    simpa only [Matrix.det_fin_one, Matrix.one_apply_eq] using hd\n+    rw [Matrix.det_fin_one] at hd\n+    exact hd\n   exact \u27e8hu, hu \u25b8 (realification 1).map_one\u27e9\n \n /-- A genuine SU(5) phase rotation in the first two complex coordinates. -/\n"
+      },
+      {
+        "module": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+        "before_errors": [
+          "error: PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean:211:6: Type mismatch: After simplification, term\n  h quatOne\n has type\n  @Eq QuaternionSpace (quatMul (\u2191p.1) (quatConj \u2191p.2)) quatOne\nbut is expected to have type\n  @Eq (EuclideanSpace \u211d (Fin 4)) \u2191(p.1 * p.2\u207b\u00b9) \u21911"
+        ],
+        "after_build_line": "\u26a0 [19737/20407] Replayed PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionAction",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean b/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean\nindex 13e2ca8f7..29350d062 100644\n--- a/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean\n+++ b/PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean\n@@ -208,6 +208,7 @@ theorem sphereAction_kernel (p : S3 \u00d7 S3) :\n   \u00b7 intro h\n     have hp : p.1 * p.2\u207b\u00b9 = 1 := by\n       apply Subtype.ext\n+      change quatMul p.1.val (quatConj p.2.val) = quatOne\n       simpa only [sphereAction, quatMul_quatOne] using h quatOne\n     have he : p.1 = p.2 := mul_inv_eq_one.mp hp\n     have hq : \u2200 v, quatAdjointR3 p.1.val v = v := by\n"
+      },
+      {
+        "module": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+        "before_errors": [
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:213:4: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:331:45: unsolved goals\ncase \u00ab0\u00bb.\u00ab0\u00bb\nd : Type u_1\ninst\u271d\u00b9 : Fintype d\ninst\u271d : DecidableEq d\n\u22a2 \u2191(1 - \u27e8Matrix.diagonal fun x \u21a6 \u2191(![1, 0] x), \u22ef\u27e9) 0 0 = 0\n\ncase \u00ab0\u00bb.\u00ab1\u00bb\nd : Type u_1\ninst\u271d\u00b9 : Fintype d\ninst\u271d : DecidableEq d\n\u22a2 \u2191(1 - \u27e8Matrix.diagonal fun x \u21a6 \u2191(![1, 0] x), \u22ef\u27e9) 0 1 = 0\n\ncase \u00ab1\u00bb.\u00ab0\u00bb\nd : Type u_1\ninst\u271d\u00b9 : Fintype d\ninst\u271d : DecidableEq d\n\u22a2 \u2191(1 - \u27e8Matrix.diagonal fun x \u21a6 \u2191(![1, 0] x), \u22ef\u27e9) 1 0 = 0",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:344:55: unsolved goals\n\u22a2 \u27ea\u27e8Matrix.diagonal fun x \u21a6 \u2191(![1, 0] x), \u22ef\u27e9, \u27e8Matrix.diagonal fun x \u21a6 \u2191\u2191(if x = 0 then 1 else 1 - 1), \u22ef\u27e9\u27eb = 1",
+          "error: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean:349:54: unsolved goals\nh0 : \u2191((basisPOVM.measure basisZero) 0) = 1\n\u22a2 \u27ea1 - \u27e8Matrix.diagonal fun x \u21a6 \u2191(![1, 0] x), \u22ef\u27e9, \u27e8Matrix.diagonal fun x \u21a6 \u2191\u2191(if x = 0 then 0 else 1), \u22ef\u27e9\u27eb = 1"
+        ],
+        "after_build_line": "\u26a0 [19637/20407] Replayed PhysProof.Foundations.QuantumDarwinism.FiniteQuantumRecordDiscrimination",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean b/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean\nindex cdac242c3..5c2989c05 100644\n--- a/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean\n+++ b/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean\n@@ -210,8 +210,8 @@ theorem zState_matrix (r : Prob) :\n     (zState r).m = !![(1 + (r : \u2102)) / 2, 0; 0, (1 - (r : \u2102)) / 2] := by\n   ext i j\n   fin_cases i <;> fin_cases j <;>\n-    simp [zState, MState.m, HermitianMat.diagonal, ProbDistribution.coin,\n-      ProbDistribution.funlike_apply, -HermitianMat.mat_apply]\n+    simp [zState, \u2190 MState.mat_M, MState.coe_ofClassical, HermitianMat.diagonal_mat,\n+      Matrix.diagonal, Prob.coe_one_minus, -HermitianMat.mat_apply]\n   ring\n \n theorem xState_matrix (r : Prob) :\n@@ -331,7 +331,8 @@ def basisPOVM : POVM (Fin 2) (Fin 2) :=\n           HermitianMat.diagonal \u2102 ![0, 1] := by\n         ext i j\n         fin_cases i <;> fin_cases j <;>\n-          norm_num [HermitianMat.diagonal, -HermitianMat.mat_apply, Matrix.one_apply]\n+          norm_num [HermitianMat.mat_sub, HermitianMat.mat_one,\n+            HermitianMat.diagonal_mat, Matrix.diagonal, -HermitianMat.mat_apply, Matrix.one_apply]\n       rw [he]\n       apply HermitianMat.zero_le_iff.mpr\n       apply Matrix.posSemidef_diagonal_iff.mpr\n@@ -342,15 +343,18 @@ theorem orthogonal_control :\n     (basisPOVM.measure basisZero 0 : \u211d) = 1 \u2227\n     (basisPOVM.measure basisOne 1 : \u211d) = 1 \u2227 TrDistance basisZero basisOne = 1 := by\n   have h0 : (basisPOVM.measure basisZero 0 : \u211d) = 1 := by\n-    norm_num [POVM.measure, basisPOVM, effectPOVM, basisZero, MState.ofClassical,\n-      HermitianMat.inner_eq_re_trace, HermitianMat.diagonal, ProbDistribution.coin,\n-      ProbDistribution.mk', ProbDistribution.funlike_apply, Matrix.trace,\n-      Matrix.mul_apply, Fin.sum_univ_two, -HermitianMat.mat_apply]\n+    change \u27eabasisPOVM.mats 0, basisZero.M\u27eb = 1\n+    rw [HermitianMat.inner_eq_re_trace]\n+    norm_num [basisPOVM, effectPOVM, basisZero, MState.coe_ofClassical,\n+      HermitianMat.diagonal_mat, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal,\n+      Fin.sum_univ_two, -HermitianMat.mat_apply, -MState.mat_M]\n   have h1 : (basisPOVM.measure basisOne 1 : \u211d) = 1 := by\n-    norm_num [POVM.measure, basisPOVM, effectPOVM, basisOne, MState.ofClassical,\n-      HermitianMat.inner_eq_re_trace, HermitianMat.diagonal, ProbDistribution.coin,\n-      ProbDistribution.mk', ProbDistribution.funlike_apply, Matrix.trace,\n-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, -HermitianMat.mat_apply]\n+    change \u27eabasisPOVM.mats 1, basisOne.M\u27eb = 1\n+    rw [HermitianMat.inner_eq_re_trace]\n+    norm_num [basisPOVM, effectPOVM, basisOne, MState.coe_ofClassical,\n+      HermitianMat.mat_sub, HermitianMat.mat_one,\n+      HermitianMat.diagonal_mat, Matrix.diagonal, Matrix.trace, Matrix.mul_apply,\n+      Fin.sum_univ_two, Matrix.one_apply, -HermitianMat.mat_apply, -MState.mat_M]\n   exact \u27e8h0, h1, (perfect_readout_iff basisZero basisOne).mp \u27e8basisPOVM, h0, h1\u27e9\u27e9\n \n assert_pure_kernel effectPOVM\n"
+      },
+      {
+        "module": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean",
+        "before_errors": [
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:118:15: `dsimp` made no progress",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:184:70: unsolved goals\n\u22a2 (MState.ofClassical\n          \u27e8fun i \u21a6\n            \u27e8if\n                  \u2191i.1 = 1 \u2227 \u2191i.2.1 = 1 \u2227 \u2191i.2.2 = 1 \u2228\n                    \u2191i.1 = 1 \u2227 \u2191i.2.1 = 2 \u2227 \u2191i.2.2 = 2 \u2228\n                      \u2191i.1 = 2 \u2227 \u2191i.2.1 = 1 \u2227 \u2191i.2.2 = 2 \u2228 \u2191i.1 = 2 \u2227 \u2191i.2.1 = 2 \u2227 \u2191i.2.2 = 1 then\n                1 / 4\n              else 0,\n              \u22ef\u27e9,\n            \u22ef\u27e9).m\n      (1, 1, 1) (1, 1, 1) =\n    1 / 4",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:232:71: unsolved goals\ncase pos\ns t : Fin 2\ne f : E\nh\u271d\u00b3 : s = t\nh\u271d\u00b2 : s = 0\nh\u271d\u00b9 : 0 = t\nh\u271d : s = t\n\u22a2 (MState.ofClassical\n          \u27e8fun i \u21a6 \u27e82\u207b\u00b9 * \u2191((if i.1 = t then ProbDistribution.constant (0, 0, 0) else parityDist) i.2), \u22ef\u27e9, \u22ef\u27e9).m\n      (t, e) (t, f) =\n    if e = f then 2\u207b\u00b9 * \u2191\u2191(if (0, 0, 0) = f then 1 else 0) else 0\n\ncase neg\ns t : Fin 2\ne f : E\nh\u271d\u00b9 : s = t\nh\u271d : \u00act = 0",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:239:57: unsolved goals\ncase left\n\u22a2 (MState.ofClassical\n          \u27e8fun i \u21a6\n            \u27e81 / 2 *\n                \u2191((if i.1 = 0 then ProbDistribution.constant (0, 0, 0)\n                    else\n                      \u27e8fun i \u21a6\n                        \u27e8if\n                              \u2191i.1 = 1 \u2227 \u2191i.2.1 = 1 \u2227 \u2191i.2.2 = 1 \u2228\n                                \u2191i.1 = 1 \u2227 \u2191i.2.1 = 2 \u2227 \u2191i.2.2 = 2 \u2228\n                                  \u2191i.1 = 2 \u2227 \u2191i.2.1 = 1 \u2227 \u2191i.2.2 = 2 \u2228 \u2191i.1 = 2 \u2227 \u2191i.2.1 = 2 \u2227 \u2191i.2.2 = 1 then\n                            1 / 4\n                          else 0,\n                          \u22ef\u27e9,\n                        \u22ef\u27e9)\n                    i.2),\n              \u22ef\u27e9,",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:280:89: unsolved goals\ncase \u00ab0\u00bb\n\u22a2 ((Matrix.diagonal fun x \u21a6 if x = 0 then 1 else 0) *\n          (MState.ofClassical \u27e8fun i \u21a6 \u27e8if i = 0 then 0 else 1 / 2, \u22ef\u27e9, \u22ef\u27e9).m).trace.re =\n    0\n\ncase \u00ab1\u00bb\n\u22a2 ((Matrix.diagonal fun x \u21a6 if x = 0 then 0 else 1) *\n          (MState.ofClassical \u27e8fun i \u21a6 \u27e8if i = 0 then 0 else 1 / 2, \u22ef\u27e9, \u22ef\u27e9).m).trace.re =\n    1",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:305:12: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:335:90: unsolved goals\ncase pos\n\u03b1 : Type u_1\n\u03b2 : Type u_2\ninst\u271d\u00b3 : Fintype \u03b1\ninst\u271d\u00b2 : Fintype \u03b2\ninst\u271d\u00b9 : DecidableEq \u03b1\ninst\u271d : DecidableEq \u03b2\np : ProbDistribution \u03b1\nq : ProbDistribution \u03b2\na : \u03b1\nc : \u03b2\nb : \u03b1\nd : \u03b2\nh : a = b\nk : c = d\n\u22a2 \u2191\u2191(p b) * \u2191\u2191(q d) = (MState.ofClassical \u27e8fun x \u21a6 p x.1 * q x.2, \u22ef\u27e9).m (b, d) (b, d)\n",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:356:17: Type mismatch: After simplification, term\n  h12\n has type\n  @Eq (MState (Q \u00d7 Q)) (pair12 (\u03c3 \u2297\u1d39 (\u03c3 \u2297\u1d39 \u03c3))) (\u03c3 \u2297\u1d39 \u03c3)\nbut is expected to have type\n  @Eq (MState (Q \u00d7 Q)) (\u03c3 \u2297\u1d39 (\u03c3 \u2297\u1d39 \u03c3)).assoc'.traceRight (\u03c3 \u2297\u1d39 \u03c3)",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:388:75: unsolved goals\ncase pos\ns t : Fin 2\ne f : E\nh\u271d\u00b9 : s = t\nh\u271d : e = f\n\u22a2 (MState.ofClassical \u27e8fun i \u21a6 \u27e82\u207b\u00b9 * \u2191((referenceDist i.1) i.2), \u22ef\u27e9, \u22ef\u27e9).m (t, f) (t, f) =\n    2\u207b\u00b9 * \u2191\u2191((referenceDist t) f)\n\ncase neg\ns t : Fin 2\ne f : E\nh\u271d\u00b9 : s = t\nh\u271d : \u00ace = f\n\u22a2 (MState.ofClassical \u27e8fun i \u21a6 \u27e82\u207b\u00b9 * \u2191((referenceDist i.1) i.2), \u22ef\u27e9, \u22ef\u27e9).m (t, e) (t, f) = 0\n\ncase neg\ns t : Fin 2",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:509:64: unsolved goals\ncase pos\ns t : Fin 2\na b : Q\nh\u271d\u00b3 : s = t\nh\u271d\u00b2 : s = 0\nh\u271d\u00b9 : 0 = t\nh\u271d : s = t\n\u22a2 (MState.ofClassical \u27e8fun i \u21a6 \u27e82\u207b\u00b9 * \u2191((if i.1 = t then ProbDistribution.constant 0 else recordDist) i.2), \u22ef\u27e9, \u22ef\u27e9).m\n      (t, a) (t, b) =\n    if a = b then 2\u207b\u00b9 * \u2191\u2191(if 0 = b then 1 else 0) else 0\n\ncase neg\ns t : Fin 2\na b : Q\nh\u271d\u00b9 : s = t\nh\u271d : \u00act = 0\n\u22a2 (MState.ofClassical \u27e8fun i \u21a6 \u27e82\u207b\u00b9 * \u2191((if i.1 = 0 then ProbDistribution.constant 0 else recordDist) i.2), \u22ef\u27e9, \u22ef\u27e9).m",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:563:74: unsolved goals\n\u03b1 : Type u_1\ninst\u271d\u00b9 : Fintype \u03b1\ninst\u271d : DecidableEq \u03b1\nq : Fin 2 \u2192 ProbDistribution \u03b1\ns : Fin 2\n\u22a2 \u2191((push \u27e8fun i \u21a6 \u27e82\u207b\u00b9 * \u2191((q i.1) i.2), \u22ef\u27e9, \u22ef\u27e9 Prod.fst) s) = 2\u207b\u00b9",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:595:16: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Real.log (1 / 4)\nin the target expression\n  1 / 4 * (2 * Real.log 2) + 1 / 4 * (2 * Real.log 2) + 1 / 2 * Real.log 2 = 3 / 2 * Real.log 2\n\n\u22a2 1 / 4 * (2 * Real.log 2) + 1 / 4 * (2 * Real.log 2) + 1 / 2 * Real.log 2 = 3 / 2 * Real.log 2",
+          "error: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean:608:12: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information"
+        ],
+        "after_build_line": "\u26a0 [19629/20407] Replayed PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+        "after_errors": [],
+        "diff": "diff --git a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean\nindex 568ca2cc5..5d34e3c07 100644\n--- a/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean\n+++ b/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastIndependenceBoundary.lean\n@@ -73,6 +73,18 @@ def push {\u03b1 \u03b2 : Type*} [Fintype \u03b1] [Fintype \u03b2] [DecidableEq \u03b2]\n     [DecidableEq \u03b1] [DecidableEq \u03b2] (\u03c1 : MState \u03b1) (\u03c3 : MState \u03b2)\n     (a b : \u03b1) (c d : \u03b2) : (\u03c1.prod \u03c3).m (a,c) (b,d) = \u03c1.m a b * \u03c3.m c d := rfl\n \n+private theorem ofClassical_m {\u03b1 : Type*} [Fintype \u03b1] [DecidableEq \u03b1]\n+    (p : ProbDistribution \u03b1) :\n+    (MState.ofClassical p).m = Matrix.diagonal (fun x => (p x : \u2102)) := rfl\n+\n+@[simp] private theorem mk'_coe {\u03b1 : Type*} [Fintype \u03b1]\n+    (f : \u03b1 \u2192 \u211d) (h\u2081 : \u2200 i, 0 \u2264 f i) (hN : \u2211 i, f i = 1) (a : \u03b1) :\n+    (ProbDistribution.mk' f h\u2081 hN a : \u211d) = f a := rfl\n+\n+@[simp] private theorem prod_coe {\u03b1 \u03b2 : Type*} [Fintype \u03b1] [Fintype \u03b2]\n+    (p : ProbDistribution \u03b1) (q : ProbDistribution \u03b2) (x : \u03b1 \u00d7 \u03b2) :\n+    (ProbDistribution.prod p q x : \u211d) = (p x.1 : \u211d) * (q x.2 : \u211d) := rfl\n+\n /-- Finite summation really is the partial trace of the diagonal quantum state. -/\n theorem classical_traceRight {\u03b1 \u03b2 : Type*} [Fintype \u03b1] [Fintype \u03b2]\n     [DecidableEq \u03b1] [DecidableEq \u03b2] (p : ProbDistribution (\u03b1 \u00d7 \u03b2)) :\n@@ -115,7 +127,7 @@ def parityState : MState E := MState.ofClassical parityDist\n \n /-- One fragment is uniform on records 1 and 2. -/\n def recordDist : ProbDistribution Q := .mk' (fun a => if a.val = 0 then 0 else 1 / 2)\n-  (fun a => by dsimp; split <;> norm_num) (by norm_num [Fin.sum_univ_succ])\n+  (fun a => by split <;> norm_num) (by norm_num [Fin.sum_univ_succ])\n \n /-- The actual one-fragment state in the parity branch. -/\n def recordState : MState Q := MState.ofClassical recordDist\n@@ -182,12 +194,12 @@ theorem parity_singles : parityState.traceRight = recordState \u2227\n \n /-- A retained diagonal entry detects the three-fragment correlation. -/\n theorem parity_entry : parityState.m (1,1,1) (1,1,1) = (1 / 4 : \u2102) := by\n-  norm_num [parityState, classical_apply, parityDist, parityProb, ProbDistribution.mk']\n+  norm_num [parityState, classical_apply, parityDist, parityProb]\n \n /-- The corresponding entry in the genuine product reference. -/\n theorem independent_entry : independentState.m (1,1,1) (1,1,1) = (1 / 8 : \u2102) := by\n   simp only [independentState, prod_apply, recordState, classical_apply, ite_true]\n-  norm_num [recordDist, ProbDistribution.mk']\n+  norm_num [recordDist]\n \n /-- All product factors would be fixed by the marginals; their joint entry is wrong. -/\n theorem parity_not_product : \u00ac \u2203 a b c : MState Q, parityState = a.prod (b.prod c) := by\n@@ -231,15 +243,14 @@ theorem joint_blocks (s t : Fin 2) (e f : E) :\n     jointState.m (s,e) (t,f) =\n       if s = t then (1 / 2 : \u2102) * (conditionalState s).m e f else 0 := by\n   simp only [jointState, classical_apply, conditionalState, conditionalDist, zeroState,\n-    parityState, broadcastDist, ProbDistribution.mk', ProbDistribution.funlike_apply]\n+    parityState, broadcastDist, mk'_coe]\n   split_ifs <;> simp_all\n \n /-- The constructed full states disagree at a specific recorded configuration. -/\n theorem joint_entry_gap : jointState.m (1,1,1,1) (1,1,1,1) = (1/8 : \u2102) \u2227\n     jointReference.m (1,1,1,1) (1,1,1,1) = (1/16 : \u2102) := by\n   constructor <;> norm_num [jointState, jointReference, classical_apply, broadcastDist,\n-    conditionalDist, referenceDist, parityDist, parityProb, recordDist,\n-    ProbDistribution.prod, ProbDistribution.mk']\n+    conditionalDist, referenceDist, parityDist, parityProb, recordDist]\n \n /-- The existing matrix trace distance separates distinct density matrices. -/\n theorem traceDistance_pos_of_ne {d : Type*} [Fintype d] [DecidableEq d]\n@@ -284,9 +295,9 @@ theorem record_readout : recordPOVM.measure recordState = ProbDistribution.const\n   change \u27earecordPOVM.mats s, recordState.M\u27eb_\u211d = _\n   rw [HermitianMat.inner_eq_re_trace]\n   fin_cases s <;>\n-    norm_num [recordPOVM, recordState, recordDist, MState.coe_ofClassical,\n+    norm_num [recordPOVM, recordState, recordDist, ofClassical_m,\n       HermitianMat.diagonal_mat, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal,\n-      Fin.sum_univ_succ, ProbDistribution.mk', ProbDistribution.constant]\n+      Fin.sum_univ_succ]\n \n /-- The other branch carries a genuinely different local density state. -/\n def zeroRecord : MState Q := MState.ofClassical (ProbDistribution.constant 0)\n@@ -299,9 +310,9 @@ theorem zero_readout : recordPOVM.measure zeroRecord = ProbDistribution.constant\n   change \u27earecordPOVM.mats s, zeroRecord.M\u27eb_\u211d = _\n   rw [HermitianMat.inner_eq_re_trace]\n   fin_cases s <;>\n-    norm_num [recordPOVM, zeroRecord, MState.coe_ofClassical,\n+    norm_num [recordPOVM, zeroRecord, ofClassical_m,\n       HermitianMat.diagonal_mat, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal,\n-      Fin.sum_univ_succ, ProbDistribution.constant]\n+      Fin.sum_univ_succ]\n   all_goals norm_num [Fin.ext_iff]\n   all_goals rfl\n \n@@ -311,12 +322,12 @@ theorem records_orthogonal : zeroRecord.m * recordState.m = 0 := by\n   rw [Matrix.diagonal_mul_diagonal]\n   ext a b\n   fin_cases a <;> fin_cases b <;>\n-    norm_num [Matrix.diagonal, recordDist, ProbDistribution.mk', ProbDistribution.constant]\n+    norm_num [Matrix.diagonal, recordDist]\n \n /-- The actual spectral entropy of the parity branch. -/\n theorem parity_entropy : S\u1d65\u2099 parityState = 2 * Real.log 2 := by\n   rw [parityState, S\u1d65\u2099_ofClassical]\n-  norm_num [H\u209b, H\u2081, parityDist, parityProb, ProbDistribution.mk',\n+  norm_num [H\u209b, H\u2081, parityDist, parityProb,\n     Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n     show Real.log 4 = 2 * Real.log 2 by\n       rw [show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]\n@@ -325,7 +336,7 @@ theorem parity_entropy : S\u1d65\u2099 parityState = 2 * Real.log 2 := by\n /-- The actual one-fragment spectral entropy. -/\n theorem record_entropy : S\u1d65\u2099 recordState = Real.log 2 := by\n   rw [recordState, S\u1d65\u2099_ofClassical]\n-  norm_num [H\u209b, H\u2081, recordDist, ProbDistribution.mk', Fin.sum_univ_succ,\n+  norm_num [H\u209b, H\u2081, recordDist, Fin.sum_univ_succ,\n     Real.negMulLog, Real.log_div]\n   ring\n \n@@ -336,7 +347,7 @@ theorem classical_prod {\u03b1 \u03b2 : Type*} [Fintype \u03b1] [Fintype \u03b2]\n   apply MState.ext_m\n   ext \u27e8a, c\u27e9 \u27e8b, d\u27e9\n   by_cases h : a = b <;> by_cases k : c = d <;>\n-    simp [prod_apply, classical_apply, h, k, ProbDistribution.prod]\n+    simp [prod_apply, classical_apply, h, k, prod_coe]\n \n /-- Identical independent records have the expected three actual pair marginals. -/\n theorem homogeneous_pairs (\u03c3 : MState Q) :\n@@ -353,7 +364,7 @@ theorem homogeneous_pairs (\u03c3 : MState Q) :\n     ext \u27e8a, c, e\u27e9 \u27e8b, d, f\u27e9\n     change \u03c3.m a b * (\u03c3.m e f * \u03c3.m c d) = \u03c3.m a b * (\u03c3.m c d * \u03c3.m e f)\n     ring\n-  exact \u27e8h12, by simpa [pair13, hs] using h12, by simp [pair23]\u27e9\n+  exact \u27e8h12, by simpa [pair13, pair12, hs] using h12, by simp [pair23]\u27e9\n \n /-- The independent reference has independent pairs, computed by partial trace. -/\n theorem independent_pairs : pair12 independentState = recordState.prod recordState \u2227\n@@ -377,7 +388,7 @@ theorem conditional_pairs (s : Fin 2) :\n   rw [referenceConditional_eq]\n   by_cases h : s = 0\n   \u00b7 simp [conditionalState, h]\n-  \u00b7 simp only [conditionalState, h, if_false]\n+  \u00b7 simp only [conditionalState, h, ite_false]\n     exact \u27e8parity_pair12.trans independent_pairs.1.symm,\n       parity_pair13.trans independent_pairs.2.1.symm,\n       parity_pair23.trans independent_pairs.2.2.symm\u27e9\n@@ -386,8 +397,7 @@ theorem conditional_pairs (s : Fin 2) :\n theorem reference_blocks (s t : Fin 2) (e f : E) :\n     jointReference.m (s,e) (t,f) =\n       if s = t then (1 / 2 : \u2102) * (referenceConditional s).m e f else 0 := by\n-  simp only [jointReference, classical_apply, referenceConditional, broadcastDist,\n-    ProbDistribution.mk', ProbDistribution.funlike_apply]\n+  simp only [jointReference, classical_apply, referenceConditional, broadcastDist, mk'_coe]\n   split_ifs <;> simp_all\n \n /-- Keep the system and fragments 1 and 2, tracing out fragment 3. -/\n@@ -508,7 +518,7 @@ theorem jointRecord_blocks (s t : Fin 2) (a b : Q) :\n     jointRecord.m (s,a) (t,b) =\n       if s = t then (1/2 : \u2102) * (localRecord s).m a b else 0 := by\n   simp only [jointRecord, jointRecordDist, classical_apply, localRecord, zeroRecord,\n-    recordState, broadcastDist, ProbDistribution.mk', ProbDistribution.funlike_apply]\n+    recordState, broadcastDist, mk'_coe]\n   split_ifs <;> simp_all\n \n /-- The computed single-fragment state really is a partial trace of the full example. -/\n@@ -566,7 +576,7 @@ theorem broadcast_system {\u03b1 : Type*} [Fintype \u03b1] [DecidableEq \u03b1]\n   apply ProbDistribution.ext\n   intro s\n   apply Subtype.ext\n-  simp [push_apply, broadcastDist, ProbDistribution.mk', Fintype.sum_prod_type,\n+  simp [push_apply, broadcastDist, mk'_coe, Fintype.sum_prod_type,\n     Finset.sum_ite_irrel, \u2190 Finset.mul_sum, ProbDistribution.uniform]\n \n /-- The recorded system has strictly positive entropy, rather than a single fixed label. -/\n@@ -577,40 +587,26 @@ theorem system_entropy : S\u1d65\u2099 jointState.traceRight = Real.log 2 := by\n theorem joint_entropy : S\u1d65\u2099 jointState = 2 * Real.log 2 := by\n   rw [jointState, S\u1d65\u2099_ofClassical]\n   norm_num [H\u209b, H\u2081, broadcastDist, conditionalDist, parityDist, parityProb,\n-    ProbDistribution.mk', ProbDistribution.constant, Fintype.sum_prod_type,\n-    Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n+    Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n     show Real.log 8 = 3 * Real.log 2 by\n       rw [show (8 : \u211d) = 2 ^ 3 by norm_num, Real.log_pow]; norm_num]\n-  all_goals norm_num [Fin.ext_iff]\n-  all_goals ring\n+  ring\n \n theorem jointRecord_entropy : S\u1d65\u2099 jointRecord = (3/2 : \u211d) * Real.log 2 := by\n   rw [jointRecord, S\u1d65\u2099_ofClassical]\n   norm_num [H\u209b, H\u2081, jointRecordDist, broadcastDist, recordDist,\n-    ProbDistribution.mk', ProbDistribution.constant, Fintype.sum_prod_type,\n-    Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n-    show Real.log 4 = 2 * Real.log 2 by\n-      rw [show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]\n-  all_goals norm_num [Fin.ext_iff]\n-  all_goals rw [Real.log_div (by norm_num : (1 : \u211d) \u2260 0) (by norm_num : (4 : \u211d) \u2260 0),\n-    Real.log_one,\n+    Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n     show Real.log 4 = 2 * Real.log 2 by\n       rw [show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]\n-  all_goals ring\n+  ring\n \n theorem local_mixture_entropy : S\u1d65\u2099 jointRecord.traceLeft = (3/2 : \u211d) * Real.log 2 := by\n   rw [jointRecord, classical_traceLeft, S\u1d65\u2099_ofClassical]\n   norm_num [H\u209b, H\u2081, push_apply, jointRecordDist, broadcastDist, recordDist,\n-    ProbDistribution.mk', ProbDistribution.constant, Fintype.sum_prod_type,\n-    Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n-    show Real.log 4 = 2 * Real.log 2 by\n-      rw [show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]\n-  all_goals norm_num [Fin.ext_iff]\n-  all_goals rw [Real.log_div (by norm_num : (1 : \u211d) \u2260 0) (by norm_num : (4 : \u211d) \u2260 0),\n-    Real.log_one,\n+    Fintype.sum_prod_type, Fin.sum_univ_succ, Q, Real.negMulLog, Real.log_div,\n     show Real.log 4 = 2 * Real.log 2 by\n       rw [show (4 : \u211d) = 2 ^ 2 by norm_num, Real.log_pow]; norm_num]\n-  all_goals ring\n+  ring\n \n /-- Actual quantum mutual information, earned from the actual reduced density state. -/\n theorem single_mutualInfo : qMutualInfo (jointSingle jointState) = Real.log 2 := by\n"
+      }
+    ]
+  },
+  "kernel_verification": {
+    "landing_4_theorem_check": {
+      "theorems": [
+        "PhysProof.EuclideanSpin.vectorAction_preserves_quadratic",
+        "PhysProof.PoissonSpatial.poissonSpatialLaplace_eq",
+        "PhysProof.PoissonMinkowski.sprinkling_expected_count",
+        "PhysProof.E8.e8CompactSimpleGroup"
+      ],
+      "passed": true,
+      "checkers_accepted": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ],
+      "receipt_sha256": "deadc042a4ccf399e9dfe0259850891ec3237b7a1136c732046f1180cf6486fb"
+    },
+    "extended_capstone_and_unconditional_check": {
+      "total_modules_scanned": 44,
+      "total_declarations_checked": 149,
+      "compiler_native_decide_axioms_count": 0,
+      "pure_kernel_group": {
+        "declarations_count": 98,
+        "modules_count": 36,
+        "export_bytes": 650368022,
+        "export_sha256": "b0037ec28c000b0555b18df4cc71414023106f6d60391c3f4f23e808ded005fe",
+        "exported_transitive_declarations": 77205,
+        "paranoid_log": "META/gemini-rc2-integration-2026-10-31/pure_98_paranoid.log",
+        "paranoid_log_sha256": "c0b7cad3d7ae28d2775ef4e1dbcc579a15b7d630edbeee7228a6b030cf1168a6",
+        "exit_code": 0,
+        "checkers": {
+          "Lean paranoid": "accepted",
+          "lean4lean": "accepted (77205 declarations)",
+          "nanoda": "accepted",
+          "con-leche": "accepted (77204 declarations, 2 inductive blocks modelled in-process)",
+          "con-ron": "accepted (77204 declarations, 2 inductive blocks modelled in-process)",
+          "Lean default": "accepted"
+        },
+        "axioms_used": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "declarations": [
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "continuous_gapExtended_unconditional",
+            "full_name": "PhysProof.continuous_gapExtended_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "bousso_covariant_entropy_bound_unconditional",
+            "full_name": "PhysProof.HolographicEntropy.bousso_covariant_entropy_bound_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "spectralGenerator_restriction_borel_unconditional",
+            "full_name": "PhysProof.spectralGenerator_restriction_borel_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+            "short": "cpt_theorem",
+            "full_name": "PhysProof.cpt_theorem",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ProofEconomy.Goodhart",
+            "short": "common_optimum_of_faithfulProxy",
+            "full_name": "PhysProof.ProofEconomy.common_optimum_of_faithfulProxy",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.NeuralVerification",
+            "short": "neural_extends_bf_gap_detection",
+            "full_name": "PhysProof.neural_extends_bf_gap_detection",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Awareness.Rich",
+            "short": "physproof_isAwareRich",
+            "full_name": "PhysProof.Awareness.physproof_isAwareRich",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "the_bootstrap_unconditional",
+            "full_name": "PhysProof.PregeometryTarget.the_bootstrap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "bit_implies_it_unconditional",
+            "full_name": "PhysProof.bit_implies_it_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "casini_bekenstein_from_relative_entropy_unconditional",
+            "full_name": "PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+            "short": "hasGap_iff_finiteSpectrumHasGap",
+            "full_name": "PhysProof.hasGap_iff_finiteSpectrumHasGap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "continuous_gapExtendedScalar_unconditional",
+            "full_name": "PhysProof.continuous_gapExtendedScalar_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.TaoICM",
+            "short": "indigestion_unconditional",
+            "full_name": "PhysProof.Metatheory.TaoICM.indigestion_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "gravity_to_matter_unconditional_strong",
+            "full_name": "PhysProof.PregeometryTarget.gravity_to_matter_unconditional_strong",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+            "short": "clebschGordanDecomp",
+            "full_name": "PhysProof.SU2Irreps.clebschGordanDecomp",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "spectralGenerator_extends_borel",
+            "full_name": "PhysProof.spectralGenerator_extends_borel",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+            "short": "GaussianCharFunctionHolds.placeholder",
+            "full_name": "PhysProof.GaussianCharFunctionHolds.placeholder",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "spectrum_avoids_gap",
+            "full_name": "PhysProof.spectrum_avoids_gap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "holographic_principle_unconditional",
+            "full_name": "PhysProof.HolographicEntropy.holographic_principle_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+            "short": "hydrogen_hamiltonian_selfadjoint",
+            "full_name": "PhysProof.hydrogen_hamiltonian_selfadjoint",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+            "short": "OS_reconstruction",
+            "full_name": "PhysProof.OS_reconstruction",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "pregeometry_thesis_unconditional",
+            "full_name": "PhysProof.PregeometryTarget.pregeometry_thesis_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitUAT",
+            "short": "every_continuous_observable_is_digital",
+            "full_name": "PhysProof.every_continuous_observable_is_digital",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "it_from_bit_bridge",
+            "full_name": "PhysProof.it_from_bit_bridge",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+            "short": "yang_mills_continuum_limit",
+            "full_name": "PhysProof.Constructive.yang_mills_continuum_limit",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "it_from_bit_bridge_unconditional",
+            "full_name": "PhysProof.it_from_bit_bridge_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "spectralGapMatrix_n4_continuous_unconditional",
+            "full_name": "PhysProof.spectralGapMatrix_n4_continuous_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "spectrum_avoids_gapB_unconditional",
+            "full_name": "PhysProof.spectrum_avoids_gapB_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.SpectralGapHierarchy",
+            "short": "spectral_gap_hierarchy",
+            "full_name": "PhysProof.spectral_gap_hierarchy",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+            "short": "it_from_bit_not_LHV",
+            "full_name": "PhysProof.it_from_bit_not_LHV",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+            "short": "OS_massGap_implies_Wightman_massGap",
+            "full_name": "PhysProof.OS_massGap_implies_Wightman_massGap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitUAT",
+            "short": "it_from_bit_uat",
+            "full_name": "PhysProof.it_from_bit_uat",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+            "short": "KraftInequalityHolds.placeholder",
+            "full_name": "PhysProof.KraftInequalityHolds.placeholder",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+            "short": "transferMatrix_positive",
+            "full_name": "PhysProof.Constructive.transferMatrix_positive",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "geometry_to_gravity_unconditional",
+            "full_name": "PhysProof.PregeometryTarget.geometry_to_gravity_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Awareness.FixedPoint",
+            "short": "physproof_alphabetizer_has_kleene_fixed_point_unconditional",
+            "full_name": "PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+            "short": "cpt_implies_equal_masses",
+            "full_name": "PhysProof.cpt_implies_equal_masses",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "stones_theorem_forward_borel_unconditional",
+            "full_name": "PhysProof.stones_theorem_forward_borel_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Awareness.PhysProof",
+            "short": "physproof_isAware",
+            "full_name": "PhysProof.Awareness.physproof_isAware",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+            "short": "universal_approximation_certified_unconditional",
+            "full_name": "PhysProof.universal_approximation_certified_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+            "short": "distribution_extension_exists_unconditional",
+            "full_name": "PhysProof.distribution_extension_exists_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.SpectralGapHierarchy",
+            "short": "atoms_form_crystals",
+            "full_name": "PhysProof.atoms_form_crystals",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "geometry_to_gravity_unconditional_strong",
+            "full_name": "PhysProof.PregeometryTarget.geometry_to_gravity_unconditional_strong",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+            "short": "state_to_measurement_closure_via_A2_A3_unconditional",
+            "full_name": "PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+            "short": "truncation_eigenvalue_upper_bound",
+            "full_name": "PhysProof.truncation_eigenvalue_upper_bound",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "bits_to_geometry_unconditional_strong",
+            "full_name": "PhysProof.PregeometryTarget.bits_to_geometry_unconditional_strong",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.RiemannHypothesis",
+            "short": "berryKeatingConjecture",
+            "full_name": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+            "short": "isTransport_endpoint",
+            "full_name": "PhysProof.UnitaryBundleLift.isTransport_endpoint",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+            "short": "state_to_measurement_closure_via_A2_A3",
+            "full_name": "PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.SpectralGapHierarchy",
+            "short": "spectral_gap_hierarchy_unconditional",
+            "full_name": "PhysProof.spectral_gap_hierarchy_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.Quantum.HydrogenForm",
+            "short": "coulomb_selfadjoint_realization_unconditional",
+            "full_name": "PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "universe_bit_count_bound_unconditional",
+            "full_name": "PhysProof.PregeometryTarget.universe_bit_count_bound_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.RiemannHypothesis",
+            "short": "berryKeatingConjecture_unconditional",
+            "full_name": "PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+            "short": "UAT_certified_unconditional_n1",
+            "full_name": "PhysProof.UAT_certified_unconditional_n1",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "spectrum_avoids_gap_unconditional",
+            "full_name": "PhysProof.spectrum_avoids_gap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "spectralGenerator_extends_borel_unconditional",
+            "full_name": "PhysProof.spectralGenerator_extends_borel_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+            "short": "timeOrderedProduct_causal_factorization_unconditional",
+            "full_name": "PhysProof.timeOrderedProduct_causal_factorization_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+            "short": "GaussianCharFunctionHolds.placeholder_unconditional",
+            "full_name": "PhysProof.GaussianCharFunctionHolds.placeholder_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "it_from_bit_bridgeB_unconditional",
+            "full_name": "PhysProof.it_from_bit_bridgeB_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+            "short": "thermodynamic_limit_preserves_gap",
+            "full_name": "PhysProof.Constructive.thermodynamic_limit_preserves_gap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+            "short": "thermodynamic_limit_preserves_OS",
+            "full_name": "PhysProof.Constructive.thermodynamic_limit_preserves_OS",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+            "short": "distribution_extension_exists",
+            "full_name": "PhysProof.distribution_extension_exists",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+            "short": "pvmRepresentsC_not_unique_of_dyadic_twin",
+            "full_name": "PhysProof.pvmRepresentsC_not_unique_of_dyadic_twin",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Awareness.FixedPoint",
+            "short": "physproof_alphabetizer_has_kleene_fixed_point",
+            "full_name": "PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Awareness.PhysProof",
+            "short": "physproof_isAware_unconditional",
+            "full_name": "PhysProof.Awareness.physproof_isAware_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "it_from_bit_bridgeB",
+            "full_name": "PhysProof.it_from_bit_bridgeB",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "short": "H1_cech_blocked_unconditional",
+            "full_name": "PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+            "short": "thermodynamic_limit_exists",
+            "full_name": "PhysProof.Constructive.thermodynamic_limit_exists",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+            "short": "wightman_to_haagKastler",
+            "full_name": "PhysProof.wightman_to_haagKastler",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "entanglement_is_geometry_unconditional",
+            "full_name": "PhysProof.HolographicEntropy.entanglement_is_geometry_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+            "short": "yang_mills_continuum_limit_unconditional",
+            "full_name": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.RiemannHypothesis",
+            "short": "riemannHypothesis_conditional",
+            "full_name": "PhysProof.RiemannHypothesis.riemannHypothesis_conditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "short": "H0_global_sections_unconditional",
+            "full_name": "PhysProof.Metatheory.SheafOfSorries.H0_global_sections_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+            "short": "truncation_eigenvalue_upper_bound_unconditional",
+            "full_name": "PhysProof.truncation_eigenvalue_upper_bound_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+            "short": "universal_approximation_certified",
+            "full_name": "PhysProof.universal_approximation_certified",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+            "short": "it_from_bit",
+            "full_name": "PhysProof.it_from_bit",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitUAT",
+            "short": "it_from_bit_uat_continuous",
+            "full_name": "PhysProof.it_from_bit_uat_continuous",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Awareness.Rich",
+            "short": "physproof_isAwareRich_to_declared",
+            "full_name": "PhysProof.Awareness.physproof_isAwareRich_to_declared",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.NeuralVerification",
+            "short": "universal_approximation_scalar_unconditional",
+            "full_name": "PhysProof.universal_approximation_scalar_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "spectralGapMatrix_continuous_unconditional",
+            "full_name": "PhysProof.spectralGapMatrix_continuous_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+            "short": "it_from_bit_not_LHV_unconditional",
+            "full_name": "PhysProof.it_from_bit_not_LHV_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "spectralGenerator_restriction_borel",
+            "full_name": "PhysProof.spectralGenerator_restriction_borel",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.SpectralGapUndecidability",
+            "short": "spectral_gap_halting_reduction",
+            "full_name": "PhysProof.spectral_gap_halting_reduction",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.SpectralGapHierarchy",
+            "short": "atoms_form_crystals_unconditional",
+            "full_name": "PhysProof.atoms_form_crystals_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "short": "H2_cech_cornucopia_unconditional",
+            "full_name": "PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "stones_theorem_forward_borel",
+            "full_name": "PhysProof.stones_theorem_forward_borel",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "gravity_to_matter_unconditional",
+            "full_name": "PhysProof.PregeometryTarget.gravity_to_matter_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "bits_to_geometry_unconditional",
+            "full_name": "PhysProof.PregeometryTarget.bits_to_geometry_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "spectralGapMatrix_n2_continuous_unconditional",
+            "full_name": "PhysProof.spectralGapMatrix_n2_continuous_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+            "short": "latticeGapSurvivesContinuumLimit",
+            "full_name": "PhysProof.latticeGapSurvivesContinuumLimit",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "spectralGapMatrix_n3_continuous_unconditional",
+            "full_name": "PhysProof.spectralGapMatrix_n3_continuous_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "stones_theorem",
+            "full_name": "PhysProof.stones_theorem",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.ItFromBitBridge",
+            "short": "spectrum_avoids_gapB",
+            "full_name": "PhysProof.spectrum_avoids_gapB",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+            "short": "KraftInequalityHolds.placeholder_unconditional",
+            "full_name": "PhysProof.KraftInequalityHolds.placeholder_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "pregeometry_thesis_unconditional_strong",
+            "full_name": "PhysProof.PregeometryTarget.pregeometry_thesis_unconditional_strong",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+            "short": "OSReconstructionWithMassGapProperty.exists_pos_gap",
+            "full_name": "PhysProof.OSReconstructionWithMassGapProperty.exists_pos_gap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+            "short": "stones_theorem_unconditional",
+            "full_name": "PhysProof.stones_theorem_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          },
+          {
+            "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+            "short": "neural_extends_bf_gap_detection_unconditional",
+            "full_name": "PhysProof.neural_extends_bf_gap_detection_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": true
+          }
+        ]
+      },
+      "project_axiom_bearing_group": {
+        "declarations_count": 45,
+        "modules_count": 16,
+        "export_bytes": 763552400,
+        "export_sha256": "9ba39155d0afb3a7f02d1e405fbf09a1faf2f0712fc03e73aad1051043c88d51",
+        "exported_transitive_declarations": 80382,
+        "paranoid_log": "META/gemini-rc2-integration-2026-10-31/axiom_44_paranoid.log",
+        "paranoid_log_sha256": "73edb3c5ccb8dab6db558176449860fdcb10640984f84ad3dbbde82337ab3b23",
+        "exit_code": 1,
+        "checkers": {
+          "Lean paranoid": "accepted",
+          "lean4lean": "accepted (80382 declarations)",
+          "nanoda": "declined (non-standard project axioms not in standard 3)",
+          "con-leche": "declined (non-standard project axioms not in standard 3)",
+          "con-ron": "declined (non-standard project axioms not in standard 3)",
+          "Lean default": "accepted"
+        },
+        "declarations": [
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "mass_gap_universality",
+            "full_name": "PhysProof.mass_gap_universality",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "gravity_to_matter",
+            "full_name": "PhysProof.PregeometryTarget.gravity_to_matter",
+            "axioms": [
+              "PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+            "short": "minkowski_recovers_poincare",
+            "full_name": "PhysProof.LCQFT.minkowski_recovers_poincare",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.LCQFT.CausallyConvexM.placeholder",
+              "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "geometry_to_gravity",
+            "full_name": "PhysProof.PregeometryTarget.geometry_to_gravity",
+            "axioms": [
+              "PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.MassGapFromLattice",
+            "short": "lattice_to_wightman_unconditional_strong",
+            "full_name": "PhysProof.lattice_to_wightman_unconditional_strong",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "entanglement_is_geometry",
+            "full_name": "PhysProof.HolographicEntropy.entanglement_is_geometry",
+            "axioms": [
+              "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "short": "yang_mills_existence_and_mass_gap",
+            "full_name": "PhysProof.yang_mills_existence_and_mass_gap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "pregeometry_thesis",
+            "full_name": "PhysProof.PregeometryTarget.pregeometry_thesis",
+            "axioms": [
+              "PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.MassGapFromOS",
+            "short": "os_reconstruction_with_mass_gap_unconditional",
+            "full_name": "PhysProof.os_reconstruction_with_mass_gap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "grand_unified_bootstrap_unconditional",
+            "full_name": "PhysProof.grand_unified_bootstrap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.constructive_yang_mills_existence_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "the_bootstrap",
+            "full_name": "PhysProof.PregeometryTarget.the_bootstrap",
+            "axioms": [
+              "PhysProof.PregeometryTarget.BootstrapHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+            "short": "freeScalarField_massGap_unconditional",
+            "full_name": "PhysProof.freeScalarField_massGap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+            "short": "relative_cauchy_evolution_unconditional",
+            "full_name": "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.LCQFT.CausallyConvexM.placeholder",
+              "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+            "short": "thermodynamic_limit_preserves_OS_unconditional",
+            "full_name": "PhysProof.Constructive.thermodynamic_limit_preserves_OS_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+              "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.MassGapFromLattice",
+            "short": "lattice_to_wightman_unconditional",
+            "full_name": "PhysProof.lattice_to_wightman_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "grand_unified_proof_su5",
+            "full_name": "PhysProof.grand_unified_proof_su5",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+            "short": "minkowski_recovers_poincare_unconditional",
+            "full_name": "PhysProof.LCQFT.minkowski_recovers_poincare_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.LCQFT.CausallyConvexM.placeholder",
+              "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+            "short": "OS_reconstruction_unconditional",
+            "full_name": "PhysProof.OS_reconstruction_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.SpectralGapUndecidability",
+            "short": "spectral_gap_halting_reduction_unconditional",
+            "full_name": "PhysProof.spectral_gap_halting_reduction_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.cubitt_perez_wolf_encoding",
+              "PhysProof.cubitt_perez_wolf_encoding_computable",
+              "PhysProof.cubitt_perez_wolf_encoding_halting",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+            "short": "cpt_implies_equal_masses_unconditional",
+            "full_name": "PhysProof.cpt_implies_equal_masses_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.wightman_forward_tube_analyticity_axiom",
+              "PhysProof.wightman_reconstruction_antiunitary_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+            "short": "transferMatrix_positive_unconditional",
+            "full_name": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "short": "yang_mills_existence_and_mass_gap_unconditional",
+            "full_name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.constructive_yang_mills_existence_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "casini_bekenstein_from_relative_entropy",
+            "full_name": "PhysProof.HolographicEntropy.casini_bekenstein_from_relative_entropy",
+            "axioms": [
+              "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+            "short": "cpt_theorem_unconditional",
+            "full_name": "PhysProof.cpt_theorem_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.wightman_forward_tube_analyticity_axiom",
+              "PhysProof.wightman_reconstruction_antiunitary_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+            "short": "clebschGordanDecomp_unconditional",
+            "full_name": "PhysProof.SU2Irreps.clebschGordanDecomp_unconditional",
+            "axioms": [
+              "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+            "short": "wightman_to_haagKastler_unconditional",
+            "full_name": "PhysProof.wightman_to_haagKastler_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.borchers_wightman_hk_gap_transfer",
+              "PhysProof.borchers_wightman_hk_net",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "bits_to_geometry",
+            "full_name": "PhysProof.PregeometryTarget.bits_to_geometry",
+            "axioms": [
+              "PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+            "short": "relative_cauchy_evolution",
+            "full_name": "PhysProof.LCQFT.relative_cauchy_evolution",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.LCQFT.CausallyConvexM.placeholder",
+              "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "grand_unified_proof_spin10_unconditional",
+            "full_name": "PhysProof.grand_unified_proof_spin10_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.constructive_yang_mills_existence_axiom",
+              "PhysProof.inclPS_Spin10",
+              "PhysProof.inclSU5_Spin10",
+              "Quot.sound",
+              "_private.PhysProof.Physics.GUT.Spin10Model.0.PhysProof.baez_huerta_commutative_axiom",
+              "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.PregeometryTarget",
+            "short": "universe_bit_count_bound",
+            "full_name": "PhysProof.PregeometryTarget.universe_bit_count_bound",
+            "axioms": [
+              "PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "mass_gap_universality_unconditional",
+            "full_name": "PhysProof.mass_gap_universality_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.constructive_yang_mills_existence_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "grand_unified_proof_spin10",
+            "full_name": "PhysProof.grand_unified_proof_spin10",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.inclPS_Spin10",
+              "PhysProof.inclSU5_Spin10",
+              "Quot.sound",
+              "_private.PhysProof.Physics.GUT.Spin10Model.0.PhysProof.baez_huerta_commutative_axiom",
+              "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+            "short": "thermodynamic_limit_exists_unconditional",
+            "full_name": "PhysProof.Constructive.thermodynamic_limit_exists_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+              "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.MassGapFromLattice",
+            "short": "lattice_to_wightman",
+            "full_name": "PhysProof.lattice_to_wightman",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+            "short": "haagKastler_is_lcqft_on_minkowski",
+            "full_name": "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.LCQFT.CausallyConvexM.placeholder",
+              "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "grand_unified_bootstrap",
+            "full_name": "PhysProof.grand_unified_bootstrap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound",
+              "PhysProof.BekensteinVerificationBoundHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+            "short": "OS_massGap_implies_Wightman_massGap_unconditional",
+            "full_name": "PhysProof.OS_massGap_implies_Wightman_massGap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+            "short": "hydrogen_hamiltonian_selfadjoint_unconditional",
+            "full_name": "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "short": "yang_mills_3d_mass_gap_unconditional",
+            "full_name": "PhysProof.yang_mills_3d_mass_gap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+            "short": "thermodynamic_limit_preserves_gap_unconditional",
+            "full_name": "PhysProof.Constructive.thermodynamic_limit_preserves_gap_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition",
+              "PhysProof.Constructive.mathlib_debt_limit_temperedness"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "bousso_covariant_entropy_bound",
+            "full_name": "PhysProof.HolographicEntropy.bousso_covariant_entropy_bound",
+            "axioms": [
+              "PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.MassGapFromOS",
+            "short": "os_reconstruction_with_mass_gap",
+            "full_name": "PhysProof.os_reconstruction_with_mass_gap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.HolographicEntropy",
+            "short": "holographic_principle",
+            "full_name": "PhysProof.HolographicEntropy.holographic_principle",
+            "axioms": [
+              "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GrandUnification",
+            "short": "grand_unified_proof_su5_unconditional",
+            "full_name": "PhysProof.grand_unified_proof_su5_unconditional",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "PhysProof.constructive_yang_mills_existence_axiom",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.YangMillsMassGap",
+            "short": "yang_mills_3d_mass_gap",
+            "full_name": "PhysProof.yang_mills_3d_mass_gap",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "PhysProof.compact_simple_classification",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          }
+        ]
+      },
+      "sorryAx_bearing_group": {
+        "declarations_count": 6,
+        "modules_count": 5,
+        "export_bytes": 198179955,
+        "export_sha256": "540c3920b47ebf36aaeb58396d4d519693af75b34043a240c8f9227fad16b7dc",
+        "paranoid_log": "META/gemini-rc2-integration-2026-10-31/sorry_7_paranoid.log",
+        "paranoid_log_sha256": "89593a07bab77e716364011a24b57089c417e7838890ee79c0e0610eb16d2fc7",
+        "exit_code": 1,
+        "checkers": {
+          "Lean paranoid": "accepted",
+          "lean4lean": "accepted",
+          "nanoda": "declined (sorryAx / non-standard axiom)",
+          "con-leche": "declined (skipped 6 declarations via sorryAx / non-standard axiom)",
+          "con-ron": "declined (skipped 6 declarations via sorryAx / non-standard axiom)",
+          "Lean default": "accepted"
+        },
+        "declarations": [
+          {
+            "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+            "short": "latticeGapSurvivesContinuumLimit_unconditional",
+            "full_name": "PhysProof.latticeGapSurvivesContinuumLimit_unconditional",
+            "axioms": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Targets.GridAreaLaw",
+            "short": "uniform_area_law_unconditional",
+            "full_name": "PhysProof.GridAreaLaw.uniform_area_law_unconditional",
+            "axioms": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Geometry.FiberBundle.Connection",
+            "short": "horizontalLift_exists_unconditional",
+            "full_name": "PhysProof.horizontalLift_exists_unconditional",
+            "axioms": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "short": "correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+            "full_name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional",
+            "axioms": [
+              "sorryAx",
+              "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+            "short": "haagKastler_is_lcqft_on_minkowski_unconditional",
+            "full_name": "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
+            "axioms": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound",
+              "PhysProof.LCQFT.CausallyConvexM.placeholder",
+              "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+            ],
+            "pure_kernel": false
+          },
+          {
+            "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+            "short": "correspondence_falsifier_specified_to_H1_unconditional",
+            "full_name": "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional",
+            "axioms": [
+              "sorryAx",
+              "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1"
+            ],
+            "pure_kernel": false
+          }
+        ]
+      }
+    }
+  },
+  "stale_claims_released": [
+    {
+      "task": "s983-val-cognition-vericoding",
+      "session_id": "983",
+      "landed_commit": "23fd9f8ff",
+      "merge_commit": "88443692e",
+      "status_note": "Landed on main in session 983 (44621ccfb / 88443692e); stale active claim released."
+    },
+    {
+      "task": "s983-val-cosmo-qg",
+      "session_id": "983",
+      "landed_commit": "3d8585609",
+      "merge_commit": "88443692e",
+      "status_note": "Landed on main in session 983 (44621ccfb / 88443692e); stale active claim released."
+    },
+    {
+      "task": "s983-val-qg-cm-qi",
+      "session_id": "983",
+      "landed_commit": "378e5df75",
+      "merge_commit": "88443692e",
+      "status_note": "Landed on main in session 983 (44621ccfb / 88443692e); stale active claim released."
+    },
+    {
+      "task": "s983-val-sm-hadron-bell",
+      "session_id": "983",
+      "landed_commit": "582f4980f",
+      "merge_commit": "88443692e",
+      "status_note": "Landed on main in session 983 (44621ccfb / 88443692e); stale active claim released."
+    },
+    {
+      "task": "s1011-val-cm-cosmo-w33",
+      "session_id": "1011",
+      "landed_commit": "9189e3a46",
+      "status_note": "Landed on main in session 1011 (9189e3a46) and worktree removed; stale active claim released."
+    },
+    {
+      "task": "s1011-val-gr-digital-w33",
+      "session_id": "1011",
+      "landed_commit": "9189e3a46",
+      "status_note": "Landed on main in session 1011 (9189e3a46) and worktree removed; stale active claim released."
+    }
+  ],
+  "version_docs_4_30_0_rc1_status": {
+    "action": "skipped_per_directive",
+    "reason": "Claude's publish thread already claimed docs/MATHLIB-BLOCKERS-REPORT.md and META/claude-project/PROJECT-INSTRUCTIONS.md in task claude-rc2-version-docs-2026-10-31 and submitted commit 748a0482368e4d812e940b153dc99f8c0ab3decd covering README.md, docs/GOTCHAS.md, docs/MATHLIB-BLOCKERS-REPORT.md, and META/claude-project/PROJECT-INSTRUCTIONS.md."
+  }
+}
