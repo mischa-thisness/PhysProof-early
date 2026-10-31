@@ -165,12 +165,22 @@ def kernelProjection : Operator →L[ℝ] kernel :=
   LinearMap.toContinuousLinearMap (kernel.linearProjOfIsCompl complement isCompl_kernel_complement)
 
 /-- The same projection as an ambient operator. -/
+-- RC2 DEFINITION-BODY RESPELLING (type unchanged; flagged for Mischa's review, 2026-10-30).
+-- 4.30 `Submodule.IsCompl.projection hpq` (implicit `{p q}`, 4.30
+-- Mathlib/LinearAlgebra/Projection.lean:144,150) became `Submodule.projection p q hpq` with `p q`
+-- explicit (RC2 Projection.lean:137); its deprecated alias (:795) keeps `p q` explicit, so the
+-- 4.30 text cannot elaborate. The value is the same map in both versions, checked by `rfl`
+-- against `p.subtype ∘ₗ (LinearMap.fst ℝ p q ∘ₗ ↑(prodEquivOfIsCompl p q h).symm)`
+-- (META/claude-e8-rc2-batch3-2026-10-30/sameness/).
 def projectKernel : Operator →L[ℝ] Operator :=
-  LinearMap.toContinuousLinearMap (Submodule.IsCompl.projection isCompl_kernel_complement)
+  LinearMap.toContinuousLinearMap (Submodule.projection kernel complement isCompl_kernel_complement)
 
 /-- Continuous projection to the chosen complement. -/
+-- RC2 DEFINITION-BODY RESPELLING (type unchanged; flagged for Mischa's review), as for
+-- `projectKernel`.
 def projectComplement : Operator →L[ℝ] Operator :=
-  LinearMap.toContinuousLinearMap (Submodule.IsCompl.projection isCompl_kernel_complement.symm)
+  LinearMap.toContinuousLinearMap
+    (Submodule.projection complement kernel isCompl_kernel_complement.symm)
 
 /-- This is a tautology of construction: both maps use the same chosen projection.
 The substantive estimates are `complement_defect_bound` and `complement_rigidity`. -/
@@ -195,11 +205,19 @@ theorem slice_strict_derivative : HasStrictFDerivAt slice
   have he : HasStrictFDerivAt (fun T => NormedSpace.exp (projectKernel T)) projectKernel 0 := by
     have h0 : HasStrictFDerivAt NormedSpace.exp (1 : Operator →L[ℝ] Operator)
         (projectKernel 0) := by simpa using (@hasStrictFDerivAt_exp_zero ℝ Operator _ _ _ _)
-    simpa using h0.comp 0 projectKernel.hasStrictFDerivAt
+    -- RC2: Lean core `simpa ... using e` now closes at reducible transparency
+    -- (Lean/Elab/Tactic/Simpa.lean:121,164-166; Init/Tactics.lean:814-816); 4.30 closed at the
+    -- ambient default. `1 ∘SL projectKernel` and `projectKernel` agree only by unfolding.
+    -- `using!` is RC2's opt-in for the 4.30 close (Init/Tactics.lean:816).
+    simpa using! h0.comp 0 projectKernel.hasStrictFDerivAt
   have hq : HasStrictFDerivAt (fun T => (1 : Operator) + projectComplement T)
       projectComplement 0 := by
     simpa using projectComplement.hasStrictFDerivAt.const_add (1 : Operator)
-  convert he.mul' hq using 1
+  -- RC2: Mathlib `convert` now runs `congr!` with `Convert.CheapConfig` (reducible
+  -- postTransparency, Mathlib/Tactic/Convert.lean:80-86,119-125), so the side goal
+  -- `slice = (fun T => ..) * ..` is no longer closed by `rfl`; `convert!` is RC2's opt-in for the
+  -- 4.30 default-transparency close (Convert.ExpensiveConfig, Convert.lean:104-109,182).
+  convert! he.mul' hq using 1
   apply ContinuousLinearMap.ext
   intro T
   simpa using (projection_sum T).symm.trans (add_comm _ _)
@@ -214,22 +232,26 @@ theorem zero_mem_sliceChart_source : (0 : Operator) ∈ sliceChart.source :=
   slice_strict_derivative.mem_toOpenPartialHomeomorph_source
 
 theorem one_mem_sliceChart_target : (1 : Operator) ∈ sliceChart.target := by
-  simpa using slice_strict_derivative.image_mem_toOpenPartialHomeomorph_target
+  -- RC2: reducible `simpa` close cannot unfold the def `sliceChart`; `using!` as above.
+  simpa using! slice_strict_derivative.image_mem_toOpenPartialHomeomorph_target
 
 /-- The ambient local inverse is a concrete choice from the earned inverse function theorem. -/
 def sliceInverse : Operator → Operator :=
   slice_strict_derivative.localInverse slice (ContinuousLinearEquiv.refl ℝ Operator) 0
 
 @[simp] theorem sliceInverse_one : sliceInverse 1 = 0 := by
-  simpa only [slice_zero] using slice_strict_derivative.localInverse_apply_image
+  -- RC2: reducible `simpa` close cannot unfold the def `sliceInverse`; `using!` as above.
+  simpa only [slice_zero] using! slice_strict_derivative.localInverse_apply_image
 
 theorem sliceInverse_strict_derivative : HasStrictFDerivAt sliceInverse
     (ContinuousLinearEquiv.refl ℝ Operator : Operator →L[ℝ] Operator) 1 := by
-  simpa only [slice_zero, ContinuousLinearEquiv.refl_symm] using
+  -- RC2: reducible `simpa` close cannot unfold the def `sliceInverse`; `using!` as above.
+  simpa only [slice_zero, ContinuousLinearEquiv.refl_symm] using!
     slice_strict_derivative.to_localInverse
 
 theorem slice_right_inverse : ∀ᶠ A in 𝓝 (1 : Operator), slice (sliceInverse A) = A := by
-  simpa only [slice_zero] using slice_strict_derivative.eventually_right_inverse
+  -- RC2: reducible `simpa` close cannot unfold the def `sliceInverse`; `using!` as above.
+  simpa only [slice_zero] using! slice_strict_derivative.eventually_right_inverse
 
 theorem slice_exponential_factor (T : Operator) :
     NormedSpace.exp (projectKernel T) = expOperator (kernelDerivation (kernelProjection T)) 1 := by

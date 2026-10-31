@@ -60,7 +60,12 @@ private theorem transported_derivative (D : Derivation) (x y : Space) (t : ℝ) 
     simpa only [expOperator, smul_neg, neg_smul, mul_neg] using
       hasDerivAt_exp_smul_const (-continuousOperator D) t
   have h := hn.clm_apply hb
-  convert h using 1
+  -- RC2: Mathlib `convert` now runs `congr!` with `Convert.CheapConfig`, whose postTransparency
+  -- is `.reducible` (Mathlib/Tactic/Convert.lean:80-86,119-125), so the
+  -- function goal `(fun s => .. ⁅a,b⁆) = fun s => .. (continuousBracket a b)` is no longer
+  -- closed by `rfl`. `convert!` is RC2's opt-in for the 4.30 default-transparency close
+  -- (Convert.ExpensiveConfig, Mathlib/Tactic/Convert.lean:104-109,182-183).
+  convert! h using 1
   change (0 : Space) = -(expOperator D (-t) (D ⁅expOperator D t x,expOperator D t y⁆)) +
     expOperator D (-t) (⁅expOperator D t x,D (expOperator D t y)⁆ +
       ⁅D (expOperator D t x),expOperator D t y⁆)
@@ -72,7 +77,9 @@ theorem expOperator_lie (D : Derivation) (t : ℝ) (x y : Space) :
   have h := is_const_of_deriv_eq_zero
     (fun s => (transported_derivative D x y s).differentiableAt)
     (fun s => (transported_derivative D x y s).deriv) t 0
-  simp only [neg_zero, expOperator_zero, ContinuousLinearMap.one_apply] at h
+  -- RC2: `ContinuousLinearMap.one_apply` is a deprecated alias of `_root_.one_apply_eq_self`
+  -- (Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean:406).
+  simp only [neg_zero, expOperator_zero, one_apply_eq_self] at h
   have he := congrArg (expOperator D t) h
   have hi := DFunLike.congr_fun (expOperator_inverse D t)
     ⁅expOperator D t x,expOperator D t y⁆
@@ -124,7 +131,12 @@ theorem expAut_mem_identityComponent (D : Derivation) (t : ℝ) :
     rw [PreconnectedSpace.connectedComponent_eq_univ]
     trivial
   have h := (continuous_expAut D).mapsTo_connectedComponent 0 ht
-  simpa only [expAut_zero] using h
+  -- RC2: Lean core `simpa ... using e` now closes against the goal at reducible transparency
+  -- (Lean/Elab/Tactic/Simpa.lean:119-121,164-166), where 4.30 used the ambient default;
+  -- `x ∈ connectedComponent 1` and `x ∈ Subgroup.connectedComponentOfOne Aut` agree only after
+  -- unfolding the subgroup's carrier. `using!` is RC2's documented opt-in for the 4.30
+  -- default-transparency close (Init/Tactics.lean:816).
+  simpa only [expAut_zero] using! h
 
 /-- The actual operator derivative at zero recovers the original derivation. -/
 theorem expOperator_derivative_zero (D : Derivation) :
@@ -148,7 +160,8 @@ theorem nonidentity_motion_control :
   have hd := hasDerivAt_expOperator_apply (innerEquiv skewVector) cartanVector 0
   rw [he] at hd
   have hz := hd.unique (hasDerivAt_const (0 : ℝ) cartanVector)
-  simp only [expOperator_zero, ContinuousLinearMap.one_apply, innerEquiv_apply] at hz
+  -- RC2: deprecated alias `ContinuousLinearMap.one_apply` replaced by its target (as above).
+  simp only [expOperator_zero, one_apply_eq_self, innerEquiv_apply] at hz
   exact bracket_control hz
 
 /-- The earned automorphism property also supplies exact Killing-norm preservation. -/
