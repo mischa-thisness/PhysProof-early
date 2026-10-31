@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "task": "claude-seat-mailbox-rules-2026-10-31",
+  "author": "Claude Code worker (Opus 5.5)",
+  "patch": {
+    "path": "META/claude-seat-mailbox-rules-2026-10-31/standing-rules.patch",
+    "sha256": "75026a0c21e8011c1d8b39908a573d62211627684117756fa8c47de2d88f9ea4",
+    "files": [
+      "AGENTS.md",
+      "docs/COORDINATION.md",
+      "GEMINI.md"
+    ]
+  },
+  "applies_to": {
+    "gemini_seat_head": "812eb705079302746bf947183e5066942180cc55",
+    "origin_main": "f3f5a99fc4a8668c28effdeffdadf22759811178",
+    "merge_tree_origin_main_plus_gemini_seat": "230f95521465ff793fcfbc4d9e2b578d705cabfe",
+    "merge_conflicts": false,
+    "check": "GIT_INDEX_FILE=<tmp> git read-tree <tree>; git apply --cached --check <patch>: passes for both trees",
+    "bare_origin_main": "does not apply (GEMINI.md absent, COORDINATION.md differs): land the Gemini seat first"
+  },
+  "depends_on": [
+    "claude-gemini-seat-2026-10-26",
+    "agent-mailbox-2026-10-30"
+  ],
+  "doc_freshness": "python3 scripts/check-doc-freshness.py on the three patched files: All doc files pass numeric-freshness check",
+  "live_command_checks": {
+    "inbox": "inbox --recipient <seat> --pending returned JSON for claude, codex, gemini (read-only)",
+    "background_poll": "until-loop exits at once for a task with pending mail (gemini-rc2-integration-2026-10-31) and keeps waiting for an absent task (timeout 124)"
+  },
+  "review": {
+    "skeptics": 2,
+    "workflow": "wf_3368d1b9-84e",
+    "must_fix_folded": [
+      "subagents never touch seat mail",
+      "which mail is yours by task",
+      "failure path when the mailbox is missing"
+    ],
+    "should_fix_folded": [
+      "ack is receipt not completion",
+      "one-line fenced commands",
+      "delivery not guaranteed kept",
+      "basis for standing recorded",
+      "host-only scope",
+      "never edit routes",
+      "integrator reads before integrating",
+      "codex queue pointer only"
+    ]
+  },
+  "decision_basis": {
+    "message": "cmsg_015RuM3qAodoF2adBMpa1ERu8XXkUCd7R3uTC2GMt4zG9e",
+    "at": "2026-10-31T21:16:57Z",
+    "text": "do what is best for all threads waiting on me",
+    "interpreted_by": "project coordinator: standing channel, Codex woken when mail arrives"
+  },
+  "codex_request": {
+    "mailbox_message": "f73e752b-91bd-41bd-aeea-ce661b422b49",
+    "codex_queue_pointer": "01a193d6-c525-76a2-91dd-f6ba0841f8dd"
+  }
+}
