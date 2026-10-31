@@ -74,8 +74,9 @@ cos-lower-bound `P(t) ≥ cos²(ΔE·t)` for `ΔE·t ≤ π/2` is
 `arccos_survivalProbability_le` (a fencing argument), not the `arcsin`
 integration this section once anticipated. All are sorry-free (the Robertson
 root is the sorry-free `uncertainty_principle`). The energy-*mean*
-Margolus–Levitin form remains the asserted axiom
-`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`). This module
+Margolus–Levitin form is, since 2026-10-22, the theorem
+`margolus_levitin_action_lower_bound_axiom` (`MathLibDebt.lean`; historical name
+retained, proved from the spectral construction). This module
 remains the witness-depth upgrade of the *constant*, mirroring `BCSGapRatio`.
 
 ## References
