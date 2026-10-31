@@ -98,8 +98,10 @@ breaks: The list is a static name-registry read by #print axioms, not a board wh
 
   ## Separate: FockSpace `instCompleteSpace` is NOT a Mathlib debt (session 251)
 
-  The 2 open sorrys at `FockSpace.lean:1418,2108` (`BosonNParticleSpace.instCompleteSpace`
-  and `FermionNParticleSpace.instCompleteSpace`) are NOT resolved by items 1-2 above.
+  (Historical, session 251.) The 2 sorrys then at `FockSpace.lean:1418,2108`
+  (`BosonNParticleSpace.instCompleteSpace` and `FermionNParticleSpace.instCompleteSpace`,
+  at that time `CompleteSpace` instances on the algebraic powers themselves) were NOT
+  resolved by items 1-2 above.
   Session 251 re-probe (agent 4): algebraic `Sym[ℂ]^n h` / `⋀[ℂ]^n h` are NOT complete
   as metric spaces when `h` is infinite-dimensional (the actual use case is
   `L²(ℝ³, dΩ_m)` in `ScalarField.lean:622-623`). Adding IPS instances to Mathlib
@@ -120,11 +122,20 @@ breaks: The list is a static name-registry read by #print axioms, not a board wh
 
   Both have real `CompleteSpace` + `NormedAddCommGroup` + `InnerProductSpace ℂ`
   instances (zero sorrys, zero axioms) via Mathlib's `UniformSpace.Completion`
-  machinery. The two FockSpace sorrys remain open because they depend
-  structurally on the algebraic `Sym[ℂ]^n h` / `↥(⋀[ℂ]^n h)` used by the
-  current `BosonNParticleSpace` / `FermionNParticleSpace` definitions;
-  closing them requires the downstream refactor to start consuming the
-  Hilbert-completion types.
+  machinery.
+
+  Sessions 328-329 carried out that refactor. Session 328 renamed the algebraic
+  sectors `BosonNParticleSpaceAlg` / `FermionNParticleSpaceAlg` and defined
+  `BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg h n)` and
+  `FermionNParticleSpace h n := HilbertExteriorPower (FermionNParticleSpaceAlg h n)`
+  (FockSpace.lean). Their `CompleteSpace` instances are `inferInstanceAs` of the
+  completion instances above and depend only on `propext`, `Classical.choice` and
+  `Quot.sound`. The two sorry'd instances on the algebraic powers, renamed
+  `BosonNParticleSpaceAlg.instCompleteSpace` / `FermionNParticleSpaceAlg.instCompleteSpace`
+  in session 328, were deleted in session 329 without being proved; FockSpace.lean
+  records them as false statements. The names `BosonNParticleSpace.instCompleteSpace` /
+  `FermionNParticleSpace.instCompleteSpace` now denote instances on the completion
+  types, which is a different statement from the session-251 one.
 -/
 
 /- NARRATIVE
@@ -602,10 +613,13 @@ def mathlibDebtItems : List String :=
     --   `def` capturing the dimension-counting shadow:
     --   `∑ k ∈ clebschGordanRange j1 j2, spinDim k = spinDim j1 * spinDim j2`.
     --   Theorem `clebschGordanDecomp` proved sorry-free via case-split + Gauss
-    --   summation. Rich type-level isomorphism content kept opaque
-    --   (`ClebschGordanEquivariantIso`) with sorry'd `_unconditional` companion;
-    --   discharge requires SU(2)-rep infrastructure (Wigner D-matrices, Hall
-    --   *Lie Groups* Thm 4.18, ~500-1000 LOC).
+    --   summation. The type-level isomorphism is not formalized:
+    --   `ClebschGordanEquivariantIso` is a bare opaque `Type`. Its
+    --   `_unconditional` companion (sorry'd at this retirement) is
+    --   axiom-discharged since s394 against
+    --   `clebschGordan_equivariant_iso_inhabited_axiom` (entry below).
+    --   Retiring that axiom requires SU(2)-rep infrastructure (Wigner
+    --   D-matrices, Hall *Lie Groups* Thm 4.18, ~500-1000 LOC).
     "LieAlgValued1FormIsSmooth.placeholder",
     "LieAlgValued2FormIsSmooth.placeholder",
     "LieGroupRepIsSmooth.placeholder",
@@ -652,24 +666,34 @@ def mathlibDebtItems : List String :=
     --   iter 5, Kraft iter 16, ClebschGordan iter 17). Concrete `def`
     --   mirrors Mathlib's `IsGaussian.charFun_eq` formula
     --   `exp(⟪t, m⟫ * I − Var/2)`. Tier-1 Dirac case proved sorry-free
-    --   via Mathlib's `charFun_dirac`. Tier-2 `_unconditional` companion
-    --   sorry'd, keyed to upstream Hilbert-space Gaussian measure theory
-    --   (Bogachev *Gaussian Measures* 1998 Thm 2.2.4).
+    --   via Mathlib's `charFun_dirac`. The Tier-2 `_unconditional` companion
+    --   has been stated for `[FiniteDimensional ℝ H]` since this retirement.
+    --   It was sorry'd at retirement, keyed to upstream Hilbert-space
+    --   Gaussian measure theory (Bogachev *Gaussian Measures* 1998
+    --   Thm 2.2.4), and has been proved since s347 iter 4 by pulling back
+    --   Mathlib's `multivariateGaussian` along an orthonormal basis.
     -- KraftInequalityHolds.placeholder retired session 346 iter 16:
     --   the opaque + axiom pair was vacuously closeable (the antipattern
     --   that iter 5 retired for TruncationEigenvalueUpperBoundHolds).
     --   Replaced with a concrete `def` capturing the Kraft tsum bound,
     --   plus Tier-1 honest theorems for empty-programs and
-    --   summable-le-one cases, plus a sorry'd `_unconditional` companion
-    --   keyed to Mathlib's `kraft_mcmillan_inequality` (which exists in
+    --   summable-le-one cases, plus an `_unconditional` companion keyed to
+    --   Mathlib's `kraft_mcmillan_inequality` (which exists in
     --   `Mathlib.InformationTheory.Coding.KraftMcMillan` but requires
     --   `Finset (List α) + UniquelyDecodable`, while PhysProof has
-    --   `Set ℕ + (ℕ → ℕ)` — the bridge is the named retirement step).
+    --   `Set ℕ + (ℕ → ℕ)`). The companion was sorry'd at retirement. Since
+    --   s394 it is sorry-free, with the bridge taken as the hypothesis
+    --   `h_codeword_bridge`: a length-preserving bijection `programs ≃ S` onto
+    --   a uniquely decodable binary `S : Finset (List α)`. It therefore
+    --   applies only to finite program sets.
     -- TruncationEigenvalueUpperBoundHolds.placeholder retired session 344:
     --   the opaque + axiom pair was vacuously closeable; replaced with a
     --   concrete `def` (trivial direction of Courant-Fischer) and a
-    --   genuine proof in FiniteDimSpectral.lean. Hard direction lives as
-    --   `truncation_eigenvalue_upper_bound_unconditional` (sorry'd).
+    --   genuine proof in FiniteDimSpectral.lean. The hard direction,
+    --   `truncation_eigenvalue_upper_bound_unconditional`, was sorry'd at
+    --   retirement. Its statement was corrected in s394 (the inf-sup is an
+    --   eigenvalue), it was axiom-discharged in s396, and since s476 it is
+    --   proved via `courant_fischer_min_max` (see the RETIRED s476 note below).
     "clebschGordan_equivariant_iso_inhabited_axiom",
       -- Session 394 addition. Hall, *Lie Groups, Lie Algebras, and
       -- Representations* Thm 4.18; Wigner 3j-symbol explicit construction.

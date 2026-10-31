@@ -40,14 +40,15 @@ The transfer matrix acts on the Hilbert space of states on a single spatial
 time-slice: L^2(G^{spatial links}, product Haar measure). It decomposes into
 a "kinetic" part (from temporal plaquettes, involving the Laplacian on G) and
 a "potential" part (from spatial plaquettes, a multiplication operator).
-The positivity T = A^dagger A (where A = exp(-a V/2) exp(-a K/2)) is
+The positivity T = A^dagger A (where A = exp(-a K/2) exp(-a V/2)) is
 essential for the OS reconstruction to work.
 
 ## Main definitions
 
 * `SpatialLatticeHilbert` -- L^2(G^{spatial links}) on a spatial slice
 * `transferMatrix` -- the transfer matrix T as a Bochner integral operator
-* `transferMatrix_positive` -- T is a positive operator
+* `transferMatrix_positive` -- conditional form: returns a supplied bare
+  function `A` with T = A ∘ A (not OS positivity)
 * `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral
 -/
 
@@ -327,9 +328,18 @@ theorem transferMatrix_kernel_mul (β : ℝ)
   rw [← Real.exp_add]
   ring_nf
 
-/-- The transfer matrix is a positive operator in the OS (Osterwalder-Schrader) sense.
+/-- **Transfer-matrix square-root factorization -- conditional form
+    (specification, not proof).**
 
-    The correct statement is: T = A† A for some bounded operator A on
+    The map `A` and `h_factor` are hypotheses, and the proof returns them
+    (`⟨A, h_factor⟩`). The conclusion is a bare-function existential: `A`
+    need not be linear, bounded, positive or self-adjoint, so this is not OS
+    positivity and does not say `T = A† A`. It holds for every input (s919
+    scope note on `transferMatrix_positive_unconditional`).
+
+    Intended content (not formalized): the transfer matrix is a positive
+    operator in the OS (Osterwalder-Schrader) sense, i.e.
+    T = A† A for some bounded operator A on
     SpatialLatticeHilbert, where A† denotes the Hilbert space adjoint with
     respect to the L²(G^{spatial links}, Haar) inner product.
 
@@ -339,15 +349,13 @@ theorem transferMatrix_kernel_mul (β : ℝ)
     (multiplication by the spatial Wilson action) and K is the kinetic operator
     (Laplacian on G, or equivalently the quadratic Casimir of G).
 
-    Setting A = exp(-a K/2) exp(-a V/2) gives T = A† A = A A since
+    Setting A = exp(-a K/2) exp(-a V/2) gives T = A† A since
     both V and K are self-adjoint (V is real multiplication, K is self-adjoint
     on L²(G) via the Peter-Weyl theorem).
 
-    NOTE: The current statement ∃ A, T ψ = A(A ψ) says T = A² (A squared),
-    which holds only if A is itself self-adjoint and T = A². The correct
-    statement for general positivity is T = A† A, which requires the inner
-    product structure of L²(G^N, Haar). This is left as a sorry pending
-    the formalization of the L² Hilbert space structure.
+    NOTE: the statement says T = A ∘ A for a bare function A. Positivity
+    T = A† A needs the inner product of L²(G^N, Haar), which this statement
+    does not use.
 
     Reference: Osterwalder & Seiler, Ann. Physics 110 (1978);
     Kogut, Rev. Mod. Phys. 51 (1979), Section IV.B -/
@@ -355,10 +363,11 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (_hβ : 0 < β)
     (μ : MeasureTheory.Measure G)
     (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) →
                       (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
-    /- Conditional form (session 209): axiomatize the Mercer/spectral-theorem
-       output — the positive square root A = T^{1/2} of the transfer matrix.
-       Steps 5-10 of the full proof (L² structure + compactness + spectral
-       theorem + square root) are Mathlib gaps. -/
+    /- Conditional form (session 209): `A` is any bare function with
+       T = A ∘ A. The intended input is the Mercer/spectral-theorem output,
+       the positive square root A = T^{1/2}, which this binder does not
+       require. Steps 5-10 of the full proof (L² structure + compactness +
+       spectral theorem + square root) are Mathlib gaps. -/
     (A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G)
     (h_factor : ∀ (ψ : SpatialLatticeHilbert d L G),
       transferMatrix G d L β μ temporalAction ψ = A (A ψ)) :
@@ -366,7 +375,7 @@ theorem transferMatrix_positive (L : ℕ) (β : ℝ) (_hβ : 0 < β)
       ∀ (ψ : SpatialLatticeHilbert d L G),
         transferMatrix G d L β μ temporalAction ψ = A (A ψ) :=
   ⟨A, h_factor⟩
-  -- SORRY STATUS: OS factorization of transfer matrix
+  -- SORRY STATUS: none; conditional form (A and h_factor are hypotheses).
   -- DIFFICULTY: Hard (rated medium in sorry-db but should be hard)
   -- STRATEGY: Prove T is compact self-adjoint on L²(G^N, Haar), apply spectral theorem
   --   to get T = Σ λ_n |e_n⟩⟨e_n|, then define A = Σ √λ_n |e_n⟩⟨e_n| so A² = T.

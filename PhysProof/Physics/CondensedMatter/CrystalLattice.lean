@@ -62,10 +62,10 @@ Crystal lattices are the physical context for
 [band gaps](https://en.wikipedia.org/wiki/Band_gap), which are the
 condensed-matter analogue of the
 [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/).
-Both are spectral gaps of Hamiltonians -- `HasMassGap` applied to different
-operators. The lattice structure defined here feeds into `TightBinding.lean`
-and `BlochTheory.lean`, which establish band gaps as instances of the
-same `HasMassGap` predicate used for Yang-Mills.
+Both are spectral gaps of Hamiltonians. `BlochTheory.lean` parameterizes its
+`BlochWave` and `BandStructure` types by a `BravaisLattice`; band gaps are
+stated as instances of the `HasMassGap` predicate used for Yang-Mills in
+`BandGap.lean`, not here.
 -/
 
 /- PLAIN
@@ -119,11 +119,11 @@ reciprocal lattice — the set of momenta k closer to the origin than to any non
 reciprocal lattice vector G. This formalization captures the mathematical machinery that
 governs real-world X-ray diffraction (the von Laue condition), electron band structure
 (Bloch's theorem restricts crystal momentum to the Brillouin zone), and the 14 Bravais
-lattice types that classify all three-dimensional crystals. Crucially for PhysProof's
-architecture, the PeriodicPotential structure feeds directly into TightBinding and
-BlochTheory, where band gaps are shown to be instances of the same HasMassGap predicate
-used for Yang-Mills — making the condensed-matter spectral gap a concrete, physically
-validated case of the abstract mass gap concept. All three declarations that previously
+lattice types that classify all three-dimensional crystals. BlochTheory parameterizes
+its BlochWave and BandStructure types by a BravaisLattice; PeriodicPotential,
+reciprocalLatticeVec and BrillouinZone have no consumers outside this file. Band gaps are
+stated as instances of the HasMassGap predicate used for Yang-Mills in BandGap.lean, not
+here. All three declarations that previously
 carried sorry's — position, reciprocalBasis, and BrillouinZone — are fully proved and
 protected by assert_no_sorry regression guards. The honest gap opened by the s647 audit —
 reciprocalBasis_dual, the duality spec b_i·a_j = 2π δ_ij that the reciprocal-basis
@@ -263,12 +263,13 @@ noncomputable def BravaisLattice.reciprocalBasis {d : ℕ}
   let B := (2 * Real.pi) • A⁻¹ᵀ
   fun i => (EuclideanSpace.equiv (Fin d) ℝ).symm (fun j => B i j)
 
-/-- **Duality spec for the reciprocal basis (open target):**
-`⟪b_i, a_j⟫ = 2π δ_{ij}` — the defining property a reciprocal basis must
-satisfy (Ashcroft & Mermin, Solid State Physics, Ch. 5, eq. 5.4).
-Consumers of `reciprocalBasis` (`BrillouinZone`, `BlochTheory`) rely on
-this relation; until it is proved, the construction is unverified and
-this typed sorry tracks the gap. -/
+/-- **Duality of the reciprocal basis (proved s649):**
+`⟪b_i, a_j⟫ = 2π δ_{ij}` for every `BravaisLattice` — the defining property
+a reciprocal basis must satisfy (Ashcroft & Mermin, Solid State Physics,
+Ch. 5, eq. 5.4). The proof uses the structure's `linearIndependent` field to
+show `basisMatrix` is invertible, so the `A⁻¹` in `reciprocalBasis` is a true
+inverse rather than Mathlib's junk value. `reciprocalLatticeVec`, and through
+it `BrillouinZone`, are defined from `reciprocalBasis`. -/
 theorem BravaisLattice.reciprocalBasis_dual {d : ℕ} (L : BravaisLattice d)
     (i j : Fin d) :
     @inner ℝ _ _ (L.reciprocalBasis i) (L.basis j) =
