@@ -1,0 +1,753 @@
+{
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/busy-margulis-100399",
+ "base": "b8939d0e90247e1d63c2680bda0bcfbd3f516402",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate": {
+   "source_sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+   "base_sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+   "declarations": {
+    "ported": 4,
+    "rc2_original": 4,
+    "v430": 4
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 5,
+   "assert_pure_kernel": {
+    "base": 2,
+    "ported": 2,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8SimpleBase": {
+   "source_sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+   "base_sha256": "3b7d5a82bb83cbacc6f62ffb509c8c333966f0d5a8fda6984a46905ac5ee8fde",
+   "declarations": {
+    "ported": 19,
+    "rc2_original": 19,
+    "v430": 19
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 17,
+   "assert_pure_kernel": {
+    "base": 13,
+    "ported": 13,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra": {
+   "source_sha256": "175ab1df4cc8a179be134e038eb3e1d6ed5dfad3322ee50d54a5fbf2738e3f97",
+   "base_sha256": "49cbe1b7841e2e1372d324f520f41ddfeb622a03329013aed00a2bb4f84cbe70",
+   "declarations": {
+    "ported": 35,
+    "rc2_original": 30,
+    "v430": 35
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.adjoint_lie",
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie",
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.traceCore",
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.full_matrix_negative_control"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.traceCore"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.traceCore",
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.full_matrix_negative_control"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 27,
+   "assert_pure_kernel": {
+    "base": 25,
+    "ported": 25,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.adjoint_lie": [],
+    "PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie": []
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckConstruction": {
+   "source_sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5",
+   "base_sha256": "90538e9e47faac138688fede75bd5fd2799b5002eb1cff4a6c708b31f27dc9ca",
+   "declarations": {
+    "ported": 25,
+    "rc2_original": 17,
+    "v430": 23
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckConstruction.generators",
+    "PhysProof.E8GeckConstruction.matrixAlgebra",
+    "PhysProof.E8GeckConstruction.actual_cartan_matrix",
+    "PhysProof.E8GeckConstruction.cartan_dimension",
+    "PhysProof.E8GeckConstruction.defining_action_faithful",
+    "PhysProof.E8GeckConstruction.defining_action_irreducible"
+   ],
+   "approved_statement_changes": {
+    "PhysProof.E8GeckConstruction.generators": "type LieAlgebra.Basis base.support ℝ Algebra -> LieAlgebra.Basis base.support Cartan (Cartan subalgebra is now a Basis parameter); same body RootPairing.GeckConstruction.basis base",
+    "PhysProof.E8GeckConstruction.Cartan": "abbrev generators.cartan -> abbrev Cartan : LieSubalgebra ℝ Algebra := RootPairing.GeckConstruction.cartanSubalgebra' base (rfl-equal in 4.30), declared before generators",
+    "PhysProof.E8GeckConstruction.cartan_isCartanSubalgebra": "new instance := generators.isCartanSubalgebra (4.30 had a global Mathlib instance on b.cartan)",
+    "PhysProof.E8GeckConstruction.cartan_isLieAbelian": "new instance := generators.isLieAbelian_cartan (4.30 had a global Mathlib instance on b.cartan)"
+   },
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckConstruction.generators",
+    "PhysProof.E8GeckConstruction.matrixAlgebra"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckConstruction.generators",
+    "PhysProof.E8GeckConstruction.matrixAlgebra",
+    "PhysProof.E8GeckConstruction.actual_cartan_matrix",
+    "PhysProof.E8GeckConstruction.cartan_dimension",
+    "PhysProof.E8GeckConstruction.defining_action_faithful",
+    "PhysProof.E8GeckConstruction.defining_action_irreducible"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [
+    "PhysProof.E8GeckConstruction.cartan_isCartanSubalgebra",
+    "PhysProof.E8GeckConstruction.cartan_isLieAbelian"
+   ],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.E8GeckConstruction.generators"
+   ],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": false,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 25,
+   "assert_pure_kernel": {
+    "base": 15,
+    "ported": 15,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckContravariantForm": {
+   "source_sha256": "22a010d50fc9b77c0667c159cb5fc409db3f2672a0574ec8e803cc22f3c107df",
+   "base_sha256": "34c0b10fb54cb01e73f09ad1d15cb0e4c2c902b2c8bc3ff7106cbb17ff45b844",
+   "declarations": {
+    "ported": 54,
+    "rc2_original": 53,
+    "v430": 54
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckContravariantForm.adjoint_lie",
+    "PhysProof.E8GeckContravariantForm.adjoint_mem"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckContravariantForm.adjoint_mem"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 49,
+   "assert_pure_kernel": {
+    "base": 22,
+    "ported": 22,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.E8GeckContravariantForm.adjoint_lie": [
+     "NonUnitalNonAssocSemiring.toAddCommMonoid",
+     "NonUnitalSemiring.toNonUnitalNonAssocSemiring",
+     "Semiring.toAddCommMonoid",
+     "Semiring.toNonUnitalSemiring"
+    ]
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckRealStructure": {
+   "source_sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+   "base_sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+   "declarations": {
+    "ported": 33,
+    "rc2_original": 9,
+    "v430": 33
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckRealStructure.involution",
+    "PhysProof.E8GeckRealStructure.skewAlgebra",
+    "PhysProof.E8GeckRealStructure.symmetricSpace",
+    "PhysProof.E8GeckRealStructure.dagger_e",
+    "PhysProof.E8GeckRealStructure.dagger_f",
+    "PhysProof.E8GeckRealStructure.dagger_h",
+    "PhysProof.E8GeckRealStructure.center_eq_bot",
+    "PhysProof.E8GeckRealStructure.dagger_zero"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckRealStructure.involution",
+    "PhysProof.E8GeckRealStructure.skewAlgebra",
+    "PhysProof.E8GeckRealStructure.symmetricSpace"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckRealStructure.involution",
+    "PhysProof.E8GeckRealStructure.skewAlgebra",
+    "PhysProof.E8GeckRealStructure.symmetricSpace",
+    "PhysProof.E8GeckRealStructure.dagger_e",
+    "PhysProof.E8GeckRealStructure.dagger_f",
+    "PhysProof.E8GeckRealStructure.dagger_h",
+    "PhysProof.E8GeckRealStructure.center_eq_bot",
+    "PhysProof.E8GeckRealStructure.dagger_zero"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 30,
+   "assert_pure_kernel": {
+    "base": 29,
+    "ported": 29,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckKillingForm": {
+   "source_sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+   "base_sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+   "declarations": {
+    "ported": 15,
+    "rc2_original": 6,
+    "v430": 15
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckKillingForm.generator_signs",
+    "PhysProof.E8GeckKillingForm.isKilling",
+    "PhysProof.E8GeckKillingForm.isSemisimple",
+    "PhysProof.E8GeckKillingForm.untwisted_negative_control",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckKillingForm.0.PhysProof.E8GeckKillingForm.adjoint_stable"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckKillingForm.generator_signs",
+    "PhysProof.E8GeckKillingForm.isKilling",
+    "PhysProof.E8GeckKillingForm.isSemisimple",
+    "PhysProof.E8GeckKillingForm.untwisted_negative_control",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckKillingForm.0.PhysProof.E8GeckKillingForm.adjoint_stable"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 17,
+   "assert_pure_kernel": {
+    "base": 12,
+    "ported": 12,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactDual": {
+   "source_sha256": "797087b44b6f73c3871a10313152bfcaab78886c9e684c973e7a467e067898bb",
+   "base_sha256": "3277d4ea7fec469cf6958f572aa35b403702c659a26afb61aaf7a819983989a2",
+   "declarations": {
+    "ported": 39,
+    "rc2_original": 22,
+    "v430": 39
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactDual.compactAlgebra",
+    "PhysProof.E8GeckCompactDual.compactCartanGenerator",
+    "PhysProof.E8GeckCompactDual.compactSkewGenerator",
+    "PhysProof.E8GeckCompactDual.realEquivalence",
+    "PhysProof.E8GeckCompactDual.realMap",
+    "PhysProof.E8GeckCompactDual.block_zero",
+    "PhysProof.E8GeckCompactDual.compactCartanGenerator_ne_zero",
+    "PhysProof.E8GeckCompactDual.compact_adjoint",
+    "PhysProof.E8GeckCompactDual.compact_center_eq_bot",
+    "PhysProof.E8GeckCompactDual.compact_generator_negative",
+    "PhysProof.E8GeckCompactDual.compact_isKilling",
+    "PhysProof.E8GeckCompactDual.compact_isSemisimple",
+    "PhysProof.E8GeckCompactDual.compact_nonzero_bracket",
+    "PhysProof.E8GeckCompactDual.killing_nonpositive",
+    "PhysProof.E8GeckCompactDual.opposite_sign_control",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactDual.0.PhysProof.E8GeckCompactDual.compact_adjoint_stable"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactDual.compactAlgebra",
+    "PhysProof.E8GeckCompactDual.compactCartanGenerator",
+    "PhysProof.E8GeckCompactDual.compactSkewGenerator",
+    "PhysProof.E8GeckCompactDual.realEquivalence",
+    "PhysProof.E8GeckCompactDual.realMap"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckCompactDual.compactAlgebra",
+    "PhysProof.E8GeckCompactDual.compactCartanGenerator",
+    "PhysProof.E8GeckCompactDual.compactSkewGenerator",
+    "PhysProof.E8GeckCompactDual.realEquivalence",
+    "PhysProof.E8GeckCompactDual.realMap",
+    "PhysProof.E8GeckCompactDual.block_zero",
+    "PhysProof.E8GeckCompactDual.compactCartanGenerator_ne_zero",
+    "PhysProof.E8GeckCompactDual.compact_adjoint",
+    "PhysProof.E8GeckCompactDual.compact_center_eq_bot",
+    "PhysProof.E8GeckCompactDual.compact_generator_negative",
+    "PhysProof.E8GeckCompactDual.compact_isKilling",
+    "PhysProof.E8GeckCompactDual.compact_isSemisimple",
+    "PhysProof.E8GeckCompactDual.compact_nonzero_bracket",
+    "PhysProof.E8GeckCompactDual.killing_nonpositive",
+    "PhysProof.E8GeckCompactDual.opposite_sign_control",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactDual.0.PhysProof.E8GeckCompactDual.compact_adjoint_stable"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 38,
+   "assert_pure_kernel": {
+    "base": 33,
+    "ported": 33,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckRootIdentification": {
+   "source_sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+   "base_sha256": "c18f96010979f1a545925f7add40c18d6134b3f6561a82fde59c57d54a7e64f0",
+   "declarations": {
+    "ported": 21,
+    "rc2_original": 14,
+    "v430": 21
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckRootIdentification.rootCharacter",
+    "PhysProof.E8GeckRootIdentification.rootDecomposition",
+    "PhysProof.E8GeckRootIdentification.rootFamily",
+    "PhysProof.E8GeckRootIdentification.actual_root_card",
+    "PhysProof.E8GeckRootIdentification.algebra_dimension",
+    "PhysProof.E8GeckRootIdentification.cartan_triangularizable",
+    "PhysProof.E8GeckRootIdentification.nonzero_weight_dimension",
+    "PhysProof.E8GeckRootIdentification.pairing_controls",
+    "PhysProof.E8GeckRootIdentification.rootCharacter_injective",
+    "PhysProof.E8GeckRootIdentification.rootFamily_independent",
+    "PhysProof.E8GeckRootIdentification.simple_root_pairing",
+    "PhysProof.E8GeckRootIdentification.zero_weight_dimension"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckRootIdentification.rootCharacter",
+    "PhysProof.E8GeckRootIdentification.rootDecomposition",
+    "PhysProof.E8GeckRootIdentification.rootFamily"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckRootIdentification.rootCharacter",
+    "PhysProof.E8GeckRootIdentification.rootCharacter.match_1",
+    "PhysProof.E8GeckRootIdentification.rootDecomposition",
+    "PhysProof.E8GeckRootIdentification.rootFamily",
+    "PhysProof.E8GeckRootIdentification.actual_root_card",
+    "PhysProof.E8GeckRootIdentification.algebra_dimension",
+    "PhysProof.E8GeckRootIdentification.cartan_triangularizable",
+    "PhysProof.E8GeckRootIdentification.nonzero_weight_dimension",
+    "PhysProof.E8GeckRootIdentification.pairing_controls",
+    "PhysProof.E8GeckRootIdentification.rootCharacter_injective",
+    "PhysProof.E8GeckRootIdentification.rootFamily_independent",
+    "PhysProof.E8GeckRootIdentification.simple_root_pairing",
+    "PhysProof.E8GeckRootIdentification.zero_weight_dimension"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 19,
+   "assert_pure_kernel": {
+    "base": 17,
+    "ported": 17,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckSimplicity": {
+   "source_sha256": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c",
+   "base_sha256": "f932aef1009348be4ef34ac0fa4cc87d795f88379ce29f4164a106dc2e56cee7",
+   "declarations": {
+    "ported": 15,
+    "rc2_original": 4,
+    "v430": 15
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckSimplicity.isSimple",
+    "PhysProof.E8GeckSimplicity.product_not_simple"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckSimplicity.isSimple",
+    "PhysProof.E8GeckSimplicity.product_not_simple"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 11,
+   "assert_pure_kernel": {
+    "base": 10,
+    "ported": 10,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid": {
+   "source_sha256": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355",
+   "base_sha256": "88b64c8adc342836749e19ed233381f3bfacf8289c678289bdfd009b01b02d77",
+   "declarations": {
+    "ported": 13,
+    "rc2_original": 3,
+    "v430": 13
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckScalarCentroid.AdjointEnd",
+    "PhysProof.E8GeckScalarCentroid.two_scalar_not_idempotent"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckScalarCentroid.AdjointEnd"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckScalarCentroid.two_scalar_not_idempotent"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 11,
+   "assert_pure_kernel": {
+    "base": 9,
+    "ported": 9,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "native_decide": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.E8GeckScalarCentroid.AdjointEnd": []
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "preserved": true
+  }
+ },
+ "all_preserved": true
+}

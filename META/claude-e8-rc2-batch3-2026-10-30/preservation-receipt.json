@@ -1,0 +1,1063 @@
+{
+ "route_receipt_ok": true,
+ "reference_receipt_all_ok": true,
+ "approved_statement_changes": {},
+ "upstream_restated": [
+  "PhysProof.E8GeckConstruction.Cartan",
+  "PhysProof.E8GeckConstruction.cartan_isCartanSubalgebra",
+  "PhysProof.E8GeckConstruction.cartan_isLieAbelian",
+  "PhysProof.E8GeckConstruction.generators"
+ ],
+ "review_flagged_respellings": {
+  "PhysProof.E8GeckCompactLocalSlice.projectKernel": "Submodule.IsCompl.projection isCompl_kernel_complement -> Submodule.projection kernel complement isCompl_kernel_complement (4.30 implicit {p q} became explicit in RC2; the deprecated alias keeps them explicit)",
+  "PhysProof.E8GeckCompactLocalSlice.projectComplement": "Submodule.IsCompl.projection isCompl_kernel_complement.symm -> Submodule.projection complement kernel isCompl_kernel_complement.symm (same cause)"
+ },
+ "flagged_substitution": {
+  "PhysProof.E8GeckCompactLocalSlice.projectKernel": [
+   "Submodule.IsCompl.projection isCompl_kernel_complement)",
+   "Submodule.projection kernel complement isCompl_kernel_complement)"
+  ],
+  "PhysProof.E8GeckCompactLocalSlice.projectComplement": [
+   "Submodule.IsCompl.projection isCompl_kernel_complement.symm)",
+   "Submodule.projection complement kernel isCompl_kernel_complement.symm)"
+  ]
+ },
+ "proof_field_only": {
+  "PhysProof.E8GeckCompactSimplicity.idealProjection": "toLinearMap := (ideal_complement I).projection"
+ },
+ "allowed_new_toplevel": [
+  "attribute [local instance 100] LieRing.ofAssociativeRing"
+ ],
+ "worktree": "/home/mischa/projects/PhysProof/.claude/worktrees/busy-margulis-100399",
+ "base": "1ad5c77920b4a517bb95e94da48ddc45b6dca60f",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+ "modules": {
+  "PhysProof.Algebra.LieGroup.E8GeckCompactComplexification": {
+   "source_sha256": "8a7df3486a1d26a98a157f6b726c63e36cc66c2c308941bc6a71b76d2008c1da",
+   "base_sha256": "acae72d3c29dc41653150c9b62e54e364f82ce8abd45b6404001e962b8d9168b",
+   "declarations": {
+    "ported": 40,
+    "rc2_original": 19,
+    "v430": 40
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactComplexification.CompactComplex",
+    "PhysProof.E8GeckCompactComplexification.SplitComplex",
+    "PhysProof.E8GeckCompactComplexification.backward",
+    "PhysProof.E8GeckCompactComplexification.compactLieAlgebra",
+    "PhysProof.E8GeckCompactComplexification.compactLieRing",
+    "PhysProof.E8GeckCompactComplexification.forward",
+    "PhysProof.E8GeckCompactComplexification.lieEquivalence",
+    "PhysProof.E8GeckCompactComplexification.linearEquivalence",
+    "PhysProof.E8GeckCompactComplexification.splitLieAlgebra",
+    "PhysProof.E8GeckCompactComplexification.splitLieRing",
+    "PhysProof.E8GeckCompactComplexification.backward_forward",
+    "PhysProof.E8GeckCompactComplexification.compact_complex_dimension",
+    "PhysProof.E8GeckCompactComplexification.forward_backward",
+    "PhysProof.E8GeckCompactComplexification.forward_lie",
+    "PhysProof.E8GeckCompactComplexification.split_complex_dimension",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.skewProjection",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.symmetricProjection",
+    "PhysProof.E8GeckCompactComplexification.compact_dimension",
+    "PhysProof.E8GeckCompactComplexification.mixed_bracket_nonzero"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactComplexification.CompactComplex",
+    "PhysProof.E8GeckCompactComplexification.SplitComplex",
+    "PhysProof.E8GeckCompactComplexification.backward",
+    "PhysProof.E8GeckCompactComplexification.compactLieAlgebra",
+    "PhysProof.E8GeckCompactComplexification.compactLieRing",
+    "PhysProof.E8GeckCompactComplexification.forward",
+    "PhysProof.E8GeckCompactComplexification.lieEquivalence",
+    "PhysProof.E8GeckCompactComplexification.linearEquivalence",
+    "PhysProof.E8GeckCompactComplexification.splitLieAlgebra",
+    "PhysProof.E8GeckCompactComplexification.splitLieRing",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.skewProjection",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.symmetricProjection"
+   ],
+   "rc2_original_had_sorry_type": [
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.skewProjection",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.symmetricProjection",
+    "PhysProof.E8GeckCompactComplexification.compact_dimension",
+    "PhysProof.E8GeckCompactComplexification.mixed_bracket_nonzero"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 38,
+   "assert_pure_kernel": {
+    "base": 25,
+    "ported": 25,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.E8GeckCompactComplexification.CompactComplex": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.SplitComplex": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.backward": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.compactLieAlgebra": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.compactLieRing": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.forward": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.lieEquivalence": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.linearEquivalence": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.splitLieAlgebra": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.splitLieRing": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactComplexification.backward_forward": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.compact_complex_dimension": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.forward_backward": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.forward_lie": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.split_complex_dimension": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.skewProjection": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactComplexification.0.PhysProof.E8GeckCompactComplexification.symmetricProjection": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.compact_dimension": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactComplexification.mixed_bracket_nonzero": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ]
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity": {
+   "source_sha256": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949",
+   "base_sha256": "e59ac14e296b5061a559c852dcc453c33984230798ce7d4dd86ec854a449ca69",
+   "declarations": {
+    "ported": 40,
+    "rc2_original": 25,
+    "v430": 40
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactSimplicity.ComplexAdjointEnd",
+    "PhysProof.E8GeckCompactSimplicity.instLieAlgebraComplexCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieAlgebraComplexSplitComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingModuleCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingModuleSplitComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingSplitComplex",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity.0.PhysProof.E8GeckCompactSimplicity.imagEnd",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity.0.PhysProof.E8GeckCompactSimplicity.realEnd",
+    "PhysProof.E8GeckCompactSimplicity.complex_exists_scalar",
+    "PhysProof.E8GeckCompactSimplicity.complex_idempotent_dichotomy",
+    "PhysProof.E8GeckCompactSimplicity.instLieModuleComplexCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieModuleComplexSplitComplex",
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection",
+    "PhysProof.E8GeckCompactSimplicity.idealProjection",
+    "PhysProof.E8GeckCompactSimplicity.imagPart",
+    "PhysProof.E8GeckCompactSimplicity.realPart",
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection",
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection_idempotent",
+    "PhysProof.E8GeckCompactSimplicity.isSimple",
+    "PhysProof.E8GeckCompactSimplicity.nonabelian_control",
+    "PhysProof.E8GeckCompactSimplicity.product_not_simple",
+    "PhysProof.E8GeckCompactSimplicity.top_projection_control",
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection_idempotent",
+    "PhysProof.E8GeckCompactSimplicity.zero_projection_control"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactSimplicity.ComplexAdjointEnd",
+    "PhysProof.E8GeckCompactSimplicity.instLieAlgebraComplexCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieAlgebraComplexSplitComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingModuleCompactComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingModuleSplitComplex",
+    "PhysProof.E8GeckCompactSimplicity.instLieRingSplitComplex",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity.0.PhysProof.E8GeckCompactSimplicity.imagEnd",
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity.0.PhysProof.E8GeckCompactSimplicity.realEnd",
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection",
+    "PhysProof.E8GeckCompactSimplicity.idealProjection",
+    "PhysProof.E8GeckCompactSimplicity.imagPart",
+    "PhysProof.E8GeckCompactSimplicity.realPart",
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection",
+    "PhysProof.E8GeckCompactSimplicity.idealProjection",
+    "PhysProof.E8GeckCompactSimplicity.imagPart",
+    "PhysProof.E8GeckCompactSimplicity.realPart",
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection",
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection_idempotent",
+    "PhysProof.E8GeckCompactSimplicity.isSimple",
+    "PhysProof.E8GeckCompactSimplicity.nonabelian_control",
+    "PhysProof.E8GeckCompactSimplicity.product_not_simple",
+    "PhysProof.E8GeckCompactSimplicity.top_projection_control",
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection_idempotent",
+    "PhysProof.E8GeckCompactSimplicity.zero_projection_control"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 31,
+   "assert_pure_kernel": {
+    "base": 30,
+    "ported": 30,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.E8GeckCompactSimplicity.ComplexAdjointEnd": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieAlgebraComplexCompactComplex": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieAlgebraComplexSplitComplex": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieRingCompactComplex": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieRingModuleCompactComplex": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieRingModuleSplitComplex": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieRingSplitComplex": [
+     "type-side core constants identical to 4.30"
+    ],
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity.0.PhysProof.E8GeckCompactSimplicity.imagEnd": [
+     "type-side core constants identical to 4.30"
+    ],
+    "_private.PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity.0.PhysProof.E8GeckCompactSimplicity.realEnd": [
+     "type-side core constants identical to 4.30"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.complex_exists_scalar": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.complex_idempotent_dichotomy": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieModuleComplexCompactComplex": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.instLieModuleComplexSplitComplex": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.idealProjection": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.imagPart": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.realPart": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.extendedProjection_idempotent": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.isSimple": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.nonabelian_control": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.product_not_simple": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.top_projection_control": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.transportedProjection_idempotent": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactSimplicity.zero_projection_control": [
+     "lie_ring_instance_reclassified"
+    ]
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [
+    "E8GeckCompactSimplicity.idealProjection"
+   ],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {
+    "PhysProof.E8GeckCompactSimplicity.idealProjection": {
+     "data_line": "toLinearMap := (ideal_complement I).projection",
+     "in_base": true,
+     "in_port": true,
+     "chunk_identical_before_map_lie": true
+    }
+   },
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism": {
+   "source_sha256": "d7fc8f2fc99e27f5accea6359621dbc691d2262dff8b072926351a6db5724118",
+   "base_sha256": "920dc3e228071c00716f4a02b81127e51e83644bf830445b777a9bdab2cfaf47",
+   "declarations": {
+    "ported": 48,
+    "rc2_original": 40,
+    "v430": 48
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear",
+    "PhysProof.E8GeckCompactAutomorphism.toCompact",
+    "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous",
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear_involutive",
+    "PhysProof.E8GeckCompactAutomorphism.flip_skew"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactAutomorphism.Space",
+    "PhysProof.E8GeckCompactAutomorphism.continuousBracket",
+    "PhysProof.E8GeckCompactAutomorphism.flipLieEquiv",
+    "PhysProof.E8GeckCompactAutomorphism.killingCore",
+    "PhysProof.E8GeckCompactAutomorphism.ofLieEquiv",
+    "PhysProof.E8GeckCompactAutomorphism.spaceLieAlgebra",
+    "PhysProof.E8GeckCompactAutomorphism.spaceLieRing",
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear",
+    "PhysProof.E8GeckCompactAutomorphism.toCompact",
+    "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous"
+   ],
+   "rc2_original_had_sorry_type": [
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear",
+    "PhysProof.E8GeckCompactAutomorphism.toCompact",
+    "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous",
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear_involutive",
+    "PhysProof.E8GeckCompactAutomorphism.flip_skew",
+    "PhysProof.E8GeckCompactDual.compactSkewGenerator.eq_1"
+   ],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 43,
+   "assert_pure_kernel": {
+    "base": 41,
+    "ported": 41,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactAutomorphism.toCompact": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactAutomorphism.toCompactContinuous": [
+     "lie_ring_instance_reclassified"
+    ],
+    "PhysProof.E8GeckCompactAutomorphism.flipLinear_involutive": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ],
+    "PhysProof.E8GeckCompactAutomorphism.flip_skew": [
+     "lie_ring_instance_reclassified",
+     "lie_subalgebra_in_instance_route"
+    ]
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [
+    "attribute [local instance 100] LieRing.ofAssociativeRing"
+   ],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation": {
+   "source_sha256": "a2b9c9536abbdb90f7be4e1fde28cd92a9425406d938d9c0a8052d7ad15bf293",
+   "base_sha256": "8773357dcec516ebd0fe4ed06a4d1d47e1106cb99d19769d087bab7de7e97ff2",
+   "declarations": {
+    "ported": 27,
+    "rc2_original": 27,
+    "v430": 27
+   },
+   "type_hash_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactDerivation.adjointOperator_lie"
+   ],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactDerivation.cartanVector",
+    "PhysProof.E8GeckCompactDerivation.skewVector"
+   ],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "PhysProof.E8GeckCompactDerivation.adjoint_conjugation"
+   ],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 27,
+   "assert_pure_kernel": {
+    "base": 27,
+    "ported": 27,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {
+    "PhysProof.E8GeckCompactDerivation.adjointOperator_lie": [
+     "lie_ring_instance_reclassified"
+    ]
+   },
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [
+    "attribute [local instance 100] LieRing.ofAssociativeRing"
+   ],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [
+    "PhysProof.E8GeckCompactDerivation.adjoint_conjugation"
+   ],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactExponential": {
+   "source_sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+   "base_sha256": "4d7abb41f9d28fc55316d70a35979beef65445098763269e56419643b056edb5",
+   "declarations": {
+    "ported": 34,
+    "rc2_original": 34,
+    "v430": 34
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [
+    "Subgroup.connectedComponentOfOne.congr_simp"
+   ],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 31,
+   "assert_pure_kernel": {
+    "base": 31,
+    "ported": 31,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [
+    "Subgroup.connectedComponentOfOne.congr_simp"
+   ],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice": {
+   "source_sha256": "546e64969b3debb75038e4cf93d875b146e3a5b6d2f48f5433d67ee02d873e65",
+   "base_sha256": "dc5ef3241abb7dcf8f92685fddc4a3e18cbcbad3af3bdb7dffb2a6f85628e1dd",
+   "declarations": {
+    "ported": 57,
+    "rc2_original": 57,
+    "v430": 57
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [
+    "PhysProof.E8GeckCompactLocalSlice.projectComplement",
+    "PhysProof.E8GeckCompactLocalSlice.projectKernel"
+   ],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 54,
+   "assert_pure_kernel": {
+    "base": 54,
+    "ported": 54,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [
+    "E8GeckCompactLocalSlice.projectComplement",
+    "E8GeckCompactLocalSlice.projectKernel"
+   ],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {
+    "PhysProof.E8GeckCompactLocalSlice.projectComplement": {
+     "note": "Submodule.IsCompl.projection isCompl_kernel_complement.symm -> Submodule.projection complement kernel isCompl_kernel_complement.symm (same cause)",
+     "exact_substitution": true
+    },
+    "PhysProof.E8GeckCompactLocalSlice.projectKernel": {
+     "note": "Submodule.IsCompl.projection isCompl_kernel_complement -> Submodule.projection kernel complement isCompl_kernel_complement (4.30 implicit {p q} became explicit in RC2; the deprecated alias keeps them explicit)",
+     "exact_substitution": true
+    }
+   },
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity": {
+   "source_sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+   "base_sha256": "80d759f6bf832c030e23751d0fc7f3d09375dea46a9964495df2298288e20e6a",
+   "declarations": {
+    "ported": 49,
+    "rc2_original": 49,
+    "v430": 49
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 47,
+   "assert_pure_kernel": {
+    "base": 47,
+    "ported": 47,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [],
+   "reference_compile_ok": true,
+   "preserved": true
+  },
+  "PhysProof.Algebra.LieGroup.E8GeckCompactSimple": {
+   "source_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+   "base_sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+   "declarations": {
+    "ported": 8,
+    "rc2_original": 8,
+    "v430": 8
+   },
+   "type_hash_changed_vs_rc2_original": [],
+   "approved_statement_changes": {},
+   "data_value_changed_vs_rc2_original": [],
+   "rc2_original_had_sorry_type": [],
+   "missing_vs_rc2_original": [],
+   "missing_vs_v430": [],
+   "added_vs_v430": [],
+   "pp_type_differs_vs_v430": [],
+   "ported_type_has_sorry": [],
+   "declaration_headers_identical": true,
+   "declaration_headers_identical_outside_approved": true,
+   "declaration_header_count": 8,
+   "assert_pure_kernel": {
+    "base": 8,
+    "ported": 8,
+    "same_set": true
+   },
+   "tokens": {
+    "sorry": [
+     0,
+     0
+    ],
+    "sorryAx": [
+     0,
+     0
+    ],
+    "admit": [
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0
+    ],
+    "native": [
+     0,
+     0
+    ],
+    "ofReduceBool": [
+     0,
+     0
+    ],
+    "trustCompiler": [
+     0,
+     0
+    ],
+    "axiom": [
+     0,
+     0
+    ],
+    "exit": [
+     0,
+     0
+    ],
+    "implemented_by": [
+     0,
+     0
+    ],
+    "extern": [
+     0,
+     0
+    ]
+   },
+   "type_hash_changed_but_same_route_as_v430": {},
+   "type_hash_changed_outside_unreliable_and_approved": [],
+   "type_hash_changed_via_restated_dependency": [],
+   "definition_bodies_changed": [],
+   "declarations_added_or_removed_in_source": [],
+   "review_flagged_respellings": {},
+   "proof_field_only_changes": {},
+   "definition_bodies_changed_unexplained": [],
+   "toplevel_commands_added": [],
+   "toplevel_commands_removed": [],
+   "definition_bodies_ok": true,
+   "pp_type_differs_vs_v430_but_identical_to_rc2_original": [],
+   "reference_compile_ok": true,
+   "preserved": true
+  }
+ },
+ "all_preserved": true
+}

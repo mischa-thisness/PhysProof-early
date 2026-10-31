@@ -1,0 +1,100 @@
+diff --git a/PhysProof/Algebra/LieGroup/E8CartanGeometry.lean b/PhysProof/Algebra/LieGroup/E8CartanGeometry.lean
+index 17fa28f8e..be0df3912 100644
+--- a/PhysProof/Algebra/LieGroup/E8CartanGeometry.lean
++++ b/PhysProof/Algebra/LieGroup/E8CartanGeometry.lean
+@@ -1,5 +1,5 @@
+-import Mathlib.Data.Matrix.Cartan
+-import Mathlib.Data.Real.StarOrdered
++import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
++import Mathlib.Algebra.Order.Star.Real
+ import Mathlib.LinearAlgebra.Matrix.Block
+ import Mathlib.LinearAlgebra.Matrix.PosDef
+ import PhysProof.Util.AssertPureKernel
+@@ -51,7 +51,7 @@ theorem lower_triangular : lower.BlockTriangular OrderDual.toDual := by
+   fin_cases i <;> fin_cases j <;> norm_num [lower] at *
+ 
+ theorem lower_det : lower.det = 1 := by
+-  rw [Matrix.det_of_lowerTriangular lower lower_triangular]
++  rw [Matrix.det_of_isLowerTriangular lower lower_triangular]
+   norm_num [lower, Fin.prod_univ_succ]
+ 
+ /-- Exact factorization, with no assumed matrix positivity or determinant. -/
+@@ -60,7 +60,7 @@ theorem factorization : lower * Matrix.diagonal pivots * lowerᴴ = cartan := by
+   rw [Matrix.mul_apply]
+   simp_rw [Matrix.mul_diagonal, Matrix.conjTranspose_apply, star_trivial]
+   fin_cases i <;> fin_cases j <;>
+-    norm_num [lower, pivots, cartan, CartanMatrix.E₈, Fin.sum_univ_succ]
++    norm_num [lower, pivots, cartan, CartanMatrix.E_eight_eq, Fin.sum_univ_succ]
+ 
+ theorem real_det : cartan.det = 1 := by
+   rw [← factorization, Matrix.det_mul, Matrix.det_mul, Matrix.det_conjTranspose,
+@@ -70,7 +70,7 @@ theorem real_det : cartan.det = 1 := by
+ /-- The integer Cartan matrix is unimodular. This does not use Mathlib's
+ unproved determinant placeholder. -/
+ theorem integer_det : CartanMatrix.E₈.det = 1 := by
+-  have h : (CartanMatrix.E₈.det : ℝ) = 1 := by
++  have h : ((CartanMatrix.E 8).det : ℝ) = 1 := by
+     rw [Int.cast_det]
+     exact real_det
+   exact_mod_cast h
+@@ -109,7 +109,7 @@ theorem adjacent_control : cartan 0 2 = -1 := by
+ 
+ /-- A disconnected pair is orthogonal in this same explicit form. -/
+ theorem orthogonal_control : cartan 0 1 = 0 := by
+-  norm_num [cartan, CartanMatrix.E₈]
++  norm_num [cartan, CartanMatrix.E_eight_eq]
+ 
+ example : CartanMatrix.E₈.det = 1 := integer_det
+ example (x : Fin 8 → ℝ) (hx : x ≠ 0) : 0 < x ⬝ᵥ (cartan *ᵥ x) :=
+diff --git a/PhysProof/Algebra/LieGroup/E8FiniteRoots.lean b/PhysProof/Algebra/LieGroup/E8FiniteRoots.lean
+index 037af43e5..53d400eec 100644
+--- a/PhysProof/Algebra/LieGroup/E8FiniteRoots.lean
++++ b/PhysProof/Algebra/LieGroup/E8FiniteRoots.lean
+@@ -54,7 +54,12 @@ def simple : Matrix (Fin 8) (Fin 8) ℤ :=
+      0, 0, 0, 0, -2, 2, 0, 0;
+      0, 0, 0, 0, 0, -2, 2, 0]
+ 
+-theorem simple_mem : ∀ i, simple i ∈ doubledRoots := by decide +kernel
++-- RC2: instance search eta-reduces `fun i => simple i` to `simple : Matrix ..`, and assignment
++-- types are now checked at `.implicit` transparency, where `Matrix` does not unfold to a function
++-- type; the eta-expanded (definitionally equal) form lets `Decidable` synthesize as in 4.30.
++theorem simple_mem : ∀ i, simple i ∈ doubledRoots := by
++  change ∀ i : Fin 8, (fun j => simple i j) ∈ doubledRoots
++  decide +kernel
+ 
+ /-- Integral form of reflection on doubled root coordinates. -/
+ def reflect (i : Fin 8) (x : Fin 8 → ℤ) : Fin 8 → ℤ :=
+diff --git a/PhysProof/Algebra/LieGroup/E8RootSystem.lean b/PhysProof/Algebra/LieGroup/E8RootSystem.lean
+index 70c8e744b..f43048ac1 100644
+--- a/PhysProof/Algebra/LieGroup/E8RootSystem.lean
++++ b/PhysProof/Algebra/LieGroup/E8RootSystem.lean
+@@ -217,6 +217,7 @@ instance pairing_reduced : pairing.IsReduced where
+     rcases mul_eq_zero.mp hz with hp | hn
+     · have : a = 1 := by linarith
+       left
++      change x.val = y.val
+       simpa only [this, one_smul] using ha
+     · have : a = -1 := by linarith
+       right
+diff --git a/PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean b/PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean
+index eecd4f795..547ff7556 100644
+--- a/PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean
++++ b/PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean
+@@ -33,7 +33,7 @@ theorem gram : roots * rootsᵀ = cartan := by
+   ext i j
+   fin_cases i <;> fin_cases j <;>
+     norm_num [roots, Matrix.mul_apply, Matrix.transpose_apply,
+-      cartan, CartanMatrix.E₈, Fin.sum_univ_succ]
++      cartan, CartanMatrix.E_eight_eq, Fin.sum_univ_succ]
+ 
+ theorem root_dot_root (i j : Fin 8) : roots i ⬝ᵥ roots j = cartan i j := by
+   exact congrFun (congrFun gram i) j
+@@ -110,7 +110,7 @@ theorem root_mem_lattice (i : Fin 8) : roots i ∈ rootLattice :=
+ 
+ theorem reflected_root_mem_lattice (i j : Fin 8) : reflection i (roots j) ∈ rootLattice := by
+   rw [reflection_root]
+-  have h : cartan i j • roots i = CartanMatrix.E₈ i j • roots i := by
++  have h : cartan i j • roots i = CartanMatrix.E 8 i j • roots i := by
+     simp [cartan, Matrix.map_apply, Int.cast_smul_eq_zsmul]
+   rw [h]
+   exact rootLattice.sub_mem (root_mem_lattice j)

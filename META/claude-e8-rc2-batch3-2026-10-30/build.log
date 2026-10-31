@@ -1,0 +1,1168 @@
+✔ [0/925] Ran PhysProof:extraDep
+ℹ [4385/4407] Replayed PhysProof.Util.AssertPureKernel
+✔ [4386/4407] Ran PhysProof.Util.AssertPureKernel:irArts
+⚠ [4387/4407] Replayed PhysProof.Algebra.LieGroup.E8CartanGeometry
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.Cartan.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.Algebra.Order.Star.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:26:41: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+info: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:42:0: PhysProof.E8CartanGeometry.cartan : Matrix (Fin 8) (Fin 8) ℝ
+info: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:43:0: PhysProof.E8CartanGeometry.lower : Matrix (Fin 8) (Fin 8) ℝ
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:72:22: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:78:32: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:114:10: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+info: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:132:0: 'PhysProof.E8CartanGeometry.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:133:0: 'PhysProof.E8CartanGeometry.integer_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:134:0: 'PhysProof.E8CartanGeometry.positive_definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean:135:0: 'PhysProof.E8CartanGeometry.quadratic_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4388/4407] Ran PhysProof.Algebra.LieGroup.E8CartanGeometry:irArts
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.Cartan.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.Algebra.Order.Star.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.Block` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8CartanGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4415/5257] Replayed PhysProof.Algebra.LieGroup.E8SimpleRootGeometry
+warning: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean: imports `Mathlib.LinearAlgebra.Reflection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:30:0: PhysProof.E8SimpleRootGeometry.roots : Matrix (Fin 8) (Fin 8) ℝ
+info: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:78:0: PhysProof.E8SimpleRootGeometry.reflection (i : Fin 8) : (Fin 8 → ℝ) ≃ₗ[ℝ] Fin 8 → ℝ
+info: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:173:0: 'PhysProof.E8SimpleRootGeometry.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:174:0: 'PhysProof.E8SimpleRootGeometry.roots_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:175:0: 'PhysProof.E8SimpleRootGeometry.reflection_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean:176:0: 'PhysProof.E8SimpleRootGeometry.reflection_lattice_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4416/5257] Ran PhysProof.Algebra.LieGroup.E8SimpleRootGeometry:irArts
+warning: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean: imports `Mathlib.LinearAlgebra.Reflection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [4417/5257] Replayed PhysProof.Algebra.LieGroup.E8FiniteRoots
+warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:35:0: PhysProof.E8FiniteRoots.doubledRoots : Finset (Fin 8 → ℤ)
+warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:87:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:87:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:94:0: PhysProof.E8FiniteRoots.realRoots : Finset (Fin 8 → ℝ)
+info: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:190:0: 'PhysProof.E8FiniteRoots.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:191:0: 'PhysProof.E8FiniteRoots.real_reflection_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8FiniteRoots.lean:192:0: 'PhysProof.E8FiniteRoots.real_roots_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4418/5257] Ran PhysProof.Algebra.LieGroup.E8FiniteRoots:irArts
+⚠ [4419/5257] Replayed PhysProof.Algebra.LieGroup.E8RootOrbitCertificate
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:33:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:79:0: PhysProof.E8RootOrbitCertificate.node (k : Fin 240) : Fin 8 → ℤ
+info: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:96:0: 'PhysProof.E8RootOrbitCertificate.node_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean:97:0: 'PhysProof.E8RootOrbitCertificate.node_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4420/5257] Ran PhysProof.Algebra.LieGroup.E8RootOrbitCertificate:irArts
+⚠ [5223/5257] Replayed PhysProof.Algebra.LieGroup.E8RootSystem
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.RootSystem.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.RootSystem.Reduced` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.RootSystem.Irreducible` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.Matrix.DotProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:146:0: PhysProof.E8RootSystem.pairing : RootPairing Root ℝ (Fin 8 → ℝ) (Fin 8 → ℝ)
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:310:0: 'PhysProof.E8RootSystem.all_reflections_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:311:0: 'PhysProof.E8RootSystem.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:312:0: 'PhysProof.E8RootSystem.pairing_isRootSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:313:0: 'PhysProof.E8RootSystem.pairing_crystallographic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:314:0: 'PhysProof.E8RootSystem.pairing_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8RootSystem.lean:315:0: 'PhysProof.E8RootSystem.pairing_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5224/5257] Ran PhysProof.Algebra.LieGroup.E8RootSystem:irArts
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.RootSystem.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.RootSystem.Reduced` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.RootSystem.Irreducible` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8RootSystem.lean: imports `Mathlib.LinearAlgebra.Matrix.DotProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5225/5257] Replayed PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:17:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:18:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:20:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:21:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:22:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:23:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:24:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:25:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:27:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:28:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:29:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:30:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:31:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:36:0: PhysProof.E8SimpleBaseCertificate.coefficient (k : Fin 240) : Fin 8 → ℤ
+info: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:48:0: 'PhysProof.E8SimpleBaseCertificate.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean:49:0: 'PhysProof.E8SimpleBaseCertificate.same_sign' depends on axioms: [propext, Quot.sound]
+✔ [5226/5257] Ran PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate:irArts
+⚠ [5283/6051] Replayed PhysProof.Algebra.LieGroup.E8SimpleBase
+warning: PhysProof/Algebra/LieGroup/E8SimpleBase.lean: imports `Mathlib.LinearAlgebra.RootSystem.BaseExists` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8SimpleBase.lean: imports `Mathlib.LinearAlgebra.RootSystem.CartanMatrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8SimpleBase.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8SimpleBase.lean:78:0: PhysProof.E8SimpleBase.base : pairing.Base
+warning: PhysProof/Algebra/LieGroup/E8SimpleBase.lean:102:52: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+info: PhysProof/Algebra/LieGroup/E8SimpleBase.lean:132:0: 'PhysProof.E8SimpleBase.root_mem_or_neg_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8SimpleBase.lean:133:0: 'PhysProof.E8SimpleBase.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8SimpleBase.lean:134:0: 'PhysProof.E8SimpleBase.cartan_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5284/6051] Ran PhysProof.Algebra.LieGroup.E8SimpleBase:irArts
+warning: PhysProof/Algebra/LieGroup/E8SimpleBase.lean: imports `Mathlib.LinearAlgebra.RootSystem.BaseExists` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8SimpleBase.lean: imports `Mathlib.LinearAlgebra.RootSystem.CartanMatrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5563/6051] Replayed PhysProof.Algebra.LieGroup.E8GeckConstruction
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean: imports `Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:26:31: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:27:10: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:35:40: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:42:10: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+info: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:69:0: PhysProof.E8GeckConstruction.matrixAlgebra : LieSubalgebra ℝ (Matrix Coordinate Coordinate ℝ)
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:108:47: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:115:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:159:0: 'PhysProof.E8GeckConstruction.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:160:0: 'PhysProof.E8GeckConstruction.defining_action_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:161:0: 'PhysProof.E8GeckConstruction.cartan_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean:162:0: 'PhysProof.E8GeckConstruction.nonzero_bracket_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [5564/6051] Ran PhysProof.Algebra.LieGroup.E8GeckConstruction:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckConstruction.lean: imports `Mathlib.LinearAlgebra.RootSystem.GeckConstruction.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5565/6051] Replayed PhysProof.Algebra.LieGroup.E8GeckContravariantForm
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:26:16: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:63:59: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:72:0: PhysProof.E8GeckContravariantForm.gram : Matrix Coordinate Coordinate ℝ
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:151:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:176:63: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:182:51: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:187:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:187:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:190:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:190:20: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:351:53: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:372:0: 'PhysProof.E8GeckContravariantForm.form_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:373:0: 'PhysProof.E8GeckContravariantForm.unweighted_transpose_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:377:0: 'PhysProof.E8GeckContravariantForm.adjoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:382:0: 'PhysProof.E8GeckContravariantForm.raising_lowering_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:389:0: 'PhysProof.E8GeckContravariantForm.gram_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean:390:0: 'PhysProof.E8GeckContravariantForm.chainBot_zero_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5566/6051] Ran PhysProof.Algebra.LieGroup.E8GeckContravariantForm:irArts
+⚠ [5567/6051] Replayed PhysProof.Algebra.LieGroup.E8GeckRealStructure
+warning: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:82:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:93:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:228:0: PhysProof.E8GeckRealStructure.involution : E8GeckConstruction.Algebra ≃ₗ⁅ℝ⁆ E8GeckConstruction.Algebra
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:229:0: PhysProof.E8GeckRealStructure.center_eq_bot : LieAlgebra.center ℝ E8GeckConstruction.Algebra = ⊥
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:259:0: 'PhysProof.E8GeckRealStructure.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:260:0: 'PhysProof.E8GeckRealStructure.center_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:261:0: 'PhysProof.E8GeckRealStructure.decomposition_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:262:0: 'PhysProof.E8GeckRealStructure.mixed_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:263:0: 'PhysProof.E8GeckRealStructure.symmetric_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean:264:0: 'PhysProof.E8GeckRealStructure.generator_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [5568/6051] Ran PhysProof.Algebra.LieGroup.E8GeckRealStructure:irArts
+⚠ [6545/6795] Replayed PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.LinearAlgebra.Matrix.Vec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Algebra.Lie.Killing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Algebra.Lie.Classical` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:34:0: PhysProof.PositiveAdjointMatrixLieAlgebra.adjoint.{u_1} {n : Type u_1} [Fintype n] [DecidableEq n]
+  (Q A : Matrix n n ℝ) : Matrix n n ℝ
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:35:0: PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair.{u_1} {n : Type u_1} [Fintype n] [DecidableEq n]
+  (Q A B : Matrix n n ℝ) : ℝ
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:171:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:172:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:173:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:189:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:195:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:265:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:300:0: 'PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:301:0: 'PhysProof.PositiveAdjointMatrixLieAlgebra.tracePair_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:302:0: 'PhysProof.PositiveAdjointMatrixLieAlgebra.killingCompl_eq_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:303:0: 'PhysProof.PositiveAdjointMatrixLieAlgebra.isSemisimple_of_center_eq_bot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:304:0: 'PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo_positive_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean:305:0: 'PhysProof.PositiveAdjointMatrixLieAlgebra.full_matrix_negative_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [6546/6795] Ran PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra:irArts
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.LinearAlgebra.Matrix.Vec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Analysis.InnerProductSpace.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Algebra.Lie.Killing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean: imports `Mathlib.Algebra.Lie.Classical` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6547/6795] Replayed PhysProof.Algebra.LieGroup.E8GeckKillingForm
+warning: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:46:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:48:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:50:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:137:0: PhysProof.E8GeckKillingForm.isSemisimple : LieAlgebra.IsSemisimple ℝ E8GeckConstruction.Algebra
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:138:0: PhysProof.E8GeckKillingForm.killing_dagger_pos {x : E8GeckConstruction.Algebra} (hx : x ≠ 0) :
+  0 < ((killingForm ℝ E8GeckConstruction.Algebra) (dagger x)) x
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:151:0: 'PhysProof.E8GeckKillingForm.isKilling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:152:0: 'PhysProof.E8GeckKillingForm.killingForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:153:0: 'PhysProof.E8GeckKillingForm.isSemisimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:154:0: 'PhysProof.E8GeckKillingForm.killing_dagger_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:155:0: 'PhysProof.E8GeckKillingForm.generator_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean:156:0: 'PhysProof.E8GeckKillingForm.untwisted_negative_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6548/6795] Ran PhysProof.Algebra.LieGroup.E8GeckKillingForm:irArts
+⚠ [6549/6795] Replayed PhysProof.Algebra.LieGroup.E8GeckCompactDual
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:253:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:255:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:257:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:353:0: PhysProof.E8GeckCompactDual.compactAlgebra : LieSubalgebra ℝ (Matrix Doubled Doubled ℝ)
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:354:0: PhysProof.E8GeckCompactDual.realEquivalence : E8GeckConstruction.Algebra ≃ₗ[ℝ] Compact
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:388:0: 'PhysProof.E8GeckCompactDual.block_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:389:0: 'PhysProof.E8GeckCompactDual.realEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:390:0: 'PhysProof.E8GeckCompactDual.compact_center_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:391:0: 'PhysProof.E8GeckCompactDual.compact_isSemisimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:392:0: 'PhysProof.E8GeckCompactDual.killing_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:393:0: 'PhysProof.E8GeckCompactDual.opposite_sign_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean:394:0: 'PhysProof.E8GeckCompactDual.compact_nonzero_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6550/6795] Ran PhysProof.Algebra.LieGroup.E8GeckCompactDual:irArts
+⚠ [6551/6795] Replayed PhysProof.Algebra.LieGroup.E8GeckRootIdentification
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean: imports `Mathlib.Algebra.DirectSum.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:47:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:49:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:83:7: `CartanMatrix.E₈` has been deprecated: Use `E 8` instead
+info: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:192:0: 'PhysProof.E8GeckRootIdentification.cartan_triangularizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:193:0: 'PhysProof.E8GeckRootIdentification.rootEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:194:0: 'PhysProof.E8GeckRootIdentification.actual_root_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:195:0: 'PhysProof.E8GeckRootIdentification.pairing_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:196:0: 'PhysProof.E8GeckRootIdentification.rootDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean:197:0: 'PhysProof.E8GeckRootIdentification.algebra_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6552/6795] Ran PhysProof.Algebra.LieGroup.E8GeckRootIdentification:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean: imports `Mathlib.Algebra.DirectSum.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6563/6795] Replayed PhysProof.Algebra.LieGroup.E8GeckSimplicity
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean: imports `Mathlib.Algebra.Lie.Weights.IsSimple` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean: imports `Mathlib.Algebra.Lie.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:48:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:134:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:139:0: PhysProof.E8GeckSimplicity.isSimple : IsSimple ℝ E8GeckConstruction.Algebra
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:140:0: PhysProof.E8GeckSimplicity.ideal_dichotomy (I : LieIdeal ℝ E8GeckConstruction.Algebra) : I = ⊥ ∨ I = ⊤
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:141:0: PhysProof.E8GeckSimplicity.product_not_simple : ¬IsSimple ℝ (E8GeckConstruction.Algebra × E8GeckConstruction.Algebra)
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:154:0: 'PhysProof.E8GeckSimplicity.reflection_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:155:0: 'PhysProof.E8GeckSimplicity.actual_root_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:156:0: 'PhysProof.E8GeckSimplicity.isSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:157:0: 'PhysProof.E8GeckSimplicity.cartan_generator_ideal_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:158:0: 'PhysProof.E8GeckSimplicity.nonabelian_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean:159:0: 'PhysProof.E8GeckSimplicity.product_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [6564/6795] Ran PhysProof.Algebra.LieGroup.E8GeckSimplicity:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean: imports `Mathlib.Algebra.Lie.Weights.IsSimple` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean: imports `Mathlib.Algebra.Lie.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [6565/6795] Replayed PhysProof.Algebra.LieGroup.E8GeckScalarCentroid
+warning: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:114:0: PhysProof.E8GeckScalarCentroid.unique_scalar (T : AdjointEnd) : ∃! t, T = t • LieModuleHom.id
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:115:0: PhysProof.E8GeckScalarCentroid.idempotent_dichotomy (T : AdjointEnd)
+  (h : ∀ (x : E8GeckConstruction.Algebra), T (T x) = T x) : T = 0 ∨ T = LieModuleHom.id
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:127:0: 'PhysProof.E8GeckScalarCentroid.scalar_on_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:128:0: 'PhysProof.E8GeckScalarCentroid.exists_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:129:0: 'PhysProof.E8GeckScalarCentroid.unique_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:130:0: 'PhysProof.E8GeckScalarCentroid.idempotent_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean:131:0: 'PhysProof.E8GeckScalarCentroid.two_scalar_not_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [6566/6795] Ran PhysProof.Algebra.LieGroup.E8GeckScalarCentroid:irArts
+ℹ [18210/18261] Built PhysProof.Util.AssertNotAxiom (638ms)
+✔ [18211/18261] Ran PhysProof.Util.AssertNotAxiom:irArts
+⚠ [18212/18261] Built PhysProof.Linter (848ms)
+⚠ [18213/18261] Ran PhysProof.Linter:irArts
+⚠ [18214/18261] Built PhysProof.Algebra.LieGroup.SpecialUnitaryBlock (2.4s)
+⚠ [18215/18261] Ran PhysProof.Algebra.LieGroup.SpecialUnitaryBlock:irArts
+⚠ [18218/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactComplexification (5.5s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean: imports `Mathlib.Algebra.Lie.BaseChange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean: imports `Mathlib.LinearAlgebra.Complex.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean: imports `Mathlib.RingTheory.Flat.FaithfullyFlat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:120:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:131:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:165:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:168:22: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:295:0: PhysProof.E8GeckCompactComplexification.lieEquivalence : CompactComplex ≃ₗ⁅ℂ⁆ SplitComplex
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:296:0: PhysProof.E8GeckCompactComplexification.mixed_bracket_control (i : ↥base.support) :
+  lieEquivalence ⁅1 ⊗ₜ[ℝ] compactSkewGenerator i, 1 ⊗ₜ[ℝ] compactCartanGenerator i⁆ =
+    Complex.I ⊗ₜ[ℝ] ⁅generators.e i - generators.f i, generators.h i⁆
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:323:0: 'PhysProof.E8GeckCompactComplexification.lieEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:324:0: 'PhysProof.E8GeckCompactComplexification.backward_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:325:0: 'PhysProof.E8GeckCompactComplexification.compact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:326:0: 'PhysProof.E8GeckCompactComplexification.compact_complex_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:327:0: 'PhysProof.E8GeckCompactComplexification.mixed_bracket_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:328:0: 'PhysProof.E8GeckCompactComplexification.imaginary_bracket_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:329:0: 'PhysProof.E8GeckCompactComplexification.mixed_bracket_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean:330:0: 'PhysProof.E8GeckCompactComplexification.imaginary_sign_negative_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [18219/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactComplexification:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean: imports `Mathlib.Algebra.Lie.BaseChange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean: imports `Mathlib.LinearAlgebra.Complex.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean: imports `Mathlib.RingTheory.Flat.FaithfullyFlat.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18220/18261] Built PhysProof.Topology.PresentationVanKampen (3.4s)
+⚠ [18221/18261] Ran PhysProof.Topology.PresentationVanKampen:irArts
+⚠ [18222/18261] Built PhysProof.Algebra.LieGroup.UnitarySphereSection (3.9s)
+⚠ [18223/18261] Ran PhysProof.Algebra.LieGroup.UnitarySphereSection:irArts
+⚠ [18224/18261] Built PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts (1.9s)
+⚠ [18225/18261] Ran PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts:irArts
+⚠ [18226/18261] Built PhysProof.Topology.SphereCover (2.5s)
+⚠ [18227/18261] Ran PhysProof.Topology.SphereCover:irArts
+⚠ [18228/18261] Built PhysProof.Algebra.LieGroup.OctonionAutomorphism (9.7s)
+⚠ [18229/18261] Ran PhysProof.Algebra.LieGroup.OctonionAutomorphism:irArts
+⚠ [18230/18261] Built PhysProof.Topology.TwoChartSimplyConnected (2.0s)
+✔ [18231/18261] Ran PhysProof.Topology.TwoChartSimplyConnected:irArts
+⚠ [18232/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity (4.0s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:48:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:61:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:69:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:113:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:150:38: `Submodule.IsCompl.projection` has been deprecated: Use `Submodule.projection` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection` to `projection x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:161:9: `Submodule.IsCompl.projection_eq_self_iff` has been deprecated: Use `Submodule.projection_eq_self_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_eq_self_iff` to `projection_eq_self_iff x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:161:53: `Submodule.IsCompl.projection_apply_mem` has been deprecated: Use `Submodule.projection_apply_mem` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_mem` to `projection_apply_mem x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:163:8: `Submodule.IsCompl.projection_apply_eq_zero_iff` has been deprecated: Use `Submodule.projection_apply_eq_zero_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_eq_zero_iff` to `projection_apply_eq_zero_iff x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:164:16: `Submodule.IsCompl.projection_apply_mem` has been deprecated: Use `Submodule.projection_apply_mem` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_mem` to `projection_apply_mem x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:168:14: `Submodule.IsCompl.projection_add_projection_eq_self` has been deprecated: Use `Submodule.projection_add_projection_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_add_projection_eq_self` to `projection_add_projection_eq_self x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:173:23: `Submodule.IsCompl.projection_eq_self_iff` has been deprecated: Use `Submodule.projection_eq_self_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_eq_self_iff` to `projection_eq_self_iff x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:174:26: `Submodule.IsCompl.projection_apply_mem` has been deprecated: Use `Submodule.projection_apply_mem` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_mem` to `projection_apply_mem x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:190:22: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:193:24: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:206:20: `TensorProduct.induction_on` has been deprecated: Use `TensorProduct.inductionOn` instead
+
+Note: The updated constant has a different type:
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+instead of
+  ∀ {R : Type u_1} [inst : CommSemiring R] {M : Type u_5} {N : Type u_6} [inst_1 : AddCommMonoid M]
+    [inst_2 : AddCommMonoid N] [inst_3 : Module R M] [inst_4 : Module R N] {motive : M ⊗[R] N → Prop} (z : M ⊗[R] N),
+    motive 0 →
+      (∀ (x : M) (y : N), motive (x ⊗ₜ[R] y)) → (∀ (x y : M ⊗[R] N), motive x → motive y → motive (x + y)) → motive z
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:264:28: `Submodule.IsCompl.projection_eq_self_iff` has been deprecated: Use `Submodule.projection_eq_self_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_eq_self_iff` to `projection_eq_self_iff x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:269:36: `Submodule.IsCompl.projection_apply_mem` has been deprecated: Use `Submodule.projection_apply_mem` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_mem` to `projection_apply_mem x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:301:33: `Submodule.IsCompl.projection_apply_mem` has been deprecated: Use `Submodule.projection_apply_mem` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_mem` to `projection_apply_mem x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:305:24: `Submodule.IsCompl.projection_eq_self_iff` has been deprecated: Use `Submodule.projection_eq_self_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_eq_self_iff` to `projection_eq_self_iff x`).
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:326:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:331:0: PhysProof.E8GeckCompactSimplicity.isSimple : LieAlgebra.IsSimple ℝ Compact
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:332:0: PhysProof.E8GeckCompactSimplicity.ideal_dichotomy (I : LieIdeal ℝ Compact) : I = ⊥ ∨ I = ⊤
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:333:0: PhysProof.E8GeckCompactSimplicity.cartan_generator_ideal_control :
+  LieSubmodule.lieSpan ℝ Compact {compactCartanGenerator (baseIndex 0)} = ⊤
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:334:0: PhysProof.E8GeckCompactSimplicity.product_not_simple : ¬LieAlgebra.IsSimple ℝ (Compact × Compact)
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:366:0: 'PhysProof.E8GeckCompactSimplicity.complex_exists_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:367:0: 'PhysProof.E8GeckCompactSimplicity.complex_idempotent_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:368:0: 'PhysProof.E8GeckCompactSimplicity.idealProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:369:0: 'PhysProof.E8GeckCompactSimplicity.ideal_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:370:0: 'PhysProof.E8GeckCompactSimplicity.isSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:371:0: 'PhysProof.E8GeckCompactSimplicity.cartan_generator_ideal_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:372:0: 'PhysProof.E8GeckCompactSimplicity.nonabelian_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean:373:0: 'PhysProof.E8GeckCompactSimplicity.product_not_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18233/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18234/18261] Built PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected (1.8s)
+✔ [18235/18261] Ran PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected:irArts
+⚠ [18236/18261] Built PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm (2.6s)
+⚠ [18237/18261] Ran PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm:irArts
+⚠ [18238/18261] Built PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS (1.6s)
+⚠ [18239/18261] Ran PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS:irArts
+⚠ [18240/18261] Built PhysProof.Geometry.FiberBundle.PrincipalBundle (9.4s)
+⚠ [18241/18261] Ran PhysProof.Geometry.FiberBundle.PrincipalBundle:irArts
+⚠ [18242/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism (3.7s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:299:0: PhysProof.E8GeckCompactAutomorphism.automorphismSubgroup : Subgroup (Space →L[ℝ] Space)ˣ
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:300:0: PhysProof.E8GeckCompactAutomorphism.autCompactSpace : CompactSpace Aut
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:301:0: PhysProof.E8GeckCompactAutomorphism.noSmallSubgroups : ∃ U ∈ 𝓝 1, ∀ (H : Subgroup Aut), ↑H ⊆ U → H = ⊥
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:302:0: PhysProof.E8GeckCompactAutomorphism.flipAut_ne_one : flipAut ≠ 1
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:303:0: PhysProof.E8GeckCompactAutomorphism.toCompactContinuous : Space ≃L[ℝ] Compact
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:346:0: 'PhysProof.E8GeckCompactAutomorphism.toCompactContinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:347:0: 'PhysProof.E8GeckCompactAutomorphism.equiv_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:348:0: 'PhysProof.E8GeckCompactAutomorphism.isCompact_automorphismSubgroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:349:0: 'PhysProof.E8GeckCompactAutomorphism.noSmallSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:350:0: 'PhysProof.E8GeckCompactAutomorphism.flipLinear_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:351:0: 'PhysProof.E8GeckCompactAutomorphism.flipAut_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:352:0: 'PhysProof.E8GeckCompactAutomorphism.flipAut_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean:353:0: 'PhysProof.E8GeckCompactAutomorphism.ofLieEquiv_lieEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18243/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism:irArts
+⚠ [18244/18261] Built PhysProof.Geometry.FiberBundle.Connection (3.4s)
+⚠ [18245/18261] Ran PhysProof.Geometry.FiberBundle.Connection:irArts
+⚠ [18246/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactDerivation (1.7s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean: imports `Mathlib.Algebra.Lie.Derivation.Killing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:31:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:159:0: PhysProof.E8GeckCompactDerivation.innerEquiv : Space ≃ₗ⁅ℝ⁆ Derivation
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:160:0: PhysProof.E8GeckCompactDerivation.unique_inner (D : Derivation) : ∃! x, (LieDerivation.ad ℝ Space) x = D
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:161:0: PhysProof.E8GeckCompactDerivation.derivation_adjoint (D : Derivation) :
+  ContinuousLinearMap.adjoint (continuousOperator D) = -continuousOperator D
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:162:0: PhysProof.E8GeckCompactDerivation.identity_not_derivation : ¬∃ D, ↑D = LinearMap.id
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:191:0: 'PhysProof.E8GeckCompactDerivation.unique_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:192:0: 'PhysProof.E8GeckCompactDerivation.derivation_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:193:0: 'PhysProof.E8GeckCompactDerivation.derivation_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:194:0: 'PhysProof.E8GeckCompactDerivation.adjoint_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:195:0: 'PhysProof.E8GeckCompactDerivation.nonzero_derivation_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean:196:0: 'PhysProof.E8GeckCompactDerivation.identity_not_derivation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18247/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactDerivation:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean: imports `Mathlib.Algebra.Lie.Derivation.Killing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18248/18261] Built PhysProof.Algebra.LieGroup.MatrixLieGroup (7.0s)
+⚠ [18249/18261] Ran PhysProof.Algebra.LieGroup.MatrixLieGroup:irArts
+⚠ [18250/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactExponential (1.8s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:225:0: PhysProof.E8GeckCompactExponential.expOperator_lie (D : E8GeckCompactDerivation.Derivation) (t : ℝ) (x y : Space) :
+  (expOperator D t) ⁅x, y⁆ = ⁅(expOperator D t) x, (expOperator D t) y⁆
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:226:0: PhysProof.E8GeckCompactExponential.continuous_expAut (D : E8GeckCompactDerivation.Derivation) : Continuous (expAut D)
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:227:0: PhysProof.E8GeckCompactExponential.expAut_mem_identityComponent (D : E8GeckCompactDerivation.Derivation) (t : ℝ) :
+  expAut D t ∈ Subgroup.connectedComponentOfOne Aut
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:228:0: PhysProof.E8GeckCompactExponential.nonidentity_motion_control :
+  ∃ t, (equiv (expAut (innerEquiv skewVector) t)) cartanVector ≠ cartanVector
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:260:0: 'PhysProof.E8GeckCompactExponential.expOperator_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:261:0: 'PhysProof.E8GeckCompactExponential.expAut_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:262:0: 'PhysProof.E8GeckCompactExponential.expAut_mem_identityComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:263:0: 'PhysProof.E8GeckCompactExponential.expOperator_derivative_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:264:0: 'PhysProof.E8GeckCompactExponential.expAut_family_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:265:0: 'PhysProof.E8GeckCompactExponential.expAut_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:266:0: 'PhysProof.E8GeckCompactExponential.zero_derivation_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:267:0: 'PhysProof.E8GeckCompactExponential.nonidentity_motion_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean:268:0: 'PhysProof.E8GeckCompactExponential.identityComponent_nontrivial_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [18251/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactExponential:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18252/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice (5.6s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:33:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:35:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:39:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:41:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:55:29: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:59:29: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:108:13: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:108:44: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:141:33: `Submodule.coe_norm` has been deprecated: use `norm_coe`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:165:42: `Submodule.linearProjOfIsCompl` has been deprecated: Use `Submodule.projectionOnto` instead
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:191:2: `Submodule.IsCompl.projection_apply_mem` has been deprecated: Use `Submodule.projection_apply_mem` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_mem` to `Submodule.projection_apply_mem x`).
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵I̵s̵C̵o̵m̵p̵l̵.̵p̵r̵o̵j̵e̵c̵t̵i̵o̵n̵_̵a̵p̵p̵l̵y̵_̵m̵e̵m̵S̲u̲b̲m̲o̲d̲u̲l̲e̲.̲p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲_̲a̲p̲p̲l̲y̲_̲m̲e̲m̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:194:2: `Submodule.IsCompl.projection_add_projection_eq_self` has been deprecated: Use `Submodule.projection_add_projection_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_add_projection_eq_self` to `Submodule.projection_add_projection_eq_self x`).
+
+Hint: Replace the deprecated name:
+  Submodule.I̵s̵C̵o̵m̵pl̵.̵p̵rojection_add_projection_eq_self
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:270:47: `ContinuousLinearMap.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵m̲u̲l̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲c̲o̲m̲p̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:319:2: `Submodule.linearProjOfIsCompl_apply_left` has been deprecated: Use `Submodule.projectionOnto_apply_left` instead
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵l̵i̵n̵e̵a̵r̵P̵r̵o̵j̵O̵f̵I̵s̵C̵o̵m̵p̵l̵_̵a̵p̵p̵l̵y̵_̵l̵e̵f̵t̵S̲u̲b̲m̲o̲d̲u̲l̲e̲.̲p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲O̲n̲t̲o̲_̲a̲p̲p̲l̲y̲_̲l̲e̲f̲t̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:325:3: `Submodule.IsCompl.projection_apply_eq_zero_iff` has been deprecated: Use `Submodule.projection_apply_eq_zero_iff` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.projection_apply_eq_zero_iff` to `Submodule.projection_apply_eq_zero_iff x`).
+
+Hint: Replace the deprecated name:
+  S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵I̵s̵C̵o̵m̵p̵l̵.̵p̵r̵o̵j̵e̵c̵t̵i̵o̵n̵_̵a̵p̵p̵l̵y̵_̵e̵q̵_̵z̵e̵r̵o̵_̵i̵f̵f̵S̲u̲b̲m̲o̲d̲u̲l̲e̲.̲p̲r̲o̲j̲e̲c̲t̲i̲o̲n̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲z̲e̲r̲o̲_̲i̲f̲f̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:354:27: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:354:58: `ContinuousLinearMap.neg_apply` has been deprecated: Use `neg_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.neg_apply` to `neg_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵n̵e̵g̵_̵a̵p̵p̵l̵y̵n̲e̲g̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:383:12: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:387:0: PhysProof.E8GeckCompactLocalSlice.kernel_eq_derivation_image (T : Operator) : T ∈ kernel ↔ ∃ D, continuousOperator D = T
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:388:0: PhysProof.E8GeckCompactLocalSlice.complement_rigidity :
+  ∃ r, 0 < r ∧ ∀ T ∈ complement, ‖T‖ < r → (∀ (x y : Space), (1 + T) ⁅x, y⁆ = ⁅(1 + T) x, (1 + T) y⁆) → T = 0
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:389:0: PhysProof.E8GeckCompactLocalSlice.sliceChart : OpenPartialHomeomorph Operator Operator
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:390:0: PhysProof.E8GeckCompactLocalSlice.aut_local_exponential :
+  ∀ᶠ (g : Aut) in 𝓝 1, expAut (kernelDerivation (localGenerator ↑↑g)) 1 = g
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:391:0: PhysProof.E8GeckCompactLocalSlice.exponential_locally_injective :
+  ∃ U ∈ 𝓝 0, Set.InjOn (fun X ↦ expOperator (kernelDerivation X) 1) U
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:447:0: 'PhysProof.E8GeckCompactLocalSlice.kernel_eq_derivation_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:448:0: 'PhysProof.E8GeckCompactLocalSlice.complement_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:449:0: 'PhysProof.E8GeckCompactLocalSlice.slice_strict_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:450:0: 'PhysProof.E8GeckCompactLocalSlice.sliceInverse_strict_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:451:0: 'PhysProof.E8GeckCompactLocalSlice.aut_local_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:452:0: 'PhysProof.E8GeckCompactLocalSlice.exponential_locally_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:453:0: 'PhysProof.E8GeckCompactLocalSlice.identity_not_kernel_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:454:0: 'PhysProof.E8GeckCompactLocalSlice.nonzero_kernel_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean:455:0: 'PhysProof.E8GeckCompactLocalSlice.zero_map_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18253/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18254/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity (4.7s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean: imports `Mathlib.GroupTheory.Subgroup.Simple` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean: imports `Mathlib.Topology.Algebra.OpenSubgroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:84:34: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:88:41: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:162:6: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:287:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:322:15: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:357:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:411:0: PhysProof.E8GeckCompactGroupSimplicity.normal_subgroup_dichotomy (N : Subgroup Group) [N.Normal] : N = ⊥ ∨ N = ⊤
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:412:0: PhysProof.E8GeckCompactGroupSimplicity.groupSimple : IsSimpleGroup Group
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:413:0: PhysProof.E8GeckCompactGroupSimplicity.center_eq_bot : Subgroup.center Group = ⊥
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:414:0: PhysProof.E8GeckCompactGroupSimplicity.noncommuting_control : ∃ g h, g * h ≠ h * g
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:464:0: 'PhysProof.E8GeckCompactGroupSimplicity.differenceSpan_lie' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:465:0: 'PhysProof.E8GeckCompactGroupSimplicity.differences_span_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:466:0: 'PhysProof.E8GeckCompactGroupSimplicity.commutatorCurve_strict_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:467:0: 'PhysProof.E8GeckCompactGroupSimplicity.normal_parametrization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:468:0: 'PhysProof.E8GeckCompactGroupSimplicity.normal_isOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:469:0: 'PhysProof.E8GeckCompactGroupSimplicity.groupSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:470:0: 'PhysProof.E8GeckCompactGroupSimplicity.noncommuting_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:471:0: 'PhysProof.E8GeckCompactGroupSimplicity.center_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean:472:0: 'PhysProof.E8GeckCompactGroupSimplicity.trivial_subgroup_not_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [18255/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity:irArts
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean: imports `Mathlib.GroupTheory.Subgroup.Simple` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean: imports `Mathlib.Topology.Algebra.OpenSubgroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18256/18261] Built PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup (160s)
+⚠ [18257/18261] Ran PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup:irArts
+⚠ [18258/18261] Built PhysProof.Algebra.LieGroup.CompactSimple (4.7s)
+⚠ [18259/18261] Ran PhysProof.Algebra.LieGroup.CompactSimple:irArts
+⚠ [18260/18261] Built PhysProof.Algebra.LieGroup.E8GeckCompactSimple (2.4s)
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+warning: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:40:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:66:0: PhysProof.E8GeckCompactSimple.compactSimple : CompactSimpleLieGroup Carrier
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:67:0: PhysProof.E8GeckCompactSimple.noSmallSubgroups : ∃ U ∈ 𝓝 1, ∀ (H : Subgroup Carrier), ↑H ⊆ U → H = ⊥
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:68:0: PhysProof.E8GeckCompactSimple.normal_control (N : Subgroup Carrier) [N.Normal] : N = ⊥ ∨ N = ⊤
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:69:0: PhysProof.E8GeckCompactSimple.motion_control :
+  ∃ t, (equiv (expAut (innerEquiv skewVector) t)) cartanVector ≠ cartanVector
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:80:0: 'PhysProof.E8GeckCompactSimple.noSmallSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:81:0: 'PhysProof.E8GeckCompactSimple.compactSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:82:0: 'PhysProof.E8GeckCompactSimple.normal_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:83:0: 'PhysProof.E8GeckCompactSimple.center_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:84:0: 'PhysProof.E8GeckCompactSimple.motion_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:85:0: 'PhysProof.E8GeckCompactSimple.identity_neighborhood_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean:86:0: 'PhysProof.E8GeckCompactSimple.abelian_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [18261/18261] Ran PhysProof.Algebra.LieGroup.E8GeckCompactSimple:irArts
+Build completed successfully (18261 jobs).

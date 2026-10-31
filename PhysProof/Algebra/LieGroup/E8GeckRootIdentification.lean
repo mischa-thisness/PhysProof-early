@@ -88,7 +88,10 @@ theorem pairing_controls :
       generators.baseSupp (baseIndex 0) (generators.h' (baseIndex 2)) = -1 ∧
       generators.baseSupp (baseIndex 0) (generators.h' (baseIndex 1)) = 0 := by
   rw [simple_root_pairing, simple_root_pairing, simple_root_pairing]
-  norm_num [CartanMatrix.E₈, Matrix.cons_val_two]
+  -- RC2: `CartanMatrix.E₈` is now a deprecated `abbrev E₈ := E 8` over a generic if-formula
+  -- (Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean:59-65, 95-107); its 4.30 literal body is
+  -- the lemma `CartanMatrix.E_eight_eq`, so rewrite with that instead of unfolding `E₈`.
+  norm_num [CartanMatrix.E_eight_eq, Matrix.cons_val_two]
 
 /-- Index the zero weight separately from the actual nonzero roots. -/
 def rootCharacter : Option Cartan.root → (Cartan → ℝ)
@@ -130,7 +133,12 @@ theorem rootFamily_spans : (⨆ i, rootFamily i) = ⊤ := by
   by_cases hχ : χ = 0
   · subst χ
     exact le_iSup (fun i => rootSpace Cartan (rootCharacter i)) none
-  let α : Cartan.root := ⟨⟨χ, hz⟩, by simpa [LieSubalgebra.root, Weight.IsZero] using hχ⟩
+  -- RC2: `simpa ... using` now closes at reducible transparency, so the semireducible
+  -- `Weight.IsZero` under the goal's `IsNonZero` abbrev no longer unfolds in the final match
+  -- against `hχ : ¬χ = 0` (Lean/Elab/Tactic/Simpa.lean:119-121, 165-177;
+  -- Init/Tactics.lean:814-817; 4.30 used ambient isDefEq, Simpa.lean:82). `using!` selects
+  -- the 4.30 default-transparency close.
+  let α : Cartan.root := ⟨⟨χ, hz⟩, by simpa [LieSubalgebra.root, Weight.IsZero] using! hχ⟩
   exact le_iSup (fun i => rootSpace Cartan (rootCharacter i)) (some α)
 
 /-- An internal direct-sum decomposition of the actual algebra, including its Cartan. -/
