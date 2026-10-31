@@ -15,18 +15,25 @@
       "task": "lean436-rc2-prep-2026-10-29",
       "commit": "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab",
       "parents": [
-        "52e2b95502ea4ed8d87783169da5fb2cf707469a"
+        "c179f5b36eabc1f9378bd051435dffa34193fbef"
       ],
-      "role": "Codex RC2 preparation base (Lean v4.36.0-rc2 + Mathlib 9d581dfff2e41de989072ea63abf3daf69311520 + 86 Oct-23/24/29 migration tasks)"
+      "role": "Codex RC2 preparation base (Lean v4.36.0-rc2 + Mathlib 9d581dfff2e41de989072ea63abf3daf69311520 + 86 Oct-23/24/29 migration tasks)",
+      "logical_predecessors": [
+        "52e2b95502ea4ed8d87783169da5fb2cf707469a"
+      ]
     },
     {
       "step": 2,
       "task": "lean436-rc2-candidate-2026-10-30",
       "commit": "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5",
       "parents": [
+        "52e2b95502ea4ed8d87783169da5fb2cf707469a",
         "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab"
       ],
-      "role": "Codex RC2 candidate assembly"
+      "role": "Codex RC2 candidate assembly",
+      "logical_predecessors": [
+        "1e3df27e6fdc73faf0fde2af433aef6eec8e61ab"
+      ]
     },
     {
       "step": 3,
@@ -69,27 +76,36 @@
       "task": "claude-e8-rc2-batch1-2026-10-30",
       "commit": "b8939d0e90247e1d63c2680bda0bcfbd3f516402",
       "parents": [
-        "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5"
+        "f22ea7c931b7f74f7fb75da2518e1d0cfaa7eea0"
       ],
-      "role": "Claude E8 Batch 1 (4 modules: E8CartanGeometry, E8SimpleRootGeometry, E8RootReflection, E8ChevalleyBasis)"
+      "role": "Claude E8 Batch 1 (4 modules: E8CartanGeometry, E8SimpleRootGeometry, E8RootReflection, E8ChevalleyBasis)",
+      "logical_predecessors": [
+        "1f5cd4b37190a7696ff7f14e2a3adc7d012343c5"
+      ]
     },
     {
       "step": 8,
       "task": "claude-e8-rc2-batch2-2026-10-30",
       "commit": "1ad5c77920b4a517bb95e94da48ddc45b6dca60f",
       "parents": [
-        "b8939d0e90247e1d63c2680bda0bcfbd3f516402"
+        "39c818b937af8f6ba6ee139fec444706a71d4ddf"
       ],
-      "role": "Claude E8 Batch 2 (5 modules: E8GeckGenerators, E8GeckRelations, E8GeckSerre, E8GeckDerivation, E8GeckAdjoint)"
+      "role": "Claude E8 Batch 2 (5 modules: E8GeckGenerators, E8GeckRelations, E8GeckSerre, E8GeckDerivation, E8GeckAdjoint)",
+      "logical_predecessors": [
+        "b8939d0e90247e1d63c2680bda0bcfbd3f516402"
+      ]
     },
     {
       "step": 9,
       "task": "claude-e8-rc2-batch3-2026-10-30",
       "commit": "93fba10b48b90c2e6bb7287fd7e289402e92ee6e",
       "parents": [
-        "1ad5c77920b4a517bb95e94da48ddc45b6dca60f"
+        "cb3714d1c6d01639fb95ffcfa4528aa3b7435455"
       ],
-      "role": "Claude E8 Batch 3 (7 modules: E8KillingForm, E8CompactForm, E8GeckCompactGroup, E8GeckCompactManifold, E8GeckCompactTorus, E8GeckCompactRootDecomposition, E8GeckCompactSimple)"
+      "role": "Claude E8 Batch 3 (7 modules: E8KillingForm, E8CompactForm, E8GeckCompactGroup, E8GeckCompactManifold, E8GeckCompactTorus, E8GeckCompactRootDecomposition, E8GeckCompactSimple)",
+      "logical_predecessors": [
+        "1ad5c77920b4a517bb95e94da48ddc45b6dca60f"
+      ]
     },
     {
       "step": 10,
@@ -1400,7 +1416,46 @@
             ],
             "pure_kernel": true
           }
-        ]
+        ],
+        "modules": [
+          "PhysProof.Algebra.LieGroup.SU2Irreps",
+          "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+          "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+          "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+          "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+          "PhysProof.Foundations.Awareness.FixedPoint",
+          "PhysProof.Foundations.Awareness.PhysProof",
+          "PhysProof.Foundations.Awareness.Rich",
+          "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+          "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+          "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+          "PhysProof.Foundations.ItFromBit.ItFromBit",
+          "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+          "PhysProof.Foundations.Metatheory.SheafOfSorries",
+          "PhysProof.Foundations.Metatheory.TaoICM",
+          "PhysProof.Foundations.ProofEconomy.Goodhart",
+          "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+          "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+          "PhysProof.Physics.QFT.Axioms.HaagKastler",
+          "PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+          "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+          "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+          "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+          "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+          "PhysProof.Physics.Quantum.HydrogenForm",
+          "PhysProof.Physics.Quantum.SchrodingerEquation",
+          "PhysProof.Targets.DigitalPhysicsBootstrap",
+          "PhysProof.Targets.HolographicEntropy",
+          "PhysProof.Targets.ItFromBitBridge",
+          "PhysProof.Targets.ItFromBitUAT",
+          "PhysProof.Targets.NeuralVerification",
+          "PhysProof.Targets.PregeometryTarget",
+          "PhysProof.Targets.RiemannHypothesis",
+          "PhysProof.Targets.SpectralGapHierarchy",
+          "PhysProof.Targets.SpectralGapUndecidability"
+        ],
+        "checker_count_note": "lean4lean reports 77,205 declarations; con-leche and con-ron report 77,204 file records with 2 inductive blocks (Lean.Syntax and PhysProof.BFInstruction, 59 generated records) modeled in-process and checked by the fold."
       },
       "project_axiom_bearing_group": {
         "declarations_count": 45,
@@ -1412,12 +1467,12 @@
         "paranoid_log_sha256": "73edb3c5ccb8dab6db558176449860fdcb10640984f84ad3dbbde82337ab3b23",
         "exit_code": 1,
         "checkers": {
-          "Lean paranoid": "accepted",
-          "lean4lean": "accepted (80382 declarations)",
-          "nanoda": "declined (non-standard project axioms not in standard 3)",
-          "con-leche": "declined (non-standard project axioms not in standard 3)",
-          "con-ron": "declined (non-standard project axioms not in standard 3)",
-          "Lean default": "accepted"
+          "Lean paranoid": "ACCEPT",
+          "lean4lean": "ACCEPT (80,382 declarations)",
+          "nanoda": "REJECT / PANIC (exit 101: missing nonstandard project axiom declaration in stripped export)",
+          "con-leche": "REJECT / DECLINE (declines non-standard project axioms)",
+          "con-ron": "REJECT / DECLINE (declines non-standard project axioms)",
+          "Lean default": "ACCEPT"
         },
         "declarations": [
           {
@@ -1958,7 +2013,26 @@
             ],
             "pure_kernel": false
           }
-        ]
+        ],
+        "modules": [
+          "PhysProof.Algebra.LieGroup.SU2Irreps",
+          "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+          "PhysProof.Physics.QFT.Axioms.HaagKastler",
+          "PhysProof.Physics.QFT.Axioms.LCQFT",
+          "PhysProof.Physics.QFT.Axioms.Reconstruction",
+          "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+          "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+          "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+          "PhysProof.Physics.Quantum.SchrodingerEquation",
+          "PhysProof.Targets.GrandUnification",
+          "PhysProof.Targets.HolographicEntropy",
+          "PhysProof.Targets.MassGapFromLattice",
+          "PhysProof.Targets.MassGapFromOS",
+          "PhysProof.Targets.PregeometryTarget",
+          "PhysProof.Targets.SpectralGapUndecidability",
+          "PhysProof.Targets.YangMillsMassGap"
+        ],
+        "log_filename_note": "Historical filename axiom_44_paranoid.log retained; actual cohort size is 45 declarations across 16 modules."
       },
       "sorryAx_bearing_group": {
         "declarations_count": 6,
@@ -1969,12 +2043,12 @@
         "paranoid_log_sha256": "89593a07bab77e716364011a24b57089c417e7838890ee79c0e0610eb16d2fc7",
         "exit_code": 1,
         "checkers": {
-          "Lean paranoid": "accepted",
-          "lean4lean": "accepted",
-          "nanoda": "declined (sorryAx / non-standard axiom)",
-          "con-leche": "declined (skipped 6 declarations via sorryAx / non-standard axiom)",
-          "con-ron": "declined (skipped 6 declarations via sorryAx / non-standard axiom)",
-          "Lean default": "accepted"
+          "Lean paranoid": "ACCEPT",
+          "lean4lean": "ACCEPT (36,527 declarations)",
+          "nanoda": "REJECT / PANIC (exit 101: missing sorryAx/nonstandard declaration in stripped export)",
+          "con-leche": "DECLINE (skipped 6 declarations that use sorryAx; declines non-standard project axioms)",
+          "con-ron": "DECLINE (skipped 6 declarations that use sorryAx; declines non-standard project axioms)",
+          "Lean default": "ACCEPT"
         },
         "declarations": [
           {
@@ -2047,8 +2121,17 @@
             ],
             "pure_kernel": false
           }
-        ]
-      }
+        ],
+        "modules": [
+          "PhysProof.Foundations.Metatheory.SheafOfSorries",
+          "PhysProof.Geometry.FiberBundle.Connection",
+          "PhysProof.Physics.QFT.Axioms.LCQFT",
+          "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+          "PhysProof.Targets.GridAreaLaw"
+        ],
+        "log_filename_note": "Historical filename sorry_7_paranoid.log retained; actual cohort size is 6 declarations across 5 modules."
+      },
+      "binding_receipt": "META/gemini-rc2-integration-2026-10-31/export-binding-receipt.json"
     }
   },
   "stale_claims_released": [
