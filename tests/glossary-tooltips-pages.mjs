@@ -5,10 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import os from 'node:os';
 import puppeteer from 'puppeteer';
 import { withGlossaryTooltips } from '../dashboard/src/lib/glossary-tooltips.js';
 import { SITE_PAGES } from '../dashboard/src/lib/site-registry.js';
+import { ROUTES as ATLAS_ROUTES } from '../dashboard/src/atlas/data/format.js';
 const root = new URL('..', import.meta.url).pathname;
 const at = process.argv.indexOf('--url');
 const base = at >= 0 ? process.argv[at + 1] : 'http://127.0.0.1:18936';
@@ -19,7 +21,10 @@ const session = { id: '936', goal: 'Glossary fixture', timestamp: '2026-10-10T12
 const heartbeats = { generated: '2026-10-10T12:00:00Z', count: 1,
   entries: [{ label: 'fixture', session: '936', title: 'Glossary fixture', body_md: 'A Hilbert space and mass gap appear in this heartbeat.' }] };
 const state = { state: { sorry_db: { stats: {}, sorrys: [], nodes: [] } }, sessions: [session], events: [], lastSync: 'fixture', sessionsSig: 'fixture' };
-const atlasDir = path.join(root, 'tests/fixtures/atlas');
+// The Atlas client reads only the v2 manifest; the committed fixture is v1, so
+// write the same fixture as v2 for this run.
+const atlasDir = fs.mkdtempSync(path.join(os.tmpdir(), 'glossary-atlas-v2-'));
+execFileSync('python3', [path.join(root, 'scripts/atlas_format.py'), '--write-fixture', atlasDir, '--version', '2'], { stdio: 'ignore' });
 const atlasManifest = JSON.parse(fs.readFileSync(path.join(atlasDir, 'manifest.json'), 'utf8'));
 let worker;
 let workerOutput = '';
@@ -109,7 +114,7 @@ try {
     if (url.pathname === '/api/heartbeats') return json(heartbeats);
     if (url.pathname === '/api/sessions') return json({ sessions: [session] });
     if (url.pathname === '/api/session/936') return json({ session });
-    if (url.pathname === '/api/atlas/manifest') return json(atlasManifest);
+    if (url.pathname === ATLAS_ROUTES.manifest) return json(atlasManifest);
     const atlasBin = url.pathname.match(/^\/api\/atlas\/bin\/([0-9a-f]{12})$/);
     if (atlasBin) return request.respond({ contentType: 'application/octet-stream', body: fs.readFileSync(path.join(atlasDir, 'atlas-' + atlasBin[1] + '.bin')) });
     const atlasDetail = url.pathname.match(/^\/api\/atlas\/detail\/([0-9a-f]{12})\/(d\d+)$/);
@@ -141,14 +146,14 @@ try {
   console.log('PASS: compassionate-intelligence manuscript and both papers’ plain-language explanations annotate without nested triggers.');
   await page.goto(base + '/materials-technology', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.PP_MATERIALS && window.PPGlossary?.pending === 0);
-  await page.waitForSelector('#flux p [data-pp-glossary="josephson-metrology"]');
+  await page.waitForSelector('#flux [data-pp-glossary="josephson-metrology"]');
   assert.equal(await page.$$eval('.mp-page label [data-pp-glossary]', nodes => nodes.length), 0, 'materials control labels remain noninteractive');
-  await page.evaluate(() => { const term = document.querySelector('#flux p [data-pp-glossary="josephson-metrology"]'); term.scrollIntoView({ behavior: 'instant', block: 'center' }); term.focus({ preventScroll: true }); });
+  await page.evaluate(() => { const term = document.querySelector('#flux [data-pp-glossary="josephson-metrology"]'); term.scrollIntoView({ behavior: 'instant', block: 'center' }); term.focus({ preventScroll: true }); });
   await page.waitForSelector('#pp-glossary-popup:not([hidden])');
   assert.match(await page.$eval('#pp-glossary-definition', node => node.textContent), /model inputs.*does not derive/s);
   await page.screenshot({ path: path.join(shots, 'materials-prose-desktop.png') });
   await page.keyboard.press('Escape');
-  console.log('PASS: materials paper prose has qualified Josephson popups while input labels retain their original action.');
+  console.log('PASS: the materials #flux card links its Josephson definition once while input labels retain their original action.');
   await page.goto(base + '/atlas', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.PPGlossary);
   await page.waitForSelector('[data-gloss]');
@@ -192,7 +197,7 @@ try {
   await page.screenshot({ path: path.join(shots, 'paper-mobile.png') });
   await page.goto(base + '/materials-technology', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.PP_MATERIALS && window.PPGlossary?.pending === 0);
-  const longTerm = await page.waitForSelector('#flux p [data-pp-glossary="josephson-metrology"]');
+  const longTerm = await page.waitForSelector('#flux [data-pp-glossary="josephson-metrology"]');
   await page.evaluate(() => document.fonts.ready);
   await longTerm.evaluate(node => node.scrollIntoView({ behavior: 'instant', block: 'center' }));
   await longTerm.tap();
@@ -212,4 +217,5 @@ try {
 } finally {
   if (browser) await browser.close();
   if (worker) { try { process.kill(-worker.pid, 'SIGTERM'); } catch (_) {} }
+  fs.rmSync(atlasDir, { recursive: true, force: true });
 }

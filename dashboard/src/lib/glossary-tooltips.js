@@ -58,11 +58,27 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   if (window.PPGlossary) return;
   const matcher = makeMatcher(entries);
   const triggerSelector = '[data-pp-glossary],[data-gloss]';
+  // Controls and widgets never contain term buttons: a nested focus stop is
+  // invalid inside them, and the popup's click would replace their own action.
+  // A non-negative tabindex makes any element a control; negative values only
+  // mark focus targets, and a focusable region exists only to be scrolled.
   const skipSelector = 'script,style,noscript,template,pre,kbd,samp,svg,math,mjx-container,.katex,.MathJax,'
     + '.shiki,.hljs,[class*="language-"],.lean-source,.lrv-body,.lean-lines,[data-lean-file],.lean-ref,'
     + 'button,label,input,textarea,select,option,summary,[contenteditable]:not([contenteditable="false"]),'
-    + '[role="button"],[role="tab"],[role="menuitem"],[data-gloss],[data-glossary-skip],'
+    + '[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="listbox"],[role="link"],'
+    + '[role="checkbox"],[role="radio"],[role="switch"],[role="combobox"],[role="img"],'
+    + '[tabindex]:not([tabindex^="-"]):not([role="region"]),[data-gloss],[data-glossary-skip],'
     + '[data-pp-glossary],.glossary-entry-heading,#pp-glossary-popup,#atlas-glosspop';
+  // Like an encyclopaedia, link a term once per reading scope rather than at
+  // every repeat. A scope is a self-contained article (journal, heartbeat,
+  // glossary entry), an aside or named section read on its own (follow-up,
+  // inspector, Atlas panel), a disclosure or dialog, the activity log read as
+  // one stream, or else the page's main content. Unnamed sections stay part of
+  // their article; repeats inside one log entry or card are noise. "First"
+  // means first annotated: content inserted above an annotated occurrence,
+  // such as a prepended feed row, leaves the link where it is.
+  const scopeSelector = 'article,aside,section[aria-label],section[aria-labelledby],details,dialog,'
+    + '[role="dialog"],[role="log"],main';
   let active = null;
   let pinned = false;
   let closeTimer;
@@ -268,6 +284,66 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     prepare(term, id);
     return term;
   }
+  const scopeOf = element => element.closest(scopeSelector) || document.body;
+  // The DOM decides whether a scope already links a term, so re-rendered
+  // content links its new first occurrence. The cache only spares queries.
+  // Authored links, curated triggers and inline code are left as they are.
+  const linked = new WeakMap();
+  // A link in a hidden part of its scope, such as a closed panel, serves only
+  // the text inside that part: opened, the panel shows it once, and the
+  // visible text around it keeps a link of its own. A hidden scope's own links
+  // still count for that scope.
+  function serves(term, scope, element) {
+    if (!term?.isConnected || scopeOf(term) !== scope) return false;
+    const hidden = term.closest('[hidden]');
+    return !hidden || hidden.contains(scope) || hidden.contains(element);
+  }
+  function hasLink(scope, id, element) {
+    let known = linked.get(scope);
+    if (!known) linked.set(scope, known = new Map());
+    if (serves(known.get(id), scope, element)) return true;
+    // Entry ids are validated identifiers, safe inside a quoted attribute.
+    const found = Array.from(scope.querySelectorAll('.pp-glossary-term[data-pp-glossary="' + id + '"]'))
+      .find(term => serves(term, scope, element));
+    if (found) known.set(id, found);
+    else known.delete(id);
+    return Boolean(found);
+  }
+  // Elements holding a scope's unlinked repeats, so a removed link can pass
+  // to the next occurrence without walking the whole scope again.
+  const repeats = new WeakMap();
+  // The leftmost match of each term its scope does not link yet.
+  function firstMatches(scope, element, matches) {
+    const seen = new Set();
+    return matches.filter(match => {
+      const first = !seen.has(match.id) && !hasLink(scope, match.id, element);
+      seen.add(match.id);
+      if (!first) {
+        let byId = repeats.get(scope);
+        if (!byId) repeats.set(scope, byId = new Map());
+        const holders = byId.get(match.id) || [];
+        if (!holders.includes(element)) byId.set(match.id, holders.concat(element));
+      }
+      return first;
+    });
+  }
+  const noteLink = (scope, term) => linked.get(scope).set(term.dataset.ppGlossary, term);
+  // A removal can detach a scope's link or repeats. Forget them so old renders
+  // can be collected, and hand a lost link to the remaining repeats in order.
+  // All of them are offered: a repeat split by emphasis inside a block that
+  // already holds a term button no longer matches, and the next one takes it.
+  function forget(scope) {
+    const links = linked.get(scope);
+    const byId = repeats.get(scope);
+    byId?.forEach((holders, id) => byId.set(id, holders.filter(element => element.isConnected)));
+    links?.forEach((term, id) => {
+      if (term.isConnected && scopeOf(term) === scope) return;
+      links.delete(id);
+      for (const element of byId?.get(id) || []) {
+        if (scopeOf(element) === scope && !hasLink(scope, id, element)) enqueue(element);
+      }
+    });
+  }
   const blockSelector = 'p,h1,h2,h3,h4,h5,h6,li,dt,dd,figcaption,td,th';
   function isInlineBlock(element) {
     // Join phrases split only by authored emphasis ("mass <em>gap</em>").
@@ -276,7 +352,8 @@ export function installGlossaryTooltips(entries, makeMatcher) {
       && !element.querySelector(skipSelector + ',a,code,br,' + blockSelector);
   }
   function annotateBlock(element) {
-    const matches = proseMatches(element.textContent);
+    const scope = scopeOf(element);
+    const matches = firstMatches(scope, element, proseMatches(element.textContent));
     if (!matches.length) return;
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const leaves = [];
@@ -297,6 +374,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
       const term = termButton(match.id);
       term.appendChild(range.extractContents());
       range.insertNode(term);
+      noteLink(scope, term);
     }
   }
   function annotateText(node) {
@@ -320,13 +398,17 @@ export function installGlossaryTooltips(entries, makeMatcher) {
       code.setAttribute('tabindex', '0');
       return;
     }
+    const scope = scopeOf(node.parentElement);
+    const first = firstMatches(scope, node.parentElement, matches);
+    if (!first.length) return;
     const fragment = document.createDocumentFragment();
     let offset = 0;
-    for (const match of matches) {
+    for (const match of first) {
       fragment.appendChild(document.createTextNode(text.slice(offset, match.start)));
       const term = termButton(match.id);
       term.textContent = text.slice(match.start, match.end);
       fragment.appendChild(term);
+      noteLink(scope, term);
       offset = match.end;
     }
     fragment.appendChild(document.createTextNode(text.slice(offset)));
@@ -426,10 +508,17 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   const observerOptions = { childList: true, subtree: true, characterData: true };
   const observer = new MutationObserver(records => {
     if (active && !active.isConnected) close();
+    // A feed trimmed one row at a time sends a record per row; forget each
+    // affected scope once.
+    const trimmed = new Set();
     for (const record of records) {
-      if (record.type === 'characterData') enqueue(record.target);
-      else for (const node of record.addedNodes) enqueue(node);
+      if (record.type === 'characterData') { enqueue(record.target); continue; }
+      for (const node of record.addedNodes) enqueue(node);
+      if (record.target.isConnected && Array.from(record.removedNodes).some(node => node.nodeType === 1)) {
+        trimmed.add(scopeOf(record.target));
+      }
     }
+    trimmed.forEach(forget);
   });
   function enqueue(node) {
     if (!node?.isConnected || ![1, 3].includes(node.nodeType)) return;
