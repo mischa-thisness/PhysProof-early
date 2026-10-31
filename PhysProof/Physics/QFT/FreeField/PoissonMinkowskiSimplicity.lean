@@ -57,14 +57,14 @@ open Pregeometry.PoissonSpatial (spatialLaw_ae_noCollisions
   sampleCountingMeasure_total_mass finiteVolumeLaw)
 
 /-- Geometric volume on each shell has no point masses. -/
-instance shellVolume_noAtoms (n : ℕ) : NoAtoms (shellVolume n) where
+instance shellVolume_noAtoms (n : ℕ) : NullSingletonClass (shellVolume n) where
   measure_singleton x := by
     rw [shellVolume, comap_subtype_coe_apply (shell_measurable n)]
     simp
 
 /-- Normalizing finite shell volume preserves the absence of point masses. -/
 instance shellPlacement_noAtoms (n : ℕ) :
-    NoAtoms ((shellVolume n Set.univ)⁻¹ • shellVolume n) where
+    NullSingletonClass ((shellVolume n Set.univ)⁻¹ • shellVolume n) where
   measure_singleton x := by
     rw [Measure.smul_apply]
     simp
