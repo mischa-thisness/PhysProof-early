@@ -3,7 +3,11 @@ Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the project license.
 Authors: Claude Code (claude-opus-5-5[1m]), TheoPhysEval worker, 2026-10-17
 -/
-import Mathlib
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 

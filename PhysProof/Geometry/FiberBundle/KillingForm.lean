@@ -101,7 +101,6 @@ REFERENCE:
   §6.4 (Killing form for compact real forms).
 -/
 
-import Mathlib
 import PhysProof.Geometry.FiberBundle.Curvature
 
 namespace PhysProof.GaugeLieAlgebra

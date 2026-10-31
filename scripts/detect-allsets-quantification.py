@@ -84,12 +84,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _lean_decl_re import decl_re  # noqa: E402
+from _lean_decl_re import BODY_STOP_RE  # noqa: E402
 
-# Multiline instance so `_decl_body` can find the NEXT declaration from an
-# arbitrary offset (the default DECL_RE is compiled without re.MULTILINE,
-# so its `^` matches only at string start — s736 self-test catch).
-NEXT_DECL_RE = decl_re(multiline=True)
+# Multiline body-stop regex so `_decl_body` stops at the next declaration,
+# `section`, `example`, `end`, `#check`, or `assert_no_sorry` (using `decl_re`
+# alone let a trailing `section Probes ... example (E : SpectralMeasure T hsa)`
+# bleed into the preceding `structure JointSpectralMeasureB` body).
+NEXT_DECL_RE = re.compile(BODY_STOP_RE.pattern, re.MULTILINE)
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / ".allsets-quantification-report.json"
@@ -123,7 +124,11 @@ KNOWN_LEGACY = {
     "spectralPVM_exists_axiom": (
         "existence over the all-sets structure — not provable in ZFC as "
         "quantified, false under CH at continuous-spectrum instances "
-        "(s733 §0; docstring carries the finding since s736)"),
+        "(s733 §0; docstring carries the finding since s736). DELETED "
+        "2026-10-23 (reviewed extension to prop-2026-08-02-004, commit "
+        "5730f3b5e): superseded by RMKSpectral.boundedBorelPVM_tie; tombstone "
+        "in PVMBridge.lean preserves the finding. Entry kept dormant so a "
+        "re-introduction under the same name is flagged as known-legacy."),
     "spectral_theorem_axiom": (
         "∃! over the wrapper — same disease inherited (s733 §0; docstring "
         "carried the finding since s736). DELETED s797 (prop-2026-08-02-004): "
@@ -491,8 +496,11 @@ def main() -> int:
 
     ks, ts, ns = split(all_structs)
     ka, ta, na = split(all_axioms)
+    # All 13 legacy axioms in KNOWN_LEGACY have now been retired; the two live
+    # positive controls are ProjectionValuedMeasure (direct Pass-1 catch) and
+    # SpectralMeasure (Pass-2 transitive wrapper catch).
     detector_ok = "ProjectionValuedMeasure" in ks and \
-        "spectralPVM_exists_axiom" in ka
+        "SpectralMeasure" in ks
 
     report = {
         "generated": datetime.now(timezone.utc).isoformat(),

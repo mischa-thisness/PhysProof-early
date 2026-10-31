@@ -86,7 +86,6 @@ breaks: Antisymmetry's 'swap flips the sign' is only hinted by the single rotati
 </svg>
 -/
 
-import Mathlib
 import PhysProof.Geometry.FiberBundle.Curvature
 import Mathlib.Util.AssertNoSorry
 

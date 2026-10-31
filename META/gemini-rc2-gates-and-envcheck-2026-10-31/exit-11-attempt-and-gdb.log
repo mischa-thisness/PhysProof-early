@@ -1,0 +1,57 @@
+=== 1. Initial `make envcheck-force` failure on Lean 4.36.0-rc2 (before fix) ===
+Command:
+  make envcheck-force
+Output:
+  Replaying PhysProof environment through bundled kernel checker (timeout 900s)...
+  ============================================================
+    Environment Replay (lean4checker)
+  ============================================================
+
+    !! Environment replay: FAILED (process exit 245; 1 diagnosed errors) — NOT verified
+    !! ERRORS DETECTED (1 diagnostic lines):
+
+      error: bundled replay helper failed (exit -11)
+
+  Coverage: 1061 modules selected for sequential project replay
+  error: bundled replay helper failed (exit -11)
+  make: *** [Makefile:424: envcheck-force] Error 1
+
+=== 2. Minimal 2-module reproduction (exit 139 = 128 + 11 SIGSEGV) ===
+Command:
+  PHYSPROOF_ENVCHECK_ACTION=replay \
+  PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB="$(dirname "$(lake env which lean)")/../lib/lean" \
+  PHYSPROOF_ENVCHECK_MODULE_LIST=<(printf "PhysProof.Foundations.Units\nPhysProof.Foundations.Convention\n") \
+  lake env lean --json scripts/EnvcheckCoverage.lean
+Exit code:
+  139 (SIGSEGV on second module)
+
+=== 3. GDB backtrace on 2-module reproduction ===
+Command:
+  PHYSPROOF_ENVCHECK_ACTION=replay \
+  PHYSPROOF_ENVCHECK_TOOLCHAIN_LIB="$(dirname "$(lake env which lean)")/../lib/lean" \
+  PHYSPROOF_ENVCHECK_MODULE_LIST=<(printf "PhysProof.Foundations.Units\nPhysProof.Foundations.Convention\n") \
+  lake env gdb --batch -ex "run" -ex "bt 20" --args "$(lake env which lean)" --json scripts/EnvcheckCoverage.lean
+Output:
+  Thread 4 "lean" received signal SIGSEGV, Segmentation fault.
+  [Switching to thread 4 (Thread 0x7fff5ffff6c0 (LWP 1111081))]
+  0x00007ffff788740c in lean_name_eq () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #0  0x00007ffff788740c in lean_name_eq () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #1  0x00007ffff1af26a4 in l_Lean_findOLean () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #2  0x00007ffff786b70f in lean::ir::interpreter::call(lean::name const&, lean::array_ref<lean::object_ref> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #3  0x00007ffff786a4ce in lean::ir::interpreter::eval_body(lean::object_ref const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #4  0x00007ffff786b8c1 in lean::ir::interpreter::call(lean::name const&, lean::array_ref<lean::object_ref> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #5  0x00007ffff786a4ce in lean::ir::interpreter::eval_body(lean::object_ref const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #6  0x00007ffff786b8c1 in lean::ir::interpreter::call(lean::name const&, lean::array_ref<lean::object_ref> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #7  0x00007ffff786a4ce in lean::ir::interpreter::eval_body(lean::object_ref const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #8  0x00007ffff786b8c1 in lean::ir::interpreter::call(lean::name const&, lean::array_ref<lean::object_ref> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #9  0x00007ffff786a4ce in lean::ir::interpreter::eval_body(lean::object_ref const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #10 0x00007ffff786b8c1 in lean::ir::interpreter::call(lean::name const&, lean::array_ref<lean::object_ref> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #11 0x00007ffff786a4ce in lean::ir::interpreter::eval_body(lean::object_ref const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #12 0x00007ffff786b8c1 in lean::ir::interpreter::call(lean::name const&, lean::array_ref<lean::object_ref> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #13 0x00007ffff786a4ce in lean::ir::interpreter::eval_body(lean::object_ref const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #14 0x00007ffff786c98e in lean::ir::interpreter::stub_m(lean_object**) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #15 0x00007ffff7866eb7 in lean_object* lean::ir::interpreter::with_interpreter<lean_object*>(lean::elab_environment const&, lean::options const&, lean::name const&, std::__1::function<lean_object* (lean::ir::interpreter&)> const&) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #16 0x00007ffff786c6c7 in lean::ir::interpreter::stub_m_aux(lean_object**) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #17 0x00007ffff786c353 in lean::ir::interpreter::stub_8_aux(lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*, lean_object*) () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #18 0x00007ffff7893737 in lean_apply_5 () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
+  #19 0x00007ffff6fcef76 in l_Lean_Elab_Command_elabEvalCoreUnsafe___elam__0___at___00Lean_Elab_Command_elabEvalCoreUnsafe___elam__1___at___00Lean_Elab_Command_elabEvalCoreUnsafe_spec__8_spec__14___redArg___lam__1___boxed () from /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/lib/lean/libleanshared.so
