@@ -30,6 +30,21 @@ function hashString(s) {
   return h | 0;
 }
 
+// If-None-Match is a comma-separated list of entity tags, or "*". Weak
+// comparison (RFC 9110 §8.8.3): Cloudflare turns the strong manifest ETag into
+// W/"..." whenever it compresses the response, and browsers revalidate with
+// that weak form. Same logic as index.js's etagMatches, copied so this module
+// still imports into node without the whole Worker.
+function etagMatches(ifNoneMatch, etag) {
+  if (!ifNoneMatch) return false;
+  if (ifNoneMatch.trim() === '*') return true;
+  return ifNoneMatch.split(',').some(function (t) {
+    t = t.trim();
+    if (t.startsWith('W/')) t = t.slice(2);
+    return t === etag;
+  });
+}
+
 var IMMUTABLE = 'public, max-age=31536000, immutable';
 var DETAIL_KEY_RE = /^d\d{1,2}$/;
 
@@ -74,7 +89,7 @@ export async function handleAtlasApi(request, env, path, url) {
       'Vary': 'Accept-Encoding',
       'ETag': etag,
     };
-    if (request.headers.get('If-None-Match') === etag) {
+    if (etagMatches(request.headers.get('If-None-Match'), etag)) {
       return new Response(null, { status: 304, headers: headers });
     }
     return new Response(text, { headers: headers });

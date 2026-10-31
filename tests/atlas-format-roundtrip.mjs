@@ -9,11 +9,16 @@
 //   node tests/atlas-format-roundtrip.mjs .proof-atlas
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, mkdtempSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseAtlasBin, contractSnapshot, makeStringTable, SECTIONS, STATUS, KIND, EMP_ROLE, crc32, ROW_BYTE_PLANE_SECTIONS, AtlasFormatError } from '../dashboard/src/atlas/data/format.js';
+// Fixture directories are removed on exit, pass or fail, so `make test` does
+// not leave them behind in the temp directory.
+const scratchDirs = [];
+const scratch = prefix => { const dir = mkdtempSync(join(tmpdir(), prefix)); scratchDirs.push(dir); return dir; };
+process.on('exit', () => { for (const dir of scratchDirs) rmSync(dir, { recursive: true, force: true }); });
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 let fails = 0;
@@ -71,7 +76,7 @@ function validate(dir, label) {
 const legacy = validate(join(ROOT, 'tests/fixtures/atlas'), 'fixture');
 
 // 3. byte stability
-const tmp = mkdtempSync(join(tmpdir(), 'atlas-fixture-'));
+const tmp = scratch('atlas-fixture-');
 execFileSync('python3', [join(ROOT, 'scripts/atlas_format.py'), '--write-fixture', tmp]);
 const h1 = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/atlas/manifest.json'), 'utf8')).hash;
 const h2 = JSON.parse(readFileSync(join(tmp, 'manifest.json'), 'utf8')).hash;
@@ -80,7 +85,7 @@ ok(h1 === h2, 'fixture rebuild is byte-stable (' + h1 + ')');
 // 3b. the optional empirical sections: a fixture written with --empirical must parse, carry the four
 //     EMP* sections with N rows, stay within the role enum, keep bedrock rows role-free, and ship a
 //     manifest.validation block — while the committed fixture (no --empirical) stays byte-identical (3.).
-const tmpE = mkdtempSync(join(tmpdir(), 'atlas-fixture-emp-'));
+const tmpE = scratch('atlas-fixture-emp-');
 execFileSync('python3', [join(ROOT, 'scripts/atlas_format.py'), '--write-fixture', tmpE, '--empirical']);
 const pe = validate(tmpE, 'empirical fixture');
 if (pe) {
@@ -132,7 +137,7 @@ print(json.dumps({t:hashlib.sha256(b).hexdigest() for t,b in s.items()}))`;
 }
 let v2Blob;
 for (const empirical of [false, true]) {
-  const dir = mkdtempSync(join(tmpdir(), 'atlas-fixture-v2-'));
+  const dir = scratch('atlas-fixture-v2-');
   execFileSync('python3', [join(ROOT, 'scripts/atlas_format.py'), '--write-fixture', dir, '--version', '2', ...(empirical ? ['--empirical'] : [])]);
   const parsed = validate(dir, 'v2 ' + (empirical ? 'empirical' : 'plain'));
   const man = JSON.parse(readFileSync(join(dir, 'manifest.json')));

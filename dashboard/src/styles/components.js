@@ -1,5 +1,5 @@
 // Component styles (mobile responsive overrides, tablet tweaks)
-export const COMPONENT_CSS = `
+export const COMPONENT_CSS = String.raw`
 /* === Bottom Tab Bar (phone only) === */
 .bottom-tab-bar {
   display: none;
@@ -235,32 +235,6 @@ export const COMPONENT_CSS = `
     cursor: pointer;
     font-family: inherit;
   }
-}
-
-/* === Search Collapse (compact tiers) === */
-/* (s851) Widened from phone-only to <=1023: on tablet the 220px search input
-   pushed the nav onto its own header row. It expands inline on tap. */
-.search-bar-phone-toggle { display: none; }
-@media (max-width: 1023px) {
-  .search-bar.collapsed input { display: none; }
-  .search-bar.collapsed { width: auto; }
-  .search-bar-phone-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    font-size: 16px;
-    color: var(--text4);
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .search-bar-phone-toggle:hover { color: var(--amber); border-color: var(--amber); }
-  .search-bar.expanded .search-bar-phone-toggle { display: none; }
-  .search-bar.collapsed button:not(.search-bar-phone-toggle) { display: none; }
 }
 
 /* === Focus Visible Outlines (keyboard users only) === */

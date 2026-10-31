@@ -1,0 +1,2503 @@
+{
+ "generated": "2026-10-31",
+ "base": "52e2b9550",
+ "head_of_work": "0dc37182f",
+ "summary": {
+  "partly": 7,
+  "open-reserved": 55,
+  "rejected": 9,
+  "fixed": 53,
+  "open": 16,
+  "kept": 1
+ },
+ "findings": [
+  {
+   "id": "worker-01",
+   "severity": "high",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "ETag revalidation never yields 304 in production: strict If-None-Match comparison against Cloudflare-weakened ETags",
+   "files": [
+    "dashboard/src/api/routes.js:365",
+    "dashboard/src/api/routes.js:703",
+    "dashboard/src/api/routes.js:725",
+    "dashboard/src/api/atlas.js:77"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "fixed in 3c47ce9a5 (partly: atlas.js only; routes.js (/api/state, /api/heartbeats, /api/lessons) is reserved)"
+  },
+  {
+   "id": "worker-02",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Hot paths fetch and JSON-parse multi-MB KV blobs to read two or three fields",
+   "files": [
+    "dashboard/src/index.js:1188",
+    "dashboard/src/index.js:300",
+    "dashboard/src/api/routes.js:374",
+    "dashboard/src/api/routes.js:381"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-03",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "/api/data/* has no live caller; its unauthenticated refresh writes KV and calls third-party APIs",
+   "files": [
+    "dashboard/src/api/data.js:64",
+    "dashboard/src/api/data.js:180",
+    "dashboard/src/api/data.js:234",
+    "dashboard/src/api/routes.js:1626"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-04",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Payloads that change only at sync time are served no-store, parsed and re-stringified (session-continuity re-validated) on every GET",
+   "files": [
+    "dashboard/src/api/routes.js:301",
+    "dashboard/src/api/routes.js:628",
+    "dashboard/src/api/routes.js:633",
+    "dashboard/src/api/routes.js:643"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-05",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "PDFs and a ZIP are base64-inlined into the Worker script: 35% of the compressed bundle, decoded at every cold start",
+   "files": [
+    "dashboard/src/index.js:55",
+    "dashboard/src/index.js:63",
+    "dashboard/src/index.js:69",
+    "dashboard/src/index.js:71"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-06",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "index.js page routing is ~770 lines of copy-paste that site-registry.js could drive",
+   "files": [
+    "dashboard/src/index.js:357",
+    "dashboard/src/index.js:526",
+    "dashboard/src/index.js:1126",
+    "dashboard/src/lib/site-registry.js:37"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-07",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Read routes with no consumer: reports, diagrams, sysmetrics, /og-image.svg, /api/atom.xml",
+   "files": [
+    "dashboard/src/api/routes.js:1424",
+    "dashboard/src/api/routes.js:1490",
+    "dashboard/src/api/routes.js:439",
+    "dashboard/src/api/routes.js:763"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-08",
+   "severity": "low",
+   "category": "security",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 1,
+   "title": "The rate limiter only counts authenticated callers; unauthenticated routes that write KV or call upstream APIs are unthrottled",
+   "files": [
+    "dashboard/src/api/routes.js:285",
+    "dashboard/src/api/routes.js:463",
+    "dashboard/src/api/analytics.js:97",
+    "dashboard/src/api/analytics.js:112"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "worker-09",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Hashing, escaping and header helpers are duplicated across Worker modules",
+   "files": [
+    "dashboard/src/api/routes.js:12",
+    "dashboard/src/api/atlas.js:24",
+    "dashboard/src/index.js:160",
+    "dashboard/src/index.js:88"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-10",
+   "severity": "low",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "JSON error bodies are served as text/plain; 413 responses are inconsistent and one has no CORS headers",
+   "files": [
+    "dashboard/src/api/routes.js:294",
+    "dashboard/src/api/routes.js:1099",
+    "dashboard/src/api/routes.js:448",
+    "dashboard/src/api/routes.js:744"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-11",
+   "severity": "low",
+   "category": "security",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "/api/paper serves HTML documents without the site security headers (no CSP, no X-Frame-Options)",
+   "files": [
+    "dashboard/src/api/routes.js:1322",
+    "dashboard/src/api/routes.js:1331"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-12",
+   "severity": "low",
+   "category": "ux-clutter",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Trailing-slash handling differs by route; the generic 404 is a bare 'Not found'",
+   "files": [
+    "dashboard/src/index.js:361",
+    "dashboard/src/index.js:439",
+    "dashboard/src/index.js:1181",
+    "dashboard/src/index.js:1212"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "worker-13",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Dead modules in lib/: state.js and helpers.js are unused stubs; bundled-data.js has two unused exports",
+   "files": [
+    "dashboard/src/lib/state.js:1",
+    "dashboard/src/lib/helpers.js:1",
+    "dashboard/src/lib/bundled-data.js:477",
+    "dashboard/src/lib/bundled-data.js:488"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e (partly: stub modules removed; bundled-data.js FORMALIZATION_ECOSYSTEM and KEY_REFERENCES kept (curated data, owner call))"
+  },
+  {
+   "id": "worker-14",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Stale size claims in docs and comments (8 MB /api/state cap, SPA body size, sorry_db size)",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:427",
+    "dashboard/src/index.js:146",
+    "dashboard/src/index.js:1200",
+    "dashboard/src/api/routes.js:338"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "spa-core-01",
+   "severity": "high",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Artwork Gallery is always empty (reads svg_art, data has svg) and its render step names a sanitizer that does not exist",
+   "files": [
+    "dashboard/src/html/client-app.js:22250",
+    "dashboard/src/html/client-app.js:22255",
+    "dashboard/src/html/client-app.js:22267",
+    "dashboard/src/html/client-app.js:22276"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-02",
+   "severity": "high",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "renderHeader() adds unguarded document listeners each run: Strachey click-away broken from first load, Wheeler video cannot be closed, one canvas leaked per redraw",
+   "files": [
+    "dashboard/src/html/client-app.js:6746",
+    "dashboard/src/html/client-app.js:7049",
+    "dashboard/src/html/client-app.js:7193",
+    "dashboard/src/html/client-app.js:7219"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-03",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Footer string embeds a 191 KB base64 JPEG that CSS hides at every width (~192 KB gzip, ~20% of the SPA page)",
+   "files": [
+    "dashboard/src/html/client-app.js:5510",
+    "dashboard/src/html/client-app.js:21580",
+    "dashboard/src/html/client-app.js:21609",
+    "dashboard/src/styles/base.js:959"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-04",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "79 unreachable top-level declarations (127,586 bytes, ~2,444 lines) in seven clusters",
+   "files": [
+    "dashboard/src/html/client-app.js:17655-19938",
+    "dashboard/src/html/client-app.js:14390-20336",
+    "dashboard/src/html/client-app.js:2153-2438",
+    "dashboard/src/html/client-app.js:12316-12386"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-05",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Glossary inlined as a 722 KB JSON literal used only by the Cmd-K palette, while the same glossary also loads via /glossary-tooltips.js",
+   "files": [
+    "dashboard/src/html/client-app.js:55",
+    "dashboard/src/html/client-app.js:12527",
+    "dashboard/src/lib/glossary-index.js",
+    "dashboard/src/lib/glossary-tooltips.js:496"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-06",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Six static modal shells in shell.js have no opener anywhere",
+   "files": [
+    "dashboard/src/html/shell.js:191-203",
+    "dashboard/src/html/shell.js:329-354",
+    "dashboard/src/html/client-app.js:21067",
+    "dashboard/src/html/client-app.js:21077"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02"
+  },
+  {
+   "id": "spa-core-07",
+   "severity": "low",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "scrollama loaded on every SPA view with no live caller; the 280 KB d3 is used by one on-demand feature",
+   "files": [
+    "dashboard/src/html/shell.js:67",
+    "dashboard/src/html/shell.js:68",
+    "dashboard/src/html/client-app.js:18785",
+    "dashboard/src/html/client-app.js:19409"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (scrollama removed; d3 lazy-load not attempted)"
+  },
+  {
+   "id": "spa-core-08",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 2,
+   "title": "85 always-true `typeof fn === 'function'` guards on functions hoisted in the same script hide deletions and typos",
+   "files": [
+    "dashboard/src/html/client-app.js:22426",
+    "dashboard/src/html/client-app.js:16204",
+    "dashboard/src/html/client-app.js:13913"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "spa-core-09",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Write-only or never-set state: legacy graphColorMode, the APP mirror, logoTooltipVisible, _searchMode, and the renderSvgGallery stub",
+   "files": [
+    "dashboard/src/html/client-app.js:17733",
+    "dashboard/src/html/client-app.js:14258",
+    "dashboard/src/html/client-app.js:9881",
+    "dashboard/src/html/client-app.js:5279-5280"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-10",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Twelve copy-pasted markdown modal loaders with no r.ok check and a load flag set before the fetch",
+   "files": [
+    "dashboard/src/html/client-app.js:20985-21093",
+    "dashboard/src/html/client-app.js:21398-21407"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-11",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Disabled and expired paper-feature promotion still ships JS, CSS, listeners and a per-header-render refresh",
+   "files": [
+    "dashboard/src/html/paper-feature.js:3",
+    "dashboard/src/html/paper-feature.js:9",
+    "dashboard/src/html/client-app.js:35",
+    "dashboard/src/html/client-app.js:49"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "spa-core-12",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Nine unimported 'navigation map' stub modules describe client-app.js with stale anchors and the removed /learn view",
+   "files": [
+    "dashboard/src/lib/helpers.js",
+    "dashboard/src/lib/state.js",
+    "dashboard/src/lib/search.js",
+    "dashboard/src/lib/markdown.js"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "spa-core-13",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Annotation-panel CSS duplicated: the base.js copy is fully overridden by shell.js's later inline <style> and targets a non-existent element",
+   "files": [
+    "dashboard/src/styles/base.js:1346-1386",
+    "dashboard/src/html/shell.js:491-593"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02"
+  },
+  {
+   "id": "spa-core-14",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "DASHBOARD-GUIDE says generateNarrative is not called; the Live view has rendered its 'Pulse' banner since 2026-10-14",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:226",
+    "dashboard/src/html/client-app.js:15853",
+    "dashboard/src/html/client-app.js:16204"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "dsrc-01",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Three overlapping style layers: responsive.js 'owner' rules are silently overridden by design-system.js, and the docs claim the opposite",
+   "files": [
+    "dashboard/src/styles/responsive.js:4-6",
+    "dashboard/src/styles/responsive.js:41-63",
+    "dashboard/src/styles/design-system.js:1-5",
+    "dashboard/src/styles/design-system.js:34-39"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (partly: cascade comments only; the ~430 never-winning declarations need a computed-style pass)"
+  },
+  {
+   "id": "dsrc-02",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The CSS template-literal backtick hazard (s469, s584) is still ungated for the 9 plain-template style modules",
+   "files": [
+    "scripts/validate-dashboard-js.js:40-47",
+    "scripts/validate-dashboard-js.js:127-155",
+    "scripts/check-dashboard-build.sh:42-56",
+    "dashboard/src/styles/responsive.js:20-23"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02"
+  },
+  {
+   "id": "dsrc-03",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "16 dialogs in shell.js can never be opened (and 9 more duplicate ensureReportModal)",
+   "files": [
+    "dashboard/src/html/shell.js:135-203",
+    "dashboard/src/html/shell.js:329-355",
+    "dashboard/src/html/shell.js:385-390",
+    "dashboard/src/html/shell.js:399-404"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (partly: 17 unreachable shells removed from shell.js; client-app.js loaders are in reserved files)"
+  },
+  {
+   "id": "dsrc-04",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Ten dead modules: 9 doc-stub files in views/ and lib/ with no importer, plus an empty styles/live.js; 3 unused exports",
+   "files": [
+    "dashboard/src/views/graph.js",
+    "dashboard/src/views/learn.js",
+    "dashboard/src/views/live.js",
+    "dashboard/src/lib/analytics.js"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "dsrc-05",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "About 27 KB of SPA CSS rules can never match: whole retired families (ots pulse/glitter, sysmetrics, It-from-Bit tooltip, universe panel, search-bar, geodesic, vz)",
+   "files": [
+    "dashboard/src/styles/animations.js:102",
+    "dashboard/src/styles/animations.js:133-300",
+    "dashboard/src/styles/base.js:30",
+    "dashboard/src/styles/base.js:203"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (177 dead rules in all)"
+  },
+  {
+   "id": "dsrc-06",
+   "severity": "medium",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "dashboard/.planning/physproof-studio: a 132-file Rust/Leptos/Docker app that nothing builds or references, and that keeps distorting audits",
+   "files": [
+    "dashboard/.planning/physproof-studio/Cargo.toml",
+    "dashboard/.planning/physproof-studio/.github/workflows/ci.yml",
+    "dashboard/.planning/physproof-studio/src/data/experimental_data.rs",
+    "dashboard/.planning/physproof-studio/data/experimental/pdg_2024.json"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "dsrc-07",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "dashboard/README.md and package.json contradict the real routes and deploy path; `npm run deploy` bypasses every gate",
+   "files": [
+    "dashboard/README.md:12",
+    "dashboard/README.md:26-27",
+    "dashboard/README.md:31",
+    "dashboard/README.md:60"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "dsrc-08",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 1,
+   "title": "Identical helper triplets duplicated across client fragments that share one global script",
+   "files": [
+    "dashboard/src/html/progress.js:137-138",
+    "dashboard/src/html/progress.js:188",
+    "dashboard/src/html/roadmap.js:93-97",
+    "dashboard/src/html/session-continuity.js:83-89"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "dsrc-09",
+   "severity": "low",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "JetBrains Mono is shipped as three byte-identical font files under three URLs",
+   "files": [
+    "dashboard/src/fonts/fonts.js:1-18",
+    "dashboard/src/styles/typography.js:7-9",
+    "dashboard/src/fonts/jetbrains-mono-v21-latin-600.woff2",
+    "dashboard/src/fonts/jetbrains-mono-v21-latin-700.woff2"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "dsrc-10",
+   "severity": "low",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Worker-side renderMd double-escapes '&' in link hrefs and image srcs (latent)",
+   "files": [
+    "dashboard/src/lib/render-md.js:34-49"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 3c47ce9a5 (plus the nested image-link breakout found in review)"
+  },
+  {
+   "id": "dsrc-11",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "dashboard/src/data/universe.json is a stray 487 KB committed artifact with no producer or consumer",
+   "files": [
+    "dashboard/src/data/universe.json"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "dsrc-12",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "56 theme tokens are defined in theme.js but never used anywhere, including the whole advertised spacing and type scale",
+   "files": [
+    "dashboard/src/styles/theme.js:85-94",
+    "dashboard/src/styles/theme.js:150-170",
+    "dashboard/src/styles/theme.js:183-215",
+    "dashboard/src/styles/theme.js:226-229"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (partly: 32 unused tokens removed; 24 kept as the design vocabulary DESIGN.md names (owner call))"
+  },
+  {
+   "id": "dsrc-13",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Theme bootstrap copied verbatim in four places; the satellite masthead is styled by two competing stylesheets",
+   "files": [
+    "dashboard/src/html/shell.js:31-35",
+    "dashboard/src/lib/satellite-chrome.js:32-39",
+    "dashboard/src/lib/satellite-chrome.js:44-70",
+    "dashboard/src/lib/satellite-chrome.js:319-322"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "dsrc-14",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Navigation catalog kept twice (site-registry SITE_PAGES vs client PP_ESSAYS/PP_DOCS), justified by a claim the code disproves",
+   "files": [
+    "dashboard/src/lib/site-registry.js:1-12",
+    "dashboard/src/html/client-app.js:5716-5733",
+    "dashboard/src/html/papers.js:1-5"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "atlas-01",
+   "severity": "high",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Atlas gzip budget has 2,834 bytes of headroom; ~113 more declarations hard-fail the build and abort every dashboard deploy",
+   "files": [
+    "scripts/build-proof-atlas.py:110",
+    "scripts/build-proof-atlas.py:3049",
+    "scripts/deploy-dashboard.sh:96",
+    "dashboard/src/atlas/data/format.js:31"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "atlas-02",
+   "severity": "high",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Argon reads the shared PATL enums with wrong numbers: 31,125 of 31,226 declarations shown as 'sorry' on live /argon",
+   "files": [
+    "dashboard/src/argon/app.js:623",
+    "dashboard/src/argon/app.js:624",
+    "dashboard/src/argon/app.js:626",
+    "dashboard/src/argon/app.js:634"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "atlas-03",
+   "severity": "high",
+   "category": "fragility",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 3,
+   "title": "The budget is met only via an undeclared 7z dependency; every zlib candidate is 37 KB over and never wins",
+   "files": [
+    "scripts/build-proof-atlas.py:215",
+    "scripts/build-proof-atlas.py:251",
+    "scripts/build-proof-atlas.py:113",
+    "scripts/build-proof-atlas.py:121"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "atlas-04",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "15 PATL sections are never read by any consumer or are exactly derivable; dropping them saves 37.5 KB (73 KB with length-encoded offsets)",
+   "files": [
+    "dashboard/src/atlas/data/format.js:42",
+    "scripts/atlas_format.py:48",
+    "dashboard/src/atlas/data/loader.js:50",
+    "scripts/build-proof-atlas.py:3026"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "atlas-05",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Boot-chain fetch preloads are never used (credentials-mode mismatch); the shell.js comment claims the opposite",
+   "files": [
+    "dashboard/src/atlas/shell.js:644",
+    "dashboard/src/atlas/shell.js:648",
+    "dashboard/src/atlas/shell.js:649",
+    "tests/atlas-render.mjs:86"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 3c47ce9a5"
+  },
+  {
+   "id": "atlas-06",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Manifest 304 path never fires: Cloudflare weakens the ETag, and the Worker compares If-None-Match strictly",
+   "files": [
+    "dashboard/src/api/atlas.js:69",
+    "dashboard/src/api/atlas.js:77"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 3c47ce9a5"
+  },
+  {
+   "id": "atlas-07",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Tests still target the legacy /api/atlas/manifest after the v2 switch: one fails outright, two exercise the wrong path",
+   "files": [
+    "tests/header-stats-regression.mjs:447",
+    "tests/unified-validation-render.mjs:39",
+    "tests/glossary-tooltips-pages.mjs:112"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 9de17582e (with 629e28b2e: header-stats and unified-validation-render read ROUTES.manifest; glossary-tooltips-pages serves a v2 fixture there)"
+  },
+  {
+   "id": "atlas-08",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Legacy v1 retention re-uploads the frozen 16.3 MB v1 bundle on every deploy as a hard gate, for clients that can no longer boot",
+   "files": [
+    "scripts/atlas_legacy_retention.py:30",
+    "scripts/atlas_legacy_retention.py:68",
+    "scripts/deploy-dashboard.sh:515",
+    "dashboard/src/api/atlas.js:48"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "atlas-09",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Detail shard d7 is 6.1 MB raw (1.04 MB gzip) and carries 637 KB of constant or duplicated emp fields",
+   "files": [
+    "scripts/build-proof-atlas.py:1942",
+    "scripts/build-proof-atlas.py:1960",
+    "dashboard/src/atlas/ui/inspect.js:405",
+    "dashboard/src/atlas/ui/inspect.js:407"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "atlas-10",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "181 KB manifest blocks the first frame (graph-audit warns above 120 KB); 104 KB of it is Book-only text duplicated in the shards",
+   "files": [
+    "dashboard/src/atlas/ui/book.js:39",
+    "dashboard/src/atlas/ui/book.js:334",
+    "scripts/graph-audit.py:70",
+    "scripts/graph-audit.py:478"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "atlas-11",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Atlas ships its own glossary popover and 21 KB of baked definitions that the always-injected shared reader supersedes; 9 of 36 baked ids are never used",
+   "files": [
+    "dashboard/src/atlas/ui/gloss.js:43",
+    "dashboard/src/atlas/ui/gloss.js:66",
+    "dashboard/src/atlas/data/gloss.gen.js:1",
+    "scripts/atlas-gloss-gen.mjs:24"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "atlas-12",
+   "severity": "low",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Eight passing atlas test files are not wired into `make test`",
+   "files": [
+    "Makefile:557",
+    "tests/atlas-api-compat.mjs:1",
+    "tests/atlas-format-roundtrip.mjs:1",
+    "tests/test-atlas-publication.py:1"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "atlas-13",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Atlas docs describe the pre-v2 state (5 byte-plane sections, /api/atlas/manifest as current, 300 s staleness)",
+   "files": [
+    "docs/ATLAS-COMPRESSION.md:3",
+    "docs/DASHBOARD-GUIDE.md:526",
+    "docs/DASHBOARD-GUIDE.md:540",
+    "docs/DASHBOARD-GUIDE.md:732"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f (partly: docs; the loader comment and builder docstring are code in other files)"
+  },
+  {
+   "id": "atlas-14",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Small client duplications: strata projection inlined in 5 places, unused loader helpers, literal routes and schema beside the contract",
+   "files": [
+    "dashboard/src/atlas/data/loader.js:82",
+    "dashboard/src/atlas/labels.js:147",
+    "dashboard/src/atlas/gl/textures.js:51",
+    "dashboard/src/atlas/main.js:326"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "atlas-15",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "/atlas page ETag never reaches browsers (Cloudflare strips it), yet the Worker hashes the 110 KB body on every request",
+   "files": [
+    "dashboard/src/index.js:376",
+    "dashboard/src/index.js:391",
+    "dashboard/src/index.js:397"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-01",
+   "severity": "high",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Second ordering check runs after the Atlas v2 manifest is published; a refusal rolls the live Atlas back while claiming nothing was uploaded",
+   "files": [
+    "scripts/deploy-dashboard.sh:574-619",
+    "scripts/deploy-dashboard.sh:622",
+    "scripts/deploy-dashboard.sh:68-79",
+    "tests/test-deploy-ordering-guard.py:148-155"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-02",
+   "severity": "high",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Smoke-test teardown is not safe under set -e: silent abort, orphaned wrangler dev, and the SKIP_PREDEPLOY_SMOKE bypass stops working",
+   "files": [
+    "scripts/deploy-dashboard.sh:189-190",
+    "scripts/deploy-dashboard.sh:265",
+    "scripts/deploy-dashboard.sh:273-274",
+    "scripts/deploy-dashboard.sh:278-285"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-03",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Every deploy and sync rewrites about 20 tracked stores and ROADMAP.md, which drives data-only commits and an 'uncommitted edits' note on the live roadmap",
+   "files": [
+    "scripts/refresh-dashboard-metrics.sh:34-129",
+    "scripts/deploy-dashboard.sh:88-94",
+    "scripts/push-dashboard.sh:342-347",
+    "scripts/push-dashboard.sh:1303-1329"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "deploy-04",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The esbuild prebuild and the pre-commit hook regenerate tracked files, so live Worker content is not reproducible from the published commit",
+   "files": [
+    "dashboard/esbuild.config.mjs:12-40",
+    "scripts/check-dashboard-build.sh:42-58",
+    ".githooks/pre-commit:69-70",
+    "dashboard/package.json:7-8"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "deploy-05",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "A deploy runs the 26-step refresh twice and build-decl-index.py three times; the first universe output is thrown away",
+   "files": [
+    "scripts/deploy-dashboard.sh:88-94",
+    "scripts/deploy-dashboard.sh:756-765",
+    "scripts/deploy-dashboard.sh:958",
+    "scripts/push-dashboard.sh:342-347"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-06",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Credential lookup differs between publishers: a deploy without .env uploads the Atlas and Worker, then fails the data sync",
+   "files": [
+    "scripts/push-dashboard.sh:39-47",
+    "scripts/push-dashboard.sh:78-81",
+    "scripts/deploy-dashboard.sh:26-30",
+    "scripts/deploy-dashboard.sh:345-357"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-07",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Too many publish entry points; cheap preflights run late; an inconclusive verification triggers full redeploys",
+   "files": [
+    "Makefile:966-991",
+    "Makefile:310",
+    "scripts/push.sh:65-74",
+    "scripts/deploy-dashboard.sh:288-539"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-08",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Lean sources, declaration index, papers and the Atlas refresh only on make deploy; make sync/end leave them behind the synced sorry data, and claude-md is written twice",
+   "files": [
+    "scripts/deploy-dashboard.sh:667-676",
+    "scripts/deploy-dashboard.sh:686-805",
+    "scripts/push-dashboard.sh:626-629",
+    "dashboard/src/api/routes.js:880"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-09",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Journals are re-uploaded in full on every push (about 22 MB, about 1,040 KV writes), and journal failures do not change the exit code",
+   "files": [
+    "scripts/push-dashboard.sh:1820-2041",
+    "scripts/push-dashboard.sh:2043-2073",
+    "dashboard/src/api/routes.js:956-1030"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "deploy-10",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Deploy Layer 4 checks the Atlas weakly while the complete checker, check-atlas-publication.py, is run by hand after deploys",
+   "files": [
+    "scripts/deploy-dashboard.sh:1007-1047",
+    "scripts/check-atlas-publication.py:242-328",
+    "scripts/atlas_legacy_retention.py:12-15",
+    "tests/test-atlas-publication.py"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-11",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Lean and paper uploads are one sequential PUT per key; papers are never incremental and worktree deploys do a full Lean sync",
+   "files": [
+    "scripts/deploy-dashboard.sh:540-562",
+    "scripts/deploy-dashboard.sh:686-749",
+    "scripts/deploy-dashboard.sh:767-805"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-12",
+   "severity": "medium",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The Lean sync marker moves to HEAD after uploading working-tree content, so discarded uncommitted edits stay in KV",
+   "files": [
+    "scripts/deploy-dashboard.sh:704-743"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-13",
+   "severity": "low",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "27 paper bundlers stamp the source file's mtime, so a deploy from a worktree or fresh clone rewrites 27 tracked assets with no content change",
+   "files": [
+    "scripts/bundle-awareness-paper.js:29-31",
+    "scripts/bundle-awareness-paper.js:71-76",
+    "scripts/deploy-dashboard.sh:111-121"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "deploy-14",
+   "severity": "low",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "dashboard/package.json still has a `wrangler deploy` script that the docs forbid and that skips every gate",
+   "files": [
+    "dashboard/package.json:8-9",
+    "dashboard/README.md:31",
+    "docs/DASHBOARD-GUIDE.md:766",
+    "dashboard/wrangler.toml"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca (docs in 0dc37182f)"
+  },
+  {
+   "id": "deploy-15",
+   "severity": "low",
+   "category": "security",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "push-reports.sh puts the sync key and payload on the curl command line, has no timeout, and exits 0 on failure",
+   "files": [
+    "scripts/push-reports.sh:81-93",
+    "scripts/push-diagrams.sh:57",
+    "scripts/push-annotations.sh:110",
+    "scripts/push-dashboard.sh:1696-1704"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "vfresh-01",
+   "severity": "high",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "header-stats-regression fails on L2 (stale atlas manifest probe), not C3; make test has been red since 2026-10-23",
+   "files": [
+    "tests/header-stats-regression.mjs:447",
+    "tests/header-stats-regression.mjs:443-517",
+    "scripts/deploy-dashboard.sh:1001",
+    "tests/deploy-atlas-freshness.sh:21"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "vfresh-02",
+   "severity": "medium",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "validate-dashboard-js.js skips its V8 parse whenever dist/index.js is missing and still prints 'All pre-deploy validation checks passed'",
+   "files": [
+    "scripts/validate-dashboard-js.js:291-293",
+    "scripts/validate-dashboard-js.js:309-355",
+    "scripts/validate-dashboard-js.js:347",
+    "scripts/check-dashboard-build.sh:33-46"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "vfresh-03",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Root cause of the validate-dashboard-js 'hang then clear': Node 26 teardown deadlock, worked around with a 15 s child timeout plus one blind retry that misreports",
+   "files": [
+    "scripts/validate-dashboard-js.js:327-352",
+    "scripts/validate-dashboard-js.js:373-377"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "vfresh-04",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Only 1 of the SPA's 4 inline scripts is syntax-checked by any blocking gate",
+   "files": [
+    "scripts/validate-dashboard-js.js:329-336",
+    "dashboard/src/html/shell.js:609-734",
+    "dashboard/src/html/shell.js:737-739",
+    "scripts/deploy-dashboard.sh:869-877"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "vfresh-05",
+   "severity": "medium",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The regex-escape check (the only guard against a hazard V8 cannot see) misses most forms",
+   "files": [
+    "scripts/validate-dashboard-js.js:104-121",
+    "dashboard/src/html/client-app.js:43"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "vfresh-06",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "A freshness 'inconclusive' (exit 3) fails the deploy, and superend then re-runs the whole deploy up to twice more",
+   "files": [
+    "scripts/deploy-dashboard.sh:1091-1131",
+    "scripts/deploy-dashboard.sh:1133-1141",
+    "scripts/superend-session.sh:74",
+    "scripts/superend-session.sh:124-139"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "vfresh-07",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "The freshness manifest is keyed on visible pill label text, so any header pill rename or removal fails deploy Layer 5 unless manifest.json changes in the same commit",
+   "files": [
+    "scripts/dashboard-freshness/manifest.json",
+    "scripts/check-dashboard-freshness.py:659-715",
+    "scripts/dashboard-freshness/render_header.mjs:119-125",
+    "tests/dashboard-freshness-check.py:643-656"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "vfresh-08",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "There is no dashboard test target; fail-fast `make test` stops before every dashboard test in a fresh worktree, and the validator is in no make target",
+   "files": [
+    "Makefile:529",
+    "Makefile:550",
+    "Makefile:560",
+    "Makefile:563"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "vfresh-09",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 1,
+   "title": "Most validate-dashboard-js.js checks are redundant with the V8 parse or guard a mechanism that no longer reproduces",
+   "files": [
+    "scripts/validate-dashboard-js.js:80-85",
+    "scripts/validate-dashboard-js.js:87-102",
+    "scripts/validate-dashboard-js.js:127-155",
+    "scripts/validate-dashboard-js.js:157-258"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "vfresh-10",
+   "severity": "low",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "dashboard-yaml-lint is listed in INTEGRITY_CHECKS but its make target can never fail",
+   "files": [
+    "Makefile:403",
+    "Makefile:854-855",
+    "scripts/dashboard-yaml-lint.sh:194-197",
+    "scripts/start-session.sh:568"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "vfresh-11",
+   "severity": "low",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "The Roadmap tally freshness field silently becomes '' == '' if roadmap.js markup or copy changes, and duplicates its row's other fields",
+   "files": [
+    "scripts/dashboard-freshness/render_header.mjs:359-363",
+    "scripts/check-dashboard-freshness.py:1026-1030",
+    "dashboard/src/html/roadmap.js:209",
+    "scripts/dashboard-freshness/manifest.json"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "vfresh-12",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Dead make target: dashboard-freshness-selftest points at a drill script that was never written",
+   "files": [
+    "Makefile:997",
+    "Makefile:1003-1008"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "kept on purpose: make dashboard-freshness-selftest fails with \"not installed (design \u00a74.2)\", the open admission that the drill was never built"
+  },
+  {
+   "id": "vfresh-13",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 1,
+   "title": "Two hand-maintained vm harnesses execute renderStats, with different stub lists and different function-extraction rules",
+   "files": [
+    "tests/header-stats-regression.mjs:17-23",
+    "tests/header-stats-regression.mjs:42-91",
+    "scripts/dashboard-freshness/render_header.mjs:58-76",
+    "scripts/dashboard-freshness/render_header.mjs:197-231"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "vfresh-14",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "DASHBOARD-GUIDE describes a pre-deploy inline-JS gate that does not exist, and an esbuild behaviour that does not reproduce",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:381-383",
+    "docs/DASHBOARD-GUIDE.md:752",
+    "docs/DASHBOARD-GUIDE.md:763",
+    "scripts/deploy-dashboard.sh:149-151"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "perf-01",
+   "severity": "high",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "304 never fires for any browser on /api/state, /api/heartbeats, /api/lessons, /api/atlas/manifest (weak-ETag vs strict ===), so every poll and refresh ships the full body",
+   "files": [
+    "dashboard/src/api/routes.js:362-366",
+    "dashboard/src/api/routes.js:694-705",
+    "dashboard/src/api/routes.js:716-727",
+    "dashboard/src/api/atlas.js:69-79"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-02",
+   "severity": "high",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Atlas bin gzip has 2,834 bytes (0.36%) of headroom under the 768 KiB HARD FAIL budget; it already overflowed on 2026-10-23",
+   "files": [
+    "scripts/build-proof-atlas.py:110",
+    "scripts/build-proof-atlas.py:3049-3050",
+    "scripts/deploy-dashboard.sh:1037",
+    "META/axiom-loop-s1013-integration/atlas-preflight.json:4"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-03",
+   "severity": "high",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Heartbeats payload is 79.4% of the 4 MiB POST cap and grows about 15-25 KB/day, so sync-heartbeats.sh will start getting 413s in roughly 1-2 months",
+   "files": [
+    "dashboard/src/api/routes.js:663-672",
+    "scripts/sync-heartbeats.sh:95-118",
+    "heartbeats.md"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-04",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "A hidden (display:none) 950x499 JPEG, 191 KB, is inlined as base64 in every SPA page load: about 197 KB gzip, 21% of the compressed HTML",
+   "files": [
+    "dashboard/src/html/client-app.js:5510",
+    "dashboard/src/styles/base.js:959",
+    "dashboard/src/html/client-app.js:21580",
+    "dashboard/src/html/client-app.js:21609"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-05",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "SPA HTML is 3.16 MB raw / 930 KB br; the 2.77 MB unminified client script is inline on all 13 SPA routes and re-downloaded in full after 300 s because the edge strips the HTML ETag",
+   "files": [
+    "dashboard/src/html/shell.js:487-488",
+    "dashboard/src/html/client-app.js:43-55",
+    "dashboard/src/index.js:1182-1209",
+    "dashboard/src/index.js:374-397"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-06",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Worker bundle 19.1 MB / 6.23 MB gzip (4.6x since June); three PDFs and a zip are 35% of the gzip and are base64-decoded at every isolate start",
+   "files": [
+    "dashboard/src/index.js:55",
+    "dashboard/src/index.js:63",
+    "dashboard/src/index.js:69",
+    "dashboard/src/index.js:71"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-07",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Data that changes only on sync is served no-store or without validators and prefetched on every SPA visit (~1.5 MB br), with a Worker parse and re-stringify of each blob per request",
+   "files": [
+    "dashboard/src/api/routes.js:628-641",
+    "dashboard/src/api/routes.js:643-657",
+    "dashboard/src/api/routes.js:1282-1291",
+    "dashboard/src/html/client-app.js:5297-5320"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-08",
+   "severity": "medium",
+   "category": "performance",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Every SPA HTML request reads and parses the 3.66 MB current-state KV blob just to put two numbers in og:description, adding about 100 ms TTFB to /",
+   "files": [
+    "dashboard/src/index.js:1186-1209",
+    "dashboard/src/index.js:300-305"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-09",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The full glossary index (719 KB raw / 156 KB gz) is inlined into every SPA load, though the command palette reads only 4 fields; glossary data is held 3 times in the Worker",
+   "files": [
+    "dashboard/src/html/client-app.js:37",
+    "dashboard/src/html/client-app.js:55",
+    "dashboard/src/html/client-app.js:12527",
+    "dashboard/src/lib/glossary-index.js:2"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-10",
+   "severity": "low",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Bundled JSON is re-stringified on every request (5.4 ms per /api/unified-validation, 2.9 ms per /api/openai-math) and parsed as object literals at isolate start",
+   "files": [
+    "dashboard/src/index.js:20-22",
+    "dashboard/src/index.js:270-279",
+    "dashboard/src/index.js:770",
+    "dashboard/src/index.js:820"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-11",
+   "severity": "low",
+   "category": "performance",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Argon client (575 KB raw / 152 KB br) is served at an unhashed URL with max-age=60 and no ETag; the build computes ARGON_HASH and never uses it",
+   "files": [
+    "dashboard/src/index.js:240-246",
+    "dashboard/src/argon/shell.js:1347",
+    "dashboard/esbuild.config.mjs:77",
+    "dashboard/esbuild.config.mjs:83"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "perf-12",
+   "severity": "low",
+   "category": "duplication",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Three byte-identical JetBrains Mono variable-font files are bundled and declared under three URLs",
+   "files": [
+    "dashboard/src/fonts/fonts.js:1-3",
+    "dashboard/src/fonts/fonts.js:14-16",
+    "dashboard/src/styles/typography.js:7-9"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 629e28b2e"
+  },
+  {
+   "id": "perf-13",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Size figures in comments and docs are stale by 2-13x and mislead payload decisions",
+   "files": [
+    "dashboard/src/index.js:1200",
+    "dashboard/src/lib/lean-refs.js:458",
+    "dashboard/src/html/client-app.js:20565-20566",
+    "dashboard/src/api/routes.js:663"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "a11y-01",
+   "severity": "high",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "Claude.Nature chip overlaps the PhysProof h1 wordmark at every desktop width, takes its clicks, and is ~1.5:1 in light mode",
+   "files": [
+    "dashboard/src/styles/design-system.js:42",
+    "dashboard/src/styles/design-system.js:45",
+    "dashboard/src/styles/design-system.js:46-49",
+    "dashboard/src/html/client-app.js:7009"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (desktop Claude.Nature chip hidden; still in Explore > Docs (decision noted in report))"
+  },
+  {
+   "id": "a11y-02",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Glossary auto-linker injects 321 tabbable buttons inside role=option rows of the phone node listbox",
+   "files": [
+    "dashboard/src/lib/glossary-tooltips.js:62-65",
+    "dashboard/src/lib/glossary-tooltips.js:263-268",
+    "dashboard/src/html/client-app.js"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "fixed in 9de17582e"
+  },
+  {
+   "id": "a11y-03",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The five 'Structure & resources' header buttons have no visible keyboard focus indicator",
+   "files": [
+    "dashboard/src/html/physics-metrics.js:16",
+    "dashboard/src/html/physics-metrics.js:199",
+    "dashboard/src/styles/base.js:80"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02"
+  },
+  {
+   "id": "a11y-04",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Closed annotations panel keeps a link and an input in the tab order off-screen; its toggle has no expanded state",
+   "files": [
+    "dashboard/src/html/shell.js:504-512",
+    "dashboard/src/html/shell.js:595-602",
+    "dashboard/src/html/shell.js:735-743"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02"
+  },
+  {
+   "id": "a11y-05",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Text contrast failures on every SPA page (footer) and in light-mode live-feed labels",
+   "files": [
+    "dashboard/src/html/client-app.js:5510",
+    "dashboard/src/html/client-app.js:14463",
+    "dashboard/src/html/client-app.js:14471",
+    "dashboard/src/styles/theme.js:133"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-06",
+   "severity": "medium",
+   "category": "correctness",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "One Escape on stacked modals closes two of them and leaves focus outside the modal still open",
+   "files": [
+    "dashboard/src/html/client-app.js:70-76",
+    "dashboard/src/html/client-app.js:247-258"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-07",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Header and stats rebuild on each data push sends keyboard focus to <body>",
+   "files": [
+    "dashboard/src/html/client-app.js:6633",
+    "dashboard/src/html/client-app.js:7742",
+    "dashboard/src/html/client-app.js:20858-20859",
+    "dashboard/src/html/client-app.js:5435-5450"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-08",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Header easter eggs work by mouse only (Alffa video, Strachey quote, Wheeler video)",
+   "files": [
+    "dashboard/src/html/client-app.js:7013",
+    "dashboard/src/html/client-app.js:7029",
+    "dashboard/src/html/client-app.js:7200",
+    "dashboard/src/html/client-app.js:7259"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-09",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Stats row is a polite live region wrapping 19 controls and is rewritten wholesale; the phone 'more' button's accessible name does not contain 'more'",
+   "files": [
+    "dashboard/src/html/client-app.js:7031",
+    "dashboard/src/html/client-app.js:7622",
+    "dashboard/src/html/client-app.js:7742"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-10",
+   "severity": "medium",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Command palette arrow-key selection is not exposed to assistive tech",
+   "files": [
+    "dashboard/src/html/client-app.js:12436-12442",
+    "dashboard/src/html/client-app.js:12474-12483",
+    "dashboard/src/html/client-app.js:12610"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-11",
+   "severity": "medium",
+   "category": "ux-clutter",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Header clutter: 18 stat pills plus 12 other header controls (30 tab stops) before any content; chrome takes 24-36% of the desktop viewport",
+   "files": [
+    "dashboard/src/html/client-app.js:7316-7742",
+    "dashboard/src/html/client-app.js:7004-7032",
+    "dashboard/src/styles/design-system.js"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "a11y-12",
+   "severity": "medium",
+   "category": "ux-clutter",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 2,
+   "title": "Desktop Explore menu repeats 7 of its 24 entries already visible on screen, while phone users get no Glossary entry",
+   "files": [
+    "dashboard/src/html/client-app.js:5778-5785",
+    "dashboard/src/html/client-app.js:5786-5806",
+    "dashboard/src/html/client-app.js:7027"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": true,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "a11y-13",
+   "severity": "medium",
+   "category": "ux-clutter",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Glossary links every occurrence of a term: 1,508 term buttons on /live, each costing 3 Tab stops",
+   "files": [
+    "dashboard/src/lib/glossary-tooltips.js:263-330",
+    "dashboard/src/lib/glossary-tooltips.js:388-397"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "fixed in 9de17582e"
+  },
+  {
+   "id": "a11y-14",
+   "severity": "low",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Phone controls below the documented 44 px tap floor: design-system.js overrides the responsive.js and base.js rules",
+   "files": [
+    "dashboard/src/styles/design-system.js:226",
+    "dashboard/src/styles/design-system.js:329",
+    "dashboard/src/styles/design-system.js:366",
+    "dashboard/src/styles/design-system.js:406"
+   ],
+   "user_visible_change": true,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02"
+  },
+  {
+   "id": "a11y-15",
+   "severity": "low",
+   "category": "accessibility",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Explore popover and phone sheet declare role=menu/menuitem but implement no menu keyboard model",
+   "files": [
+    "dashboard/src/html/client-app.js:5763-5764",
+    "dashboard/src/html/client-app.js:5782-5786",
+    "dashboard/src/html/client-app.js:6670",
+    "dashboard/src/html/client-app.js:7026-7027"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "open: needs files reserved by another task"
+  },
+  {
+   "id": "tests-01",
+   "severity": "high",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 3,
+   "votes": 3,
+   "title": "`make test` is red at HEAD (two dashboard-related steps fail) and no deploy, hook, lifecycle or CI path runs it",
+   "files": [
+    "Makefile:529",
+    "Makefile:573",
+    "Makefile:603",
+    "tests/header-stats-regression.mjs:447"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca (partly: test-dashboard wired into make test; test-unified-validation.py stays red (reserved data))"
+  },
+  {
+   "id": "tests-02",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "About 25 fast, offline, green dashboard tests are orphaned: run by no make target, script, hook or CI",
+   "files": [
+    "tests/atlas-api-compat.mjs",
+    "tests/atlas-camera.mjs",
+    "tests/atlas-spatial.mjs",
+    "tests/atlas-state.mjs"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "tests-03",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "A `make test` step does a full dashboard build that rewrites tracked files, then starts wrangler dev on a fixed port",
+   "files": [
+    "tests/session-continuity-browser.js:63",
+    "tests/session-continuity-browser.js:64",
+    "tests/session-continuity-browser.js:10",
+    "Makefile:602"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "tests-04",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 2,
+   "title": "Nothing tests the Worker's top-level router, its 404 fallthrough or its security headers (CSP)",
+   "files": [
+    "dashboard/src/index.js:1180",
+    "dashboard/src/index.js:1212",
+    "dashboard/src/index.js:1213",
+    "dashboard/src/index.js:100"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "tests-05",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The /api/sync size cap, both rate limiters and the missing-SYNC_KEY path have no test that can fail",
+   "files": [
+    "dashboard/src/api/routes.js:286",
+    "dashboard/src/api/routes.js:293",
+    "dashboard/src/api/routes.js:813",
+    "dashboard/src/api/cors.js:27"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "tests-06",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "The deploy browser gate (dashboard-smoke.js) treats uncaught page errors as warn-only and carries a check that has failed on every recorded run",
+   "files": [
+    "tests/dashboard-smoke.js:369",
+    "tests/dashboard-smoke.js:372",
+    "tests/dashboard-smoke.js:346",
+    "tests/dashboard-smoke.js:309"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "tests-07",
+   "severity": "medium",
+   "category": "test-gap",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "`make atlas-check` can never fail, and nothing runs the PATL contract test or the atlas budget self-test",
+   "files": [
+    "Makefile:1362",
+    "tests/atlas-format-roundtrip.mjs",
+    "scripts/build-proof-atlas.py:110",
+    "scripts/build-proof-atlas.py:3050"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "tests-08",
+   "severity": "medium",
+   "category": "duplication",
+   "verdict": "plausible",
+   "votes_confirmed": 1,
+   "votes": 2,
+   "title": "Test harness code is duplicated: ~12 Puppeteer launch variants, 7 private KV shims, 7 private worker servers, 8 source-slicing extractors",
+   "files": [
+    "tests/dashboard-smoke.js:167",
+    "tests/session-continuity-browser.js:66",
+    "tests/progress-api.mjs:4",
+    "tests/roadmap-api.mjs:6"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "tests-09",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Browser tests hardcode ports and never check that the server they reach is the one they started",
+   "files": [
+    "tests/dashboard-smoke.js:132",
+    "tests/dashboard-smoke.js:153",
+    "tests/session-continuity-browser.js:10",
+    "tests/session-continuity-browser.js:56"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "open"
+  },
+  {
+   "id": "tests-10",
+   "severity": "low",
+   "category": "dead-code",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Orphaned tests target removed features: the flipbook page and the /paper?name= route",
+   "files": [
+    "tests/flipbook-smoke.js:16",
+    "tests/font-verify.js:15",
+    "tests/dashboard-smoke.js:167"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "tests-11",
+   "severity": "low",
+   "category": "ux-clutter",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Stray one-off probes and a generated report are committed in tests/ (4 hidden .mjs files, 6 tmp probes, 72 KB report.json)",
+   "files": [
+    "tests/.abc.mjs",
+    "tests/.abv.mjs",
+    "tests/.abz.mjs",
+    "tests/.prod.mjs"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "tests-12",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Test requirements and network use are undocumented, and the `make test` help text no longer matches the target",
+   "files": [
+    "Makefile:78",
+    "Makefile:1003",
+    "tests/package.json",
+    "tests/dashboard-surfaces-public.js:5"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca"
+  },
+  {
+   "id": "docs-01",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Deploy and verification description no longer matches scripts/deploy-dashboard.sh",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:380",
+    "docs/DASHBOARD-GUIDE.md:516",
+    "docs/DASHBOARD-GUIDE.md:526",
+    "docs/DASHBOARD-GUIDE.md:540"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-02",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "dashboard/README.md and wrangler.toml comments describe a retired route, credential model, upload file and data policy",
+   "files": [
+    "dashboard/README.md:12",
+    "dashboard/README.md:22",
+    "dashboard/README.md:26",
+    "dashboard/README.md:27"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-03",
+   "severity": "medium",
+   "category": "fragility",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "dashboard/package.json still offers `npm run deploy` = `wrangler deploy`, the path every doc forbids",
+   "files": [
+    "dashboard/package.json:9",
+    "dashboard/README.md:31",
+    "docs/DASHBOARD-GUIDE.md:766"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in d8b8d56ca (docs in 0dc37182f)"
+  },
+  {
+   "id": "docs-04",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Guide documents removed header/footer features as live (intelligence modals, burndown sparkline, self-referential footer)",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:194",
+    "docs/DASHBOARD-GUIDE.md:216",
+    "docs/DASHBOARD-GUIDE.md:269",
+    "OPERATIONS.md:115"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-05",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Guide says the narrative banner is retired, but /live renders it on every load as the \"Pulse\" strip",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:218",
+    "docs/DASHBOARD-GUIDE.md:226",
+    "dashboard/src/html/client-app.js:16203",
+    "dashboard/src/html/client-app.js:15853"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-06",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Living Lighthouse and Proof Cascade Ripple docs describe function declarations that later window.* assignments shadow",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:14",
+    "docs/DASHBOARD-GUIDE.md:265",
+    "dashboard/src/html/client-app.js:17479",
+    "dashboard/src/html/client-app.js:21837"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-07",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "API Endpoints table and data-sync bullets have wrong methods, purposes and sizes, and omit ~20 live routes",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:388",
+    "docs/DASHBOARD-GUIDE.md:427",
+    "docs/DASHBOARD-GUIDE.md:716",
+    "docs/DASHBOARD-GUIDE.md:731"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-08",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "Live routes missing from every dashboard doc, including the whole /argon 3D client",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:10",
+    "dashboard/src/index.js:1180",
+    "dashboard/src/index.js:240",
+    "scripts/deploy-dashboard.sh:255"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-09",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "rejected",
+   "votes_confirmed": 0,
+   "votes": 2,
+   "title": "Guide structure buries deploy/credential docs under 'Node Inspect Panel' and mixes non-dashboard protocols and inline incident histories",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:368",
+    "docs/DASHBOARD-GUIDE.md:550",
+    "docs/DASHBOARD-GUIDE.md:559",
+    "docs/DASHBOARD-GUIDE.md:782"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "rejected by verification"
+  },
+  {
+   "id": "docs-10",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "JS editing rules and recovery procedure name shell.js, cite a nonexistent manual-curl recipe, and omit the template-literal escape rules",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:751",
+    "docs/DASHBOARD-GUIDE.md:769",
+    "docs/DASHBOARD-GUIDE.md:772",
+    "docs/DASHBOARD-GUIDE.md:510"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-11",
+   "severity": "medium",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 2,
+   "votes": 2,
+   "title": "'RESPONSIVE_CSS is appended LAST' invariant is stale in the guide and in shell.js's own comment",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:56",
+    "dashboard/src/html/shell.js:774",
+    "dashboard/DESIGN.md:16"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in c2f55fa02 (code comments; guide text in 0dc37182f)"
+  },
+  {
+   "id": "docs-12",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Stale file:line pointers in docs and code comments",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:675",
+    "dashboard/src/html/client-app.js:14106",
+    "dashboard/src/html/client-app.js:17041",
+    "OPERATIONS.md:117"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": true,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-13",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "SVG-in-events paragraph names the wrong renderer file and an obsolete 500-char text cap",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:686",
+    "dashboard/src/api/routes.js:487",
+    "dashboard/src/html/client-app.js:14862"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-14",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Atlas README drift: state keys, lens list, CSP claim, glossary source, and a private plan pointer",
+   "files": [
+    "dashboard/src/atlas/README.md:8",
+    "dashboard/src/atlas/README.md:60",
+    "dashboard/src/atlas/README.md:91",
+    "dashboard/src/atlas/README.md:175"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  },
+  {
+   "id": "docs-15",
+   "severity": "low",
+   "category": "docs-drift",
+   "verdict": "confirmed",
+   "votes_confirmed": 1,
+   "votes": 1,
+   "title": "Graph, header and onboarding reference details drift from the rendered controls",
+   "files": [
+    "docs/DASHBOARD-GUIDE.md:44",
+    "docs/DASHBOARD-GUIDE.md:280",
+    "docs/DASHBOARD-GUIDE.md:282",
+    "docs/DASHBOARD-GUIDE.md:286"
+   ],
+   "user_visible_change": false,
+   "claim_blocked": false,
+   "disposition": "fixed in 0dc37182f"
+  }
+ ]
+}
