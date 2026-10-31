@@ -62,8 +62,9 @@ Euclidean formulation is how lattice QCD computations extract masses.
   (transitively sorry'd: delegates to an honest sorry upstream)
 * `massGap_equivalence` — Minkowski gap Δ ↔ Euclidean decay rate Δ
   (forward transitively sorry'd; reverse conditional-form)
-* `schwinger_two_point_decay` — S₂ decays exponentially with rate = mass gap
-  (genuine, passes assert_no_sorry)
+* `schwinger_two_point_decay` — intended: S₂ decays exponentially with rate = mass gap.
+  Sorry-free (passes assert_no_sorry) but vacuous as stated: its conclusion does not
+  mention `os`, and the witness `0` satisfies it
 * `BorelPVM.spectralLaplaceB` and `schwingerTwoPointB` — brick 1 of the honest
   Wick-rotation construction: the Euclidean two-point function as the Laplace
   transform ⟨v, e^{-τP₀}v⟩ of the Hamiltonian's spectral measure, built on the
@@ -145,15 +146,17 @@ imaginary-time quantum field theory, targeting the statement that the mass of th
 lightest particle can be read off equivalently from spectral data in Minkowski spacetime
 or from exponential decay rates in Euclidean spacetime. Following Osterwalder and
 Schrader (1973, 1975) and Glimm and Jaffe's textbook treatment, the file states three
-theorems and genuinely proves one of them: schwinger_two_point_decay, showing the
-Schwinger two-point function decays as exp(-Delta tau) when the mass gap is Delta. That
-proof is concrete, constructing explicit spacetime points with prescribed Euclidean time
+theorems and proves one of them without sorry: schwinger_two_point_decay. Its proof
+bounds the representing kernel of the two-point function by C exp(-Delta tau), but its
+stated conclusion only says that some real number obeys that bound, so as stated it is
+vacuous (0 satisfies it with no hypothesis). The proof is concrete,
+constructing explicit spacetime points with prescribed Euclidean time
 separation and threading the decay bound through a calc chain with careful handling of
 Lean 4's WithLp equivalences for EuclideanSpace4. This Euclidean decay estimate is
 precisely how lattice QCD computations extract hadron masses in practice: Monte Carlo
 sampling produces numerical Schwinger functions whose exponential falloff directly
-encodes particle masses, making the formalized bound a machine-checked statement of the
-theoretical basis for real experimental measurements. The other two theorems are
+encodes particle masses. The formalized statement does not yet record that bound,
+because its conclusion does not name the two-point function. The other two theorems are
 honestly incomplete: wick_rotation_wightman_to_schwinger delegates to
 Wightman_massGap_implies_OS_massGap in Reconstruction.lean, which is an honest sorry
 (its earlier sorry-free close used an input-independent trivial witness and was reverted
@@ -290,16 +293,16 @@ theorem wick_rotation_wightman_to_schwinger
 
 /-! ### Schwinger two-point decay from mass gap -/
 
-/-- **Schwinger two-point function decays exponentially with rate = mass gap.**
+/-- **Two-point decay shape (vacuous as stated).**
 
-If the OS theory has mass gap Δ, then the 2-point Schwinger function satisfies:
-for any sufficiently large Euclidean time separation τ ≥ 1, there exists a
-value S₂_value of the 2-point function such that |S₂_value| ≤ C · exp(-Δ · τ)
-for some constant C > 0.
-
-This is essentially a direct consequence of the definition of `OSTheory.hasMassGap`,
-which provides a representing kernel K with |K(x,y)| ≤ C · exp(-Δ · |τ_x - τ_y|).
-We evaluate K at specific spacetime points with the desired time separation.
+The conclusion `∃ C > 0, ∀ τ ≥ 1, ∃ S₂_value, |S₂_value| ≤ C · exp(-Δ · τ)` does not
+mention `os`: `S₂_value` is existentially quantified, so `S₂_value := 0` satisfies it for
+every `Δ` with no hypothesis. The proof takes the witness from the representing kernel `K`
+that `hgap` supplies (`OSTheory.hasMassGap`: `os.schwingerFn 2 f = ∫ p, K p * f p` and
+`|K (combinePoints x y)| ≤ C · exp(-Δ · |x 0 - y 0|)`), evaluated at two points with
+Euclidean time separation `τ`, but the statement does not record that the witness is a
+value of the two-point function. `hΔ` is not used (`OSTheory.hasMassGap` already
+contains `0 < Δ`).
 
 ## Physics context
 The exponential decay rate of the 2-point Schwinger function equals the mass gap.

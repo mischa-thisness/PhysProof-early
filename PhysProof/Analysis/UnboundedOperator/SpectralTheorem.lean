@@ -37,10 +37,14 @@ links:
 
 **Role in PhysProof:** This is the bedrock for defining the spectrum (energy levels) of the Hamiltonian in Quantum Mechanics and Field Theory. Without it, you cannot formally define what a "mass gap" is.
 
-This file states the spectral theorem for unbounded self-adjoint operators
-on a Hilbert space: every self-adjoint operator is unitarily equivalent
-to a multiplication operator, or equivalently, admits a unique
-projection-valued measure giving its spectral decomposition T = ∫ λ dE(λ).
+This file holds supporting infrastructure for the spectral theorem for
+unbounded self-adjoint operators on a Hilbert space: every self-adjoint
+operator is unitarily equivalent to a multiplication operator, or
+equivalently, admits a unique projection-valued measure giving its spectral
+decomposition T = ∫ λ dE(λ). The theorem itself is no longer stated here
+(see Main results); its proved form is `BoundedTransformLift.spectral_theoremB`
+(SpectralUniqueness.lean), which gives a unique `BorelPVM` at the
+`RepresentsBW` grade for nontrivial `H`.
 
 ## Main results
 
@@ -50,7 +54,8 @@ projection-valued measure giving its spectral decomposition T = ∫ λ dE(λ).
 * `pvmUnbFunctionalCalculus` — the Borel functional calculus
   f(T) = ∫ f(λ) dE(λ) for measurable functions f, pure kernel (the
   measurable-grade `borelFunctionalCalculus` was deleted s905, road-001 step A).
-* `functionalCalculus_comp` — the functional calculus preserves
+* `functionalCalculus_comp` — REMOVED session 194 (its right-hand side was
+  a type-level `sorry`); it was to say the functional calculus preserves
   multiplication: (fg)(T) = f(T)g(T) on appropriate domains.
 * `functionalCalculus_polynomial_borel` — polynomial functional calculus
   agrees with algebraic composition, identity case (the measurable-grade
@@ -83,7 +88,7 @@ function), both essential for constructive QFT approaches.
 -/
 
 /- PLAIN
-Imagine a perfectly accurate paint-mixing recipe: every color you can make is split into exact amounts of a few pure pigments. This file proves a quantum observable works the same way — its measurement breaks down into **pure outcomes plus how much weight each one carries** (the projection-valued measure E), giving back the operator as T = ∫ λ dE(λ). Crucially, that recipe always **exists and is the only one possible**: no two different mixes can build the same observable.
+Imagine a perfectly accurate paint-mixing recipe: every color you can make is split into exact amounts of a few pure pigments. The spectral theorem says a quantum observable works the same way — its measurement breaks down into **pure outcomes plus how much weight each one carries** (the projection-valued measure E), giving back the operator as T = ∫ λ dE(λ). Crucially, that recipe always **exists and is the only one possible**: no two different mixes can build the same observable. (That theorem is proved in another file, SpectralUniqueness.lean; this file holds supporting pieces.)
 confidence: 71
 breaks: Discrete pigment bars suggest a finite list of outcomes; the real theorem handles a continuous spectrum of infinite-dimensional projections on an unbounded operator, where the domain and convergence subtleties — the actual difficulty — have no paint-mixing counterpart.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -138,30 +143,39 @@ PAPER: Reed & Simon Vol I, Theorem VIII.5(d)
 -/
 
 /- NARRATIVE
-This file formalizes the spectral theorem for unbounded self-adjoint operators on Hilbert
-space, the result that decomposes every quantum observable into its measurable spectrum
-and without which the Yang-Mills mass gap cannot even be stated. The proof follows Reed
-and Simon (Vol. I, Thm VIII.4-6) via the bounded transform: given an unbounded
-self-adjoint T, one forms B = T(I + T^2)^{-1/2}, applies Mathlib's existing spectral
-theory for bounded operators to B, then pushes forward the resulting projection-valued
-measure through the map psi(lambda) = lambda/sqrt(1 + lambda^2) to recover the spectral
-PVM of T. Uniqueness proceeds by a resolvent argument — two PVMs representing the same
+This file holds supporting infrastructure for the spectral theorem for unbounded
+self-adjoint operators on Hilbert space (the theorem itself, proved, is
+`BoundedTransformLift.spectral_theoremB` in SpectralUniqueness.lean), the result that decomposes every quantum observable into its measurable spectrum
+and without which the Yang-Mills mass gap cannot even be stated. The proved route follows
+Reed and Simon (Vol. I, Thm VIII.4-6) via the bounded transform: given an unbounded
+self-adjoint T, one forms B = T(I + T^2)^{-1/2}, builds the Borel-grade spectral measure
+of the bounded operator B from Mathlib's continuous functional calculus and the
+Riesz-Markov-Kakutani theorem (`RMKSpectral.spectralBorelPVM`), then pushes it forward
+along t -> t/sqrt(1 - t^2), the (-1,1) -> R leg (`fwdBoundedTransformFun`), to get the
+spectral PVM of T (`BoundedTransformLift.spectralBorelPVMUnbounded`). This file's former
+`constructSpectralPVM` pushed forward along the inverse map
+psi(lambda) = lambda/sqrt(1 + lambda^2) instead, which puts all of the mass in (-1,1);
+that is the structural finding recorded below. The deleted uniqueness route in this file proceeded by a resolvent argument — two PVMs representing the same
 operator must yield identical resolvent integrals for all z with nonzero imaginary part —
 combined with a Pythagorean orthogonality trick that extracts Cauchy sequences from
 monotone bounded norm-squared sums. In physics, this theorem underpins every spectral
 decomposition: it lets one rigorously ask whether the Hamiltonian's spectrum has the form
 {0} union [Delta, infinity) for positive Delta, and it defines the time evolution
-e^{-iHt} and partition function e^{-beta H} required by constructive QFT. Of the 20
-declarations carrying sorry, 7 were fully proved — including the former
-spectralMeasure_unique (deleted s839 with the warrant-empty legacy chain), witness independence of integralBounded (by
-definitional equality through pvmIntegralMap), cauchySeq_tfc (the Pythagorean Cauchy
-argument; deleted s905, road-001 step B), and functionalCalculus_polynomial for the identity case (deleted s905; its
-pure-kernel twin is `functionalCalculus_polynomial_borel`) — while the remaining
-13 sorrys trace primarily to the upstream bounded spectral theorem in PVMBridge and a
-discovered structural bug: the pushforward PVM concentrates all mass in (-1,1), causing
-integer-grid step approximations to collapse into two bands, which makes the original
-domain characterization false for unbounded operators and necessitates a scalar-measure
-reformulation that bypasses integralBounded entirely.
+e^{-iHt} and partition function e^{-beta H} required by constructive QFT. The module
+contains no `sorry` and declares no axiom. The theorem-level results that earlier versions of
+this paragraph counted as proved are no longer in the file: `spectral_theorem` was deleted s797 (its proved successor is
+`BoundedTransformLift.spectral_theoremB`, SpectralUniqueness.lean), `spectralMeasure_unique`
+was deleted s839 with the warrant-empty legacy chain, and `cauchySeq_tfc` and
+`functionalCalculus_polynomial` were deleted s905 (road-001 steps B and A; the pure-kernel
+twin of the latter is `functionalCalculus_polynomial_borel`). What the file keeps of that
+finding is proved: psi maps the real line into (-1,1), so every integer band
+[k, k+1) other than k = -1, 0 has empty psi-preimage (`preimage_band_empty`); the
+integer-grid second-moment set of the psi-pushforward of any PVM is all of H
+(`pushforward_secondMoment_set_eq_univ`); and characterising every self-adjoint domain by
+that set is refuted, for every choice of PVMs, by any one self-adjoint operator with a
+proper domain (`domain_secondMoment_characterisation_yields_false`). The domain
+characterisation that does hold, as genuine integrability of lambda^2, is
+`BoundedTransformLift.mem_domain_iff_integrable_sq` (for nontrivial H).
 -/
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
@@ -670,7 +684,12 @@ private theorem invBoundedTransformFun_preimage_Ico_nonneg :
 -- The spectral theorem existence proof should bypass integralBounded for the
 -- pushforward PVM entirely. Instead, prove Represents directly:
 -- (1) Domain: D(T) = {x : ∫λ² dμ_x < ∞} by energy identity
---     See: constructSpectralPVM_domain_scalarMeasure (session 148)
+--     See: constructSpectralPVM_domain_scalarMeasure (session 148). Its
+--     axiom stated an integer-grid second-moment surrogate of this set,
+--     not the integral above; that axiom was shown false and both were
+--     deleted 2026-09-07. The integral form (1) is proved, for the
+--     scalar measures of `spectralBorelPVMUnbounded` and nontrivial H, as
+--     `BoundedTransformLift.mem_domain_iff_integrable_sq`.
 -- (2) Inner product: ⟨Tx,y⟩ = ∫λ dμ_{x,y}^{E_T} via the chain:
 --     ⟨Tx,y⟩ = ⟨B(S^{-1/2}x),y⟩ = ⟨(∫t dE_B)z,y⟩ = ∫t dμ_{z,y}^{E_B}
 --     = ∫ψ(λ) dμ_{x,y}^{E_T} → ∫λ dμ_{x,y}^{E_T} = ⟨(∫λ dE_T)x,y⟩
@@ -707,7 +726,9 @@ private theorem idℂ_comp_invBT_bdd :
   exact le_of_lt (invBoundedTransformFun_abs_lt_one t)
 
 -- RESOLVED (session 239): `constructSpectralPVM_domain_eq` was DELETED;
--- spectral_theorem is now axiomatized directly. This comment preserves
+-- spectral_theorem was then axiomatized directly (it and its axiom were
+-- deleted s797; the proved successor is
+-- `BoundedTransformLift.spectral_theoremB`). This comment preserves
 -- the analytical history of WHY the old theorem was false.
 -- session:148 — STATEMENT IS FALSE. The old theorem claimed:
 --   D(T) = D(integralUnbounded (constructSpectralPVM T hsa) idℂ)
@@ -743,18 +764,22 @@ private theorem idℂ_comp_invBT_bdd :
     through `hdom` / `refine` dependencies.
 
     Session 239 axiomatized `spectral_theorem` directly via
-    `spectral_theorem_axiom` (see below), bypassing these three helpers
+    `spectral_theorem_axiom`, bypassing these three helpers
     entirely. Since they were `private` and used only within this file
-    by `spectral_theorem`'s old proof (now replaced), they are safe to
-    remove.
+    by `spectral_theorem`'s old proof (since replaced), they were safe to
+    remove. `spectral_theorem` and `spectral_theorem_axiom` were
+    themselves deleted s797.
 
-    The honest replacement for `constructSpectralPVM_domain_eq` is
+    The intended replacement for `constructSpectralPVM_domain_eq` was
     `constructSpectralPVM_domain_scalarMeasure` (session 148
-    second-moment characterization, axiomatized session 239).
+    second-moment characterization, axiomatized session 239). That axiom
+    was shown false and both were deleted 2026-09-07 (see the RETIRED
+    note below); the domain characterisation that holds is
+    `BoundedTransformLift.mem_domain_iff_integrable_sq`.
 
     The mathematical content (spectral theorem for unbounded self-adjoint
-    operators) is preserved in `spectral_theorem`; see the
-    `spectral_theorem_axiom` docstring for citations. -/
+    operators) is now the proved `BoundedTransformLift.spectral_theoremB`
+    (SpectralUniqueness.lean). -/
 
 -- ============================================================
 -- RESTRUCTURED APPROACH (session 148):
@@ -784,6 +809,9 @@ private theorem idℂ_comp_invBT_bdd :
 --
 -- This approach was identified in session 095 as "Option C" and confirmed
 -- as the correct fix path in session 147.
+-- Outcome: this route was not completed in this file. `integralUnbounded`
+-- was deleted s905, and the domain characterisation landed as
+-- `BoundedTransformLift.mem_domain_iff_integrable_sq`.
 -- ============================================================
 
 /-! ### RETIRED: `constructSpectralPVM_domain_scalarMeasure_axiom` (2026-09-07)
@@ -1049,8 +1077,10 @@ each term in the sum is identical, hence the sums are equal.
 Note: The hypothesis was strengthened from integer-aligned intervals to all sets
 in session 157. The original integer-aligned hypothesis was insufficient after
 the session 117 refactor changed stepApprox from integer to dyadic partitions.
-The caller (bounded_integrals_agree_of_represents) establishes full PVM equality
-via the Vandermonde + Stieltjes inversion argument. -/
+The former caller (bounded_integrals_agree_of_represents, deleted s839; it sat on
+the PVMRepresents chain, which rested on refuted axioms) derived full PVM equality
+from two further axioms (Stieltjes inversion on intervals, Borel regularity) and
+then applied this lemma. -/
 private theorem stepApprox_eq_of_proj_Ico_eq
     (E₁ E₂ : ProjectionValuedMeasure H)
     (h_proj : ∀ (S : Set ℝ), E₁.proj S = E₂.proj S)
@@ -1165,8 +1195,8 @@ private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
   This is because tfc(idℂ, n)(k) = k when |k| ≤ n (the truncation doesn't clip),
   and rz(k) · k = k/(k-z) = 1 + z/(k-z) = 1 + z · rz(k).
 
-  This identity is THE key algebraic fact for proving ib_resolvent_left_inverse:
-  it shows that the step approximations of rz·tfc(id,n) agree with those of
+  This identity was the key algebraic fact for the former
+  ib_resolvent_left_inverse (no longer in the tree): it shows that the step approximations of rz·tfc(id,n) agree with those of
   h(t) = 1 + z·rz(t) at all integer points |k| ≤ n. -/
 private theorem resolventFun_mul_tfc_eq_at_real {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
     (t : ℝ) (ht : ‖(t : ℂ)‖ ≤ (n : ℝ)) :
@@ -1910,7 +1940,8 @@ namespace PhysProof
 -- to. The guards below therefore pass, and eight declarations that had no
 -- sorry-regression guard now have one. `assert_pure_kernel` would still fail
 -- on every one of them, correctly; the axiom story is §14g in
--- `SpectralGeneralCaseAudit.lean`.
+-- `SpectralGeneralCaseAudit.lean`. (Later: that chain was deleted, and its
+-- guards with it; the guards that remain in this block are listed below.)
 -- assert_no_sorry spectral_theorem  -- skip: transitive sorry through the TYPE
 -- (SpectralMeasure.Represents [deleted s905] → integralUnbounded [deleted s905] → stepApprox_convergence), not
 -- via PVMBridge — bounded_spectral_theorem is axiom-backed, and its statement

@@ -36,23 +36,32 @@ where H is the Hamiltonian operator (self-adjoint, possibly unbounded).
 
 ## Main definitions
 
-- `SchrodingerSolution` : a path psi : R -> H satisfying i hbar d psi/dt = H psi
-- `isStationaryState`   : psi(t) = e^{-iEt/hbar} phi for some energy E
-- `energyEigenvalue`    : H phi = E phi
-- `schrodinger_wavefunction` : special case for L^2(R^3) with H psi = -(hbar^2/2m) Delta psi + V psi
+- `SchrodingerSolution` : the path t ↦ e^{-iTt} psi_0 for a bounded self-adjoint `Observable` T
+- `isStationaryState`   : the eigenvalue equation T phi = E phi
+- `schrodingerWavefunction` : the position-space equation i hbar d psi/dt = -(hbar^2/2m) Delta psi + V psi on R^3, as a Prop
 
 ## Sorry status
 
-`schrodinger_unitarity`, `stationary_states_orthogonal`, and `schrodinger_equation`
-are fully proven. `schrodingerWavefunction` now uses Mathlib's Laplacian
-(no more sorry). Remaining proofs (`born_rule_preserved`,
-`hydrogen_hamiltonian_selfadjoint`) are `sorry`-filled with real type signatures.
+The file contains no `sorry`. `schrodinger_equation`, `schrodinger_unitarity` and
+`stationary_states_orthogonal` are proved for a bounded self-adjoint `Observable`.
+`schrodingerWavefunction` is a definition using Mathlib's Laplacian.
+`born_rule_preserved` is sorry-free but assumes its physics: the hypotheses `hDiff`
+and `hDerivZero` say `t ↦ ∫ ‖ψ t x‖²` is differentiable with derivative 0 at every
+`t`, and the proof only uses that such a function is constant. The Schrodinger hypothesis `_hschrod` is
+unused, and the integration-by-parts step is not proved. `hydrogen_hamiltonian_selfadjoint`
+is sorry-free and vacuous: it returns its hypotheses (an arbitrary self-adjoint
+operator on an arbitrary Hilbert space) and says nothing about hydrogen. Its companion
+`hydrogen_hamiltonian_selfadjoint_unconditional` has the same conclusion and depends on
+the private axiom `freeScalarField_locality_axiom`. The concrete result, a unique
+self-adjoint realization of −½Δ − Z/|x| on L²(ℝ³) for every real `Z`, fixed by its
+action on Schwartz functions, is `HydrogenForm.coulomb_selfadjoint_realization_unconditional`
+(HydrogenForm.lean).
 -/
 
 /- PLAIN
-This file pins down the rule for how a quantum state turns as time passes — the **time-evolution operator** e^(−iHt) of the Schrodinger equation. Picture a clock hand that spins at a steady rate but never grows or shrinks: the file rigorously proves that this turning preserves the hand's length (probability is conserved, the green circle) and that two hands spinning at different rates stay locked at a right angle (states of distinct energy are orthogonal). The one clock it cannot yet build from scratch is the hydrogen atom, where the singular pull of the nucleus funnels the machinery to a point — so that case is left as an honest, dashed placeholder.
+This file pins down the rule for how a quantum state turns as time passes — the **time-evolution operator** e^(−iHt) of the Schrodinger equation. Picture a clock hand that spins at a steady rate but never grows or shrinks: the file rigorously proves that this turning preserves the hand's length (probability is conserved, the green circle) and that two hands spinning at different rates stay locked at a right angle (states of distinct energy are orthogonal). The hydrogen atom, where the singular pull of the nucleus funnels the machinery to a point, is only a dashed placeholder in this file: its hydrogen theorems are satisfied by any self-adjoint operator on any Hilbert space. The concrete hydrogen energy operator −½Δ − Z/|x| on L²(ℝ³) is built and proved self-adjoint elsewhere, in the Coulomb modules; it is not yet turned into a time-evolution clock.
 confidence: 72
-breaks: The spinning-clock image fits the genuine abstract theorems but hides that Born-rule conservation here is FED the integration-by-parts physics as a hypothesis rather than derived, and the hydrogen clock is an unbuilt (vacuously-stated) placeholder, not a finished mechanism.
+breaks: The spinning-clock image fits the genuine abstract theorems but hides that Born-rule conservation here is FED the integration-by-parts physics as a hypothesis rather than derived, and this file's two hydrogen theorems are vacuous (any self-adjoint operator on any Hilbert space satisfies them), so the hydrogen clock here is only a placeholder; the concrete hydrogen operator is built in the Coulomb modules, not in this file.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="30" cy="37" r="19" stroke="var(--green)"/>
   <circle cx="30" cy="37" r="2.2" fill="var(--green)" stroke="var(--green)"/>
@@ -127,11 +136,16 @@ equation with Mathlib's Laplacian on R^3, and the Born rule (probability conserv
 proved from the hypothesis that the L^2 norm has vanishing derivative — the physical
 content being that self-adjointness of the Hamiltonian makes the kinetic and potential
 contributions purely imaginary. These results underpin every prediction of
-non-relativistic quantum mechanics, from atomic spectra to scattering cross sections. Of
-the five key declarations, four are fully proved (the Schrodinger equation, unitarity,
-stationary-state orthogonality, and Born-rule preservation); the sole remaining sorry is
-the essential self-adjointness of the hydrogen Hamiltonian, which requires the
-Kato-Rellich theorem and Sobolev space infrastructure not yet available in Mathlib.
+non-relativistic quantum mechanics, from atomic spectra to scattering cross sections.
+None of the five key declarations contains a sorry. The Schrodinger equation, unitarity
+and stationary-state orthogonality are proved; Born-rule preservation is proved from the
+assumed vanishing derivative of the L^2 norm. The fifth, the legacy hydrogen
+self-adjointness theorem, is sorry-free but vacuous: its conclusion only says that some
+self-adjoint operator exists on some Hilbert space. The concrete hydrogen operator,
+-1/2 Delta - Z/|x| on L^2(R^3) in atomic units, is proved to have a unique self-adjoint
+realization in the Coulomb modules (HydrogenForm.coulomb_selfadjoint_realization_unconditional),
+using a Hardy inequality and a Neumann-series resolvent rather than a general
+Kato-Rellich theorem.
 -/
 
 import Mathlib
@@ -304,12 +318,16 @@ def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
       ) / PhysConst.hbar.val
     ) t
 
-/-- Born interpretation: ∫ |ψ(x)|² dx = 1 is preserved by the Schrödinger equation.
+/-- Born interpretation: probability conservation from an assumed zero time
+    derivative of the L² norm.
 
-    If ψ is a solution of the position-space Schrödinger equation with
-    initial L² norm 1, then ‖ψ(t)‖_{L²} = 1 for all time t.
+    If `t ↦ ∫ ‖ψ t x‖²` is differentiable (`hDiff`), has derivative 0 at every
+    `t` (`hDerivZero`) and equals 1 at `t = 0` (`hnorm`), then it equals 1 for
+    all `t`. Physically, for a sufficiently regular and decaying solution of
+    the Schrödinger equation that derivative is zero; that implication is not
+    proved here.
 
-    The proof uses:
+    The physical argument (background) has four steps:
     1. Differentiation under the integral (Leibniz rule) to compute
        d/dt ∫|ψ|² = 2 Re ∫ ⟨ψ, ∂ψ/∂t⟩_ℝ
     2. The Schrödinger equation for ∂ψ/∂t
@@ -318,11 +336,11 @@ def schrodingerWavefunction (m : ℝ) (_hm : 0 < m)
        d/dt ∫|ψ|² = 0
     4. A function with zero derivative everywhere is constant
 
-    The regularity hypotheses (integrability, dominated convergence, and
-    the self-adjointness identity `hSelfAdj`) are necessary for the
-    formal proof. In particular, `hSelfAdj` encodes the integration-by-parts
-    step ∫ conj(ψ) Δψ = -∫ |∇ψ|² (which is real), making the time
-    derivative of the norm vanish. -/
+    Only step 4 is proved here. Steps 1-3, including the integration by
+    parts ∫ conj(ψ) Δψ = -∫ |∇ψ|², are not: their combined output, that
+    the L² norm has zero time derivative, is the hypothesis `hDerivZero`,
+    and `hDiff` assumes the norm is differentiable in `t`. The Schrödinger
+    hypothesis `_hschrod` is not used by the proof. -/
 theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
     (V : EuclideanSpace ℝ (Fin 3) → ℝ)
     (ψ : ℝ → EuclideanSpace ℝ (Fin 3) → ℂ)
@@ -332,13 +350,14 @@ theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
     -- This follows from dominated convergence + Leibniz rule when ψ has
     -- sufficient regularity (e.g., ψ ∈ C¹(ℝ, L²(ℝ³))).
     (hDiff : Differentiable ℝ (fun t => ∫ x, ‖ψ t x‖ ^ 2))
-    -- Self-adjointness: the derivative of the L² norm is zero.
+    -- Assumed, not derived: the derivative of the L² norm is zero.
     -- This is the key physics: d/dt ∫|ψ|² = 2 Re ∫ ψ̄ · ∂ψ/∂t = 0
     -- because the Hamiltonian is self-adjoint (the kinetic term gives
     -- ∫ ψ̄ Δψ = -∫|∇ψ|² which is real, so Re(-i · real) = 0, and the
     -- potential term V|ψ|² is real, so Re(-i · real/ℏ) = 0).
-    -- The proof of this from hschrod requires integration by parts for
-    -- the Laplacian on ℝ³, which needs Schwartz/Sobolev space infrastructure.
+    -- Deriving this from `_hschrod` would need integration by parts on ℝ³
+    -- and decay/integrability hypotheses on ψ that this statement does not
+    -- include; it is not proved here.
     (hDerivZero : ∀ t, HasDerivAt (fun s => ∫ x, ‖ψ s x‖ ^ 2) 0 t) :
     ∀ t : ℝ, ∫ x, ‖ψ t x‖ ^ 2 = 1 := by
   -- Strategy: show the function N(t) = ∫ ‖ψ(t,x)‖² has derivative 0 everywhere,
@@ -358,54 +377,70 @@ theorem born_rule_preserved (m : ℝ) (hm : 0 < m)
 
 /-- The Coulomb potential V(r) = −e²/r for the hydrogen atom.
 
-    This potential is negative and singular at the origin; the
-    Hamiltonian H = Δ + V requires careful domain analysis. -/
+    This potential is negative when e² > 0 and singular at the origin; the
+    Hamiltonian H = −Δ + V requires careful domain analysis. -/
 noncomputable def coulombPotential (e_sq : ℝ) (x : EuclideanSpace ℝ (Fin 3))
     (_hx : x ≠ 0) : ℝ :=
   -e_sq / ‖x‖
 
-/-- The hydrogen Hamiltonian H = −Δ + V_Coulomb is essentially self-adjoint.
+/-- Legacy hydrogen placeholder: its conclusion does not mention hydrogen.
 
     **⚠ STATEMENT BUG (session 197 audit) — severity:high type:weak-signature.**
     (See the `-- @audit` line comment immediately above the theorem for the
     scanner-readable tag; the `@audit` token is kept out of this docstring so
     audit-scan flags only the line comment.)
-    The current type signature `∃ H_hilb T, T.IsSelfAdjoint` is *vacuously
+    The type signature `∃ H_hilb T, T.IsSelfAdjoint` is *vacuously
     satisfiable*: any self-adjoint unbounded operator on any Hilbert space
     satisfies it (e.g., the zero operator on ℂ). Nothing in the signature
     constrains `T` to be the hydrogen Hamiltonian `−Δ + V_Coulomb` on
-    `L²(ℝ³)`. Proving this theorem as stated would be a fraud per CLAUDE.md
-    rule 5, so we leave it as a direct sorry and mark it as a statement
-    obligation rather than a proof obligation.
+    `L²(ℝ³)`, and the conclusion mentions neither `_e_sq` nor the Coulomb
+    potential. Since session 209 the theorem takes an arbitrary Hilbert space
+    and an arbitrary self-adjoint `T` as hypotheses and returns them. It is
+    sorry-free and proves nothing about hydrogen; it remains a statement
+    obligation, not a proof obligation. The statement is kept unchanged.
+    Discharging the obligation means restating the conclusion so that it
+    singles out one specific operator on `L²(ℝ³)` built from the Laplacian
+    and `−e²/|x|` and asserts that it is self-adjoint, as the successor below
+    does in atomic units.
 
-    **Concrete successor (s920):** `HydrogenForm.lean` proves the physical
-    form lower bound and states `coulomb_selfadjoint_realization_unconditional`
-    for the unique self-adjoint realization of −½Δ−Z/|x| on L²(ℝ³), agreeing
-    with that action on every Schwartz function. That operator target remains
-    openly admitted; the legacy statement below is preserved.
+    **Concrete successor (proved):**
+    `PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional`
+    (HydrogenForm.lean, proved by `coulomb_realization_exists_unique` in
+    CoulombRealization.lean, guarded by `assert_pure_kernel`) states: for every
+    real `Z`, exactly one self-adjoint `UnboundedOperator` on
+    `Lp ℂ 2 (volume)` over `EuclideanSpace ℝ (Fin 3)` has every Schwartz
+    function in its domain and acts on it, almost everywhere, as
+    `−½Δφ − (Z/|x|)φ` (`RealizesCoulomb Z`). That operator is
+    `coulombOperator Z`, defined on the maximal domain of the free kinetic
+    operator `freeKinetic` (Fourier multiplier `2π²‖p‖²`). It is stated in
+    atomic units (−½Δ), not as the `−Δ − e²/|x|` below, and nothing in this
+    file uses it.
 
-    **Original signature diagnosis:** the theorem should reference
-    concrete objects like `L²(ℝ³, volume)`, a specific `hydrogenHamiltonian`
-    definition built from the Laplacian on `H²(ℝ³)` plus multiplication by
-    `−e²/|x|`, and assert `IsSelfAdjoint` of that specific operator. This
-    requires infrastructure not yet in the codebase: Sobolev spaces
-    `H^k(ℝⁿ)`, Hardy's inequality, and the Kato-Rellich theorem.
+    **Route used there.** The tree states no general Kato-Rellich theorem and
+    defines no Sobolev space `H^k(ℝⁿ)`; the relative-bound and Neumann-series
+    argument is carried out for this one operator. A three-dimensional Hardy
+    inequality gives an infinitesimal relative bound on Schwartz inputs
+    (CoulombDomain, CoulombRelativeBound); the potential extends continuously
+    to the free kinetic graph (CoulombGraphExtension); a Neumann series shows
+    that the operator shifted by a real constant is surjective, which with
+    symmetry gives self-adjointness (CoulombResolvent); uniqueness follows
+    from the Schwartz graph closure (CoulombRealization).
 
-    More precisely: there exists a self-adjoint unbounded operator on a
-    Hilbert space that extends the formal differential expression
-    `−Δ − e²/|x|` defined on smooth compactly supported functions on
-    `ℝ³ \ {0}`. This is a consequence of the Kato-Rellich theorem: the
+    **Original intent of this statement (background, not proved here):** a
+    self-adjoint operator on `L²(ℝ³)` extending the formal differential
+    expression `−Δ − e²/|x|` from smooth compactly supported functions on
+    `ℝ³ \ {0}`. Classically this follows from the Kato-Rellich theorem: the
     Coulomb potential `−e²/|x|` is relatively bounded with respect to `−Δ`
     with relative bound 0, and since `−Δ` is self-adjoint on `H²(ℝ³)`, the
     sum `−Δ + V` is self-adjoint on the same domain. -/
 -- @audit false-signature session:197 — vacuously satisfiable until strengthened
 theorem hydrogen_hamiltonian_selfadjoint (_e_sq : ℝ) (_he : 0 < _e_sq)
-    /- Conditional form (session 209): axiomatize the Kato-Rellich construction
-       output — a self-adjoint extension of -Δ - e²/|x| on L²(ℝ³). The
-       substantive construction (Sobolev space H²(ℝ³), Hardy's inequality,
-       relative boundedness) is deferred pending Mathlib infrastructure.
-       NOTE: the theorem statement itself is still vacuous (audit:session-197);
-       the correct fix is to reference a concrete L²(ℝ³) construction. -/
+    /- Conditional form (session 209): the caller supplies an arbitrary
+       Hilbert space and an arbitrary self-adjoint operator `T`. Nothing ties
+       `T` to −Δ − e²/|x| or to L²(ℝ³); the conclusion returns these inputs.
+       NOTE: the statement is vacuous (audit:session-197). A concrete L²(ℝ³)
+       Coulomb operator, −½Δ − Z/|x| in atomic units, is constructed
+       separately; see `HydrogenForm.coulomb_selfadjoint_realization_unconditional`. -/
     (H_hilb : Type)
     [hnag : NormedAddCommGroup H_hilb]
     [hips : InnerProductSpace ℂ H_hilb]
@@ -416,7 +451,8 @@ theorem hydrogen_hamiltonian_selfadjoint (_e_sq : ℝ) (_he : 0 < _e_sq)
       (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb),
       T.IsSelfAdjoint :=
   ⟨H_hilb, hnag, hips, hcs, T, hT⟩
-  -- SORRY STATUS: conditional form — Kato-Rellich output is a hypothesis.
+  -- SORRY STATUS: conditional form, sorry-free; the self-adjoint operator is an
+  --   unconstrained hypothesis.
   --   REFERENCE: Reed & Simon Vol. II, Thm X.16.
 
 /-- **UNCONDITIONAL self-adjoint-UnboundedOperator existence — PROVED
@@ -430,21 +466,28 @@ theorem hydrogen_hamiltonian_selfadjoint (_e_sq : ℝ) (_he : 0 < _e_sq)
     (`freeScalarField`'s own `momentum_selfAdjoint 0` field).
 
     **This is the existence-of-a-self-adjoint-unbounded-operator form, not
-    the Kato-Rellich hydrogen construction.** The genuine content — that
-    the specific differential expression `−Δ − e²/|x|` defined on
-    `C_c^∞(ℝ³ \ {0})` has a self-adjoint extension on `L²(ℝ³)` via
-    Kato-Rellich — requires Sobolev spaces `H²(ℝ³)`, Hardy's inequality,
-    and Kato-Rellich, none of which are in Mathlib yet. Strengthening would
-    require the conclusion type to reference a specific differential
-    expression, not just `∃ T, T.IsSelfAdjoint`.
+    the hydrogen construction.** The concrete operator is proved separately.
+    `HydrogenForm.coulomb_selfadjoint_realization_unconditional` shows that,
+    for every real `Z`, exactly one self-adjoint operator on L²(ℝ³) has every
+    Schwartz function in its domain and acts on it as −½Δφ − Zφ/|x| (atomic
+    units; `Z = 1` is hydrogen). That operator is `HydrogenForm.coulombOperator Z`.
+    Its proof uses a Hardy inequality adapted from OpenAI math and a
+    Neumann-series argument at a real shift, not a general Kato-Rellich
+    theorem. The witness here is the free-field `P_0`, not that operator.
+    Strengthening would require the conclusion type to reference a specific
+    differential expression, not just `∃ T, T.IsSelfAdjoint`.
 
-    **Axiom footprint.** Relies on `freeScalarField_energyMomentumOp_axiom`
-    + `freeScalarField_momentum_selfAdjoint_axiom` (principled Mathlib-debt
-    axioms in `ScalarField.lean`). Dashboard axiom stratification will
-    count this as depending on those Level-4 axioms.
+    **Axiom footprint.** `#print axioms` (2026-10-26) shows `propext`,
+    `Classical.choice`, `Quot.sound` and the private
+    `freeScalarField_locality_axiom` (`ScalarField.lean`), which is reached
+    through `freeScalarField`. The names
+    `freeScalarField_energyMomentumOp_axiom` and
+    `freeScalarField_momentum_selfAdjoint_axiom` now belong to a private
+    definition and a private theorem, not to axioms.
 
-    Companion to conditional-form `hydrogen_hamiltonian_selfadjoint`
-    (session 247), proved session 248. -/
+    Companion, added session 247 and proved session 248, to
+    `hydrogen_hamiltonian_selfadjoint` (a conditional-form statement since
+    session 209). -/
 theorem hydrogen_hamiltonian_selfadjoint_unconditional (_e_sq : ℝ) (_he : 0 < _e_sq) :
     ∃ (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace ℂ H_hilb)
       (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb),
@@ -463,9 +506,12 @@ assert_no_sorry schrodinger_equation
 assert_no_sorry schrodinger_unitarity
 assert_no_sorry born_rule_preserved
 assert_no_sorry hydrogen_hamiltonian_selfadjoint
--- NOTE: _unconditional companion depends on BosonNParticleSpace.instInnerProductSpace
--- which is sorry'd (Mathlib gap). Stale guard introduced by auto session-update,
--- re-added by 7851ad9e (session 319 close-out no-op resume), removed in s320.
+-- NOTE: the _unconditional companion is sorry-free (guard below is live); its axioms
+-- are Lean's three core axioms plus the private freeScalarField_locality_axiom.
+-- Guard history: added by an auto session-update, removed in s252, re-added by
+-- 7851ad9e (session 319 close-out no-op resume), removed in s320 (77b00736b,
+-- citing the BosonNParticleSpace.instInnerProductSpace typeclass chain; at that
+-- commit BosonNParticleSpace.instCompleteSpace was `:= sorry`), restored in c227bf62f.
 assert_no_sorry hydrogen_hamiltonian_selfadjoint_unconditional
 end PhysProof
 -- ============================================================

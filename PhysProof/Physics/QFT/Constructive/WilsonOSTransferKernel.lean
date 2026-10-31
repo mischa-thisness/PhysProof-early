@@ -49,7 +49,7 @@ This module delivers the named downstream consumer of `road-2026-10-13-001`:
      lifts discrete exponential-kernel positivity to $SU(N)$ normalized-trace feature sums
      and complex-valued states $\psi : X \to \mathbb{C}$.
 
-2. **Genuine Non-Degenerate Wilson `OSKernelDecomposition` Producer:**
+2. **Wilson-Action `OSKernelDecomposition` Producer (Link-Reflection Split):**
    - `wilsonOSKernelDecomposition N ν`: constructs `Constructive.OSKernelDecomposition`
      on `(Fin (HalfLinkCard ν) → GaugeGroup N)` from the actual four-dimensional side-four
      Wilson action `wilsonGibbsAction (torusPlaquettes 4 4)` in doubled link-reflection
@@ -221,7 +221,7 @@ theorem complex_sum_exp_sum_normalizedTrace_nonneg {X J : Type*} [Fintype J]
     (sum_exp_sum_normalizedTrace_nonneg configs (fun x => (ψ x).re) A ht)
     (sum_exp_sum_normalizedTrace_nonneg configs (fun x => (ψ x).im) A ht)
 
-/-! ## Section 2: Genuine Half-Torus Wilson `OSKernelDecomposition` Producer -/
+/-! ## Section 2: Link-Reflection Split of the Wilson Action as an `OSKernelDecomposition` -/
 
 /-- Number of half-torus link and boundary-half-link coordinates on the side-four
 four-dimensional torus for reflection direction `ν`. -/
@@ -280,7 +280,7 @@ theorem crossingAction_glue_symm (ν : Fin 4) (X Y : HalfConfig N ν) :
   intro p _
   exact trace_pair_symm (crossingFeature ν p X) (crossingFeature ν p Y)
 
-/-- **Genuine Osterwalder–Seiler Kernel Decomposition of the 4D Torus Wilson Action:**
+/-- **Link-Reflection Split of the Side-Four 4D Torus Wilson Action as an `OSKernelDecomposition`:**
 A Wilson-action alternative to the zero-action `Constructive.trivialOSKernelDecomposition`
 (`TransferMatrix.lean:1016`, which remains in the tree and still backs
 `Constructive.osKernelDecomposition_nonempty`), built from the actual side-four 4D Wilson
@@ -751,7 +751,8 @@ theorem crossingActionEven_glue_symm {d m : ℕ} [NeZero m] (ν : Fin d)
   intro p _
   exact trace_pair_symm (crossingFeatureEven ν p X) (crossingFeatureEven ν p Y)
 
-/-- **General Even-Torus ($d \ge 1, L = 2m$) Osterwalder–Seiler Kernel Decomposition:**
+/-- **General Even-Torus ($d \ge 1, L = 2m$) Link-Reflection Split of the Wilson Action as an
+`OSKernelDecomposition`:**
 Constructs `Constructive.OSKernelDecomposition (GaugeGroup N) (HalfLinkCardEven d m ν)`
 from the full Wilson action `wilsonGibbsAction (torusPlaquettes d (2 * m))` in doubled
 link-reflection coordinates `glueEven ν`:

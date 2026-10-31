@@ -680,9 +680,9 @@ a concrete `def` capturing the **dimension-counting shadow** of the
 full decomposition — the algebraic identity
 `∑_{k ∈ range} (k + 1) = (j1 + 1) * (j2 + 1)` over the
 admissible-spin range. That identity is genuinely provable
-(combinatorial). The rich type-level content lives in the separate
-opaque `ClebschGordanEquivariantIso` below + `clebschGordanDecomp_unconditional`
-honest companion. -/
+(combinatorial). The type-level isomorphism itself is not formalized: the separate opaque
+`ClebschGordanEquivariantIso` below names it with no stated content, and
+`clebschGordanDecomp_unconditional` asserts its inhabitation from a named axiom. -/
 
 /-- The set of admissible-spin labels in the Clebsch-Gordan decomposition
 of `V_{j1} ⊗ V_{j2}`: from `|j1 - j2|` to `j1 + j2` in steps of 2. In
@@ -841,13 +841,19 @@ gets a concrete body and this axiom becomes a derived theorem. -/
 axiom clebschGordan_equivariant_iso_inhabited_axiom (j1 j2 : SpinLabel) :
     Nonempty (ClebschGordanEquivariantIso j1 j2)
 
-/-- **UNCONDITIONAL Clebsch-Gordan equivariant decomposition.**
+/-- **Clebsch-Gordan equivariant decomposition (axiom-held placeholder, not proved).**
 
-Every pair of spins admits an SU(2)-equivariant isomorphism
-`V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k`. Discharged against
-`clebschGordan_equivariant_iso_inhabited_axiom` — the named Mathlib-debt
-axiom keying off the SU(2)-rep infrastructure gap (Hall, *Lie Groups*
-Thm 4.18; Wigner 3j symbols).
+Intended content: every pair of spins admits an SU(2)-equivariant
+isomorphism `V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k` (Hall, *Lie Groups* Thm 4.18;
+Wigner 3j symbols).
+
+The Lean statement does not encode this. `ClebschGordanEquivariantIso j1 j2`
+is an opaque `Type` with no stated relation to SU(2) or its
+representations, and the body applies the named Mathlib-debt axiom
+`clebschGordan_equivariant_iso_inhabited_axiom`, so the Lean statement
+(inhabitation of that opaque type) holds only because that axiom asserts it. "Unconditional" means only that there are no hypotheses.
+The `clebschGordanVecLinearEquiv` below is a choice-based basis reindexing
+and does not discharge this statement.
 
 **Session 394 reformulation.** Pre-394 this was a `sorry` on a
 `Nonempty (opaque T)` shape — flagged ARCHITECTURE-BLOCKED by the
@@ -1316,9 +1322,12 @@ noncomputable def clebschGordanChannelEquiv (j1 j2 : SpinLabel) :
       (Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) :=
   (clebschGordanSigmaEquivProd j1 j2).symm
 
-/-- Explicit `ℂ`-linear isomorphism between the uncoupled two-spin tensor
-carrier `(SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ)` and the direct sum of coupled
-Clebsch-Gordan spin channels `((Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) → ℂ)`. -/
+/-- Choice-based `ℂ`-linear isomorphism (a reindexing of basis indices of equal
+cardinality via `Fintype.equivOfCardEq`; not the Clebsch-Gordan coefficients;
+no SU(2)-equivariance or weight preservation is stated or proved) between the
+uncoupled two-spin tensor carrier `(SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ)` and
+the direct sum of coupled Clebsch-Gordan spin channels
+`((Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) → ℂ)`. -/
 noncomputable def clebschGordanVecLinearEquiv (j1 j2 : SpinLabel) :
     (SpinBasisIdx j1 × SpinBasisIdx j2 → ℂ) ≃ₗ[ℂ]
       ((Σ k : clebschGordanRange j1 j2, SpinBasisIdx k.1) → ℂ) where

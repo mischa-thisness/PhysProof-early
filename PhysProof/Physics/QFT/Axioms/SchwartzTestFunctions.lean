@@ -342,8 +342,8 @@ def blockPermCLE (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     Configuration n ≃L[ℝ] Configuration n :=
   (blockPermLinearEquiv n σ).toContinuousLinearEquiv
 
-/-- Bosonic permutation of the `n` spacetime arguments as a continuous linear map on
-Schwartz test functions `Test n`. -/
+/-- Unsigned permutation of the `n` spacetime arguments as a continuous linear map on Schwartz
+test functions `Test n` (a right action: `permute_mul` in `SchwartzPositiveControls.lean`). -/
 def permute {n : ℕ} (σ : Equiv.Perm (Fin n)) : Test n →L[ℝ] Test n :=
   pullback (blockPermCLE n σ)
 
@@ -387,7 +387,7 @@ def positiveTimeSubmodule (n : ℕ) : Submodule ℝ (Test n) where
 @[simp] theorem mem_positiveTimeSubmodule {n : ℕ} (f : Test n) :
     f ∈ positiveTimeSubmodule n ↔ SupportedInPositiveTime f := Iff.rfl
 
-/-- Bosonic permutation `permute σ` preserves the positive-time Schwartz subspace. -/
+/-- Argument permutation `permute σ` preserves the positive-time Schwartz subspace. -/
 theorem SupportedInPositiveTime.permute {n : ℕ} (σ : Equiv.Perm (Fin n)) {f : Test n}
     (hf : SupportedInPositiveTime f) :
     SupportedInPositiveTime (permute σ f) := by
@@ -501,7 +501,7 @@ theorem timeReflectConfig_blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n))
   simp only [hmod]
 
 /-- **Time-reflection / point-permutation commutation on `Test n`.** Simultaneous time reflection
-commutes with bosonic argument permutation `permute σ`. -/
+commutes with argument permutation `permute σ`. -/
 theorem timeReflect_permute {n : ℕ} (σ : Equiv.Perm (Fin n)) (f : Test n) :
     timeReflect (permute σ f) = permute σ (timeReflect f) := by
   ext x
@@ -523,7 +523,7 @@ theorem blockPermConfig_blockDisp (n : ℕ) (σ : Equiv.Perm (Fin n)) (a : Space
     omega
   rw [hmod]
 
-/-- **Point-permutation / block-translation commutation on `Test n`.** Bosonic argument
+/-- **Point-permutation / block-translation commutation on `Test n`.** Argument
 permutation commutes with simultaneous spacetime translation. -/
 theorem permute_blockTranslate {n : ℕ} (σ : Equiv.Perm (Fin n)) (a : Spacetime) (f : Test n) :
     permute σ (blockTranslate a f) = blockTranslate a (permute σ f) := by
@@ -775,7 +775,7 @@ theorem spaceReflectConfig_blockPermConfig (n : ℕ) (σ : Equiv.Perm (Fin n))
   simp only [hmod]
 
 /-- **Spatial-parity / point-permutation commutation on `Test n`.** Simultaneous spatial parity
-reflection commutes with bosonic argument permutation `permute σ`. -/
+reflection commutes with argument permutation `permute σ`. -/
 theorem spaceReflect_permute {n : ℕ} (σ : Equiv.Perm (Fin n)) (f : Test n) :
     spaceReflect (permute σ f) = permute σ (spaceReflect f) := by
   ext x
@@ -866,7 +866,7 @@ and the quotient `OSPreHilbert B hB := (positiveTimeSubmodule n) ⧸ (osNullSubm
 a positive-definite symmetric form (§9). It is a single-order prototype, not the OS physical
 space: that space is built from finite sequences of all orders and then completed. -/
 
-/-- The Osterwalder–Schrader reflection-twisted bilinear pairing
+/-- The reflection-twisted bilinear pairing
 `⟨f, g⟩_{θ, B} := B (timeReflect f) g` associated to a bilinear form
 `B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ`. -/
 def reflectionPairing {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) :
@@ -960,7 +960,7 @@ theorem pairing_smul_add_smul_self_nonneg (hB : IsOSReflectionPositive B)
   rw [← hB.pairing_smul_add_smul_self]
   exact hB.pairing_self_nonneg (a • f + b • g)
 
-/-- **Osterwalder–Schrader Cauchy–Schwarz inequality on `positiveTimeSubmodule n`:**
+/-- **Cauchy–Schwarz inequality for the reflected pairing on `positiveTimeSubmodule n`:**
 for any reflection-positive bilinear pairing `B`,
 `(B (timeReflect f) g)² ≤ B (timeReflect f) f · B (timeReflect g) g`. -/
 theorem cauchy_schwarz (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmodule n) :
@@ -991,7 +991,7 @@ theorem cauchy_schwarz (hB : IsOSReflectionPositive B) (f g : positiveTimeSubmod
     have hac : 0 ≤ a * c - b ^ 2 := nonneg_of_mul_nonneg_right hquad hc_pos
     linarith
 
-/-- If a positive-time test function `f` has zero OS reflection norm `B (timeReflect f) f = 0`,
+/-- If a positive-time test function `f` has zero reflection norm `B (timeReflect f) f = 0`,
 it is reflection-orthogonal to every `g ∈ positiveTimeSubmodule n`. -/
 theorem apply_eq_zero_of_self_eq_zero (hB : IsOSReflectionPositive B)
     {f : positiveTimeSubmodule n} (hf : positiveTimeReflectionPairing B f f = 0)
@@ -1017,7 +1017,7 @@ theorem self_smul_eq_zero (_hB : IsOSReflectionPositive B)
 
 end IsOSReflectionPositive
 
-/-- **Osterwalder–Schrader null submodule (`𝒩 ⊂ Test₊`):** the subspace of positive-time Schwartz
+/-- **Single-order OS null submodule (`𝒩 ⊂ Test₊`):** the subspace of positive-time Schwartz
 test functions of zero reflection norm `B (timeReflect f) f = 0`. -/
 def osNullSubmodule {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) : Submodule ℝ (positiveTimeSubmodule n) where
@@ -1098,7 +1098,7 @@ theorem reflectedProductForm_integral_ne_zero (n : ℕ) :
   rw [h0] at h1
   simp [reflectionPairing] at h1
 
-/-! ## 9. Strictly positive-definite inner product on the OS quotient `OSPreHilbert B hB`
+/-! ## 9. Strictly positive-definite inner product on the single-order quotient `OSPreHilbert B hB`
 
 Using `Submodule.liftQ` in both arguments together with `mem_osNullSubmodule_iff_forall_orthog`
 and `IsOSReflectionPositive.pairing_symm`, the positive-semidefinite reflection pairing
@@ -1108,7 +1108,7 @@ and `IsOSReflectionPositive.pairing_symm`, the positive-semidefinite reflection 
 quotient `OSPreHilbert B hB`. -/
 
 /-- Canonical linear quotient projection `positiveTimeSubmodule n →ₗ[ℝ] OSPreHilbert B hB` modulo
-the Osterwalder–Schrader null submodule `osNullSubmodule B hB`. -/
+the single-order null submodule `osNullSubmodule B hB`. -/
 def osQuotientMk {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) :
     positiveTimeSubmodule n →ₗ[ℝ] OSPreHilbert B hB :=
@@ -1165,7 +1165,7 @@ theorem osNullSubmodule_le_ker_osInnerProductAux {n : ℕ} (B : Test n →ₗ[�
   ext g
   exact (mem_osNullSubmodule_iff_forall_orthog B hB f).mp hf g
 
-/-- **Osterwalder–Schrader quotient inner product** on `OSPreHilbert B hB`, obtained by lifting
+/-- **Single-order OS quotient inner product** on `OSPreHilbert B hB`, obtained by lifting
 `positiveTimeReflectionPairing B` across `osNullSubmodule B hB` in both arguments. -/
 def osInnerProduct {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) :
@@ -1178,7 +1178,7 @@ def osInnerProduct {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     osInnerProduct B hB (osQuotientMk B hB f) (osQuotientMk B hB g) =
       positiveTimeReflectionPairing B f g := rfl
 
-/-- Symmetry of the Osterwalder–Schrader quotient inner product on `OSPreHilbert B hB`. -/
+/-- Symmetry of the single-order quotient inner product on `OSPreHilbert B hB`. -/
 theorem osInnerProduct_symm {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (x y : OSPreHilbert B hB) :
     osInnerProduct B hB x y = osInnerProduct B hB y x := by
@@ -1186,14 +1186,14 @@ theorem osInnerProduct_symm {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ]
   rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
   exact hB.pairing_symm f g
 
-/-- Non-negativity of the diagonal Osterwalder–Schrader quotient inner product. -/
+/-- Non-negativity of the diagonal single-order quotient inner product. -/
 theorem osInnerProduct_self_nonneg {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (x : OSPreHilbert B hB) :
     0 ≤ osInnerProduct B hB x x := by
   rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
   exact hB.pairing_self_nonneg f
 
-/-- **Cauchy–Schwarz inequality on the Osterwalder–Schrader quotient `OSPreHilbert B hB`:**
+/-- **Cauchy–Schwarz inequality on the single-order quotient `OSPreHilbert B hB`:**
 `(⟨x, y⟩_{OS})² ≤ ⟨x, x⟩_{OS} · ⟨y, y⟩_{OS}`. -/
 theorem osInnerProduct_cauchy_schwarz {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (x y : OSPreHilbert B hB) :
@@ -1283,10 +1283,10 @@ theorem osPreHilbert_reflectedProductForm_integral_zero_nontrivial :
       (isOSReflectionPositive_reflectedProductForm (integral 0)) zeroPointUnitBump,
     0, osQuotientMk_zeroPointUnitBump_ne_zero⟩⟩
 
-/-! ## 10. Orthogonal symmetry lifts on the Osterwalder–Schrader quotient `OSPreHilbert B hB`
+/-! ## 10. Orthogonal symmetry lifts on the single-order quotient `OSPreHilbert B hB`
 
 Because Euclidean time reflection `timeReflect` commutes with both spatial parity reflection
-(`timeReflect_spaceReflect`) and bosonic argument permutation (`timeReflect_permute`), any
+(`timeReflect_spaceReflect`) and argument permutation (`timeReflect_permute`), any
 reflection-positive bilinear form `B` that is invariant under spatial parity
 (`IsSpaceReflectInvariant B`) or argument permutation (`IsPermuteInvariant B`) preserves
 `positiveTimeReflectionPairing B` and its null submodule `osNullSubmodule B hB`. Consequently,
@@ -1311,7 +1311,7 @@ def positiveTimeSpaceReflect {n : ℕ} :
   ext x
   exact congrArg (fun g : Test n => g x) (spaceReflect_involutive (f : Test n))
 
-/-- Restriction of bosonic argument permutation `permute σ` to the positive-time Schwartz
+/-- Restriction of argument permutation `permute σ` to the positive-time Schwartz
 submodule `positiveTimeSubmodule n`. -/
 def positiveTimePermute {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     positiveTimeSubmodule n →ₗ[ℝ] positiveTimeSubmodule n :=
@@ -1333,7 +1333,7 @@ def positiveTimePermute {n : ℕ} (σ : Equiv.Perm (Fin n)) :
   ext x
   exact congrArg (fun g : Test n => g x) (permute_symm_apply σ (f : Test n))
 
-/-- Spatial parity reflection and bosonic point permutation commute on `positiveTimeSubmodule n`. -/
+/-- Spatial parity reflection and point permutation commute on `positiveTimeSubmodule n`. -/
 theorem positiveTimeSpaceReflect_positiveTimePermute {n : ℕ} (σ : Equiv.Perm (Fin n))
     (f : positiveTimeSubmodule n) :
     positiveTimeSpaceReflect (positiveTimePermute σ f) =
@@ -1374,7 +1374,7 @@ theorem positiveTimeReflectionPairing_permute {n : ℕ}
     timeReflect_permute]
   exact hP σ (timeReflect (f : Test n)) (g : Test n)
 
-/-- The Osterwalder–Schrader null submodule `osNullSubmodule B hB` is stable under
+/-- The single-order null submodule `osNullSubmodule B hB` is stable under
 `positiveTimeSpaceReflect` whenever `B` is spatial-parity invariant. -/
 theorem osNullSubmodule_le_comap_positiveTimeSpaceReflect {n : ℕ}
     (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
@@ -1385,7 +1385,7 @@ theorem osNullSubmodule_le_comap_positiveTimeSpaceReflect {n : ℕ}
     positiveTimeReflectionPairing_spaceReflect hS]
   exact hf
 
-/-- The Osterwalder–Schrader null submodule `osNullSubmodule B hB` is stable under
+/-- The single-order null submodule `osNullSubmodule B hB` is stable under
 `positiveTimePermute σ` whenever `B` is permutation invariant. -/
 theorem osNullSubmodule_le_comap_positiveTimePermute {n : ℕ}
     (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ) (hB : IsOSReflectionPositive B)
@@ -1417,8 +1417,10 @@ def osSpaceReflect {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
   rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
   simp [osSpaceReflect_mk]
 
-/-- **Quotient bosonic permutation operator on `OSPreHilbert B hB`:** lifted from
-`positiveTimePermute σ` across `osNullSubmodule B hB` via `Submodule.mapQ`. -/
+/-- **Quotient argument-permutation operator on `OSPreHilbert B hB`:** lifted from
+`positiveTimePermute σ` across `osNullSubmodule B hB` via `Submodule.mapQ`. If `B` is also
+invariant under `permute σ` in its first slot alone (`B (permute σ f) g = B f g` for all `f g`),
+as Bose symmetry of a Schwinger function would give, this lift is the identity. -/
 def osPermute {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B)
     (σ : Equiv.Perm (Fin n)) :
@@ -1446,7 +1448,7 @@ def osPermute {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
   rcases osQuotientMk_surjective B hB x with ⟨f, rfl⟩
   simp [osPermute_mk]
 
-/-- Spatial parity reflection and bosonic point permutation commute on the Osterwalder–Schrader
+/-- Spatial parity reflection and point permutation commute on the single-order
 quotient `OSPreHilbert B hB`. -/
 theorem osSpaceReflect_osPermute {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B)
@@ -1457,7 +1459,7 @@ theorem osSpaceReflect_osPermute {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ
   simp [osSpaceReflect_mk, osPermute_mk, positiveTimeSpaceReflect_positiveTimePermute]
 
 /-- **Orthogonality of spatial parity on `OSPreHilbert B hB`:** `osSpaceReflect` preserves the
-Osterwalder–Schrader quotient inner product `osInnerProduct B hB`. -/
+single-order quotient inner product `osInnerProduct B hB`. -/
 @[simp] theorem osInnerProduct_osSpaceReflect {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (hS : IsSpaceReflectInvariant B)
     (x y : OSPreHilbert B hB) :
@@ -1467,8 +1469,8 @@ Osterwalder–Schrader quotient inner product `osInnerProduct B hB`. -/
   rcases osQuotientMk_surjective B hB y with ⟨g, rfl⟩
   exact positiveTimeReflectionPairing_spaceReflect hS f g
 
-/-- **Orthogonality of bosonic permutations on `OSPreHilbert B hB`:** `osPermute σ` preserves the
-Osterwalder–Schrader quotient inner product `osInnerProduct B hB`. -/
+/-- **Orthogonality of argument permutations on `OSPreHilbert B hB`:** `osPermute σ` preserves the
+single-order quotient inner product `osInnerProduct B hB`. -/
 @[simp] theorem osInnerProduct_osPermute {n : ℕ} (B : Test n →ₗ[ℝ] Test n →ₗ[ℝ] ℝ)
     (hB : IsOSReflectionPositive B) (hP : IsPermuteInvariant B)
     (σ : Equiv.Perm (Fin n)) (x y : OSPreHilbert B hB) :
@@ -2000,7 +2002,7 @@ theorem isSpaceReflectInvariant_reflectedProductForm {n : ℕ} {L : Functional n
   intro f g
   simp [reflectedProductForm_apply, timeReflect_spaceReflect, hL]
 
-/-- Any functional `L : Functional n` invariant under bosonic permutations `permute σ` induces a
+/-- Any functional `L : Functional n` invariant under argument permutations `permute σ` induces a
 permutation-invariant factorized pairing `reflectedProductForm L`. -/
 theorem isPermuteInvariant_reflectedProductForm {n : ℕ} {L : Functional n}
     (hL : ∀ (σ : Equiv.Perm (Fin n)) (f : Test n), L (permute σ f) = L f) :

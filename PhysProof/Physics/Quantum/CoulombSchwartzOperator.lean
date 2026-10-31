@@ -7,11 +7,16 @@ The domain is the image of Schwartz functions in L²(ℝ³). Injectivity of that
 embedding makes the differential action well defined, and its dense range
 supplies the domain-density field of the existing unbounded-operator interface.
 Every operator satisfying `RealizesCoulomb` extends this same restriction.
-Self-adjointness and uniqueness of an extension remain separate obligations.
+This module proves neither self-adjointness nor uniqueness. Downstream,
+`coulombOperator_realizes` (CoulombGraphExtension) and
+`coulombOperator_isSelfAdjoint` (CoulombResolvent) show `coulombOperator` is a
+self-adjoint such extension, and `coulomb_realization_exists_unique`
+(CoulombRealization) shows it is the only self-adjoint operator satisfying
+`RealizesCoulomb`.
 
 PLAIN: We now build the actual machine on its test inputs, including a proof
-that those inputs approximate every L² state. This does not yet certify the
-larger domain needed for a self-adjoint time-evolution generator.
+that those inputs approximate every L² state. The larger domain on which the
+operator is self-adjoint is constructed and certified in later files, not here.
 PLG confidence: 90 — density is an approximation statement, not a runtime claim.
 -/
 noncomputable section

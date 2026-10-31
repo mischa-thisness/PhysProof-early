@@ -363,7 +363,8 @@ def BosonNParticleSpaceAlg (h : Type u) [NormedAddCommGroup h] [InnerProductSpac
     (n : ℕ) : Type u :=
   Sym[ℂ]^n h
 
--- gemini-suggest: To resolve the 17 open sorrys in this file, particularly the typeclass
+-- gemini-suggest (historical; this file now contains no sorry): To resolve the 17 open
+-- sorrys in this file, particularly the typeclass
 -- conflict between `NormedAddCommGroup` and `Submodule.add`, utilize
 -- `InnerProductSpace.Core.toNormedAddCommGroup` as implemented. To move beyond placeholders,
 -- define the inner product on `Sym[ℂ]^n h` by lifting the inner product from
@@ -1252,7 +1253,7 @@ private lemma bosonGramPerm_self_re_nonneg (h : Type u) [NormedAddCommGroup h]
     `S(f) = ∑_σ f_{σ(1)} ⊗ ... ⊗ f_{σ(k+1)}` is the symmetrized tensor in
     `h^{⊗(k+1)}`. The Gram matrix of any set of vectors in a Hilbert space is PSD.
 
-    **Formalization status:** The mathematical argument requires constructing a
+    **Formalization status (before session 232):** The mathematical argument requires constructing a
     universe-polymorphic `(k+1)`-fold iterated tensor product `h^{⊗(k+1)} : Type u`
     with `InnerProductSpace ℂ`, embedding generators via symmetrization, and
     proving the bilinear form identity. Mathlib lacks `InnerProductSpace` on
@@ -1261,7 +1262,8 @@ private lemma bosonGramPerm_self_re_nonneg (h : Type u) [NormedAddCommGroup h]
     not mathematical ones. The statement is mathematically correct and will be
     provable once Mathlib gains IPS on symmetric tensor powers.
 
-    NOTE: This sorry is NOT a weakened statement. The type signature is the exact
+    NOTE (historical, before session 232): the former sorry here was NOT a weakened
+    statement. The type signature is the exact
     mathematical claim. The proof strategy (symmetrization into tensor product)
     is validated by the fully-compiled infrastructure above.
 
@@ -1566,8 +1568,9 @@ private lemma BosonNParticleSpaceAlg.inner_eq
 
 The session-269/325 cascade pinned the structural difficulty: the algebraic
 `Sym[ℂ]^n h` is genuinely incomplete (`BosonNParticleSpaceAlg.instCompleteSpace`
-is a false sorry above), so the *true* Reed-Simon n-particle bosonic Hilbert
-space is the **Hilbert-space completion** of the algebraic symmetric power.
+was a false-statement sorry, deleted in session 329 Commit 3), so the *true*
+Reed-Simon n-particle bosonic Hilbert space is the **Hilbert-space completion**
+of the algebraic symmetric power.
 
 `BosonNParticleSpace h n := HilbertSymmetricPower (BosonNParticleSpaceAlg h n)`
 is the completion of `Sym[ℂ]^n h` under its inner-product norm. By Mathlib's
@@ -5099,7 +5102,7 @@ theorem creation_adjoint (f : h) (Φ Ψ : BoseFockSpace h)
     - All higher sectors contribute 0.
 
     This is a model for the full CCR proof: it demonstrates the algebraic mechanism
-    without needing sorry'd inner products (only finite-support Memℓp resolution). -/
+    (the `dite (Memℓp ...)` branch is resolved by finite support alone). -/
 theorem ccr_vacuum (f g : h) :
     annihilation h f (creation h g (vacuum h)) -
     creation h g (annihilation h f (vacuum h)) =
@@ -5135,12 +5138,11 @@ theorem ccr_vacuum (f g : h) :
       by_contra h_ne
       have : k ≥ 1 := Nat.one_le_iff_ne_zero.mpr h_ne
       exact hk (hann_zero k this))
-  -- TODO(s329 Commit 3): the algebraic chase below needs to be re-expressed
-  -- through `ContinuousLinearMap.completion_apply_coe` to translate
-  -- `annihilationH (↑x) = ↑(annihilationComponent x)`. The sector-0 case
-  -- requires showing `(vacuum h).1 0 = ↑(vacuumAlg h)` then applying
-  -- `creationH (↑x) = ↑(creationComponentL x)` etc.
-  -- For now, defer to Commit 3 via sorry with explicit referent.
+  -- The algebraic chase below is expressed through
+  -- `ContinuousLinearMap.completion_apply_coe`, translating
+  -- `annihilationH (↑x) = ↑(annihilationComponentL x)`; the sector-0 case uses
+  -- `(vacuum h).1 0 = ↑(vacuumAlg h)`. No sorry. (A former TODO here deferred
+  -- this chase to s329 Commit 3; the chase landed with that TODO in s329 Commit 2.)
   match n with
   | 0 =>
     -- LHS: annihilationH f 0 (Ψ.1 1) where Ψ.1 1 = creationH g 0 ((vacuum h).1 0).
@@ -7751,8 +7753,9 @@ omit [CompleteSpace h] in
       d⌋(ι a · b) = d(a) · b − ι a · (d⌋b)
     rearranged to d⌋(ι a · b) + ι a · (d⌋b) = d(a) · b.
 
-    The full Fock-space CAR (`car`) lifts this sector-level identity through the
-    `dite (Memℓp ...)` branching, which requires the sorry'd norms. -/
+    The full Fock-space CAR (`car`, proved) lifts this sector-level identity, via
+    `car_sector_graded` and the completion-level `car_sectorH_zero`/`car_sectorH_succ`,
+    through the `dite (Memℓp ...)` branching. -/
 theorem car_sector_level (f g : h) (x : ExteriorAlgebra ℂ h) :
     CliffordAlgebra.contractLeft ((innerSL ℂ f).toLinearMap)
       ((ExteriorAlgebra.ι ℂ (M := h)) g * x) +
@@ -8371,7 +8374,8 @@ theorem creation_vacuum_component (g : h) (n : ℕ) :
     - The sector-0 result is ⟨f,g⟩ · 1 = ⟨f,g⟩ · vac₀
 
     This mirrors `BoseFockSpace.ccr_vacuum` and demonstrates the fermionic algebraic
-    mechanism without needing sorry'd inner products. -/
+    mechanism: after the finite-support `Memℓp` resolution, the sector-0 step is
+    `car_sector_level` applied to `x = 1`. -/
 theorem car_vacuum (f g : h) :
     annihilation h f (creation h g (vacuum h)) +
     creation h g (annihilation h f (vacuum h)) =
