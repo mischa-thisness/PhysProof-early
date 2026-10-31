@@ -194,10 +194,13 @@ theorem oneParticle_approximation_control :
     rw [hz', norm_zero] at hn
     exact hf (norm_eq_zero.mp hn.symm)
   · intro ε hε
-    obtain ⟨A, hA⟩ := (denseRange_vacuumEvaluation m hm).exists_dist_lt
-      (segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm))) hε
-    rw [dist_comm] at hA
-    exact ⟨A, by simpa only [dist_eq_norm] using hA⟩
+    let v : ScalarFockSpace m hm :=
+      segalField (massShellRestriction m hm f) (vacuum (OneParticleSpace m hm))
+    obtain ⟨A, hA⟩ := (denseRange_vacuumEvaluation m hm).exists_dist_lt v hε
+    let u : ScalarFockSpace m hm :=
+      (A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) (vacuum (OneParticleSpace m hm))
+    have hd : dist v u = ‖u - v‖ := (dist_comm v u).trans (dist_eq_norm u v)
+    exact ⟨A, hd ▸ hA⟩
 
 /-- The scalar algebra is not cyclic in the actual positive-mass model.
 Nontriviality of Fock space alone would not suffice: zero one-particle space

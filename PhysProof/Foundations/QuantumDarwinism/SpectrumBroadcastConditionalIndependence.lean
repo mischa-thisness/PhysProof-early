@@ -238,8 +238,8 @@ theorem local_fixed_cq (p : ProbDistribution ι) (τ : ι → MState (a × b × 
 
 theorem original_saturation_cq (p : ProbDistribution ι) (τ : ι → MState (a × b × c))
     (h : LocalInformationSaturation p τ) : OriginalLocalSaturation (cqState p τ) := by
-  simpa only [OriginalLocalSaturation,(cq_fragments p τ).1,(cq_fragments p τ).2.1,
-    (cq_fragments p τ).2.2,cq_pointer_marginal,Sᵥₙ_ofClassical] using h
+  simpa only [OriginalLocalSaturation,LocalInformationSaturation,(cq_fragments p τ).1,
+    (cq_fragments p τ).2.1,(cq_fragments p τ).2.2,cq_pointer_marginal,Sᵥₙ_ofClassical] using h
 
 theorem coherent_local_fixed : LocalPointerFixed coherentDensity := by
   simp [LocalPointerFixed,coherent_local_states.1,coherent_local_states.2.1,

@@ -103,7 +103,7 @@ theorem mapSpin_injective {m n : ℕ} (f : quadraticForm m →qᵢ quadraticForm
   · exact Subtype.ext h
   · have he := congrArg Subtype.val hg
     have hn : (-1 : Clifford n) = 1 := by
-      simpa only [mapSpin_val, h, map_neg, map_one] using he
+      simpa only [mapSpin_val, h, map_neg, map_one, Submonoid.coe_one] using he
     have hr : (-1 : ℝ) = 1 := (algebraMap ℝ (Clifford n)).injective (by
       simpa only [map_neg, map_one] using hn)
     norm_num at hr

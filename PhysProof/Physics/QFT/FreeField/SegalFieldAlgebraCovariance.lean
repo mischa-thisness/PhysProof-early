@@ -128,6 +128,10 @@ theorem secondQuantizationEquiv_generators (T : h ≃ₗᵢ[ℂ] h) (K : Set h) 
   · rintro ⟨_, ⟨f, hf, rfl⟩, t, rfl⟩
     exact ⟨_, ⟨f, hf, t, rfl⟩, secondQuantizationEquiv_conj_segalUnitaryGroup T f t⟩
 
+instance {R A B : Type*} [CommSemiring R] [Semiring A] [Algebra R A] [Star A]
+    [Semiring B] [Algebra R B] [Star B] : Coe (A ≃⋆ₐ[R] B) (A →⋆ₐ[R] B) :=
+  ⟨StarAlgEquiv.toStarAlgHom⟩
+
 /-- Conjugation transports the actual norm-closed generated algebra. -/
 theorem segalLocalAlgebra_covariance (T : h ≃ₗᵢ[ℂ] h) (K : Set h) :
     (segalLocalAlgebra K).map ((secondQuantizationEquiv T).conjStarAlgEquiv : _ →⋆ₐ[ℂ] _) =
@@ -253,7 +257,8 @@ theorem support_poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) :
     exact ⟨(poincarePositionEquiv g).symm x, hx, (poincarePositionEquiv g).apply_symm_apply x⟩
   · rintro ⟨y, hy, rfl⟩
     change f ((poincarePositionEquiv g).symm (poincarePositionEquiv g y)) ≠ 0
-    simpa only [Equiv.symm_apply_apply] using hy
+    rw [Equiv.symm_apply_apply]
+    exact hy
 
 /-- Covariance identifies the localized real-test one-particle sets in both directions. -/
 theorem localizedOneParticle_poincare (m : ℝ) (hm : 0 < m) (g : PoincareCover)

@@ -23,7 +23,7 @@ def pushforward (E : BorelPVM4 H) (f : (Fin 4 → ℝ) → ℝ) (hf : Measurable
   proj S hS := E.proj (f ⁻¹' S) (hS.preimage hf)
   proj_empty := (E.proj_congr preimage_empty _ _).trans E.proj_empty
   proj_univ := (E.proj_congr preimage_univ _ _).trans E.proj_univ
-  proj_inter S T hS hT := E.proj_inter _ _ _ _
+  proj_inter S T hS hT := E.proj_inter (f ⁻¹' S) (f ⁻¹' T) (hS.preimage hf) (hT.preimage hf)
   proj_iUnion_disjoint s hs hd v := by
     have h := E.proj_iUnion_disjoint (fun i => f ⁻¹' s i)
       (fun i => (hs i).preimage hf) (fun i j hij => (hd hij).preimage f) v

@@ -82,7 +82,7 @@ def pointerPOVM : POVM ι (ι × d) where
 
 /-- A genuine CPTP map from the normalized coordinate Kraus operators. -/
 def pointerDephasingChannel : CPTPMap (ι × d) (ι × d) :=
-  ludersChannel pointerPOVM pointer_projective
+  ludersChannel pointerPOVM (show ∀ j, IsStarProjection (pointerPOVM.mats j).mat from pointer_projective)
 
 def pointerDephase (ρ : MState (ι × d)) : MState (ι × d) :=
   (pointerDephasingChannel (ι := ι) (d := d)) ρ
@@ -147,7 +147,8 @@ theorem conditional_weighted (ρ : MState (ι × d)) (i : ι) :
 theorem conditional_weighted_apply (ρ : MState (ι × d)) (i : ι) (x y : d) :
     (pointerPrior ρ i : ℂ) * (pointerConditional ρ i).m x y = ρ.m (i,x) (i,y) := by
   have h := congrArg (fun A : HermitianMat d ℂ => A.mat x y) (conditional_weighted ρ i)
-  simpa [principalBlock, Matrix.smul_apply, Complex.real_smul] using h
+  change ((pointerPrior ρ i : ℝ) • (pointerConditional ρ i).m) x y = ρ.m (i,x) (i,y) at h
+  simpa only [Matrix.smul_apply, Complex.real_smul] using h
 
 /-- Full state reconstruction from the actual Born distribution, also at zero weights. -/
 theorem pointerDephase_eq_cq (ρ : MState (ι × d)) :
@@ -197,7 +198,7 @@ theorem pointerDephase_conj (ρ : MState (ι × d)) :
     (pointerDephase ρ).M = ∑ i : ι, ρ.M.conj (pointerProjection (d := d) i).mat := by
   apply HermitianMat.ext
   rw [mat_finset_sum]
-  simpa only [conj_apply_mat, conjTranspose_mat] using pointerDephase_matrix ρ
+  simpa only [MState.mat_M, conj_apply_mat, conjTranspose_mat] using pointerDephase_matrix ρ
 
 theorem pointerDephase_kernel_le (ρ : MState (ι × d)) :
     (pointerDephase ρ).M.ker ≤ ρ.M.ker := by
@@ -213,6 +214,7 @@ theorem pointerDephase_kernel_le (ρ : MState (ι × d)) :
   simp only [WithLp.toLp_sum, WithLp.toLp_ofLp] at hvsum
   rw [← hvsum]
   exact Submodule.sum_mem _ fun i _ => by
+    change Matrix.toEuclideanLin (pointerProjection (d := d) i).mat v ∈ ρ.M.ker
     simpa [HermitianMat.ker_conj ρ.nonneg] using hv i
 
 theorem pointer_commutes (ρ : MState (ι × d)) (i : ι) :
@@ -425,12 +427,11 @@ theorem coherent_commutator :
 
 theorem basisRecord_orthogonal (i j : Fin 2) (h : i ≠ j) :
     (basisRecord i).m * (basisRecord j).m = 0 := by
-  fin_cases i <;> fin_cases j <;> norm_num at h
-  all_goals
-    ext x y
-    fin_cases x <;> fin_cases y <;>
-      norm_num [Matrix.mul_apply, Fin.sum_univ_two, basisRecord,
-        SpectrumBroadcastIndependenceBoundary.classical_apply, ProbDistribution.constant]
+  ext x y
+  simp only [Matrix.mul_apply, Fin.sum_univ_two, basisRecord,
+    SpectrumBroadcastIndependenceBoundary.classical_apply, Matrix.zero_apply]
+  fin_cases i <;> fin_cases j <;> fin_cases x <;> fin_cases y <;>
+    simp_all [ProbDistribution.constant]
 
 theorem coherent_dephase_sbs : FixedPointerSBS3 coherentPrior (pointerDephase coherentDensity) := by
   rw [coherent_dephase]

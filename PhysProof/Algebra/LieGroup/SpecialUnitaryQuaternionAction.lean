@@ -208,6 +208,7 @@ theorem sphereAction_kernel (p : S3 × S3) :
   · intro h
     have hp : p.1 * p.2⁻¹ = 1 := by
       apply Subtype.ext
+      change quatMul p.1.val (quatConj p.2.val) = quatOne
       simpa only [sphereAction, quatMul_quatOne] using h quatOne
     have he : p.1 = p.2 := mul_inv_eq_one.mp hp
     have hq : ∀ v, quatAdjointR3 p.1.val v = v := by

@@ -139,7 +139,6 @@ theorem smoothTransition_deriv_zero_of_nonpos {a : ℝ} (ha : a ≤ 0) :
     exact Real.smoothTransition.nonneg b
   exact hm.deriv_eq_zero
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Actual directional derivative of the quadratic radial argument. -/
 theorem jointDerivative_coneArgument (T ε : ℝ) (x₀ : Momentum) (v z : ClassicalParameter) :
     jointDerivative (coneArgument T ε x₀) v z =
@@ -150,8 +149,8 @@ theorem jointDerivative_coneArgument (T ε : ℝ) (x₀ : Momentum) (v z : Class
       (ContinuousLinearMap.snd ℝ ℝ Momentum) z := hasFDerivAt_snd
   have ht := (((hasFDerivAt_const T z).sub hfst).add_const ε).pow 2
   have hx := (hsnd.sub_const x₀).norm_sq
-  have hd := ht.sub hx
-  change HasFDerivAt (coneArgument T ε x₀) _ z at hd
+  have hd : HasFDerivAt (coneArgument T ε x₀) _ z :=
+    (ht.sub hx).congr_of_eventuallyEq (Filter.Eventually.of_forall fun _ => rfl)
   unfold jointDerivative
   rw [hd.fderiv]
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,

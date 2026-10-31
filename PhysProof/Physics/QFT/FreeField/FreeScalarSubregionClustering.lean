@@ -18,6 +18,9 @@ open BoseFockSpace FreeScalarVacuumAlgebraNet FreeScalarCompactLocalMode
 open FreeScalarLocalityBoundaryMatching FreeScalarSpatialExponentialClustering
 open FreeScalarLorentzFrameClustering FreeScalarInvariantDistanceClustering
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] BoseFockSpace ScalarFockSpace
+
 /-- An upper Lorentz-square bound for every parent-box pair; the time square only decreases it. -/
 theorem box_pair_upper {L : ℝ} (hL : 0 ≤ L) {x y : MinkowskiSpace}
     (hx : x ∈ box) (hy : y ∈ translatedBox L) :
@@ -260,16 +263,17 @@ theorem mode_observable_control :
       FreeScalarLocalAlgebras.generator_mem m hm _ f (mode_test_support m hm) t⟩
   let c := vacuumState m hm (embed m hm (modeRegion m hm) U)
   let A : regionAlgebra m hm (modeRegion m hm) := U - c • 1
+  have hemb : embed m hm (modeRegion m hm) A = embed m hm (modeRegion m hm) U - c • 1 := by
+    apply Subtype.ext; rfl
   have hA : vacuumState m hm (embed m hm (modeRegion m hm) A) = 0 := by
-    change vacuumState m hm (embed m hm (modeRegion m hm) (U - c • 1)) = 0
-    rw [map_sub, map_smul, map_one, map_sub, map_smul, vacuumState_one]
-    change c - c * 1 = 0
-    ring
+    rw [hemb, map_sub, (vacuumState m hm).map_smul, vacuumState_one,
+      smul_eq_mul, mul_one, sub_self]
+  have h0 : inner ℂ (segalField v Ω) Ω = 0 := segalField_vacuum_inner_zero v
   have hoff : inner ℂ (segalField v Ω)
       ((A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω) ≠ 0 := by
     have he : (A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω =
         ((segalUnitaryGroup v).U t).toClm Ω - c • Ω := rfl
-    rw [he, inner_sub_right, inner_smul_right, segalField_vacuum_inner_zero, mul_zero, sub_zero]
+    rw [he, inner_sub_right, inner_smul_right, h0, mul_zero, sub_zero]
     exact ht
   have hne : (A : ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm) Ω ≠ 0 := by
     intro h
@@ -280,7 +284,7 @@ theorem mode_observable_control :
   · intro d hd
     apply hoff
     rw [hd, ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply]
-    exact (inner_smul_right _ _ _).trans (by rw [segalField_vacuum_inner_zero, mul_zero])
+    exact (inner_smul_right _ _ _).trans (by rw [h0, mul_zero])
 
 /-- The support region is genuinely smaller than the box: the point `(0,3/4,3/4,0)`
 is in the box but outside the Euclidean unit ball supporting the test. -/

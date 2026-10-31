@@ -101,7 +101,8 @@ theorem coordinate_expOp_eq_net (i : Fin 4) (t : ℝ) (Ψ : ScalarFockSpace m hm
     ((momentumPVM m hm).marginalPVMB i).expOp t Ψ =
       FreeScalarLocalAlgebras.poincareFockEquiv m hm
         ((Pi.single i t : MinkowskiSpace), (1 : SL2C)) Ψ := by
-  rw [coordinate_expOp_eq_poincare, FreeScalarLocalAlgebras.poincareFockEquiv_apply]
+  rw [coordinate_expOp_eq_poincare]
+  rfl
 
 /-- Antiunitary conjugation reverses the parameter with the same positive phase. -/
 theorem conjugate_coordinate_expOp (i : Fin 4) (t : ℝ) (Ψ : ScalarFockSpace m hm) :
@@ -179,8 +180,11 @@ theorem temporal_oneParticle_control :
   have hc : Continuous (fun p => phase p * h p) := by
     have hf : Continuous (fun p : PauliJordan.Momentum => massShellEmbed m hm p 0) :=
       (onShellEnergy_contDiff m hm).continuous
-    dsimp [phase]
-    fun_prop
+    have hp : Continuous phase :=
+      Complex.continuous_exp.comp (continuous_const.mul
+        (Complex.continuous_ofReal.comp
+          (continuous_const.mul (continuous_const.mul hf))))
+    exact hp.mul h.continuous
   have hz := congrFun ((Continuous.ae_eq_iff_eq (massShellMeasure m hm)
     hc h.continuous).mp hae) 0
   have he0 : massShellEmbed m hm (0 : PauliJordan.Momentum) 0 = m :=

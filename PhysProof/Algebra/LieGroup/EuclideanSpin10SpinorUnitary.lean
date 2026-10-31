@@ -169,7 +169,7 @@ theorem chiralMatrix_unitary (b : Bool) (g : EuclideanSpin.Spin 10) :
     apply Finset.sum_congr_set {k : BasisIndex | parity k = b}
     · intro k hk; rfl
     · intro k hk
-      have hks : parity k ≠ parity s.val := by simpa only [s.property] using hk
+      have hks : parity k ≠ parity s.val := by simpa only [Set.mem_setOf_eq, s.property] using hk
       rw [diracMatrix_entry_zero g k s.val hks,star_zero,zero_mul]
   change (∑ k, star (diracMatrix g k s.val) * diracMatrix g k t.val) = _ at h
   rw [hs] at h
@@ -278,7 +278,9 @@ example : Fintype.card (ChiralIndex true) = 16 := by decide
 example (i : Fin 10) : matrixOf (gamma i) ∈ Matrix.unitaryGroup BasisIndex ℂ := by
   have h := unit_vector_unitary (EuclideanSpin.axis i) (EuclideanSpin.quadraticForm_axis i)
   have he : vector (EuclideanSpin.axis i) = gamma i := by
-    simpa only [Pi.basisFun_apply] using vector_basis i
+    have hb := vector_basis i
+    rw [Pi.basisFun_apply] at hb
+    exact hb
   rwa [he] at h
 example (b : Bool) : chiralMatrix b (EuclideanSpin.minusOne (0 : Fin 10)) ≠ 1 := by
   rw [chiralMatrix_minusOne]

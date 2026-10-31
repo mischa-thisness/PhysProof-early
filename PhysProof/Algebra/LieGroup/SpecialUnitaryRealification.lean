@@ -189,7 +189,8 @@ theorem realification_one_control (U : SU 1) : U = 1 ∧ realification 1 U = 1 :
     fin_cases i
     fin_cases j
     have hd : U.val.det = 1 := U.prop.2
-    simpa only [Matrix.det_fin_one, Matrix.one_apply_eq] using hd
+    rw [Matrix.det_fin_one] at hd
+    exact hd
   exact ⟨hu, hu ▸ (realification 1).map_one⟩
 
 /-- A genuine SU(5) phase rotation in the first two complex coordinates. -/

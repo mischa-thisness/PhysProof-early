@@ -71,7 +71,7 @@ theorem spin_bounded_even_unit_word {n : ℕ} (g : Spin n) :
   by_cases hn : n = 0
   · subst n
     refine ⟨[], by simp, by simp, by simp, ?_⟩
-    simpa only [vectorWord_nil] using congrArg Subtype.val (spin_zero_eq_one g)
+    simpa only [vectorWord_nil, Submonoid.coe_one] using congrArg Subtype.val (spin_zero_eq_one g)
   have hnpos : 0 < n := Nat.pos_of_ne_zero hn
   let i : Fin n := ⟨0, hnpos⟩
   obtain ⟨l, hl, hlen, he, hA⟩ :=
@@ -211,7 +211,7 @@ theorem odd_axis_not_boundedWordRanges :
   have h := odd_unit_word_not_spin [axis (0 : Fin 1)]
     (by intro v hv; obtain rfl := List.mem_singleton.mp hv; exact quadraticForm_axis 0)
     (by decide)
-  simpa only [vectorWord_cons, vectorWord_nil, mul_one] using h
+  simpa only [SetLike.mem_coe, vectorWord_cons, vectorWord_nil, mul_one] using h
 
 #check spin_bounded_even_unit_word
 #check continuous_unitVectorWord

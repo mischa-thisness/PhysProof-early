@@ -116,8 +116,14 @@ theorem posterior_weighted (p : ProbDistribution ι) (ρ : ι → MState d)
       (bornJoint p ρ Λ (i,x) : ℝ) := by
   by_cases hx : (Λ.measure (ensembleMean p ρ) x : ℝ) = 0
   · rw [hx,zero_mul,bornJoint_zero_of_outcome_zero p ρ Λ x hx i]
-  · simp only [posterior,dif_neg hx,ProbDistribution.mk',ProbDistribution.funlike_apply]
-    field_simp
+  · have hp : posterior p ρ Λ x = ProbDistribution.mk'
+        (fun i => (bornJoint p ρ Λ (i,x) : ℝ) / (Λ.measure (ensembleMean p ρ) x : ℝ))
+        (fun _ => div_nonneg Prob.zero_le_coe Prob.zero_le_coe)
+        (by rw [← Finset.sum_div,sum_bornJoint,div_self hx]) := dif_neg hx
+    rw [hp]
+    change (Λ.measure (ensembleMean p ρ) x : ℝ) *
+      ((bornJoint p ρ Λ (i,x) : ℝ) / (Λ.measure (ensembleMean p ρ) x : ℝ)) = _
+    exact mul_div_cancel₀ _ hx
 
 omit [DecidableEq X] in
 /-- Exact conditional entropy identity, with no omitted zero-probability terms. -/

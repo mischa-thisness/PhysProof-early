@@ -138,8 +138,16 @@ theorem connected_eq_centered (u v : BoseFockSpace (OneParticleSpace m hm)) (τ 
   change inner ℂ u (evolution m hm τ hτ v) -
     inner ℂ u (inner ℂ (vacuum (OneParticleSpace m hm)) v •
       vacuum (OneParticleSpace m hm)) = _ at h
-  rw [inner_smul_right, mul_comm] at h
-  exact h
+  have h1 : connected m hm u v τ hτ =
+      inner ℂ u (evolution m hm τ hτ v) -
+        inner ℂ u (inner ℂ (vacuum (OneParticleSpace m hm)) v •
+          vacuum (OneParticleSpace m hm)) :=
+    congrArg (fun z => inner ℂ u (evolution m hm τ hτ v) - z)
+      ((mul_comm _ _).trans (inner_smul_right (𝕜 := ℂ)
+        (E := BoseFockSpace (OneParticleSpace m hm))
+        u (vacuum (OneParticleSpace m hm))
+        (inner ℂ (vacuum (OneParticleSpace m hm)) v)).symm)
+  exact h1.trans h
 
 /-- Two-state connected decay, with both actual centered norms and prefactor one. -/
 theorem norm_connected_le (u v : BoseFockSpace (OneParticleSpace m hm)) (τ : ℝ) (hτ : 0 ≤ τ) :

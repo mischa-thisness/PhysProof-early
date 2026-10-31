@@ -166,7 +166,8 @@ theorem rotated_continuous (ρ : MState (a × b)) : Continuous (rotated ρ) := b
     change Continuous (fun U : Matrix.unitaryGroup a ℂ =>
       U.val i.1 j.1 * (1 : Matrix b b ℂ) i.2 j.2)
     exact ((continuous_apply_apply i.1 j.1).comp
-      continuous_subtype_val).mul continuous_const
+      (continuous_subtype_val : Continuous (Subtype.val : Matrix.unitaryGroup a ℂ → Matrix a a ℂ))).mul
+      continuous_const
   apply continuous_induced_rng.mpr
   change Continuous (fun U : Matrix.unitaryGroup a ℂ =>
     ρ.M.conj (U.val ⊗ₖ (1 : Matrix b b ℂ)))
@@ -383,8 +384,9 @@ theorem orientation_information :
     intro h; have hh := congrArg (fun p : Prob => (p : ℝ)) h
     norm_num [fairWeights_apply] at hh)
   have hh := congrArg (fun σ : MState (Fin 2) => σ.m 1 1) (h0.trans h1.symm)
-  norm_num [orientationRecords,basisRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-    ProbDistribution.constant,MState.pure_apply,coherentPointerKet,Ket.apply] at hh
+  simp only [orientationRecords, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply] at hh
+  norm_num [ProbDistribution.constant, MState.pure_apply, coherentPointerKet, Ket.apply] at hh
 
 theorem orientation_offdiagonal : orientationState.m (0,1) (1,1) = (6/25 : ℂ) := by
   change (cqState fairWeights orientationRecords).m (1,0) (1,1) = _
@@ -404,7 +406,6 @@ theorem orientation_control :
       (cq_zero_discord fairWeights orientationRecords).2
   · intro h
     have hh := congrArg (fun σ : MState (Fin 2 × Fin 2) => σ.m (0,1) (1,1)) h
-    dsimp only at hh
     rw [pointerDephase_apply,orientation_offdiagonal] at hh
     norm_num at hh
 

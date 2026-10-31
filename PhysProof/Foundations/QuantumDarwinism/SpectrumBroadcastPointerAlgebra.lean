@@ -75,7 +75,6 @@ theorem pointer_fixed_iff_blocks_diagonal (ρ : MState (ι × a)) :
   constructor
   · intro h x y i j hij
     have he := congrArg (fun σ : MState (ι × a) => σ.m (i,x) (j,y)) h
-    dsimp only at he
     rw [pointerDephase_apply,if_neg hij] at he
     exact he.symm
   · intro h
@@ -266,7 +265,7 @@ theorem simultaneous_hermitian_diagonalization {κ : Type*}
       Matrix.mulVec_smul,hVstar]
   rw [Matrix.mulVec_single_one] at hcol
   have h := congrFun hcol i
-  change (V.val.conjTranspose * B k * V.val) i j =
+  change (star V.val * B k * V.val) i j =
     (χ j k • (Pi.single j 1 : ι → ℂ)) i at h
   simpa [hij,Ne.symm hij] using h
 
@@ -347,13 +346,18 @@ theorem uniformQubit_matrix : uniformQubit.m = (1/2 : ℂ) • (1 : Matrix (Fin 
   · simp [h,Matrix.smul_apply]
   · simp [h,Matrix.smul_apply]
 
+@[simp]
+private theorem basisRecord_apply (i x y : Fin 2) :
+    (basisRecord i).m x y = if x = y then if i = x then 1 else 0 else 0 := by
+  rw [basisRecord, SpectrumBroadcastIndependenceBoundary.classical_apply]
+  split_ifs <;> simp_all [ProbDistribution.constant]
+
 theorem zPair_matrix : zPair.m =
     (1/4 : ℂ) • (1 + Qubit.Z.val ⊗ₖ Qubit.Z.val) := by
   ext ⟨s,x⟩ ⟨t,y⟩
   rw [zPair,quantum_cq_blocks]
   fin_cases s <;> fin_cases t <;> fin_cases x <;> fin_cases y <;>
-    norm_num [basisRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-      ProbDistribution.constant,fairWeights_complex,Matrix.smul_apply,Matrix.add_apply,
+    norm_num [fairWeights_complex,Matrix.smul_apply,Matrix.add_apply,
       Matrix.one_apply,Matrix.kroneckerMap_apply,Qubit.Z]
 
 /-- The actual Hadamard gate rotates Z into X and X into Z. -/
@@ -424,6 +428,15 @@ theorem zxState_apply (s t x y z u v w : Fin 2) :
     zxState.m (s,x,y,z) (t,u,v,w) =
       zxMixture.m (s,x,y) (t,u,v) * (basisRecord 0).m z w := rfl
 
+private theorem firstFragment_apply (ρ : MState (ι × (a × b × c))) (s t : ι) (x y : a) :
+    (firstFragment ρ).m (s,x) (t,y) = ∑ z : b × c, ρ.m (s,x,z) (t,y,z) := rfl
+
+private theorem secondFragment_apply (ρ : MState (ι × (a × b × c))) (s t : ι) (x y : b) :
+    (secondFragment ρ).m (s,x) (t,y) = ∑ z : c, ∑ u : a, ρ.m (s,u,x,z) (t,u,y,z) := rfl
+
+private theorem thirdFragment_apply (ρ : MState (ι × (a × b × c))) (s t : ι) (x y : c) :
+    (thirdFragment ρ).m (s,x) (t,y) = ∑ z : b, ∑ u : a, ρ.m (s,u,z,x) (t,u,z,y) := rfl
+
 /-- All three reductions are computed from the positive mixture, not prescribed. -/
 theorem zx_fragments : firstFragment zxState = noisyZ ∧
     secondFragment zxState = noisyX ∧
@@ -431,33 +444,31 @@ theorem zx_fragments : firstFragment zxState = noisyZ ∧
   refine ⟨?_,?_,?_⟩
   · apply MState.ext_m
     ext ⟨s,x⟩ ⟨t,y⟩
-    change (∑ z : Fin 2 × Fin 2, zxState.m (s,x,z) (t,y,z)) = noisyZ.m (s,x) (t,y)
-    simp only [Fintype.sum_prod_type,zxState_apply,zxMixture_apply]
+    rw [firstFragment_apply]
+    simp only [Fintype.sum_prod_type,Fin.sum_univ_two,zxState_apply,basisRecord_apply,
+      Fin.isValue,↓reduceIte,mul_one,mul_zero,add_zero,zxMixture_apply]
     fin_cases s <;> fin_cases t <;> fin_cases x <;> fin_cases y <;>
-      norm_num [Fin.sum_univ_two,zPair_matrix,xPair_matrix,uniformQubit_matrix,
+      norm_num [zPair_matrix,xPair_matrix,uniformQubit_matrix,
         noisyZ_matrix,Matrix.kroneckerMap_apply,Matrix.smul_apply,Matrix.add_apply,
-        Matrix.one_apply,Qubit.X,Qubit.Z,basisRecord,
-        SpectrumBroadcastIndependenceBoundary.classical_apply,ProbDistribution.constant]
+        Matrix.one_apply,Qubit.X,Qubit.Z]
   · apply MState.ext_m
     ext ⟨s,x⟩ ⟨t,y⟩
-    change (∑ z : Fin 2, ∑ u : Fin 2,
-      zxState.m (s,u,x,z) (t,u,y,z)) = noisyX.m (s,x) (t,y)
-    simp only [zxState_apply,zxMixture_apply]
+    rw [secondFragment_apply]
+    simp only [Fin.sum_univ_two,zxState_apply,basisRecord_apply,
+      Fin.isValue,↓reduceIte,mul_one,mul_zero,add_zero,zxMixture_apply]
     fin_cases s <;> fin_cases t <;> fin_cases x <;> fin_cases y <;>
-      norm_num [Fin.sum_univ_two,zPair_matrix,xPair_matrix,uniformQubit_matrix,
+      norm_num [zPair_matrix,xPair_matrix,uniformQubit_matrix,
         noisyX_matrix,Matrix.kroneckerMap_apply,Matrix.smul_apply,Matrix.add_apply,
-        Matrix.one_apply,Qubit.X,Qubit.Z,basisRecord,
-        SpectrumBroadcastIndependenceBoundary.classical_apply,ProbDistribution.constant]
+        Matrix.one_apply,Qubit.X,Qubit.Z]
   · apply MState.ext_m
     ext ⟨s,x⟩ ⟨t,y⟩
-    change (∑ z : Fin 2, ∑ u : Fin 2,
-      zxState.m (s,u,z,x) (t,u,z,y)) = uniformQubit.m s t * (basisRecord 0).m x y
-    simp only [zxState_apply,zxMixture_apply]
+    rw [thirdFragment_apply,product_matrix]
+    dsimp only [Matrix.kroneckerMap_apply]
+    simp only [Fin.sum_univ_two,zxState_apply,zxMixture_apply]
     fin_cases s <;> fin_cases t <;> fin_cases x <;> fin_cases y <;>
-      norm_num [Fin.sum_univ_two,zPair_matrix,xPair_matrix,uniformQubit_matrix,
+      norm_num [zPair_matrix,xPair_matrix,uniformQubit_matrix,
         Matrix.kroneckerMap_apply,Matrix.smul_apply,Matrix.add_apply,
-        Matrix.one_apply,Qubit.X,Qubit.Z,basisRecord,
-        SpectrumBroadcastIndependenceBoundary.classical_apply,ProbDistribution.constant]
+        Matrix.one_apply,Qubit.X,Qubit.Z]
 
 theorem zx_system_marginal : zxState.traceRight = uniformQubit := by
   rw [← (fragment_pointer_marginals zxState).1,zx_fragments.1]
@@ -535,7 +546,6 @@ theorem zx_not_blocks_commute : ¬ BlocksCommute zxState := by
   intro h
   have he := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1)
     (h (.inl (0,0)) (.inr (.inl (0,1)))).eq
-  dsimp only at he
   rw [zx_cross_products.1,zx_cross_products.2] at he
   norm_num at he
 
@@ -604,30 +614,25 @@ theorem zx_mixed_singular_control :
   have hd : zxState.m (0,0,0,0) (0,0,0,0) = 3/16 := by
     norm_num [zxState_apply,zxMixture_apply,zPair_matrix,xPair_matrix,uniformQubit_matrix,
       Matrix.smul_apply,Matrix.add_apply,Matrix.one_apply,Matrix.kroneckerMap_apply,
-      Qubit.Z,Qubit.X,basisRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-      ProbDistribution.constant]
+      Qubit.Z,Qubit.X]
   have hs : (zxState.m * zxState.m) (0,0,0,0) (0,0,0,0) = 5/128 := by
     norm_num [Matrix.mul_apply,Fintype.sum_prod_type,Fin.sum_univ_two,
       zxState_apply,zxMixture_apply,zPair_matrix,xPair_matrix,uniformQubit_matrix,
       Matrix.smul_apply,Matrix.add_apply,Matrix.one_apply,Matrix.kroneckerMap_apply,
-      Qubit.Z,Qubit.X,basisRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-      ProbDistribution.constant]
+      Qubit.Z,Qubit.X]
   refine ⟨hd,hs,?_,?_⟩
   · intro h
     have he := congrArg (fun M : Matrix (Fin 2 × (Fin 2 × Fin 2 × Fin 2))
       (Fin 2 × (Fin 2 × Fin 2 × Fin 2)) ℂ => M (0,0,0,0) (0,0,0,0)) h
-    dsimp only at he
     rw [hs,hd] at he
     norm_num at he
-  · simp [zxState_apply,basisRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-      ProbDistribution.constant]
+  · simp [zxState_apply]
 
 /-- The actual pure spectator supplies an entire zero row and hence a singular density matrix. -/
 theorem zx_determinant_zero : zxState.m.det = 0 := by
   apply Matrix.det_eq_zero_of_row_eq_zero (0,0,0,1)
   rintro ⟨s,x,y,z⟩
-  simp [zxState_apply,basisRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-    ProbDistribution.constant]
+  simp [zxState_apply]
 
 /-- Positive-prior mixed records instantiate the commuting algebra and actual SBS criterion. -/
 theorem mixed_commuting_control :

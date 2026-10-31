@@ -23,7 +23,7 @@ open WithLp (toLp ofLp)
 local instance sourceSimplyConnected : SimplyConnectedSpace SU4 :=
   SpecialUnitarySpinLift.native_simplyConnected 4
 
-local instance sourceLocPathConnected : LocPathConnectedSpace SU4 :=
+local instance sourceLocPathConnected : LocallyPathConnectedSpace SU4 :=
   SpecialUnitaryLocPathConnected.locPathConnected 4
 
 /-- The actual exterior-square action admits a unique continuous lift fixing identity. -/
