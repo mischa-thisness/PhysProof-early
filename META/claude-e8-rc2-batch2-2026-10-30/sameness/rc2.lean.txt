@@ -1,0 +1,13 @@
+import PhysProof.Algebra.LieGroup.E8GeckConstruction
+open PhysProof.E8GeckConstruction PhysProof.E8SimpleBase
+-- the lakefile sets maxHeartbeats = 500000 for the whole library; a bare `lean` run needs it explicitly
+set_option maxHeartbeats 500000
+-- RC2 restatement (scratch proposal): the same two equalities hold by rfl.
+example : Cartan = RootPairing.GeckConstruction.cartanSubalgebra' base := rfl
+example : generators = RootPairing.GeckConstruction.basis base := rfl
+example : generators.A = base.cartanMatrix := rfl
+-- and the restored instances are the Basis lemmas Mathlib demoted from instances
+example : Cartan.IsCartanSubalgebra := inferInstance
+example : IsLieAbelian Cartan := inferInstance
+#print axioms cartan_isCartanSubalgebra
+#print axioms cartan_isLieAbelian

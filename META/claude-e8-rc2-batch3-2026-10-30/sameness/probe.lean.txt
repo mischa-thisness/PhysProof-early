@@ -1,0 +1,59 @@
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimple
+/-! Value sameness for the two CompactLocalSlice definition bodies respelled in RC2
+(`projectKernel`, `projectComplement`), plus `idealProjection`, whose unchanged text now resolves
+through Mathlib's deprecated alias. This one file is compiled unchanged against the Lean 4.30 build
+of the cutoff and against the RC2 port.
+
+Two independent arguments, both checked in both versions:
+1. Definitional. Each right-hand side below is built only from `Submodule.subtype`, `LinearMap.fst`,
+   `Submodule.prodEquivOfIsCompl` and `LinearMap.toContinuousLinearMap`, which have the same names
+   and source-identical definitions in both Mathlib versions. In both versions the projection is
+   `p.subtype ∘ₗ (LinearMap.fst R p q ∘ₗ ↑(prodEquivOfIsCompl p q h).symm)`
+   (4.30 Projection.lean:141-151, RC2 Projection.lean:125-138). So `rfl` in each version, against
+   the same expression, shows that each definition has the same value in both.
+2. Characterization. `kernel` and `complement` are complementary, so every operator splits uniquely
+   as a kernel part plus a complement part. In both versions `projectKernel T` lies in `kernel`,
+   `projectComplement T` lies in `complement`, and the two sum to `T`. This fixes both maps
+   whatever their definitions say. It uses only this module's own unchanged theorems. -/
+open PhysProof.E8GeckCompactLocalSlice PhysProof.E8GeckCompactDual PhysProof.E8GeckCompactSimplicity
+-- the lakefile sets maxHeartbeats = 500000 for the whole library; a bare `lean` run needs it explicitly
+set_option maxHeartbeats 500000
+
+example : projectKernel = LinearMap.toContinuousLinearMap
+    (kernel.subtype ∘ₗ (LinearMap.fst ℝ kernel complement ∘ₗ
+      ↑(Submodule.prodEquivOfIsCompl kernel complement isCompl_kernel_complement).symm)) := rfl
+
+example : projectComplement = LinearMap.toContinuousLinearMap
+    (complement.subtype ∘ₗ (LinearMap.fst ℝ complement kernel ∘ₗ
+      ↑(Submodule.prodEquivOfIsCompl complement kernel isCompl_kernel_complement.symm).symm)) := rfl
+
+-- Characterization (argument 2), from the module's own theorems.
+example (T : Operator) :
+    projectKernel T ∈ kernel ∧ projectComplement T ∈ complement ∧
+      projectKernel T + projectComplement T = T := by
+  refine ⟨?_, projectComplement_mem T, projection_sum T⟩
+  rw [← kernelProjection_coe]
+  exact (kernelProjection T).2
+
+-- Negative control: the same check rejects the roles swapped, so it is not vacuous.
+example : True := by
+  fail_if_success
+    have : projectKernel = LinearMap.toContinuousLinearMap
+      (complement.subtype ∘ₗ (LinearMap.fst ℝ complement kernel ∘ₗ
+        ↑(Submodule.prodEquivOfIsCompl complement kernel isCompl_kernel_complement.symm).symm)) := rfl
+  trivial
+
+-- `kernelProjection` (body unchanged) still lands on `projectKernel` definitionally.
+example (T : Operator) : (kernelProjection T : Operator) = projectKernel T := rfl
+
+local instance : LieAlgebra.IsKilling ℝ Compact := compact_isKilling
+
+example (I : LieIdeal ℝ Compact) :
+    ((idealProjection I : Compact →ₗ⁅ℝ, Compact⁆ Compact) : Compact →ₗ[ℝ] Compact) =
+      I.toSubmodule.subtype ∘ₗ (LinearMap.fst ℝ I.toSubmodule I.killingCompl.toSubmodule ∘ₗ
+        ↑(Submodule.prodEquivOfIsCompl I.toSubmodule I.killingCompl.toSubmodule
+          (LieSubmodule.isCompl_toSubmodule.mpr I.isCompl_killingCompl)).symm) := rfl
+
+#print axioms projectKernel
+#print axioms projectComplement
+#print axioms idealProjection

@@ -1,0 +1,9 @@
+import PhysProof.Algebra.LieGroup.E8GeckConstruction
+open PhysProof.E8GeckConstruction PhysProof.E8SimpleBase
+-- the lakefile sets maxHeartbeats = 500000 for the whole library; a bare `lean` run needs it explicitly
+set_option maxHeartbeats 500000
+-- 4.30 originals: the old `Cartan` (= generators.cartan) is by definition the Geck Cartan subalgebra,
+-- and the old `generators` is by definition Mathlib's Geck basis; its data fields are Mathlib's.
+example : Cartan = RootPairing.GeckConstruction.cartanSubalgebra' base := rfl
+example : generators = RootPairing.GeckConstruction.basis base := rfl
+example : generators.A = base.cartanMatrix := rfl

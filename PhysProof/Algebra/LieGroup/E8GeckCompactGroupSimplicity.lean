@@ -67,7 +67,10 @@ theorem differenceSpan_invariant (N : Subgroup Group) [N.Normal] (g : Group)
   induction hw using Submodule.span_induction with
   | mem y hy =>
     obtain ⟨h, hh, x, rfl⟩ := hy
-    have hm := difference_mem N (g * h * g⁻¹) (Subgroup.Normal.conj_mem inferInstance h hh g)
+    -- RC2: `Subgroup.Normal` is now a `class` (RC2 Mathlib/Algebra/Group/Subgroup/Defs.lean
+    -- :606-608), so `conj_mem` takes its instance `[self : H.Normal]` implicitly; in 4.30 it was a
+    -- `structure` with `attribute [class]` (4.30 Defs.lean:604-608) and `self` was explicit.
+    have hm := difference_mem N (g * h * g⁻¹) (Subgroup.Normal.conj_mem h hh g)
       (act g x)
     simpa only [map_sub, act_mul, act_inv_apply] using hm
   | zero => simpa only [map_zero] using (differenceSpan N).zero_mem
@@ -150,8 +153,13 @@ theorem open_of_parametrization (N : Subgroup Group) (F : Operator → Group)
     convert hF.mul' hq using 1
     apply ContinuousLinearMap.ext
     intro T
+    -- RC2: Lean core `simpa ... using e` now closes at reducible transparency
+    -- (RC2 Lean/Elab/Tactic/Simpa.lean:121,164-166; Init/Tactics.lean:814-816); 4.30 closed at
+    -- the ambient default (4.30 Simpa.lean:82). `↑(ContinuousLinearEquiv.refl ℝ Operator) T` and
+    -- `(1 • projectComplement) T` agree with `T` and `projectComplement T` only by unfolding.
+    -- `using!` is RC2's opt-in for the 4.30 close (Init/Tactics.lean:816).
     simpa only [hF0, map_one, map_zero, add_zero, one_smul,
-      ContinuousLinearMap.add_apply, MulOpposite.op_one] using
+      ContinuousLinearMap.add_apply, MulOpposite.op_one] using!
       (projection_sum T).symm.trans (add_comm _ _)
   let L := hp.localInverse psi (ContinuousLinearEquiv.refl ℝ Operator) 0
   have hL0 : L 1 = 0 := by simpa only [hpsi0] using hp.localInverse_apply_image
@@ -217,7 +225,8 @@ theorem commutatorCurve_eq (x : Space) (g : Group) (t : ℝ) :
 theorem commutatorCurve_mem (N : Subgroup Group) [N.Normal]
     (x : Space) (g : Group) (hg : g ∈ N) (t : ℝ) : commutatorCurve x g t ∈ N := by
   rw [commutatorCurve_eq]
-  exact N.mul_mem (Subgroup.Normal.conj_mem inferInstance g hg (expIdentity x t)) (N.inv_mem hg)
+  -- RC2: `Subgroup.Normal.conj_mem` takes its instance implicitly; see `differenceSpan_invariant`.
+  exact N.mul_mem (Subgroup.Normal.conj_mem g hg (expIdentity x t)) (N.inv_mem hg)
 
 /-- The signed derivative is the actual adjoint of x-gx, not a postulated tangent vector. -/
 theorem commutatorCurve_strict_derivative (x : Space) (g : Group) :
@@ -232,8 +241,10 @@ theorem commutatorCurve_strict_derivative (x : Space) (g : Group) :
     simpa only [operator_expIdentity, expOperator, continuousOperator_inner,
       smul_neg, neg_smul, zero_smul, neg_zero, NormedSpace.exp_zero, one_mul] using
       hasStrictDerivAt_exp_smul_const (-adjointOperator (act g x)) (0 : ℝ)
+  -- RC2: reducible `simpa` close (see `open_of_parametrization`): `(f * g)` and
+  -- `fun t => f t * g t` agree only by unfolding.
   simpa only [commutatorCurve, map_mul, neg_zero, expIdentity_zero, map_one,
-    mul_one, one_mul, map_sub, sub_eq_add_neg, map_add, map_neg] using hp.mul hn
+    mul_one, one_mul, map_sub, sub_eq_add_neg, map_add, map_neg] using! hp.mul hn
 
 /-- The derivation-kernel projection gives an actual compact-algebra generator. -/
 def kernelGenerator : Operator →L[ℝ] Space :=
@@ -259,8 +270,10 @@ private theorem strict_product_at_one {ι : Type*} (l : List ι)
   | nil => simpa using hasStrictFDerivAt_const (𝕜 := ℝ) (1 : Operator) (0 : Operator)
   | cons i l ih =>
     have hz : (l.map (fun i => f i 0)).prod = 1 := by simp [h0]
+    -- RC2: reducible `simpa` close (see `open_of_parametrization`): `f i * fun T => ..` vs
+    -- `fun T => f i T * ..` and `1 • (List.map df l).sum` agree only by unfolding.
     simpa only [List.map_cons, List.prod_cons, List.sum_cons, hz, h0 i,
-      one_smul, MulOpposite.op_one, add_comm] using (hd i).mul' ih
+      one_smul, MulOpposite.op_one, add_comm] using! (hd i).mul' ih
 
 /-- Finite products of actual normal-subgroup commutators provide every kernel direction. -/
 theorem normal_parametrization (N : Subgroup Group) [N.Normal] (hN : N ≠ ⊥) :

@@ -1,0 +1,269 @@
+[
+ {
+  "mutant": "statement",
+  "module": "E8GeckCompactSimple",
+  "planted": "'N = ⊥ ∨ N = ⊤' -> 'N = ⊤ ∨ N = ⊥'",
+  "caught": true,
+  "signal_field": "declaration_headers_identical",
+  "signal": false,
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "def body outside the flagged pair",
+  "module": "E8GeckCompactLocalSlice",
+  "planted": "'kernel.linearProjOfIsCompl complement isCompl_kernel_complement' -> 'kernel.projectionOnto complement isCompl_kernel_complement'",
+  "caught": true,
+  "signal_field": "definition_bodies_changed_unexplained",
+  "signal": [
+   "E8GeckCompactLocalSlice.kernelProjection"
+  ],
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "flagged body with roles swapped",
+  "module": "E8GeckCompactLocalSlice",
+  "planted": "'Submodule.projection kernel complement isCompl_kernel_complement)' -> 'Submodule.projection complement kernel isCompl_kernel_complement.symm)'",
+  "caught": true,
+  "signal_field": "review_flagged_respellings",
+  "signal": {
+   "PhysProof.E8GeckCompactLocalSlice.projectComplement": {
+    "note": "Submodule.IsCompl.projection isCompl_kernel_complement.symm -> Submodule.projection complement kernel isCompl_kernel_complement.symm (same cause)",
+    "exact_substitution": true
+   },
+   "PhysProof.E8GeckCompactLocalSlice.projectKernel": {
+    "note": "Submodule.IsCompl.projection isCompl_kernel_complement -> Submodule.projection kernel complement isCompl_kernel_complement (4.30 implicit {p q} became explicit in RC2; the deprecated alias keeps them explicit)",
+    "exact_substitution": false
+   }
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "new top-level command",
+  "module": "E8GeckCompactDerivation",
+  "planted": "'attribute [local instance 100] LieRing.ofAssociativeRing' -> 'attribute [local instance 1000] LieRing.ofAssociativeRing'",
+  "caught": true,
+  "signal_field": "toplevel_commands_added",
+  "signal": [
+   "attribute [local instance 1000] LieRing.ofAssociativeRing"
+  ],
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "admission",
+  "module": "E8GeckCompactGroupSimplicity",
+  "planted": "'  rw [commutatorCurve_eq]\\n' -> '  rw [commutatorCurve_eq]\\n  sorry\\n'",
+  "caught": true,
+  "signal_field": "tokens",
+  "signal": {
+   "sorry": [
+    0,
+    1
+   ],
+   "sorryAx": [
+    0,
+    0
+   ],
+   "admit": [
+    0,
+    0
+   ],
+   "stop": [
+    0,
+    0
+   ],
+   "native": [
+    0,
+    0
+   ],
+   "ofReduceBool": [
+    0,
+    0
+   ],
+   "trustCompiler": [
+    0,
+    0
+   ],
+   "axiom": [
+    0,
+    0
+   ],
+   "exit": [
+    0,
+    0
+   ],
+   "implemented_by": [
+    0,
+    0
+   ],
+   "extern": [
+    0,
+    0
+   ]
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "data field of a proof-field-only def",
+  "module": "E8GeckCompactSimplicity",
+  "planted": "'toLinearMap := (ideal_complement I).projection' -> 'toLinearMap := (ideal_complement I).symm.projection'",
+  "caught": true,
+  "signal_field": "proof_field_only_changes",
+  "signal": {
+   "PhysProof.E8GeckCompactSimplicity.idealProjection": {
+    "data_line": "toLinearMap := (ideal_complement I).projection",
+    "in_base": true,
+    "in_port": false,
+    "chunk_identical_before_map_lie": false
+   }
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "guard removed",
+  "module": "E8GeckCompactSimplicity",
+  "planted": "'assert_pure_kernel zero_projection_control\\n' -> ''",
+  "caught": true,
+  "signal_field": "assert_pure_kernel",
+  "signal": {
+   "base": 30,
+   "ported": 29,
+   "same_set": false
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "stop admission",
+  "module": "E8GeckCompactGroupSimplicity",
+  "planted": "'  rw [commutatorCurve_eq]\\n' -> '  stop\\n  rw [commutatorCurve_eq]\\n'",
+  "caught": true,
+  "signal_field": "tokens",
+  "signal": {
+   "sorry": [
+    0,
+    0
+   ],
+   "sorryAx": [
+    0,
+    0
+   ],
+   "admit": [
+    0,
+    0
+   ],
+   "stop": [
+    0,
+    1
+   ],
+   "native": [
+    0,
+    0
+   ],
+   "ofReduceBool": [
+    0,
+    0
+   ],
+   "trustCompiler": [
+    0,
+    0
+   ],
+   "axiom": [
+    0,
+    0
+   ],
+   "exit": [
+    0,
+    0
+   ],
+   "implemented_by": [
+    0,
+    0
+   ],
+   "extern": [
+    0,
+    0
+   ]
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "indented #exit",
+  "module": "E8GeckCompactSimple",
+  "planted": "'  exact h.non_abelian mul_comm\\n' -> '  exact h.non_abelian mul_comm\\n  #exit\\n'",
+  "caught": true,
+  "signal_field": "tokens",
+  "signal": {
+   "sorry": [
+    0,
+    0
+   ],
+   "sorryAx": [
+    0,
+    0
+   ],
+   "admit": [
+    0,
+    0
+   ],
+   "stop": [
+    0,
+    0
+   ],
+   "native": [
+    0,
+    0
+   ],
+   "ofReduceBool": [
+    0,
+    0
+   ],
+   "trustCompiler": [
+    0,
+    0
+   ],
+   "axiom": [
+    0,
+    0
+   ],
+   "exit": [
+    0,
+    1
+   ],
+   "implemented_by": [
+    0,
+    0
+   ],
+   "extern": [
+    0,
+    0
+   ]
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "idealProjection data changed, old line kept in a comment",
+  "module": "E8GeckCompactSimplicity",
+  "planted": "'toLinearMap := (ideal_complement I).projection' -> 'toLinearMap := (ideal_complement I).symm.projection\\n  -- toLinearMap := (ideal_complement I).projection'",
+  "caught": true,
+  "signal_field": "proof_field_only_changes",
+  "signal": {
+   "PhysProof.E8GeckCompactSimplicity.idealProjection": {
+    "data_line": "toLinearMap := (ideal_complement I).projection",
+    "in_base": true,
+    "in_port": false,
+    "chunk_identical_before_map_lie": false
+   }
+  },
+  "other_modules_still_preserved": true
+ },
+ {
+  "mutant": "code after a decoy comment",
+  "module": "E8GeckCompactLocalSlice",
+  "planted": "'/-- The same projection as an ambient operator. -/' -> '/- note -- -/\\ndef sneaky : Nat := 2\\n/-- The same projection as an ambient operator. -/'",
+  "caught": true,
+  "signal_field": "declarations_added_or_removed_in_source",
+  "signal": [
+   "def sneaky"
+  ],
+  "other_modules_still_preserved": true
+ }
+]
