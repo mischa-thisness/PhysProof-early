@@ -402,6 +402,12 @@ theorem exists_saturating_povm_iff (p : ProbDistribution ι) (ρ : ι → MState
     intro i j hij _ _
     exact coordinateRecord_orthogonal i j hij
 
+@[simp]
+private theorem coordinateRecord_apply (i a b : d) :
+    (coordinateRecord i).m a b = if a = b then if i = a then 1 else 0 else 0 := by
+  rw [coordinateRecord, SpectrumBroadcastIndependenceBoundary.classical_apply]
+  split_ifs <;> simp_all [ProbDistribution.constant]
+
 /-- The ordinary coordinate measurement on any finite-dimensional space. -/
 def coordinatePOVM : POVM d d where
   mats i := (coordinateRecord i).M
@@ -410,8 +416,7 @@ def coordinatePOVM : POVM d d where
     apply HermitianMat.ext
     rw [HermitianMat.mat_finset_sum]
     ext a b
-    simp [coordinateRecord,Matrix.sum_apply,ProbDistribution.constant,
-      Matrix.one_apply,Matrix.diagonal,apply_ite,eq_comm]
+    simp [Matrix.sum_apply,Matrix.one_apply,apply_ite,eq_comm]
 
 theorem coordinatePOVM_measure (p : ProbDistribution d) :
     coordinatePOVM.measure (MState.ofClassical p) = p := by
@@ -420,8 +425,8 @@ theorem coordinatePOVM_measure (p : ProbDistribution d) :
   apply Subtype.ext
   apply Complex.ofReal_injective
   rw [measure_apply_trace]
-  simp [coordinatePOVM,coordinateRecord,Matrix.trace,Matrix.mul_apply,
-    SpectrumBroadcastIndependenceBoundary.classical_apply,ProbDistribution.constant,
+  simp [coordinatePOVM,Matrix.trace,Matrix.mul_apply,
+    SpectrumBroadcastIndependenceBoundary.classical_apply,
     apply_ite,eq_comm]
 
 /-- A one-outcome measurement carries no label information, even for perfect records. -/
@@ -504,8 +509,7 @@ theorem coordinateRecord_pauli (i : Fin 2) :
       (1 + (if i = 0 then 1 else -1 : ℂ) • Qubit.Z.val) := by
   ext a b
   fin_cases i <;> fin_cases a <;> fin_cases b <;>
-    norm_num [coordinateRecord,SpectrumBroadcastIndependenceBoundary.classical_apply,
-      ProbDistribution.constant,Matrix.smul_apply,Matrix.add_apply,Matrix.one_apply,Qubit.Z]
+    norm_num [Matrix.smul_apply,Matrix.add_apply,Matrix.one_apply,Qubit.Z]
 
 theorem rotated_coordinateRecord_pauli (i : Fin 2) :
     ((coordinateRecord i).U_conj Qubit.H).m = (1/2 : ℂ) •
@@ -598,6 +602,14 @@ def noisyRecords (i : Fin 2) : MState (Fin 2) :=
   MState.ofClassical (ProbDistribution.coin
     (if i=0 then ⟨3/4,by constructor <;> norm_num⟩ else ⟨1/4,by constructor <;> norm_num⟩))
 
+@[simp]
+private theorem noisyRecords_apply (i a b : Fin 2) :
+    (noisyRecords i).m a b =
+      if a = b then (if a = 0 then (if i = 0 then 3/4 else 1/4)
+        else 1 - (if i = 0 then 3/4 else 1/4)) else 0 := by
+  rw [noisyRecords, SpectrumBroadcastIndependenceBoundary.classical_apply]
+  fin_cases i <;> fin_cases a <;> fin_cases b <;> norm_num [ProbDistribution.coin]
+
 theorem noisy_readout_identity :
     readoutState fairWeights noisyRecords coordinatePOVM = cqState fairWeights noisyRecords := by
   unfold readoutState noisyRecords
@@ -612,8 +624,7 @@ theorem noisy_information_control :
   have hn : (noisyRecords 0).m * (noisyRecords 1).m ≠ 0 := by
     intro h
     have he := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
-    norm_num [noisyRecords,Matrix.mul_apply,Fin.sum_univ_two,
-      SpectrumBroadcastIndependenceBoundary.classical_apply,ProbDistribution.coin] at he
+    norm_num [Matrix.mul_apply,Fin.sum_univ_two] at he
   refine ⟨?_,?_,hn⟩
   · rw [measuredInformation,noisy_readout_identity,cq_mutualInfo_eq_holevo]
   · rw [← cq_mutualInfo_eq_holevo]
@@ -648,12 +659,10 @@ theorem noisy_positive_commuting_control :
       (cq_mutualInfo_zero_active fairWeights noisyRecords hz.symm 0 (hp 0)).trans
         (cq_mutualInfo_zero_active fairWeights noisyRecords hz.symm 1 (hp 1)).symm
     have hentry := congrArg (fun ρ : MState (Fin 2) => ρ.m 0 0) he
-    norm_num [noisyRecords,SpectrumBroadcastIndependenceBoundary.classical_apply,
-      ProbDistribution.coin] at hentry
+    norm_num at hentry
   · ext a b
     fin_cases a <;> fin_cases b <;>
-      norm_num [noisyRecords,Matrix.mul_apply,Fin.sum_univ_two,
-        SpectrumBroadcastIndependenceBoundary.classical_apply,ProbDistribution.coin]
+      norm_num [Matrix.mul_apply,Fin.sum_univ_two]
 
 /-- Every finite POVM has strictly incomplete information on this noncommuting mixed pair. -/
 theorem noncommuting_povm_control (Λ : POVM X (Fin 2)) :

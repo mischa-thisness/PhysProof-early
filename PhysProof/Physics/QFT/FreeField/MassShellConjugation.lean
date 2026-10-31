@@ -47,12 +47,15 @@ theorem conjugate_eq_star (m : ℝ) (hm : 0 < m) (u : OneParticleSpace m hm) :
 theorem conjugate_inner (m : ℝ) (hm : 0 < m) (u v : OneParticleSpace m hm) :
     @inner ℂ (OneParticleSpace m hm) _ (conjugate m hm u) (conjugate m hm v) =
       @inner ℂ (OneParticleSpace m hm) _ v u := by
-  change @inner ℂ (Lp ℂ 2 (massShellMeasure m hm)) _ _ _ =
-    @inner ℂ (Lp ℂ 2 (massShellMeasure m hm)) _ v u
+  let u' : Lp ℂ 2 (massShellMeasure m hm) := conjugate m hm u
+  let v' : Lp ℂ 2 (massShellMeasure m hm) := conjugate m hm v
+  let u0 : Lp ℂ 2 (massShellMeasure m hm) := u
+  let v0 : Lp ℂ 2 (massShellMeasure m hm) := v
+  change inner ℂ u' v' = inner ℂ v0 u0
   rw [L2.inner_def, L2.inner_def]
   apply integral_congr_ae
   filter_upwards [conjugate_coeFn m hm u, conjugate_coeFn m hm v] with p hu hv
-  simp [hu, hv, RCLike.inner_apply, mul_comm]
+  simp [u', v', u0, v0, hu, hv, RCLike.inner_apply, mul_comm]
 
 @[simp] theorem conjugate_conjugate (m : ℝ) (hm : 0 < m) (u : OneParticleSpace m hm) :
     conjugate m hm (conjugate m hm u) = u := by

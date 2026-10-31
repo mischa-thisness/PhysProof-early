@@ -93,8 +93,9 @@ theorem annihilationH_norm_le (f : h) (n : ℕ) (y : BosonNParticleSpace h (n + 
 /-- The actual Fock norm is the square sum of the sector norms. -/
 theorem norm_sq_eq_tsum_sector (Ψ : BoseFockSpace h) :
     ‖Ψ‖ ^ 2 = ∑' n, ‖Ψ.1 n‖ ^ 2 := by
-  simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using
-    lp.norm_rpow_eq_tsum (by norm_num : 0 < (2 : ENNReal).toReal) Ψ
+  have H := lp.norm_rpow_eq_tsum (by norm_num : 0 < (2 : ENNReal).toReal) Ψ
+  simp only [ENNReal.toReal_ofNat, Real.rpow_two] at H
+  exact H
 
 /-- Sector squared norms are summable for every actual Fock vector. -/
 theorem summable_norm_sq_sector (Ψ : BoseFockSpace h) :

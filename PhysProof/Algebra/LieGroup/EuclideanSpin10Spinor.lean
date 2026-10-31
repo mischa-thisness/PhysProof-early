@@ -180,8 +180,9 @@ theorem grading_dirac (g : EuclideanSpin.Spin 10) (v : DiracSpace) :
     cliffordRep (CliffordAlgebra.involute (g : EuclideanSpin.Clifford 10)) at h
   rw [spinGroup.involute_eq g.property] at h
   have hv := LinearMap.congr_fun h (grading v)
-  simpa only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] using hv
+  simp only [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply,
+    LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hv
+  exact hv
 
 /-- Spinors supported on one occupation parity. -/
 def chiral (b : Bool) : Submodule ℂ DiracSpace where
@@ -269,7 +270,9 @@ theorem flip_pair : ∀ (k : Fin 5) (s : BasisIndex),
 theorem dirac_basisPair_apply (k : Fin 5) (v : DiracSpace) (s : BasisIndex) :
     diracRep (basisPair k) v s = (pairPhase k s : ℂ) * v s := by
   have he (i : Fin 10) : vector (EuclideanSpin.axis i) = gamma i := by
-    simpa only [Pi.basisFun_apply] using vector_basis i
+    have hb := vector_basis i
+    rw [Pi.basisFun_apply] at hb
+    exact hb
   change cliffordRep (CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10)
     (EuclideanSpin.axis (evenIndex k)) * CliffordAlgebra.ι (EuclideanSpin.quadraticForm 10)
       (EuclideanSpin.axis (oddIndex k))) v s = _

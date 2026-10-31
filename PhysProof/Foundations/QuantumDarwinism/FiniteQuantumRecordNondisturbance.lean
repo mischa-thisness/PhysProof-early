@@ -269,8 +269,8 @@ theorem inactive_overlap_control :
     have hi2 : i ≠ 2 := by rintro rfl; exact hi rfl
     apply selectedPOVM_perfect 2 {0, 1} inactiveRecords inactive_selected_orthogonal i
     fin_cases i <;> simp_all
-  · simpa using hb 0
-  · simpa using hb 2
+  · rw [show inactiveRecords 2 = inactiveRecords 0 from rfl]; simpa using hb 0
+  · rw [show inactiveRecords 2 = inactiveRecords 0 from rfl]; simpa using hb 2
 
 /-- The concrete basis POVM supplies a projective channel on the overlapping controls. -/
 theorem basisReadout_projective (j : Fin 2) : IsStarProjection (basisPOVM.mats j).mat := by
@@ -278,8 +278,9 @@ theorem basisReadout_projective (j : Fin 2) : IsStarProjection (basisPOVM.mats j
   · change (basisPOVM.mats j).mat * (basisPOVM.mats j).mat = (basisPOVM.mats j).mat
     ext k l
     fin_cases j <;> fin_cases k <;> fin_cases l <;>
-      norm_num [basisPOVM, effectPOVM, HermitianMat.diagonal, Matrix.mul_apply,
-        Fin.sum_univ_two, Matrix.one_apply, -HermitianMat.mat_apply]
+      norm_num [basisPOVM, effectPOVM, HermitianMat.diagonal_mat, HermitianMat.mat_one,
+        HermitianMat.mat_sub, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply,
+        -HermitianMat.mat_apply]
   · exact (basisPOVM.mats j).H
 
 def basisChannel : CPTPMap (Fin 2) (Fin 2) := ludersChannel basisPOVM basisReadout_projective
@@ -296,8 +297,9 @@ theorem basisChannel_xState (r : Prob) : basisChannel (xState r) = zState 0 := b
   rw [xState_matrix, zState_matrix]
   ext k l
   fin_cases k <;> fin_cases l <;>
-    norm_num [basisPOVM, effectPOVM, HermitianMat.diagonal, Matrix.mul_apply,
-      Fin.sum_univ_two, Matrix.one_apply, -HermitianMat.mat_apply]
+    norm_num [basisPOVM, effectPOVM, HermitianMat.diagonal_mat, HermitianMat.mat_one,
+      HermitianMat.mat_sub, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply,
+      -HermitianMat.mat_apply]
 
 /-- Overlapping active mixed records cannot all be read perfectly.
     An explicit projective readout disturbs one of them. -/
@@ -309,7 +311,6 @@ theorem overlapping_active_control :
   rw [basisChannel_xState]
   intro h
   have he := congrArg (fun σ : MState (Fin 2) => (σ.m 0 1).re) h
-  dsimp only at he
   rw [zState_matrix, xState_matrix] at he
   norm_num at he
 

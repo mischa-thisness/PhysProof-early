@@ -948,12 +948,17 @@ theorem landauer_shannon_entropy_max_and_universal_scaling_matches_derived :
           ((-1) * Real.log p + (-p) * p⁻¹) p :=
         (hasDerivAt_id p).neg.mul (Real.hasDerivAt_log hp_ne)
       have hsub : HasDerivAt (fun x : ℝ => 1 - x) (-1) p := by
-        simpa using (hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)
+        have h := (hasDerivAt_const p (1 : ℝ)).sub (hasDerivAt_id p)
+        norm_num at h
+        exact h
       have hd2 : HasDerivAt (fun x : ℝ => (1 - x) * Real.log (1 - x))
           ((-1) * Real.log (1 - p) + (1 - p) * ((1 - p)⁻¹ * (-1))) p :=
         hsub.mul ((Real.hasDerivAt_log h1p_ne).comp p hsub)
-      have htot := hd1.sub hd2
-      convert htot using 1
+      have htot : HasDerivAt binaryShannonEntropy
+          ((-1) * Real.log p + (-p) * p⁻¹ -
+            ((-1) * Real.log (1 - p) + (1 - p) * ((1 - p)⁻¹ * (-1)))) p :=
+        hd1.sub hd2
+      refine htot.congr_deriv ?_
       have hcancel1 : (-p) * p⁻¹ = -1 := by
         rw [neg_mul, mul_inv_cancel₀ hp_ne]
       have hcancel2 : (1 - p) * ((1 - p)⁻¹ * (-1)) = -1 := by
@@ -1114,15 +1119,16 @@ theorem page_wootters_relational_time_calculus_and_stationarity_matches_derived 
     refine ⟨?_, pw_time_malus_visibility_matches_derived.1 θ_C⟩
     unfold pw_time_malusProb quantumCorrelation_singlet
     have hsub : HasDerivAt (fun x : ℝ => θ_R - x) (-1) θ_C := by
-      simpa using (hasDerivAt_const θ_C θ_R).sub (hasDerivAt_id θ_C)
+      have h := (hasDerivAt_const θ_C θ_R).sub (hasDerivAt_id θ_C)
+      norm_num at h
+      exact h
     have hcos : HasDerivAt (fun x : ℝ => Real.cos (θ_R - x))
         (-Real.sin (θ_R - θ_C) * (-1)) θ_C := by
       simpa [Function.comp_def] using (Real.hasDerivAt_cos (θ_R - θ_C)).comp θ_C hsub
     have hprob : HasDerivAt (fun x : ℝ => (1 - -Real.cos (θ_R - x)) / 2)
         ((0 - -(-Real.sin (θ_R - θ_C) * (-1))) / 2) θ_C :=
       ((hasDerivAt_const θ_C (1 : ℝ)).sub hcos.neg).div_const 2
-    convert hprob using 1
-    ring
+    exact hprob.congr_deriv (by ring)
   · intro θ_R θ_C
     have hstat := pw_time_internal_stationarity_matches_derived.1 θ_R
     refine ⟨hstat θ_C, ?_⟩

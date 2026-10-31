@@ -678,7 +678,6 @@ theorem bellDensity_nonproduct :
     bellDensity ≠ bellDensity.traceRight.prod bellDensity.traceLeft := by
   intro h
   have he := congrArg (fun ρ : MState (Fin 2 × Fin 2) => ρ.m (0,0) (1,1)) h
-  dsimp only at he
   rw [bellDensity_marginals.1,bellDensity_marginals.2,
     SpectrumBroadcastIndependenceBoundary.prod_apply, zState_matrix,
     bellDensity_matrix] at he

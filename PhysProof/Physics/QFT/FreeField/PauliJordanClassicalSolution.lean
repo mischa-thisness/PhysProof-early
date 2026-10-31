@@ -154,7 +154,8 @@ theorem classicalFourier_apply (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz)
       Real.fourierChar_apply, timePhase]
     rw [← mul_assoc, ← Complex.exp_add]
     congr 2
-    rw [real_inner_comm x p]
+    change (↑(2 * Real.pi * - -(onShellEnergy m hm p * t + inner ℝ p x)) : ℂ) * Complex.I = _
+    rw [neg_neg, real_inner_comm x p]
     push_cast
     ring
   · apply Continuous.aestronglyMeasurable

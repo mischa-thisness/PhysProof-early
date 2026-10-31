@@ -138,8 +138,8 @@ private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (
     have := congr_fun (congr_fun hOT i.succ) j.succ
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] at this
     rw [Fin.sum_univ_succ] at this
-    simp only [hcol, Fin.succ_ne_zero, ite_false, zero_mul, zero_add] at this
-    convert this using 1; simp [Fin.succ_inj]
+    simp only [hcol, Fin.succ_ne_zero, ite_false, zero_mul, zero_add, Fin.succ_inj] at this
+    exact this
   have hBdet : B.det = 1 := by
     have hCeq : C.val = blockEmbedMatrix B := by
       ext i j
@@ -147,7 +147,7 @@ private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (
       · simp [hrow]
       · simp [hrow, Fin.succ_ne_zero]
       · simp [hcol, Fin.succ_ne_zero]
-      · simp [B]
+      · rw [blockEmbedMatrix_succ_succ]
     have := C.prop.2; rw [hCeq, blockEmbedMatrix_det] at this; exact this
   exact ⟨⟨B, hBorth, hBdet⟩,
     Subtype.ext (by
@@ -156,7 +156,7 @@ private lemma first_col_e0_eq_blockEmbed {m : ℕ} (C : SpecialOrthogonalGroup (
       · simp [blockEmbedSO, hrow]
       · simp [blockEmbedSO, hrow, Fin.succ_ne_zero]
       · simp [blockEmbedSO, hcol, Fin.succ_ne_zero]
-      · simp [blockEmbedSO, B])⟩
+      · dsimp only [blockEmbedSO]; rw [blockEmbedMatrix_succ_succ])⟩
 
 private lemma givens_zero_entry (a b : ℝ) (hab : 0 < a ^ 2 + b ^ 2) :
     ∃ θ : ℝ, Real.cos θ * a + Real.sin θ * b = Real.sqrt (a ^ 2 + b ^ 2) ∧

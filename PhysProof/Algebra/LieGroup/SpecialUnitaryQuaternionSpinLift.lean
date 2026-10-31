@@ -25,8 +25,8 @@ local instance sourceSimplyConnected : SimplyConnectedSpace QuaternionPair := by
   letI : SimplyConnectedSpace SU2 := SpecialUnitarySpinLift.native_simplyConnected 2
   exact TwoChartSimplyConnected.simplyConnected_prod
 
-local instance sourceLocPathConnected : LocPathConnectedSpace QuaternionPair := by
-  letI : LocPathConnectedSpace SU2 := SpecialUnitaryLocPathConnected.locPathConnected 2
+local instance sourceLocPathConnected : LocallyPathConnectedSpace QuaternionPair := by
+  letI : LocallyPathConnectedSpace SU2 := SpecialUnitaryLocPathConnected.locPathConnected 2
   exact SpecialUnitaryLocPathConnected.locPathConnected_prod
 
 /-- The actual quaternion action admits a unique continuous lift fixing identity. -/

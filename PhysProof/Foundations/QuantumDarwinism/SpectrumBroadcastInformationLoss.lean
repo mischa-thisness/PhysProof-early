@@ -168,7 +168,6 @@ theorem pointerPrior_diagonal (ρ : MState (ι × d)) (i : ι) :
   have he : (pointerDephase ρ).traceRight.m i i = ρ.traceRight.m i i := by
     change (∑ x, (pointerDephase ρ).m (i,x) (i,x)) = ∑ x, ρ.m (i,x) (i,x)
     simp [pointerDephase_apply]
-  dsimp only at h
   rw [he] at h
   simpa [SpectrumBroadcastIndependenceBoundary.classical_apply] using h
 
@@ -300,10 +299,10 @@ theorem coherent_pointer_state : coherentDensity.traceRight =
     MState.ofClassical coherentPrior := by
   apply MState.ext_m
   ext s t
+  rw [SpectrumBroadcastIndependenceBoundary.classical_apply]
   change (∑ z : Fin 2 × Fin 2 × Fin 2, coherentDensity.m (s,z) (t,z)) = _
   fin_cases s <;> fin_cases t <;>
     norm_num [Fintype.sum_prod_type, Fin.sum_univ_two, coherentDensity_apply,
-      SpectrumBroadcastIndependenceBoundary.classical_apply,
       coherentPrior, ProbDistribution.coin]
 
 theorem coherent_pointer_stationary :
@@ -437,7 +436,7 @@ theorem mixed_records_zero_loss_control :
   · have h := cq_global_information_of_local
       (ProbDistribution.uniform : ProbDistribution (Fin 3)) mixedTriple
       three_mixed_saturation_control.2.2.1
-    simpa only [Hₛ_uniform, Finset.card_univ, Fintype.card_fin] using h
+    simpa only [Hₛ_uniform, Finset.card_univ, Fintype.card_fin, Nat.cast_ofNat] using h
   · simp [informationLoss, pointerDephase_cq]
 
 /-- The inactive entangled record remains unrestricted at the deterministic-pointer boundary. -/

@@ -301,6 +301,7 @@ theorem actionMatrix_orthogonal (U : SU4) : actionMatrix U * (actionMatrix U).tr
     ((realIsometry U).toMatrix_mem_unitaryGroup
       (EuclideanSpace.basisFun (Fin 6) ℝ) (EuclideanSpace.basisFun (Fin 6) ℝ))
 
+set_option backward.isDefEq.respectTransparency false in
 theorem continuous_compound_action :
     Continuous (fun p : SU4 × WedgeSpace => (compound p.1.val).toEuclideanLin p.2) := by
   change Continuous (fun p : SU4 × WedgeSpace =>
@@ -308,8 +309,8 @@ theorem continuous_compound_action :
   apply (PiLp.continuous_toLp 2 _).comp
   apply continuous_pi
   intro i
-  apply continuous_finset_sum
-  intro j hj
+  apply continuous_finsetSum Finset.univ
+  intro j _
   unfold compound
   have hu (a b : Fin 4) : Continuous (fun p : SU4 × WedgeSpace => p.1.val a b) :=
     (continuous_apply b).comp ((continuous_apply a).comp

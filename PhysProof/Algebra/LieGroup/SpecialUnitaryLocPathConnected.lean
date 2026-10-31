@@ -1,5 +1,5 @@
 import PhysProof.Algebra.LieGroup.SpecialUnitaryRealification
-import Mathlib.Topology.Connected.LocPathConnected
+import Mathlib.Topology.Connected.LocallyPathConnected
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 
 /-!
@@ -25,8 +25,8 @@ section LocalTopology
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Product paths in product neighborhood bases give local path connectedness. -/
-theorem locPathConnected_prod [LocPathConnectedSpace X] [LocPathConnectedSpace Y] :
-    LocPathConnectedSpace (X × Y) := by
+theorem locPathConnected_prod [LocallyPathConnectedSpace X] [LocallyPathConnectedSpace Y] :
+    LocallyPathConnectedSpace (X × Y) := by
   refine .of_bases (ι := Set X × Set Y)
     (p := fun (x, y) (U, V) =>
       (U ∈ 𝓝 x ∧ IsPathConnected U) ∧ (V ∈ 𝓝 y ∧ IsPathConnected V))
@@ -45,7 +45,7 @@ theorem locPathConnected_prod [LocPathConnectedSpace X] [LocPathConnectedSpace Y
 /-- An open two-set cover glues local path connectedness via its quotient map. -/
 theorem locPathConnected_of_open_cover (U V : Set X)
     (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
-    [LocPathConnectedSpace U] [LocPathConnectedSpace V] : LocPathConnectedSpace X := by
+    [LocallyPathConnectedSpace U] [LocallyPathConnectedSpace V] : LocallyPathConnectedSpace X := by
   let f : U ⊕ V → X := Sum.elim Subtype.val Subtype.val
   have hf : Continuous f := continuous_subtype_val.sumElim continuous_subtype_val
   have ho : IsOpenMap f :=
@@ -57,20 +57,20 @@ theorem locPathConnected_of_open_cover (U V : Set X)
     rcases hx with hx | hx
     · exact ⟨Sum.inl ⟨x, hx⟩, rfl⟩
     · exact ⟨Sum.inr ⟨x, hx⟩, rfl⟩
-  exact (ho.isQuotientMap hf hs).locPathConnectedSpace
+  exact (ho.isQuotientMap hf hs).locallyPathConnectedSpace
 
 end LocalTopology
 
 /-- A north cap has real normed coordinates under stereographic projection. -/
-theorem northBase_locPathConnected (n : ℕ) : LocPathConnectedSpace (northBase n) :=
-  (SphereCover.capEquiv (pole n)).isOpenEmbedding.locPathConnectedSpace
+theorem northBase_locPathConnected (n : ℕ) : LocallyPathConnectedSpace (northBase n) :=
+  (SphereCover.capEquiv (pole n)).isOpenEmbedding.locallyPathConnectedSpace
 
 /-- The opposite cap has the same actual normed-coordinate construction. -/
-theorem southBase_locPathConnected (n : ℕ) : LocPathConnectedSpace (southBase n) :=
-  (SphereCover.capEquiv (-pole n)).isOpenEmbedding.locPathConnectedSpace
+theorem southBase_locPathConnected (n : ℕ) : LocallyPathConnectedSpace (southBase n) :=
+  (SphereCover.capEquiv (-pole n)).isOpenEmbedding.locallyPathConnectedSpace
 
 /-- The singleton SU(1) starts the two-chart induction. -/
-theorem locPathConnected_succ (n : ℕ) : LocPathConnectedSpace (SU (n + 1)) := by
+theorem locPathConnected_succ (n : ℕ) : LocallyPathConnectedSpace (SU (n + 1)) := by
   induction n with
   | zero =>
     letI : Subsingleton (SU 1) := ⟨fun a b =>
@@ -78,24 +78,24 @@ theorem locPathConnected_succ (n : ℕ) : LocPathConnectedSpace (SU (n + 1)) := 
         (SpecialUnitaryRealification.realification_one_control b).1.symm⟩
     infer_instance
   | succ n ih =>
-    letI : LocPathConnectedSpace (SU (n + 1)) := ih
-    letI : LocPathConnectedSpace (northBase (n + 1)) := northBase_locPathConnected _
-    letI : LocPathConnectedSpace (southBase (n + 1)) := southBase_locPathConnected _
-    letI : LocPathConnectedSpace (northBase (n + 1) × SU (n + 1)) :=
+    letI : LocallyPathConnectedSpace (SU (n + 1)) := ih
+    letI : LocallyPathConnectedSpace (northBase (n + 1)) := northBase_locPathConnected _
+    letI : LocallyPathConnectedSpace (southBase (n + 1)) := southBase_locPathConnected _
+    letI : LocallyPathConnectedSpace (northBase (n + 1) × SU (n + 1)) :=
       locPathConnected_prod
-    letI : LocPathConnectedSpace (southBase (n + 1) × SU (n + 1)) :=
+    letI : LocallyPathConnectedSpace (southBase (n + 1) × SU (n + 1)) :=
       locPathConnected_prod
-    letI : LocPathConnectedSpace (firstColumn (n + 1) ⁻¹' northBase (n + 1)) :=
-      (northChart n).isOpenEmbedding.locPathConnectedSpace
-    letI : LocPathConnectedSpace (firstColumn (n + 1) ⁻¹' southBase (n + 1)) :=
-      (southChart n).isOpenEmbedding.locPathConnectedSpace
+    letI : LocallyPathConnectedSpace (firstColumn (n + 1) ⁻¹' northBase (n + 1)) :=
+      (northChart n).isOpenEmbedding.locallyPathConnectedSpace
+    letI : LocallyPathConnectedSpace (firstColumn (n + 1) ⁻¹' southBase (n + 1)) :=
+      (southChart n).isOpenEmbedding.locallyPathConnectedSpace
     exact locPathConnected_of_open_cover _ _
       ((isOpen_northBase _).preimage (continuous_firstColumn _))
       ((isOpen_southBase _).preimage (continuous_firstColumn _))
       (by rw [← preimage_union, northBase_union_southBase, preimage_univ])
 
 /-- Every rank of the native matrix SU group is locally path connected. -/
-theorem locPathConnected (n : ℕ) : LocPathConnectedSpace (SU n) := by
+theorem locPathConnected (n : ℕ) : LocallyPathConnectedSpace (SU n) := by
   cases n with
   | zero =>
     letI : Subsingleton (SU 0) := ⟨fun a b =>
@@ -108,18 +108,18 @@ theorem locPathConnected (n : ℕ) : LocPathConnectedSpace (SU n) := by
 theorem openPathConnectedNeighborhood (n : ℕ) (g : SU n) (U : Set (SU n))
     (hU : IsOpen U) (hg : g ∈ U) :
     ∃ V, IsOpen V ∧ g ∈ V ∧ V ⊆ U ∧ IsPathConnected V := by
-  letI : LocPathConnectedSpace (SU n) := locPathConnected n
+  letI : LocallyPathConnectedSpace (SU n) := locPathConnected n
   obtain ⟨V, ⟨hV, hgV, hpV⟩, hVU⟩ :=
     (isOpen_isPathConnected_basis g).mem_iff.mp (hU.mem_nhds hg)
   exact ⟨V, hV, hgV, hVU, hpV⟩
 
 /-- Rank zero has its actual singleton topology. -/
-theorem rank_zero_control : (∀ g : SU 0, g = 1) ∧ LocPathConnectedSpace (SU 0) :=
+theorem rank_zero_control : (∀ g : SU 0, g = 1) ∧ LocallyPathConnectedSpace (SU 0) :=
   ⟨fun g => (SpecialUnitaryRealification.realification_zero_control g).1,
     locPathConnected 0⟩
 
 /-- The determinant-one equation makes rank one a singleton too. -/
-theorem rank_one_control : (∀ g : SU 1, g = 1) ∧ LocPathConnectedSpace (SU 1) :=
+theorem rank_one_control : (∀ g : SU 1, g = 1) ∧ LocallyPathConnectedSpace (SU 1) :=
   ⟨fun g => (SpecialUnitaryRealification.realification_one_control g).1,
     locPathConnected 1⟩
 

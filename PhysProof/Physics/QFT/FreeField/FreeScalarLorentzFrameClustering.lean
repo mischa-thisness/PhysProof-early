@@ -231,7 +231,6 @@ def singletonBoost : RestrictedLorentzGroup :=
       · rw [Matrix.det_succ_row_zero]
         norm_num [Matrix.det_fin_three, Fin.sum_univ_four, Matrix.submatrix_apply,
           Matrix.cons_val_two, Matrix.cons_val_three, Fin.succAbove]
-        norm_num [Fin.ext_iff, Matrix.cons_val_two, Matrix.cons_val_three]
       · norm_num⟩
 
 theorem singletonBoost_axes :

@@ -18,6 +18,9 @@ namespace PhysProof.FreeScalarFutureTubeCorrelation
 open FreeScalarMassiveJointSupport FreeScalarTranslationSpectrum
 open FreeScalarEuclideanDecay BoseFockSpace FockAntiunitary
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] BoseFockSpace ScalarFockSpace
+
 abbrev ComplexSpacetime := Fin 4 → ℂ
 
 def imagPart (z : ComplexSpacetime) : MinkowskiSpace := fun i => (z i).im
@@ -266,13 +269,13 @@ theorem hasFDerivAt_correlation (u v : ScalarFockSpace m hm) {z : ComplexSpaceti
     HasFDerivAt (correlation m hm u v) (correlationDerivative m hm u v z) z := by
   have h (w : ScalarFockSpace m hm) :=
     hasFDerivAt_integral_cutSymbol m hm (BorelPVM4.scalarMeasure (momentumPVM m hm) w) hz
-  have hd := (((h (centered m hm u + centered m hm v)).sub
-    (h (centered m hm u - centered m hm v))).add
-    (((h (centered m hm u - Complex.I • centered m hm v)).sub
-      (h (centered m hm u + Complex.I • centered m hm v))).const_smul Complex.I)).const_smul
-        ((4 : ℂ)⁻¹)
-  convert hd using 1
-  funext w
+  have hd : HasFDerivAt _ (correlationDerivative m hm u v z) z :=
+    (((h (centered m hm u + centered m hm v)).sub
+      (h (centered m hm u - centered m hm v))).add
+      (((h (centered m hm u - Complex.I • centered m hm v)).sub
+        (h (centered m hm u + Complex.I • centered m hm v))).const_smul Complex.I)).const_smul
+          ((4 : ℂ)⁻¹)
+  refine hd.congr_of_eventuallyEq (Filter.Eventually.of_forall fun w => ?_)
   have algebra (a b c d : ℂ) : (a - b + (c - d) * Complex.I) / 4 =
       (4 : ℂ)⁻¹ * (a - b + Complex.I * (c - d)) := by ring
   exact algebra _ _ _ _
@@ -408,6 +411,9 @@ theorem operator_real (x : MinkowskiSpace) :
     BorelPVM4.boundedOp_mul _ _ _ _ _ _ _
       ((measurable_const.indicator (measurableSet_massiveBand m)).mul (realSymbol_measurable x)) hp]
   exact BorelPVM4.boundedOp_congr _ he _ _ _ _
+
+@[simp] private theorem ofRealSpace_zero : ofRealSpace 0 = 0 := by
+  ext i; simp [ofRealSpace]
 
 theorem operator_zero : operator m hm ⟨0, by simpa [ofRealSpace] using ofRealSpace_mem 0⟩ =
     centered m hm := by

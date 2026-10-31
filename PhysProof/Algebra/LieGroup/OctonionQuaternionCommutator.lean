@@ -245,7 +245,8 @@ theorem quaternion_commutator_mem_inter (N : Subgroup Aut) [N.Normal]
   constructor
   · have hc := (inferInstance : N.Normal).conj_mem g⁻¹ (N.inv_mem hg) h
     simpa [commutatorElement_def, mul_assoc] using N.mul_mem hg hc
-  · simpa only [commutatorElement_def] using quaternionSubalgebraFixer.mul_mem
+  · rw [commutatorElement_def]
+    exact quaternionSubalgebraFixer.mul_mem
       (quaternion_fixer_conj_mem g h hH hh) (quaternionSubalgebraFixer.inv_mem hh)
 
 /-- The commutator path is a path in the actual intersection subtype. No

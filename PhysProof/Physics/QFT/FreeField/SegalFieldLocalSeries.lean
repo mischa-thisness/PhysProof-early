@@ -50,8 +50,8 @@ theorem segalClosureAnalyticOrbit_ode (f : h) (Ψ : BoseFockSpace h)
       segalClosureAnalyticOrbit_radius] using ht
   obtain ⟨hmem, hd⟩ := (segalClosureAnalyticOrbit f Ψ hΨ).hasDerivAt_expOrbit_eq_T
     (segalOperator_closure_selfAdjoint f).isClosed (Complex.I * (t : ℂ)) hn
-  have hcast : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := by
-    simpa using (Complex.ofRealCLM.hasDerivAt (x := t))
+  have hcast : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t :=
+    Complex.ofRealCLM.hasDerivAt (x := t)
   have haxis : HasDerivAt (fun s : ℝ => Complex.I * (s : ℂ)) Complex.I t := by
     simpa only [mul_one] using hcast.const_mul Complex.I
   refine ⟨hmem, ?_⟩
@@ -97,11 +97,10 @@ theorem segalUnitaryGroup_eq_expOrbit (f : h) (Ψ : BoseFockSpace h)
       HasDerivAt (fun r => @inner ℂ (BoseFockSpace h) _ (w r) (w r)) 0 s := by
     refine ((hw_deriv s hs).inner ℂ (hw_deriv s hs)).congr_deriv ?_
     rw [inner_smul_right, inner_smul_left, Complex.conj_I]
-    have he : @inner ℂ (BoseFockSpace h) _ (A.toFun ⟨w s, hw_mem s hs⟩) (w s) =
-        @inner ℂ (BoseFockSpace h) _ (w s) (A.toFun ⟨w s, hw_mem s hs⟩) :=
+    have he : inner ℂ (A.toFun ⟨w s, hw_mem s hs⟩) (w s) =
+        inner ℂ (w s) (A.toFun ⟨w s, hw_mem s hs⟩) :=
       hsym ⟨w s, hw_mem s hs⟩ ⟨w s, hw_mem s hs⟩
-    rw [he]
-    ring
+    linear_combination -Complex.I * he
   have h0 : (0 : ℝ) ∈ J := by
     exact ⟨neg_neg_of_pos (half_pos (segalAnalyticRadius_pos f)),
       half_pos (segalAnalyticRadius_pos f)⟩
@@ -115,7 +114,7 @@ theorem segalUnitaryGroup_eq_expOrbit (f : h) (Ψ : BoseFockSpace h)
       AnalyticOrbit.expOrbit_zero, sub_self]
   have hwt : w t = 0 := by
     apply (inner_self_eq_zero (𝕜 := ℂ)).mp
-    rw [hconst, hw0, inner_zero_left]
+    exact hconst.trans (by rw [hw0]; exact inner_zero_left (𝕜 := ℂ) (E := BoseFockSpace h) 0)
   exact sub_eq_zero.mp hwt
 
 /-- The actual Stone orbit is the sum of its actual finite-core field iterates. -/
